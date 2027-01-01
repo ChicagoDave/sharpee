@@ -52,7 +52,7 @@ create the Barn
 
   A barn.
 
-create the crate
+create a crate
   a thing, singular, pushable
   in the Lane
 
@@ -62,7 +62,7 @@ create the crate
     from the Lane to the Shed
     from the Lane to the Barn
 
-create the barrel
+create a barrel
   a thing, singular, pushable
   in the Lane
 

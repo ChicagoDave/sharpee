@@ -38,7 +38,7 @@ create the Cloister
   A covered walk.
 
 create Vey
-  a person, proper
+  a person
   in the Refectory
   mood calm
 

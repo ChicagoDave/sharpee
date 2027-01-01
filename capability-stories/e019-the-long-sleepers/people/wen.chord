@@ -3,7 +3,7 @@
 define mood raw like grieving, but darker
 
 create Wen
-  a person, proper, stubborn, listener, hates-orders
+  a person, stubborn, listener, hates-orders
   pronouns she
   in the Gallery Two
   mood raw

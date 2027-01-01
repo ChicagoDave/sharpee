@@ -88,12 +88,12 @@ create the Barn
   on every turn
     phrase creak
 
-create the bull
+create a bull
   a thing, singular, scenery
   jumpy
   in the Barn
 
-create the owl
+create an owl
   a thing, singular, scenery
   in the Barn
 

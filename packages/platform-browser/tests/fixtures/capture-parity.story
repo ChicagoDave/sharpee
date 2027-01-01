@@ -45,14 +45,14 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the lectern
+create a lectern
   a supporter, singular
   scenery
   in the Proving Room
 
   An oak lectern, scarred where a hundred readers rested a thumb.
 
-create the notice aka card
+create a notice aka card
   a thing, singular, readable
   on the lectern
 

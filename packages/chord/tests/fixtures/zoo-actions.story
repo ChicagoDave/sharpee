@@ -93,7 +93,7 @@ define trait feedable
     emit fed
     phrase fed
 
-create the pygmy goats aka goats
+create some pygmy goats aka goats
   a thing, plural
   in the Petting Zoo
   pettable with kind goats
@@ -105,13 +105,13 @@ create the pygmy goats aka goats
   after the player feeding
     award fed
 
-create the handful of feed aka feed
+create a handful of feed aka feed
   a thing, singular of handfuls of feed
   in the Petting Zoo
 
   A waxy paper cone of pellets.
 
-create the garden snake aka snake
+create a garden snake aka snake
   in the Petting Zoo
   a thing, singular, pettable with kind snake
 

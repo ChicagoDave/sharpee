@@ -149,6 +149,8 @@ function articleSurface(np: NounPhrase, head: string): string {
     case 'indefinite':
       if (np.number === 'plural') return ''; // "swords", not "a swords"
       if (np.number === 'mass') return 'some'; // "some sand"
+      // The author's own `a` or `an`, when it stands right before the name.
+      if (np.writtenArticle && !np.adjectives?.length) return np.writtenArticle;
       return indefiniteArticle(head);
   }
 }

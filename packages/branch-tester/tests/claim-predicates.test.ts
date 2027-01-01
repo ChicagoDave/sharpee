@@ -165,7 +165,7 @@ create the Hall
 
   A hall.
 
-create the stopcock
+create a stopcock
   a thing, singular
   in the Hall
 

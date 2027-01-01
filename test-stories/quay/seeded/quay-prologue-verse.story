@@ -41,13 +41,13 @@ create the Lamp Room
 
   A round room around a cold lamp.
 
-create the locker
+create a locker
   a container, singular, openable
   in the Quay
 
   A tin locker bolted to the quay wall.
 
-create the brass key
+create a brass key
   a thing, singular
   in the Quay
 

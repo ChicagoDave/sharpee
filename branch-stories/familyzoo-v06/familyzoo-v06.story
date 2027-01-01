@@ -64,7 +64,7 @@ create Alex
 
   Just an ordinary visitor to the zoo.
 
-create the welcome sign aka sign
+create a welcome sign aka sign
   a thing, singular
   scenery
   in the Zoo Entrance
@@ -72,70 +72,70 @@ create the welcome sign aka sign
   A brightly painted wooden sign reads: "WELCOME TO WILLOWBROOK FAMILY
   ZOO."
 
-create the ticket booth aka booth
+create a ticket booth aka booth
   a thing, singular
   scenery
   in the Zoo Entrance
 
   A small wooden booth with a "Self-Guided Tours" sign.
 
-create the iron fence aka fence, railing
+create an iron fence aka fence, railing
   a thing, singular
   scenery
   in the Zoo Entrance
 
   A tall wrought-iron fence with animal silhouettes.
 
-create the direction signs aka signs, arrow signs
+create some direction signs aka signs, arrow signs
   a thing
   scenery, plural
   in the Main Path
 
   Arrow signs: PETTING ZOO (east), AVIARY (west), EXIT (north).
 
-create the flower beds aka flowers
+create some flower beds aka flowers
   a thing
   scenery, plural
   in the Main Path
 
   Tidy beds of marigolds and petunias.
 
-create the hay bale aka hay, bale
+create a hay bale aka hay, bale
   a thing, singular
   scenery
   in the Petting Zoo
 
   A large round bale of golden hay.
 
-create the toucan aka toco toucan
+create a toucan aka toco toucan
   a thing, singular
   scenery
   in the Aviary
 
   A Toco toucan with an enormous orange-and-black bill.
 
-create the waterfall aka water, basin
+create a waterfall aka water, basin
   a thing, singular
   scenery
   in the Aviary
 
   A gentle artificial waterfall cascading into a stone basin.
 
-create the rope perches aka perches, ropes
+create some rope perches aka perches, ropes
   a thing
   scenery, plural of rope perch
   in the Aviary
 
   Thick sisal ropes strung between wooden posts.
 
-create the metal shelves aka shelves, shelf
+create some metal shelves aka shelves, shelf
   a thing
   scenery, plural of metal shelf
   in the Supply Room
 
   Industrial metal shelving units stacked with supplies.
 
-create the cork board aka board, notices
+create a cork board aka board, notices
   a thing, singular
   scenery
   in the Supply Room
@@ -143,7 +143,7 @@ create the cork board aka board, notices
   A cork board with staff schedules. A note in red marker: "DON'T
   FORGET: nocturnal exhibit lights need new batteries!"
 
-create the zoo brochure aka brochure, pamphlet, leaflet
+create a zoo brochure aka brochure, pamphlet, leaflet
   a thing, singular
   readable
   in the Zoo Entrance
@@ -153,25 +153,25 @@ create the zoo brochure aka brochure, pamphlet, leaflet
   on the player reading
     phrase brochure-text
 
-create the zoo map aka map, folding map
+create a zoo map aka map, folding map
   a thing, singular
   in the Zoo Entrance
 
   A colorful folding map of the Willowbrook Family Zoo.
 
-create the backpack aka rucksack, pack
+create a backpack aka rucksack, pack
   a container, singular
   in the Zoo Entrance
 
   A small red canvas backpack.
 
-create the souvenir penny aka penny, coin
+create a souvenir penny aka penny, coin
   a thing, singular
   in the Main Path
 
   A shiny copper penny.
 
-create the park bench aka bench, benches, seat
+create a park bench aka bench, benches, seat
   a supporter, singular
   scenery
   holds 3
@@ -179,14 +179,14 @@ create the park bench aka bench, benches, seat
 
   A sturdy park bench painted forest green.
 
-create the lunchbox aka lunch box, box
+create a lunchbox aka lunch box, box
   a container, singular
   openable
   in the Main Path
 
   A dented metal lunchbox decorated with cartoon zoo animals.
 
-create the juice box aka juice, drink
+create a juice box aka juice, drink
   a thing, singular
   in the lunchbox
 

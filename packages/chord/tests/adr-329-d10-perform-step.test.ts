@@ -49,19 +49,19 @@ create the Vault
 
   A vault.
 
-create the key
+create a key
   a thing, singular
   in the Tower
 
   A key.
 
-create the wand
+create a wand
   a thing, singular
   in the Tower
 
   A wand.
 
-create the door
+create a door
   a thing, singular
   in the Tower
 

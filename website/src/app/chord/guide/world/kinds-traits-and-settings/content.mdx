@@ -5,7 +5,7 @@ distinguished by the article: `a room` and `a supporter` are kind nouns
 `switchable`, and `light-source` are individual traits.
 
 ```chord
-create the workbench
+create a workbench
   a supporter, singular, scenery
   holds 3
   in the Root Cellar
@@ -19,7 +19,7 @@ the line it is unbounded. A container that shows what is inside it even
 when closed is `transparent`:
 
 ```chord
-create the specimen jar
+create a specimen jar
   a container, singular, openable, transparent
   holds 2
   in the Hold
@@ -37,7 +37,7 @@ A thing that is eaten or drunk in more than one go says so with
 one:
 
 ```chord
-create the loaf
+create a loaf
   a thing, singular of loaves, edible
   servings 3
   in the Root Cellar
@@ -78,7 +78,7 @@ list ("The guidance selector goes to ceres, titan, or kepler"). `settable`
 without a `states, reversible:` line is an error that names the line.
 
 ```chord
-create the guidance selector aka selector, dial
+create a guidance selector aka selector, dial
   a thing, singular, scenery, settable
   in the Cockpit
   states, reversible: ceres, titan, kepler
@@ -101,7 +101,7 @@ The examples on this page leave the definitions out; they are written with
 variants.
 
 ```chord
-create the straw bale aka bale, twine
+create a straw bale aka bale, twine
   a thing, singular, cuttable with the rusty knife
   in the Potting Shed
   states: bound, loose
@@ -127,7 +127,7 @@ create the courier
   a person, playable
   counter credits starts 5
 
-create the ration bar
+create a ration bar
   a thing, singular, costs 3 credits
   in the canteen kiosk
 
@@ -145,7 +145,7 @@ whether it is still held. The player can make the same bond in play:
 frees it.
 
 ```chord
-create the route placard
+create a route placard
   a thing, singular, attached to the sorting machine, detachable
   in the Sorting Room
 ```
@@ -162,10 +162,10 @@ out of a lit lamp leaves the switch on and the room dark. `while the
 lamp is lit` reads whether it is giving light right now.
 
 ```chord
-create the blackout lantern
+create a blackout lantern
   a thing, singular, light-source with the flint striker, starts unlit
 
-create the work lamp
+create a work lamp
   a container, singular, light-source, switchable, powered by the power cell
 ```
 
@@ -184,7 +184,7 @@ it, write `after the player breaking` in the thing's block (see
 [on and after](/chord/guide/behavior/on-and-after)).
 
 ```chord
-create the sample jar
+create a sample jar
   a container, singular, transparent, breakable, fragile
   in the Sorting Room
 

@@ -192,7 +192,7 @@ create the Barn
 
   A barn.
 
-create the crate
+create a crate
   a thing, singular, pushable
   in the Lane
 
@@ -204,14 +204,14 @@ create the crate
   pushing
     from the Lane to the Barn
 
-create the strongbox
+create a strongbox
   a container, singular
   in the Shed
   openable, lockable with the brass key
 
   A strongbox.
 
-create the brass key
+create a brass key
   a thing, singular
   in the Lane
 

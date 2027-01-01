@@ -35,14 +35,14 @@ define action tickling
     tickled:
       You tickle {the target}.
 
-create the jar
+create a jar
   a container, singular, openable, transparent
   starts closed
   in the Workshop
 
   A glass jar.
 
-create the firefly
+create a firefly
   a thing, singular
   in the jar
 
@@ -53,13 +53,13 @@ create the Workshop
 
   A cluttered workshop.
 
-create the brass lantern
+create a brass lantern
   a thing, singular
   in the Workshop
 
   A brass lantern.
 
-create the brass clock
+create a brass clock
   a thing, singular
   in the Workshop
 

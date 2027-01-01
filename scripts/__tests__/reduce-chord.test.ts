@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { compileRecord, countForms, differences, isLeftOut, kindOf, rewriteEndLines, rewriteFences, rewriteInline, withoutPositions } from '../reduce-chord.mjs';
+import { compileRecord, countForms, differences, isLeftOut, kindOf, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, withoutPositions } from '../reduce-chord.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
@@ -51,6 +51,43 @@ define phrase rung
   ${text}
 ${closed('end phrase')}`;
 };
+
+describe('the rewrite for names', () => {
+  const names = (text: string): string => rewriteNames(text).text;
+
+  it('gives a thing `a`, `an` or `some`, by its `singular` or `plural`, and leaves that line', () => {
+    expect(names('create the lamp\n  a thing, singular\n')).toBe('create a lamp\n  a thing, singular\n');
+    expect(names('create the ukulele\n  a thing, singular\n')).toBe('create a ukulele\n  a thing, singular\n');
+    expect(names('create the uninhabited island\n  a thing, singular\n')).toBe('create an uninhabited island\n  a thing, singular\n');
+    expect(names('create the oil can aka can\n  a container, singular\n')).toBe('create an oil can aka can\n  a container, singular\n');
+    expect(names('create the signs\n  a thing\n  scenery, plural\n')).toBe('create some signs\n  a thing\n  scenery, plural\n');
+  });
+
+  it('takes `proper` off, and the article with it', () => {
+    expect(names('create the Colonel\n  a person, proper, vain\n')).toBe('create Colonel\n  a person, vain\n');
+    expect(names('create Ann\n  a person\n  proper\n  in the Hall\n')).toBe('create Ann\n  a person\n  in the Hall\n');
+  });
+
+  it('leaves rooms, regions and a person created with `the`', () => {
+    const text = 'create the Hall\n  a room\n\ncreate the North\n  a region\n\ncreate the porter\n  a person\n';
+    expect(rewriteNames(text)).toEqual({ text, changed: 0, left: [] });
+  });
+
+  it('makes a section of a bracketed list, and keeps the other settings', () => {
+    expect(names('create a guard\n  a person, patrol with route [the Hall, Mill Road] and wait-turns 2\n  in the Hall\n'))
+      .toBe('create a guard\n  a person, patrol with wait-turns 2\n  route\n    the Hall\n    Mill Road\n  in the Hall\n');
+  });
+
+  it('reads the Chord in a test, and never takes one block for the next', () => {
+    expect(names("'create the lamp\\n  a thing, singular\\n'")).toBe("'create a lamp\\n  a thing, singular\\n'");
+    const sum = "'create Tobias\\n' +\n'  a person\\n' +\n'create Greta\\n' +\n'  a person, proper\\n' +\n'  A woman.\\n'";
+    expect(names(sum)).toBe(sum.replace(', proper', ''));
+  });
+
+  it('leaves a thing that says neither number, and reports it', () => {
+    expect(rewriteNames('create the rock\n  a thing\n').left).toEqual([{ line: 1, text: 'create the rock' }]);
+  });
+});
 
 describe('the rewrite for end lines', () => {
   it('takes out each line that closes a block, and nothing else', () => {

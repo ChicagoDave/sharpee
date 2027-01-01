@@ -26,13 +26,13 @@ create the Study
 
   A quiet study.
 
-create the lamp
+create a lamp
   a thing, singular
   in the Study
 
   A brass lamp.
 
-create the coin
+create a coin
   a thing, singular
   in the Study
 

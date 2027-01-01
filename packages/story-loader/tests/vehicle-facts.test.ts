@@ -34,7 +34,7 @@ ${upper}
   after the player entering
     phrase upper-reached
 
-create the funicular
+create a funicular
   a vehicle, singular
   in the Lower Station
   movement: line
@@ -46,7 +46,7 @@ create the funicular
 
   A funicular car.
 
-create the switch
+create a switch
   a thing, singular, pushable
   in the funicular
 
@@ -55,7 +55,7 @@ create the switch
   on the player pushing
     start the funicular
 
-create the ticket
+create a ticket
   a thing, singular
   in the Lower Station
 
@@ -105,13 +105,13 @@ create the Shore
 
   The shore.
 
-create the bottle
+create a bottle
   a thing, singular, floats
   in the Pool at 2, 2
 
   A bottle.
 
-create the gull
+create a gull
   a thing, singular
   in the Shore
 
@@ -157,7 +157,7 @@ create the Shore
 
   The shore.
 
-create the raft
+create a raft
   a vehicle, singular
   in the Pool at 2, 3
   movement: open

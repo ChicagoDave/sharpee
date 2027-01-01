@@ -189,21 +189,21 @@ create Room Three-Oh-Eight
 
 ## ------------------------------------------------------------------ evidence
 
-create the stage curtain aka curtain
+create a stage curtain aka curtain
   a thing, singular, scenery
   in the Ballroom
 
   Heavy velvet, hanging crooked. The tie-back cord has been torn away —
   the ripped stub still dangles from its ring.
 
-create the dark stain aka stain
+create a dark stain aka stain
   a thing, singular, scenery
   in the Ballroom
 
   A dark stain soaked into the parquet near the toppled music stand.
   Someone scrubbed at it and gave up.
 
-create the curtain cord aka cord
+create a curtain cord aka cord
   a thing, singular
   starts in Room Three-Oh-Two
 
@@ -211,7 +211,7 @@ create the curtain cord aka cord
   ring. It has been coiled and tucked behind the wardrobe, and it did
   not come from this room.
 
-create the theatre program aka program
+create a theatre program aka program
   a thing, singular
   in the Foyer
 
@@ -229,7 +229,7 @@ create Alex
   A house detective with a notebook.
 
 create Stephanie Bordeau
-  a person, proper
+  a person
   starts in Room Three-Oh-Two
 
   The late owner of the Alderman Hotel, laid out on her own bed. Whoever
@@ -240,7 +240,7 @@ create Stephanie Bordeau
 ## ------------------------------------------------------------- Ross Bielack
 
 create Ross Bielack aka ross, ballplayer
-  a person, proper, very impulsive, defensive, slightly honest
+  a person, very impulsive, defensive, slightly honest
   accusable with verdict wrong-ross
   in the Bar
   mood anxious
@@ -282,7 +282,7 @@ define topics for Ross Bielack
 ## ---------------------------------------------------------- Viola Wainright
 
 create Viola Wainright aka viola, actress
-  a person, proper, very deceptive, charming, bitter
+  a person, very deceptive, charming, bitter
   accusable with verdict guilty
   in the Ballroom
   mood composed
@@ -335,7 +335,7 @@ define topics for Viola Wainright
 ## -------------------------------------------------------------- John Barber
 
 create John Barber aka john, enforcer
-  a person, proper, very guarded, cold, intelligent
+  a person, very guarded, cold, intelligent
   accusable with verdict wrong-john
   in the Bar
   mood calm
@@ -379,7 +379,7 @@ define topics for John Barber
 ## --------------------------------------------------------- Catherine Shelby
 
 create Catherine Shelby aka catherine, hostess
-  a person, proper, very observant, honest, protective, warm
+  a person, very observant, honest, protective, warm
   accusable with verdict wrong-catherine
   in the Restaurant
   mood concerned
@@ -429,7 +429,7 @@ define topics for Catherine Shelby
 ## ------------------------------------------------------------ Jack Margolin
 
 create Jack Margolin aka jack, mogul
-  a person, proper, very aggressive, dishonest, cowardly
+  a person, very aggressive, dishonest, cowardly
   accusable with verdict wrong-jack
   starts in Room Three-Oh-Eight
   mood agitated
@@ -467,7 +467,7 @@ define topics for Jack Margolin
 ## ----------------------------------------------------------- Chelsea Sumner
 
 create Chelsea Sumner aka chelsea, cigarette girl
-  a person, proper, honest, very nervous, curious
+  a person, honest, very nervous, curious
   accusable with verdict wrong-chelsea
   in the Foyer
   mood fearful

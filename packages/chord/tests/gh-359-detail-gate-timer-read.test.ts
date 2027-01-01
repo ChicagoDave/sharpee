@@ -49,7 +49,7 @@ const MERCENARIES = (gate: string) => `define timer pole-destruction for the pla
   axe
   chopping
 
-create the mercenaries
+create some mercenaries
   a thing, scenery, plural of mercenary
   in the Hall
   states, reversible: huddled, chopping

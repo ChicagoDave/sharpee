@@ -1,7 +1,7 @@
 ## Granny Fetu, who rings in every hour.
 
 create Granny Fetu aka Fetu, granny, voice
-  a person, proper, scenery, curious, stubborn, outspoken
+  a person, scenery, curious, stubborn, outspoken
   pronouns she
   in the Granny Fetu's Veranda
   mood calm
@@ -59,7 +59,7 @@ define topics for Granny Fetu
   about "the signature", "the star", "her name":
     phrase fetu-on-star
 
-create the veranda tape aka tape
+create a veranda tape aka tape
   a thing, singular, programme
 
   A cassette marked GRANNY FETU, HER OWN WORD.

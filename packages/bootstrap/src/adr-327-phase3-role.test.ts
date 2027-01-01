@@ -203,7 +203,7 @@ create Viola
 
   A restless sort.
 
-create the lever
+create a lever
   a thing, singular
   in the Hall
 
@@ -262,7 +262,7 @@ create Viola
   on every turn
     phrase viola-paces
 
-create the lever
+create a lever
   a thing, singular
   in the Hall
 

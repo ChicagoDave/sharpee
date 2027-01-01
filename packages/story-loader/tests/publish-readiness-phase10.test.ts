@@ -36,42 +36,42 @@ create the Loft
 
   A loft.
 
-create the oak door
+create an oak door
   a door, singular
 
   An oak door.
 
-create the cable
+create a cable
   a thing, singular, scenery
   in the Roof
   hangable
 
   A cable.
 
-create the cloak
+create a cloak
   a thing, singular, wearable
   in the Roof
 
   A cloak.
 
-create the boots
+create some boots
   a thing, wearable, plural
 
   Boots.
 
-create the dress
+create a dress
   a thing, singular, wearable
 
   A dress.
 
 create Teisha
-  a person, proper
+  a person
   in the Roof
   carries the dress
 
   Teisha.
 
-create the bell
+create a bell
   a thing, singular
   in the Roof
 
@@ -97,7 +97,7 @@ define phrase hung-it
   You hang {the item} over {the target}.
 
 create Jack
-  a person, proper
+  a person
   playable
   starts in the Roof
   wears the boots

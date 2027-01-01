@@ -25,35 +25,35 @@ create the Larder
   A cold larder. A wheel of cheese sits on a slate, and hams hang
   from hooks in the beams.
 
-create the jars aka crocks
+create some jars aka crocks
   a thing, scenery, plural
   in the Scullery
 
   Glazed jars stopped with corks, each one full to the neck.
 
-create the whetstone
+create a whetstone
   a thing, singular
   in the Scullery
 
-create the cheese
+create a cheese
   a thing, singular
   in the Larder
 
   Its rind is waxed against the damp.
 
-create the mouse
+create a mouse
   a thing, singular
   in the Larder
 
   The mouse is grey. Mice are never alone for long.
 
-create the onions aka bunches
+create some onions aka bunches
   a thing, scenery, plural
   in the Larder
 
   The onions are tied up in bunches. A bunch has gone soft.
 
-create the chore list aka list
+create a chore list aka list
   a thing, singular
 
   Scour the kettles. Mend the bellows.

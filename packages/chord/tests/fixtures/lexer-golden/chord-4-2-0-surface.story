@@ -28,7 +28,7 @@ create the Potting Shed
   Pots and twine.
 
 create Wren
-  a person, proper
+  a person
   playable
   starts in the Greenhouse
 
@@ -40,31 +40,31 @@ create the guards
 
   Two guards lean on the door frame.
 
-create the candles aka prickets
+create some candles aka prickets
   a thing, scenery, plural, light-source
   in the Greenhouse
 
   A row of candles on iron prickets.
 
-create the cacti aka succulents
+create some cacti aka succulents
   a thing, scenery, plural of cactus
   in the Greenhouse
 
   Squat cacti in clay pots.
 
-create the mouse
+create a mouse
   a thing, singular of mice
   in the Greenhouse
 
   A field mouse.
 
-create the bee smoker
+create a bee smoker
   a thing, singular
   in the Greenhouse
 
   A tin bee smoker.
 
-create the glass door
+create a glass door
   a door, singular
 
   A door of glass panes.

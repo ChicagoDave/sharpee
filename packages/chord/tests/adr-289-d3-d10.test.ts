@@ -54,7 +54,7 @@ function innkeeper(body: string, extra = ''): string {
     .map((l) => (l.length ? `    ${l}` : l))
     .join('\n');
   return `${HEADER}${extra}${WORLD}
-create the innkeeper
+create an innkeeper
   a thing, singular
   in the Bar
   states: idle, roused
@@ -159,7 +159,7 @@ describe('D3 — the leading validate partition (Acceptance 8, 9, 10)', () => {
 describe('D3 — the parser’s `after` ban descends into routing blocks', () => {
   it('a refusal nested in a `select` inside an `after` clause is still `parse.react-refusal`', () => {
     const source = `${HEADER}${WORLD}
-create the innkeeper
+create an innkeeper
   a thing, singular
   in the Bar
   states: idle, roused
@@ -181,7 +181,7 @@ ${PHRASES}`;
 
   it('a `must` nested in an ordinal block inside an `after` clause is still `parse.react-refusal`', () => {
     const source = `${HEADER}${WORLD}
-create the innkeeper
+create an innkeeper
   a thing, singular
   in the Bar
   states: idle, roused
@@ -216,7 +216,7 @@ describe('D10 — an unbound `it` validates against the union of declared states
     const source = `${HEADER}define condition hungry-one: it is hungry
 
 ${TRAIT}${WORLD}
-create the cat
+create a cat
   a thing, singular, feedable
   in the Bar
 
@@ -229,7 +229,7 @@ create the cat
     const source = `${HEADER}define condition sleepy-one: it is drowsy
 
 ${WORLD}
-create the cat
+create a cat
   a thing, singular
   in the Bar
   states: drowsy, alert
@@ -243,7 +243,7 @@ create the cat
     const source = `${HEADER}define condition hungry-one: it is hungy
 
 ${TRAIT}${WORLD}
-create the cat
+create a cat
   a thing, singular, feedable
   in the Bar
 
@@ -267,7 +267,7 @@ create the cat
       Fine.
 
 ${WORLD}
-create the cat
+create a cat
   a thing, singular, skittish
   in the Bar
 

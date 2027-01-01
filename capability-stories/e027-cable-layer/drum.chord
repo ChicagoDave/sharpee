@@ -1,7 +1,7 @@
 ## The trick at the drum brake. The sea changes every three turns. Each time it
 ## changes, the brake is judged against the sea that has just gone by.
 
-create the drum brake aka brake, lever, iron lever
+create a drum brake aka brake, lever, iron lever
   a thing, singular, scenery, settable
   in the Drum Platform
   states, reversible: easy, slack, hard

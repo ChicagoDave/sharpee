@@ -53,7 +53,7 @@ create the Tavern
   A tavern.
 
 create Burbage
-  a person, proper
+  a person
   in the Yard
   knows the-blow-up, witnessed, certain
   spreads the-blow-up to anyone
@@ -61,7 +61,7 @@ create Burbage
   A tragedian.
 
 create Kemp
-  a person, proper
+  a person
   in the Yard
   mood cheerful
   spreads the-weather to anyone

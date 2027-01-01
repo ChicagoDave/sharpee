@@ -24,19 +24,18 @@ create the Sorting Room aka depot, sorting
 create Postman
   a person
   playable
-  proper
   starts in the Sorting Room
 
   A carrier of the United Planetary Postal Service, in regulation grey.
 
-create the sorting machine aka machine, sorter
+create a sorting machine aka machine, sorter
   a thing, singular, scenery
   in the Sorting Room
 
   A squat steel cabinet the size of a shuttle engine, chuckling to
   itself as it reads addresses. Its out tray is empty for now.
 
-create the mail satchel aka satchel, bag
+create a mail satchel aka satchel, bag
   a container, singular, wearable
   in the Sorting Room
 
@@ -46,7 +45,7 @@ create the mail satchel aka satchel, bag
   on the player giving
     refuse satchel-is-yours
 
-create the route card aka card, route
+create a route card aka card, route
   a thing, singular, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
   in the Sorting Room
 
@@ -59,7 +58,7 @@ create the route card aka card, route
     change the pad master to waved-through
     phrase quint-waved
 
-create the dock door aka door, loading door, dock
+create a dock door aka door, loading door, dock
   a thing, singular, scenery
   in the Sorting Room
   states: sealed, cleared
@@ -69,7 +68,7 @@ create the dock door aka door, loading door, dock
 
 ## Room 2 — the bundle in the tray, and the dock beyond the door.
 
-create the mail bundle aka bundle, mail, parcels, route mail
+create a mail bundle aka bundle, mail, parcels, route mail
   a thing, singular
   in the Sorting Room
 
@@ -96,7 +95,7 @@ create the Loading Dock aka dock, loading bay, bay
   after the player entering, once
     phrase dock-arrival
 
-create the courier ship aka ship, courier, sparrow, ramp, skids
+create a courier ship aka ship, courier, sparrow, ramp, skids
   a thing, singular, scenery
   in the Loading Dock
   states: buttoned, boarding, underway, landed
@@ -119,7 +118,7 @@ create the loader robot aka robot, loader, unit
     change the courier ship to boarding when the loader robot has the mail bundle and the courier ship is buttoned
     move the mail bundle to the Hold when the loader robot has the mail bundle
 
-create the mail crates aka crates, crate, stack
+create a mail crates aka crates, crate, stack
   a thing, singular, scenery
   in the Loading Dock
 
@@ -144,7 +143,7 @@ create the Hold aka cargo hold, sparrow's hold, cargo bay
   after the player entering, once
     phrase hold-arrival
 
-create the cargo netting aka netting, net, nets, webbing
+create a cargo netting aka netting, net, nets, webbing
   a thing, singular, scenery
   in the Hold
 
@@ -152,14 +151,14 @@ create the cargo netting aka netting, net, nets, webbing
   length. Whatever the robot straps in here will stay put through a
   fold.
 
-create the suit locker aka locker
+create a suit locker aka locker
   a container, singular, openable
   in the Hold
 
   A tall steel locker stencilled EVA, its latch worn bright. The
   Sparrow carries one suit, and this is where it lives.
 
-create the space suit aka suit, eva suit, pressure suit
+create a space suit aka suit, eva suit, pressure suit
   a thing, singular, wearable
   in the suit locker
 
@@ -170,7 +169,7 @@ create the space suit aka suit, eva suit, pressure suit
     change the cockpit hatch to free
     phrase preflight-complete
 
-create the cockpit hatch aka hatch, ladder
+create a cockpit hatch aka hatch, ladder
   a thing, singular, scenery
   in the Hold
   states: dogged, free
@@ -192,21 +191,21 @@ create the Cockpit aka flight deck, bridge, nose
   after the player entering, once
     phrase cockpit-arrival
 
-create the flight couch aka couch, seat, pilot seat, chair, harness
+create a flight couch aka couch, seat, pilot seat, chair, harness
   a thing, singular, enterable, scenery
   in the Cockpit
 
   A pilot's couch with a five-point harness, the padding cracked
   along one arm where a hundred shifts have rested the same elbow.
 
-create the console aka controls, switches, panel, instruments
+create a console aka controls, switches, panel, instruments
   a thing, singular, scenery
   in the Cockpit
 
   Rows of guarded switches, most of them taped over with a crew's
   handwriting. One sits apart under a red cover, labelled FOLD.
 
-create the fold drive aka drive, fold, fold switch, red switch, switch
+create a fold drive aka drive, fold, fold switch, red switch, switch
   a thing, singular, switchable, scenery
   in the Cockpit
 
@@ -223,7 +222,7 @@ create the fold drive aka drive, fold, fold switch, red switch, switch
   on the player switching_off
     refuse fold-no-abort
 
-create the viewport aka port, window, glass
+create a viewport aka port, window, glass
   a thing, singular, scenery
   in the Cockpit
 
@@ -248,7 +247,7 @@ create the Airlock aka lock, port lock, port airlock
     The deck plates here are scored where a thousand parcels have been
     dragged across them. Your boots fit the grooves.
 
-create the outer hatch aka hatch, outer door, wheel, slab, window
+create an outer hatch aka hatch, outer door, wheel, slab, window
   a thing, singular, openable, scenery
   in the Airlock
 
@@ -264,7 +263,7 @@ create the outer hatch aka hatch, outer door, wheel, slab, window
     kill the player hatch-into-the-fold when the courier ship is underway
     phrase ceres-outside when the courier ship is landed
 
-create the pressure gauge aka gauge, dial
+create a pressure gauge aka gauge, dial
   a thing, singular, scenery
   in the Airlock
 
@@ -308,7 +307,7 @@ define topics for the pad master
   about "the parcel", "the bundle", "the mail": phrase quint-parcel
   about "the dome", "piazzi town", "the tram": phrase quint-dome
 
-create the tram line aka tram, line, rails, track, rail
+create a tram line aka tram, line, rails, track, rail
   a thing, singular, scenery
   in the Landing Pad
 

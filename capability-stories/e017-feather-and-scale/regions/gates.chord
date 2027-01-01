@@ -12,7 +12,7 @@ create the First Gate
 
   The wall goes up out of sight and off to both sides. The gate in it is twice the height of a man, two leaves of black wood, with a sign carved over the lintel. The landing is south.
 
-create the black gate aka gate, first gate, sign, lintel, leaves
+create a black gate aka gate, first gate, sign, lintel, leaves
   a door, singular, openable, gateway
 
   Two leaves of black wood, and no handle. Over the lintel is a sign.
@@ -29,7 +29,7 @@ create the Passage of Knives
 
   A narrow way between two walls, and the walls are lined with knives, set edge outward, from the floor to as high as you can see. There is exactly enough room for a man who has nothing to hide. North, the passage opens out.
 
-create the knives aka blades, walls
+create some knives aka blades, walls
   a thing, plural of knife, scenery
   in the Passage of Knives
 
@@ -46,7 +46,7 @@ create the Second Gate
 
   A second wall, a second gate. The leaves are plated with copper gone green, and the sign over them has been touched up in red. The passage is south.
 
-create the green gate aka gate, second gate, sign, lintel, leaves
+create a green gate aka gate, second gate, sign, lintel, leaves
   a door, singular, openable, gateway
 
   Two leaves of green copper. Over the lintel is a sign.

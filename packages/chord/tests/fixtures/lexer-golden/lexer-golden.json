@@ -1787,7 +1787,7 @@
     {
       "lineNo": 36,
       "indent": 2,
-      "raw": "  a person, patrol with route [the Vault] and can-move true",
+      "raw": "  a person, patrol with can-move true",
       "tokens": [
         {
           "kind": "word",
@@ -1841,72 +1841,12 @@
         },
         {
           "kind": "word",
-          "text": "route",
+          "text": "can-move",
           "span": {
             "line": 36,
             "column": 25,
             "endLine": 36,
-            "endColumn": 30
-          }
-        },
-        {
-          "kind": "lbracket",
-          "text": "[",
-          "span": {
-            "line": 36,
-            "column": 31,
-            "endLine": 36,
-            "endColumn": 32
-          }
-        },
-        {
-          "kind": "word",
-          "text": "the",
-          "span": {
-            "line": 36,
-            "column": 32,
-            "endLine": 36,
-            "endColumn": 35
-          }
-        },
-        {
-          "kind": "word",
-          "text": "Vault",
-          "span": {
-            "line": 36,
-            "column": 36,
-            "endLine": 36,
-            "endColumn": 41
-          }
-        },
-        {
-          "kind": "rbracket",
-          "text": "]",
-          "span": {
-            "line": 36,
-            "column": 41,
-            "endLine": 36,
-            "endColumn": 42
-          }
-        },
-        {
-          "kind": "word",
-          "text": "and",
-          "span": {
-            "line": 36,
-            "column": 43,
-            "endLine": 36,
-            "endColumn": 46
-          }
-        },
-        {
-          "kind": "word",
-          "text": "can-move",
-          "span": {
-            "line": 36,
-            "column": 47,
-            "endLine": 36,
-            "endColumn": 55
+            "endColumn": 33
           }
         },
         {
@@ -1914,9 +1854,9 @@
           "text": "true",
           "span": {
             "line": 36,
-            "column": 56,
+            "column": 34,
             "endLine": 36,
-            "endColumn": 60
+            "endColumn": 38
           }
         }
       ],
@@ -1926,36 +1866,45 @@
     {
       "lineNo": 37,
       "indent": 2,
-      "raw": "  in the Vault",
+      "raw": "  route",
       "tokens": [
         {
           "kind": "word",
-          "text": "in",
+          "text": "route",
           "span": {
             "line": 37,
             "column": 3,
             "endLine": 37,
-            "endColumn": 5
+            "endColumn": 8
           }
-        },
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 38,
+      "indent": 4,
+      "raw": "    the Vault",
+      "tokens": [
         {
           "kind": "word",
           "text": "the",
           "span": {
-            "line": 37,
-            "column": 6,
-            "endLine": 37,
-            "endColumn": 9
+            "line": 38,
+            "column": 5,
+            "endLine": 38,
+            "endColumn": 8
           }
         },
         {
           "kind": "word",
           "text": "Vault",
           "span": {
-            "line": 37,
-            "column": 10,
-            "endLine": 37,
-            "endColumn": 15
+            "line": 38,
+            "column": 9,
+            "endLine": 38,
+            "endColumn": 14
           }
         }
       ],
@@ -1965,36 +1914,16 @@
     {
       "lineNo": 39,
       "indent": 2,
-      "raw": "  The keeper walks the route.",
+      "raw": "  in the Vault",
       "tokens": [
         {
           "kind": "word",
-          "text": "The",
+          "text": "in",
           "span": {
             "line": 39,
             "column": 3,
             "endLine": 39,
-            "endColumn": 6
-          }
-        },
-        {
-          "kind": "word",
-          "text": "keeper",
-          "span": {
-            "line": 39,
-            "column": 7,
-            "endLine": 39,
-            "endColumn": 13
-          }
-        },
-        {
-          "kind": "word",
-          "text": "walks",
-          "span": {
-            "line": 39,
-            "column": 14,
-            "endLine": 39,
-            "endColumn": 19
+            "endColumn": 5
           }
         },
         {
@@ -2002,8 +1931,67 @@
           "text": "the",
           "span": {
             "line": 39,
-            "column": 20,
+            "column": 6,
             "endLine": 39,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Vault",
+          "span": {
+            "line": 39,
+            "column": 10,
+            "endLine": 39,
+            "endColumn": 15
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 41,
+      "indent": 2,
+      "raw": "  The keeper walks the route.",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "The",
+          "span": {
+            "line": 41,
+            "column": 3,
+            "endLine": 41,
+            "endColumn": 6
+          }
+        },
+        {
+          "kind": "word",
+          "text": "keeper",
+          "span": {
+            "line": 41,
+            "column": 7,
+            "endLine": 41,
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "word",
+          "text": "walks",
+          "span": {
+            "line": 41,
+            "column": 14,
+            "endLine": 41,
+            "endColumn": 19
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 41,
+            "column": 20,
+            "endLine": 41,
             "endColumn": 23
           }
         },
@@ -2011,9 +1999,9 @@
           "kind": "word",
           "text": "route",
           "span": {
-            "line": 39,
+            "line": 41,
             "column": 24,
-            "endLine": 39,
+            "endLine": 41,
             "endColumn": 29
           }
         },
@@ -2021,9 +2009,9 @@
           "kind": "punct",
           "text": ".",
           "span": {
-            "line": 39,
+            "line": 41,
             "column": 29,
-            "endLine": 39,
+            "endLine": 41,
             "endColumn": 30
           }
         }
@@ -2032,7 +2020,7 @@
       "comment": false
     },
     {
-      "lineNo": 41,
+      "lineNo": 43,
       "indent": 0,
       "raw": "create Alex",
       "tokens": [
@@ -2040,9 +2028,9 @@
           "kind": "word",
           "text": "create",
           "span": {
-            "line": 41,
+            "line": 43,
             "column": 1,
-            "endLine": 41,
+            "endLine": 43,
             "endColumn": 7
           }
         },
@@ -2050,9 +2038,9 @@
           "kind": "word",
           "text": "Alex",
           "span": {
-            "line": 41,
+            "line": 43,
             "column": 8,
-            "endLine": 41,
+            "endLine": 43,
             "endColumn": 12
           }
         }
@@ -2061,7 +2049,7 @@
       "comment": false
     },
     {
-      "lineNo": 42,
+      "lineNo": 44,
       "indent": 2,
       "raw": "  a person",
       "tokens": [
@@ -2069,9 +2057,9 @@
           "kind": "word",
           "text": "a",
           "span": {
-            "line": 42,
+            "line": 44,
             "column": 3,
-            "endLine": 42,
+            "endLine": 44,
             "endColumn": 4
           }
         },
@@ -2079,9 +2067,9 @@
           "kind": "word",
           "text": "person",
           "span": {
-            "line": 42,
+            "line": 44,
             "column": 5,
-            "endLine": 42,
+            "endLine": 44,
             "endColumn": 11
           }
         }
@@ -2090,7 +2078,7 @@
       "comment": false
     },
     {
-      "lineNo": 43,
+      "lineNo": 45,
       "indent": 2,
       "raw": "  playable",
       "tokens": [
@@ -2098,59 +2086,10 @@
           "kind": "word",
           "text": "playable",
           "span": {
-            "line": 43,
+            "line": 45,
             "column": 3,
-            "endLine": 43,
+            "endLine": 45,
             "endColumn": 11
-          }
-        }
-      ],
-      "afterBlank": false,
-      "comment": false
-    },
-    {
-      "lineNo": 44,
-      "indent": 2,
-      "raw": "  starts in the Vault",
-      "tokens": [
-        {
-          "kind": "word",
-          "text": "starts",
-          "span": {
-            "line": 44,
-            "column": 3,
-            "endLine": 44,
-            "endColumn": 9
-          }
-        },
-        {
-          "kind": "word",
-          "text": "in",
-          "span": {
-            "line": 44,
-            "column": 10,
-            "endLine": 44,
-            "endColumn": 12
-          }
-        },
-        {
-          "kind": "word",
-          "text": "the",
-          "span": {
-            "line": 44,
-            "column": 13,
-            "endLine": 44,
-            "endColumn": 16
-          }
-        },
-        {
-          "kind": "word",
-          "text": "Vault",
-          "span": {
-            "line": 44,
-            "column": 17,
-            "endLine": 44,
-            "endColumn": 22
           }
         }
       ],
@@ -2160,15 +2099,64 @@
     {
       "lineNo": 46,
       "indent": 2,
+      "raw": "  starts in the Vault",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "starts",
+          "span": {
+            "line": 46,
+            "column": 3,
+            "endLine": 46,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "in",
+          "span": {
+            "line": 46,
+            "column": 10,
+            "endLine": 46,
+            "endColumn": 12
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 46,
+            "column": 13,
+            "endLine": 46,
+            "endColumn": 16
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Vault",
+          "span": {
+            "line": 46,
+            "column": 17,
+            "endLine": 46,
+            "endColumn": 22
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 48,
+      "indent": 2,
       "raw": "  You.",
       "tokens": [
         {
           "kind": "word",
           "text": "You",
           "span": {
-            "line": 46,
+            "line": 48,
             "column": 3,
-            "endLine": 46,
+            "endLine": 48,
             "endColumn": 6
           }
         },
@@ -2176,9 +2164,9 @@
           "kind": "punct",
           "text": ".",
           "span": {
-            "line": 46,
+            "line": 48,
             "column": 6,
-            "endLine": 46,
+            "endLine": 48,
             "endColumn": 7
           }
         }
@@ -2187,7 +2175,7 @@
       "comment": false
     },
     {
-      "lineNo": 48,
+      "lineNo": 50,
       "indent": 0,
       "raw": "define phrases en-US",
       "tokens": [
@@ -2195,9 +2183,9 @@
           "kind": "word",
           "text": "define",
           "span": {
-            "line": 48,
+            "line": 50,
             "column": 1,
-            "endLine": 48,
+            "endLine": 50,
             "endColumn": 7
           }
         },
@@ -2205,9 +2193,9 @@
           "kind": "word",
           "text": "phrases",
           "span": {
-            "line": 48,
+            "line": 50,
             "column": 8,
-            "endLine": 48,
+            "endLine": 50,
             "endColumn": 15
           }
         },
@@ -2215,9 +2203,9 @@
           "kind": "word",
           "text": "en-US",
           "span": {
-            "line": 48,
+            "line": 50,
             "column": 16,
-            "endLine": 48,
+            "endLine": 50,
             "endColumn": 21
           }
         }
@@ -2226,7 +2214,7 @@
       "comment": false
     },
     {
-      "lineNo": 49,
+      "lineNo": 51,
       "indent": 2,
       "raw": "  vault-hum:",
       "tokens": [
@@ -2234,9 +2222,9 @@
           "kind": "word",
           "text": "vault-hum",
           "span": {
-            "line": 49,
+            "line": 51,
             "column": 3,
-            "endLine": 49,
+            "endLine": 51,
             "endColumn": 12
           }
         },
@@ -2244,158 +2232,10 @@
           "kind": "colon",
           "text": ":",
           "span": {
-            "line": 49,
+            "line": 51,
             "column": 12,
-            "endLine": 49,
-            "endColumn": 13
-          }
-        }
-      ],
-      "afterBlank": false,
-      "comment": false
-    },
-    {
-      "lineNo": 50,
-      "indent": 4,
-      "raw": "    The walls hum ({dread} and climbing).",
-      "tokens": [
-        {
-          "kind": "word",
-          "text": "The",
-          "span": {
-            "line": 50,
-            "column": 5,
-            "endLine": 50,
-            "endColumn": 8
-          }
-        },
-        {
-          "kind": "word",
-          "text": "walls",
-          "span": {
-            "line": 50,
-            "column": 9,
-            "endLine": 50,
-            "endColumn": 14
-          }
-        },
-        {
-          "kind": "word",
-          "text": "hum",
-          "span": {
-            "line": 50,
-            "column": 15,
-            "endLine": 50,
-            "endColumn": 18
-          }
-        },
-        {
-          "kind": "lparen",
-          "text": "(",
-          "span": {
-            "line": 50,
-            "column": 19,
-            "endLine": 50,
-            "endColumn": 20
-          }
-        },
-        {
-          "kind": "lbrace",
-          "text": "{",
-          "span": {
-            "line": 50,
-            "column": 20,
-            "endLine": 50,
-            "endColumn": 21
-          }
-        },
-        {
-          "kind": "word",
-          "text": "dread",
-          "span": {
-            "line": 50,
-            "column": 21,
-            "endLine": 50,
-            "endColumn": 26
-          }
-        },
-        {
-          "kind": "rbrace",
-          "text": "}",
-          "span": {
-            "line": 50,
-            "column": 26,
-            "endLine": 50,
-            "endColumn": 27
-          }
-        },
-        {
-          "kind": "word",
-          "text": "and",
-          "span": {
-            "line": 50,
-            "column": 28,
-            "endLine": 50,
-            "endColumn": 31
-          }
-        },
-        {
-          "kind": "word",
-          "text": "climbing",
-          "span": {
-            "line": 50,
-            "column": 32,
-            "endLine": 50,
-            "endColumn": 40
-          }
-        },
-        {
-          "kind": "rparen",
-          "text": ")",
-          "span": {
-            "line": 50,
-            "column": 40,
-            "endLine": 50,
-            "endColumn": 41
-          }
-        },
-        {
-          "kind": "punct",
-          "text": ".",
-          "span": {
-            "line": 50,
-            "column": 41,
-            "endLine": 50,
-            "endColumn": 42
-          }
-        }
-      ],
-      "afterBlank": false,
-      "comment": false
-    },
-    {
-      "lineNo": 51,
-      "indent": 2,
-      "raw": "  vault-roar:",
-      "tokens": [
-        {
-          "kind": "word",
-          "text": "vault-roar",
-          "span": {
-            "line": 51,
-            "column": 3,
             "endLine": 51,
             "endColumn": 13
-          }
-        },
-        {
-          "kind": "colon",
-          "text": ":",
-          "span": {
-            "line": 51,
-            "column": 13,
-            "endLine": 51,
-            "endColumn": 14
           }
         }
       ],
@@ -2405,7 +2245,7 @@
     {
       "lineNo": 52,
       "indent": 4,
-      "raw": "    The vault roars.",
+      "raw": "    The walls hum ({dread} and climbing).",
       "tokens": [
         {
           "kind": "word",
@@ -2419,7 +2259,7 @@
         },
         {
           "kind": "word",
-          "text": "vault",
+          "text": "walls",
           "span": {
             "line": 52,
             "column": 9,
@@ -2429,12 +2269,82 @@
         },
         {
           "kind": "word",
-          "text": "roars",
+          "text": "hum",
           "span": {
             "line": 52,
             "column": 15,
             "endLine": 52,
+            "endColumn": 18
+          }
+        },
+        {
+          "kind": "lparen",
+          "text": "(",
+          "span": {
+            "line": 52,
+            "column": 19,
+            "endLine": 52,
             "endColumn": 20
+          }
+        },
+        {
+          "kind": "lbrace",
+          "text": "{",
+          "span": {
+            "line": 52,
+            "column": 20,
+            "endLine": 52,
+            "endColumn": 21
+          }
+        },
+        {
+          "kind": "word",
+          "text": "dread",
+          "span": {
+            "line": 52,
+            "column": 21,
+            "endLine": 52,
+            "endColumn": 26
+          }
+        },
+        {
+          "kind": "rbrace",
+          "text": "}",
+          "span": {
+            "line": 52,
+            "column": 26,
+            "endLine": 52,
+            "endColumn": 27
+          }
+        },
+        {
+          "kind": "word",
+          "text": "and",
+          "span": {
+            "line": 52,
+            "column": 28,
+            "endLine": 52,
+            "endColumn": 31
+          }
+        },
+        {
+          "kind": "word",
+          "text": "climbing",
+          "span": {
+            "line": 52,
+            "column": 32,
+            "endLine": 52,
+            "endColumn": 40
+          }
+        },
+        {
+          "kind": "rparen",
+          "text": ")",
+          "span": {
+            "line": 52,
+            "column": 40,
+            "endLine": 52,
+            "endColumn": 41
           }
         },
         {
@@ -2442,9 +2352,38 @@
           "text": ".",
           "span": {
             "line": 52,
-            "column": 20,
+            "column": 41,
             "endLine": 52,
-            "endColumn": 21
+            "endColumn": 42
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 53,
+      "indent": 2,
+      "raw": "  vault-roar:",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "vault-roar",
+          "span": {
+            "line": 53,
+            "column": 3,
+            "endLine": 53,
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 53,
+            "column": 13,
+            "endLine": 53,
+            "endColumn": 14
           }
         }
       ],
@@ -2453,56 +2392,47 @@
     },
     {
       "lineNo": 54,
-      "indent": 0,
-      "raw": "extend action taking",
+      "indent": 4,
+      "raw": "    The vault roars.",
       "tokens": [
         {
           "kind": "word",
-          "text": "extend",
+          "text": "The",
           "span": {
             "line": 54,
-            "column": 1,
+            "column": 5,
             "endLine": 54,
-            "endColumn": 7
+            "endColumn": 8
           }
         },
         {
           "kind": "word",
-          "text": "action",
+          "text": "vault",
           "span": {
             "line": 54,
-            "column": 8,
+            "column": 9,
             "endLine": 54,
             "endColumn": 14
           }
         },
         {
           "kind": "word",
-          "text": "taking",
+          "text": "roars",
           "span": {
             "line": 54,
             "column": 15,
             "endLine": 54,
-            "endColumn": 21
+            "endColumn": 20
           }
-        }
-      ],
-      "afterBlank": true,
-      "comment": false
-    },
-    {
-      "lineNo": 55,
-      "indent": 2,
-      "raw": "  grammar",
-      "tokens": [
+        },
         {
-          "kind": "word",
-          "text": "grammar",
+          "kind": "punct",
+          "text": ".",
           "span": {
-            "line": 55,
-            "column": 3,
-            "endLine": 55,
-            "endColumn": 10
+            "line": 54,
+            "column": 20,
+            "endLine": 54,
+            "endColumn": 21
           }
         }
       ],
@@ -2511,6 +2441,64 @@
     },
     {
       "lineNo": 56,
+      "indent": 0,
+      "raw": "extend action taking",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "extend",
+          "span": {
+            "line": 56,
+            "column": 1,
+            "endLine": 56,
+            "endColumn": 7
+          }
+        },
+        {
+          "kind": "word",
+          "text": "action",
+          "span": {
+            "line": 56,
+            "column": 8,
+            "endLine": 56,
+            "endColumn": 14
+          }
+        },
+        {
+          "kind": "word",
+          "text": "taking",
+          "span": {
+            "line": 56,
+            "column": 15,
+            "endLine": 56,
+            "endColumn": 21
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 57,
+      "indent": 2,
+      "raw": "  grammar",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "grammar",
+          "span": {
+            "line": 57,
+            "column": 3,
+            "endLine": 57,
+            "endColumn": 10
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 58,
       "indent": 4,
       "raw": "    snag the item",
       "tokens": [
@@ -2518,9 +2506,9 @@
           "kind": "word",
           "text": "snag",
           "span": {
-            "line": 56,
+            "line": 58,
             "column": 5,
-            "endLine": 56,
+            "endLine": 58,
             "endColumn": 9
           }
         },
@@ -2528,9 +2516,9 @@
           "kind": "word",
           "text": "the",
           "span": {
-            "line": 56,
+            "line": 58,
             "column": 10,
-            "endLine": 56,
+            "endLine": 58,
             "endColumn": 13
           }
         },
@@ -2538,9 +2526,9 @@
           "kind": "word",
           "text": "item",
           "span": {
-            "line": 56,
+            "line": 58,
             "column": 14,
-            "endLine": 56,
+            "endLine": 58,
             "endColumn": 18
           }
         }
@@ -2549,7 +2537,7 @@
       "comment": false
     },
     {
-      "lineNo": 57,
+      "lineNo": 59,
       "indent": 4,
       "raw": "    yoink the item",
       "tokens": [
@@ -2557,9 +2545,9 @@
           "kind": "word",
           "text": "yoink",
           "span": {
-            "line": 57,
+            "line": 59,
             "column": 5,
-            "endLine": 57,
+            "endLine": 59,
             "endColumn": 10
           }
         },
@@ -2567,9 +2555,9 @@
           "kind": "word",
           "text": "the",
           "span": {
-            "line": 57,
+            "line": 59,
             "column": 11,
-            "endLine": 57,
+            "endLine": 59,
             "endColumn": 14
           }
         },
@@ -2577,9 +2565,9 @@
           "kind": "word",
           "text": "item",
           "span": {
-            "line": 57,
+            "line": 59,
             "column": 15,
-            "endLine": 57,
+            "endLine": 59,
             "endColumn": 19
           }
         }
@@ -2588,7 +2576,7 @@
       "comment": false
     },
     {
-      "lineNo": 59,
+      "lineNo": 61,
       "indent": 0,
       "raw": "remove from action taking",
       "tokens": [
@@ -2596,9 +2584,9 @@
           "kind": "word",
           "text": "remove",
           "span": {
-            "line": 59,
+            "line": 61,
             "column": 1,
-            "endLine": 59,
+            "endLine": 61,
             "endColumn": 7
           }
         },
@@ -2606,9 +2594,9 @@
           "kind": "word",
           "text": "from",
           "span": {
-            "line": 59,
+            "line": 61,
             "column": 8,
-            "endLine": 59,
+            "endLine": 61,
             "endColumn": 12
           }
         },
@@ -2616,9 +2604,9 @@
           "kind": "word",
           "text": "action",
           "span": {
-            "line": 59,
+            "line": 61,
             "column": 13,
-            "endLine": 59,
+            "endLine": 61,
             "endColumn": 19
           }
         },
@@ -2626,9 +2614,9 @@
           "kind": "word",
           "text": "taking",
           "span": {
-            "line": 59,
+            "line": 61,
             "column": 20,
-            "endLine": 59,
+            "endLine": 61,
             "endColumn": 26
           }
         }
@@ -2637,7 +2625,7 @@
       "comment": false
     },
     {
-      "lineNo": 60,
+      "lineNo": 62,
       "indent": 2,
       "raw": "  take inventory",
       "tokens": [
@@ -2645,9 +2633,9 @@
           "kind": "word",
           "text": "take",
           "span": {
-            "line": 60,
+            "line": 62,
             "column": 3,
-            "endLine": 60,
+            "endLine": 62,
             "endColumn": 7
           }
         },
@@ -2655,9 +2643,9 @@
           "kind": "word",
           "text": "inventory",
           "span": {
-            "line": 60,
+            "line": 62,
             "column": 8,
-            "endLine": 60,
+            "endLine": 62,
             "endColumn": 17
           }
         }
@@ -2666,7 +2654,7 @@
       "comment": false
     },
     {
-      "lineNo": 62,
+      "lineNo": 64,
       "indent": 0,
       "raw": "remove from action examining",
       "tokens": [
@@ -2674,9 +2662,9 @@
           "kind": "word",
           "text": "remove",
           "span": {
-            "line": 62,
+            "line": 64,
             "column": 1,
-            "endLine": 62,
+            "endLine": 64,
             "endColumn": 7
           }
         },
@@ -2684,9 +2672,9 @@
           "kind": "word",
           "text": "from",
           "span": {
-            "line": 62,
+            "line": 64,
             "column": 8,
-            "endLine": 62,
+            "endLine": 64,
             "endColumn": 12
           }
         },
@@ -2694,9 +2682,9 @@
           "kind": "word",
           "text": "action",
           "span": {
-            "line": 62,
+            "line": 64,
             "column": 13,
-            "endLine": 62,
+            "endLine": 64,
             "endColumn": 19
           }
         },
@@ -2704,9 +2692,9 @@
           "kind": "word",
           "text": "examining",
           "span": {
-            "line": 62,
+            "line": 64,
             "column": 20,
-            "endLine": 62,
+            "endLine": 64,
             "endColumn": 29
           }
         }
@@ -2715,7 +2703,7 @@
       "comment": false
     },
     {
-      "lineNo": 63,
+      "lineNo": 65,
       "indent": 2,
       "raw": "  x the target",
       "tokens": [
@@ -2723,9 +2711,9 @@
           "kind": "word",
           "text": "x",
           "span": {
-            "line": 63,
+            "line": 65,
             "column": 3,
-            "endLine": 63,
+            "endLine": 65,
             "endColumn": 4
           }
         },
@@ -2733,9 +2721,9 @@
           "kind": "word",
           "text": "the",
           "span": {
-            "line": 63,
+            "line": 65,
             "column": 5,
-            "endLine": 63,
+            "endLine": 65,
             "endColumn": 8
           }
         },
@@ -2743,9 +2731,9 @@
           "kind": "word",
           "text": "target",
           "span": {
-            "line": 63,
+            "line": 65,
             "column": 9,
-            "endLine": 63,
+            "endLine": 65,
             "endColumn": 15
           }
         }
@@ -2754,7 +2742,7 @@
       "comment": false
     },
     {
-      "lineNo": 65,
+      "lineNo": 67,
       "indent": 0,
       "raw": "before the game starts",
       "tokens": [
@@ -2762,9 +2750,9 @@
           "kind": "word",
           "text": "before",
           "span": {
-            "line": 65,
+            "line": 67,
             "column": 1,
-            "endLine": 65,
+            "endLine": 67,
             "endColumn": 7
           }
         },
@@ -2772,9 +2760,9 @@
           "kind": "word",
           "text": "the",
           "span": {
-            "line": 65,
+            "line": 67,
             "column": 8,
-            "endLine": 65,
+            "endLine": 67,
             "endColumn": 11
           }
         },
@@ -2782,9 +2770,9 @@
           "kind": "word",
           "text": "game",
           "span": {
-            "line": 65,
+            "line": 67,
             "column": 12,
-            "endLine": 65,
+            "endLine": 67,
             "endColumn": 16
           }
         },
@@ -2792,9 +2780,9 @@
           "kind": "word",
           "text": "starts",
           "span": {
-            "line": 65,
+            "line": 67,
             "column": 17,
-            "endLine": 65,
+            "endLine": 67,
             "endColumn": 23
           }
         }
@@ -2803,7 +2791,7 @@
       "comment": false
     },
     {
-      "lineNo": 66,
+      "lineNo": 68,
       "indent": 2,
       "raw": "  change the player to Alex",
       "tokens": [
@@ -2811,9 +2799,9 @@
           "kind": "word",
           "text": "change",
           "span": {
-            "line": 66,
+            "line": 68,
             "column": 3,
-            "endLine": 66,
+            "endLine": 68,
             "endColumn": 9
           }
         },
@@ -2821,9 +2809,9 @@
           "kind": "word",
           "text": "the",
           "span": {
-            "line": 66,
+            "line": 68,
             "column": 10,
-            "endLine": 66,
+            "endLine": 68,
             "endColumn": 13
           }
         },
@@ -2831,9 +2819,9 @@
           "kind": "word",
           "text": "player",
           "span": {
-            "line": 66,
+            "line": 68,
             "column": 14,
-            "endLine": 66,
+            "endLine": 68,
             "endColumn": 20
           }
         },
@@ -2841,9 +2829,9 @@
           "kind": "word",
           "text": "to",
           "span": {
-            "line": 66,
+            "line": 68,
             "column": 21,
-            "endLine": 66,
+            "endLine": 68,
             "endColumn": 23
           }
         },
@@ -2851,9 +2839,9 @@
           "kind": "word",
           "text": "Alex",
           "span": {
-            "line": 66,
+            "line": 68,
             "column": 24,
-            "endLine": 66,
+            "endLine": 68,
             "endColumn": 28
           }
         }
@@ -5078,7 +5066,7 @@
     {
       "lineNo": 39,
       "indent": 0,
-      "raw": "create the leaf book",
+      "raw": "create a leaf book",
       "tokens": [
         {
           "kind": "word",
@@ -5092,12 +5080,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 39,
             "column": 8,
             "endLine": 39,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -5105,9 +5093,9 @@
           "text": "leaf",
           "span": {
             "line": 39,
-            "column": 12,
+            "column": 10,
             "endLine": 39,
-            "endColumn": 16
+            "endColumn": 14
           }
         },
         {
@@ -5115,9 +5103,9 @@
           "text": "book",
           "span": {
             "line": 39,
-            "column": 17,
+            "column": 15,
             "endLine": 39,
-            "endColumn": 21
+            "endColumn": 19
           }
         }
       ],
@@ -8885,7 +8873,7 @@
     {
       "lineNo": 40,
       "indent": 0,
-      "raw": "create the bell",
+      "raw": "create a bell",
       "tokens": [
         {
           "kind": "word",
@@ -8899,12 +8887,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 40,
             "column": 8,
             "endLine": 40,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -8912,9 +8900,9 @@
           "text": "bell",
           "span": {
             "line": 40,
-            "column": 12,
+            "column": 10,
             "endLine": 40,
-            "endColumn": 16
+            "endColumn": 14
           }
         }
       ],
@@ -11485,7 +11473,7 @@
     {
       "lineNo": 31,
       "indent": 2,
-      "raw": "  a person, proper",
+      "raw": "  a person",
       "tokens": [
         {
           "kind": "word",
@@ -11505,26 +11493,6 @@
             "column": 5,
             "endLine": 31,
             "endColumn": 11
-          }
-        },
-        {
-          "kind": "comma",
-          "text": ",",
-          "span": {
-            "line": 31,
-            "column": 11,
-            "endLine": 31,
-            "endColumn": 12
-          }
-        },
-        {
-          "kind": "word",
-          "text": "proper",
-          "span": {
-            "line": 31,
-            "column": 13,
-            "endLine": 31,
-            "endColumn": 19
           }
         }
       ],
@@ -11877,7 +11845,7 @@
     {
       "lineNo": 43,
       "indent": 0,
-      "raw": "create the candles aka prickets",
+      "raw": "create some candles aka prickets",
       "tokens": [
         {
           "kind": "word",
@@ -11891,12 +11859,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "some",
           "span": {
             "line": 43,
             "column": 8,
             "endLine": 43,
-            "endColumn": 11
+            "endColumn": 12
           }
         },
         {
@@ -11904,9 +11872,9 @@
           "text": "candles",
           "span": {
             "line": 43,
-            "column": 12,
+            "column": 13,
             "endLine": 43,
-            "endColumn": 19
+            "endColumn": 20
           }
         },
         {
@@ -11914,9 +11882,9 @@
           "text": "aka",
           "span": {
             "line": 43,
-            "column": 20,
+            "column": 21,
             "endLine": 43,
-            "endColumn": 23
+            "endColumn": 24
           }
         },
         {
@@ -11924,9 +11892,9 @@
           "text": "prickets",
           "span": {
             "line": 43,
-            "column": 24,
+            "column": 25,
             "endLine": 43,
-            "endColumn": 32
+            "endColumn": 33
           }
         }
       ],
@@ -12153,7 +12121,7 @@
     {
       "lineNo": 49,
       "indent": 0,
-      "raw": "create the cacti aka succulents",
+      "raw": "create some cacti aka succulents",
       "tokens": [
         {
           "kind": "word",
@@ -12167,12 +12135,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "some",
           "span": {
             "line": 49,
             "column": 8,
             "endLine": 49,
-            "endColumn": 11
+            "endColumn": 12
           }
         },
         {
@@ -12180,9 +12148,9 @@
           "text": "cacti",
           "span": {
             "line": 49,
-            "column": 12,
+            "column": 13,
             "endLine": 49,
-            "endColumn": 17
+            "endColumn": 18
           }
         },
         {
@@ -12190,9 +12158,9 @@
           "text": "aka",
           "span": {
             "line": 49,
-            "column": 18,
+            "column": 19,
             "endLine": 49,
-            "endColumn": 21
+            "endColumn": 22
           }
         },
         {
@@ -12200,9 +12168,9 @@
           "text": "succulents",
           "span": {
             "line": 49,
-            "column": 22,
+            "column": 23,
             "endLine": 49,
-            "endColumn": 32
+            "endColumn": 33
           }
         }
       ],
@@ -12409,7 +12377,7 @@
     {
       "lineNo": 55,
       "indent": 0,
-      "raw": "create the mouse",
+      "raw": "create a mouse",
       "tokens": [
         {
           "kind": "word",
@@ -12423,12 +12391,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 55,
             "column": 8,
             "endLine": 55,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -12436,9 +12404,9 @@
           "text": "mouse",
           "span": {
             "line": 55,
-            "column": 12,
+            "column": 10,
             "endLine": 55,
-            "endColumn": 17
+            "endColumn": 15
           }
         }
       ],
@@ -12605,7 +12573,7 @@
     {
       "lineNo": 61,
       "indent": 0,
-      "raw": "create the bee smoker",
+      "raw": "create a bee smoker",
       "tokens": [
         {
           "kind": "word",
@@ -12619,12 +12587,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 61,
             "column": 8,
             "endLine": 61,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -12632,9 +12600,9 @@
           "text": "bee",
           "span": {
             "line": 61,
-            "column": 12,
+            "column": 10,
             "endLine": 61,
-            "endColumn": 15
+            "endColumn": 13
           }
         },
         {
@@ -12642,9 +12610,9 @@
           "text": "smoker",
           "span": {
             "line": 61,
-            "column": 16,
+            "column": 14,
             "endLine": 61,
-            "endColumn": 22
+            "endColumn": 20
           }
         }
       ],
@@ -12801,7 +12769,7 @@
     {
       "lineNo": 67,
       "indent": 0,
-      "raw": "create the glass door",
+      "raw": "create a glass door",
       "tokens": [
         {
           "kind": "word",
@@ -12815,12 +12783,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 67,
             "column": 8,
             "endLine": 67,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -12828,9 +12796,9 @@
           "text": "glass",
           "span": {
             "line": 67,
-            "column": 12,
+            "column": 10,
             "endLine": 67,
-            "endColumn": 17
+            "endColumn": 15
           }
         },
         {
@@ -12838,9 +12806,9 @@
           "text": "door",
           "span": {
             "line": 67,
-            "column": 18,
+            "column": 16,
             "endLine": 67,
-            "endColumn": 22
+            "endColumn": 20
           }
         }
       ],
@@ -18188,7 +18156,7 @@
     {
       "lineNo": 48,
       "indent": 0,
-      "raw": "create the Marigold",
+      "raw": "create a Marigold",
       "tokens": [
         {
           "kind": "word",
@@ -18202,12 +18170,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 48,
             "column": 8,
             "endLine": 48,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -18215,9 +18183,9 @@
           "text": "Marigold",
           "span": {
             "line": 48,
-            "column": 12,
+            "column": 10,
             "endLine": 48,
-            "endColumn": 20
+            "endColumn": 18
           }
         }
       ],
@@ -20092,7 +20060,7 @@
     {
       "lineNo": 81,
       "indent": 0,
-      "raw": "create the water",
+      "raw": "create a water",
       "tokens": [
         {
           "kind": "word",
@@ -20106,12 +20074,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 81,
             "column": 8,
             "endLine": 81,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -20119,9 +20087,9 @@
           "text": "water",
           "span": {
             "line": 81,
-            "column": 12,
+            "column": 10,
             "endLine": 81,
-            "endColumn": 17
+            "endColumn": 15
           }
         }
       ],
@@ -20298,7 +20266,7 @@
     {
       "lineNo": 87,
       "indent": 0,
-      "raw": "create the bucket",
+      "raw": "create a bucket",
       "tokens": [
         {
           "kind": "word",
@@ -20312,12 +20280,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 87,
             "column": 8,
             "endLine": 87,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -20325,9 +20293,9 @@
           "text": "bucket",
           "span": {
             "line": 87,
-            "column": 12,
+            "column": 10,
             "endLine": 87,
-            "endColumn": 18
+            "endColumn": 16
           }
         }
       ],
@@ -21999,7 +21967,7 @@
     {
       "lineNo": 126,
       "indent": 0,
-      "raw": "create the mail trolley",
+      "raw": "create a mail trolley",
       "tokens": [
         {
           "kind": "word",
@@ -22013,12 +21981,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 126,
             "column": 8,
             "endLine": 126,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -22026,9 +21994,9 @@
           "text": "mail",
           "span": {
             "line": 126,
-            "column": 12,
+            "column": 10,
             "endLine": 126,
-            "endColumn": 16
+            "endColumn": 14
           }
         },
         {
@@ -22036,9 +22004,9 @@
           "text": "trolley",
           "span": {
             "line": 126,
-            "column": 17,
+            "column": 15,
             "endLine": 126,
-            "endColumn": 24
+            "endColumn": 22
           }
         }
       ],
@@ -22323,7 +22291,7 @@
     {
       "lineNo": 135,
       "indent": 0,
-      "raw": "create the loaf",
+      "raw": "create a loaf",
       "tokens": [
         {
           "kind": "word",
@@ -22337,12 +22305,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 135,
             "column": 8,
             "endLine": 135,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -22350,9 +22318,9 @@
           "text": "loaf",
           "span": {
             "line": 135,
-            "column": 12,
+            "column": 10,
             "endLine": 135,
-            "endColumn": 16
+            "endColumn": 14
           }
         }
       ],
@@ -22794,7 +22762,7 @@
     {
       "lineNo": 148,
       "indent": 0,
-      "raw": "create the cellar door",
+      "raw": "create a cellar door",
       "tokens": [
         {
           "kind": "word",
@@ -22808,12 +22776,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 148,
             "column": 8,
             "endLine": 148,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -22821,9 +22789,9 @@
           "text": "cellar",
           "span": {
             "line": 148,
-            "column": 12,
+            "column": 10,
             "endLine": 148,
-            "endColumn": 18
+            "endColumn": 16
           }
         },
         {
@@ -22831,9 +22799,9 @@
           "text": "door",
           "span": {
             "line": 148,
-            "column": 19,
+            "column": 17,
             "endLine": 148,
-            "endColumn": 23
+            "endColumn": 21
           }
         }
       ],
@@ -23137,7 +23105,7 @@
     {
       "lineNo": 159,
       "indent": 0,
-      "raw": "create the iron key",
+      "raw": "create an iron key",
       "tokens": [
         {
           "kind": "word",
@@ -23151,12 +23119,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "an",
           "span": {
             "line": 159,
             "column": 8,
             "endLine": 159,
-            "endColumn": 11
+            "endColumn": 10
           }
         },
         {
@@ -23164,9 +23132,9 @@
           "text": "iron",
           "span": {
             "line": 159,
-            "column": 12,
+            "column": 11,
             "endLine": 159,
-            "endColumn": 16
+            "endColumn": 15
           }
         },
         {
@@ -23174,9 +23142,9 @@
           "text": "key",
           "span": {
             "line": 159,
-            "column": 17,
+            "column": 16,
             "endLine": 159,
-            "endColumn": 20
+            "endColumn": 19
           }
         }
       ],
@@ -23313,7 +23281,7 @@
     {
       "lineNo": 165,
       "indent": 0,
-      "raw": "create the display case",
+      "raw": "create a display case",
       "tokens": [
         {
           "kind": "word",
@@ -23327,12 +23295,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 165,
             "column": 8,
             "endLine": 165,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -23340,9 +23308,9 @@
           "text": "display",
           "span": {
             "line": 165,
-            "column": 12,
+            "column": 10,
             "endLine": 165,
-            "endColumn": 19
+            "endColumn": 17
           }
         },
         {
@@ -23350,9 +23318,9 @@
           "text": "case",
           "span": {
             "line": 165,
-            "column": 20,
+            "column": 18,
             "endLine": 165,
-            "endColumn": 24
+            "endColumn": 22
           }
         }
       ],
@@ -23578,7 +23546,7 @@
     {
       "lineNo": 172,
       "indent": 0,
-      "raw": "create the ripe cheese",
+      "raw": "create a ripe cheese",
       "tokens": [
         {
           "kind": "word",
@@ -23592,12 +23560,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 172,
             "column": 8,
             "endLine": 172,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -23605,9 +23573,9 @@
           "text": "ripe",
           "span": {
             "line": 172,
-            "column": 12,
+            "column": 10,
             "endLine": 172,
-            "endColumn": 16
+            "endColumn": 14
           }
         },
         {
@@ -23615,9 +23583,9 @@
           "text": "cheese",
           "span": {
             "line": 172,
-            "column": 17,
+            "column": 15,
             "endLine": 172,
-            "endColumn": 23
+            "endColumn": 21
           }
         }
       ],
@@ -23784,7 +23752,7 @@
     {
       "lineNo": 178,
       "indent": 0,
-      "raw": "create the brass chime",
+      "raw": "create a brass chime",
       "tokens": [
         {
           "kind": "word",
@@ -23798,12 +23766,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 178,
             "column": 8,
             "endLine": 178,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -23811,9 +23779,9 @@
           "text": "brass",
           "span": {
             "line": 178,
-            "column": 12,
+            "column": 10,
             "endLine": 178,
-            "endColumn": 17
+            "endColumn": 15
           }
         },
         {
@@ -23821,9 +23789,9 @@
           "text": "chime",
           "span": {
             "line": 178,
-            "column": 18,
+            "column": 16,
             "endLine": 178,
-            "endColumn": 23
+            "endColumn": 21
           }
         }
       ],
@@ -23980,7 +23948,7 @@
     {
       "lineNo": 184,
       "indent": 0,
-      "raw": "create the cap",
+      "raw": "create a cap",
       "tokens": [
         {
           "kind": "word",
@@ -23994,12 +23962,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 184,
             "column": 8,
             "endLine": 184,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -24007,9 +23975,9 @@
           "text": "cap",
           "span": {
             "line": 184,
-            "column": 12,
+            "column": 10,
             "endLine": 184,
-            "endColumn": 15
+            "endColumn": 13
           }
         }
       ],
@@ -24196,7 +24164,7 @@
     {
       "lineNo": 190,
       "indent": 0,
-      "raw": "create the glove",
+      "raw": "create a glove",
       "tokens": [
         {
           "kind": "word",
@@ -24210,12 +24178,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 190,
             "column": 8,
             "endLine": 190,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -24223,9 +24191,9 @@
           "text": "glove",
           "span": {
             "line": 190,
-            "column": 12,
+            "column": 10,
             "endLine": 190,
-            "endColumn": 17
+            "endColumn": 15
           }
         }
       ],
@@ -24549,7 +24517,7 @@
     {
       "lineNo": 201,
       "indent": 0,
-      "raw": "create the adder",
+      "raw": "create an adder",
       "tokens": [
         {
           "kind": "word",
@@ -24563,12 +24531,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "an",
           "span": {
             "line": 201,
             "column": 8,
             "endLine": 201,
-            "endColumn": 11
+            "endColumn": 10
           }
         },
         {
@@ -24576,9 +24544,9 @@
           "text": "adder",
           "span": {
             "line": 201,
-            "column": 12,
+            "column": 11,
             "endLine": 201,
-            "endColumn": 17
+            "endColumn": 16
           }
         }
       ],
@@ -27928,7 +27896,7 @@
     {
       "lineNo": 24,
       "indent": 2,
-      "raw": "  a person, proper, very impulsive",
+      "raw": "  a person, very impulsive",
       "tokens": [
         {
           "kind": "word",
@@ -27962,32 +27930,12 @@
         },
         {
           "kind": "word",
-          "text": "proper",
+          "text": "very",
           "span": {
             "line": 24,
             "column": 13,
             "endLine": 24,
-            "endColumn": 19
-          }
-        },
-        {
-          "kind": "comma",
-          "text": ",",
-          "span": {
-            "line": 24,
-            "column": 19,
-            "endLine": 24,
-            "endColumn": 20
-          }
-        },
-        {
-          "kind": "word",
-          "text": "very",
-          "span": {
-            "line": 24,
-            "column": 21,
-            "endLine": 24,
-            "endColumn": 25
+            "endColumn": 17
           }
         },
         {
@@ -27995,9 +27943,9 @@
           "text": "impulsive",
           "span": {
             "line": 24,
-            "column": 26,
+            "column": 18,
             "endLine": 24,
-            "endColumn": 35
+            "endColumn": 27
           }
         }
       ],
@@ -28451,7 +28399,7 @@
     {
       "lineNo": 33,
       "indent": 2,
-      "raw": "  a person, proper, slightly honest",
+      "raw": "  a person, slightly honest",
       "tokens": [
         {
           "kind": "word",
@@ -28485,32 +28433,12 @@
         },
         {
           "kind": "word",
-          "text": "proper",
+          "text": "slightly",
           "span": {
             "line": 33,
             "column": 13,
             "endLine": 33,
-            "endColumn": 19
-          }
-        },
-        {
-          "kind": "comma",
-          "text": ",",
-          "span": {
-            "line": 33,
-            "column": 19,
-            "endLine": 33,
-            "endColumn": 20
-          }
-        },
-        {
-          "kind": "word",
-          "text": "slightly",
-          "span": {
-            "line": 33,
-            "column": 21,
-            "endLine": 33,
-            "endColumn": 29
+            "endColumn": 21
           }
         },
         {
@@ -28518,9 +28446,9 @@
           "text": "honest",
           "span": {
             "line": 33,
-            "column": 30,
+            "column": 22,
             "endLine": 33,
-            "endColumn": 36
+            "endColumn": 28
           }
         }
       ],
@@ -37949,7 +37877,7 @@
     {
       "lineNo": 39,
       "indent": 0,
-      "raw": "create the brass lamp",
+      "raw": "create a brass lamp",
       "tokens": [
         {
           "kind": "word",
@@ -37963,12 +37891,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 39,
             "column": 8,
             "endLine": 39,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -37976,9 +37904,9 @@
           "text": "brass",
           "span": {
             "line": 39,
-            "column": 12,
+            "column": 10,
             "endLine": 39,
-            "endColumn": 17
+            "endColumn": 15
           }
         },
         {
@@ -37986,9 +37914,9 @@
           "text": "lamp",
           "span": {
             "line": 39,
-            "column": 18,
+            "column": 16,
             "endLine": 39,
-            "endColumn": 22
+            "endColumn": 20
           }
         }
       ],
@@ -47486,7 +47414,7 @@
     {
       "lineNo": 103,
       "indent": 2,
-      "raw": "  a person, proper",
+      "raw": "  a person",
       "tokens": [
         {
           "kind": "word",
@@ -47506,26 +47434,6 @@
             "column": 5,
             "endLine": 103,
             "endColumn": 11
-          }
-        },
-        {
-          "kind": "comma",
-          "text": ",",
-          "span": {
-            "line": 103,
-            "column": 11,
-            "endLine": 103,
-            "endColumn": 12
-          }
-        },
-        {
-          "kind": "word",
-          "text": "proper",
-          "span": {
-            "line": 103,
-            "column": 13,
-            "endLine": 103,
-            "endColumn": 19
           }
         }
       ],
@@ -48755,7 +48663,7 @@
     {
       "lineNo": 132,
       "indent": 0,
-      "raw": "create the brass key",
+      "raw": "create a brass key",
       "tokens": [
         {
           "kind": "word",
@@ -48769,12 +48677,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 132,
             "column": 8,
             "endLine": 132,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -48782,9 +48690,9 @@
           "text": "brass",
           "span": {
             "line": 132,
-            "column": 12,
+            "column": 10,
             "endLine": 132,
-            "endColumn": 17
+            "endColumn": 15
           }
         },
         {
@@ -48792,9 +48700,9 @@
           "text": "key",
           "span": {
             "line": 132,
-            "column": 18,
+            "column": 16,
             "endLine": 132,
-            "endColumn": 21
+            "endColumn": 19
           }
         }
       ],
@@ -48991,7 +48899,7 @@
     {
       "lineNo": 138,
       "indent": 0,
-      "raw": "create the pear",
+      "raw": "create a pear",
       "tokens": [
         {
           "kind": "word",
@@ -49005,12 +48913,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 138,
             "column": 8,
             "endLine": 138,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -49018,9 +48926,9 @@
           "text": "pear",
           "span": {
             "line": 138,
-            "column": 12,
+            "column": 10,
             "endLine": 138,
-            "endColumn": 16
+            "endColumn": 14
           }
         }
       ],
@@ -55208,7 +55116,7 @@
     {
       "lineNo": 19,
       "indent": 0,
-      "raw": "create the logbook",
+      "raw": "create a logbook",
       "tokens": [
         {
           "kind": "word",
@@ -55222,12 +55130,12 @@
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "a",
           "span": {
             "line": 19,
             "column": 8,
             "endLine": 19,
-            "endColumn": 11
+            "endColumn": 9
           }
         },
         {
@@ -55235,9 +55143,9 @@
           "text": "logbook",
           "span": {
             "line": 19,
-            "column": 12,
+            "column": 10,
             "endLine": 19,
-            "endColumn": 19
+            "endColumn": 17
           }
         }
       ],

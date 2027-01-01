@@ -12,31 +12,31 @@ create the Studio
     phrase studio-hum
       Under everything, the hut hums: the batteries, the little standby set, and a fly.
 
-create the desk
+create a desk
   a thing, singular, scenery
   in the Studio
 
   Mission-school oak, with ring marks from ten thousand cups of tea.
 
-create the egg boxes
+create some egg boxes
   a thing, plural of egg box, scenery
   in the Studio
 
   Every hen on Nukulei has contributed.
 
-create the station microphone aka old microphone
+create a station microphone aka old microphone
   a thing, singular, scenery
   in the Studio
 
   It is heavy, dented, and wrapped at the neck with sticking plaster. The standby set behind it reaches about as far as a good shout: the near shore, and any veranda with a radio on it. You could ask listeners what they can see. For the whole chain of islands you would need the big transmitter.
 
-create the standby set
+create a standby set
   a thing, singular, scenery
   in the Studio
 
   Half a watt on a good day. It was built for testing, and for asking the village whose goat this is.
 
-create the monitor receiver aka receiver, monitor, radio
+create a monitor receiver aka receiver, monitor, radio
   a thing, singular, scenery
   in the Studio
 
@@ -53,7 +53,7 @@ create the monitor receiver aka receiver, monitor, radio
     phrase receiver-own-voice when transmitting
     phrase receiver-own-voice when heard
 
-create the hiss aka noise, static
+create a hiss aka noise, static
   a thing, singular, scenery
   in the Studio
   states: mysterious, explained
@@ -66,7 +66,7 @@ create the hiss aka noise, static
     phrase receiver-own-voice when transmitting
     phrase receiver-own-voice when heard
 
-create the telephone aka phone
+create a telephone aka phone
   a thing, singular, scenery
   in the Studio
   states, reversible: quiet, ringing, engaged
@@ -91,7 +91,7 @@ create the telephone aka phone
     set the telephone's minutes to 0
     change the telephone to quiet
 
-create the wall map aka map, chart
+create a wall map aka map, chart
   a thing, singular, scenery
   in the Studio
 
@@ -101,7 +101,7 @@ create the wall map aka map, chart
     show image island-chart
     phrase map-stakes when Turtle Beach is staked
 
-create the log sheet aka log
+create a log sheet aka log
   a thing, singular, scenery, the-log
   in the Studio
   states: unread, telling
@@ -109,35 +109,35 @@ create the log sheet aka log
   on the player examining
     phrase log-columns
 
-create the first peg
+create a first peg
   a supporter, singular, scenery
   in the Studio
   holds 1
 
   A brass peg. What hangs here goes out first.
 
-create the second peg
+create a second peg
   a supporter, singular, scenery
   in the Studio
   holds 1
 
   A brass peg. What hangs here goes out second.
 
-create the third peg
+create a third peg
   a supporter, singular, scenery
   in the Studio
   holds 1
 
   A brass peg. What hangs here goes out third.
 
-create the last peg aka fourth peg
+create a last peg aka fourth peg
   a supporter, singular, scenery
   in the Studio
   holds 1
 
   A brass peg. What hangs here goes out last.
 
-create the running-order board aka board, running order
+create a running-order board aka board, running order
   a thing, singular, scenery
   in the Studio
 
@@ -148,26 +148,26 @@ create the Record Room
 
   Shelves of records, floor to ceiling, and one small window with a gecko on it. The way back is west.
 
-create the shelves
+create some shelves
   a thing, plural of shelf, scenery
   in the Record Room
 
   String bands, hymns, two copies of the same comedian, and a gap where somebody borrowed the waltzes.
 
-create the gecko
+create a gecko
   a thing, singular of geckos, scenery
   in the Record Room
 
   It has heard every record you own and has never once applauded.
 
-create the conch recording aka conch, disc
+create a conch recording aka conch, disc
   a thing, singular, programme
   in the Record Room
 
   A ten-inch disc labelled CONCH, GREEN, DAWN. When people here hear a conch they stop what they are doing, and they wait to be told why.
 
 create Tomasi's notebook aka notebook
-  a thing, singular, proper
+  a thing, singular
   in the Record Room
 
   An oily exercise book in a careful hand.
@@ -175,31 +175,31 @@ create Tomasi's notebook aka notebook
   on the player examining
     phrase notebook-noises
 
-create the spares tin aka tin
+create a spares tin aka tin
   a container, singular, openable, starts closed
   in the Record Room
 
   A biscuit tin with SPARES painted on the lid.
 
-create the brass clamp aka clamp
+create a brass clamp aka clamp
   a thing, singular
   in the spares tin
 
   A new clamp the size of a fist, bright as a trumpet. It holds an aerial feeder to a mast.
 
-create the spare valve aka valve
+create a spare valve aka valve
   a thing, singular
   in the spares tin
 
   A glass valve wrapped in newspaper.
 
-create the spare fuse aka fuse
+create a spare fuse aka fuse
   a thing, singular
   in the spares tin
 
   A fuse as long as your finger.
 
-create the tape recorder aka recorder
+create a tape recorder aka recorder
   a thing, singular
   in the Record Room
 
@@ -214,13 +214,13 @@ create the Battery Shed
     phrase shed-hum
       The batteries sing one long low note.
 
-create the batteries
+create some batteries
   a thing, plural of battery, scenery
   in the Battery Shed
 
   Forty of them, in rows. They run the Studio. They do not run the big transmitter.
 
-create the workbench
+create a workbench
   a thing, singular of workbenches, scenery
   in the Battery Shed
 
@@ -232,13 +232,13 @@ create the Station Porch
 
   Two steps, a bench, and a sign: RADIO LAGOON, PLEASE WIPE YOUR FEET. The door of the hut is north and the road is south.
 
-create the bench
+create a bench
   a thing, singular of benches, scenery
   in the Station Porch
 
   Guests wait here before they go on the air, and most of them talk themselves out of it.
 
-create the sign
+create a sign
   a thing, singular, scenery
   in the Station Porch
 

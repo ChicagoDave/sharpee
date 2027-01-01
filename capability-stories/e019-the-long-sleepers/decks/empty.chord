@@ -10,7 +10,7 @@ create the Stairhead
 
   A landing with a roll of carpet still in its wrapping. The stair goes down to the empty decks and up to the spine.
 
-create the carpet roll aka carpet, roll, wrapping
+create a carpet roll aka carpet, roll, wrapping
   a thing, singular, scenery
   in the Stairhead
 
@@ -25,19 +25,19 @@ create Lantern Street
 
   A street with a ceiling. The house fronts are painted and the lamp posts are dark, all but one, which somebody has left burning outside the schoolroom door, east. There is a house to the west and a fountain south. The stair goes up.
 
-create the lamp posts aka posts, lamp post
+create some lamp posts aka posts, lamp post
   a thing, plural, scenery
   in the Lantern Street
 
   Twelve of them. The one that burns has a bulb that belongs in the Cabin.
 
-create the house fronts aka fronts
+create some house fronts aka fronts
   a thing, plural, scenery
   in the Lantern Street
 
   Painted green and yellow, to be cheerful in.
 
-create the schoolroom door
+create a schoolroom door
   a door, singular, openable, starts closed, knockable
 
   A yellow door with a brass plate that says SCHOOL. There is a line of light under it.
@@ -51,19 +51,19 @@ create the Unlived House
 
   Two rooms and a stove, and nobody's name on the door. In the corner is a bed made of carpet. The street is east.
 
-create the carpet bed aka bed
+create a carpet bed aka bed
   a supporter, singular, scenery, enterable
   in the Unlived House
 
   Carpet, folded four thick, with the hollow of one body worn in it.
 
-create the stove
+create a stove
   a thing, singular, scenery
   in the Unlived House
 
   It has never been lit.
 
-create the mended glasses aka glasses, spectacles
+create some mended glasses aka glasses, spectacles
   a thing, plural of mended glass, trace
   on the carpet bed
 
@@ -78,13 +78,13 @@ create the Dry Fountain
 
   A small square with a fountain that has never held water. Paper boats are lined up on the rim of it, dozens of them. The street is north.
 
-create the fountain
+create a fountain
   a thing, singular, scenery
   in the Dry Fountain
 
   White tile, and perfectly dry.
 
-create the paper boats aka boats, boat
+create some paper boats aka boats, boat
   a thing, plural, scenery
   in the Dry Fountain
 
@@ -96,19 +96,19 @@ create the Schoolroom
 
   Thirty small desks in rows, and one person's whole life along the back wall: a cot, a hot plate, a shelf of books. The street is west.
 
-create the small desks aka desks
+create some small desks aka desks
   a thing, plural, scenery
   in the Schoolroom
 
   Nobody has carved anything on any of them.
 
-create the shelf of books aka books
+create some shelf of books aka books
   a thing, plural of one of the books, scenery
   in the Schoolroom
 
   Every book in the ship's school, from the alphabet up, with the corners soft.
 
-create the hot plate aka cot
+create a hot plate aka cot
   a thing, singular, scenery
   in the Schoolroom
 

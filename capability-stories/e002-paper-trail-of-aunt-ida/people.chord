@@ -29,7 +29,7 @@ define pronouns thon
   reflexive thonself
 
 create Mr Tansley aka Tansley, solicitor
-  a person, proper, well-brought-up
+  a person, well-brought-up
   pronouns he
   in the Library
   mood calm
@@ -40,7 +40,7 @@ create Mr Tansley aka Tansley, solicitor
   him. He looks as though she made him rehearse.
 
 create Cousin Bertram aka Bertram, cousin
-  a person, proper, vain, cunning, somewhat remorseful, well-brought-up
+  a person, vain, cunning, somewhat remorseful, well-brought-up
   pronouns he
   in the Parlour
   mood cheerful
@@ -81,7 +81,7 @@ create Cousin Bertram aka Bertram, cousin
     phrase bertram-owns-up
 
 create Great-Uncle Silas aka Silas, uncle, great uncle
-  a person, proper, rousable
+  a person, rousable
   pronouns he
   in the Conservatory
   mood content
@@ -134,7 +134,7 @@ define timer drowse for Great-Uncle Silas
   snuffling
 
 create Lottie
-  a person, proper, curious, honest, well-brought-up
+  a person, curious, honest, well-brought-up
   pronouns she
   in the Nursery
   mood nervous
@@ -157,7 +157,7 @@ create Lottie
     phrase lottie-reads-card
 
 create Mrs Pell aka Pell, cook
-  a person, proper, loyal, stubborn, well-brought-up
+  a person, loyal, stubborn, well-brought-up
   pronouns she
   in the Kitchen
   mood calm
@@ -174,7 +174,7 @@ create Mrs Pell aka Pell, cook
     move to the Kitchen
 
 create Perry Quill aka Perry, Quill, lodger
-  a person, proper, curious, well-brought-up
+  a person, curious, well-brought-up
   pronouns thon
   in the Perry's Room
   mood content

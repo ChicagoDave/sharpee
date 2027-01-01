@@ -68,13 +68,13 @@ create the Carriers' Gate
     The road runs away south across the plain. North, under the arch, the
     first steps begin.
 
-create the town wall aka arch, gate arch, wall
+create a town wall aka arch, gate arch, wall
   a thing, singular, scenery
   in the Carriers' Gate
 
   Grey stone, patched in every century since it was built.
 
-create the plain aka road, cart
+create a plain aka road, cart
   a thing, singular, scenery
   in the Carriers' Gate
 
@@ -99,7 +99,7 @@ create the Fountain Square
     Chandlers' Row east and the wash-house north. The Dyers' Steps climb
     out of the top corner.
 
-create the fountain aka basin, stone fish, water
+create a fountain aka basin, stone fish, water
   a thing, singular, scenery
   in the Fountain Square
 
@@ -114,19 +114,19 @@ create the Mason's Yard
   leans over them. The lodge is west, with its door on the latch, and the
   square is back to the east.
 
-create the stone blocks aka blocks, stone
+create some stone blocks aka blocks, stone
   a thing, plural, scenery
   in the Mason's Yard
 
   Each has a number chalked on it in your brother's square hand.
 
-create the crane
+create a crane
   a thing, singular, scenery
   in the Mason's Yard
 
   Two poles, a wheel and a great deal of rope.
 
-create the lodge door
+create a lodge door
   a door, singular, openable, starts open
 
   A plank door, propped with a broken cherub.
@@ -138,7 +138,7 @@ create the Lodge
   The workshop smells of wet stone. A headstone lies face up on the
   banker, half cut, with a row of chisels beside it. The yard is east.{ansgar-at-work}
 
-create the headstone aka banker, chisels, chisel
+create a headstone aka banker, chisels, chisel
   a thing, singular, scenery
   in the Lodge
 
@@ -154,7 +154,7 @@ create the Chandlers' Row
   north is lit, with a hand-lettered card in its window. The square is
   back to the west.
 
-create the shop front aka shutters, window, card
+create a shop front aka shutters, window, card
   a thing, singular, scenery
   in the Chandlers' Row
 
@@ -167,7 +167,7 @@ create Brite's Shop
   Clocks, china dogs, half a set of everything{piece-in-frame}. A counter
   runs across the back. The row is south.{brite-at-counter}
 
-create the counter aka clocks, china dogs, china, stock
+create a counter aka clocks, china dogs, china, stock
   a thing, singular, scenery
   in the Brite's Shop
 
@@ -180,7 +180,7 @@ create the Wash-house
   Stone troughs under a tiled roof, open on one side to the square, which
   is south. Someone has left a sheet to soak.
 
-create the stone troughs aka troughs, trough, sheet
+create some stone troughs aka troughs, trough, sheet
   a thing, plural, scenery
   in the Wash-house
 
@@ -195,7 +195,7 @@ create the Dyers' Steps
   middle where the dyers used to empty their vats. The square is below and
   a broad landing above.
 
-create the stained steps aka stains
+create some stained steps aka stains
   a thing, plural, scenery
   in the Dyers' Steps
 
@@ -217,7 +217,7 @@ create the Middle Landing
   called the Plumb Line is west. Compass Lane runs east. The Dyers' Steps go
   down and the Lantern Stair goes up.
 
-create the tavern sign aka sign
+create a tavern sign aka sign
   a thing, singular, scenery
   in the Middle Landing
 
@@ -232,7 +232,7 @@ create the Plumb Line
   stool in the corner where the music used to be. A ladder goes up to the
   loft, and the landing is east.
 
-create the corner stool aka stool, fire, ladder
+create a corner stool aka stool, fire, ladder
   a thing, singular, scenery
   in the Plumb Line
 
@@ -255,7 +255,7 @@ create the Compass Lane
   black and white pebbles. Your father's house is north. The chapel is east
   and the landing west.
 
-create the compass rose aka rose, pebbles, paving
+create a compass rose aka rose, pebbles, paving
   a thing, singular, scenery
   in the Compass Lane
 
@@ -278,7 +278,7 @@ create the Front Hall
     the peg. The drawing room is west and the study east. The lane is south.
     The frame of the drawing room door is covered in small cuts.
 
-create the old hat aka hat, peg
+create an old hat aka hat, peg
   a thing, singular, scenery
   in the Front Hall
 
@@ -292,7 +292,7 @@ create the Drawing Room
   under the window with a tracing lamp at one end of it. The
   hall is east.{ansgar-at-table}{brite-at-table}
 
-create the long table aka table, chairs
+create a long table aka table, chairs
   a thing, singular, scenery
   in the Drawing Room
 
@@ -305,7 +305,7 @@ create the Study
 
   His books, his instruments' empty cases, and his desk. The hall is west.
 
-create the empty cases aka books, instruments
+create some empty cases aka books, instruments
   a thing, plural of empty case, scenery
   in the Study
 
@@ -320,7 +320,7 @@ create the Chapel Porch
   A deep porch with a bench worn into two hollows. The burial terrace is
   north and the lane is west.
 
-create the porch bench aka bench, hollows
+create a porch bench aka bench, hollows
   a thing, singular, scenery
   in the Chapel Porch
 
@@ -339,7 +339,7 @@ create the Burial Terrace
     stands at the end of the last row, on a shelf of the hill with the whole
     plain below it. The porch is south.
 
-create the grave stone aka father's stone, grave, stone
+create a grave stone aka father's stone, grave, stone
   a thing, singular, scenery
   in the Burial Terrace
 
@@ -359,7 +359,7 @@ create the Lantern Stair
   A stair in a cleft of the rock, with an iron lantern at every tenth step.
   The Middle Landing is below and the ramparts above.
 
-create the iron lanterns aka lanterns, lantern
+create some iron lanterns aka lanterns, lantern
   a thing, plural, scenery
   in the Lantern Stair
 
@@ -375,7 +375,7 @@ create the Rampart Walk
   over every roof in the town. The weather tower goes up from here, a court
   lies east, and the Lantern Stair goes down.
 
-create the parapet aka slate, slab
+create a parapet aka slate, slab
   a supporter, singular, scenery
   in the Rampart Walk
   states: bare, charted
@@ -388,7 +388,7 @@ create the parapet aka slate, slab
   A slab of slate at the height of your ribs, with the whole town laid out
   beyond it: roofs, stairs, smoke.
 
-create the roofs aka town, smoke
+create some roofs aka town, smoke
   a thing, plural, scenery
   in the Rampart Walk
 
@@ -402,13 +402,13 @@ create the Weather Tower
   logbook on the sill and a wind bell hanging outside. Steps go down to the
   ramparts.
 
-create the great lamp aka lamp
+create a great lamp aka lamp
   a thing, singular, scenery
   in the Weather Tower
 
   Brass and thick glass. It is lit, in broad daylight.
 
-create the logbook aka log, book
+create a logbook aka log, book
   a thing, singular, scenery, readable
   in the Weather Tower
 
@@ -423,7 +423,7 @@ create the Cistern Court
   feet. The ramparts are west, and to the north a stair goes in between two
   houses, under a carved heron.
 
-create the paving aka cistern, slabs, rings
+create a paving aka cistern, slabs, rings
   a thing, singular, scenery
   in the Cistern Court
 
@@ -450,7 +450,7 @@ create the Heron Landing
   A landing the size of a tablecloth, with a heron carved in the wall.
   Stairs leave it up, down, east and west. The court is south.
 
-create the carved heron aka heron, stairs
+create a carved heron aka heron, stairs
   a thing, singular, scenery
   in the Heron Landing
 
@@ -465,7 +465,7 @@ create the Fish Landing
   A landing with a fish carved in the wall. Stairs leave it up, down, east
   and west, and a passage south goes back to the court.
 
-create the carved fish aka fish
+create a carved fish aka fish
   a thing, singular of carved fishes, scenery
   in the Fish Landing
 
@@ -479,7 +479,7 @@ create the Bee Landing
   A landing with a bee carved in the wall. Stairs leave it up, down, east
   and west, and a passage south goes back to the court.
 
-create the carved bee aka bee
+create a carved bee aka bee
   a thing, singular, scenery
   in the Bee Landing
 
@@ -509,18 +509,18 @@ create the Fifth Terrace
   A garden on a shelf of rock, walled on three sides and open on the fourth
   to the whole of the plain. Five stone seats stand in a half ring.
 
-create the stone seats aka seats, seat
+create some stone seats aka seats, seat
   a thing, plural, scenery
   in the Fifth Terrace
 
   Five of them, each with a letter cut in the back: A, B, C, D, E.
 
-create the Blind Gate aka gate, iron gate, lock
+create a Blind Gate aka gate, iron gate, lock
   a door, singular, openable, lockable with the gate key, starts locked
 
   Black iron in a stone arch, and a keyhole wide enough for a finger.
 
-create the gate key
+create a gate key
   a thing, singular
 
   Brass at one end and iron at the other, and one key again.
@@ -542,7 +542,7 @@ define condition laid-piece: it is a map-piece and it is in the tracing lamp
 
 define condition four-are-laid: the red piece is in the tracing lamp and the green piece is in the tracing lamp and the blue piece is in the tracing lamp and the brown piece is in the tracing lamp
 
-create the tracing lamp aka lamp, glass
+create a tracing lamp aka lamp, glass
   a supporter, singular, scenery
   in the Drawing Room
   score drawn-together worth 10
@@ -558,25 +558,25 @@ create the tracing lamp aka lamp, glass
     award drawn-together
     phrase five-are-one
 
-create the black piece aka my piece, black linen
+create a black piece aka my piece, black linen
   a thing, singular, map-piece, overlaid with under the brown piece
 
   A square of oiled linen you can see your hand through, covered in short
   black lines that go nowhere. In the corner, in your father's writing: E.
 
-create the brown piece aka brown linen
+create a brown piece aka brown linen
   a thing, singular, map-piece, overlaid with under the blue piece
   in the Weather Tower
 
   Oiled linen, with brown lines that begin and stop. In the corner: D.
 
-create the blue piece aka blue linen
+create a blue piece aka blue linen
   a thing, singular, map-piece, overlaid with under the green piece
   states: hidden, found
 
   Oiled linen, creased in four, with blue lines on it. In the corner: C.
 
-create the green piece aka green linen
+create a green piece aka green linen
   a thing, singular, map-piece, overlaid with under the red piece
   in the shop frame
 
@@ -585,24 +585,24 @@ create the green piece aka green linen
   on the player taking
     refuse when the green piece is in the shop frame: brite-not-that-way
 
-create the red piece aka red linen
+create a red piece aka red linen
   a thing, singular, map-piece
 
   Oiled linen, folded so exactly that the creases are square, with red lines
   on it. In the corner: A.
 
-create the shop frame aka frame
+create a shop frame aka frame
   a container, singular, scenery, transparent
   in the Brite's Shop
 
   A cheap gilt frame with a card tucked in it: ONE CROWN.
 
-create the silver crown aka crown, coin
+create a silver crown aka crown, coin
   a thing, singular
 
   Five shillings, and most of what you own.
 
-create the door frame aka cuts, small cuts, heights
+create a door frame aka cuts, small cuts, heights
   a thing, singular, scenery
   in the Front Hall
 
@@ -613,34 +613,34 @@ create the door frame aka cuts, small cuts, heights
   DAGNY 1857{br}
   ELIN 1861
 
-create the desk aka father's desk
+create a desk aka father's desk
   a container, singular, scenery, openable, starts closed
   in the Study
 
   A plain desk with a sloping lid. Ansgar has the house key and must come
   here to sweep, and has plainly never lifted that lid.
 
-create the doctor's receipt aka receipt, paper
+create a doctor's receipt aka receipt, paper
   a thing, singular, readable with text "Received of Miss B. Holm, for forty-one visits to her father, the sum in full: being the price had for one theodolite. With my respect. A. Lind, physician."
   in the desk
 
   A doctor's receipt, six years old, for the last month of your father's
   life. It was paid in full, by Brite, with what she got for the theodolite.
 
-create the finished map aka map
+create a finished map aka map
   a thing, singular
 
   on the player examining
     phrase map-is-a-knot when the parapet is bare
     phrase map-shows-stair when the parapet is charted
 
-create the brass handle aka handle, bow, brass half
+create a brass handle aka handle, bow, brass half
   a thing, singular, half-key
 
   The end of a key that you hold: a brass ring, and a slot where the rest
   of it should be.
 
-create the iron shank aka shank, bit, iron half
+create an iron shank aka shank, bit, iron half
   a thing, singular, half-key
   in the Weather Tower
 
@@ -709,7 +709,7 @@ define trait townsfolk
 define condition at-the-table: Ansgar is in the Drawing Room and Brite is in the Drawing Room and the player is in the Drawing Room
 
 create Ansgar aka brother
-  a person, proper, scenery, stubborn, townsfolk
+  a person, scenery, stubborn, townsfolk
   pronouns he
   in the Lodge
   carries the red piece
@@ -769,7 +769,7 @@ define topics for Ansgar
   about "the key", "the handle", "the gate": phrase ansgar-key
 
 create Brite aka shopkeeper, sister
-  a person, proper, scenery, generous, townsfolk
+  a person, scenery, generous, townsfolk
   pronouns she
   in the Brite's Shop
   mood suspicious
@@ -859,7 +859,7 @@ define exchange the-manners for Brite, assertive
     phrase brite-not-pleased
 
 create Colm
-  a person, proper, very remorseful, townsfolk
+  a person, very remorseful, townsfolk
   pronouns he
   in the Plumb Line
   mood nervous
@@ -922,13 +922,13 @@ define trait lined
     award never-looked
     phrase blue-found
 
-create the green plush aka plush, lining
+create a green plush aka plush, lining
   a thing, singular of green plushes, scenery, lined
   in the Colm's Loft
 
   Green plush, coming away along one side.
 
-create the fiddle case aka case
+create a fiddle case aka case
   a container, singular, openable, starts closed, lined
   in the Colm's Loft
 
@@ -941,7 +941,7 @@ create the fiddle case aka case
   on the player opening
     refuse when Colm is guarded: case-is-his-grief
 
-create the fiddle
+create a fiddle
   a thing, singular
   in the fiddle case
 
@@ -950,7 +950,7 @@ create the fiddle
   on the player taking
     refuse fiddle-stays
 
-create the bed aka blankets
+create a bed aka blankets
   a thing, singular, scenery
   in the Colm's Loft
 
@@ -959,26 +959,26 @@ create the bed aka blankets
   on the player searching, looking_under
     phrase bed-searched
 
-create the small window aka window
+create a small window aka window
   a thing, singular, scenery
   in the Colm's Loft
 
   It looks straight up the hill at the lamp in the weather tower.
 
-create the sea chest aka chest
+create a sea chest aka chest
   a container, singular, scenery, openable, starts closed
   in the Colm's Loft
 
   A sailor's chest that belonged to somebody else.
 
-create the coil of gut aka gut, strings, fiddle strings
+create a coil of gut aka gut, strings, fiddle strings
   a thing, singular of coils of gut
   in the sea chest
 
   New fiddle strings, still in their paper.
 
 create Dagny
-  a person, proper, loyal, townsfolk
+  a person, loyal, townsfolk
   pronouns she
   in the Weather Tower
   carries the brown piece
@@ -1041,7 +1041,7 @@ define conversation the-watch for Dagny
   conclusion:
     phrase dagny-watch-done
 
-create the wind bell aka bell
+create a wind bell aka bell
   a thing, singular, scenery
   in the Weather Tower
 
@@ -1065,7 +1065,16 @@ define timer gusts for the wind bell
     goes to the window to take the reading.
 
 create Tilde aka sweeper
-  a person, proper, townsfolk, patrol with route [the Fountain Square, the Dyers' Steps, the Middle Landing, the Lantern Stair, the Rampart Walk, the Lantern Stair, the Middle Landing, the Dyers' Steps] and wait-turns 4
+  a person, townsfolk, patrol with wait-turns 4
+  route
+    the Fountain Square
+    the Dyers' Steps
+    the Middle Landing
+    the Lantern Stair
+    the Rampart Walk
+    the Lantern Stair
+    the Middle Landing
+    the Dyers' Steps
   pronouns she
   in the Fountain Square
   mood content
@@ -1094,7 +1103,7 @@ define topics for Tilde
   about "the gate", "the stair", "the folded stair": phrase tilde-stair
 
 create Elin aka me, myself
-  a person, proper
+  a person
   playable
   pronouns she
   starts in the Carriers' Gate

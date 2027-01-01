@@ -39,7 +39,7 @@ create the detective
   A detective.
 
 create William
-  a person, proper, strong-willed
+  a person, strong-willed
   in the Drawing Room
   interrupts Alice:
     phrase william-cuts-in
@@ -51,7 +51,7 @@ create William
     say william-alibi to the player
 
 create Alice
-  a person, proper, timid
+  a person, timid
   in the Drawing Room
 
   A slight woman in grey, close to the window.

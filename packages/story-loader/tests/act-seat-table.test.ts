@@ -34,31 +34,31 @@ create the Hall
 
   A hall.
 
-create the coin
+create a coin
   a thing, singular
   in the Hall
 
   A coin.
 
-create the brass key
+create a brass key
   a thing, singular
 
   A key.
 
-create the chest
+create a chest
   a container, singular, openable, lockable with the brass key, starts locked
   in the Hall
 
   A chest.
 
 create Bob
-  a person, proper
+  a person
   in the Hall
 
   Bob.
 
 create Teisha
-  a person, proper
+  a person
   in the Hall
   carries the brass key
 

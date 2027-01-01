@@ -6,7 +6,7 @@ exit from *The world* reading those states live:
 
 ```chord
 create Mrs Kettle aka housekeeper, kettle, housekeepers
-  a person, proper, guard
+  a person, guard
   pronouns she
   in the Entrance Hall
   states: guarded, softened
@@ -32,7 +32,11 @@ statement keep wrong gifts from softening anyone.
 
 ```chord
 create Tobias aka groundskeeper, groundskeepers
-  a person, proper, patrol with route [the Gravel Drive, the Fountain Court, the Boiler Shed] and wait-turns 5 and announces-movement true
+  a person, patrol with wait-turns 5 and announces-movement true
+  route
+    the Gravel Drive
+    the Fountain Court
+    the Boiler Shed
   pronouns he
   in the Gravel Drive
   states: steady, shaken

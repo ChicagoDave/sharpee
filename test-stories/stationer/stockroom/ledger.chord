@@ -3,7 +3,7 @@
 define phrase day-book-entry
   Monday: two quires, paid.
 
-create the day book
+create a day book
   a thing, singular, readable
   in the Stockroom
 

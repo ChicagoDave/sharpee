@@ -20,7 +20,7 @@ create the gamekeeper
   on the player asking
     phrase keeper-shrug
 
-create the locket
+create a locket
   a thing, singular
   in the Gate
 

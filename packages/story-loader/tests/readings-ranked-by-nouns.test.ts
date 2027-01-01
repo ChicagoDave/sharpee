@@ -47,50 +47,50 @@ create the old man
 
   An old man.
 
-create the sword
+create a sword
   a thing, singular
   in the Workshop
 
   A sword.
 
-create the gold coin aka coin
+create a gold coin aka coin
   a thing, singular
   in the Workshop
 
   A gold coin.
 
-create the pair of dice aka dice
+create a pair of dice aka dice
   a thing, singular of pairs of dice
   in the Workshop
 
   Two dice.
 
-create the box
+create a box
   a container, singular, openable
   in the Workshop
   starts open
 
   A small box.
 
-create the chest
+create a chest
   a container, singular, openable
   in the Workshop
   starts open
 
   A wooden chest.
 
-create the jack in the box aka jack
+create a jack in the box aka jack
   a thing, singular of jacks in the box
   in the Workshop
 
   A jack in the box.
 
-create the door aka door
+create a door aka door
   a door, singular, openable, lockable with the iron key
 
   An iron door.
 
-create the iron key aka key
+create an iron key aka key
   a thing, singular
   in the Workshop
 

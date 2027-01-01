@@ -52,7 +52,7 @@ const ORIGINAL: Edit = {
   hallExits: '  east to the Yard',
   // The bell exists only in the original: the edit removes it.
   blocks: `
-create the bell
+create a bell
   a thing, singular
   in the Hall
 
@@ -75,7 +75,7 @@ create the Attic
 
   An attic.
 
-create the coin
+create a coin
   a thing, singular
   in the Attic
 
@@ -122,7 +122,7 @@ create the Yard
   after the player entering
     move the lamp to the Market
 ${e.blocks}
-create the lamp
+create a lamp
   a thing, singular
   in the Hall
   states: dull, bright

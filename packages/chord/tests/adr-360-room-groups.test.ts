@@ -269,7 +269,7 @@ create the Maze 64
 
   You are in a maze of twisty little passages, all alike.
 
-create the coin
+create a coin
   a thing, singular
   in the Maze 64
 
@@ -365,7 +365,7 @@ create the Maze 4
 
   A hall.
 
-create the pebble
+create a pebble
   a thing, singular
   in the Hall
 

@@ -188,7 +188,7 @@ create the Embassy Gate
   phrase hanging-echo:
     [voice:Is that the coach? Tell them we are not at home.]
 
-create the gateposts aka gate, posts, iron gate
+create some gateposts aka gate, posts, iron gate
   a thing, plural, scenery
   in the Embassy Gate
 
@@ -202,7 +202,7 @@ create the Low Road
   Marches, four days off. The gate is still open to the north. Another
   step south and your embassy is over, with nothing to show for it.
 
-create the ditches aka road
+create some ditches aka road
   a thing, plural of ditch, scenery
   in the Low Road
 
@@ -230,13 +230,13 @@ create the Carp Court
   phrase hanging-echo:
     [voice:One for the big one. One for the big one. One for the big one, and none for you.]
 
-create the fountain aka water, basin
+create a fountain aka water, basin
   a thing, singular, scenery
   in the Carp Court
 
   The basin is brim full. You try not to think about that.
 
-create the carp aka fish
+create some carp aka fish
   a thing, plural of carp, scenery
   in the Carp Court
 
@@ -252,19 +252,19 @@ create the Guest Lodging
   phrase hanging-echo:
     [voice:Give them the small room. No, smaller.]
 
-create the bed aka narrow bed, window, candle
+create a bed aka narrow bed, window, candle
   a thing, singular, scenery
   in the Guest Lodging
 
   It would do for a short ambassador on a short visit.
 
-create the trunk
+create a trunk
   a container, singular, scenery, openable, starts closed
   in the Guest Lodging
 
   Your own trunk, with the river of the Marches painted on the lid.
 
-create the sealed instructions aka instructions, orders, seal
+create some sealed instructions aka instructions, orders, seal
   a thing, plural of sealed instruction, openable, starts closed, keepsake
   in the trunk
   states: sealed, known
@@ -282,7 +282,7 @@ create the sealed instructions aka instructions, orders, seal
   phrase detail while the sealed instructions is known:
     The seal is broken, and you know what it says: the Marches have no army.
 
-create the salt casket aka casket, salt, gift
+create a salt casket aka casket, salt, gift
   a thing, singular
   in the trunk
 
@@ -301,13 +301,13 @@ create the Kitchen
   phrase hanging-echo:
     [voice:Not that pan. Not that pan. What did I say about that pan?]
 
-create the copper pans aka pans, table, fire
+create some copper pans aka pans, table, fire
   a thing, plural of copper pan, scenery
   in the Kitchen
 
   One of them is evidently that pan.
 
-create the honey cake aka cake
+create a honey cake aka cake
   a thing, singular
   in the Kitchen
 
@@ -323,13 +323,13 @@ create the Ice Cellar
   phrase hanging-echo:
     [voice:Shut that shutter. You could freeze the breath in your mouth.]
 
-create the river ice aka ice, straw, blocks
+create a river ice aka ice, straw, blocks
   a thing, singular, scenery
   in the Ice Cellar
 
   Blocks as long as a man, cut from water that should have come south.
 
-create the wind shutter aka shutter
+create a wind shutter aka shutter
   a thing, singular, scenery, openable, starts closed
   in the Ice Cellar
 
@@ -354,7 +354,7 @@ create the Petitioners' Hall
   phrase hanging-echo:
     [voice:Next week. Next week. Come back next week.]
 
-create the benches aka bench
+create some benches aka bench
   a thing, plural of bench, scenery
   in the Petitioners' Hall
 
@@ -370,13 +370,13 @@ create the Robing Room
   phrase hanging-echo:
     [voice:Breathe in, your grace.]
 
-create the court robes aka robes, robe, wooden shoulders
+create some court robes aka robes, robe, wooden shoulders
   a thing, plural of court robe, scenery
   in the Robing Room
 
   One is a girl's, cut down from a woman's. A new queen's, made in a hurry.
 
-create the passing sentence aka sentence
+create a passing sentence aka sentence
   a thing, singular, loose-echo
   in the Robing Room
   score door-spoken worth 10
@@ -409,7 +409,7 @@ create the Door Lobby
   phrase hanging-echo:
     [voice:It only listens to her, you know.]
 
-create the listening door aka door, bronze ears, ears
+create a listening door aka door, bronze ears, ears
   a door, singular, openable, starts closed
 
   Bronze, and covered from top to bottom with small bronze ears.
@@ -435,7 +435,7 @@ create the Mirror Court
   phrase hanging-echo:
     [voice:Which one is the ambassador? The one that looks sorry.]
 
-create the mirrors aka mirror, glasses
+create some mirrors aka mirror, glasses
   a thing, plural of mirror, scenery
   in the Mirror Court
 
@@ -454,13 +454,13 @@ create the Throne Room
     [voice:I promise], says the air, and then, where the rest should be, there
     is a clean cut edge.
 
-create the throne aka chair
+create a throne aka chair
   a thing, singular, scenery
   in the Throne Room
 
   Plain oak, and too big for whoever sits in it.
 
-create the iron grille aka grille
+create an iron grille aka grille
   a thing, singular, scenery
   in the Throne Room
 
@@ -478,7 +478,7 @@ create the Queen's Closet
   phrase hanging-echo:
     [voice:I had it a moment ago. I had it on the tip of my]
 
-create the desk aka sheets, sheet, papers
+create a desk aka sheets, sheet, papers
   a thing, singular, scenery
   in the Queen's Closet
 
@@ -496,19 +496,19 @@ create the Nursery
   phrase hanging-echo:
     [voice:And then the fox said, no, YOU go to bed.]
 
-create the cot aka horse, rocking horse, round window
+create a cot aka horse, rocking horse, round window
   a thing, singular, scenery
   in the Nursery
 
   Very small, for someone who was going to be a queen.
 
-create the wooden top aka top, toy
+create a wooden top aka top, toy
   a thing, singular
   in the Nursery
 
   A painted spinning top. The paint has worn off where a thumb went.
 
-create the small promise aka promise
+create a small promise aka promise
   a thing, singular, loose-echo
   in the Nursery
   score promise-frozen worth 10
@@ -531,7 +531,7 @@ create the small promise aka promise
     remove the small promise when cellar-bitter
     move the small promise to the Nursery when not cellar-bitter
 
-create the small bead
+create a small bead
   a thing, singular, keepsake
 
   A bead of white glass. Held to the ear, it says [voice:I give my word.]
@@ -560,7 +560,7 @@ create the Colonnade
   phrase hanging-echo:
     [voice:She said what? In front of whom?]
 
-create the pillars aka pillar
+create some pillars aka pillar
   a thing, plural of pillar, scenery
   in the Colonnade
 
@@ -578,7 +578,7 @@ create Vesper's Cabinet
   phrase hanging-echo:
     [voice:Forever], says a jar. [voice:On my honour], says another. [voice:Cross my heart.]
 
-create the jars aka jar, shelves, shelf, labels
+create some jars aka jar, shelves, shelf, labels
   a thing, plural of jar, scenery
   in the Vesper's Cabinet
 
@@ -601,7 +601,7 @@ create the Listening Loft
   phrase hanging-echo:
     Nothing hangs here. Someone keeps this room very clean.
 
-create the spy grille aka grille, cushion
+create a spy grille aka grille, cushion
   a thing, singular, scenery
   in the Listening Loft
 
@@ -621,7 +621,7 @@ create the Library of Breath
     they go in the order you would say them: who gives it, what is given, and
     for how long.]
 
-create the brass funnels aka funnels, funnel
+create some brass funnels aka funnels, funnel
   a thing, plural of brass funnel, scenery
   in the Library of Breath
 
@@ -637,7 +637,7 @@ create the Music Room
   phrase hanging-echo:
     One note, high and held. Under it: [voice:Play the slow one again.]
 
-create the harp aka sheet, chairs
+create a harp aka sheet, chairs
   a thing, singular, scenery
   in the Music Room
 
@@ -654,7 +654,7 @@ create the Sweeping Room
   phrase hanging-echo:
     Hundreds of voices, all at once, too worn to make out. It sounds like rain.
 
-create the grey heap aka heap, sweepings
+create a grey heap aka heap, sweepings
   a thing, singular, scenery
   in the Sweeping Room
 
@@ -674,7 +674,7 @@ create the Moth Gallery
   phrase hanging-echo:
     [voice:I swear there used to be another door in here.]
 
-create the heron hanging aka heron
+create a heron hanging aka heron
   a thing, singular, scenery
   in the Moth Gallery
 
@@ -683,7 +683,7 @@ create the heron hanging aka heron
   on the player searching, pulling
     phrase heron-plaster
 
-create the stag hanging aka stag
+create a stag hanging aka stag
   a thing, singular, scenery
   in the Moth Gallery
 
@@ -692,7 +692,7 @@ create the stag hanging aka stag
   on the player searching, pulling
     phrase stag-plaster
 
-create the moth hanging aka moth
+create a moth hanging aka moth
   a thing, singular, scenery
   in the Moth Gallery
   states: ordinary, suspected, drawn
@@ -721,13 +721,13 @@ create the Still Room
   on the player listening
     phrase real-silence
 
-create the wool walls aka wool, walls, cork
+create some wool walls aka wool, walls, cork
   a thing, plural of wool wall, scenery
   in the Still Room
 
   Somebody built this for the only luxury the palace lacks.
 
-create the grey bead
+create a grey bead
   a thing, singular, keepsake
   in the Still Room
   score oath-joined worth 10
@@ -747,7 +747,7 @@ create the grey bead
     move the oath to the player
     award oath-joined
 
-create the green bead
+create a green bead
   a thing, singular, keepsake
 
   A bead of green glass. Held to the ear, it says [voice:that the river gates
@@ -763,7 +763,7 @@ create the green bead
   after the player putting the oath frame
     change the oath frame to halfway
 
-create the oath aka rod, glass rod
+create an oath aka rod, glass rod
   a thing, singular
 
   One rod of glass, white and green and grey. Held to the ear, it says the
@@ -800,7 +800,7 @@ create the Chapel of Oaths
   phrase hanging-echo:
     [voice:I will], and [voice:I will], and [voice:I will], round and round the wall.
 
-create the oath frame aka frame, notches, notch, stone
+create an oath frame aka frame, notches, notch, stone
   a container, singular, scenery
   in the Chapel of Oaths
   holds 4
@@ -820,7 +820,7 @@ create the Walled Garden
   phrase hanging-echo:
     [voice:Not here], somebody whispers. [voice:Even the hedge remembers.]
 
-create the yew aka hedge, garden bench, gravel
+create a yew aka hedge, garden bench, gravel
   a thing, singular, scenery
   in the Walled Garden
 
@@ -837,7 +837,7 @@ create the Belvedere
   phrase hanging-echo:
     [voice:One day I shall open them], says a child, a long way off.
 
-create the river gates aka gates, river
+create some river gates aka gates, river
   a thing, plural of river gate, scenery
   in the Belvedere
 
@@ -899,7 +899,7 @@ define topics for the queen
     phrase queen-on-silence
 
 create Lord Vesper aka vesper, lord
-  a person, proper, courtier, very vain, cunning, curious
+  a person, courtier, very vain, cunning, curious
   pronouns he
   in the Vesper's Cabinet
   mood content
@@ -961,7 +961,7 @@ define exchange the-sale for Lord Vesper
     phrase vesper-patient
 
 create Ninian aka page, boy
-  a person, proper, courtier
+  a person, courtier
   pronouns he
   in the Petitioners' Hall
   mood nervous
@@ -1021,7 +1021,18 @@ define topics for Ninian
     phrase ninian-on-himself
 
 create the echo keeper aka keeper, sweeper
-  a person, scenery, listener, courtier, patrol with route [the Sweeping Room, the Colonnade, the Mirror Court, the Throne Room, the Mirror Court, the Moth Gallery, the Chapel of Oaths, the Moth Gallery, the Mirror Court, the Colonnade] and wait-turns 3
+  a person, scenery, listener, courtier, patrol with wait-turns 3
+  route
+    the Sweeping Room
+    the Colonnade
+    the Mirror Court
+    the Throne Room
+    the Mirror Court
+    the Moth Gallery
+    the Chapel of Oaths
+    the Moth Gallery
+    the Mirror Court
+    the Colonnade
   pronouns he
   in the Sweeping Room
   mood calm
@@ -1068,7 +1079,7 @@ define topics for the echo keeper
   about "queen", "oath", "beads":
     phrase keeper-on-queen
 
-create the handbell aka bell
+create a handbell aka bell
   a thing, singular, ringable, keepsake
 
   A small brass bell with a felt-wrapped handle.
@@ -1078,19 +1089,19 @@ create the handbell aka bell
     phrase keeper-lends when the echo keeper has the handbell
     move the handbell to the player
 
-create the broom aka pan
+create a broom aka pan
   a thing, singular, scenery
   in the Sweeping Room
 
   A spare. It is as soft as a cat.
 
-create the letter of credence aka letter, credence
+create a letter of credence aka letter, credence
   a thing, singular of letters of credence, keepsake
 
   It says that you speak for the Low Marches, and asks that you be heard.
   In this house that is a dangerous thing to ask.
 
-create the river sash aka sash
+create a river sash aka sash
   a thing, singular, wearable
 
   A sash of river-green silk, for ambassadors. It was made for somebody

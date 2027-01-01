@@ -132,7 +132,7 @@ public sealed class ChordCompletionServiceRealPathTests
         Assert.Contains(say, Story, StringComparison.Ordinal);
         var list = After("    say:\n", "      phrase ti", Story.Replace(say, "    say:\n", StringComparison.Ordinal));
         var cutIn = After("  interrupts Mr Pell:\n", "    phrase ti",
-            Story + "\ncreate Ada Finch\n  a person, proper\n  in the Shop\n  interrupts Mr Pell:\n\n  A customer.\n");
+            Story + "\ncreate Ada Finch\n  a person\n  in the Shop\n  interrupts Mr Pell:\n\n  A customer.\n");
 
         foreach (var (caret, column) in new[] { (list, 14), (cutIn, 12) })
         {

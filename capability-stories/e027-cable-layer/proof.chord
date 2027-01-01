@@ -10,7 +10,7 @@ define trait needed
 
 ## The faulty length, and the things that point to the man who made it.
 
-create the faulty length aka length, fault, faulty cable, cable
+create a faulty length aka length, fault, faulty cable, cable
   a thing, singular, scenery
 
   A yard of cable, cut out and laid on the bench. The iron wire has been parted with great care and closed again.
@@ -20,7 +20,7 @@ create the faulty length aka length, fault, faulty cable, cable
     phrase nail-found when the iron nail is hidden
     change the iron nail to found
 
-create the iron nail
+create an iron nail
   a thing, singular, needed
   states: hidden, found, laid
 
@@ -44,7 +44,7 @@ create the iron nail
 
 define condition onlooker: it is a person and it is not the junior electrician and it is not Chief Whitlock and it can see Chief Whitlock
 
-create the carpenter's book aka book, stores book
+create a carpenter's book aka book, stores book
   a thing, singular, readable, needed
   in the Carpenter's Shop
   states: unshown, laid
@@ -63,13 +63,13 @@ create the carpenter's book aka book, stores book
     change the carpenter's book to laid
     phrase orde-sees-book
 
-create the keg aka nail keg, keg of nails
+create a keg aka nail keg, keg of nails
   a thing, singular, scenery
   in the Carpenter's Shop
 
   Three-inch cut nails, square in the shank, each with the carpenter's mark under the head. The keg has been opened. The carpenter's book will say for whom.
 
-create the watch bill aka bill, list
+create a watch bill aka bill, list
   a thing, singular, readable, needed
   in the Tank Head
   states: unshown, laid
@@ -88,7 +88,7 @@ create the watch bill aka bill, list
     change the watch bill to laid
     phrase orde-sees-bill
 
-create the canvas rolls aka canvas, rolls, sails
+create some canvas rolls aka canvas, rolls, sails
   a thing, plural, scenery
   in the Sail Locker
 
@@ -100,7 +100,7 @@ create the canvas rolls aka canvas, rolls, sails
     change the muffled mallet to found
     phrase mallet-found
 
-create the muffled mallet aka mallet, hammer
+create a muffled mallet aka mallet, hammer
   a thing, singular, needed
   states: hidden, found, laid
 
@@ -112,7 +112,7 @@ create the muffled mallet aka mallet, hammer
     change the muffled mallet to laid
     phrase orde-sees-mallet
 
-create the twist of rag aka twist, rag, doyle's nails
+create a twist of rag aka twist, rag, doyle's nails
   a thing, singular of twists of rag, needed
   states: unshown, laid
 

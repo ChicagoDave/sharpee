@@ -66,17 +66,17 @@ create the grocer
     move the ration bar to the player
     phrase grocer-hands-bar
 
-create the ration bar aka bar
+create a ration bar aka bar
   a thing, singular
 
   A bar.
 
-create the apple
+create an apple
   a thing, singular
 
   An apple.
 
-create the scarf
+create a scarf
   a thing, singular of scarves, costs 1 credits
 
   A scarf.
@@ -100,25 +100,25 @@ define topics for the grocer
   about "apples":
     phrase grocer-apples
 
-create the map
+create a map
   a thing, singular, costs 4 credits
   in the Market Row
 
   A map.
 
-create the telescope
+create a telescope
   a thing, singular, costs 25 credits
   in the Market Row
 
   A telescope.
 
-create the crate
+create a crate
   a thing, singular
   in the Market Row
 
   A crate.
 
-create the station directory aka directory
+create a station directory aka directory
   a thing, singular, readable with text "KEPLER STATION"
   in the Market Row
   states, reversible: unread, consulted

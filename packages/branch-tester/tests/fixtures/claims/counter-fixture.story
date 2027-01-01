@@ -24,7 +24,7 @@ create the Crypt
 
   A crypt under the belfry.
 
-create the plaque
+create a plaque
   a thing, singular, scenery, readable
   in the Belfry
 

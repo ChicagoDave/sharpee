@@ -43,7 +43,7 @@ create the Vault
 
   A vault.
 
-create the iron gate
+create an iron gate
   a door, singular, openable, starts open
 
   An iron gate.

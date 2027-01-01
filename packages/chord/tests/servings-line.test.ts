@@ -34,21 +34,21 @@ create the Hall
 ${s.hall ?? ''}
   A hall.
 
-create the loaf
+create a loaf
   a thing, singular of loaves, edible
 ${s.loaf ?? ''}
   in the Hall
 
   A loaf.
 
-create the flask
+create a flask
   a thing, singular, drinkable
 ${s.flask ?? ''}
   in the Hall
 
   A flask.
 
-create the stone
+create a stone
   a thing, singular
 ${s.stone ?? ''}
   in the Hall

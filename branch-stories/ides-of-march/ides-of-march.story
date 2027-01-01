@@ -109,20 +109,20 @@ create Your Lodging
 
 ## -------------------------------------------------------------------- things
 
-create the tiring-house door aka door, oak, stout
+create a tiring-house door aka door, oak, stout
   a door, singular, openable, starts open, lockable with the tiring-house key, starts unlocked
 
   A stout oak door between stage and tiring-house, usually left
   standing open so the book-holder can follow the lines.
 
-create the tiring-house key aka key
+create a tiring-house key aka key
   a thing, singular
   in the Tiring-House
 
   The tiring-house key, kept on a nail by the frame. Nobody has
   troubled to turn it since the house was raised.
 
-create the play-book aka book, playbook, prompt-book, the play
+create a play-book aka book, playbook, prompt-book, the play
   a thing, singular
   in the Tiring-House
 
@@ -133,28 +133,28 @@ create the play-book aka book, playbook, prompt-book, the play
   on the player taking while William Shakespeare is in the Tiring-House
     refuse book-guarded
 
-create the property sword aka sword, foil
+create a property sword aka sword, foil
   a thing, singular
   in the Stage
 
   A property sword, wood beneath the silver paint. It has killed
   Caesar every morning this week.
 
-create the galleries aka gallery, benches
+create a galleries aka gallery, benches
   a thing, singular, scenery
   in the Yard
 
   Three rings of galleries, the seats still smelling of sap. From up
   there a man could watch everything and be watched by no one.
 
-create the plot-board aka plot, board
+create a plot-board aka plot, board
   a thing, singular, scenery
   in the Stage
 
   The plot of Julius Caesar, scene by scene, hung by the tiring-house
   door. There is no clown's name anywhere on it.
 
-create the property table aka properties, table
+create a property table aka properties, table
   a thing, singular, scenery
   in the Tiring-House
 
@@ -180,7 +180,7 @@ create Nick Bray
 ## ------------------------------------------------------------------ Will Kemp
 
 create Will Kemp aka kemp, will, the clown
-  a person, proper, very impulsive, vain
+  a person, very impulsive, vain
   in the Yard
   mood cheerful
   temperament desire over fear
@@ -349,7 +349,7 @@ define exchange the-offer for Will Kemp
 ## ------------------------------------------------------------ Richard Burbage
 
 create Richard Burbage aka burbage, richard, the tragedian
-  a person, proper, stubborn, slightly honest
+  a person, stubborn, slightly honest
   in the Stage
   mood calm
   temperament duty over desire
@@ -492,7 +492,7 @@ define exchange who-are-you for Richard Burbage, blocking
 ## -------------------------------------------------------- William Shakespeare
 
 create William Shakespeare aka shakespeare, will shakespeare, the poet
-  a person, proper, cunning, slightly honest
+  a person, cunning, slightly honest
   in the Tiring-House
   mood calm
   temperament duty over fear
@@ -511,7 +511,7 @@ create William Shakespeare aka shakespeare, will shakespeare, the poet
     seek Richard Burbage
     say shakespeare-confers to Richard Burbage
 
-create the pen
+create a pen
   a thing, singular, scenery
   in the Tiring-House
   

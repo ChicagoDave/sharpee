@@ -3,7 +3,7 @@
 define phrase post-slip
   Parcels go on Fridays.
 
-create the post slip
+create a post slip
   a thing, singular, readable
   in the Shop
 

@@ -29,6 +29,7 @@
  * - ADR-421 — an `interrupts` line names another person; a row's id is what a save keeps.
  * - ADR-405 — the story-event vocabulary matches the story's `emit` statements.
  */
+import { nameInSentence } from './name-in-sentence.js';
 import { KIND_NOUNS, TRAIT_ADJECTIVES } from './catalog.js';
 import { type Diagnostic, DiagnosticBag } from './diagnostics.js';
 import { nearest } from './edit-distance.js';
@@ -535,7 +536,7 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
           if (cfg.valueKind === 'list') {
             diagnostics.error(
               'analysis.config-list-host',
-              `\`[ … ]\` list values belong to extension fields that declare them (e.g. \`patrol route [ … ]\`) — \`${comp.name}\` has none.`,
+              `A list of rooms belongs to a word that takes one, such as \`patrol\` with its \`route\` — \`${comp.name}\` has none.`,
               comp.span,
             );
           }
@@ -710,8 +711,8 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
       }
       // Census 14: conditional composition legality — room-`dark`, or a
       // declared trait whose clauses are ALL NPC-behavior-shaped (`on
-      // every turn …`). `proper` has its own earlier gates (ADR-242 D1).
-      if (comp.condition !== null && comp.name !== 'proper') {
+      // every turn …`).
+      if (comp.condition !== null) {
         const def = traitDefs.get(comp.name);
         const npcShaped =
           def !== undefined && def.onClauses.length > 0 && def.onClauses.every((c) => c.binding === 'every-turn');
@@ -751,7 +752,7 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
       if (comp.name === 'patrol' && !comp.config.some((c) => c.key === 'route')) {
         diagnostics.error(
           'analysis.patrol-needs-route',
-          'A `patrol` NPC needs `with route [ … ]` naming its rooms.',
+          'A `patrol` person needs a `route` section — write `route` on a line of its own, and each room on a line under it.',
           comp.span,
         );
       }
@@ -1118,7 +1119,7 @@ function isFlagEntity(
  * @returns the problem and its remedy
  */
 function flagEntityMessage(entity: IREntity): string {
-  const name = entity.article !== null ? `${entity.article} ${entity.name}` : entity.name;
+  const name = nameInSentence(entity.article, entity.name);
   return `\`${name}\` is never anywhere and is only ever changed and tested: it is holding a state for something else. Put the states on the thing they describe, or on the story (\`states:\` in the story block).`;
 }
 

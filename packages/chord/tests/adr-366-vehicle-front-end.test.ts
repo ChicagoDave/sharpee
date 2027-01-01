@@ -50,7 +50,7 @@ create the Alley
 
   Too narrow.
 
-create the water
+create a water
   a thing, singular
   in the Well Bottom
 
@@ -58,7 +58,7 @@ create the water
 `;
 
 const BUCKET = `
-create the bucket
+create a bucket
   a vehicle, singular
   in the Well Bottom
   movement: line
@@ -75,7 +75,7 @@ create the bucket
 `;
 
 const TRAM = `
-create the tram car
+create a tram car
   a vehicle, singular
   in the Well Bottom
   movement: line
@@ -89,7 +89,7 @@ create the tram car
 `;
 
 const BICYCLE = `
-create the bicycle
+create a bicycle
   a vehicle, singular
   in the Well Bottom
   movement: streets
@@ -101,7 +101,7 @@ create the bicycle
 `;
 
 const MARIGOLD = `
-create the Marigold
+create a Marigold
   a vehicle, singular
   in the Well Bottom
   movement: compass
@@ -114,7 +114,7 @@ create the Marigold
 `;
 
 const SPARROW = `
-create the Sparrow
+create a Sparrow
   a vehicle, singular
   in the Well Bottom
   movement: flight
@@ -186,7 +186,7 @@ describe('the vehicle kind (ADR-366 D1)', () => {
 
   it('a vehicle line off a vehicle is refused, `carries:` by its own code', () => {
     const codes = errorCodes(story(`
-create the crate
+create a crate
   a container, singular
   in the Well Bottom
   carries: in
@@ -218,7 +218,7 @@ describe('the required lines (ADR-366 D2, D5)', () => {
 
   it('`drive:` on `movement: none` is analysis.vehicle-drive-not-moving', () => {
     const codes = errorCodes(story(`
-create the bathtub
+create a bathtub
   a vehicle, singular
   in the Well Bottom
   movement: none
@@ -237,7 +237,7 @@ create the bathtub
 
   it('`movement: none` with `carries:` compiles to the bare model', () => {
     const ir = compiled(story(`
-create the bathtub
+create a bathtub
   a vehicle, singular
   in the Well Bottom
   movement: none
@@ -394,7 +394,7 @@ describe('rooms aboard and the outside exit (ADR-366 D7)', () => {
   });
 
   it('`openable` on a vehicle with rooms aboard is analysis.vehicle-aboard-openable', () => {
-    expect(errorCodes(story(SPARROW.replace('create the Sparrow\n  a vehicle', 'create the Sparrow\n  a vehicle, openable')))).toContain('analysis.vehicle-aboard-openable');
+    expect(errorCodes(story(SPARROW.replace('create a Sparrow\n  a vehicle', 'create a Sparrow\n  a vehicle, openable')))).toContain('analysis.vehicle-aboard-openable');
   });
 
   it('`to outside` lowers to the outside destination', () => {
@@ -412,7 +412,7 @@ describe('rooms aboard and the outside exit (ADR-366 D7)', () => {
 
   it('`to outside` takes a door and an `exits:` line as any exit does', () => {
     const ir = compiled(story(SPARROW.replace('  west to outside\n', '  exits: west to outside through the outer hatch\n') + `
-create the outer hatch
+create an outer hatch
   a door, singular, openable
 
   A hatch.
@@ -470,7 +470,7 @@ create the Square
 
 describe('the driving statements (ADR-366 D5f)', () => {
   const clause = (body: string, owner = 'the water') => `
-create the lever
+create a lever
   a thing, singular
   in the Well Bottom
 
@@ -546,7 +546,7 @@ define timer tram
 
 describe('the vehicle reads and the anchor (ADR-366 D5, D5c, D5e)', () => {
   const guarded = (condition: string) => `
-create the lever
+create a lever
   a thing, singular
   in the Well Bottom
 
@@ -632,7 +632,7 @@ describe('the parser (ADR-366)', () => {
 
   it('`carries <thing>` without a colon is still start inventory', () => {
     const ir = compiled(story(`
-create the sack
+create a sack
   a thing, singular
   in the Well Bottom
 

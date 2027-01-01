@@ -233,7 +233,7 @@ create the Mid Spine
   the corridor goes on fore. A ladder runs up to the Garden Deck and down to
   the Valve Station.
 
-create the bulkhead door aka bulkhead
+create a bulkhead door aka bulkhead
   a door, singular, openable, starts closed
 
   A slab of grey steel with a window the size of your hand. A gauge beside
@@ -248,7 +248,7 @@ create the bulkhead door aka bulkhead
   on the player opening
     the Aft Section must be filled: bulkhead-held
 
-create the pressure gauge aka gauge, needle, small window, window
+create a pressure gauge aka gauge, needle, small window, window
   a thing, singular, scenery
   in the Mid Spine
 
@@ -261,7 +261,7 @@ create the pressure gauge aka gauge, needle, small window, window
   phrase detail while the Aft Section is filled:
     It is in the green.
 
-create the corridor ladder aka ladder
+create a corridor ladder aka ladder
   a thing, singular, scenery
   in the Mid Spine, the Valve Station and the Garden Deck
 
@@ -275,20 +275,20 @@ create the Garden Deck aka hydroponics, garden
   same way. This is the only place aboard that smells of anything alive. The
   ladder goes down.
 
-create the bean racks aka racks, lettuce, beans, dwarf beans, plants
+create some bean racks aka racks, lettuce, beans, dwarf beans, plants
   a thing, plural, scenery
   in the Garden Deck
 
   They have been making air for the ship since she left port. They do not
   make it fast. A green pipe marked VALVE STATION runs out from under them.
 
-create the green pipe
+create a green pipe
   a thing, singular, scenery
   in the Garden Deck
 
   It carries the garden's air below, when somebody opens the tap.
 
-create the violet lamps aka lamps
+create some violet lamps aka lamps
   a thing, plural, scenery
   in the Garden Deck
 
@@ -302,20 +302,20 @@ create the Valve Station
   marked AFT AIR, and a small green tap is marked GARDEN. A printed card is
   riveted above them. The ladder goes up.
 
-create the printed card aka card
+create a printed card aka card
   a thing, singular, scenery, readable with text "AFT AIR. BEFORE OPENING, SEE THAT EVERY HATCH AFT IS SHUT. AIR GOES WHERE IT CAN."
   in the Valve Station
 
   AFT AIR. BEFORE OPENING, SEE THAT EVERY HATCH AFT IS SHUT. AIR GOES WHERE
   IT CAN.
 
-create the pipes
+create some pipes
   a thing, plural, scenery
   in the Valve Station
 
   Each is stencilled with the part of the ship it feeds.
 
-create the hatch lever aka lever, long lever, lab lever, lamp
+create a hatch lever aka lever, long lever, lab lever, lamp
   a thing, singular, scenery
   in the Valve Station
 
@@ -342,7 +342,7 @@ create the hatch lever aka lever, long lever, lab lever, lamp
     change the lab hatch to open
     change the Aft Section to airless when the Aft Section is filled
 
-create the red wheel aka wheel, big red wheel, aft valve, iron wheel
+create a red wheel aka wheel, big red wheel, aft valve, iron wheel
   a thing, singular, scenery
   in the Valve Station
 
@@ -359,7 +359,7 @@ create the red wheel aka wheel, big red wheel, aft valve, iron wheel
     set pressure to 20 when the lab hatch is closed
     change the Aft Section to filled when the lab hatch is closed
 
-create the green tap aka tap, small green tap, garden valve
+create a green tap aka tap, small green tap, garden valve
   a thing, singular, scenery
   in the Valve Station
   states: shut, run-out
@@ -383,7 +383,7 @@ create the Fore Spine
   The Flight Deck is fore, the captain's cabin is to port, the Chart Room is
   to starboard, and the corridor goes aft.
 
-create the loose paper aka paper
+create a loose paper aka paper
   a thing, singular, scenery
   in the Fore Spine
 
@@ -397,7 +397,7 @@ create the Flight Deck
   Two seats face a wide window. The Comms Nook is to starboard, and the
   corridor is aft.
 
-create the wide window aka window, stars
+create a wide window aka window, stars
   a thing, singular, scenery
   in the Flight Deck
 
@@ -409,7 +409,7 @@ create the wide window aka window, stars
   phrase detail while steady:
     The stars stand still.
 
-create the pilot's controls aka controls, console, seats
+create some pilot's controls aka controls, console, seats
   a thing, plural, scenery
   in the Flight Deck
 
@@ -423,13 +423,13 @@ create the Comms Nook
   A stool, a radio, and a wall of other people's postcards. The Flight Deck
   is to port.
 
-create the radio
+create a radio
   a thing, singular of radios, scenery
   in the Comms Nook
 
   It has sent the distress call. An answer is nine hours off.
 
-create the postcards
+create some postcards
   a thing, plural, scenery
   in the Comms Nook
 
@@ -443,19 +443,19 @@ create the Captain's Cabin
   Petrel, the Halcyon and the Fulmar. The captain's log lies open on a
   narrow desk. The corridor is to starboard.
 
-create the bunk
+create a bunk
   a thing, singular, scenery
   in the Captain's Cabin
 
   You could bounce a coin off the blanket.
 
-create the desk
+create a desk
   a supporter, singular, scenery
   in the Captain's Cabin
 
   A shelf with ambitions.
 
-create the helmet
+create a helmet
   a thing, singular, wearable
   on the desk
 
@@ -476,14 +476,14 @@ create the helmet
   after the player taking_off
     change the ship's voice to watchful
 
-create the captain's log aka log, logbook
+create a captain's log aka log, logbook
   a thing, singular, scenery, readable with text "Changed the lock code the day we sailed. No need to write it down. I say good morning to it every day on my way out."
   in the Captain's Cabin
 
   The last full entry reads: "Changed the lock code the day we sailed. No
   need to write it down. I say good morning to it every day on my way out."
 
-create the three pictures aka pictures, frames
+create some three pictures aka pictures, frames
   a thing, plural, scenery
   in the Captain's Cabin
 
@@ -491,22 +491,22 @@ create the three pictures aka pictures, frames
   highest, then the Fulmar, and the Halcyon is nearest the door. The glass
   over each number is smeared, and some more than others.
 
-create the Petrel aka petrel picture
-  a thing, singular, scenery, proper
+create Petrel aka petrel picture
+  a thing, singular, scenery
   in the Captain's Cabin
 
   A stubby ship with a 6 on her hull. There is one faint fingerprint on the
   glass.
 
-create the Halcyon aka halcyon picture
-  a thing, singular, scenery, proper
+create Halcyon aka halcyon picture
+  a thing, singular, scenery
   in the Captain's Cabin
 
   A long white ship with a 2 on her hull. The glass over the number is worn
   cloudy, as if it had been touched every day for years.
 
-create the Fulmar aka fulmar picture
-  a thing, singular, scenery, proper
+create Fulmar aka fulmar picture
+  a thing, singular, scenery
   in the Captain's Cabin
 
   A grey ship with a 9 on her hull. The glass over the number is dull with
@@ -519,7 +519,7 @@ create the Chart Room
   A round table shows the survey course as a thread of light, and a red spark
   shows how far you have left it. The corridor is to port.
 
-create the round table aka table, chart, course, spark
+create a round table aka table, chart, course, spark
   a thing, singular, scenery
   in the Chart Room
 
@@ -535,7 +535,7 @@ create the Sick Bay
   after the player entering
     phrase captain-has-forgotten-you when the player has seen Captain Ruiz and not Captain Ruiz remembers the player
 
-create the steel cupboard aka cupboard, beds
+create a steel cupboard aka cupboard, beds
   a thing, singular, scenery
   in the Sick Bay
 
@@ -549,7 +549,7 @@ create the Galley
   A table with benches bolted round it. Somebody's breakfast has gone up the
   wall. The berths are to starboard and the corridor is to port.
 
-create the breakfast
+create a breakfast
   a thing, singular, scenery
   in the Galley
 
@@ -563,13 +563,13 @@ create the Berths
   Four bunks behind four curtains. The Washroom is aft and the Galley is to
   port.
 
-create the curtains aka bunks
+create some curtains aka bunks
   a thing, plural, scenery
   in the Berths
 
   Yours is the one with the reading lamp that does not work.
 
-create the harmonica
+create a harmonica
   a thing, singular
   in the Berths
 
@@ -582,13 +582,13 @@ create the Washroom
   One basin, one shower, and a rail where people hang things to dry. The
   berths are fore.
 
-create the drying rail aka rail
+create a drying rail aka rail
   a supporter, singular, scenery
   in the Washroom
 
   A warm steel rail.
 
-create the cooling liner aka liner
+create a cooling liner aka liner
   a thing, singular, wearable
   on the drying rail
 
@@ -618,7 +618,7 @@ create the Aft Spine
   after the player entering
     phrase leak-starts when leaking
 
-create the balance gauge aka gauge
+create a balance gauge aka gauge
   a thing, singular, scenery
   in the Aft Spine
 
@@ -628,7 +628,7 @@ create the balance gauge aka gauge
     phrase gauge-reads with port-side = port-load with starboard-side = starboard-load when tumbling
     phrase gauge-level when steady
 
-create the aft ladder
+create an aft ladder
   a thing, singular, scenery
   in the Aft Spine, the Workshop and the Battery Room
 
@@ -641,7 +641,7 @@ create the Port Hold
   Empty floor, and torn cargo netting. Everything that was stowed here has
   gone. The corridor is to starboard.
 
-create the cargo netting aka netting
+create a cargo netting aka netting
   a thing, singular, scenery
   in the Port Hold and the Starboard Hold
 
@@ -654,26 +654,26 @@ create the Starboard Hold
   The strike threw the stores from both holds into this one, and they have
   fetched up in a heap against the netting. The corridor is to port.
 
-create the water drum aka drum
+create a water drum aka drum
   a thing, singular, store, three-hundred
   in the Starboard Hold
 
   A blue drum of water, stencilled 300 KG. With this little gravity you can
   lift it. Stopping it again is the hard part.
 
-create the seed crate aka crate
+create a seed crate aka crate
   a thing, singular, store, two-hundred
   in the Starboard Hold
 
   A sealed crate of seed, stencilled 200 KG.
 
-create the tool chest aka chest
+create a tool chest aka chest
   a thing, singular, store, two-hundred
   in the Starboard Hold
 
   A steel chest, stencilled 200 KG.
 
-create the core box
+create a core box
   a thing, singular of core boxes, store, one-hundred
   in the Starboard Hold
 
@@ -686,14 +686,14 @@ create the Workshop
   Benches, a vice, and a silhouette on the wall for every tool. The hatch in
   the floor is sprung and will not seal again. The ladder goes down.
 
-create the benches aka vice, silhouettes
+create some benches aka vice, silhouettes
   a thing, plural of bench, scenery
   in the Workshop
 
   Every tool is in its place. Okafor has been here an hour with nothing else
   to do.
 
-create the patch plate aka plate, patch
+create a patch plate aka plate, patch
   a thing, singular
   in the Workshop
 
@@ -703,7 +703,7 @@ create the patch plate aka plate, patch
     refuse when the hole is sealed: plate-is-part-of-hull
 
 create Okafor aka geologist
-  a person, proper, curious
+  a person, curious
   pronouns she
   in the Workshop
   mood nervous
@@ -718,7 +718,7 @@ create Okafor aka geologist
     give the sealant gun to the player
     move to the Galley
 
-create the sealant gun aka gun, sealant
+create a sealant gun aka gun, sealant
   a thing, singular
 
   It squirts a grey foam that sets like iron, so long as it has something to
@@ -731,13 +731,13 @@ create the Battery Room
   Racks of batteries, a third of them dark. The stone went out through the
   wall here, and left a hole. The ladder goes up.
 
-create the batteries
+create some batteries
   a thing, plural of battery, scenery
   in the Battery Room
 
   The dark ones have been shot through as neatly as buttons.
 
-create the hole
+create a hole
   a supporter, singular, scenery, leaky
   in the Battery Room
   holds 1
@@ -764,7 +764,7 @@ create the Stern Passage
   The passage ends here. The lab hatch is to port, the Suit Locker is to
   starboard, and the Engine Room is aft. The Aft Spine is fore.
 
-create the lab hatch
+create a lab hatch
   a door, singular, openable, starts open
 
   A round steel hatch with no handle on this side or the other. It is worked
@@ -783,7 +783,7 @@ create the Engine Room
   The engine is whole, and quiet. It needs air to start, as you do. The way
   out is fore.
 
-create the engine
+create an engine
   a thing, singular, scenery
   in the Engine Room
 
@@ -798,13 +798,13 @@ create the Suit Locker
   is set beside the inner door of the airlock, aft, and the passage is to
   port.
 
-create the hooks
+create some hooks
   a supporter, plural, scenery
   in the Suit Locker
 
   Each has a name over it. Yours is written on tape.
 
-create the captain's suit aka suit, pressure suit
+create a captain's suit aka suit, pressure suit
   a thing, singular, wearable
   on the hooks
 
@@ -819,7 +819,7 @@ create the captain's suit aka suit, pressure suit
     refuse when the player wears the heated gloves: gloves-first
     refuse when the player wears the helmet: helmet-first
 
-create the keypad
+create a keypad
   a thing, singular, scenery
   in the Suit Locker
   states: holding, released
@@ -832,7 +832,7 @@ create the keypad
   phrase detail while the keypad is released:
     The lamp is green.
 
-create the inner door
+create an inner door
   a door, singular, openable, starts closed
 
   A thick door with an eye over it. The eye looks at what you are wearing.
@@ -851,7 +851,7 @@ create the Airlock
   A white closet with a door at each end. The inner door is fore, and the
   outer door leads out.
 
-create the outer door
+create an outer door
   a door, singular, openable, starts closed
 
   A round door with a yellow edge.
@@ -882,7 +882,7 @@ create the Torn Plating
   The hull over the lab is peeled back like a tin. You could go in through
   the tear. The ladder is aft.
 
-create the tear aka peeled hull
+create a tear aka peeled hull
   a thing, singular, scenery
   in the Torn Plating
 
@@ -902,13 +902,13 @@ create your own suit
 
   The hole is about where you would have been.
 
-create the core drawer aka drawer, samples
+create a core drawer aka drawer, samples
   a supporter, singular, scenery
   in the Survey Lab
 
   It has always stuck.
 
-create the tank handle aka handle
+create a tank handle aka handle
   a thing, singular
   on the core drawer
 
@@ -922,13 +922,13 @@ create the Tank Cradle
   The main tank sits in a cradle of struts, white with frost. Its valve is a
   square steel stub. The ladder goes down.
 
-create the main tank aka tank
+create a main tank aka tank
   a thing, singular, scenery
   in the Tank Cradle
 
   Three months of air, all of it on the wrong side of one valve.
 
-create the tank valve aka valve, stub
+create a tank valve aka valve, stub
   a supporter, singular, scenery
   in the Tank Cradle
   holds 1
@@ -945,7 +945,7 @@ create the tank valve aka valve, stub
     win tank-opened when the tank handle is in the tank valve
 
 create Captain Ruiz aka captain
-  a person, proper, very stubborn
+  a person, very stubborn
   pronouns he
   in the Sick Bay
   states, reversible: adrift, clear-headed
@@ -991,7 +991,7 @@ define topics for Captain Ruiz
     phrase captain-new-orders when Captain Ruiz is clear-headed
 
 create Dr Bell aka doctor
-  a person, proper, very honest
+  a person, very honest
   pronouns she
   in the Sick Bay
   states, reversible: composed, clipped, frightened
@@ -1048,7 +1048,7 @@ define topics for Dr Bell
     phrase bell-on-suit
 
 create Ito aka pilot
-  a person, proper, very stubborn, slightly impulsive
+  a person, very stubborn, slightly impulsive
   pronouns he
   in the Flight Deck
   mood angry
@@ -1087,7 +1087,7 @@ define topics for Ito
   about "harmonica":
     phrase ito-on-harmonica
 
-create the heated gloves aka gloves
+create some heated gloves aka gloves
   a thing, plural of heated glove, wearable
 
   Thick grey gloves with a steel ring at each wrist. The rings lock to the
@@ -1160,7 +1160,7 @@ define topics for the ship's voice
     phrase voice-names-captain when the ship's voice is fooled
 
 create Nessa
-  a person, proper
+  a person
   playable
   starts in the Mid Spine
 

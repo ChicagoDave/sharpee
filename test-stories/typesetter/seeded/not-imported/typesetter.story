@@ -27,51 +27,51 @@ create the Paper Store
 
   Paper, floor to ceiling.
 
-create the red case aka case
+create a red case aka case
   a thing, singular
   in the Press Room
 
   A case of capitals.
 
-create the blue case aka case
+create a blue case aka case
   a thing, singular
   in the Press Room
 
   A case of small letters.
 
-create the drawer
+create a drawer
   a container, openable, singular
   in the Press Room
 
   A shallow drawer.
 
-create the letter
+create a letter
   a thing, singular
   in the drawer
 
   A lead letter Q.
 
-create the cap
+create a cap
   a thing, wearable, singular
   in the Press Room
 
   A paper cap.
 
-create the roller
+create a roller
   a thing, singular, inked
   in the Press Room
   states: idle, turning
 
   A roller.
 
-create the brush
+create a brush
   a thing, singular
   in the Press Room
   states: idle, busy
 
   A brush.
 
-create the lever
+create a lever
   a thing, singular, scenery
   in the Press Room
 
@@ -81,7 +81,7 @@ create the lever
     each idle-neighbor
       change the match to wet
 
-create the bell
+create a bell
   a thing, singular, scenery
   in the Press Room
 
@@ -91,7 +91,7 @@ create the bell
     win
 
 create Cara
-  a person, proper
+  a person
   in the Press Room
   mood calm
   knows the fire, witnessed, certain
@@ -100,7 +100,7 @@ create Cara
   A compositor.
 
 create Dora
-  a person, proper
+  a person
   in the Press Room
   mood calm
   spreads nothing
@@ -108,7 +108,7 @@ create Dora
   An apprentice.
 
 create Vey
-  a person, proper
+  a person
   in the Paper Store
   mood calm
 
@@ -118,7 +118,7 @@ create Vey
     say vey-names-price to Orrin
 
 create Orrin
-  a person, proper
+  a person
   in the Paper Store
   mood calm
 

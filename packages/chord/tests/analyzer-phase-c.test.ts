@@ -122,7 +122,7 @@ describe('trait states: cross-trait resolution and the D8 collision gate', () =>
       `${HEADER}define trait feedable\n  states, reversible: hungry, content\n\n` +
         `define trait restless\n  phrases en-US\n    paces:\n      It paces.\n\n` +
         `  on every turn while it is hungry\n    phrase paces\n\n` +
-        `create the llama\n  a thing, singular, scenery\n  feedable\n  restless\n\ncreate Alex\n  a person\n  playable\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`,
+        `create a llama\n  a thing, singular, scenery\n  feedable\n  restless\n\ncreate Alex\n  a person\n  playable\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`,
     );
     expect(errors).toEqual([]);
   });
@@ -174,7 +174,7 @@ describe('owner-scoped inline phrases (Phase C P3)', () => {
   const result = compile(
     `${HEADER}create the Den\n  a room\n\n  A den.\n\n` +
       `  after the player entering\n    phrase confession\n      The den confesses.\n\n` +
-      `create the snake\n  a thing, singular, scenery\n  in the Den\n\n  after the player entering\n    phrase confession\n      The snake confesses.\n\n` +
+      `create a snake\n  a thing, singular, scenery\n  in the Den\n\n  after the player entering\n    phrase confession\n      The snake confesses.\n\n` +
       `create Alex\n  a person\n  playable\n  starts in the Den\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`,
   );
 

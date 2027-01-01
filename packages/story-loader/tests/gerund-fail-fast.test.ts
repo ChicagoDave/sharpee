@@ -69,7 +69,7 @@ describe('D5 gerund fail-fast (ADR-228)', () => {
 
   A shed.
 
-create the biscuit
+create a biscuit
   a thing, singular
   in the Shed
 
@@ -87,7 +87,7 @@ create the biscuit
 
   A shed.
 
-create the basket
+create a basket
   a thing, singular
   in the Shed
 
@@ -108,7 +108,7 @@ create the Shed
 
   A shed.
 
-create the lolly
+create a lolly
   a thing, singular, lickable
   in the Shed
 
@@ -123,7 +123,7 @@ create the Shed
 
   A shed.
 
-create the badger
+create a badger
   a thing, singular
   in the Shed
 
@@ -144,7 +144,7 @@ create the Shed
 
   A shed.
 
-create the badger
+create a badger
   a thing, singular
   in the Shed
 
@@ -168,7 +168,7 @@ create the badger
   after the player entering
     phrase nope
 
-create the note
+create a note
   a thing, singular
   in the Shed
 

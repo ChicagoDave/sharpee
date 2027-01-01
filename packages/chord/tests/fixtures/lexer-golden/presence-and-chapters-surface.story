@@ -100,7 +100,7 @@ create the wandering mercenaries
     interrupt search
 
 create Tobias aka the grocer, groundskeeper
-  a person, proper
+  a person
   pronouns he
   in the Market Square
   states: calm, alarmed
@@ -129,13 +129,13 @@ create the wizard
     go east
     say wizard-gloats
 
-create the brass key
+create a brass key
   a thing, singular
   in the Alley
 
   A brass key, warm to the touch.
 
-create the pear
+create a pear
   a thing, singular
   in the Market Square
 

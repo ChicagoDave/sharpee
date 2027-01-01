@@ -73,7 +73,7 @@ create the Market
   phrase detail while after market:
     The market is behind you.
 
-create the apples
+create an apples
   a thing, singular, scenery
   in the Market
 

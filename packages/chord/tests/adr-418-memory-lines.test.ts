@@ -37,7 +37,7 @@ create the Yard
 
   A yard.
 
-create the brass key
+create a brass key
   a thing, singular
   in the Yard
 ${lines(key)}
@@ -47,7 +47,7 @@ ${lines(key)}
     ${does}
 
 create Ann
-  a person, proper
+  a person
   playable
   starts in the Yard
 ${lines(ann)}
@@ -82,7 +82,7 @@ describe('a person\'s `remembers` lines', () => {
     const ann = entity({ ann: ['remembers for 12 turns', 'remembers the brass key', 'remembers the Yard', 'remembers the player'] }, 'ann');
     expect(ann.memory).toEqual({ turns: 12, subjects: ['brass-key', 'yard', 'player'] });
     expect(ann.character).toBeUndefined();
-    expect(ann.traits.map((trait) => trait.name)).toEqual(['proper']);
+    expect(ann.traits).toEqual([]);
   });
 
   it('may be left out, and one turn reads as `1 turn`', () => {

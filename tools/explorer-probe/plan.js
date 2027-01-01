@@ -458,7 +458,7 @@ function successors(model, s) {
     for (const carried of s.has) {
       const c = model.entities.get(carried);
       if (!c || carried === id) continue;
-      if (!(e.kinds || []).some((k) => k.name === 'person') && !traits.has('proper')) continue;
+      if (!(e.kinds || []).some((k) => k.name === 'person') && e.article !== null) continue;
       propose('give ' + (c.name || carried) + ' to ' + name, (n) => {
         n.has.delete(carried);
         return fire(n, 'giving', id);

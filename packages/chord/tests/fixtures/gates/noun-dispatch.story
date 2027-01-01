@@ -5,7 +5,7 @@ story
   id: gate-noun-dispatch
   story-version: 0.0.1
 
-create the narrator
+create a narrator
   a thing, singular
   states, reversible: listening, finished
 
@@ -14,27 +14,27 @@ create the Pawnshop
 
   A narrow pawnshop with a glass counter.
 
-create the brass lamp
+create a brass lamp
   a thing, singular
   in the Pawnshop
   states: shelved, priced
 
   A dented brass lamp.
 
-create the silver spoon
+create a silver spoon
   a thing, singular
   in the Pawnshop
   states: shelved, priced
 
   A tarnished silver spoon.
 
-create the glass eye
+create a glass eye
   a thing, singular
   in the Pawnshop
 
   A glass eye that stares at nothing.
 
-create the tin cup
+create a tin cup
   a thing, singular
   in the Pawnshop
   states: dull, shiny
@@ -44,7 +44,7 @@ create the tin cup
   on the player polishing
     phrase polished
 
-create the display case
+create a display case
   a thing, singular, scenery
   in the Pawnshop
 

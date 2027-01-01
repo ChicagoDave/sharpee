@@ -33,7 +33,7 @@ before the game starts
 
 define sound chime from "chime.ogg"
 
-create the bell
+create a bell
   a thing, singular
   in the Yard
 
@@ -47,7 +47,7 @@ create the bell
   after the player examining
     emit yard-bell-seen
 
-create the clock
+create a clock
   a thing, singular
   in the Yard
 

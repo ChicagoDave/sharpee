@@ -35,7 +35,7 @@ create the Vault
 
   A vault.
 
-create the strongbox
+create a strongbox
   a container, singular
   in the Vault
   openable, lockable with the brass key
@@ -53,7 +53,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the brass key
+create a brass key
   a thing, singular
 
   A small brass key.

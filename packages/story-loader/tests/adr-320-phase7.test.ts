@@ -46,13 +46,13 @@ const SOURCE =
   // unmodeled-PC no-change leg (D7) is asserted here instead.
   'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create Kemp\n' +
-  '  a person, proper\n' +
+  '  a person\n' +
   '  in the Hall\n' +
   '  mood cheerful\n' +
   '  knows the falling-out, witnessed\n\n' +
   '  The clown.\n\n' +
-  'create the Warden\n' +
-  '  a person, proper\n' +
+  'create Warden\n' +
+  '  a person\n' +
   '  in the Cell\n' +
   '  mood calm\n\n' +
   '  The warden.\n\n' +

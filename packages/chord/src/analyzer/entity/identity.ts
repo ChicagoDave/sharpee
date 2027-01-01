@@ -1,10 +1,10 @@
 /**
- * identity.ts — the block's `proper` and `pronouns` lines.
+ * identity.ts — the block's article and its `pronouns` line.
  *
- * `proper` composes on any block — a place, a shop, an institution is a name
- * as much as a person is — but never conditionally: identity is not turn
- * state, and `proper while …` is reported here so the author reads the
- * specific reason. `pronouns <word>` is a person line, at most one, and the
+ * The article on the `create` line is the one printed, so `proper` is refused
+ * here with what to write now. A person created with `the` gets a warning that
+ * says what will be printed, because "the zookeeper" is easy to write and "a
+ * zookeeper" may be what was meant. `pronouns <word>` is a person line, at most one, and the
  * word must be one of the standard four or a `define pronouns` set; no
  * default is injected when the line is absent.
  *
@@ -12,10 +12,11 @@
  * Owner context: @sharpee/chord analyzer (language frontend; browser-safe).
  *
  * References:
- * - ADR-242 D1 as extended by GH #342 — `proper` on any block, unconditional.
+ * - ADR-423 change 1 — the article is printed as written; `proper` goes.
  * - ADR-242 D5 and Q-2 — `pronouns`, person-only, no injected default.
  */
 import { PRONOUN_WORDS } from '../../catalog.js';
+import { removedFormMessage } from '../../removed-forms.js';
 import type { EntityLineBuilder } from './context.js';
 
 export const identityBuilder: EntityLineBuilder = {
@@ -23,21 +24,18 @@ export const identityBuilder: EntityLineBuilder = {
   requires: [],
   build(decl, entity, context) {
     const { isPerson } = entity;
-    // ADR-242 D1 as extended by GH #342 (David, 2026-08-30): `proper`
-    // composes on ANY create block — a place-as-scenery, a shop, an
-    // institution is a name as much as a person is. The person-only gate
-    // is retired; the unconditional gate stays (identity is not turn
-    // state), an analyzer diagnostic so the author reads the specific
-    // reason, not the loader's generic conditional-composition error.
+    const name = decl.name.words.join(' ');
     for (const comp of decl.compositions) {
       if (comp.article || comp.words.join(' ').toLowerCase() !== 'proper') continue;
-      if (comp.condition) {
-        context.diagnostics.error(
-          'analysis.proper-conditional',
-          'Identity is not conditional — `proper while …` is not supported; a name is proper or it is not.',
-          comp.span,
-        );
-      }
+      context.diagnostics.error('analysis.removed-proper', removedFormMessage('analysis.removed-proper', name), comp.span);
+    }
+    if (isPerson && decl.name.article === 'the') {
+      const written = /^[aeiou]/i.test(name) ? 'an' : 'a';
+      context.diagnostics.warning(
+        'analysis.person-created-with-the',
+        `This person is printed as "the ${name}" everywhere, in lists too. To print "${written} ${name}" where a story first names them, write \`create ${written} ${name}\`; for a name with no article, write \`create ${name}\`.`,
+        decl.name.span,
+      );
     }
 
     // ADR-242 D5: `pronouns <word>` — person-only, at most one line, and

@@ -28,13 +28,13 @@ create the Top of the Well
 
   The top of the well, open to the sky.
 
-create the water
+create a water
   a thing, singular
   in the Well Bottom
 
   A pool of clear water.
 
-create the bucket
+create a bucket
   a vehicle, singular
   in the Well Bottom
   movement: line
@@ -71,7 +71,7 @@ create the Terminus
 
   The end of the tram line.
 
-create the tram car
+create a tram car
   a vehicle, singular
   in the Depot
   movement: line
@@ -83,7 +83,7 @@ create the tram car
 
   An open tram car with a brake lever.
 
-create the brake aka lever, brake lever
+create a brake aka lever, brake lever
   a thing, singular, pushable
   in the tram car
 
@@ -114,7 +114,7 @@ create the Upper Station
 
   The upper station of the funicular.
 
-create the funicular
+create a funicular
   a vehicle, singular
   in the Lower Station
   movement: line
@@ -126,7 +126,7 @@ create the funicular
 
   A funicular car.
 
-create the cable switch aka switch
+create a cable switch aka switch
   a thing, singular, pushable
   in the funicular
 
@@ -176,7 +176,7 @@ create the Shoal
 
   A shoal, too shallow for a keel.
 
-create the Marigold
+create a Marigold
   a vehicle, singular
   in the Harbour
   movement: compass
@@ -187,7 +187,7 @@ create the Marigold
 
   A barque with a tiller and an anchor.
 
-create the anchor
+create an anchor
   a thing, singular, pullable
   in the Marigold
 
@@ -238,7 +238,7 @@ create the Footpath
 
   A footpath between hedges.
 
-create the car
+create a car
   a vehicle, singular
   in the Garage
   movement: streets
@@ -261,7 +261,7 @@ create the Orbit Station
 
   A station in orbit.
 
-create the Sparrow
+create a Sparrow
   a vehicle, singular
   in the Pad
   movement: flight

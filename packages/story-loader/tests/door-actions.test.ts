@@ -60,19 +60,19 @@ create the Hall
 
   A long hall.
 
-create the oak door
+create an oak door
   a door, singular, lockable with the brass key
 
   A heavy oak door.
 
-create the chest
+create a chest
   a container, singular
   in the Kitchen
   openable, lockable
 
   A pine chest.
 
-create the brass key
+create a brass key
   a thing, singular
 
   A small brass key.

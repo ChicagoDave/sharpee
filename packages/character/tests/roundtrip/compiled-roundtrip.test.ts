@@ -38,16 +38,16 @@ const SOURCE =
   'define phrase menace-lifted\n  The pressure eases.\n\n' +
   'create the Kitchen\n  a room\n\n  A kitchen.\n\n' +
   'create Alex\n  a person\n  playable\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
-  'create the kitchen knife\n  a thing, singular of kitchen knives\n  in the Kitchen\n\n  A knife.\n\n' +
+  'create a kitchen knife\n  a thing, singular of kitchen knives\n  in the Kitchen\n\n  A knife.\n\n' +
   'create Greta\n' +
-  '  a person, proper\n' +
+  '  a person\n' +
   '\n' +
   '  influence seduction, passive, proximity\n' +
   '    makes mood confused\n' +
   '\n' +
   '  A woman.\n\n' +
-  'create the Colonel\n' +
-  '  a person, proper, very watchful, cruel\n' +
+  'create Colonel\n' +
+  '  a person, very watchful, cruel\n' +
   '  mood haunted\n' +
   '  feels wary of the player\n' +
   '  feels devoted to Greta\n' +

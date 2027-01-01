@@ -5,14 +5,14 @@ create the Accounts Office
 
   Two desks, an adding machine, and a gas fire with one bar lit. The flour ledger is open under the lamp, and somebody has been copying it out. The landing is west.
 
-create the flour ledger aka ledger, adding machine, lamp, gas fire, desks
+create a flour ledger aka ledger, adding machine, lamp, gas fire, desks
   a thing, singular, scenery, readable
   in the Accounts Office
 
   Forty sacks of rye that nobody baked. Beside the last of them Shireen has written NO and underlined it twice.
 
 create Shireen
-  a person, proper, accusable
+  a person, accusable
   pronouns she
   in the Accounts Office
   mood nervous

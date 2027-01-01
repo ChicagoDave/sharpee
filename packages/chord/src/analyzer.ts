@@ -107,6 +107,7 @@ import { CHARACTER_MANIFEST } from './character-manifest.js';
 import { memoryNotPersonMessage, memorySubjectMessage } from './memory-words.js';
 import { HELD_LINE_WORDS } from './who-speaks-words.js';
 import { nearest } from './edit-distance.js';
+import { nameInSentence } from './name-in-sentence.js';
 import { removedFormMessage } from './removed-forms.js';
 import { assignClauseIds, assignRowIds } from './clause-ids.js';
 import { normalizeTopic } from './analyzer/topic.js';
@@ -524,10 +525,9 @@ function writtenName(ref: NameRef): string {
   return [ref.article, ...ref.words].filter((w): w is string => !!w).join(' ');
 }
 
-/** The entity's name as the author wrote it (`the Grocery Stall`), for fix-its. */
+/** The entity's name as a sentence uses it (`the Grocery Stall`), for fix-its. */
 function entityDisplayName(sym: EntitySymbol): string {
-  const n = sym.decl.name;
-  return [n.article, ...n.words].filter((w): w is string => !!w).join(' ');
+  return nameInSentence(sym.decl.name.article, sym.decl.name.words.join(' '));
 }
 
 /** A value expression's words as written, for quoting heads in diagnostics. */
@@ -970,6 +970,8 @@ export class Analyzer {
   private storyStates: string[] = [];
   /** trait name → trait-declared states (ratchet D8). */
   private traitStates = new Map<string, string[]>();
+  /** Each declared trait's fields that hold a thing, as the words of their names (ADR-423 change 3). */
+  private traitNameFields = new Map<string, string[][]>();
   /** trait name → its `states:` line permits back-transitions (D4). */
   private traitReversible = new Map<string, boolean>();
   /**
@@ -3986,6 +3988,7 @@ export class Analyzer {
         // — a second `define trait guard` used to compile, the later block
         // silently winning wherever the two disagreed.
         this.registerUnique('trait', decl.name, decl.span, 'analysis.duplicate-trait');
+        this.traitNameFields.set(decl.name.toLowerCase(), decl.data.filter((f) => f.type === 'entity').map((f) => f.name));
         this.traitNames.add(decl.name);
         for (const field of decl.data) {
           // Trait data fields resolve in value positions — the reserved-
@@ -5044,6 +5047,14 @@ export class Analyzer {
 
   // ------------------------------------------------------------- entities
 
+  /** See `EntityBuildContext.nameSettingsOf`. */
+  private nameSettingsOf(word: string): readonly (readonly string[])[] {
+    const declared = this.traitNameFields.get(word);
+    if (declared) return declared;
+    const takesOneThing = Object.values(STDLIB_MANIFEST.settingSchema[word] ?? {}).includes('entity-ref');
+    return takesOneThing ? [[]] : [];
+  }
+
   /**
    * ADR-310 D2: route a bare composition that reads as a personality
    * adjective into character data. Returns true when the composition was
@@ -5781,6 +5792,7 @@ export class Analyzer {
           formRules: STDLIB_MANIFEST.locales[DEFAULT_LOCALE].formRules,
           nameStopwords: STDLIB_MANIFEST.locales[DEFAULT_LOCALE].nameStopwords,
         },
+        nameSettingsOf: (word) => this.nameSettingsOf(word),
         resolveEntityId: (ref) => this.resolveEntityId(ref),
         resolveEntityIdSilent: (ref) => this.findEntitySilent(ref)?.id ?? null,
         vehicles: this.vehicles,

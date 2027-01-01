@@ -114,7 +114,7 @@ create the Hall
 
   A hall.
 
-create the jar
+create a jar
   a thing, singular
   in the Hall
 
@@ -123,7 +123,7 @@ create the jar
   after the player examining
     phrase turned with thing = the jar
 
-create the box
+create a box
   a thing, singular
   in the Hall
 
@@ -132,7 +132,7 @@ create the box
   after the player examining
     phrase voiced
 
-create the tap
+create a tap
   a thing, singular, scenery
   in the Hall
 
@@ -141,7 +141,7 @@ create the tap
   after the player examining
     phrase loose
 
-create the clock
+create a clock
   a thing, singular
   in the Hall
 
@@ -150,7 +150,7 @@ create the clock
   after the player examining
     phrase sparing with thing = the clock
 
-create the lamp
+create a lamp
   a thing, singular
   in the Hall
 
@@ -159,7 +159,7 @@ create the lamp
   after the player examining
     phrase broken-lines with thing = the lamp
 
-create the latch
+create a latch
   a thing, singular, scenery
   in the Hall
 
@@ -168,14 +168,14 @@ create the latch
   after the player examining
     phrase half-bound
 
-create the drum
+create a drum
   a thing, singular, shakeable
   in the Hall
 
   A drum.
 
 
-create the kettle
+create a kettle
   a thing, singular
   in the Hall
 

@@ -34,7 +34,7 @@ create Alex
 
   You.
 
-create the sorting machine
+create a sorting machine
   a thing, singular, scenery
   in the Specimen Room
 
@@ -58,7 +58,7 @@ function ir(source: string): StoryIR {
 
 describe('attached to (ADR-373 D1)', () => {
   it('lowers to the `attached` adjective carrying the anchor as its entity value', () => {
-    const compiled = ir(story(`create the route placard
+    const compiled = ir(story(`create a route placard
   a thing, singular, attached to the sorting machine, detachable
   in the Specimen Room
 
@@ -71,7 +71,7 @@ describe('attached to (ADR-373 D1)', () => {
   });
 
   it('refuses `attached` with no `to <the thing>`', () => {
-    expect(codes(story(`create the route placard
+    expect(codes(story(`create a route placard
   a thing, singular, attached
   in the Specimen Room
 
@@ -80,7 +80,7 @@ describe('attached to (ADR-373 D1)', () => {
   });
 
   it('refuses an anchor that names no entity', () => {
-    expect(codes(story(`create the route placard
+    expect(codes(story(`create a route placard
   a thing, singular, attached to the hull
   in the Specimen Room
 
@@ -89,7 +89,7 @@ describe('attached to (ADR-373 D1)', () => {
   });
 
   it('refuses `detachable` without `attached to`', () => {
-    expect(codes(story(`create the route placard
+    expect(codes(story(`create a route placard
   a thing, singular, detachable
   in the Specimen Room
 
@@ -100,13 +100,13 @@ describe('attached to (ADR-373 D1)', () => {
 
 describe('breakable and fragile (ADR-373 D2, D4, D7)', () => {
   it('lowers `breakable, fragile` and `starts broken` to the trait words and the pairing', () => {
-    const compiled = ir(story(`create the specimen jar
+    const compiled = ir(story(`create a specimen jar
   a container, singular, breakable, fragile
   in the Specimen Room
 
   A jar.
 
-create the cracked lens
+create a cracked lens
   a thing, singular, breakable, starts broken
   in the Specimen Room
 
@@ -119,7 +119,7 @@ create the cracked lens
   });
 
   it('refuses `fragile` without `breakable`', () => {
-    expect(codes(story(`create the specimen jar
+    expect(codes(story(`create a specimen jar
   a container, singular, fragile
   in the Specimen Room
 
@@ -128,7 +128,7 @@ create the cracked lens
   });
 
   it('refuses `starts broken` without `breakable`', () => {
-    expect(codes(story(`create the cracked lens
+    expect(codes(story(`create a cracked lens
   a thing, singular, starts broken
   in the Specimen Room
 
@@ -137,7 +137,7 @@ create the cracked lens
   });
 
   it('reports a declared `whole, broken` state set as shadowing breakable', () => {
-    const result = compile(story(`create the vase
+    const result = compile(story(`create a vase
   a thing, singular
   in the Specimen Room
   states: whole, broken
@@ -152,7 +152,7 @@ create the cracked lens
 
 describe('broken and attached as state adjectives (ADR-373 D1, D2)', () => {
   it('reads `is broken` and `is attached` on a thing that declares no states', () => {
-    expect(codes(story(`create the specimen jar
+    expect(codes(story(`create a specimen jar
   a container, singular, breakable
   in the Specimen Room
 
@@ -161,7 +161,7 @@ describe('broken and attached as state adjectives (ADR-373 D1, D2)', () => {
   after the player examining while the specimen jar is broken
     phrase shards
 
-create the route placard
+create a route placard
   a thing, singular, attached to the sorting machine
   in the Specimen Room
 
@@ -175,7 +175,7 @@ create the route placard
 
 describe('the breaking clause (ADR-373 D3)', () => {
   it('compiles `after the player breaking` on a breakable thing', () => {
-    const compiled = ir(story(`create the specimen jar
+    const compiled = ir(story(`create a specimen jar
   a container, singular, breakable, fragile
   in the Specimen Room
 
@@ -189,7 +189,7 @@ describe('the breaking clause (ADR-373 D3)', () => {
   });
 
   it('refuses `on the player breaking`, naming the after form', () => {
-    const result = compile(story(`create the specimen jar
+    const result = compile(story(`create a specimen jar
   a container, singular, breakable
   in the Specimen Room
 
@@ -206,7 +206,7 @@ describe('the breaking clause (ADR-373 D3)', () => {
 
 describe('tying with a counterpart (ADR-373 D6)', () => {
   it('compiles `on the player tying to <the anchor>`', () => {
-    expect(codes(story(`create the mooring line
+    expect(codes(story(`create a mooring line
   a thing, singular
   in the Specimen Room
 

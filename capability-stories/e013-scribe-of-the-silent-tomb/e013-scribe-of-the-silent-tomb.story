@@ -235,7 +235,7 @@ create the Workmen's Huts
   Low huts of piled stone, roofed with palm. The crew's grain store is north,
   behind a hanging reed mat, and a goat track goes up the cliff.
 
-create the reed mat aka mat
+create a reed mat aka mat
   a door, singular
 
   A mat of split reed, tied across the doorway with the foreman's own knot.
@@ -399,7 +399,7 @@ create the Hall of Gates
   and all the same height, so that the picture alone does not say who comes
   first.
 
-create the cedar gate
+create a cedar gate
   a door, singular
 
   Cedar from over the sea, with a bolt as thick as my wrist.
@@ -453,32 +453,32 @@ create the Sand Room
   holds up each end of it, one east and one west. A sand text is cut in the
   wall above.
 
-create the practice board aka board, whitened board
+create a practice board aka board, whitened board
   a supporter, singular, scenery
   in the Draughtsmen's Room
 
   A whitened board where the master draws for people who are slow. There are
   three signs on it today.
 
-create the leaf sign aka leaf
+create a leaf sign aka leaf
   a thing, singular of leaf signs, taught-sign
   on the practice board
 
   A tall narrow door leaf with its pivots, drawn on the practice board.
 
-create the arms sign
+create an arms sign
   a thing, singular of arms signs, taught-sign
   on the practice board
 
   Two arms spread wide, with open hands and nothing in them.
 
-create the balance sign
+create a balance sign
   a thing, singular, taught-sign
   on the practice board
 
   A post, a beam, and a pan hanging from each end.
 
-create the well text
+create a well text
   a thing, singular, scenery, readable, inscribed with sign the arms sign
   in the Well Chamber
 
@@ -490,7 +490,7 @@ create the well text
     and still damp, I can make out the edge of two spread arms underneath. For a
     while this wall said that he shall not.
 
-create the sand text
+create a sand text
   a thing, singular, scenery, readable, inscribed with sign the balance sign
   in the Sand Room
 
@@ -508,7 +508,7 @@ create the sand text
 
 define condition arms-known: the arms sign is in the potsherd
 
-create the offering text
+create an offering text
   a thing, singular, scenery, mendable
   in the Offering Niche
   states: forged, exposed, mended
@@ -519,7 +519,7 @@ create the offering text
     phrase offering-true when arms-known and the offering text is mended
     change the offering text to exposed when arms-known and the offering text is forged
 
-create the gate text
+create a gate text
   a thing, singular, scenery, readable, inscribed with sign the leaf sign
   in the Lower Corridor
 
@@ -548,13 +548,13 @@ define action filling
   the target must be reachable
   otherwise refuse holds-no-water
 
-create the cistern
+create a cistern
   a thing, singular, scenery
   in the Water Station
 
   Cool, dark, and guarded by nobody but the donkeys.
 
-create the water jar aka jar
+create a water jar aka jar
   a thing, singular, fillable
   in the Draughtsmen's Room
   states: dry, full
@@ -568,7 +568,7 @@ create the water jar aka jar
     the water jar must be full: jar-is-dry
 
 create Khaemwaset aka master, scribe
-  a person, proper, honest, stubborn, devout
+  a person, honest, stubborn, devout
   pronouns he
   in the Draughtsmen's Room
   mood calm
@@ -631,7 +631,7 @@ define exchange the-leaf-question for Khaemwaset, blocking
     phrase leaf-wrong
     then asks the-leaf-question
 
-create the firepot aka coal, cup, cord
+create a firepot aka coal, cup, cord
   a thing, singular
 
   A lidded clay cup with a live coal in it, wrapped in wet cord so that I can
@@ -641,7 +641,7 @@ create the firepot aka coal, cup, cord
     refuse still-needed
 
 create Meryet aka painter
-  a person, proper, honest, loyal, remorseful, wants-nothing
+  a person, honest, loyal, remorseful, wants-nothing
   pronouns she
   in the Pillared Hall
   mood calm
@@ -695,7 +695,7 @@ define manner for Meryet
     beat "She looks up at her stars and down again."
 
 create Merneb aka foreman
-  a person, proper, vain, very impulsive, cunning, touchy, wants-nothing
+  a person, vain, very impulsive, cunning, touchy, wants-nothing
   pronouns he
   in the Workmen's Huts
   mood content
@@ -738,7 +738,7 @@ define greetings for Merneb
     phrase merneb-again
 
 create Nebnefer aka doorkeeper
-  a person, proper, devout, stubborn, wants-nothing
+  a person, devout, stubborn, wants-nothing
   pronouns he
   in the Hall of Gates
   mood calm
@@ -781,127 +781,127 @@ define manner for Nebnefer
   when not Nebnefer is satisfied:
     beat "He strikes the floor once with his staff."
 
-create the cliff aka rock, white rock
+create a cliff aka rock, white rock
   a thing, singular of cliffs, scenery
   in the Valley
 
   White limestone, split by the heat, and too bright to look at for long.
 
-create the path aka track, goat track, gravel
+create a path aka track, goat track, gravel
   a thing, singular, scenery
   in the Valley
 
   Trodden by the crew every morning and every night.
 
-create the donkeys
+create some donkeys
   a thing, plural, scenery
   in the Water Station
 
   They have carried water since before dawn and have no opinions left.
 
-create the low huts aka huts, roofs, palm
+create some low huts aka huts, roofs, palm
   a thing, plural, scenery
   in the Workmen's Huts
 
   Stone below and palm above. The men sleep here all week and go home on the tenth day.
 
-create the sacks aka barley, rings
+create some sacks aka barley, rings
   a thing, plural, scenery
   in the Grain Store
 
   Barley for the crew. The pale rings beside them are wider than these sacks.
 
-create the white dust
+create a white dust
   a thing, singular of white dusts, scenery
   in the Cut Court
 
   It has been walked into a path of its own, going west.
 
-create the copper mirror
+create a copper mirror
   a thing, singular, scenery
   in the First Doorway
 
   A polished copper sheet on a stand. A boy comes every hour to turn it after the sun.
 
-create the bowls of colour aka ochre, pigment, blue, bowls
+create some bowls of colour aka ochre, pigment, blue, bowls
   a thing, plural of bowl of colour, scenery
   in the Pigment Room
 
   The blue is made in a furnace and costs more than I do.
 
-create the deep shaft aka shaft
+create a deep shaft aka shaft
   a thing, singular, scenery
   in the Well Chamber
 
   I drop a chip in, and have time to wonder about it before it lands.
 
-create the planks
+create some planks
   a thing, plural, scenery
   in the Well Chamber
 
   Two planks, side by side, worn pale in the middle.
 
-create the pillars aka wet pillar
+create some pillars aka wet pillar
   a thing, plural, scenery
   in the Pillared Hall
 
   Square, white, and taller than any tree in my village. One is still wet.
 
-create the ceiling aka stars, star, painted night
+create a ceiling aka stars, star, painted night
   a thing, singular, scenery
   in the Pillared Hall and the Descending Stair
 
   Dark blue, and full of yellow stars with five arms each.
 
-create the steps aka stair, stairs
+create some steps aka stair, stairs
   a thing, plural, scenery
   in the Descending Stair
 
   Cut by several men who did not talk to each other.
 
-create the cracked rock aka bad rock
+create a cracked rock aka bad rock
   a thing, singular, scenery
   in the Unfinished Room
 
   It comes away in the hand like stale bread.
 
-create the stone coffin aka coffin, lid, sarcophagus
+create a stone coffin aka coffin, lid, sarcophagus
   a thing, singular, scenery
   in the Burial Chamber
 
   Red granite, polished until my lamp stands in it. It is empty until tonight.
 
-create the painted walls
+create some painted walls
   a thing, plural, scenery
   in the Burial Chamber
 
   Gold and red, and not one false sign that I can find. Meryet has been here before me.
 
-create the empty shelves
+create some empty shelves
   a thing, plural of empty shelf, scenery
   in the Treasury
 
   Linen, says the word under one of them. I have to take the rest on trust.
 
-create the broom marks aka marks
+create some broom marks aka marks
   a thing, plural, scenery
   in the Annexe
 
   Someone walked out backwards, sweeping, so as to leave no footprints.
 
-create the hanging slab aka slab
+create a hanging slab aka slab
   a thing, singular, scenery
   in the Slab Passage and the Sand Room
 
   One stone, longer than two men, held in grooves cut down the walls.
 
-create the stool aka staff
+create a stool aka staff
   a thing, singular, scenery
   in the Hall of Gates
 
   A folding stool, and a staff worn thin where two hands go.
 
-create the guardians
+create some guardians
   a thing, plural, scenery
   in the Hall of Gates
 
@@ -909,8 +909,8 @@ create the guardians
   holds a knife in each hand. The third is a woman with her mouth open and the
   dark going into it. Beside each there is a space, but no number.
 
-create the Wakeful One aka wakeful
-  a thing, singular, proper, scenery, guardian
+create Wakeful One aka wakeful
+  a thing, singular, scenery, guardian
   in the Hall of Gates
 
   His eyes are painted open on every side of his head.
@@ -918,8 +918,8 @@ create the Wakeful One aka wakeful
   after the player naming
     emit wakeful-named
 
-create the Knife Bearer aka knife
-  a thing, singular, proper, scenery, guardian
+create Knife Bearer aka knife
+  a thing, singular, scenery, guardian
   in the Hall of Gates
 
   A red man with a knife in each hand.
@@ -928,7 +928,7 @@ create the Knife Bearer aka knife
     emit knife-named
 
 create She Who Swallows Shadows aka swallower, shadows
-  a thing, singular, proper, scenery, guardian
+  a thing, singular, scenery, guardian
   in the Hall of Gates
 
   Her mouth is open, and the painted dark runs into it like water.
@@ -937,7 +937,7 @@ create She Who Swallows Shadows aka swallower, shadows
     emit shadows-named
 
 create Huy aka carver
-  a person, proper, cowardly, honest, remorseful, wants-nothing
+  a person, cowardly, honest, remorseful, wants-nothing
   pronouns he
   in the Carvers' Bay
   mood nervous
@@ -969,14 +969,14 @@ define manner for Huy
     beat "He wipes his hands, and then wipes them again."
     beat "He looks past me at the door."
 
-create the tool chest aka chest, box
+create a tool chest aka chest, box
   a container, singular, scenery, openable, starts open
   in the Carvers' Bay
 
   A long box for the bronze chisels. Each man scratches his own mark on his
   handles, so that nobody goes home with another man's edge.
 
-create the nicked chisel
+create a nicked chisel
   a thing, singular
   in the tool chest
 
@@ -990,19 +990,19 @@ create the nicked chisel
   on the player giving to Khaemwaset
     refuse still-needed
 
-create the broad chisel
+create a broad chisel
   a thing, singular
   in the tool chest
 
   A hare is scratched on the handle. The edge is straight and bright.
 
-create the narrow chisel
+create a narrow chisel
   a thing, singular
   in the tool chest
 
   A lotus is scratched on the handle. The edge is worn but whole.
 
-create the tally ostracon aka tally
+create a tally ostracon aka tally
   a thing, singular of tally ostraca, readable
   on the ledge stone
   states: dusty, read
@@ -1011,13 +1011,13 @@ create the tally ostracon aka tally
     change the tally ostracon to read
     phrase tally-says
 
-create the ledge stone aka stone
+create a ledge stone aka stone
   a supporter, singular, scenery
   in the Cliff Ledge
 
   A flat stone, warm, at the right height for a man doing sums.
 
-create the grain sack
+create a grain sack
   a thing, singular
   in the Unfinished Room
   states: unnoticed, known
@@ -1032,7 +1032,7 @@ create the grain sack
     change the grain sack to known
     phrase sack-understood, once
 
-create the mallet
+create a mallet
   a thing, singular
 
   Acacia wood, dark with one man's hand. It has been used for foundations.
@@ -1040,7 +1040,7 @@ create the mallet
   on the player giving to Khaemwaset
     refuse still-needed
 
-create the basket
+create a basket
   a thing, singular
   in the Sand Room
 
@@ -1049,7 +1049,7 @@ create the basket
   on the player giving to Khaemwaset
     refuse still-needed
 
-create the east bed aka east plug, east sand
+create an east bed aka east plug, east sand
   a thing, singular, scenery, sand-bed
   in the Sand Room
 
@@ -1063,7 +1063,7 @@ create the east bed aka east plug, east sand
   phrase detail while the east bed is spent:
     It is empty.
 
-create the west bed aka west plug, west sand
+create a west bed aka west plug, west sand
   a thing, singular, scenery, sand-bed
   in the Sand Room
 
@@ -1077,7 +1077,7 @@ create the west bed aka west plug, west sand
   phrase detail while the west bed is spent:
     It is empty.
 
-create the potsherd aka shard, sherd, sign list, signs, wine jar
+create a potsherd aka shard, sherd, sign list, signs, wine jar
   a container, singular
 
   A curved piece of a broken wine jar, white inside. I copy my signs on it, the
@@ -1091,14 +1091,14 @@ create the potsherd aka shard, sherd, sign list, signs, wine jar
 
 ## The second task: the pattern that somebody threw away.
 
-create the heap of chips aka heap, chips, flakes
+create a heap of chips aka heap, chips, flakes
   a supporter, singular of heaps of chips, scenery
   in the Chip Heap
 
   White flakes, thumb-sized to head-sized. A flat one can be written on, and
   a flat one that has been written on can still be thrown away.
 
-create the pattern ostracon aka pattern, flake
+create a pattern ostracon aka pattern, flake
   a thing, singular of pattern ostraca, concealed
   on the heap of chips
 
@@ -1150,13 +1150,13 @@ define action salting
   the item must be a mineral: only-salt
   otherwise refuse salt-wasted
 
-create the shelf
+create a shelf
   a supporter, singular of shelves, scenery
   in the First Corridor
 
   A ledge left in the rock for lamps.
 
-create the lamp
+create a lamp
   a container, singular, light-source with the firepot, starts unlit
   on the shelf
   holds 1
@@ -1183,13 +1183,13 @@ create the lamp
   on the player giving to Khaemwaset
     refuse still-needed
 
-create the dirty wick
+create a dirty wick
   a thing, singular, wick
   in the lamp
 
   A twist of old rag, black and greasy from end to end.
 
-create the linen strip aka strip, linen
+create a linen strip aka strip, linen
   a thing, singular, wick, saltable
   in the Pigment Room
   states: plain, salted
@@ -1202,7 +1202,7 @@ create the linen strip aka strip, linen
   on the player giving to Khaemwaset
     refuse still-needed
 
-create the lump of salt aka salt
+create a lump of salt aka salt
   a thing, singular of lumps of salt, mineral
   in the Grain Store
 
@@ -1570,7 +1570,7 @@ define phrases en-US
     "Well?" says Khaemwaset.
 
 create Hori aka me, myself
-  a person, proper
+  a person
   pronouns he
   playable
   starts in the Valley Path

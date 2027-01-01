@@ -38,7 +38,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the cap
+create a cap
   a thing, singular, wearable
   in the Hall
 
@@ -49,14 +49,14 @@ define trait heirloom
     old:
       It is very old.
 
-create the scarf
+create a scarf
   a thing, singular of scarves, wearable
   heirloom
   in the Hall
 
   A scarf.
 
-create the crate
+create a crate
   a container, singular
   in the Hall
 

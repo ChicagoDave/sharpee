@@ -58,6 +58,136 @@
       "command": "push bell",
       "id": "tllpush1",
       "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see a coin, some salt, the queen, Slate, a ukulele, and a tollkeeper here."
+        ]
+      },
+      "command": "north",
+      "id": "tllname1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take coin",
+      "id": "tllname2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a coin"
+        ]
+      },
+      "command": "inventory",
+      "id": "tllname3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dropped."
+        ]
+      },
+      "command": "drop coin",
+      "id": "tllname4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take salt",
+      "id": "tllname5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "some salt"
+        ]
+      },
+      "command": "inventory",
+      "id": "tllname6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The queen is just the queen."
+        ]
+      },
+      "command": "examine queen",
+      "id": "tllname7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Slate is just Slate."
+        ]
+      },
+      "command": "examine slate",
+      "id": "tllname8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The ukulele is just a ukulele."
+        ]
+      },
+      "command": "examine ukulele",
+      "id": "tllname9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The tollkeeper leaves to the north."
+        ]
+      },
+      "command": "south",
+      "id": "tllnamea",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Time passes..."
+        ]
+      },
+      "command": "wait",
+      "id": "tllnameb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Time passes..."
+        ]
+      },
+      "command": "wait",
+      "id": "tllnamec",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The tollkeeper enters from the north."
+        ]
+      },
+      "command": "wait",
+      "id": "tllnamed",
+      "type": "turn"
     }
   ],
   "id": "tllmain1"

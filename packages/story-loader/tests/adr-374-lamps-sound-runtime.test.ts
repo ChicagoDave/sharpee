@@ -73,7 +73,7 @@ create Courier
 
   You.
 
-create the lever
+create a lever
   a thing, singular, scenery, pullable
   in the Dock
 
@@ -95,14 +95,14 @@ create the loader robot aka robot
   after hearing the chime
     change the loader robot to chimed
 
-create the deaf crate
+create a deaf crate
   a thing, singular
   in the Hall
   states, reversible: quiet, rattled
 
   A crate.
 
-create the far sensor
+create a far sensor
   a thing, singular, listener
   in the Vault
   states, reversible: waiting, tripped
@@ -112,25 +112,25 @@ create the far sensor
   after hearing the klaxon
     change the far sensor to tripped
 
-create the matchbook
+create a matchbook
   a thing, singular
   in the Dock
 
   A matchbook.
 
-create the lantern
+create a lantern
   a thing, singular, light-source with the matchbook, starts unlit
   in the Dock
 
   A lantern.
 
-create the battery
+create a battery
   a thing, singular
   in the Dock
 
   A battery.
 
-create the torch
+create a torch
   a container, singular, light-source, switchable, powered by the battery
   in the Dock
 

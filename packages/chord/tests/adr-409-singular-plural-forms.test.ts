@@ -84,7 +84,7 @@ describe('ADR-409 AC-1: the analyzer refuses what the declaration cannot say', (
 
   it('lets a person go undeclared, with no forms (Amendment 3)', () => {
     const body = `create Wren
-  a person, proper
+  a person
   in the Hall
 
   Wren.
@@ -156,7 +156,7 @@ create the House
 
   it('refuses a bare declaration on a proper person', () => {
     const body = `create Wren
-  a person, proper, singular
+  a person, singular
   in the Hall
 
   Wren.
@@ -208,7 +208,7 @@ describe('ADR-409 AC-2: the analyzer writes every form into the IR with its orig
 
   it('gives a proper person only the written form', () => {
     const body = `create Wren aka the herbalist
-  a person, proper, singular of Wrens
+  a person, singular of Wrens
   in the Hall
 
   Wren.
@@ -325,7 +325,7 @@ describe('ADR-409 D7.2: the bare-declaration refusal carries a fix with a form s
     expect(missing.map((d) => d.code)).toEqual(['analysis.singular-plural-missing']);
     expect(missing[0].fix).toBeUndefined();
     const proper = errors(`create Wren
-  a person, proper, singular
+  a person, singular
   in the Hall
 
   Wren.

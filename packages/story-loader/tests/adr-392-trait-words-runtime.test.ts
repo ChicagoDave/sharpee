@@ -64,68 +64,68 @@ create Alex
 
   You.
 
-create the straw hat aka hat
+create a straw hat aka hat
   a thing, singular, wearable on the head
   in the Hall
 
   A hat.
 
-create the felt cap aka cap
+create a felt cap aka cap
   a thing, singular, wearable on the head
   in the Hall
 
   A cap.
 
-create the wool scarf aka scarf
+create a wool scarf aka scarf
   a thing, singular of wool scarves, wearable on the neck
   in the Hall
 
   A scarf.
 
-create the iron ring aka ring
+create an iron ring aka ring
   a thing, singular, wearable
   in the Hall
 
   A ring.
 
-create the iron key aka key
+create an iron key aka key
   a thing, singular
   in the Hall
 
   A key.
 
-create the cellar door aka door
+create a cellar door aka door
   a door, singular, lockable with the iron key
   opens when unlocked
 
   A door.
 
-create the display case aka case
+create a display case aka case
   a container, singular, openable, switchable, starts open, starts on
   closes when switched off
   in the Hall
 
   A case.
 
-create the plain chest aka chest
+create a plain chest aka chest
   a container, singular, openable, lockable with the iron key
   in the Hall
 
   A chest.
 
-create the tin box aka box
+create a tin box aka box
   a container, singular, openable
   in the Hall
 
   A box.
 
-create the ripe cheese aka cheese
+create a ripe cheese aka cheese
   a thing, singular, edible, smelly
   in the tin box
 
   Cheese.
 
-create the brass chime aka chime
+create a brass chime aka chime
   a thing, singular, loud
   in the Cellar
 

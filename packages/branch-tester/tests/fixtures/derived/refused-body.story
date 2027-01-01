@@ -16,7 +16,7 @@ create the Hall
 
   A hall.
 
-create the dishes
+create some dishes
   a thing, scenery, plural of dish
   in the Hall
   states, reversible: dirty, clean
@@ -31,7 +31,7 @@ define phrase dishes-dried
   You dry a plate.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

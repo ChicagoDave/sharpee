@@ -55,7 +55,7 @@ create Alex
   You.
 
 create Will Kemp
-  a person, proper
+  a person
   in the Tavern
   mood cheerful
   counter tally starts 0
@@ -89,7 +89,7 @@ const RIVER = '  about "the river":\n    phrase own\n';
 const PRICE = 'define exchange the-price for Will Kemp\n  answer "yes":\n    phrase late\n';
 
 const person = (name: string, lines = ''): string =>
-  `create ${name}\n  a person, proper\n  in the Tavern\n  mood calm\n${lines}\n  ${name}.\n\n`;
+  `create ${name}\n  a person\n  in the Tavern\n  mood calm\n${lines}\n  ${name}.\n\n`;
 
 /** Let every actor see the player strike somebody. */
 function strike(game: BootedTurns, victim: string): void {

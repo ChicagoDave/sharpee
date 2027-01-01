@@ -96,7 +96,7 @@ create the Hub
   after the player entering while calm
     ${hubClause}
 
-create the east door
+create an east door
   a door, singular, lockable, starts locked
 
   A door.
@@ -125,7 +125,7 @@ create the West Room
 
   West.
 
-create the monkey
+create a monkey
   a thing, singular
   in the Hub
 
@@ -376,7 +376,7 @@ describe('a `move` arrival fires the destination\'s entering clause (ADR-327 D5)
 
   it('`when <entity> moves` clauses fire on a moved arrival too', () => {
     const b = boot(HUB('move the monkey to a random adjacent room', `
-create the watcher
+create a watcher
   a thing, singular
   in the Hub
 

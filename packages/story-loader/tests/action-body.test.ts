@@ -72,13 +72,13 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the camera
+create a camera
   a thing, singular
   in the Yard
 
   A camera.
 
-create the gnome
+create a gnome
   a thing, singular
   in the Yard
 

@@ -62,7 +62,7 @@ function storySource(thread: string, extra = ''): string {
     'story\n  title: T\n  authors:\n    N\n  id: phase104\n  story-version: 0.0.1\n\n' +
     'create the Hall\n  a room\n\n  A hall.\n\n' +
     'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
-    'create Kemp\n  a person, proper\n  in the Hall\n  mood cheerful\n  spreads nothing\n\n  The clown.\n\n' +
+    'create Kemp\n  a person\n  in the Hall\n  mood cheerful\n  spreads nothing\n\n  The clown.\n\n' +
     'define topics for Kemp\n' +
     '  about "the weather":\n' +
     '    phrase weather-after when the-defection is concluded\n' +
@@ -566,7 +566,7 @@ describe('AC14 — continuation prompts (Phase 10.5: the targetless advance)', (
     const l = load(
       storySource(
         threadBlock(),
-        'create Wat\n  a person, proper\n  in the Hall\n  mood calm\n  spreads nothing\n\n  The bookkeeper.\n\n' +
+        'create Wat\n  a person\n  in the Hall\n  mood calm\n  spreads nothing\n\n  The bookkeeper.\n\n' +
           'define topics for Wat\n  about "the dice":\n    phrase dice-line\n\n' +
           'define conversation the-wager for Wat\n' +
           '  about "the dice"\n' +

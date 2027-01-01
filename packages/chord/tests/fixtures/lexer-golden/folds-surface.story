@@ -36,7 +36,7 @@ create the Mine 25
 
   The mine proper: timber, damp, and silence.
 
-create the brass lamp
+create a brass lamp
   a thing, singular, portable
   in the Mine Entrance 24
 

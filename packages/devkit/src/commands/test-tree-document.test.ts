@@ -42,7 +42,7 @@ create the Garden
 
   Roses everywhere.
 
-create the brass lamp
+create a brass lamp
   a thing, singular
   in the Den
 

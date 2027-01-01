@@ -5,7 +5,7 @@
  * lowers to the platform through exactly one row of `CORE_TRAIT_ROUTES`.
  * A row is the function the word's lowering is: most construct a trait,
  * some stamp a field on a trait another word or the kind already composed
- * (`plural`, `proper`, `concealed`, `transparent`), some queue work for
+ * (`plural`, `concealed`, `transparent`), some queue work for
  * after every entity exists (`lockable with the key`, `attached to`,
  * `powered by`), and the NPC and combat words hand off to their own field
  * tables. A word with no row is the entity builder's refusal, never a
@@ -36,7 +36,6 @@
  * - ADR-230 D3b/D3c, ADR-374 D9 — tool-gated words resolve the tool after
  *   every entity is built.
  * - ADR-234 D4, D6 — a lockable door starts locked; the keyless `with`.
- * - ADR-242 D1 (GH #342) — `proper` on any block.
  * - ADR-373 D1/D2/D4, ADR-374 D3/D6/D10, ADR-376 D10, ADR-369 D1,
  *   ADR-371 D3, ADR-372 D5, ADR-218 §1a, ADR-273 D4 (GH #313) — the
  *   rows' individual words.
@@ -153,20 +152,6 @@ const npcWord: TraitRoute = (entity, irEntity, composition, ctx) => ctx.applyNpc
 const combatWord: TraitRoute = (entity, irEntity, composition, ctx) => ctx.applyCombatAdjective(entity, irEntity, composition);
 
 export const CORE_TRAIT_ROUTES: ReadonlyMap<string, TraitRoute> = new Map<string, TraitRoute>([
-  [
-    'proper',
-    (entity) => {
-      // `proper` composes on any block. The person branch already constructs
-      // its IdentityTrait with the proper shape; every other kind gets the
-      // same shape applied here (properName + empty article — re-applying
-      // to a person writes the identical values).
-      const identity = entity.get(TraitType.IDENTITY) as IdentityTrait | undefined;
-      if (identity) {
-        identity.properName = true;
-        identity.article = '';
-      }
-    },
-  ],
   ['scenery', addOnce(TraitType.SCENERY, () => new SceneryTrait())],
   // First add wins, uniformly: `IFEntity.add` is a `Map.set`, so an
   // unguarded second add REPLACES the first — and a duplicate bare

@@ -40,7 +40,7 @@ create the Cellar
 
   Barrels.
 
-create the loose slate
+create a loose slate
   a thing, singular
   in the Yard
 
@@ -56,14 +56,14 @@ create the loose slate
     refuse not-now
 
 create Hobb
-  a person, proper
+  a person
   pronouns he
   in the Yard
 
   The cooper.
 
 create Bess
-  a person, proper
+  a person
   pronouns she
   in the Cellar
 
@@ -73,7 +73,7 @@ create Bess
     phrase bess-memory
 
 create Ann
-  a person, proper
+  a person
   playable
   pronouns she
   starts in the Yard
@@ -132,7 +132,7 @@ create the Mill
   A mill.
 
 create Bea
-  a person, proper
+  a person
   playable
   pronouns she
   starts in the Yard
@@ -140,7 +140,7 @@ create Bea
   You.
 
 create Cal
-  a person, proper
+  a person
   playable
   pronouns he
   in the Yard
@@ -269,7 +269,7 @@ create the Cellar
 
   Barrels.
 
-create the brass key
+create a brass key
   a thing, singular
   in the Cellar
 
@@ -279,7 +279,7 @@ create the brass key
     phrase key-unseen when not the player has seen the brass key
     phrase key-seen when the player has seen the brass key
 
-create the loose slate
+create a loose slate
   a thing, singular
   in the Yard
 
@@ -290,7 +290,7 @@ create the loose slate
     start Ann's recovering
     phrase struck
 
-create the bell
+create a bell
   a thing, singular
   in the Yard
 
@@ -300,7 +300,7 @@ create the bell
     make Ann forget the brass key
     make Hobb remember for 40 turns
 
-create the horn
+create a horn
   a thing, singular
   in the Yard
 
@@ -310,7 +310,7 @@ create the horn
     make Ann remember everything
     make Hobb start remembering
 
-create the drum
+create a drum
   a thing, singular
   in the Yard
 
@@ -321,7 +321,7 @@ create the drum
     make Ann stop remembering
     make Ann remember the Cellar
 
-create the gauge
+create a gauge
   a thing, singular
   in the Yard
 
@@ -334,7 +334,7 @@ create the gauge
     phrase bereft when any bereft
 
 create Hobb
-  a person, proper
+  a person
   pronouns he
   in the Yard
   remembers for 3 turns
@@ -344,7 +344,7 @@ create Hobb
   The cooper.
 
 create Ann
-  a person, proper
+  a person
   playable
   pronouns she
   starts in the Yard

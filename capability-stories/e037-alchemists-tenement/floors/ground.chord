@@ -16,13 +16,13 @@ create the Front Steps
 
   Five worn steps climb from the street to the front door of Tansy Court. A brass bell-plate beside the door lists the tenants. The way in is north.
 
-create the bell-plate aka plate, bells, tenants, names
+create a bell-plate aka plate, bells, tenants, names
   a thing, singular, scenery, readable with text "Dragomir, Infusions. J. Achterberg. Felix (please don't ring). Ola and Mum. Hasp, Locks Listened To."
   in the Front Steps
 
   Flat 1, Dragomir, Infusions. Flat 2, J. Achterberg. Flat 3, Felix, with "please don't ring" in very small letters. Flat 4, Ola and Mum, in crayon. Flat 5, Hasp, Locks Listened To.
 
-create the steps aka street
+create some steps aka street
   a thing, plural, scenery
   in the Front Steps
 
@@ -39,25 +39,25 @@ create the Entrance Hall
 
   Black and white tiles, a row of letterboxes and a noticeboard. The office is west, the laundry east and the courtyard north. The stairs go up to the flats and down to the basement.
 
-create the stairs aka stair, staircase, banister
+create some stairs aka stair, staircase, banister
   a thing, plural, scenery
   in the Entrance Hall and the First Landing and the Second Landing and the Top Landing and the Basement Passage
 
   Stone stairs with an iron banister. Generations of tenants have slid down it, and at least one has flown.
 
-create the tiles aka tile
+create some tiles aka tile
   a thing, plural, scenery
   in the Entrance Hall
 
   Black, white, black, white, and one by the stairs that changes its mind.
 
-create the letterboxes
+create some letterboxes
   a thing, plural of letterbox, scenery
   in the Entrance Hall
 
   Five of them. The one marked HASP has no keyhole, and has never been broken into.
 
-create the noticeboard aka board
+create a noticeboard aka board
   a thing, singular, scenery
   in the Entrance Hall
 
@@ -75,38 +75,38 @@ create the Caretaker's Office
   first time
     Your office, as of this morning. There is a desk with the caretaker's book open on it and a letter propped against the kettle. An iron hook by the door is labelled MASTER in Mr Pell's square handwriting. The hall is back east.
 
-create the window
+create a window
   a thing, singular, scenery
   in the Caretaker's Office
 
   A hatch on the hall, for watching the post and being asked things.
 
-create the kettle
+create a kettle
   a thing, singular, scenery
   in the Caretaker's Office
 
   It boils in ten seconds and will not say how.
 
-create the desk
+create a desk
   a supporter, singular, scenery
   in the Caretaker's Office
 
   Scarred oak, with a pencil tied to it by a string.
 
-create the pencil aka string
+create a pencil aka string
   a thing, singular, scenery
   in the Caretaker's Office
 
   Tied to the desk. Mr Pell trusted people, but not with pencils.
 
-create the key hook aka hook, iron hook
+create a key hook aka hook, iron hook
   a supporter, singular, scenery
   in the Caretaker's Office
   holds 1
 
   A plain iron hook, polished by one key coming home to it.
 
-create the master key aka key
+create a master key aka key
   a thing, singular, tools-of-the-trade
   on the key hook
   states: pells, yours
@@ -123,7 +123,7 @@ create the master key aka key
     move the master key to the key hook
     phrase key-goes-home
 
-create the caretaker's book aka book, page
+create a caretaker's book aka book, page
   a thing, singular of caretaker's books, scenery, signable
   on the desk
 
@@ -135,7 +135,7 @@ create the caretaker's book aka book, page
 
   A ledger with a column of caretakers' signatures going back to 1903.
 
-create the letter
+create a letter
   a thing, singular, readable with text "Dear Successor. (1) The master key is loyal. It thinks it is mine, and will go home to its hook from anybody else. It is not clever, mind: it goes by the coat. My old brown one is in the storage cages. Once it is in your hand, sign the book, and it will be yours. (2) There is something in the pipes. When it gets above itself, pull the drain cock in the boiler room; that always takes it down a floor, and you can do it as often as you like. Do not touch it. (3) Ola on the second floor is nine. Listen to her. Regards, A. Pell."
   on the desk
 
@@ -147,25 +147,25 @@ create the Laundry
 
   Two machines, a stone sink and a shelf of things for getting other things clean. The hall is west.
 
-create the machines aka washing machines, machine
+create some machines aka washing machines, machine
   a thing, plural, scenery
   in the Laundry
 
   One washes. The other has been washing the same sock since spring, and nobody likes to interrupt.
 
-create the stone sink aka sink
+create a stone sink aka sink
   a thing, singular, scenery
   in the Laundry
 
   A sign over it says NO SPELLS PLEASE. The sign is new. The stains are not.
 
-create the shelf
+create a shelf
   a supporter, singular of shelves, scenery
   in the Laundry
 
   Slate, with rings on it where bottles have stood.
 
-create the box of washing soda aka soda, washing soda, box, crystals, soda crystals
+create a box of washing soda aka soda, washing soda, box, crystals, soda crystals
   a thing, singular of boxes of washing soda, tools-of-the-trade
   on the shelf
 
@@ -176,7 +176,7 @@ create the box of washing soda aka soda, washing soda, box, crystals, soda cryst
     move the white froth to the bucket
     phrase soda-goes-in
 
-create the bottle of bleach aka bleach, bottle
+create a bottle of bleach aka bleach, bottle
   a thing, singular of bottles of bleach, tools-of-the-trade
   on the shelf
 
@@ -195,19 +195,19 @@ create the Courtyard
 
   A square of flagstones with washing lines overhead and a drain in the middle. Pigeons look down from every ledge. The hall is south and the bins are east.
 
-create the drain aka grating
+create a drain aka grating
   a thing, singular, scenery
   in the Courtyard
 
   An iron grating. The breath that comes up through it smells of old magic and cabbage.
 
-create the pigeons aka ledge
+create some pigeons aka ledge
   a thing, plural, scenery
   in the Courtyard
 
   Ordinary pigeons, as far as you can tell. One is missing from the second-floor ledge, and the others keep looking at the gap.
 
-create the washing lines aka lines, washing
+create some washing lines aka lines, washing
   a thing, plural of washing line, scenery
   in the Courtyard
 
@@ -219,13 +219,13 @@ create the Bin Store
 
   Five dustbins with five painted numbers, in a brick lean-to. The courtyard is west.
 
-create the dustbins aka bins, bin, dustbin
+create some dustbins aka bins, bin, dustbin
   a thing, plural, scenery
   in the Bin Store
 
   Number two is much the tidiest: everything in it has been folded, except one torn packet that has blown out beside it.
 
-create the torn packet aka packet, paper, sachet
+create a torn packet aka packet, paper, sachet
   a thing, singular, tools-of-the-trade, readable with text "GROWING POWDER, FOR USE ON DORMANT RESIDUES. And in neat upright handwriting: One toffee now, five after."
   states: anonymous, explained
   in the Bin Store

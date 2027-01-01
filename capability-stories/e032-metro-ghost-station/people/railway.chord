@@ -1,7 +1,7 @@
 ## The people of the working railway.
 
 create Ferhat aka driver
-  a person, proper
+  a person
   pronouns he
   in the Front Carriage
   mood nervous
@@ -75,7 +75,7 @@ define topics for the controller
     phrase controller-on-colette
 
 create Nils Torrick aka Nils
-  a person, proper
+  a person
   pronouns he
   in the Control Room
   mood nervous

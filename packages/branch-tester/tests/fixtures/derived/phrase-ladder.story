@@ -36,7 +36,7 @@ define phrase weather-grumble
   Grumble.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

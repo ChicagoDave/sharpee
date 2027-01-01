@@ -15,7 +15,7 @@ define trait shy-of-hands
     change Felix to at-hand
 
 create Felix aka pigeon, bird
-  a person, proper, very cowardly, honest, shy-of-hands
+  a person, very cowardly, honest, shy-of-hands
   pronouns he
   in the Felix's Room
   mood nervous
@@ -93,7 +93,7 @@ define initiative for Felix
   on silence, when Felix is human:
     phrase felix-speaks-up
 
-create the white feather aka feather
+create a white feather aka feather
   a thing, singular, tools-of-the-trade
 
   A white pigeon's feather, warm, as if somebody were still using it.

@@ -14,7 +14,7 @@ create the Waking Room
   first time
     The lid lifts and the cold runs out of it over your feet. You sit up in a white room the size of a pantry. There is one open pod, which is yours, and one hook, for one coat. The corridor is north.
 
-create the open pod aka pod
+create an open pod aka pod
   a thing, singular, scenery, enterable
   in the Waking Room
 
@@ -28,7 +28,7 @@ create the open pod aka pod
 define condition nell-in-danger: the middle pod is not steady
 define condition wen-undecided: Wen is not let-go
 
-create the coat hook aka hook
+create a coat hook aka hook
   a supporter, singular, scenery
   in the Waking Room
   holds 1
@@ -45,13 +45,13 @@ create the Watch Corridor
 
   A short bright corridor with a rubber floor. The Cabin is west, the Galley east, the Log Room northwest and the Long Window north. A ladder goes down to the spine, and the Waking Room is south.
 
-create the rubber floor aka floor
+create a rubber floor aka floor
   a thing, singular, scenery
   in the Watch Corridor
 
   Four caretakers have worn a pale track down the middle of it. The track is wider than it ought to be.
 
-create the ladder
+create a ladder
   a thing, singular, scenery
   in the Watch Corridor
 
@@ -62,25 +62,25 @@ create the Cabin
 
   The caretaker's cabin: a bunk, a shelf, and a blanket somebody folded eight years ago. The corridor is back to the east.
 
-create the bunk
+create a bunk
   a supporter, singular, scenery, enterable
   in the Cabin
 
   Narrow, and made up tight. Nobody has slept in it since Marguerite.
 
-create the shelf
+create a shelf
   a supporter, singular of shelves, scenery
   in the Cabin
 
   Bolted to the wall, with a rail to stop things sliding off if the ship should ever turn.
 
-create the hand lamp aka lamp, torch
+create a hand lamp aka lamp, torch
   a thing, singular, light-source, switchable, starts off
   on the shelf
 
   A square lamp with a loop for the wrist.
 
-create the grey blanket aka blanket
+create a grey blanket aka blanket
   a thing, singular
   on the bunk
 
@@ -91,31 +91,31 @@ create the Galley
 
   A table for one, a kettle, and a wall of drawers with the decades stencilled on them. The corridor is west.
 
-create the kettle
+create a kettle
   a thing, singular, scenery
   in the Galley
 
   The base of it is warm.
 
-create the galley table aka table
+create a galley table aka table
   a supporter, singular, scenery
   in the Galley
 
   A table for one, with one chair. There is a second chair beside it that does not match.
 
-create the second chair aka chair
+create a second chair aka chair
   a supporter, singular, scenery, enterable
   in the Galley
 
   It has been carried up from somewhere else, and its feet are padded with rag so that it makes no noise.
 
-create the ration drawers aka drawers, wall
+create some ration drawers aka drawers, wall
   a thing, plural, scenery
   in the Galley
 
   Ten years of meals to a drawer. The one for the decade after yours has been opened and very neatly closed.
 
-create the brown loaf aka loaf, bread
+create a brown loaf aka loaf, bread
   a thing, singular of loaves, edible
   on the galley table
 
@@ -126,7 +126,7 @@ create the brown loaf aka loaf, bread
     phrase osei-takes-bread
     remove the brown loaf
 
-create the tin cup aka cup
+create a tin cup aka cup
   a thing, singular, trace
   on the galley table
 
@@ -143,13 +143,13 @@ create the Long Window
   first time
     You had forgotten this. The whole of the bow is one window, and beyond it are more stars than there is dark to put them in. None of them moves. There is a bench with room for two. The corridor is south.
 
-create the stars aka star
+create some stars aka star
   a thing, plural, scenery
   in the Long Window
 
   One of them is where you are going. It is not one of the bright ones.
 
-create the bench
+create a bench
   a supporter, singular, scenery, enterable
   in the Long Window
 
@@ -160,7 +160,7 @@ create the Log Room
 
   A desk, a lamp that never goes out, and a brass grille in the wall that plays the voices of the caretakers. The passenger list lies open on the desk. The corridor is southeast.
 
-create the passenger list aka list, names
+create a passenger list aka list, names
   a thing, singular, scenery, readable
   in the Log Room
 
@@ -177,13 +177,13 @@ define topics for the passenger list
   about "nell", "nell achterberg": phrase list-nell
   about "osei": phrase list-osei
 
-create the desk
+create a desk
   a supporter, singular, scenery
   in the Log Room
 
   Steel, with a worn place where wrists go.
 
-create the brass grille aka grille
+create a brass grille aka grille
   a thing, singular, scenery
   in the Log Room
 

@@ -21,13 +21,13 @@ create the Workshop
 
   A cluttered workshop.
 
-create the brass lantern
+create a brass lantern
   a thing, singular
   in the Workshop
 
   A brass lantern.
 
-create the bag of holding
+create a bag of holding
   a container, singular of bags of holding, openable
   in the Workshop
   starts open

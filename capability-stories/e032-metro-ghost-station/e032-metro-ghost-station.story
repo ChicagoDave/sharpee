@@ -30,7 +30,7 @@ import "words/colette-voices"
 import "words/phrases"
 
 create Ines Tollary aka Ines, Tollary
-  a person, proper
+  a person
   playable
   pronouns she
   starts in the Concourse

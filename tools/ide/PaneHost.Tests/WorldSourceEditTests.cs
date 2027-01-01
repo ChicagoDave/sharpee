@@ -19,11 +19,11 @@ public sealed class WorldSourceEditTests
 {
     /// <summary>The stopcock's block, as Fernhill writes it.</summary>
     private const string Source =
-        "create the doormat aka mat\n" +
+        "create a doormat aka mat\n" +
         "  a supporter, singular, scenery\n" +
         "  in the Fountain Court\n" +
         "\n" +
-        "create the stopcock aka cock, water valve\n" +
+        "create a stopcock aka cock, water valve\n" +
         "  a thing, singular, scenery\n" +
         "  in the Boiler Shed\n" +
         "\n" +
@@ -40,8 +40,8 @@ public sealed class WorldSourceEditTests
         Assert.NotNull(edit);
         var after = edit!.ApplyTo(Source);
 
-        Assert.Contains("create the stopcock aka cock, water valve, quarter-turn\n  a thing, singular, scenery", after);
-        Assert.Contains("create the doormat aka mat\n", after);
+        Assert.Contains("create a stopcock aka cock, water valve, quarter-turn\n  a thing, singular, scenery", after);
+        Assert.Contains("create a doormat aka mat\n", after);
         Assert.Equal(5, edit.Line);
         Assert.Equal("add “quarter-turn” to its aka words", edit.Summary);
         Assert.Equal(Source.Split('\n').Length, after.Split('\n').Length);
@@ -85,6 +85,9 @@ public sealed class WorldSourceEditTests
         Assert.Equal(4, WorldSourceEdit.IndexOfCreateLine("stopcock", lines));
         Assert.Equal(0, WorldSourceEdit.IndexOfCreateLine("doormat", lines));
         Assert.Null(WorldSourceEdit.IndexOfCreateLine("cock", lines));
+        foreach (var head in new[] { "the", "a", "an", "some" })
+            Assert.Equal(0, WorldSourceEdit.IndexOfCreateLine("awning", new[] { $"create {head} awning aka shade" }));
+        Assert.Equal(0, WorldSourceEdit.IndexOfCreateLine("Slate", new[] { "create Slate" }));
     }
 
     [Fact]
@@ -95,19 +98,29 @@ public sealed class WorldSourceEditTests
 
         Assert.Equal(
             "create the Tavern\n  a room\n  north to the Yard\n\n" +
-            "create the bankside sign\n  a thing, singular, scenery\n  in the Tavern\n\n" +
+            "create a bankside sign\n  a thing, singular, scenery\n  in the Tavern\n\n" +
             "create the Yard\n  a room",
             edit.ApplyTo(story));
         Assert.Equal(5, edit.Line);
-        Assert.DoesNotContain("a bankside", edit.Text.ToLowerInvariant());
+        Assert.DoesNotContain(".", edit.Text);
     }
+
+    [Theory]
+    [InlineData("rope", "a")]
+    [InlineData("iron latch", "an")]
+    [InlineData("hourglass", "an")]
+    [InlineData("unicorn statue", "a")]
+    [InlineData("used towel", "a")]
+    [InlineData("uninhabited island", "an")]
+    public void declared_scenery_gets_the_article_its_sound_asks_for(string phrase, string article) =>
+        Assert.StartsWith($"\ncreate {article} {phrase}\n", WorldSourceEdit.DefiningScenery(phrase, null, "create the Yard\n  a room\n").Text);
 
     [Fact]
     public void defining_scenery_from_a_topic_lands_beside_the_speaker()
     {
         const string story =
             "create William Shakespeare aka shakespeare, the poet\n" +
-            "  a person, proper, cunning\n" +
+            "  a person, cunning\n" +
             "  in the Tiring-House\n" +
             "\n" +
             "  topic quill\n" +
@@ -121,14 +134,14 @@ public sealed class WorldSourceEditTests
 
         Assert.Equal(
             "create William Shakespeare aka shakespeare, the poet\n" +
-            "  a person, proper, cunning\n" +
+            "  a person, cunning\n" +
             "  in the Tiring-House\n" +
             "\n" +
             "  topic quill\n" +
             "    He talks about his pen the way other men talk about money.\n" +
             "  end topic\n" +
             "\n" +
-            "create the pen\n" +
+            "create a pen\n" +
             "  a thing, singular, scenery\n" +
             "  in the Tiring-House\n" +
             "\n" +
@@ -145,7 +158,7 @@ public sealed class WorldSourceEditTests
 
         Assert.Equal(
             "create the tiring-house door\n  a door, openable\n\n" +
-            "create the iron latch\n  a thing, singular, scenery\n\n" +
+            "create an iron latch\n  a thing, singular, scenery\n\n" +
             "create the Yard\n  a room",
             edit.ApplyTo(story));
         Assert.DoesNotContain("in the", edit.Text);
@@ -158,7 +171,7 @@ public sealed class WorldSourceEditTests
         var after = edit.ApplyTo(Source);
 
         Assert.DoesNotContain("in the", edit.Text);
-        Assert.EndsWith("create the false modesty\n  a thing, singular, scenery\n", after);
+        Assert.EndsWith("create a false modesty\n  a thing, singular, scenery\n", after);
         Assert.StartsWith(Source, after);
     }
 
@@ -170,7 +183,7 @@ public sealed class WorldSourceEditTests
         const string story = "create the Tavern\n  a room\n";
         var edit = WorldSourceEdit.DefiningScenery("long bar", new WorldRoomPlacement("Tavern", "Tavern"), story);
 
-        Assert.Equal("create the Tavern\n  a room\n\ncreate the long bar\n  a thing, singular, scenery\n  in the Tavern\n",
+        Assert.Equal("create the Tavern\n  a room\n\ncreate a long bar\n  a thing, singular, scenery\n  in the Tavern\n",
             edit.ApplyTo(story));
         Assert.Equal(4, edit.Line);
         Assert.Equal("declare “long bar” as scenery in the Tavern", edit.Summary);
@@ -215,7 +228,7 @@ public sealed class WorldSourceEditTests
 
         Assert.Equal(
             "create the Tavern aka bankside\n  a room\n\n" +
-            "create the long bar\n  a thing, singular, scenery\n  in the Tavern\n\n" +
+            "create a long bar\n  a thing, singular, scenery\n  in the Tavern\n\n" +
             "define phrase closing-time\n  The taps run dry and Bankside goes home.",
             after);
         Assert.DoesNotContain("The taps run dry and Bankside goes home.\ncreate", after);

@@ -157,19 +157,19 @@ create Cove Beach
 
   Black shingle, a drying rack for nets, and the sea breaking on the reef half a mile out. The jetty runs east, a cottage squats to the west under the cliff, and a cave opens to the north. A path climbs from the end of the shingle.
 
-create the shingle aka beach, stones
+create some shingle aka beach, stones
   a thing, plural of stones, scenery
   in the Cove Beach
 
   Slate, mostly, ground flat and black.
 
-create the drying rack aka rack, nets
+create a drying rack aka rack, nets
   a thing, singular, scenery
   in the Cove Beach
 
   Mended nets, and mended well.
 
-create the reef aka sea, waves, water
+create a reef aka sea, waves, water
   a thing, singular of reefs, scenery
   in the Shore
 
@@ -189,13 +189,13 @@ create the Barge Deck
 
   Your own deck, broad and flat and never quite dry. The winch stands amidships with its line running over the side, and the shot line goes down beside it to the wreck. The jetty is west.
 
-create the shot line aka line, rope
+create a shot line aka line, rope
   a thing, singular, scenery
   in the Barge Deck
 
   A weighted rope. You have gone down it often enough to do it on one breath.
 
-create the winch aka handle, drum
+create a winch aka handle, drum
   a thing, singular, scenery, settable
   in the Barge Deck
   states, reversible: forward, aft
@@ -216,13 +216,13 @@ create the winch aka handle, drum
     change the winch to forward
     phrase winch-forward
 
-create the bull's-eye lamp aka lamp, bullseye
+create a bull's-eye lamp aka lamp, bullseye
   a thing, singular, light-source with the tinderbox, starts unlit
   in the Barge Deck
 
   A diver's lamp of your own making: a thick glass eye in a sealed brass case, with a bladder of air to feed the flame under water.
 
-create the tinderbox aka tinder, flint
+create a tinderbox aka tinder, flint
   a thing, singular
   in the Barge Deck
 
@@ -235,13 +235,13 @@ create Tregear's Cottage aka cottage
 
   One low room, a driftwood fire, and a window that looks at the reef. The glass has been painted over on the inside. A ladder goes up to a loft, and the door is to the east.
 
-create the driftwood fire aka fire, hearth
+create a driftwood fire aka fire, hearth
   a thing, singular, scenery
   in the Tregear's Cottage
 
   It burns green and blue. That is the salt, or the copper out of ships' bottoms.
 
-create the painted window aka window, paint
+create a painted window aka window, paint
   a thing, singular, scenery
   in the Tregear's Cottage
 
@@ -253,13 +253,13 @@ create the Cottage Loft
 
   A pallet under the thatch, made up as neat as a ship's cot. The only way is down.
 
-create the pallet aka bed, cot
+create a pallet aka bed, cot
   a supporter, singular, scenery
   in the Cottage Loft
 
   A blanket, folded square.
 
-create the list of names aka list, names, sailcloth
+create a list of names aka list, names, sailcloth
   a thing, singular of lists of names, readable with text "HARCOURT VYE, captain. JOSIAH CREED, boatswain. AMBROSE VANE, serjeant of marines. TOMAS SALAZAR. WAT PENROSE, aged twelve. And below, in smaller stitches: forty more. God forgive this house."
   on the pallet
 
@@ -272,7 +272,7 @@ create the Wreckers' Cave aka cave
 
   A dry cave with cart ruts in its floor. Broken casks are stacked along one wall. It goes on northward into the dark.
 
-create the broken casks aka casks, cask, barrels
+create some broken casks aka casks, cask, barrels
   a thing, plural, scenery
   in the Wreckers' Cave
 
@@ -284,7 +284,7 @@ create the Back Store
 
   A low chamber with a chain across one wall and a stink of old tallow. The cave is back to the south.
 
-create the horn lantern aka lantern
+create a horn lantern aka lantern
   a thing, singular
   in the Back Store
   states: unowned, recognised
@@ -306,7 +306,7 @@ create the Chapel Yard
 
   Rough grass and slate stones, the newest in one long row. The chapel door stands open to the west and the path is east.
 
-create the long row of stones aka graves, gravestones, row
+create a long row of stones aka graves, gravestones, row
   a thing, singular of long rows of stones, scenery
   in the Chapel Yard
 
@@ -318,7 +318,7 @@ create the Chapel
 
   Whitewash and salt. A painted board hangs where another church would have its saints. The yard is east.
 
-create the painted board aka board
+create a painted board aka board
   a thing, singular, scenery, readable with text "THE RELIEF OF THE WATCH, as our fathers kept it. Let the light be in sight. Let the word be given. Let the glass be turned. Let the bell be struck eight. Then shall one say to the other that he is relieved, and he shall go below."
   in the Chapel
 
@@ -331,13 +331,13 @@ create the Headland
 
   Wind, thrift, and the whole of the bay. The old beacon tower stands to the north, its lantern dark. The path goes down.
 
-create the beacon tower aka tower, beacon
+create a beacon tower aka tower, beacon
   a thing, singular, scenery
   in the Headland
 
   Trinity stone, sound as the day it was built. There has been no light in it for six years.
 
-create the beacon door
+create a beacon door
   a door, singular, openable, lockable with the beacon key, starts locked
 
   Oak, with a new lock on it. New six years ago, at any rate.
@@ -356,7 +356,7 @@ create the Oil Store
 
   A cold round cellar under the tower, slippery underfoot. The stair goes up.
 
-create the oil can aka can, oil
+create an oil can aka can, oil
   a thing, singular
   in the Oil Store
 
@@ -368,7 +368,7 @@ create the Lantern Room
 
   Glass on every side, crusted with salt, and in the middle the great lamp on its iron stalk. The stair goes down.
 
-create the great lamp aka beacon lamp, wick
+create a great lamp aka beacon lamp, wick
   a thing, singular, scenery, fillable, light-source with the tinderbox, starts unlit
   in the Lantern Room
   states: dry, filled
@@ -386,25 +386,25 @@ create the great lamp aka beacon lamp, wick
     award true-light
     phrase beacon-burns
 
-create the ladders aka ladder, rungs, stair, steps
+create some ladders aka ladder, rungs, stair, steps
   a thing, plural, scenery
   in the Tregear's Cottage, the Forecastle, the Cable Tier, the Half Deck, the Magazine Passage, the Hold, the Quarterdeck, the Beacon Foot, the Oil Store, the Lantern Room and the Cliff Path
 
   Worn in the middle, and safe enough.
 
-create the open hatch aka hatch, hatches, hatchway
+create an open hatch aka hatch, hatches, hatchway
   a thing, singular of open hatches, scenery
   in the Fore Hatch, the After Hatch, the Forecastle and the Half Deck
 
   A square of oak coaming. The candlelight stops at the edge of it as if it had been told to.
 
-create the cart ruts aka ruts, rut
+create some cart ruts aka ruts, rut
   a thing, plural, scenery
   in the Wreckers' Cave
 
   Deep ones. A great deal went out of here, and not all of it brandy.
 
-create the wall chain aka chain, tallow
+create a wall chain aka chain, tallow
   a thing, singular, scenery
   in the Back Store
 
@@ -416,19 +416,19 @@ create your barge aka barge
 
   She is not handsome, but she is paid for.
 
-create the lych-gate aka gate
+create a lych-gate aka gate
   a thing, singular, scenery
   in the Cliff Path
 
   Two posts and a little roof, where the bearers used to rest.
 
-create the thrift aka flowers, bay, wind
+create some thrift aka flowers, bay, wind
   a thing, plural of thrift plants, scenery
   in the Headland
 
   Small pink heads, bent flat by the wind and quite at home.
 
-create the crusted glass aka panes, salt
+create a crusted glass aka panes, salt
   a thing, singular of crusted panes, scenery
   in the Lantern Room
 
@@ -454,7 +454,7 @@ create the After Hatch
 
   The deck slopes here, and the stump of the mainmast stands over it like a gatepost. The after hatch is open below you. The fore hatch is north.
 
-create the diving bell aka brass bell, bell
+create a diving bell aka brass bell, bell
   a vehicle, singular
   in the Fore Hatch
   movement: line
@@ -469,7 +469,7 @@ create the diving bell aka brass bell, bell
     when the winch is aft: the After Hatch
     otherwise: the Fore Hatch
 
-create the signal cord aka cord
+create a signal cord aka cord
   a thing, singular, scenery, pullable
   in the diving bell
 
@@ -505,14 +505,14 @@ create the Forecastle
 
   It is dry. Candles burn in it, and hammocks swing to a sea that is not there. The galley is east, the gun deck south, and a ladder goes down to the cable tier. The hatch is overhead.
 
-create the hammocks aka hammock
+create some hammocks aka hammock
   a thing, plural, scenery
   in the Forecastle
 
   Forty hammocks, slung for men who have not been to bed in six years.
 
 create Wat Penrose aka wat, boy
-  a person, proper, drowned, open-inventory, curious
+  a person, drowned, open-inventory, curious
   pronouns he
   in the Forecastle
   carries the half-hour glass
@@ -526,7 +526,7 @@ create Wat Penrose aka wat, boy
   phrase detail while not Wat Penrose has the half-hour glass:
     He keeps opening and closing his empty hands.
 
-create the half-hour glass aka glass, sandglass, hourglass
+create a half-hour glass aka glass, sandglass, hourglass
   a thing, singular
   states, reversible: run-out, running
   score boy-eased worth 1
@@ -550,7 +550,7 @@ create the Galley
 
   A brick hearth with a fire in it that gives no heat. The forecastle is west.
 
-create the brick hearth aka hearth, fire
+create a brick hearth aka hearth, fire
   a thing, singular, scenery
   in the Galley
 
@@ -562,13 +562,13 @@ create the Cable Tier
 
   Anchor cable as thick as your thigh, coiled down in the dark. The ladder goes up.
 
-create the anchor cable aka cable
+create an anchor cable aka cable
   a thing, singular, scenery
   in the Cable Tier
 
   Rotten through, when you press it. Whatever keeps the decks above has not bothered with this one.
 
-create the boarding cutlass aka cutlass
+create a boarding cutlass aka cutlass
   a thing, singular of boarding cutlasses, weapon with damage 6 and skill-bonus 15
   in the Cable Tier
 
@@ -580,20 +580,20 @@ create the Gun Deck
 
   Twelve guns, run in and lashed. The mainmast has come down through the deck and stopped the way aft with its splinters. The forecastle is north.
 
-create the fallen mainmast aka mast, mainmast, splinters
+create a fallen mainmast aka mast, mainmast, splinters
   a thing, singular, scenery
   in the Gun Deck
 
   Nothing gets by that. Anything aft will have to be reached by the after hatch.
 
-create the twelve guns aka guns, gun, cannon
+create some twelve guns aka guns, gun, cannon
   a thing, plural, scenery
   in the Gun Deck
 
   Nine-pounders. They were never fired that night. There was nothing to fire at.
 
 create Salazar
-  a person, proper, drowned, honest, remorseful
+  a person, drowned, honest, remorseful
   pronouns he
   in the Gun Deck
   mood suspicious
@@ -612,7 +612,7 @@ define timer walk for Salazar
   turning
   returning
 
-create the cabin key
+create a cabin key
   a thing, singular
 
   Brass, with a ribbon on it. The captain's, by the ribbon.
@@ -637,13 +637,13 @@ create the Half Deck
 
   Candles again, and a row of fire buckets. The steerage is south, a ladder goes down, and the hatch is overhead.
 
-create the candles aka candle, candlelight, flames
+create some candles aka candle, candlelight, flames
   a thing, plural of candle, scenery
   in the Forecastle and the Half Deck
 
   They burn without getting any shorter.
 
-create the fire buckets aka buckets, bucket
+create some fire buckets aka buckets, bucket
   a thing, plural, scenery
   in the Half Deck
 
@@ -657,13 +657,13 @@ create the Steerage
 
   The wheel stands lashed with nobody at it. The cabin door is south, the quarterdeck is up a short ladder, and the half deck is north.
 
-create the ship's wheel aka wheel
+create a ship's wheel aka wheel
   a thing, singular, scenery
   in the Steerage
 
   Lashed a point to the north of true. That is where the light was.
 
-create the cabin door
+create a cabin door
   a door, singular, openable, lockable with the cabin key, starts locked
 
   White paint and a brass lock.
@@ -674,25 +674,25 @@ create the Great Cabin
 
   A sweep of stern windows with black water behind them. A table is bolted to the deck, and a chair lies on its side. The door is north.
 
-create the stern windows aka windows
+create some stern windows aka windows
   a thing, plural, scenery
   in the Great Cabin
 
   Something pale goes by outside. It is only a fish.
 
-create the fallen chair aka chair
+create a fallen chair aka chair
   a thing, singular, scenery
   in the Great Cabin
 
   He got up in a hurry.
 
-create the bolted table aka table
+create a bolted table aka table
   a supporter, singular, scenery
   in the Great Cabin
 
   Mahogany, set for one.
 
-create the ship's log aka log, book
+create a ship's log aka log, book
   a thing, singular, scenery, readable with text "14th October 1741. Wind SW, thick. Pencarrow light made at two bells, bearing north and closer than I like. Took the clapper out of the bell and put it under guard in the magazine, that no privateer shall hear us. Word for the night: CANDLEMAS. H. Vye."
   on the bolted table
 
@@ -708,7 +708,7 @@ create the Magazine Passage
   A narrow passage lined with copper, and one lantern behind glass. The magazine is east. A ladder goes up, and a hatch leads down to the hold.
 
 create Sergeant Vane aka sergeant, vane, marine
-  a person, proper, drowned, guard, combatant with health 14 and skill 45 and hostile true
+  a person, drowned, guard, combatant with health 14 and skill 45 and hostile true
   pronouns he
   in the Magazine Passage
   carries the marine's hanger
@@ -728,7 +728,7 @@ create Sergeant Vane aka sergeant, vane, marine
     award guard-eased
     phrase vane-yields
 
-create the marine's hanger aka hanger, sword
+create a marine's hanger aka hanger, sword
   a thing, singular, weapon with damage 5
 
   A short curved sword, regulation pattern.
@@ -739,13 +739,13 @@ create the Magazine
 
   Kegs in racks, and felt on the floor to keep your boots from striking a spark. The passage is west.
 
-create the powder kegs aka kegs, keg, powder
+create some powder kegs aka kegs, keg, powder
   a thing, plural, scenery
   in the Magazine
 
   Porridge, after six years. Do not tell the sergeant.
 
-create the bell clapper aka clapper, tongue
+create a bell clapper aka clapper, tongue
   a thing, singular
   in the Magazine
 
@@ -757,13 +757,13 @@ create the Hold
 
   Black water to the knee, ballast stones, and iron-bound chests in a row. The ladder goes up.
 
-create the black water aka ballast, ballast stones
+create a black water aka ballast, ballast stones
   a thing, singular of black waters, scenery
   in the Hold
 
   It has no cold in it. It has nothing in it at all.
 
-create the iron-bound chests aka chests, chest, silver
+create some iron-bound chests aka chests, chest, silver
   a thing, plural, scenery
   in the Hold
 
@@ -778,13 +778,13 @@ create the Quarterdeck
   phrase detail while the great lamp is lit:
     Low in the north, true and steady, the Pencarrow light is burning.
 
-create the stars aka sky, rail
+create some stars aka sky, rail
   a thing, plural, scenery
   in the Quarterdeck
 
   They do not twinkle.
 
-create the ship's bell aka bell, eight bells
+create a ship's bell aka bell, eight bells
   a container, singular, scenery, ringable
   in the Quarterdeck
   holds 1
@@ -800,7 +800,7 @@ create the ship's bell aka bell, eight bells
     phrase clapper-hung
 
 create Boatswain Creed aka boatswain, creed, bosun, watch
-  a person, proper, drowned, watch-standing, listener, loyal, stubborn
+  a person, drowned, watch-standing, listener, loyal, stubborn
   pronouns he
   in the Quarterdeck
   mood calm
@@ -822,7 +822,7 @@ create Boatswain Creed aka boatswain, creed, bosun, watch
 ## The living.
 
 create Nell Tregear aka nell, girl, daughter
-  a person, proper
+  a person
   pronouns she
   in the Cove Beach
   mood nervous
@@ -847,7 +847,7 @@ create Nell Tregear aka nell, girl, daughter
     move to the Barge Deck
 
 create Old Tregear aka father, old man
-  a person, proper, cowable, remorseful, stubborn
+  a person, cowable, remorseful, stubborn
   pronouns he
   in the Tregear's Cottage
   mood calm
@@ -875,7 +875,7 @@ define timer sulk for Old Tregear
   stewing
   cooling
 
-create the beacon key
+create a beacon key
   a thing, singular
 
   A heavy key on a loop of tarred string.

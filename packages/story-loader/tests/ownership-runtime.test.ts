@@ -85,7 +85,7 @@ create the Barn
   after the player entering
     change the story to noon
 
-create the plum
+create a plum
   a thing, singular, scenery
   ripenable
   in the Orchard
@@ -159,7 +159,7 @@ create the Shore
   after the player entering
     change the tide to low
 
-create the tide
+create a tide
   a thing, singular, scenery
   in the Shore
   states, reversible: low, high
@@ -199,7 +199,7 @@ create the Orchard
 
   An orchard.
 
-create the plum
+create a plum
   a thing, singular, scenery
   in the Orchard
   states: green, ripe
@@ -279,7 +279,7 @@ create the Barn
   on every turn
     phrase creak
 
-create the bull
+create a bull
   a thing, singular, scenery
   jumpy
   in the Barn
@@ -287,7 +287,7 @@ create the bull
   on every turn while one chance in 2
     phrase snort
 
-create the owl
+create an owl
   a thing, singular, scenery
   in the Barn
 
@@ -404,12 +404,12 @@ create the Camp
 
   A camp.
 
-create the badger
+create a badger
   a thing, singular, scenery
   pokeable
   in the Camp
 
-create the lantern
+create a lantern
   a thing, singular, scenery
   in the Camp
   states, reversible: dim, bright
@@ -532,7 +532,7 @@ create the Yard
   on every turn
     phrase gate-open when the iron gate is open
 
-create the iron gate
+create an iron gate
   a thing, singular, scenery
   openable
   in the Yard

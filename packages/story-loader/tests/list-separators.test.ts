@@ -21,31 +21,31 @@ create the Workshop
 
   A cluttered workshop.
 
-create the sword
+create a sword
   a thing, singular
   in the Workshop
 
   A sword.
 
-create the brass lantern
+create a brass lantern
   a thing, singular
   in the Workshop
 
   A brass lantern.
 
-create the gold coin aka coin
+create a gold coin aka coin
   a thing, singular
   in the Workshop
 
   A gold coin.
 ${salt ? `
-create the salt
+create a salt
   a thing, singular
   in the Workshop
 
   A pinch of salt.
 ` : ''}
-create the salt and pepper shaker aka shaker
+create a salt and pepper shaker aka shaker
   a thing, singular
   in the Workshop
 

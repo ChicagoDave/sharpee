@@ -83,7 +83,7 @@ create the Depot Yard
   drive them. The road out is north. The canteen is east and the paying-in
   office is west, both on foot.
 
-create the parked buses
+create some parked buses
   a thing, plural of parked bus, scenery
   in the Depot Yard
 
@@ -95,20 +95,20 @@ create the Canteen
   Steam on the windows and yesterday's strike notice still on the wall.
   The yard is back to the west.
 
-create the strike notice aka notice
+create a strike notice aka notice
   a thing, singular, scenery, readable with text "ALL OUT. And underneath, in another hand: all back in Saturday, mind the puddles."
   in the Canteen
 
   [strong:ALL OUT], it says, and underneath, in another hand, [em:all back
   in Saturday, mind the puddles].
 
-create the tea urn aka urn
+create a tea urn aka urn
   a thing, singular, scenery
   in the Canteen
 
   Cold. The canteen staff came out as well, and they are not back yet.
 
-create the cheese sandwich aka sandwich
+create a cheese sandwich aka sandwich
   a thing, singular of cheese sandwiches, edible
   in the Canteen
 
@@ -121,13 +121,13 @@ create the Paying-In Office
   A narrow room with a brass-barred window. Behind the bars are a radio
   set, a ledger and Stan. The yard is east.
 
-create the brass window aka window, bars
+create a brass window aka window, bars
   a thing, singular, scenery
   in the Paying-In Office
 
   The bars are worn bright at the height of a man's hand.
 
-create the ledger
+create a ledger
   a thing, singular, scenery
   in the Paying-In Office
 
@@ -142,7 +142,7 @@ create Gasworks Lane
   a pole and a puddle. The road goes north to the market and south to the
   depot.
 
-create the gasholders aka gasholder
+create some gasholders aka gasholder
   a thing, plural, scenery
   in the Gasworks Lane
 
@@ -158,7 +158,7 @@ create Market Cross
   cross. The road runs north to the station and south to the gasworks.
   There is a covered arcade to the east, for people on foot.
 
-create the stone cross aka stump
+create a stone cross aka stump
   a thing, singular of stone crosses, scenery
   in the Market Cross
 
@@ -170,14 +170,14 @@ create the Arcade
   Glass overhead, most of it whole, and one flower stall already shut for
   the day. Market Cross is west.
 
-create the flower stall aka stall
+create a flower stall aka stall
   a thing, singular, scenery
   in the Arcade
 
   A green barrow under a sheet. A card says [em:Help yourself to what's
   left, it won't keep].
 
-create the white carnation aka carnation, flower, buttonhole
+create a white carnation aka carnation, flower, buttonhole
   a thing, singular
   in the Arcade
 
@@ -193,7 +193,7 @@ create Station Approach
   north to the infirmary and south to the market. The station buffet is
   east, on foot.
 
-create the station clock aka clock
+create a station clock aka clock
   a thing, singular, scenery
   in the Station Approach
 
@@ -206,13 +206,13 @@ create the Station Buffet
   One long counter with its shutter down, and a row of stools. The way out
   is west.
 
-create the counter shutter aka shutter, counter
+create a counter shutter aka shutter, counter
   a thing, singular, scenery
   in the Station Buffet
 
   Down, and padlocked.
 
-create the evening paper aka newspaper, paper
+create an evening paper aka newspaper, paper
   a thing, singular, readable with text "BUSES BACK TODAY. Below it, smaller: WATER BOARD WARNS OF OLD PIPES."
   in the Station Buffet
 
@@ -226,7 +226,7 @@ create Infirmary Steps
   Wide stone steps with a handrail down the middle, and a lamp with a red
   cross on it. The road goes north to the wharf and south to the station.
 
-create the infirmary lamp aka lamp
+create an infirmary lamp aka lamp
   a thing, singular, scenery
   in the Infirmary Steps
 
@@ -245,7 +245,7 @@ create Wharf Road
   not tarmac. A narrow lane goes west between two warehouses. The infirmary
   is back south.
 
-create the canal
+create a canal
   a thing, singular, scenery
   in the Wharf Road
 
@@ -260,13 +260,13 @@ create Cooper's Dip
   it to the waist. No bus will get through that. The road goes back up
   south.
 
-create the flood aka water, burst main, main
+create a flood aka water, burst main, main
   a thing, singular, scenery
   in the Cooper's Dip
 
   Four feet deep at the telephone box, and still coming.
 
-create the telephone box aka phone box, box
+create a telephone box aka phone box, box
   a thing, singular of telephone boxes, scenery
   in the Cooper's Dip
 
@@ -283,7 +283,7 @@ create Dray Lane
   A railway arch crosses the way north. The lane bends on west, and Wharf
   Road is east.
 
-create the corner mirrors aka mirrors, mirror
+create some corner mirrors aka mirrors, mirror
   a thing, plural, scenery
   in the Dray Lane
 
@@ -297,7 +297,7 @@ create the Low Arch
   and there is green paint along the edge from the last bus that thought it
   knew better. Dray Lane is south.
 
-create the headroom sign aka sign, green paint
+create a headroom sign aka sign, green paint
   a thing, singular, scenery, readable with text "HEADROOM 9 FT 6 IN"
   in the Low Arch
 
@@ -313,7 +313,7 @@ create Trough Corner
   wall and the old cooperage there is a gap to the north, with a tall
   chimney behind it. Dray Lane is back east.
 
-create the Cooperage Cut aka cut, gap
+create a Cooperage Cut aka cut, gap
   a thing, singular, scenery
   in the Trough Corner
   states: doubtful, trusted
@@ -322,7 +322,7 @@ create the Cooperage Cut aka cut, gap
     phrase cut-seen-doubtful when the Cooperage Cut is doubtful
     phrase cut-seen-trusted when the Cooperage Cut is trusted
 
-create the horse trough aka trough
+create a horse trough aka trough
   a thing, singular, scenery
   in the Trough Corner
 
@@ -337,7 +337,7 @@ create the Brewery Yard
   A cart gate stands open to the north, and you can see grass through it.
   The Cut is behind you to the south.
 
-create the barrels
+create some barrels
   a thing, plural, scenery
   in the Brewery Yard
 
@@ -353,7 +353,7 @@ create St Barnabas Green
   not stop here, and has not since 1945. The road climbs north to Chapel
   Hill. The brewery gate is south.
 
-create the church aka St Barnabas
+create a church aka St Barnabas
   a thing, singular of churches, scenery
   in the St Barnabas Green
 
@@ -366,7 +366,7 @@ create the Church Porch
   A stone bench, a board of flower rotas, and a great deal of confetti
   that somebody has brought too early. The green is west.
 
-create the confetti
+create a confetti
   a thing, singular, scenery
   in the Church Porch
 
@@ -390,7 +390,7 @@ create Library Corner
   in rows behind it. The road goes north to the bowling green and south to
   Chapel Hill.
 
-create the library
+create a library
   a thing, singular of libraries, scenery
   in the Library Corner
 
@@ -404,7 +404,7 @@ create the Bowling Green
   A clipped hedge, a pavilion, and men in raincoats looking at the grass.
   The road goes on north up to the moor and back south to the library.
 
-create the pavilion aka hedge
+create a pavilion aka hedge
   a thing, singular, scenery
   in the Bowling Green
 
@@ -420,7 +420,7 @@ create High Moor
   wet below you. The ring road goes off west and takes you home. There is
   a tea hut on the east side, and the bowling green is south.
 
-create the view aka ellerby, city
+create a view aka ellerby, city
   a thing, singular, scenery
   in the High Moor
 
@@ -434,7 +434,7 @@ create the Tea Hut
   driver on the 41 for eleven years. A card says [strong:TEA 5p]. The
   turning circle is west.
 
-create the paraffin stove aka stove, hatch, card
+create a paraffin stove aka stove, hatch, card
   a thing, singular, scenery
   in the Tea Hut
 
@@ -447,7 +447,7 @@ create the Ring Road
 
   Two empty lanes and a long hill down. The depot is south, at the bottom.
 
-create the road aka street, tarmac, puddle, puddles
+create a road aka street, tarmac, puddle, puddles
   a thing, singular, scenery
   in the Depot Yard, the Gasworks Lane, the Market Cross, the Station Approach, the Infirmary Steps, the Wharf Road, the Dray Lane, the Chapel Hill, the Library Corner, the Bowling Green, the High Moor and the Ring Road
 
@@ -455,7 +455,7 @@ create the road aka street, tarmac, puddle, puddles
 
 ## The bus and what is bolted to it.
 
-create the bus aka forty-one, coach
+create a bus aka forty-one, coach
   a vehicle, singular of buses
   in the Depot Yard
   movement: streets
@@ -471,7 +471,7 @@ create the bus aka forty-one, coach
   on the player exiting
     the doors must be open: doors-are-shut
 
-create the dashboard aka dash, cab
+create a dashboard aka dash, cab
   a supporter, singular, scenery
   in the bus
 
@@ -479,32 +479,32 @@ create the dashboard aka dash, cab
   heater, and a bell by your ear. A little brass plate is screwed up over
   the windscreen.
 
-create the rows of seats aka seats, rows
+create some rows of seats aka seats, rows
   a supporter, plural of row of seats, scenery
   in the bus
 
   Green leather, going brown at the edges. There is a front seat, a heater
   seat over the grille, a side seat by the doors and a long back seat.
 
-create the doors aka door, folding doors
+create some doors aka door, folding doors
   a thing, plural, scenery, openable, starts open
   on the dashboard
 
   They fold, with a sigh. You work them from the cab.
 
-create the brass plate aka plate, height plate
+create a brass plate aka plate, height plate
   a thing, singular, scenery, readable with text "HEIGHT 9 FT 11 IN. WIDTH 8 FT 2 IN."
   on the dashboard
 
   [strong:HEIGHT 9 FT 11 IN. WIDTH 8 FT 2 IN.]
 
-create the heater
+create a heater
   a thing, singular, scenery, switchable, starts off
   on the dashboard
 
   A grille under one of the seats, with a switch in the cab.
 
-create the front seat
+create a front seat
   a thing, singular, scenery, seat
   on the rows of seats
   states, reversible: empty, kept, taken
@@ -512,7 +512,7 @@ create the front seat
   The one behind the driver, on the near side. The leather has taken the
   shape of one person.
 
-create the heater seat
+create a heater seat
   a thing, singular, scenery, seat
   on the rows of seats
 
@@ -522,7 +522,7 @@ create the heater seat
     "That is my seat, young man," says Mrs Abara. Colin comes back to the
     front.
 
-create the side seat
+create a side seat
   a thing, singular, scenery, seat
   on the rows of seats
 
@@ -532,7 +532,7 @@ create the side seat
     "That's for folk who are poorly," says somebody. Colin does not look
     poorly, only green. He comes back to the front.
 
-create the back seat
+create a back seat
   a thing, singular, scenery, seat
   on the rows of seats
   score seat-put-right worth 1
@@ -571,7 +571,7 @@ create the radio aka set, handset, radio set, stan, control
 
   score everybody-agreed worth 2
 
-create the fare tin aka tin
+create a fare tin aka tin
   a container, singular
   in the bus
   counter takings
@@ -579,7 +579,7 @@ create the fare tin aka tin
   on the player examining
     phrase tin-count with pence = the fare tin's takings
 
-create the waybill
+create a waybill
   a thing, singular, readable
   in the bus
   counter tickets
@@ -591,7 +591,7 @@ create the waybill
   on the player reading
     phrase waybill-count with sold = the waybill's tickets
 
-create the route card aka card
+create a route card aka card
   a thing, singular, readable with text "41. Fare 5p, any distance. A driver will not leave the route without leave from Control, and Control will not give it until every passenger aboard has been asked and has agreed."
   in the bus
 
@@ -602,14 +602,14 @@ create the route card aka card
   Control will not give it until every passenger aboard has been asked and
   has agreed.]
 
-create the tartan flask aka flask
+create a tartan flask aka flask
   a thing, singular
   in the bus
 
   Left by the last relief driver. There is a mouthful of something in it
   that used to be soup.
 
-create the odd glove aka glove
+create an odd glove aka glove
   a thing, singular
   in the bus
 
@@ -618,7 +618,7 @@ create the odd glove aka glove
 ## The people.
 
 create Stan
-  a person, proper
+  a person
   pronouns he
   in the Paying-In Office
 
@@ -629,7 +629,7 @@ create Stan
     phrase stan-nods
 
 create Mr Ollerton aka ollerton, old man
-  a person, proper, passenger, bound with stop the Bowling Green
+  a person, passenger, bound with stop the Bowling Green
   pronouns he
   in the Gasworks Lane
   mood calm
@@ -660,7 +660,7 @@ create Mr Ollerton aka ollerton, old man
   score ollerton-home worth 1
 
 create Mrs Abara aka abara
-  a person, proper, passenger
+  a person, passenger
   pronouns she
   in the Market Cross
   mood calm
@@ -688,13 +688,13 @@ create Mrs Abara aka abara
       phrase abara-dip-again when Mrs Abara is interrupted
       phrase abara-dip
 
-create the knitting bag aka knitting, wool, needles
+create a knitting bag aka knitting, wool, needles
   a thing, singular
 
   Something long and yellow. It has been getting longer since November.
 
 create Kit
-  a person, proper, passenger
+  a person, passenger
   pronouns he
   in the Market Cross
   mood nervous
@@ -718,7 +718,7 @@ create Kit
     "Mister! They rang!" shouts Kit from the back.
 
 create Mrs Tranter aka tranter
-  a person, proper, passenger, bound with stop the Infirmary Steps
+  a person, passenger, bound with stop the Infirmary Steps
   pronouns she
   in the Market Cross
   mood calm
@@ -745,14 +745,14 @@ create Mrs Tranter aka tranter
     award tranter-home
   score tranter-home worth 1
 
-create the basket aka tea towel
+create a basket aka tea towel
   a thing, singular
 
   The tea towel has [em:A Present from Whitby] on it. Under it there is a
   strong smell of pork pie.
 
 create Colin aka groom, bridegroom, young man
-  a person, proper, passenger, newcomer
+  a person, passenger, newcomer
   pronouns he
   in the Station Approach
   mood anxious
@@ -792,7 +792,7 @@ create Colin aka groom, bridegroom, young man
   score got-him-there worth 2
 
 create Miss Dunmore aka dunmore, nurse
-  a person, proper, passenger, bound with stop the Library Corner
+  a person, passenger, bound with stop the Library Corner
   pronouns she
   in the Infirmary Steps
   mood calm
@@ -817,7 +817,7 @@ create Miss Dunmore aka dunmore, nurse
   score dunmore-home worth 1
 
 create Frankie
-  a person, proper
+  a person
   playable
   starts in the Depot Yard
   carries the five-pence piece
@@ -830,7 +830,7 @@ create Frankie
   after going while Frankie is in the bus
     change the bell to missed when the bell is ringing
 
-create the five-pence piece aka coin, five pence, money
+create a five-pence piece aka coin, five pence, money
   a thing, singular
 
   Your own. It is meant for a cup of tea at High Moor.
@@ -842,7 +842,7 @@ create the five-pence piece aka coin, five pence, money
     raise the fare tin's takings by 5
     phrase coin-goes-in
 
-create the bell
+create a bell
   a thing, singular, scenery, soon-forgotten
   on the dashboard
   states, reversible: quiet, ringing, missed
@@ -1039,7 +1039,7 @@ define action buying-tea while the player is in the Tea Hut
   move the mug of tea to the player
   phrase tea-is-served
 
-create the mug of tea aka tea, mug
+create a mug of tea aka tea, mug
   a thing, singular of mugs of tea, drinkable
 
   Strong enough to stand a spoon in.

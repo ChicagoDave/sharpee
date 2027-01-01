@@ -37,7 +37,7 @@ create the Kitchen
 
   A kitchen.
 
-create the oak door
+create an oak door
   a door, singular
 
   An oak door.
@@ -143,7 +143,7 @@ create the Gatehouse
 
   A gatehouse.
 
-create the rusty winch
+create a rusty winch
   a thing, singular
   in the Gatehouse
 
@@ -195,7 +195,7 @@ create the Hall
 
   A hall.
 
-create the goat
+create a goat
   a thing, singular
   in the Hall
 

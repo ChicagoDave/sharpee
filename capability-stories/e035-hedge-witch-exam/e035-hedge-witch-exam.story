@@ -123,31 +123,31 @@ create Lane End
 
   The lane gives up here, at a milestone and a puddle. A bench stands against the wall. The village green is north, and a sunken lane goes east between banks. The road south runs to a crossroads.
 
-create the milestone
+create a milestone
   a thing, singular, scenery, readable
   in the Lane End
 
   NETHER THRUMBLE, it says, and under that, in newer letters, SORRY.
 
-create the puddle
+create a puddle
   a thing, singular, scenery
   in the Lane End
 
   It is where the carter put me down. There is a hole in it the shape of me.
 
-create the bench
+create a bench
   a supporter, singular, scenery
   in the Lane End
 
   A plank on two stones, worn to the shape of somebody.
 
-create the wall
+create a wall
   a thing, singular, scenery
   in the Lane End
 
   It holds up the bench, and the bench holds up the old woman.
 
-create the seven shawls aka shawls, hat, boots
+create some seven shawls aka shawls, hat, boots
   a thing, plural of shawl, scenery
   in the Lane End
 
@@ -176,12 +176,12 @@ define phrases en-US
   granny-eats:
     She eats the bun in two bites and looks for the currants in her shawls. "I'd nothing to give you for it," she says. "Say so if you mind." I say I don't. "Hm. Then have this." It is a wooden spoon, black with use. "Good for stirring folk up," she says.
 
-create the wooden spoon aka spoon
+create a wooden spoon aka spoon
   a thing, singular, gift with meant the Mr Thwaite
 
   A long spoon of bog oak. The bowl is worn flat on one side, by one person, over a great many years.
 
-create the bun aka currant bun
+create a bun aka currant bun
   a thing, singular, edible, gift with meant the beggar
 
   A currant bun from my mother's shop. It has travelled in my pocket and shows it.
@@ -251,20 +251,20 @@ create the Inn aka taproom
   on every turn while one chance in 5
     play sound fiddle
 
-create the fire
+create a fire
   a thing, singular, scenery
   in the Inn
 
   It smokes, and it smells of the wet dog that is not here.
 
-create the settle
+create a settle
   a supporter, singular, scenery
   in the Inn
 
   High-backed oak, polished by the trousers of centuries.
 
 create Nobbin aka carter
-  a person, proper
+  a person
   pronouns he
   in the Inn
   states: hiccuping, cured
@@ -320,7 +320,7 @@ define topics for Nobbin
   about "manners", "strangers", "beggar, bird and bush": phrase nobbin-on-manners
   about "the exam", "the examination": phrase nobbin-on-exam
 
-create the bottle of cure aka cure
+create a bottle of cure aka cure
   a thing, singular of bottles of cure, gift with meant the Nobbin
 
   A green bottle of something brown. It hums to itself in three parts.
@@ -331,32 +331,32 @@ create the Schoolroom
 
   Rows of very small benches, a cold stove, and a desk on a platform so that whoever sits there can look down on whoever does not. The green is east.
 
-create the small benches aka benches
+create some small benches aka benches
   a thing, plural of small bench, scenery
   in the Schoolroom
 
   I sat on one just like them once. My knees remember.
 
-create the stove
+create a stove
   a thing, singular, scenery
   in the Schoolroom
 
   Cold. Warmth would only encourage people.
 
-create the desk
+create a desk
   a supporter, singular, scenery
   in the Schoolroom
 
   Everything on it is square to the edges.
 
-create the ledger
+create a ledger
   a thing, singular, scenery
   in the Schoolroom
 
   Columns, ruled in red. There is a name at the top of the page, and he has his sleeve on it.
 
 create Mr Thwaite aka thwaite, schoolmaster
-  a person, proper, honest, very stubborn
+  a person, honest, very stubborn
   pronouns he
   in the Schoolroom
   mood calm
@@ -425,13 +425,13 @@ create the Dairy
 
   Whitewash, slate and a clean cold smell. A slab runs the length of the wall. The green is southwest.
 
-create the slab
+create a slab
   a supporter, singular, scenery
   in the Dairy
 
   Slate, scrubbed grey.
 
-create the pan of milk aka milk, pan
+create a pan of milk aka milk, pan
   a thing, singular of pans of milk, drinkable
   on the slab
 
@@ -444,7 +444,7 @@ define phrases en-US
   milk-not-mine:
     I have been failed for less than drinking the materials.
 
-create the cheese
+create a cheese
   a thing, singular, edible, gift with meant the badger
 
   A small, round, surprised-looking cheese.
@@ -462,19 +462,19 @@ create the Smithy
 
   The forge is cold and the smith is at a wedding. Old iron hangs from every beam. The green is southeast.
 
-create the old iron aka beams, beam
+create an old iron aka beams, beam
   a thing, singular of old irons, scenery
   in the Smithy
 
   Hinges, hooks, gate latches, and one thing that must have been for a very large dog.
 
-create the forge
+create a forge
   a thing, singular, scenery
   in the Smithy
 
   Clinker and a dead spider.
 
-create the horseshoe aka iron
+create a horseshoe aka iron
   a thing, singular, gift with meant the gentleman
   in the Smithy
 
@@ -487,7 +487,7 @@ create the Churchyard
 
   The dead of Nether Thrumble lie in rows with their feet to the east, except for one who lies the other way and has a stone to himself. The moor begins north of the wall. The green is south.
 
-create the notice board aka board
+create a notice board aka board
   a thing, singular, scenery
   in the Green
 
@@ -500,7 +500,7 @@ create the notice board aka board
     phrase board-points when the drains notice is in the Green
     phrase board-bare when the drains notice is not in the Green
 
-create the drains notice aka notice, drains, paper
+create a drains notice aka notice, drains, paper
   a thing, singular, scenery, readable
   in the Green
 
@@ -543,7 +543,7 @@ define phrases en-US
   drains-three:
     I put my nose on the paper. Below the grating, in letters the size of ants, it says: "If you are still reading, this is the examination paper. The examination began when you got down off the cart." I have to sit on the grass for a moment. Then I see that the pins have let go of it, and it is mine to take.
 
-create the examination paper aka exam paper, paper
+create an examination paper aka exam paper, paper
   a thing, singular, readable
 
   One sheet of close brown handwriting, headed DRAINS, with the questions in letters the size of ants at the bottom.
@@ -560,13 +560,13 @@ define phrases en-US
   paper-waits:
     It says to hand it to Mr Thwaite. I am going to follow one instruction in my life.
 
-create the graves aka rows, dead
+create some graves aka rows, dead
   a thing, plural of grave, scenery
   in the Churchyard
 
   Sprotts, Marls and Ashlocks, in alternate rows, not speaking.
 
-create the odd gravestone aka stone, gravestone
+create an odd gravestone aka stone, gravestone
   a thing, singular, scenery, readable
   in the Churchyard
 
@@ -580,14 +580,14 @@ create Hollow Lane
 
   The lane runs in a groove deeper than I am tall. Along the north bank stands a hedge so old and so thick that it seems to lean in. The garden gate is east, and a path drops south into the wood. Lane End is west.
 
-create the bank aka banks, thorns
+create a bank aka banks, thorns
   a thing, singular, scenery
   in the Hollow Lane
 
   Roots, moss and old birds' nests, with the hedge on top.
 
 create Bram aka hedge, bush
-  a person, proper, mannerly, curious, very loyal
+  a person, mannerly, curious, very loyal
   pronouns he
   in the Hollow Lane
   mood nervous
@@ -662,13 +662,13 @@ create Ashlock's Garden
 
   Leeks in rows and everything else as it pleases. The cottage door stands open, and the kitchen is inside. The gate is west.
 
-create the garden gate aka gate
+create a garden gate aka gate
   a thing, singular, scenery
   in the Ashlock's Garden
 
   It opens before I touch it. I say thank you, to be on the safe side.
 
-create the leeks
+create some leeks
   a thing, plural, scenery
   in the Ashlock's Garden
 
@@ -680,19 +680,19 @@ create Ashlock's Kitchen
 
   A brick floor, a dresser of blue plates, and a black pot hanging over a low fire. Seven hooks by the door have seven shawls' worth of nothing on them. The garden is out through the door.
 
-create the low fire aka fire
+create a low fire aka fire
   a thing, singular, scenery
   in the Ashlock's Kitchen
 
   Peat, and in no hurry.
 
-create the blue plates aka plates, dresser
+create some blue plates aka plates, dresser
   a thing, plural of plate, scenery
   in the Ashlock's Kitchen
 
   Willow pattern, except that the willows are watching the bridge.
 
-create the seven hooks aka hooks
+create some seven hooks aka hooks
   a thing, plural of hook, scenery
   in the Ashlock's Kitchen
 
@@ -741,7 +741,7 @@ define trait stirrable
 
   score brewed worth 10
 
-create the pot aka black pot, cauldron, brew
+create a pot aka black pot, cauldron, brew
   a container, singular, scenery, stirrable
   in the Ashlock's Kitchen
   states, reversible: empty, sulking, crowded, coaxed, full, settled, boiling-over
@@ -826,7 +826,7 @@ define trait fillable
     move the bottle of cure to the player
     phrase bottled
 
-create the empty bottle aka bottle
+create an empty bottle aka bottle
   a thing, singular, fillable, gift with meant the Mr Thwaite
   in the Mill
 
@@ -853,7 +853,7 @@ define sound wind-howl
 create the Moor
   a region
 
-create the wind aka nag, breeze
+create a wind aka nag, breeze
   a thing, singular, scenery
   in the Moor
   states: restless, insulted
@@ -875,13 +875,13 @@ create the Moor Gate
 
   A gate with no fence on either side. The moor goes north for ever, a hut squats to the west, and a stony road sets off east for the tor. The churchyard is south.
 
-create the lonely gate aka gate
+create a lonely gate aka gate
   a thing, singular, scenery
   in the Moor Gate
 
   Shut, latched, and guarding nothing. I go round it, and then I feel rude.
 
-create the cart
+create a cart
   a thing, singular, scenery
   in the Moor Gate
   states: standing, shifted
@@ -906,19 +906,19 @@ create the Shepherd's Hut
 
   A turf roof, a tin mug, and a view of sheep from every crack. The gate is east.
 
-create the sheep
+create a sheep
   a thing, singular of sheep, scenery
   in the Shepherd's Hut
 
   They look in at me through every crack, one eye to each.
 
-create the tin mug aka mug
+create a tin mug aka mug
   a thing, singular, gift with meant the Mr Thwaite
   in the Shepherd's Hut
 
   It has held tea for so long that it is mostly tea.
 
-create the book of manners aka book, almanac
+create a book of manners aka book, almanac
   a thing, singular of books of manners, readable, gift with meant the Mr Thwaite
   in the Shepherd's Hut
 
@@ -954,7 +954,7 @@ create the Cotton Grass
 
   White tufts all the way to the sky, every one of them pointing away from the tor. A thorn tree stands west, a ring of stones north, and the ground is cut black to the east. The gate is south.
 
-create the white tufts aka tufts
+create some white tufts aka tufts
   a thing, plural of tuft, scenery
   in the Cotton Grass
 
@@ -966,7 +966,7 @@ create the Magpie Thorn
 
   One bent thorn, all its branches on the side away from the wind. The cotton grass is east.
 
-create the thorn tree aka thorn, tree
+create a thorn tree aka thorn, tree
   a thing, singular, scenery
   in the Magpie Thorn
 
@@ -1004,7 +1004,7 @@ define phrases en-US
   magpie-laughs:
     I make a grab for the flower. The magpie hops up one branch and laughs like a rattle. It thinks I was very badly brought up.
 
-create the vainglory aka purple flower, flower
+create a vainglory aka purple flower, flower
   a thing, singular of vainglories, quarrelsome, gift with meant the Mr Thwaite
 
   A tall purple flower that has got itself a good light to stand in.
@@ -1042,13 +1042,13 @@ create the Peat Cuttings
 
   Black trenches full of brown water, and neat black bricks of peat set out to dry. The cotton grass is west.
 
-create the peat aka bricks, trenches
+create a peat aka bricks, trenches
   a thing, singular of peats, scenery
   in the Peat Cuttings
 
   Older than the village, and it burns better.
 
-create the sulkwort
+create a sulkwort
   a thing, singular, quarrelsome, gift with meant the Mr Thwaite
   in the Peat Cuttings
 
@@ -1075,7 +1075,7 @@ create the High Tor
 
   A heap of flat rocks at the top of everything. The road is down.
 
-create the flat rocks aka rocks, heap
+create some flat rocks aka rocks, heap
   a thing, plural of flat rock, scenery
   in the High Tor
 
@@ -1142,7 +1142,7 @@ create the Alder Carr
 
   Alders up to their knees in black water, with a path of roots between them. There is a pool to the east and a bank to the south. A track goes west, and the lane is north.
 
-create the alders
+create some alders
   a thing, plural, scenery
   in the Alder Carr
 
@@ -1154,7 +1154,7 @@ create the Black Pool
 
   A round pool with no wind on it and no bottom to it. The carr is west.
 
-create the pool water aka water, pool, reflection
+create a pool water aka water, pool, reflection
   a thing, singular of pool waters, scenery
   in the Black Pool
 
@@ -1166,7 +1166,7 @@ create the Badger Bank
 
   A sandy bank full of front doors. The carr is north.
 
-create the front doors aka doors, holes
+create some front doors aka doors, holes
   a thing, plural of front door, scenery
   in the Badger Bank
 
@@ -1197,7 +1197,7 @@ define phrases en-US
   badger-goes:
     The badger takes the cheese in his mouth like a man with an important letter and goes indoors. Where he was sitting there is a thick brown root.
 
-create the grudgeroot aka root
+create a grudgeroot aka root
   a thing, singular, quarrelsome, gift with meant the Mr Thwaite
   in the Badger Bank
 
@@ -1216,7 +1216,7 @@ create the Crossroads
 
   Four ways meet, and the signpost has had its arms taken off. Lane End is north, the carr east, and a ruined mill south.
 
-create the signpost
+create a signpost
   a thing, singular, scenery
   in the Crossroads
 
@@ -1277,20 +1277,20 @@ create the Mill
 
   Four walls and no sails. The wind had them, years back. The crossroads is north.
 
-create the ruined walls aka walls
+create some ruined walls aka walls
   a thing, plural of ruined wall, scenery
   in the Mill
 
   The stones are clean on the side the wind comes from.
 
-create the millstone
+create a millstone
   a thing, singular, scenery
   in the Mill
 
   Cracked across. Nobody has asked the wind to do anything useful since.
 
 create Sukey Marl aka sukey, candidate
-  a person, proper, very honest, vain
+  a person, very honest, vain
   pronouns she
   in the Ashlock's Garden
   states, reversible: prim, asking, friendly
@@ -1379,7 +1379,7 @@ define topics for Sukey Marl
   about "herbs", "the cure", "the pot": phrase sukey-on-herbs
 
 create Tansy Mugg aka tansy
-  a person, proper
+  a person
   playable
   pronouns she
   starts in Lane End

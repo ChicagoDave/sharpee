@@ -3,7 +3,7 @@
 create the House
   a region
 
-create the front door
+create a front door
   a door, singular, openable, starts open
 
   Green paint and a brass letter plate. It has stood open since they found
@@ -22,20 +22,20 @@ create the Hall
   the dining room east, the keeper's office northwest and the kitchen
   north. The stairs go up.
 
-create the tall clock aka clock
+create a tall clock aka clock
   a thing, singular, scenery
   in the Hall
 
   It keeps railway time. Mrs Vane sees to it herself, and it has not lost a
   minute in eleven years.
 
-create the brass gong aka gong
+create a brass gong aka gong
   a thing, singular, scenery, soundable
   in the Hall
 
   It calls the house to table. Whoever hears it comes.
 
-create the stairs
+create some stairs
   a thing, plural, scenery
   in the Hall and the Landing
 
@@ -48,27 +48,27 @@ create the Parlour
   A good fire, two wing chairs and a small table between them. The room
   faces the water, and the curtains are drawn. The hall is east.
 
-create the wing chairs aka chairs, chair
+create some wing chairs aka chairs, chair
   a thing, plural, scenery
   in the Parlour
 
   One is dented by the doctor. The other has a cushion that nobody has
   disturbed.
 
-create the curtains
+create some curtains
   a thing, plural, scenery
   in the Parlour
 
   Drawn close. Anyone in here could say what the evening looked like, and
   nobody could say they were wrong.
 
-create the small table aka table
+create a small table aka table
   a supporter, singular, scenery
   in the Parlour
 
   Just the height for a cup.
 
-create the coffee cup aka cup, coffee
+create a coffee cup aka cup, coffee
   a thing, singular
   on the small table
 
@@ -82,13 +82,13 @@ create the Dining Room
   The table is still laid for six. The candles have burned down an inch
   since the cheese, and nobody has thought to snuff them. The hall is west.
 
-create the long table aka table, napkin, places
+create a long table aka table, napkin, places
   a supporter, singular, scenery
   in the Dining Room
 
   Six places. The one at the head has its napkin folded.
 
-create the candles
+create some candles
   a thing, plural, scenery
   in the Dining Room
 
@@ -102,7 +102,7 @@ create the Office
   passage board, five brass pegs in a column, where he hung a card for each
   boat in the order it came through. The hall is southeast.
 
-create the passage board aka board, pegs, column
+create a passage board aka board, pegs, column
   a supporter, singular, scenery
   in the Office
   states: jumbled, settled
@@ -110,48 +110,48 @@ create the passage board aka board, pegs, column
   Five brass pegs, one under another, and a painted line at the top:
   FIRST THINGS FIRST.
 
-create the first peg
+create a first peg
   a supporter, singular, scenery
   in the Office
   holds 1
 
   A brass peg, the first from the top.
 
-create the second peg
+create a second peg
   a supporter, singular, scenery
   in the Office
   holds 1
 
   A brass peg, the second from the top.
 
-create the third peg
+create a third peg
   a supporter, singular, scenery
   in the Office
   holds 1
 
   A brass peg, the third from the top.
 
-create the fourth peg
+create a fourth peg
   a supporter, singular, scenery
   in the Office
   holds 1
 
   A brass peg, the fourth from the top.
 
-create the fifth peg
+create a fifth peg
   a supporter, singular, scenery
   in the Office
   holds 1
 
   A brass peg, the fifth from the top.
 
-create the keepers desk aka desk, stool
+create a keepers desk aka desk, stool
   a thing, singular, scenery
   in the Office
 
   A plain desk with a book chained to it.
 
-create the lock book aka book
+create a lock book aka book
   a thing, singular, scenery, readable with text "Nov. 9. Dr A., one crate, marked LINEN. It clinks. The third since September. I shall write to the Company on Friday, and I shall tell him so to his face first, which is only fair."
   in the Office
 
@@ -168,13 +168,13 @@ create the Kitchen
   other. The window looks on the yard. The scullery is east, the yard door
   north and the hall south.
 
-create the range
+create a range
   a thing, singular, scenery
   in the Kitchen
 
   Banked for the night. A pan of cocoa keeps hot at the back of it.
 
-create the tin mug aka mug
+create a tin mug aka mug
   a thing, singular, fillable
   in the Kitchen
   states, reversible: empty, filled
@@ -192,14 +192,14 @@ create the tin mug aka mug
   on every turn while the tin mug is filled and the tin mug's heat is at least 1
     lower the tin mug's heat by 1
 
-create the pan of cocoa aka pan, cocoa
+create a pan of cocoa aka pan, cocoa
   a thing, singular of pans of cocoa, scenery
   in the Kitchen
 
   Nan made enough for an army and nobody wanted any. There is a mug's worth
   in it whenever you like.
 
-create the kitchen window aka window
+create a kitchen window aka window
   a thing, singular, scenery
   in the Kitchen
 
@@ -213,7 +213,7 @@ create the Scullery
   A stone sink, a row of boots and a row of key hooks, each with its
   label. The kitchen is west.
 
-create the row of hooks aka hooks, hook, labels, label
+create a row of hooks aka hooks, hook, labels, label
   a thing, singular of rows of hooks, scenery
   in the Scullery
 
@@ -222,7 +222,7 @@ create the row of hooks aka hooks, hook, labels, label
   phrase detail while the coal shed key is in the Scullery:
     There is a key on the one marked STABLE, and the stable has no lock.
 
-create the coal shed key aka coal key
+create a coal shed key aka coal key
   a thing, singular
   in the Scullery
   states: ordinary, proven
@@ -231,7 +231,7 @@ create the coal shed key aka coal key
   stamped on half the locks on this canal. It is wet, and there is coal dust
   in the wards.
 
-create the stone sink aka sink, boots
+create a stone sink aka sink, boots
   a thing, singular, scenery
   in the Scullery
 
@@ -248,7 +248,7 @@ create the Landing
   A square of carpet and a night light. Mrs Vane's room is west, the guest
   room is east, and a stair like a ladder goes up to the attic.
 
-create the night light
+create a night light
   a thing, singular, scenery
   in the Landing
 
@@ -263,19 +263,19 @@ create the Widows Room
   Two beds pushed together, one of them turned down. A photograph stands on
   the chest of drawers. The landing is east.
 
-create the pair of beds aka beds, bed
+create a pair of beds aka beds, bed
   a thing, singular of pairs of beds, scenery
   in the Widows Room
 
   Nan turned one of them down at half past eight, for him.
 
-create the chest of drawers aka drawers, chest
+create a chest of drawers aka drawers, chest
   a supporter, singular of chests of drawers, scenery
   in the Widows Room
 
   Everything on it is square with the edge.
 
-create the wedding photograph aka photograph, photo, picture
+create a wedding photograph aka photograph, photo, picture
   a thing, singular
   on the chest of drawers
   states: kept, shared
@@ -291,7 +291,7 @@ create the Guest Room
   The doctor's bag stands on the bed, strapped. He has not unpacked, or he
   has packed again. The landing is west.
 
-create the doctors bag aka bag, doctor's bag
+create a doctors bag aka bag, doctor's bag
   a thing, singular, scenery
   in the Guest Room
 
@@ -304,7 +304,7 @@ create the Attic
   Nan's room, under the slates: a bed, a candle and a very good view of
   nothing. The landing is down.
 
-create the narrow bed aka bed, candle
+create a narrow bed aka bed, candle
   a thing, singular, scenery
   in the Attic
 

@@ -1,6 +1,6 @@
 ## The train, Harbour Cross, and the ground between.
 
-create the train
+create a train
   a vehicle, singular, scenery
   in the Cordwain Road Platform
   movement: flight
@@ -20,13 +20,13 @@ create the Front Carriage
   driver's cab has been hooked back, and a brass bell push is set in the frame.
   The way off is out, by the open doors.
 
-create the seats aka seat, empty seats
+create some seats aka seat, empty seats
   a thing, plural, scenery
   in the Front Carriage
 
   Brown moquette, worn to the thread by people who were going somewhere.
 
-create the bell push aka bell, push
+create a bell push aka bell, push
   a thing, singular, scenery, pushable
   in the Front Carriage
 
@@ -61,13 +61,13 @@ create the Tea Stall
   after the player entering while Colette is not warm and not the player has the cup of tea
     move the cup of tea to the Tea Stall
 
-create the urn aka tea urn
+create an urn aka tea urn
   a thing, singular, scenery
   in the Tea Stall
 
   It is never off. Nobody knows who fills it, but there is always a cup poured.
 
-create the cup of tea aka tea, cup
+create a cup of tea aka tea, cup
   a thing, singular of cups of tea
   in the Tea Stall
 
@@ -97,7 +97,7 @@ create the Tunnels
   a region
 
 create Signal Fifty-One
-  a room, proper
+  a room
   in the Tunnels
   west to the Running Tunnel
   west is blocked while no-light: barked-shins
@@ -106,7 +106,7 @@ create Signal Fifty-One
   iron post, shining red. The tunnel goes on to the west, and there the light gives out. The
   train waits behind you.
 
-create the red signal aka signal, iron post, post
+create a red signal aka signal, iron post, post
   a thing, singular, scenery
   in the Signal Fifty-One
 
@@ -121,13 +121,13 @@ create the Running Tunnel
   The lamp finds ribs of iron, one after another, with black dust in every flange. The signal
   is east. To the west the wall opens into a niche.
 
-create the iron ribs aka ribs, dust, flange
+create some iron ribs aka ribs, dust, flange
   a thing, plural, scenery
   in the Running Tunnel
 
   Each has a year cast in it: 1906, 1906, 1906.
 
-create the traction lamps aka lamps, tunnel lamps
+create some traction lamps aka lamps, tunnel lamps
   a thing, plural, scenery
   in the Running Tunnel
 
@@ -162,7 +162,7 @@ create the Eastbound Track
   on every turn while the eastbound rail's traffic is roaring and the player is in the Eastbound Track
     lose struck
 
-create the eastbound rail aka rail, rails, live rail, track
+create an eastbound rail aka rail, rails, live rail, track
   a thing, singular, scenery, trackside
   in the Refuge and the Eastbound Track and the Vesper Street Platform and the Platform End
 

@@ -46,7 +46,7 @@ create the Yard
 
   The yard.
 
-create the bell
+create a bell
   a thing, singular, scenery
   in the Junction
 
@@ -55,7 +55,7 @@ create the bell
   on the player pushing
     change the story to hunted
 
-create the gong
+create a gong
   a thing, singular, scenery
   in the Junction
 

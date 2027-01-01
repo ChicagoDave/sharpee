@@ -42,7 +42,7 @@ public sealed class StoryBuildReportTests
     create the North Wing
       a region
 
-    create the lamp
+    create a lamp
       a thing, singular
       in the Hall
 

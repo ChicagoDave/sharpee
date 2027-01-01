@@ -30,20 +30,20 @@ create the Refectory
 
   Benches.
 
-create the bell
+create a bell
   a thing, singular
   in the Refectory
 
   A bell.
 
 create Vey
-  a person, proper
+  a person
   in the Refectory
 
   The keeper.
 
 create Orrin
-  a person, proper
+  a person
   in the Refectory
   mood calm
 

@@ -17,17 +17,17 @@ define trait gateway
     refuse gate-wants-its-name
 
 create Long of Knives
-  a thing, proper, singular of Longs of Knives, gate-name with gate the black gate
+  a thing, singular of Longs of Knives, gate-name with gate the black gate
 
   A name.
 
 create She Who Counts
-  a thing, proper, singular of They Who Count, gate-name with gate the green gate
+  a thing, singular of They Who Count, gate-name with gate the green gate
 
   A name.
 
 create Lady of the Last Word
-  a thing, proper, singular of Ladies of the Last Word, gate-name with gate the white gate
+  a thing, singular of Ladies of the Last Word, gate-name with gate the white gate
 
   A name.
 

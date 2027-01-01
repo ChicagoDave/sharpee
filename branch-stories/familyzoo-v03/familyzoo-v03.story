@@ -53,7 +53,7 @@ create Alex
 
   Just an ordinary visitor to the zoo.
 
-create the welcome sign aka sign
+create a welcome sign aka sign
   a thing, singular
   scenery
   in the Zoo Entrance
@@ -61,56 +61,56 @@ create the welcome sign aka sign
   A brightly painted wooden sign reads: "WELCOME TO WILLOWBROOK FAMILY
   ZOO."
 
-create the ticket booth aka booth
+create a ticket booth aka booth
   a thing, singular
   scenery
   in the Zoo Entrance
 
   A small wooden booth with a "Self-Guided Tours" sign.
 
-create the iron fence aka fence, railing
+create an iron fence aka fence, railing
   a thing, singular
   scenery
   in the Zoo Entrance
 
   A tall wrought-iron fence with animal silhouettes.
 
-create the direction signs aka signs, arrow signs
+create some direction signs aka signs, arrow signs
   a thing
   scenery, plural
   in the Main Path
 
   Arrow signs: PETTING ZOO (east), AVIARY (west), EXIT (north).
 
-create the flower beds aka flowers
+create some flower beds aka flowers
   a thing
   scenery, plural
   in the Main Path
 
   Tidy beds of marigolds and petunias.
 
-create the hay bale aka hay, bale
+create a hay bale aka hay, bale
   a thing, singular
   scenery
   in the Petting Zoo
 
   A large round bale of golden hay.
 
-create the toucan aka toco toucan
+create a toucan aka toco toucan
   a thing, singular
   scenery
   in the Aviary
 
   A Toco toucan with an enormous orange-and-black bill.
 
-create the waterfall aka water, basin
+create a waterfall aka water, basin
   a thing, singular
   scenery
   in the Aviary
 
   A gentle artificial waterfall cascading into a stone basin.
 
-create the rope perches aka perches, ropes
+create some rope perches aka perches, ropes
   a thing
   scenery, plural of rope perch
   in the Aviary

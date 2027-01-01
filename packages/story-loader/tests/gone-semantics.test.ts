@@ -40,20 +40,20 @@ create the Tent
 
   A tent.
 
-create the voices
+create some voices
   a thing, scenery, plural
   in the Alley
   states: murmuring, shouting
 
   Voices.
 
-create the necklace
+create a necklace
   a thing, singular
   in the Tent
 
   A necklace.
 
-create the silk
+create a silk
   a thing, singular
   in the Tent
 
@@ -62,7 +62,7 @@ create the silk
   on the player taking
     refuse when the necklace is not in the player and the necklace is not in the Tent: silks-no-money
 
-create the drum
+create a drum
   a thing, singular
   in the Tent
 
@@ -72,7 +72,7 @@ create the drum
     change the voices to shouting
     remove the voices
 
-create the bell
+create a bell
   a thing, singular
   in the Tent
 
@@ -81,7 +81,7 @@ create the bell
   after the player taking
     remove the necklace
 
-create the whistle
+create a whistle
   a thing, singular
   in the Tent
 
@@ -90,7 +90,7 @@ create the whistle
   after the player taking
     move the voices to the Tent
 
-create the cracked bell
+create a cracked bell
   a thing, singular
   in the Tent
 

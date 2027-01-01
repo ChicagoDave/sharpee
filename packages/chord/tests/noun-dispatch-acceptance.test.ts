@@ -71,9 +71,9 @@ describe('a noun-dispatch story is refused form by form', () => {
 });
 
 describe('the owner-dispatch rewrite compiles clean', () => {
-  it('has no diagnostic of any severity', () => {
+  it('has only the warning for the pawnbroker, created with `the`', () => {
     const result = compile(fixture('owner-dispatch.story'));
-    expect(result.diagnostics.map((d) => `${d.span.line} ${d.code}`)).toEqual([]);
+    expect(result.diagnostics.map((d) => `${d.span.line} ${d.code}`)).toEqual(['25 analysis.person-created-with-the']);
     expect(result.ok).toBe(true);
   });
 });

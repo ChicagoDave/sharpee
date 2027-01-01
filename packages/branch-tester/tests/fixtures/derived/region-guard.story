@@ -38,7 +38,7 @@ create the West Yard
 
   The west yard.
 
-create the gate
+create a gate
   a thing, singular, scenery
   in the East Yard
 
@@ -64,7 +64,7 @@ define phrase whistle-free
   A cheerful tune.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

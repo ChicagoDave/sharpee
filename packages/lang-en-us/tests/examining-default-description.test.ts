@@ -76,6 +76,13 @@ describe('if.action.examining.default_description (Phase 3a)', () => {
     expect(text(blocks)).toBe('Floyd is just Floyd.');
   });
 
+  it('prints the thing\'s own article, `the` or `some`, the second time', () => {
+    const line = (item: NounPhrase): string =>
+      text(provider.renderMessage('if.action.examining.default_description', { item }, makeCtx({ item })));
+    expect(line(np('queen', { articleType: 'definite' }))).toBe('The queen is just the queen.');
+    expect(line(np('salt', { articleType: 'some' }))).toBe('The salt is just some salt.');
+  });
+
   it('keeps the {slot:detail} append after the fallback line', () => {
     const params = { item: np('lantern') };
     const blocks = provider.renderMessage(

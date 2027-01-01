@@ -118,31 +118,31 @@ create the Practice Pit aka pit
     move the start card to the player when on-the-mark and Coach Adeyemi is waiting
     change Coach Adeyemi to satisfied when on-the-mark and Coach Adeyemi is waiting
 
-create the white mark aka mark
+create a white mark aka mark
   a thing, singular, scenery
   in the Practice Pit
 
   A stripe of white paint across the sand. A hurdler who lands on it is carrying the right ballast.
 
-create the padded wall aka wall, dent, padding
+create a padded wall aka wall, dent, padding
   a thing, singular, scenery
   in the Practice Pit
 
   Blue padding, with one dent in the shape of a surprised hurdler.
 
-create the crash mat aka mat
+create a crash mat aka mat
   a thing, singular, scenery
   in the Practice Pit
 
   You passed over it at some height.
 
-create the springboard aka board
+create a springboard aka board
   a thing, singular, scenery
   in the Practice Pit
 
   A plain sprung board. On Earth you would hardly trouble it. Stand here and jump.
 
-create the grey sand aka sand, trough
+create a grey sand aka sand, trough
   a thing, singular of sands, scenery
   in the Practice Pit
 
@@ -154,25 +154,25 @@ create the Ballast Bay aka bay
 
   Racks of metal slugs line this narrow room, and a pair of scales stands under a chart on the wall. Nobody on the Moon runs without ballast. The Practice Pit is back to the west.
 
-create the racks aka rack, slugs
+create some racks aka rack, slugs
   a thing, plural of rack, scenery
   in the Ballast Bay
 
   The racks have been picked over by the other finalists. What is left is what is left.
 
-create the wall chart aka chart
+create a wall chart aka chart
   a thing, singular, scenery, readable with text "HURDLERS, EARTH-BORN: fourteen kilos, on the belt. Three loops, one slug to a loop. HURDLERS, MOON-BORN: nine. A STAMP IS A PROMISE. THE SCALES ARE A FACT."
   in the Ballast Bay
 
   A laminated chart of runners, weights and warnings. It is made to be read.
 
-create the scales aka pan
+create some scales aka pan
   a supporter, plural of scale, scenery
   in the Ballast Bay
 
   A flat steel pan with a needle over it. Put something on it and it tells you the truth.
 
-create the ballast belt aka belt
+create a ballast belt aka belt
   a container, singular, wearable, needed
   holds 3
   in the Ballast Bay
@@ -191,7 +191,7 @@ define trait slug
 
 ## Each slug tells the scales its own weight.
 
-create the tungsten slug aka ten slug
+create a tungsten slug aka ten slug
   a thing, singular, slug
   in the Ballast Bay
 
@@ -200,7 +200,7 @@ create the tungsten slug aka ten slug
   phrase scale-reading:
     The needle swings over and settles at ten.
 
-create the lead slug aka eight slug
+create a lead slug aka eight slug
   a thing, singular, slug
   in the Ballast Bay
 
@@ -209,7 +209,7 @@ create the lead slug aka eight slug
   phrase scale-reading:
     The needle gives a small, embarrassed twitch and settles at two. A slug stamped eight, and it weighs two. Somebody has drilled it hollow.
 
-create the iron slug aka six slug
+create an iron slug aka six slug
   a thing, singular, slug, needed
   in the Ballast Bay
 
@@ -218,7 +218,7 @@ create the iron slug aka six slug
   phrase scale-reading:
     The needle settles at six.
 
-create the steel slug aka five slug
+create a steel slug aka five slug
   a thing, singular, slug, needed
   in the Ballast Bay
 
@@ -227,7 +227,7 @@ create the steel slug aka five slug
   phrase scale-reading:
     The needle settles at five.
 
-create the brass slug aka three slug
+create a brass slug aka three slug
   a thing, singular, slug, needed
   in the Ballast Bay
 
@@ -245,25 +245,25 @@ create the Village Passage aka passage
 
   A round-roofed passage hung with the flags of eleven settlements and one planet. A noticeboard has a pad of forms on a string. Cabins are west, lockers east, food south, and the pit is north.
 
-create the flags aka flag of earth
+create some flags aka flag of earth
   a thing, plural of flag, scenery
   in the Village Passage
 
   They hang quite still. There is no wind on the Moon, except where somebody has installed it.
 
-create the noticeboard aka notice, placard
+create a noticeboard aka notice, placard
   a thing, singular, scenery, readable with text "PROTESTS. A protest is made on Form Nine, signed by a witness, with the broken thing and the thing that broke it, by a competitor in a sash, on the white line, politely. By order, Judge Prewitt."
   in the Village Passage
 
   Timetables, a lost glove, and one notice in very small, very straight type. It is there to be read.
 
-create the form pad aka pad, string
+create a form pad aka pad, string
   a supporter, singular, scenery
   in the Village Passage
 
   A pad on a string. There is one Form Nine left on it. The Games have been very well behaved until now.
 
-create the protest form aka form, form nine
+create a protest form aka form, form nine
   a thing, singular, official
   on the form pad
   states: blank, witnessed
@@ -282,19 +282,19 @@ create the Bunk Cabin aka cabin
 
   Your cabin is the size of a generous cupboard. The bunk has straps, for people who dream energetically. The passage is east.
 
-create the bunk aka straps, bed
+create a bunk aka straps, bed
   a thing, singular, scenery
   in the Bunk Cabin
 
   You floated off it twice last night before you found out what the straps were for.
 
-create the green sash aka sash, competitor's sash
+create a green sash aka sash, competitor's sash
   a thing, singular of sashes, wearable, needed
   in the Bunk Cabin
 
   A green sash that says EARTH, and under that, smaller, COMPETITOR.
 
-create the towel
+create a towel
   a thing, singular
   in the Bunk Cabin
 
@@ -309,7 +309,7 @@ create the Locker Room aka lockers room
 
   Benches, hooks, and forty lockers that hum. The Gear Cage is north, the Physio Room is south, the passage is west, and the tunnel to the track runs east.
 
-create the lockers aka locker, benches, hooks
+create some lockers aka locker, benches, hooks
   a thing, plural of locker, scenery
   in the Locker Room
 
@@ -321,19 +321,19 @@ create the Physio Room
 
   A padded table, a skeleton on a stand, and a smell of liniment that has crossed a quarter of a million miles to be here. The Locker Room is north.
 
-create the skeleton aka stand, bones
+create a skeleton aka stand, bones
   a thing, singular, scenery
   in the Physio Room
 
   It wears a finisher's medal and looks pleased about it.
 
-create the padded table aka table
+create a padded table aka table
   a thing, singular, scenery
   in the Physio Room
 
   You have spent time on tables like this. You would rather not add to it.
 
-create the jar of liniment aka liniment, jar
+create a jar of liniment aka liniment, jar
   a thing, singular of jars of liniment
   in the Physio Room
 
@@ -346,13 +346,13 @@ create the Refectory
 
   Long tables under a mural of the first landing. Soup here is served in cups with lids. The passage is north, and the noise of the Concourse comes in from the east.
 
-create the mural
+create a mural
   a thing, singular, scenery
   in the Refectory
 
   Two figures in white suits, bouncing. The artist has given them both running shoes.
 
-create the cup of soup aka soup, cup
+create a cup of soup aka soup, cup
   a thing, singular of cups of soup, drinkable
   in the Refectory
 
@@ -367,7 +367,7 @@ create the Gear Cage aka cage
   after the player entering
     phrase mags-nearly when Mags is wary
 
-create the wire shelves aka shelves, tags
+create some wire shelves aka shelves, tags
   a thing, plural of shelf, scenery
   in the Gear Cage
 
@@ -391,7 +391,7 @@ create the Athletes' Tunnel aka tunnel
 
   A concrete tunnel, sloping up toward the light. The roof is scuffed with the marks of runners who were excited too early. The lockers are west and the track is east.
 
-create the scuff marks aka scuffs, roof
+create some scuff marks aka scuffs, roof
   a thing, plural of scuff mark, scenery
   in the Athletes' Tunnel
 
@@ -407,13 +407,13 @@ create the Start Line
 
   Eight lanes of red track curve away under the dome, and the whole of Tycho Rise is sitting round them with flags and sandwiches. Your lane is the fourth. A gun waits on the starter's stand. The hurdles go away to the east, and the tunnel is west.
 
-create the crowd aka people, sandwiches
+create a crowd aka people, sandwiches
   a thing, singular, scenery
   in the Start Line and the Sixth Hurdle and the Finish Arch
 
   Nine thousand people and one brass band. Whenever they all cheer at once, a few of them leave their seats.
 
-create the starting gun aka gun, starter's stand
+create a starting gun aka gun, starter's stand
   a thing, singular, scenery
   in the Start Line
 
@@ -422,7 +422,7 @@ create the starting gun aka gun, starter's stand
   on the player taking
     refuse gun-not-yours
 
-create the lanes aka lane, red track
+create some lanes aka lane, red track
   a thing, plural of lane, scenery
   in the Start Line
 
@@ -435,7 +435,7 @@ create the Sixth Hurdle
 
   The sixth hurdle of ten stands across lane four, as high as your shoulder and a good deal less steady. The start is west and the finish is east.
 
-create the hurdle aka crossbar, feet
+create a hurdle aka crossbar, feet
   a thing, singular, scenery
   in the Sixth Hurdle
   states: loosened, bolted-down
@@ -452,7 +452,7 @@ create the hurdle aka crossbar, feet
     phrase hurdle-rocks when the hurdle is loosened
     phrase hurdle-stands when the hurdle is bolted-down
 
-create the loose bolt aka bolt, bolts, scratches
+create a loose bolt aka bolt, bolts, scratches
   a thing, singular, five-sided-head, needed
   in the Sixth Hurdle
   states: unexplained, matched
@@ -469,7 +469,7 @@ create the Finish Arch aka arch
 
   An arch of paper flowers over the finishing tape, with a scoreboard above it. The track runs back to the west, and a hatch leads down under the stands.
 
-create the scoreboard
+create a scoreboard
   a thing, singular, scenery
   in the Finish Arch
 
@@ -481,7 +481,7 @@ create the scoreboard
   phrase detail while upheld:
     Under them it now says [scoreboard:FINAL RESET, HURDLE SIX MADE FAST].
 
-create the paper flowers aka flowers, marigolds, papers, tape, finishing tape
+create some paper flowers aka flowers, marigolds, papers, tape, finishing tape
   a thing, plural of paper flower, scenery
   in the Finish Arch
 
@@ -493,13 +493,13 @@ create the Under the Stands
 
   A dim forest of struts under nine thousand pairs of feet. Things that fall between the seats drift down here and lie in the dust. The hatch is above you.
 
-create the struts aka strut, dust, forest, wrappers
+create some struts aka strut, dust, forest, wrappers
   a thing, plural of strut, scenery
   in the Under the Stands
 
   Dust, wrappers, and a sandwich that is still coming down.
 
-create the lucky washer aka washer, brass washer, thread
+create a lucky washer aka washer, brass washer, thread
   a thing, singular
   in the Under the Stands
 
@@ -515,13 +515,13 @@ create the Concourse
 
   The great round floor of the dome, packed with families. A turnstile in the east wall leads to the judges' tower. Steps go up to a terrace, the arcade is south, and the Refectory is west.
 
-create the turnstile
+create a turnstile
   a thing, singular, scenery
   in the Concourse
 
   Three brass arms, a light that is red, and Tansy.
 
-create the families aka family
+create some families aka family
   a thing, plural of family, scenery
   in the Concourse
 
@@ -532,13 +532,13 @@ create the Souvenir Arcade aka arcade
 
   Every stall sells the same six things, and four of them are Lio. The Concourse is north.
 
-create the stalls aka stall, posters, poster
+create some stalls aka stall, posters, poster
   a thing, plural of stall, scenery
   in the Souvenir Arcade
 
   Posters. LIO, CHAMPION, with today's date. They were printed last month.
 
-create the squeaky moon aka moon
+create a squeaky moon aka moon
   a thing, singular
   in the Souvenir Arcade
 
@@ -547,7 +547,7 @@ create the squeaky moon aka moon
   on the player pushing
     phrase moon-squeaks
 
-create the paper flag
+create a paper flag
   a thing, singular
   in the Souvenir Arcade
 
@@ -566,13 +566,13 @@ create the Fountain Terrace aka terrace
     phrase leapt-tram when not laden
     move the player to the Tram Roof when not laden
 
-create the fountain aka water, ropes
+create a fountain aka water, ropes
   a thing, singular, scenery
   in the Fountain Terrace
 
   You could walk through it between one drop and the next.
 
-create the tram
+create a tram
   a thing, singular, scenery
   in the Fountain Terrace
 
@@ -583,7 +583,7 @@ create the Garden Terrace aka garden
 
   Bean plants climb strings right up to the lights, forty feet of them, because nothing has told them to stop. The Fountain Terrace is south.
 
-create the bean plants aka beans, plants, strings, lights
+create some bean plants aka beans, plants, strings, lights
   a thing, plural of bean plant, scenery
   in the Garden Terrace
 
@@ -603,7 +603,7 @@ create the Tram Roof
     phrase leapt-gantry when not laden
     move the player to the Lamp Gantry when not laden
 
-create the parade aka parade float
+create a parade aka parade float
   a thing, singular, scenery
   in the Tram Roof
 
@@ -624,13 +624,13 @@ create the Lamp Gantry aka gantry
     phrase leapt-palm when not laden and not vent-blowing
     move the player to the Statue's Palm when not laden and not vent-blowing
 
-create the lamps aka lamp, catwalk
+create some lamps aka lamp, catwalk
   a thing, plural of lamp, scenery
   in the Lamp Gantry
 
   It is warm up here. Somebody has left a deckchair, but it is folded.
 
-create the bronze statue aka statue, first runner, hand
+create a bronze statue aka statue, first runner, hand
   a thing, singular, scenery
   in the Lamp Gantry and the Statue's Palm
 
@@ -650,7 +650,7 @@ define timer gusts for the air vent
   still
   waiting
 
-create the air vent aka vent, grille
+create an air vent aka vent, grille
   a thing, singular, scenery
   in the Lamp Gantry
 
@@ -672,7 +672,7 @@ create the Statue's Palm aka palm
 
   You are standing in a bronze hand the size of a bandstand. The fingers curl up round you. The tip of the longest one touches a balcony on the judges' tower, to the east.
 
-create the bronze fingers aka fingers, finger
+create some bronze fingers aka fingers, finger
   a thing, plural of bronze finger, scenery
   in the Statue's Palm
 
@@ -690,7 +690,7 @@ create the Judges' Balcony aka balcony
 
   A narrow balcony with a very good view of everything you might do wrong. Glass doors lead in. The bronze hand is west.
 
-create the glass doors aka glass door
+create some glass doors aka glass door
   a thing, plural of glass door, scenery
   in the Judges' Balcony
 
@@ -704,13 +704,13 @@ create the Judges' Chamber aka chamber
 
   A panelled room, straight in every line. A desk faces the door, and across the carpet in front of it runs a white line. The library is south, the balcony is out, and a stair goes down.
 
-create the desk aka panels
+create a desk aka panels
   a thing, singular, scenery
   in the Judges' Chamber
 
   Three pencils, in order of length.
 
-create the white line aka line
+create a white line aka line
   a supporter, singular, scenery, enterable
   in the Judges' Chamber
 
@@ -725,13 +725,13 @@ create the Rules Library aka library
 
   One wall of this room is the rules. The other three are the exceptions. The chamber is north.
 
-create the shelves of rules aka exceptions, volumes
+create some shelves of rules aka exceptions, volumes
   a thing, plural of shelf of rules, scenery
   in the Rules Library
 
   Volume One is called PRELIMINARY REMARKS ON THE WORD "RULE".
 
-create the rule book aka book
+create a rule book aka book
   a thing, singular, readable with text "THE RULES OF THE LUNAR GAMES, SHORTER EDITION. You can look things up in it: the sash, the line, the form, the evidence, respect, the gun."
   in the Rules Library
 
@@ -754,7 +754,7 @@ create the Tower Stair aka stair
 
   A spiral stair that nobody has ever taken one step at a time. The chamber opens off it to the west, the foyer is below, and there is daylight above.
 
-create the banister
+create a banister
   a thing, singular, scenery
   in the Tower Stair
 
@@ -766,7 +766,7 @@ create the Observation Blister aka blister
 
   A bubble of clear plastic on the very top of the dome. The plain outside is grey and perfectly quiet. The Earth hangs over it, blue and small. The stair is below.
 
-create the earth aka planet, plain
+create an earth aka planet, plain
   a thing, singular, scenery
   in the Observation Blister
 
@@ -779,7 +779,7 @@ create the Tower Foyer aka foyer
 
   A cool, echoing foyer. The turnstile is west, and it turns outward quite freely. The stair goes up.
 
-create the portrait
+create a portrait
   a thing, singular, scenery
   in the Tower Foyer
 
@@ -816,23 +816,23 @@ define trait bolt-turner
     phrase socket-square when its socket is square
     change the loose bolt to matched when its socket is five-sided
 
-create the torque wrench aka wrench
+create a torque wrench aka wrench
   a thing, singular of wrenches, bolt-turner with socket six-sided
   in the Gear Cage
 
   A long wrench, oiled and tagged. The jaw of it has six sides.
 
-create the pocket tool aka tool
+create a pocket tool aka tool
   a thing, singular, bolt-turner with socket square
 
   A folding tool with a square socket, a small saw, and a proverb engraved on the handle: A BORROWED TOOL COMES HOME HEAVIER.
 
-create the champion's key aka key
+create a champion's key aka key
   a thing, singular, bolt-turner with socket five-sided, needed
 
   A silver key as long as your hand, with a five-sided socket. It is engraved TO LIO, FROM THE TRACK CREW. The silver round the socket is scratched to the steel.
 
-create the start card aka card
+create a start card aka card
   a thing, singular, needed
 
   A stiff white card: LANE FOUR, VALE, EARTH. It is signed "Adeyemi", with a small drawing of a tortoise.
@@ -840,7 +840,7 @@ create the start card aka card
 ## Coach Adeyemi, who answers in proverbs.
 
 create Coach Adeyemi aka coach, adeyemi
-  a person, proper
+  a person
   pronouns she
   in the Practice Pit
   carries the pocket tool
@@ -897,7 +897,14 @@ define manner for Coach Adeyemi
 ## Lio, who is much too friendly.
 
 create Lio
-  a person, proper, generous, remorseful, patrol with route [the Locker Room, the Village Passage, the Refectory, the Village Passage, the Locker Room, the Athletes' Tunnel] and loop true and wait-turns 5 and announces-movement true
+  a person, generous, remorseful, patrol with loop true and wait-turns 5 and announces-movement true
+  route
+    the Locker Room
+    the Village Passage
+    the Refectory
+    the Village Passage
+    the Locker Room
+    the Athletes' Tunnel
   pronouns he
   in the Locker Room
   carries the champion's key
@@ -960,7 +967,7 @@ define exchange hard-feelings for Lio
 ## Mags, who saw something.
 
 create Mags
-  a person, proper, honest
+  a person, honest
   pronouns she
   in the Gear Cage
   mood nervous
@@ -1012,7 +1019,7 @@ define condition gift-to-the-bench: Judge Prewitt has it and it is not an offici
 ## Judge Prewitt, who goes by the book.
 
 create Judge Prewitt aka prewitt, judge
-  a person, proper, stubborn
+  a person, stubborn
   pronouns he
   in the Judges' Chamber
   never lies
@@ -1068,7 +1075,7 @@ define action paying-respect
   phrase respect-paid
 
 create Tansy aka steward
-  a person, proper
+  a person
   pronouns she
   in the Concourse
   mood cheerful
@@ -1366,7 +1373,7 @@ define phrases en-US
     The gun goes, and so do you. One, two, three, four, five. At the sixth hurdle your heel brushes the bar, and the whole thing comes away and travels with you, end over end, down the track and gently into the band. Nobody is hurt. Lio wins, and cannot look at you.
 
 create Robin Vale
-  a person, proper
+  a person
   playable
   pronouns they
   starts in the Practice Pit

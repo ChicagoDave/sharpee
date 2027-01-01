@@ -27,7 +27,7 @@ create Alex
 
   Just an ordinary visitor to the zoo.
 
-create the welcome sign aka sign
+create a welcome sign aka sign
   a thing, singular
   scenery
   in the Zoo Entrance
@@ -35,7 +35,7 @@ create the welcome sign aka sign
   A brightly painted wooden sign reads: "WELCOME TO WILLOWBROOK FAMILY
   ZOO."
 
-create the ticket booth aka booth
+create a ticket booth aka booth
   a thing, singular
   scenery
   in the Zoo Entrance

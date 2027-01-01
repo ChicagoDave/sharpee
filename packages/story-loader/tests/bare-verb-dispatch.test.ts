@@ -70,7 +70,7 @@ create the Beach
 
   A beach.
 
-create the sea
+create a sea
   a thing, singular
   in the Beach
 

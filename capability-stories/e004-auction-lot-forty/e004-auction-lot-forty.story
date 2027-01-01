@@ -279,7 +279,7 @@ create Station Road
 
   Rain comes down Station Road at an angle, as if it had a train to catch. A poster on the station wall says SALE TONIGHT. The lights of the old maltings are to the north.
 
-create the poster aka lights, maltings, old maltings
+create a poster aka lights, maltings, old maltings
   a thing, singular, scenery
   in the Station Road
 
@@ -293,7 +293,7 @@ create the Forecourt
 
   A square of puddles in front of the maltings, with dealers' estate cars parked wherever they stopped. The entrance is north. An arch leads east to a yard, and your van is in the lane to the west.
 
-create the estate cars aka cars, puddles
+create some estate cars aka cars, puddles
   a thing, plural, scenery
   in the Forecourt
 
@@ -304,13 +304,13 @@ create Van Lane
 
   A narrow lane where your van leans against the kerb. The forecourt is back to the east.
 
-create the van
+create a van
   a container, singular, scenery, openable, starts closed
   in the Van Lane
 
   A grey van with HARKER, RESTORER on the side. The second R has gone, and so has most of the heater.
 
-create the torch aka flashlight
+create a torch aka flashlight
   a thing, singular, light-source, switchable, starts off
   in the van
 
@@ -323,7 +323,7 @@ create the Yard
 
   A cobbled yard, slick with rain. The arch to the forecourt is west, a packing shed stands to the north, and a wide sliding door to the northwest belongs to the loading bay.
 
-create the cobbles
+create some cobbles
   a thing, plural, scenery
   in the Yard
 
@@ -334,7 +334,7 @@ create the Packing Shed
 
   Straw, tea chests and a smell of wet dog, without the dog. The yard is south.
 
-create the straw aka tea chests
+create a straw aka tea chests
   a thing, singular of straws, scenery
   in the Packing Shed
 
@@ -351,7 +351,7 @@ create the Entrance Hall
 
   A tiled hall with a long oak settle for people who have been told to wait. The cloakroom is west, the office east and the saleroom north. Stairs go up.
 
-create the oak settle aka settle, cushion, bench
+create an oak settle aka settle, cushion, bench
   a thing, singular, scenery
   in the Entrance Hall
   states: unsearched, emptied
@@ -369,19 +369,19 @@ create the Cloakroom
 
   Wet coats on brass hooks, dripping in turn. The hall is east.
 
-create the coats aka hooks, wet coats
+create some coats aka hooks, wet coats
   a thing, plural, scenery
   in the Cloakroom
 
   Tweed, mostly. You do not go through other people's pockets.
 
-create the Gladstone bag aka bag
+create a Gladstone bag aka bag
   a container, singular, openable, starts closed
   in the Cloakroom
 
   A cracked leather bag with R.K. stamped on it, and a ticket saying LOT 61, SUNDRIES.
 
-create the spectacles aka glasses, specs
+create some spectacles aka glasses, specs
   a thing, plural
   in the Gladstone bag
   score returned-them worth 4
@@ -398,13 +398,13 @@ create the Office
 
   A small hot room with a paraffin stove, a counter, and a great many forms. The hall is west.
 
-create the counter aka stove, paraffin stove, forms
+create a counter aka stove, paraffin stove, forms
   a thing, singular, scenery
   in the Office
 
   Everything on it is square to the edge.
 
-create the bidding paddle aka paddle
+create a bidding paddle aka paddle
   a thing, singular, for-sale, costs 1 coins
   in the Office
 
@@ -413,14 +413,14 @@ create the bidding paddle aka paddle
   after the player buying
     phrase paddle-bought
 
-create the catalogue aka catalog
+create a catalogue aka catalog
   a thing, singular, for-sale, costs 1 coins, readable with text "37, PIKE. 38, WALNUT BUREAU, FURNITURE ROOM. 39, ROLL-TOP DESK, FURNITURE ROOM. 40, CLERK'S DESK, LONG STORE, BEHIND THE WARDROBE. ALL THREE DESKS FROM MR KEMP'S STUDY."
   in the Office
 
   Four stapled sheets, still damp from the duplicator.
 
 create Miss Pruett aka pruett, clerk
-  a person, proper
+  a person
   pronouns she
   mood calm
   in the Office
@@ -446,7 +446,7 @@ create the Landing
 
   A landing with a threadbare runner. The gallery is north, the valuation room east and the book room west. The stairs go down.
 
-create the runner aka stairs
+create a runner aka stairs
   a thing, singular, scenery
   in the Landing
 
@@ -460,7 +460,7 @@ create the Gallery
   phrase detail while viewing:
     Down in the saleroom, Mr Lusk is talking to rows of empty chairs.
 
-create the rail aka view, rostrum, chairs
+create a rail aka view, rostrum, chairs
   a thing, singular, scenery
   in the Gallery
 
@@ -471,7 +471,7 @@ create the Valuation Room
 
   A north-lit room with a baize table, and on it one man's life in small heaps. The landing is west.
 
-create the small heaps aka heaps, table, baize table, cufflinks, barometer, fishing flies, flies
+create some small heaps aka heaps, table, baize table, cufflinks, barometer, fishing flies, flies
   a thing, plural, scenery
   in the Valuation Room
 
@@ -482,7 +482,7 @@ create the Book Room
 
   Books by the yard, tied with string and sold by weight. The landing is east.
 
-create the books aka string, sermons, volumes
+create some books aka string, sermons, volumes
   a thing, plural, scenery
   in the Book Room
 
@@ -501,26 +501,26 @@ create the Saleroom
   on the player going
     refuse when selling: keep-your-seat
 
-create the rostrum
+create a rostrum
   a supporter, singular, scenery
   in the Saleroom
 
   It used to be a pulpit. Mr Lusk sees no reason to mention that it used to be anything.
 
-create the rows of chairs aka chairs, chair, seat
+create some rows of chairs aka chairs, chair, seat
   a thing, plural of row of chairs, scenery
   in the Saleroom
 
   Bentwood chairs in rows. When you sit down with a paddle, Mr Lusk will take it that you are ready.
 
-create the gavel
+create a gavel
   a thing, singular, scenery
   on the rostrum
   states, reversible: with-nobody, with-you, with-major, with-fenella
 
   A small ivory gavel, worn flat on one side.
 
-create the stuffed pike aka pike
+create a stuffed pike aka pike
   a thing, singular, scenery
   in the Saleroom
 
@@ -532,19 +532,19 @@ create the Tea Room
 
   Four tables, an urn, and a counter with an honesty box. The saleroom is east and the kitchen north.
 
-create the honesty box aka urn, tables
+create an honesty box aka urn, tables
   a thing, singular of honesty boxes, scenery
   in the Tea Room
 
   It says ALL ONE COIN. PLEASE BE ADULT ABOUT IT.
 
-create the mug of tea aka tea, mug
+create a mug of tea aka tea, mug
   a thing, singular of mugs of tea, for-sale, drinkable, costs 1 coins
   in the Tea Room
 
   Brown. It could be used to stain oak.
 
-create the raffle ticket aka ticket
+create a raffle ticket aka ticket
   a thing, singular, for-sale, costs 1 coins
   in the Tea Room
 
@@ -555,13 +555,13 @@ create the Kitchen
 
   A narrow kitchen with a frying pan ticking as it cools. The tea room is south. A card by the pan says SANDWICHES, ONE COIN, USE THE BOX.
 
-create the frying pan aka pan, card
+create a frying pan aka pan, card
   a thing, singular, scenery
   in the Kitchen
 
   It has never been washed, and is the better for it.
 
-create the bacon sandwich aka sandwich, bacon
+create a bacon sandwich aka sandwich, bacon
   a thing, singular of bacon sandwiches, for-sale, edible, costs 1 coins
   in the Kitchen
   score fed-alf worth 5
@@ -578,13 +578,13 @@ create the China Room
 
   Shelves of dinner services with one plate missing from each. A pine washstand stands under the window. The saleroom is west.
 
-create the dinner services aka china, plates, missing plates, shelves
+create some dinner services aka china, plates, missing plates, shelves
   a thing, plural, scenery
   in the China Room
 
   The missing plates are presumably in another sale.
 
-create the washstand
+create a washstand
   a thing, singular, scenery, wren-marked
   in the China Room
 
@@ -601,7 +601,7 @@ create the Furniture Room
 
   The good furniture is here, or at any rate the shiny furniture: a walnut bureau, a roll-top desk and a card table. Doors lead west to the rugs, east to the clocks and north to the long store. The saleroom is south.
 
-create the walnut bureau aka bureau, lot thirty-eight, lot 38
+create a walnut bureau aka bureau, lot thirty-eight, lot 38
   a thing, singular, scenery, decoy
   in the Furniture Room
 
@@ -610,7 +610,7 @@ create the walnut bureau aka bureau, lot thirty-eight, lot 38
   on the player looking_under
     phrase bureau-under
 
-create the roll-top desk aka roll-top, rolltop, lot thirty-nine, lot 39
+create a roll-top desk aka roll-top, rolltop, lot thirty-nine, lot 39
   a thing, singular, scenery, decoy
   in the Furniture Room
 
@@ -619,7 +619,7 @@ create the roll-top desk aka roll-top, rolltop, lot thirty-nine, lot 39
   on the player looking_under
     phrase roll-top-under
 
-create the card table
+create a card table
   a thing, singular, scenery
   in the Furniture Room
 
@@ -633,13 +633,13 @@ create the Rug Room
 
   Rolled carpets lie about like sleeping cattle. A blanket chest stands against the far wall. The furniture room is east.
 
-create the rolled carpets aka carpets, rugs
+create some rolled carpets aka carpets, rugs
   a thing, plural, scenery
   in the Rug Room
 
   You could lose a small dealer in here.
 
-create the blanket chest aka chest
+create a blanket chest aka chest
   a thing, singular, scenery, wren-marked
   in the Rug Room
 
@@ -653,13 +653,13 @@ create the Clock Room
 
   Eleven clocks, and eleven opinions. The tallest is a long-case clock in the corner. The furniture room is west.
 
-create the clocks aka opinions
+create some clocks aka opinions
   a thing, plural, scenery
   in the Clock Room
 
   One of them must be right.
 
-create the long-case clock aka grandfather clock, clock, case
+create a long-case clock aka grandfather clock, clock, case
   a thing, singular, scenery, wren-marked
   in the Clock Room
 
@@ -683,7 +683,7 @@ create the Long Store
   phrase detail while the wardrobe is shifted and not settled:
     The clerk's desk stands clear, with a chalked 40 on it.
 
-create the wardrobe aka mirror, mahogany
+create a wardrobe aka mirror, mahogany
   a thing, singular, scenery
   in the Long Store
   states: blocking, shifted
@@ -694,7 +694,7 @@ create the wardrobe aka mirror, mahogany
     refuse when the wardrobe is shifted: wardrobe-enough
     kill the player wardrobe-falls
 
-create the plain desk aka ink stain, stain, desk, clerk's desk, lot forty, lot 40
+create a plain desk aka ink stain, stain, desk, clerk's desk, lot forty, lot 40
   a thing, singular, scenery
   in the Long Store
   counter price starts 2
@@ -721,7 +721,7 @@ create the plain desk aka ink stain, stain, desk, clerk's desk, lot forty, lot 4
 define condition wardrobe-in-the-way: the wardrobe is blocking
 
 create Alf aka porter
-  a person, proper
+  a person
   pronouns he
   mood cheerful
   in the Long Store
@@ -753,7 +753,7 @@ create the Porters' Room
 
   A gas ring, a calendar and three odd boots. The long store is east.
 
-create the calendar aka gas ring, boots, odd boots
+create a calendar aka gas ring, boots, odd boots
   a thing, singular, scenery
   in the Porters' Room
 
@@ -767,7 +767,7 @@ create the Loading Bay
 
   A raised dock with a sliding door to the yard, southeast. The long store is south and the collection room west. A ladder goes up to a loft, and steps go down to a cellar.
 
-create the ladder aka steps, dock
+create a ladder aka steps, dock
   a thing, singular, scenery
   in the Loading Bay
 
@@ -778,13 +778,13 @@ create the Loft
 
   Low beams, pigeons, and furniture nobody has asked about since the war. One ladder-back chair stands by itself. The ladder goes down.
 
-create the pigeons aka beams
+create some pigeons aka beams
   a thing, plural, scenery
   in the Loft
 
   They regard you as a late bid.
 
-create the ladder-back chair aka chair
+create a ladder-back chair aka chair
   a thing, singular, scenery, wren-marked
   in the Loft
 
@@ -798,13 +798,13 @@ create the Cellar
 
   A brick cellar with a drain in the floor and a row of tea chests, empty but for one. The steps go up.
 
-create the drain aka tea chests, tea chest
+create a drain aka tea chests, tea chest
   a thing, singular, scenery
   in the Cellar
 
   You can hear the river in it.
 
-create the pattern book aka pattern, book
+create a pattern book aka pattern, book
   a thing, singular, readable with text "J. WREN, JOINER, THRALE. HIS BOOK. A DESK FOR A CAREFUL MAN: LET THE DRAWER BE A HAND SHORT, AND PUT ANOTHER BEHIND IT. HE WILL PUSH THE BACK AND IT WILL COME TO HIM."
   in the Cellar
 
@@ -818,7 +818,7 @@ create the Collection Room
   phrase detail while settled:
     The clerk's desk stands in the middle of the floor, looking smaller than it did.
 
-create the hatch aka sign
+create a hatch aka sign
   a thing, singular, scenery
   in the Collection Room
 
@@ -826,12 +826,12 @@ create the hatch aka sign
 
 ## The desk after the sale: a drawer, a panel, and a drawer behind the drawer.
 
-create the brass key aka key
+create a brass key aka key
   a thing, singular
 
   A small brass key on a loop of string, with a ticket: 40.
 
-create the desk drawer aka drawer, wide drawer
+create a desk drawer aka drawer, wide drawer
   a container, singular, openable, lockable with the brass key, starts locked, attached to the plain desk, detachable, unlisted
 
   A wide drawer, lined with marbled paper.
@@ -849,7 +849,7 @@ create the desk drawer aka drawer, wide drawer
     move the back panel to the Collection Room
     phrase panel-seen
 
-create the back panel aka panel
+create a back panel aka panel
   a thing, singular, scenery
   states: flush, sprung
 
@@ -861,12 +861,12 @@ create the back panel aka panel
     move the small drawer to the Collection Room
     phrase panel-springs
 
-create the small drawer
+create a small drawer
   a container, singular, scenery
 
   A drawer no longer than your hand, with a wren cut in the front of it.
 
-create the deed aka paper
+create a deed aka paper
   a thing, singular, readable with text "I, REUBEN KEMP, GIVE TO NELL HARKER THE FREEHOLD OF THE WORKSHOP IN SALT LANE, BECAUSE SHE ASKED ME WHAT I WANTED THE CHAIR FOR BEFORE SHE MENDED IT."
   in the small drawer
   score found-the-deed worth 5
@@ -888,7 +888,7 @@ create the deed aka paper
 ## The people in the viewing rooms.
 
 create Mr Lusk aka lusk, auctioneer
-  a person, proper
+  a person
   pronouns he
   mood cheerful
   in the Saleroom
@@ -920,7 +920,7 @@ define manner for Mr Lusk
     beat "He looks at his watch, and then at you, as if comparing them."
 
 create Major Tuffnell aka major, tuffnell
-  a person, proper
+  a person
   pronouns he
   mood content
   in the Saleroom
@@ -936,7 +936,7 @@ define topics for Major Tuffnell
   about "mr lusk", "lusk": phrase major-on-lusk
 
 create Fenella Voss aka fenella, dealer
-  a person, proper, cunning, very vain, hears-your-answer
+  a person, cunning, very vain, hears-your-answer
   temperament desire over honor
   pronouns she
   mood content
@@ -952,7 +952,7 @@ define topics for Fenella Voss
   about "furniture", "sale": phrase fenella-on-furniture
 
 create Mr Pym aka pym
-  a person, proper
+  a person
   pronouns he
   mood calm
   in the Tea Room
@@ -968,7 +968,7 @@ define topics for Mr Pym
     phrase pym-on-desks
 
 create Dora Kemp aka dora
-  a person, proper, honest, remorseful
+  a person, honest, remorseful
   temperament fear over honor
   pronouns she
   mood nervous
@@ -1010,7 +1010,7 @@ define greetings for Dora Kemp
 ## The player and what she carries.
 
 create Nell Harker
-  a person, proper
+  a person
   playable
   starts in Station Road
   counter coins starts 8
@@ -1020,7 +1020,7 @@ create Nell Harker
 
   You have sawdust in your cuffs and your best coat on over it.
 
-create the purse aka coins, coin, money
+create a purse aka coins, coin, money
   a thing, singular of purses
 
   A leather purse, thinner than it was this morning.
@@ -1028,7 +1028,7 @@ create the purse aka coins, coin, money
   on the player examining
     phrase purse-count with count = Nell Harker's coins
 
-create the notebook aka book of marks
+create a notebook aka book of marks
   a thing, singular
   score named-the-maker worth 5
 
@@ -1047,7 +1047,7 @@ create the notebook aka book of marks
     award named-the-maker when no wren-to-find
     change Mr Pym to satisfied when no wren-to-find
 
-create the letter
+create a letter
   a thing, singular, readable with text "MY DEAR HARKER, IT IS SIGNED AND IT IS IN THE DESK, IN THE DRAWER BEHIND THE DRAWER. NOBODY LOOKS THERE BUT ME. LOOK FOR THE BIRD. R. KEMP."
 
   Two lines in old Mr Kemp's square hand, on the back of a seed bill.

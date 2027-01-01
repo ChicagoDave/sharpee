@@ -69,7 +69,7 @@ define trait pettable
     emit petted
     phrase petted
 
-create the goat
+create a goat
   a thing, singular
   in the Yard
   pettable
@@ -79,7 +79,7 @@ create the goat
   phrase petted:
     The goat leans into your hand.
 
-create the hen
+create a hen
   a thing, singular
   in the Yard
   pettable
@@ -103,14 +103,14 @@ define trait pettable
     emit yard-animal-petted with message "LEAK-TRAIT-CLAUSE" and text "LEAK-TRAIT-TEXT" and messageId "cant-pet"
     phrase stroked
 
-create the goat
+create a goat
   a thing, singular
   in the Yard
   pettable
 
   A pygmy goat.
 
-create the bell
+create a bell
   a thing, singular
   in the Yard
 
@@ -136,7 +136,7 @@ define timer echo for the bell
   meanwhile
     emit yard-echo-heard with message "LEAK-TIMER-MEANWHILE"
 
-create the clock
+create a clock
   a thing, singular
   in the Yard
 
@@ -181,7 +181,7 @@ define trait creaking
   on every turn
     phrase weathervane-creaks
 
-create the weathervane
+create a weathervane
   a thing, singular
   in the Yard
   creaking

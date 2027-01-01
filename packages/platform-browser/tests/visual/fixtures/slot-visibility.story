@@ -44,7 +44,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the ledger aka book
+create a ledger aka book
   a thing, singular, readable
   in the Chart Room
 
@@ -55,7 +55,7 @@ create the ledger aka book
       Soundings, in a clerk's careful hand.
     emit finding-noted with finding "soundings taken"
 
-create the chart aka map
+create a chart aka map
   a thing, singular
   in the Chart Room
 
@@ -67,7 +67,7 @@ create the chart aka map
   after the player dropping
     hide image
 
-create the bell aka handbell
+create a bell aka handbell
   a thing, singular
   in the Chart Room
 

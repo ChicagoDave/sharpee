@@ -44,7 +44,7 @@ define phrase done
 const errors = (source: string) => compile(source).diagnostics.filter((d) => d.severity === 'error');
 const errorCodes = (source: string) => errors(source).map((d) => d.code);
 
-const bell = (statesLine: string, extra = '') => `create the tower bell
+const bell = (statesLine: string, extra = '') => `create a tower bell
   a thing, singular, scenery${extra}
   in the Bell Stair
   ${statesLine}
@@ -108,7 +108,7 @@ ${bell('', ', hushable')}`);
 describe('`change the match to` names a state something declares (GH #709)', () => {
   const sweep = (state: string) => story(`define condition hungry-neighbor: it is hungry
 
-create the pygmy goat
+create a pygmy goat
   a thing, singular
   in the Bell Stair
   states: hungry, content
@@ -161,7 +161,7 @@ ${bell('states: silent, tolling', ', hushable')}`);
     const source = story(`${hushable('change it to silent')}
 ${bell('states: silent, tolling', ', hushable')}
 
-create the hand bell
+create a hand bell
   a thing, singular, hushable
   in the Bell Stair
   states: silent, tolling
@@ -174,7 +174,7 @@ create the hand bell
     const source = story(`${hushable('change it to silent')}
 ${bell('states, reversible: silent, tolling', ', hushable')}
 
-create the gong
+create a gong
   a thing, singular, hushable
   in the Bell Stair
   states, reversible: quiet, ringing

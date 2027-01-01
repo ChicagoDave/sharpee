@@ -42,20 +42,20 @@ describe('census 9 — a patrol NPC needs a route (analysis.patrol-needs-route)'
   it('reports patrol with no route config', () => {
     const found = errors(story('create the guard\n  a person, patrol\n  in the Vault\n\n  A guard.'));
     expect(found.map((d) => d.code)).toEqual(['analysis.patrol-needs-route']);
-    expect(found[0].message).toContain('with route [ … ]');
+    expect(found[0].message).toContain('`route` section');
     expect(found[0].span.line).toBeGreaterThan(0);
   });
 
   it('accepts patrol with a non-empty route', () => {
     expect(
-      errorCodes(story('create the guard\n  a person, patrol with route [the Vault]\n  in the Vault\n\n  A guard.')),
+      errorCodes(story('create the guard\n  a person, patrol\n  route\n    the Vault\n  in the Vault\n\n  A guard.')),
     ).toEqual([]);
   });
 });
 
 describe('census 11 — dark applies to rooms only (analysis.dark-rooms-only)', () => {
   it('reports dark on a non-room', () => {
-    const found = errors(story('create the lamp\n  a thing, singular, dark\n  in the Vault\n\n  A lamp.'));
+    const found = errors(story('create a lamp\n  a thing, singular, dark\n  in the Vault\n\n  A lamp.'));
     expect(found.map((d) => d.code)).toEqual(['analysis.dark-rooms-only']);
   });
 
@@ -77,7 +77,7 @@ create the Vault
 
   A vault.
 
-create the cloak
+create a cloak
   a thing, singular
 ${cloakTraits}
   A cloak.
@@ -108,7 +108,7 @@ before the game starts
 
 describe('census 13 — tool-gated gerunds register exactly one implementation (analysis.gerund-implementation)', () => {
   const rope = (traits: string, clauses = '') =>
-    story(`create the rope\n  a thing, singular, ${traits}\n  in the Vault\n  states: whole, cut\n\n  A rope.\n${clauses}`);
+    story(`create a rope\n  a thing, singular, ${traits}\n  in the Vault\n  states: whole, cut\n\n  A rope.\n${clauses}`);
 
   it('reports a cuttable with no cutting implementation', () => {
     const found = errors(rope('cuttable'));
@@ -134,7 +134,7 @@ describe('census 14 — conditional composition legality (analysis.conditional-c
   it('reports a conditional composition that is neither room-dark nor NPC-shaped', () => {
     const found = errors(
       story(
-        'create the pebble\n  a thing, singular\n  in the Vault\n\n  A pebble.\n\ncreate the statue\n  a thing, singular, scenery while the player has the pebble\n  in the Vault\n\n  A statue.',
+        'create a pebble\n  a thing, singular\n  in the Vault\n\n  A pebble.\n\ncreate a statue\n  a thing, singular, scenery while the player has the pebble\n  in the Vault\n\n  A statue.',
       ),
     );
     expect(found.map((d) => d.code)).toEqual(['analysis.conditional-composition-unsupported']);
@@ -149,7 +149,7 @@ describe('census 14 — conditional composition legality (analysis.conditional-c
   id: cond
   story-version: 0.0.1
 
-create the cloak
+create a cloak
   a thing, singular, wearable
 
   A cloak.
@@ -176,33 +176,33 @@ before the game starts
 
 describe('census 17/18 (discovered in Phase 1) — kind nouns are the closed catalog set, one per entity', () => {
   it('reports an unknown kind noun', () => {
-    const found = errors(story('create the lamp\n  a gadget, singular\n  in the Vault\n\n  A lamp.'));
+    const found = errors(story('create a lamp\n  a gadget, singular\n  in the Vault\n\n  A lamp.'));
     expect(found.map((d) => d.code)).toEqual(['analysis.unknown-kind-noun']);
     expect(found[0].message).toContain('unknown kind noun `gadget`');
   });
 
   it('reports more than one kind noun', () => {
-    const found = errors(story('create the crate\n  a container, a supporter, singular\n  in the Vault\n\n  A crate.'));
+    const found = errors(story('create a crate\n  a container, a supporter, singular\n  in the Vault\n\n  A crate.'));
     expect(found.map((d) => d.code)).toEqual(['analysis.multiple-kind-nouns']);
   });
 
   it('accepts every catalog kind noun', () => {
     expect(
-      errorCodes(story('create the crate\n  a container, singular\n  in the Vault\n\n  A crate.')),
+      errorCodes(story('create a crate\n  a container, singular\n  in the Vault\n\n  A crate.')),
     ).toEqual([]);
   });
 });
 
 describe('census 15 — traits must be declared or v1 vocabulary (analysis.trait-not-declared)', () => {
   it('reports an unknown trait word', () => {
-    const found = errors(story('create the box\n  a thing, singular, glowy\n  in the Vault\n\n  A box.'));
+    const found = errors(story('create a box\n  a thing, singular, glowy\n  in the Vault\n\n  A box.'));
     expect(found.map((d) => d.code)).toEqual(['analysis.trait-not-declared']);
     expect(found[0].message).toContain('`glowy` is not declared');
   });
 
   it('accepts a declared define trait', () => {
     const src =
-      story('create the box\n  a thing, singular, glowy\n  in the Vault\n\n  A box.') +
+      story('create a box\n  a thing, singular, glowy\n  in the Vault\n\n  A box.') +
       '\ndefine trait glowy\n  states, reversible: dim, bright\n';
     expect(errorCodes(src)).toEqual([]);
   });

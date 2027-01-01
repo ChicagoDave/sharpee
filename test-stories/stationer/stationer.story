@@ -190,7 +190,7 @@ create the Bays
 
     A narrow bay of shelves. {shelf-smell}
 
-create the lamp
+create a lamp
   a thing, singular, switchable, scenery
   in the Shop
 
@@ -204,13 +204,13 @@ create the lamp
     emit shop-bell-rung
     phrase late-hours
 
-create the rubber stamp
+create a rubber stamp
   a thing, singular
   in the Shop
 
   A rubber stamp with a wooden knob. {clock-strike}
 
-create the price list
+create a price list
   a thing, singular, readable, priced
   in the Shop
 
@@ -223,7 +223,7 @@ create the price list
     phrase price-note
     phrase price-card
 
-create the till
+create a till
   a thing, singular, scenery, openable
   in the Shop
 
@@ -239,7 +239,7 @@ create the till
     phrase till-bell
     emit till-rung
 
-create the drawer
+create a drawer
   a thing, singular, scenery, openable
   in the Shop
 
@@ -249,7 +249,7 @@ create the drawer
     phrase drawer-contents
     phrase till-bell
 
-create the ink bottle
+create an ink bottle
   a thing, singular
   in the Shop
 
@@ -268,7 +268,7 @@ create the ink bottle
     lose ink-everywhere when the lamp is off
     win well-kept when the lamp is on
 
-create the guillotine
+create a guillotine
   a thing, singular, scenery, pushable
   in the Stockroom
 
@@ -278,7 +278,7 @@ create the guillotine
     kill the player guillotine-fall
 
 create Mr Pell
-  a person, proper
+  a person
   in the Shop
 
   The stationer, in an apron.

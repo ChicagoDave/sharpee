@@ -106,13 +106,13 @@ create the Station Concourse
 
   Iron pillars, a glass roof and a floor worn into hollows by a century of people who were late. The departures board has given up and says only PARADE. The way out to the city is south.
 
-create the departures board aka board
+create a departures board aka board
   a thing, singular, scenery
   in the Station Concourse
 
   It has said PARADE since seven this morning, as if that were a destination.
 
-create the pillars
+create some pillars
   a thing, plural, scenery
   in the Station Concourse
 
@@ -127,13 +127,13 @@ create the Forecourt
 
   A wide half-moon of paving where the ambulance ought to be. A rack stands by the station wall. The Viaduct Road strides off to the south on forty brick arches, closed to motors and empty to the horizon.
 
-create the bicycle rack aka rack
+create a bicycle rack aka rack
   a thing, singular, scenery
   in the Forecourt
 
   A row of steel hoops, bent by people who thought they could reverse.
 
-create the bicycle aka bike, cycle
+create a bicycle aka bike, cycle
   a vehicle, singular
   in the Forecourt
   movement: streets
@@ -164,13 +164,13 @@ create Five Ways
 
   Five roads meet here and none of them is speaking to the others. A policeman stands on an upturned crate in the middle of it all. The fish market is west, the bus stop on Linden Road is east, and the viaduct climbs away to the north.
 
-create the crate
+create a crate
   a supporter, singular, scenery
   in the Five Ways
 
   An upturned lemonade crate. It gives him another nine inches of authority.
 
-create the stopped traffic aka cars, vans, traffic
+create a stopped traffic aka cars, vans, traffic
   a thing, singular, scenery
   in the Five Ways
 
@@ -183,7 +183,7 @@ create the Fish Market
 
   Striped awnings, wet stone, and long tables of fish laid out on hills of crushed ice. The market is the only place in the city open for ordinary business. Five Ways is back to the east.
 
-create the crushed ice aka ice
+create a crushed ice aka ice
   a thing, singular, scenery
   in the Fish Market
 
@@ -197,7 +197,7 @@ create the crushed ice aka ice
     phrase odile-ices when has-box
     phrase odile-no-box when not has-box
 
-create the fish
+create a fish
   a thing, singular of fish, scenery
   in the Fish Market
 
@@ -209,13 +209,13 @@ create the Linden Road Stop
 
   A glass shelter, a timetable that is now a work of fiction, and room at the kerb for one bus. Five Ways is back to the west.
 
-create the timetable
+create a timetable
   a thing, singular, readable, scenery
   in the Linden Road Stop
 
   Number 9, Linden Road to Barrier Lane, every ten minutes. Somebody has added in pencil: HA.
 
-create the city bus aka bus, number 9, number 9 bus
+create a city bus aka bus, number 9, number 9 bus
   a vehicle, singular of city buses
   in the Linden Road Stop
   movement: line
@@ -246,7 +246,7 @@ define timer bus-ride
   crawl
     The bus creeps round a stranded float in the form of a teapot. The teapot's crew salute.
 
-create the bell cord aka cord, bell
+create a bell cord aka cord, bell
   a thing, singular, scenery, pullable
   in the city bus
 
@@ -259,7 +259,7 @@ create the bell cord aka cord, bell
     start bus-ride
     phrase bell-rung
 
-create the biscuit tin aka tin, biscuits
+create a biscuit tin aka tin, biscuits
   a thing, singular
   score gave-the-gift worth 10
   in the city bus
@@ -274,7 +274,7 @@ create the biscuit tin aka tin, biscuits
     move the biscuit tin to the courier when not the mayor has the biscuit tin
 
 create Officer Dunne aka dunne, officer, policeman, constable
-  a person, proper, sociable, stubborn
+  a person, sociable, stubborn
   pronouns he
   in the Five Ways
   mood sulking
@@ -334,7 +334,7 @@ define manner for Officer Dunne
     beat "He salutes the hearse."
 
 create Odile aka fishmonger
-  a person, proper, sociable, generous
+  a person, sociable, generous
   pronouns she
   in the Fish Market
   mood content
@@ -365,7 +365,7 @@ define topics for Odile
   about "the policeman", "dunne", "officer dunne":
     phrase odile-dunne
 
-create the cold box aka box, heart
+create a cold box aka box, heart
   a thing, singular, needs-ice
   counter ice starts 60 between 0 and 60
 
@@ -392,7 +392,7 @@ create the cold box aka box, heart
     lower the cold box's ice by 1
     lose heart-lost when the cold box's ice is at most 0
 
-create the telephone aka phone
+create a telephone aka phone
   a container, singular, transparent, open-inventory
 
   A company telephone in a rubber case. The line to St Brannoc's has been open since the station, and Yvette is on the other end of it.
@@ -401,7 +401,7 @@ create the telephone aka phone
     refuse keep-the-phone
 
 create Yvette aka surgeon, doctor
-  a person, proper, sociable, on-the-line, scenery
+  a person, sociable, on-the-line, scenery
   pronouns she
   in the Station Concourse
   mood calm
@@ -477,7 +477,7 @@ create Barrier Lane
 
   A lane of parked vans that ends, to the south, at a steel road barrier with a keypad on its post. The number 9 turns round here.
 
-create the road barrier aka barrier, gate
+create a road barrier aka barrier, gate
   a thing, singular, scenery
   in the Barrier Lane
   states: lowered, raised
@@ -492,7 +492,7 @@ create the road barrier aka barrier, gate
   on the player opening
     refuse barrier-wants-code
 
-create the keypad
+create a keypad
   a thing, singular, scenery
   in the Barrier Lane
 
@@ -512,7 +512,7 @@ define action keying
   otherwise refuse wrong-code
 
 create Colm aka steward
-  a person, proper, sociable, careful, slightly cowardly
+  a person, sociable, careful, slightly cowardly
   temperament duty over desire
   pronouns he
   in the Barrier Lane
@@ -527,7 +527,7 @@ create Colm aka steward
   after the player scolding
     phrase colm-scolded
 
-create the clipboard aka list
+create a clipboard aka list
   a thing, singular, readable
   states: hugged, turned
 
@@ -571,7 +571,7 @@ create the Assembly Yard
 
   A lorry park, on every other day of the year. Today the floats are drawn up nose to tail, waiting for their turn at the Grand Parade to the south. There is a striped costume tent to the east and a tea urn, under its own small awning, to the west. Barrier Lane is back to the north.
 
-create the waiting floats aka floats
+create some waiting floats aka floats
   a thing, plural, scenery
   in the Assembly Yard
 
@@ -583,13 +583,13 @@ create the Costume Tent
 
   Canvas, trestle tables, and the smell of hot glue. The rails have been picked bare by several thousand people who got up earlier than you did. The yard is back to the west.
 
-create the costume rails aka rails, rail
+create some costume rails aka rails, rail
   a thing, plural, scenery
   in the Costume Tent
 
   Bare hangers. Everybody wanted to be a pirate.
 
-create the lobster costume aka lobster, costume
+create a lobster costume aka lobster, costume
   a thing, singular, wearable
   in the Costume Tent
 
@@ -598,7 +598,7 @@ create the lobster costume aka lobster, costume
   on the player giving
     refuse nobody-wants-the-lobster
 
-create the reel of wire aka wire, reel
+create a reel of wire aka wire, reel
   a thing, singular of reels of wire
   in the Costume Tent
 
@@ -613,13 +613,13 @@ create the Tea Urn
 
   An awning, a trestle, and an urn the size of a font, kept boiling for the marchers. The yard is back to the east.
 
-create the silver urn aka urn
+create a silver urn aka urn
   a thing, singular, scenery
   in the Tea Urn
 
   It has been making the same tea since the coronation of somebody.
 
-create the tub of ice aka ice, tub
+create a tub of ice aka ice, tub
   a thing, singular of tubs of ice
   in the Tea Urn
 
@@ -631,19 +631,19 @@ create the tub of ice aka ice, tub
     phrase you-pack-the-box when has-box
     phrase cold-hands when not has-box
 
-create the parade programme aka programme, program
+create a parade programme aka programme, program
   a thing, singular, readable
   in the Tea Urn
 
   A folded sheet. ORDER OF MARCH: teapot, boot, cathedral, dentists, dragon. Under that, in capitals: NOBODY RIDES WITHOUT A COSTUME. And under that: ALL FLOATS HALT AT THE TOWN HALL FOR THE PRESENTATION OF A GIFT TO THE MAYOR.
 
-create the paper cup of tea aka tea, cup, paper cup
+create a paper cup of tea aka tea, cup, paper cup
   a thing, singular of paper cups of tea, drinkable
   in the Tea Urn
 
   Brown, scalding and free.
 
-create the dragon float aka dragon, float
+create a dragon float aka dragon, float
   a vehicle, singular
   in the Assembly Yard
   score rode-in-the-parade worth 15
@@ -677,7 +677,7 @@ create the dragon float aka dragon, float
 
 define condition dragon-in-square: the dragon float is at the Town Hall Square
 
-create the dragon's jaw aka jaw, mouth
+create a dragon's jaw aka jaw, mouth
   a thing, singular, scenery, mendable
   in the Assembly Yard
   states: hanging, wired
@@ -696,7 +696,7 @@ define trait mendable
     phrase bao-mends-the-jaw
 
 create Bao
-  a person, proper, sociable, stubborn, generous
+  a person, sociable, stubborn, generous
   pronouns he
   in the Assembly Yard
   mood anxious
@@ -775,19 +775,19 @@ create the Grand Parade
 
   The widest street in Tellingford, hung with flags from every window and ankle deep in paper streamers. The crowds stand twelve deep behind ropes. The street runs from the assembly yard in the north to the Town Hall in the south.
 
-create the streamers aka paper streamers, flags
+create some streamers aka paper streamers, flags
   a thing, plural, scenery
   in the Grand Parade
 
   Every colour, and already mostly grey.
 
-create the crowd aka crowds, people
+create a crowd aka crowds, people
   a thing, singular, scenery
   in the Grand Parade and the Town Hall Square
 
   They cheer anything that moves. They have been cheering a street sweeper.
 
-create the paper flag aka flag
+create a paper flag aka flag
   a thing, singular
   in the Grand Parade
 
@@ -806,7 +806,7 @@ create the Town Hall Square
 
   Flags, balconies and four brass bands. The Town Hall steps are west, the fountain garden is east, the parade route runs back to the north, and the road goes south to the bridge.
 
-create the brass band aka band, bands, brass bands
+create a brass band aka band, bands, brass bands
   a thing, singular, scenery
   in the Town Hall Square
 
@@ -868,13 +868,13 @@ create the Town Hall Steps
 
   Wide stone steps with a red carpet down the middle and two bronze lions, one at each side, wearing paper hats. From up here you can see the bridge to the south with a line of tape across it. The square is back to the east.
 
-create the bronze lions aka lions, lion, paper hats
+create some bronze lions aka lions, lion, paper hats
   a thing, plural, scenery
   in the Town Hall Steps
 
   They have the dignity of animals who do not know about the hats.
 
-create the paper hat aka hat
+create a paper hat aka hat
   a thing, singular, wearable
   in the Town Hall Steps
 
@@ -886,20 +886,24 @@ create the Fountain Garden
 
   Clipped hedges round a stone fountain. The water has gone down a good deal this morning, and there are footprints in the flower beds the size of dinner plates. The square is back to the west.
 
-create the fountain
+create a fountain
   a thing, singular, scenery
   in the Fountain Garden
 
   A stone boy pours water out of a stone fish. There is less in the basin than there should be.
 
-create the footprints aka flower beds, prints
+create some footprints aka flower beds, prints
   a thing, plural, scenery
   in the Fountain Garden
 
   Round, deep, and in no hurry.
 
 create Duchess aka elephant
-  a person, proper, sociable, wanderer with allowed-rooms [the Fountain Garden, the Town Hall Square, the Bridge Approach] and move-chance 20 and announces-movement true
+  a person, sociable, wanderer with move-chance 20 and announces-movement true
+  allowed-rooms
+    the Fountain Garden
+    the Town Hall Square
+    the Bridge Approach
   pronouns she
   in the Bridge Approach
   mood content
@@ -935,7 +939,7 @@ define condition is-lobster: the player wears the lobster costume
 
 define condition lobster-at-the-gap: is-lobster and the bunting is parted
 
-create the bunting aka gap
+create a bunting aka gap
   a thing, singular of buntings, scenery
   in the Bridge Approach
   states: hanging, parted
@@ -948,7 +952,7 @@ create the bunting aka gap
     award found-the-steps
     phrase bunting-parts
 
-create the tape aka hut, engineer's hut, bridge
+create a tape aka hut, engineer's hut, bridge
   a thing, singular, scenery
   in the Bridge Approach
 
@@ -968,7 +972,7 @@ create the River Steps
 
   Narrow green stairs between the river wall and the back of the bunting. The noise of the parade goes over your head like weather. A few old cigarette ends lie in a neat row on one step. The towpath is down at the bottom.
 
-create the cigarette ends aka cigarettes
+create some cigarette ends aka cigarettes
   a thing, plural, scenery
   in the River Steps
 
@@ -996,13 +1000,13 @@ create the Middle Pier
 
   A chamber inside the pier itself, where the sounds of the river come from every side at once. A trickle of water runs away along a gutter into a brick tunnel to the east. There are ways on to the north and the south, and a heron on the wall.
 
-create the gutter aka water, trickle
+create a gutter aka water, trickle
   a thing, singular, scenery
   in the Middle Pier
 
   It is going somewhere, but water is not known for wanting to get to a hospital.
 
-create the painted heron aka heron, herons
+create a painted heron aka heron, herons
   a thing, singular, scenery
   in the Towpath, Under the North Arch, the Middle Pier and Under the South Arch
 
@@ -1051,7 +1055,7 @@ create the South Embankment
 
   Plane trees, empty benches, and not one single drum. From here you can look back at the bridge, where the tape flaps in the wind. Hospital Road goes south.
 
-create the plane trees aka trees, benches
+create some plane trees aka trees, benches
   a thing, plural, scenery
   in the South Embankment
 
@@ -1064,7 +1068,7 @@ create the Hospital Road
 
   A quiet street of chemists and flower shops, with a blue sign: ST BRANNOC'S, and an arrow pointing south. You find that you are running.
 
-create the blue sign aka sign, arrow
+create a blue sign aka sign, arrow
   a thing, singular, readable, scenery
   in the Hospital Road
 
@@ -1077,7 +1081,7 @@ create the Ambulance Bay
 
   Six ambulances, washed and ready, and nowhere they could have gone. The doors at the south end slide open before you reach them.
 
-create the ambulances aka ambulance
+create some ambulances aka ambulance
   a thing, plural, scenery
   in the Ambulance Bay
 

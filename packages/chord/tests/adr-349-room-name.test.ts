@@ -50,7 +50,7 @@ describe('the `room name` construct (ADR-349 D1/D15)', () => {
 
   A well.
 
-create the bucket
+create a bucket
   a container, singular
   openable
   in the Well
@@ -81,7 +81,7 @@ create the bucket
 
   A well.
 
-create the bucket
+create a bucket
   a container, singular
   openable
   in the Well
@@ -138,7 +138,7 @@ create the bucket
 
   A well.
 
-create the bucket
+create a bucket
   a container, singular
   openable
   in the Well
@@ -160,7 +160,7 @@ create the bucket
 
   A well.
 
-create the bucket
+create a bucket
   a container, singular
   openable
   in the Well
@@ -193,7 +193,7 @@ create the bucket
 
   A well.
 
-create the lamp
+create a lamp
   a thing, singular
   in the Well
   room name:
@@ -229,7 +229,7 @@ create the Well
 
   A well.
 
-create the bucket
+create a bucket
   a container, singular
   enterable
   in the Well

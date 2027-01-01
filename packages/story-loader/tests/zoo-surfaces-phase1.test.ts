@@ -180,13 +180,13 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the widget
+create a widget
   a thing, singular
   in the Lab
 
   A widget.
 
-create the bell
+create a bell
   a thing, singular
   in the Lab
 

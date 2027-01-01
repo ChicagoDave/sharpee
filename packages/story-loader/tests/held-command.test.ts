@@ -24,12 +24,12 @@ create the Stall
 
   A stall.
 
-create the pear
+create a pear
   a thing, singular
 
   A pear.
 
-create the box
+create a box
   a container, singular, openable, starts open
   in the Stall
 

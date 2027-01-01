@@ -29,18 +29,21 @@ create the ogre
   A slab-shouldered ogre with a notched cleaver.
 
 create the keeper
-  a person, patrol with route [the Gate Yard, the Keep]
+  a person, patrol
+  route
+    the Gate Yard
+    the Keep
   in the Keep
 
   The watchful keeper on her rounds.
 
-create the rusty winch aka winch
+create a rusty winch aka winch
   a thing, singular
   in the Gate Yard
 
   A rusty winch wound with dripping chain.
 
-create the long sword aka sword
+create a long sword aka sword
   a thing, singular, weapon with damage 6 and skill-bonus 2
   in the Gate Yard
 

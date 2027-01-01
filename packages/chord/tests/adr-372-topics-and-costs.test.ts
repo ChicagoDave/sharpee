@@ -33,13 +33,13 @@ create Courier
 ${courierLines}
   You.
 
-create the station directory
+create a station directory
   a thing, singular, readable with text "KEPLER"
   in the Directory Hall
 
   A directory.
 
-create the crate
+create a crate
   a thing, singular
   in the Directory Hall
 
@@ -87,7 +87,7 @@ describe('topics on a readable thing (ADR-372 D4)', () => {
 });
 
 describe('costs <amount> <currency> (ADR-372 D5)', () => {
-  const priced = (line: string, courierLines?: string) => story(`create the map
+  const priced = (line: string, courierLines?: string) => story(`create a map
   a thing, singular, ${line}
   in the Directory Hall
 

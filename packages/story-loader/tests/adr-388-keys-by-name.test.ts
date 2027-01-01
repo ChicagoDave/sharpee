@@ -342,7 +342,7 @@ create the Hat Stall
 
   A stall.
 
-create the monkey
+create a monkey
   a thing, singular
   in the Hat Stall
 

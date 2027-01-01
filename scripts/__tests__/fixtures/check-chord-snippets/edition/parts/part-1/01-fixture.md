@@ -15,7 +15,7 @@ create the Pantry
 Fence 2 is an excerpt of a snapshot block, with a line left out.
 
 ```chord
-create the jar
+create a jar
   ...
   A jar.
 ```
@@ -50,7 +50,7 @@ north to the Scullery
 Fence 6 is one the chapter shows being refused. It has a harness of its own.
 
 ```chord
-create the lid
+create a lid
   a thing, singular
   in the Attic
 ```

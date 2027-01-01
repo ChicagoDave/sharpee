@@ -1142,19 +1142,19 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             await Settle();
 
             var text = window.Editor.Document.Text;
-            Assert.Contains("create the tin roof\n  a thing, singular of tin ", text);
+            Assert.Contains("create a tin roof\n  a thing, singular of tin ", text);
             Assert.Contains("  in the Porch\n", text);
-            Assert.True(text.IndexOf("create the tin roof", StringComparison.Ordinal)
+            Assert.True(text.IndexOf("create a tin roof", StringComparison.Ordinal)
                         < text.IndexOf("create the Hall", StringComparison.Ordinal), "it sits beside the Porch, not at the end");
             Assert.Equal("gate-clean", window.BuildPill.Text);
             Assert.Contains("world: the declaration needs the language's form — Write `singular of tin ", window.BuildLog.Text);
 
             // Two undo steps (ADR-416 D7): the first takes back the fix, the second the declaration.
             window.UndoInEditor();
-            Assert.Contains("create the tin roof\n  a thing, singular", window.Editor.Document.Text);
+            Assert.Contains("create a tin roof\n  a thing, singular", window.Editor.Document.Text);
             Assert.DoesNotContain("singular of tin ", window.Editor.Document.Text);
             window.UndoInEditor();
-            Assert.DoesNotContain("create the tin roof", window.Editor.Document.Text);
+            Assert.DoesNotContain("create a tin roof", window.Editor.Document.Text);
             window.RedoInEditor();
             window.RedoInEditor();
             Assert.Equal(text, window.Editor.Document.Text);

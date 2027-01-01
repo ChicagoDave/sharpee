@@ -199,13 +199,13 @@ create the Loading Bay aka bay
   A concrete bay behind the tower, lit by one tube that cannot make up
   its mind. Rain blows in under the shutter. The lobby is north.
 
-create the shutter aka rain, tube
+create a shutter aka rain, tube
   a thing, singular, scenery
   in the Loading Bay
 
   Half down, or half up. The rain has a view on it.
 
-create the trolley aka test weights, weights, weight trolley
+create a trolley aka test weights, weights, weight trolley
   a thing, singular, pushable, rolls-out
   in the Loading Bay
 
@@ -231,7 +231,7 @@ create the Lobby
   after the player entering
     phrase lobby-light
 
-create the marble aka wall, lights
+create a marble aka wall, lights
   a thing, singular, scenery
   in the Lobby
 
@@ -243,19 +243,19 @@ create the Manager's Office aka office
   A desk, a kettle, and a framed photograph of the tower without any
   weather in it. The lobby is west.
 
-create the desk
+create a desk
   a supporter, singular, scenery
   in the Manager's Office
 
   Everything on it is square to the edge.
 
-create the photograph aka kettle, frame
+create a photograph aka kettle, frame
   a thing, singular, scenery
   in the Manager's Office
 
   Forty rows of windows. You count them, from habit. There are forty-one.
 
-create the leaving card aka card, envelope
+create a leaving card aka card, envelope
   a thing, singular, signable-card
   on the desk
   states: blank, signed
@@ -272,7 +272,7 @@ create the Basement Passage aka passage, basement
   Painted pipes and a painted floor, both green. The workshop is east,
   a low steel door stands open to the west, and the stair goes up.
 
-create the pipes aka steel door, floor
+create some pipes aka steel door, floor
   a thing, plural, scenery
   in the Basement Passage
 
@@ -284,7 +284,7 @@ create the Maintenance Workshop aka workshop
   A bench, a vice, and a calendar with one day ringed: tomorrow. The
   passage is west.
 
-create the calendar aka bench, vice
+create a calendar aka bench, vice
   a thing, singular, scenery
   in the Maintenance Workshop
 
@@ -297,14 +297,14 @@ create the Lift Pit aka pit
   and forty floors of dark above. Things fall down here. The passage is
   east.
 
-create the buffers aka shaft, dark
+create some buffers aka shaft, dark
   a thing, plural, scenery
   in the Lift Pit
 
   Two fat springs, for the day everything else has failed. They have
   never been touched.
 
-create the postcard
+create a postcard
   a thing, singular
   in the Lift Pit
 
@@ -327,14 +327,14 @@ create the Post Room
 
   Forty rows of pigeonholes and a book for signing. The landing is east.
 
-create the pigeonholes aka rows, sign
+create some pigeonholes aka rows, sign
   a thing, plural, scenery
   in the Post Room
 
   One row to a floor. Between twenty-seven and twenty-eight someone has
   screwed up a biscuit tin. It is empty. Somebody collects.
 
-create the post book aka book
+create a post book aka book
   a thing, singular, scenery, readable
   in the Post Room
 
@@ -356,7 +356,7 @@ create the Laundry
 
   Four machines for the uniforms, and a rail. The landing is east.
 
-create the rail aka shirt, shirts, machines, socks
+create a rail aka shirt, shirts, machines, socks
   a thing, singular, scenery
   in the Laundry
 
@@ -383,7 +383,7 @@ create the Service Stair aka stair, half-landing
   have climbed one more flight to get here than the numbers allow for. A
   red fire-hose cabinet is set in the north wall.
 
-create the hose cabinet aka cabinet, fire-hose cabinet, hose
+create a hose cabinet aka cabinet, fire-hose cabinet, hose
   a door, singular
   states: bolted, known
   score way-out worth 10
@@ -410,7 +410,7 @@ create the Twenty-Eighth Floor
   doors are in the north wall, with a small round hole in the corner for
   a drop key.
 
-create the landing doors aka doors, hole, round hole
+create some landing doors aka doors, hole, round hole
   a thing, plural, scenery, openable, lockable with the drop key, starts locked
   in the Twenty-Eighth Floor
 
@@ -431,7 +431,7 @@ define condition doors-will-open: the wedge is pulled and the controller is bypa
 
 define condition roof-in-reach: lift four is at the Twenty-Seventh Floor or lift four is at the Unnumbered Landing
 
-create the shaft aka ladder, open shaft
+create a shaft aka ladder, open shaft
   a thing, singular, scenery, enterable, climbable
   in the Twenty-Eighth Floor
 
@@ -456,7 +456,7 @@ create the Thirty-First Floor aka canteen
   blind down. A glass door leads east to the viewing gallery. Lift four
   is in the north wall.
 
-create the hatch aka blind, chairs, tables, menu
+create a hatch aka blind, chairs, tables, menu
   a thing, singular, scenery
   in the Thirty-First Floor
 
@@ -471,7 +471,7 @@ create the Viewing Gallery aka gallery
   after the player entering
     phrase sky
 
-create the glass aka window, windows, view, river, reflection
+create a glass aka window, windows, view, river, reflection
   a thing, singular, scenery
   in the Viewing Gallery
 
@@ -501,7 +501,7 @@ create the Motor Room
   pair of terminals and a relay. A hand wheel stands on the hoist. The
   ladder goes up to the roof, and down.
 
-create the controller aka grey cabinet, hoist, hoists, brake
+create a controller aka grey cabinet, hoist, hoists, brake
   a thing, singular, scenery
   in the Motor Room
   states, reversible: sound, bypassed, tripped
@@ -517,7 +517,7 @@ create the controller aka grey cabinet, hoist, hoists, brake
     The relay is out and the lead is across the terminals. The car will
     now open anywhere it stops, which is not a thing you would sign for.
 
-create the key switch aka switch
+create a key switch aka switch
   a thing, singular, scenery, settable
   in the Motor Room
   states, reversible: run, test
@@ -538,7 +538,7 @@ create the key switch aka switch
     change the key switch to test
     phrase switch-to-test
 
-create the terminals aka terminal
+create some terminals aka terminal
   a container, plural, scenery
   in the Motor Room
   holds 1
@@ -548,7 +548,7 @@ create the terminals aka terminal
   on the player inserting the jumper lead
     phrase lead-across
 
-create the relay
+create a relay
   a thing, singular, scenery, pullable, pushable
   in the Motor Room
   states, reversible: seated, drawn
@@ -575,7 +575,7 @@ create the relay
   after the player pulling
     award clean-pull when the key switch is test and the jumper lead is in the terminals
 
-create the hand wheel aka wheel
+create a hand wheel aka wheel
   a thing, singular, scenery
   in the Motor Room
 
@@ -619,7 +619,7 @@ create the Roof
   after the player entering
     phrase sky
 
-create the aerials aka gravel, parapet
+create some aerials aka gravel, parapet
   a thing, plural, scenery
   in the Roof
 
@@ -642,13 +642,13 @@ create the Unnumbered Landing
     award landing-held
     phrase landing-proven
 
-create the umbrella stand aka rug, stand, toast
+create an umbrella stand aka rug, stand, toast
   a thing, singular, scenery
   in the Unnumbered Landing
 
   Two umbrellas, both dry. The rug has been swept this morning.
 
-create the trunk aka directories
+create a trunk aka directories
   a thing, singular, pushable, rolls-out
   in the Unnumbered Landing
   states: standing, proven
@@ -674,13 +674,13 @@ create the Sitting Room
   A wardrobe fills the south wall. The landing is east, and a glazed
   door goes north.
 
-create the armchair aka gas ring, tide tables, shelf, lamp, ceiling
+create an armchair aka gas ring, tide tables, shelf, lamp, ceiling
   a thing, singular, scenery
   in the Sitting Room
 
   Everything here has been mended at least once, by the same careful hand.
 
-create the raincoat aka coat
+create a raincoat aka coat
   a thing, singular, wearable
   in the Sitting Room
 
@@ -689,7 +689,7 @@ create the raincoat aka coat
   again. It has been raining since midnight, and nobody has called the
   lift.
 
-create the wardrobe aka coats, clothes, draught
+create a wardrobe aka coats, clothes, draught
   a thing, singular, scenery, pushable, pullable, openable
   in the Sitting Room
   states: crowded, parted
@@ -724,7 +724,7 @@ create the Truss Gallery
   after the player entering
     phrase sky
 
-create the beams aka geranium, slot, steel
+create some beams aka geranium, slot, steel
   a thing, plural, scenery
   in the Truss Gallery
 
@@ -737,14 +737,14 @@ create the Crawlway
   runs from the back of the wardrobe, north, to a red steel panel in the
   south end. There are wet footprints on the boards.
 
-create the footprints aka boards, panel
+create some footprints aka boards, panel
   a thing, plural, scenery
   in the Crawlway
 
   One pair of shoes, going out, and the same pair coming back.
 
 create lift four aka lift, elevator
-  a vehicle, singular, proper, scenery, condemnable
+  a vehicle, singular, scenery, condemnable
   in the Lobby
   movement: flight
   drive: control
@@ -765,13 +765,13 @@ create the Lift Car aka car
   them dark. A gauge over the door gives the load. A plate says 480 KG,
   SIX PERSONS, NO SMOKING.
 
-create the mirror aka handrail, rail, plate
+create a mirror aka handrail, rail, plate
   a thing, singular, scenery
   in the Lift Car
 
   You look like someone who has been up since four.
 
-create the button panel aka panel, buttons
+create a button panel aka panel, buttons
   a thing, singular, scenery
   in the Lift Car
 
@@ -779,7 +779,7 @@ create the button panel aka panel, buttons
   Three of the lit ones have been worn bright by somebody's thumb: 4, 19
   and 31.
 
-create the gauge aka load, needle
+create a gauge aka load, needle
   a thing, singular, scenery
   in the Lift Car
 
@@ -863,7 +863,7 @@ create button forty aka 40, forty, fortieth
     The doors close and the car goes up for some time. "Floor forty,"
     says the voice.
 
-create the dark buttons aka 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39
+create some dark buttons aka 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39
   a thing, plural, scenery
   in the Lift Car
 
@@ -872,7 +872,7 @@ create the dark buttons aka 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 
   on the player pushing
     refuse button-dark
 
-create the call button
+create a call button
   a thing, singular, scenery, wants-a-working-car
   in the Landings
 
@@ -895,14 +895,14 @@ create the Car Top
   with a control box on a post and the ropes going up into the dark. On
   every side there is a gap you could post a person through.
 
-create the ropes aka gap, deck, dark
+create some ropes aka gap, deck, dark
   a thing, plural, scenery
   in the Car Top
 
   Six steel ropes, any one of which would do. You were told that on your
   first day, and you have thought about it on every day since.
 
-create the inspection switch aka control box, box, switch
+create an inspection switch aka control box, box, switch
   a thing, singular, scenery, settable
   in the Car Top
   states, reversible: normal, inspection
@@ -924,7 +924,7 @@ create the inspection switch aka control box, box, switch
     change the inspection switch to inspection
     phrase inspection-on
 
-create the odd doors aka doors, unnumbered doors, number
+create some odd doors aka doors, unnumbered doors, number
   a thing, plural, scenery
   in the Car Top
 
@@ -934,7 +934,7 @@ create the odd doors aka doors, unnumbered doors, number
     phrase odd-doors-free when lift four is at the Unnumbered Landing and the wedge is pulled
     phrase other-doors when not roof-in-reach
 
-create the wedge
+create a wedge
   a thing, singular
   states: stuck, pulled
   score wedge-out worth 10
@@ -948,7 +948,7 @@ create the wedge
     award wedge-out
     phrase wedge-comes-out
 
-create the up button aka up
+create an up button aka up
   a thing, singular, scenery
   in the Car Top
   states: fresh, warned
@@ -980,7 +980,7 @@ create the up button aka up
     move the wedge here when the wedge is stuck and lift four is at the Unnumbered Landing
     move the wedge offstage when the wedge is stuck and lift four is not at the Unnumbered Landing
 
-create the down button aka down
+create a down button aka down
   a thing, singular, scenery
   in the Car Top
 
@@ -1009,12 +1009,12 @@ create the down button aka down
     move the wedge offstage when the wedge is stuck and lift four is not at the Unnumbered Landing
     phrase creeping-down
 
-create the pen
+create a pen
   a thing, singular
 
   Black ink. The form is particular about it.
 
-create the inspection sheet aka sheet
+create an inspection sheet aka sheet
   a thing, singular, readable
 
   on the player examining, reading
@@ -1028,7 +1028,7 @@ create the inspection sheet aka sheet
     phrase sheet-manager-done when Ruthanne is plain
     phrase sheet-manager-not when Ruthanne is guarded
 
-create the certificate
+create a certificate
   a thing, singular, signable-certificate, condemnable
   states: blank, hovering
 
@@ -1036,25 +1036,25 @@ create the certificate
   in the lobby, with the manager there to witness it. Or you can condemn
   the lift, anywhere, on your own.
 
-create the wristwatch aka watch
+create a wristwatch aka watch
   a thing, singular of watches, wearable
 
   on the player examining
     phrase the-time with hours = hour with minutes = minute
 
-create the drop key
+create a drop key
   a thing, singular
 
   A steel rod with a triangular end. It opens landing doors from the
   wrong side. That is all it does, and it is enough.
 
-create the jumper lead aka lead, jumper
+create a jumper lead aka lead, jumper
   a thing, singular
 
   A foot of red cable with a clip at each end.
 
 create Ruthanne aka manager
-  a person, proper
+  a person
   pronouns she
   in the Lobby
   mood nervous
@@ -1074,7 +1074,7 @@ create Ruthanne aka manager
     act ruthanne-returns
 
 create Ozzie
-  a person, proper
+  a person
   pronouns he
   in the Maintenance Workshop
   mood sad
@@ -1114,7 +1114,7 @@ create the lift voice aka voice
     phrase voice-anything
 
 create Mr Lindgren aka lindgren, tenant
-  a person, proper
+  a person
   pronouns he
   in the Sitting Room
   mood calm
@@ -1142,7 +1142,12 @@ create Mr Lindgren aka lindgren, tenant
     act lindgren-sits
 
 create Dilys aka cleaner
-  a person, proper, patrol with route [the Basement Passage, the Lobby, the Manager's Office, the Lobby] and wait-turns 6
+  a person, patrol with wait-turns 6
+  route
+    the Basement Passage
+    the Lobby
+    the Manager's Office
+    the Lobby
   pronouns she
   in the Basement Passage
   mood content
@@ -1152,8 +1157,8 @@ create Dilys aka cleaner
   when Dilys moves
     phrase dilys-comes when Dilys is here and hour is less than 8
 
-create the Inspector aka me
-  a person, proper
+create Inspector aka me
+  a person
   playable
   starts in the Loading Bay
   carries the pen

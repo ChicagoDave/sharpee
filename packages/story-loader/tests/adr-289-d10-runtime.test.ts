@@ -42,19 +42,19 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the goat
+create a goat
   a thing, singular, feedable
   in the Barn
 
   A goat.
 
-create the sheep
+create a sheep
   a thing, singular, feedable
   in the Barn
 
   A sheep.
 
-create the anvil
+create an anvil
   a thing, singular
   in the Barn
 

@@ -76,7 +76,7 @@ describe('L1 — error recovery stops at `extend` and `remove`', () => {
 
 describe('L2 — a lone quote is prose punctuation, not an unterminated string', () => {
   it('an unclosed quote inside prose lexes clean, with no diagnostic', () => {
-    const source = `${HEADER}${WORLD}\ncreate the placard
+    const source = `${HEADER}${WORLD}\ncreate a placard
   a thing, singular, scenery
   in the Hall
 
@@ -126,7 +126,7 @@ describe('Acceptance 21 — the misparse hint names both remedies', () => {
 
   /** A phrase body whose prose paragraph opens with `opener`. */
   const prose = (opener: string) =>
-    `${HEADER}${WORLD}\ncreate the sign
+    `${HEADER}${WORLD}\ncreate a sign
   a thing, singular, scenery
   in the Hall
 
@@ -160,7 +160,7 @@ ${PHRASES}`;
   });
 
   it('a genuine `set` statement error outside prose position keeps its plain message', () => {
-    const source = `${HEADER}${WORLD}\ncreate the sign
+    const source = `${HEADER}${WORLD}\ncreate a sign
   a thing, singular, scenery
   in the Hall
   states: clean, weathered

@@ -16,12 +16,12 @@ create the Study
 
   Bookshelves crowd every wall.
 
-create the study door aka the paneled door
+create a study door aka the paneled door
   a door, singular, lockable with the iron key
 
   A paneled oak door with a heavy iron lock.
 
-create the iron key
+create an iron key
   a thing, singular
   in the Landing
 

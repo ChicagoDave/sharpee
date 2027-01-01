@@ -31,7 +31,7 @@ create the Barn
 
 ${animal}
 
-create the cow bell aka bell
+create a cow bell aka bell
   a thing, singular
   in the Barn
 
@@ -56,14 +56,14 @@ define phrase rung
   The bell clanks.
 `;
 
-const CAT = `create the barn cat aka cat
+const CAT = `create a barn cat aka cat
   a thing, singular, skittish
   in the Barn
   states: hungry, content
 
   A cat.`;
 
-const GOAT = `create the pygmy goat aka goat
+const GOAT = `create a pygmy goat aka goat
   a thing, singular
   in the Barn
   states: hungry, content

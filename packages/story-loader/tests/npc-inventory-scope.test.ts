@@ -34,7 +34,7 @@ ${holderLine ? `  ${holderLine}\n` : ''}  in the Tent
 
   A small monkey.
 
-create the necklace
+create a necklace
   a thing, singular, wearable
 
   A starburst necklace, clear blue with an indigo star.
@@ -42,7 +42,7 @@ create the necklace
   on the player taking while the monkey has the necklace
     refuse monkey-guards-necklace
 
-create the peanut
+create a peanut
   a thing, singular
 
   A peanut.

@@ -23,14 +23,14 @@ create the Attic
 
   Dust and one box.
 
-create the strongbox
+create a strongbox
   a container, singular
   openable
   in the Attic
 
   A closed strongbox.
 
-create the letter
+create a letter
   a thing, singular
   in the strongbox
 

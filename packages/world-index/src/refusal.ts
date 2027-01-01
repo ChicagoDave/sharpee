@@ -30,7 +30,7 @@
  * @packageDocumentation
  */
 
-import { STDLIB_MANIFEST, type IREntity, type StoryIR } from '@sharpee/chord';
+import { nameInSentence, STDLIB_MANIFEST, type IREntity, type StoryIR } from '@sharpee/chord';
 import type { ReachResult, StrandedThing } from './reach.js';
 import { thingsOf } from './story.js';
 
@@ -171,9 +171,9 @@ function strandedReason(reach: ReachResult, id: string): string {
   return thing?.reason ?? 'placed nowhere';
 }
 
-/** An entity's name behind its declared article, `the` when it declared none. */
+/** An entity's name as a sentence uses it: with `the`, unless it was created with no article. */
 function withArticle(entity: IREntity): string {
-  return `${entity.article ?? 'the'} ${entity.name}`;
+  return nameInSentence(entity.article, entity.name);
 }
 
 /** An entity's display name by IR id. */

@@ -63,7 +63,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the iron ring
+create an iron ring
   a thing, singular
   in the Vault
   phrase stuck-fast:
@@ -169,7 +169,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the statue
+create a statue
   a thing, singular
   in the Yard
 
@@ -178,7 +178,7 @@ create the statue
   on the player taking
     refuse held-fast
 
-create the bench
+create a bench
   a thing, singular, bolted
   in the Yard
 

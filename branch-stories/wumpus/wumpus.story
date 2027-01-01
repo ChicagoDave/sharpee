@@ -134,7 +134,7 @@ define phrase bats-carry
 
 ## The coracle.
 
-create the coracle aka boat, hide boat
+create a coracle aka boat, hide boat
   a vehicle, singular
   in the Wumpus Caves at 2, 2
   movement: open
@@ -151,7 +151,7 @@ create the coracle aka boat, hide boat
 
 ## The Wumpus.
 
-create the Wumpus aka beast, monster, wumpus
+create a Wumpus aka beast, monster, wumpus
   a thing, singular of Wumpuses, floats
   in the Wumpus Caves at 9, 3
 

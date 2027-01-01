@@ -227,14 +227,14 @@ create the Pantry
 
   A pantry.
 
-create the bread box
+create a bread box
   a container, singular
   holds 5
   in the Pantry
 
   A box.
 
-create the direction signs
+create some direction signs
   a thing, plural, scenery
   in the Pantry
 
@@ -281,12 +281,12 @@ create the Pantry
 
   A pantry.
 
-create the sword
+create a sword
   a thing, singular
 
   A sword.
 
-create the hat
+create a hat
   a thing, singular, wearable
 
   A hat.
@@ -337,7 +337,7 @@ create the Pantry
 
   A pantry.
 
-create the anvil
+create an anvil
   a thing, singular, wearable
   in the Pantry
 

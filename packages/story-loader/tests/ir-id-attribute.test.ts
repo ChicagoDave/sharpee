@@ -35,26 +35,26 @@ create the Hall
 
   A hall.
 
-create the brass bell aka bell
+create a brass bell aka bell
   a thing, singular, scenery
   states, reversible: still, ringing
   in the Hall
 
   A bell.
 
-create the oak chest
+create an oak chest
   a container, singular
   in the Hall
 
   A chest.
 
-create the table
+create a table
   a supporter, singular
   in the Hall
 
   A table.
 
-create the pebble
+create a pebble
   a thing, singular
   in the Hall
 
@@ -68,7 +68,7 @@ create the first partner
   A partner.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

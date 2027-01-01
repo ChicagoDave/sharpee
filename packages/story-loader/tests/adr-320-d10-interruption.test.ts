@@ -51,7 +51,7 @@ create the Ballroom
 
   A ballroom.
 
-create the dance
+create a dance
   a thing, singular, scenery
   states, reversible: first, second
   in the Ballroom
@@ -73,7 +73,7 @@ create the dance
     restart hand
 
 create Jacobs
-  a person, proper
+  a person
   states, reversible: dancing, waiting
   mood calm
   in the Ballroom
@@ -95,8 +95,8 @@ define conversation jacobs-hand for Jacobs, passive
   conclusion:
     phrase jacobs-conclusion
 
-create the Princess
-  a person, proper
+create Princess
+  a person
   states, reversible: waiting, dancing
   mood calm
   in the Ballroom
@@ -117,7 +117,7 @@ define conversation princess-hand for the Princess, passive
     phrase princess-conclusion
 
 create Jacqueline
-  a person, proper
+  a person
   playable
   starts in the Ballroom
 

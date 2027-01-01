@@ -52,25 +52,25 @@ create Alex
 
   You.
 
-create the sorting machine
+create a sorting machine
   a thing, singular, scenery
   in the Specimen Room
 
   A machine.
 
-create the route placard
+create a route placard
   a thing, singular, detachable, attached to the sorting machine
   in the Specimen Room
 
   A placard.
 
-create the brass plate
+create a brass plate
   a thing, singular, attached to the sorting machine
   in the Specimen Room
 
   A plate.
 
-create the specimen jar
+create a specimen jar
   a thing, singular, fragile, breakable
   in the Specimen Room
   states, reversible: intact-shelf, swept
@@ -81,25 +81,25 @@ create the specimen jar
     change the specimen jar to swept
     phrase shards
 
-create the clay pot
+create a clay pot
   a thing, singular, breakable
   in the Specimen Room
 
   A pot.
 
-create the cracked lens
+create a cracked lens
   a thing, singular, breakable, starts broken
   in the Specimen Room
 
   A lens.
 
-create the crate
+create a crate
   a container, singular
   in the Specimen Room
 
   A crate.
 
-create the mooring line aka line
+create a mooring line aka line
   a thing, singular
   in the Specimen Room
 
@@ -108,7 +108,7 @@ create the mooring line aka line
   on the player tying to the sorting machine
     phrase line-made-fast
 
-create the signal lamp
+create a signal lamp
   a thing, singular
   in the Specimen Room
   states, reversible: dim, flagged

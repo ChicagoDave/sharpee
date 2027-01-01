@@ -44,14 +44,14 @@ create the Gate
   on the player kicking
     kill the player
 
-create the deed
+create a deed
   a thing, singular, scenery
   in the Gate
 
   A deed.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Gate
 
@@ -109,7 +109,7 @@ create the Den
   A den.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Den
 

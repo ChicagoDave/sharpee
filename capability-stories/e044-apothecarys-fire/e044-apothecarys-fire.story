@@ -391,103 +391,103 @@ define action filling
   the target must be reachable
   otherwise refuse cannot-fill
 
-create the slate bench aka bench
+create a slate bench aka bench
   a supporter, singular, scenery
   in the Laboratory
   counter wrong
 
   Slate, scrubbed white at the edges by forty years of spills.
 
-create the skylight
+create a skylight
   a thing, singular, scenery
   in the Laboratory
 
   Grey glass and grey weather.
 
-create the square bottle
+create a square bottle
   a supporter, singular, reagent-bottle with contents vitriol
   on the slate bench
   holds 1
 
   A square bottle with a ground stopper. What is in it is clear, and thick when it is tilted.
 
-create the round bottle
+create a round bottle
   a supporter, singular, reagent-bottle with contents water
   on the slate bench
   holds 1
 
   A round bottle with a ground stopper and something clear in it.
 
-create the tall bottle
+create a tall bottle
   a supporter, singular, reagent-bottle with contents nitre
   on the slate bench
   holds 1
 
   A tall bottle with a ground stopper and something clear in it.
 
-create the ribbed bottle
+create a ribbed bottle
   a supporter, singular, reagent-bottle with contents salt
   on the slate bench
   holds 1
 
   A ribbed bottle with a ground stopper and something clear in it.
 
-create the squat bottle
+create a squat bottle
   a supporter, singular, reagent-bottle with contents ammonia
   on the slate bench
   holds 1
 
   A squat bottle with a ground stopper and something clear in it.
 
-create the salt label aka spirits of salt label
+create a salt label aka spirits of salt label
   a thing, singular, printed-label with home the ribbed bottle
   on the slate bench
 
   A printed label: SPIRITS OF SALT.
 
-create the nitre label aka aqua fortis label
+create a nitre label aka aqua fortis label
   a thing, singular, printed-label with home the tall bottle
   on the slate bench
 
   A printed label: AQUA FORTIS (ACID OF NITRE).
 
-create the vitriol label aka oil of vitriol label
+create a vitriol label aka oil of vitriol label
   a thing, singular, printed-label with home the square bottle
   on the slate bench
 
   A printed label: OIL OF VITRIOL.
 
-create the ammonia label
+create an ammonia label
   a thing, singular, printed-label with home the squat bottle
   on the slate bench
 
   A printed label: AMMONIA WATER.
 
-create the water label
+create a water label
   a thing, singular, printed-label with home the round bottle
   on the slate bench
 
   A printed label: DISTILLED WATER.
 
-create the litmus book aka litmus, litmus paper
+create a litmus book aka litmus, litmus paper
   a thing, singular, testing-tool, litmus-paper
   on the slate bench
 
   A little book of violet paper slips.
 
-create the silver dropper aka dropper, silver
+create a silver dropper aka dropper, silver
   a thing, singular, testing-tool, silver-solution
   on the slate bench
 
   A dropper of silver solution, in dark glass to keep the light off it.
 
-create the copper wire aka wire, copper
+create a copper wire aka wire, copper
   a thing, singular, testing-tool, copper-wire
   on the slate bench
 
   A coil of bright copper wire.
 
-create the pine splint aka splint
+create a pine splint aka splint
   a thing, singular, testing-tool, pine-splint
   on the slate bench
 
@@ -506,75 +506,75 @@ create the Balance Room
 
   A small quiet room with a double door to keep out draughts. The balance stands on a stone pier that goes down through the floor to the bedrock, so that nobody's footsteps can sway it. The passage is west.
 
-create the double door
+create a double door
   a thing, singular, scenery
   in the Balance Room
 
   Baize on the inside. It shuts like a held breath.
 
-create the balance aka beam, scales
+create a balance aka beam, scales
   a thing, singular, scenery
   in the Balance Room
   counter load
 
   A brass beam on an agate edge, with a left pan for the thing and a right pan for the weights. It answers to a single grain.
 
-create the stone pier aka pier
+create a stone pier aka pier
   a thing, singular, scenery
   in the Balance Room
 
   Granite, and older than the building.
 
-create the left pan
+create a left pan
   a supporter, singular, scenery
   in the Balance Room
   holds 1
 
   A brass pan on three fine chains, for the thing to be weighed.
 
-create the right pan
+create a right pan
   a supporter, singular, scenery
   in the Balance Room
 
   A brass pan on three fine chains, for the weights.
 
-create the weight box
+create a weight box
   a container, singular, scenery
   in the Balance Room
 
   A velvet-lined box for the weights: fifty grains, twenty, ten, five, two and one.
 
-create the fifty weight aka fifty
+create a fifty weight aka fifty
   a thing, singular, grain-weight with grains 50
   in the weight box
 
   Fifty grains, with a little knob to lift it by.
 
-create the twenty weight aka twenty
+create a twenty weight aka twenty
   a thing, singular, grain-weight with grains 20
   in the weight box
 
   Twenty grains.
 
-create the ten weight aka ten
+create a ten weight aka ten
   a thing, singular, grain-weight with grains 10
   in the weight box
 
   Ten grains.
 
-create the five weight aka five
+create a five weight aka five
   a thing, singular, grain-weight with grains 5
   in the weight box
 
   Five grains.
 
-create the two weight aka two
+create a two weight aka two
   a thing, singular, grain-weight with grains 2
   in the weight box
 
   Two grains, bent up at one corner.
 
-create the one weight aka one
+create a one weight aka one
   a thing, singular, grain-weight with grains 1
   in the weight box
 
@@ -585,13 +585,13 @@ create the Fume Room
 
   White tiles, a sash window propped open an inch, and an iron burner under a hood. The Laboratory is south.
 
-create the hood
+create a hood
   a thing, singular, scenery
   in the Fume Room
 
   It draws well, when the wind is not in the north.
 
-create the burner aka flame, gas burner
+create a burner aka flame, gas burner
   a supporter, singular, scenery, gas-cock
   in the Fume Room
   holds 1
@@ -617,14 +617,14 @@ create the burner aka flame, gas burner
     or
       change the gas pipe to sinking
 
-create the gas pipe aka pipe
+create a gas pipe aka pipe
   a thing, singular, scenery
   in the Fume Room
   states, reversible: steady, climbing, sinking
 
   Lead pipe, painted white, running down behind the tiles to the cellar.
 
-create the sash window
+create a sash window
   a thing, singular, scenery
   in the Fume Room
 
@@ -635,13 +635,13 @@ create the Reagent Store
 
   Shelves from floor to ceiling, and most of them bare. The Laboratory is east.
 
-create the bare shelves aka shelves
+create some bare shelves aka shelves
   a thing, plural of bare shelf, scenery
   in the Reagent Store
 
   The next delivery is Thursday. The magistrate is today.
 
-create the copperas jar aka copperas, green crystals, crystals
+create a copperas jar aka copperas, green crystals, crystals
   a thing, singular, precipitant
   in the Reagent Store
 
@@ -656,13 +656,13 @@ create the Front Hall
 
   A hall with a tall clock and a floor the miners have worn into a groove. The street door is south, the Public Counter is west, the Waiting Room is east, the passage is north, and stairs go up.
 
-create the street door
+create a street door
   a thing, singular, scenery
   in the Front Hall
 
   It sticks in wet weather, and it is always wet weather.
 
-create the hall clock aka clock, tall clock
+create a hall clock aka clock, tall clock
   a thing, singular, scenery
   in the Front Hall
   states: early, middling, late, last
@@ -685,13 +685,13 @@ create Assay Street
 
   Mud, planks across the mud, and a line of shuttered shops with QUARLES MINE shares still advertised in the windows. The Assay Office is north.
 
-create the planks aka mud
+create some planks aka mud
   a thing, plural, scenery
   in the Assay Street
 
   They are laid end to end, and they sink a little at each step.
 
-create the shuttered shops aka shops, shutters
+create some shuttered shops aka shops, shutters
   a thing, plural, scenery
   in the Assay Street
 
@@ -703,7 +703,7 @@ create the Public Counter
 
   A mahogany counter where men set down their dust and wait to be told what it is. The hall is east and the Records Room is north.
 
-create the mahogany counter
+create a mahogany counter
   a supporter, singular, scenery
   in the Public Counter
 
@@ -714,13 +714,13 @@ create the Records Room
 
   Ledgers, deed boxes, and one window that has never been opened. The counter is south.
 
-create the deed boxes aka ledgers, deed box
+create some deed boxes aka ledgers, deed box
   a supporter, plural of deed box, scenery
   in the Records Room
 
   Black tin, with names on them in white paint. The Quarles box is on top.
 
-create the share certificate aka certificate
+create a share certificate aka certificate
   a thing, singular, readable with text "THE QUARLES MINE. ONE HUNDRED SHARES, paid in full by HANNAH PELL, WIDOW, out of the accident money of her late husband."
   on the deed boxes
   states: folded, studied
@@ -730,7 +730,7 @@ create the share certificate aka certificate
   after the player examining, reading
     change the share certificate to studied
 
-create the window
+create a window
   a thing, singular, scenery
   in the Records Room
 
@@ -742,13 +742,13 @@ create the Waiting Room
 
   Horsehair chairs around a cold grate. The hall is west and the Hearing Room is north.
 
-create the cold grate aka grate
+create a cold grate aka grate
   a thing, singular, scenery
   in the Waiting Room
 
   Laid ready, and not lit. There is a line in the accounts about coal.
 
-create the horsehair chairs aka chairs
+create some horsehair chairs aka chairs
   a thing, plural, scenery
   in the Waiting Room
 
@@ -759,13 +759,13 @@ create the Hearing Room
 
   A long table with a green cloth, a water carafe, and a chair for the magistrate at the far end. The Waiting Room is south.
 
-create the water carafe aka carafe
+create a water carafe aka carafe
   a thing, singular of water carafes, scenery
   in the Hearing Room
 
   The water has been in it since the last hearing.
 
-create the long table aka table, green cloth
+create a long table aka table, green cloth
   a supporter, singular, scenery
   in the Hearing Room
 
@@ -780,7 +780,7 @@ create the Back Passage
 
   Coats, boots and a mop. The Scullery is west, the Furnace Room is east, the Yard is north, and stone steps go down. The front of the house is south.
 
-create the coats aka boots, mop
+create some coats aka boots, mop
   a thing, plural, scenery
   in the Back Passage
 
@@ -792,13 +792,13 @@ create the Scullery
 
   A stone sink, a cold tap and a draining board. The Glass Store is west and the passage is east.
 
-create the stone sink aka sink, tap, cold tap
+create a stone sink aka sink, tap, cold tap
   a thing, singular, scenery
   in the Scullery
 
   There is a grey ring around it that nothing has ever shifted.
 
-create the draining board aka board
+create a draining board aka board
   a supporter, singular, scenery
   in the Scullery
 
@@ -809,13 +809,13 @@ create the Glass Store
 
   Retorts, funnels and beakers in rows, and most of them have a chip somewhere. The Scullery is east.
 
-create the glass shelf aka retorts, funnels, beakers
+create a glass shelf aka retorts, funnels, beakers
   a supporter, singular of glass shelves, scenery
   in the Glass Store
 
   Everything here has been washed by Bertie, and shows it.
 
-create the flask
+create a flask
   a thing, singular, reaction-vessel
   on the glass shelf
   counter film starts 1
@@ -864,19 +864,19 @@ create the Furnace Room
 
   A brick furnace, banked low, and a workbench with a vice. The passage is west.
 
-create the brick furnace aka furnace
+create a brick furnace aka furnace
   a thing, singular, scenery
   in the Furnace Room
 
   Too hot to touch and too cool to melt anything.
 
-create the workbench aka vice
+create a workbench aka vice
   a supporter, singular of workbenches, scenery
   in the Furnace Room
 
   Oak, and full of old cuts.
 
-create the steel file aka file
+create a steel file aka file
   a thing, singular
   on the workbench
 
@@ -888,13 +888,13 @@ create the Yard
 
   Cobbles, a pump and a heap of clinker. The house is south and the arch is east.
 
-create the clinker heap aka clinker, cobbles
+create a clinker heap aka clinker, cobbles
   a thing, singular, scenery
   in the Yard
 
   Forty years of furnace, by the shovelful.
 
-create the pump
+create a pump
   a thing, singular, scenery
   in the Yard
 
@@ -905,7 +905,7 @@ create the Carriage Arch
 
   A brick arch wide enough for a coach, and just now it has one in it. The Yard is west.
 
-create the coach aka horses, driver
+create a coach aka horses, driver
   a thing, singular of coaches, scenery
   in the Carriage Arch
 
@@ -918,13 +918,13 @@ create the Cellar Stairs
 
   The foot of the stone steps, by lamplight. An iron door is north and the Meter Cellar is south.
 
-create the stone steps aka lamplight
+create some stone steps aka lamplight
   a thing, plural, scenery
   in the Cellar Stairs
 
   Worn hollow in the middle.
 
-create the strong room door aka iron door
+create a strong room door aka iron door
   a door, singular, openable, lockable with the iron key, starts locked
 
   Iron, riveted, and painted green.
@@ -934,13 +934,13 @@ create the Strong Room
 
   A brick vault with one shelf. The stairs are south.
 
-create the vault shelf aka shelf
+create a vault shelf aka shelf
   a supporter, singular of vault shelves, scenery
   in the Strong Room
 
   One shelf, for the one thing worth stealing.
 
-create the gold bar aka bar
+create a gold bar aka bar
   a thing, singular, soft-metal
   on the vault shelf
 
@@ -951,7 +951,7 @@ create the Meter Cellar
 
   Pipes, cobwebs, and the gas meter on the wall like a ship's boiler. The stairs are north.
 
-create the gas meter aka meter, gas, pipes
+create a gas meter aka meter, gas, pipes
   a thing, singular, scenery, switchable, starts off
   in the Meter Cellar
 
@@ -960,13 +960,13 @@ create the gas meter aka meter, gas, pipes
   on the player switching_on
     phrase gas-hisses
 
-create the red lever aka lever
+create a red lever aka lever
   a thing, singular, scenery
   in the Meter Cellar
 
   It turns the gas on and off at the meter.
 
-create the cobwebs
+create some cobwebs
   a thing, plural, scenery
   in the Meter Cellar
 
@@ -985,13 +985,13 @@ create Dr Roth's Study
 
   A desk, a hard chair, and forty years of notebooks in order. The landing is south.
 
-create the notebooks
+create some notebooks
   a thing, plural, scenery
   in the Dr Roth's Study
 
   Every page is dated and signed. One is open at a line underlined twice: SALT BEFORE NITRE, OR WEAR GLOVES.
 
-create the desk aka hard chair, chair
+create a desk aka hard chair, chair
   a thing, singular, scenery
   in the Dr Roth's Study
 
@@ -1002,13 +1002,13 @@ create the Library
 
   Four walls of bound journals and one good lamp. The landing is east.
 
-create the bound journals aka journals
+create some bound journals aka journals
   a thing, plural, scenery
   in the Library
 
   Everything anyone has written about metals, and no pictures.
 
-create the chemistry primer aka primer, book
+create a chemistry primer aka primer, book
   a thing, singular, readable
   in the Library
 
@@ -1024,25 +1024,25 @@ create the Staff Room
 
   Two armchairs and a tea urn that is never quite cold. The landing is west.
 
-create the armchairs
+create some armchairs
   a thing, plural, scenery
   in the Staff Room
 
   One is Dr Roth's. The other is everybody else's.
 
-create the tea urn aka urn
+create a tea urn aka urn
   a thing, singular, scenery
   in the Staff Room
 
   It holds enough tea for a siege.
 
-create the currant bun aka bun
+create a currant bun aka bun
   a thing, singular, edible
   in the Staff Room
 
   A currant bun with a paper under it. Someone has written NOT BERTIE on the paper.
 
-create the teacup aka cup, tea, tea leaves, cup of tea
+create a teacup aka cup, tea, tea leaves, cup of tea
   a thing, singular, fillable
   in the Staff Room
   states, reversible: drained, full
@@ -1055,12 +1055,12 @@ create the teacup aka cup, tea, tea leaves, cup of tea
   phrase detail while the teacup is drained:
     There is nothing in it but a brown ring.
 
-create the brass filings aka filings
+create some brass filings aka filings
   a thing, plural, sample
 
   A small heap of bright yellow filings, cut from the bar by your own hand.
 
-create the packet filings aka packet, paper packet
+create some packet filings aka packet, paper packet
   a thing, plural, sample
 
   A folded paper packet, and in it some yellow filings. Mr Quarles says they are from the bar.
@@ -1068,23 +1068,23 @@ create the packet filings aka packet, paper packet
   after the player pouring
     change the story to deceived
 
-create the brown powder
+create a brown powder
   a thing, singular, sample
 
   A pinch of brown powder on a filter paper. It is what gold looks like when it comes out of solution: not much, and not pretty.
 
-create the brown heap
+create a brown heap
   a thing, singular, sample
 
   A good heap of brown powder on a filter paper. It is gold, and there is a great deal of it.
 
-create the iron key aka key
+create an iron key aka key
   a thing, singular
 
   A long iron key.
 
 create Bertie aka boy
-  a person, proper, bottle-washer
+  a person, bottle-washer
   pronouns he
   in the Scullery
   mood sulky
@@ -1138,7 +1138,7 @@ define topics for Bertie
     phrase bertie-washing
 
 create Mr Quarles aka Quarles, mine owner
-  a person, proper, mine-owner, cunning, remorseful
+  a person, mine-owner, cunning, remorseful
   pronouns he
   in the Front Hall
   mood content
@@ -1207,7 +1207,7 @@ define exchange the-packet for Mr Quarles
     phrase quarles-unanswered
 
 create Magistrate Finch aka Finch, magistrate
-  a person, proper
+  a person
   pronouns he
   in the Waiting Room
   mood nervous
@@ -1275,7 +1275,7 @@ define conversation tea-lesson for Magistrate Finch
     change Magistrate Finch to convinced
 
 create Nora Vance
-  a person, proper
+  a person
   playable
   pronouns she
   starts in the Laboratory
@@ -1284,7 +1284,7 @@ create Nora Vance
 
   You are the assistant chemist, in an apron with a hole burned in it.
 
-create the notebook
+create a notebook
   a thing, singular
 
   Your laboratory notebook, ruled in columns for before and after.
@@ -1305,7 +1305,7 @@ create the notebook
     Gold recovered: seventy-five grains.
 
 create Dr Roth aka Selma, doctor, Selma Roth
-  a person, proper, stubborn
+  a person, stubborn
   pronouns she
   in the Laboratory
   mood calm

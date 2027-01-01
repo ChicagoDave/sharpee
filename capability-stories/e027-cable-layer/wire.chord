@@ -13,7 +13,7 @@ create the shore operator aka operator
 
   Two thousand miles away, and known to you only as a touch on a key.
 
-create the sounder aka clicks, clicking
+create a sounder aka clicks, clicking
   a thing, singular, scenery
   in the Testing Room
   states: unread, heard
@@ -31,13 +31,13 @@ create the sounder aka clicks, clicking
 
 define condition line-in-two: hauled or named
 
-create the cable's end aka cable, wire, table
+create a cable's end aka cable, wire, table
   a thing, singular of cables' ends, scenery
   in the Testing Room
 
   Two thousand miles, less what is still in the tank, and it finishes here in a brass screw.
 
-create the galvanometer aka spot of light, needle, scale, spot
+create a galvanometer aka spot of light, needle, scale, spot
   a thing, singular, scenery
   in the Testing Room
 
@@ -50,7 +50,7 @@ create the galvanometer aka spot of light, needle, scale, spot
   phrase detail while spliced:
     The spot stands just where it ought to.
 
-create the telegraph key aka key
+create a telegraph key aka key
   a thing, singular, scenery
   in the Testing Room
 
@@ -62,7 +62,7 @@ create the telegraph key aka key
     refuse when laying: key-not-now
     win cable-speaks
 
-create the slate aka log, log of faults
+create a slate aka log, log of faults
   a thing, singular, scenery, readable
   in the Testing Room
 
@@ -74,7 +74,7 @@ create the slate aka log, log of faults
   phrase slate-text:
     FIRST FAULT: MONDAY, MIDDLE WATCH.{br}SECOND FAULT: WEDNESDAY, FORENOON WATCH.{br}THIRD FAULT: TODAY, MORNING WATCH.
 
-create the printed card aka card
+create a printed card aka card
   a thing, singular, scenery, readable
   in the Instrument Store
 

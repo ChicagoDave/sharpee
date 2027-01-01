@@ -25,25 +25,25 @@ create the Rope Stall
 
   Rope everywhere.
 
-create the rope wares aka display
+create some rope wares aka display
   a supporter, scenery, plural, unlisted
   in the Rope Stall
 
   It's all rope, and lots of it.
 
-create the length of rope aka rope
+create a length of rope aka rope
   a thing, singular of lengths of rope
   on the rope wares
 
   Five feet of rope.
 
-create the bench
+create a bench
   a supporter, singular, scenery
   in the Rope Stall
 
   A bench.
 
-create the hat
+create a hat
   a thing, singular
   on the bench
 

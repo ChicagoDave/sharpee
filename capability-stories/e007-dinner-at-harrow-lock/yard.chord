@@ -3,7 +3,7 @@
 create the Yard Side
   a region
 
-create the yard fog aka fog, mist
+create a yard fog aka fog, mist
   a thing, singular of yard fogs, scenery
   in the Yard Side
 
@@ -21,14 +21,14 @@ create the Yard
   house is north, the coal shed west and the stable east. A gate goes
   northeast to the garden, and the kitchen door is south.
 
-create the yard lamp aka bracket
+create a yard lamp aka bracket
   a thing, singular, scenery
   in the Yard
 
   It hangs seven feet up. There is a fresh dent in the shade, and a thread
   of yellow oilskin caught in it.
 
-create the wash house door
+create a wash house door
   a door, singular, openable, lockable with the coal shed key, starts locked
 
   Two inches of elm with an iron lock, stamped with the Company's number.
@@ -37,7 +37,7 @@ create the wash house door
     change the coal shed key to proven
     phrase two-doors-one-key
 
-create the coal shed door
+create a coal shed door
   a door, singular, openable, lockable with the coal shed key, starts locked
 
   A plank door with an iron lock much too good for it, stamped with the
@@ -51,7 +51,7 @@ create the Wash House
   beside it under a sheet. The pump stands over the trough, and the way out
   is south.
 
-create the stone trough aka trough, pump
+create a stone trough aka trough, pump
   a thing, singular, scenery
   in the Wash House
 
@@ -59,7 +59,7 @@ create the stone trough aka trough, pump
   washes sheets at twenty past eight at night.
 
 create Edmunds body aka body, sheet, edmund's body
-  a thing, singular of bodies, proper, scenery
+  a thing, singular of bodies, scenery
   in the Wash House
 
   He is a very small man under the sheet. He is in his shirt sleeves. There
@@ -71,13 +71,13 @@ create the Coal Shed
 
   The winter's coal, heaped to the rafters. The door is east.
 
-create the coal heap aka coal, heap
+create a coal heap aka coal, heap
   a thing, singular, scenery
   in the Coal Shed
 
   Somebody has moved this about lately, and not with a shovel.
 
-create the yellow oilskin aka oilskin, coat, pocket
+create a yellow oilskin aka oilskin, coat, pocket
   a thing, singular, wearable
   in the Coal Shed
   states: presumed, disowned
@@ -91,7 +91,7 @@ create the yellow oilskin aka oilskin, coat, pocket
       move the cachou tin to the player
       phrase tin-found
 
-create the cachou tin aka tin, cachous, violets
+create a cachou tin aka tin, cachous, violets
   a thing, singular
 
   VIOLET CACHOUS, FOR THE BREATH. Half full.
@@ -104,13 +104,13 @@ create the Stable
   Two stalls, and one old boat horse asleep on her feet. A ladder goes up to
   the loft. The yard is west.
 
-create the two stalls aka stalls
+create some two stalls aka stalls
   a thing, plural, scenery
   in the Stable
 
   One is the horse's. The straw in the other has been sat in.
 
-create the boat horse aka horse
+create a boat horse aka horse
   a thing, singular, scenery
   in the Stable
 
@@ -123,7 +123,7 @@ create the Hayloft
   Hay to the eaves, and a hollow in it the size of a boy. The ladder goes
   down.
 
-create the hay
+create a hay
   a thing, singular of hays, scenery
   in the Hayloft
 
@@ -137,7 +137,7 @@ create the Kitchen Garden
   Winter cabbages in rows, each with its bead of fog. The yard is
   southwest and the drying green is north.
 
-create the cabbages
+create some cabbages
   a thing, plural, scenery
   in the Kitchen Garden
 
@@ -149,7 +149,7 @@ create the Drying Green
 
   Two posts and a line with nothing on it. The garden is south.
 
-create the clothes line aka line, posts
+create a clothes line aka line, posts
   a thing, singular, scenery
   in the Drying Green
 

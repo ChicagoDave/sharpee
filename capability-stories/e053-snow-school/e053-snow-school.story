@@ -373,7 +373,7 @@ create the Cloakroom
 
   Black hats, bonnets and shawls hang on two rows of pegs, large above and small below. The bell rope comes down through a hole in the ceiling beside a ladder. The schoolroom is north, the cellar stair goes down, and the front door is south.
 
-create the bell aka clapper, ice
+create a bell aka clapper, ice
   a thing, singular, scenery, iced-over
   in the Bell Loft
   states: iced, free
@@ -395,66 +395,66 @@ create the Cellar
 
   Stone walls, an earth floor, and shelves of jars the mothers put up in September. It is cold, but the wind does not get in. The stair goes up.
 
-create the plank door
+create a plank door
   a door, singular, openable, starts open
 
   Pine planks and a thumb latch.
 
-create the inside door
+create an inside door
   a door, singular, openable, starts open
 
   A paneled door between the schoolroom and the cloakroom.
 
-create the front door
+create a front door
   a door, singular, openable, starts closed
 
   A heavy door with a drift already leaning on the other side of it.
 
-create the benches aka blackboard, rows
+create some benches aka blackboard, rows
   a thing, plural of bench, scenery
   in the Schoolroom
 
   The fathers built them two summers ago, and planed every edge so nobody would catch a sleeve. The long division from this morning is still on the board.
 
-create the slates aka shelf, rug
+create some slates aka shelf, rug
   a thing, plural, scenery
   in the Little Room
 
   A cat drawn in chalk, and under it in large letters, KATZ, and under that, more carefully, CAT.
 
-create the pegs aka peg, hats, bonnets, shawls
+create some pegs aka peg, hats, bonnets, shawls
   a thing, plural, scenery
   in the Cloakroom
 
   A name is burned into the wood under each one.
 
-create the jars aka shelves
+create some jars aka shelves
   a thing, plural, scenery
   in the Cellar
 
   Peaches, beans, chow-chow. You have no way to thaw them, for they have frozen to the shelf.
 
-create the window sill aka window, sill
+create a window sill aka window, sill
   a supporter, singular, scenery
   in the Schoolroom
   holds 1
 
   A deep sill, and beyond the glass nothing but white. On a clear night a lamp set here can be seen from the Stoltzfus farm, a mile off.
 
-create the teachers desk aka teacher's desk
+create a teachers desk aka teacher's desk
   a supporter, singular, scenery
   in the Schoolroom
 
   Your own desk, on a low step.
 
-create the roll book aka roll, book
+create a roll book aka roll, book
   a thing, singular, readable with text "Twenty names in your best hand. The last five are Amos Fisher, Rebecca Lapp, Esther King, Katie Zook, Benuel Esh.", teachers-own
   on the teachers desk
   states, reversible: doubtful, settled
 
   A gray ledger with twenty names in it. It is for counting the scholars.
 
-create the lamp aka oil lamp, kerosene lamp
+create a lamp aka oil lamp, kerosene lamp
   a thing, singular, light-source with the matches, starts lit, lamp-font, teachers-own
   on the teachers desk
   counter oil starts 110
@@ -471,7 +471,7 @@ create the lamp aka oil lamp, kerosene lamp
   phrase detail while the lamp's oil is less than 25:
     There is barely a finger of oil in it.
 
-create the matches aka matchbox, box of matches
+create some matches aka matchbox, box of matches
   a thing, plural of match, teachers-own
   on the teachers desk
 
@@ -480,7 +480,7 @@ create the matches aka matchbox, box of matches
   on the player taking while the lamp is lit
     refuse matches-stay
 
-create the stove
+create a stove
   a container, singular, scenery, coal-burner
   in the Schoolroom
   states: low, coaled
@@ -498,13 +498,13 @@ create the stove
 
   A pot-bellied stove with a flat iron top and a door in its belly.
 
-create the stove top aka top of the stove, stovetop
+create a stove top aka top of the stove, stovetop
   a supporter, singular of tops of the stove, scenery
   in the Schoolroom
 
   A flat iron plate, just wide enough for a pot and one thing more.
 
-create the soapstone aka stone, foot warmer
+create a soapstone aka stone, foot warmer
   a thing, singular, hearthstone, teachers-own
   in the Schoolroom
 
@@ -527,13 +527,13 @@ create the soapstone aka stone, foot warmer
 
   A slab of gray soapstone with a wire handle. On a sleigh ride it goes under the lap robe to keep your feet warm.
 
-create the poker
+create a poker
   a thing, singular, teachers-own
   in the Schoolroom
 
   An iron rod with a hook at the end.
 
-create the coal scuttle aka scuttle, bucket
+create a coal scuttle aka scuttle, bucket
   a thing, singular, coal-bucket, teachers-own
   in the Schoolroom
   states, reversible: empty, full
@@ -546,7 +546,7 @@ create the coal scuttle aka scuttle, bucket
   phrase detail while the coal scuttle is full:
     It is full to the brim, and it drags at your arm.
 
-create the small coat aka coat
+create a small coat aka coat
   a thing, singular, wearable
   in the Cloakroom
 
@@ -564,7 +564,7 @@ create the small coat aka coat
 
   A very small black coat, fastened with hooks and eyes.
 
-create the wash line aka clothesline, rope, line
+create a wash line aka clothesline, rope, line
   a thing, singular, teachers-own
   in the Cellar
   states: coiled, strung
@@ -578,7 +578,7 @@ create the wash line aka clothesline, rope, line
 
   Sixty feet of good cotton line, coiled over a nail.
 
-create the bell rope aka bellpull, bell
+create a bell rope aka bellpull, bell
   a thing, singular, scenery, bell-pull
   in the Cloakroom
 
@@ -591,7 +591,7 @@ create the bell rope aka bellpull, bell
   A rope with a knot in the end, worn dark by hands.
 
 create Esther
-  a person, proper, scholar, loyal, lamp-eyed
+  a person, scholar, loyal, lamp-eyed
   pronouns she
   in the Schoolroom
   mood calm
@@ -634,7 +634,7 @@ define topics for Esther
     phrase esther-on-soup
 
 create Rebecca
-  a person, proper, scholar, lamp-eyed
+  a person, scholar, lamp-eyed
   pronouns she
   in the Schoolroom
   mood calm
@@ -674,7 +674,7 @@ define topics for Rebecca
     phrase rebecca-holds-back when not Rebecca feels devoted to the player
 
 create Amos
-  a person, proper, scholar, night-vision, barn-eyed
+  a person, scholar, night-vision, barn-eyed
   pronouns he
   in the Schoolroom
   mood calm
@@ -694,7 +694,7 @@ define topics for Amos
     phrase amos-on-dark
 
 create Katie
-  a person, proper, scholar, shivering
+  a person, scholar, shivering
   pronouns she
   in the Schoolroom
   mood nervous
@@ -729,7 +729,7 @@ define topics for Katie
     phrase katie-gave when Katie is warm
 
 create Little Benuel aka benuel, boy
-  a person, proper, scholar, acute-hearing
+  a person, scholar, acute-hearing
   pronouns he
   in the Schoolroom
   mood nervous
@@ -783,7 +783,7 @@ define topics for Little Benuel
     phrase benuel-on-kitten
 
 create Walter Pruitt aka stranger, salesman, man, mr pruitt
-  a person, proper, remorseful
+  a person, remorseful
   pronouns he
   in the Deep Snow
   mood nervous
@@ -849,13 +849,13 @@ create the small ones aka little ones, small scholars
 
   Six of them on the rug, rolled in shawls like loaves in a cloth.
 
-create the toy chest
+create a toy chest
   a container, singular, scenery, openable, starts closed
   in the Little Room
 
   A box of blocks and spools.
 
-create the soup pot aka pot
+create a soup pot aka pot
   a thing, singular
   in the Cloakroom
   states: cold, steaming
@@ -874,7 +874,7 @@ define timer simmering for the soup pot
   ticking
   bubbling
 
-create the bowl of soup aka bowl, soup
+create a bowl of soup aka bowl, soup
   a thing, singular of bowls of soup, edible
   servings 20
 
@@ -892,13 +892,13 @@ create the bowl of soup aka bowl, soup
 
   Bean soup with a piece of ham in it, too hot to hold for long.
 
-create the dinner hamper aka hamper, basket, lid
+create a dinner hamper aka hamper, basket, lid
   a container, singular, openable, starts closed
   in the Cloakroom
 
   A split-oak hamper with a flat lid, for the dinners of the children who come from far off.
 
-create the ginger cake aka cake, gingerbread
+create a ginger cake aka cake, gingerbread
   a thing, singular, edible, smelly
   in the dinner hamper
   servings 3
@@ -913,7 +913,7 @@ create the ginger cake aka cake, gingerbread
 
   Dark, sticky and heavy as a brick.
 
-create the kitten aka cat
+create a kitten aka cat
   a thing, singular, loud
   in the dinner hamper
 
@@ -928,23 +928,23 @@ create the kitten aka cat
 
   A gray barn kitten with cake crumbs on its whiskers.
 
-create the trunk key
+create a trunk key
   a thing, singular, teachers-own
 
   A flat steel key on a tag that says HALLORAN BRUSH CO.
 
-create the radio aka little radio, transistor radio
+create a radio aka little radio, transistor radio
   a thing, singular of radios
 
   A plastic radio no bigger than a hymnbook.
 
-create the store key aka coal key, key
+create a store key aka coal key, key
   a thing, singular, teachers-own
 
   A short iron key on a loop of red yarn.
 
 create Lydia aka teacher
-  a person, proper
+  a person
   playable
   pronouns she
   starts in the Schoolroom
@@ -987,7 +987,7 @@ create the School Yard aka yard
 
   You know this yard by heart, and tonight you cannot see across it. The porch is north. The coal store is a low brick shape to the east. The pump is west, the ball field southwest, the lane south, and the corner of the pasture fence northeast.
 
-create the coal door aka lock, coal store door
+create a coal door aka lock, coal store door
   a door, singular, openable, lockable with the store key, starts locked, ice-bound
   opens when unlocked
   states: frozen, thawed
@@ -1010,7 +1010,7 @@ create the Coal Store aka store
 
   A brick box with no window, and black coal heaped to the rafters. The yard is west.
 
-create the coal
+create a coal
   a thing, singular of coals, scenery
   in the Coal Store
 
@@ -1111,7 +1111,7 @@ create the Woodshed
 
   Split oak stacked to the eaves, and a floor deep in chips. The wind goes over instead of through. The fence is west.
 
-create the fence aka rail, top rail
+create a fence aka rail, top rail
   a thing, singular, scenery
   in the Fence Line
 
@@ -1125,13 +1125,13 @@ create the fence aka rail, top rail
     phrase rail-far when the player is in the Far Rail
     phrase rail-shed when the player is in the Woodshed
 
-create the broken post aka stump, splintered stump
+create a broken post aka stump, splintered stump
   a thing, singular, scenery
   in the Broken Rail
 
   It is snapped at the top but sound in the ground.
 
-create the armful of firewood aka firewood, wood, logs, oak
+create an armful of firewood aka firewood, wood, logs, oak
   a thing, singular of armfuls of firewood, teachers-own
   in the Woodshed
 
@@ -1180,80 +1180,80 @@ create the Back Seat
 
   Sample cases, a road map, and forty hairbrushes. It is no warmer than outside, only quieter.
 
-create the sedan aka car
+create a sedan aka car
   a thing, singular, scenery
   in the Ditch
 
   Ohio plates. The trunk is at the high end.
 
-create the car trunk aka trunk
+create a car trunk aka trunk
   a container, singular, scenery, openable, lockable with the trunk key, starts locked
   in the Ditch
 
   It has a small round lock.
 
-create the oil can aka can, oil, kerosene
+create an oil can aka can, oil, kerosene
   a thing, singular, smelly, teachers-own
   in the car trunk
 
   A two-gallon can with SCHOOL painted on it in your own handwriting.
 
 create Dolly aka mare, horse
-  a person, proper
+  a person
   pronouns she
   in the Horse Shed
 
   Your bay mare, with frost on her eyelashes. She has hay, and more sense than to go out.
 
-create the snow aka drift, storm, blizzard, white
+create a snow aka drift, storm, blizzard, white
   a thing, singular of snows, scenery
   in the Outdoors
 
   It does not fall. It goes past.
 
-create the driven snow aka snow, drift, storm, blizzard, white
+create a driven snow aka snow, drift, storm, blizzard, white
   a thing, singular of driven snows, scenery
   in the Fence Line
 
   It does not fall. It goes past.
 
-create the ladder aka hatch
+create a ladder aka hatch
   a thing, singular, scenery
   in the Cloakroom
 
   Six rungs, nailed to the wall, up to a hatch and the bell.
 
-create the crock
+create a crock
   a thing, singular, scenery
   in the Cloakroom
 
   The drinking water. There is a skin of ice on it.
 
-create the backstop
+create a backstop
   a thing, singular, scenery
   in the Ball Field
 
   Chicken wire on two poles. Every hole in it is filled in with snow.
 
-create the letter box aka box, mailbox
+create a letter box aka box, mailbox
   a thing, singular of letter boxes, scenery
   in the Mailbox
 
   The flag is up, and frozen that way.
 
-create the sample cases aka hairbrushes, brushes, road map
+create some sample cases aka hairbrushes, brushes, road map
   a thing, plural of sample case, scenery
   in the Back Seat
 
   Boar bristle, nylon, and a very small one for babies.
 
-create the hay
+create a hay
   a thing, singular of hays, scenery
   in the Horse Shed
 
   Enough for two days, if she is not greedy.
 
-create the dipper of water aka dipper, water
+create a dipper of water aka dipper, water
   a thing, singular of dippers of water, splashy, teachers-own
   in the Cloakroom
 

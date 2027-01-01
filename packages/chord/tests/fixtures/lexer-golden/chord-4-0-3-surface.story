@@ -37,7 +37,7 @@ create the Garden
 
   A walled garden.
 
-create the bell
+create a bell
   a thing, singular
   in the Terrace
 

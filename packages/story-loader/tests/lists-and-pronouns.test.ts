@@ -28,60 +28,60 @@ create the Store
 
   A bare store room.
 
-create the oak door aka door
+create an oak door aka door
   a door, singular, openable, lockable with the latchkey
 
   A heavy oak door.
 
-create the brass lantern
+create a brass lantern
   a thing, singular
   in the Workshop
 
   A brass lantern.
 
-create the sword
+create a sword
   a thing, singular
   in the Workshop
 
   A sword.
 
-create the latchkey
+create a latchkey
   a thing, singular
   in the Workshop
 
   An iron latchkey.
 
-create the brass key aka key
+create a brass key aka key
   a thing, singular
   in the Workshop
 
   A brass key.
 
-create the silver key aka key
+create a silver key aka key
   a thing, singular
   in the Workshop
 
   A silver key.
 
-create the crate
+create a crate
   a container, singular
   in the Workshop
 
   A wooden crate.
 
-create the rope
+create a rope
   a thing, singular
   in the crate
 
   A coil of rope.
 
-create the chisel
+create a chisel
   a thing, singular
   in the crate
 
   A chisel.
 
-create the mallet
+create a mallet
   a thing, singular
   in the crate
 

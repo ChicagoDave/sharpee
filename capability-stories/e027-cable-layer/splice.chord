@@ -1,6 +1,6 @@
 ## The compound, the ten minutes, and the splice.
 
-create the gum aka chest of gum, gum chest, chest, measure of gum
+create a gum aka chest of gum, gum chest, chest, measure of gum
   a thing, singular, scenery, measured
   in the Galley
 
@@ -10,7 +10,7 @@ create the gum aka chest of gum, gum chest, chest, measure of gum
     raise the compound pot's gum by 1
     phrase gum-in
 
-create the tar aka barrel of tar, tar barrel, barrel, measure of tar
+create a tar aka barrel of tar, tar barrel, barrel, measure of tar
   a thing, singular, scenery, measured
   in the Galley
 
@@ -19,13 +19,13 @@ create the tar aka barrel of tar, tar barrel, barrel, measure of tar
   after the player adding
     phrase tar-in
 
-create the iron stove aka stove, fire
+create an iron stove aka stove, fire
   a thing, singular, scenery
   in the Galley
 
   The splicers' stove is always lit. There is just room on it for one pot.
 
-create the compound pot aka pot, compound, mixture
+create a compound pot aka pot, compound, mixture
   a thing, singular, meltable, needed
   in the Galley
   states, reversible: raw, molten, stiff, spoiled
@@ -183,7 +183,7 @@ define trait jointed
     change the story to spliced
     phrase ends-bound
 
-create the cable ends aka ends, joint, splice, copper
+create some cable ends aka ends, joint, splice, copper
   a thing, plural, scenery, jointed
 
   The ship's end and the sea end, laid nose to nose in the clamps on the bench.
@@ -213,13 +213,13 @@ define action binding
   the target must be reachable
   otherwise refuse no-use-here
 
-create the splicing bench aka bench, clamps
+create a splicing bench aka bench, clamps
   a thing, singular, scenery
   in the Joint Shop
 
   Forty years of burns and knife cuts, with a pair of clamps in the middle. Splicer Doyle's card is tacked to the front of it.
 
-create the splicer's card aka card
+create a splicer's card aka card
   a thing, singular, scenery, readable
   in the Joint Shop
 
@@ -231,13 +231,13 @@ create the splicer's card aka card
   phrase splice-text:
     FOUR MEASURES TO THE POT: THREE OF GUM TO ONE OF TAR. MELT TOGETHER. USE HOT.{br}THE JOINT: STRIP THE ENDS. TWIST THE COPPER. POUR THE COMPOUND. BIND WITH YARN.
 
-create the jointer's knife aka knife
+create a jointer's knife aka knife
   a thing, singular of jointer's knives, needed
   in the Joint Shop
 
   Short and hooked, and sharper than it looks.
 
-create the reel of yarn aka yarn, reel
+create a reel of yarn aka yarn, reel
   a thing, singular of reels of yarn, needed
   in the Joint Shop
 

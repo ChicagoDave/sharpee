@@ -19,13 +19,13 @@ create the Concourse
   The ticket gates of Cordwain Road stand open for the night, and the floor is still wet from
   the mop. Steps go south to the platform. A door marked STAFF leads east.
 
-create the ticket gates aka gates
+create some ticket gates aka gates
   a thing, plural, scenery
   in the Concourse
 
   Eight of them, all showing a green arrow to nobody.
 
-create the line diagram aka diagram, map
+create a line diagram aka diagram, map
   a thing, singular, scenery, readable with text "CORDWAIN ROAD, and then HARBOUR CROSS, and nothing between."
   in the Concourse
 
@@ -42,7 +42,7 @@ create the Cordwain Road Platform
   A bright, tiled platform with its advertisements half peeled. The Concourse is up the steps to
   the north. The westbound track runs along the south side.
 
-create the advertisements aka posters, adverts
+create some advertisements aka posters, adverts
   a thing, plural, scenery
   in the Cordwain Road Platform
 
@@ -67,7 +67,7 @@ create the Control Room
   A low room with a long desk, and above it a panel of lights showing every train on the line.
   The door is to the south.
 
-create the panel aka lights, line panel
+create a panel aka lights, line panel
   a thing, singular, scenery
   in the Control Room
 
@@ -77,19 +77,19 @@ create the panel aka lights, line panel
   phrase detail while the story is halted:
     One light has stopped dead, and it is shining through the tape.
 
-create the brown tape aka tape, strip
+create a brown tape aka tape, strip
   a thing, singular, scenery
   in the Control Room
 
   Someone has pressed it down again quite recently.
 
-create the desk aka control desk
+create a desk aka control desk
   a supporter, singular, scenery
   in the Control Room
 
   Two telephones, one logbook, and nothing out of line with anything else.
 
-create the logbook aka log, log book
+create a logbook aka log, log book
   a thing, singular, scenery, readable with text "TRAINS LOSING TIME, MILE FOUR. CAUSE NONE. INSPECTOR SENT."
   in the Control Room
 
@@ -102,13 +102,13 @@ create the Relay Room
   Grey cabinets tick to themselves from floor to ceiling. An old lever frame has been left in the
   corner, and one brass handle on it is still wired up. The passage is west.
 
-create the relay cabinets aka cabinets, relays
+create some relay cabinets aka cabinets, relays
   a thing, plural, scenery
   in the Relay Room
 
   Glass-fronted, and full of small decisions.
 
-create the signal handle aka handle, brass handle, handle fifty-one, handle 51, lever, frame, lever frame
+create a signal handle aka handle, brass handle, handle fifty-one, handle 51, lever, frame, lever frame
   a thing, singular, scenery, settable
   in the Relay Room
   states, reversible: clear, danger
@@ -142,14 +142,14 @@ create the Lamp Room
 
   A store with a counter and a rack of charging batteries. The passage is north.
 
-create the charging rack aka rack
+create a charging rack aka rack
   a supporter, singular, scenery
   in the Lamp Room
   holds 4
 
   Forty hooks and one battery. It is the night shift; everyone else got here first.
 
-create the charged battery
+create a charged battery
   a thing, singular, needed
   on the charging rack
 
@@ -158,19 +158,19 @@ create the charged battery
   on the player taking
     refuse when the charged battery is in the handlamp: battery-stays
 
-create the lamp counter aka counter
+create a lamp counter aka counter
   a supporter, singular, scenery
   in the Lamp Room
 
   A zinc counter, scratched by forty years of lamps.
 
-create the fault book aka faults
+create a fault book aka faults
   a thing, singular, readable with text "RAIL CRACKING, EASTBOUND, VESPER STREET. Nineteen reports, one for each of the last nineteen years, and across every one a rubber stamp: NO SUCH PLACE."
   on the lamp counter
 
   A thick book with a string for the pencil. The same square hand comes round again and again.
 
-create the handlamp aka lamp, torch, hand lamp
+create a handlamp aka lamp, torch, hand lamp
   a container, singular, needed, light-source, switchable, powered by the charged battery, starts off
   holds 1
 
@@ -187,7 +187,7 @@ create the handlamp aka lamp, torch, hand lamp
   on the player emptying
     refuse when the charged battery is in the handlamp: battery-stays
 
-create the flat battery aka dead battery
+create a flat battery aka dead battery
   a thing, singular
   in the handlamp
 

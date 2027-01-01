@@ -49,7 +49,7 @@ function lineOf(block: string, text: string): number {
   return (HEADER + WORLD + block).split('\n').findIndex((l) => l.trim() === text) + 1;
 }
 
-const ON_HEAD = `create the jars aka crocks, pots
+const ON_HEAD = `create some jars aka crocks, pots
   a thing, plural
   in the Hall
 
@@ -64,7 +64,7 @@ const GROUP = `create the Cells
     A bare cell.
 `;
 
-const AKA_LINE = `create the jars
+const AKA_LINE = `create some jars
   a thing, plural
   aka crocks
   in the Hall
@@ -72,7 +72,7 @@ const AKA_LINE = `create the jars
   Glazed jars stopped with corks.
 `;
 
-const AKA_LINE_UNDER_HEAD_AKA = `create the jars aka crocks
+const AKA_LINE_UNDER_HEAD_AKA = `create some jars aka crocks
   a thing, plural
   aka pots
   in the Hall
@@ -80,7 +80,7 @@ const AKA_LINE_UNDER_HEAD_AKA = `create the jars aka crocks
   Glazed jars stopped with corks.
 `;
 
-const COMMA_AKA = `create the jars, aka crocks
+const COMMA_AKA = `create some jars, aka crocks
   a thing, plural
   in the Hall
 
@@ -113,7 +113,7 @@ describe('aka words on the head line', () => {
   });
 
   it('`create the jars aka` with no word is parse.aka-words', () => {
-    const codes = errors('create the jars aka\n  a thing, plural\n  in the Hall\n\n  Glazed jars.\n').map((d) => d.code);
+    const codes = errors('create some jars aka\n  a thing, plural\n  in the Hall\n\n  Glazed jars.\n').map((d) => d.code);
     expect(codes).toContain('parse.aka-words');
   });
 });
@@ -142,7 +142,7 @@ describe('removed: the aka line and the folded kind', () => {
   it('`create the jars, aka crocks` is refused on the head, and the words are kept', () => {
     const found = errors(COMMA_AKA);
     expect(found.map((d) => d.code)).toEqual(['parse.removed-folded-kind']);
-    expect(found[0].span.line).toBe(lineOf(COMMA_AKA, 'create the jars, aka crocks'));
+    expect(found[0].span.line).toBe(lineOf(COMMA_AKA, 'create some jars, aka crocks'));
     expect(akaOf(COMMA_AKA, 'jars')).toEqual(['crocks']);
   });
 

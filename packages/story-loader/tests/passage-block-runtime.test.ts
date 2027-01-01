@@ -49,7 +49,7 @@ create the Loft
 
   The loft.
 
-create the lever
+create a lever
   a thing, singular, pushable
   in the Shaft
   states: resting, pulled
@@ -59,7 +59,7 @@ create the lever
   on the player pushing
     change the lever to pulled
 
-create the gate
+create a gate
   a thing, singular, pushable
   in the Shaft
   states: shut, open
@@ -98,13 +98,13 @@ create the Shaft
 
   The riverbank.
 
-create the Wumpus
+create a Wumpus
   a thing, singular of Wumpuses
   in the Shaft
 
   A wumpus.
 
-create the rock
+create a rock
   a thing, singular
   in the Shaft
 
@@ -215,7 +215,7 @@ create the Porch
 
   north to the Yard
 
-create the bolt
+create a bolt
   a thing, singular, pushable
   in the Hall
   states: drawn, shot

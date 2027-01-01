@@ -64,13 +64,13 @@ create the Vault
 
   A vault.
 
-create the key
+create a key
   a thing, singular, conjurable
 ${s.key ?? '  in the Tower'}
 
   A key.
 
-create the chest
+create a chest
   a container, singular, openable
   in the Tower
 ${s.chest ?? ''}

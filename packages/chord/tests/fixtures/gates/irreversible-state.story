@@ -5,7 +5,7 @@ story
   id: gate-irreversible-state
   story-version: 0.0.1
 
-create the vase
+create a vase
   a thing, singular, scenery
   states: sealed, cracked
 

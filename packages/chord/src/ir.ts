@@ -1186,8 +1186,8 @@ export interface IRConfigSetting {
   value: string;
   /**
    * 'name' = multi-word entity-name value (`with food the handful of
-   * feed`, Phase B); 'list' = bracketed name list (`with route [Hall,
-   * Study]`, ADR-215) — resolved entity IDs in `values`, `value` empty.
+   * feed`, Phase B); 'list' = the rooms of a `route`, `allowed-rooms`
+   * or `forbidden-rooms` section — resolved entity IDs in `values`, `value` empty.
    */
   valueKind: 'number' | 'string' | 'word' | 'name' | 'list';
   /** Resolved entity IDs when valueKind is 'list'. */

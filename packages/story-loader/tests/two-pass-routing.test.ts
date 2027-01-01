@@ -61,7 +61,7 @@ create the Vault
 
   A locked vault.
 
-create the tablet
+create a tablet
   a thing, singular, scenery, readable
   in the Lab
 
@@ -77,7 +77,7 @@ create the tablet
       phrase beta
         Beta.
 
-create the dial
+create a dial
   a thing, singular, scenery, readable
   in the Lab
   states: left, right
@@ -96,7 +96,7 @@ create the dial
         phrase beta
           Beta.
 
-create the trap
+create a trap
   a thing, singular, scenery, readable
   in the Lab
   states: armed, spent
@@ -108,7 +108,7 @@ create the trap
       The trap is armed.
     change the trap to spent
 
-create the kettle
+create a kettle
   a thing, singular, scenery, readable
   in the Lab
   states: wary, softened
@@ -120,7 +120,7 @@ create the kettle
     phrase softened-note when the kettle is softened
       Something in her eases.
 
-create the ledger
+create a ledger
   a thing, singular, scenery, readable
   in the Lab
 
@@ -136,13 +136,13 @@ create the ledger
       phrase beta
         Beta.
 
-create the bin
+create a bin
   a container, singular
   in the Lab
 
   A tin bin.
 
-create the shelf
+create a shelf
   a thing, singular of shelves, scenery, readable
   in the Lab
 

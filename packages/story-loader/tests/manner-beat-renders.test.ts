@@ -29,7 +29,7 @@ create the Kitchen
   A kitchen with no door.
 
 create Hobb
-  a person, proper
+  a person
   in the Kitchen
   mood calm
 

@@ -64,7 +64,7 @@ create the Annex
 
   An annex.
 
-create the cat
+create a cat
   a thing, singular
   in the Lab
 

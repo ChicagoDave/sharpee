@@ -20,26 +20,25 @@ create the Sorting Room aka depot, sorting
 create Postman
   a person
   playable
-  proper
   starts in the Sorting Room
 
   A carrier of the United Planetary Postal Service, in regulation grey.
 
-create the sorting machine aka machine, sorter
+create a sorting machine aka machine, sorter
   a thing, singular, scenery
   in the Sorting Room
 
   A squat steel cabinet the size of a shuttle engine, chuckling to
   itself as it reads addresses. Its out tray is empty for now.
 
-create the mail satchel aka satchel, bag
+create a mail satchel aka satchel, bag
   a container, singular, wearable
   in the Sorting Room
 
   A canvas satchel with the UPPS wing-and-planet badge stitched on the
   flap, worn soft at the strap.
 
-create the route card aka card, route
+create a route card aka card, route
   a thing, singular, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
   in the Sorting Room
 

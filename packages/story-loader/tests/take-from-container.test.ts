@@ -25,24 +25,24 @@ create the Stall
 
   A stall.
 
-create the cloth satchel
+create a cloth satchel
   a container, singular, openable, starts open
 
   A satchel.
 
-create the woolen cap
+create a woolen cap
   a thing, singular, wearable
   in the cloth satchel
 
   A cap.
 
-create the pear
+create a pear
   a thing, singular
   in the cloth satchel
 
   A pear.
 
-create the bell
+create a bell
   a thing, singular
   in the Stall
 

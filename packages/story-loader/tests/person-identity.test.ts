@@ -1,9 +1,8 @@
 /**
- * person-identity.test.ts — ADR-242 platform side (D2, D3, D6, D7;
- * AC-1, AC-3, AC-4, AC-5): the loader's person branch maps `proper` to
- * the player's proper-name shape and `pronouns` to
- * `IdentityTrait.pronounSet`; the `article: undefined` pin is gone from
- * every loaded entity; declared pronoun sets register through the REAL
+ * person-identity.test.ts — names, platform side. ADR-423 change 1: the
+ * loader gives the identity the `create` line's article, and a name with none
+ * is a proper name. ADR-242 D6, D7: `pronouns` maps to
+ * `IdentityTrait.pronounSet`; declared pronoun sets register through the REAL
  * `extendLanguage` seam into a REAL EnglishLanguageProvider, and the
  * REAL assembler renders bare proper names and declared pronoun forms.
  * REAL-PATH throughout: real compile → real loader → real WorldModel →
@@ -46,11 +45,11 @@ before the game starts
   change the player to Alex
 
 create Tobias
-  a person, proper
+  a person
   in the Hall
 
 create Mrs Kettle
-  a person, proper
+  a person
   pronouns she
   in the Hall
 
@@ -59,7 +58,7 @@ create the zookeeper
   in the Hall
 
 create Kit
-  a person, proper
+  a person
   pronouns ze
   in the Hall
 
@@ -122,36 +121,52 @@ function render(provider: EnglishLanguageProvider, id: string, params: Record<st
   return text(provider.renderMessage(id, params, makeCtx(params)));
 }
 
-describe('proper persons (ADR-242 D2/D3 — AC-1, AC-3)', () => {
-  it('AC-1: a `proper` person loads with the proper-name shape and renders bare through the real pipeline', () => {
+describe('the article is printed as the `create` line has it (ADR-423 change 1)', () => {
+  const listed = (line: string): string => {
+    const id = 'probe-item';
+    const source = `${STORY}\n${line} aka ${id}\n  a thing, singular\n  in the Hall\n`;
+    const story = createStory(compileSource(source));
+    const world = new WorldModel();
+    story.initializeWorld(world);
+    const item = world.getAllEntities().find((entity) => identityOf(story, world, entity.id)?.aliases?.includes(id))!;
+    return render(providerFor(story), 'test.listing', { item: nounPhraseFor(item) });
+  };
+
+  it.each([
+    ['create a coin', 'a coin'],
+    ['create an urn', 'an urn'],
+    ['create a ukulele', 'a ukulele'],
+    ['create an honest mistake', 'an honest mistake'],
+    ['create the crown', 'the crown'],
+    ['create some salt', 'some salt'],
+    ['create Excalibur', 'Excalibur'],
+  ])('%s is listed as "%s"', (line, printed) => {
+    expect(listed(line)).toBe(`You can see ${printed} here.`);
+  });
+
+  it('a person with no article has a proper name', () => {
     const { story, world } = load();
     const identity = identityOf(story, world, 'tobias');
     expect(identity.properName).toBe(true);
     expect(identity.article).toBe('');
-
-    const provider = providerFor(story);
-    const tobias = world.getEntity('tobias')!;
-    expect(render(provider, 'test.listing', { item: nounPhraseFor(tobias) })).toBe('You can see Tobias here.');
+    expect(render(providerFor(story), 'test.listing', { item: nounPhraseFor(world.getEntity('tobias')!) })).toBe('You can see Tobias here.');
   });
 
-  it('AC-3: a plain person keeps the trait defaults — and NO loaded entity carries article: undefined', () => {
+  it('a person created with `the` is listed with "the" (fault 69)', () => {
     const { story, world } = load();
     const keeper = identityOf(story, world, 'zookeeper');
     expect(keeper.properName).toBe(false);
-    expect(keeper.article).toBe('a');
-
-    for (const entity of world.getAllEntities()) {
-      if (!entity.has(TraitType.IDENTITY)) continue;
-      const identity = entity.get(TraitType.IDENTITY) as IdentityTrait;
-      expect(identity.article, `article on ${entity.id}`).not.toBeUndefined();
-    }
+    expect(keeper.article).toBe('the');
+    expect(render(providerFor(story), 'test.listing', { item: nounPhraseFor(world.getEntity('zookeeper')!) })).toBe('You can see the zookeeper here.');
   });
 
-  it('a plain person renders with contextual articles ("a zookeeper" in listings)', () => {
-    const { story, world } = load();
+  it('a room with no article prints none, even where a message writes "the" (fault 75)', () => {
+    const story = createStory(compileSource(`${STORY}\ncreate Alongside\n  a room\n\n  A quay.\n`));
+    const world = new WorldModel();
+    story.initializeWorld(world);
     const provider = providerFor(story);
-    const keeper = world.getEntity('zookeeper')!;
-    expect(render(provider, 'test.listing', { item: nounPhraseFor(keeper) })).toBe('You can see a zookeeper here.');
+    provider.addMessage('test.arrives', 'The gull arrives at {the place}.');
+    expect(render(provider, 'test.arrives', { place: nounPhraseFor(world.getEntity('alongside')!) })).toBe('The gull arrives at Alongside.');
   });
 });
 

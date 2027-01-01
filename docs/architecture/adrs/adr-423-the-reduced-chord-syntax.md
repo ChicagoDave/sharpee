@@ -8,6 +8,8 @@
 
 **Note, 2027-01-01** (session d79eb4, Phase 1 of `docs/work/reduced-chord-syntax/plan.md`): the grammar this record calls for, with D12's three forms and without the bare clause on asking, is `docs/work/reduced-chord-syntax/reduced-chord.ebnf`. It is a working copy, used while this record is built (David: "proceed"). The draft in the archive is unchanged.
 
+**Amended, 2027-01-01** (session 1946e9, before Phase 4 of the plan). Change 2 is withdrawn. David was asked what the compiler does with `singular` or `plural` where the article already says the number, and answered: "explict definitions are always required". Every thing and door goes on declaring one of the two, whatever its article, and ADR-409 D1 stands with its Amendment 3. David was also asked about a person created with `the`, which prints "a zookeeper" in 4.5.0 and "the zookeeper" under change 1, and answered: "warn the author of the consequences". The compiler gives a warning there that says what will be printed. The text below is corrected to match.
+
 **Date**: 2026-12-31
 
 **Kind**: technical
@@ -58,8 +60,8 @@ The numbers are those of `reduced-syntax.md`. The exact form of each is its prod
 
 **D4. Names**
 
-1. The article on a `create` line is printed as written: `create a coin`, `create the queen`, `create Slate`. `proper` goes (R4).
-2. `singular` and `plural` are written only where the article does not tell. `a` and `an` say singular. A thing or a door created with `the`, `some` or no article says one of the two, or the compiler asks. A person, a room and a region never say either (R5).
+1. The article on a `create` line is printed as written: `create a coin`, `create the queen`, `create Slate`. `proper` goes (R4). A person created with `the` gets a compiler warning that says the name will print with "the", and how to write it for "a" (amended 2027-01-01).
+2. Withdrawn 2027-01-01. Every thing and door declares `singular` or `plural`, whatever its article, a person may, and a room and a region never do, as ADR-409 D1 and its Amendment 3 say. `plural` after `create a` or `create an` is refused, because the two disagree. (It was: the two words are written only where the article does not tell, R5.)
 3. A name means the same with or without its article, on any line: `in Mill Road` (R12).
 4. A long list of rooms has a section of its own, one room to a line. The bracketed list goes (R14).
 
@@ -201,7 +203,6 @@ When this record was accepted, on 2026-12-31, each ADR below got a note under it
 | ADR-372 D1 | A list of acts may not also name the other thing, and how that thing is named | 3, 5 |
 | ADR-374 D2 | A list on a piece of scenery names rooms only | 21 |
 | ADR-394 D9 | A thing's own block may not answer the story's own verb | 7 |
-| ADR-409 D1 | Every thing declares `singular` or `plural`. The rules for forming plurals, D2 to D9, stay | 2 |
 
 It also replaces David's rulings of 2026-07-11 on `must` and on state names that are a word and its opposite (the third part of that day's D9), and of 2026-07-12 on `refuse when` and `must be any`. In `docs/architecture/chord-grammar-changes.md` it replaces the row of 2026-07-18 on `[ … ]` list values (change 4), and the words `anything as the <role>` on a clause (change 10). ADR-359 D10 left open how blocks end, and change 38 answers it.
 

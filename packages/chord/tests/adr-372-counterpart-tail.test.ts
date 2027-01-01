@@ -38,19 +38,19 @@ create Tobias
 
   A grocer.
 
-create the brass gong
+create a brass gong
   a thing, singular, scenery
   in the Market Row
 
   A gong.
 
-create the dust ball
+create a dust ball
   a thing, singular
   in the Market Row
 
   A ball.
 
-create the old boot
+create an old boot
   a thing, singular
   in the Market Row
 
@@ -79,12 +79,12 @@ function clausesOf(compiled: StoryIR, id: string) {
 
 /** A block of clauses appended to one existing entity via a trailing `create`-free story. */
 function onGong(clauses: string): string {
-  return story('').replace(`create the brass gong
+  return story('').replace(`create a brass gong
   a thing, singular, scenery
   in the Market Row
 
   A gong.
-`, `create the brass gong
+`, `create a brass gong
   a thing, singular, scenery
   in the Market Row
 
@@ -94,12 +94,12 @@ ${clauses}`);
 }
 
 function onBall(clauses: string): string {
-  return story('').replace(`create the dust ball
+  return story('').replace(`create a dust ball
   a thing, singular
   in the Market Row
 
   A ball.
-`, `create the dust ball
+`, `create a dust ball
   a thing, singular
   in the Market Row
 

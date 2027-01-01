@@ -320,7 +320,7 @@ create the Foot of the Box
   into the base of the box. North is the level crossing, south is
   platform one, and the stairs go up.
 
-create the locking room door aka low door
+create a locking room door aka low door
   a door, singular, openable, lockable with the locking room key, starts locked
 
   A low door with a brass lock, painted LOCKING ROOM. NO ADMITTANCE.
@@ -466,7 +466,7 @@ create the Goods Yard
   phrase detail while the goods train is in the Goods Yard:
     The goods train stands in the loop beyond the wall, simmering.
 
-create the sliding door
+create a sliding door
   a door, singular, openable
 
   Tarred planks on an iron runner.
@@ -527,7 +527,7 @@ create the Platelayers' Hut
 
 ## The box.
 
-create the frame aka lever frame, levers, plates
+create a frame aka lever frame, levers, plates
   a thing, singular, scenery
   in the Operating Floor
   states: puzzling, explained
@@ -541,7 +541,7 @@ create the frame aka lever frame, levers, plates
       phrase lever-stands-normal with plate = the match's plate with lever = the match when the match is normal
       phrase lever-stands-reversed with plate = the match's plate with lever = the match when the match is reversed
 
-create the express lever aka lever 1, 1, lever one, express signal
+create an express lever aka lever 1, 1, lever one, express signal
   a thing, singular, scenery, pullable, pushable, lever with plate 1
   in the Operating Floor
 
@@ -562,7 +562,7 @@ create the express lever aka lever 1, 1, lever one, express signal
   on the player pushing
     refuse when the express lever is normal: already-normal
 
-create the goods lever aka lever 2, 2, lever two of levers two, goods signal
+create a goods lever aka lever 2, 2, lever two of levers two, goods signal
   a thing, singular, scenery, pullable, pushable, lever with plate 2
   in the Operating Floor
 
@@ -581,7 +581,7 @@ create the goods lever aka lever 2, 2, lever two of levers two, goods signal
   on the player pushing
     refuse when the goods lever is normal: already-normal
 
-create the branch lever aka lever 3, 3, lever three, branch signal
+create a branch lever aka lever 3, 3, lever three, branch signal
   a thing, singular, scenery, pullable, pushable, lever with plate 3
   in the Operating Floor
 
@@ -599,7 +599,7 @@ create the branch lever aka lever 3, 3, lever three, branch signal
   on the player pushing
     refuse when the branch lever is normal: already-normal
 
-create the loop lever aka lever 4, 4, lever four, loop points
+create a loop lever aka lever 4, 4, lever four, loop points
   a thing, singular, scenery, pullable, pushable, lever with plate 4
   in the Operating Floor
 
@@ -613,7 +613,7 @@ create the loop lever aka lever 4, 4, lever four, loop points
     refuse when the loop lever is normal: already-normal
     the bolt lever must be normal: held-by-the-bolt
 
-create the bolt lever aka lever 5, 5, lever five, loop bolt
+create a bolt lever aka lever 5, 5, lever five, loop bolt
   a thing, singular, scenery, pullable, pushable, lever with plate 5
   in the Operating Floor
 
@@ -628,7 +628,7 @@ create the bolt lever aka lever 5, 5, lever five, loop bolt
     the goods lever must be normal: held-by-the-goods
     refuse when goods-coming: train-on-the-points
 
-create the junction lever aka lever 6, 6, lever six of levers six, junction points
+create a junction lever aka lever 6, 6, lever six of levers six, junction points
   a thing, singular, scenery, pullable, pushable, stiff-looking, lever with plate 6
   in the Operating Floor
 
@@ -644,7 +644,7 @@ create the junction lever aka lever 6, 6, lever six of levers six, junction poin
     the branch lever must be normal: held-by-the-branch
     refuse when branch-coming: train-on-the-points
 
-create the drag lever aka lever 7, 7, lever seven, sand drag points
+create a drag lever aka lever 7, 7, lever seven, sand drag points
   a thing, singular, scenery, pullable, pushable, lever with plate 7
   in the Operating Floor
 
@@ -662,7 +662,7 @@ create the drag lever aka lever 7, 7, lever seven, sand drag points
     refuse when the drag lever is normal: already-normal
     refuse when the runaway wagon is running: leave-the-drag
 
-create the gate lever aka lever 8, 8, lever eight, crossing gates lever
+create a gate lever aka lever 8, 8, lever eight, crossing gates lever
   a thing, singular, scenery, pullable, pushable, lever with plate 8
   in the Operating Floor
 
@@ -677,7 +677,7 @@ create the gate lever aka lever 8, 8, lever eight, crossing gates lever
     the goods lever must be normal: held-by-the-goods
     refuse when goods-coming: train-on-the-points
 
-create the block bell aka bell
+create a block bell aka bell
   a thing, singular, scenery
   in the Operating Floor
   states: puzzling, explained
@@ -688,7 +688,7 @@ create the block bell aka bell
   on every turn while quiet and one chance in 2
     play sound attention-bell
 
-create the tapper aka key tapper, bell tapper
+create a tapper aka key tapper, bell tapper
   a thing, singular, scenery, pushable
   in the Operating Floor
 
@@ -698,21 +698,21 @@ create the tapper aka key tapper, bell tapper
   on the player pushing, touching
     phrase how-to-ring
 
-create the block shelf aka shelf
+create a block shelf aka shelf
   a thing, singular of shelves, scenery
   in the Operating Floor
 
   Polished by thirty years of elbows. The bell, the tapper and the quarry
   gong stand on it.
 
-create the quarry gong aka gong
+create a quarry gong aka gong
   a thing, singular, scenery
   in the Operating Floor
 
   It strikes when wheels go over a treadle at the top of the quarry line.
   In eleven days you have heard it only when the stone train ran.
 
-create the code card aka card, codes
+create a code card aka card, codes
   a thing, singular, scenery
   in the Operating Floor
   states: gapped, doubted, completed
@@ -727,20 +727,20 @@ create the code card aka card, codes
     phrase card-gap when gap-in-the-card
     phrase card-whole when the code card is completed
 
-create the day book aka train book
+create a day book aka train book
   a thing, singular, scenery, readable
   in the Operating Floor
 
   Every train that has passed the box, ruled and timed in Eames's hand. The
   last line is unfinished.
 
-create the box stairs aka stairs
+create some box stairs aka stairs
   a thing, plural of box stair, scenery
   in the Operating Floor and the Foot of the Box
 
   Steep, and worn in the middle.
 
-create the stool
+create a stool
   a supporter, singular, scenery, enterable
   in the Operating Floor
 
@@ -748,32 +748,32 @@ create the stool
 
 ## Trains and wagons, which are mostly heard.
 
-create the express
+create an express
   a thing, singular
   states: waiting, coming, held, freed
 
   The express is somewhere north, in the fog.
 
-create the runaway wagon aka stone wagon, wagon
+create a runaway wagon aka stone wagon, wagon
   a thing, singular, scenery
   states: loaded, running, sanded
 
   A stone wagon with half a ton of sand over its wheels. The coupling hook
   has sheared through.
 
-create the goods train aka goods
+create a goods train aka goods
   a thing, singular, scenery
 
   Forty wagons, with sheets roped over them, and the engine out of sight.
 
-create the branch train aka coaches
+create a branch train aka coaches
   a thing, singular, scenery
 
   Three coaches and a small engine. Nobody has got off.
 
 ## Under the box.
 
-create the rusty slide aka slide, slide 6
+create a rusty slide aka slide, slide 6
   a thing, singular, scenery, bearing
   in the Locking Room
 
@@ -785,7 +785,7 @@ create the rusty slide aka slide, slide 6
   phrase detail while the rusty slide is oiled:
     It shines with oil, and moves when you push it.
 
-create the lever lock aka lock, iron box, magnet, electric lock
+create a lever lock aka lock, iron box, magnet, electric lock
   a thing, singular, scenery
   in the Locking Room
   states: magnetised, slack, open
@@ -800,7 +800,7 @@ create the lever lock aka lock, iron box, magnet, electric lock
   phrase detail while the lever lock is open:
     It hangs open, with nothing in it.
 
-create the lead seal aka seal, wire, seal wire
+create a lead seal aka seal, wire, seal wire
   a thing, singular, scenery, sealed
   in the Locking Room
 
@@ -812,7 +812,7 @@ create the lead seal aka seal, wire, seal wire
   phrase detail while the lead seal is parted:
     The wire hangs in two ends.
 
-create the locking pin aka pin
+create a locking pin aka pin
   a thing, singular, pullable
   in the Locking Room
 
@@ -825,7 +825,7 @@ create the locking pin aka pin
   on the player pulling
     phrase draw-it-out
 
-create the slides aka rods, iron rods, notches
+create some slides aka rods, iron rods, notches
   a thing, plural, scenery
   in the Locking Room
   states: puzzling, explained
@@ -835,30 +835,30 @@ create the slides aka rods, iron rods, notches
 
 ## Things to carry.
 
-create the locking room key
+create a locking room key
   a thing, singular, yours-to-keep
 
   A brass key on a loop of signal wire.
 
-create the oil can aka oil
+create an oil can aka oil
   a thing, singular, yours-to-keep
   in the Lamp Room
 
   A can with a long spout, half full.
 
-create the hand lamp aka lamp
+create a hand lamp aka lamp
   a thing, singular, light-source, starts lit, yours-to-keep
   in the Operating Floor
 
   A signaller's hand lamp, with a red glass and a green one to turn round.
 
-create the green flag aka flag
+create a green flag aka flag
   a thing, singular, yours-to-keep
   in the Operating Floor
 
   Rolled round its stick. Nobody will see it tonight.
 
-create the mug of tea aka mug, tea
+create a mug of tea aka mug, tea
   a thing, singular of mugs of tea
 
   Thick white china, and tea the colour of a brick, with four sugars in it.
@@ -875,7 +875,7 @@ create the mug of tea aka mug, tea
     move the mug of tea offstage
     move the locking room key to the player
 
-create the consignment label aka label, consignment
+create a consignment label aka label, consignment
   a thing, singular
   readable with text "TRASK. ONE HORSE BOX, LOADED. TO TRAVEL BY THE BRANCH TRAIN."
 
@@ -888,7 +888,7 @@ create the consignment label aka label, consignment
   on the player examining
     phrase label-looks
 
-create the old register aka register, old book, book
+create an old register aka register, old book, book
   a thing, singular, readable, yours-to-keep
   in the Platelayers' Hut
   states: forgotten, spoken-of
@@ -907,26 +907,26 @@ create the old register aka register, old book, book
     phrase register-remembered when the code card is completed
     phrase register-unread when not the code card is completed
 
-create the shunting pole aka pole
+create a shunting pole aka pole
   a thing, singular, yours-to-keep
   in the Goods Shed
 
   An ash pole with a hook on the end. Jessop will tell you it is a skilled
   man's tool.
 
-create the newspaper aka paper
+create a newspaper aka paper
   a thing, singular
   in the Porters' Room
 
   Yesterday's. Jessop has done half the crossword, in ink, wrongly.
 
-create the enamel cup aka cup
+create an enamel cup aka cup
   a thing, singular
   in the Platelayers' Hut
 
   Blue enamel, chipped, with a drowned moth in it.
 
-create the trolley aka hand trolley, platelayers' trolley
+create a trolley aka hand trolley, platelayers' trolley
   a vehicle, singular
   in the Quarry Siding
   movement: streets
@@ -942,7 +942,7 @@ create the trolley aka hand trolley, platelayers' trolley
 
 ## What the notice says.
 
-create the special notice aka notice, special traffic notice
+create a special notice aka notice, special traffic notice
   a thing, singular, scenery
   in the Stationmaster's Office
 
@@ -954,25 +954,25 @@ create the special notice aka notice, special traffic notice
 
 ## Scenery.
 
-create the fog
+create a fog
   a thing, singular, scenery
   in the Lineside
 
   It has a taste of coal in it.
 
-create the rails aka line, track, main line
+create some rails aka line, track, main line
   a thing, plural of rail, scenery
   in the Lineside
 
   Wet, and bright for a yard or two.
 
-create the windows
+create some windows
   a thing, plural, scenery
   in the Operating Floor
 
   You can see yourself in them, looking worried.
 
-create the crossing gates aka gates, white gates
+create some crossing gates aka gates, white gates
   a thing, plural, scenery
   in the Level Crossing
 
@@ -982,117 +982,117 @@ create the crossing gates aka gates, white gates
   phrase detail while the gate lever is reversed:
     They stand across the lane, locked, and the line is open.
 
-create the sprouts aka rows of sprouts
+create some sprouts aka rows of sprouts
   a thing, plural of sprout, scenery
   in the Crossing Garden
 
   Eames's sprouts. He says the smoke is good for them.
 
-create the bench of sleepers aka bench, sleepers
+create a bench of sleepers aka bench, sleepers
   a supporter, singular of benches of sleepers, scenery, enterable
   in the Crossing Garden
 
   Two old sleepers on bricks.
 
-create the gas lamps aka lamps
+create some gas lamps aka lamps
   a thing, plural of gas lamp, scenery
   in the Platform One
 
   Each has its own small ball of fog.
 
-create the fire aka grate
+create a fire aka grate
   a thing, singular, scenery
   in the Waiting Room
 
   Jessop has built it up well.
 
-create the picture
+create a picture
   a thing, singular, scenery
   in the Waiting Room
 
   A bay, a parasol and a very blue sea. COME TO THE COAST.
 
-create the horsehair bench aka bench
+create a horsehair bench aka bench
   a supporter, singular of horsehair benches, scenery
   in the Waiting Room
 
   It prickles through a blanket.
 
-create the signal lamps aka lamps, shelves
+create some signal lamps aka lamps, shelves
   a thing, plural of signal lamp, scenery
   in the Lamp Room
 
   Trimmed and filled. Eames sees to it on Sundays.
 
-create the ticket window aka shutter
+create a ticket window aka shutter
   a thing, singular, scenery
   in the Booking Hall
 
   Shut since the ten to six.
 
-create the desk
+create a desk
   a supporter, singular, scenery
   in the Stationmaster's Office
 
   Everything on it is square to everything else.
 
-create the notice board aka board
+create a notice board aka board
   a thing, singular, scenery
   in the Stationmaster's Office
 
   Green baize. One notice is pinned to it, headed SPECIAL TRAFFIC.
 
-create the urn aka counter, tea urn
+create an urn aka counter, tea urn
   a thing, singular, scenery
   in the Refreshment Room
   states: full, poured
 
   It ticks to itself as it keeps hot.
 
-create the stove
+create a stove
   a thing, singular, scenery
   in the Porters' Room
 
   Jessop's chair has been pulled as near it as a chair will go.
 
-create the caps aka pegs
+create some caps aka pegs
   a thing, plural of cap, scenery
   in the Porters' Room
 
   One for every porter there used to be.
 
-create the grey mare aka mare, horse
+create a grey mare aka mare, horse
   a thing, singular, scenery
   in the Horse Dock
 
   A grey nose at the top of the horse box door, and one calm eye.
 
-create the horse box
+create a horse box
   a thing, singular, scenery, horse-wagon, porters-work
   in the Horse Dock
 
   A railway horse box: a short maroon wagon with a padded stall, and a
   little compartment for the groom.
 
-create the crane
+create a crane
   a thing, singular, scenery
   in the Goods Shed
 
   It has not lifted anything since the summer.
 
-create the cold stove aka stove, stovepipe
+create a cold stove aka stove, stovepipe
   a thing, singular, scenery
   in the Platelayers' Hut
 
   Laid ready with sticks. They have been short of paper.
 
-create the arches
+create some arches
   a thing, plural of arch, scenery
   in the Viaduct
 
   You take them on trust.
 
-create the drag points aka points, set of points, dead-end track, siding track
+create some drag points aka points, set of points, dead-end track, siding track
   a thing, plural of drag point, scenery
   in the Quarry Siding
 
@@ -1105,43 +1105,43 @@ create the drag points aka points, set of points, dead-end track, siding track
   phrase detail while the drag lever is reversed:
     They are set for the sand.
 
-create the brick arches of the viaduct aka viaduct
+create some brick arches of the viaduct aka viaduct
   a thing, plural of brick arch of the viaduct, scenery
   in the Quarry Siding
 
   You can see one arch of it, and guess the rest.
 
-create the handrail
+create a handrail
   a thing, singular, scenery
   in the Footbridge
 
   Cold and wet.
 
-create the ramp
+create a ramp
   a thing, singular, scenery
   in the Horse Dock
 
   It has bars nailed across it to give a hoof something to push against.
 
-create the tables aka cloths, clean cloths
+create some tables aka cloths, clean cloths
   a thing, plural of table, scenery
   in the Refreshment Room
 
   Laid for a crowd that comes on Saturdays.
 
-create the chairs aka chair
+create some chairs aka chair
   a thing, plural of chair, scenery
   in the Porters' Room
 
   One is Jessop's. Nobody has the other.
 
-create the shed roof aka roof
+create a shed roof aka roof
   a thing, singular of shed roofs, scenery
   in the Goods Shed
 
   It keeps out most of the rain.
 
-create the sand
+create a sand
   a thing, singular of sands, scenery
   in the Sand Drag
 
@@ -1150,7 +1150,7 @@ create the sand
 ## The people.
 
 create Signaller Eames aka eames, signaller
-  a person, proper
+  a person
   pronouns he
   in the Waiting Room
   states: faint, rallied
@@ -1174,7 +1174,7 @@ create Signaller Eames aka eames, signaller
     phrase eames-told-seal when the slides is explained
 
 create Jessop aka porter
-  a person, proper
+  a person
   pronouns he
   in the Porters' Room
   mood content
@@ -1194,7 +1194,7 @@ create Jessop aka porter
     phrase jessop-arrives
 
 create Lady Trask aka lady, trask
-  a person, proper, touchy, takes-nothing
+  a person, touchy, takes-nothing
   pronouns she
   in the Horse Dock
   states, reversible: distant, offended, civil, satisfied
@@ -1208,7 +1208,7 @@ create Lady Trask aka lady, trask
     phrase trask-looks-you-over on witnessed
 
 create Fireman Hobday aka fireman, hobday
-  a person, proper, takes-nothing, listener
+  a person, takes-nothing, listener
   pronouns he
   in the Operating Floor
   mood content
@@ -1228,15 +1228,15 @@ create Fireman Hobday aka fireman, hobday
     move to the Goods Yard
 
 create Miss Orchard aka orchard
-  a person, proper, takes-nothing
+  a person, takes-nothing
   pronouns she
   in the Refreshment Room
   mood cheerful
 
   A quick, round woman in a very white apron.
 
-create the trainee
-  a person, proper
+create trainee
+  a person
   playable
   starts in the Operating Floor
 

@@ -31,44 +31,44 @@ create the Workshop
 
   A cluttered workshop.
 
-create the brass lantern
+create a brass lantern
   a thing, singular
   in the Workshop
 
   A brass lantern.
 
-create the sword
+create a sword
   a thing, singular
   in the Workshop
 
   A sword.
 
-create the brass clock
+create a brass clock
   a thing, singular
   in the Workshop
 
   A brass clock.
 
-create the wall clock
+create a wall clock
   a thing, singular
   in the Workshop
   scenery
 
   A wall clock.
 
-create the gold coins aka coins
+create a gold coins aka coins
   a thing, singular
   in the Workshop
 
   Some gold coins.
 
-create the copper coins aka coins
+create a copper coins aka coins
   a thing, singular
   in the Workshop
 
   Some copper coins.
 
-create the box
+create a box
   a thing, singular
   in the Workshop
 

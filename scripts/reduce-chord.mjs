@@ -312,6 +312,87 @@ export function rewriteInline(text) {
   return { text: out.filter((line) => line !== null).join('\n'), changed, left };
 }
 
+/** `a` or `an` before a name, by how its first word sounds. */
+function oneArticle(name) {
+  if (/^(?:hour|honest|heir|honou?r)/i.test(name)) return 'an';
+  if (/^(?:uni(?![nm])|use|usu|uku|ute|eu|ewe|one\b|once)/i.test(name)) return 'a';
+  return /^[aeiou]/i.test(name) ? 'an' : 'a';
+}
+
+const KIND = /^[ \t]*an? (person|room|region|expanse|thing|door|container|supporter|vehicle)\b/;
+
+/**
+ * Rewrite the names of ADR-423 changes 1 and 4, by Rd6. `proper` comes off and
+ * takes the article with it; a thing created with `the` is created with `a`,
+ * `an` or `some`, as its `singular` or `plural` says; a bracketed list of
+ * rooms becomes a section. A person created with `the` and a name that had no
+ * article and no `proper` are left as they are: their printed article moves,
+ * and `personsWhoseArticleMoves` lists them.
+ *
+ * It reads a block by its lines, which are parted by a line end or, inside a
+ * test's string, by `\n`, so that one function serves every kind of file.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteNames(text) {
+  const edits = [];
+  const left = [];
+  const lineAt = (offset) => text.slice(0, offset).split('\n').length;
+  const head = /(^|\n|\\n|['"`])([ \t]*)create (?:(the|a|an|some) )?([A-Za-z0-9$][^\\\n'"`]*(?:'[a-z ][^\\\n'"`]*)*)/g;
+  for (const found of text.matchAll(head)) {
+    const [whole, , , article, name] = found;
+    const articleAt = found.index + whole.length - name.length - (article ? article.length + 1 : 0);
+    const bodyAt = found.index + whole.length;
+    const rest = text.slice(bodyAt);
+    const next = rest.search(/(?:\n|\\n|['"`])(?:[ \t]*)(?:create|define|before the|when the game|use|story) /);
+    const body = next < 0 ? rest : rest.slice(0, next);
+    let kind = null;
+    let number = null;
+    let proper = false;
+    let at = 0;
+    for (const piece of body.split(/(\\n|\n)/)) {
+      const start = bodyAt + at;
+      at += piece.length;
+      const line = piece.replace(/^([ \t]*)['"`](?=[ \t])/, (quote) => ' '.repeat(quote.length));
+      if (kind && line.trim() === '') { if (piece !== '\n' && piece !== '\\n') break; continue; }
+      if (piece === '\n' || piece === '\\n') continue;
+      const own = line.match(KIND);
+      if (own && !kind) kind = own[1];
+      if (!kind) continue;
+      if (/^[ \t]*(?:[a-z][a-z' -]*[a-z], )*[a-z' -]*\b(?:proper)\b/.test(line) || own) {
+        number ??= line.match(/, *(singular|plural)\b/)?.[1] ?? null;
+        const word = line.match(/(, *)proper\b(?=[ \t]*(?:,|$|['"`]|\$\{))/) ?? line.match(/^([ \t]*)proper\b(?:, *|[ \t]*$)/);
+        if (word) {
+          proper = true;
+          if (word[0].startsWith(',')) edits.push([start + word.index, start + word.index + word[0].length, '']);
+          else if (line.trim() === 'proper') edits.push([start, start + piece.length + 1, '']);
+          else edits.push([start + word[1].length, start + word[0].length, '']);
+        }
+      } else number ??= line.match(/^(?:[ \t]*|[ \t]+[a-z][a-z' ,-]*, *)(singular|plural)\b/)?.[1] ?? null;
+      const list = line.match(/ (with|and) (route|allowed-rooms|forbidden-rooms) \[([^\]]*)\]( and )?/);
+      if (list) {
+        const [all, joint, field, rooms, more] = list;
+        edits.push([start + list.index, start + list.index + all.length, more ? ` ${joint} ` : '']);
+        const indent = line.match(/^[ \t]*/)[0];
+        const sep = text.startsWith('\\n', start + piece.length) || !text.startsWith('\n', start + piece.length) ? '\\n' : '\n';
+        const quoted = /^[ \t]*['"`]/.test(piece);
+        if (quoted) { left.push({ line: lineAt(start), text: line.trim() }); edits.pop(); }
+        else edits.push([start + piece.length, start + piece.length, [`${indent}${field}`, ...rooms.split(',').map((room) => `${indent}  ${room.trim()}`)].map((one) => sep + one).join('')]);
+      }
+    }
+    if (!kind) continue;
+    if (proper && article) edits.push([articleAt, articleAt + article.length + 1, '']);
+    else if (!proper && article === 'the' && !['person', 'room', 'region', 'expanse'].includes(kind)) {
+      if (!number) left.push({ line: lineAt(articleAt), text: `create the ${name}` });
+      else edits.push([articleAt, articleAt + 3, number === 'plural' ? 'some' : oneArticle(name)]);
+    }
+  }
+  edits.sort((a, b) => b[0] - a[0] || b[1] - a[1]);
+  let out = text;
+  for (const [from, to, put] of edits) out = out.slice(0, from) + put + out.slice(to);
+  return { text: out, changed: edits.length, left };
+}
+
 /**
  * The rewrites, by name. Each says what it does to each kind of file; a kind it
  * leaves out is not touched. A phase of the plan adds its own here.
@@ -322,6 +403,11 @@ export const REWRITES = {
     chord: rewriteEndLines,
     guide: (text) => rewriteFences(text, rewriteEndLines),
     inline: rewriteInline,
+  },
+  names: {
+    chord: rewriteNames,
+    guide: (text) => rewriteFences(text, rewriteNames),
+    inline: rewriteNames,
   },
 };
 

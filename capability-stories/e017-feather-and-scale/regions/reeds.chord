@@ -25,7 +25,7 @@ create the Reed Shore
     move the clay servant here when servant-behind
     move the heron offstage when the player is the heron
 
-create the green reeds aka reeds, reed, mud, water
+create some green reeds aka reeds, reed, mud, water
   a thing, plural of green reed, scenery
   in the Reed Shore and the Far Shore
 
@@ -42,7 +42,7 @@ create the Deep Reeds
   phrase detail while the clay servant is awake:
     Something small and blue is wading along the bottom after your shadow.
 
-create the green animal aka reeds, reed, water, breath
+create a green animal aka reeds, reed, water, breath
   a thing, singular, scenery
   in the Deep Reeds
 
@@ -54,13 +54,13 @@ create the Heron's Islet
 
   A hump of dry ground with one old nest on it, and a standing stone that every heron since the first has used to clean its bill. There is a sign cut in the stone. The open reeds are west.
 
-create the nest
+create a nest
   a thing, singular, scenery
   in the Heron's Islet
 
   It is a good nest. You would add a stick on the left.
 
-create the standing stone aka stone, sign, carving
+create a standing stone aka stone, sign, carving
   a thing, singular, scenery, readable
   in the Heron's Islet
 
@@ -83,7 +83,7 @@ create the Far Shore
     move the clay servant here when servant-behind
     move the heron offstage when the player is the heron
 
-create the grey stones aka stones, pebbles, beach
+create some grey stones aka stones, pebbles, beach
   a thing, plural of grey stone, scenery
   in the Far Shore
 

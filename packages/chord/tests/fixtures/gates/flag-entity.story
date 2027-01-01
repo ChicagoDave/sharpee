@@ -5,33 +5,33 @@ story
   id: gate-flag-entity
   story-version: 0.0.1
 
-create the alarm flag
+create an alarm flag
   a thing, singular
   states: armed, tripped
 
-create the brass bell
+create a brass bell
   a thing, singular
   in the Foyer
   states: silent, rung
 
-create the rumour
+create a rumour
   a thing, singular
   states: quiet, spread
 
   Talk of a ghost in the cellar.
 
-create the ward
+create a ward
   a thing, singular
   states: lowered, raised
 
   after the player examining
     change the ward to raised
 
-create the token
+create a token
   a thing, singular
   states: whole, spent
 
-create the pocket watch
+create a pocket watch
   a thing, singular
   states: running, stopped
 

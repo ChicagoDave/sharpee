@@ -36,7 +36,7 @@ create the Far Bank
 
   The far bank of the river.
 
-create the timetable
+create a timetable
   a thing, singular, scenery, readable
   in the Landing
 
@@ -45,14 +45,14 @@ create the timetable
   on the player reading
     phrase timetable-text
 
-create the ferry
+create a ferry
   a thing, singular, scenery
   in the Landing
   states: away, docked
 
   A flat ferry on a chain.
 
-create the lever
+create a lever
   a thing, singular, scenery, pullable
   in the Landing
 
@@ -62,20 +62,20 @@ create the lever
     change the ferry to docked
     phrase lever-pulled
 
-create the biscuit aka biscuits, sack
+create a biscuit aka biscuits, sack
   a thing, singular, edible
   servings 100
   in the Ticket Hut
 
   A sack of ship's biscuit, enough to last a crossing or a hundred.
 
-create the ticket
+create a ticket
   a thing, singular
   in the Ticket Hut
 
   A ferry ticket.
 
-create the lantern
+create a lantern
   a thing, singular, openable
   in the Deck
 

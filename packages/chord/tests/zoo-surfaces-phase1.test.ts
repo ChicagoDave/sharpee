@@ -37,7 +37,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the widget
+create a widget
   a thing, singular
   in the Lab
 
@@ -182,7 +182,7 @@ before the game starts
 
   it('`first time` on a non-room is a load error', () => {
     const errors = errorsOf(
-      `${HEADER}create the Lab\n  a room\n\n  A lab.\n\ncreate Alex\n  a person\n  playable\n  in the Lab\n\nbefore the game starts\n  change the player to Alex\n\ncreate the widget
+      `${HEADER}create the Lab\n  a room\n\n  A lab.\n\ncreate Alex\n  a person\n  playable\n  in the Lab\n\nbefore the game starts\n  change the player to Alex\n\ncreate a widget
   a thing, singular\n  in the Lab\n  first time\n    Shiny.\n\n  A widget.\n`,
     );
     expect(errors.map((e) => e.code)).toContain('analysis.first-time-non-room');

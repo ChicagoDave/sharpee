@@ -8,13 +8,13 @@ create the Landing
 
   Brown lino and a bulb with no shade. There is a line of light under the accounts office door to the east. The foreman's office is north. A narrower stair goes up from the west side, towards the loft.
 
-create the bulb aka lino, light
+create a bulb aka lino, light
   a thing, singular, scenery
   in the Landing
 
   Forty watts, and every one of them tired.
 
-create the office door
+create an office door
   a door, singular, openable, lockable with the bunch of keys, starts locked
 
   L. GARSIDE, in gold leaf he paid for himself.
@@ -24,13 +24,13 @@ create the Foreman's Office
 
   A desk, a filing cabinet, and a window that looks down on nothing. The chair is the only new one in the building. The landing is south.
 
-create the desk aka filing cabinet, cabinet, window, chair
+create a desk aka filing cabinet, cabinet, window, chair
   a supporter, singular, scenery
   in the Foreman's Office
 
   Very tidy. He was not a tidy man.
 
-create the order book aka book
+create an order book aka book
   a thing, singular
   on the desk
 
@@ -42,13 +42,13 @@ create the Loft Stairs
 
   A steep wooden stair, shut in on both sides. There is a door at the top. The landing is back to the east.
 
-create the wooden stair aka treads
+create a wooden stair aka treads
   a thing, singular, scenery
   in the Loft Stairs
 
   There is grey flour in the corners of the treads.
 
-create the loft door
+create a loft door
   a door, singular, openable, lockable with the bunch of keys, starts locked
 
   Tarred planks. Len had the only key.
@@ -58,19 +58,19 @@ create the Flour Loft
 
   Rye, and nothing but rye, in sacks the colour of a wet road. A square hatch stands open in the floor with a chain hanging through it, and there is no rail. The stair is down.
 
-create the rye sacks aka sacks, rye flour, hanging scale
+create some rye sacks aka sacks, rye flour, hanging scale
   a thing, plural of rye sack, scenery
   in the Flour Loft
 
   Dark rye, stone ground. It is the only place in the building it is kept. One sack has been put on the hanging scale, and the scale says it is eleven pounds short.
 
-create the loft hatch aka hatch, chain, rail
+create a loft hatch aka hatch, chain, rail
   a thing, singular of loft hatches, scenery
   in the Flour Loft
 
   You look down through it at the wet floor of the sack bay. The flour on the boards has been scuffed by two pairs of feet. Only one pair walks away.
 
-create the torn page aka page, ledger page
+create a torn page aka page, ledger page
   a thing, singular
   in the Flour Loft
 

@@ -10,18 +10,18 @@ create the Front Garden
   a glass turret on top like the stopper of a decanter. The promenade is
   south.
 
-create the front door aka brass knocker, knocker
+create a front door aka brass knocker, knocker
   a door, singular, openable, starts open
 
   Sea-green, with a brass knocker in the shape of a question mark.
 
-create the tamarisk aka sea-lavender, lavender, shrubs
+create a tamarisk aka sea-lavender, lavender, shrubs
   a thing, singular, scenery
   in the Front Garden
 
   Everything in this garden leans the same way, which is inland.
 
-create the glass turret aka turret, gables, gutters, house
+create a glass turret aka turret, gables, gutters, house
   a thing, singular, scenery
   in the Front Garden
 
@@ -40,14 +40,14 @@ create the Hall
   The parlour is west, the library east, the dining room north, the front
   garden south, and the stairs go up.
 
-create the umbrellas aka umbrella, umbrella stand, stand
+create some umbrellas aka umbrella, umbrella stand, stand
   a thing, plural, scenery
   in the Hall
 
   Eleven umbrellas and a shrimping net. Lodgers leave them behind, and Ida
   never threw away a thing that might be asked for.
 
-create the stairs aka stair, staircase, steps
+create some stairs aka stair, staircase, steps
   a thing, plural of stair, scenery
   in the Hall, the First Landing and the Upper Landing
 
@@ -59,13 +59,13 @@ create the Parlour
   Plush chairs, a coal fire, and a bay window full of grey sea. Over the
   mantelpiece hangs a green baize board of rowing medals. The hall is east.
 
-create the bay window aka window, sea, grey sea
+create a bay window aka window, sea, grey sea
   a thing, singular, scenery
   in the Parlour
 
   The tide is a long way out and does not look sorry.
 
-create the coal fire aka fire, mantelpiece, chairs, plush chairs
+create a coal fire aka fire, mantelpiece, chairs, plush chairs
   a thing, singular, scenery
   in the Parlour
 
@@ -83,7 +83,7 @@ create the Library
     move the envelope to the player
     phrase tansley-hands-over
 
-create the books aka shelves, long table
+create some books aka shelves, long table
   a thing, plural, scenery
   in the Library
 
@@ -102,13 +102,13 @@ create the Conservatory
     phrase silas-looks-up when Great-Uncle Silas is awake and not Great-Uncle Silas remembers Win
     phrase silas-nods-to-you when Great-Uncle Silas is awake and Great-Uncle Silas remembers Win
 
-create the geraniums aka geranium, glass
+create some geraniums aka geranium, glass
   a thing, plural, scenery
   in the Conservatory
 
   Scarlet, leggy and extremely well looked after.
 
-create the basket chair aka chair
+create a basket chair aka chair
   a supporter, singular, scenery
   in the Conservatory
 
@@ -121,14 +121,14 @@ create the Dining Room
   One long table under a white cloth, laid for dinner by somebody who
   measures. The hall is south and the kitchen north.
 
-create the dining table aka table, place, places, extra place, cloth, chairs
+create a dining table aka table, place, places, extra place, cloth, chairs
   a thing, singular, scenery
   in the Dining Room
 
   Seven places. You count the household on your fingers, twice, and get six.
   The seventh is nearest the kitchen door, with a napkin folded like a boat.
 
-create the napkin aka folded napkin, boat
+create a napkin aka folded napkin, boat
   a thing, singular, scenery
   in the Dining Room
 
@@ -145,7 +145,7 @@ create the Kitchen
   pinned over the sink. The pantry is west, the yard east, the dining room
   south, and the cellar steps go down.
 
-create the list of rules aka rules, list, rule list
+create a list of rules aka rules, list, rule list
   a thing, singular of lists of rules, scenery
   in the Kitchen
 
@@ -154,7 +154,7 @@ create the list of rules aka rules, list, rule list
   3. Riddles are to be answered or conceded, never ignored.{br}
   4. Nobody is to be asked when they are leaving.
 
-create the range aka pans, copper pans, sink
+create a range aka pans, copper pans, sink
   a thing, singular, scenery
   in the Kitchen
 
@@ -166,7 +166,7 @@ create the Pantry
   Cold slate shelves, a bowl of eggs, and jars labelled in Mrs Pell's square
   capitals. The kitchen is east.
 
-create the jars aka jar, eggs, bowl, slate shelves, labels
+create some jars aka jar, eggs, bowl, slate shelves, labels
   a thing, plural, scenery
   in the Pantry
 
@@ -179,7 +179,7 @@ create the Cellar
   other, and in the middle a set of neat square holes where somebody has
   already been digging. The steps go up to the kitchen.
 
-create the square holes aka holes, hole, coal, bottles, bricks
+create some square holes aka holes, hole, coal, bottles, bricks
   a thing, plural, scenery
   in the Cellar
 
@@ -192,7 +192,7 @@ create the Kitchen Yard
   Washing on a line, a mangle, and a wall with the sea on the other side of
   it. The kitchen is west and the croquet lawn south.
 
-create the washing aka line, mangle, sheets
+create a washing aka line, mangle, sheets
   a thing, singular of washings, scenery
   in the Kitchen Yard
 
@@ -205,7 +205,7 @@ create the Croquet Lawn
   declared was regulation. One hoop still stands. The yard is north and the
   conservatory west.
 
-create the croquet hoop aka hoop, slope, croquet
+create a croquet hoop aka hoop, slope, croquet
   a thing, singular, scenery
   in the Croquet Lawn
 
@@ -225,14 +225,14 @@ create the First Landing
   north, a blue door is west, the linen room is east, and stairs go up and
   down.
 
-create the red runner aka runner, carpet
+create a red runner aka runner, carpet
   a thing, singular, scenery
   in the First Landing
 
   Worn through on the left, where thirty years of lodgers kept away from the
   creaking stair.
 
-create the blue door
+create a blue door
   a door, singular
 
   A visiting card is tucked in the panel: BERTRAM ASHBY, ESQ., SPORTSMAN.
@@ -250,7 +250,7 @@ create the Portrait Passage
     change the story to settled
     win house-is-yours
 
-create the white door aka Ida's door
+create a white door aka Ida's door
   a door, singular, lockable with the house key, starts locked
 
   Aunt Ida's door. The china knob is painted with forget-me-nots.
@@ -261,7 +261,7 @@ create Bertram's Room
   Silk ties over the chair, hair oil on the washstand, and a cabin trunk at the
   foot of the bed. The landing is east.
 
-create the silk ties aka tie, washstand, hair oil, bed
+create some silk ties aka tie, washstand, hair oil, bed
   a thing, plural of silk tie, scenery
   in the Bertram's Room
 
@@ -274,7 +274,7 @@ create the Linen Room
   bottom shelf has a hollow in it about the size of a ten-year-old. The
   landing is west.
 
-create the linen shelves aka shelves, shelf, sheets, hollow
+create some linen shelves aka shelves, shelf, sheets, hollow
   a thing, plural of linen shelf, scenery
   in the Linen Room
 
@@ -288,7 +288,7 @@ create Ida's Bedroom
   soldier and dressed like a parrot. The dressing room is east and the passage
   south.
 
-create the iron bed aka bed, wide window, window
+create an iron bed aka bed, wide window, window
   a thing, singular, scenery
   in the Ida's Bedroom
 
@@ -301,13 +301,13 @@ create the Dressing Room
   scarves over it. Three snapshots are stuck round the edge of the glass. The
   bedroom is west.
 
-create the gowns aka shawls, scarves, rail, lamp
+create some gowns aka shawls, scarves, rail, lamp
   a thing, plural, scenery
   in the Dressing Room
 
   Every country she lived in, and one or two she only liked the sound of.
 
-create the dressing table aka table
+create a dressing table aka table
   a supporter, singular, scenery
   in the Dressing Room
 
@@ -332,7 +332,7 @@ create the Nursery
   A rocking horse with no tail, a doll's house with its front off, and a low
   window with a cushion. The landing is east.
 
-create the rocking horse aka horse, doll's house, cushion
+create a rocking horse aka horse, doll's house, cushion
   a thing, singular, scenery
   in the Nursery
 
@@ -344,7 +344,7 @@ create the Box Room
   Your room: a camp bed among other people's luggage. The least favourite niece
   has always had the box room. The landing is west.
 
-create the camp bed aka bed, luggage
+create a camp bed aka bed, luggage
   a supporter, singular, scenery
   in the Box Room
 
@@ -356,7 +356,7 @@ create Perry's Room
   Squared paper on every flat surface, a dictionary the size of a paving stone,
   and a kettle on a gas ring. The landing is south.
 
-create the great dictionary aka dictionary, squared paper, kettle
+create a great dictionary aka dictionary, squared paper, kettle
   a thing, singular, scenery
   in the Perry's Room
 
@@ -370,7 +370,7 @@ create the Attic
   Rafters, a water tank, and a dressmaker's dummy wearing a fez. An iron
   stair spirals up into daylight. The landing is down.
 
-create the dressmaker's dummy aka dummy, fez, tank, rafters
+create a dressmaker's dummy aka dummy, fez, tank, rafters
   a thing, singular of dressmaker's dummies, scenery
   in the Attic
 
@@ -383,7 +383,7 @@ create the Lookout
   promenade, the boathouse, and the white stub of the Marram Light on its rock.
   The floor is narrow boards. The iron stair goes down.
 
-create the Marram Light aka lighthouse, bay, rock
+create a Marram Light aka lighthouse, bay, rock
   a thing, singular, scenery
   in the Lookout
 
@@ -399,7 +399,7 @@ create the Promenade
   Shut kiosks, a bandstand under canvas, and a wind that has come straight from
   Denmark. Spindrift House is north, and steps go down south to the beach.
 
-create the bandstand aka kiosks, kiosk, canvas
+create a bandstand aka kiosks, kiosk, canvas
   a thing, singular, scenery
   in the Promenade
 
@@ -412,7 +412,7 @@ create the Beach
   Ribbed sand, a mile of it, and a line of weed where the tide gave up. A
   tarred boathouse is east, and the promenade north.
 
-create the ribbed sand aka sand, weed, tide
+create a ribbed sand aka sand, weed, tide
   a thing, singular, scenery
   in the Beach
 
@@ -424,7 +424,7 @@ create the Boathouse
   Tar, rope and cold. A skiff lies keel-up on trestles, and the earth floor has
   been a good deal disturbed. The beach is west.
 
-create the skiff aka trestles, rope, floor, tar
+create a skiff aka trestles, rope, floor, tar
   a thing, singular of skiffs, scenery
   in the Boathouse
 

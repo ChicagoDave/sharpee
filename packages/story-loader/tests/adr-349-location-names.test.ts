@@ -58,7 +58,7 @@ const WELL_AND_BUCKET = `create the Well
 
   A well.
 
-create the bucket
+create a bucket
   a container, singular
   openable
   in the Well

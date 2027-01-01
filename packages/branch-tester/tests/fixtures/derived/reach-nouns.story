@@ -50,7 +50,7 @@ create the clerk
   on the player giving
     refuse clerk-shrug
 
-create the apron
+create an apron
   a thing, singular, wearable
 
   An apron.
@@ -58,7 +58,7 @@ create the apron
   on the player wearing
     refuse apron-no
 
-create the dough
+create a dough
   a thing, singular
 
   Dough.
@@ -66,7 +66,7 @@ create the dough
   on the player touching
     refuse dough-no
 
-create the locket
+create a locket
   a thing, singular
   in the Hall
 
@@ -75,7 +75,7 @@ create the locket
   on the player showing
     refuse locket-glint
 
-create the medal
+create a medal
   a thing, singular
   in the Attic
 
@@ -101,7 +101,7 @@ create the ghost
   on the player showing
     refuse ghost-fade
 
-create the coin
+create a coin
   a thing, singular
 
   A coin.
@@ -109,18 +109,18 @@ create the coin
   on the player giving
     refuse coin-keep
 
-create the button
+create a button
   a thing, singular
 
   A button.
 
-create the crate
+create a crate
   a container, singular, openable
   in the Hall
 
   A crate.
 
-create the plank
+create a plank
   a thing, singular
   in the Hall
 
@@ -149,7 +149,7 @@ define phrase coin-keep
   You keep the coin.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
   carries the coin

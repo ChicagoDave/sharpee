@@ -54,7 +54,7 @@ const ok = (source: string) => {
   return r.ir;
 };
 
-const onYard = (clause: string) => `create the Gate
+const onYard = (clause: string) => `create a Gate
   a thing, singular, scenery
   in the Yard
 

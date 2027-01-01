@@ -88,7 +88,7 @@ describe('define channel (ADR-216, spelling A)', () => {
 
 describe('play sound is never gated on the client (Q9)', () => {
   const withSound = (line: string) =>
-    story(`create the lamp
+    story(`create a lamp
   a thing, singular
   in the Hall
 
@@ -116,7 +116,7 @@ define sound roar from "audio/roar.ogg"
 describe('client has <capability> (ADR-216)', () => {
   it('lowers to the camelCase platform key, hyphen words included', () => {
     const result = compile(
-      story(`create the lamp
+      story(`create a lamp
   a thing, singular
   in the Hall
 
@@ -138,7 +138,7 @@ define phrase wide
   it('an unknown capability → analysis.unknown-capability', () => {
     expect(
       errorCodes(
-        story(`create the lamp
+        story(`create a lamp
   a thing, singular
   in the Hall
 

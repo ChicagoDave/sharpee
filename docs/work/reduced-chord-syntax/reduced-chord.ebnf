@@ -30,9 +30,10 @@
    Rules that EBNF cannot show:
      - A name is written with its article or without one, on any line (R12).
      - The article on the `create` line is what a list prints, and a name with
-       none prints with none (R4). `a` and `an` mean one; a thing or door
-       created with `the`, `some` or no article says `singular` or `plural`
-       (R5).
+       none prints with none (R4). Every thing and door says
+       `singular` or `plural`, whatever its article (David, 2027-01-01, in
+       place of R5), and `plural` after `a` or `an` is refused. A person
+       created with `the` gets a warning that says what will be printed.
      - Every kind but a person, a room and a region counts as a thing for this.
      - In a sentence, a name created with `a`, `an` or `some` takes "the", and
        a name created with none takes none. A room's heading prints no article,

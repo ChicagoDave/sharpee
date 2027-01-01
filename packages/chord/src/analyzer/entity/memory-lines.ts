@@ -13,6 +13,7 @@
  */
 import { memoryNotPersonMessage, memorySubjectMessage } from '../../memory-words.js';
 import type { NameRef } from '../../ast.js';
+import { nameInSentence } from '../../name-in-sentence.js';
 import { isKindDecl } from '../declared.js';
 import type { EntityLineBuilder } from './context.js';
 
@@ -26,13 +27,13 @@ export const memoryLinesBuilder: EntityLineBuilder = {
     const first = decl.remembersFor[0] ?? decl.remembers[0];
     if (!first) return;
     if (!entity.isPerson) {
-      context.diagnostics.error('analysis.memory-not-person', memoryNotPersonMessage(written(decl.name)), first.span);
+      context.diagnostics.error('analysis.memory-not-person', memoryNotPersonMessage(nameInSentence(decl.name.article, decl.name.words.join(' '))), first.span);
       return;
     }
     for (const extra of decl.remembersFor.slice(1)) {
       context.diagnostics.error(
         'analysis.remembers-duplicate',
-        `\`${written(decl.name)}\` already has a \`remembers for\` line, at line ${decl.remembersFor[0].span.line}. Keep one.`,
+        `\`${nameInSentence(decl.name.article, decl.name.words.join(' '))}\` already has a \`remembers for\` line, at line ${decl.remembersFor[0].span.line}. Keep one.`,
         extra.span,
       );
     }
@@ -49,7 +50,7 @@ export const memoryLinesBuilder: EntityLineBuilder = {
       if (earlier !== undefined) {
         context.diagnostics.error(
           'analysis.remembers-duplicate',
-          `\`${written(decl.name)}\` already has a \`remembers ${written(subject)}\` line, at line ${earlier}. Keep one.`,
+          `\`${nameInSentence(decl.name.article, decl.name.words.join(' '))}\` already has a \`remembers ${written(subject)}\` line, at line ${earlier}. Keep one.`,
           span,
         );
         continue;

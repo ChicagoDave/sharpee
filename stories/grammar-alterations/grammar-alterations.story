@@ -14,13 +14,13 @@ create the Study
 
   A quiet study.
 
-create the lamp
+create a lamp
   a thing, singular
   in the Study
 
   A brass lamp.
 
-create the book
+create a book
   a thing, singular
   in the Study
 

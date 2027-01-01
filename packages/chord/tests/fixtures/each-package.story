@@ -51,7 +51,7 @@ create Alex
   playable
   starts in the Trophy Barn
 
-create the pygmy goat
+create a pygmy goat
   a thing, singular, skittish
   in the Trophy Barn
   states: hungry, content

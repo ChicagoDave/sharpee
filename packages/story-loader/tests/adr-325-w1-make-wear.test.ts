@@ -32,7 +32,7 @@ create the Yard
 
   A yard.
 
-create the woolen cap
+create a woolen cap
   a thing, singular, wearable
   in the Yard
 

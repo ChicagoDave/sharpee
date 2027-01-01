@@ -52,20 +52,20 @@ create the Loft
 
   A dusty loft.
 
-create the brass lantern
+create a brass lantern
   a thing, singular
   in the Workshop
 
   A brass lantern.
 
-create the box
+create a box
   a container, singular, openable
   in the Workshop
   starts open
 
   A small box.
 
-create the rope
+create a rope
   a thing, singular
   in the Workshop
   scenery

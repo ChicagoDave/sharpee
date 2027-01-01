@@ -23,7 +23,7 @@ create the Yard
 
   A yard.
 
-create the gate
+create a gate
   a thing, singular, scenery
   in the Yard
 

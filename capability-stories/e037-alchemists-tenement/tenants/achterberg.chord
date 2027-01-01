@@ -1,7 +1,7 @@
 ## Mr Achterberg, Flat 2. He wants everybody out, himself included.
 
 create Mr Achterberg
-  a person, proper, very vain, stubborn
+  a person, very vain, stubborn
   pronouns he
   in the Mr Achterberg's Parlour
   mood calm
@@ -67,12 +67,12 @@ define trait postable
     move it to the Entrance Hall
     phrase achterberg-pins-notice
 
-create the sale notice aka notice
+create a sale notice aka notice
   a thing, singular, scenery, postable, readable with text "TO ALL TENANTS. The undersigned proposes the sale of this building, vacant. A meeting will be held as soon as somebody rings for one. J. Achterberg."
 
   A typed notice, with margins you could rule a line by.
 
-create the petition
+create a petition
   a thing, singular, readable with text "We, the undersigned, wish to leave. Signed: J. Achterberg."
 
   One sheet, on a clipboard. It has room for a great many names, and one name.

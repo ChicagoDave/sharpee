@@ -41,7 +41,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the brass key
+create a brass key
   a thing, singular
 
   A small brass key.

@@ -37,7 +37,7 @@ create the Cockpit
 
   Teak decking, a worn tiller, and open water on every side.
 
-create the tiller
+create a tiller
   a thing, singular, scenery
   in the Cockpit
 

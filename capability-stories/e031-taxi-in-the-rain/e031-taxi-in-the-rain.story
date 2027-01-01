@@ -168,7 +168,7 @@ create the Station Rank aka rank
   in a sheet. The Cabmen's Shelter glows to the west, the station doors
   are south, and the road goes north to the bank and east to the bridge.
 
-create the canopy aka bays, sheet
+create a canopy aka bays, sheet
   a thing, singular of canopies, scenery
   in the Station Rank
 
@@ -183,7 +183,7 @@ create the Station Concourse aka station
   with a broom is pushing its tickets into a heap. The big clock hangs
   over the barrier. The rank is north.
 
-create the station clock aka big clock, clock
+create a station clock aka big clock, clock
   a thing, singular, scenery
   in the Station Concourse
 
@@ -193,14 +193,14 @@ create the station clock aka big clock, clock
     phrase clock-hour with h = hour when minute is 0
     phrase clock-face with h = hour with m = minute when minute is at least 1
 
-create the sweeper aka man with a broom, broom, tickets, heap
+create a sweeper aka man with a broom, broom, tickets, heap
   a thing, singular, scenery
   in the Station Concourse
 
   He has been sweeping that heap since you came on nights. You have
   never seen him pick it up.
 
-create the evening paper aka newspaper, paper
+create an evening paper aka newspaper, paper
   a thing, singular, readable, kept
   in the Station Concourse
 
@@ -218,26 +218,26 @@ create the Cabmen's Shelter aka shelter
   and a trestle table. It smells of wet wool and strong tea. The rank
   is back east.
 
-create the stove
+create a stove
   a thing, singular, scenery
   in the Cabmen's Shelter
 
   A pot-bellied stove with a row of gloves drying on the rail.
 
-create the counter aka bar
+create a counter aka bar
   a supporter, singular, scenery
   in the Cabmen's Shelter
 
   Scrubbed deal, with an urn at one end and a slate behind it. Your
   name is on the slate, with a good many strokes after it.
 
-create the urn aka slate
+create an urn aka slate
   a thing, singular, scenery
   in the Cabmen's Shelter
 
   The urn has not been cold since the war. The slate has not been clean.
 
-create the trestle table aka table
+create a trestle table aka table
   a supporter, singular, scenery
   in the Cabmen's Shelter
 
@@ -251,7 +251,7 @@ create the trestle table aka table
     phrase dot-sees-it when whole-story
     phrase dot-not-yet when not whole-story
 
-create the bun aka currant bun
+create a bun aka currant bun
   a thing, singular
   on the counter
 
@@ -263,7 +263,7 @@ create the bun aka currant bun
   on the player eating
     refuse bun-not-yours
 
-create the mug of tea aka mug, tea
+create a mug of tea aka mug, tea
   a thing, singular of mugs of tea, drinkable, kept
   servings 4
   on the counter
@@ -285,7 +285,7 @@ create Exchange Street aka bank, street
   the west side and an alley down the east side of the bank. The street
   runs from the rank, south, to Cornmarket, north.
 
-create the bank steps aka steps, lamp, doors, bank doors
+create some bank steps aka steps, lamp, doors, bank doors
   a thing, plural of bank step, scenery
   in the Exchange Street
 
@@ -293,7 +293,7 @@ create the bank steps aka steps, lamp, doors, bank doors
   who does nothing else. The dock wages are paid on Fridays. This is
   Thursday night.
 
-create the no-waiting sign aka sign, notice
+create a no-waiting sign aka sign, notice
   a thing, singular, scenery
   in the Exchange Street
 
@@ -306,7 +306,7 @@ create the Telephone Kiosk aka kiosk
   Four panes are missing and somebody has mended them with a poster for
   a circus. It is dry, if you stand on one leg. The street is east.
 
-create the telephone aka phone, poster
+create a telephone aka phone, poster
   a thing, singular, scenery
   in the Telephone Kiosk
 
@@ -322,14 +322,14 @@ create Bank Alley aka alley
   the bank and an iron grating in the paving. Water runs down the
   middle of it and away through the grating. The street is west.
 
-create the grating aka grate, hinges
+create a grating aka grate, hinges
   a thing, singular, scenery
   in the Bank Alley
 
   It covers the old culvert, which runs right under the bank. The iron
   is brown with rust and the hinges are black with fresh oil.
 
-create the side door aka bank door
+create a side door aka bank door
   a thing, singular, scenery
   in the Bank Alley
 
@@ -351,7 +351,7 @@ create Cornmarket
   south past the bank, east up to the University, or west by the back
   lane to the station rank.
 
-create the concert hall aka hall, pillars
+create a concert hall aka hall, pillars
   a thing, singular, scenery
   in the Cornmarket
 
@@ -367,13 +367,13 @@ create the Stage Door
   doorkeeper would be if he were not asleep in it. The band room is
   north and the street is south.
 
-create the doorkeeper aka cubbyhole
+create a doorkeeper aka cubbyhole
   a thing, singular, scenery
   in the Stage Door
 
   All you can see is a cap, going up and down.
 
-create the bench aka fire bucket, bucket
+create a bench aka fire bucket, bucket
   a thing, singular, scenery
   in the Stage Door
 
@@ -385,13 +385,13 @@ create the Band Room
   Bentwood chairs, a smell of rosin, and the big instruments left for
   the morning. A luggage trolley stands inside the door, which is south.
 
-create the chairs aka chair, instruments, rosin
+create some chairs aka chair, instruments, rosin
   a thing, plural of chair, scenery
   in the Band Room
 
   Forty chairs and one cardigan.
 
-create the trolley aka luggage trolley
+create a trolley aka luggage trolley
   a supporter, singular, scenery
   in the Band Room
   holds 1
@@ -405,7 +405,7 @@ create the trolley aka luggage trolley
     phrase trolley-no-label when the taped case is in the trolley and the luggage label is not in the taped case
     phrase trolley-swapped when swapped
 
-create the heavy case aka cello case, heavy cello case
+create a heavy case aka cello case, heavy cello case
   a supporter, singular, kept
   in the Band Room
   holds 1
@@ -413,7 +413,7 @@ create the heavy case aka cello case, heavy cello case
   A black cello case with a cello in it. You can tell without looking,
   because lifting one end of it makes you say a word.
 
-create the taped case aka cello case, taped cello case, tape
+create a taped case aka cello case, taped cello case, tape
   a supporter, singular, kept
   in the Band Room
   holds 1
@@ -440,7 +440,7 @@ create the University Gate
   light in it, to the east. The road climbs north to Candle Hill and
   drops west to Cornmarket.
 
-create the stone owls aka owls, owl, arch, gates
+create some stone owls aka owls, owl, arch, gates
   a thing, plural of stone owl, scenery
   in the University Gate
 
@@ -457,7 +457,7 @@ create the Porter's Lodge aka lodge
     phrase professor-gets-in when Professor Lindqvist is here
     move Professor Lindqvist to the cab when Professor Lindqvist is here
 
-create the pigeonholes aka pigeonhole, gas fire
+create some pigeonholes aka pigeonhole, gas fire
   a thing, plural of pigeonhole, scenery
   in the Porter's Lodge
 
@@ -473,7 +473,7 @@ create Candle Hill
   gate. The last tram has left its smell of hot brakes. The front doors
   are brown, every one. The road goes back down, south.
 
-create the brown doors aka houses, front doors, tram stop
+create some brown doors aka houses, front doors, tram stop
   a thing, plural of brown door, scenery
   in the Candle Hill
 
@@ -502,7 +502,7 @@ create the Tram Bridge aka bridge
   respect in the wet. The lines swing off south to the Fish Market.
   Quay Road is east and the station is west.
 
-create the tramlines aka tramline, lines, rails
+create some tramlines aka tramline, lines, rails
   a thing, plural of tramline, scenery
   in the Tram Bridge
 
@@ -522,7 +522,7 @@ create Quay Road
   play a tune on the springs. Pier Nine is east, the Customs Steps go
   down south, the bridge is west and the Esplanade is north.
 
-create the cranes aka crane, warehouses, cobbles
+create some cranes aka crane, warehouses, cobbles
   a thing, plural of crane, scenery
   in the Quay Road
 
@@ -540,7 +540,7 @@ create Pier Nine aka pier
     move the light case to the cab when Wilf is here
     move Wilf to the cab when Wilf is here
 
-create the crates aka crate, bulb
+create some crates aka crate, bulb
   a thing, plural of crate, scenery
   in the Pier Nine
 
@@ -553,7 +553,7 @@ create the Customs Steps
   A stone stair under an arch, going down into black water. A brass
   tide gauge is let into the wall. The road is back up, north.
 
-create the tide gauge aka gauge, water
+create a tide gauge aka gauge, water
   a thing, singular, scenery
   in the Customs Steps
 
@@ -572,7 +572,7 @@ create the Fish Market
   ice house is on the east side. The tramlines come in from the bridge,
   north, and go on south into Chandler's Row.
 
-create the stalls aka stall, gutter, scales
+create some stalls aka stall, gutter, scales
   a thing, plural of stall, scenery
   in the Fish Market
 
@@ -586,7 +586,7 @@ create the Ice House
   Brick vaults, a floor of wet straw, and the low mouth of a culvert in
   the back wall. The market is west.
 
-create the culvert mouth aka culvert, mouth, straw, boots
+create a culvert mouth aka culvert, mouth, straw, boots
   a thing, singular, scenery
   in the Ice House
 
@@ -612,14 +612,14 @@ create Chandler's Row aka row
   or
     "My pump," says Professor Lindqvist happily.
 
-create the blue door aka door
+create a blue door aka door
   a thing, singular, scenery
   in the Chandler's Row
 
   Blue, and painted by somebody who loved the colour more than the job.
   There is some on the bricks.
 
-create the pump aka iron pump
+create a pump aka iron pump
   a thing, singular, scenery
   in the Chandler's Row
 
@@ -632,7 +632,7 @@ create the Professor's Hall
   A narrow hall lined with rock samples, each with a label in tiny
   writing. A photograph hangs by the stairs. The front door is west.
 
-create the photograph aka photo, rock samples, samples
+create a photograph aka photo, rock samples, samples
   a thing, singular, scenery
   in the Professor's Hall
 
@@ -658,7 +658,7 @@ create the Esplanade
   with half its letters lit. The lobby is east. Lighthouse Terrace is
   north and Quay Road is south.
 
-create the hotel front aka hotel, miramar, letters, bandstand
+create a hotel front aka hotel, miramar, letters, bandstand
   a thing, singular, scenery
   in the Esplanade
 
@@ -672,14 +672,14 @@ create the Hotel Lobby aka lobby
   A potted palm, a carpet with a path worn in it, and a desk with a bell
   that has no clapper. The visitors' book lies open. The street is west.
 
-create the visitors' book aka book, register, desk
+create a visitors' book aka book, register, desk
   a thing, singular, scenery, readable with text "The last three guests are a commercial traveller, a Mr and Mrs Brown, and another Mr and Mrs Brown. Nobody signed in tonight."
   in the Hotel Lobby
 
   Nobody has signed it since Tuesday. Whoever the woman in green is,
   she did not take a room.
 
-create the palm aka potted palm, carpet, bell
+create a palm aka potted palm, carpet, bell
   a thing, singular, scenery
   in the Hotel Lobby
 
@@ -694,7 +694,7 @@ create Lighthouse Terrace aka terrace
   over it like a policeman. The beam goes across every window in turn.
   It is very quiet: no trams come within a mile. The road goes south.
 
-create the white doors aka lighthouse, beam, crescent, windows
+create some white doors aka lighthouse, beam, crescent, windows
   a thing, plural of white door, scenery
   in the Lighthouse Terrace
 
@@ -702,7 +702,7 @@ create the white doors aka lighthouse, beam, crescent, windows
 
 ## The cab and what is in it
 
-create the cab aka taxi, car, thirty-one
+create a cab aka taxi, car, thirty-one
   a vehicle, singular, unlisted
   in the Station Rank
   movement: streets
@@ -728,13 +728,13 @@ create the cab aka taxi, car, thirty-one
   on the player exiting
     phrase cab-out
 
-create the back seat aka seat
+create a back seat aka seat
   a supporter, singular, scenery
   in the cab
 
   Cracked brown leather, shaped by twelve years of other people.
 
-create the dashboard clock aka clock, dashboard
+create a dashboard clock aka clock, dashboard
   a thing, singular, scenery
   in the cab
 
@@ -744,19 +744,19 @@ create the dashboard clock aka clock, dashboard
     phrase clock-hour with h = hour when minute is 0
     phrase clock-face with h = hour with m = minute when minute is at least 1
 
-create the radio
+create a radio
   a thing, singular of radios, scenery
   in the cab
 
   A grey box with a wire mesh front. Sal lives in it.
 
-create the torch
+create a torch
   a thing, singular, light-source, switchable, kept
   in the cab
 
   A rubber torch, for reading house numbers.
 
-create the stopwatch aka watch
+create a stopwatch aka watch
   a thing, singular of stopwatches, clue, kept
 
   A steel stopwatch, stopped. The hand stands at four minutes exactly.
@@ -765,7 +765,7 @@ create the stopwatch aka watch
   after the player putting the trestle table
     phrase watch-means
 
-create the survey aka map, roll, paper roll
+create a survey aka map, roll, paper roll
   a thing, singular, clue, kept
 
   A linen roll covered in fine ink. It is a survey of the old culvert:
@@ -776,7 +776,7 @@ create the survey aka map, roll, paper roll
   after the player putting the trestle table
     phrase survey-means
 
-create the matchbook aka matches, book of matches, note
+create a matchbook aka matches, book of matches, note
   a thing, singular, clue, kept
 
   A book of matches from the Hotel Miramar. Inside the flap, in green
@@ -786,7 +786,7 @@ create the matchbook aka matches, book of matches, note
   after the player putting the trestle table
     phrase matches-mean
 
-create the light case aka cello case, light cello case
+create a light case aka cello case, light cello case
   a supporter, singular, kept
   holds 1
 
@@ -797,7 +797,7 @@ create the light case aka cello case, light cello case
   on the player taking
     refuse when Wilf is in the cab: wilf-holds-on
 
-create the luggage label aka label
+create a luggage label aka label
   a thing, singular, kept
   on the light case
 
@@ -810,7 +810,7 @@ create the luggage label aka label
 ## The people
 
 create Sal
-  a person, proper, unlisted
+  a person, unlisted
   pronouns she
   in the cab
   mood cheerful
@@ -859,7 +859,7 @@ create the woman in green aka woman, green, lady
   your change. She sits in the exact middle of the back seat.
 
 create Professor Lindqvist aka professor, lindqvist
-  a person, proper, fare with destination the Chandler's Row and leaves the survey
+  a person, fare with destination the Chandler's Row and leaves the survey
   pronouns he
   mood content
   states: lost, home
@@ -913,7 +913,7 @@ define timer muddle for Professor Lindqvist
   frowning
 
 create Wilf aka boy, lad
-  a person, proper, fare with destination the Cornmarket and leaves the matchbook
+  a person, fare with destination the Cornmarket and leaves the matchbook
   pronouns he
   mood nervous
   states: hungry, confessed
@@ -950,7 +950,7 @@ create Wilf aka boy, lad
     phrase wilf-tells
 
 create Dot
-  a person, proper
+  a person
   pronouns she
   in the Cabmen's Shelter
   mood content
@@ -963,7 +963,7 @@ create Dot
     phrase dot-shrugs
 
 create Constable Pugh aka pugh, constable, policeman
-  a person, proper
+  a person
   pronouns he
   in the Exchange Street
   mood calm
@@ -1000,8 +1000,8 @@ create Constable Pugh aka pugh, constable, policeman
     phrase pugh-believes when Dot is certain
     change Constable Pugh to convinced when Dot is certain
 
-create the Driver aka me, myself, self
-  a person, proper
+create Driver aka me, myself, self
+  a person
   playable
   starts in the Station Rank
 

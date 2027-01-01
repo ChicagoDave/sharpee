@@ -77,7 +77,7 @@ create the driver
 
   A brown warehouse coat, a biro behind one ear, and boots that have been wet since Holme.
 
-create the docket aka clipboard, list
+create a docket aka clipboard, list
   a thing, singular
 
   Three lines, one round. TINS. COBS. RYE. Underneath, for want of anywhere else to write it, you have started another list.

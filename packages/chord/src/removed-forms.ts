@@ -278,6 +278,22 @@ const FORMS = {
     message: (line: string) =>
       `\`${line}\` was removed — take the line out. A block ends where its indent does, and a line that says only \`or\`, at the indent of the block's first line, carries the block on.`,
   }),
+  // ADR-423 change 1: the article on the `create` line is the one printed.
+  'analysis.removed-proper': spec({
+    form: '`proper`',
+    replacement: 'a `create` line with no article: `create Slate`',
+    example: 'create the Slate\n  a person, proper\n',
+    message: (name: string) =>
+      `\`proper\` was removed — take it out, and write \`create ${name}\` with no article. The name is printed with the article its \`create\` line has, and with none when it has none.`,
+  }),
+  // ADR-423 change 4: a list of rooms is a section, one room to a line.
+  'parse.removed-bracketed-list': spec({
+    form: 'a bracketed list, such as `with route [the Hall, the Study]`',
+    replacement: 'a section: `route` on a line of its own, and each room on a line under it',
+    example: 'create the guard\n  a person, patrol with route [the Hall, the Study]\n',
+    message: (field: string) =>
+      `\`${field} [ … ]\` was removed — write \`${field}\` on a line of its own in this block, and each room on a line under it, indented.`,
+  }),
   // Given 4, amended: no `if`.
   'parse.removed-if': spec({
     form: '`if` blocks',

@@ -54,7 +54,7 @@ create the Rain
 
   Rain, and nothing else in any direction.
 
-create the Constance aka ship, barque, constance lund
+create a Constance aka ship, barque, constance lund
   a vehicle, singular
   in the Doldrums at 9, 10
   movement: open
@@ -242,7 +242,7 @@ create the Water Tier
 
   Eight water casks lie on their sides in two rows, bung up, wedged tight. A tally board hangs on a nail. It is cooler here than anywhere aboard. The hold is forward.
 
-create the sails aka sail, masts, mast
+create some sails aka sail, masts, mast
   a thing, plural of sail, scenery
   in the Deck
 
@@ -260,182 +260,182 @@ create the sails aka sail, masts, mast
   phrase detail while raining:
     They are black with rain.
 
-create the still water aka sea, water, horizon
+create a still water aka sea, water, horizon
   a thing, singular of still waters, scenery
   in the Deck
 
   Flat, grey, and too bright to look at for long. There is not so much as a ring where a fish has been.
 
-create the deck seams aka pitch, seams
+create some deck seams aka pitch, seams
   a thing, plural of deck seam, scenery
   in the Waist
 
   The pitch is soft enough to take a thumbprint.
 
-create the planking aka ship, deck, barque, planks
+create a planking aka ship, deck, barque, planks
   a thing, singular of plankings, scenery
   in the Deck
 
   A hundred and ten feet of good oak, Liverpool owned, going nowhere.
 
-create the hatch aka ladder, hatchway
+create a hatch aka ladder, hatchway
   a thing, singular of hatches, scenery
   in the Waist and the Tween Decks
 
   A square of dark with a ladder in it.
 
-create the bowsprit spar aka spar
+create a bowsprit spar aka spar
   a thing, singular, scenery
   in the Bowsprit and the Foredeck
 
   A spar as thick as a man, pointing at nothing in particular.
 
-create the longboat aka boat, boats
+create a longboat aka boat, boats
   a thing, singular, scenery
   in the Boat Skids
 
   Big enough for twenty, and nowhere to row to.
 
-create the stove
+create a stove
   a thing, singular, scenery
   in the Galley
 
   Cold. There is a pan of peas on it, dry as shot.
 
-create the ropes aka rope, ladder, shrouds
+create some ropes aka rope, ladder, shrouds
   a thing, plural of rope, scenery
   in the Main Shrouds
 
   Tarred hemp. It comes off on your hands.
 
-create the stern light
+create a stern light
   a thing, singular, scenery
   in the Poop
 
   It hangs so straight that you could check a wall by it.
 
-create the long table aka table, plates
+create a long table aka table, plates
   a thing, singular, scenery
   in the Saloon
 
   Six places laid, and nobody hungry.
 
-create the bunk aka bed
+create a bunk aka bed
   a thing, singular, scenery
   in the Purser's Cabin and the Captain's Cabin
 
   Narrow, with a board to keep a man in when the ship rolls.
 
-create the desk
+create a desk
   a thing, singular, scenery
   in the Purser's Cabin
 
   Your ledgers, squared to the edge.
 
-create the dead man's coat aka coat, initials
+create a dead man's coat aka coat, initials
   a thing, singular of dead man's coats, scenery
   in the Purser's Cabin
 
   His good one. Nobody has asked for it.
 
-create the bales of cloth aka bales, cloth, bale
+create some bales of cloth aka bales, cloth, bale
   a thing, plural of bale of cloth, scenery
   in the Passenger's Cabin
 
   Indigo cotton, folded as square as bricks.
 
-create the barometer aka mercury, pointer, brass pointer
+create a barometer aka mercury, pointer, brass pointer
   a thing, singular, scenery
   in the Captain's Cabin
 
   The mercury has not moved in nine days. Neither, by the dust on it, has the brass pointer that a man would set if he were really reading it.
 
-create the worn boards aka worn place, boards
+create some worn boards aka worn place, boards
   a thing, plural of worn board, scenery
   in the Captain's Cabin
 
   Two hollows, side by side, a knee's breadth apart.
 
-create the rudder aka rail
+create a rudder aka rail
   a thing, singular, scenery
   in the Stern Gallery
 
   A cabbage leaf floats beside it.
 
-create the hammocks aka hammock, chests, sea chests
+create some hammocks aka hammock, chests, sea chests
   a thing, plural of hammock, scenery
   in the Forecastle
 
   Every hammock hangs plumb.
 
-create the coils aka coil, tar, tallow
+create some coils aka coil, tar, tallow
   a thing, plural of coil, scenery
   in the Bosun's Store
 
   Every one is the same size and is hung the same way round.
 
-create the camwood aka wood, bark
+create a camwood aka wood, bark
   a thing, singular of camwoods, scenery
   in the Tween Decks
 
   It is for dyeing cloth. It has already dyed the deck.
 
-create the folded canvas
+create a folded canvas
   a thing, singular of folded canvases, scenery
   in the Sail Locker
 
   Spare sails. Not one of them has been wanted.
 
-create the oil barrels aka barrels, barrel, palm oil
+create some oil barrels aka barrels, barrel, palm oil
   a thing, plural of oil barrel, scenery
   in the Hold
 
   Forty tons of oil, and not a drop of it to drink.
 
-create the pump aka shaft
+create a pump aka shaft
   a thing, singular, scenery
   in the Pump Well
 
   It sucks at black salt water when a man works it.
 
-create the tally board aka board
+create a tally board aka board
   a thing, singular, scenery
   in the Water Tier
 
   A slate on a nail. Eight strokes for eight casks, and two of them struck through.
 
-create the companionway aka steps, stairs
+create a companionway aka steps, stairs
   a thing, singular of companionways, scenery
   in the Quarterdeck and the Saloon
 
   A steep ladder with brass on the treads.
 
-create the wheel aka helm
+create a wheel aka helm
   a thing, singular, scenery
   in the Quarterdeck
 
   Six spokes, one of them bound with cord so that a man can find it in the dark. She lies with her head to the north.
 
-create the spyglass aka telescope, glass
+create a spyglass aka telescope, glass
   a thing, singular, scenery
   in the Main Top
   sight: 15
 
   A long brass spyglass, lashed to the rim of the top so that nobody can drop it on anybody.
 
-create the brass lantern aka lamp
+create a brass lantern aka lamp
   a thing, singular, light-source, starts unlit
   in the Purser's Cabin
 
   A ship's lantern with a horn window.
 
-create the mallet aka bung mallet
+create a mallet aka bung mallet
   a thing, singular
   in the Bosun's Store
 
   A wooden mallet, for starting bungs and for telling a full cask from a hollow one.
 
-create the deck log aka log, logbook
+create a deck log aka log, logbook
   a thing, singular, readable with text "Monday the 3rd. Wind fell away at four bells, and the sea with it. Tuesday the 4th. Calm. Wednesday the 5th. Calm. The boy Tolly heard whistling at the pump, the first he has been known to, and the bosun boxed his ear for it."
   in the Mate's Cabin
 
@@ -463,49 +463,49 @@ define action sounding
     the target must be reachable
   otherwise refuse nothing-to-sound
 
-create the anchor cask
+create an anchor cask
   a thing, singular, scenery, water-cask
   in the Water Tier
 
   A water cask with an anchor burned into the head.
 
-create the crown cask
+create a crown cask
   a thing, singular, scenery, water-cask, hollow-cask
   in the Water Tier
 
   A water cask with a crown burned into the head.
 
-create the star cask
+create a star cask
   a thing, singular, scenery, water-cask, hollow-cask
   in the Water Tier
 
   A water cask with a star burned into the head.
 
-create the hand cask
+create a hand cask
   a thing, singular, scenery, water-cask
   in the Water Tier
 
   A water cask with an open hand burned into the head.
 
-create the thistle cask
+create a thistle cask
   a thing, singular, scenery, water-cask, hollow-cask
   in the Water Tier
 
   A water cask with a thistle burned into the head.
 
-create the moon cask
+create a moon cask
   a thing, singular, scenery, water-cask, hollow-cask
   in the Water Tier
 
   A water cask with a new moon burned into the head. There is something pale round the bung.
 
-create the rose cask
+create a rose cask
   a thing, singular, scenery, water-cask
   in the Water Tier
 
   A water cask with a rose burned into the head.
 
-create the bell cask
+create a bell cask
   a thing, singular, scenery, water-cask, hollow-cask
   in the Water Tier
 
@@ -523,7 +523,7 @@ define action signing
   the target must be held
   otherwise refuse not-yours-to-sign
 
-create the tally book aka tally
+create a tally book aka tally
   a thing, singular, readable with text "Eight casks shipped at Freetown. Two drawn and struck off. Six should be full.", signable
 
   The water tally, ruled in columns.
@@ -537,7 +537,7 @@ create the tally book aka tally
     phrase word-goes-round
 
 create Mr Dace aka mate, first mate
-  a person, proper, very honest, stubborn, accusable
+  a person, very honest, stubborn, accusable
   pronouns he
   in the Quarterdeck
   carries the tally book
@@ -659,17 +659,17 @@ define trait door-of-the-captain
     phrase isaksen-calls when Captain Isaksen is in the Captain's Cabin
     phrase nobody-answers when not Captain Isaksen is in the Captain's Cabin
 
-create the cabin door aka captain's door
+create a cabin door aka captain's door
   a door, singular, openable, starts closed, door-of-the-captain
 
   A door with a brass handle worn bright.
 
-create the locker door
+create a locker door
   a door, singular, openable, lockable with the brass key, starts locked
 
   A plank door with a brass lock on it, the only lock forward of the mainmast.
 
-create the brass key
+create a brass key
   a thing, singular
 
   The key of the sail locker.
@@ -742,7 +742,7 @@ define trait confessor
     change the story to confessed when captain-will-answer
 
 create Tolly aka boy, ship's boy
-  a person, proper, very loyal, impulsive, whistler, accusable
+  a person, very loyal, impulsive, whistler, accusable
   pronouns he
   in the Waist
   mood nervous
@@ -772,7 +772,7 @@ define topics for Tolly
   about "the wind", "the rain", "the sails": phrase tolly-wind
 
 create Bosun Pratt aka bosun
-  a person, proper, very stubborn, listener, ringleader, accusable
+  a person, very stubborn, listener, ringleader, accusable
   pronouns he
   in the Forecastle
   mood resigned
@@ -845,7 +845,7 @@ create the men aka crew, sailors
   Eleven of them, cracked in the lips and slow in the eyes. They look at you and then at each other.
 
 create Mother Okoro aka passenger
-  a person, proper, very generous, honest, accusable
+  a person, very generous, honest, accusable
   pronouns she
   in the Passenger's Cabin
   mood anxious
@@ -890,7 +890,7 @@ define topics for Mother Okoro
   about "cloth", "liverpool", "freetown": phrase okoro-cloth
   about "the calm", "luck": phrase okoro-luck
 
-create the water jars aka jars, stone jars, jar
+create some water jars aka jars, stone jars, jar
   a thing, plural
   in the Passenger's Cabin
 
@@ -907,7 +907,7 @@ create the water jars aka jars, stone jars, jar
 define condition not-with-okoro: not Mother Okoro is here
 
 create Captain Isaksen aka captain
-  a person, proper, very devout, honest, confessor
+  a person, very devout, honest, confessor
   pronouns he
   in the Captain's Cabin
   mood resigned
@@ -954,7 +954,7 @@ define topics for Captain Isaksen
     phrase isaksen-water-warm when not Captain Isaksen is cold
   about the silver cup: phrase isaksen-cup
 
-create the lump of wax aka wax, candle wax
+create a lump of wax aka wax, candle wax
   a thing, singular of lumps of wax
   in the Water Tier
 
@@ -965,7 +965,7 @@ create the lump of wax aka wax, candle wax
       raise proofs by 1
       phrase wax-found
 
-create the silver cup aka cup, christening cup
+create a silver cup aka cup, christening cup
   a thing, singular
   in the Stern Gallery
 
@@ -997,7 +997,7 @@ define trait riggable
 ## the breaker before that is spoiled, so the spoiling is looked at first, then
 ## the filling, and the washing last.
 
-create the awning aka canvas
+create an awning aka canvas
   a thing, singular, riggable
   in the Sail Locker
 
@@ -1044,7 +1044,7 @@ define trait tippable
     move the canvas hose to the player when the canvas hose is in the breaker
     phrase breaker-emptied
 
-create the canvas hose aka hose
+create a canvas hose aka hose
   a thing, singular
   in the Bosun's Store
 
@@ -1059,7 +1059,7 @@ create the canvas hose aka hose
 
 define condition not-in-the-waist: not the player is in the Waist
 
-create the breaker aka barrico, small cask
+create a breaker aka barrico, small cask
   a container, singular, tippable
   in the Boat Skids
   holds 1
@@ -1322,7 +1322,7 @@ define phrases en-US
     "I do not hold with luck," says Mr Dace. "I hold with casks."
 
 create Hale
-  a person, proper
+  a person
   playable
   starts in the Waist
 

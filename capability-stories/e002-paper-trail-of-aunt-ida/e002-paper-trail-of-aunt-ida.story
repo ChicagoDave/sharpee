@@ -42,7 +42,7 @@ import "hunt"
 import "words"
 
 create Win aka Winifred, Win Ashby, myself
-  a person, proper
+  a person
   playable
   pronouns she
   starts in the Front Garden

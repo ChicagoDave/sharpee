@@ -69,7 +69,7 @@ create Brannoc
 
   Brannoc.
 
-create the bell rope aka rope
+create a bell rope aka rope
   a thing, singular, scenery, pullable
   in the Belfry
 
@@ -129,21 +129,21 @@ create the Cloister
 
   A covered walk.
 
-create the bell
+create a bell
   a thing, singular
   in the Refectory
 
   A brass handbell.
 
 create Orrin
-  a person, proper
+  a person
   in the Refectory
   mood calm
 
   A lay brother.
 
 create Vey
-  a person, proper, passive
+  a person, passive
   in the Refectory
 
   The keeper.
@@ -230,7 +230,7 @@ create the Undercroft
 
   Black as a well.
 
-create the bell
+create a bell
   a thing, singular
   in the Refectory
 
@@ -241,14 +241,14 @@ create the bell
     phrase orrin-frowns when Orrin can see the player
 
 create Vey
-  a person, proper
+  a person
   in the Refectory
   mood calm
 
   The keeper.
 
 create Orrin
-  a person, proper
+  a person
   in the Refectory
   mood calm
 
@@ -263,7 +263,7 @@ create Orrin
     say orrin-tells-brannoc
 
 create Brannoc
-  a person, proper, listener
+  a person, listener
   in the Cloister
 
   The prior.

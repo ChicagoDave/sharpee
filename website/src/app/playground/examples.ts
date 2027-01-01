@@ -52,13 +52,13 @@ create the Study
   A snug study with a green-shaded lamp and one high window. A brass
   key lies on the desk. Try: look, examine the desk, take the key.
 
-create the desk
+create a desk
   a thing, singular, scenery
   in the Study
 
   A leather-topped writing desk, its surface scarred by decades of ink.
 
-create the brass key aka key
+create a brass key aka key
   a thing, singular
   in the Study
 
@@ -99,7 +99,7 @@ create the Hall
 
   A long, panelled hall. The kitchen is back to the south.
 
-create the oak door
+create an oak door
   a door, singular
 
   A heavy oak door, iron-banded.
@@ -127,13 +127,13 @@ create the Lamp Room
 
   Shelves of unlit lamps line every wall. Try: take the lantern, examine the statue.
 
-create the brass lantern aka lantern
+create a brass lantern aka lantern
   a thing, singular
   in the Lamp Room
 
   A dented brass lantern with a wire handle.
 
-create the marble statue aka statue
+create a marble statue aka statue
   a thing, singular, scenery
   in the Lamp Room
 
@@ -169,12 +169,12 @@ create the Study
 
   Bookshelves crowd every wall. You made it in.
 
-create the study door aka paneled door
+create a study door aka paneled door
   a door, singular, lockable with the iron key
 
   A paneled oak door with a heavy iron lock.
 
-create the iron key aka key
+create an iron key aka key
   a thing, singular
   in the Landing
 

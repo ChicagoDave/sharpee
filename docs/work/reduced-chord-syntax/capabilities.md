@@ -42,7 +42,7 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | L22 | **Settings on a trait word.** Give a trait word its value after `with`, several joined by `and`. | 1 | 4.5.0 | card `30v4om99` of `e004-auction-lot-forty`: `You unlock the desk drawer with the brass key.`, after `unlock drawer with key`. |
 | L24 | **A list as a setting.** Give an extension's trait word a list of places. | 1 | 4.5.0 | card `2zttxvcp` of `e005-cartographers-children`: `You can see Tilde here.`, after `up`. |
 | L25 | **A trait word that holds only sometimes.** Have a thing carry a trait word only while a condition holds. | 1 | 4.5.0 | card `143iuxnw` of `e031-taxi-in-the-rain`: `The torch switches on, banishing the darkness.`, after `turn on torch`. |
-| L26 | **One or many.** Say whether a name is singular or plural, and write its other form where the usual ending is wrong. | 1 | 4.5.0 | card `47669kbt` of `e004-auction-lot-forty`: `In the Gladstone bag you see spectacles.`, after `open bag`. |
+| L26 | **One or many.** Say whether a name is singular or plural, and write its other form where the usual ending is wrong. | 1 | 4.5.0 | card `47669kbt` of `e004-auction-lot-forty`: `In the Gladstone bag you see some spectacles.`, after `open bag`. |
 | L27 | **Names with no article.** Say that a name is a proper name and takes no "the" or "a". | 1 | 4.5.0 | card `1y79amhr` of `e001-surveyors-chest`: `You can see Desmond Pike here.`, after `south`. |
 | L28 | **A person's pronouns.** Say which pronouns the game uses for a person. | 1 | 4.5.0 | card `3uwtbve9` of `e002-paper-trail-of-aunt-ida`: `hands it back with thons best manners`, after `show receipts to perry`. |
 | L29 | **Pronoun sets of the author's own.** Name a set of pronouns and give its five forms. | 1 | 4.5.0 | card `3uwtbve9` of `e002-paper-trail-of-aunt-ida`: `thon hands it back with thons best manners`, after `show receipts to perry`. |
@@ -289,10 +289,10 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 
 | Id | The change | Part | Delivered by | Shown by |
 |---|---|---|---|---|
-| C1 | The article is printed as written | 1 | Phase 4 | to be written |
-| C2 | `singular` and `plural` only where the article does not tell | 1 | Phase 4 | to be written |
-| C3 | A name with or without its article, on any line | 1 | Phase 4 | to be written |
-| C4 | A long list of rooms has a section | 1 | Phase 4 | to be written |
+| C1 | The article is printed as written | 1 | Phase 4 | card `tllname1` of `tollhouse`: `You can see a coin, some salt, the queen, Slate, a ukulele, and a tollkeeper here.` |
+| C2 | Every thing says `singular` or `plural`, whatever its article (the change was withdrawn, Ruling 4) | 1 | Phase 4 | test `packages/chord/tests/person-identity.test.ts`: `a thing says singular or plural whatever its article, and plural after a is refused` |
+| C3 | A name with or without its article, on any line | 1 | Phase 4 | card `tllname1` of `tollhouse`: `You can see a coin, some salt, the queen, Slate, a ukulele, and a tollkeeper here.` |
+| C4 | A long list of rooms has a section | 1 | Phase 4 | card `tllnamed` of `tollhouse`: `The tollkeeper enters from the north.` |
 | C5 | A clause with two things is written as the player types it | 1 | Phase 7 | to be written |
 | C6 | An act is written as the player types it, with no underscore | 1 | Phase 7 | to be written |
 | C7 | A thing answers the story's own verb in its own block | 1 | Phase 7 | to be written |
@@ -367,7 +367,7 @@ Seventeen were settled by a ruling. Fifteen of them are built by this plan. The 
 | G22 | Speaking first at a moment the author names. | 2 | waits for David's ruling | to be written |
 | G23 | One answer made of several lines, each with its own condition. | 2 | waits for David's ruling | to be written |
 | G24 | A question the player walks away from, or leaves in silence. | 2 | a fault, filed as an issue | to be written |
-| G25 | "The factor", and not "a factor". | 1 | Phase 4 | to be written |
+| G25 | "The factor", and not "a factor". | 1 | Phase 4 | card `tllname7` of `tollhouse`: `The queen is just the queen.` |
 | G26 | A substance: tallow, brine, washing soda. | 2 | waits for David's ruling | to be written |
 | G27 | One taken from a store of many. | 2 | decided and not built | to be written |
 | G28 | A name that changes. | 2 | waits for David's ruling | to be written |

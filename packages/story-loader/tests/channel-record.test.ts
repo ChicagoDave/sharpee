@@ -34,7 +34,7 @@ create the Hall
 
   A hall.
 
-create the clock
+create a clock
   a thing, singular
   in the Hall
 

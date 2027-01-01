@@ -51,7 +51,7 @@ describe('AC-3 sweep: gates fire on cloak.story-shaped sources', () => {
     // carries the `cloak` alias — alias match is no longer unique.
     const mutated =
       CLOAK.replace('wears the velvet cloak', 'wears the cloak') +
-      '\ncreate the opera cloak aka cloak\n  a thing, singular, wearable\n\n  A spare cloak.\n';
+      '\ncreate an opera cloak aka cloak\n  a thing, singular, wearable\n\n  A spare cloak.\n';
     const errors = errorsOf(mutated);
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.ambiguous-reference');

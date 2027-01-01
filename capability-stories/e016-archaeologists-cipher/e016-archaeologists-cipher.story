@@ -154,49 +154,49 @@ create the Bedroom aka my room
 
   An iron bed, a washstand, and a mosquito net with one careful darn. The drawing office is north.
 
-create the bed aka iron bed
+create a bed aka iron bed
   a thing, singular, scenery
   in the Bedroom
 
   Made this morning, before the stone began to bother you.
 
-create the washstand aka basin, tin basin, soap
+create a washstand aka basin, tin basin, soap
   a thing, singular, scenery
   in the Bedroom
 
   A tin basin and a square of soap.
 
-create the mosquito net aka net, darn
+create a mosquito net aka net, darn
   a thing, singular, scenery
   in the Bedroom
 
   You did the darn yourself. It is very straight.
 
-create the folded note aka note, dunmore's note
+create a folded note aka note, dunmore's note
   a thing, singular, readable with text "He reads nothing but what he hopes to read. One day somebody will write it for him."
   in the Bedroom
 
   A half sheet of paper that had been folded under the leg of the washstand to stop it rocking. It is in the hand of Percival Dunmore, who had your post and your bed until the Professor dismissed him.
 
-create the drawing table aka table, long table, trestles
+create a drawing table aka table, long table, trestles
   a supporter, singular, scenery
   in the Drawing Office
 
   A door on trestles, sanded smooth.
 
-create the pencil shavings aka shavings, floor
+create some pencil shavings aka shavings, floor
   a thing, plural, scenery
   in the Drawing Office
 
   Two days of them.
 
-create the pen aka red pen, steel pen, ink
+create a pen aka red pen, steel pen, ink
   a thing, singular, keepsake
   on the drawing table
 
   Your good steel pen, charged with red ink. Red is for corrections.
 
-create the tracing aka copy, inscription, signs
+create a tracing aka copy, inscription, signs
   a supporter, singular, keepsake
   on the drawing table
   states: clean, marked
@@ -206,7 +206,7 @@ create the tracing aka copy, inscription, signs
   phrase detail while the tracing is marked:
     A red ring stands round the swallow, where a loaf ought to be.
 
-create the sedge aka sedge plant
+create a sedge aka sedge plant
   a thing, singular, scenery, sign-group with lesson the king column
   on the tracing
 
@@ -215,7 +215,7 @@ create the sedge aka sedge plant
   phrase sound-spelling:
     You lift the pen, and think of the first column. The king goes first on the stone whatever the tongue does with him. The sedge is where it should be.
 
-create the vulture
+create a vulture
   a thing, singular, scenery, sign-group with lesson the bird column
   on the tracing
 
@@ -224,7 +224,7 @@ create the vulture
   phrase sound-spelling:
     You lift the pen, and think of the second column. Creatures face the beginning of the line, and this line begins at the right. The vulture is where it should be.
 
-create the swallow
+create a swallow
   a thing, singular, scenery, misspelt, sign-group with lesson the wife column
   on the tracing
 
@@ -235,7 +235,7 @@ create the swallow
     award spelling-found
     phrase swallow-marked
 
-create the arch
+create an arch
   a thing, singular, scenery
   in the Drawing Office
 
@@ -252,19 +252,19 @@ create the Courtyard
 
   Mud-brick walls the colour of biscuit, and a square of hard blue sky. The drawing office is west, the mess room north, and a passage runs east. Steps climb to the roof, and the gate stands open to the south.
 
-create the courtyard walls aka mud-brick walls, walls, bricks, square
+create a courtyard walls aka mud-brick walls, walls, bricks, square
   a thing, singular, scenery
   in the Courtyard
 
   Built in a fortnight, and good for twenty years if it never rains.
 
-create the roof steps aka steps
+create some roof steps aka steps
   a thing, plural, scenery
   in the Courtyard
 
   Thirteen of them, no two the same height.
 
-create the donkey
+create a donkey
   a thing, singular, scenery
   in the Courtyard
 
@@ -277,13 +277,13 @@ create the Mess Room
 
   One long table under a paper frieze that somebody cut from old newspapers. The Professor's study is east and the kitchen west. The courtyard is south.
 
-create the mess table aka table, chair
+create a mess table aka table, chair
   a thing, singular, scenery
   in the Mess Room
 
   It is laid for four, with the Professor's chair at the head.
 
-create the paper frieze aka frieze, lotuses, old newspapers, newspapers
+create a paper frieze aka frieze, lotuses, old newspapers, newspapers
   a thing, singular, scenery
   in the Mess Room
 
@@ -294,7 +294,7 @@ create the Professor's Study aka study
 
   Books to the ceiling, and a broad desk placed so that whoever sits at it looks at the door. The mess room is west.
 
-create the study desk aka desk, broad desk
+create a study desk aka desk, broad desk
   a supporter, singular, scenery
   in the Professor's Study
 
@@ -303,7 +303,7 @@ create the study desk aka desk, broad desk
   phrase detail while the print is in the study desk:
     Miss Hart's print lies in the middle of it now.
 
-create the telegram
+create a telegram
   a thing, singular, scenery
   in the Professor's Study
 
@@ -312,7 +312,7 @@ create the telegram
   on the player taking, touching, pulling
     refuse telegram-is-his
 
-create the books aka grammars, king lists, copies
+create some books aka grammars, king lists, copies
   a thing, plural, scenery
   in the Professor's Study
 
@@ -324,31 +324,31 @@ create the Kitchen
 
   A brick range, a shelf, and a smell of onions and cumin. The pump yard is west and the mess room east.
 
-create the range aka brick range
+create a range aka brick range
   a thing, singular, scenery
   in the Kitchen
 
   Banked for the afternoon.
 
-create the onions aka cumin
+create some onions aka cumin
   a thing, plural, scenery
   in the Kitchen
 
   A plait of them, on a nail.
 
-create the kitchen shelf aka shelf
+create a kitchen shelf aka shelf
   a supporter, singular of kitchen shelves, scenery
   in the Kitchen
 
   A plank on two pegs.
 
-create the tin of washing soda aka soda, tin, washing soda
+create a tin of washing soda aka soda, tin, washing soda
   a thing, singular of tins of washing soda, keepsake, chemical with turn 3
   on the kitchen shelf
 
   A tin of common washing soda. To a cook it is for pans. To a photographer it is what wakes a developer up.
 
-create the jug aka water
+create a jug aka water
   a thing, singular, water-carrier, keepsake
   on the kitchen shelf
   states, reversible: empty, gritty, clear
@@ -369,7 +369,7 @@ create the Pump Yard
 
   A walled yard with an iron pump, and in the shade beside it a clay filter jar as high as your chest, sweating gently. The kitchen is east.
 
-create the pump aka iron pump
+create a pump aka iron pump
   a thing, singular, scenery, gritty-water
   in the Pump Yard
 
@@ -378,7 +378,7 @@ create the pump aka iron pump
   on the player pushing, pulling, turning
     refuse pump-splashes
 
-create the filter jar aka clay jar, clay filter jar, filter, zir, basin
+create a filter jar aka clay jar, clay filter jar, filter, zir, basin
   a thing, singular, scenery, clear-water
   in the Pump Yard
 
@@ -392,13 +392,13 @@ create the Passage
 
   A whitewashed passage with a clothes line of drying labels. The darkroom is north, Miss Hart's room south, and at the east end is the iron door of the magazine, where the finds are kept. The courtyard is west.
 
-create the drying labels aka labels, clothes line, line
+create some drying labels aka labels, clothes line, line
   a thing, plural, scenery
   in the Passage
 
   Find numbers, in Miss Hart's square hand.
 
-create the iron door
+create an iron door
   a door, singular, openable, lockable with the magazine key, starts locked
 
   Plate iron, with a lock the size of a loaf. The Reis keeps the key, and he keeps it on him.
@@ -408,31 +408,31 @@ create the Darkroom
 
   A red lamp, a sink, and a bench with one porcelain dish on it. A card is pinned above the bench. The passage is south.
 
-create the red lamp
+create a red lamp
   a thing, singular, scenery
   in the Darkroom
 
   A candle behind ruby glass.
 
-create the sink
+create a sink
   a thing, singular, scenery
   in the Darkroom
 
   A stone sink with a bung, and no tap.
 
-create the recipe card aka card
+create a recipe card aka card
   a thing, singular, scenery, readable
   in the Darkroom
 
   [recipe-card:DEVELOPER. Clean water first. Then the sulphite. Then the pyro. The soda LAST. Any other order and you have made gravy. C.H.]
 
-create the darkroom bench aka bench
+create a darkroom bench aka bench
   a supporter, singular of darkroom benches, scenery
   in the Darkroom
 
   Zinc-topped, and scrubbed.
 
-create the dish aka porcelain dish, bath
+create a dish aka porcelain dish, bath
   a container, singular of dishes, scenery
   in the Darkroom
   states, reversible: clean, ready, spoiled
@@ -452,24 +452,24 @@ create the dish aka porcelain dish, bath
     set the dish's stage to 0
     phrase dish-emptied
 
-create the mess of brown muck aka muck, gravy
+create a mess of brown muck aka muck, gravy
   a thing, singular of messes of brown muck, scenery
 
   Developer, or it was going to be. It wants emptying.
 
-create the sulphite bottle aka sulphite, sulphite of soda
+create a sulphite bottle aka sulphite, sulphite of soda
   a thing, singular, keepsake, chemical with turn 1
   on the darkroom bench
 
   A stoppered bottle labelled SULPHITE.
 
-create the pyro bottle aka pyro
+create a pyro bottle aka pyro
   a thing, singular, keepsake, chemical with turn 2
   on the darkroom bench
 
   A small brown bottle labelled PYRO. The stopper is stained black.
 
-create the glass plate aka plate, negative
+create a glass plate aka plate, negative
   a thing, singular, scenery, developable
   in the Darkroom
 
@@ -478,7 +478,7 @@ create the glass plate aka plate, negative
   on the player taking, opening
     refuse plate-is-hers
 
-create the print aka photograph
+create a print aka photograph
   a thing, singular
 
   The queen's stela, sharp from edge to edge. Every sign can be read: the sedge, the vulture, the swallow, and the queen's name hard up against the swallow's tail.
@@ -504,19 +504,19 @@ create the Photographer's Room
 
   A camp bed, a tripod, and a wall of photographs. The passage is north.
 
-create the camp bed aka blanket
+create a camp bed aka blanket
   a thing, singular, scenery
   in the Photographer's Room
 
   The blanket is squared off like a sailor's.
 
-create the tripod
+create a tripod
   a thing, singular, scenery
   in the Photographer's Room
 
   Brass and ash wood, and heavier than it looks.
 
-create the wall of photographs aka photographs, wall
+create a wall of photographs aka photographs, wall
   a thing, singular of walls of photographs, scenery
   in the Photographer's Room
 
@@ -527,7 +527,7 @@ create the Roof
 
   The whole dig lies below you like a drawing of itself. East, a brown path runs to the trenches and the cliff. West are the palms, the village and the canal. The steps go down.
 
-create the view aka dig, trenches, cliff, palms, village, canal, path, desert
+create a view aka dig, trenches, cliff, palms, village, canal, path, desert
   a thing, singular, scenery
   in the Roof
 
@@ -540,19 +540,19 @@ create the Antiquities Magazine aka magazine
 
   Racks of numbered pots, and at the far end the queen's stela on a block. There is no window. A low ledge runs along the wall beside the stone, at the height of your shin. The iron door is west.
 
-create the racks
+create some racks
   a thing, plural, scenery
   in the Antiquities Magazine
 
   Eleven hundred pots. Nobody will ever send a telegram about them.
 
-create the low ledge aka ledge
+create a low ledge aka ledge
   a supporter, singular, scenery
   in the Antiquities Magazine
 
   A brick ledge at shin height, close against the left side of the stela.
 
-create the lantern
+create a lantern
   a thing, singular, light-source, keepsake, starts unlit
   in the Pump Yard
 
@@ -562,7 +562,7 @@ define condition raking-light: the lantern is lit and the lantern is in the low 
 define condition daylight: the iron door is open
 define condition flat-light: the iron door is closed and not raking-light
 
-create the stela aka queen's stela, stone, queen
+create a stela aka queen's stela, stone, queen
   a thing, singular of stelas, scenery
   in the Antiquities Magazine
   states: smooth, raked, reported
@@ -589,7 +589,7 @@ create the Gate
 
   A gap in the wall with two whitewashed stones to steer by. The desert path goes east, the palms are west, and the courtyard is north.
 
-create the whitewashed stones aka white stones, gap
+create some whitewashed stones aka white stones, gap
   a thing, plural, scenery
   in the Gate
 
@@ -602,7 +602,7 @@ create the Desert Path
 
   Brown gravel, packed by two hundred feet a day. The camp is north, the spoil heap east, and the gate west.
 
-create the gravel aka path, pottery, brown gravel
+create a gravel aka path, pottery, brown gravel
   a thing, singular of gravels, scenery
   in the Desert Path
 
@@ -613,13 +613,13 @@ create the Workmen's Camp
 
   Reed huts and a cold hearth. The men have gone home to the village for the feast, and will be back tomorrow. The path is south.
 
-create the reed huts aka huts
+create some reed huts aka huts
   a thing, plural, scenery
   in the Workmen's Camp
 
   Swept, and tied shut with string.
 
-create the cold hearth aka hearth, teapot
+create a cold hearth aka hearth, teapot
   a thing, singular, scenery
   in the Workmen's Camp
 
@@ -632,7 +632,7 @@ create the Spoil Heap
 
   The heap is everything the expedition has decided is not history. The trench is north, the foot of the cliff south, and the path west.
 
-create the heap aka sand, chips, spoil heap, spoil
+create a heap aka sand, chips, spoil heap, spoil
   a thing, singular, scenery
   in the Spoil Heap
 
@@ -644,19 +644,19 @@ create the North Trench
 
   A long trench with sides as straight as a ruler. A ladder goes down into the deep cut, and the spoil heap is south.
 
-create the ladder
+create a ladder
   a thing, singular, scenery
   in the North Trench
 
   Lashed palm wood, and it goes down into the deep cut.
 
-create the wooden ladder aka ladder
+create a wooden ladder aka ladder
   a thing, singular, scenery
   in the Deep Cut
 
   Lashed palm wood, and it goes up to the trench.
 
-create the trench sides aka sides, layers, trench, labels
+create some trench sides aka sides, layers, trench, labels
   a thing, plural, scenery
   in the North Trench
 
@@ -667,13 +667,13 @@ create the Deep Cut
 
   This is where the stone was found. The floor is hard yellow clay, except for one corner. The ladder goes up.
 
-create the corner aka fill, soft fill, sand, rectangle
+create a corner aka fill, soft fill, sand, rectangle
   a thing, singular, scenery
   in the Deep Cut
 
   Soft brown fill, a rectangle of it, the size of the stela and a hand's breadth over. The sand in it is loose. Three thousand years should have done better than that.
 
-create the clay floor aka clay, floor, yellow clay
+create a clay floor aka clay, floor, yellow clay
   a thing, singular, scenery
   in the Deep Cut
 
@@ -685,13 +685,13 @@ create the Cliff Foot
 
   The cliff goes up like a wall, and its shadow is the only cool air for a mile. A square doorway leads east into the rock, and the spoil heap is north.
 
-create the square doorway aka doorway
+create a square doorway aka doorway
   a thing, singular, scenery
   in the Cliff Foot
 
   Cut by someone who owned a good set square.
 
-create the cliff face aka cliff, limestone, rock, shadow, swifts
+create a cliff face aka cliff, limestone, rock, shadow, swifts
   a thing, singular, scenery
   in the Cliff Foot
 
@@ -705,19 +705,19 @@ create the Rock Chapel
 
 ## Each column teaches one rule of spelling, and the player remembers having looked at it.
 
-create the king column aka first column
+create a king column aka first column
   a thing, singular, scenery
   in the Rock Chapel
 
   [hieroglyph:Son of the king.] It is written "king, son". The sedge plant that means the king stands first, out of respect, though it is read last. The other titles on the wall do the same.
 
-create the bird column aka second column
+create a bird column aka second column
   a thing, singular, scenery
   in the Rock Chapel
 
   An owl, a quail chick, two vultures and a seated man, and all of them look the same way: to the right, where the line begins. You read towards their faces, always.
 
-create the wife column aka third column
+create a wife column aka third column
   a thing, singular, scenery
   in the Rock Chapel
 
@@ -728,19 +728,19 @@ create the Statue Niche aka niche
 
   The queen sits here with her hands on her knees, as she has for three thousand years. The chapel is west.
 
-create the seated statue aka statue, queen, knees, hands, face, name, base
+create a seated statue aka statue, queen, knees, hands, face, name, base
   a thing, singular, scenery
   in the Statue Niche
 
   Her face is worn almost smooth. Her name on the base has its loaf.
 
-create the north wall aka wall, columns, signs
+create a north wall aka wall, columns, signs
   a thing, singular, scenery
   in the Rock Chapel
 
   Columns of signs from the floor to the roof, and three of them that a draughtsman should read closely: the king column, the bird column and the wife column.
 
-create the daylight aka light
+create a daylight aka light
   a thing, singular of daylights, scenery
   in the Rock Chapel
 
@@ -755,13 +755,13 @@ create the Palm Grove
 
   Green shade, and doves. The canal is north, the village south, and the gate of the dig house east.
 
-create the doves
+create some doves
   a thing, plural of dove, scenery
   in the Palm Grove
 
   You cannot see one. You can hear forty.
 
-create the palm trees aka palms, dates, shade
+create some palm trees aka palms, dates, shade
   a thing, plural, scenery
   in the Palm Grove
 
@@ -772,13 +772,13 @@ create the Canal Landing
 
   Three stone steps going down into brown water. The grove is south.
 
-create the stone steps aka sledge marks, steps, edges
+create some stone steps aka sledge marks, steps, edges
   a thing, plural, scenery
   in the Canal Landing
 
   A sledge has scored the edges, and not long ago. The marks go up, towards the desert.
 
-create the brown water aka canal, sky
+create a brown water aka canal, sky
   a thing, singular of brown waters, scenery
   in the Canal Landing
 
@@ -791,25 +791,25 @@ create the Village Street
 
   Blue doors, and a cat on every step. A shop is west, with stone scarabs in its window. The Reis's house is east, with a bench outside. The grove is north.
 
-create the blue doors aka doors
+create some blue doors aka doors
   a thing, plural, scenery
   in the Village Street
 
   Blue keeps off the evil eye, and it is a very good blue.
 
-create the shop window aka window, stone scarabs, scarabs, shop
+create a shop window aka window, stone scarabs, scarabs, shop
   a thing, singular, scenery
   in the Village Street
 
   Scarabs, laid out in order of size.
 
-create the Reis's house aka house, bench
+create a Reis's house aka house, bench
   a thing, singular, scenery
   in the Village Street
 
   The best kept on the street. The bench is on the far side of the door.
 
-create the cats
+create some cats
   a thing, plural, scenery
   in the Village Street
 
@@ -820,7 +820,7 @@ create the Reis's Bench
 
   A long mud bench, polished by guests, in the last of the sun. The street is west.
 
-create the mud bench aka bench, long bench, long mud bench
+create a mud bench aka bench, long bench, long mud bench
   a thing, singular, scenery
   in the Reis's Bench
 
@@ -832,25 +832,25 @@ create the Copy Shop
 
   Shelves of small new antiquities, each with a ticket that says COPY in three languages. A tray of paperweights sits by the door. A curtain hangs to the north, and the street is east.
 
-create the shop shelves aka shelves, copies, small antiquities, tickets, ticket, gods, cats, hippopotamuses
+create some shop shelves aka shelves, copies, small antiquities, tickets, ticket, gods, cats, hippopotamuses
   a thing, plural of shop shelf, scenery
   in the Copy Shop
 
   Gods, cats, hippopotamuses. The cutting is quick and clean, and nothing has been corrected.
 
-create the curtain
+create a curtain
   a thing, singular, scenery
   in the Copy Shop
 
   Behind it is the room where she works.
 
-create the tray aka pebbles, river pebbles, paperweights
+create a tray aka pebbles, river pebbles, paperweights
   a supporter, singular, scenery
   in the Copy Shop
 
   River pebbles, and one limestone chip with a few signs cut in it.
 
-create the limestone chip aka chip, trial piece, paperweight, flake, practice signs
+create a limestone chip aka chip, trial piece, paperweight, flake, practice signs
   a thing, singular, costs 1 piastres
   on the tray
 
@@ -869,7 +869,7 @@ create the limestone chip aka chip, trial piece, paperweight, flake, practice si
     award chip-bought
     phrase chip-sold
 
-create the scarab aka stone scarab
+create a scarab aka stone scarab
   a thing, singular, costs 1 piastres
   in the Copy Shop
 
@@ -887,25 +887,25 @@ create the Carving Room
 
   A low bench under a high window. White dust lies on everything except the tools. The shop is south.
 
-create the steel chisels aka chisels, tools
+create some steel chisels aka chisels, tools
   a thing, plural, scenery
   in the Carving Room
 
   Sheffield, and sharp. The smallest is as wide as a grain of rice.
 
-create the low bench aka bench, block
+create a low bench aka bench, block
   a thing, singular, scenery
   in the Carving Room
 
   A block of sycamore, scarred all over, and wiped down every night.
 
-create the high window aka window
+create a high window aka window
   a thing, singular, scenery
   in the Carving Room
 
   High enough for light, and too high for neighbours.
 
-create the white dust aka dust
+create a white dust aka dust
   a thing, singular of white dusts, scenery
   in the Carving Room
 
@@ -914,7 +914,7 @@ create the white dust aka dust
 ## The people
 
 create Professor Aldous Wick aka professor, wick, aldous
-  a person, proper, very vain, stubborn, praiseable
+  a person, very vain, stubborn, praiseable
   pronouns he
   in the Professor's Study
   temperament honor over fear
@@ -994,7 +994,7 @@ define greetings for Professor Aldous Wick
   on return: phrase wick-greets-again
 
 create Reis Mahmoud aka reis, foreman
-  a person, proper, very honest
+  a person, very honest
   pronouns he
   in the Reis's Bench
   mood calm
@@ -1021,7 +1021,7 @@ create Reis Mahmoud aka reis, foreman
   on the player asking
     phrase reis-courteous
 
-create the magazine key aka key
+create a magazine key aka key
   a thing, singular, keepsake
 
   A foot of black iron.
@@ -1045,7 +1045,7 @@ define greetings for Reis Mahmoud
   on return: phrase reis-greets-again
 
 create Clemence Hart aka clemence, miss hart, hart
-  a person, proper, curious
+  a person, curious
   pronouns she
   in the Darkroom
   mood calm
@@ -1116,7 +1116,7 @@ define topics for Clemence Hart
     phrase clemence-on-dunmore
 
 create Yusra
-  a person, proper, cunning, somewhat vain, praiseable
+  a person, cunning, somewhat vain, praiseable
   pronouns she
   in the Copy Shop
   mood calm
@@ -1161,7 +1161,7 @@ define greetings for Yusra
   on return: phrase yusra-greets-again
 
 create Girgis aka rider, post rider
-  a person, proper, impulsive
+  a person, impulsive
   pronouns he
   in the Courtyard
   mood calm
@@ -1195,7 +1195,7 @@ create the draughtsman
 
   Ink on the right hand, a bad back, and a good eye.
 
-create the purse
+create a purse
   a thing, singular
 
   Your purse, soft with use.

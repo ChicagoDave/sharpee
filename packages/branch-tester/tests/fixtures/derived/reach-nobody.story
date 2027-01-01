@@ -16,7 +16,7 @@ create the Hall
 
   A hall.
 
-create the medal
+create a medal
   a thing, singular
   in the Hall
 
@@ -29,7 +29,7 @@ define phrase medal-shine
   The medal shines.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

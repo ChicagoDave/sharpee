@@ -18,68 +18,68 @@ create the Guardroom
 
   A bare stone room.
 
-create the bench
+create a bench
   a supporter, enterable, singular
   in the Guardroom
 
   A long bench.
 
-create the crate
+create a crate
   a container, enterable, singular
   in the Guardroom
 
   A crate with no lid.
 
-create the coin box
+create a coin box
   a container, singular
   in the Guardroom
 
   A tin box.
 
-create the copper coin
+create a copper coin
   a thing, singular
   in the Guardroom
 
   A copper coin.
 
-create the silver coin
+create a silver coin
   a thing, singular
   in the Guardroom
 
   A silver coin.
 
-create the apple
+create an apple
   a thing, singular, edible
   in the Guardroom
 
   A red apple.
 
-create the pear
+create a pear
   a thing, singular, edible
   in the Guardroom
 
   A green pear.
 
-create the plum
+create a plum
   a thing, singular, edible
   in the Guardroom
 
   A dark plum.
 
-create the fig
+create a fig
   a thing, singular, edible
   in the Guardroom
 
   A dried fig.
 
-create the loaf
+create a loaf
   a thing, singular of loaves, edible
   servings 3
   in the Guardroom
 
   A long loaf.
 
-create the mace
+create a mace
   a thing, singular, weapon with damage 30 and skill-bonus 90 and is-blessed true
   in the Guardroom
 
@@ -91,7 +91,7 @@ create the skeleton
 
   A skeleton in rusted mail.
 
-create the tin key
+create a tin key
   a thing, singular
   in the skeleton
 
@@ -103,7 +103,7 @@ create the sentry
 
   A sentry.
 
-create the whistle
+create a whistle
   a thing, singular
   in the sentry
 

@@ -80,27 +80,27 @@ create Alex
 
   You.
 
-create the gold coin
+create a gold coin
   a thing, singular
   treasure
   in the hall
 
   A gold coin.
 
-create the clay pot
+create a clay pot
   a thing, singular
   in the hall
 
   A clay pot.
 
-create the jewel box
+create a jewel box
   a container, singular
   treasure
   in the hall
 
   A jewel box.
 
-create the idol
+create an idol
   a thing, singular
   treasure
   cursed while the idol is in the vault

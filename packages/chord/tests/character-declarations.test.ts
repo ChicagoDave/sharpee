@@ -42,7 +42,7 @@ describe('D2 — personality adjectives compile into character data', () => {
   });
 
   it('D7: a person with no character construct carries no character block', () => {
-    const result = compileStory('create Tobias\n  a person, proper\n\n  A man.\n');
+    const result = compileStory('create Tobias\n  a person\n\n  A man.\n');
     const tobias = result.ir.entities.find((e) => e.id === 'tobias')!;
     expect(tobias.character).toBeUndefined();
     expect('character' in tobias).toBe(false);
@@ -73,7 +73,7 @@ describe('D2 — diagnostics', () => {
   });
 
   it('personality on a non-person is analysis.personality-person-only', () => {
-    const errors = errorsOf('create the Lantern\n  a thing, singular, honest\n\n  A lantern.\n');
+    const errors = errorsOf('create a Lantern\n  a thing, singular, honest\n\n  A lantern.\n');
     const personOnly = errors.filter((e) => e.code === 'analysis.personality-person-only');
     expect(personOnly).toHaveLength(1);
     expect(errors.every((e) => e.code !== 'analysis.trait-not-declared')).toBe(true);
@@ -117,7 +117,7 @@ describe('D3 — mood, feels, knows declarations', () => {
     '  A man.\n' +
     '\n' +
     'create Greta\n' +
-    '  a person, proper\n' +
+    '  a person\n' +
     '\n' +
     '  A woman.\n';
 
@@ -145,7 +145,7 @@ describe('D3 — mood, feels, knows declarations', () => {
 
   it('`feels neutral toward Tobias` reaches a bare proper-name target', () => {
     const result = compileStory(
-      'create Tobias\n  a person, proper\n\n  A man.\n\ncreate Greta\n  a person\n  feels neutral toward Tobias\n\n  A woman.\n',
+      'create Tobias\n  a person\n\n  A man.\n\ncreate Greta\n  a person\n  feels neutral toward Tobias\n\n  A woman.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const greta = result.ir.entities.find((e) => e.id === 'greta')!;
@@ -195,7 +195,7 @@ describe('D3 — mood, feels, knows declarations', () => {
 
   it('character lines gate on a non-person, and compose on a playable character', () => {
     expect(
-      errorsOf('create the Lantern\n  a thing, singular\n  mood calm\n\n  A lantern.\n').filter(
+      errorsOf('create a Lantern\n  a thing, singular\n  mood calm\n\n  A lantern.\n').filter(
         (e) => e.code === 'analysis.character-line-person-only',
       ),
     ).toHaveLength(1);
@@ -244,7 +244,7 @@ describe('D3 — change mood / change feeling transitions', () => {
 
   it('`change the Kettle to <state>` keeps its state reading', () => {
     const result = compileStory(
-      'create the Kettle\n  a thing, singular\n  states: cold, hot\n\n  on the player taking\n    change the Kettle to hot\n\n  A kettle.\n',
+      'create a Kettle\n  a thing, singular\n  states: cold, hot\n\n  on the player taking\n    change the Kettle to hot\n\n  A kettle.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
   });
@@ -253,8 +253,8 @@ describe('D3 — change mood / change feeling transitions', () => {
 describe('D14 — define fact and thinks', () => {
   const WORLD =
     'define fact the killer\n  the Colonel, the Butler, nobody\n\n' +
-    'create the Colonel\n  a person, proper\n\n  Him.\n\n' +
-    'create the Butler\n  a person, proper\n\n  Him too.\n\n';
+    'create Colonel\n  a person\n\n  Him.\n\n' +
+    'create Butler\n  a person\n\n  Him too.\n\n';
 
   it('compiles the fact set (entity values as IDs, bare words as literals) and the thinks entry', () => {
     const result = compileStory(
@@ -345,7 +345,7 @@ describe('D14 — define fact and thinks', () => {
 describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () => {
   const WORLD =
     'create Robin\n  a person\n  playable\n\n  Me.\n\n' +
-    'create the Colonel\n  a person, proper\n  mood calm\n  knows the murder, witnessed\n\n  Him.\n\n';
+    'create Colonel\n  a person\n  mood calm\n  knows the murder, witnessed\n\n  Him.\n\n';
 
   it('mood words, feels, and knows all gate a per-line `when`', () => {
     const result = compileStory(
@@ -411,7 +411,7 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
 
   it('an entity state shadowing a mood word keeps its state reading', () => {
     const result = compileStory(
-      'create the Kettle\n  a thing, singular\n  states: calm, boiling\n\n  A kettle.\n\n' +
+      'create a Kettle\n  a thing, singular\n  states: calm, boiling\n\n  A kettle.\n\n' +
         'define phrasebook kettle-voice while the Kettle is calm\n  greeting:\n    It sits.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -554,7 +554,7 @@ describe('D10 — spreads propagation lines', () => {
 
   it('the full form carries normalized topics, the audience, and resolved excepts', () => {
     const result = compileStory(
-      'create the Colonel\n  a person, proper\n\n  Him.\n\n' +
+      'create Colonel\n  a person\n\n  Him.\n\n' +
         'create the Maid\n  a person\n  spreads gossip chatty to trusted, except the Colonel\n\n  Her.\n\n' +
         'create the Cook\n  a person\n  spreads the murder and the weapon to anyone\n\n  Her too.\n',
     );
@@ -590,10 +590,10 @@ describe('D10 — spreads propagation lines', () => {
         'define phrase ginger-moves-off\n  The air clears.\n\n' +
         'define trait woman\n\n' +
         'create the Kitchen\n  a room\n\n  A kitchen.\n\n' +
-        'create the kitchen knife\n  a thing, singular of kitchen knives\n  in the Kitchen\n\n  A knife.\n\n' +
+        'create a kitchen knife\n  a thing, singular of kitchen knives\n  in the Kitchen\n\n  A knife.\n\n' +
         'create Robin\n  a person\n  playable\n\n  Me.\n\n' +
         'create Colonel Mustard\n' +
-        '  a person, proper, cruel\n' +
+        '  a person, cruel\n' +
         '  in the Kitchen\n' +
         '  knows the player suspects me, inferred\n' +
         '\n' +
@@ -605,7 +605,7 @@ describe('D10 — spreads propagation lines', () => {
         '\n' +
         '  A man.\n\n' +
         'create Ginger\n' +
-        '  a person, proper\n' +
+        '  a person\n' +
         '  in the Kitchen\n' +
         '\n' +
         '  influence seduction, passive, proximity\n' +
@@ -617,7 +617,7 @@ describe('D10 — spreads propagation lines', () => {
         '\n' +
         '  A woman.\n\n' +
         'create Margaret\n' +
-        '  a person, proper\n' +
+        '  a person\n' +
         '  in the Kitchen\n' +
         '  resists seduction, except from a woman\n' +
         '\n' +
@@ -841,7 +841,7 @@ describe('ADR-318 D3/D7 — temperaments', () => {
 
   it('temperament gates on a non-person, and composes on a playable character', () => {
     expect(
-      errorsOf('create the Lantern\n  a thing, singular\n  temperament duty over fear\n\n  A lantern.\n').filter(
+      errorsOf('create a Lantern\n  a thing, singular\n  temperament duty over fear\n\n  A lantern.\n').filter(
         (e) => e.code === 'analysis.character-line-person-only',
       ),
     ).toHaveLength(1);
@@ -956,7 +956,7 @@ describe('ADR-318 D4/D5 — principles, obligations, codes', () => {
 
   it('principle lines on a non-person gate; an empty or malformed code block errors at parse', () => {
     expect(
-      errorsOf('create the Lantern\n  a thing, singular\n  never lies\n\n  A lantern.\n').filter(
+      errorsOf('create a Lantern\n  a thing, singular\n  never lies\n\n  A lantern.\n').filter(
         (e) => e.code === 'analysis.character-line-person-only',
       ),
     ).toHaveLength(1);
@@ -1035,7 +1035,7 @@ describe('ADR-318 D7 — honor', () => {
 
   it('honor on a non-person gates; a missing `before` and an empty bundle error at parse', () => {
     expect(
-      errorsOf('create the Lantern\n  a thing, singular\n  honor before anyone\n\n  A lantern.\n').filter(
+      errorsOf('create a Lantern\n  a thing, singular\n  honor before anyone\n\n  A lantern.\n').filter(
         (e) => e.code === 'analysis.character-line-person-only',
       ),
     ).toHaveLength(1);

@@ -74,13 +74,13 @@ create Alex
 
   You.
 
-create the statue
+create a statue
   a thing, singular, scenery
   in the Hall
 
   A statue.
 
-create the vase
+create a vase
   a thing, singular
   in the Hall
 

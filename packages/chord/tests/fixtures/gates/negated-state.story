@@ -5,7 +5,7 @@ story
   id: gate-negated-state
   story-version: 0.0.1
 
-create the pygmy goats
+create a pygmy goats
   a thing, singular, scenery
   states: fed, unfed
 

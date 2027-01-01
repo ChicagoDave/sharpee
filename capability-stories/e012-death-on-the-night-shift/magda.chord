@@ -1,7 +1,7 @@
 ## Magda wants the bread out. She does not lie, and she does not volunteer.
 
 create Magda
-  a person, proper, accusable, honest, stubborn
+  a person, accusable, honest, stubborn
   pronouns she
   in the Oven Floor
   mood resigned

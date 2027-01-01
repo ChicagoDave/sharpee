@@ -17,7 +17,7 @@ create the troll
 
   A burly troll blocking the far gate.
 
-create the elvish sword aka sword
+create an elvish sword aka sword
   a thing, singular, weapon with damage 5 and skill-bonus 2
   in the Arena
 

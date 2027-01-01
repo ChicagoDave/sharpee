@@ -25,7 +25,7 @@ const story = (body: string) => `story
 
 ${body}
 create Jacqueline
-  a person, proper
+  a person
   playable
 
   You.
@@ -65,7 +65,7 @@ define conversation first-hand for the second partner
 describe('GH #349: partner-only predicates and reply moves outside dialogue', () => {
   it('rejects `is concluded` in an every-turn clause, naming what holds outside dialogue', () => {
     const result = compile(story(`${PARTNER}
-create the music
+create a music
   a thing, singular, scenery
   in the Ballroom
 
@@ -82,7 +82,7 @@ create the music
 
   it('rejects `was discussed` and `subject changes` in an entity clause, and accepts them in a topic row', () => {
     expect(errorCodes(story(`${PARTNER}
-create the fan
+create a fan
   a thing, singular
   in the Ballroom
 
@@ -145,7 +145,7 @@ define conversation first-hand for the second partner
 describe('GH #351: the acting statement matches `talk to|with :target`', () => {
   it('`talks to <name>` and `talks to the player` compile and bind the target', () => {
     const result = compile(story(`${PARTNER}
-create the gong
+create a gong
   a thing, singular
   in the Ballroom
 

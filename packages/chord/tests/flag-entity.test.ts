@@ -39,7 +39,7 @@ describe('a flag entity draws a warning (analysis.flag-entity)', () => {
   });
 
   it('leaves the placed bell, the described rumour, the ward with a clause, the moved token and the carried watch alone', () => {
-    const at = (name: string) => source.split('\n').indexOf(`create the ${name}`) + 1;
+    const at = (name: string) => source.split('\n').findIndex((line) => /^create (?:the|an?|some) /.test(line) && line.endsWith(` ${name}`)) + 1;
     for (const name of ['brass bell', 'rumour', 'ward', 'token', 'pocket watch']) {
       expect(at(name)).toBeGreaterThan(0);
       expect(flagged.some((d) => d.span.line === at(name))).toBe(false);

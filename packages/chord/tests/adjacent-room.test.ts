@@ -27,7 +27,7 @@ create the Alley
 
   An alley.
 
-create the monkey
+create a monkey
   a thing, singular
   in the Stall
 ${body}

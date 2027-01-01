@@ -224,35 +224,35 @@ create the Issue Hall
   keep borrowers from leaning on it. The Returns Room is west, the Great
   Reading Room north, and the street door south.
 
-create the desk aka issue desk
+create a desk aka issue desk
   a supporter, singular, scenery
   in the Issue Hall
 
   Oak, and very clean. A pencil, a date stamp and a jar of drawing pins are
   set out on it at exact intervals.
 
-create the pencil aka date stamp, stamp, jar, drawing pins, pins
+create a pencil aka date stamp, stamp, jar, drawing pins, pins
   a thing, singular, scenery
   in the Issue Hall
 
   Nothing on this desk has ever been out of its place, and it is not going to
   start with you.
 
-create the street door
+create a street door
   a thing, singular, scenery
   in the Issue Hall
 
   It opens on the porch. Madam Threlkeld can see it from where she is, which is
   the point of where she is.
 
-create the brass rail aka rail
+create a brass rail aka rail
   a thing, singular, scenery
   in the Issue Hall
 
   Polished by the elbows of people about to be told no.
 
 create Madam Threlkeld aka threlkeld, madam, librarian
-  a person, proper, courteous, honest, stubborn
+  a person, courteous, honest, stubborn
   pronouns she
   in the Issue Hall
   mood calm
@@ -278,7 +278,7 @@ create Madam Threlkeld aka threlkeld, madam, librarian
     active when Steady is home
     say threlkeld-names-the-fine to the player
 
-create the recall notice aka notice
+create a recall notice aka notice
   a thing, singular, readable, comes-back
 
   A stiff cream card with the library's stamp on it.
@@ -331,28 +331,28 @@ create the Returns Room
   on the trolley. The floor is scorched in one place and damp in another. The
   Issue Hall is back to the east.
 
-create the brass flap aka flap
+create a brass flap aka flap
   a thing, singular, scenery
   in the Returns Room
 
   It is stamped [strong:RETURNS]. Someone has scratched [em:eventually]
   underneath.
 
-create the scorched floor aka floor, scorch, black patch, wet patch
+create a scorched floor aka floor, scorch, black patch, wet patch
   a thing, singular, scenery
   in the Returns Room
 
   One black patch, one wet patch. They are not far enough apart to have
   happened by chance.
 
-create the trolley aka cart
+create a trolley aka cart
   a supporter, singular, scenery
   in the Returns Room
 
   An iron trolley with one wheel that wants to go somewhere else.
 
 create A Small Fire aka small fire, fire, red book
-  a thing, singular of Small Fires, proper, loose-spell with neighbour the A Small Fire, comes-back
+  a thing, singular of Small Fires, loose-spell with neighbour the A Small Fire, comes-back
   on the trolley
 
   A thin red book, warm to hold. [em:A Small Fire: for kettles, candles and
@@ -364,7 +364,7 @@ create A Small Fire aka small fire, fire, red book
     It ticks quietly, like a stove cooling.
 
 create Rain on Request aka rain, grey book
-  a thing, singular of Rains on Request, proper, loose-spell with neighbour the A Small Fire, comes-back
+  a thing, singular of Rains on Request, loose-spell with neighbour the A Small Fire, comes-back
   on the trolley
 
   A grey book with a swollen spine. [em:Rain on Request. Please request
@@ -376,7 +376,7 @@ create Rain on Request aka rain, grey book
     One bead of water sits on its cover, perfectly round.
 
 create A Long Sleep aka long sleep, sleep, quilted book
-  a thing, singular of Long Sleeps, proper, loose-spell with neighbour the Rain on Request, comes-back
+  a thing, singular of Long Sleeps, loose-spell with neighbour the Rain on Request, comes-back
   on the trolley
 
   A fat book bound in quilted cotton. [em:A Long Sleep. Borrowers are asked to
@@ -401,14 +401,14 @@ create the Great Reading Room
 define phrase reading-room-noise while noisy
   whose shades rattle every time something thumps
 
-create the green lamps aka lamps, green lamp, shades
+create some green lamps aka lamps, green lamp, shades
   a thing, plural, scenery
   in the Great Reading Room
 
   Brass stems, green glass. They have been lit since before your
   grandmother was a page.
 
-create the long tables aka tables
+create some long tables aka tables
   a thing, plural, scenery
   in the Great Reading Room
 
@@ -423,7 +423,7 @@ create the Catalogue Room
   what is inside, or was. Steps go down behind an iron gate. The
   Great Reading Room is east.
 
-create the drawers aka little drawers, cards, handles, brass handle, walls
+create some drawers aka little drawers, cards, handles, brass handle, walls
   a thing, plural, scenery
   in the Catalogue Room
 
@@ -490,7 +490,7 @@ define exchange looking-or-finding for the tabby cat
   answer "looking", "look", "looking for it", "i am looking for it", "both":
     phrase index-washes-paw
 
-create the iron gate aka gate
+create an iron gate aka gate
   a door, singular, lockable with the gate key
 
   Black bars, and through them steps going down into a smell of old paper.
@@ -504,14 +504,14 @@ create the Quiet Bay
 define phrase bay-full while quiet
   with five books standing along it in good order
 
-create the quiet shelf aka shelf, empty shelf
+create a quiet shelf aka shelf, empty shelf
   a supporter, singular of quiet shelves, scenery
   in the Quiet Bay
   holds 5
 
   Five books wide and not a finger more. Books go on from the left.
 
-create the shelving card aka card, rules
+create a shelving card aka card, rules
   a thing, singular, scenery, readable
   in the Quiet Bay
 
@@ -520,13 +520,13 @@ create the shelving card aka card, rules
   on the player reading, examining
     phrase card-text
 
-create the brick wall aka brick, bricks, plain brick
+create a brick wall aka brick, bricks, plain brick
   a thing, singular, scenery
   in the Quiet Bay
 
   Plain brick, a little blackened at shelf height.
 
-create the bay window aka window
+create a bay window aka window
   a thing, singular, scenery
   in the Quiet Bay
 
@@ -540,7 +540,7 @@ create the Amber Room
   you included, looks like something kept in honey. The Bindery is north and
   the Great Reading Room south.
 
-create the yellow window aka yellow glass, amber window, window
+create a yellow window aka yellow glass, amber window, window
   a thing, singular, scenery
   in the Amber Room
 
@@ -548,7 +548,7 @@ create the yellow window aka yellow glass, amber window, window
   used to read cookery books here.
 
 create Moths aka moth book, brown book
-  a thing, singular of moth books, proper, loose-spell with neighbour the A Long Sleep, comes-back
+  a thing, singular of moth books, loose-spell with neighbour the A Long Sleep, comes-back
   in the Amber Room
 
   A soft brown book that sheds a little dust. [em:Moths. In case of moths,
@@ -569,13 +569,13 @@ create the Bindery
 define phrase bindery-goose while Pim is fretful
   and a goose, which is not usual
 
-create the presses aka press, iron screws
+create some presses aka press, iron screws
   a thing, plural of press, scenery
   in the Bindery
 
   Each one could flatten an atlas, or an apprentice.
 
-create the paste pot aka pot, paste, glue
+create a paste pot aka pot, paste, glue
   a thing, singular, jinxed
   in the Bindery
 
@@ -588,13 +588,13 @@ create the paste pot aka pot, paste, glue
   phrase detail while the paste pot is frilled:
     At the moment it is wearing a lace collar and seems pleased.
 
-create the leather
+create a leather
   a thing, singular, scenery
   in the Bindery
 
   Offcuts in red, brown and green, swept into a heap and then sneezed over.
 
-create the goose
+create a goose
   a thing, singular of geese, turned with before the A Loud Noise
   in the Bindery
 
@@ -611,7 +611,7 @@ create the goose
   score goose-undone worth 10
 
 create A Loud Noise aka loud noise, noise, orange book
-  a thing, singular of Loud Noises, proper, loose-spell with neighbour the Moths, comes-back
+  a thing, singular of Loud Noises, loose-spell with neighbour the Moths, comes-back
 
   An orange book with a dented cover. [em:A Loud Noise. For use at a distance.]
 
@@ -621,7 +621,7 @@ create A Loud Noise aka loud noise, noise, orange book
     It mutters to itself, facing the window.
 
 create Pim aka apprentice
-  a person, proper, courteous, remorseful
+  a person, courteous, remorseful
   pronouns he
   in the Bindery
   mood nervous
@@ -697,7 +697,7 @@ create the Spiral Stair
   Iron steps wind round an iron post. Down is the Great Reading Room; up is
   the gallery.
 
-create the iron post aka post
+create an iron post aka post
   a thing, singular, scenery
   in the Spiral Stair
 
@@ -711,13 +711,13 @@ create the Upper Gallery
   A balcony over the reading tables. The Charter Room is west. To the north a
   door stands open on blue light that will not keep still.
 
-create the iron stair aka balcony, reading tables
+create an iron stair aka balcony, reading tables
   a thing, singular, scenery
   in the Upper Gallery
 
   The tables look small from up here, and the readers look like full stops.
 
-create the blue light aka light
+create a blue light aka light
   a thing, singular, scenery
   in the Upper Gallery
 
@@ -729,7 +729,7 @@ create the Charter Room
   One small room for one large sheet of parchment, framed, under which every
   librarian has signed. The gallery is east.
 
-create the charter aka parchment, sheet
+create a charter aka parchment, sheet
   a thing, singular, scenery, readable
   in the Charter Room
 
@@ -757,13 +757,13 @@ create the Cistern Room
   It is like standing at the bottom of a pond. A ladder goes up to your
   garret, and the gallery is south.
 
-create the glass ceiling aka ceiling, tank, water, nets
+create a glass ceiling aka ceiling, tank, water, nets
   a thing, singular, scenery
   in the Cistern Room
 
   A leaf drifts across, far above you. A page once saw a newt.
 
-create the ladder
+create a ladder
   a thing, singular, scenery
   in the Cistern Room and the Garret
 
@@ -775,19 +775,19 @@ create the Garret
   Your bed, your candle and your coat on its peg, all under a roof you have
   to stoop for. The ladder goes down.
 
-create the roof aka rafters
+create a roof aka rafters
   a thing, singular of roofs, scenery
   in the Garret
 
   You have learned where the low beam is. It took four tries.
 
-create the bed aka candle
+create a bed aka candle
   a thing, singular, scenery
   in the Garret
 
   Made, more or less.
 
-create the coat aka pocket, pockets, peg
+create a coat aka pocket, pockets, peg
   a thing, singular, scenery
   in the Garret
   states: heavy, turned-out
@@ -803,7 +803,7 @@ create the coat aka pocket, pockets, peg
     phrase coat-plain when the coat is turned-out
     change the coat to turned-out
 
-create the gate key aka key, black key
+create a gate key aka key, black key
   a thing, singular, comes-back
 
   A black key with a luggage label: [em:Low Stacks. Do not leave in coat.]
@@ -816,7 +816,7 @@ create the Low Stacks
   and mostly asleep. The steps go up, and the light, such as it is, gives out
   to the east.
 
-create the old shelves aka shelves, old spells, spines
+create some old shelves aka shelves, old spells, spines
   a thing, plural of old shelf, scenery
   in the Low Stacks
 
@@ -829,13 +829,13 @@ create the Dim End
   The last shelf in the library. One lamp burns here, and it is thinking of
   stopping. The way back is west.
 
-create the last lamp aka lamp
+create a last lamp aka lamp
   a thing, singular, scenery
   in the Dim End
 
   It gives just enough light to see how little there is.
 
-create the Rede of Returning aka rede, blue book
+create a Rede of Returning aka rede, blue book
   a thing, singular of Redes of Returning, readable, comes-back
   in the Dim End
   states: shy, legible
@@ -863,7 +863,7 @@ create the Porch
 
   Four worn steps and a stone owl. The library is north, the town south.
 
-create the stone owl aka owl
+create a stone owl aka owl
   a thing, singular, scenery
   in the Porch
 
@@ -877,7 +877,7 @@ create Lantern Lane
   A crooked lane that smells of toast. A footbridge crosses the brook to the
   east, a garden gate is west, and the library steps are north.
 
-create the lanterns aka lantern
+create some lanterns aka lantern
   a thing, plural, scenery
   in the Lantern Lane
 
@@ -890,7 +890,7 @@ create the Library Garden
   A square of grass, one bench, and a bed of lavender grown for keeping out
   bookworm. The lane is east.
 
-create the bench aka lavender, grass
+create a bench aka lavender, grass
   a thing, singular of benches, scenery
   in the Library Garden
 
@@ -903,7 +903,7 @@ create the Footbridge
 
   Planks over a quick brown brook. The lane is west and Tanner's Row is east.
 
-create the brook aka water, planks
+create a brook aka water, planks
   a thing, singular, scenery
   in the Footbridge
 
@@ -917,13 +917,13 @@ create Tanner's Row
   Two rows of narrow shops. A wooden hand hangs over the bonesetter's to the
   north. The mapmaker's green door is south. The footbridge is west.
 
-create the wooden hand aka hand, sign
+create a wooden hand aka hand, sign
   a thing, singular, scenery
   in the Tanner's Row
 
   All five fingers have been broken and mended, as an advertisement.
 
-create the shop door aka green door, mapmaker's door
+create a shop door aka green door, mapmaker's door
   a door, singular, openable
 
   Green paint, and a card in the glass: [em:Maps. The steadiest line in the
@@ -935,14 +935,14 @@ create the Bonesetter's Shop
   A couch, a shelf of splints and a good deal of clean linen. The street is
   south.
 
-create the splints aka couch, linen, shelf
+create some splints aka couch, linen, shelf
   a thing, plural, scenery
   in the Bonesetter's Shop
 
   Cut, sanded and sorted by size, down to one for a sparrow.
 
 create Berrin Oake aka berrin, bonesetter
-  a person, proper, courteous, generous
+  a person, courteous, generous
   pronouns she
   in the Bonesetter's Shop
   mood calm
@@ -974,7 +974,7 @@ define topics for Berrin Oake
   about "library", "threlkeld", "madam threlkeld":
     phrase berrin-library
 
-create the waiting slip aka slip
+create a waiting slip aka slip
   a thing, singular, readable, comes-back
   states: folded, shown
 
@@ -1007,14 +1007,14 @@ create the Map Shop
 define phrase table-note while Corvin is clinging
   as if nobody had drawn them
 
-create the maps aka map, walls, lines
+create some maps aka map, walls, lines
   a thing, plural, scenery
   in the Map Shop
 
   Coastlines, parishes, drains. Not a wobble anywhere, and not much else
   either.
 
-create the drawing table aka table, pen
+create a drawing table aka table, pen
   a supporter, singular, scenery
   in the Map Shop
 
@@ -1026,7 +1026,7 @@ create the drawing table aka table, pen
     The pen has been wiped and laid down.
 
 create Corvin aka mapmaker
-  a person, proper, courteous, vain, remorseful
+  a person, courteous, vain, remorseful
   pronouns he
   in the Map Shop
   mood anxious
@@ -1100,7 +1100,7 @@ define manner for Corvin
   when Corvin is freed:
     beat "He flexes his fingers, one after another, as if counting them."
 
-create the grey glove aka glove
+create a grey glove aka glove
   a thing, singular, wearable, turned with before the Steady, comes-back
 
   A close grey glove with no seam. The cuff is edged with something like a
@@ -1125,7 +1125,7 @@ create the grey glove aka glove
   score steady-turned worth 15
 
 create Steady aka steady book, spell
-  a thing, singular of steady books, proper, readable, comes-back, library-debt
+  a thing, singular of steady books, readable, comes-back, library-debt
   states: gloved, rebound, home
   score steady-home worth 10
 
@@ -1139,7 +1139,7 @@ create Steady aka steady book, spell
     award steady-home
     phrase threlkeld-takes-steady
 
-create the daybook aka diary, day book
+create a daybook aka diary, day book
   a thing, singular, readable, comes-back, library-debt
   states: private, received
 
@@ -1164,25 +1164,25 @@ create Corvin's Kitchen
   A small back kitchen with a range, a stone sink and a table. It is the only
   room in the house with nothing drawn on the walls. The shop is west.
 
-create the range aka stone sink, sink
+create a range aka stone sink, sink
   a thing, singular, scenery
   in the Corvin's Kitchen
 
   The range is lit. The sink is dry.
 
-create the kitchen table aka table
+create a kitchen table aka table
   a thing, singular, scenery
   in the Corvin's Kitchen
 
   One chair, one cup, and a great deal of table left over.
 
-create the kettle
+create a kettle
   a thing, singular, pourable
   in the Corvin's Kitchen
 
   A black kettle, kept just off the boil.
 
-create the basin aka bowl
+create a basin aka bowl
   a thing, singular, scenery, washbowl
   in the Corvin's Kitchen
   states: empty, steaming
@@ -1200,14 +1200,14 @@ create the Plan Loft
   Rolled plans are stacked to the rafters, tied and labelled by year. The
   recent ones are all the same thickness. The stair goes down.
 
-create the rolled plans aka plans, rolls, labels
+create some rolled plans aka plans, rolls, labels
   a thing, plural, scenery
   in the Plan Loft
 
   Year after year of perfect lines. The labels go back eight years, and then
   there is one roll at the bottom with no label at all.
 
-create the old chart aka chart, roll, harbour chart
+create an old chart aka chart, roll, harbour chart
   a thing, singular, readable, comes-back
   in the Plan Loft
   states: rolled, remembered
@@ -1230,7 +1230,7 @@ create the old chart aka chart, roll, harbour chart
     award corvin-persuaded when persuaded
 
 create Tibb
-  a person, proper
+  a person
   playable
   starts in the Issue Hall
   mood calm

@@ -3,7 +3,7 @@
 define mood cool like suspicious, but darker
 
 create Moana
-  a person, proper, stubborn, honest
+  a person, stubborn, honest
   pronouns she
   in the Studio
   mood anxious
@@ -55,7 +55,7 @@ define topics for Moana
     phrase moana-on-gift when the player has the chrome microphone
     phrase moana-no-gift when not the player has the chrome microphone
 
-create the call card
+create a call card
   a thing, singular, programme
 
   In Moana's capitals: COME TO THE WHARF NOW. BRING YOUR AUNTIES. NO PAPER LEAVES THIS ISLAND TONIGHT.

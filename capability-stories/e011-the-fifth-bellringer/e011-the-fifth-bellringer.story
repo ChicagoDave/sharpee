@@ -258,14 +258,14 @@ create the Wheelwright's Shop
   Elm hubs and ash spokes hang in rows, every one numbered in chalk. A cartwheel waits on the bench for its iron. The lane is north.
 
 create Ellis Ward
-  a person, proper
+  a person
   playable
   starts in the Lychgate
   carries the letter
 
   You, in a travelling coat, with a ringer's shoulders.
 
-create the letter aka invitation
+create a letter aka invitation
   a thing, singular, readable with text "Sir or Madam, we should be glad of a visiting ringer for the feast. We ring to a high standard here. A. Fell, tower captain."
 
   Good plain paper, folded in three.
@@ -286,7 +286,7 @@ define sound treble-voice
   heard: Thin and bright, a wren in a hedge.
   heard from afar: From overhead: thin and bright, a wren in a hedge.
 
-create the treble rope
+create a treble rope
   a thing, singular, scenery, bell-rope
   in the Ringing Chamber
 
@@ -305,7 +305,7 @@ define sound second-voice
   heard: A glass struck with a knife.
   heard from afar: From overhead: a glass struck with a knife.
 
-create the second rope
+create a second rope
   a thing, singular, scenery, bell-rope
   in the Ringing Chamber
 
@@ -324,7 +324,7 @@ define sound third-voice
   heard: Bright, with a crack in her laugh.
   heard from afar: From overhead: bright, with a crack in her laugh.
 
-create the third rope
+create a third rope
   a thing, singular, scenery, bell-rope
   in the Ringing Chamber
 
@@ -343,7 +343,7 @@ define sound fourth-voice
   heard: Broad and calm, like a cow in a far field.
   heard from afar: From overhead: broad and calm, like a cow in a far field.
 
-create the fourth rope
+create a fourth rope
   a thing, singular, scenery, bell-rope
   in the Ringing Chamber
 
@@ -362,7 +362,7 @@ define sound fifth-voice
   heard: Honey off a spoon, low and slow.
   heard from afar: From overhead: honey off a spoon, low and slow.
 
-create the fifth rope
+create a fifth rope
   a thing, singular, scenery, bell-rope
   in the Ringing Chamber
 
@@ -388,7 +388,7 @@ define sound tenor-voice
   heard: You feel it in your teeth before you hear it.
   heard from afar: From overhead: you feel it in your teeth before you hear it.
 
-create the tenor rope
+create a tenor rope
   a thing, singular, scenery, bell-rope
   in the Ringing Chamber
 
@@ -403,7 +403,7 @@ create the tenor rope
   phrase rope-stays:
     The tenor rope has a ton of bronze on the other end of it.
 
-create the chalky fibres aka fibres, wisp
+create some chalky fibres aka fibres, wisp
   a thing, plural
   states: unremarked, weighed
 
@@ -445,7 +445,7 @@ define machine queens
       change Mr Lorimer to rattled
       phrase queens-rung
 
-create the fifth bell aka clapper
+create a fifth bell aka clapper
   a thing, singular, scenery
   in the Bell Chamber
   states: unheard, dead-stroked, reported
@@ -462,7 +462,7 @@ create the fifth bell aka clapper
   on the player taking
     refuse fifth-bell-stays
 
-create the tenor bell aka tenor
+create a tenor bell aka tenor
   a thing, singular, scenery
   in the Bell Chamber
 
@@ -471,19 +471,19 @@ create the tenor bell aka tenor
   on the player taking
     refuse tenor-bell-stays
 
-create the oak frame aka frame, wheels
+create an oak frame aka frame, wheels
   a thing, singular, scenery
   in the Bell Chamber and the Bell Frame
 
   Oak beams a foot square, pegged and not nailed, with six wheels as tall as a man.
 
-create the scrubbed planks aka planks
+create some scrubbed planks aka planks
   a thing, plural, scenery
   in the Bell Chamber
 
   Someone has been at them with sand and cold water. The rest of the floor has not been washed since the bells were hung.
 
-create the kid glove aka glove
+create a kid glove aka glove
   a thing, singular
 
   A gentleman's glove in fawn kid, for the left hand, soft as an ear. One finger is torn, and the palm has been beaten black by the clapper.
@@ -492,7 +492,7 @@ create the kid glove aka glove
     change Mr Lorimer to cornered
     phrase lorimer-sees-glove
 
-create the ivy
+create an ivy
   a container, singular of ivies, scenery
   in the Parsonage Garden
 
@@ -501,7 +501,7 @@ create the ivy
   on the player pulling
     refuse ivy-search-it
 
-create the long ladder aka ladder
+create a long ladder aka ladder
   a thing, singular, concealed, leanable
   in the ivy
   states, reversible: lying, raised
@@ -533,13 +533,13 @@ define trait leanable
     change it to raised
     phrase ladder-raised
 
-create the sack
+create a sack
   a container, singular, openable, starts closed
   in the Spire Loft
 
   A corn sack tied at the neck, set down carefully in the swept corner.
 
-create the chalice aka cup, silver
+create a chalice aka cup, silver
   a thing, singular
   in the sack
 
@@ -549,121 +549,121 @@ create the chalice aka cup, silver
     change Mr Lorimer to cornered
     phrase chalice-found
 
-create the paten aka plate
+create a paten aka plate
   a thing, singular
   in the sack
 
   The small silver plate that belongs to the chalice.
 
-create the hand lantern aka lantern, lamp
+create a hand lantern aka lantern, lamp
   a thing, singular, light-source, starts unlit
   in the Vestry
 
   A carbide lantern with a bail handle and a good reflector.
 
-create the tower book aka book
+create a tower book aka book
   a thing, singular, readable with text "Thursday. Three quarters of an hour, no fault. Finished in Queens as we always do: treble, third, fifth, second, fourth, tenor. V. Marsh, N. Tull, L. Orme, P. Gant, J. Crane, A. Fell."
   in the Ringing Chamber
 
   Every ringing for sixty years, in ink, with the faults set down beside the names. Thursday's page is the last.
 
-create the coat aka Josiah's coat, pocket
+create a coat aka Josiah's coat, pocket
   a container, singular, scenery
   in the Ringing Chamber
 
   Josiah Crane's working coat, on the fifth peg. Something small and square weighs down the pocket.
 
-create the notebook
+create a notebook
   a thing, singular, concealed, readable with text "Tues. Feet overhead again after evensong. Not jackdaws. Who has the tower key but A. and the Revd.? If I hear it when we are ringing I shall go up and see, and Violet must manage."
   in the coat
 
   A penny notebook with a pencil down its spine.
 
-create the pegs
+create some pegs
   a thing, plural, scenery
   in the Ringing Chamber
 
   Six pegs, each with initials under it in poker-work.
 
-create the clock
+create a clock
   a thing, singular, scenery
   in the Clock Room
 
   The maker's name is on it, and so is a hundred and fifty years of oil.
 
-create the altar cloth aka rings, cloth, altar
+create an altar cloth aka rings, cloth, altar
   a thing, singular, scenery
   in the Chancel
 
   Two rings of clean linen on a cloth grey with candle smoke. One is the size of a cup's foot, the other of a small plate.
 
-create the safe
+create a safe
   a container, singular of safes, scenery
   in the Vestry
 
   It holds registers and a mousetrap.
 
-create the new grave aka grave, pegs, string
+create a new grave aka grave, pegs, string
   a thing, singular, scenery
   in the North Churchyard
 
   Six feet by two and a half, in string. The ground is not broken yet.
 
-create the iron hooks aka hooks
+create some iron hooks aka hooks
   a thing, plural, scenery
   in the Sexton's Shed
 
   Whatever hung on them was long.
 
-create the asters aka jar, card, flowers
+create some asters aka jar, card, flowers
   a thing, plural
   in the Lady Chapel
 
   Purple asters in a jam jar. The card says: From all his friends in the tower.
 
-create the chalk box aka chalk
+create a chalk box aka chalk
   a thing, singular of chalk boxes
   in the Schoolroom
 
   White chalk, the soft kind that gets on everything.
 
-create the blackboard
+create a blackboard
   a thing, singular, scenery
   in the Schoolroom
 
   The sums are all correct. The last one has been gone over twice, as though the hand needed something to do.
 
-create the horseshoe
+create a horseshoe
   a thing, singular
   in the Forge
 
   Still warm.
 
-create the anvil
+create an anvil
   a thing, singular, scenery
   in the Forge
 
   Forty years of blows have dished it. You wonder what they have done to the man.
 
-create the trunk
+create a trunk
   a thing, singular, scenery
   in the Parsonage Parlour
 
   Strapped, corded and labelled: LORIMER, HARWICH, TO BE CALLED FOR. It is the luggage of a man who has not told his bishop.
 
-create the mug
+create a mug
   a thing, singular
   in the Six Bells
 
   Pewter, with J.C. scratched on the bottom.
 
-create the cartwheel aka wheel
+create a cartwheel aka wheel
   a thing, singular, scenery
   in the Wheelwright's Shop
 
   Twelve spokes, and you could not slide a hair into any joint.
 
-create the board aka painted board
+create a board aka painted board
   a thing, singular, scenery, readable with text "THE BELLS OF SAINT WYSTAN. The Treble pipes like a wren. The Second is a glass struck with a knife. The Third has a crack in her laugh. The Fourth is broad and calm as a cow. The Fifth is honey off a spoon. The Tenor you feel in your teeth."
   in the Tower Base
 
@@ -671,224 +671,224 @@ create the board aka painted board
 
 ## What a visitor would stop to look at.
 
-create the oak posts aka posts, tiled roof, roof
+create some oak posts aka posts, tiled roof, roof
   a thing, plural, scenery
   in the Lychgate
 
   Oak, silver with age, and pegged by somebody's grandfather.
 
-create the stone ledge aka ledge
+create a stone ledge aka ledge
   a thing, singular, scenery
   in the Lychgate
 
   The constable has most of it.
 
-create the church path gravel aka gravel
+create a church path gravel aka gravel
   a thing, singular, scenery
   in the Church Path
 
   Yellow, and raked on Saturdays by Ned Tull.
 
-create the gravestones aka stones, graves
+create some gravestones aka stones, graves
   a thing, plural, scenery
   in the Church Path and the South Churchyard
 
   Tull, Orme, Gant, Marsh, Crane. The band has been ringing here a long time.
 
-create the tower wall aka tower, steeple, spire
+create a tower wall aka tower, steeple, spire
   a thing, singular, scenery
   in the Church Path, the South Churchyard, the North Churchyard and the Lychgate
 
   Grey flint to the louvres, and a lead spire above.
 
-create the yew aka tree
+create a yew aka tree
   a thing, singular, scenery
   in the North Churchyard
 
   Older than the church, and in no hurry.
 
-create the spades aka tools
+create some spades aka tools
   a thing, plural, scenery
   in the Sexton's Shed
 
   Clean, oiled and hung by size.
 
-create the parish notices aka notices, notice board
+create some parish notices aka notices, notice board
   a thing, plural, scenery
   in the Porch
 
   Flower rota, coal club, and a sheet that says RINGERS WANTED, crossed out.
 
-create the stone benches
+create some stone benches
   a thing, plural of stone bench, scenery
   in the Porch
 
   Cold to sit on.
 
-create the box pews aka pews
+create some box pews aka pews
   a thing, plural, scenery
   in the Nave
 
   Doors on every one. Marl Saxby likes its neighbours on the other side of something.
 
-create the brass candlesticks aka candlesticks, candlestick
+create some brass candlesticks aka candlesticks, candlestick
   a thing, plural, scenery
   in the Chancel
 
   Brass. Nobody would trouble to steal them.
 
-create the surplices aka pegs
+create some surplices aka pegs
   a thing, plural, scenery
   in the Vestry
 
   Five surplices and six pegs.
 
-create the vestry table aka table
+create a vestry table aka table
   a thing, singular, scenery
   in the Vestry
 
   Ink, wax, and initials.
 
-create the blue window aka window, glass
+create a blue window aka window, glass
   a thing, singular, scenery
   in the Lady Chapel
 
   A saint with a boat, in one shade of blue.
 
-create the stone stair aka stair, stairs, steps
+create a stone stair aka stair, stairs, steps
   a thing, singular, scenery
   in the Tower Base, the Lower Stair, the Ringing Chamber, the Upper Stair and the Clock Room
 
   It goes round and round and you with it.
 
-create the rope handrail aka handrail
+create a rope handrail aka handrail
   a thing, singular, scenery
   in the Lower Stair
 
   An old bell rope, retired here.
 
-create the six ropes aka ropes, ceiling, holes
+create some six ropes aka ropes, ceiling, holes
   a thing, plural, scenery
   in the Ringing Chamber
 
   Treble, second, third, fourth, fifth, tenor. By daylight one is much like another.
 
-create the west window aka window
+create a west window aka window
   a thing, singular, scenery
   in the Ringing Chamber
 
   It gives enough light to see a face by, and not enough for detail.
 
-create the jackdaw sticks aka sticks, nests
+create some jackdaw sticks aka sticks, nests
   a thing, plural, scenery
   in the Upper Stair
 
   Forty springs' worth.
 
-create the low door aka door
+create a low door aka door
   a thing, singular, scenery
   in the Upper Stair
 
   It stands open on the parapet and will not shut.
 
-create the battlements aka gutter, lead
+create some battlements aka gutter, lead
   a thing, plural, scenery
   in the Parapet
 
   Lead and flint, with ringers' boots drawn round and dated.
 
-create the village view aka view, village, inn, lane
+create a village view aka view, village, inn, lane
   a thing, singular, scenery
   in the Parapet
 
   From here you can see into the parsonage garden. The ivy on its wall has a long straight bulge in it.
 
-create the clock weights aka weights
+create some clock weights aka weights
   a thing, plural, scenery
   in the Clock Room
 
   Two iron drums on cables, on their way to the ground floor by Thursday.
 
-create the louvres aka stripes
+create some louvres aka stripes
   a thing, plural, scenery
   in the Bell Chamber
 
   Slate slats, set to let sound out and keep rain from coming in.
 
-create the hanging bells aka bells, second bell, third bell, fourth bell
+create some hanging bells aka bells, second bell, third bell, fourth bell
   a thing, plural, scenery
   in the Bell Chamber
 
   They have been left mouth down, and safe.
 
-create the square hole aka hole, boards, marks, dust
+create a square hole aka hole, boards, marks, dust
   a thing, singular, scenery
   in the Bell Frame
 
   It is big enough for a man and a sack. There are two clean marks in the dust beneath it, a ladder's width apart.
 
-create the swept track aka track, droppings, corner
+create a swept track aka track, droppings, corner
   a thing, singular, scenery
   in the Spire Loft
 
   Somebody has come this way often enough to mind about his trousers.
 
-create the pump aka grass, curtains
+create a pump aka grass, curtains
   a thing, singular, scenery
   in the Village Green
 
   It drips.
 
-create the settle aka fire
+create a settle aka fire
   a thing, singular, scenery
   in the Six Bells
 
   Oak, high-backed, and polished by backs.
 
-create the upturned stool aka stool, bar
+create an upturned stool aka stool, bar
   a thing, singular, scenery
   in the Six Bells
 
   Nobody has asked for it to be taken down.
 
-create the school benches aka map
+create some school benches aka map
   a thing, plural of school bench, scenery
   in the Schoolroom
 
   Small, and carved.
 
-create the cart ruts aka ruts, rain
+create some cart ruts aka ruts, rain
   a thing, plural, scenery
   in the Lane
 
   They hold a good deal of sky.
 
-create the forge fire aka soot, fire, hammer
+create a forge fire aka soot, fire, hammer
   a thing, singular, scenery
   in the Forge
 
   It makes a low roar that you stop noticing, if you can hear it to begin with.
 
-create the sundial aka cabbages
+create a sundial aka cabbages
   a thing, singular, scenery
   in the Parsonage Garden
 
   It says I COUNT NONE BUT SUNNY HOURS. It has had an easy week.
 
-create the parlour carpet aka carpet, furniture
+create a parlour carpet aka carpet, furniture
   a thing, singular, scenery
   in the Parsonage Parlour
 
   Brown.
 
-create the wheel hubs aka hubs, spokes
+create some wheel hubs aka hubs, spokes
   a thing, plural, scenery
   in the Wheelwright's Shop
 
   Amos Fell's numbers are the same as in the tower book: square, and pressed hard.
 
 create Ned Tull aka sexton
-  a person, proper, innocent
+  a person, innocent
   pronouns he
   in the Ringing Chamber
   mood calm
@@ -908,7 +908,7 @@ define topics for Ned Tull
     phrase ned-no-bells when not stroke-known
 
 create Lettie Orme aka landlady
-  a person, proper, innocent
+  a person, innocent
   pronouns she
   in the Six Bells
   mood calm
@@ -932,7 +932,7 @@ define topics for Lettie Orme
 ## Violet rang two ropes, and every flat question makes her say she did not.
 
 create Violet Marsh aka schoolmistress
-  a person, proper, honest, remorseful, innocent
+  a person, honest, remorseful, innocent
   pronouns she
   in the Schoolroom
   mood sad
@@ -973,7 +973,7 @@ or
   "Please," she says. "I have said it to everyone who asked. If you want something else from me, bring me something I cannot say it to."
 
 create Percy Gant aka smith
-  a person, proper, thin-skinned, innocent
+  a person, thin-skinned, innocent
   pronouns he
   in the Forge
   mood calm
@@ -1035,7 +1035,7 @@ define trait thin-skinned
 ## The curate comes to the player of his own accord, and each time he is less easy.
 
 create Mr Lorimer aka curate
-  a person, proper, guilty
+  a person, guilty
   pronouns he
   in the Nave
   mood calm
@@ -1106,7 +1106,7 @@ define manner for Mr Lorimer
     beat "He smiles a moment after he should."
 
 create Constable Hobday aka constable, policeman
-  a person, proper
+  a person
   pronouns he
   in the Lychgate
   mood calm
@@ -1158,7 +1158,7 @@ define action departing
   change the story to leaving
 
 create Amos Fell aka captain
-  a person, proper, stubborn, innocent
+  a person, stubborn, innocent
   pronouns he
   in the Tower Base
   mood calm

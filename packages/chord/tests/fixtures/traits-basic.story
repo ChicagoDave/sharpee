@@ -68,7 +68,7 @@ create the Break Room
 
   Lockers, a kettle, one sagging couch.
 
-create the flimsy basket aka basket
+create a flimsy basket aka basket
   a thing, singular
   in the Break Room
 

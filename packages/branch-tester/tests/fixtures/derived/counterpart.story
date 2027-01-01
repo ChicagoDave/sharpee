@@ -20,7 +20,7 @@ create Courier
 
   You.
 
-create the returns bin aka bin
+create a returns bin aka bin
   a container, singular, scenery
   in the Depot
 
@@ -30,13 +30,13 @@ create the returns bin aka bin
     move the dead letter to the returns bin
     phrase letter-returned
 
-create the dead letter aka letter
+create a dead letter aka letter
   a thing, singular
   in the Depot
 
   A letter.
 
-create the dust ball aka ball
+create a dust ball aka ball
   a thing, singular
   in the Depot
 
@@ -45,7 +45,7 @@ create the dust ball aka ball
   on the player throwing at the brass gong
     change the brass gong to ringing
 
-create the brass gong aka gong
+create a brass gong aka gong
   a thing, singular, scenery
   in the Depot
   states, reversible: still, ringing
@@ -65,12 +65,12 @@ create the grocer
     move the ration bar to the player
     phrase grocer-hands-bar
 
-create the ration bar aka bar
+create a ration bar aka bar
   a thing, singular
 
   A bar.
 
-create the station directory aka directory
+create a station directory aka directory
   a thing, singular, readable with text "KEPLER STATION"
   in the Depot
   states, reversible: unread, consulted

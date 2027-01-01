@@ -45,7 +45,7 @@ create Ringer
 
   You.
 
-create the bell rope aka rope
+create a bell rope aka rope
   a thing, singular, scenery, pullable
   in the Belfry
 
@@ -54,7 +54,7 @@ create the bell rope aka rope
   after the player pulling
     play sound tolling
 
-create the brass latch aka latch
+create a brass latch aka latch
   a thing, singular, scenery, pullable
   in the Belfry
 

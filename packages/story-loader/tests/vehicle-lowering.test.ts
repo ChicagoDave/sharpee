@@ -65,7 +65,7 @@ create the Reef
 
   The reef.
 
-create the water
+create a water
   a thing, singular
   in the Well Bottom
 
@@ -81,7 +81,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the bucket
+create a bucket
   a vehicle, singular
   in the Well Bottom
   movement: line
@@ -97,7 +97,7 @@ create the bucket
     when the bucket holds the water: the Top of the Well
     otherwise: the Well Bottom
 
-create the bicycle
+create a bicycle
   a vehicle, singular
   in the Harbour
   movement: streets
@@ -107,7 +107,7 @@ create the bicycle
 
   A bicycle.
 
-create the Marigold
+create a Marigold
   a vehicle, singular
   in the Harbour
   movement: compass
@@ -118,7 +118,7 @@ create the Marigold
 
   A barque.
 
-create the tram car
+create a tram car
   a vehicle, singular
   in the Well Bottom
   movement: line
@@ -130,7 +130,7 @@ create the tram car
 
   A tram.
 
-create the Sparrow
+create a Sparrow
   a vehicle, singular
   in the Harbour
   movement: flight
@@ -335,7 +335,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the tram car
+create a tram car
   a vehicle, singular
   in the Well Bottom
   movement: line
@@ -347,7 +347,7 @@ create the tram car
 
   A tram.
 
-create the Marigold
+create a Marigold
   a vehicle, singular
   in the Harbour
   movement: compass
@@ -357,7 +357,7 @@ create the Marigold
 
   A barque.
 
-create the Sparrow
+create a Sparrow
   a vehicle, singular
   in the Harbour
   movement: flight
@@ -368,7 +368,7 @@ create the Sparrow
 
   A courier.
 
-create the lever
+create a lever
   a thing, singular, pullable
   in the Well Bottom
 
@@ -377,7 +377,7 @@ create the lever
   on the player pulling
     start the tram car when the tram car is not under way
 
-create the brake
+create a brake
   a thing, singular, pullable
   in the Well Bottom
 
@@ -386,7 +386,7 @@ create the brake
   on the player pulling
     stop the tram car when the tram car is under way
 
-create the tiller
+create a tiller
   a thing, singular, pullable
   in the Well Bottom
 
@@ -395,7 +395,7 @@ create the tiller
   on the player pulling
     start the Marigold heading north when the Marigold is at the Harbour
 
-create the helm
+create a helm
   a thing, singular, pullable
   in the Well Bottom
 
@@ -404,7 +404,7 @@ create the helm
   on the player pulling
     stop the Marigold when the Marigold is heading north
 
-create the plotter
+create a plotter
   a thing, singular, pushable
   in the Well Bottom
 

@@ -628,6 +628,14 @@ admits-word  = name | "pushing" ;                          (* ADR-378 D6: a stee
                                                               the way; any other word is
                                                               analysis.admits-not-
                                                               steered-vehicle *)
+room-list = ( "route" | "allowed-rooms" | "forbidden-rooms" ) NL
+            >>> { name NL } ;                                 (* ADR-423 change 4: one room
+                                                              to a line, for the word of
+                                                              the block that takes it
+                                                              (analysis.room-list-host).
+                                                              A bracketed list is parse.
+                                                              removed-bracketed-list *)
+
 pushing-block = "pushing" NL
                >>> { ( "between" name "and" name | "from" name "to" name ) NL }
                  ;                      (* ADR-378 D6b: on a pushable
@@ -902,6 +910,7 @@ create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet 
              | vehicle-line                                (* ADR-366 D2, D5, D7 *)
              | admits-line                                 (* ADR-366 D6 *)
              | position-block                              (* ADR-366 D5a *)
+             | room-list                                   (* ADR-423 change 4 *)
              | pushing-block                               (* ADR-378 D6b *)
              | expanse-line                                (* ADR-376 D2, D6, D10: under
                                                               `use expanses` *)
@@ -1628,8 +1637,8 @@ composition  = ( ARTICLE KIND-NOUN | WORD )                (* article => kind no
                                                               behavior spends the buyer's
                                                               own counter. Malformed is
                                                               parse.costs *)
-             | "powered" "by" ARTICLE name
-               { "and" ARTICLE name }                      (* ADR-374 D10: power
+             | "powered" "by" name
+               { "and" name }                              (* ADR-374 D10: power
                                                               sources — it runs while
                                                               every one is inside it;
                                                               a switchable container
@@ -1637,7 +1646,7 @@ composition  = ( ARTICLE KIND-NOUN | WORD )                (* article => kind no
                                                               not-switchable, -not-
                                                               container). Malformed is
                                                               parse.powered-by *)
-             | "attached" "to" ARTICLE name                (* ADR-373 D1: the anchor, the
+             | "attached" "to" name                        (* ADR-373 D1: the anchor, the
                                                               adjective's single-entity
                                                               value (analysis.setting-
                                                               names-no-entity); taking
@@ -1725,9 +1734,11 @@ KIND-NOUN    = "thing" | "room" | "door" | "person"
                                                               kind (analysis.thing-with-kind);
                                                               a kind never takes `while`
                                                               (analysis.conditional-kind) *)
-setting      = ARTICLE name                                (* ratchet R3 (ADR-234 D6):
-                                                              article directly after
-                                                              `with`/`and` = the
+setting      = name                                        (* ratchet R3 (ADR-234 D6):
+                                                              a name directly after
+                                                              `with`/`and`, with or
+                                                              without its article
+                                                              (ADR-423 change 3) = the
                                                               adjective's single-entity
                                                               value (`lockable with the
                                                               iron key`, `cuttable with
@@ -1735,10 +1746,9 @@ setting      = ARTICLE name                                (* ratchet R3 (ADR-23
                                                               `key`/`tool` keywords are
                                                               parse errors with fix-its *)
              | WORD { WORD }
-               ( NUMBER | STRING | WORD | name-list-value
-               | ARTICLE name ) ;
+               ( NUMBER | STRING | WORD | name ) ;
                                                            (* last token(s) = the value.
-                                                              Keyed ARTICLE-name values
+                                                              Keyed name values
                                                               remain for authored-trait
                                                               NAMED data fields (`with
                                                               food the handful of feed`)
@@ -1750,12 +1760,9 @@ setting      = ARTICLE name                                (* ratchet R3 (ADR-23
                                                               fields — unknown keys and
                                                               mistyped values are
                                                               compile errors *)
-name-list-value = "[" name { "," name } "]" ;              (* ADR-215: only where a
-                                                              manifest declares a list
-                                                              field (patrol route,
-                                                              allowed-rooms, …) *)
-placement    = ( "in" | "on" ) ARTICLE name
-               [ "at" NUMBER "," NUMBER ]                  (* on + article = placement.
+placement    = ( "in" | "on" ) name
+               [ "at" NUMBER "," NUMBER ]                  (* `on` with nothing under it
+                                                              = placement.
                                                               `at <x>, <y>`: ADR-376 D3,
                                                               D10 — a position in an
                                                               expanse, on an `open`
@@ -1766,8 +1773,8 @@ placement    = ( "in" | "on" ) ARTICLE name
                                                               coordinates-outside-
                                                               expanse, placement-missing-
                                                               at; parse.placement-at) *)
-             | "in" ARTICLE name { "," ARTICLE name }
-               "and" ARTICLE name                          (* ADR-374 D2: a backdrop,
+             | "in" name { "," name }
+               "and" name                                  (* ADR-374 D2: a backdrop,
                                                               present in every listed
                                                               room; scenery, rooms and
                                                               `in` only (analysis.
@@ -1778,14 +1785,16 @@ placement    = ( "in" | "on" ) ARTICLE name
                                                               every member room. `and`
                                                               separates places as in every
                                                               name list *)
-             | "starts" "in" name ;                        (* on + bare word = on-clause *)
+             | "starts" "in" name ;                        (* `on` with a body under it
+                                                              = on-clause *)
 DIRECTION    = "north" | "south" | "east" | "west"
              | "northeast" | "northwest" | "southeast" | "southwest"
              | "up" | "down"
              | "in" | "out" ;                                 (* ADR-369 D3: `in to <room>`
                                                               is an exit, `in the <room>`
-                                                              is placement — the article
-                                                              decides, as it does for `on` *)
+                                                              is placement, and so is `in
+                                                              Mill Road`: `to` and `is`
+                                                              decide *)
 
 
 (* ---- define ------------------------------------------------------------ *)
@@ -2809,7 +2818,17 @@ value-expr   = NUMBER | STRING
 name         = [ ARTICLE ] WORD { WORD } [ NUMBER ] ;      (* a trailing number names
                                                               a numbered room: `the Maze
                                                               61` (ADR-360 D1) *)
-ARTICLE      = "the" | "a" | "an" ;
+ARTICLE      = "the" | "a" | "an" | "some" ;               (* on a `create` line, the
+                                                              article that is printed; a
+                                                              name with none is printed
+                                                              with none (ADR-423 change
+                                                              1; `proper` is analysis.
+                                                              removed-proper). `plural`
+                                                              after `a` or `an` is
+                                                              analysis.plural-after-a; a
+                                                              person created with `the`
+                                                              is a warning, analysis.
+                                                              person-created-with-the *)
 
 (* Noun phrases stop at: is has holds wears can feels knows remembers was and or then to while with.
    State adjectives (open, closed, locked, unlocked, on, off, worn, lit) are

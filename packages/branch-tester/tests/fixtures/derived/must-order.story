@@ -21,7 +21,7 @@ create the Bath
 
   A bath.
 
-create the stove
+create a stove
   a thing, singular, scenery
   in the Bath
   states, reversible: cold, hot
@@ -43,7 +43,7 @@ define phrase the-bath
   Lovely.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

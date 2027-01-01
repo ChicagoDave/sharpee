@@ -13,7 +13,7 @@ create the Foyer
   after the player entering
     change the message to smashed
 
-create the message
+create a message
   a thing, singular, scenery
   in the Foyer
   states: intact, trampled

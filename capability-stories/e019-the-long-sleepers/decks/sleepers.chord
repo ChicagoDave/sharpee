@@ -3,13 +3,13 @@
 create the Galleries
   a region
 
-create the pod racks aka racks, pods
+create some pod racks aka racks, pods
   a thing, plural, scenery
   in the Galleries
 
   Glass lids, and under each a face with the colour of candle wax. They look like people deciding something.
 
-create the blue lights aka lights
+create some blue lights aka lights
   a thing, plural, scenery
   in the Galleries
 
@@ -23,19 +23,19 @@ create the Fore Spine
 
   The spine is a long tube with a handrail, running aft. Gallery One is west and Gallery Two is east. A ladder goes up to the watch deck, and the spine goes on to the south.
 
-create the spine aka tube
+create a spine aka tube
   a thing, singular, scenery
   in the Fore Spine and the Mid Spine and the Aft Spine
 
   A tube as wide as a street and as long as a village, with the ship hung round it.
 
-create the stair aka stairs
+create a stair aka stairs
   a thing, singular, scenery
   in the Mid Spine and the Stairhead and the Lantern Street
 
   The treads still have their paper on.
 
-create the handrail aka rail
+create a handrail aka rail
   a thing, singular, scenery
   in the Fore Spine
 
@@ -50,19 +50,19 @@ create Gallery One
   first time
     Nobody told you about the sound of it: a thousand people not quite breathing. Racks of pods go up out of sight on both sides, each with a small blue light. The nearest has a nameplate that says HANA VIRTANEN, and a drawer under it. The spine is east.
 
-create the Virtanen pod aka hana, nameplate
+create a Virtanen pod aka hana, nameplate
   a thing, singular, scenery, cold-glass, shut-lid
   in the Gallery One
 
   Hana Virtanen, shipwright. She has a scar through one eyebrow, and she looks as if she had just been told a joke.
 
-create the Virtanen drawer
+create a Virtanen drawer
   a container, singular, scenery, openable, starts closed, belongings
   in the Gallery One
 
   A flat steel drawer with room for the things a person keeps in a pocket.
 
-create the toothed half aka key half
+create a toothed half aka key half
   a thing, singular of toothed halves, key-half
   in the Virtanen drawer
 
@@ -74,13 +74,13 @@ create Gallery Two
 
   Racks of pods, and small blue lights, and one gap in the lights at the height of your shoulder. The spine is west.
 
-create the dark pod aka gap, lio's pod
+create a dark pod aka gap, lio's pod
   a thing, singular, scenery, cold-glass, shut-lid
   in the Gallery Two
 
   The nameplate says LIO MARCHETTI, PEAR GROWER. There is no light and there is nobody in it. Whoever took him away has polished the glass.
 
-create the empty pod
+create an empty pod
   a thing, singular, scenery, cold-glass, shut-lid
   in the Gallery Two
 
@@ -102,19 +102,19 @@ create Gallery Three
 
   A small gallery of forty pods, for the old and the ill, kept a little warmer than the others. The pod by the door has a nameplate that says DOV CASTELLAN, and a drawer under it. The spine is east. A low passage goes west behind the racks.
 
-create the Castellan pod aka dov, nameplate
+create a Castellan pod aka dov, nameplate
   a thing, singular, scenery, cold-glass, shut-lid
   in the Gallery Three
 
   Dov Castellan, notary. He is eighty-one, and was eighty-one when they put him in.
 
-create the Castellan drawer
+create a Castellan drawer
   a container, singular, scenery, openable, starts closed, belongings
   in the Gallery Three
 
   A flat steel drawer, very tidy.
 
-create the looped half aka key half
+create a looped half aka key half
   a thing, singular of looped halves, key-half
   in the Castellan drawer
 
@@ -126,7 +126,7 @@ create the Cold Passage
 
   A crawlway behind the racks, furred with frost. It goes west to Bay Nine and east to Gallery Three.
 
-create the frost
+create a frost
   a thing, singular, scenery
   in the Cold Passage
 
@@ -138,19 +138,19 @@ create Bay Nine
 
   A bay made late, when the lists were already full. There are three pods in it, a left pod, a middle pod and a right pod, all with their blue lights on. The passage is east.
 
-create the left pod aka left panel
+create a left pod aka left panel
   a thing, singular, scenery, openable, starts closed, cold-glass, sound-pod
   in the Bay Nine
 
   RUTH OYELARAN, WELL DIGGER. A blue light, and a service panel in the side.
 
-create the right pod aka right panel
+create a right pod aka right panel
   a thing, singular, scenery, openable, starts closed, cold-glass, sound-pod
   in the Bay Nine
 
   TOMAS BREY, NO TRADE GIVEN. A blue light, and a service panel in the side.
 
-create the middle pod aka middle panel, nell
+create a middle pod aka middle panel, nell
   a thing, singular, scenery, openable, starts closed, cold-glass
   in the Bay Nine
   states: humming-badly, located, steadying, steady

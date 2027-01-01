@@ -35,7 +35,7 @@ create the Folly
 
   A folly.
 
-create the warped door
+create a warped door
   a door, singular
   states: jammed, braced
 
@@ -44,26 +44,26 @@ create the warped door
   on the player opening while the warped door is jammed
     refuse door-jammed
 
-create the deed box aka box
+create a deed box aka box
   a container, singular, openable
   in the Hall
 
   A box.
 
-create the deed
+create a deed
   a thing, singular
   in the deed box
 
   A deed.
 
-create the curtains
+create some curtains
   a thing, scenery, plural
   hiding-spot with position behind
   in the Hall
 
   Curtains.
 
-create the fuse
+create a fuse
   a thing, singular, scenery
   in the Hall
   states: coiled, lit
@@ -79,7 +79,7 @@ define sequence the burn
   2 turns later
     kill the player fuse-blast when the fuse is lit
 
-create the taper
+create a taper
   a thing, singular
   in the Hall
 
@@ -101,7 +101,7 @@ define phrase fuse-blast
   The cache goes up in one white roar.
 
 create Jack
-  a person, proper
+  a person
   playable
   starts in the Hall
 

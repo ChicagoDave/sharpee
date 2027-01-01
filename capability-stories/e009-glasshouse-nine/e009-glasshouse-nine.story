@@ -97,31 +97,31 @@ create the Gatehouse
 
   My post: a desk, a dead kettle and a row of hooks. The garden gate is south, and I have locked it. The Avenue runs north into the dark.
 
-create the desk
+create a desk
   a supporter, singular, scenery
   in the Gatehouse
 
   A steel desk with a ring on it from every cup of tea I ever drank here.
 
-create the kettle
+create a kettle
   a thing, singular, scenery
   in the Gatehouse
 
   It died in March. I have reported it.
 
-create the garden gate aka gate, hooks
+create a garden gate aka gate, hooks
   a thing, singular, scenery
   in the Gatehouse
 
   Iron bars, a new padlock, and floodwater shining on the road beyond.
 
-create the shift log aka logbook
+create a shift log aka logbook
   a thing, singular, readable with text "SUNDAY. 20:00 all quiet. 22:00 all quiet. 00:00 all quiet. 04:00 all quiet. - Harker"
   on the desk
 
   My own handwriting, four times over. I wish I had written less.
 
-create the torch aka flashlight
+create a torch aka flashlight
   a thing, singular, light-source, switchable, starts off
   on the desk
 
@@ -136,7 +136,7 @@ create the Avenue
 
   Limes stand in two black rows with the rain coming off them. The gatehouse is south and the Flower Clock north. There is a light in the cafe to the east, and a better light in the lodge to the west.
 
-create the limes aka trees, lime
+create some limes aka trees, lime
   a thing, plural, scenery
   in the Avenue
 
@@ -149,7 +149,7 @@ create the Cafe Terrace
 
   Wet chairs are stacked under an awning. The kitchen door stands open to the east, and the Avenue is west.
 
-create the chairs aka awning, chair
+create some chairs aka awning, chair
   a thing, plural, scenery
   in the Cafe Terrace
 
@@ -161,7 +161,7 @@ create the Cafe Kitchen
 
   Steel counters, a big urn, and the smell of somebody else's dinner. The terrace is west.
 
-create the urn aka counters, counter
+create an urn aka counters, counter
   a thing, singular, scenery
   in the Cafe Kitchen
 
@@ -176,7 +176,7 @@ create the Founder's Lodge
 
   A fire, two leather chairs and a wall of dead Carrows in gilt frames. The Avenue is east.
 
-create the portraits aka frames, carrows, portrait, chairs, fire
+create some portraits aka frames, carrows, portrait, chairs, fire
   a thing, plural, scenery
   in the Founder's Lodge
 
@@ -198,7 +198,7 @@ create the Lily Pool
 
   Black water, and pads the size of tea trays. The Flower Clock is south, and the path goes on north between hedges.
 
-create the lilies aka pads, water, pool
+create some lilies aka pads, water, pool
   a thing, plural of lily, scenery
   in the Lily Pool
 
@@ -213,7 +213,7 @@ create the Night Garden
 
   Everything here is white or grey, and planted to be looked at in the dark. Glasshouse Nine stands north, lit from inside like a lantern. The guest cottage is west, the potting shed east, and the lily pool south.
 
-create the white flowers aka white flower, stocks, tobacco flowers
+create some white flowers aka white flower, stocks, tobacco flowers
   a thing, plural, scenery
   in the Night Garden
 
@@ -225,7 +225,7 @@ create the Guest Cottage
 
   One room, one lamp, and one suitcase packed so neatly it looks ironed. The window faces Glasshouse Nine across the Night Garden, which is east.
 
-create the suitcase aka lamp, window
+create a suitcase aka lamp, window
   a thing, singular, scenery
   in the Guest Cottage
 
@@ -239,7 +239,7 @@ create the Potting Shed
 
   Clay pots in towers, a bench, a smell of string. The Night Garden is west, the Fern House south, and the compost yard east.
 
-create the clay pots aka towers, string
+create some clay pots aka towers, string
   a thing, plural, scenery
   in the Potting Shed
 
@@ -252,7 +252,7 @@ create the Compost Yard
 
   Three bays of compost steam in the rain. The potting shed is west and the back door of the Arid House is south.
 
-create the compost bays aka compost, bays, bay
+create some compost bays aka compost, bays, bay
   a thing, plural, scenery
   in the Compost Yard
 
@@ -269,7 +269,7 @@ create the Palm House
 
   Iron ribs go up out of the light, and the palms go up after them. An iron stair climbs to the gallery. The Fern House is north, the Arid House east, and the Flower Clock west.
 
-create the iron stair aka stairs, ribs, staircase
+create an iron stair aka stairs, ribs, staircase
   a thing, singular, scenery
   in the Palm House
 
@@ -281,7 +281,7 @@ create the Palm Gallery
 
   A walkway hung in the crowns of the palms. The whole garden is laid out below the wet glass: the lodge lit, the cottage lit, and Nine glowing at the north end. The stair goes down.
 
-create the lights aka view, crowns, glass
+create some lights aka view, crowns, glass
   a thing, plural, scenery
   in the Palm Gallery
 
@@ -293,7 +293,7 @@ create the Fern House
 
   Green on green, down to a floor of moss. The Palm House is south and the potting shed north.
 
-create the moss aka ferns, floor
+create a moss aka ferns, floor
   a thing, singular of mosses, scenery
   in the Fern House
 
@@ -305,7 +305,7 @@ create the Arid House
 
   Sand, stones, and things with spines. It is dry in here, or it is meant to be. The Palm House is west and the compost yard north.
 
-create the desert plants aka cacti, spines, cactus, sand, stones
+create some desert plants aka cacti, spines, cactus, sand, stones
   a thing, plural, scenery
   in the Arid House
 
@@ -324,12 +324,12 @@ create the Vestibule
 
   An airlock of wet glass, one stride long. The glass door to the orchids is north, a grey steel door is west, and the Night Garden is south.
 
-create the glass door
+create a glass door
   a door, singular, openable, lockable with the guard keys, starts locked
 
   A double door with a rubber lip. It sighs when it opens, and the air on the far side changes.
 
-create the steel door
+create a steel door
   a door, singular, openable, lockable with the small brass key, starts locked
 
   Stencilled PLANT ROOM - DR VOSS ONLY.
@@ -347,7 +347,7 @@ create the Warm Aisle
 
   Heat, and a long slate bench under the glass. Four plants stand on it: a blue vanda, a moth orchid, a vanilla vine and a queen of the night. The Vestibule is south. North, past a curtain of plastic strips, the house is kept cool.
 
-create the curtain aka strips
+create a curtain aka strips
   a thing, singular, scenery
   in the Warm Aisle
 
@@ -365,7 +365,7 @@ create the Cool Aisle
 
   Mountain orchids, small and dark, on tiers of cork. Dr Voss lies where I found her, on the wet tiles, with her coat buttoned. The warm end is south.
 
-create the mountain orchids aka orchids, orchid, tiers, cork
+create some mountain orchids aka orchids, orchid, tiers, cork
   a thing, plural, scenery
   in the Cool Aisle
 
@@ -377,7 +377,7 @@ create the Plant Room
 
   A concrete cupboard full of pipes. Everything Glasshouse Nine breathes is decided here, by an hour clock, a vent lever, a mister dial and a green button, with a chart recorder to tell on them all. The Vestibule is east.
 
-create the pipes
+create some pipes
   a thing, plural, scenery
   in the Plant Room
 
@@ -395,7 +395,7 @@ create the Science Corridor
 
   Lino, notices, a clock that has stopped. The laboratory is north, the herbarium south, the records office west, and a few steps go down to the cloakroom. The Flower Clock is outside to the east.
 
-create the notices aka notice, stopped clock
+create some notices aka notice, stopped clock
   a thing, plural, scenery
   in the Science Corridor
 
@@ -407,7 +407,7 @@ create the Laboratory
 
   White benches, microscopes under covers, and a rack of glass. The corridor is south.
 
-create the microscopes aka microscope, benches, rack, covers
+create some microscopes aka microscope, benches, rack, covers
   a thing, plural, scenery
   in the Laboratory
 
@@ -419,7 +419,7 @@ create the Herbarium
 
   Steel cabinets of pressed plants, a hundred and forty years of them, and the smell of mothballs. The corridor is north.
 
-create the cabinets aka cabinet, pressed plants
+create some cabinets aka cabinet, pressed plants
   a thing, plural, scenery
   in the Herbarium
 
@@ -446,7 +446,7 @@ define condition case-complete: the pressed sheet is timed and the chart is wort
 
 ## The hour, learned at the Flower Clock and read again in the press.
 
-create the brass plate aka plate, plaque
+create a brass plate aka plate, plaque
   a thing, singular, scenery
   in the Flower Clock
 
@@ -459,7 +459,7 @@ create the brass plate aka plate, plaque
   DAYLILY, five.{br}
   Under that, smaller: THEY ARE NEVER LATE.
 
-create the flower bed aka bed, flowers, wedges, primrose, moonflower, phlox, daylilies
+create a flower bed aka bed, flowers, wedges, primrose, moonflower, phlox, daylilies
   a thing, singular, scenery
   in the Flower Clock
   states: night-blooming, small-hours, daybreak
@@ -473,13 +473,13 @@ create the flower bed aka bed, flowers, wedges, primrose, moonflower, phlox, day
   phrase detail while the flower bed is daybreak:
     The daylilies are open. It is past five, and six is coming.
 
-create the flower press aka press, boards
+create a flower press aka press, boards
   a container, singular of flower presses, openable, starts closed
   in the Cool Aisle
 
   Two beech boards and a pair of wing nuts. Dr Voss carried it everywhere, and shut a flower into it whenever she wanted to know later what the time had been.
 
-create the pressed sheet aka sheet, last sheet, blotting paper
+create a pressed sheet aka sheet, last sheet, blotting paper
   a thing, singular
   in the flower press
   states: puzzling, timed
@@ -493,7 +493,7 @@ create the pressed sheet aka sheet, last sheet, blotting paper
 
 ## The controller that runs the climate of Nine.
 
-create the hour clock aka clock
+create an hour clock aka clock
   a thing, singular, scenery, settable
   in the Plant Room
   states, reversible: noon, six, eight, nine, ten, three
@@ -524,7 +524,7 @@ create the hour clock aka clock
   on the player setting to three
     change the hour clock to three
 
-create the vents aka vent, louvres, lever, vent lever
+create some vents aka vent, louvres, lever, vent lever
   a thing, plural, scenery, openable, starts open
   in the Plant Room
 
@@ -535,7 +535,7 @@ create the vents aka vent, louvres, lever, vent lever
   phrase detail while the vents is closed:
     The vents are closed.
 
-create the mister dial aka misters, mister, dial
+create a mister dial aka misters, mister, dial
   a thing, singular, scenery, settable
   in the Plant Room
   states, reversible: idle, gentle, full, sulphur
@@ -557,7 +557,7 @@ create the mister dial aka misters, mister, dial
   after the player setting to sulphur
     phrase sulphur-starts
 
-create the green button aka button
+create a green button aka button
   a thing, singular, scenery, pushable
   in the Plant Room
   score reran-the-night worth 20
@@ -569,7 +569,7 @@ create the green button aka button
     phrase needle-holds when sunday-night
     award reran-the-night when sunday-night
 
-create the chart aka needle, recorder, chart recorder, humidity chart
+create a chart aka needle, recorder, chart recorder, humidity chart
   a thing, singular, scenery
   in the Plant Room
   states: damning, worthless
@@ -602,31 +602,31 @@ define trait potted
     clean-ring:
       I ease the pot aside. Under it is a clean pale ring in the slate, the width of the pot and years old. I ease it back.
 
-create the slate bench aka bench, slate
+create a slate bench aka bench, slate
   a supporter, singular, scenery
   in the Warm Aisle
 
   Four plants stand along it, one to a yard.
 
-create the blue vanda aka vanda
+create a blue vanda aka vanda
   a thing, singular, scenery, potted, readable with text "BLUE VANDA. Came to Carrow 1978."
   in the Warm Aisle
 
   Blue, veined, and leaning hard towards the glass, as everything here does. It has a label.
 
-create the moth orchid aka moth
+create a moth orchid aka moth
   a thing, singular, scenery, potted, readable with text "MOTH ORCHID. Came to Carrow 2003."
   in the Warm Aisle
 
   A spray of white moths, all leaning towards the glass. It has a label.
 
-create the vanilla vine aka vanilla, vine
+create a vanilla vine aka vanilla, vine
   a thing, singular, scenery, potted, readable with text "VANILLA. Came to Carrow 1990."
   in the Warm Aisle
 
   A fat green rope of a plant that has reached for the glass and got there. It has a label.
 
-create the queen of the night aka queen, night cactus, spent flower
+create a queen of the night aka queen, night cactus, spent flower
   a thing, singular of queens of the night, scenery, readable with text "QUEEN OF THE NIGHT. Came to Carrow 1954."
   in the Warm Aisle
   states: planted, shifted
@@ -650,19 +650,19 @@ create the queen of the night aka queen, night cactus, spent flower
 
 ## The log. Three names, oldest in the garden first.
 
-create the fan palm aka palm, palms, label, post
+create a fan palm aka palm, palms, label, post
   a thing, singular, scenery, readable with text "FAN PALM. Came to Carrow 1887."
   in the Palm House
 
   The tallest thing in the garden, and the oldest. Its label is screwed to a post.
 
-create the staghorn fern aka staghorn, antlers, label
+create a staghorn fern aka staghorn, antlers, label
   a thing, singular, scenery, readable with text "STAGHORN FERN. Came to Carrow 1921."
   in the Fern House
 
   It hangs on the wall like a hunting trophy, antlers and all, with a label wired to one tine.
 
-create the terminal aka screen, computer
+create a terminal aka screen, computer
   a thing, singular, scenery
   in the Records Office
   states, reversible: locked-out, one-name, two-names, unlocked
@@ -704,13 +704,13 @@ define action typing
 
 ## The sleeve. Pollen shows only under violet light, in the dark.
 
-create the ultraviolet lamp aka uv lamp, violet lamp
+create an ultraviolet lamp aka uv lamp, violet lamp
   a thing, singular, light-source, switchable, starts off
   in the Laboratory
 
   A hand lamp with a purple tube. The tag says POLLEN COUNTS - KEEP ROOM DARK.
 
-create the dinner jacket aka cuff, sleeve
+create a dinner jacket aka cuff, sleeve
   a thing, singular, wearable
   in the Cloakroom
   states: plain-cloth, glowing
@@ -723,13 +723,13 @@ create the dinner jacket aka cuff, sleeve
     award saw-the-pollen
     phrase cuff-glows
 
-create the linen jacket
+create a linen jacket
   a thing, singular, wearable
   in the Cloakroom
 
   Pale linen, mended at the elbow by somebody who can sew. I. SATO, says the collar.
 
-create the cardigan
+create a cardigan
   a thing, singular, wearable
   in the Cloakroom
 
@@ -737,37 +737,37 @@ create the cardigan
 
 ## Dr Voss.
 
-create the wet coat aka coat, dr voss, ada voss, dr ada voss, voss, body, wound, pocket
+create a wet coat aka coat, dr voss, ada voss, dr ada voss, voss, body, wound, pocket
   a container, singular, scenery
   in the Cool Aisle
 
   Dr Ada Voss, in her working coat. There is a wound at the back of her head, and no blood on the tiles under it. The coat is soaked through, as if she had lain out in rain. A dead moth is stuck to her sleeve. It came in from the garden and could not get out again.
 
-create the notebook aka diary
+create a notebook aka diary
   a thing, singular, readable with text "L. means to pull down Nine in the spring and put up a dining pavilion. I have found the deed of gift. The garden belongs to the town and he has no right to a single pane. I shall tell the trustees on Monday. I have told him so."
   in the wet coat
 
   A black notebook in small square writing.
 
-create the brass pegs aka pegs, bulb, steps
+create some brass pegs aka pegs, bulb, steps
   a thing, plural, scenery
   in the Cloakroom
 
   A brass peg each for everyone who works here, and one for Lionel, who does not.
 
-create the guard keys aka key ring, my keys, keys
+create some guard keys aka key ring, my keys, keys
   a thing, plural
 
   A ring of keys, and the garden owns every one of them.
 
-create the small brass key
+create a small brass key
   a thing, singular
   in the wet coat
 
   A small key, worn bright by a careful thumb.
 
 create Harker
-  a person, proper
+  a person
   playable
   starts in the Gatehouse
   carries the guard keys
@@ -832,7 +832,7 @@ define trait proud
 ## Dr Sato, cold until he sees the press.
 
 create Dr Imre Sato aka sato, imre, dr sato
-  a person, proper, honest, stubborn, blameless
+  a person, honest, stubborn, blameless
   pronouns he
   in the Guest Cottage
   mood calm
@@ -872,7 +872,12 @@ define topics for Dr Imre Sato
 ## Bea, who goes round and round with her can.
 
 create Bea Nolan aka bea
-  a person, proper, generous, remorseful, blameless, patrol with route [the Fern House, the Palm House, the Arid House, the Palm House] and wait-turns 5 and announces-movement true
+  a person, generous, remorseful, blameless, patrol with wait-turns 5 and announces-movement true
+  route
+    the Fern House
+    the Palm House
+    the Arid House
+    the Palm House
   pronouns she
   in the Fern House
   mood anxious
@@ -906,7 +911,7 @@ define topics for Bea Nolan
 ## Lionel, who believes in his own name.
 
 create Lionel Carrow aka lionel
-  a person, proper, very vain, impulsive, guilty, proud
+  a person, very vain, impulsive, guilty, proud
   pronouns he
   in the Founder's Lodge
   mood content
@@ -947,7 +952,7 @@ define topics for Lionel Carrow
     phrase lionel-on-voss when Lionel Carrow is not affronted
     phrase lionel-silent when Lionel Carrow is affronted
 
-create the founder's key aka gilt key
+create a founder's key aka gilt key
   a thing, singular
 
   A gilt key on a silk cord, cut to open every lock in the garden.
@@ -955,7 +960,7 @@ create the founder's key aka gilt key
 ## Priya, who made a promise and wishes she had not.
 
 create Priya
-  a person, proper, honest, loyal, blameless
+  a person, honest, loyal, blameless
   pronouns she
   in the Laboratory
   mood anxious
@@ -1015,7 +1020,7 @@ define greetings for Tamsin
 ## Tamsin, who only wants to go home.
 
 create Tamsin aka cook
-  a person, proper, blameless
+  a person, blameless
   pronouns she
   in the Cafe Kitchen
   carries the flask
@@ -1030,7 +1035,7 @@ define topics for Tamsin
     move the flask to the player when Tamsin has the flask
   about "home", "going home": phrase tamsin-home
 
-create the flask aka tea, thermos
+create a flask aka tea, thermos
   a thing, singular
 
   A tartan flask of sweet tea.

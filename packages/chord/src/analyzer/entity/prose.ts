@@ -20,6 +20,7 @@
  * - ADR-360 D7 — a room with no description is a warning, never an error.
  * - ADR-360 D8 — the text sources are computed here, once.
  */
+import { nameInSentence } from '../../name-in-sentence.js';
 import type { CreateDecl } from '../../ast.js';
 import type { IRTextSource } from '../../ir.js';
 import type { RoomGroupOrigin } from '../room-groups.js';
@@ -54,7 +55,7 @@ export const proseBuilder: EntityLineBuilder = {
     if (!decl.description && !origin) {
       context.diagnostics.warning(
         'analysis.room-no-description',
-        `\`${[decl.name.article, ...decl.name.words].filter(Boolean).join(' ')}\` has no description, so LOOK there shows only its name.`,
+        `\`${nameInSentence(decl.name.article, decl.name.words.join(' '))}\` has no description, so LOOK there shows only its name.`,
         decl.name.span,
       );
     }

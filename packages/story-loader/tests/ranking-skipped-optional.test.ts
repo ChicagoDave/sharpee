@@ -46,7 +46,7 @@ create the Workshop
 
   A cluttered workshop.
 
-create the button
+create a button
   a thing, singular
   in the Workshop
   scenery

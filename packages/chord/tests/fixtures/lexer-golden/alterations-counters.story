@@ -33,7 +33,9 @@ create the orc
   An orc with a ledger.
 
 create the keeper
-  a person, patrol with route [the Vault] and can-move true
+  a person, patrol with can-move true
+  route
+    the Vault
   in the Vault
 
   The keeper walks the route.

@@ -56,7 +56,7 @@ create the guards
 ${s.guards ?? ''}
   Guards.
 
-create the sword
+create a sword
   a thing, singular
 ${s.swordPlace ?? '  in the Yard\n'}${s.sword ?? ''}
   A sword.

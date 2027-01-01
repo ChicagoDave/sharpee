@@ -110,7 +110,7 @@
     {
       "assertions": {
         "contains": [
-          "In the Gladstone bag you see spectacles."
+          "In the Gladstone bag you see some spectacles."
         ]
       },
       "command": "open bag",

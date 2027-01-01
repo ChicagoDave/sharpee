@@ -64,7 +64,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the Marigold
+create a Marigold
   a vehicle, singular
   in the Harbour
   movement: compass
@@ -75,7 +75,7 @@ create the Marigold
 
   A barque.
 
-create the bicycle
+create a bicycle
   a vehicle, singular
   in the Harbour
   movement: streets
@@ -85,7 +85,7 @@ create the bicycle
 
   A bicycle.
 
-create the bucket
+create a bucket
   a vehicle, singular
   in the Harbour
   movement: none
@@ -93,7 +93,7 @@ create the bucket
 
   A bucket.
 
-create the Sparrow
+create a Sparrow
   a vehicle, singular
   in the Harbour
   movement: flight

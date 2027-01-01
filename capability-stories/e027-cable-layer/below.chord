@@ -8,7 +8,7 @@ define trait below-decks
 create the Between Decks
   a region
 
-create the beat of the engines aka beat
+create a beat of the engines aka beat
   a thing, singular of beats of the engines, scenery
   in the Between Decks
 
@@ -29,7 +29,7 @@ create the Lower Passage
 
   A passage lit by one lamp, with a door for every trade. The Testing Room is north, your own cabin south, the Saloon west, the Galley southwest and the Joint Shop east. A ladder goes up to the Main Deck.
 
-create the passage lamp aka lamp
+create a passage lamp aka lamp
   a thing, singular, scenery
   in the Lower Passage
 
@@ -51,7 +51,7 @@ create the Instrument Store
 
   Shelves of brass and glass, each in its own bed of green cloth. A printed card is pinned to the wall. The Testing Room is south.
 
-create the spare instruments aka shelves, brass, glass
+create some spare instruments aka shelves, brass, glass
   a thing, plural, scenery
   in the Instrument Store
 
@@ -63,7 +63,7 @@ create the Electricians' Cabin
 
   Two bunks and a washstand. The upper bunk is yours. The Chief's papers cover the other, and most of the washstand. The passage is north.
 
-create the Chief's papers aka papers, letters, bunks
+create some Chief's papers aka papers, letters, bunks
   a thing, plural, scenery
   in the Electricians' Cabin
 
@@ -75,7 +75,7 @@ create the Saloon
 
   One long table with a rail round it, so that dinner stays where it is put. The passage is east.
 
-create the long table aka table
+create a long table aka table
   a thing, singular, scenery
   in the Saloon
 
@@ -101,7 +101,7 @@ create the Carpenter's Shop
 
   Sawdust and clean tools. A keg of nails stands under the vice. The Joint Shop is north.
 
-create the vice aka tools, sawdust
+create a vice aka tools, sawdust
   a thing, singular, scenery
   in the Carpenter's Shop
 
@@ -120,7 +120,7 @@ create the Tank Floor
 
   You stand on the cable itself, coiled flat from wall to wall and wet to keep it sound. The hands walk round and round here, lifting each turn as the ship draws it away. The only way out is up.
 
-create the coiled cable aka cable, coil
+create a coiled cable aka cable, coil
   a thing, singular, scenery
   in the Tank Floor
 
@@ -134,13 +134,13 @@ create the Berth Deck
 
   Hammocks in rows, and sea chests under them. A mess shelf hangs on the wall. The Sail Locker is west, the Engine Room is east, and a ladder goes up to the Foredeck.
 
-create the mess shelf aka shelf
+create a mess shelf aka shelf
   a thing, singular of mess shelves, scenery
   in the Berth Deck
 
   It holds eleven tin mugs and hangs from two loops of rope. There is not a nail in it.
 
-create the hammocks aka chests, sea chests
+create some hammocks aka chests, sea chests
   a thing, plural, scenery
   in the Berth Deck
 
@@ -159,7 +159,7 @@ create the Engine Room
 
   Two great cranks go round in the lamplight, and a man with an oil can walks between them as if they were cows. The Berth Deck is west, and the Stokehold is down.
 
-create the cranks aka engines, engine
+create some cranks aka engines, engine
   a thing, plural, scenery
   in the Engine Room
 
@@ -171,19 +171,19 @@ create the Stokehold
 
   Heat, coal, and four men stripped to the waist. They nod to you and go on. The way out is up.
 
-create the coal aka furnaces, stokers
+create a coal aka furnaces, stokers
   a thing, singular of coals, scenery
   in the Stokehold
 
   Forty tons a day. The stokers say it is the only thing aboard that nobody ever asks about.
 
-create the washstand
+create a washstand
   a thing, singular, scenery
   in the Electricians' Cabin
 
   A tin basin and a jug, and a very small piece of soap.
 
-create the first draft aka draft, first letter
+create a first draft aka draft, first letter
   a thing, singular, readable
   in the Electricians' Cabin
 
@@ -195,19 +195,19 @@ create the first draft aka draft, first letter
   phrase draft-text:
     SIRS, I AM ASTONISHED. YOUR CABLE HAS FAILED TWICE IN ONE WEEK, AND I CAN ONLY SUPPOSE THAT IT WAS MADE BY CHILDREN.
 
-create the gallery rail aka gallery, rail, tank
+create a gallery rail aka gallery, rail, tank
   a thing, singular, scenery
   in the Tank Head
 
   The tank goes down below it like a well, forty feet across.
 
-create the oil man aka man, oil can, can
+create an oil man aka man, oil can, can
   a thing, singular of oil men, scenery
   in the Engine Room
 
   He puts one drop of oil where one drop is wanted, and walks on.
 
-create the great tank aka tank, walls
+create a great tank aka tank, walls
   a thing, singular, scenery
   in the Tank Floor
 

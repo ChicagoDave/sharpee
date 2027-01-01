@@ -37,7 +37,7 @@ create the Vault
 
   A vault.
 
-create the crate
+create a crate
   a container, singular
   in the Vault
 

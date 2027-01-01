@@ -197,6 +197,12 @@ export interface EntityBuildContext {
   /** The story locale's singular and plural rules and its name stopwords (ADR-409 D2). */
   readonly singularPluralFacts: SingularPluralFacts;
 
+  /**
+   * The settings of a composition word that take a thing's name: each field's
+   * words, and an empty list for a word whose one setting has no key
+   * (`lockable with the iron key`).
+   */
+  nameSettingsOf(word: string): readonly (readonly string[])[];
   resolveEntityId(ref: NameRef): string | null;
   /** Resolve a name without reporting — for a check whose owner reports the name itself. */
   resolveEntityIdSilent(ref: NameRef): string | null;

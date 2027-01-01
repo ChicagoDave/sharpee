@@ -96,7 +96,7 @@ create the Study
 
   A narrow study.
 
-create the note
+create a note
   a thing, singular, scenery
   in the Study
 

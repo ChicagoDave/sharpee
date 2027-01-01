@@ -22,7 +22,7 @@ create the Shed
 
   A shed.
 
-create the vine
+create a vine
   a thing, singular, scenery, prunable
   states: seedling, flowering, fruiting
   in the Greenhouse
@@ -33,13 +33,13 @@ create the vine
   after the player pruning while the vine is fruiting, once
     award fruited
 
-create the garden shears aka shears
+create a garden shears aka shears
   a thing, singular
   in the Shed
 
   Shears.
 
-create the silver locket aka locket
+create a silver locket aka locket
   a thing, singular
   in the Shed
 
@@ -50,7 +50,7 @@ create the silver locket aka locket
     win locket-found
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Greenhouse
 

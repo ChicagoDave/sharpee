@@ -27,7 +27,7 @@ create the second partner
 
   A partner.
 
-create the gong
+create a gong
   a thing, singular
   in the Ballroom
 
@@ -36,7 +36,7 @@ create the gong
   after the player taking
     the second partner talks to the player
 
-create the bell
+create a bell
   a thing, singular
   in the Ballroom
 
@@ -46,7 +46,7 @@ create the bell
     the second partner talks to Jacqueline
 
 create Jacqueline
-  a person, proper
+  a person
   playable
   starts in the Ballroom
 

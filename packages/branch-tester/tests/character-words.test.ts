@@ -49,14 +49,14 @@ create Alex
   You.
 
 create Alice
-  a person, proper
+  a person
   in the Parlor
   mood calm
 
   Alice.
 
 create Bea
-  a person, proper
+  a person
   in the Parlor
   mood calm
   states: angry, interrupted, calm
@@ -69,7 +69,7 @@ create the porter
 
   A porter.
 
-create the lamp
+create a lamp
   a thing, singular
   in the Parlor
 
@@ -218,7 +218,7 @@ describe.skipIf(!drawingRoom || !existsSync(drawingRoom))('a walk of the drawing
   claim William is held back
     William is interrupted
 `);
-    expect(claims.diagnostics).toEqual([]);
+    expect(claims.diagnostics.map((d) => d.code)).toEqual(['analysis.person-created-with-the']);
     const load = async (): Promise<ClaimsGame> => assembleGame(createStory(compile(source).ir, { seed: 42 }), { seed: 42 });
     const run = await runClaims(claims.ir, normalizeClaimSet(claims.claims, 'test'), load, { seed: 42, maxStates: 60, maxSeconds: 10, maxDepth: 4 });
     expect(run.claims.map(({ name, verdict, depth }) => [name, verdict, depth ?? null])).toEqual([

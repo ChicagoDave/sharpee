@@ -11,7 +11,7 @@ create the Gatehouse
 
   A cold stone gatehouse.
 
-create the rusty winch aka winch
+create a rusty winch aka winch
   a thing, singular
   in the Gatehouse
 

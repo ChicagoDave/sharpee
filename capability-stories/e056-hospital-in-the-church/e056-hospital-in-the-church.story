@@ -165,20 +165,20 @@ create the Nave
   phrase detail while nave-quiet:
     It is quiet. Somebody is asleep and nobody is calling out.
 
-create the box pews aka pew, pews, straw, boards
+create some box pews aka pew, pews, straw, boards
   a thing, plural of box pew, scenery
   in the Nave
 
   White-painted pews with little doors. The numbers of the families are still on them.
 
-create the wounded men aka men, man, coats, blue coats
+create some wounded men aka men, man, coats, blue coats
   a thing, plural of wounded man, scenery
   in the Nave
 
   Boys, mostly. Without the coats you could not say which was which.
 
 create Corporal Hale aka hale
-  a person, proper, stubborn, patient with cup the tin cup
+  a person, stubborn, patient with cup the tin cup
   pronouns he
   in the Nave
   mood angry
@@ -194,13 +194,13 @@ create Corporal Hale aka hale
   phrase detail while Corporal Hale is persuaded:
     Both his hands are on top of the blanket.
 
-create the tin cup
+create a tin cup
   a thing, singular, scenery, medicine-cup, half-owed
   in the Nave
 
   Hale's cup, dented.
 
-create the scalpel
+create a scalpel
   a thing, singular, needed
 
   One of the surgeon's, with an ebony handle.
@@ -209,7 +209,7 @@ create the scalpel
     refuse hale-grips
 
 create Sergeant Maddox aka maddox
-  a person, proper, stubborn, patient with cup the horn cup
+  a person, stubborn, patient with cup the horn cup
   pronouns he
   in the Nave
   mood resigned
@@ -219,13 +219,13 @@ create Sergeant Maddox aka maddox
   on the player talking
     phrase maddox-greets
 
-create the horn cup
+create a horn cup
   a thing, singular, scenery, medicine-cup, whole-owed
   in the Nave
 
   Maddox's cup, cut from a cow's horn. He cannot hold it himself.
 
-create the wrapped hands aka hands, bandages, burns, maddox's hands
+create some wrapped hands aka hands, bandages, burns, maddox's hands
   a thing, plural of wrapped hand, scenery
   in the Nave
   states: covered, seen, explained
@@ -242,32 +242,32 @@ create the Chancel
 
   The communion table has been scrubbed and scrubbed again, and four lamps hang over it. A slate leans on the rail, and the medicine chest stands open beneath it. The vestry is north, the linen room west, and the nave south.
 
-create the communion table aka table, lamps, lamp
+create a communion table aka table, lamps, lamp
   a thing, singular, scenery
   in the Chancel
 
   Good walnut. The grain has gone dark and will stay so.
 
-create the altar rail aka rail
+create an altar rail aka rail
   a thing, singular, scenery
   in the Chancel
 
   Turned walnut, and somebody's crutch is leaning on it.
 
-create the slate aka rule, chalk
+create a slate aka rule, chalk
   a thing, singular, scenery, readable
   in the Chancel
 
   on the player examining, reading
     phrase slate-text
 
-create the medicine chest aka chest
+create a medicine chest aka chest
   a container, singular, scenery
   in the Chancel
 
   Forty glass bottles, nearly all of them empty.
 
-create the morphia packet aka morphia, powders, powder, packet, paper
+create a morphia packet aka morphia, powders, powder, packet, paper
   a thing, singular, needed
   in the medicine chest
   states: undivided, shared
@@ -275,7 +275,7 @@ create the morphia packet aka morphia, powders, powder, packet, paper
   A folded paper with three powders in it. A penknife would halve them.
 
 create Surgeon Pell aka pell, doctor
-  a person, proper, very stubborn
+  a person, very stubborn
   pronouns he
   in the Chancel
   mood resigned
@@ -293,7 +293,14 @@ create Surgeon Pell aka pell, doctor
     change Surgeon Pell to eased
 
 create Finch aka orderly
-  a person, proper, patrol with route [the Chancel, the Nave, the Porch, the Churchyard, the Porch, the Nave] and wait-turns 3
+  a person, patrol with wait-turns 3
+  route
+    the Chancel
+    the Nave
+    the Porch
+    the Churchyard
+    the Porch
+    the Nave
   pronouns he
   in the Chancel
   mood content
@@ -310,26 +317,26 @@ create the Vestry
 
   A closet of a room with a small iron stove going, and pegs where the minister's gowns hung. A linen press takes up the end wall. The chancel is south.
 
-create the iron stove aka stove, fire
+create an iron stove aka stove, fire
   a supporter, singular, scenery
   in the Vestry
   holds 1
 
   A two-lid stove, hot enough to boil water.
 
-create the pegs aka peg
+create some pegs aka peg
   a thing, plural of peg, scenery
   in the Vestry
 
   Empty.
 
-create the gowns aka gown, closet
+create some gowns aka gown, closet
   a thing, plural of gown, scenery
   in the Vestry
 
   Reverend Poole took them away the first night, over his arm, like a man leaving a hotel.
 
-create the kettle
+create a kettle
   a container, singular, needed, fillable, boilable, pourable
   in the Vestry
   states: dry, watered, boiled
@@ -343,13 +350,13 @@ create the kettle
   phrase detail while the kettle is boiled:
     What is in it has boiled brown and smells bitter.
 
-create the altar press aka press
+create an altar press aka press
   a container, singular of altar presses, scenery
   in the Vestry
 
   Where the church keeps its good linen.
 
-create the altar cloth aka cloth, white cloth, flag
+create an altar cloth aka cloth, white cloth, flag
   a thing, singular, needed
   in the altar press
   states, reversible: folded, raised
@@ -377,19 +384,19 @@ create the Linen Room
 
   Shelves of rolled bandage, sorted by width, with a tally pencilled on the edge of every shelf. A tall desk holds the hospital register. The chancel is east.
 
-create the shelves aka shelf, bandage, tally
+create some shelves aka shelf, bandage, tally
   a thing, plural of shelf, scenery
   in the Linen Room
 
   Every roll is accounted for.
 
-create the writing desk aka desk
+create a writing desk aka desk
   a supporter, singular, scenery
   in the Linen Room
 
   A tall desk to stand at.
 
-create the register aka hospital register, book
+create a register aka hospital register, book
   a thing, singular, scenery, readable
   in the Linen Room
   states: mistaken, corrected
@@ -398,26 +405,26 @@ create the register aka hospital register, book
     phrase register-wrong when the register is mistaken
     phrase register-right when the register is corrected
 
-create the penknife aka knife
+create a penknife aka knife
   a thing, singular of penknives, needed
   on the writing desk
 
   A clean two-inch blade.
 
-create the square of lint aka lint, square
+create a square of lint aka lint, square
   a thing, singular of squares of lint, needed
   on the writing desk
 
   A square of scraped linen, clean enough to strain with.
 
-create the writing case aka case, pencil
+create a writing case aka case, pencil
   a thing, singular, needed
   on the writing desk
 
   Paper, a pencil, and a stub of red wax.
 
 create Sister Agathe aka agathe, sister, nun
-  a person, proper, devout, stubborn
+  a person, devout, stubborn
   pronouns she
   in the Linen Room
   mood calm
@@ -452,14 +459,14 @@ create the West Aisle
 
   A narrow aisle under the west windows. Two men lie here, one of them very still and one of them never still. The nave is east.
 
-create the west windows aka windows, window
+create some west windows aka windows, window
   a thing, plural of west window, scenery
   in the West Aisle
 
   Clear glass, and black at this hour. One pane is stuffed with a cap.
 
 create Amos Dunn aka dunn, private, private dunn, jesse laird, laird, jesse
-  a person, proper, very remorseful, accusable, patient with cup the pewter cup
+  a person, very remorseful, accusable, patient with cup the pewter cup
   pronouns he
   in the West Aisle
   mood nervous
@@ -473,7 +480,7 @@ create Amos Dunn aka dunn, private, private dunn, jesse laird, laird, jesse
   on the player talking
     phrase dunn-greets
 
-create the left hand aka palm, left palm, hand, fist
+create a left hand aka palm, left palm, hand, fist
   a thing, singular, scenery
   in the West Aisle
   states: shut, looked-at
@@ -482,14 +489,14 @@ create the left hand aka palm, left palm, hand, fist
     change the left hand to looked-at when the left hand is shut
     phrase palm-smooth
 
-create the pewter cup
+create a pewter cup
   a thing, singular, scenery, medicine-cup, half-owed
   in the West Aisle
 
   Dunn's cup.
 
 create Corporal Rudd aka rudd
-  a person, proper, patient with cup the gourd
+  a person, patient with cup the gourd
   pronouns he
   in the West Aisle
   mood confused
@@ -504,7 +511,7 @@ create Corporal Rudd aka rudd
   phrase detail while Corporal Rudd is cooled:
     His skin is damp and cool, and he looks back at you.
 
-create the gourd
+create a gourd
   a thing, singular, scenery, medicine-cup, none-owed
   in the West Aisle
 
@@ -516,14 +523,14 @@ create the East Aisle
 
   The quiet side. They bring men here when there is nothing more to do for them. A candle burns on the sill. The nave is west.
 
-create the candle aka sill
+create a candle aka sill
   a thing, singular, scenery
   in the East Aisle
 
   It is there so that nobody has to be in the dark.
 
 create Elam Tate aka elam, boy
-  a person, proper, patient with cup the china cup
+  a person, patient with cup the china cup
   pronouns he
   in the East Aisle
   mood calm
@@ -535,7 +542,7 @@ create Elam Tate aka elam, boy
     phrase elam-asks when Elam Tate is waiting
     phrase elam-content when Elam Tate is answered
 
-create the china cup
+create a china cup
   a thing, singular, scenery, medicine-cup, whole-owed
   in the East Aisle
 
@@ -553,13 +560,13 @@ create the Porch
     phrase register-first when the register is mistaken
     win dawn-at-bethel when the register is corrected
 
-create the benches aka bench
+create some benches aka bench
   a thing, plural of bench, scenery
   in the Porch
 
   Stretchers are stacked on them.
 
-create the stair aka stairs
+create a stair aka stairs
   a thing, singular, scenery
   in the Porch
 
@@ -572,13 +579,13 @@ create the Gallery
 
   Backless benches under the roof, and a rail too high to see over sitting down. The enslaved people of the congregation were made to sit up here. A ladder goes up to the belfry, and the stair goes down.
 
-create the backless benches aka bench, benches, ladder
+create some backless benches aka bench, benches, ladder
   a thing, plural of backless bench, scenery
   in the Gallery
 
   Planks on trestles, worn into shallow places.
 
-create the gallery rail aka rail, marks, mark
+create a gallery rail aka rail, marks, mark
   a thing, singular, scenery
   in the Gallery
 
@@ -590,13 +597,13 @@ create the Belfry
 
   A louvred box with a rope and no bell, because the bell went to be a cannon. You can see both picket lines from here, two strings of small fires with the dark creek between them.
 
-create the bell rope aka rope
+create a bell rope aka rope
   a thing, singular, scenery
   in the Belfry
 
   Tied off to a cleat. There is nothing for it to ring.
 
-create the picket fires aka fires, creek
+create some picket fires aka fires, creek
   a thing, plural of picket fire, scenery
   in the Belfry
 
@@ -611,14 +618,14 @@ create the Churchyard
 
   Trampled grass, and a row of pews that somebody has carried out and stacked. The porch is north, the burying ground west, the wagon yard east, and the lane runs south.
 
-create the stacked pews aka stack
+create some stacked pews aka stack
   a thing, plural of stacked pew, scenery
   in the Churchyard
 
   Nine pews. A tenth has been to the cook fire.
 
 create Reverend Poole aka poole, reverend, minister
-  a person, proper, vain, devout, face-keeping
+  a person, vain, devout, face-keeping
   pronouns he
   in the Churchyard
   mood anxious
@@ -656,13 +663,13 @@ create the Burying Ground
 
   Headstones on the near side, and on the far side a long new trench. A gap in the stone wall leads west. The churchyard is east and a shed stands to the south.
 
-create the stone wall aka wall, gap
+create a stone wall aka wall, gap
   a thing, singular, scenery
   in the Burying Ground
 
   Dry stone, waist high. It was built to say who was on which side of it.
 
-create the headstones aka headstone, stones, trench
+create some headstones aka headstone, stones, trench
   a thing, plural of headstone, scenery
   in the Burying Ground
 
@@ -685,13 +692,13 @@ create Beyond the Wall
 
   Outside the churchyard wall the ground is full of low places, each with a fieldstone at its head. The enslaved people of Bethel are buried here. No stone has a name on it. The gap in the wall is east.
 
-create the churchyard wall aka wall, gap
+create a churchyard wall aka wall, gap
   a thing, singular, scenery
   in the Beyond the Wall
 
   The good face of the stone is on the other side.
 
-create the fieldstones aka fieldstone, low places
+create some fieldstones aka fieldstone, low places
   a thing, plural of fieldstone, scenery
   in the Beyond the Wall
 
@@ -703,7 +710,7 @@ create the Dead House
 
   A tool shed. Tonight it holds eleven men under blankets, waiting for the trench. The burying ground is north.
 
-create the blankets aka blanket
+create some blankets aka blanket
   a thing, plural of blanket, scenery
   in the Dead House
 
@@ -717,13 +724,13 @@ create the Wagon Yard
 
   Wheel ruts and one empty ambulance. The church well stands in the middle under a little roof. The wash place is north, the cook fire east, and the churchyard west.
 
-create the well aka bucket, water
+create a well aka bucket, water
   a thing, singular, scenery
   in the Wagon Yard
 
   Sweet water, thank God, and a bucket on a chain.
 
-create the empty ambulance aka ambulance, ruts
+create an empty ambulance aka ambulance, ruts
   a thing, singular, scenery
   in the Wagon Yard
 
@@ -735,20 +742,20 @@ create the Cook Fire
 
   A long fire in a trench with kettles over it, and the end of a pew burning at one side. The wagon yard is west.
 
-create the burning pew aka trench fire, coals
+create a burning pew aka trench fire, coals
   a thing, singular, scenery
   in the Cook Fire
 
   You can still read the number on it: 10.
 
-create the cooking kettles aka kettles, pots, trench
+create some cooking kettles aka kettles, pots, trench
   a thing, plural of cooking kettle, scenery
   in the Cook Fire
 
   Beans in one, and coffee, or something brown, in the rest.
 
 create Josiah aka josiah cole, son
-  a person, proper, curious
+  a person, curious
   pronouns he
   in the Cook Fire
   mood content
@@ -772,14 +779,14 @@ create the Wash Place
 
   Two tubs, a fire, and forty feet of line hung with shirts and bandages. A Union coat is drying at the near end. A path goes north, and the wagon yard is south.
 
-create the tubs aka tub, line, shirts
+create some tubs aka tub, line, shirts
   a thing, plural of tub, scenery
   in the Wash Place
 
   The water in the first tub is pink and in the second is nearly clear.
 
 create Hester Cole aka hester, laundress
-  a person, proper, loyal, remorseful
+  a person, loyal, remorseful
   pronouns she
   in the Wash Place
   mood calm
@@ -792,7 +799,7 @@ create Hester Cole aka hester, laundress
   on the player talking
     phrase hester-greets
 
-create the Union coat aka coat, jacket, lining
+create a Union coat aka coat, jacket, lining
   a thing, singular, scenery
   in the Wash Place
   states: whole-lined, opened
@@ -805,7 +812,7 @@ create the Union coat aka coat, jacket, lining
     move the mother's letter to the player
     phrase letter-found
 
-create the mother's letter aka letter
+create a mother's letter aka letter
   a thing, singular of mother's letters, readable
   states: unread, known
 
@@ -832,7 +839,7 @@ create the Spring Path
 
   A footpath through sweet fern, with the sound of the creek ahead. It runs north to the water and south to the wash place.
 
-create the sweet fern aka fern
+create a sweet fern aka fern
   a thing, singular, scenery
   in the Spring Path
 
@@ -844,13 +851,13 @@ create the Willow Bank
 
   The creek slides by under one old willow. On the other side it is another country, or says it is. The path is south.
 
-create the dark creek aka creek
+create a dark creek aka creek
   a thing, singular, scenery
   in the Willow Bank
 
   Shallow enough to wade. A great many people have.
 
-create the willow aka tree, willow tree
+create a willow aka tree, willow tree
   a thing, singular, scenery, cuttable with the penknife
   in the Willow Bank
 
@@ -860,7 +867,7 @@ create the willow aka tree, willow tree
     move the willow bark to the player
     phrase bark-cut
 
-create the willow bark aka bark
+create a willow bark aka bark
   a thing, singular, needed
 
   Long green strips, wet on the inner side.
@@ -869,7 +876,7 @@ create the willow bark aka bark
     phrase bark-in-cold when the kettle is watered
     phrase bark-in-dry when the kettle is dry
 
-create the willow draught aka draught, medicine
+create a willow draught aka draught, medicine
   a thing, singular, strainable
   states, reversible: rough, clear
 
@@ -891,14 +898,14 @@ create Church Lane
 
   A sunk lane between rail fences, or where rail fences were before the armies needed firewood. The church is north. South, somebody has a small fire.
 
-create the rail fences aka fence, fences, rails
+create some rail fences aka fence, fences, rails
   a thing, plural of rail fence, scenery
   in the Church Lane
 
   Post holes, mostly.
 
 create Corporal Strake aka strake, provost
-  a person, proper, cruel
+  a person, cruel
   pronouns he
   in the Church Lane
   mood suspicious
@@ -916,20 +923,20 @@ create the Picket Post
 
   A rifle pit and a fire the size of a hat. Beyond it, south, the field lies open under the moon as far as the creek. The lane goes north.
 
-create the rifle pit aka pit
+create a rifle pit aka pit
   a thing, singular, scenery
   in the Picket Post
 
   Dug with a bayonet and a plate.
 
-create the open wheat aka field, creek
+create an open wheat aka field, creek
   a thing, singular of open wheats, scenery
   in the Picket Post
 
   Flat, pale, and nowhere in it to hide.
 
 create Private Lund aka lund, picket
-  a person, proper
+  a person
   pronouns he
   in the Picket Post
   mood calm
@@ -946,7 +953,7 @@ create the Open Field
 
   Wheat, or it was. You can feel yourself being looked at from both ends. The bridge is south and the picket's fire is north.
 
-create the wheat
+create a wheat
   a thing, singular, scenery
   in the Open Field
 
@@ -965,13 +972,13 @@ create the Broken Bridge
     change the Broken Bridge to challenged
     phrase who-comes
 
-create the black water aka creek, water
+create a black water aka creek, water
   a thing, singular of black waters, scenery
   in the Broken Bridge
 
   It goes by under the planks without a sound.
 
-create the planks aka plank, bridge
+create some planks aka plank, bridge
   a thing, plural of plank, scenery
   in the Broken Bridge
 
@@ -984,7 +991,7 @@ create the Far Post
   Another rifle pit, another fire the size of a hat. The bridge is north.
 
 create Sergeant Tate aka uncle, tate
-  a person, proper
+  a person
   pronouns he
   in the Far Post
   mood suspicious
@@ -995,7 +1002,7 @@ create Sergeant Tate aka uncle, tate
     phrase tate-on-elam
 
 create Elam's note aka note, message
-  a thing, singular of notes, proper, openable, starts closed
+  a thing, singular of notes, openable, starts closed
 
   Half a sheet, in your pencil and his words.
 
@@ -1015,7 +1022,7 @@ create Elam's note aka note, message
     move the twist of tobacco to the player
     phrase tate-reads
 
-create the twist of tobacco aka twist, tobacco
+create a twist of tobacco aka twist, tobacco
   a thing, singular of twists of tobacco, for-elam
 
   A hard black twist with a tooth mark in it.
@@ -1025,7 +1032,7 @@ create the twist of tobacco aka twist, tobacco
     change Elam Tate to answered
     phrase elam-hears
 
-create the pass
+create a pass
   a thing, singular of passes, readable
 
   on the player examining, reading

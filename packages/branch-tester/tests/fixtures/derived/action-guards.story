@@ -33,21 +33,21 @@ create the Hall
 
   A hall.
 
-create the hush page
+create a hush page
   a thing, singular
   in the Hall
   states: legible, learned
 
   A page.
 
-create the wind
+create a wind
   a thing, singular, scenery
   in the Hall
   states, reversible: calm, howling
 
   The wind.
 
-create the bell
+create a bell
   a thing, singular, scenery, hushable
   in the Hall
   states: unrung, tolling, still
@@ -66,7 +66,7 @@ define phrase bell-hushed
   The bell stills.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

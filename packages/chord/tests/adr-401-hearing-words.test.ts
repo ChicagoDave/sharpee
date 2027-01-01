@@ -35,7 +35,7 @@ create the Cloister
 
   A covered walk.
 
-create the bell
+create a bell
   a thing, singular
   in the Refectory
 
@@ -51,7 +51,7 @@ create the monk
   A novice of the house.
 
 create Brannoc
-  a person, proper, listener
+  a person, listener
   in the Cloister
 
   The prior.
@@ -129,9 +129,9 @@ const errorsOf = (source: string): string[] =>
 const hallExits = (source: string): IRExit[] => compiled(source).entities.find((e) => e.id === 'hall')!.exits;
 
 describe('the approved listing', () => {
-  it('compiles as shown, with no diagnostic', () => {
+  it('compiles as shown, with only the warnings for the monk and the hound', () => {
     const result = compile(REFECTORY);
-    expect(result.diagnostics).toEqual([]);
+    expect(result.diagnostics.map((d) => d.code)).toEqual(['analysis.person-created-with-the', 'analysis.person-created-with-the']);
     const ir = result.ir!;
     expect(ir.uses).toEqual(['action-sounds']);
     expect(ir.entities.find((e) => e.id === 'refectory')!.exits[0].audible).toBe(true);
@@ -156,7 +156,7 @@ describe('`, audible` on an exit', () => {
   it('stands after a door and before `while`', () => {
     const [exit] = hallExits(house({
       hall: '  north to the Study through the oak door, audible while the monk is in the Hall\n',
-      extra: 'create the oak door\n  a door, singular\n  openable\n\n  An oak door.\n\n',
+      extra: 'create an oak door\n  a door, singular\n  openable\n\n  An oak door.\n\n',
     }));
     expect(exit).toMatchObject({ audible: true, via: 'oak-door' });
     expect(exit.condition).toBeDefined();
@@ -218,11 +218,11 @@ describe('`acute-hearing`', () => {
   });
 
   it('leaves everyone else refused a reaction to a sound', () => {
-    expect(errorsOf(person('proper', reaction))).toEqual(['analysis.hearing-not-listener']);
+    expect(errorsOf(person('scenery', reaction))).toEqual(['analysis.hearing-not-listener']);
   });
 
   it('is for people only', () => {
-    expect(errorsOf(house({ extra: 'create the horn\n  a thing, singular, acute-hearing\n  in the Study\n\n  A horn.\n\n' })))
+    expect(errorsOf(house({ extra: 'create a horn\n  a thing, singular, acute-hearing\n  in the Study\n\n  A horn.\n\n' })))
       .toEqual(['analysis.acute-hearing-not-person']);
   });
 
@@ -244,7 +244,7 @@ describe('`use action-sounds`', () => {
 
 describe('`can hear`', () => {
   const when = (condition: string) => house({
-    extra: `define phrase heard\n  Heard.\n\ncreate the clock\n  a thing, singular\n  in the Study\n\n  A clock.\n\n  on every turn while ${condition}\n    phrase heard\n\n`,
+    extra: `define phrase heard\n  Heard.\n\ncreate a clock\n  a thing, singular\n  in the Study\n\n  A clock.\n\n  on every turn while ${condition}\n    phrase heard\n\n`,
   });
 
   it('lowers to its own predicate', () => {

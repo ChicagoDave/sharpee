@@ -1,7 +1,7 @@
 ## Ioane on the wharf and the Deacon in the vestry.
 
 create Ioane aka boy
-  a person, proper, curious
+  a person, curious
   pronouns he
   in the Wharf
   mood cheerful
@@ -25,7 +25,7 @@ define topics for Ioane
     phrase ioane-paddle
 
 create Deacon Sione aka deacon
-  a person, proper, devout, honest
+  a person, devout, honest
   pronouns he
   in the Vestry
   mood calm

@@ -82,13 +82,13 @@ create the Cable Landing aka landing
 
   A plank platform juts out over nothing, with a cable running down from it into white cloud. The basket hangs at the lip and creaks. The guildhall forecourt is north.
 
-create the cable aka wheel
+create a cable aka wheel
   a thing, singular, scenery
   in the Cable Landing
 
   A steel rope as thick as your arm. It goes into the cloud and does not come out anywhere you can see.
 
-create the basket
+create a basket
   a container, singular, scenery
   in the Cable Landing
 
@@ -97,19 +97,19 @@ create the basket
   on the player entering
     refuse basket-not-now
 
-create the wet sock aka sock
+create a wet sock aka sock
   a thing, singular
   in the basket
 
   A man's dress sock, soaked through. The label says: THIS WAS AT A WEDDING.
 
-create the cloud aka clouds, sky, valley
+create a cloud aka clouds, sky, valley
   a thing, singular, scenery
   in the Cable Landing and the Gale Gallery and the Beacon Tower
 
   White, level, and the size of a county. Something is flickering underneath it, to the south.
 
-create the lantern aka lamp
+create a lantern aka lamp
   a thing, singular, light-source, guild-issue, starts unlit
   in the Cable Landing
 
@@ -122,13 +122,13 @@ create the Forecourt
 
   A paved yard under the front of the guildhall. Over the north door the motto is cut in stone, and a weathercock stands on the gutter above it, facing the wall. The cable landing is south.
 
-create the motto
+create a motto
   a thing, singular of mottoes, scenery
   in the Forecourt
 
   WHATEVER YOU ORDERED.
 
-create the weathercock
+create a weathercock
   a thing, singular, scenery
   in the Forecourt
 
@@ -143,13 +143,13 @@ create the Hall of Enquiries aka enquiries
 
   A high cold hall with benches for people who are waiting for weather. A slate gives the day's deliveries. The Counting Room is west, the Forms Office east, and the Cloister Walk north. The front door is south.
 
-create the slate aka deliveries
+create a slate aka deliveries
   a thing, singular, scenery, readable with text "MIST, light, to the Abbey. DELIVERED. FROST, one night, to Sloe Bottom. DELIVERED. STORM, large, to Long Fallow. DELIVERED. The last word has been rubbed out, written in again, and underlined."
   in the Hall of Enquiries
 
   Three deliveries are chalked on it. The third is a storm.
 
-create the benches
+create some benches
   a thing, plural of bench, scenery
   in the Hall of Enquiries
 
@@ -162,19 +162,19 @@ create the Counting Room
 
   Weather is billed from here. A desk the length of a boat is covered in invoices, and every one of them has a paperweight, because of the draughts. The Archive is north and the hall is east.
 
-create the long desk aka desk
+create a long desk aka desk
   a supporter, singular, scenery
   in the Counting Room
 
   Ink, blotters, and a great many paperweights shaped like small dead clouds.
 
-create the invoice
+create an invoice
   a thing, singular, readable with text "To the farmers of LONG FALLOW, in the Barrow valley. One storm, large, with thunder. PAID IN FULL, in small coins."
   on the long desk
 
   A bill for a storm, in a careful copying hand.
 
-create the paperweights aka paperweight
+create some paperweights aka paperweight
   a thing, plural, scenery
   in the Counting Room
 
@@ -186,19 +186,19 @@ create the Archive of Orders aka archive
 
   Shelves of old weather, tied up in tape by year. By the door a tall brass spike holds this week's orders, one on top of another. The Counting Room is south.
 
-create the shelves aka tape
+create some shelves aka tape
   a thing, plural of shelf, scenery
   in the Archive of Orders
 
   Forty years of drizzle, mostly. The good storms are filed separately and have been signed for.
 
-create the brass spike aka spike
+create a brass spike aka spike
   a supporter, singular, scenery
   in the Archive of Orders
 
   A spike for orders that have been dealt with.
 
-create the docket aka order
+create a docket aka order
   a thing, singular, guild-issue, readable with text "ONE STORM, LARGE. For: the farms at Long Fallow. Address for the dials: province FOUR, valley SEVEN, parish TWO."
   on the brass spike
 
@@ -211,19 +211,19 @@ create the Forms Office
 
   A long room cut in half by a counter. On this side there is a mat to stand on and a counter bell. On the other side is everything else. A door north goes to the Stationery Store, and the hall is west.
 
-create the rubber stamp aka stamp
+create a rubber stamp aka stamp
   a thing, singular, scenery
   in the Forms Office
 
   It is on a chain, and the chain is on Umber.
 
-create the counter
+create a counter
   a supporter, singular, scenery
   in the Forms Office
 
   Worn in two places, where elbows go.
 
-create the mat
+create a mat
   a thing, singular, scenery
   in the Forms Office
 
@@ -235,13 +235,13 @@ create the Stationery Store aka store
 
   A narrow closet lined with pigeonholes, each with its own form and its own smell of paste. The labels run from A, Abatement, to Z, Zephyrs, Loss Of. The office is south.
 
-create the pigeonholes aka pigeonhole, labels
+create some pigeonholes aka pigeonhole, labels
   a supporter, plural, scenery
   in the Stationery Store
 
   Most of them are full. R, Recall, has a cobweb over it and one form inside, since nobody here has ever sent a thing to the wrong place.
 
-create the recall form aka form
+create a recall form aka form
   a thing, singular
   on the pigeonholes
   states: blank, signed, stamped
@@ -264,7 +264,7 @@ create the Cloister Walk aka walk
 
   A covered walk round a square of grass that gets exactly the rain it needs. The refectory is west and your own rain loft is east. The Winding Stair starts at the north side, and the hall is south.
 
-create the grass
+create a grass
   a thing, singular, scenery
   in the Cloister Walk
 
@@ -277,19 +277,19 @@ create the Refectory
 
   One long table, laid for people who have all found reasons not to be here. The message pipe over the hearth is dripping. The kitchen is west and the walk is east.
 
-create the table
+create a table
   a supporter, singular, scenery
   in the Refectory
 
   Twenty places, and twenty napkins folded like fair-weather clouds.
 
-create the oatcake
+create an oatcake
   a thing, singular, edible
   on the table
 
   A dry oatcake, of the sort that is good for you.
 
-create the message pipe aka pipe
+create a message pipe aka pipe
   a thing, singular, scenery
   in the Refectory and the Cable Landing and the Forecourt and the Hall of Enquiries and the Counting Room and the Archive of Orders and the Forms Office and the Stationery Store and the Cloister Walk and the Kitchen and the Snow Cellar and the Airing Cupboard and the Rain Loft and the Cistern and the Winding Stair and the Upper Landing and the Guildmaster's Study and the Rope Walk and the Knot Room and the Sending Room and the Listening Room
 
@@ -303,13 +303,13 @@ create the Kitchen
 
   Copper pans, a scrubbed floor, and an iron range going like a furnace. A low door north is the Airing Cupboard, and steps go down to the Snow Cellar. The refectory is east.
 
-create the pans aka pan
+create some pans aka pan
   a thing, plural, scenery
   in the Kitchen
 
   You could comb your hair in any of them.
 
-create the iron range aka range, stove
+create an iron range aka range, stove
   a supporter, singular, scenery
   in the Kitchen
 
@@ -321,7 +321,7 @@ create the Snow Cellar
 
   A stone vault where last winter is kept for the summer trade. A snowdrift fills the far end, clean and blue. The steps go up to the kitchen.
 
-create the snowdrift aka snow, drift
+create a snowdrift aka snow, drift
   a thing, singular, scenery
   in the Snow Cellar
 
@@ -336,13 +336,13 @@ create the Airing Cupboard aka cupboard
 
   A closet with a warm pipe running round it, just big enough to stand in. Slatted racks hold the guild's linen and a few small clouds that got damp. It is as warm as a sleeping cat. The kitchen is south.
 
-create the slatted rack aka rack, racks
+create a slatted rack aka rack, racks
   a supporter, singular, scenery
   in the Airing Cupboard
 
   Warm wood. There is a space on it about the size of a jar.
 
-create the small clouds aka linen
+create some small clouds aka linen
   a thing, plural, scenery
   in the Airing Cupboard
 
@@ -355,19 +355,19 @@ create the Rain Loft aka loft
 
   Your workshop is a slope-roofed room with one good window, a bench and a row of sieves graded by drop. A ladder goes down to the Cistern, and the walk is west.
 
-create the workbench aka bench
+create a workbench aka bench
   a supporter, singular, scenery
   in the Rain Loft
 
   Yours. It has rings on it from other jars.
 
-create the sieves
+create some sieves
   a thing, plural of sieve, scenery
   in the Rain Loft
 
   Mizzle, drizzle, shower. There is a hook for a fourth sieve and you have never been given one.
 
-create the rain jar aka jar
+create a rain jar aka jar
   a thing, singular, guild-issue, warmable
   on the workbench
   states, reversible: empty, snowy, rainy
@@ -389,7 +389,7 @@ create the rain jar aka jar
     change the rain jar to rainy
     phrase jar-rains
 
-create the handbook aka book
+create a handbook aka book
   a thing, singular, guild-issue, readable with text "The Journeyman's Handbook. Consult it about snow, knots, dials, forms or the beacon."
   on the workbench
 
@@ -402,7 +402,7 @@ define topics for the handbook
   about "forms", "recall", "form": phrase book-forms
   about "beacon", "light", "lamp": phrase book-beacon
 
-create the oilskin aka coat
+create an oilskin aka coat
   a thing, singular, wearable
   in the Rain Loft
 
@@ -414,7 +414,7 @@ create the Cistern
 
   A round brick tank that should have a foot of rain in it. It has a puddle and a frog. The storm took the rest along with it when it left. The ladder goes up to your loft.
 
-create the frog aka puddle
+create a frog aka puddle
   a thing, singular, scenery
   in the Cistern
 
@@ -442,19 +442,19 @@ create the Guildmaster's Study aka study
 
   A carpet, a fire, and a great many framed letters of thanks. The desk is placed so that the light comes from behind it. The door is east.
 
-create the framed letters aka letters, thanks
+create some framed letters aka letters, thanks
   a thing, plural, scenery
   in the Guildmaster's Study
 
   Forty of them, all polite. One is from a man thanking the guild for stopping.
 
-create the writing desk aka desk
+create a writing desk aka desk
   a supporter, singular, scenery
   in the Guildmaster's Study
 
   Nothing is on it that might be asked about, except a pair of spectacles.
 
-create the spectacles
+create some spectacles
   a thing, plural, scenery
   in the Guildmaster's Study
 
@@ -468,7 +468,7 @@ create the Rope Walk
 
   A long, low room where cord is made for the wind-keepers. A verse is painted along the wall in letters a foot high. The Knot Room is east, a door north says GALLERY, and the landing is west.
 
-create the painted verse aka verse, wall
+create a painted verse aka verse, wall
   a thing, singular, scenery, readable with text "Untie the SOFT one, let her go. The STEADY next, to learn to blow. The STRONG one last, and stand down low."
   in the Rope Walk
 
@@ -480,13 +480,13 @@ create the Knot Room
 
   Cords hang from every beam, hundreds of them, knotted at intervals and all stirring a little, though the air is still. The Rope Walk is west.
 
-create the paper tags aka tags, names
+create some paper tags aka tags, names
   a thing, plural, scenery
   in the Knot Room
 
   "Gerald." "Small Westerly." "Do Not Shake."
 
-create the hanging cords aka cords, beams
+create some hanging cords aka cords, beams
   a thing, plural, scenery
   in the Knot Room
 
@@ -498,7 +498,7 @@ create the Gale Gallery aka gallery
 
   An open balcony on the north face, with a rail and no glass. The cloud lies below you, solid from here to the south. Anything let go here goes a long way. The Rope Walk is south.
 
-create the rail
+create a rail
   a thing, singular, scenery
   in the Gale Gallery
 
@@ -513,7 +513,7 @@ create the Sending Room
 
   A square room full of brass. In the middle a glass case covers the three sending dials, and a needle as long as a fishing rod points at a map on the wall. The Listening Room is west, the landing is south, and a stair goes up into the dark.
 
-create the needle aka map
+create a needle aka map
   a thing, singular, scenery
   in the Sending Room
 
@@ -524,18 +524,18 @@ create the needle aka map
   phrase detail while not dials-right:
     It points somewhere that is not Long Fallow.
 
-create the glass case aka case
+create a glass case aka case
   a container, singular, scenery, openable, transparent, lockable with the brass key, starts locked
   in the Sending Room
 
   Thick glass, with a brass lock.
 
-create the brass key aka key
+create a brass key aka key
   a thing, singular, guild-issue
 
   A small brass key with a paper tag: DIALS. SIGNED FOR.
 
-create the province dial
+create a province dial
   a thing, singular, scenery, sending-dial, settable
   in the glass case
   states, reversible: one, two, three, four, five, six, seven, eight, nine
@@ -569,7 +569,7 @@ create the province dial
   on the player setting to nine
     change the province dial to nine
 
-create the valley dial
+create a valley dial
   a thing, singular, scenery, sending-dial, settable
   in the glass case
   states, reversible: one, two, three, four, five, six, seven, eight, nine
@@ -603,7 +603,7 @@ create the valley dial
   on the player setting to nine
     change the valley dial to nine
 
-create the parish dial
+create a parish dial
   a thing, singular, scenery, sending-dial, settable
   in the glass case
   states, reversible: one, two, three, four, five, six, seven, eight, nine
@@ -651,7 +651,7 @@ create the Listening Room
 
   A small padded room, quite dark blue. The mouth of a great horn comes out of the wall at the height of your face, and through it you can hear the weather wherever the weather is. The Sending Room is east.
 
-create the great horn aka horn
+create a great horn aka horn
   a thing, singular, scenery
   in the Listening Room
 
@@ -672,7 +672,7 @@ create the Beacon Tower aka tower
 
   The top of the house is a ring of windows round one enormous lamp. Cloud goes away from you in every direction. The stair is below.
 
-create the beacon
+create a beacon
   a thing, singular, scenery, light-source, rain-burning, starts unlit
   in the Beacon Tower
   states: dry, filled
@@ -774,7 +774,7 @@ extend action pushing
 remove from action attacking
   strike the target
 
-create the counter bell aka bell
+create a counter bell aka bell
   a thing, singular, scenery, summoning, ringable
   on the counter
 
@@ -794,7 +794,7 @@ define trait summoning
 ## Umber: the bell first, then the paper.
 
 create Umber aka clerk, clerk umber
-  a person, proper, stubborn, honest
+  a person, stubborn, honest
   pronouns he
   in the Forms Office
   mood calm
@@ -838,7 +838,7 @@ define topics for Umber
 ## Hale: he will sign for the wind's fault and never for his own.
 
 create Hale aka guildmaster, guildmaster hale
-  a person, proper, very vain, stubborn, proud
+  a person, very vain, stubborn, proud
   pronouns he
   in the Guildmaster's Study
   mood calm
@@ -906,7 +906,7 @@ define topics for Hale
     change Hale to guarded when Hale is offended
 
 create Osk aka boy, page
-  a person, proper, cowardly, hands-full
+  a person, cowardly, hands-full
   pronouns he
   in the Guildmaster's Study
   mood nervous
@@ -923,7 +923,7 @@ define topics for Osk
   about "storm", "wind", "blame": phrase osk-wind
   about "ink", "inkwell": phrase osk-ink
 
-create the inkwell aka ink
+create an inkwell aka ink
   a thing, singular of inkwells, scenery
   in the Guildmaster's Study
 
@@ -932,7 +932,7 @@ create the inkwell aka ink
 ## Tansy: she lends the cord to somebody who thinks the winds mind.
 
 create Tansy
-  a person, proper, loyal, honest, hands-full
+  a person, loyal, honest, hands-full
   pronouns she
   in the Knot Room
   mood nervous
@@ -990,7 +990,7 @@ define trait wind-knot
 
 ## One cord, three winds. How far the untying has got is a fact about the cord.
 
-create the knotted cord aka cord
+create a knotted cord aka cord
   a supporter, singular, guild-issue
   states, reversible: bound, softened, steadied, spent
 
@@ -1003,7 +1003,7 @@ create the knotted cord aka cord
   phrase detail while the knotted cord is spent:
     It is only string now.
 
-create the white knot
+create a white knot
   a thing, singular, scenery, wind-knot
   on the knotted cord
 
@@ -1017,7 +1017,7 @@ create the white knot
     phrase knot-is-out when the knotted cord is not bound
     change the knotted cord to softened when the knotted cord is bound
 
-create the grey knot
+create a grey knot
   a thing, singular, scenery, wind-knot
   on the knotted cord
 
@@ -1032,7 +1032,7 @@ create the grey knot
     phrase winds-snap-back when the knotted cord is bound
     change the knotted cord to steadied when the knotted cord is softened
 
-create the black knot
+create a black knot
   a thing, singular, scenery, wind-knot
   on the knotted cord
 
@@ -1050,7 +1050,7 @@ create the black knot
     change the knotted cord to spent when the knotted cord is steadied
 
 create Bessamy aka cook
-  a person, proper, generous, hands-full
+  a person, generous, hands-full
   pronouns she
   in the Kitchen
   mood content

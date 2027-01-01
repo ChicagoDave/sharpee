@@ -1,7 +1,7 @@
 ## The people of the ship.
 
 create Chief Whitlock aka chief, whitlock
-  a person, proper, very vain, impulsive, loyal, blameless
+  a person, very vain, impulsive, loyal, blameless
   pronouns he
   in the Testing Room
   mood calm
@@ -39,7 +39,7 @@ define topics for Chief Whitlock
     phrase whitlock-on-operator
 
 create Miss Farrow aka farrow
-  a person, proper, honest, curious, blameless
+  a person, honest, curious, blameless
   pronouns she
   in the Testing Room
   mood calm
@@ -100,7 +100,7 @@ define topics for Miss Farrow
     phrase farrow-on-nail
 
 create Splicer Doyle aka doyle, splicer
-  a person, proper, loyal, remorseful, blameless
+  a person, loyal, remorseful, blameless
   pronouns he
   in the Joint Shop
   mood calm
@@ -150,7 +150,7 @@ define topics for Splicer Doyle
     phrase doyle-on-compound
 
 create Captain Orde aka captain, orde
-  a person, proper, honest, stubborn, blameless
+  a person, honest, stubborn, blameless
   pronouns he
   in the Bridge
   mood calm
@@ -212,7 +212,7 @@ define topics for Captain Orde
     phrase orde-on-men
 
 create Tolley
-  a person, proper, generous, to-blame
+  a person, generous, to-blame
   pronouns he
   in the Tank Floor
   mood content

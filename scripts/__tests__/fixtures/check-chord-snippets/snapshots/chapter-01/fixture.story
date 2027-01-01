@@ -18,7 +18,7 @@ create the Scullery
 
   A scullery.
 
-create the jar
+create a jar
   a thing, singular
   in the Pantry
 

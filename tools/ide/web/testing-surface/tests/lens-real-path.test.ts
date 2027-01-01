@@ -113,7 +113,7 @@ describe.skipIf(!available)('the lens tier from a real run of the scullery test 
     }
     writeFileSync(copied, lines.join('\n'));
     expect(lines[45 - 1]).toBe('  a thing, singular of mice');
-    expect(lines[50 - 1]).toBe('create the onions aka bunches, bunch');
+    expect(lines[50 - 1]).toBe('create some onions aka bunches, bunch');
 
     const second = await spawnCli([devkitCli, 'test', copied, '--tree', '--json'], copy);
     const after = createRunState();

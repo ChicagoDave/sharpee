@@ -98,7 +98,7 @@ create the Yard
 
   A yard.
 
-create the gates
+create some gates
   a thing, scenery, plural
   in the Yard
 
@@ -107,7 +107,7 @@ create the gates
   on the player entering while hunted
     refuse gates-locked
 
-create the sedan chair
+create a sedan chair
   a supporter, singular, enterable
   in the Yard
 

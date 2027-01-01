@@ -37,7 +37,7 @@ create the Reef
 
   Coral under a foot of water, and the wreck it made.
 
-create the Marigold aka ship, barque
+create a Marigold aka ship, barque
   a vehicle, singular
   in the Sargasso at 20, 20
   movement: open
@@ -59,7 +59,7 @@ create the Marigold aka ship, barque
     120 to 180 degrees: furled 6 turns, reefed 2 turns, full 1 turn
     calm: stopped
 
-create the weather glass aka glass
+create a weather glass aka glass
   a thing, singular, pushable
   in the Marigold
 
@@ -72,7 +72,7 @@ create the weather glass aka glass
 define phrase glass-tapped
   The glass falls; the wind backs into the southwest.
 
-create the capstan
+create a capstan
   a thing, singular, pushable
   in the Marigold
 

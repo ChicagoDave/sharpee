@@ -127,7 +127,7 @@ create the Camp
 
   A camp.
 
-create the badger
+create a badger
   a thing, singular
   in the Camp
   states, reversible: tame, feral
@@ -139,7 +139,7 @@ create the badger
     change the badger to feral
     phrase taken-wild
 
-create the vole
+create a vole
   a thing, singular
   in the Camp
 
@@ -148,38 +148,38 @@ create the vole
   on the player taking, once
     phrase taken-wild
 
-create the stoat
+create a stoat
   a thing, singular, skittish
   in the Camp
 
   A stoat.
 
-create the weasel
+create a weasel
   a thing, singular, shy
   in the Camp
 
   A weasel.
 
-create the ferret
+create a ferret
   a thing, singular, poddable
   in the Camp
 
   A ferret.
 
-create the marten
+create a marten
   a thing, singular, prickly
   in the Camp
 
   A marten.
 
-create the shrew
+create a shrew
   a thing, singular, poddable
   perky
   in the Camp
 
   A shrew.
 
-create the flag
+create a flag
   a thing, singular, wavable
   in the Camp
 

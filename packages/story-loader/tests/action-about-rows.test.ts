@@ -99,7 +99,7 @@ create the Yard
 
   west to the Chapel
 
-create the altar
+create an altar
   a thing, singular
   in the Chapel
 

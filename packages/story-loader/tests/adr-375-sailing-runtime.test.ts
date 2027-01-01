@@ -37,7 +37,7 @@ create Port Royal
 
   The port.
 
-create the Marigold aka ship, barque
+create a Marigold aka ship, barque
   a vehicle, singular
   in the Sargasso at 20, 20
   movement: open
@@ -59,7 +59,7 @@ create the Marigold aka ship, barque
     120 to 180 degrees: furled 6 turns, reefed 2 turns, full 1 turn
     calm: stopped
 
-create the dinghy
+create a dinghy
   a vehicle, singular
   in the Sargasso at 20, 21
   movement: open
@@ -73,7 +73,7 @@ create the dinghy
 
   A dinghy.
 
-create the weather glass aka glass
+create a weather glass aka glass
   a thing, singular, pushable
   in the Marigold
 
@@ -82,7 +82,7 @@ create the weather glass aka glass
   on the player pushing
     set the Sargasso's wind to southwest
 
-create the capstan
+create a capstan
   a thing, singular, pushable
   in the Marigold
 
@@ -91,7 +91,7 @@ create the capstan
   on the player pushing
     set the Marigold's sails to full
 
-create the tug aka tugboat
+create a tug aka tugboat
   a vehicle, singular
   in the Sargasso at 10, 10
   movement: open
@@ -107,7 +107,7 @@ create the tug aka tugboat
     0 to 180 degrees: 1 turn
     calm: stopped
 
-create the whistle
+create a whistle
   a thing, singular, pushable
   in the Marigold
 
@@ -116,7 +116,7 @@ create the whistle
   on the player pushing
     start the tug heading 135 degrees
 
-create the bell
+create a bell
   a thing, singular, pushable
   in the Marigold
 

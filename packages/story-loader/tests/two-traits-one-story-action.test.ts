@@ -83,44 +83,44 @@ create the Gallery
 
   A gallery.
 
-create the great lantern aka lantern
+create a great lantern aka lantern
   a container, singular, scenery, light-source, starts unlit, ${traits}
   in the Gallery
 
   A lantern.
 
-create the glass lens aka lens
+create a glass lens aka lens
   a thing, singular
   in the Gallery
 
   A lens.
 
-create the hand lamp aka lamp
+create a hand lamp aka lamp
   a thing, singular, light-source, starts unlit, wick
   in the Gallery
 
   A lamp.
 
-create the censer
+create a censer
   a thing, singular, light-source, starts unlit, chime, ember
   in the Gallery
 
   A censer.
 
-create the brass plate aka plate
+create a brass plate aka plate
   a thing, singular, rub-warm
   in the Gallery
 
   A plate.
 
-create the stone
+create a stone
   a thing, singular
   in the Gallery
 
   A stone.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Gallery
 

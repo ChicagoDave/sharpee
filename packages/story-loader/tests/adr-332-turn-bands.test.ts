@@ -53,7 +53,7 @@ create Bea
 
   A watcher.
 
-create the stone
+create a stone
   a thing, singular
   in the Camp
 

@@ -105,7 +105,7 @@ describe('define sound: heard lines (GH #713)', () => {
 describe('emit: an event name is one word (GH #713)', () => {
   const rope = (emitLine: string) =>
     [
-      'create the rope',
+      'create a rope',
       '  a thing, singular, scenery, pullable',
       '  in the Belfry',
       '',

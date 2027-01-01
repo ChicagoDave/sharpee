@@ -236,14 +236,14 @@ create the Causeway Road
   phrase detail while not wagon-through:
     An ambulance wagon is drawn up on the verge, its horse steaming in the cold.
 
-create the ambulance wagon aka ambulance, wagon, tailboard
+create an ambulance wagon aka ambulance, wagon, tailboard
   a supporter, singular, scenery
   in the Causeway Road
 
   A black wagon with a white cross on the canvas. Its tailboard is down, and
   a boy lies inside under a rug.
 
-create the horse
+create a horse
   a thing, singular, scenery
   in the Causeway Road
 
@@ -257,7 +257,7 @@ create the boy aka patient, wilf, child
   He is about nine, and the colour of candle wax. He looks at your spanner
   with interest.
 
-create the stone bottle aka hot-water bottle, bottle
+create a stone bottle aka hot-water bottle, bottle
   a thing, singular, hot-bottle
   on the ambulance wagon
   states, reversible: cold, hot
@@ -278,20 +278,20 @@ create the Toll House
   One small room with a hatch on the road. The clerk has gone home, and left
   a shelf of ledgers, a stool, and a bill spike on the counter.
 
-create the counter aka shelf, stool, ledgers, ledger
+create a counter aka shelf, stool, ledgers, ledger
   a thing, singular, scenery
   in the Toll House
 
   Tolls, mostly. Nothing has crossed since six this morning, and the last line
   in the ledger says so.
 
-create the bill spike aka spike
+create a bill spike aka spike
   a supporter, singular, scenery
   in the Toll House
 
   An iron spike on a wooden foot, for paid bills.
 
-create the scrap ticket aka ticket, receipt, weighbridge ticket
+create a scrap ticket aka ticket, receipt, weighbridge ticket
   a thing, singular, readable
   on the bill spike
 
@@ -303,13 +303,13 @@ create the scrap ticket aka ticket, receipt, weighbridge ticket
   on the player giving
     refuse ticket-worth-keeping
 
-create the grey blanket aka blanket
+create a grey blanket aka blanket
   a thing, singular
   in the Toll House
 
   The toll clerk's own, by the smell of pipe smoke.
 
-create the kerbstone aka kerb, stone, doorstop
+create a kerbstone aka kerb, stone, doorstop
   a thing, singular, ballast, needed
   in the Toll House
 
@@ -339,7 +339,7 @@ create the Master's Office
   A tidy desk, a barometer, and a wall of framed certificates. A narrow stair
   goes up to the master's own rooms. The approach is south.
 
-create the certificates aka desk, barometer, certificate
+create some certificates aka desk, barometer, certificate
   a thing, plural, scenery
   in the Master's Office
 
@@ -353,13 +353,13 @@ create the Master's Parlour
   A single armchair faces a cold grate. The only fine thing in the room is a
   tall clock against the wall, and it has stopped at ten past six.
 
-create the armchair aka chair, grate
+create an armchair aka chair, grate
   a thing, singular, scenery
   in the Master's Parlour
 
   One chair, one cup, one plate.
 
-create the tall clock aka clock, case, longcase clock, clock case
+create a tall clock aka clock, case, longcase clock, clock case
   a container, singular, scenery, openable, starts closed
   in the Master's Parlour
 
@@ -369,13 +369,13 @@ create the tall clock aka clock, case, longcase clock, clock case
   after the player opening
     phrase clock-opened when the brass wheel is in the tall clock
 
-create the thumbprint aka grease, print
+create a thumbprint aka grease, print
   a thing, singular, scenery
   in the Master's Parlour
 
   Gear grease. You have the same on your own cuffs.
 
-create the brass wheel aka brass gear, clock weight
+create a brass wheel aka brass gear, clock weight
   a thing, singular, needed
   in the tall clock
 
@@ -409,7 +409,7 @@ create the Bridge Walk
   phrase detail while wagon-through:
     The leaf lies flat, and the road runs on across the river.
 
-create the leaf aka bridge, drawbridge, span
+create a leaf aka bridge, drawbridge, span
   a thing, singular of leaves, scenery
   in the Bridge Walk
 
@@ -426,13 +426,13 @@ create the Control Cabin
   From here you can see both ends of the trouble at once. The ladder goes
   down.
 
-create the brass label aka label, brass plate
+create a brass label aka label, brass plate
   a thing, singular, scenery
   in the Control Cabin
 
   [center:PULL to raise][center:PUSH to lower]
 
-create the great lever aka lever, handle, quadrant
+create a great lever aka lever, handle, quadrant
   a thing, singular, scenery
   in the Control Cabin
 
@@ -455,44 +455,44 @@ create the great lever aka lever, handle, quadrant
   after the player pushing
     phrase leaf-already-down when wagon-through
 
-create the river water aka river, tide, grey water
+create a river water aka river, tide, grey water
   a thing, singular of river waters, scenery
   in the River Steps and the Landing Stage and the Towpath and the Bridge Walk and the Control Cabin
 
   Brown and quick, and half of it salt.
 
-create the iron ladder aka ladder, ladders
+create an iron ladder aka ladder, ladders
   a thing, singular, scenery
   in the Bridge Walk and the Control Cabin and the Engine Room and the Gear Loft and the Pit Gallery and the Counterweight Pit
 
   Iron rungs, worn bright in the middle.
 
-create the flood bank aka bank, fields, wet fields, verge
+create a flood bank aka bank, fields, wet fields, verge
   a thing, singular, scenery
   in the Causeway Road
 
   The road is the only dry thing in sight.
 
-create the hatch
+create a hatch
   a thing, singular of hatches, scenery
   in the Toll House
 
   Shut, with a card in it that says CLOSED.
 
-create the brick ramp aka ramp, slope, brick house
+create a brick ramp aka ramp, slope, brick house
   a thing, singular, scenery
   in the Approach
 
   Swept that morning, like everything of Mr Sallow's that can be seen from the
   road.
 
-create the narrow stair aka stair, stairs
+create a narrow stair aka stair, stairs
   a thing, singular, scenery
   in the Master's Office
 
   Twelve steps, and a strip of carpet.
 
-create the wet steps aka steps, rail
+create some wet steps aka steps, rail
   a thing, plural of wet step, scenery
   in the Bridge Walk and the River Steps and the Landing Stage
 
@@ -500,7 +500,7 @@ create the wet steps aka steps, rail
 
 ## The works.
 
-create the chimney aka cinders, smoke
+create a chimney aka cinders, smoke
   a thing, singular, scenery
   in the Yard
 
@@ -512,37 +512,37 @@ create the chimney aka cinders, smoke
   phrase detail while the firebox is not lit:
     There is no smoke.
 
-create the tin roof aka roof, leak
+create a tin roof aka roof, leak
   a thing, singular of tin roofs, scenery
   in the Coal Store
 
   A slow drip falls from it, straight on to the slack.
 
-create the sooty window aka window
+create a sooty window aka window
   a thing, singular, scenery
   in the Workshop
 
   You could write your name on it.
 
-create the brass cock aka cock, tap
+create a brass cock aka cock, tap
   a thing, singular, scenery
   in the Boiler Room
 
   It draws hot water, when there is any.
 
-create the rake
+create a rake
   a thing, singular, scenery
   in the Boiler Room
 
   It is Edie Crank's, and nobody else's.
 
-create the brickwork aka niche, drips
+create a brickwork aka niche, drips
   a thing, singular of brickworks, scenery
   in the Middle Tunnel
 
   Old, wet, and well laid.
 
-create the daylight aka brick well, well
+create a daylight aka brick well, well
   a thing, singular, scenery
   in the Chain Well
 
@@ -561,7 +561,7 @@ create the Yard
   wall to the southwest. A rain butt stands under a downpipe. The road is
   up the slope to the north.
 
-create the rain butt aka butt, rainwater, downpipe
+create a rain butt aka butt, rainwater, downpipe
   a thing, singular, scenery, water-source
   in the Yard
 
@@ -574,25 +574,25 @@ create the Coal Store
   Two bays of coal under a tin roof. The dry bay is heaped with hard black
   steam coal. The other has a leak above it, and holds nothing but slack.
 
-create the coal heap aka heap, bay, bays, heaps
+create a coal heap aka heap, bay, bays, heaps
   a thing, singular, scenery
   in the Coal Store
 
   There is enough here for the winter. A shovelful is all the fire needs.
 
-create the shovelful of steam coal aka steam coal, coal
+create a shovelful of steam coal aka steam coal, coal
   a thing, singular of shovelfuls of steam coal, fuel, needed
   in the Coal Store
 
   Hard, bright lumps that would burn hot and clean.
 
-create the shovelful of slack aka slack, wet slack, coal dust
+create a shovelful of slack aka slack, wet slack, coal dust
   a thing, singular of shovelfuls of slack, fuel, needed
   in the Coal Store
 
   Wet black dust, half of it on its way to being mud.
 
-create the iron block aka block
+create an iron block aka block
   a thing, singular, ballast, needed
   in the Coal Store
 
@@ -606,13 +606,13 @@ create the Pump House
   A brick hut over a well shaft. A long-handled pump draws straight from the
   river, and the floor is white with dried salt.
 
-create the river pump aka pump, salt
+create a river pump aka pump, salt
   a thing, singular, scenery, water-source
   in the Pump House
 
   It brings up river water, and at Marl the river is half sea.
 
-create the bucket aka pail, water
+create a bucket aka pail, water
   a thing, singular, pail, needed
   in the Pump House
   states, reversible: dry, sweet, brackish
@@ -637,19 +637,19 @@ create the Workshop
   outline on the wall where it ought to hang, and most things are elsewhere.
   A door leads north to the pattern store.
 
-create the workbench aka bench, vice, outlines, outline
+create a workbench aka bench, vice, outlines, outline
   a supporter, singular, scenery
   in the Workshop
 
   The bench is scarred, but swept. Someone here cares about it.
 
-create the lantern aka lamp
+create a lantern aka lamp
   a thing, singular, light-source with the matches, starts unlit, needed
   on the workbench
 
   A tin hand lantern with a full reservoir.
 
-create the small iron wheel aka small wheel, iron gear
+create a small iron wheel aka small wheel, iron gear
   a thing, singular, needed
   on the workbench
 
@@ -663,7 +663,7 @@ create the small iron wheel aka small wheel, iron gear
     phrase small-wheel-on when train-short
     phrase train-complete when train-right
 
-create the anvil
+create an anvil
   a thing, singular, ballast, needed
   in the Workshop
 
@@ -677,13 +677,13 @@ create the Pattern Store
   clockmaker's number on it. Most of the spares they were cast from have been
   used.
 
-create the wooden patterns aka patterns, pattern, shelves, shelf
+create some wooden patterns aka patterns, pattern, shelves, shelf
   a thing, plural of wooden pattern, scenery
   in the Pattern Store
 
   A bridge in kit form, carved in yellow pine.
 
-create the new brass aka spare brass, shell, spare
+create a new brass aka spare brass, shell, spare
   a thing, singular of new brasses, needed
   in the Pattern Store
 
@@ -717,7 +717,7 @@ create the Boiler Room
   at knee height, a feed tank with an open top, and a brass pressure gauge.
   The engine room is east and the yard west.
 
-create the boiler aka steam
+create a boiler aka steam
   a thing, singular, scenery
   in the Boiler Room
   states, reversible: idle, raising, steaming, smothered, foaming
@@ -750,7 +750,7 @@ define timer raking for the boiler
   sulking
     The gauge goes nowhere useful. Edie Crank reaches for her rake.
 
-create the pressure gauge aka gauge
+create a pressure gauge aka gauge
   a thing, singular, scenery
   in the Boiler Room
 
@@ -769,7 +769,7 @@ create the pressure gauge aka gauge
       when foaming
         phrase gauge-foaming
 
-create the firebox aka fire, grate, firebox door
+create a firebox aka fire, grate, firebox door
   a container, singular, scenery, light-source with the matches, starts unlit
   in the Boiler Room
   holds 2
@@ -793,7 +793,7 @@ create the firebox aka fire, grate, firebox door
     restart the boiler's climb when charge-good
     restart the boiler's raking when not charge-good
 
-create the feed tank aka tank
+create a feed tank aka tank
   a thing, singular, scenery, tank-like
   in the Boiler Room
   states, reversible: dry, sweet, brackish
@@ -825,21 +825,21 @@ create the Engine Room
   phrase detail while not engine-turning:
     Nothing here is moving.
 
-create the engine aka cylinder, flywheel
+create an engine aka cylinder, flywheel
   a thing, singular, scenery
   in the Engine Room
 
   Forty horsepower and a coat of green paint. A steam valve on its flank lets
   the steam in.
 
-create the shaft
+create a shaft
   a thing, singular, scenery
   in the Engine Room and the Pit Gallery and the West Tunnel and the Middle Tunnel and the East Tunnel
 
   A steel shaft as thick as your thigh. It carries the turning from the engine
   through three bearings, and up again to the loft.
 
-create the steam valve aka valve
+create a steam valve aka valve
   a thing, singular, scenery, openable, starts closed
   in the Engine Room
 
@@ -857,7 +857,7 @@ create the steam valve aka valve
     stop ambient
     phrase engine-stops
 
-create the clockmaker's plate aka plate
+create a clockmaker's plate aka plate
   a thing, singular, scenery, readable
   in the Engine Room
 
@@ -881,14 +881,14 @@ create the Gear Loft
   phrase detail while engine-turning:
     The engine's wheel is spinning so fast that you cannot see its teeth.
 
-create the engine's wheel aka drum's wheel, end wheels, gear train, train, gap
+create an engine's wheel aka drum's wheel, end wheels, gear train, train, gap
   a thing, singular, scenery
   in the Gear Loft
 
   The two end wheels are iron, and sound. The frame stands
   between them.
 
-create the gear frame aka frame, studs, stud
+create a gear frame aka frame, studs, stud
   a supporter, singular, scenery
   in the Gear Loft
   holds 2
@@ -902,7 +902,7 @@ create the gear frame aka frame, studs, stud
     phrase frame-backward when train-backward
     phrase frame-right when train-right
 
-create the big iron wheel aka big wheel, large wheel
+create a big iron wheel aka big wheel, large wheel
   a thing, singular, needed
   in the Gear Loft
 
@@ -917,7 +917,7 @@ create the big iron wheel aka big wheel, large wheel
   after the player putting the gear frame
     phrase big-wheel-on
 
-create the hand crank aka crank
+create a hand crank aka crank
   a thing, singular, scenery
   in the Gear Loft
 
@@ -942,7 +942,7 @@ create the Pit Gallery
   on a painted scale shows how the span is balanced. The shaft goes off east
   into a tunnel, and a ladder goes down.
 
-create the balance needle aka needle, scale
+create a balance needle aka needle, scale
   a thing, singular, scenery
   in the Pit Gallery
 
@@ -960,13 +960,13 @@ create the Counterweight Pit
   The great iron box that balances the bridge hangs beside you, black and
   sweating. Bolted to it is a smaller, open trimming box. The ladder goes up.
 
-create the counterweight aka great weight
+create a counterweight aka great weight
   a thing, singular, scenery
   in the Counterweight Pit
 
   Thirty-nine tons, and the last ton makes all the difference.
 
-create the trimming box
+create a trimming box
   a container, singular, scenery
   in the Counterweight Pit
   counter load
@@ -981,7 +981,7 @@ create the trimming box
     raise the trimming box's load by 70 when the anvil is in the trimming box
     raise the trimming box's load by 30 when the kerbstone is in the trimming box
 
-create the clean squares aka squares, rust
+create some clean squares aka squares, rust
   a thing, plural of clean square, scenery
   in the Counterweight Pit
 
@@ -995,7 +995,7 @@ create the West Tunnel
   The shaft runs along the wall at shoulder height and passes through the
   west bearing. {shaft-spinning} The gallery is west and the tunnel goes on east.
 
-create the west bearing
+create a west bearing
   a container, singular, scenery, shaft-bearing
   in the West Tunnel
   holds 1
@@ -1014,7 +1014,7 @@ create the Middle Tunnel
   Water drips on the shaft here, and on you. The middle bearing sits in a niche
   in the brickwork. {shaft-spinning} The tunnel runs west and east.
 
-create the middle bearing
+create a middle bearing
   a container, singular, scenery, shaft-bearing
   in the Middle Tunnel
   holds 1
@@ -1034,13 +1034,13 @@ create the East Tunnel
   the loft. The east bearing carries the last of it. {shaft-spinning} The tunnel goes back
   west, and an opening leads north.
 
-create the bevel wheels aka bevel
+create some bevel wheels aka bevel
   a thing, plural, scenery
   in the East Tunnel
 
   Two cones of teeth, meeting at a corner.
 
-create the east bearing
+create an east bearing
   a container, singular, scenery, shaft-bearing
   in the East Tunnel
   holds 1
@@ -1064,7 +1064,7 @@ create the Chain Well
   phrase detail while engine-turning and train-right:
     The chain is trembling, ready to lift.
 
-create the lifting chain aka chain, drum, links
+create a lifting chain aka chain, drum, links
   a thing, singular, scenery
   in the Chain Well
 
@@ -1092,8 +1092,8 @@ create the Landing Stage
     The hospital ship Saint Elfrida lies alongside, her mast a yard too tall for
     the bridge.
 
-create the Saint Elfrida aka ship, hospital ship, mast, elfrida, funnel, portholes
-  a thing, singular, proper, scenery
+create Saint Elfrida aka ship, hospital ship, mast, elfrida, funnel, portholes
+  a thing, singular, scenery
   in the Landing Stage
 
   A small white steamer with a red cross on her funnel. There are faces at every
@@ -1107,7 +1107,7 @@ create the Towpath
   A cinder path between the river wall and the reeds. The steps are north, and
   a boathouse stands to the south.
 
-create the reeds aka river wall, reed
+create some reeds aka river wall, reed
   a thing, plural of reed, scenery
   in the Towpath
 
@@ -1120,13 +1120,13 @@ create the Boathouse
   An upturned punt, a rack of oars, and a smell of varnish. The towpath is
   north.
 
-create the punt aka oars, rack, oar
+create a punt aka oars, rack, oar
   a thing, singular, scenery
   in the Boathouse
 
   Laid up for the winter.
 
-create the lead pig aka lead
+create a lead pig aka lead
   a thing, singular, ballast, needed
   in the Boathouse
 
@@ -1144,24 +1144,24 @@ create the fitter aka me, myself
 
   A travelling fitter in a good coat with bad cuffs.
 
-create the spanner
+create a spanner
   a thing, singular, needed
 
   Two feet of drop-forged steel. It has never let you down.
 
-create the matches
+create some matches
   a thing, plural of match, needed
 
   A box of matches, nearly full.
 
-create the telegram
+create a telegram
   a thing, singular, readable
 
   It says: BRIDGE STUCK HALF UP STOP SHIP BELOW STOP AMBULANCE ABOVE STOP SEND
   FITTER STOP SALLOW BRIDGE MASTER MARL.
 
 create Mr Sallow aka sallow, master, bridge master
-  a person, proper, accusable, hands-full
+  a person, accusable, hands-full
   pronouns he
   in the Approach
   mood calm
@@ -1247,7 +1247,7 @@ define exchange the-report for Mr Sallow
     phrase report-wheels
 
 create Edie Crank aka edie, crank, stoker
-  a person, proper, stubborn, hands-full
+  a person, stubborn, hands-full
   pronouns she
   in the Boiler Room
   mood calm
@@ -1299,7 +1299,7 @@ define initiative for Edie Crank
     phrase edie-silence
 
 create Mr Tarn aka tarn, mate, ship's mate
-  a person, proper, hands-full
+  a person, hands-full
   pronouns he
   in the Landing Stage
   mood calm
@@ -1327,7 +1327,7 @@ define topics for Mr Tarn
     phrase tarn-ship
 
 create Dr Penrose aka penrose, doctor
-  a person, proper
+  a person
   pronouns she
   in the Causeway Road
   mood anxious
@@ -1361,7 +1361,7 @@ create Dr Penrose aka penrose, doctor
     move the stethoscope to the player
     phrase penrose-lends
 
-create the stethoscope
+create a stethoscope
   a thing, singular
 
   Black rubber and ivory, very new. It was made for smaller engines than yours.

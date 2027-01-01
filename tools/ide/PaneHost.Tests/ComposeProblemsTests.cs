@@ -57,7 +57,7 @@ public sealed class ComposeProblemsTests : IDisposable
     """;
 
     private static string Thing(string name, string declaration) =>
-        $"create the {name}\n  a thing, {declaration}\n  in the Lab\n\n  It is there.\n\n";
+        $"create {(declaration == "plural" ? "some" : "a")} {name}\n  a thing, {declaration}\n  in the Lab\n\n  It is there.\n\n";
 
     /// <summary>Four refusals (houses, shelf, mice, pot of gold) and one the rule works out (candles).</summary>
     private static readonly string RefusalStory = Header
@@ -183,12 +183,12 @@ public sealed class ComposeProblemsTests : IDisposable
     {
         // devkit's placed fix for scullery's `bunch` (ADR-409 D7.4): a zero-width span at the
         // end of the onions' create line, as the lens tier wrote it on 2026-11-29.
-        var fix = new ComposeFix { Label = "Add `bunch` to aka", Edits = new[] { new ComposeFixEdit { Span = Span(2, 30, 2, 30), Text = ", bunch" } } };
-        var document = new TextDocument("\ncreate the onions aka bunches\n  a thing, scenery, plural\n");
+        var fix = new ComposeFix { Label = "Add `bunch` to aka", Edits = new[] { new ComposeFixEdit { Span = Span(2, 31, 2, 31), Text = ", bunch" } } };
+        var document = new TextDocument("\ncreate some onions aka bunches\n  a thing, scenery, plural\n");
         Assert.True(ApplyFix(document, fix));
-        Assert.Equal("\ncreate the onions aka bunches, bunch\n  a thing, scenery, plural\n", document.Text);
+        Assert.Equal("\ncreate some onions aka bunches, bunch\n  a thing, scenery, plural\n", document.Text);
         document.UndoStack.Undo();
-        Assert.Equal("\ncreate the onions aka bunches\n  a thing, scenery, plural\n", document.Text);
+        Assert.Equal("\ncreate some onions aka bunches\n  a thing, scenery, plural\n", document.Text);
     }
 
     [Fact]
@@ -229,7 +229,7 @@ public sealed class ComposeProblemsTests : IDisposable
         Assert.Equal("Write `plural of house`", current[0].Fix!.Label);
 
         Assert.True(ApplyFix(document, current[0].Fix!));
-        Assert.Contains("create the houses\n  a thing, plural of house\n", document.Text);
+        Assert.Contains("create some houses\n  a thing, plural of house\n", document.Text);
         Assert.Empty(ComposeProblems.CurrentFixes(run, _ => document.Text, _ => false));
 
         var (_, second) = await ComposeAsync(document.Text);
@@ -248,7 +248,7 @@ public sealed class ComposeProblemsTests : IDisposable
         Assert.Equal(4, applied);
         var fixedText = document.Text;
         foreach (var line in new[] { "a thing, plural of house", "a thing, singular of shelves", "a thing, plural of mouse",
-                                     "a thing, singular of pots of gold", "create the candles\n  a thing, plural\n" })
+                                     "a thing, singular of pots of gold", "create some candles\n  a thing, plural\n" })
             Assert.Contains(line, fixedText);
 
         // One undo takes back the whole Fix All. Before the next await: a TextDocument
@@ -289,11 +289,11 @@ public sealed class ProblemsFixRouteTests : IDisposable
         "story\n  title: Probe\n  authors:\n    Tests\n  id: probe\n  story-version: 1.0.0\n"
         + "  ifid: 5A2E4B77-1C3D-4E5F-8A9B-0C1D2E3F4A5B\n\nimport \"shelves\"\n\n"
         + "create the Lab\n  a room\n\n  A small lab.\n\n"
-        + "create the houses\n  a thing, plural\n  in the Lab\n\n  It is there.\n\n"
+        + "create some houses\n  a thing, plural\n  in the Lab\n\n  It is there.\n\n"
         + "create Alex\n  a person\n  playable\n  starts in the Lab\n\n  You.\n\n"
         + "before the game starts\n  change the player to Alex\n";
 
-    private const string Shelves = "create the mice\n  a thing, plural\n  in the Lab\n\n  They are there.\n";
+    private const string Shelves = "create some mice\n  a thing, plural\n  in the Lab\n\n  They are there.\n";
 
     private Task With(Func<ShellWindow, string, string, Task> body) => HeadlessShell.RunAsync(async () =>
     {
@@ -348,7 +348,7 @@ public sealed class ProblemsFixRouteTests : IDisposable
     {
         // The story also imports a file above its folder, with a fix of its own.
         var outside = Path.Combine(_scratch, "outside.chord");
-        var outsideText = "create the geese\n  a thing, plural\n  in the Lab\n\n  They are there.\n";
+        var outsideText = "create some geese\n  a thing, plural\n  in the Lab\n\n  They are there.\n";
         File.WriteAllText(outside, outsideText);
         window.Editor.Document.Insert(Story.IndexOf("import \"shelves\"", StringComparison.Ordinal), "import \"../outside\"\n");
         await window.ComposeAsync();

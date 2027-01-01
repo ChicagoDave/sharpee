@@ -411,27 +411,27 @@ create the Thunder Loft
 
   A boxed-in loft with one bare bulb, built round the thunder sheet. The gallery is south.
 
-create the starred door
+create a starred door
   a door, singular
 
   A white door with a tin star, polished daily by its owner.
 
-create the green door
+create a green door
   a door, singular
 
   A green baize door. It says MR THANE, and then, smaller, KNOCK.
 
-create the brown door
+create a brown door
   a door, singular, openable, starts open
 
   A brown door with a drawing of a pig on it.
 
-create the scuffed door
+create a scuffed door
   a door, singular, openable, starts open
 
   A door that has been kicked, low down, over many seasons.
 
-create the house curtain aka red curtain
+create a house curtain aka red curtain
   a thing, singular, scenery
   in the Near Wing and the Stage
   states: jammed, drawn
@@ -444,7 +444,7 @@ create the house curtain aka red curtain
   phrase detail while the house curtain is drawn:
     It has come down at last, and the noise of the house has gone soft behind it.
 
-create the call bell aka bell
+create a call bell aka bell
   a thing, singular, scenery
   in the Prompt Corner
   states: silent, quarter, five, beginners
@@ -454,7 +454,7 @@ create the call bell aka bell
   on the player pushing
     refuse hands-off-the-bell
 
-create the cue board aka board
+create a cue board aka board
   a supporter, singular, scenery
   in the Prompt Corner
   holds 4
@@ -468,48 +468,48 @@ create the cue board aka board
   phrase detail while running-order:
     Shot, thunder, quick change, toast. Read together they are plain. The glass stood waiting in the far wing all that while. Miss Lace was at the thunder sheet, Miss Quill had her mouth full of pins, Mr Dell was on the stage with a tray, and Mr Pomfret was calling the cues. The Colonel had been shot, and had nothing to do at all.
 
-create the shot slip
+create a shot slip
   a thing, singular, cue-slip with place 0, evidence
 
   A strip of the cue sheet, with a limerick on the back. SHOT, on the lamp going out. COLONEL falls, dies, is clear to the end of the act. MR DELL enters with tray and stays on.
 
-create the thunder slip
+create a thunder slip
   a thing, singular, cue-slip with place 1, evidence
   in the Thunder Loft
 
   A strip of the cue sheet. THUNDER, when they find the Colonel. MISS LACE at the sheet, and to keep it up until told.
 
-create the change slip
+create a change slip
   a thing, singular, cue-slip with place 2, evidence
   in the Wardrobe
 
   A strip of the cue sheet with a pin through it. QUICK CHANGE, under the thunder. MISS MARCHANT into the grey silk, near wing. MISS QUILL to dress her.
 
-create the toast slip
+create a toast slip
   a thing, singular, cue-slip with place 3, evidence
   in the Under-Stage
 
   A strip of the cue sheet with a heel mark on it. TOAST. MISS MARCHANT, changed, takes her glass from the table in the far wing and enters drinking. CURTAIN.
 
-create the black dress aka maid's dress, dress, costume
+create a black dress aka maid's dress, dress, costume
   a thing, singular, wearable, borrowed, evidence
   in the Wardrobe
 
   A parlourmaid's black dress, cut for somebody with fewer elbows.
 
-create the lace cap aka maid's cap, cap
+create a lace cap aka maid's cap, cap
   a thing, singular, wearable, borrowed, evidence
   in the Wardrobe
 
   A parlourmaid's cap with two streamers.
 
-create the far table aka small table, table
+create a far table aka small table, table
   a thing, singular, scenery
   in the Far Wing
 
   A small round table with a ring on it where a glass has stood, every night, at the same minute.
 
-create the wine glass aka glass
+create a wine glass aka glass
   a thing, singular, drinking-glass
   in the Far Wing
 
@@ -529,7 +529,7 @@ create the wine glass aka glass
     refuse when the wine glass is filled: keep-it-for-him
     refuse nothing-in-it
 
-create the pink stick aka pink greasepaint, pink paint
+create a pink stick aka pink greasepaint, pink paint
   a thing, singular, greasepaint, evidence
   in the Number Four
 
@@ -538,7 +538,7 @@ create the pink stick aka pink greasepaint, pink paint
   after the player comparing
     phrase pink-does-not-match
 
-create the carmine stick aka carmine greasepaint, carmine paint
+create a carmine stick aka carmine greasepaint, carmine paint
   a thing, singular, greasepaint, evidence
   in the Number Three
 
@@ -547,7 +547,7 @@ create the carmine stick aka carmine greasepaint, carmine paint
   after the player comparing
     phrase carmine-does-not-match
 
-create the brick stick aka brick greasepaint, brick paint
+create a brick stick aka brick greasepaint, brick paint
   a thing, singular, greasepaint, evidence
   in the Number Two
   states: untried, matched
@@ -561,7 +561,7 @@ create the brick stick aka brick greasepaint, brick paint
     change the brick stick to matched
     phrase brick-matches
 
-create the gin bottle aka gin
+create a gin bottle aka gin
   a thing, singular, evidence
   in the Number One
   states: overlooked, noticed
@@ -571,79 +571,79 @@ create the gin bottle aka gin
   after the player examining
     change the gin bottle to noticed
 
-create the couch aka rug
+create a couch aka rug
   a thing, singular of couches, scenery
   in the Number One
 
   Gilt, with a travelling rug over it, and Helena under that.
 
 create Helena Marchant
-  a thing, singular of Helena Marchants, scenery, proper, late-lamented
+  a thing, singular of Helena Marchants, scenery, late-lamented
   in the Number One
 
   She has been arranged with her good side up. There is a smell of sherry and something bitter under it. She would have been furious about the lighting.
 
-create the flowers
+create some flowers
   a thing, plural, scenery
   in the Number One
 
   Six dozen roses. The cards are all in her own hand.
 
-create the letter
+create a letter
   a thing, singular, scenery, readable with text "Roland. I have taken a season in London and I am taking my money out of this company on Monday. You may keep the scenery. H."
   in the Manager's Office
 
   Mauve paper, folded once and then crumpled and then folded again.
 
-create the decanter aka sherry, tea
+create a decanter aka sherry, tea
   a thing, singular, evidence
   in the Property Room
 
   The stage decanter. It says SHERRY on a silver label and it is full of cold tea, as it has been since the war.
 
-create the coffee cup aka coffee, cup
+create a coffee cup aka coffee, cup
   a thing, singular
   in the Green Room
 
   Black, and thick enough to stand a brush in.
 
-create the thunder sheet aka sheet
+create a thunder sheet aka sheet
   a thing, singular, scenery, rattling
   in the Thunder Loft
 
   Eight feet of hanging iron with two handles. Miss Lace has left the prints of her palms on it, all the way down.
 
-create the sink aka tap
+create a sink aka tap
   a thing, singular, scenery
   in the Dye Room
 
   Stone, stained every colour a chorus has ever worn.
 
-create the hot pipes aka pipes
+create some hot pipes aka pipes
   a thing, plural, scenery
   in the Wardrobe and the Back Passage
 
   You can hear Archie Dell singing in them.
 
-create the tea urn aka urn
+create a tea urn aka urn
   a thing, singular, scenery
   in the Green Room
 
   It has a brass tap, and a card that says TEA, which is a lie.
 
-create the photographs
+create some photographs
   a thing, plural, scenery
   in the Number Two
 
   Roland as Hamlet. Roland as Romeo, not recently. Roland shaking hands with a mayor.
 
-create the safe
+create a safe
   a thing, singular of safes, scenery
   in the Manager's Office
 
   It stands open. It has held nothing but dust since Whitsun.
 
-create the property fruit aka fruit
+create a property fruit aka fruit
   a thing, singular of property fruits, scenery
   in the Stage
 
@@ -651,193 +651,193 @@ create the property fruit aka fruit
 
 ## Things to look at.
 
-create the prompt desk aka desk, stool, lamp
+create a prompt desk aka desk, stool, lamp
   a thing, singular, scenery
   in the Prompt Corner
 
   A sloping desk, a stool worn to your shape, and a lamp with a brown paper shade so that nobody in front can see you exist.
 
-create the iron ladder aka ladder
+create an iron ladder aka ladder
   a thing, singular, scenery
   in the Prompt Corner and the Fly Gallery
 
   Forty feet of iron rungs, cold and slightly greasy.
 
-create the trap ladder aka ladder
+create a trap ladder aka ladder
   a thing, singular, scenery
   in the Near Wing and the Under-Stage
 
   Steep, wooden, and missing the third rung.
 
-create the black flats aka flats
+create some black flats aka flats
   a thing, plural, scenery
   in the Near Wing
 
   Canvas and size, painted black, with rude remarks pencilled on the backs going back to 1911.
 
-create the painted walls aka walls, sofa
+create some painted walls aka walls, sofa
   a thing, plural, scenery
   in the Stage
 
   The walls shake when a door is shut. The sofa is an orange box under chintz.
 
-create the laid table aka table
+create a laid table aka table
   a thing, singular, scenery
   in the Stage
 
   It is nailed down, like everything here that anybody might want.
 
-create the audience aka people, stalls, circle
+create an audience aka people, stalls, circle
   a thing, singular, scenery
   in the Near Wing and the Stage
 
   Four hundred raincoats, steaming.
 
-create the strip of carpet aka carpet
+create a strip of carpet aka carpet
   a thing, singular of strips of carpet, scenery
   in the Far Wing
 
   The good carpet. It stops exactly where the stars stop.
 
-create the runner aka red runner, lamps, plaster
+create a runner aka red runner, lamps, plaster
   a thing, singular, scenery
   in the Star Passage
 
   Threadbare, but it is a runner, and there is not one on your side.
 
-create the three mirrors aka mirrors, mirror, chair
+create some three mirrors aka mirrors, mirror, chair
   a thing, plural, scenery
   in the Number Two
 
   Between them they miss nothing. The chair faces all three.
 
-create the roll-top desk aka desk
+create a roll-top desk aka desk
   a thing, singular, scenery
   in the Manager's Office
 
   Bills, in order of size. The letter lies on top of them.
 
-create the worn carpet aka carpet
+create a worn carpet aka carpet
   a thing, singular, scenery
   in the Manager's Office
 
   Somebody has stood here a great deal, looking into an empty safe.
 
-create the trap machinery aka machinery, trap, ribs
+create a trap machinery aka machinery, trap, ribs
   a thing, singular of trap machines, scenery
   in the Under-Stage
 
   Windlasses and counterweights. The last demon to come up on it was in 1926.
 
-create the hairpins aka pins
+create some hairpins aka pins
   a thing, plural, scenery
   in the Under-Stage
 
   Generations of them.
 
-create the castles aka castle, forest, yacht, scenery
+create some castles aka castle, forest, yacht, scenery
   a thing, plural, scenery
   in the Scene Dock
 
   Three castles, and they are all Ravenscar when they are wanted.
 
-create the painted cloth aka cloth, frame
+create a painted cloth aka cloth, frame
   a thing, singular, scenery
   in the Paint Shop
 
   A sea, very well done, under a blank where the painter went for his tea.
 
-create the property shelves aka shelves, swords, telephones, pike, babies
+create some property shelves aka shelves, swords, telephones, pike, babies
   a thing, plural of property shelf, scenery
   in the Property Room
 
   Each thing has a label with the name of the play that needed it. The babies are numbered.
 
-create the fire buckets aka buckets, sand
+create some fire buckets aka buckets, sand
   a thing, plural, scenery
   in the Back Passage
 
   Sand and cigarette ends.
 
-create the dressing table aka shelf, mirror, bottle, tooth-glass
+create a dressing table aka shelf, mirror, bottle, tooth-glass
   a thing, singular, scenery
   in the Number Three
 
   A shelf with a mirror, a bottle and a tooth-glass, and the last two do all the work.
 
-create the cracked mirror aka mirror, crack, scarf, shelf, nail
+create a cracked mirror aka mirror, crack, scarf, shelf, nail
   a thing, singular, scenery
   in the Number Four
 
   Whoever sits here has two faces, not quite level. The scarf over the lamp makes both of them pink.
 
-create the pegs aka hats, bench
+create some pegs aka hats, bench
   a thing, plural, scenery
   in the Supers' Room
 
   Twelve bowler hats, which are twelve policemen on Tuesdays and twelve undertakers on Fridays.
 
-create the skylight aka rain, stairs
+create a skylight aka rain, stairs
   a thing, singular, scenery
   in the Wardrobe Landing
 
   The rain is getting in at one corner, into a chamber pot from Act One.
 
-create the costume rails aka rails, evening dress, clothes
+create some costume rails aka rails, evening dress, clothes
   a thing, plural, scenery
   in the Wardrobe
 
   Tailcoats and tea-gowns. Every one has a name tape in it, and none of the names is still in the company.
 
-create the ironing board aka board, iron
+create an ironing board aka board, iron
   a thing, singular, scenery
   in the Wardrobe
 
   Scorched in the shape of an iron, once, long ago. She has never forgiven it.
 
-create the coppers aka copper, mangle
+create some coppers aka copper, mangle
   a thing, plural, scenery
   in the Dye Room
 
   One is full of black and one of what used to be purple.
 
-create the letter rack aka rack, pigeon-holes, letters
+create a letter rack aka rack, pigeon-holes, letters
   a thing, singular, scenery
   in the Stage Door Passage
 
   M for Marchant is stuffed full. P for prompter is where they put the raffle tickets.
 
-create the stage door clock aka clock
+create a stage door clock aka clock
   a thing, singular, scenery
   in the Stage Door Passage
 
   Mr Pomfret sets it himself, by the wireless.
 
-create the dustbins aka bins, puddle, step
+create some dustbins aka bins, puddle, step
   a thing, plural, scenery
   in the Alley
 
   Nothing in them but chrysanthemums. The puddle on the step has not been trodden in.
 
-create the poster aka picture
+create a poster aka picture
   a thing, singular, scenery
   in the Alley
 
   HELENA MARCHANT, it says, in letters a foot high, and then, a good deal lower down, everybody else.
 
-create the armchairs aka chairs, springs
+create some armchairs aka chairs, springs
   a thing, plural, scenery
   in the Green Room
 
   You have to be helped out of them.
 
-create the ropes aka rope, rail, cleats, catwalk
+create some ropes aka rope, rail, cleats, catwalk
   a thing, plural, scenery
   in the Fly Gallery
 
   Hemp, as thick as your wrist, each with a tag to say what falls down if you untie it.
 
-create the bare bulb aka bulb
+create a bare bulb aka bulb
   a thing, singular, scenery
   in the Thunder Loft
 
@@ -846,7 +846,7 @@ create the bare bulb aka bulb
 ## The people.
 
 create Mr Pomfret aka stage manager
-  a person, proper, stubborn
+  a person, stubborn
   pronouns he
   in the Prompt Corner
   mood nervous
@@ -869,7 +869,7 @@ create Mr Pomfret aka stage manager
     phrase pomfret-was-calling
 
 create Archie Dell
-  a person, proper
+  a person
   pronouns he
   in the Number Three
   mood cheerful
@@ -903,7 +903,7 @@ create Archie Dell
     phrase archie-had-the-tray
 
 create Vivian Lace
-  a person, proper, remorseful, heavy-conscience
+  a person, remorseful, heavy-conscience
   pronouns she
   in the Number Four
   mood anxious
@@ -930,7 +930,7 @@ create Vivian Lace
     phrase vivian-had-the-thunder
 
 create Miss Quill aka wardrobe mistress
-  a person, proper, curious
+  a person, curious
   pronouns she
   in the Wardrobe
   mood calm
@@ -954,7 +954,7 @@ create Miss Quill aka wardrobe mistress
     phrase quill-had-the-pins
 
 create Roland Thane
-  a person, proper, vain, grand-manner
+  a person, vain, grand-manner
   pronouns he
   in the Number Two
   mood calm

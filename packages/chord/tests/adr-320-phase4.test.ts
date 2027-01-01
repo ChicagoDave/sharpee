@@ -248,7 +248,7 @@ define exchange burbage-question for Richard Burbage
   });
 
   it('rejects the statement outside conversation rows', () => {
-    const errors = errorsOf(`create the playbill
+    const errors = errorsOf(`create a playbill
   a thing, singular
   in the Hall
 
@@ -318,7 +318,7 @@ describe('deflect to / leave — the agency statements (D8)', () => {
   });
 
   it('rejects both statements outside conversation rows', () => {
-    const body = `create the playbill
+    const body = `create a playbill
   a thing, singular
   in the Hall
 

@@ -38,7 +38,7 @@ create the clerk
   A clerk.
 
 create Bram
-  a person, proper
+  a person
   in the Office
   mood calm
 
@@ -63,7 +63,7 @@ define phrase b-hums, verbatim
 /** Someone with a character model, so a line to her opens a conversation. */
 const CARA = `
 create Cara
-  a person, proper
+  a person
   in the Office
   mood calm
 

@@ -105,14 +105,14 @@ create the Yard
 
   A yard.
 
-create the apple
+create an apple
   a thing, singular, ripenable
   in the Yard
   states, reversible: green, ripe
 
   An apple.
 
-create the pear
+create a pear
   a thing, singular, ripenable
   in the Yard
   states, reversible: green, ripe

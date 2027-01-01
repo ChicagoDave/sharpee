@@ -42,7 +42,7 @@ create the Derelict
 
   The inside of a hull that has not held air in a hundred years.
 
-create the skiff aka craft
+create a skiff aka craft
   a vehicle, singular of skiffs
   in the Belt at 3, 3
   movement: open
@@ -56,14 +56,14 @@ create the skiff aka craft
 
   A skiff: one seat, one console, a hull you can see through.
 
-create the telescope aka scope
+create a telescope aka scope
   a thing, singular
   in the skiff
   sight: 12
 
   A brass telescope, older than the skiff.
 
-create the cask aka barrel
+create a cask aka barrel
   a thing, singular, floats
   in the Belt at 5, 3
 

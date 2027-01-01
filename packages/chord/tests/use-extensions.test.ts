@@ -47,7 +47,7 @@ describe('`use <extension>` (ADR-215)', () => {
 
   it('compiles the use-combat fixture clean, with its use on the IR', () => {
     const result = compile(FIXTURE);
-    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
+    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid' && d.code !== 'analysis.person-created-with-the')).toEqual([]);
     expect(result.ir.uses).toEqual(['combat']);
     const troll = result.ir.entities.find((e) => e.id === 'troll')!;
     expect(troll.traits.map((t) => t.name)).toContain('combatant');
@@ -97,7 +97,7 @@ describe('manifest-gated vocabulary (ADR-215 AC-2 compile half)', () => {
     const result = compile(story('', TROLL));
     const codes = result.diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
     expect(codes).toEqual(['analysis.extension-not-used']);
-    expect(result.diagnostics[0].message).toContain('use combat');
+    expect(result.diagnostics.find((d) => d.code === 'analysis.extension-not-used')!.message).toContain('use combat');
   });
 
   it('an unknown with-field → analysis.extension-config-key naming the known set', () => {
@@ -145,7 +145,9 @@ define behavior crowd-control from "./stunts.ts"
 
 describe('CORE npc vocabulary (ADR-215 Q4)', () => {
   const NPC_BODY = `create the keeper
-  a person, patrol with route [the Arena]
+  a person, patrol
+  route
+    the Arena
   in the Arena
 
   A keeper.
@@ -154,7 +156,7 @@ describe('CORE npc vocabulary (ADR-215 Q4)', () => {
 
   it('behavior adjectives compile with NO use line, route list resolved on the IR', () => {
     const result = compile(story('', NPC_BODY));
-    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
+    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid' && d.code !== 'analysis.person-created-with-the')).toEqual([]);
     const keeper = result.ir.entities.find((e) => e.id === 'keeper')!;
     const patrol = keeper.traits.find((t) => t.name === 'patrol')!;
     expect(patrol.config).toMatchObject([{ key: 'route', valueKind: 'list', values: ['arena'] }]);
@@ -165,25 +167,29 @@ describe('CORE npc vocabulary (ADR-215 Q4)', () => {
     expect(result.diagnostics.map((d) => d.code)).toContain('analysis.extension-core');
   });
 
-  it('a `[ … ]` list on a non-extension adjective → analysis.config-list-host', () => {
+  it('a `route` section on a word that takes none → analysis.room-list-host', () => {
     expect(
       errorCodes(
-        story('', `create the crate
-  a container, singular, openable with route [the Arena]
+        story('', `create a crate
+  a container, singular, openable
+  route
+    the Arena
   in the Arena
 
   A crate.
 
 `),
       ),
-    ).toEqual(['analysis.config-list-host']);
+    ).toEqual(['analysis.room-list-host']);
   });
 
   it('an unresolved route entry → the standard unknown-entity gate', () => {
     expect(
       errorCodes(
         story('', `create the keeper
-  a person, patrol with route [the Nowhere]
+  a person, patrol
+  route
+    the Nowhere
   in the Arena
 
   A keeper.
@@ -205,6 +211,6 @@ describe('role eligibility (ADR-327 D10)', () => {
 
   it('an NPC behavior adjective composes on a playable character (D9 lets it drive them off-role)', () => {
     const result = compile(story('', '').replace(ROLE, 'create Alex\n  a person, wanderer\n  playable'));
-    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
+    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid' && d.code !== 'analysis.person-created-with-the')).toEqual([]);
   });
 });

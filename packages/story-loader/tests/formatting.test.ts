@@ -39,14 +39,14 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the plaque
+create a plaque
   in the Hall
   a thing, singular, scenery
 
   on the player reading
     phrase verse
 
-create the map
+create a map
   in the Hall
   a thing, singular, scenery
 

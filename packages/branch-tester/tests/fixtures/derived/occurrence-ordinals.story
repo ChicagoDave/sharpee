@@ -34,7 +34,7 @@ create the Lane
     second time
       phrase returned
 
-create the voices
+create a voices
   a thing, singular, scenery
   in the Roof
 
@@ -71,7 +71,7 @@ define phrase returned
   The lane again.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Roof
 

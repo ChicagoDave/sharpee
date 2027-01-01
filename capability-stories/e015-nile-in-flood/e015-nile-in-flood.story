@@ -256,7 +256,7 @@ define condition ipi-frightened: Ipi's fright > 0
 define condition hall-is-cold: Sehetep's chill > 0
 
 create Henu
-  a person, proper
+  a person
   playable
   starts in the Gauge House
   states: unlettered, numerate, sky-read
@@ -265,7 +265,7 @@ create Henu
 
   The keeper of the flood gauge, in your first year of it. You write the running hand of the offices. The carved signs of the temple were never part of your schooling.
 
-create the sandals
+create some sandals
   a thing, plural, wearable
 
   Plaited reed, worn thin at the heel.
@@ -283,13 +283,13 @@ create the Gauge House
 
   One mud-brick room with its back to the river. A writing mat lies under the window, and an old chest stands beside it. The quay is north, and steps go down to the gauge.
 
-create the writing mat aka mat, window
+create a writing mat aka mat, window
   a supporter, singular, scenery
   in the Gauge House
 
   Your place of work. The window gives light until the evening.
 
-create the papyrus aka report, sheet
+create a papyrus aka report, sheet
   a thing, singular of papyri, blank-form, clay-sealed
   counter figure
   on the writing mat
@@ -305,26 +305,26 @@ create the papyrus aka report, sheet
   phrase detail while the papyrus is sealed:
     It is tied and sealed with the beetle of your office.
 
-create the reed brush aka brush, pen
+create a reed brush aka brush, pen
   a thing, singular
   on the writing mat
 
   A rush with a chewed end, tucked into a palette with two cakes of ink.
 
-create the cubit rod aka rod, measure
+create a cubit rod aka rod, measure
   a thing, singular
   on the writing mat
 
   A royal cubit in dark wood. It is notched into seven palms, and each palm into four fingers.
 
-create the old chest aka chest
+create an old chest aka chest
   a container, singular, scenery, openable, starts closed
   in the Gauge House
   holds 4
 
   Your old master's chest. He died in the harvest season and nobody has asked for it.
 
-create the commission aka roll
+create a commission aka roll
   a thing, singular, clay-sealed, brittle-seal, readable with text "The keeper of the gauge shall have his seal whenever the river is to be counted."
   in the old chest
 
@@ -342,7 +342,7 @@ create the commission aka roll
   phrase detail while the commission is loose:
     The seal is broken.
 
-create the water jar aka jar
+create a water jar aka jar
   a thing, singular, fillable
   in the Gauge House
   states, reversible: drained, filled
@@ -360,7 +360,7 @@ create the Gauge Stair
 
   A narrow stair cut down into the river bank, roofed with stone. The wall beside it carries the cubit lines and the marks of past floods. Two marks stand out: an upper mark, far above the water, and a lower mark near the level of your knee. Light and the smell of mud come up from below.
 
-create the stair aka steps, cubit lines
+create a stair aka steps, cubit lines
   a thing, singular, scenery, gauge with unit cubits and script plain
   counter fall
   in the Gauge Stair
@@ -373,13 +373,13 @@ create the stair aka steps, cubit lines
   phrase reading:
     You count twice. Eight steps are dry and twelve are under water.
 
-create the gauge wall aka wall
+create a gauge wall aka wall
   a thing, singular, scenery
   in the Gauge Stair
 
   Every keeper has cut his floods here, high years and low. Most are worn almost flat. The upper mark and the lower mark can still be read, by those who can read them.
 
-create the upper mark aka new mark, high mark, false mark
+create an upper mark aka new mark, high mark, false mark
   a thing, singular, scenery, cut-mark with age fresh
   in the Gauge Stair
 
@@ -397,7 +397,7 @@ create the upper mark aka new mark, high mark, false mark
   phrase detail while Henu is sky-read:
     It says sixteen cubits, in the third month of the flood, on day ten. By last night's star this is the second month, day twenty. The mark is dated three weeks from now.
 
-create the lower mark aka old mark, low mark
+create a lower mark aka old mark, low mark
   a thing, singular, scenery, cut-mark with age old
   in the Gauge Stair
 
@@ -420,13 +420,13 @@ create the Stair Foot
 
   The last dry step. The river lies against the stone, brown and flat, and does not climb. Something pale has settled in the corner of the step.
 
-create the stone dust aka dust, something pale
+create a stone dust aka dust, something pale
   a thing, singular, scenery
   in the Stair Foot
 
   Fine white dust, dry and clean. The river has not been over it, and it has not been here long.
 
-create the river aka water, nile
+create a river aka water, nile
   a thing, singular, scenery
   in the Stair Foot and the Quay and the Ferry Landing and the Far Bank
 
@@ -446,7 +446,7 @@ create the Quay
 
   Mooring stakes stand in a row in dry mud, a good way from the water. The gauge house is south, the market is north, and the ferry landing is east along the bank.
 
-create the mooring stakes aka stakes, mud
+create some mooring stakes aka stakes, mud
   a thing, plural, scenery
   in the Quay
 
@@ -461,7 +461,7 @@ create the Market Square
 
   Mats are spread on the ground with onions, beer and dried fish. Everyone is talking about sixteen. The governor's gate is north, Potters' Street is east, and the grain office is west.
 
-create the market mats aka mats, onions, beer, fish, dried fish
+create some market mats aka mats, onions, beer, fish, dried fish
   a thing, plural, scenery
   in the Market Square
 
@@ -475,7 +475,7 @@ create Potters' Street
 
   Pots stand drying along both walls, and the kilns behind them breathe heat. The street runs from the market in the west to the temple in the east, and a gap leads north to the well.
 
-create the drying pots aka pots, kilns
+create some drying pots aka pots, kilns
   a thing, plural, scenery
   in the Potters' Street
 
@@ -487,13 +487,13 @@ create the Well Court
 
   A square of shade with the town well in the middle. When the river is high the well is high. Women wait here longer than they used to. The way out is south.
 
-create the town well aka well, rope
+create a town well aka well, rope
   a thing, singular, scenery
   in the Well Court
 
   The rope is wet for the last few hands of its length and no more. The well is as low as the river.
 
-create the waiting women aka women
+create some waiting women aka women
   a thing, plural of waiting woman, scenery
   in the Well Court
 
@@ -506,7 +506,7 @@ create the Grain Office
 
   Shelves of dockets rise to the roof, every one of them tied and sealed. The market is east, and the granary is south.
 
-create the dockets aka shelves, docket
+create some dockets aka shelves, docket
   a thing, plural, scenery
   in the Grain Office
 
@@ -518,7 +518,7 @@ create the Granary
 
   Round bins stand in the half dark with ladders against them. The floor has been swept to make room. The office is north.
 
-create the grain bins aka bins, ladders
+create some grain bins aka bins, ladders
   a thing, plural, scenery
   in the Granary
 
@@ -531,7 +531,7 @@ create the Governor's Gate
 
   Two painted posts and a doorkeeper's bench with no doorkeeper on it. The hall is open to petitioners all day. It lies north, and the market is south.
 
-create the painted posts aka posts, bench
+create some painted posts aka posts, bench
   a thing, plural, scenery
   in the Governor's Gate
 
@@ -544,13 +544,13 @@ create the Audience Hall
 
   Four wooden columns hold up a painted ceiling. Petitioners sit along the walls and hear everything that is said. The gate is south, and a barred door is in the east wall.
 
-create the petitioners aka townspeople, columns, ceiling
+create some petitioners aka townspeople, columns, ceiling
   a thing, plural, scenery
   in the Audience Hall
 
   Farmers, two widows, a boatman with a complaint. What is said here is all over town by dark.
 
-create the seal-room door aka door, barred door
+create a seal-room door aka door, barred door
   a door, singular, openable, lockable with the bolt-hook, starts locked
 
   Heavy planks with a hole at the height of your hand. The bar is on the inside. It is drawn through the hole with a bronze hook.
@@ -561,18 +561,18 @@ create the Seal Room
 
   A closet with one shelf and no window. The hall is west.
 
-create the seal shelf aka shelf
+create a seal shelf aka shelf
   a supporter, singular of seal shelves, scenery
   in the Seal Room
 
   A cedar shelf with a row of pegs, one for each office of the district.
 
-create the bolt-hook aka hook, bronze hook
+create a bolt-hook aka hook, bronze hook
   a thing, singular of bolt-hooks
 
   A bronze rod with an L at the end, made to reach through a door and draw the bar behind it.
 
-create the gauge seal aka seal, scarab
+create a gauge seal aka seal, scarab
   a thing, singular
   on the seal shelf
 
@@ -591,7 +591,7 @@ create the Temple Forecourt
 
   An open court of beaten earth in front of the temple of the river god. A row of sandals waits beside the inner gate, which is north. Potters' Street is west.
 
-create the row of sandals aka gate, inner gate
+create a row of sandals aka gate, inner gate
   a thing, singular of rows of sandals, scenery
   in the Temple Forecourt
 
@@ -606,7 +606,7 @@ create the Pillared Court
 
   Stone papyrus stems hold the roof up, and the light comes down between them in bars. The scroll house is west, the basin is east, a workshop is north, and the forecourt is south.
 
-create the stone pillars aka pillars, stems, papyrus stems
+create some stone pillars aka pillars, stems, papyrus stems
   a thing, plural, scenery
   in the Pillared Court
 
@@ -618,13 +618,13 @@ create the Basin Court
 
   A square basin, fed from the river by a channel under the wall. The water in it stands as high as the river stands. A stone post rises from the middle. The pillars are west.
 
-create the basin
+create a basin
   a thing, singular, scenery
   in the Basin Court
 
   The priests wash here four times in a day. The water is a long way down.
 
-create the stone post aka post, basin post
+create a stone post aka post, basin post
   a thing, singular, scenery, gauge with unit palms and script carved
   in the Basin Court
 
@@ -644,19 +644,19 @@ create the House of Scrolls
 
   Jars lie on their sides in racks, and each jar holds a roll. A school bench stands by the door for the boys who learn the signs here. The pillars are east.
 
-create the scroll racks aka racks, jars, rolls
+create some scroll racks aka racks, jars, rolls
   a thing, plural, scenery
   in the House of Scrolls
 
   Hymns, mostly, and a list of floods.
 
-create the school bench
+create a school bench
   a supporter, singular, scenery
   in the House of Scrolls
 
   It is made for people half your height.
 
-create the practice tablet aka tablet
+create a practice tablet aka tablet
   a thing, singular
   on the school bench
 
@@ -666,7 +666,7 @@ create the practice tablet aka tablet
     phrase signs-learned when Henu is unlettered
     change Henu to numerate when Henu is unlettered
 
-create the flood list aka list, floods
+create a flood list aka list, floods
   a thing, singular, readable with text "Year by year, the height of the river."
   in the House of Scrolls
 
@@ -687,13 +687,13 @@ create the Priests' Workshop
 
   A bench of masons' tools and a smell of lamp oil. The temple repairs its own walls. The pillars are south, and a ladder goes up to the roof.
 
-create the workbench aka tools
+create a workbench aka tools
   a supporter, singular, scenery
   in the Priests' Workshop
 
   Mallets, cord, a pot of red ochre. The tools are hung up clean, except for one.
 
-create the bronze chisel aka chisel
+create a bronze chisel aka chisel
   a thing, singular, blade
   on the workbench
 
@@ -705,7 +705,7 @@ create the Temple Roof
 
   A flat roof with the whole valley below it. The hour-priests watch the stars from here, and their star table is painted on the parapet. The ladder goes down.
 
-create the star table aka stars, parapet, table
+create a star table aka stars, parapet, table
   a thing, singular, scenery
   in the Temple Roof
 
@@ -716,7 +716,7 @@ create the star table aka stars, parapet, table
     phrase seasons-learned when Henu is numerate
     change Henu to sky-read when Henu is numerate
 
-create the valley
+create a valley
   a thing, singular, scenery
   in the Temple Roof
 
@@ -734,7 +734,7 @@ create the Midstream
     the Ferry Landing: 1, 0
     the Far Bank: 1, 5
 
-create the ferry aka boat
+create a ferry aka boat
   a vehicle, singular
   in the Midstream at 1, 0
   movement: open
@@ -747,7 +747,7 @@ create the ferry aka boat
 
   A broad, flat boat of old sycamore, patched with newer sycamore.
 
-create the sounding pole aka pole
+create a sounding pole aka pole
   a thing, singular, lent, gauge with unit fingers and script carved
   in the ferry
 
@@ -765,7 +765,7 @@ create the sounding pole aka pole
     The signs beside the cuts go up to four coils, which is four hundred.
 
 create Sitre aka ferrywoman
-  a person, proper, honest, stubborn
+  a person, honest, stubborn
   pronouns she
   in the ferry
   states: guarded, frank
@@ -811,7 +811,7 @@ define topics for Sitre
     phrase sitre-old-keeper
 
 create Nebet aka farmer
-  a person, proper, generous
+  a person, generous
   pronouns she
   in the Bean Fields
   mood sad
@@ -868,7 +868,7 @@ create the Dry Canal
   phrase detail while Nebet is in the Bean Fields:
     A woman is bent over the rows in the bean fields to the west.
 
-create the canal bed aka bed, canal
+create a canal bed aka bed, canal
   a thing, singular, scenery
   in the Dry Canal
 
@@ -884,7 +884,7 @@ create the Bean Fields
   phrase detail while Nebet is in the Threshing Floor:
     Someone is standing beside the sack on the threshing floor.
 
-create the black earth aka earth, rows
+create a black earth aka earth, rows
   a thing, singular, scenery
   in the Bean Fields
 
@@ -899,7 +899,7 @@ create the Threshing Floor
   phrase detail while Nebet is in the Bean Fields:
     A woman is bent over the rows in the bean fields.
 
-create the seed sack aka sack, grain
+create a seed sack aka sack, grain
   a thing, singular, scenery
   in the Threshing Floor
 
@@ -911,7 +911,7 @@ create the Boundary Stone
 
   The fields of two villages meet at this stone. The canal is north.
 
-create the boundary marker aka stone, marker
+create a boundary marker aka stone, marker
   a thing, singular, scenery
   in the Boundary Stone
 
@@ -926,7 +926,7 @@ define sequence the falling river
 ## The people of the town and the temple
 
 create Khety aka scribe
-  a person, proper, stubborn
+  a person, stubborn
   pronouns he
   in the Grain Office
   states: doubting, trusting
@@ -986,7 +986,7 @@ define topics for Khety
     phrase khety-tax
 
 create Ipi aka priest
-  a person, proper, very remorseful, cowardly, timid
+  a person, very remorseful, cowardly, timid
   pronouns he
   in the Priests' Workshop
   states: denying, shaken, willing, confessed
@@ -1058,7 +1058,7 @@ define topics for Ipi
     change Ipi to willing when Ipi is shaken and Henu knows seed-price and not ipi-frightened
 
 create Sehetep aka nomarch, governor
-  a person, proper, vain, proud
+  a person, vain, proud
   pronouns he
   in the Audience Hall
   states: courting, promised, refused

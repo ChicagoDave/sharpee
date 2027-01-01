@@ -52,7 +52,7 @@ create the Workshop
 
   A cluttered workshop.
 
-create the clock
+create a clock
   a thing, singular
   in the Workshop
 

@@ -13,7 +13,7 @@ create the Power Room
 
   A grey board fills one wall, with three breakers on it and one long lever. The spine is east.
 
-create the power board aka board, plate
+create a power board aka board, plate
   a thing, singular, scenery
   in the Power Room
 
@@ -23,7 +23,7 @@ define condition garden-only: the garden breaker is off and the heat breaker is 
 define condition heat-only: the garden breaker is on and the heat breaker is off
 define condition nothing-freed: the garden breaker is on and the heat breaker is on
 
-create the garden breaker
+create a garden breaker
   a thing, singular, scenery, switchable, starts on
   in the Power Room
 
@@ -35,7 +35,7 @@ create the garden breaker
   after the player switching_off
     phrase garden-freed
 
-create the heat breaker
+create a heat breaker
   a thing, singular, scenery, switchable, starts on
   in the Power Room
 
@@ -47,7 +47,7 @@ create the heat breaker
   after the player switching_off
     phrase heat-freed
 
-create the gallery breaker
+create a gallery breaker
   a thing, singular, scenery, switchable, starts on
   in the Power Room
 
@@ -59,7 +59,7 @@ create the gallery breaker
 define sound lever-locks
   heard from afar: Something heavy locks into place, a room or two away.
 
-create the coupling lever aka lever
+create a coupling lever aka lever
   a thing, singular, scenery
   in the Power Room
 
@@ -82,12 +82,12 @@ create the Archive Lobby
 
   A bare lobby with a steel door in its east wall. The spine is west.
 
-create the archive door aka steel door
+create an archive door aka steel door
   a door, singular, openable, lockable with the archive key, starts closed, starts locked
 
   Steel, with a keyhole and a line of small print: [em:TWO SHALL KEEP IT, AND NEITHER ALONE.]
 
-create the archive key aka whole key
+create an archive key aka whole key
   a thing, singular
 
   Two halves pressed into one. The join is so fine you have to feel for it.
@@ -97,19 +97,19 @@ create the Archive
 
   Shelves of flat boxes, one to a passenger, each holding what that person could not bear to leave. The lobby is west.
 
-create the flat boxes aka boxes, shelves
+create some flat boxes aka boxes, shelves
   a thing, plural of flat box, scenery
   in the Archive
 
   Nineteen hundred boxes. One stands a little out from the rest, with MARCHETTI, L. on the end of it.
 
-create the Marchetti box
+create a Marchetti box
   a container, singular of Marchetti boxes, scenery, openable, starts closed
   in the Archive
 
   A flat grey box. The lid has been lifted before now, by somebody who dusted it afterwards.
 
-create the sealed letter aka letter, envelope
+create a sealed letter aka letter, envelope
   a thing, singular
   in the Marchetti box
 
@@ -127,7 +127,7 @@ create the sealed letter aka letter, envelope
     change Wen to has-read
     phrase wen-reads
 
-create the pear cutting aka cutting
+create a pear cutting aka cutting
   a thing, singular
   in the Marchetti box
 
@@ -146,7 +146,7 @@ create the Helm
 
 define condition wen-at-the-brake: Wen is in the Helm and Wen is not let-go
 
-create the red handle aka handle, brake, long brake
+create a red handle aka handle, brake, long brake
   a thing, singular, scenery
   in the Helm
 
@@ -159,7 +159,7 @@ create the red handle aka handle, brake, long brake
     second time
       lose voyage-ended
 
-create the helm chair aka chair
+create a helm chair aka chair
   a supporter, singular, scenery, enterable
   in the Helm
 

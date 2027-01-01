@@ -53,11 +53,11 @@ create Alex
   playable
   starts in the Trophy Barn
 
-create the no smoking sign
+create a no smoking sign
   a thing, singular, skittish
   in the Trophy Barn
 
-create the pygmy goat
+create a pygmy goat
   a thing, singular
   in the Trophy Barn
   states: hungry, content

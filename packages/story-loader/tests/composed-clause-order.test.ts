@@ -67,25 +67,25 @@ create the Bell Room
 
   A room of ropes.
 
-create the tin
+create a tin
   a container, singular
   in the Bell Room
 
   A tin.
 
-create the charm
+create a charm
   a thing, singular
   in the tin
 
   A charm.
 
-create the lens
+create a lens
   a thing, singular
   in the Bell Room
 
   A lens.
 
-create the lantern
+create a lantern
   a container, singular, corded
   states: dim, glowing
   in the Bell Room
@@ -99,7 +99,7 @@ create the lantern
     change the lantern to glowing
     phrase lantern-glows
 
-create the censer
+create a censer
   a thing, singular, corded, chiming
   states: cold, smoking
   in the Bell Room
@@ -110,7 +110,7 @@ create the censer
     change the censer to smoking
     phrase censer-smokes
 
-create the bell
+create a bell
   a thing, singular, stuck
   in the Bell Room
 
@@ -119,7 +119,7 @@ create the bell
   on the player pulling
     refuse when the bell is in the Bell Room: own-refusal
 
-create the gong
+create a gong
   a thing, singular, stuck
   in the Bell Room
 
@@ -128,7 +128,7 @@ create the gong
   on the player pulling, after stuck
     refuse when the gong is in the Bell Room: own-refusal
 
-create the drum
+create a drum
   a thing, singular, stuck
   in the Bell Room
 
@@ -137,7 +137,7 @@ create the drum
   on the player pulling, before stuck
     refuse when the drum is in the Bell Room: own-refusal
 
-create the lamp
+create a lamp
   a thing, singular, corded
   states: cold, warm
   in the Bell Room
@@ -148,7 +148,7 @@ create the lamp
     change the lamp to warm
     phrase own-words
 
-create the torch
+create a torch
   a thing, singular, corded
   states: cold, warm
   in the Bell Room
@@ -159,25 +159,25 @@ create the torch
     change the torch to warm
     phrase own-words
 
-create the chime
+create a chime
   a thing, singular, stuck, jammed
   in the Bell Room
 
   A chime.
 
-create the rattle
+create a rattle
   a thing, singular, jammed, stuck
   in the Bell Room
 
   A rattle.
 
-create the shutter
+create a shutter
   a thing, singular, stuck, barred
   in the Bell Room
 
   A shutter.
 
-create the hatch
+create a hatch
   a thing, singular, latched, stuck
   in the Bell Room
 
@@ -332,7 +332,7 @@ define topics for Mara
   about "the weather":
     phrase mara-weather
 
-create the cord
+create a cord
   a thing, singular
   in the Bell Room
 

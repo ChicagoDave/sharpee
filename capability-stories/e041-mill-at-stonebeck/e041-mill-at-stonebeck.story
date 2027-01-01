@@ -236,7 +236,7 @@ create Mill Lane
 
   The lane climbs from the village between wet stone walls. The mill yard is north. Weavers' Row goes off to the west, and a gate in the east wall opens on the burying ground.
 
-create the stone walls aka wall, east wall, dry walling
+create some stone walls aka wall, east wall, dry walling
   a thing, plural, scenery
   in the Mill Lane
 
@@ -250,7 +250,7 @@ create Weavers' Row
 
   Nine cottages under one long roof, with a gutter down the middle of the street. The door to the north stands open. The chapel closes off the west end, and the lane is back to the east.
 
-create the nine cottages aka cottage, cottages, roof, long roof, gutter
+create some nine cottages aka cottage, cottages, roof, long roof, gutter
   a thing, plural of nine cottage, scenery
   in the Weavers' Row
 
@@ -262,13 +262,13 @@ create Hannah's Cottage
 
   One room, swept clean, with a bed behind a curtain and a chair drawn up to the fire. The Row is south.
 
-create the fire aka hearth, grate
+create a fire aka hearth, grate
   a thing, singular, scenery
   in the Hannah's Cottage
 
   A small fire, carefully made to look like a larger one.
 
-create the curtain aka bed, chair
+create a curtain aka bed, chair
   a thing, singular, scenery
   in the Hannah's Cottage
 
@@ -280,7 +280,7 @@ create the Chapel
 
   Whitewash, benches, and a stove that has gone out. The hands meet here, some evenings, about things that are not in the hymn book. The door is east.
 
-create the benches aka bench, stove, whitewash, hymn book
+create some benches aka bench, stove, whitewash, hymn book
   a thing, plural of bench, scenery
   in the Chapel
 
@@ -292,7 +292,7 @@ create the Burying Ground
 
   Long grass and leaning stones. A good many of the stones are small. The lane is west.
 
-create the small stones aka stone, stones, grass, long grass
+create some small stones aka stone, stones, grass, long grass
   a thing, plural, scenery
   in the Burying Ground
 
@@ -319,7 +319,7 @@ create Mill Yard
 
   Setts, puddles, and four storeys of mill with every window shaking. The mill door is northeast. The counting house is east, the millwright's shop is west, and a path goes up north beside the water. The lane is south.
 
-create the windows aka window, storeys, puddles, setts, mill, mill door
+create some windows aka window, storeys, puddles, setts, mill, mill door
   a thing, plural, scenery
   in the Mill Yard
 
@@ -332,7 +332,7 @@ create the Counting House
 
   A high desk, a high stool, and an iron-bound box. The clerk is at the bank, and his pens are laid in order of size. The master's room is through the door to the east, and the yard is west.
 
-create the high desk aka desk, stool, pens, box, iron-bound box, shelf, gap
+create a high desk aka desk, stool, pens, box, iron-bound box, shelf, gap
   a thing, singular of high desks, scenery
   in the Counting House
 
@@ -344,13 +344,13 @@ create the Master's Room
 
   A carpet, a coal fire, and a window placed so that a man at this desk can see the whole yard. Over the mantel hangs a portrait of an older man with a pair of compasses in his hand. The counting house is west.
 
-create the portrait aka picture, compasses, mantel, plaque, older man
+create a portrait aka picture, compasses, mantel, plaque, older man
   a thing, singular, scenery
   in the Master's Room
 
   A brass plate says JOSIAH ROYD, WHO BUILT THIS MILL. He has the look of a man who paid for what he broke.
 
-create the carpet aka coal fire, window, desk
+create a carpet aka coal fire, window, desk
   a thing, singular, scenery
   in the Master's Room
 
@@ -362,19 +362,19 @@ create the Millwright's Shop
 
   This is your room for as long as you are here: a bench, a vice, and an old plan chest under the window. The last millwright left in a hurry and swept up first. The yard is east.
 
-create the workbench aka bench, vice, window
+create a workbench aka bench, vice, window
   a supporter, singular, scenery
   in the Millwright's Shop
 
   Oak, scarred, and the right height.
 
-create the plan chest aka chest, old plan chest, lid
+create a plan chest aka chest, old plan chest, lid
   a container, singular, scenery, openable, starts closed
   in the Millwright's Shop
 
   A wide shallow chest for drawings, with the initials J. R. burnt into the lid.
 
-create the drawing aka plan
+create a drawing aka plan
   a thing, singular
   in the plan chest
 
@@ -393,13 +393,13 @@ create the drawing aka plan
     change Mr Royd to promised
     phrase royd-promises
 
-create the belt pole aka pole, fork
+create a belt pole aka pole, fork
   a thing, singular, pole-gear
   in the Millwright's Shop
 
   Seven feet of ash with an iron fork at the end, for moving a running belt from one pulley to the next while keeping your fingers.
 
-create the lantern aka lamp, horn lantern, candle
+create a lantern aka lamp, horn lantern, candle
   a thing, singular, light-source, starts unlit, lamp-gear
   on the workbench
 
@@ -414,7 +414,7 @@ create the Stair Foot
 
   The bottom of a stone stair, worn hollow in the middle by small feet and large. The wheelhouse is west and the carding room east. The yard is southwest.
 
-create the stone stair aka stairs, stair
+create a stone stair aka stairs, stair
   a thing, singular, scenery
   in the Stair Foot
 
@@ -427,7 +427,7 @@ create the Wheelhouse
 
   The great wheel fills this place from floor to roof, black and streaming, and the noise is something you lean on. An iron lever stands beside it in a slot in the floor. A ladder goes down into the gear pit. The way out is east.
 
-create the great wheel aka wheel, waterwheel
+create a great wheel aka wheel, waterwheel
   a thing, singular, scenery
   in the Wheelhouse
   counter turns starts 15
@@ -445,7 +445,7 @@ create the great wheel aka wheel, waterwheel
     phrase turns-18 when the great wheel's turns is 18
     phrase turns-21 when the great wheel's turns is 21
 
-create the trip lever aka lever, iron lever, red lever, rod, slot
+create a trip lever aka lever, iron lever, red lever, rod, slot
   a thing, singular, scenery, trip-gear
   in the Wheelhouse
 
@@ -457,13 +457,13 @@ create the Gear Pit
 
   You stand with your back against wet stone and an iron wheel taller than you turning in front of your face. A brass plate is bolted to the wall. The ladder goes up.
 
-create the brass plate aka plate
+create a brass plate aka plate
   a thing, singular, scenery, readable with text "MADE FOR NINE TURNS. J. ROYD, 1791."
   in the Gear Pit
 
   It says MADE FOR NINE TURNS. J. ROYD, 1791.
 
-create the iron gear aka gear, iron wheel, spur wheel, teeth
+create an iron gear aka gear, iron wheel, spur wheel, teeth
   a thing, singular, scenery
   in the Gear Pit
 
@@ -481,7 +481,7 @@ create the Carding Room
   phrase detail while the carding belt is driving:
     The drums are all turning, combing at nothing.
 
-create the drums aka drum, wire teeth, dust, carding machines
+create some drums aka drum, wire teeth, dust, carding machines
   a thing, plural, scenery
   in the Carding Room
 
@@ -496,7 +496,7 @@ create the First Landing
 
   A square of stone between floors. The spinning room is east. A low door west says [chalk:BELTS, KEEP OUT]. The stair goes up and down.
 
-create the low door
+create a low door
   a thing, singular, scenery
   in the First Landing
 
@@ -520,7 +520,7 @@ create the Spinning Room
     start the-catch
     phrase everyone-gathers
 
-create the spinning mules aka mule, mules, carriage, threads, broken ends, machine
+create some spinning mules aka mule, mules, carriage, threads, broken ends, machine
   a thing, plural, scenery
   in the Spinning Room
 
@@ -532,13 +532,13 @@ create the Belt Alley
 
   A slot between two walls, with a long iron shaft turning overhead. Three belts come down from it through the floors: the carding belt, the spinning belt and the weaving belt. Each has two pulleys side by side, a fast one that drives its floor and a loose one that lets the belt run idle. The way out is east.
 
-create the iron shaft aka shaft, long shaft, pulley, pulleys, fast pulley, loose pulley
+create an iron shaft aka shaft, long shaft, pulley, pulleys, fast pulley, loose pulley
   a thing, singular, scenery
   in the Belt Alley
 
   The wheel is made to pull a load. With fewer than two floors to drive, the shaft would run away with itself.
 
-create the carding belt
+create a carding belt
   a thing, singular, scenery, belt
   in the Belt Alley
 
@@ -546,7 +546,7 @@ create the carding belt
     phrase shaft-races when shaft-unloaded
     change the carding belt to driving when shaft-unloaded
 
-create the spinning belt
+create a spinning belt
   a thing, singular, scenery, belt
   in the Belt Alley
 
@@ -560,7 +560,7 @@ create the spinning belt
     change the spinning belt to driving when shaft-unloaded
     phrase spinning-hangs when the spinning belt is idling
 
-create the weaving belt
+create a weaving belt
   a thing, singular, scenery, belt
   in the Belt Alley
 
@@ -568,7 +568,7 @@ create the weaving belt
     phrase looms-stop when the weaving belt is idling
     change the weaving belt to driving
 
-create the curl of tallow aka tallow, grease, curl
+create a curl of tallow aka tallow, grease, curl
   a thing, singular of curls of tallow, unlisted
   states: hidden, found
 
@@ -591,7 +591,7 @@ create the Weaving Room
 
   Twenty looms in two rows, all going at once. The weavers talk with their hands and their lips, because nothing else can be heard. The landing is west.
 
-create the looms aka loom, weavers, shuttles, women
+create some looms aka loom, weavers, shuttles, women
   a thing, plural, scenery
   in the Weaving Room
 
@@ -603,7 +603,7 @@ create the Wool Loft
 
   Bales of raw wool stacked to the rafters, and quiet, or as near to it as this mill has. The landing is east.
 
-create the bales aka bale, wool, raw wool, fleece
+create some bales aka bale, wool, raw wool, fleece
   a thing, plural, scenery
   in the Wool Loft
   states: undisturbed, searched
@@ -629,7 +629,7 @@ create the Race Path
 
   A cinder path beside the headrace, where the water goes by brown and quick and level with its banks. The sluice is north, uphill. Steps go down east to the tail water, and the yard is south.
 
-create the headrace aka race, banks, straw, water
+create a headrace aka race, banks, straw, water
   a thing, singular, scenery
   in the Race Path
 
@@ -641,7 +641,7 @@ create the Tail Water
 
   Here the water comes out from under the mill, white and in a temper, and goes back to the beck. The steps go up west.
 
-create the white water aka beck, foam, tail water
+create a white water aka beck, foam, tail water
   a thing, singular of white waters, scenery
   in the Tail Water
 
@@ -660,20 +660,20 @@ create the Sluice
     phrase tull-stranger when the player has seen Old Tull and not Old Tull remembers the player and Old Tull is minding
     phrase tull-knot when the player has seen Old Tull and not Old Tull remembers the player and Old Tull is allowing
 
-create the sluice gate aka gate, oak gate, beam, long beam, race
+create a sluice gate aka gate, oak gate, beam, long beam, race
   a thing, singular, scenery
   in the Sluice
   states, reversible: high, level, low
 
   The more iron in the pan, the higher the gate hangs, the more water goes under it, and the faster the wheel turns. Seven pounds of iron is worth three turns a minute.
 
-create the kerchief aka knotted kerchief, knot
+create a kerchief aka knotted kerchief, knot
   a thing, singular of kerchiefs, scenery
   in the Sluice
 
   It is Old Tull's memory, or the part of it that he carries in his pocket.
 
-create the pan aka iron pan
+create a pan aka iron pan
   a container, singular, scenery
   in the Sluice
 
@@ -682,19 +682,19 @@ create the pan aka iron pan
   on the player emptying
     refuse pan-one-at-a-time
 
-create the small weight aka seven, seven-pound weight, 7
+create a small weight aka seven, seven-pound weight, 7
   a thing, singular, iron-weight
   in the pan
 
   A seven-pound weight.
 
-create the middle weight aka fourteen, fourteen-pound weight, 14
+create a middle weight aka fourteen, fourteen-pound weight, 14
   a thing, singular, iron-weight
   in the Sluice
 
   A fourteen-pound weight.
 
-create the large weight aka twenty-eight, twenty-eight-pound weight, 28
+create a large weight aka twenty-eight, twenty-eight-pound weight, 28
   a thing, singular, iron-weight
   in the pan
 
@@ -706,7 +706,7 @@ create Tull's Hut
 
   Room for one man, one stool and a stove the size of a bucket. The sluice is east.
 
-create the tiny stove aka stool, stove, tea, can
+create a tiny stove aka stool, stove, tea, can
   a thing, singular, scenery
   in the Tull's Hut
 
@@ -718,13 +718,13 @@ create the Dam Head
 
   The millpond lies wide and brown under the rain. A painted board stands in the water by the bank. The sluice is south.
 
-create the painted board aka board, gauge board, red mark, mark
+create a painted board aka board, gauge board, red mark, mark
   a thing, singular, scenery
   in the Dam Head
 
   A gauge board, with a red mark two-thirds of the way up. Today the water is a hand above the red mark.
 
-create the millpond aka pond, water
+create a millpond aka pond, water
   a thing, singular, scenery
   in the Dam Head
 
@@ -732,24 +732,24 @@ create the millpond aka pond, water
 
 ## ---- The records ----
 
-create the belt book
+create a belt book
   a thing, singular, record, belt-record, readable with text "Belts off or slipping, spinning floor. Feb. 20. March 8. March 21. April 3. April 10. In every case found to be done by some person. A. Crale."
   states: alone, matched
 
   A narrow book with a pencil on a string. [ledger:Belts off or slipping, spinning floor.] Five dates follow, from the twentieth of February to the tenth of April.
 
-create the tally stick aka tally, stick
+create a tally stick aka tally, stick
   a thing, singular, record, water-record, readable with text "Nov. 23. Jan. 14. Jan. 29. Feb. 9. Feb. 20. March 8. March 21. April 3. April 10."
 
   A hazel stick as long as your arm. There is a notch for every day the water stood over the red mark, and the date is scratched beside each: Nov. 23, Jan. 14, Jan. 29, Feb. 9, Feb. 20, March 8, March 21, April 3, April 10.
 
-create the accident book
+create an accident book
   a thing, singular, record, hurt-record, readable with text "Nov. 23. Boy, foot. Jan. 14. E. Firth, two fingers. Jan. 29. Boy, arm. Feb. 9. Girl, died."
   states: alone, matched
 
   A thin ruled book, kept in a clerk's hand. [ledger:Nov. 23. Boy, foot. Jan. 14. E. Firth, two fingers. Jan. 29. Boy, arm. Feb. 9. Girl, died.] After that the pages are clean.
 
-create the meeting list aka list
+create a meeting list aka list
   a thing, singular, record, meeting-record, readable with text "Evenings, at seven. Feb. 17. March 3. March 17. March 31. April 14."
   in the Chapel
 
@@ -758,7 +758,7 @@ create the meeting list aka list
 ## ---- The people ----
 
 create Mr Royd aka royd, owner, master
-  a person, proper, proud, vain
+  a person, proud, vain
   pronouns he
   in the Master's Room
   mood calm
@@ -831,7 +831,7 @@ define exchange the-name for Mr Royd, blocking
     phrase royd-no-name
 
 create Hannah Sykes aka hannah, weaver
-  a person, proper, honest, loyal
+  a person, honest, loyal
   pronouns she
   in the Weaving Room
   mood sad
@@ -844,7 +844,7 @@ create Hannah Sykes aka hannah, weaver
 
   A tall woman of thirty with her sleeves pinned back. She watches her loom and she watches you, and you would not say which of the two she trusts more.
 
-create the paper aka petition
+create a paper aka petition
   a thing, singular, readable with text "We the undersigned ask for a ten hours' day, and for a rail about the mules."
 
   [ledger:We the undersigned ask for a ten hours' day, and for a rail about the mules.] Sixty-one names. Forty of them are crosses.
@@ -895,7 +895,7 @@ define conversation the-petition for Hannah Sykes, passive
     phrase paper-three
 
 create Little Joss aka joss, boy, piecer
-  a person, proper, curious, caught-child
+  a person, curious, caught-child
   pronouns he
   in the Spinning Room
   mood nervous
@@ -934,7 +934,7 @@ define topics for Little Joss
     phrase joss-ellen
 
 create Old Tull aka tull
-  a person, proper
+  a person
   pronouns he
   in the Sluice
   mood calm
@@ -987,7 +987,7 @@ define exchange flood-rest-two for Old Tull, passive
     phrase flood-no
 
 create Amos Crale aka crale, overlooker
-  a person, proper, stubborn
+  a person, stubborn
   pronouns he
   in the Carding Room
   mood suspicious
@@ -1030,7 +1030,7 @@ define topics for Amos Crale
     phrase crale-royd
 
 create Ellen Firth aka ellen
-  a person, proper
+  a person
   pronouns she
   in the Hannah's Cottage
   mood sad
@@ -1056,7 +1056,7 @@ define topics for Ellen Firth
     phrase ellen-belts
 
 create Silas Garth
-  a person, proper
+  a person
   playable
   starts in Mill Lane
 

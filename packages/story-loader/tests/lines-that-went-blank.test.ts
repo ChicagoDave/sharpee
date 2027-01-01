@@ -20,13 +20,13 @@ create the Hall
 
   A hall.
 
-create the stage
+create a stage
   a supporter, singular, enterable
   in the Hall
 
   A low stage.
 
-create the ball
+create a ball
   a thing, singular
   in the Hall
 

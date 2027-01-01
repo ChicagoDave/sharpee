@@ -7,7 +7,7 @@ create the Coast Road
 
   A white coral road, with fallen fronds across it and hens inspecting the damage. The station is north, the wharf east, the village green west.
 
-create the hens
+create some hens
   a thing, plural, scenery
   in the Coast Road
 
@@ -24,7 +24,7 @@ create the Wharf
     phrase wharf-sounds
       Water slaps the piles. Somewhere out past the reef there is an engine, or there soon will be.
 
-create the crane
+create a crane
   a thing, singular, scenery
   in the Wharf
 
@@ -35,13 +35,13 @@ create the Trading Store
 
   Tinned fish, lamp oil, cloth by the yard, and a counter with nobody at it. A receipt book lies open on the counter. The wharf is south.
 
-create the counter
+create a counter
   a thing, singular, scenery
   in the Trading Store
 
   A bell, a cat's hair, no cat.
 
-create the receipt book aka receipts
+create a receipt book aka receipts
   a thing, singular, scenery
   in the Trading Store
 
@@ -56,7 +56,7 @@ create the Rest House Veranda
 
   A long cool veranda with cane chairs. The one bedroom is east. The wharf is north, and a sandy path runs southwest to Turtle Beach.
 
-create the cane chairs
+create some cane chairs
   a thing, plural of cane chair, scenery
   in the Rest House Veranda
 
@@ -67,19 +67,19 @@ create the Rest House Room
 
   A bed with a mosquito net, a washstand, and a writing table with a bottle of ink on it. The veranda is west.
 
-create the writing table
+create a writing table
   a supporter, singular, scenery
   in the Rest House Room
 
   A small table by the window. Whoever sits here has a light hand and expensive ink.
 
-create the ink bottle aka ink, bottle
+create an ink bottle aka ink, bottle
   a thing, singular of ink bottles, scenery
   in the Rest House Room
 
   Blue-black, and a third gone. That is a lot of signing.
 
-create the folder aka papers
+create a folder aka papers
   a container, singular, programme, openable, starts closed
   on the writing table
 
@@ -88,19 +88,19 @@ create the folder aka papers
   on the player examining
     phrase folder-look
 
-create the Turtle Beach paper aka turtle paper
+create a Turtle Beach paper aka turtle paper
   a thing, singular, signed-paper
   in the folder
 
   An option to buy Turtle Beach. "Signed: Vili Hopoate, Captain." Pinned to it is a note: "roofing iron, 20 sheets."
 
-create the Canoe Beach paper aka canoe paper
+create a Canoe Beach paper aka canoe paper
   a thing, singular, signed-paper
   in the folder
 
   An option to buy Canoe Beach. "Signed: Tomasi." Pinned to it is a note: "outboard motor."
 
-create the Breadfruit Beach paper aka breadfruit paper
+create a Breadfruit Beach paper aka breadfruit paper
   a thing, singular, signed-paper, dated-paper
   in the folder
 
@@ -115,7 +115,7 @@ create the Village Green
 
   Cropped grass under a mango tree, with houses all round it. The Meeting House is north and the Church west. South is the breadfruit grove, and a path goes up the hill. The coast road is east.
 
-create the mango tree aka mango
+create a mango tree aka mango
   a thing, singular of mango trees, scenery
   in the Village Green
 
@@ -126,13 +126,13 @@ create the Meeting House
 
   A great roof on posts, open to the breeze, with mats laid ready round the edge. The green is south.
 
-create the mats
+create some mats
   a thing, plural, scenery
   in the Meeting House
 
   Each family has its own place, and everybody knows whose is whose.
 
-create the canoe paddle aka paddle
+create a canoe paddle aka paddle
   a thing, singular
   in the Meeting House
 
@@ -144,13 +144,13 @@ create the Church
 
   White walls, blue windows, and a square tower with one bell. The vestry is north and the green is east. There are small muddy hoofprints up the aisle.
 
-create the church tower aka tower, church bell
+create a church tower aka tower, church bell
   a thing, singular, scenery
   in the Church
 
   From the top you can see the outer reef. The Deacon goes up twice a day, and says it is for the bell.
 
-create the hoofprints
+create some hoofprints
   a thing, plural of hoofprint, scenery
   in the Church
 
@@ -161,13 +161,13 @@ create the Vestry
 
   Hymn books, a kettle, and a tall desk with the family book on it. The church is south.
 
-create the kettle
+create a kettle
   a thing, singular, scenery
   in the Vestry
 
   Just boiled. It usually is.
 
-create the family book
+create a family book
   a thing, singular, scenery, the-family-record
   in the Vestry
   states: closed-mouthed, telling
@@ -192,7 +192,7 @@ create Granny Fetu's Veranda
   phrase detail while Granny Fetu is here:
     Granny Fetu is in the chair, with one eye on you and one on the wharf.
 
-create the field glasses
+create some field glasses
   a thing, plural of field glass, scenery
   in the Granny Fetu's Veranda
 

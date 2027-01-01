@@ -13,8 +13,8 @@
  * Per ADR-192 §3 the field mapping is the producer's contract — every step is
  * named so none is silently dropped. The leading article hint from the template
  * (`{the item}`) overrides the `nounType`-derived `articleType` default; the
- * legacy `article: 'a'|'an'` literal is NOT mapped (the Assembler computes the
- * surface — D4).
+ * `article: 'a'|'an'` literal is mapped only when the author wrote it
+ * (`articleAsWritten`); otherwise the Assembler computes the surface (D4).
  *
  * @see ADR-192 Phrase Algebra — Phrase Model & Assembler Core
  * @see ADR-158 (superseded) Entity-Valued Message Params Carry EntityInfo
@@ -110,6 +110,8 @@ export function nounPhraseFor(entity: IFEntity, _ctx?: RenderContext, opts?: Nou
     // overridden by the hint downstream.
     ...(properName ? { properName: true } : {}),
   };
+
+  if (articleType === 'indefinite' && identity.articleAsWritten) np.writtenArticle = identity.article;
 
   const staticAdjectives = identity.adjectives ?? [];
   if (stateAdjectives.length > 0 || staticAdjectives.length > 0) {

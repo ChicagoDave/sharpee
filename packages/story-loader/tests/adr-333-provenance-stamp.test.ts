@@ -26,7 +26,7 @@ create the Alley
 
   A quiet alley.
 
-create the apple
+create an apple
   in the Alley
   a thing, singular, edible
 

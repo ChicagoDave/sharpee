@@ -57,7 +57,7 @@
     {
       "assertions": {
         "contains": [
-          "You can see limpets here"
+          "You can see some limpets here"
         ]
       },
       "command": "north",

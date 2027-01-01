@@ -23,7 +23,7 @@ create the Stall
   A stall.
 
 create Jack
-  a person, proper
+  a person
   playable
   starts in the Stall
   states: urchin, dressed
@@ -33,7 +33,7 @@ create Jack
   phrase detail while Jack is dressed:
     Jack in the dress and the fashionable hat, boots underneath.
 
-create the dress
+create a dress
   a thing, singular, wearable
   in the Stall
 

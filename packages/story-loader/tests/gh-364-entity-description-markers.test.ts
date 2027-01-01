@@ -25,7 +25,7 @@ create the Street
 
   A street.
 
-create the sky
+create a sky
   a thing, singular, scenery
   in the Street
   states, reversible: day, night
@@ -35,7 +35,7 @@ create the sky
   on the player examining
     change the sky to night
 
-create the lanterns
+create some lanterns
   a thing, scenery, plural
   in the Street
 

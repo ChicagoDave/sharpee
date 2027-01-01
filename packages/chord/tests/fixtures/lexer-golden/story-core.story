@@ -16,7 +16,7 @@ create the Lighthouse
   The lamp's brass housing throws warped reflections. A sign reads:
   "KEEP THE LIGHT — whatever else fails.
 
-create the logbook
+create a logbook
   a thing, singular, readable, portable
   in the Lighthouse
 

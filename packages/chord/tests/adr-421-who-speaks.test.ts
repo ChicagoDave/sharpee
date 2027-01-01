@@ -54,7 +54,7 @@ create the Hall
 ${lines(parts.hall)}
   A hall.
 
-create the lamp
+create a lamp
   a thing, singular
   in the Hall
 
@@ -67,20 +67,20 @@ ${lines(parts.detective)}
   A detective.
 
 create Cara
-  a person, proper${parts.secondPlayable ? ', playable' : ''}
+  a person${parts.secondPlayable ? ', playable' : ''}
   in the Hall
 
   Cara.
 
 create William
-  a person, proper
+  a person
   in the Hall
   mood calm
 ${lines(parts.william)}
   A broad man.
 
 create Alice
-  a person, proper
+  a person
   in the Hall
   mood calm
 ${lines(parts.aliceBlock)}
@@ -115,9 +115,9 @@ const thread = (marks: string, beat = 'phrase one', conclusion = 'phrase two') =
   `define conversation the-alibi for William${marks}\n  about "alibi"\n  beat:\n    ${beat}\n  conclusion:\n    ${conclusion}\n`;
 
 describe('the Drawing Room listing of ADR-421', () => {
-  it('compiles with no diagnostic', () => {
+  it('compiles with only the warning for the detective', () => {
     const result = compile(LISTING);
-    expect(result.diagnostics).toEqual([]);
+    expect(result.diagnostics.map((d) => d.code)).toEqual(['analysis.person-created-with-the']);
     const william = result.ir.entities.find((e) => e.id === 'william')!;
     expect(william.character!.interrupts).toMatchObject([{ target: 'alice', condition: null, phrase: 'william-cuts-in' }]);
   });
@@ -148,7 +148,7 @@ describe('`interrupts` compiles', () => {
   });
 
   it('takes one person whose own name holds `and`', () => {
-    const source = story({ william: 'interrupts Salt and Pepper' }) + 'create Salt and Pepper\n  a person, proper\n  in the Hall\n\n  An act.\n';
+    const source = story({ william: 'interrupts Salt and Pepper' }) + 'create Salt and Pepper\n  a person\n  in the Hall\n\n  An act.\n';
     const result = compile(source);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     expect(result.ir.entities.find((e) => e.id === 'william')!.character!.interrupts).toHaveLength(1);
@@ -181,7 +181,7 @@ describe('`interrupts` refuses (criterion 24)', () => {
   it('5: the same person twice, naming the first line', () => {
     const source = story({ william: 'interrupts Alice\ninterrupts Alice while met' });
     const first = source.split('\n').findIndex((l) => l === '  interrupts Alice') + 1;
-    expect(compile(source).diagnostics.map((d) => d.message)).toEqual([
+    expect(compile(source).diagnostics.filter((d) => d.severity === 'error').map((d) => d.message)).toEqual([
       `\`William\` already has an \`interrupts Alice\` line, at line ${first}. Keep one. To cover two cases, join them with \`or\` after \`while\`.`,
     ]);
   });
@@ -310,7 +310,7 @@ describe('a list of phrases under `say`', () => {
   it('15: two entries with no `when`', () => {
     const source = story({ alice: 'say to the player:\n  phrase one\n  phrase two' });
     const first = source.split('\n').findIndex((l) => l === '      phrase one') + 1;
-    expect(compile(source).diagnostics.map((d) => d.message)).toEqual([
+    expect(compile(source).diagnostics.filter((d) => d.severity === 'error').map((d) => d.message)).toEqual([
       `This list already has an entry with no \`when\`: \`one\`, at line ${first}. Give \`two\` a \`when\`, or remove one of them.`,
     ]);
   });

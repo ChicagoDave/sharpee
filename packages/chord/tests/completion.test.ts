@@ -299,7 +299,7 @@ describe('a story with imported files', () => {
   });
 
   it('answers in a file imported by an imported file, and in one imported twice', () => {
-    const inner = caretIn('create the crate\n  a thing, singular\n  in the Stockroom\n\n  A crate.\n\n  after the player examining\n    phrase |\n');
+    const inner = caretIn('create a crate\n  a thing, singular\n  in the Stockroom\n\n  A crate.\n\n  after the player examining\n    phrase |\n');
     const nested = complete({
       story: STORY,
       imports: { ...IMPORTS, 'back-shelf.chord': 'import "crates"\n\n' + IMPORTS['back-shelf.chord'], 'crates.chord': inner.text },
@@ -323,7 +323,7 @@ describe('a story with imported files', () => {
   });
 
   it('is quiet in a file it was given that the story does not import', () => {
-    const spare = caretIn(read('spare.chord') + '\ncreate the spare box\n  a thing, singular\n  in the Stockroom\n\n  A box.\n\n  after the player examining\n    phrase |\n');
+    const spare = caretIn(read('spare.chord') + '\ncreate a spare box\n  a thing, singular\n  in the Stockroom\n\n  A box.\n\n  after the player examining\n    phrase |\n');
     const answer = complete({
       story: STORY,
       imports: { ...IMPORTS, 'spare.chord': spare.text },

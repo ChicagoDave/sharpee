@@ -90,7 +90,7 @@ create the guards
 
   Guards.
 
-create the sword
+create a sword
   a thing, singular
   in the Yard
 ${sword}

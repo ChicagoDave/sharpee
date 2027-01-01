@@ -28,19 +28,19 @@ create the Pantry
 
   A pantry.
 
-create the chest
+create a chest
   a container, singular, openable, lockable with the brass key, starts locked
   in the Hall
 
   A chest.
 
-create the brass key
+create a brass key
   a thing, singular
   in the Pantry
 
   A key.
 
-create the scroll
+create a scroll
   a thing, singular, readable
   in the chest
 
@@ -49,7 +49,7 @@ create the scroll
   on the player reading
     phrase scroll-text
 
-create the cellar door
+create a cellar door
   a door, singular, lockable with the iron key
   states: shut, swung
 
@@ -58,13 +58,13 @@ create the cellar door
   after the player opening
     change the cellar door to swung
 
-create the iron key
+create an iron key
   a thing, singular
   in the Pantry
 
   An iron key.
 
-create the rope
+create a rope
   a thing, singular, cuttable with the knife
   in the Hall
   states: whole, cut
@@ -74,7 +74,7 @@ create the rope
   on the player cutting
     change the rope to cut
 
-create the knife
+create a knife
   a thing, singular of knives
   in the Pantry
 
@@ -91,7 +91,7 @@ define topics for the cook
   about the rope: phrase rope-talk
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

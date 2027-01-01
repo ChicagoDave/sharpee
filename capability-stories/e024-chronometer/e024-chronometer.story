@@ -245,25 +245,25 @@ create the Quarterdeck
 
   The waist of the ship is forward, to the north. The door of the great cabin is aft, to the south.
 
-create the ladder aka hatch, ladders
+create a ladder aka hatch, ladders
   a thing, singular, scenery
   in the Waist and the Steerage and the Berth Deck and the Orlop
 
   Steep, worn hollow in the middle of every step, and used by everybody at a run.
 
-create the slate aka log-slate, noon slate, chalk, noons, initials
+create a slate aka log-slate, noon slate, chalk, noons, initials
   a thing, singular, scenery, readable with text "Noon latitudes, south. Monday 16.12, C.R. Tuesday 16.31, J.H. Wednesday 16.40, J.H."
   in the Quarterdeck
 
   Three noons in chalk, each with the initials of whoever took the sight. Monday, 16 degrees 12 south, C.R. Tuesday, 16 degrees 31 south, J.H. Wednesday, 16 degrees 40 south, J.H.
 
-create the binnacle aka lamp, compass, wheel, helmsmen
+create a binnacle aka lamp, compass, wheel, helmsmen
   a thing, singular, scenery
   in the Quarterdeck
 
   The compass card sits under its small lamp, on east. The helmsmen hold it there.
 
-create the cabin door aka door
+create a cabin door aka door
   a door, singular
 
   White paint, a brass knob, and no sentry tonight.
@@ -287,7 +287,7 @@ create the Waist
       enter the cutter
     blocked while standing-on: no-cutter-yet
 
-create the rope aka coils, ropes, shrouds, chocks, pins
+create a rope aka coils, ropes, shrouds, chocks, pins
   a thing, singular, scenery
   in the Waist
 
@@ -299,7 +299,7 @@ create the Forecastle
 
   The bow drives up and falls, and the foam goes by on both sides with a pale light in it. The deck planks are wet and warm underfoot. The waist is aft, to the south.
 
-create the deck planks aka deck, planks, plank
+create some deck planks aka deck, planks, plank
   a thing, plural of plank, scenery
   in the Forecastle
   states: untried, felt
@@ -317,13 +317,13 @@ create the Maintop
 
   A railed platform a third of the way up the mast, with the whole dark plate of the sea tilting round it. The lookout is higher still, a voice and a pair of feet. The shrouds go down.
 
-create the horizon aka lookout, sea, foam
+create a horizon aka lookout, sea, foam
   a thing, singular, scenery
   in the Open Decks
 
   Black water to a black edge, all the way round. To the east it looks exactly as it does to the west, which is the trouble with it.
 
-create the moon aka star, regulus
+create a moon aka star, regulus
   a thing, singular, scenery
   in the Open Decks
   states: low, climbing, westering
@@ -336,13 +336,13 @@ create the Great Cabin
 
   A wide low room that the captain keeps as bare as a sum. There is a table with nothing on it, and against the side a desk with a brass lock. The door to the quarterdeck is north, and a glazed door south gives on the stern gallery.
 
-create the captain's table aka table
+create a captain's table aka table
   a thing, singular, scenery
   in the Great Cabin
 
   Bare mahogany, waxed.
 
-create the captain's desk aka desk, chart desk, paper, note, slip, lid
+create a captain's desk aka desk, chart desk, paper, note, slip, lid
   a container, singular, scenery, openable, starts closed
   in the Great Cabin
 
@@ -351,14 +351,14 @@ create the captain's desk aka desk, chart desk, paper, note, slip, lid
   on the player opening
     the brass lock must be freed: desk-is-shut
 
-create the brass lock aka lock, wheels
+create a brass lock aka lock, wheels
   a thing, singular, scenery
   in the Great Cabin
   states: fast, freed
 
   Four small brass wheels, each with the figures from nought to nine. You could set the lock to any four.
 
-create the reef chart aka chart, map
+create a reef chart aka chart, map
   a thing, singular
   in the captain's desk
 
@@ -372,7 +372,7 @@ create the Stern Gallery
 
   A narrow balcony across the stern, wet with spray. The wake runs away west, faintly lit, as straight as the captain could wish. The great cabin is north.
 
-create the wake aka spray
+create a wake aka spray
   a thing, singular, scenery
   in the Stern Gallery
 
@@ -387,7 +387,7 @@ create the Steerage
 
   The space at the foot of the ladder, with a lamp swinging on a short chain. The gunroom is aft, to the south, and the berth deck forward, to the north. The ladder goes up to the waist.
 
-create the hanging lamp aka lamp, chain
+create a hanging lamp aka lamp, chain
   a thing, singular, scenery
   in the Steerage
 
@@ -401,7 +401,7 @@ create the Gunroom
 
   The officers' mess: a long table, two benches, and a row of hooks for hats. Your own cabin is to the west and Mr Halloran's to the east. The instrument room is south, over the rudder.
 
-create the gunroom table aka table, benches, hooks, hats
+create a gunroom table aka table, benches, hooks, hats
   a thing, singular, scenery
   in the Gunroom
 
@@ -412,13 +412,13 @@ create the Assistant's Cabin
 
   Six feet by five, and yours. A cot, a shelf with a bar across it to keep the books in, and the gunroom to the east.
 
-create the cot aka shelf
+create a cot aka shelf
   a thing, singular, scenery
   in the Assistant's Cabin
 
   Narrow, damp, and out of the question tonight.
 
-create the almanac aka tables, book, nautical almanac
+create an almanac aka tables, book, nautical almanac
   a thing, singular, readable, kept
   in the Assistant's Cabin
 
@@ -433,7 +433,7 @@ define topics for the almanac
     change the assistant to taught
     phrase almanac-text
 
-create the silver pencil case aka pencil case, case, pencil
+create a silver pencil case aka pencil case, case, pencil
   a thing, singular
   in the Assistant's Cabin
 
@@ -447,13 +447,13 @@ create the Astronomer's Cabin
 
   As small as yours and much fuller. Books, stockings, a flute without its case. The gunroom is west.
 
-create the clutter aka books, stockings, flute
+create a clutter aka books, stockings, flute
   a thing, singular, scenery
   in the Astronomer's Cabin
 
   The belongings of a man who has not tidied for two days.
 
-create the pedometer
+create a pedometer
   a thing, singular, instrument with measures paces, spare with part the small spring, kept
   in the Astronomer's Cabin
 
@@ -462,7 +462,7 @@ create the pedometer
   on the player taking
     refuse when Halloran is not told: halloran-keeps-it
 
-create the small spring aka spring
+create a small spring aka spring
   a thing, singular, kept
 
   A blued steel spiral no wider than your thumbnail.
@@ -470,7 +470,7 @@ create the small spring aka spring
   on the player taking
     refuse when the small spring is in the chronometer: leave-it-in
 
-create the brass screw aka screw
+create a brass screw aka screw
   a thing, singular, kept
 
   A screw you could lose in a ship's biscuit.
@@ -483,13 +483,13 @@ create the Instrument Room
 
   The driest place in the ship, which is not saying much. The chronometer's box is bolted to a shelf in the middle. Racks round it hold the other instruments. You can hear the rudder working below. The gunroom is north.
 
-create the racks aka shelf, rack, rudder, baize, clips
+create some racks aka shelf, rack, rudder, baize, clips
   a thing, plural of rack, scenery
   in the Instrument Room
 
   Green baize and brass clips, with a label for everything.
 
-create the chronometer aka clock, ship's clock, hands, box
+create a chronometer aka clock, ship's clock, hands, box
   a container, singular, instrument with measures hours, clockwork, openable, starts closed
   in the Instrument Room
   states, reversible: sealed, bared, sprung, whole, running, right
@@ -538,7 +538,7 @@ create the chronometer aka clock, ship's clock, hands, box
   after the player inserting the brass screw
     change the chronometer to whole
 
-create the sextant
+create a sextant
   a thing, singular, instrument with measures angles, needed-whole, kept
   in the Instrument Room
 
@@ -547,13 +547,13 @@ create the sextant
   phrase cannot-spare:
     There is one good sextant in the ship and you are looking at it. You would need it tonight even if you did not need it always. The screws stay in.
 
-create the octant aka old octant, quadrant
+create an octant aka old octant, quadrant
   a thing, singular, instrument with measures angles, spare with part the brass screw, kept
   in the Instrument Room
 
   An old wooden octant, warped past use. It is kept because it was the first instrument the ship ever had. The brass fittings are still sound.
 
-create the barometer
+create a barometer
   a thing, singular, instrument with measures weather, needed-whole
   in the Instrument Room
 
@@ -574,7 +574,7 @@ create the Berth Deck
 
   Sixty hammocks slung fourteen inches apart, and nearly all of them full. The galley is north, the sick bay east and the sail room west. The steerage is south, and a hatch goes down.
 
-create the hammocks aka hammock, sleepers, men
+create some hammocks aka hammock, sleepers, men
   a thing, plural of hammock, scenery
   in the Berth Deck
 
@@ -585,19 +585,19 @@ create the Galley
 
   The iron stove is banked for the night and still gives out heat. Pans knock softly on their rail. The berth deck is south.
 
-create the stove aka pans, rail
+create a stove aka pans, rail
   a thing, singular, scenery
   in the Galley
 
   A great black box, chained down.
 
-create the lantern
+create a lantern
   a thing, singular, light-source, starts unlit, kept
   in the Galley
 
   A horn lantern with a stub of candle in it.
 
-create the bread room key aka key
+create a bread room key aka key
   a thing, singular, kept
   in the Galley
 
@@ -608,7 +608,7 @@ create the Sail Room
 
   Spare canvas in rolls to the deckhead, smelling of flax and tar. The berth deck is east.
 
-create the canvas aka rolls, sails
+create a canvas aka rolls, sails
   a thing, singular, scenery
   in the Sail Room
 
@@ -620,7 +620,7 @@ create the Sick Bay
 
   Six cots behind a canvas screen, all empty, with the sheets folded square. The berth deck is west. The surgeon's own cabin is south.
 
-create the cots aka sheets, screen
+create some cots aka sheets, screen
   a thing, plural of cot, scenery
   in the Sick Bay
 
@@ -631,7 +631,7 @@ create the Surgeon's Cabin
 
   A neat cabin with a bucket in it. The surgeon sits as upright as the ship will let him. The sick bay is north.
 
-create the bucket
+create a bucket
   a thing, singular, scenery
   in the Surgeon's Cabin
 
@@ -645,13 +645,13 @@ create the Orlop
 
   The lowest deck, below the waterline. The sea goes past on the other side of the planking, louder than it does above. The carpenter's shop is east, the cable tier north, and the bread room is behind a door to the south. The hatch goes up.
 
-create the planking aka timbers
+create a planking aka timbers
   a thing, singular, scenery
   in the Orlop
 
   Oak, and then ocean.
 
-create the bread room door aka door
+create a bread room door aka door
   a door, singular, openable, lockable with the bread room key, starts locked
 
   Lined with tin against the rats.
@@ -661,13 +661,13 @@ create the Carpenter's Shop
 
   A bench, a lamp, and a smell of shavings. Every tool has its outline painted on the bulkhead behind it. The orlop is west.
 
-create the bench aka tools, tool, shavings, outlines, outline, apron, bulkhead
+create a bench aka tools, tool, shavings, outlines, outline, apron, bulkhead
   a thing, singular, scenery
   in the Carpenter's Shop
 
   There is one outline with nothing in it, about the size of a finger. Tansy has the turnscrew in his apron.
 
-create the turnscrew aka screwdriver
+create a turnscrew aka screwdriver
   a thing, singular, kept
 
   A watchmaker's turnscrew with a pear-wood handle, made by Tansy for spectacles.
@@ -677,7 +677,7 @@ create the Cable Tier
 
   The anchor cable lies here in coils as thick as your leg, still smelling of the last harbour. The orlop is south.
 
-create the anchor cable aka cable, coils
+create an anchor cable aka cable, coils
   a thing, singular, scenery
   in the Cable Tier
 
@@ -688,13 +688,13 @@ create the Bread Room
 
   Tin walls, stacked bags of biscuit, and a shelf of the wardroom's private stores. The door is north.
 
-create the biscuit aka bags, bag
+create a biscuit aka bags, bag
   a thing, singular, scenery
   in the Bread Room
 
   It has been round the Horn, and looks it.
 
-create the ginger jar aka ginger, jar, preserved ginger
+create a ginger jar aka ginger, jar, preserved ginger
   a thing, singular
   in the Bread Room
 
@@ -706,7 +706,7 @@ create the ginger jar aka ginger, jar, preserved ginger
 ## The people.
 
 create Halloran aka mr halloran, astronomer
-  a person, proper, remorseful
+  a person, remorseful
   pronouns he
   in the Astronomer's Cabin
   counter standing starts 6
@@ -775,7 +775,7 @@ define conversation the-confession for Halloran
     phrase the-moon-will-tell-you
 
 create Captain Reeve aka captain, reeve
-  a person, proper
+  a person
   pronouns he
   in the Quarterdeck
   states: curt, civil
@@ -834,7 +834,7 @@ define manner for Captain Reeve
     beat "He has turned his back on the compass to talk to you."
 
 create Tama aka pilot, pilot tama, navigator
-  a person, proper
+  a person
   pronouns he
   in the Forecastle
   counter standing starts 3
@@ -865,7 +865,7 @@ define greetings for Tama
   on return: phrase tama-greets-again
 
 create Bligh-Cole aka surgeon, surgeon bligh-cole, mr bligh-cole
-  a person, proper
+  a person
   pronouns he
   in the Surgeon's Cabin
   mood resigned
@@ -924,7 +924,7 @@ define greetings for Bligh-Cole
   first time: phrase surgeon-greets
   on return: phrase surgeon-greets-again
 
-create the silver watch aka watch, surgeon's watch
+create a silver watch aka watch, surgeon's watch
   a thing, singular, kept
 
   A London watch with a second hand, set each noon to the ship's own time.
@@ -937,7 +937,7 @@ create the silver watch aka watch, surgeon's watch
     It says five in the morning.
 
 create Obed Tansy aka tansy, carpenter
-  a person, proper
+  a person
   pronouns he
   in the Carpenter's Shop
   mood cheerful
@@ -975,7 +975,7 @@ create the assistant
 
   Twenty-two years old, ink on both cuffs, and the only other person aboard who can work a sight.
 
-create the notebook aka page
+create a notebook aka page
   a thing, singular, readable, kept
   states, reversible: blank, low, middling, wide
 
@@ -1069,7 +1069,7 @@ create the Lagoon
 
   score passage-found worth 10
 
-create the cutter aka boat
+create a cutter aka boat
   a vehicle, singular
   in the Reef Water at 6, 6
   movement: open
@@ -1114,7 +1114,7 @@ define condition course-back: (the cutter is within 0 of the Long Swell and the 
 
 define condition safe-course: course-in or course-back
 
-create the blue light aka signal, signal light, light, flare
+create a blue light aka signal, signal light, light, flare
   a thing, singular, light-source, starts unlit
   in the cutter
 
@@ -1134,7 +1134,7 @@ create the blue light aka signal, signal light, light, flare
     phrase book-tama with figure = Tama's standing
     win ship-is-safe
 
-create the tiller aka oars, oar, sail
+create a tiller aka oars, oar, sail
   a thing, singular, scenery
   in the cutter
 

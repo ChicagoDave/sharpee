@@ -76,34 +76,34 @@ create Alex
 
   You.
 
-create the magic sack
+create a magic sack
   a container, singular
   gathering
   in the Gallery
 
   A sack with a will of its own.
 
-create the gold coin
+create a gold coin
   a thing, singular
   treasure
   in the Gallery
 
   A gold coin.
 
-create the clay pot
+create a clay pot
   a thing, singular
   in the Gallery
 
   A clay pot.
 
-create the jewel box
+create a jewel box
   a container, singular
   treasure
   in the Gallery
 
   A jewel box.
 
-create the marble plinth
+create a marble plinth
   a thing, singular, scenery
   in the Gallery
 

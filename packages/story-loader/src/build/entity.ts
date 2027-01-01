@@ -131,19 +131,13 @@ export function buildEntity(story: BuildContext, world: WorldModel, irEntity: IR
       if (irEntity.isPlayable) {
         entity.add(new ContainerTrait({ capacity: { maxItems: 10 } }));
       }
-      // ADR-242 D2/D3: `proper` → the player's own proper-name shape
-      // (properName + empty article); otherwise the plain IdentityTrait
-      // defaults stand ('a', contextual articles). The old helpers-era
-      // `article: undefined` pin is gone — no loader path constructs an
-      // undefined article. `pronouns` maps to pronounSet only when
-      // declared (ruled Q-2: no injected default — by-number fallback).
-      const proper = irEntity.traits.some((t) => t.name === 'proper' && t.condition === null);
+      // `pronouns` maps to pronounSet only when declared (ruled Q-2: no
+      // injected default — by-number fallback).
       entity.add(
         new IdentityTrait({
           name: irEntity.name,
           descriptionId,
           aliases,
-          ...(proper ? { properName: true, article: '' } : {}),
           ...(irEntity.pronouns !== undefined ? { pronounSet: irEntity.pronouns } : {}),
         }),
       );
@@ -190,7 +184,6 @@ export function buildEntity(story: BuildContext, world: WorldModel, irEntity: IR
           name: irEntity.name,
           ...(descriptionId ? { descriptionId } : {}),
           aliases: irEntity.aka,
-          article: irEntity.article ?? 'the',
         }),
       );
       break;
@@ -283,11 +276,27 @@ export function buildEntity(story: BuildContext, world: WorldModel, irEntity: IR
     if (irEntity.opensWhenUnlocked) openable.autoOpenOnUnlock = true;
     if (irEntity.closesWhenSwitchedOff) openable.autoCloseOnOff = true;
   }
+  applyArticle(entity, irEntity);
   applyStartsStates(entity, irEntity);
   // GH #355: the same mapping, readable from the world alone — the
   // tree-document runner resolves `chord.state.<ir-id>` through it.
   entity.attributes[CHORD_IR_ID_ATTRIBUTE] = irEntity.id;
   return entity;
+}
+
+/**
+ * ADR-423 change 1: the identity takes the article of the `create` line. A
+ * name written with none is a proper name, which no message puts one before.
+ * @param entity the entity just built, carrying its identity trait
+ * @param irEntity its IR
+ * @throws LoadError when no identity was built for it
+ */
+function applyArticle(entity: IFEntity, irEntity: IREntity): void {
+  const identity = entity.getTrait(IdentityTrait);
+  if (!identity) throw new LoadError(`\`${irEntity.name}\` has no identity to give its article to.`, irEntity.span);
+  identity.article = irEntity.article ?? '';
+  identity.articleAsWritten = true;
+  identity.properName = irEntity.article === null;
 }
 
 /**

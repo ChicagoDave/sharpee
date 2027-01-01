@@ -25,7 +25,7 @@ create the Shrine
 
   A quiet shrine.
 
-create the tablet
+create a tablet
   a thing, singular, scenery, readable
   in the Shrine
   states: whole, studied
@@ -41,7 +41,7 @@ create the tablet
     phrase tablet-after
       Something in the words stays with you.
 
-create the bell
+create a bell
   a thing, singular, scenery
   in the Shrine
   states: silent, rung
@@ -69,10 +69,10 @@ define trait chimed
       The echo hangs on.
 `;
 
-const TRAIT_SOURCE = SOURCE.replace(`create the bell
+const TRAIT_SOURCE = SOURCE.replace(`create a bell
   a thing, singular, scenery
   in the Shrine
-  states: silent, rung`, `create the bell
+  states: silent, rung`, `create a bell
   a thing, singular, scenery, pushable, chimed
   in the Shrine
   states: silent, rung`);
@@ -149,9 +149,9 @@ describe('capability pair: refused legibly, never silently overwritten', () => {
 
 define trait chimed
   on the player ringing`).replace('after the player pushing, once', 'after the player ringing, once')
-      .replace(`create the bell
+      .replace(`create a bell
   a thing, singular, scenery
-  in the Shrine`, `create the bell
+  in the Shrine`, `create a bell
   a thing, singular, scenery, chimed
   in the Shrine`);
     const result = compile(source);

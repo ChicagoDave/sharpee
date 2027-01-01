@@ -97,31 +97,31 @@ create the Orchestra Pit aka pit
 
   Twelve mechanical players sit in a curved row below the stage, each with a shaft running to the next one's back. From left to right they are the drummer, the cymbalist, the trombonist, the cornetist, the hornist, the flautist, the clarinettist, the harpist, the cellist, the violist, the violinist and the conductor. A test crank sticks out beside the drummer's stool. The way out is up.
 
-create the players aka orchestra, automata, machines, line, row, shafts, shaft
+create some players aka orchestra, automata, machines, line, row, shafts, shaft
   a thing, plural, scenery
   in the Orchestra Pit
 
   Tin faces, glass eyes, real horsehair. Each one is driven by the player on its left, so a single fault stops everybody after it.
 
-create the instruments aka harp, cello, trombone, flute, horn, violin, bass drum
+create some instruments aka harp, cello, trombone, flute, horn, violin, bass drum
   a thing, plural, scenery
   in the Orchestra Pit
 
   Real instruments, every one, borrowed from people with lungs and never given back.
 
-create the drummer
+create a drummer
   a thing, singular, scenery, bandsman
   in the Orchestra Pit
 
   A stout tin man with a painted moustache and a bass drum. The crank drives him directly. His coupling is sound.
 
-create the cymbalist
+create a cymbalist
   a thing, singular, scenery, bandsman
   in the Orchestra Pit
 
   A thin fellow holding two brass plates apart as if he had just thought better of it. His coupling is sound.
 
-create the trombonist
+create a trombonist
   a thing, singular, scenery, bandsman, cogged with gauge the large cog
   in the Orchestra Pit
 
@@ -132,19 +132,19 @@ create the trombonist
   phrase detail while the trombonist is coupled:
     The large cog is in his back and meshes well.
 
-create the cornetist
+create a cornetist
   a thing, singular, scenery, bandsman
   in the Orchestra Pit
 
   A boy of tin with puffed cheeks. His coupling is sound.
 
-create the hornist
+create a hornist
   a thing, singular, scenery, bandsman
   in the Orchestra Pit
 
   He has one leather hand inside the bell of a French horn, and has had for eleven years. His coupling is sound.
 
-create the flautist
+create a flautist
   a thing, singular, scenery, bandsman
   in the Orchestra Pit
 
@@ -155,7 +155,7 @@ create the flautist
   phrase detail while the flautist is coupled:
     The coupling is tight on the shaft.
 
-create the clarinettist
+create a clarinettist
   a thing, singular, scenery, bandsman
   in the Orchestra Pit
 
@@ -176,7 +176,7 @@ create the harpist aka thon
   on the player asking, telling, talking
     phrase harpist-is-tin
 
-create the cellist
+create a cellist
   a thing, singular, scenery, bandsman
   in the Orchestra Pit
 
@@ -187,13 +187,13 @@ create the cellist
   phrase detail while the cellist is coupled:
     His coupling is tight on the shaft.
 
-create the violist
+create a violist
   a thing, singular, scenery, bandsman
   in the Orchestra Pit
 
   She looks a little to one side, as violists do. Her coupling is sound.
 
-create the violinist
+create a violinist
   a thing, singular, scenery, bandsman, cogged with gauge the small cog
   in the Orchestra Pit
 
@@ -204,7 +204,7 @@ create the violinist
   phrase detail while the violinist is coupled:
     The small cog is back in its place and ticks like a watch.
 
-create the conductor
+create a conductor
   a thing, singular, scenery, bandsman, one-armed
   in the Orchestra Pit
 
@@ -215,7 +215,7 @@ create the conductor
   phrase detail while the conductor is coupled:
     His right arm is up, with the baton at the end of it.
 
-create the test crank aka crank, handle
+create a test crank aka crank, handle
   a thing, singular, scenery
   in the Orchestra Pit
   states, reversible: idle, driving, stalled, running
@@ -227,28 +227,28 @@ create the test crank aka crank, handle
     phrase crank-starts when not twelve-go
     change the test crank to driving when not twelve-go
 
-create the large cog
+create a large cog
   a thing, singular, needed-tonight
 
   A brass cog as wide as a saucer.
 
-create the middle cog
+create a middle cog
   a thing, singular, needed-tonight
 
   A brass cog the size of a jam-jar lid.
 
-create the small cog
+create a small cog
   a thing, singular, needed-tonight
 
   A brass cog no bigger than a florin.
 
-create the conductor's arm aka arm, baton
+create a conductor's arm aka arm, baton
   a thing, singular, showpiece, needed-tonight
   in the glass case
 
   A right arm in black sleeve and white cuff, holding a baton.
 
-create the screwdriver
+create a screwdriver
   a thing, singular, needed-tonight
 
   Your good screwdriver.
@@ -261,13 +261,13 @@ create the Stage Door Alley aka alley
 
   A wet brick alley with one gas lamp. The stage door of the Larkspur is to the north, and somebody has chalked GOOD LUCK on it.
 
-create the gas lamp aka lamp
+create a gas lamp aka lamp
   a thing, singular, scenery
   in the Stage Door Alley
 
   It hisses, and gives a light the colour of weak tea.
 
-create the stage door aka chalk, writing
+create a stage door aka chalk, writing
   a thing, singular, scenery
   in the Stage Door Alley
 
@@ -279,13 +279,13 @@ create the Doorkeeper's Lodge aka lodge
 
   A cubbyhole with a stove, a stool and a board of hooks. The alley is south, and a passage runs north into the building.
 
-create the hooks aka board, key board
+create some hooks aka board, key board
   a thing, plural, scenery
   in the Doorkeeper's Lodge
 
   Every hook is empty but one, and that one is behind Mr Tibbet's head.
 
-create the stove aka stool, kettle
+create a stove aka stool, kettle
   a thing, singular, scenery
   in the Doorkeeper's Lodge
 
@@ -303,13 +303,13 @@ create the Long Passage aka passage
   after Jem entering
     phrase jem-arrives when Jem is here
 
-create the playbills aka playbill, bills, walls
+create some playbills aka playbill, bills, walls
   a thing, plural, scenery
   in the Long Passage
 
   THE LARKSPUR. NIGHTLY. HERR ZOLLER'S TWELVE MECHANICAL PLAYERS, AND THE VOICE OF MADAME ORSINI. Under that there are older bills, and older ones under those.
 
-create the fire bucket aka bucket, sand
+create a fire bucket aka bucket, sand
   a thing, singular, scenery
   in the Long Passage
 
@@ -324,13 +324,13 @@ create the Green Room
   after Jem entering
     phrase jem-arrives when Jem is here
 
-create the sofa aka horsehair sofa
+create a sofa aka horsehair sofa
   a thing, singular, scenery
   in the Green Room
 
   Generations of comedians have worn a hollow in it.
 
-create the looking-glass aka mirror, glass
+create a looking-glass aka mirror, glass
   a thing, singular, scenery
   in the Green Room
 
@@ -341,19 +341,19 @@ create the Prop Room
 
   Shelves to the ceiling, and on them crowns, pistols, a stuffed pike and half a cow. A wicker hamper stands under the lowest shelf. The Green Room is east.
 
-create the shelves aka crowns, pistols, pike, cow
+create some shelves aka crowns, pistols, pike, cow
   a thing, plural of shelf, scenery
   in the Prop Room
 
   Everything is labelled. The label on the half cow says REAR.
 
-create the wicker hamper aka hamper, basket
+create a wicker hamper aka hamper, basket
   a container, singular, scenery, openable, starts closed
   in the Prop Room
 
   A hamper with TOYS, ACT TWO painted on the lid.
 
-create the spinning top aka top, toy
+create a spinning top aka top, toy
   a thing, singular
   in the wicker hamper
 
@@ -367,19 +367,19 @@ create the Dressing Room
 
   Gaslight, roses and a screen with herons on it. An upright piano takes up most of the floor. The passage is west.
 
-create the roses aka flowers
+create some roses aka flowers
   a thing, plural of rose, scenery
   in the Dressing Room
 
   Three dozen, from three gentlemen. The cards have been turned to the wall.
 
-create the upright piano aka piano
+create an upright piano aka piano
   a thing, singular of upright pianos, scenery
   in the Dressing Room
 
   The lid is locked. There is a note on it: OUT BY A HAIR. DO NOT.
 
-create the screen aka herons
+create a screen aka herons
   a thing, singular, scenery
   in the Dressing Room
 
@@ -396,7 +396,7 @@ create the Prompt Wings aka wings
   after Jem entering
     phrase jem-arrives when Jem is here
 
-create the prompter's desk aka desk, prompt book, flats, ropes
+create a prompter's desk aka desk, prompt book, flats, ropes
   a thing, singular, scenery
   in the Prompt Wings
 
@@ -410,13 +410,13 @@ create the Stage
 
   Bare boards, a painted lake, and the red curtain, which is up. Beyond the footlights the stalls lie to the east. The orchestra pit is down, and there are wings to the north and the south.
 
-create the painted lake aka lake, scenery, backcloth
+create a painted lake aka lake, scenery, backcloth
   a thing, singular, scenery
   in the Stage
 
   A lake by moonlight. There is a darn in the moon.
 
-create the red curtain aka curtain, footlights
+create a red curtain aka curtain, footlights
   a thing, singular, scenery
   in the Stage
 
@@ -429,7 +429,7 @@ create the Far Wings
 
   The quiet side of the stage. The workshop is west, an iron ladder goes up to the flies, and the stage is south.
 
-create the iron ladder aka ladder
+create an iron ladder aka ladder
   a thing, singular, scenery
   in the Far Wings
 
@@ -441,7 +441,7 @@ create the Fly Gallery aka flies
 
   A narrow bridge among the ropes, high above the boards. A low door leads east into the loft where the organ pipes are. The ladder goes down.
 
-create the fly ropes aka ropes, cleats, sandbags
+create some fly ropes aka ropes, cleats, sandbags
   a thing, plural, scenery
   in the Fly Gallery
 
@@ -492,25 +492,25 @@ define action sounding
   the target must be reachable
   otherwise refuse makes-no-note
 
-create the pipe chest aka chest, collars, collar, buttons, button, pipes, organ
+create a pipe chest aka chest, collars, collar, buttons, button, pipes, organ
   a thing, singular, scenery
   in the Pipe Loft
 
   A long box of pine that feeds wind to the pipes. A card is pinned to it: A FORK FOR THE EAR, A COLLAR FOR THE NOTE. NEVER TRUST A PIPE BY ITSELF.
 
-create the treble pipe aka treble
+create a treble pipe aka treble
   a thing, singular, scenery, tunable
   in the Pipe Loft
 
   The smallest of the three, as tall as you are.
 
-create the tenor pipe aka tenor
+create a tenor pipe aka tenor
   a thing, singular, scenery, tunable
   in the Pipe Loft
 
   A pipe of dull tin with a dent near the foot.
 
-create the bass pipe aka bass
+create a bass pipe aka bass
   a thing, singular, scenery, tunable
   in the Pipe Loft
 
@@ -524,7 +524,7 @@ define timer ring
   fading
   dying
 
-create the tuning fork aka fork
+create a tuning fork aka fork
   a thing, singular, needed-tonight
 
   Two steel prongs on a stem, stamped with a tiny heron. STRIKE it and it will give you the true note for a little while.
@@ -543,18 +543,18 @@ create the Workshop
 
   A bench runs the whole length of the room, under a rack of spare hands. A narrow door is to the south, and the wings are east.
 
-create the bench aka rack, hands, spare hands
+create a bench aka rack, hands, spare hands
   a thing, singular, scenery
   in the Workshop
 
   Hands, hands, hands: left ones, all of them. A card on the bench says TROMBONIST, LARGE COG. HARPIST, MIDDLE. VIOLINIST, SMALL.
 
-create the narrow door aka planks
+create a narrow door aka planks
   a door, singular, openable, lockable with the iron key, starts locked
 
   Planks painted blue. A card on it says DRUM ROOM. TIBBET HAS THE KEY.
 
-create the iron key
+create an iron key
   a thing, singular, needed-tonight
 
   A plain iron key with a paper tag: DRUM ROOM.
@@ -564,7 +564,7 @@ create the Drum Room
 
   The room is hardly bigger than the tune drum it was built for. The drum lies on its trunnions like a barrel in a cellar. There is a pin tray on the shelf beside it, and a card on the wall. The narrow door is to the north.
 
-create the wall card aka card
+create a wall card aka card
   a thing, singular, scenery, readable with text "BRASS pin sounds DOH. COPPER pin sounds ME. STEEL pin sounds SOH. SILVER pin sounds HIGH DOH. Put the pins IN the drum in the order of the song, first note first. Then TURN the drum."
   in the Drum Room
 
@@ -577,7 +577,7 @@ define trait pin
 
 define condition drum-pin: it is a pin
 
-create the tune drum aka drum, holes
+create a tune drum aka drum, holes
   a container, singular, scenery
   in the Drum Room
   holds 4
@@ -606,13 +606,13 @@ create the tune drum aka drum, holes
     set filled to 0 when the tune drum is blank
     set right to 0 when the tune drum is blank
 
-create the pin tray aka tray
+create a pin tray aka tray
   a container, singular, scenery
   in the Drum Room
 
   A shallow tray lined with green felt.
 
-create the brass pin
+create a brass pin
   a thing, singular, pin
   in the pin tray
 
@@ -624,7 +624,7 @@ create the brass pin
     raise right by 1 when filled is 3
     phrase taps-doh
 
-create the copper pin
+create a copper pin
   a thing, singular, pin
   in the pin tray
 
@@ -636,7 +636,7 @@ create the copper pin
     raise right by 1 when filled is 2
     phrase taps-me
 
-create the steel pin
+create a steel pin
   a thing, singular, pin
   in the pin tray
 
@@ -648,7 +648,7 @@ create the steel pin
     raise right by 1 when filled is 1
     phrase taps-soh
 
-create the silver pin
+create a silver pin
   a thing, singular, pin
   in the pin tray
 
@@ -677,7 +677,7 @@ create the Stalls
   phrase detail while tickets is at least 90:
     There is not a seat left. The noise is like the sea.
 
-create the red seats aka seats, rows, people, audience, arrivals
+create some red seats aka seats, rows, people, audience, arrivals
   a thing, plural, scenery
   in the Stalls
 
@@ -694,7 +694,7 @@ create the Foyer
   after Miss Lark entering
     phrase lark-arrives when Miss Lark is here
 
-create the glass case aka case, display
+create a glass case aka case, display
   a container, singular, scenery, transparent, openable, starts closed
   in the Foyer
 
@@ -703,7 +703,7 @@ create the glass case aka case, display
   on the player opening
     refuse case-locked
 
-create the marble aka paint, columns
+create a marble aka paint, columns
   a thing, singular, scenery
   in the Foyer
 
@@ -717,7 +717,7 @@ create the Box Office
   after Miss Lark entering
     phrase lark-arrives when Miss Lark is here
 
-create the seating plan aka plan
+create a seating plan aka plan
   a thing, singular, scenery
   in the Box Office
 
@@ -728,7 +728,7 @@ create the seating plan aka plan
   phrase detail while tickets is at least 90:
     There is not one without.
 
-create the brass grille aka grille, cash drawer, drawer
+create a brass grille aka grille, cash drawer, drawer
   a thing, singular, scenery
   in the Box Office
 
@@ -742,7 +742,7 @@ create the Front Steps aka steps, street
   after Miss Lark entering
     phrase lark-arrives when Miss Lark is here
 
-create the gas sign aka sign, cabs
+create a gas sign aka sign, cabs
   a thing, singular, scenery
   in the Front Steps
 
@@ -754,7 +754,7 @@ create the Grand Staircase aka staircase, stairs
 
   Red carpet and brass rods. A plaster nymph holds up a lamp at the turn. The landing is up, and the foyer is down.
 
-create the plaster nymph aka nymph, carpet
+create a plaster nymph aka nymph, carpet
   a thing, singular, scenery
   in the Grand Staircase
 
@@ -767,7 +767,7 @@ create the Circle Landing aka landing
 
   A curved corridor with a velvet rope along it. The Royal Box is south, and a bare wooden stair climbs to the gods. The staircase goes down.
 
-create the velvet rope aka rope
+create a velvet rope aka rope
   a thing, singular, scenery
   in the Circle Landing
 
@@ -778,13 +778,13 @@ create the Royal Box
 
   Gilt chairs and a view straight down into the pit. No royalty has ever sat here, but the box is dusted every Friday. The landing is north.
 
-create the gilt chairs aka chairs, chair
+create some gilt chairs aka chairs, chair
   a thing, plural, scenery
   in the Royal Box
 
   Four chairs, and dust sheets for six.
 
-create the clockwork nightingale aka nightingale, bird
+create a clockwork nightingale aka nightingale, bird
   a thing, singular
   in the Royal Box
 
@@ -798,7 +798,7 @@ create the Gods aka gallery, balcony
 
   Plain benches under the roof, steep as a ladder. From here the whole house is a red bowl, and the pit is a row of tin heads. The stair goes down.
 
-create the benches
+create some benches
   a thing, plural of bench, scenery
   in the Gods
 
@@ -812,7 +812,7 @@ create the Cellar Stairs
 
   Stone steps, damp at the edges. The passage is up, and there is a glimmer of light below.
 
-create the damp aka stone, stone steps
+create a damp aka stone, stone steps
   a thing, singular, scenery
   in the Cellar Stairs
 
@@ -825,7 +825,7 @@ create the Under-Stage aka understage
 
   You can stand up here if you mind the beams. The boards of the stage are your ceiling. The spring room is north, the boiler is west, and the stairs go up.
 
-create the beams aka beam, boards, trap
+create some beams aka beam, boards, trap
   a thing, plural, scenery
   in the Under-Stage
 
@@ -836,7 +836,7 @@ create the Boiler Cellar
 
   The boiler that warms the house grumbles behind its door. Coal is heaped to the ceiling. The way out is east.
 
-create the boiler aka coal, boiler door
+create a boiler aka coal, boiler door
   a thing, singular, scenery
   in the Boiler Cellar
 
@@ -869,13 +869,13 @@ define action winding
   the target must be reachable
   otherwise refuse cannot-wind
 
-create the mainspring aka spring, coil, peg, hub, cage, ratchet
+create a mainspring aka spring, coil, peg, hub, cage, ratchet
   a thing, singular, scenery, windable
   in the Spring Room
 
   Blue steel, thick as a belt. The peg at the hub is square and wants a key. A ratchet as big as a dinner plate holds what has been wound.
 
-create the starting lever aka lever, knob, plate
+create a starting lever aka lever, knob, plate
   a thing, singular, scenery
   in the Spring Room
 
@@ -889,7 +889,7 @@ create the starting lever aka lever, knob, plate
     the player must have the winding key: key-not-ready
     phrase lever-goes-over
 
-create the winding key
+create a winding key
   a thing, singular, needed-tonight
 
   A steel key with a cross-handle, as long as your forearm.
@@ -962,7 +962,7 @@ define sequence the calls
 
 ## What you bring
 
-create the letter
+create a letter
   a thing, singular, readable with text "To the instrument repairer in Tanner Street. Come at once and bring your tools. Admit the bearer everywhere, Tibbet. Find Herr Zoller in the pit. A. Lark."
 
   A sheet of violet paper with a lark at the top. It is worth reading.
@@ -971,7 +971,7 @@ create the letter
     refuse when Mr Tibbet is not here: keep-hold
 
 create Ness Cordery aka me
-  a person, proper
+  a person
   playable
   starts in the Stage Door Alley
   carries the letter
@@ -980,7 +980,7 @@ create Ness Cordery aka me
 
   You have ink on one cuff and oil on the other.
 
-create the tool roll aka roll, tools, files, picks, hammers, canvas roll
+create a tool roll aka roll, tools, files, picks, hammers, canvas roll
   a thing, singular
 
   A canvas roll of files, picks and small hammers. Your screwdriver is the only thing in it that is ever any use, so you keep it in your hand.
@@ -988,7 +988,7 @@ create the tool roll aka roll, tools, files, picks, hammers, canvas roll
 ## The company
 
 create Mr Tibbet aka tibbet, doorkeeper, keeper
-  a person, proper
+  a person
   pronouns he
   in the Doorkeeper's Lodge
   mood calm
@@ -1029,7 +1029,7 @@ define topics for Mr Tibbet
     phrase tibbet-arm
 
 create Herr Zoller aka zoller, builder
-  a person, proper
+  a person
   pronouns he
   in the Orchestra Pit
   mood resigned
@@ -1065,7 +1065,7 @@ create Herr Zoller aka zoller, builder
     move the winding key to the player
     phrase zoller-key
 
-create the crate aka oil can, apron
+create a crate aka oil can, apron
   a thing, singular, scenery
   in the Orchestra Pit
 
@@ -1165,7 +1165,7 @@ define trait showpiece
     phrase lark-digs-in
 
 create Miss Lark aka lark, impresario
-  a person, proper, cunning, very vain, vain-about-the-hall
+  a person, cunning, very vain, vain-about-the-hall
   pronouns she
   in the Foyer
   mood content
@@ -1248,7 +1248,7 @@ define trait easily-frightened
     phrase jem-forgives
 
 create Jem aka boy, call boy
-  a person, proper, easily-frightened
+  a person, easily-frightened
   pronouns he
   in the Green Room
   mood nervous
@@ -1348,7 +1348,7 @@ define exchange jem-bargain for Jem
     phrase jem-waits
 
 create Madame Orsini aka orsini, singer, madame
-  a person, proper, very stubborn, vain
+  a person, very stubborn, vain
   pronouns she
   in the Dressing Room
   mood angry
@@ -1379,7 +1379,7 @@ create Madame Orsini aka orsini, singer, madame
     move the song sheet to the player
     phrase orsini-satisfied
 
-create the song sheet aka song, sheet music, sheet
+create a song sheet aka song, sheet music, sheet
   a thing, singular, needed-tonight, readable with text "THE LARKSPUR WALTZ, by Lotte Zoller. Opening: SOH, ME, DOH, HIGH DOH."
 
   One sheet, written out by hand in brown ink. The opening is marked with a star.

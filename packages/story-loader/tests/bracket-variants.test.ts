@@ -64,7 +64,7 @@ create the Parlour
 
   A parlour.
 
-create the bell
+create a bell
   a thing, singular, scenery
   in the Parlour
 
@@ -73,7 +73,7 @@ create the bell
   after the player pushing
     phrase bell-swing
 
-create the parrot
+create a parrot
   a thing, singular
   in the Parlour
 

@@ -15,7 +15,7 @@ create Alex
   playable
   starts in the Barn
 
-create the goat
+create a goat
   a thing, singular
   in the Barn
 

@@ -42,7 +42,7 @@ const TWO_ROOMS_AND_DOOR = `create the Kitchen
 create the Hall
   a room
 
-create the oak door
+create an oak door
   a door, singular
 
 `;
@@ -148,12 +148,12 @@ describe('ratchet R3 — keyless single-entity `with` config (ADR-234 D6, AC-6)'
 
   A steel vault.
 
-create the strongbox
+create a strongbox
   a container, singular
   in the Vault
   openable, ${composition}
 
-create the brass key
+create a brass key
   a thing, singular
 
 `);
@@ -174,10 +174,10 @@ create the brass key
   });
 
   it('`with tool the …` is the same parse error', () => {
-    expect(errorCodes(story(`create the crate
+    expect(errorCodes(story(`create a crate
   a thing, singular, openable with tool the crowbar
 
-create the crowbar
+create a crowbar
   a thing, singular
 
 `))).toContain('parse.removed-config-keyword');
@@ -187,10 +187,10 @@ create the crowbar
     const result = compile(story(`define trait feedable
   data food: entity
 
-create the goat
+create a goat
   a thing, singular, feedable with food the handful of feed
 
-create the handful of feed
+create a handful of feed
   a thing, singular of handfuls of feed
 
 `));
@@ -200,10 +200,10 @@ create the handful of feed
   });
 
   it('word-valued configs keep their keyword (`with position behind`)', () => {
-    const result = compile(story(`create the sofa
+    const result = compile(story(`create a sofa
   a thing, singular
 
-create the mouse
+create a mouse
   a thing, singular of mice, hiding-spot with position behind
 
 `));
@@ -222,7 +222,7 @@ describe('door never-guess gates (ADR-234 D3, AC-5)', () => {
 create the Hall
   a room
 
-create the rug
+create a rug
   a thing, singular
 
   A threadbare rug.
@@ -250,7 +250,7 @@ create the Hall
   a room
   east to the Kitchen through the oak door
 
-create the oak door
+create an oak door
   a door, singular
 
 `))).toContain('analysis.door-pair-mismatch');
@@ -265,7 +265,7 @@ create the oak door
 create the Hall
   a room
 
-create the oak door
+create an oak door
   a door, singular
 
 `))).toContain('analysis.door-pair-mismatch');
@@ -275,17 +275,17 @@ create the oak door
     expect(errorCodes(story(`create the Kitchen
   a room
 
-create the oak door
+create an oak door
   a door, singular
 
 `))).toContain('analysis.door-unconnected');
   });
 
   it('rejects a placement line on a door block (analysis.door-placement)', () => {
-    expect(errorCodes(story(`${TWO_ROOMS_AND_DOOR.replace(`create the oak door
+    expect(errorCodes(story(`${TWO_ROOMS_AND_DOOR.replace(`create an oak door
   a door, singular
 
-`, `create the oak door
+`, `create an oak door
   a door, singular
   in the Kitchen
 

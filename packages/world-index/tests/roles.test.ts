@@ -87,7 +87,7 @@ create the Hall
 
   A hall.
 
-create the humming pipe
+create a humming pipe
   a thing, singular, scenery
   in the Hall
 

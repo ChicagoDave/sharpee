@@ -172,7 +172,7 @@ create the Cellar
 
   A cellar.
 
-create the crate
+create a crate
   a thing, singular, stowable
   states: sealed, stowed, fetched, opened
   in the Cellar
@@ -184,7 +184,7 @@ create the crate
     phrase crate-taken
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Cellar
 

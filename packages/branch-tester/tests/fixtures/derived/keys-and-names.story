@@ -26,7 +26,7 @@ create the Pantry
 
   A pantry.
 
-create the cellar door
+create a cellar door
   a door, singular, lockable with the iron key, starts locked
   states: shut, swung
 
@@ -35,13 +35,13 @@ create the cellar door
   after the player unlocking
     change the cellar door to swung
 
-create the iron key
+create an iron key
   a thing, singular
   in the Hall
 
   An iron key.
 
-create the strongbox
+create a strongbox
   a container, singular, openable, lockable with the iron key, starts locked
   in the Hall
 
@@ -50,7 +50,7 @@ create the strongbox
   on the player opening
     refuse when the strongbox is locked: box-locked
 
-create the padlock
+create a padlock
   a thing, singular, lockable, starts locked
   in the Hall
 
@@ -59,13 +59,13 @@ create the padlock
   on the player unlocking
     refuse padlock-rusted
 
-create the display of pears aka pears, pear
+create a display of pears aka pears, pear
   a thing, singular of displays of pears, scenery
   in the Hall
 
   A display of pears.
 
-create the pear aka green pear
+create a pear aka green pear
   a thing, singular
   in the Hall
 
@@ -74,7 +74,7 @@ create the pear aka green pear
   on the player taking
     refuse pear-bruised
 
-create the shadow aka figure
+create a shadow aka figure
   a thing, singular, scenery
   in the Hall
 
@@ -83,13 +83,13 @@ create the shadow aka figure
   on the player examining
     refuse shadow-shifts
 
-create the figure aka shadow
+create a figure aka shadow
   a thing, singular, scenery
   in the Hall
 
   A figure.
 
-create the stove
+create a stove
   a container, singular, openable
   in the Hall
   states, reversible: cold, hot
@@ -114,7 +114,7 @@ define phrase stove-hot-open
   Hot, and open.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

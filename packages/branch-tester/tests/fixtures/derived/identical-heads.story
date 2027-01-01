@@ -26,7 +26,7 @@ create the Hall
 
   The hall.
 
-create the clock
+create a clock
   a thing, singular, scenery
   in the Hall
   states: stopped, wound
@@ -51,7 +51,7 @@ create the clock
     second time
       phrase face-twice
 
-create the lamp
+create a lamp
   a thing, singular, glowing
   in the Hall
 
@@ -75,7 +75,7 @@ define phrase glow-twice
   It glows a little brighter.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

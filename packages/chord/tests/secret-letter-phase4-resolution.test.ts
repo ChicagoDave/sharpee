@@ -45,7 +45,7 @@ describe('GH #370: `select on <entity>` selects on the declared state', () => {
 
   A hall.
 
-create the chandelier
+create a chandelier
   a thing, singular, scenery
   in the Hall
   states, reversible: raised, lowered
@@ -85,7 +85,7 @@ create the Hall
 
   A hall.
 
-create the chandelier
+create a chandelier
   a thing, singular, scenery, crank
   in the Hall
   states, reversible: raised, lowered
@@ -114,7 +114,7 @@ describe('GH #366: a declared state wins over a colliding platform word', () => 
 
   A hall.
 
-create the coin
+create a coin
   a thing, singular
   in the Hall
   states: fresh, seen
@@ -157,7 +157,7 @@ create the Hall
 
   A hall.
 
-create the coin
+create a coin
   a thing, singular, inspectable
   in the Hall
   states: fresh, seen
@@ -214,7 +214,7 @@ create the Hall
 
   A hall.
 
-create the lamp
+create a lamp
   a thing, singular
   in the Hall
   states: cold, warm

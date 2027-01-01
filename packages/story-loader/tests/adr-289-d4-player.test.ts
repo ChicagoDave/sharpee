@@ -170,7 +170,7 @@ before the game starts
 
   it('an NPC declared `starts in the Kitchen` is IN the Kitchen at load, not unplaced', () => {
     const l = load(`${HEADER}${ROOMS}
-create the cook
+create a cook
   a thing, singular
   starts in the Kitchen
 
@@ -193,7 +193,7 @@ before the game starts
 
   it('an NPC declared `in the Kitchen` is unaffected — the relation stopped being consulted', () => {
     const l = load(`${HEADER}${ROOMS}
-create the cook
+create a cook
   a thing, singular
   in the Kitchen
 

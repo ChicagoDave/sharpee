@@ -43,12 +43,12 @@ const SOURCE =
   'create the Hall\n  a room\n\n  A hall.\n\n' +
   'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create Aemilia\n' +
-  '  a person, proper\n' +
+  '  a person\n' +
   '  in the Hall\n' +
   '  mood cheerful\n\n' +
   '  The gossip.\n\n' +
   'create Bram\n' +
-  '  a person, proper\n' +
+  '  a person\n' +
   '  in the Hall\n' +
   '  mood calm\n\n' +
   '  The stagehand.\n\n' +

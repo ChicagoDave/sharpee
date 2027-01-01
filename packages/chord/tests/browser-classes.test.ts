@@ -201,7 +201,7 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
   // bound as a value, so a marker there would print its braces.
   describe('a marker nothing can bind', () => {
     const cat = (present: string): string =>
-      story(`create the cat\n  a thing, singular\n  in the Parlour\n\n  A cat.\n\n  phrase present, cycling:\n    ${present}\n  or\n    The cat sleeps.\n`);
+      story(`create a cat\n  a thing, singular\n  in the Parlour\n\n  A cat.\n\n  phrase present, cycling:\n    ${present}\n  or\n    The cat sleeps.\n`);
     const dusty = (dust: string, extra = ''): string => story(`define phrase dust\n  ${dust}\n${extra}`, 'A parlour. {dust}');
 
     it('is refused in a `present` phrase, once per text, at its first marker, naming each', () => {
@@ -217,7 +217,7 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
     });
 
     it('is refused in a phrase set into a room\'s description, even when a statement also names the phrase', () => {
-      const speaks = 'create the lamp\n  a thing, singular\n  in the Parlour\n\n  A lamp.\n\n  after the player examining\n    phrase dust with thing = the lamp\n';
+      const speaks = 'create a lamp\n  a thing, singular\n  in the Parlour\n\n  A lamp.\n\n  after the player examining\n    phrase dust with thing = the lamp\n';
       const source = dusty('Dust lies on {the thing}.', speaks);
       const errors = errorsOf(source);
       expect(errors.map((d) => d.code)).toEqual(['analysis.marker-unbindable']);
@@ -231,7 +231,7 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
     });
 
     it('the same marker in a phrase only a statement names still compiles', () => {
-      const speaks = 'create the lamp\n  a thing, singular\n  in the Parlour\n\n  A lamp.\n\n  after the player examining\n    phrase dust with thing = the lamp\n';
+      const speaks = 'create a lamp\n  a thing, singular\n  in the Parlour\n\n  A lamp.\n\n  after the player examining\n    phrase dust with thing = the lamp\n';
       expect(errorsOf(story(`define phrase dust\n  {You} {see} dust on {the thing}.\n${speaks}`))).toEqual([]);
     });
 
@@ -266,8 +266,8 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
     ['a chapter\'s title', 'define chapters\n  one - Chapter I: [nope:odd]\n    begins when the game starts\n', '  use chapters'],
     ['a chapter\'s description', 'define chapters\n  one - Chapter I\n    The [nope:odd] start.\n    begins when the game starts\n', '  use chapters'],
     ['a sound\'s heard-from-afar line', 'define sound bell\n  heard: The bell rings.\n  heard from afar: A [nope:odd] bell.\n', ''],
-    ['a `present` phrase', 'create the parrot\n  a thing, singular\n  in the Parlour\n\n  A parrot.\n\n  phrase present:\n    The parrot [nope:odd] preens.\n', ''],
-    ['a `detail` phrase', 'create the lamp\n  a thing, singular, switchable\n  in the Parlour\n\n  A lamp.\n\n  phrase detail while the lamp is on:\n    It burns [nope:odd].\n', ''],
+    ['a `present` phrase', 'create a parrot\n  a thing, singular\n  in the Parlour\n\n  A parrot.\n\n  phrase present:\n    The parrot [nope:odd] preens.\n', ''],
+    ['a `detail` phrase', 'create a lamp\n  a thing, singular, switchable\n  in the Parlour\n\n  A lamp.\n\n  phrase detail while the lamp is on:\n    It burns [nope:odd].\n', ''],
     ['a manner beat', 'create Will\n  a person\n  in the Parlour\n\n  A player.\n\ndefine manner for Will\n  when Will is cheerful:\n    beat "He [nope:odd] grins."\n', ''],
   ])('an unregistered bracket in %s is an error on its line', (_where, extra, header) => {
     const source = story(extra, 'A parlour.', header);
@@ -292,7 +292,7 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
     expect(errors).toHaveLength(1);
     expect(errors[0].span.line).toBe(lineOf(source, '[nope:odd]'));
 
-    const fragment = 'create the vase\n  a thing, singular\n  in the Parlour\n\n  A [nah:odd] vase.\n';
+    const fragment = 'create a vase\n  a thing, singular\n  in the Parlour\n\n  A [nah:odd] vase.\n';
     const withImport = errorsOf(story(`${group}\nimport "things"\n`), (name) => (name === 'things.chord' ? fragment : null)).filter(
       (d) => d.code === 'analysis.bracket-unregistered',
     );
@@ -300,7 +300,7 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
   });
 
   it('an unregistered bracket in an imported fragment is an error in the fragment\'s file, on its line', () => {
-    const fragment = 'create the vase\n  a thing, singular\n  in the Parlour\n\n  A [nope:odd] vase.\n';
+    const fragment = 'create a vase\n  a thing, singular\n  in the Parlour\n\n  A [nope:odd] vase.\n';
     const errors = errorsOf(story('import "things"\n'), (name) => (name === 'things.chord' ? fragment : null)).filter(
       (d) => d.code === 'analysis.bracket-unregistered',
     );
@@ -310,7 +310,7 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
   });
 
   it('a name the main file registers styles a bracket in an imported fragment', () => {
-    const fragment = 'create the vase\n  a thing, singular\n  in the Parlour\n\n  A [gilt:gilded] vase.\n';
+    const fragment = 'create a vase\n  a thing, singular\n  in the Parlour\n\n  A [gilt:gilded] vase.\n';
     const source = story('define browser classes\n  gilt\n\nimport "things"\n');
     expect(errorsOf(source, (name) => (name === 'things.chord' ? fragment : null))).toEqual([]);
   });

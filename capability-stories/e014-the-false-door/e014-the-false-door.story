@@ -101,7 +101,7 @@ create the Red Land
 create the Tomb
   a region
 
-create the sky aka sun, stars, light
+create a sky aka sun, stars, light
   a thing, singular of skies, scenery
   in the Quay, the Canal Path, the Weavers' Yard, the Courtyard, the Roof, the Causeway Foot, the Causeway, the Boundary, the Street of Tombs, the Field of Pits, the Forecourt, the Washing Place and the High Desert
 
@@ -116,25 +116,25 @@ create the Quay
 
   Stone steps go down into brown water, worn hollow by the feet of porters. A tall stela stands at the head of them, facing the boats. The path to the village runs west. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the river aka boat, sail, bank, water, boats, nile
+create a river aka boat, sail, bank, water, boats, nile
   a thing, singular, scenery
   in the Quay
 
   The river is low and slow. A boat with a patched sail is working its way upstream, close to the far bank.
 
-create the quay steps aka stone steps, steps, stairs
+create some quay steps aka stone steps, steps, stairs
   a thing, plural, scenery
   in the Quay
 
   Nine steps show above the water. In the flood there are none.
 
-create the river stela aka stela, tall stela, stela ring
+create a river stela aka stela, tall stela, stela ring
   a thing, singular of river stelae, scenery, ring-of-hotepib
   in the Quay
 
   A slab of pale limestone twice your height. At the top is a name ring, the long loop of rope that goes round a king's name and nobody else's. Inside it are a loaf on a mat, and a heart. You have known it since you could walk: this is Hotepib, who built the quay when your father was a boy. Hotep, the loaf on its mat. Ib, the heart.
 
-create the blue bead aka bead
+create a blue bead aka bead
   a thing, singular
   in the Quay
 
@@ -149,13 +149,13 @@ create the Canal Path
 
   A raised bank of trodden mud between two bean fields, with a canal on one side and frogs in it. The weavers work to the north, bread is baked to the south, and your father's house is west. The quay is east. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the canal aka water, mud, bank, frogs, frog
+create a canal aka water, mud, bank, frogs, frog
   a thing, singular, scenery
   in the Canal Path
 
   Green water, a hand's breadth lower than last month. The frogs stop when you look at them.
 
-create the bean fields aka beans, field
+create some bean fields aka beans, field
   a thing, plural, scenery
   in the Canal Path
 
@@ -167,19 +167,19 @@ create the Bakehouse
 
   Heat stands in the doorway like a person. Bread moulds are stacked round the fire pit, and tall beer jars lean along the wall in their stands. A shelf by the door is kept for the chapel. The way out is north.
 
-create the fire pit aka ash, trench, heat, fire, embers
+create a fire pit aka ash, trench, heat, fire, embers
   a thing, singular, scenery
   in the Bakehouse
 
   A trench of red embers under a crust of ash.
 
-create the bakehouse shelf aka shelf
+create a bakehouse shelf aka shelf
   a supporter, singular of bakehouse shelves, scenery
   in the Bakehouse
 
   A plank on two pegs. Whatever stands on it belongs to Khenu.
 
-create the offering bread aka bread, loaf
+create an offering bread aka bread, loaf
   a thing, singular of offering bread, edible
   on the bakehouse shelf
 
@@ -200,7 +200,7 @@ create the offering bread aka bread, loaf
   on the player eating
     refuse not-your-bread
 
-create the beer jar aka beer, jar
+create a beer jar aka beer, jar
   a thing, singular, pourable
   on the bakehouse shelf
 
@@ -209,13 +209,13 @@ create the beer jar aka beer, jar
   on the player putting the offering table
     refuse beer-is-poured
 
-create the other jars aka jars, stands, moulds
+create some other jars aka jars, stands, moulds
   a thing, plural, scenery
   in the Bakehouse
 
   Enough for the whole village. None of them is the one for Khenu.
 
-create the bread mould aka mould
+create a bread mould aka mould
   a thing, singular
   in the Bakehouse
 
@@ -228,7 +228,7 @@ create the Weavers' Yard
 
   Hanks of flax dry on lines strung from wall to wall, and you have to stoop under them. The shed is north and the canal path is south. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the flax hanks aka flax, hanks, lines
+create some flax hanks aka flax, hanks, lines
   a thing, plural, scenery
   in the Weavers' Yard
 
@@ -240,13 +240,13 @@ create the Weaving Shed
 
   A low room with a loom pegged out flat along the floor. The warp is so fine that it looks like water. Baskets of thread stand round the walls. The yard is south.
 
-create the ground loom aka loom, warp
+create a ground loom aka loom, warp
   a thing, singular, scenery
   in the Weaving Shed
 
   The cloth on it is half made, and there is not one slack thread. It must have taken a month to come this far.
 
-create the thread baskets aka baskets, thread
+create some thread baskets aka baskets, thread
   a thing, plural, scenery
   in the Weaving Shed
 
@@ -261,7 +261,7 @@ create the Courtyard
 
   Your father's courtyard, swept in curved lines that your own broom made this morning. A sycamore fig gives the only shade. The door of the house is north, a stair goes up to the roof, and the desert road starts at the west gate. The canal path is east. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the sycamore fig aka shade, stair, gate, fig, tree
+create a sycamore fig aka shade, stair, gate, fig, tree
   a thing, singular, scenery
   in the Courtyard
 
@@ -274,7 +274,7 @@ create the Front Room
 
   Mats, a low table, and a little shrine with your grandfather's stone head in it. It is cool here and always a bit dark. The storeroom is through the curtain to the west, and the courtyard is south.
 
-create the ancestor bust aka nose, stone head, head, bust, shrine, grandfather
+create an ancestor bust aka nose, stone head, head, bust, shrine, grandfather
   a thing, singular, scenery
   in the Front Room
 
@@ -286,7 +286,7 @@ create the ancestor bust aka nose, stone head, head, bust, shrine, grandfather
     or
       phrase bust-after
 
-create the mats and table aka mats, mat, low table, table, curtain
+create some mats and table aka mats, mat, low table, table, curtain
   a thing, plural of mat and table, scenery
   in the Front Room
 
@@ -298,25 +298,25 @@ create the Storeroom
 
   A narrow room that smells of cedar and mice. A clothes chest takes up the end wall, and a shelf along the side holds what the chapel needs. The front room is east.
 
-create the mice aka cedar
+create some mice aka cedar
   a thing, plural of mouse, scenery
   in the Storeroom
 
   You can smell them, and hear them, and in fifteen years you have never seen one.
 
-create the storeroom shelf aka shelf
+create a storeroom shelf aka shelf
   a supporter, singular of storeroom shelves, scenery
   in the Storeroom
 
   Your father has kept everything in the same order for thirty years.
 
-create the oil lamp aka lamp
+create an oil lamp aka lamp
   a thing, singular, light-source, starts unlit
   on the storeroom shelf
 
   A clay saucer with a pinched lip and a wick of twisted linen.
 
-create the censer aka incense, burner, smoke
+create a censer aka incense, burner, smoke
   a thing, singular, light-source, starts unlit
   on the storeroom shelf
 
@@ -336,13 +336,13 @@ create the censer aka incense, burner, smoke
   after the player lighting
     change the offering table to censed when the offering table is bare
 
-create the reed pen aka pen
+create a reed pen aka pen
   a thing, singular
   on the storeroom shelf
 
   Your father's pen. The tip is dry. It has been dry for a long time, now that you think about it.
 
-create the clothes chest aka chest
+create a clothes chest aka chest
   a container, singular, scenery, openable, starts closed
   in the Storeroom
   states: bound, released
@@ -355,7 +355,7 @@ create the clothes chest aka chest
   on the player opening
     the clothes chest must be released: chest-bound
 
-create the leopard skin aka skin, leopard, leopardskin
+create a leopard skin aka skin, leopard, leopardskin
   a thing, singular, wearable
   in the clothes chest
 
@@ -367,7 +367,7 @@ create the Roof
 
   Flat mud plaster, warm underfoot, where the family sleeps in summer. You can see the whole of your life from here: the river to the east, and to the west the causeway and the little white boxes of the tombs. The stair goes down. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the distant tombs aka river, plaster, footprints, tombs, causeway, boxes
+create some distant tombs aka river, plaster, footprints, tombs, causeway, boxes
   a thing, plural, scenery
   in the Roof
 
@@ -382,7 +382,7 @@ create the Causeway Foot
 
   The fields stop as if they had been cut with a knife. On one side of your foot there is black mud, and on the other there is sand. The causeway climbs west, and the house is east. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the black mud aka mud, sand, edge
+create a black mud aka mud, sand, edge
   a thing, singular of black mud, scenery
   in the Causeway Foot
 
@@ -395,13 +395,13 @@ create the Causeway
 
   A long ramp of rubble faced with stone, built for sledges. The runners have polished two grooves in it. It climbs from east to west. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the sledge grooves aka runners, stone, grooves, ramp, rubble
+create some sledge grooves aka runners, stone, grooves, ramp, rubble
   a thing, plural of sledge groove, scenery
   in the Causeway
 
   Everything heavy in the necropolis came up these two grooves, the owners last of all.
 
-create the limestone flake aka flake, drawing, ostracon
+create a limestone flake aka flake, drawing, ostracon
   a thing, singular, sketch
   in the Causeway
   states: blank, drawn
@@ -418,7 +418,7 @@ create the Boundary
 
   A pillar of red granite marks where the ground of the dead begins. The wind never quite drops here. The causeway goes down to the east, and the street of tombs begins to the west. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the boundary pillar aka pillar, granite, boundary stone, pillar ring
+create a boundary pillar aka pillar, granite, boundary stone, pillar ring
   a thing, singular, scenery, ring-of-khaka
   in the Boundary
 
@@ -433,7 +433,7 @@ create the Street of Tombs
 
   Tombs stand on both sides like houses with nobody at home. Sand has drifted against the older doors. The guard has a hut to the north, poor people are buried to the south, and Khenu's chapel is at the west end. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the older tombs aka footprints, tomb, chapel, tombs, doors, drifts
+create some older tombs aka footprints, tomb, chapel, tombs, doors, drifts
   a thing, plural, scenery
   in the Street of Tombs
 
@@ -445,7 +445,7 @@ create the Guard Hut
 
   Four walls of broken brick and a roof of palm branches. There is a mat, a water jar, and a stick that has never hit anybody. The street is south.
 
-create the guard's stick aka stick, mat, water jar
+create a guard's stick aka stick, mat, water jar
   a thing, singular, scenery
   in the Guard Hut
 
@@ -457,13 +457,13 @@ create the Field of Pits
 
   Shallow graves, each with a ring of stones and perhaps a bowl. There are no doors here and no names. The street is north. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the shallow graves aka grave, barley, graves, pits, bowls, stones
+create some shallow graves aka grave, barley, graves, pits, bowls, stones
   a thing, plural of shallow grave, scenery
   in the Field of Pits
 
   Someone has put a pinch of barley in every bowl. It is fresh.
 
-create the charcoal
+create a charcoal
   a thing, singular of charcoal
   in the Field of Pits
 
@@ -477,13 +477,13 @@ create the Forecourt
 
   A small paved court before the chapel of Khenu. He is carved on either side of the entrance, walking out, with a staff in his hand. The washing place is north, the chapel is west, and the street is east. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the carved Khenu aka khenu, carving, staff
+create a carved Khenu aka khenu, carving, staff
   a thing, singular, scenery
   in the Forecourt
 
   A broad man with a good opinion of himself. He was Overseer of the Granary for two kings, and it says so four times.
 
-create the chapel door
+create a chapel door
   a door, singular, openable, starts open
 
   Two leaves of old acacia, silver with age.
@@ -494,7 +494,7 @@ create the Washing Place
 
   A stone basin under a scrap of awning. A dish of natron stands on the rim, and nobody goes in to the dead without using both. The forecourt is south. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the stone basin aka rim, awning, basin, water, natron, dish
+create a stone basin aka rim, awning, basin, water, natron, dish
   a thing, singular, scenery
   in the Washing Place
 
@@ -508,7 +508,7 @@ create the Pillared Hall
 
   Four square pillars, and between them the whole life of Khenu in paint: ploughing, fishing, counting other men's geese. The offering chamber is west, a niche opens to the south, and the way out is east.
 
-create the paintings aka boy, picture, ploughing, fishing, paint, geese, pillars, walls
+create some paintings aka boy, picture, ploughing, fishing, paint, geese, pillars, walls
   a thing, plural of painting, scenery
   in the Pillared Hall
 
@@ -520,7 +520,7 @@ create the Statue Niche
 
   A deep, narrow recess off the hall. A black statue of Khenu's wife sits in it with her hands on her knees, and there is a gap behind her about as wide as you are. The hall is north.
 
-create the seated statue aka recess, niche, hands, knees, statue, wife, gap, lady
+create a seated statue aka recess, niche, hands, knees, statue, wife, gap, lady
   a thing, singular, scenery, hiding-spot
   in the Statue Niche
 
@@ -533,7 +533,7 @@ create the Offering Chamber
 
   The innermost room. The false door fills the middle of the west wall, a doorway carved in solid stone, frame inside frame inside frame. The offering table is set in the floor before it, and a linen hanging covers the wall beside it. The hall is east.{loaves-there}{bread-gone}{way-open}
 
-create the false door aka lintel, jamb, jambs, frame, opening, door, stone door, frames
+create a false door aka lintel, jamb, jambs, frame, opening, door, stone door, frames
   a thing, singular, scenery
   in the Offering Chamber
 
@@ -542,14 +542,14 @@ create the false door aka lintel, jamb, jambs, frame, opening, door, stone door,
   on the player pushing, pulling, opening, entering
     refuse door-is-stone
 
-create the offering table aka table
+create an offering table aka table
   a supporter, singular, scenery
   in the Offering Chamber
   states, reversible: bare, censed, fed, watered, accepted
 
   A slab carved in the shape of a loaf on a mat, with a channel round it to carry off what is poured.
 
-create the strange ring aka ring, name ring, loop
+create a strange ring aka ring, name ring, loop
   a thing, singular, scenery, drawable, readable
   in the Offering Chamber
   states: unread, known
@@ -560,7 +560,7 @@ create the strange ring aka ring, name ring, loop
     phrase ring-unread when the strange ring is unread
     phrase ring-known when the strange ring is known
 
-create the small names aka names, signs, name
+create some small names aka names, signs, name
   a thing, plural, scenery, readable
   in the Offering Chamber
 
@@ -569,36 +569,36 @@ create the small names aka names, signs, name
     phrase seven-names when dusk
     phrase eight-names when night or dawn
 
-create the taken loaves aka loaves, tia's loaves, extra loaves
+create some taken loaves aka loaves, tia's loaves, extra loaves
   a thing, plural of taken loaf, scenery
   in the Offering Chamber
 
   Tia has left three loaves of her own on the floor under the table, wrapped in a cloth. It is always three. One man can't eat three loaves, even a dead one.
 
-create the linen hanging aka hanging, linen, cloth
+create a linen hanging aka hanging, linen, cloth
   a thing, singular, scenery, draughty
   in the Offering Chamber
 
   Tia's work, white on white. It hangs from the ceiling to the floor.
 
-create the west wall aka plaster, mat pattern, pattern, wall
+create a west wall aka plaster, mat pattern, pattern, wall
   a thing, singular, scenery, draughty
   in the Offering Chamber
   states: whole, cracked, parted
 
   Smooth plaster, painted with a mat pattern in red and green. It looks whole.
 
-create the crumbs aka crumb
+create some crumbs aka crumb
   a thing, plural, scenery
 
   A trail of white crumbs, from the offering table to the foot of the west wall. It stops at the plaster.
 
-create the hidden slot aka slot, crack
+create a hidden slot aka slot, crack
   a thing, singular, scenery
 
   A slot as wide as a hand, behind the hanging. Its lower lip is polished like a doorstep. The block beside it does not quite meet its neighbours.
 
-create the sliding block aka block
+create a sliding block aka block
   a thing, singular, scenery
 
   A square block with grease on its lower edge.
@@ -615,7 +615,7 @@ create the Statue Cellar
 
   A closed room no bigger than a cupboard, with Khenu's painted statue staring at the wall you came through. Somebody has worn a path past his feet. A hole leads west and the offering chamber is east.
 
-create the painted statue aka khenu, path, hole, statue, eyes
+create a painted statue aka khenu, path, hole, statue, eyes
   a thing, singular, scenery
   in the Statue Cellar
 
@@ -628,7 +628,7 @@ create the Crawlway
 
   You go on your elbows. The roof has been cut in a hurry, by somebody with one tool and no light. It runs east and west.
 
-create the chisel marks aka marks, roof
+create some chisel marks aka marks, roof
   a thing, plural, scenery
   in the Crawlway
 
@@ -641,13 +641,13 @@ create the Unfinished Gallery
 
   A long gallery that was going to be somebody's tomb. The red lines of the draughtsman are still on the walls. There is a bed of reeds, a water pot, and a neat stack of empty bread moulds. The crawlway is east, and there is a black gap to the north.
 
-create the reed bed aka pot, lines, walls, bed, reeds, water pot, moulds
+create a reed bed aka pot, lines, walls, bed, reeds, water pot, moulds
   a thing, singular, scenery
   in the Unfinished Gallery
 
   Everything is clean, and everything is mended.
 
-create the copper chisel aka chisel
+create a copper chisel aka chisel
   a thing, singular
   in the Unfinished Gallery
 
@@ -660,7 +660,7 @@ create the Fallen Chamber
 
   The roof is on the floor. Boulders fill two thirds of the room, and along the edge of them somebody has set out eight bowls in a row. A chimney of broken rock goes up to a scrap of sky. The gallery is south.
 
-create the eight bowls aka crust, chimney, bowls, bowl, boulders, rocks
+create some eight bowls aka crust, chimney, bowls, bowl, boulders, rocks
   a thing, plural, scenery
   in the Fallen Chamber
 
@@ -673,7 +673,7 @@ create the High Desert
 
   You come out of the ground like a snake. The whole necropolis is below you, and beyond it the river. There is only one way down, over the scree to the field of pits. {sky-afternoon}{sky-dusk}{sky-night}{sky-dawn}.
 
-create the scree aka necropolis
+create a scree aka necropolis
   a thing, singular of scree, scenery
   in the High Desert
 
@@ -682,7 +682,7 @@ create the scree aka necropolis
 ## The people.
 
 create Hor aka guard
-  a person, proper, stubborn, sleeper
+  a person, stubborn, sleeper
   pronouns he
   in the Guard Hut
   mood content
@@ -786,7 +786,7 @@ define topics for Hor
     lose door-is-mortared when Hor is awake and has-met-him
 
 create Ankhu aka father, priest
-  a person, proper, devout, honest
+  a person, devout, honest
   pronouns he
   in the Courtyard
   mood calm
@@ -854,7 +854,7 @@ define exchange has-it-changed for Ankhu, assertive
     phrase ankhu-calls-after
 
 create Tia aka weaver
-  a person, proper, very honest, generous
+  a person, very honest, generous
   pronouns she
   in the Weaving Shed
   mood content
@@ -869,7 +869,7 @@ create Tia aka weaver
   phrase detail while Tia is fretting:
     She has been winding the same thread off and on the same finger.
 
-create the woven band aka band, belt
+create a woven band aka band, belt
   a thing, singular, readable with text "Meru, Khui, Ipi, Heti, Nefu, Djau, Sebi, Tjeti, Iru."
 
   A belt of white linen with a pattern in blue. When you turn it to the light, the pattern is writing. Nine names, and the ninth is worn soft, as if it had been held.
@@ -1033,7 +1033,7 @@ define action speaking-names
   win names-spoken
 
 create Merit
-  a person, proper
+  a person
   pronouns she
   playable
   starts in the Courtyard

@@ -11,7 +11,7 @@ define trait feedable
 define trait moody
   states, reversible: content, grumpy
 
-create the llama
+create a llama
   a thing, singular, scenery
   feedable
   moody

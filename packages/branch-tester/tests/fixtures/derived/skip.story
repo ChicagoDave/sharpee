@@ -19,7 +19,7 @@ create the Hall
 
   A hall.
 
-create the brass bell aka bell
+create a brass bell aka bell
   a thing, singular, scenery
   states, reversible: still, ringing
   in the Hall
@@ -36,7 +36,7 @@ create the brass bell aka bell
     change the brass bell to ringing
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

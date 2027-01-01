@@ -48,7 +48,7 @@ create the Belt aka belt, void
 `;
 
 const SKIFF = `
-create the skiff aka craft
+create a skiff aka craft
   a vehicle, singular of skiffs, openable
   in the Belt at 3, 4
   movement: open
@@ -155,7 +155,7 @@ create the Western Ocean
     Port Royal: 40, 250
     the Azores: 610, 300
 
-create the Marigold
+create a Marigold
   a vehicle, singular, openable, transparent
   in the Western Ocean at 40, 251
   movement: open
@@ -182,14 +182,14 @@ create the Azores
 
   Islands.
 
-create the brass telescope
+create a brass telescope
   a thing, singular
   in the Marigold
   sight: 75
 
   A telescope.
 
-create the cask of rum aka cask, rum
+create a cask of rum aka cask, rum
   a thing, singular of casks of rum, floats
   in the Western Ocean at 300, 260
 
@@ -248,7 +248,7 @@ create the Mining Platform
 
   A platform.
 
-create the cask
+create a cask
   a thing, singular, floats
   in the Mining Platform
 
@@ -303,7 +303,7 @@ describe('sight and distant prose off the vehicle (D6)', () => {
 
   it('`sight:` on a person is analysis.sight-owner; `seen from afar:` on a thing is analysis.seen-from-afar-owner', () => {
     expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate Bo\n  a person\n  in the Derelict\n  sight: 4\n\n  Bo.\n'))).toContain('analysis.sight-owner');
-    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate the rock\n  a thing, singular\n  in the Derelict\n  seen from afar: a rock\n\n  A rock.\n'))).toContain('analysis.seen-from-afar-owner');
+    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate a rock\n  a thing, singular\n  in the Derelict\n  seen from afar: a rock\n\n  A rock.\n'))).toContain('analysis.seen-from-afar-owner');
   });
 });
 
@@ -327,8 +327,8 @@ describe('the open vehicle\'s diagnostics (D3)', () => {
 
 describe('placements in an expanse (D2, D3, D10)', () => {
   it('a thing that does not float is analysis.expanse-not-open-vehicle, with or without coordinates', () => {
-    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate the rock\n  a thing, singular\n  in the Belt at 5, 5\n\n  A rock.\n'))).toContain('analysis.expanse-not-open-vehicle');
-    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate the rock\n  a thing, singular\n  in the Belt\n\n  A rock.\n'))).toContain('analysis.expanse-not-open-vehicle');
+    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate a rock\n  a thing, singular\n  in the Belt at 5, 5\n\n  A rock.\n'))).toContain('analysis.expanse-not-open-vehicle');
+    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate a rock\n  a thing, singular\n  in the Belt\n\n  A rock.\n'))).toContain('analysis.expanse-not-open-vehicle');
   });
 
   it('coordinates outside the size are analysis.coordinates-outside-expanse', () => {
@@ -340,12 +340,12 @@ describe('placements in an expanse (D2, D3, D10)', () => {
   });
 
   it('`at` into a room is analysis.at-not-expanse', () => {
-    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate the cask\n  a thing, singular, floats\n  in the Derelict at 1, 1\n\n  A cask.\n'))).toContain('analysis.at-not-expanse');
+    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate a cask\n  a thing, singular, floats\n  in the Derelict at 1, 1\n\n  A cask.\n'))).toContain('analysis.at-not-expanse');
   });
 
   it('a floating thing in an expanse that does not drift is analysis.floats-without-drift', () => {
-    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate the cask\n  a thing, singular, floats\n  in the Belt at 5, 5\n\n  A cask.\n'))).toContain('analysis.floats-without-drift');
-    const drifting = compiled(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  drift: 1 unit every 2 turns\n'), SKIFF, LANDMARKS, '\ncreate the cask\n  a thing, singular, floats\n  in the Belt at 5, 5\n\n  A cask.\n'));
+    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate a cask\n  a thing, singular, floats\n  in the Belt at 5, 5\n\n  A cask.\n'))).toContain('analysis.floats-without-drift');
+    const drifting = compiled(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  drift: 1 unit every 2 turns\n'), SKIFF, LANDMARKS, '\ncreate a cask\n  a thing, singular, floats\n  in the Belt at 5, 5\n\n  A cask.\n'));
     expect(entityOf(drifting, 'cask').placement).toMatchObject({ place: 'belt', at: { x: 5, y: 5 } });
   });
 
@@ -374,7 +374,7 @@ const CONTROLLED_SKIFF = SKIFF.replace('  drive: player\n  commands: compass, co
 
 /** A console in the Derelict whose clause body is the statement under test. */
 const console = (body: string): string => `
-create the console
+create a console
   a thing, singular, pushable
   in the Derelict
 
@@ -408,7 +408,7 @@ describe('`send` to coordinates or a landmark (D3)', () => {
 
   it('coordinates on a flight vehicle are analysis.vehicle-statement-not-for-movement; a malformed pair is parse.send', () => {
     const SPARROW = `
-create the Sparrow
+create a Sparrow
   a vehicle, singular
   in the Mining Platform
   movement: flight
@@ -457,10 +457,10 @@ describe('the voyage reads (D7)', () => {
   });
 
   it('`is within` on a compass vehicle, a non-landmark point and a sight read without the use line are each refused', () => {
-    const BOAT = '\ncreate the boat\n  a vehicle, singular\n  in the Derelict\n  movement: compass\n  carries: in\n  drive: control\n  pace: 1 turn\n\n  A boat.\n';
+    const BOAT = '\ncreate a boat\n  a vehicle, singular\n  in the Derelict\n  movement: compass\n  carries: in\n  drive: control\n  pace: 1 turn\n\n  A boat.\n';
     expect(errorCodes(story(BELT, SKIFF, LANDMARKS, BOAT, console('    phrase x when the boat is within 3 of the Derelict'), '\ndefine phrase x\n  X.\n'))).toContain('analysis.vehicle-condition-not-for-movement');
     expect(errorCodes(story(BELT, SKIFF, LANDMARKS, console('    phrase x when the skiff is within 3 of the console'), '\ndefine phrase x\n  X.\n'))).toContain('analysis.not-a-destination');
-    const noUse = storyNoUse('\ncreate the Mining Platform\n  a room\n\n  A platform.\n\ncreate the rock\n  a thing, singular\n  in the Mining Platform\n\n  A rock.\n', console('    phrase x when the rock is in sight').replace('in the Derelict', 'in the Mining Platform'), '\ndefine phrase x\n  X.\n');
+    const noUse = storyNoUse('\ncreate the Mining Platform\n  a room\n\n  A platform.\n\ncreate a rock\n  a thing, singular\n  in the Mining Platform\n\n  A rock.\n', console('    phrase x when the rock is in sight').replace('in the Derelict', 'in the Mining Platform'), '\ndefine phrase x\n  X.\n');
     expect(errorCodes(noUse)).toContain('analysis.expanses-needs-use');
   });
 

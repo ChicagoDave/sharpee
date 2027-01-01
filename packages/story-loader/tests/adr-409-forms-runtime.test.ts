@@ -31,25 +31,25 @@ create the Refectory
 
   A long room.
 
-create the candles aka prickets
+create some candles aka prickets
   a thing, scenery, plural
   in the Refectory
 
   Tallow candles on iron prickets.
 
-create the mouse
+create a mouse
   a thing, singular of mice
   in the Refectory
 
   A small grey mouse.
 
-create the cacti
+create some cacti
   a thing, scenery, plural of cactus
   in the Refectory
 
   Potted cacti.
 
-create the lamp
+create a lamp
   a thing, singular
   in the Refectory
 

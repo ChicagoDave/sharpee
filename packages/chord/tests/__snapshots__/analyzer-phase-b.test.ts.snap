@@ -221,7 +221,7 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
       "aka": [
         "goats",
       ],
-      "article": "the",
+      "article": "some",
       "blockedExits": [],
       "carries": [],
       "containing": [],
@@ -379,7 +379,7 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
       "aka": [
         "feed",
       ],
-      "article": "the",
+      "article": "a",
       "blockedExits": [],
       "carries": [],
       "containing": [],
@@ -462,7 +462,7 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
       "aka": [
         "snake",
       ],
-      "article": "the",
+      "article": "a",
       "blockedExits": [],
       "carries": [],
       "containing": [],

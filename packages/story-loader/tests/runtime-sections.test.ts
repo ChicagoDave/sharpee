@@ -135,7 +135,7 @@ create the Hall
 
   A hall.
 
-create the lamp
+create a lamp
   a thing, singular
   in the Hall
 

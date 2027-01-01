@@ -29,7 +29,7 @@ create the pawnbroker
 
   A pawnbroker with a jeweller's loupe on a string.
 
-create the brass lamp
+create a brass lamp
   a thing, singular
   treasure
   in the Pawnshop
@@ -40,7 +40,7 @@ create the brass lamp
   after the player appraising
     change the brass lamp to priced
 
-create the silver spoon
+create a silver spoon
   a thing, singular
   treasure
   in the Pawnshop
@@ -51,14 +51,14 @@ create the silver spoon
   after the player appraising
     change the silver spoon to priced
 
-create the glass eye
+create a glass eye
   a thing, singular
   treasure, counterfeit
   in the Pawnshop
 
   A glass eye that stares at nothing.
 
-create the tin cup
+create a tin cup
   a thing, singular
   polishable
   in the Pawnshop
@@ -69,7 +69,7 @@ create the tin cup
   after the player polishing
     change the tin cup to shiny
 
-create the display case
+create a display case
   a thing, singular, scenery
   in the Pawnshop
 

@@ -222,7 +222,7 @@ create the Yard
 
   A yard.
 
-create the rock
+create a rock
   a thing, singular
   in the Yard
 

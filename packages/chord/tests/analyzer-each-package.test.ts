@@ -165,7 +165,7 @@ describe('never-guess gates (each package P3)', () => {
   it('a quantifier over a story state is a load error naming the story-state distinction', () => {
     const errors = errorsOf(
       'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n  states: open-hours, closing-hush\n\n' +
-        'create the goat\n  a thing, singular\n\n  on the player prodding while any closing-hush\n    phrase nope\n\n' +
+        'create a goat\n  a thing, singular\n\n  on the player prodding while any closing-hush\n    phrase nope\n\n' +
         'define phrases en-US\n  nope:\n    Nope.\n' +
         '\ncreate Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\n',
     );
@@ -176,7 +176,7 @@ describe('never-guess gates (each package P3)', () => {
 
   it('a quantifier over an undeclared name is analysis.unknown-condition with a suggestion', () => {
     const errors = errorsOf(
-      `${HEADER}define condition barn-occupant: it is in the Barn\n\ncreate the Barn\n  a room\n\ncreate the goat
+      `${HEADER}define condition barn-occupant: it is in the Barn\n\ncreate the Barn\n  a room\n\ncreate a goat
   a thing, singular\n\n  on the player prodding while any barn-ocupant\n    phrase nope\n\ndefine phrases en-US\n  nope:\n    Nope.\n`,
     );
     expect(errors).toHaveLength(1);
@@ -186,7 +186,7 @@ describe('never-guess gates (each package P3)', () => {
 
   it('`must be any <closed-condition>` hits the same closed-condition gate', () => {
     const errors = errorsOf(
-      `${HEADER}define condition sweep-time: the player is in the Barn\n\ncreate the Barn\n  a room\n\ncreate the goat
+      `${HEADER}define condition sweep-time: the player is in the Barn\n\ncreate the Barn\n  a room\n\ncreate a goat
   a thing, singular\n\n  on the player prodding\n    the goat must be any sweep-time: nope\n\ndefine phrases en-US\n  nope:\n    Nope.\n`,
     );
     expect(errors).toHaveLength(1);
@@ -207,7 +207,7 @@ describe('never-guess gates (each package P3)', () => {
 describe('each-body descent (P2 flag 1)', () => {
   it('phase order descends into each bodies — a refusal after an each mutation errors', () => {
     const errors = errorsOf(
-      `${HEADER}define condition barn-occupant: it is in the Barn\n\ncreate the Barn\n  a room\n\ncreate the goat
+      `${HEADER}define condition barn-occupant: it is in the Barn\n\ncreate the Barn\n  a room\n\ncreate a goat
   a thing, singular\n  states: hungry, content\n\n  on the player prodding\n    each barn-occupant\n      change the match to content\n    refuse when no barn-occupant: nope\n\ndefine phrases en-US\n  nope:\n    Nope.\n`,
     );
     expect(errors).toHaveLength(1);
@@ -216,7 +216,7 @@ describe('each-body descent (P2 flag 1)', () => {
 
   it('inline phrase text inside an each body registers its owner-scoped key', () => {
     const result = compile(
-      `${HEADER}define condition barn-occupant: it is in the Barn\n\ncreate the Barn\n  a room\n\ncreate the goat
+      `${HEADER}define condition barn-occupant: it is in the Barn\n\ncreate the Barn\n  a room\n\ncreate a goat
   a thing, singular\n\n  after the player prodding\n    each barn-occupant\n      phrase bulk-note\n        A note per match.\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);

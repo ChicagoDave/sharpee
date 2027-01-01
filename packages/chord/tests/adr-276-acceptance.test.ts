@@ -79,7 +79,7 @@ export const COMPOSITE_ACCEPTANCE_CODES = [
 describe('ADR-276 Acceptance item 1 — the composite four-violation story', () => {
   it('surfaces all four diagnostics, each with a span, from a single compile', () => {
     const result = compile(COMPOSITE_ACCEPTANCE_SOURCE);
-    const diagnostics = result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid');
+    const diagnostics = result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid' && d.code !== 'analysis.person-created-with-the');
     expect(result.ok).toBe(false);
     expect(diagnostics.map((d) => d.code)).toEqual([...COMPOSITE_ACCEPTANCE_CODES]);
     for (const d of diagnostics) {
@@ -129,7 +129,7 @@ describe('ADR-276 Acceptance item 7 — alteration errors are collected', () => 
     ].join('\n');
     const result = compile(source);
     expect(result.ok).toBe(false);
-    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid').map((d) => d.code)).toEqual([
+    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid' && d.code !== 'analysis.person-created-with-the').map((d) => d.code)).toEqual([
       'analysis.extend-target',
       'analysis.removal-target',
       'analysis.unmatched-removal-pattern',

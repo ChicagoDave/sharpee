@@ -134,7 +134,16 @@ export const singularPluralBuilder: EntityLineBuilder = {
     }
 
     const written = declaration.config.find((c) => c.key.join(' ') === 'of');
-    const isProperPerson = entity.isPerson && decl.compositions.some((c) => bareWord(c) === 'proper');
+    if (declared === 'plural' && (decl.name.article === 'a' || decl.name.article === 'an')) {
+      diagnostics.error(
+        'analysis.plural-after-a',
+        `\`create ${decl.name.article} ${name}\` says one, and \`plural\` says more than one — write \`create some ${name}\`, or \`singular\`.`,
+        declaration.span,
+      );
+      return;
+    }
+    // A person whose name has no article is known by a name of their own.
+    const isProperPerson = entity.isPerson && decl.name.article === null;
     let other: { form: string; origin: 'written' | 'worked-out' };
     // An `of` with no form was refused by the parser (`parse.singular-plural-of`).
     if (written && written.value === '') return;

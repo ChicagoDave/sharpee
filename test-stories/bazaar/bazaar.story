@@ -29,56 +29,56 @@ create the Back Lane
 
   A lane behind the stalls, where the carts unload.
 
-create the gate
+create a gate
   a thing, singular, scenery
   in the Arcade
   states: chained, open
 
   An iron gate, chained shut for the day.
 
-create the fig
+create a fig
   a thing, singular
   in the Arcade
 
   A ripe fig.
 
-create the plum
+create a plum
   a thing, singular
   in the Arcade
 
   A dark plum.
 
-create the ribbon
+create a ribbon
   a thing, singular
   in the Arcade
 
   A red ribbon.
 
-create the thimble
+create a thimble
   a thing, singular
   in the Arcade
 
   A tin thimble.
 
-create the comb
+create a comb
   a thing, singular
   in the Arcade
 
   A horn comb.
 
-create the wick
+create a wick
   a thing, singular
   in the Lamp Stall
 
   A length of lamp wick.
 
-create the flint
+create a flint
   a thing, singular
   in the Lamp Stall
 
   A flint.
 
-create the snuffer
+create a snuffer
   a thing, singular
   in the Lamp Stall
 

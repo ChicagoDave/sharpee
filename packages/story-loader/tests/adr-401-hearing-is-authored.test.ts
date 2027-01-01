@@ -31,7 +31,7 @@ ${trait ? `
   after hearing the tolling
     change the ${name} friar to rung
 ` : ''}
-create the ${name} board
+create a ${name} board
   a thing, singular, scenery
   in the Hall
   states: blank, heard
@@ -71,12 +71,12 @@ create the Yard
 
   A yard.
 
-create the oak door
+create an oak door
   a door, singular, openable
 
   An oak door.
 
-create the bell
+create a bell
   a thing, singular, scenery
   in the Hall
 
@@ -96,7 +96,7 @@ before the game starts
 `;
 
 /** The door's own block, taken out of a story whose exits do not use it. */
-const DOOR = '\ncreate the oak door\n  a door, singular, openable\n\n  An oak door.\n';
+const DOOR = '\ncreate an oak door\n  a door, singular, openable\n\n  An oak door.\n';
 
 const stateOf = (booted: BootedTurns, id: string) => booted.world.getStateValue(CHORD_STATE_PREFIX + booted.id(id));
 
@@ -198,19 +198,19 @@ create the Porch
 
   A porch.
 
-create the chime
+create a chime
   a thing, singular, loud
   in the Porch
 
   A chime.
 
-create the box
+create a box
   a container, singular, openable
   in the Hall
 
   A box.
 
-create the watch
+create a watch
   a thing, singular
   in the box
 
@@ -219,7 +219,7 @@ create the watch
   on every turn
     play sound ticking
 
-create the alarm
+create an alarm
   a thing, singular, loud
   in the box
 
@@ -317,14 +317,14 @@ create the Cloister
   A covered walk.
 ${exit.includes('oak door') ? DOOR : ''}
 create Vey
-  a person, proper
+  a person
   in the Refectory
   mood calm
 
   The keeper.
 ${goal}
 create Orrin
-  a person, proper${orrinListens ? ', listener' : ''}
+  a person${orrinListens ? ', listener' : ''}
   in the Refectory
   mood calm
 
@@ -334,13 +334,13 @@ ${orrinListens ? `
     phrase orrin-nods
 ` : ''}
 create Dora
-  a person, proper
+  a person
   in the Refectory
 
   A novice.
 
 create Brannoc
-  a person, proper, listener
+  a person, listener
   in the Cloister
   mood calm
 

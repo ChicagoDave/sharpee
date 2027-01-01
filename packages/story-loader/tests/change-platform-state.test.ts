@@ -66,12 +66,12 @@ create the Lamp Room
 
   A room of unlit lamps.
 
-create the hand lamp aka lamp
+create a hand lamp aka lamp
   a thing, singular, light-source, wick, starts unlit
 
   A lamp.
 
-create the cracked lens aka lens
+create a cracked lens aka lens
   a thing, singular, breakable, starts broken
   in the Lamp Room
 
@@ -81,12 +81,12 @@ create the cracked lens aka lens
     change the cracked lens to whole
     phrase lens-mends
 
-create the brass key
+create a brass key
   a thing, singular
 
   A key.
 
-create the strongbox aka box
+create a strongbox aka box
   a container, singular, openable, lockable with the brass key, starts locked
   in the Lamp Room
 
@@ -97,19 +97,19 @@ create the strongbox aka box
     change the strongbox to open
     phrase box-springs
 
-create the tall candle
+create a tall candle
   a thing, singular, light-source, starts unlit
   in the Lamp Room
 
   A candle.
 
-create the short candle
+create a short candle
   a thing, singular, light-source, starts unlit
   in the Lamp Room
 
   A candle.
 
-create the taper
+create a taper
   a thing, singular
   in the Lamp Room
 
@@ -120,7 +120,7 @@ create the taper
       change the match to lit
     phrase tapers-round
 
-create the gong
+create a gong
   a thing, singular
   in the Lamp Room
 
@@ -131,19 +131,19 @@ create the gong
       change the match to open
     phrase tapers-round
 
-create the brazier
+create a brazier
   a thing, singular, banked
   in the Lamp Room
 
   A brazier.
 
-create the electric torch aka torch
+create an electric torch aka torch
   a thing, singular, light-source, switchable, starts unlit
   in the Lamp Room
 
   A torch.
 
-create the striker
+create a striker
   a thing, singular
   in the Lamp Room
 
@@ -157,7 +157,7 @@ create the striker
     change the electric torch to on
     phrase flame-wakes
 
-create the fuse
+create a fuse
   a thing, singular
   states: coiled, lit
   in the Lamp Room

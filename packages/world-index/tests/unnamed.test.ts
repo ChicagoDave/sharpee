@@ -80,7 +80,7 @@ create the Hall
 
   A hall. A worn rug covers the boards.
 
-create the brass key
+create a brass key
   a thing, singular
 
   Small and cold.
@@ -205,14 +205,14 @@ describe('D13 — a thing the mechanics need that nothing announces', () => {
   // already being able to name it. The pair below differ in nothing else.
   it('does not let a thing announce itself', () => {
     const crate = (mention: string) => `${ROOMS}
-create the crate
+create a crate
   a container, singular
   openable
   in the Hall
 
   A nailed crate.${mention}
 
-create the brass spanner
+create a brass spanner
   a thing, singular
   in the crate
 
@@ -229,7 +229,7 @@ create the brass spanner
   // rooms, regions and the player are not things anybody uses.
   it('reports nothing that is scenery with nothing to do, a place, or the player', () => {
     const story = compileSource(`${ROOMS}
-create the zarquon frieze
+create a zarquon frieze
   a thing, singular, scenery
   in the Study
 

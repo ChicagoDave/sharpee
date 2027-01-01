@@ -166,7 +166,7 @@ create the Attic
 
   A dusty attic.
 
-create the trunk
+create a trunk
   a container, singular
   in the House
 
@@ -196,7 +196,7 @@ create the Cellar
 
   A damp cellar.
 
-create the hatch
+create a hatch
   a door, singular
   in the House
 

@@ -43,13 +43,13 @@ create the guards
 ${slots.guards ?? ''}
   Guards.
 
-create the sword
+create a sword
   a thing, singular
   in the Yard
 ${slots.sword ?? ''}
   A sword.
 
-create the rock
+create a rock
   a thing, singular
   in the Yard
 

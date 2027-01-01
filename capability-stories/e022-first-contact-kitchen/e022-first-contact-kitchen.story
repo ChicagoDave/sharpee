@@ -302,19 +302,19 @@ create the Galley
 
   Your kitchen: a long steel stove, a big stockpot on its best burner, and a bread board worn hollow in the middle. The Pantry is west, the Scullery is south and the Mess Hall is north. A ladder goes down to the Cold Store.
 
-create the stove aka burner, burners
+create a stove aka burner, burners
   a thing, singular, scenery
   in the Galley
 
   Six burners, five of which work. The stockpot lives on the best one.
 
-create the ladder
+create a ladder
   a thing, singular, scenery
   in the Galley
 
   Nine rungs, the bottom one cold.
 
-create the stockpot aka pot
+create a stockpot aka pot
   a container, singular, scenery
   in the Galley
 
@@ -324,13 +324,13 @@ create the stockpot aka pot
     phrase pot-look
     phrase pot-look-empty when no in-pot
 
-create the bread board aka board
+create a bread board aka board
   a supporter, singular, scenery
   in the Galley
 
   Older than the station. It came with you, and so did the loaf.
 
-create the loaf aka bread, crust
+create a loaf aka bread, crust
   a thing, singular of loaves, edible with nutrition 200, kept
   servings 90
 
@@ -339,7 +339,7 @@ create the loaf aka bread, crust
   on the player eating
     phrase ate-bread
 
-create the menu card aka menu, card
+create a menu card aka menu, card
   a thing, singular, readable, kept
   on the bread board
 
@@ -348,38 +348,38 @@ create the menu card aka menu, card
   on the player reading
     phrase menu-text
 
-create the pinch of brine
+create a pinch of brine
   a thing, singular of pinches of brine, scenery, pinchful
 
   The sea, in small.
 
-create the thread of sweetness
+create a thread of sweetness
   a thing, singular of threads of sweetness, scenery, pinchful
 
   A slow gold thread.
 
-create the splash of sourness
+create a splash of sourness
   a thing, singular of splashes of sourness, scenery, pinchful
 
   It makes the steam wince.
 
-create the shred of bitterness
+create a shred of bitterness
   a thing, singular of shreds of bitterness, scenery, pinchful
 
   Dark, and going darker.
 
-create the wisp of smokiness
+create a wisp of smokiness
   a thing, singular of wisps of smokiness, scenery, pinchful
 
   A smell of somebody's kitchen, long ago.
 
-create the speck of blue light
+create a speck of blue light
   a thing, singular of specks of blue light, scenery, pinchful
 
   A faint blue light, moving about in the stock.
 
 create Pim
-  a person, proper, aboard
+  a person, aboard
   pronouns he
   in the Galley
   mood cheerful
@@ -403,13 +403,13 @@ create the Pantry
 
   Shelves to the ceiling, every one labelled in your own handwriting and most of them wrongly. The Galley is back east.
 
-create the shelves aka label, labels, handwriting
+create some shelves aka label, labels, handwriting
   a thing, plural of shelf, scenery
   in the Pantry
 
   FLOUR, says the one full of rice.
 
-create the salt cellar aka salt, sea salt
+create a salt cellar aka salt, sea salt
   a thing, singular, flavour with pinch the pinch of brine and word we
   in the Pantry
 
@@ -426,13 +426,13 @@ create the Cold Store
 
   Frost furs the racks, and your breath hangs about waiting to be told what to do. The ladder goes back up.
 
-create the racks aka rack, frost
+create some racks aka rack, frost
   a thing, plural of rack, scenery
   in the Cold Store
 
   Mostly peas.
 
-create the crock of smoked butter aka butter, smoke, smoked butter
+create a crock of smoked butter aka butter, smoke, smoked butter
   a thing, singular of crocks of smoked butter, flavour with pinch the wisp of smokiness and word home
   in the Cold Store
 
@@ -450,13 +450,13 @@ create the Scullery
 
   Two deep sinks and a draining rack taller than you are. Your own cabin is through the south door, and the Galley is north.
 
-create the sinks aka sink, draining rack
+create some sinks aka sink, draining rack
   a thing, plural, scenery
   in the Scullery
 
   Pim is meant to be doing these.
 
-create the head of chicory aka chicory, bitter leaves, leaves
+create a head of chicory aka chicory, bitter leaves, leaves
   a thing, singular of heads of chicory, flavour with pinch the shred of bitterness and word afraid
   in the Scullery
 
@@ -473,25 +473,25 @@ create the Cook's Cabin
 
   A bunk, a porthole, and an alarm clock set for a time that ought not to exist. The Scullery is north.
 
-create the bunk
+create a bunk
   a thing, singular, scenery
   in the Cook's Cabin
 
   You remember it fondly.
 
-create the porthole
+create a porthole
   a thing, singular, scenery
   in the Cook's Cabin
 
   Stars, and one edge of the visitors' ship, which is shaped like a seed.
 
-create the alarm clock aka clock
+create an alarm clock aka clock
   a thing, singular, scenery
   in the Cook's Cabin
 
   04:45, it says, and always will in your heart.
 
-create the clean apron aka apron
+create a clean apron aka apron
   a thing, singular, wearable, kept
   in the Cook's Cabin
 
@@ -504,19 +504,19 @@ create the Mess Hall
 
   Long tables, benches bolted down, and a hot-water urn that ticks to itself in the corner. The Galley is south, the Embassy Corridor north, and a warm green light comes from the Hydroponics Garden to the east.
 
-create the tables aka table, bench, benches
+create some tables aka table, bench, benches
   a thing, plural, scenery
   in the Mess Hall
 
   Somebody has carved HELLO in one of them in nine languages. None of them is a flavour.
 
-create the hot-water urn aka urn
+create a hot-water urn aka urn
   a container, singular, scenery
   in the Mess Hall
 
   Always just off the boil. Put something in it worth steeping and it will give you a cup of tea, out of the little tap.
 
-create the cup of camomile tea aka tea, cup, camomile tea
+create a cup of camomile tea aka tea, cup, camomile tea
   a thing, singular of cups of camomile tea
 
   Pale gold, steaming, and impossible to be frightened of.
@@ -538,19 +538,19 @@ create the Hydroponics Garden
 
   Trays of wet green under violet lamps, and one lemon tree in a barrel that everybody aboard speaks to. The Mess Hall is west, and the humming is east.
 
-create the trays aka tray, lamps, lamp
+create some trays aka tray, lamps, lamp
   a thing, plural of tray, scenery
   in the Hydroponics Garden
 
   Lettuce, mostly, thinking its long thoughts.
 
-create the barrel aka tree, lemon tree
+create a barrel aka tree, lemon tree
   a thing, singular, scenery
   in the Hydroponics Garden
 
   The tree is called Admiral. It outranks you.
 
-create the lemon
+create a lemon
   a thing, singular, flavour with pinch the splash of sourness and word sorry
   in the Hydroponics Garden
 
@@ -565,7 +565,7 @@ create the lemon
   after the player giving to Slate
     emit slate-soothed
 
-create the camomile flowers aka camomile, flowers, flower
+create some camomile flowers aka camomile, flowers, flower
   a thing, plural, kept
   in the Hydroponics Garden
 
@@ -581,13 +581,13 @@ create the Bee House
 
   One glass hive, forty thousand residents. The hum gets into your teeth. The garden is back west.
 
-create the hive aka bees, glass hive, bee
+create a hive aka bees, glass hive, bee
   a thing, singular, scenery
   in the Bee House
 
   They are having a meeting. It is going better than yours.
 
-create the honey jar aka honey
+create a honey jar aka honey
   a thing, singular, flavour with pinch the thread of sweetness and word you
   in the Bee House
 
@@ -611,13 +611,13 @@ create the Embassy Corridor
 
   The only carpet on the station. The Ambassador's Office is west, the Security Post east, and the Anteroom of the Banquet Hall north. Stairs go up to the Observation Lounge and down to the Lift Lobby, and the Mess Hall is south{corridor-waiting}{corridor-admitted}{corridor-apologised}.
 
-create the carpet
+create a carpet
   a thing, singular, scenery
   in the Embassy Corridor
 
   Diplomatic blue, with one stain. The stain is eleven years old and is mentioned in a treaty.
 
-create the stairs aka stair, steps
+create some stairs aka stair, steps
   a thing, plural, scenery
   in the Embassy Corridor and the Observation Lounge and the Lift Lobby
 
@@ -629,14 +629,14 @@ create the Ambassador's Office
 
   A very large desk, with every object on it at right angles to every other object. The Protocol Room is west and the Corridor is east.
 
-create the desk aka pen, pens
+create a desk aka pen, pens
   a thing, singular, scenery
   in the Ambassador's Office
 
   You could land something on it.
 
 create Lund aka ambassador, ambassador lund
-  a person, proper, aboard
+  a person, aboard
   pronouns he
   in the Ambassador's Office
   mood nervous
@@ -657,7 +657,7 @@ create Lund aka ambassador, ambassador lund
   phrase stung:
     "Yes," says Lund. "I've been thinking the same all morning."
 
-create the boarding pass aka pass
+create a boarding pass aka pass
   a thing, singular, kept
 
   A white card signed LUND, very neatly, and then signed again underneath in case.
@@ -674,13 +674,13 @@ create the Protocol Room
 
   Paper from floor to ceiling, because the first meeting was too important to trust to a machine. One bound record lies open on a stand. The office is back east.
 
-create the stand aka paper, papers
+create a stand aka paper, papers
   a supporter, singular, scenery
   in the Protocol Room
 
   A brass music stand, promoted.
 
-create the bound record aka record, book
+create a bound record aka record, book
   a thing, singular, readable with text "RECORD OF THE FIRST DINNER. It can be looked up by subject: the menu, the guests, the ending.", kept
   on the stand
 
@@ -697,13 +697,13 @@ create the Security Post
 
   Eleven screens, ten of them showing soup. A logbook lies on the console. The Corridor is west and the Infirmary south.
 
-create the screens aka screen, console
+create some screens aka screen, console
   a thing, plural, scenery
   in the Security Post
 
   Your stockpot, from ten angles. It looks shifty.
 
-create the logbook aka log
+create a logbook aka log
   a thing, singular, readable, kept
   in the Security Post
 
@@ -717,7 +717,7 @@ create the Infirmary
 
   Four white beds and a cabinet of things with long names. The Security Post is north.
 
-create the beds aka bed, cabinet
+create some beds aka bed, cabinet
   a thing, plural, scenery
   in the Infirmary
 
@@ -729,14 +729,14 @@ create the Observation Lounge
 
   A curved window full of stars, and two low couches facing it. The visitors' ship hangs outside like a seed on a thread. The Language Room is east and the stairs go down.
 
-create the window aka stars, couch, couches
+create a window aka stars, couch, couches
   a thing, singular, scenery
   in the Observation Lounge
 
   A great many stars, none of them any help.
 
 create Amber
-  a person, proper, aboard, visitor
+  a person, aboard, visitor
   pronouns they
   in the Observation Lounge
   mood calm
@@ -763,13 +763,13 @@ create the Language Room
 
   The linguists left in a hurry. A wall chart, a dead kettle, and a smell of menthol. The Lounge is west.
 
-create the kettle
+create a kettle
   a thing, singular, scenery
   in the Language Room
 
   They were living on it.
 
-create the wall chart aka chart
+create a wall chart aka chart
   a thing, singular, scenery, readable
   in the Language Room
 
@@ -783,20 +783,20 @@ create the Anteroom
 
   Double doors to the north, a row of coat hooks, and a yellow line on the floor. The Corridor is south.
 
-create the double doors aka doors, hooks, coat hooks
+create some double doors aka doors, hooks, coat hooks
   a thing, plural, scenery
   in the Anteroom
 
   Beyond them somebody is sitting very upright.
 
-create the yellow line aka line
+create a yellow line aka line
   a thing, singular, scenery
   in the Anteroom
 
   NOTHING UNTESTED PAST THIS POINT, it says. The paint is new.
 
 create Hobart aka officer, officer hobart
-  a person, proper, aboard, taster
+  a person, aboard, taster
   pronouns she
   in the Observation Lounge
   mood suspicious
@@ -844,14 +844,14 @@ create the Banquet Hall
   on the player saying_sorry
     phrase slate-sorry-has-a-taste
 
-create the white table aka table, white lamp
+create a white table aka table, white lamp
   a thing, singular, scenery
   in the Banquet Hall
 
   Forks of every size. The visitors have no use for forks and are too polite to say so.
 
 create Slate
-  a person, proper, aboard, visitor
+  a person, aboard, visitor
   pronouns they
   in the Banquet Hall
   mood calm
@@ -898,7 +898,7 @@ create the Lift Lobby
 
   A bare metal lobby where the carpet gives up. The Cargo Bay is west, the Docking Ring is east, and the stairs climb back to the Corridor.
 
-create the lift
+create a lift
   a thing, singular, scenery
   in the Lift Lobby
 
@@ -909,19 +909,19 @@ create the Cargo Bay
 
   Crates in nets, and a red emergency locker on the wall. The Lobby is east.
 
-create the crates aka crate, nets, net
+create some crates aka crate, nets, net
   a thing, plural, scenery
   in the Cargo Bay
 
   Folding chairs, for a peace that was going to be better attended.
 
-create the emergency locker aka locker
+create an emergency locker aka locker
   a container, singular, scenery, openable, starts closed
   in the Cargo Bay
 
   FOOD, FINAL, says the stencil.
 
-create the ration biscuit aka biscuit, ration
+create a ration biscuit aka biscuit, ration
   a thing, singular, edible with nutrition 1
   in the emergency locker
 
@@ -943,7 +943,7 @@ create the Docking Ring
 
   A curved walkway with frost on the rail. The Visitors' Lock is north and the Lobby is west.
 
-create the rail
+create a rail
   a thing, singular, scenery
   in the Docking Ring
 
@@ -956,7 +956,7 @@ create the Visitors' Lock
 
   A round chamber between two kinds of air. The inner hatch, north, has a slot for a boarding pass. The Docking Ring is south.
 
-create the inner hatch aka hatch, slot
+create an inner hatch aka hatch, slot
   a thing, singular, scenery
   in the Visitors' Lock
 
@@ -975,7 +975,7 @@ create the Scent Passage
     phrase passage-smell when the salt cellar is cryptic
     phrase passage-smell-read when the salt cellar is understood
 
-create the bands aka curtains, band, smells
+create some bands aka curtains, band, smells
   a thing, plural, scenery
   in the Scent Passage
 
@@ -990,7 +990,7 @@ create the Listening Bowl
     phrase bowl-smell-unread when the crock of smoked butter is cryptic
     phrase bowl-smell when the crock of smoked butter is understood
 
-create the pool
+create a pool
   a thing, singular, scenery
   in the Listening Bowl
 
@@ -1005,14 +1005,14 @@ create the Spice Loft
     phrase loft-smell when the lume jar is cryptic
     phrase loft-smell-read when the lume jar is understood
 
-create the bundles aka bundle, jars, ribs
+create some bundles aka bundle, jars, ribs
   a thing, plural, scenery
   in the Spice Loft
 
   All of them are talking. None of them is listening.
 
 create Rust
-  a person, proper, aboard, visitor
+  a person, aboard, visitor
   pronouns they
   in the Spice Loft
   mood resigned
@@ -1029,7 +1029,7 @@ create Rust
   phrase hurried:
     "I would like," says Rust, "to do nothing. Slowly."
 
-create the lume jar aka lume, spice
+create a lume jar aka lume, spice
   a thing, singular, edible, flavour with pinch the speck of blue light and word shared
   servings 90
 
@@ -1050,7 +1050,7 @@ create the lume jar aka lume, spice
 
 ## ---- the dishes ----
 
-create the black broth aka broth
+create a black broth aka broth
   a thing, singular, course
 
   Salt and bitter leaves, dark as a porthole. It says [em:we were afraid].
@@ -1062,7 +1062,7 @@ create the black broth aka broth
     move the black broth offstage when waiting
     change the story to admitted when waiting
 
-create the sharp soup aka soup
+create a sharp soup aka soup
   a thing, singular, course
 
   Salt and lemon, clear and bright. It says [em:we are sorry].
@@ -1074,7 +1074,7 @@ create the sharp soup aka soup
     move the sharp soup offstage when admitted
     change the story to apologised when admitted
 
-create the smoked parcels aka parcels, parcel, dumplings
+create some smoked parcels aka parcels, parcel, dumplings
   a thing, plural, course
 
   Little folded parcels that glow a faint blue at the seams. They say [em:a home, shared].
@@ -1085,7 +1085,7 @@ create the smoked parcels aka parcels, parcel, dumplings
     change the story to agreed when apologised
     win supper-shared when agreed
 
-create the odd plate aka plate
+create an odd plate aka plate
   a thing, singular, course
   states, reversible: we-are-you, our-home, we-share, be-sorry, be-afraid, go-home, divide-you, afraid-to-say-sorry, pity-your-home, regret-sharing, haunted-home, all-afraid
 
@@ -1136,7 +1136,7 @@ create the cook aka me, myself
 
   You, in your third-best apron, with flour in one eyebrow.
 
-create the notebook aka notes
+create a notebook aka notes
   a thing, singular, readable, kept
 
   Your recipe notebook. The back page is headed WORDS.

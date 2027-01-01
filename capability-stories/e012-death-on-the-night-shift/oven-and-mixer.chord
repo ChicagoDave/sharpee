@@ -31,7 +31,7 @@ create the Oven Floor
 
   The oven takes up one whole wall, and the room is arranged around keeping her happy. A slate board says what is baked on which night. The passage is east, the table room is north, and the proving room is west.
 
-create the oven aka old oven
+create an oven aka old oven
   a container, singular, scenery
   in the Oven Floor
   holds 1
@@ -48,25 +48,25 @@ create the oven aka old oven
   phrase detail while the oven is cold:
     She is hot, and empty.
 
-create the slate board aka board, slate
+create a slate board aka board, slate
   a thing, singular, scenery, readable
   in the Oven Floor
 
   MON, tins and baps. TUES, tins and CURRANT BUNS. WED, tins and cobs. THURS, tins, cobs, CARAWAY RYE. FRI, everything, God help us.
 
-create the oven bell aka bell, timer
+create an oven bell aka bell, timer
   a thing, singular, scenery
   in the Oven Floor
 
   You can hear it in the street when it goes.
 
-create the long peel aka peel
+create a long peel aka peel
   a thing, singular
   in the Oven Floor
 
   Nine feet of ash with a blade on the end, for drawing a batch from the back of the oven.
 
-create the tray of tins aka tins, tin loaves
+create a tray of tins aka tins, tin loaves
   a thing, singular of trays of tins, batch
   in the oven
 
@@ -75,7 +75,7 @@ create the tray of tins aka tins, tin loaves
   phrase detail while the tray of tins is baked:
     Tin loaves, square and gold, ticking as they cool.
 
-create the tray of cobs aka cobs
+create a tray of cobs aka cobs
   a thing, singular of trays of cobs, batch
   in the Proving Room
 
@@ -84,7 +84,7 @@ create the tray of cobs aka cobs
   phrase detail while the tray of cobs is baked:
     Cobs, brown and split across the top.
 
-create the tray of rye aka rye, rye loaves
+create a tray of rye aka rye, rye loaves
   a thing, singular of trays of rye, batch
 
   phrase detail while the tray of rye is dough:
@@ -98,7 +98,7 @@ create the Table Room
 
   A long scrubbed table under a strip light, where dough is cut and shaped. The mixing room is west and the oven is south.
 
-create the scrubbed table aka table, strip light
+create a scrubbed table aka table, strip light
   a supporter, singular, scenery
   in the Table Room
 
@@ -110,7 +110,7 @@ create the Mixing Room
 
   A dough mixer the size of a small car stands in the middle of a wet floor. On its side are a lever, a green button and a red button. The table room is east and the proving room is south.
 
-create the dough mixer aka mixer, bowl, dough hook
+create a dough mixer aka mixer, bowl, dough hook
   a thing, singular, scenery
   in the Mixing Room
   states: jammed, unwinding, clear, mixing
@@ -129,7 +129,7 @@ create the dough mixer aka mixer, bowl, dough hook
   on the player switching_on
     refuse use-the-buttons
 
-create the lever
+create a lever
   a thing, singular, scenery, settable
   in the Mixing Room
   states, reversible: forward, middle, reverse
@@ -159,7 +159,7 @@ create the lever
   on the player pulling, pushing
     refuse three-notches
 
-create the green button aka green
+create a green button aka green
   a thing, singular, scenery, pushable
   in the Mixing Room
 
@@ -173,7 +173,7 @@ create the green button aka green
     refuse when the dough mixer is clear and the lever is reverse: nothing-more
     phrase green-pressed
 
-create the red button aka red
+create a red button aka red
   a thing, singular, scenery, pushable
   in the Mixing Room
 
@@ -227,7 +227,7 @@ define sequence the rye
     move the tray of rye to the Proving Room
     phrase rye-proved
 
-create the bunch of keys aka keys, len's keys
+create a bunch of keys aka keys, len's keys
   a thing, singular of bunches of keys
 
   Len's keys, clotted with dough. There are two big ones, for two doors.
@@ -237,13 +237,13 @@ create the Proving Room
 
   Racks, steam, and a heat like a held breath. Len Garside lies along the back wall behind the racks, with his hands folded. Somebody folded them. The oven is east and the mixing room is north.
 
-create the proving racks aka racks, steam
+create some proving racks aka racks, steam
   a thing, plural of proving rack, scenery
   in the Proving Room
 
   Dough rises here because it is warm. That is all the room is for.
 
-create the foreman aka len garside, len, garside, body
+create a foreman aka len garside, len, garside, body
   a supporter, singular, scenery
   in the Proving Room
 

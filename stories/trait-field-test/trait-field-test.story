@@ -37,19 +37,19 @@ before the game starts
 
 ## Row 6 — two hats on one head (wearable on the <part>)
 
-create the straw hat aka hat
+create a straw hat aka hat
   a thing, singular, wearable on the head
   in the Hall
 
   A wide straw hat.
 
-create the felt cap aka cap
+create a felt cap aka cap
   a thing, singular, wearable on the head
   in the Hall
 
   A soft felt cap.
 
-create the wool scarf aka scarf
+create a wool scarf aka scarf
   a thing, singular of wool scarves, wearable on the neck
   in the Hall
 
@@ -57,7 +57,7 @@ create the wool scarf aka scarf
 
 ## Row 3 — a wearable that will not come off (the refusing clause is the idiom)
 
-create the iron ring aka ring
+create an iron ring aka ring
   a thing, singular, wearable
 
   A plain iron ring, cold to the touch.
@@ -70,19 +70,19 @@ define phrase ring-holds
 
 ## Row 7 — a door that opens when unlocked; a case that closes when switched off
 
-create the iron key aka key
+create an iron key aka key
   a thing, singular
   in the Hall
 
   A heavy iron key.
 
-create the cellar door aka door
+create a cellar door aka door
   a door, singular, lockable with the iron key
   opens when unlocked
 
   A heavy grey door. Its latch springs when the lock turns.
 
-create the display case aka case
+create a display case aka case
   a container, singular, openable, switchable, starts open, starts on
   closes when switched off
   in the Hall
@@ -91,7 +91,7 @@ create the display case aka case
 
 ## Row 1 — a light switched on and off, in the dark cellar and again in the lit hall
 
-create the oil lamp aka lamp
+create an oil lamp aka lamp
   a thing, singular, light-source, switchable
   in the Hall
 
@@ -99,7 +99,7 @@ create the oil lamp aka lamp
 
 ## Row 2 — a liquid touched
 
-create the cordial
+create a cordial
   a thing, singular, drinkable
   in the Hall
 
@@ -107,19 +107,19 @@ create the cordial
 
 ## Row 8 — a strong scent escapes a closed box; a plain edible does not
 
-create the tin box aka box
+create a tin box aka box
   a container, singular, openable
   in the Hall
 
   A dented tin box.
 
-create the ripe cheese aka cheese
+create a ripe cheese aka cheese
   a thing, singular, edible, smelly
   in the tin box
 
   A wedge of very ripe cheese.
 
-create the plain bread aka bread
+create a plain bread aka bread
   a thing, singular, edible
   in the tin box
 
@@ -127,19 +127,19 @@ create the plain bread aka bread
 
 ## Row 8 — a loud thing is heard through a closed crate and through the cellar door
 
-create the bell crate aka crate
+create a bell crate aka crate
   a container, singular, openable
   in the Hall
 
   A slatted crate, lid shut.
 
-create the brass bell aka bell
+create a brass bell aka bell
   a thing, singular, loud
   in the bell crate
 
   A brass bell that rings at the slightest touch.
 
-create the wooden rattle aka rattle
+create a wooden rattle aka rattle
   a thing, singular
   in the bell crate
 
@@ -147,13 +147,13 @@ create the wooden rattle aka rattle
 
 ## Row 8 — a declared scent on a thing that is not food: smelled in the dark, and `smell` names it
 
-create the bundle of lavender aka lavender
+create a bundle of lavender aka lavender
   a thing, singular of bundles of lavender, smelly
   in the Cellar
 
   A bundle of dried lavender hung from a nail.
 
-create the wind chime aka chime
+create a wind chime aka chime
   a thing, singular, loud
   in the Cellar
 
@@ -161,13 +161,13 @@ create the wind chime aka chime
 
 ## Rows 4 and 5 — a farmhand who refuses a gift, with a topic table; a quiet one without
 
-create the withered apple aka apple
+create a withered apple aka apple
   a thing, singular, edible
 
   A withered apple.
 
 create Mira
-  a person, proper
+  a person
   starts in the Barn
 
   A quiet farmhand.
@@ -186,7 +186,7 @@ define phrase mira-weather
   "Rain by evening," Mira says.
 
 create Tobias
-  a person, proper
+  a person
   starts in the Barn
 
   A stablehand with nothing to say.

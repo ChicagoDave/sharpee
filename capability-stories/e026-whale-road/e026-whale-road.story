@@ -100,8 +100,8 @@ create the Whale Road
     the Seal Water: 6, 2
     the Broad Beach: 2, 3
 
-create the Sea-Hind aka ship, longship, sea hind
-  a vehicle, singular of Sea-Hinds, proper
+create Sea-Hind aka ship, longship, sea hind
+  a vehicle, singular of Sea-Hinds
   in the Whale Road at 38, 5
   movement: open
   drive: control
@@ -204,31 +204,31 @@ create the Awning
 
 ## The parts of the ship.
 
-create the timbers aka ship, longship, sea-hind, mast, sail, stem, neck, carved neck
+create some timbers aka ship, longship, sea-hind, mast, sail, stem, neck, carved neck
   a thing, plural of timber, scenery
   in the Deck
 
   The Sea-Hind has sixteen oars, one striped sail and a neck carved like a deer's. She is made of oak and iron and pitch, and she creaks in all of them.
 
-create the oars aka oar, my oar
+create some oars aka oar, my oar
   a thing, plural of oar, scenery
   in the Your Bench
 
   Sixteen of them. Yours has a dark patch where your hands go, and some of the dark is you.
 
-create the sea chests aka chests, chest, casks, cask, water casks
+create some sea chests aka chests, chest, casks, cask, water casks
   a thing, plural of sea chest, scenery
   in the Raven Hold
 
   Everything that seventeen people own, tied down with walrus rope. The casks are lower than you would like.
 
-create the steering oar aka handle, strap
+create a steering oar aka handle, strap
   a thing, singular, scenery
   in the Steerboard
 
   A single blade as long as a man, and a handle worn to the shape of Ragnfrid's hand. Nobody else touches it.
 
-create the sleeping bags aka bag, bags, skins, tent, wool
+create some sleeping bags aka bag, bags, skins, tent, wool
   a thing, plural of sleeping bag, scenery
   in the Awning
 
@@ -303,79 +303,79 @@ create the Cliff Top aka cliff
 
   From here you can see that the isle is very small. There is sea on every side of it, and the only way is down. To the west the light is different, a little greener, along one stretch of the horizon.
 
-create the surf aka sea, water, waves
+create a surf aka sea, water, waves
   a thing, singular of surfs, scenery
   in the Isle
 
   White water, going round and round a small island.
 
-create the grey stones aka stones, pebbles, plank
+create some grey stones aka stones, pebbles, plank
   a thing, plural of grey stone, scenery
   in the Shingle Landing
 
   Grey, round and wet, and no two alike.
 
-create the rock pools aka basins, basin, rock
+create some rock pools aka basins, basin, rock
   a thing, plural of rock pool, scenery
   in the Tide Pools
 
   Small cold rooms with the roof off. Things move about under the ledges.
 
-create the grass aka turf, moss
+create a grass aka turf, moss
   a thing, singular of grasses, scenery
   in the Isle
 
   Short and thick and very green. Nothing on the isle grows any taller than this.
 
-create the trickle aka spring water, sweet water
+create a trickle aka spring water, sweet water
   a thing, singular, scenery
   in the Spring
 
   You drink from your hands. After eleven days of cask water it tastes like being forgiven.
 
-create the flat grey stone aka table
+create a flat grey stone aka table
   a thing, singular, scenery
   in the Council Stone
 
   It has a hollow in the middle, where rain collects. A great many people have stood round it, at one time or another, and disagreed.
 
-create the green light aka light, greener light
+create a green light aka light, greener light
   a thing, singular, scenery
   in the Cliff Top
 
   Low down in the west, the bottom of the sky is faintly green, as if it were lying over grass. You think of the geese.
 
-create the burrows aka burrow, indignant bird, puffin
+create some burrows aka burrow, indignant bird, puffin
   a thing, plural, scenery
   in the Cliff Path
 
   Each hole has a puffin in it, and each puffin has an opinion of you.
 
-create the auk feather aka feather
+create an auk feather aka feather
   a thing, singular, needful
   in the Cliff Path
 
   A small black feather with a white edge.
 
-create the seals aka seal
+create some seals aka seal
   a thing, plural of seal, scenery
   in the Seal Cave
 
   Six or seven seals lie on the lower ledge. They look at you with great wet eyes, and do not get up.
 
-create the water casks aka casks, cask
+create some water casks aka casks, cask
   a thing, plural of cask, scenery
   in the Spring
 
   Four of them, and Ketil has filled three.
 
-create the hammer stone aka hammer
+create a hammer stone aka hammer
   a thing, singular, needful
   in the Shingle Landing
 
   A round stone, heavy for its size, that sits in your hand as if it had been made for you.
 
-create the limpets aka limpet
+create some limpets aka limpet
   a thing, plural of limpet, ingredient, needful
   in the Tide Pools
   states, reversible: clamped, loose
@@ -398,25 +398,25 @@ extend action attacking
     knock the target off
     knock the target
 
-create the handful of dulse aka dulse, red weed, thin weed, handful
+create a handful of dulse aka dulse, red weed, thin weed, handful
   a thing, singular of handfuls of dulse, ingredient, needful
   in the Wrack Shelf
 
   Thin red weed, like wet leather. It dries as hard as leather too, and then it keeps all winter.
 
-create the hank of bladderwrack aka bladderwrack, wrack, brown weed, fat weed, hank
+create a hank of bladderwrack aka bladderwrack, wrack, brown weed, fat weed, hank
   a thing, singular of hanks of bladderwrack, ingredient, needful
   in the Wrack Shelf
 
   Fat brown weed with bladders that pop. It is slimy now, and it looks as if it would go on being slimy.
 
-create the armful of driftwood aka driftwood, wood, sticks, armful
+create an armful of driftwood aka driftwood, wood, sticks, armful
   a thing, singular of armfuls of driftwood, needful
   in the Seal Cave
 
   An armful of grey sticks, dry as bone, from above the tide.
 
-create the green branch aka branch, twig
+create a green branch aka branch, twig
   a thing, singular of green branches, needful
   in the Seal Cave
 
@@ -425,19 +425,19 @@ create the green branch aka branch, twig
   after the player taking, once
     phrase branch-found
 
-create the ember pot aka ember, embers
+create an ember pot aka ember, embers
   a thing, singular of ember pots, needful
   in the Hearth Hollow
 
   A clay pot packed with ash. Deep in the ash there is one red eye.
 
-create the lump of tallow aka tallow, fat, suet, lump
+create a lump of tallow aka tallow, fat, suet, lump
   a thing, singular of lumps of tallow, ingredient, needful
   in the Hearth Hollow
 
   A hard white cake of mutton fat. It keeps the air out of whatever it is melted into.
 
-create the hearth aka ring, fireplace, fire
+create a hearth aka ring, fireplace, fire
   a container, singular, scenery, light-source, starts unlit
   in the Hearth Hollow
   states: cold, laid, burning
@@ -469,7 +469,7 @@ create the hearth aka ring, fireplace, fire
     change the hearth to burning
     phrase fire-catches
 
-create the soapstone pot aka pot
+create a soapstone pot aka pot
   a container, singular, cookpot
   in the Hearth Hollow
   holds 5
@@ -479,7 +479,7 @@ create the soapstone pot aka pot
   on the player taking
     refuse pot-too-heavy
 
-create the hard cakes aka cakes, cake, food
+create some hard cakes aka cakes, cake, food
   a thing, plural of hard cake
   states: wanted, made
 
@@ -489,7 +489,7 @@ create the hard cakes aka cakes, cake, food
     move the hard cakes to the player
     phrase bag-comes-back
 
-create the horn
+create a horn
   a thing, singular, blowable, needful
   in the Council Stone
 
@@ -580,14 +580,14 @@ define action loosing
   the target must be reachable
   otherwise refuse not-to-loose
 
-create the wicker cage aka cage
+create a wicker cage aka cage
   a container, singular, scenery, transparent
   in the Raven Hold
 
   A cage of willow, as long as a bench, with a peg to hold the door. It has been mended in many places from the inside.
 
 create Old Mother aka mother, ravens, raven
-  a thing, proper, singular of Old Mothers, raven with moment astern
+  a thing, singular of Old Mothers, raven with moment astern
   in the wicker cage
   score loosed-old-mother worth 5
 
@@ -602,7 +602,7 @@ create Old Mother aka mother, ravens, raven
     You open the cage, and Old Mother walks out along your arm, goes once round the mast and comes back to Asa's wrist. "She only ever goes to the last land that she stood on," says Asa. "She is no use to us when we cannot see where that was."
 
 create Hop
-  a thing, proper, singular of Hops, raven with moment empty
+  a thing, singular of Hops, raven with moment empty
   in the wicker cage
   score loosed-hop worth 5
 
@@ -616,7 +616,7 @@ create Hop
     Hop goes up the mast, looks round and comes straight down to Asa's wrist. "Hop is for looking when there is nothing to see," says Asa. "She goes high, and if there is no land she comes back and says so. It has to be empty sea, or she tells us nothing."
 
 create Glede
-  a thing, proper, singular of Gledes, raven with moment crossing
+  a thing, singular of Gledes, raven with moment crossing
   in the wicker cage
   score loosed-glede worth 5
 
@@ -888,55 +888,55 @@ create the Headland
 
   Bare rock and short grass, with the whole beach on one side of you and the sea that you crossed on the other. Nobody has built here, and nobody has lit a fire. There is room for a ship's tents. The beach is north.
 
-create the shallows aka sea, water, waves, sand
+create some shallows aka sea, water, waves, sand
   a thing, plural, scenery
   in the Shore
 
   Green water over white sand, and then only sand.
 
-create the river aka stream, brown water, bank
+create a river aka stream, brown water, bank
   a thing, singular, scenery
   in the River Mouth
 
   It is brown and clear, like ale. You drink some of it. There is no salt in it at all.
 
-create the path aka well worn path, footprints
+create a path aka well worn path, footprints
   a thing, singular, scenery
   in the River Mouth
 
   It is one foot wide and a hand deep. Somebody's mother walked here, and hers before her.
 
-create the tall grass aka meadow grass, hill, low hill
+create a tall grass aka meadow grass, hill, low hill
   a thing, singular, scenery
   in the Meadow
 
   It moves all together when the wind goes over it. You can hear Ragnfrid counting in it.
 
-create the stakes aka weir, fish weir, stake
+create some stakes aka weir, fish weir, stake
   a thing, plural of stake, scenery
   in the Salmon Pool
 
   Each stake was cut to a point with a few clean strokes, and driven in straight. Woven willow closes the gaps. A river does not do that.
 
-create the salmon
+create some salmon
   a thing, plural of salmon, scenery
   in the Salmon Pool
 
   Long grey backs, all facing upstream. The old man at the winter fire did not lie about them.
 
-create the birches aka birch, trees, tree, buds
+create some birches aka birch, trees, tree, buds
   a thing, plural of birch, scenery
   in the Birch Wood
 
   Fat green buds, just opening. You have carried one of these branches in your arms.
 
-create the cut stump aka stump
+create a cut stump aka stump
   a thing, singular, scenery
   in the Birch Wood
 
   It was cut last year, or the year before, by somebody who wanted one straight pole and took only one.
 
-create the hearthstones aka hearthstone, ashes, ash, warm stones
+create some hearthstones aka hearthstone, ashes, ash, warm stones
   a thing, plural, scenery
   in the Warm Hearth
   states: found, told
@@ -946,7 +946,7 @@ create the hearthstones aka hearthstone, ashes, ash, warm stones
   on the player touching
     phrase stones-are-warm
 
-create the flat stone
+create a flat stone
   a supporter, singular, scenery
   in the Warm Hearth
   holds 3
@@ -956,14 +956,14 @@ create the flat stone
   after the player putting the whalebone comb
     win guests-of-the-land
 
-create the drying rack aka rack
+create a drying rack aka rack
   a supporter, singular, scenery
   in the Warm Hearth
   holds 4
 
   Peeled poles tied with root, and tied well. Split fish hang on it in rows. They have been turned this morning.
 
-create the split fish aka fish
+create some split fish aka fish
   a thing, plural of split fish, scenery
   in the Warm Hearth
 
@@ -972,7 +972,7 @@ create the split fish aka fish
   on the player taking
     refuse not-your-fish
 
-create the mended basket aka basket
+create a mended basket aka basket
   a thing, singular, needful
   on the drying rack
 
@@ -981,7 +981,7 @@ create the mended basket aka basket
   after the player taking
     phrase basket-taken
 
-create the whalebone comb aka comb
+create a whalebone comb aka comb
   a thing, singular, needful
 
   A comb as long as your hand, with two deer cut into the back of it. Ragnfrid has worn it every day that you have known her.
@@ -1023,7 +1023,7 @@ define trait landfall
     send the Sea-Hind to the Shingle Landing
     phrase the-oar-goes-over
 
-create the sea aka water, waves, horizon
+create a sea aka water, waves, horizon
   a thing, singular, scenery
   in the Deck
   states: open, astern, empty, crossing, rocky
@@ -1042,19 +1042,19 @@ create the sea aka water, waves, horizon
   phrase detail while the sea is open:
     Three grey banks have been lying along the western edge since first light: a tall one, a white one and a low one.
 
-create the tall bank aka tall cloud, headland
+create a tall bank aka tall cloud, headland
   a thing, singular, scenery, cloudbank, far-off
   in the Deck
 
   It stands up like a headland, with a flat top and a steep side. It looks more like land than anything else out there.
 
-create the white bank aka white cloud, snow
+create a white bank aka white cloud, snow
   a thing, singular, scenery, cloudbank, far-off
   in the Deck
 
   It shines like snow on a mountain.
 
-create the low bank aka smear, smudge, low cloud
+create a low bank aka smear, smudge, low cloud
   a thing, singular, scenery, landfall, far-off
   in the Deck
 
@@ -1063,7 +1063,7 @@ create the low bank aka smear, smudge, low cloud
   on the player examining
     phrase bank-gone when not seeking
 
-create the birds aka auks, auk, puffins
+create some birds aka auks, auk, puffins
   a thing, plural of bird, scenery, far-off
   in the Deck
   states: passing, read
@@ -1076,7 +1076,7 @@ create the birds aka auks, auk, puffins
     phrase birds-read when seeking and the rower knows the bird sign
     phrase birds-unread when seeking and not the rower knows the bird sign
 
-create the second swell aka swell, beat, planks, hull
+create a second swell aka swell, beat, planks, hull
   a thing, singular of swells, scenery
   in the Raven Hold
   states: faint, felt
@@ -1100,7 +1100,7 @@ create the rower aka me, myself
   You are thirteen winters old, or fourteen. Nobody wrote it down. Your hands have only just stopped bleeding.
 
 create Ragnfrid aka chieftain, steerswoman
-  a person, proper
+  a person
   pronouns she
   in the Steerboard
   states, reversible: open, hard
@@ -1147,7 +1147,7 @@ create Ragnfrid aka chieftain, steerswoman
     change Ragnfrid to open
 
 create Ketil aka neighbour
-  a person, proper
+  a person
   pronouns he
   in the Your Bench
   states, reversible: low, sunk, steady, merry
@@ -1174,7 +1174,7 @@ create Ketil aka neighbour
     phrase ketil-eats
 
 create Skorri aka hunter
-  a person, proper
+  a person
   pronouns he
   in the Stem
   mood suspicious
@@ -1196,7 +1196,7 @@ create Skorri aka hunter
     phrase skorri-sees-branch
 
 create Asa aka raven keeper
-  a person, proper
+  a person
   pronouns she
   in the Raven Hold
   states: unmet, greeted
@@ -1217,7 +1217,7 @@ create Asa aka raven keeper
     active when the crew is gathered
     move to the Council Stone
 
-create the crab aka crabs, scraps
+create a crab aka crabs, scraps
   a thing, singular
   in the Tide Pools
 

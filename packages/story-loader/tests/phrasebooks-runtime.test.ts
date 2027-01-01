@@ -26,7 +26,7 @@ create the Parlour
 
   A parlour.
 
-create the bell
+create a bell
   a thing, singular, scenery
   in the Parlour
 

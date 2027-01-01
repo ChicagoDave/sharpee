@@ -55,7 +55,7 @@ create the Hold
 
   A hold.
 
-create the water
+create a water
   a thing, singular
   in the Well Bottom
 
@@ -71,7 +71,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the bucket
+create a bucket
   a vehicle, singular
   in the Well Bottom
   movement: line
@@ -87,7 +87,7 @@ create the bucket
     when the bucket holds the water: the Top of the Well
     otherwise: the Well Bottom
 
-create the tram car
+create a tram car
   a vehicle, singular
   in the Well Bottom
   movement: line
@@ -99,7 +99,7 @@ create the tram car
 
   A tram.
 
-create the Marigold
+create a Marigold
   a vehicle, singular
   in the Harbour
   movement: compass
@@ -109,7 +109,7 @@ create the Marigold
 
   A barque.
 
-create the Sparrow
+create a Sparrow
   a vehicle, singular
   in the Harbour
   movement: flight
@@ -121,7 +121,7 @@ create the Sparrow
 
   A courier.
 
-create the lever
+create a lever
   a thing, singular, pullable
   in the Well Bottom
 
@@ -130,7 +130,7 @@ create the lever
   on the player pulling
     start the tram car when the tram car is not under way
 
-create the tiller
+create a tiller
   a thing, singular, pullable
   in the Well Bottom
 
@@ -139,7 +139,7 @@ create the tiller
   on the player pulling
     start the Marigold heading north
 
-create the hatch
+create a hatch
   a thing, singular, pushable
   in the Well Bottom
 
@@ -148,7 +148,7 @@ create the hatch
   on the player pushing
     move Alex to the Airlock
 
-create the gangway
+create a gangway
   a thing, singular, pushable
   in the Well Bottom
 
@@ -157,7 +157,7 @@ create the gangway
   on the player pushing
     move Alex to the Marigold
 
-create the quay
+create a quay
   a thing, singular, pushable
   in the Well Bottom
 
@@ -166,7 +166,7 @@ create the quay
   on the player pushing
     move Alex to the Reef
 
-create the plotter
+create a plotter
   a thing, singular, pushable
   in the Airlock
 

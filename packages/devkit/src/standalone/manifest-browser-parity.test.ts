@@ -101,7 +101,7 @@ describe('ADR-276 Phase 3 — alteration-target diagnostics reach the browser pi
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const chord = require(join(REPO_ROOT, 'packages/chord/dist/index.js')) as typeof import('@sharpee/chord');
     const result = chord.compile(
-      cleanSource + '\ncreate the keeper\n  a person, patrol with route [the Hall] and can-move maybe\n\n  A keeper.\n',
+      cleanSource + '\ncreate the keeper\n  a person, patrol with can-move maybe\n  route\n    the Hall\n\n  A keeper.\n',
     );
     const codes = result.diagnostics.map((d) => d.code);
     expect(codes).toContain('analysis.setting-not-boolean');
@@ -111,7 +111,7 @@ describe('ADR-276 Phase 3 — alteration-target diagnostics reach the browser pi
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const chord = require(join(REPO_ROOT, 'packages/chord/dist/index.js')) as typeof import('@sharpee/chord');
     const result = chord.compile(
-      cleanSource + '\ncreate the wardrobe\n  a thing, singular, hiding-spot with position sideways\n\n  A wardrobe.\n',
+      cleanSource + '\ncreate a wardrobe\n  a thing, singular, hiding-spot with position sideways\n\n  A wardrobe.\n',
     );
     expect(result.diagnostics.map((d) => d.code)).toContain('analysis.unknown-hiding-position');
   });
@@ -130,7 +130,7 @@ describe('ADR-276 Phase 3 — alteration-target diagnostics reach the browser pi
     expect(result.ok).toBe(false);
     // Report order: the grammar gates first, then the IR's own invariants,
     // which `validateIR` reports as the compile's last pass (ADR-389 D4).
-    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid').map((d) => d.code)).toEqual([
+    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid' && d.code !== 'analysis.person-created-with-the').map((d) => d.code)).toEqual([
       'analysis.removal-target',
       'analysis.unmatched-removal-pattern',
       'analysis.trait-not-declared', // unknown direction word — census 16 is parser-gated (Phase 6)

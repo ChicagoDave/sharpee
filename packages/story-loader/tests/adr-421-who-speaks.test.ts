@@ -26,7 +26,7 @@ import { putToActors } from './helpers/perceive';
 /** A character in the Parlor, with whatever else the test gives them. */
 const person = (name: string, rest = ''): string => `
 create ${name}
-  a person, proper
+  a person
   in the Parlor
   mood calm
 
@@ -373,7 +373,7 @@ describe('a held line', () => {
 
   it('is dropped when the one it is for is removed, and her next line is said (criterion 17)', async () => {
     const lamp = `
-create the lamp
+create a lamp
   a thing, singular
   in the Parlor
 
@@ -918,7 +918,7 @@ define topics for Alice
       const source = (house(WILLIAM_ONCE + someone('Alice', { goals: TO_CARA }) + someone('Cara')) + WORDS)
         .replace('  north to the Hall\n', '  north to the Hall, audible\n')
         .replace('  south to the Parlor\n', '  south to the Parlor, audible\n')
-        .replace('create Cara\n  a person, proper\n', 'create Cara\n  a person, proper, listener\n');
+        .replace('create Cara\n  a person\n', 'create Cara\n  a person, listener\n');
       const game = await bootTurns(source);
       await game.turnText('wait');
       game.world.moveEntity(game.id('cara'), game.id('hall'));
@@ -1077,7 +1077,7 @@ define conversation the-story for ${name}
 
     it('`talk to` reaches her on a sofa', async () => {
       const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', { goals: tells('speak-up', 'medium', 'alice-one') }), `
-create the sofa
+create a sofa
   a supporter, enterable, singular
   in the Parlor
 
@@ -1129,7 +1129,7 @@ define conversation the-warning for Alice
 
   describe('claims', () => {
     const claiming = (value: string, people: string, rest = '') => (house(people) + rest + WORDS)
-      .replace('create Alice\n  a person, proper\n  in the Parlor\n  mood calm\n', 'create Alice\n  a person, proper\n  in the Parlor\n  mood calm\n  thinks the culprit is William, certain\n')
+      .replace('create Alice\n  a person\n  in the Parlor\n  mood calm\n', 'create Alice\n  a person\n  in the Parlor\n  mood calm\n  thinks the culprit is William, certain\n')
       .replace('create the Parlor', 'define fact the culprit\n  William, nobody\n\ncreate the Parlor')
       .replace('define phrase alice-one', `define phrase alice-one, claims the culprit is ${value}`);
 
@@ -1235,7 +1235,7 @@ define conversation the-warning for Alice
   });
 
   it('that someone spoke during the command is forgotten by the end of the turn, also when they are the player by then', async () => {
-    const game = await bootTurns(house(someone('Alice').replace('a person, proper', 'a person, proper, playable')) + WORDS);
+    const game = await bootTurns(house(someone('Alice').replace('a person', 'a person, playable')) + WORDS);
     modelOf(game, 'alice').saidDuringCommand = { goalIds: ['speak-up'] };
     game.world.changePlayer(game.id('alice'));
     await game.turnText('wait');

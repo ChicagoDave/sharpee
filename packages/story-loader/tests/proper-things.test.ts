@@ -31,12 +31,12 @@ create the Yard
   A yard.
 
 create Grubber's Market aka market
-  a thing, singular, scenery, proper
+  a thing, singular, scenery
   in the Yard
 
   The market is bustling.
 
-create the gates
+create some gates
   a thing, scenery, plural
   in the Yard
 

@@ -47,7 +47,7 @@ create Alex
 
   You.
 
-create the iron key
+create an iron key
   a thing, singular
   in the Hall
 
@@ -71,7 +71,7 @@ const entity = (story: StoryIR, id: string) => story.entities.find((e) => e.id =
 describe('wearable on the <part> (ADR-392 D2)', () => {
   it('lowers to the `wearable` adjective with the part under the key `on`', () => {
     const hat = entity(
-      ir(story(`create the straw hat
+      ir(story(`create a straw hat
   a thing, singular, wearable on the head
   in the Hall
 
@@ -85,7 +85,7 @@ describe('wearable on the <part> (ADR-392 D2)', () => {
 
   it('joins a multi-word part with spaces', () => {
     const glove = entity(
-      ir(story(`create the glove
+      ir(story(`create a glove
   a thing, singular, wearable on the left hand
   in the Hall
 
@@ -98,7 +98,7 @@ describe('wearable on the <part> (ADR-392 D2)', () => {
 
   it('takes a sibling adjective after the part', () => {
     const cap = entity(
-      ir(story(`create the cap
+      ir(story(`create a cap
   a thing, singular, wearable on the head, scenery
   in the Hall
 
@@ -112,7 +112,7 @@ describe('wearable on the <part> (ADR-392 D2)', () => {
 
   it('a bare `wearable` carries no setting — the simple wearable', () => {
     const ring = entity(
-      ir(story(`create the ring
+      ir(story(`create a ring
   a thing, singular, wearable
   in the Hall
 
@@ -126,7 +126,7 @@ describe('wearable on the <part> (ADR-392 D2)', () => {
   it('refuses `wearable on <part>` with no article', () => {
     expect(
       codes(
-        story(`create the cap
+        story(`create a cap
   a thing, singular, wearable on head
   in the Hall
 
@@ -139,7 +139,7 @@ describe('wearable on the <part> (ADR-392 D2)', () => {
   it('refuses `wearable on the` with no part', () => {
     expect(
       codes(
-        story(`create the cap
+        story(`create a cap
   a thing, singular, wearable on the
   in the Hall
 
@@ -159,7 +159,7 @@ describe('opens when unlocked (ADR-392 D4)', () => {
 
   it('sets the flag on a lockable, openable container, whatever the line order', () => {
     const chest = entity(
-      ir(story(`create the chest
+      ir(story(`create a chest
   a container, singular
   opens when unlocked
   openable, lockable with the iron key
@@ -180,7 +180,7 @@ describe('opens when unlocked (ADR-392 D4)', () => {
   it('refuses the line on a thing that is not lockable', () => {
     expect(
       codes(
-        story(`create the box
+        story(`create a box
   a container, singular, openable
   opens when unlocked
   in the Hall
@@ -194,7 +194,7 @@ describe('opens when unlocked (ADR-392 D4)', () => {
   it('refuses the line on a lockable thing that is not openable', () => {
     expect(
       codes(
-        story(`create the padlock
+        story(`create a padlock
   a thing, singular, lockable with the iron key
   opens when unlocked
   in the Hall
@@ -221,7 +221,7 @@ describe('opens when unlocked (ADR-392 D4)', () => {
 
 describe('closes when switched off (ADR-392 D4)', () => {
   it('sets the flag on a switchable, openable container', () => {
-    const story$ = ir(story(`create the display case
+    const story$ = ir(story(`create a display case
   a container, singular, openable, switchable
   closes when switched off
   in the Hall
@@ -236,7 +236,7 @@ describe('closes when switched off (ADR-392 D4)', () => {
   it('refuses the line on a thing that is not switchable', () => {
     expect(
       codes(
-        story(`create the display case
+        story(`create a display case
   a container, singular, openable
   closes when switched off
   in the Hall
@@ -250,7 +250,7 @@ describe('closes when switched off (ADR-392 D4)', () => {
   it('refuses the line on a switchable thing that is not openable', () => {
     expect(
       codes(
-        story(`create the lamp
+        story(`create a lamp
   a thing, singular, switchable
   closes when switched off
   in the Hall
@@ -262,7 +262,7 @@ describe('closes when switched off (ADR-392 D4)', () => {
   });
 
   it('refuses a second line and keeps the first', () => {
-    const source = story(`create the display case
+    const source = story(`create a display case
   a container, singular, openable, switchable
   closes when switched off
   closes when switched off
@@ -275,7 +275,7 @@ describe('closes when switched off (ADR-392 D4)', () => {
 
   it('refuses a malformed line, naming the form', () => {
     const result = compile(
-      story(`create the display case
+      story(`create a display case
   a container, singular, openable, switchable
   closes when off
   in the Hall
@@ -297,13 +297,13 @@ describe('smelly and loud (ADR-392 D6)', () => {
   });
 
   it('compile clean on any thing and lower as bare trait compositions', () => {
-    const story$ = ir(story(`create the ripe cheese
+    const story$ = ir(story(`create a ripe cheese
   a thing, singular, edible, smelly
   in the Hall
 
   Cheese.
 
-create the brass chime
+create a brass chime
   a thing, singular, loud
   in the Cellar
 

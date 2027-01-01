@@ -66,7 +66,7 @@ describe('parse.exit-trailing', () => {
   });
 
   it('reports leftover words after a door, and after `, one-way`', () => {
-    const door = 'create the oak door\n  a door, singular, openable\n\n  An oak door.\n\n';
+    const door = 'create an oak door\n  a door, singular, openable\n\n  An oak door.\n\n';
     const afterDoor = errors(compileStory(hall('east to the Den through the oak door, one way') + DEN + door));
     expect(afterDoor.map((d) => d.code)).toEqual(['parse.exit-trailing']);
     expect(afterDoor[0].message).toContain('Did you mean `, one-way`?');
@@ -90,7 +90,7 @@ describe('parse.create-trailing', () => {
 
   it('a head with its aka words is clean, and a trait term keeps its words (`very impulsive`, ADR-310)', () => {
     expect(errors(compileStory(hall('east to the Den') + 'create the Den aka lair\n  a room\n\n  A den.\n\n'))).toEqual([]);
-    const r = compileStory(hall('east to the Den') + DEN + 'create Brutus\n  a person, proper, very impulsive\n  starts in the Den\n\n  Brutus.\n\n');
+    const r = compileStory(hall('east to the Den') + DEN + 'create Brutus\n  a person, very impulsive\n  starts in the Den\n\n  Brutus.\n\n');
     expect(errors(r)).toEqual([]);
   });
 

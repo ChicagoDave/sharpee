@@ -103,7 +103,7 @@ extend action offering
 });
 
 describe('the parser reads the seats the loader registered (ADR-383 D5)', () => {
-  const PEOPLE = `create the coin
+  const PEOPLE = `create a coin
   a thing, singular
   in the Study
 

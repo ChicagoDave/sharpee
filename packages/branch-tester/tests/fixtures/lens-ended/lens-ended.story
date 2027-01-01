@@ -26,7 +26,7 @@ create the Garden
     win garden-reached
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Porch
 

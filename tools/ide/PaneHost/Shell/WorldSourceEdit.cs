@@ -83,7 +83,7 @@ internal sealed record WorldSourceEdit(int Offset, int Length, string Text, int 
     /// <returns>The edit, always — a story can always take one more declaration.</returns>
     public static WorldSourceEdit DefiningScenery(string phrase, WorldRoomPlacement? placement, string text)
     {
-        var block = $"create the {phrase}\n  a thing, singular, scenery\n";
+        var block = $"create {ArticleFor(phrase)} {phrase}\n  a thing, singular, scenery\n";
         if (placement?.Room is { } room) block += $"  in the {room}\n";
 
         var lines = text.Split('\n');
@@ -121,6 +121,20 @@ internal sealed record WorldSourceEdit(int Offset, int Length, string Text, int 
             string.Equals(r.File, path, StringComparison.Ordinal) && r.Fix is { } fix && fix.Edits.Count > 0
             && fix.Edits.All(e => e.Span.Line >= first && e.Span.Line <= last
                                   && e.Span.EndLine >= first && e.Span.EndLine <= last));
+    }
+
+    /// <summary>
+    /// `a` or `an` for a new thing's `create` line, by how the phrase sounds. The article is
+    /// printed as it is written (ADR-423 change 1), so it is the author's to change.
+    /// </summary>
+    /// <param name="phrase">The phrase the prose used.</param>
+    private static string ArticleFor(string phrase)
+    {
+        bool Opens(params string[] starts) => starts.Any(s => phrase.StartsWith(s, StringComparison.OrdinalIgnoreCase));
+        if (Opens("hour", "honest", "honour", "honor", "heir")) return "an";
+        if (Opens("unin", "unim")) return "an"; // `uninhabited`, `unimpressive`: the prefix, not the sound of `unit`
+        if (Opens("uni", "use", "usu", "uku", "eu", "ewe", "one ", "one-", "once")) return "a";
+        return Opens("a", "e", "i", "o", "u") ? "an" : "a";
     }
 
     /// <summary>A declaration appended to the end of the text, after one blank line.</summary>
@@ -166,7 +180,12 @@ internal sealed record WorldSourceEdit(int Offset, int Length, string Text, int 
             var trimmed = line.Trim(' ', '\t').ToLowerInvariant();
             if (!trimmed.StartsWith("create ", StringComparison.Ordinal)) continue;
             trimmed = trimmed["create ".Length..];
-            if (trimmed.StartsWith("the ", StringComparison.Ordinal)) trimmed = trimmed[4..];
+            foreach (var article in new[] { "the ", "a ", "an ", "some " })
+            {
+                if (!trimmed.StartsWith(article, StringComparison.Ordinal)) continue;
+                trimmed = trimmed[article.Length..];
+                break;
+            }
             var aka = trimmed.IndexOf(" aka ", StringComparison.Ordinal);
             if (aka >= 0) trimmed = trimmed[..aka];
             if (trimmed == wanted) return index;

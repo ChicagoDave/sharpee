@@ -27,13 +27,13 @@ create the Street
   after the player entering
 ${lines.split('\n').map((l) => `    ${l}`).join('\n')}
 
-create the woolen cap
+create a woolen cap
   a thing, singular, wearable
   in the Street
 
   A cap.
 
-create the brick
+create a brick
   a thing, singular
   in the Street
 

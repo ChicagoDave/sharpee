@@ -70,19 +70,19 @@ create the Workshop
   clock on the wall has been stopped for the night except the one that
   matters. The door to Quay Lane is east.
 
-create the bench
+create a bench
   a supporter, singular of benches, scenery
   in the Workshop
 
   Thirty years of small tools have worn a hollow at the front edge.
 
-create the wall clocks
+create some wall clocks
   a thing, plural, scenery
   in the Workshop
 
   Eleven of them, all stopped at the hour he shut the shop.
 
-create the mantel clock aka clock, timepiece
+create a mantel clock aka clock, timepiece
   a thing, singular, delicate
   on the bench
 
@@ -103,7 +103,7 @@ create the mantel clock aka clock, timepiece
   on every turn while the player has the mantel clock and one chance in 8
     phrase clock-ticks
 
-create the carrying case aka case, box
+create a carrying case aka case, box
   a container, singular, openable, starts open
   on the bench
   holds 2
@@ -115,7 +115,7 @@ create the carrying case aka case, box
   on the player dropping
     refuse when the mantel clock is in the carrying case: never-tip-it
 
-create the tool roll aka tools, roll
+create a tool roll aka tools, roll
   a thing, singular
   on the bench
 
@@ -131,7 +131,7 @@ create Quay Lane
   Wet cobbles and shut doors. The shop is west. The tram terminus is north,
   under its one lamp, and to the south the lane gives out at the water.
 
-create the cobbles
+create some cobbles
   a thing, plural, scenery
   in the Quay Lane
 
@@ -144,7 +144,7 @@ create the Net Loft Steps
   Stone steps go down into black water, with nets hung to dry above them.
   There is no way on. The lane is back to the north.
 
-create the nets
+create some nets
   a thing, plural, scenery
   in the Net Loft Steps
 
@@ -159,25 +159,25 @@ create the Harbour Terminus
   pair of buffers, and stop. A timetable is screwed to the lamp post. Quay
   Lane is south.
 
-create the harbour timetable aka timetable
+create a harbour timetable aka timetable
   a thing, singular, scenery, readable with text "NUMBER FOUR. HARBOUR TO GUILDHALL SQUARE. LAST NIGHT OF SERVICE. Cars leave at five to eleven and, for the last time, at five past."
   in the Harbour Terminus
 
   A square of enamel with a printed slip pasted over it.
 
-create the rails
+create some rails
   a thing, plural, scenery
   in the Harbour Terminus
 
   Two bright lines going away under the arches.
 
-create the handbill aka bill, leaflet
+create a handbill aka bill, leaflet
   a thing, singular, readable with text "THE CORPORATION THANKS ITS PASSENGERS. LAST TRAMS TONIGHT."
   in the Harbour Terminus
 
   A yellow handbill with a black border, like a funeral card.
 
-create the number four aka four, tram, car
+create a number four aka four, tram, car
   a vehicle, singular, tramcar
   in the Harbour Terminus
   movement: line
@@ -208,7 +208,7 @@ create the Car of the Four
   phrase detail while the number four is not under way:
     The car is standing at a stop.
 
-create the transfer aka ticket
+create a transfer aka ticket
   a thing, singular
   states: zone-one, zone-three
 
@@ -220,7 +220,7 @@ create the transfer aka ticket
     ZONE ONE is struck out. Over it, in violet ink: ZONE THREE. CRABBE.
 
 create Conductor Moss aka conductor
-  a person, proper
+  a person
   pronouns he
   in the Car of the Four
   mood sad
@@ -235,7 +235,7 @@ create Conductor Moss aka conductor
     say moss-thinks-on to the player
 
 create Pike aka driver
-  a person, proper
+  a person
   pronouns he
   in the Car of the Four
   mood calm
@@ -314,7 +314,7 @@ create Guildhall Square
   Hall is north, a glass arcade opens to the west, St Anne's is south, and
   the Guildhall steps go up. The number nine leaves from here.
 
-create the departure board aka board, notice board
+create a departure board aka board, notice board
   a thing, singular, scenery, readable with text "NINE: University, Mill Road. Last car 11.12. TWELVE: from UNIVERSITY GATE, for Orchard Road and Elm Street. Last car before the bridge closes at 11.30."
   in the Guildhall Square
 
@@ -328,7 +328,7 @@ create the Ticket Hall
   Six brass windows, all shuttered. The Square is south. A door marked LOST
   PROPERTY stands open to the east.
 
-create the brass windows aka windows, shutters
+create some brass windows aka windows, shutters
   a thing, plural, scenery
   in the Ticket Hall
 
@@ -341,13 +341,13 @@ create the Lost Property Office
   Shelves to the ceiling, and most of them already cleared. The Ticket Hall
   is back to the west.
 
-create the shelves aka shelf
+create some shelves aka shelf
   a supporter, plural of shelf, scenery
   in the Lost Property Office
 
   A card says: ANYTHING LEFT BY MIDNIGHT, PLEASE TAKE IT.
 
-create the flat iron aka iron
+create a flat iron aka iron
   a thing, singular
   on the shelves
 
@@ -359,7 +359,7 @@ create the Glass Arcade
 
   A covered walk of shut shops. The Square is back to the east.
 
-create the shop windows aka shops
+create some shop windows aka shops
   a thing, plural, scenery
   in the Glass Arcade
 
@@ -372,20 +372,20 @@ create the St Anne's Corner
   A coffee stall stands under the church wall with its lamp lit and nobody
   behind it. An honesty box is chained to the counter. The Square is north.
 
-create the coffee stall aka stall, urn, counter
+create a coffee stall aka stall, urn, counter
   a thing, singular, scenery
   in the St Anne's Corner
 
   The urn is hot. A card reads: GONE TO SEE THE LAST NINE. HALF A CROWN,
   AND KEEP THE MUG.
 
-create the honesty box
+create an honesty box
   a container, singular of honesty boxes, scenery
   in the St Anne's Corner
 
   An iron box with a slot.
 
-create the mug of coffee aka mug, coffee
+create a mug of coffee aka mug, coffee
   a thing, singular of mugs of coffee
 
   A thick white mug, too hot to hold for long.
@@ -398,7 +398,7 @@ create the Guildhall Steps
   him, the University on its hill, the black gap of the river, and beyond
   the gap a few lit windows. One of them is his. The Square is down.
 
-create the lit windows aka windows
+create some lit windows aka windows
   a thing, plural, scenery
   in the Guildhall Steps
 
@@ -415,7 +415,7 @@ create the University Gate
   runs up to the stop from the east. The number nine calls here, and the
   hill path goes up behind the gates.
 
-create the second rails aka rails
+create some second rails aka rails
   a thing, plural, scenery
   in the University Gate
 
@@ -427,13 +427,13 @@ create the Observatory Hill
 
   The path stops at a locked dome. The University stop is down.
 
-create the dome
+create a dome
   a thing, singular, scenery
   in the Observatory Hill
 
   Green copper, shut tight. Even the stars have gone home early.
 
-create the number nine aka nine, tram, car
+create a number nine aka nine, tram, car
   a vehicle, singular, tramcar, ticketed
   in the Guildhall Square
   states: in-service, withdrawn
@@ -462,7 +462,7 @@ create the Car of the Nine
   phrase detail while the number nine is not under way:
     The car is standing at a stop.
 
-create the bell cord aka cord
+create a bell cord aka cord
   a thing, singular, scenery, pullable
   in the Car of the Nine
 
@@ -472,7 +472,7 @@ create the bell cord aka cord
     play sound car-bell
     phrase cord-pulled
 
-create the spirit level aka level
+create a spirit level aka level
   a thing, singular
 
   Two feet of boxwood with a bubble in a glass at the middle.
@@ -518,7 +518,7 @@ define sequence the nine's timetable
 ## The people of the Square.
 
 create Rosalind aka student
-  a person, proper
+  a person
   pronouns she
   in the Guildhall Square
   mood calm
@@ -533,7 +533,7 @@ create Rosalind aka student
     change feeling toward Emil Harrow to likes
     phrase rosalind-thanks
 
-create the pocket timetable aka book, rosalind's timetable
+create a pocket timetable aka book, rosalind's timetable
   a thing, singular
 
   Every margin is full of pencil.
@@ -565,7 +565,7 @@ define exchange which-car for Rosalind, assertive
     phrase rosalind-waits when not Rosalind feels likes Emil Harrow
 
 create Inspector Crabbe aka inspector
-  a person, proper
+  a person
   pronouns he
   in the Guildhall Square
   states: officious, satisfied, ashamed
@@ -596,7 +596,7 @@ create Inspector Crabbe aka inspector
     phrase crabbe-ashamed when the pocket watch is slow
     change Inspector Crabbe to ashamed when the pocket watch is slow
 
-create the pocket watch aka watch, inspector's watch
+create a pocket watch aka watch, inspector's watch
   a thing, singular of pocket watches, mendable
   states: slow, right
 
@@ -653,7 +653,7 @@ define condition case-level: the mantel clock is in the carrying case and the ba
 ## Wilf, who lives on the number nine.
 
 create Wilf aka sleeper, old man
-  a person, proper, listener
+  a person, listener
   pronouns he
   in the Car of the Nine
   states: asleep, awake, warmed
@@ -718,7 +718,7 @@ create the Mill Road
   A telephone hangs in an iron box on the wall. The depot is north, and the
   street runs east to the river.
 
-create the telephone aka phone, receiver, iron box
+create a telephone aka phone, receiver, iron box
   a thing, singular, scenery
   in the Mill Road
   states, reversible: hung-up, connected
@@ -737,7 +737,7 @@ create the Bridge Foot
   The river goes by in the dark, forty feet down. The bridge is an iron
   swing bridge, with rails and nothing else. Mill Road is west.
 
-create the bridge aka swing bridge
+create a bridge aka swing bridge
   a thing, singular, scenery
   in the Bridge Foot
 
@@ -754,7 +754,7 @@ create the Depot Yard
   north, a canteen window is dark to the east, and a low brick shed stands
   to the west. Mill Road is south.
 
-create the setts
+create some setts
   a thing, plural, scenery
   in the Depot Yard
 
@@ -768,7 +768,7 @@ create the Car Barn
   the ones that go for scrap in the morning, and that is all but one. The
   yard is south.
 
-create the scrapped cars aka chalk crosses
+create some scrapped cars aka chalk crosses
   a thing, plural of scrapped car, scenery
   in the Car Barn
 
@@ -781,7 +781,7 @@ create the Canteen
   Upturned chairs, a cold urn, and a photograph of a football team from
   1931. The yard is west.
 
-create the photograph
+create a photograph
   a thing, singular, scenery
   in the Canteen
 
@@ -794,7 +794,7 @@ create the Sand House
   Every tram carries sand, to throw under the wheels on a wet hill. This is
   where they dried it. A few filled bags are left. The yard is east.
 
-create the bag of sand aka sandbag, sand
+create a bag of sand aka sandbag, sand
   a thing, singular of bags of sand
   in the Sand House
 
@@ -810,7 +810,7 @@ create the Control Room
   A desk, a wall of lamps, and forty telephones.
 
 create Dispatcher Oyelaran aka dispatcher, voice
-  a person, proper, scenery
+  a person, scenery
   pronouns she
   in the Control Room
   states: unmoved, persuaded
@@ -882,7 +882,7 @@ define timer calling-out
 ## The number twelve. If nobody has asked for it, it goes through Mill Road
 ## without stopping. If the dispatcher has been persuaded, it waits there.
 
-create the number twelve aka twelve, tram, car
+create a number twelve aka twelve, tram, car
   a vehicle, singular, tramcar, last-car
   in the Car Barn
   states: shedded, called, crossing
@@ -938,7 +938,7 @@ create the Rear Platform
   An open platform with a brass pole and a curl of stairs, roped off. The
   saloon is east, and it is full to the doors. The street is west.
 
-create the brass pole
+create a brass pole
   a thing, singular, scenery
   in the Rear Platform
 
@@ -968,7 +968,7 @@ create the crowd aka passengers, people
   Overcoats, elbows, a trombone, and somebody's grandmother asleep on her
   feet.
 
-create the strap rail aka rail, straps
+create a strap rail aka rail, straps
   a supporter, singular, scenery
   in the Lower Saloon
   holds 1
@@ -1005,7 +1005,7 @@ create the Orchard Road
   The end of the last line. There are trees here, and the street lamps are
   gas. Elm Street is east.
 
-create the trees
+create some trees
   a thing, plural, scenery
   in the Orchard Road
 
@@ -1020,7 +1020,7 @@ create the Elm Street
   it. A lamp is lit in the front window of the third house. The way in is by
   the front door.
 
-create the front window aka window
+create a front window aka window
   a thing, singular, scenery
   in the Elm Street
 
@@ -1034,14 +1034,14 @@ create the Front Room
   where the trams go by. There is a space on the mantelpiece.
 
 create Ilse
-  a person, proper, scenery
+  a person, scenery
   pronouns she
   in the Front Room
   states: asleep, awake
 
   Asleep, with her book shut on one finger to keep the place.
 
-create the mantelpiece aka mantel shelf
+create a mantelpiece aka mantel shelf
   a supporter, singular, scenery
   in the Front Room
 
@@ -1056,134 +1056,134 @@ define timer midnight
 
 ## The rest is what there is to look at along the way.
 
-create the workshop window aka window
+create a workshop window aka window
   a thing, singular, scenery
   in the Workshop
 
   Black, with the bench lamp doubled in it.
 
-create the shut doors aka doors
+create some shut doors aka doors
   a thing, plural, scenery
   in the Quay Lane
 
   Chandlers, sailmakers, a chapel. All dark.
 
-create the terminus lamp aka lamp
+create a terminus lamp aka lamp
   a thing, singular, scenery
   in the Quay Lane
 
   It burns at the north end of the lane, over the tram stop.
 
-create the buffers
+create some buffers
   a thing, plural, scenery
   in the Harbour Terminus
 
   Two iron plates on springs. This is as far as the city goes.
 
-create the lamp post aka lamp, post
+create a lamp post aka lamp, post
   a thing, singular, scenery
   in the Harbour Terminus
 
   Cast iron, with a mermaid on it who has been painted green too often.
 
-create the stone steps aka steps, black water, water
+create some stone steps aka steps, black water, water
   a thing, plural of stone step, scenery
   in the Net Loft Steps
 
   They go on down under the water, as far as anyone can see.
 
-create the slatted seats aka seats
+create some slatted seats aka seats
   a thing, plural, scenery
   in the Car of the Four
 
   Narrow slats, made for short journeys.
 
-create the island platform aka platform
+create an island platform aka platform
   a thing, singular, scenery
   in the Guildhall Square
 
   A kerb with ideas. A few people stand along it with nothing to carry.
 
-create the church wall aka church, wall
+create a church wall aka church, wall
   a thing, singular of church walls, scenery
   in the St Anne's Corner
 
   Old stone, warm on this side from thirty years of the urn.
 
-create the plush seats aka seats, frosted lamps
+create some plush seats aka seats, frosted lamps
   a thing, plural, scenery
   in the Car of the Nine
 
   Red once.
 
-create the iron gates aka gates
+create some iron gates aka gates
   a thing, plural, scenery
   in the University Gate
 
   There is a Latin motto on them, and a chain round it.
 
-create the platform bench aka bench
+create a platform bench aka bench
   a thing, singular of platform benches, scenery
   in the Mill Road
 
   The slats have been carved with a great many initials.
 
-create the railway arch aka arch
+create a railway arch aka arch
   a thing, singular of railway arches, scenery
   in the Mill Road
 
   Soot-black brick. The big trains went over it, and now they do not either.
 
-create the river aka water
+create a river aka water
   a thing, singular, scenery
   in the Bridge Foot
 
   Black, and going out fast.
 
-create the upturned chairs aka chairs, cold urn, urn
+create some upturned chairs aka chairs, cold urn, urn
   a thing, plural, scenery
   in the Canteen
 
   Somebody has swept under them, out of habit.
 
-create the curl of stairs aka stairs
+create a curl of stairs aka stairs
   a thing, singular of curls of stairs, scenery
   in the Rear Platform
 
   A rope is tied across, and a card on it says FULL.
 
-create the trombone
+create a trombone
   a thing, singular, scenery
   in the Lower Saloon
 
   It is being played by a man with his eyes shut.
 
-create the sheet of glass aka glass, driver
+create a sheet of glass aka glass, driver
   a thing, singular of sheets of glass, scenery
   in the Front Platform
 
   Behind it Pike has both hands on the brass, and does not look round.
 
-create the brick houses aka rails
+create some brick houses aka rails
   a thing, plural of brick house, scenery
   in the Elm Street
 
   Seven on each side. The rails between them are still bright.
 
-create the chair
+create a chair
   a thing, singular, scenery
   in the Front Room
 
   It has always been turned to face the street.
 
-create the fire
+create a fire
   a thing, singular, scenery
   in the Front Room
 
   Banked low, to last.
 
 create Emil Harrow aka harrow, watchmaker
-  a person, proper
+  a person
   pronouns he
   playable
   starts in the Workshop
@@ -1192,7 +1192,7 @@ create Emil Harrow aka harrow, watchmaker
 
   A narrow man of sixty-one with a jeweller's stoop and very steady hands.
 
-create the half-crown aka coin, money
+create a half-crown aka coin, money
   a thing, singular of half-crowns
 
   Two and six, worn smooth.

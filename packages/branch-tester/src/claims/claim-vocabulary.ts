@@ -12,17 +12,18 @@
  * Owner context: @sharpee/branch-tester — the claims runner (ADR-365 D10).
  */
 
-import type { IREntity } from '@sharpee/chord';
+import { nameInSentence, type IREntity } from '@sharpee/chord';
 
 /**
- * `the deed`, `Tobias`, `the Iron Gates` — the name as the story declared
- * it, which the claims resolver takes exactly.
+ * `the deed`, `Tobias`, `the Iron Gates` — the name as a sentence uses it,
+ * which the claims resolver takes: `the`, whatever article the `create` line
+ * has, and none when it has none.
  *
  * @param entity a compiled entity
- * @returns its written name, article included when it has one
+ * @returns its name, with `the` unless it was created with no article
  */
 export function writtenName(entity: IREntity): string {
-  return entity.article ? `${entity.article} ${entity.name}` : entity.name;
+  return nameInSentence(entity.article, entity.name);
 }
 
 /** One trait flag and the two words a sentence spells its states with. */

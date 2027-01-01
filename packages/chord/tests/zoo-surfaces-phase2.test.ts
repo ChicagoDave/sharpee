@@ -58,7 +58,7 @@ describe('Z2: trailing `while` on the define-phrase header (CP1\')', () => {
 
   it('the gate may reference an entity declared after the phrase (pass-2 resolution)', () => {
     const result = compile(
-      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling while the owl is here\n  and an owl blinks slowly\nor\n  nothing\n\ncreate the owl
+      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling while the owl is here\n  and an owl blinks slowly\nor\n  nothing\n\ncreate an owl
   a thing, singular\n  in the Lab\n\n  An owl.\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -179,7 +179,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the jar
+create a jar
   a thing, singular
   in the Lab
 

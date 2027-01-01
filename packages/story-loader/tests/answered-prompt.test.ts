@@ -23,32 +23,32 @@ create the Workshop
 
   A cluttered workshop.
 
-create the sword
+create a sword
   a thing, singular
   in the Workshop
 
   A sword.
 
-create the brass clock
+create a brass clock
   a thing, singular
   in the Workshop
 
   A brass clock.
 
-create the wall clock
+create a wall clock
   a thing, singular
   in the Workshop
   scenery
 
   A wall clock.
 
-create the brass key aka key
+create a brass key aka key
   a thing, singular
   in the Workshop
 
   A brass key.
 
-create the silver key aka key
+create a silver key aka key
   a thing, singular
   in the Workshop
 

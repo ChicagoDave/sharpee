@@ -24,7 +24,7 @@ create the Landing
 
   A landing at the top of a short stair.
 
-create the note aka paper
+create a note aka paper
   a thing, singular, scenery, readable
   in the Hall
 
@@ -34,7 +34,7 @@ create the note aka paper
     phrase note-text
       "Back by dawn."
 
-create the pebble
+create a pebble
   a thing, singular
   in the Hall
 

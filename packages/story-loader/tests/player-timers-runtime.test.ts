@@ -115,7 +115,7 @@ create the Shed
   A shed.
 
 ${people.map((p) => `create ${p.name}
-  a person, proper
+  a person
   playable
   starts in the ${p.room}
   counter blood starts 0 between 0 and 5

@@ -29,7 +29,7 @@ create the Yard
 ## `analysis.unknown-value`, `analysis.undeclared-state` — so no fixture can
 ## carry one, and the lens has no such direction.)
 
-create the lamp
+create a lamp
   a thing, singular, scenery, pushable
   in the Yard
   states: dim, bright, broken
@@ -42,7 +42,7 @@ create the lamp
 
 ## Written only from a topic body; nothing reads it.
 
-create the bell
+create a bell
   a thing, singular, scenery
   in the Yard
   states: silent, rung
@@ -63,14 +63,14 @@ define topics for Old Tom
 ## A machine whose entered state writes a different entity than its role.
 ## Nothing reads the pump's own state.
 
-create the pump
+create a pump
   a thing, singular, scenery, pushable
   in the Yard
   states: still, going
 
   A pump.
 
-create the tank
+create a tank
   a thing, singular, scenery
   in the Yard
   states: empty, full
@@ -101,14 +101,14 @@ define trait ripenable
       when ripe
         phrase fruit-done
 
-create the apple
+create an apple
   a thing, singular, ripenable
   in the Yard
   states: green, ripe
 
   An apple.
 
-create the pear
+create a pear
   a thing, singular, ripenable
   in the Yard
   states: green, ripe
@@ -120,7 +120,7 @@ create the pear
 
 define timer drip for the tap
 
-create the tap
+create a tap
   a thing, singular, scenery
   in the Yard
   states: dry, dripping

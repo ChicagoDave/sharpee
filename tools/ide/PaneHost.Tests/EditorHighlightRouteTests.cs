@@ -96,11 +96,11 @@ public sealed class EditorHighlightRouteTests : IDisposable
             {
                 // Each insert lands while the previous edit's lex may still be out; the passes
                 // coalesce, and the colours that stand must describe the text as it ends.
-                foreach (var ch in "create the jar\n  a thing, plural of jar\n")
+                foreach (var ch in "create some jar\n  a thing, plural of jar\n")
                     window.Editor.Document.Insert(window.Editor.Document.TextLength, ch.ToString());
                 await Until(() => window.Colorizer.BrushAt(4, 19) is not null);
 
-                Assert.Equal("create the jar", window.Editor.Document.GetText(window.Editor.Document.GetLineByNumber(3)));
+                Assert.Equal("create some jar", window.Editor.Document.GetText(window.Editor.Document.GetLineByNumber(3)));
                 Assert.Same(ThemeTokens.TokenKeyword, window.Colorizer.BrushAt(3, 1));
                 Assert.Same(ThemeTokens.TokenKeyword, window.Colorizer.BrushAt(4, 12));
                 Assert.Same(ThemeTokens.TokenKeyword, window.Colorizer.BrushAt(4, 19));

@@ -151,21 +151,21 @@ create the Playing Hall
 
   The hotel's ballroom, given over to chess. Eight tables stand in two rows under the chandeliers, and seven of them have been cleared. At board one, by the tall window, Casimir Roth sits with his chin on his chest. The front hall is west, your office north, and the winter garden east.
 
-create the first board aka board one, board, position
+create a first board aka board one, board, position
   a supporter, singular, scenery
   in the Playing Hall
   holds 6
 
   White is a pawn ahead and in no danger at all. It was not a position to die over.
 
-create the official scoresheet aka official sheet, Roth scoresheet
+create an official scoresheet aka official sheet, Roth scoresheet
   a thing, singular of official scoresheets, brandt-written
   on the first board
   states: unexamined, matched
 
   The top copy, for the tournament's files. It carries Roth's name and forty tidy moves. The sevens are crossed.
 
-create the chandeliers aka tall window, window, tables
+create some chandeliers aka tall window, window, tables
   a thing, plural, scenery
   in the Playing Hall
 
@@ -177,7 +177,7 @@ create Casimir Roth aka body, dead man, grandmaster
 
   A big man in a grey suit with a pen still in his fingers. His lips are blue. There is ink on the side of his left hand, as there is when a man writes on a sheet with a carbon under it.
 
-create the board-one clock aka clock, tournament clock
+create a board-one clock aka clock, tournament clock
   a thing, singular, scenery
   in the Playing Hall
   states: running, halted
@@ -204,7 +204,7 @@ extend action pushing
     stop the target
     start the target
 
-create the tea glass aka glass, tea
+create a tea glass aka glass, tea
   a thing, singular of tea glasses, drinkable
   on the first board
   states: unremarked, suspect
@@ -223,7 +223,7 @@ create the tea glass aka glass, tea
     phrase amsler-gives-key when the tea glass is suspect
     move the pass key to the player when the tea glass is suspect
 
-create the pocket watch aka watch
+create a pocket watch aka watch
   a thing, singular
 
   A steel watch that has timed eleven championships.
@@ -249,13 +249,13 @@ create the Front Hall aka hall, foyer
 
   Black and white marble under your shoes, and a stag's head over a dead fire. Corridors lead off to the salon in the north, the dining room in the west and the playing hall in the east. The manager's office is a glass door to the northwest, the terrace doors are south, and the great staircase goes up.
 
-create the stag's head aka stag, dead fire, fireplace, marble
+create a stag's head aka stag, dead fire, fireplace, marble
   a thing, singular, scenery
   in the Front Hall
 
   It has looked down on fifty winter tournaments and never offered an opinion.
 
-create the great staircase aka staircase, stairs
+create a great staircase aka staircase, stairs
   a thing, singular, scenery
   in the Front Hall
 
@@ -266,38 +266,38 @@ create the Office aka arbiter's office
 
   A cloakroom with a desk in it. The tournament's papers are in a wire tray, and its clocks stand in a cupboard with numbered shelves. The playing hall is south.
 
-create the wire tray aka tray
+create a wire tray aka tray
   a supporter, singular, scenery
   in the Office
   holds 6
 
   The sheets from this afternoon, handed in and signed.
 
-create the Brandt scoresheet aka Brandt sheet
+create a Brandt scoresheet aka Brandt sheet
   a thing, singular, brandt-written
   on the wire tray
 
   Ilse Brandt won in thirty-one moves and wrote them down in a small upright hand. She crosses her sevens.
 
-create the Vas scoresheet aka Vas sheet
+create a Vas scoresheet aka Vas sheet
   a thing, singular, honest-sheet
   on the wire tray
 
   Teodor Vas writes like a man falling downstairs. The game is adjourned, and it is his move.
 
-create the magnifying glass aka magnifier, lens
+create a magnifying glass aka magnifier, lens
   a thing, singular of magnifying glasses
   in the Office
 
   For reading what a player says he wrote.
 
-create the rule book aka rules, handbook
+create a rule book aka rules, handbook
   a thing, singular
   in the Office
 
   The federation's rules, 1961. A page is turned down. Article 14. A player on the move may not converse. Only the arbiter may start the clocks of an adjourned game.
 
-create the clock cupboard aka cupboard, shelves, desk
+create a clock cupboard aka cupboard, shelves, desk
   a thing, singular, scenery
   in the Office
 
@@ -308,7 +308,7 @@ create the Winter Garden
 
   Palms in tubs, wicker chairs, and glass on three sides with the snow pressed against it. One small table stands apart from the rest, with a position set up on it. The playing hall is west.
 
-create the chess clock aka clock, adjournment clock
+create a chess clock aka clock, adjournment clock
   a thing, singular, scenery
   in the Winter Garden
 
@@ -321,7 +321,7 @@ create the chess clock aka clock, adjournment clock
     refuse when adjournment-over: clock-has-done-its-work
     phrase adjournment-starts
 
-create the palms aka chairs, glass wall
+create some palms aka chairs, glass wall
   a thing, plural, scenery
   in the Winter Garden
 
@@ -354,7 +354,7 @@ create the Terrace
     phrase cold-drives-you-in when chill is at least 4
     move the player to the Front Hall when chill is at least 4
 
-create the snow aka glacier, village lights, lights
+create a snow aka glacier, village lights, lights
   a thing, singular, scenery
   in the Terrace
 
@@ -365,13 +365,13 @@ create the Ski Room
 
   A plank shed that smells of wax and wet wool. Skis stand along the wall like a fence. The terrace is east.
 
-create the skis
+create some skis
   a thing, plural of ski, scenery
   in the Ski Room
 
   Eleven pairs, all dry. Nobody has come or gone today.
 
-create the tin of wax aka wax, tin
+create a tin of wax aka wax, tin
   a thing, singular of tins of wax
   in the Ski Room
 
@@ -384,13 +384,13 @@ create the Salon
 
   Yellow silk, gilt chairs, and a concert grand with its lid propped. The bar is west, the library north, and the front hall south.
 
-create the piano aka concert grand, lid, grand
+create a piano aka concert grand, lid, grand
   a thing, singular of pianos, scenery
   in the Salon
 
   It was tuned for the tournament.
 
-create the gilt chairs aka silk, yellow silk
+create some gilt chairs aka silk, yellow silk
   a thing, plural, scenery
   in the Salon
 
@@ -401,7 +401,7 @@ create the Library
 
   Eight hundred books on chess and a ladder to reach them. Two frames hang where the shelves stop: a plan and a game. The salon is south.
 
-create the cellar plan aka plan, frame
+create a cellar plan aka plan, frame
   a thing, singular, scenery
   in the Library
   states: framed, studied
@@ -410,14 +410,14 @@ create the cellar plan aka plan, frame
     change the cellar plan to studied
     phrase plan-text
 
-create the framed game aka game, score, Glass Rook Game
+create a framed game aka game, score, Glass Rook Game
   a thing, singular, scenery
   in the Library
 
   on the player examining
     phrase game-text
 
-create the books aka ladder, shelves
+create some books aka ladder, shelves
   a thing, plural, scenery
   in the Library
 
@@ -428,13 +428,13 @@ create the Bar
 
   Red leather and brass, with the shutters closed against the storm. The barman has gone to help with the snow. The salon is east.
 
-create the shutters aka bottles, leather, brass
+create some shutters aka bottles, leather, brass
   a thing, plural, scenery
   in the Bar
 
   Closed, polished, and no use to you.
 
-create the pocket set aka little board, pawns, pieces
+create a pocket set aka little board, pawns, pieces
   a thing, singular, scenery
   in the Bar
 
@@ -446,7 +446,7 @@ create the Dining Room
 
   Thirty tables laid for a dinner that will be served to eleven. The kitchen is through a swing door to the north, and the front hall is east.
 
-create the place cards aka cards, tables
+create some place cards aka cards, tables
   a thing, plural, scenery
   in the Dining Room
 
@@ -458,7 +458,7 @@ create the Kitchen
 
   Copper pans and a range the size of a locomotive, with a single kettle murmuring on it. A stone stair goes down to the cellars. The dining room is south.
 
-create the kettle aka range, pans, copper pans
+create a kettle aka range, pans, copper pans
   a thing, singular, scenery
   in the Kitchen
 
@@ -469,7 +469,7 @@ create the Manager's Office
 
   A small room with a very large desk. An iron safe is let into the wall behind it. The front hall is southeast.
 
-create the iron safe aka safe
+create an iron safe aka safe
   a container, singular of iron safes, scenery, openable, starts closed
   in the Manager's Office
 
@@ -478,14 +478,14 @@ create the iron safe aka safe
   on the player opening
     the safe dial must be released: safe-is-shut
 
-create the safe dial aka dial
+create a safe dial aka dial
   a thing, singular, scenery
   in the Manager's Office
   states, reversible: at-rest, one-set, two-set, released
 
   Sixty-four squares in a ring, from a1 to h8. You could turn the dial to any of them.
 
-create the agreement aka contract, paper
+create an agreement aka contract, paper
   a thing, singular
   in the iron safe
 
@@ -495,7 +495,7 @@ create the agreement aka contract, paper
     raise Ilse Brandt's pressure by 1
     phrase ilse-sees-agreement
 
-create the register aka hotel register, large desk, desk
+create a register aka hotel register, large desk, desk
   a thing, singular, scenery
   in the Manager's Office
 
@@ -510,7 +510,7 @@ create the Landing
 
   The stairs come up under a skylight blind with snow. The gallery is east and the west corridor west. Roth's room is the door to the north, and there is a linen room to the south.
 
-create the skylight aka stairs, blind
+create a skylight aka stairs, blind
   a thing, singular, scenery
   in the Landing
 
@@ -521,7 +521,7 @@ create the Gallery
 
   A narrow balcony over the playing hall, where the paying public stands. The landing is west.
 
-create the balcony rail aka rail, balcony
+create a balcony rail aka rail, balcony
   a thing, singular, scenery
   in the Gallery
 
@@ -533,7 +533,7 @@ create the West Corridor aka corridor
 
   A long carpet, a window full of snow, and three doors in a row on the north side: 21, 22 and 23. The landing is east.
 
-create the corridor window aka window, carpet
+create a corridor window aka window, carpet
   a thing, singular, scenery
   in the West Corridor
 
@@ -579,7 +579,7 @@ create door 23
   on the player listening
     phrase ticking
 
-create the pass key aka key
+create a pass key aka key
   a thing, singular
 
   A brass key on a wooden pear.
@@ -589,26 +589,26 @@ create Room 23 aka twenty-three
 
   A stripped bed under a dust sheet. Somebody has used the washstand as a bench. The corridor is south.
 
-create the dust sheet aka stripped bed, bed
+create a dust sheet aka stripped bed, bed
   a thing, singular, scenery
   in the Room 23
 
   Nobody has slept here since the autumn.
 
-create the washstand
+create a washstand
   a supporter, singular, scenery
   in the Room 23
   holds 6
 
   Marble, with a green stain that has been wiped but not washed.
 
-create the missing clock aka clock, number nine
+create a missing clock aka clock, number nine
   a thing, singular
   on the washstand
 
   Tournament clock number nine. Its alarm flag is set for six.
 
-create the vial aka bottle, blue bottle
+create a vial aka bottle, blue bottle
   a thing, singular
   on the washstand
 
@@ -623,7 +623,7 @@ create the vial aka bottle, blue bottle
     raise Ilse Brandt's pressure by 1
     phrase ilse-sees-vial
 
-create the order card aka card, order
+create an order card aka card, order
   a thing, singular
   on the washstand
 
@@ -634,13 +634,13 @@ create the Grandmaster's Room aka Roth's room
 
   A made bed, a travelling board on the blanket, and a view of nothing. The landing is south.
 
-create the travelling board aka bed, blanket
+create a travelling board aka bed, blanket
   a thing, singular, scenery
   in the Grandmaster's Room
 
   A pocket set with pegs. The white king has been taken off its square and stood on f5, among the enemy.
 
-create the photograph aka photo, picture
+create a photograph aka photo, picture
   a thing, singular
   in the Grandmaster's Room
 
@@ -653,7 +653,7 @@ create the Linen Room
 
 ## The cellars: a chessboard of vaults. One path is right, and every other arch leads back.
 
-create the sheets aka linen, bulb
+create some sheets aka linen, bulb
   a thing, plural, scenery
   in the Linen Room
 
@@ -662,7 +662,7 @@ create the sheets aka linen, bulb
 create the Vaults
   a region
 
-create the arches aka arch, slab, paving, racks, broken chairs
+create some arches aka arch, slab, paving, racks, broken chairs
   a thing, plural of arch, scenery
   in the Vaults
 
@@ -732,13 +732,13 @@ create Among the Arches
   after the player entering
     move the player to Vault d1
 
-create the ice aka blocks, straw
+create some ice aka blocks, straw
   a thing, plural of ice block, scenery
   in the Vault f5
 
   Lake ice, green in the middle. The straw has been pushed aside at one corner.
 
-create the letter aka envelope
+create a letter aka envelope
   a thing, singular
   in the Vault f5
 
@@ -747,7 +747,7 @@ create the letter aka envelope
 ## The people.
 
 create Ilse Brandt aka Brandt, Fräulein Brandt
-  a person, proper, very vain, cunning, guilty, unthreatened
+  a person, very vain, cunning, guilty, unthreatened
   pronouns she
   in the Bar
   mood calm
@@ -788,7 +788,7 @@ define manner for Ilse Brandt
     beat "She turns the little board round and considers the other side."
 
 create Teodor Vas aka Vas, Teodor
-  a person, proper, honest, stubborn, guiltless, next-victim
+  a person, honest, stubborn, guiltless, next-victim
   pronouns he
   in the Winter Garden
   mood calm
@@ -819,7 +819,11 @@ define topics for Teodor Vas
     phrase teodor-on-tea
 
 create Mr Okafor aka Okafor, journalist
-  a person, proper, curious, guiltless, unthreatened, patrol with route [the Front Hall, the Salon, the Dining Room] and wait-turns 5 and announces-movement true
+  a person, curious, guiltless, unthreatened, patrol with wait-turns 5 and announces-movement true
+  route
+    the Front Hall
+    the Salon
+    the Dining Room
   pronouns he
   in the Front Hall
   mood cheerful
@@ -859,7 +863,7 @@ define topics for Mr Okafor
     phrase okafor-on-ilse
 
 create Lena Roth aka Lena, pianist, daughter
-  a person, proper, bereaved, guiltless, unthreatened
+  a person, bereaved, guiltless, unthreatened
   pronouns she
   in the Salon
   mood resigned
@@ -903,7 +907,7 @@ define topics for Lena Roth
   about "brandt", "ilse", "ilse brandt":
     phrase lena-on-ilse
 
-create the carbon copy aka carbon, carbon scoresheet, copy
+create a carbon copy aka carbon, carbon scoresheet, copy
   a thing, singular, honest-sheet, square-list
 
   The carbon of Roth's sheet, in his own large untidy hand. After move forty the chess stops making sense. [em:Kd1. Kd2. Ke2. Ke3. Kf4. Kf5.] The white king walks out alone among the enemy pieces, and no opponent answers.
@@ -917,7 +921,7 @@ define sound nocturne
   heard from afar: From the salon comes a slow piece in a minor key, properly played.
 
 create Herr Amsler aka Amsler, manager
-  a person, proper, guiltless, unthreatened
+  a person, guiltless, unthreatened
   pronouns he
   in the Front Hall
   mood nervous

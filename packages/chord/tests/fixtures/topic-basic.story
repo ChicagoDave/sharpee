@@ -23,7 +23,7 @@ create the porter
   on the player telling
     phrase nod-reply
 
-create the sword
+create a sword
   a thing, singular
   in the Lodge
 

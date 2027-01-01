@@ -5,7 +5,7 @@ story
   id: gate-shadow-state
   story-version: 0.0.1
 
-create the vault door
+create a vault door
   a thing, singular, scenery
   states: open, closed
 

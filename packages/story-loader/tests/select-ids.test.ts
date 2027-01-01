@@ -35,7 +35,7 @@ create the Lab
 
   A bare lab.
 
-create the tablet
+create a tablet
   a thing, singular, scenery, readable
   in the Lab
 
@@ -58,13 +58,13 @@ define trait chimed
       phrase clang
         A clang.
 
-create the bell
+create a bell
   a thing, singular, scenery, pushable, chimed
   in the Lab
 
   A bronze bell.
 
-create the gong
+create a gong
   a thing, singular, scenery, pushable, chimed
   in the Lab
 

@@ -78,7 +78,7 @@ create the Yard
 
   A yard.
 
-create the loaf
+create a loaf
   a thing, singular of loaves
   in the Yard
 
@@ -87,7 +87,7 @@ create the loaf
   on the player smelling
     phrase tasty
 
-create the stone
+create a stone
   a thing, singular
   in the Yard
 

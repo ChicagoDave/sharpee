@@ -40,37 +40,37 @@ create the Vault
 
   A vault.
 
-create the safe
+create a safe
   a container, singular of safes, openable, lockable with the brass key, starts locked
   in the Vault
 
   A safe.
 
-create the crate
+create a crate
   a container, singular, openable, starts closed
   in the Vault
 
   A crate.
 
-create the hamper
+create a hamper
   a container, singular, openable
   in the Vault
 
   A hamper.
 
-create the bin
+create a bin
   a container, singular, openable, starts open
   in the Vault
 
   A bin.
 
-create the locket
+create a locket
   a thing, singular, openable
   in the Vault
 
   A locket.
 
-create the generator
+create a generator
   a thing, singular, switchable, starts on
   in the Vault
 
@@ -87,7 +87,7 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the brass key
+create a brass key
   a thing, singular
 
   A small brass key.

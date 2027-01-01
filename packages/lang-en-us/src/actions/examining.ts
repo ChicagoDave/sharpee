@@ -39,8 +39,10 @@ export const examiningLanguage = {
     // Generalized descriptionless fallback (David's wording, 2026-07-20
     // triage ruling): examining an entity with no authored description
     // prints this, never a silent blank. The {slot:detail} append keeps
-    // trait-driven state sentences following the fallback line.
-    'default_description': "{capitalize the item} {verb:is item} just {a item}.{slot:detail}",
+    // trait-driven state sentences following the fallback line. The second
+    // {item} has no article word, so it prints with the thing's own article
+    // ("The queen is just the queen."), as its author wrote it.
+    'default_description': "{capitalize the item} {verb:is item} just {item}.{slot:detail}",
     // Self counterpart (David's wording ruling, 2026-07-20): the player noun
     // does not fit the "just a" phrasing, so descriptionless EXAMINE ME gets
     // the classic line instead. No {slot:detail} — parity with examined_self.

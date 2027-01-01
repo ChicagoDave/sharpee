@@ -22,7 +22,7 @@ create the Vault
 
   A vault.
 
-create the crate
+create a crate
   a container, singular
   in the Vault
 
@@ -150,7 +150,7 @@ define action valuing
       It gives.
 `;
     const CLAUSE = `
-create the lever
+create a lever
   a thing, singular
   in the Vault
 

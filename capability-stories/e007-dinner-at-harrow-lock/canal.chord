@@ -3,7 +3,7 @@
 create the Canal
   a region
 
-create the river fog aka fog, mist
+create a river fog aka fog, mist
   a thing, singular of fogs, scenery
   in the Canal
 
@@ -18,20 +18,20 @@ create the Barge Cabin
   stove ticks in the corner and the hatch above it is beaded with wet. The
   way out is up.
 
-create the stove
+create a stove
   a thing, singular, scenery
   in the Barge Cabin
 
   A squat iron stove. You sat beside it from seven until they knocked.
 
-create the hatch
+create a hatch
   a thing, singular of hatches, scenery
   in the Barge Cabin
 
   Shut all evening against the fog. You heard nothing through it but the
   river.
 
-create the boat lamp aka lamp, lantern
+create a boat lamp aka lamp, lantern
   a thing, singular, light-source, starts lit
   in the Barge Cabin
 
@@ -45,13 +45,13 @@ create the Barge Deck
   Forty tons of coal lie under the sheets, and the fog lies on top of them.
   The bank is a step to the east. The cabin is down the ladder.
 
-create the coal sheets aka sheets, tarpaulin
+create some coal sheets aka sheets, tarpaulin
   a thing, plural, scenery
   in the Barge Deck
 
   Tarred canvas, laced down for the night.
 
-create the ladder
+create a ladder
   a thing, singular, scenery
   in the Barge Deck and the Stable and the Hayloft
 
@@ -67,14 +67,14 @@ create the Mooring
   them, black on grey. The lock is north, and the towpath runs away
   southwest along the bank.
 
-create the Patient Annie aka barge, boat, annie
-  a thing, singular, proper, scenery
+create Patient Annie aka barge, boat, annie
+  a thing, singular, scenery
   in the Mooring and the Barge Deck
 
   The Patient Annie, seventy feet of Midland oak. She is older than you
   are and she has never once hurried.
 
-create the iron rings aka rings
+create some iron rings aka rings
   a thing, plural, scenery
   in the Mooring
 
@@ -98,7 +98,7 @@ create the Blank Fog
     phrase fog-turns-you
     move the player to the Mooring
 
-create the cinders aka towpath
+create some cinders aka towpath
   a thing, plural of cinder, scenery
   in the West Towpath and the Mooring
 
@@ -116,13 +116,13 @@ create the Lock Side
   chamber is brim full and quite still. The keeper's house stands to the
   north, the hut is west and the lower gates are east.
 
-create the flagstones
+create some flagstones
   a thing, plural, scenery
   in the Lock Side
 
   Swept this morning, and whitened along the edge.
 
-create the lock chamber aka chamber, lock, water
+create a lock chamber aka chamber, lock, water
   a thing, singular, scenery
   in the Lock Side
 
@@ -135,14 +135,14 @@ create the Lock Hut
   A tarred hut just big enough for a stool and a wall of tools. Everything
   in it hangs where the keeper's hand would fall on it. The lock is east.
 
-create the windlass
+create a windlass
   a thing, singular of windlasses
   in the Lock Hut
 
   The crank that winds the paddles. The handle is worn to Edmund Vane's
   grip, which was a small one.
 
-create the wall of tools aka tools, outline, stool
+create a wall of tools aka tools, outline, stool
   a thing, singular of walls of tools, scenery
   in the Lock Hut
 
@@ -158,7 +158,7 @@ create the Lower Gates
   threads between them and falls a long way. A plank bridge goes up and
   over, and the boathouse is east.
 
-create the oak gates aka gates, lower gates, plank bridge
+create some oak gates aka gates, lower gates, plank bridge
   a thing, plural, scenery
   in the Lower Gates
 
@@ -171,7 +171,7 @@ create the Footbridge
   From the middle of the bridge you can see the lit windows of the house,
   and nothing else in the world. The steps go down again to the gates.
 
-create the lit windows aka windows, house
+create some lit windows aka windows, house
   a thing, plural, scenery
   in the Footbridge
 
@@ -185,7 +185,7 @@ create the Boathouse
   A skiff lies bottom up on trestles, and there is a dry corner behind it
   that smells of rope. The gates are west.
 
-create the skiff
+create a skiff
   a thing, singular of skiffs, scenery
   in the Boathouse
 

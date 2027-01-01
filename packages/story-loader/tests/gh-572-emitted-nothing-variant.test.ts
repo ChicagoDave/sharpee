@@ -24,7 +24,7 @@ create the Aviary
 
   A tall cage of netting.
 
-create the parrot
+create a parrot
   a thing, singular, scenery
   in the Aviary
 

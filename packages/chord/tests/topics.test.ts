@@ -39,7 +39,7 @@ create the porter aka gatekeeper
   in the Lodge
   states: calm, nervous
 
-create the sword aka blade
+create a sword aka blade
   a thing, singular
   in the Lodge
 
@@ -65,7 +65,7 @@ const FULL_TABLE = `define topics for the porter
 describe('`define topics` table block (ADR-239 D3 as amended / D4)', () => {
   it('lowers both tiers onto IREntity.topics — entity id, primary+aliases, one-line and body-form rows', () => {
     const result = compile(story(FULL_TABLE));
-    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
+    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid' && d.code !== 'analysis.person-created-with-the')).toEqual([]);
     expect(result.ok).toBe(true);
 
     const porter = result.ir.entities.find((e) => e.id === 'porter')!;
@@ -96,7 +96,7 @@ describe('`define topics` table block (ADR-239 D3 as amended / D4)', () => {
   about the sword: phrase gate-story
     They brought it here before my time, you know.
 `));
-    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
+    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid' && d.code !== 'analysis.person-created-with-the')).toEqual([]);
     const porter = result.ir.entities.find((e) => e.id === 'porter')!;
     expect(porter.topics[0].body).toMatchObject([{ kind: 'phrase', phraseKey: 'gate-story' }]);
     expect(result.ir.phrases.locales['en-US']['porter.gate-story'].variants[0].text)
@@ -147,7 +147,7 @@ describe('`define topics` table block (ADR-239 D3 as amended / D4)', () => {
   about the sword: phrase sword-reply
 end topics
 
-create the gate
+create a gate
   a thing, singular
   in the Lodge
 `))).toEqual(['parse.removed-end-line']);
@@ -194,7 +194,7 @@ create the gate
     const result = compile(story(`define topics for the porter
   about "sword": phrase sword-reply
 `));
-    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
+    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid' && d.code !== 'analysis.person-created-with-the')).toEqual([]);
     const porter = result.ir.entities.find((e) => e.id === 'porter')!;
     expect(porter.topics[0].filter).toEqual({ kind: 'text', primary: 'sword', aliases: [] });
   });

@@ -28,8 +28,8 @@ const SOURCE =
   'create the Parlor\n  a room\n\n  A parlor.\n\n' +
   'create the Study\n  a room\n\n  A study.\n\n' +
   'create Alex\n  a person\n  playable\n  in the Parlor\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
-  'create Viola\n  a person, proper\n  in the Study\n\n  An actress.\n\n' +
-  'create Watson\n  a person, proper\n  in the Parlor\n  mood calm\n\n  A friend.\n\n' +
+  'create Viola\n  a person\n  in the Study\n\n  An actress.\n\n' +
+  'create Watson\n  a person\n  in the Parlor\n  mood calm\n\n  A friend.\n\n' +
   'create the Maid\n' +
   '  a person\n' +
   '  in the Parlor\n' +

@@ -108,13 +108,13 @@ create the Camp
     phrase in-market when the player is in the Market
     phrase coin-stowed when the coin is in the chest
 
-create the chest
+create a chest
   a container, singular
   in the Camp
 
   A chest.
 
-create the coin
+create a coin
   a thing, singular
   in the chest
 

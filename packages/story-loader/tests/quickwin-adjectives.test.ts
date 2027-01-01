@@ -80,7 +80,7 @@ before the game starts
 
 describe('D1: pushable/pullable loader cases', () => {
   it('loads a pushable entity (previously a misleading LoadError) and stamps the trait', () => {
-    const { story, world } = loadStory(storyWith(`create the boulder
+    const { story, world } = loadStory(storyWith(`create a boulder
   in the Shed
   a thing, singular, pushable
 
@@ -90,7 +90,7 @@ describe('D1: pushable/pullable loader cases', () => {
   });
 
   it('loads a pullable entity and stamps the trait', () => {
-    const { story, world } = loadStory(storyWith(`create the lever
+    const { story, world } = loadStory(storyWith(`create a lever
   in the Shed
   a thing, singular, pullable
 
@@ -102,7 +102,7 @@ describe('D1: pushable/pullable loader cases', () => {
 
 describe('G1: drinkable liquid marker', () => {
   it('composes EdibleTrait with liquid=true', () => {
-    const { story, world } = loadStory(storyWith(`create the potion
+    const { story, world } = loadStory(storyWith(`create a potion
   in the Shed
   a thing, singular, drinkable
 
@@ -115,7 +115,7 @@ describe('G1: drinkable liquid marker', () => {
 
   it('is order-independent with `edible` (both orders keep the liquid flag)', () => {
     for (const composition of ['edible, drinkable', 'drinkable, edible']) {
-      const { story, world } = loadStory(storyWith(`create the broth
+      const { story, world } = loadStory(storyWith(`create a broth
   in the Shed
   a thing, singular, ${composition}
 
@@ -129,7 +129,7 @@ describe('G1: drinkable liquid marker', () => {
 
 describe('G2: concealed marker', () => {
   it('sets IdentityTrait.concealed so searching has something to reveal', () => {
-    const { story, world } = loadStory(storyWith(`create the key
+    const { story, world } = loadStory(storyWith(`create a key
   in the Shed
   a thing, singular, concealed
 
@@ -143,7 +143,7 @@ describe('G2: concealed marker', () => {
 
 describe('unlisted marker (2026-09-06)', () => {
   it('sets IdentityTrait.contentsUnlisted so the room never lists what the holder carries', () => {
-    const { story, world } = loadStory(storyWith(`create the rope wares
+    const { story, world } = loadStory(storyWith(`create some rope wares
   in the Shed
   a supporter, scenery, plural, unlisted
 
@@ -156,7 +156,7 @@ describe('unlisted marker (2026-09-06)', () => {
 
 describe('G3: hiding-spot adjective', () => {
   it('bare form supports every hiding position', () => {
-    const { story, world } = loadStory(storyWith(`create the curtain
+    const { story, world } = loadStory(storyWith(`create a curtain
   in the Shed
   a thing, singular, hiding-spot
 
@@ -168,7 +168,7 @@ describe('G3: hiding-spot adjective', () => {
   });
 
   it('`with position behind` narrows to exactly that position', () => {
-    const { story, world } = loadStory(storyWith(`create the curtain
+    const { story, world } = loadStory(storyWith(`create a curtain
   in the Shed
   a thing, singular, hiding-spot with position behind
 
@@ -181,7 +181,7 @@ describe('G3: hiding-spot adjective', () => {
   it('backstop: rejects rogue IR with a non-position word (the compiler gates this as analysis.unknown-hiding-position, ADR-276)', () => {
     // Gate-clean source, then swap the position in the IR — the loader's
     // defensive backstop must still throw.
-    const ir = compileSource(storyWith(`create the curtain
+    const ir = compileSource(storyWith(`create a curtain
   in the Shed
   a thing, singular, hiding-spot with position behind
 
@@ -202,13 +202,13 @@ describe('G3: hiding-spot adjective', () => {
 
 describe('G4/D3: openable tool config', () => {
   it('stamps the tool as a resolved WORLD id, not a raw name (was silently dropped)', () => {
-    const { story, world } = loadStory(storyWith(`create the crate
+    const { story, world } = loadStory(storyWith(`create a crate
   in the Shed
   a thing, singular, openable with the crowbar
 
   A crate.
 
-create the crowbar
+create a crowbar
   a thing, singular
   in the Shed
 
@@ -223,7 +223,7 @@ create the crowbar
   });
 
   it('rejects a tool name that matches no entity', () => {
-    const source = storyWith(`create the crate
+    const source = storyWith(`create a crate
   in the Shed
   a thing, singular, openable with the ghostbar
 
@@ -234,7 +234,7 @@ create the crowbar
 
 describe('turning: `on the player turning` through stdlib turningAction (REAL-PATH)', () => {
   it('loads the clause (dead-gerund gate passes) and the turn mutates the world', () => {
-    const { story, world, player } = loadStory(storyWith(`create the crank
+    const { story, world, player } = loadStory(storyWith(`create a crank
   in the Shed
   a thing, singular, scenery
 
@@ -244,7 +244,7 @@ describe('turning: `on the player turning` through stdlib turningAction (REAL-PA
     phrase crank-groans
     move the prize to the Shed
 
-create the prize
+create a prize
   a thing, singular
   in the Bin
 
@@ -288,7 +288,7 @@ define phrase crank-groans
   });
 
   it('an entity with no turning implementation refuses with cant_turn_that', () => {
-    const { story, world, player } = loadStory(storyWith(`create the statue
+    const { story, world, player } = loadStory(storyWith(`create a statue
   a thing, singular
   in the Shed
 

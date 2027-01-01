@@ -168,7 +168,7 @@ describe('book coverage vs the missing-phrase gate (ADR-250 D4.6)', () => {
   });
 
   it('an unreferenced, uncovered key still errors analysis.missing-phrase', () => {
-    const src = story('create the lamp\n  a thing, singular, wearable\n  starts in the Cave\n\n  A lamp.\n\n  on the player taking\n    phrase never-declared\n\n');
+    const src = story('create a lamp\n  a thing, singular, wearable\n  starts in the Cave\n\n  A lamp.\n\n  on the player taking\n    phrase never-declared\n\n');
     expect(errorCodes(src)).toContain('analysis.missing-phrase');
   });
 });
@@ -201,7 +201,7 @@ describe('use phrasebook (ADR-250 D2/D3)', () => {
 
   it('a used-book key satisfies the missing-phrase gate via the manifest key list', () => {
     PHRASEBOOK_REGISTRY.set('voices', { name: 'voices', keys: ['cold-returns'] });
-    const src = story('create the lamp\n  a thing, singular, wearable\n  starts in the Cave\n\n  A lamp.\n\n  on the player taking\n    phrase cold-returns\n\n', '  use phrasebook voices');
+    const src = story('create a lamp\n  a thing, singular, wearable\n  starts in the Cave\n\n  A lamp.\n\n  on the player taking\n    phrase cold-returns\n\n', '  use phrasebook voices');
     expect(errorCodes(src)).toEqual([]);
   });
 

@@ -61,7 +61,7 @@ create the Hall
 
   A hall.
 
-create the chair
+create a chair
   a thing, singular
   in the Hall
 

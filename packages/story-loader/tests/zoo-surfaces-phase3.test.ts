@@ -80,7 +80,7 @@ create the Zoo
 
   A zoo.
 
-create the keeper
+create a keeper
   a thing, singular
   in the Zoo
 
@@ -89,7 +89,7 @@ create the keeper
   phrase present:
     Sam is here.
 
-create the parrot
+create a parrot
   a thing, singular
   in the Zoo
 
@@ -100,7 +100,7 @@ create the parrot
   or
     The parrot stares.
 
-create the ghost
+create a ghost
   a thing, singular
   in the Zoo
 
@@ -203,7 +203,7 @@ create the Hall
   after the player entering
     move the cat to the Hall when the cat is in the Annex
 
-create the cat
+create a cat
   a thing, singular
   in the Lab
 
@@ -291,7 +291,7 @@ create the Annex
 
   An annex.
 
-create the cat
+create a cat
   a thing, singular
   in the Lab
 
@@ -385,7 +385,7 @@ create the Lab
 
   A lab.
 
-create the flashlight
+create a flashlight
   a thing, singular, switchable
   in the Lab
 
@@ -394,7 +394,7 @@ create the flashlight
   phrase detail while the flashlight is on:
     It clicks faintly.
 
-create the lantern
+create a lantern
   a thing, singular, light-source
   in the Lab
 
@@ -403,7 +403,7 @@ create the lantern
   phrase detail while the lantern is lit:
     Its glow steadies.
 
-create the jar
+create a jar
   a thing, singular
   in the Lab
 
@@ -412,7 +412,7 @@ create the jar
   phrase detail while the cat is here:
     The cat eyes it warily.
 
-create the cat
+create a cat
   a thing, singular
   in the Lab
 

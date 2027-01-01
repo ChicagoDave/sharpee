@@ -51,7 +51,7 @@ create the Sorting Room
 
   The sorter.
 
-create the lantern
+create a lantern
   a thing, singular
   in the Cable Trench
   states: cold, warm
@@ -63,7 +63,7 @@ define phrase dock-sealed
 `;
 
 const CAR = `
-create the car
+create a car
   a vehicle, singular
   in the Loading Dock
   movement: streets
@@ -76,7 +76,7 @@ create the car
 
 /** A door for the `through` cases; a door must be wired by exactly one `through` line. */
 const GRATING = `
-create the grating
+create a grating
   a door, singular
 
   A grating.
@@ -399,7 +399,7 @@ define action shrugging
 
 describe('the `pushing` block on a thing (ADR-378 D6b)', () => {
   const TROLLEY = (rows: string) => `
-create the trolley
+create a trolley
   a thing, singular, pushable
   in the Sorting Room
 

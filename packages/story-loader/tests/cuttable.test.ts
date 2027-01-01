@@ -62,14 +62,14 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the knife
+create a knife
   a thing, singular of knives
   in the Shed
 
   A knife.
 `;
 
-const CUTTABLE_ROPE = `create the rope
+const CUTTABLE_ROPE = `create a rope
   in the Shed
   a thing, singular, cuttable with the knife
 
@@ -117,7 +117,7 @@ describe('cuttable trait adjective (ADR-230 D3c)', () => {
   });
 
   it('rejects a tool name that matches no entity', () => {
-    const source = storyWith(`create the rope
+    const source = storyWith(`create a rope
   in the Shed
   a thing, singular, cuttable with the chainsaw
 
@@ -155,12 +155,12 @@ create Alex
 before the game starts
   change the player to Alex
 
-create the shovel
+create a shovel
   a thing, singular
 
   A shovel.
 
-create the sand
+create a sand
   in the Beach
   a thing, singular, diggable with the shovel
 
@@ -187,7 +187,7 @@ define phrase sand-shifts
   });
 
   it('rejects a diggable with no digging implementation at load time', () => {
-    const source = storyWith(`create the sand
+    const source = storyWith(`create a sand
   in the Shed
   a thing, singular, diggable
 
@@ -204,7 +204,7 @@ define phrase sand-shifts
   on the player cutting
     phrase trait-snip
 
-create the rope
+create a rope
   in the Shed
   a thing, singular, severable, cuttable with the knife
 
@@ -266,7 +266,7 @@ define phrase entity-snip
 });
 
 describe('the loader writes one tool-requirement shape (Older-1)', () => {
-  const TOOL_GATED = `create the letter
+  const TOOL_GATED = `create a letter
   in the Shed
   a thing, singular, flammable with the knife
 
@@ -278,13 +278,13 @@ describe('the loader writes one tool-requirement shape (Older-1)', () => {
 define phrase letter-burns
   The letter curls into ash.
 
-create the lantern
+create a lantern
   in the Shed
   a thing, singular, light-source with the knife, starts unlit
 
   A lantern.
 
-create the lamp
+create a lamp
   in the Shed
   a thing, singular, light-source, starts unlit
 

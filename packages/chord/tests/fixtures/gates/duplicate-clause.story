@@ -18,7 +18,7 @@ define trait guarded
   on the player taking while the actor holds the rope
     refuse blocked-twice
 
-create the rope
+create a rope
   a thing, singular, scenery
 
 create the Foyer

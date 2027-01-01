@@ -60,7 +60,7 @@ create the Cell
 
   A cell.
 
-create the hole
+create a hole
   a thing, singular, scenery, enterable
   in the Cell
 
@@ -71,7 +71,7 @@ create the hole
       You drop into the dark.
     move the player to the Sewer
 
-create the rope
+create a rope
   a thing, singular
   in the Cell
 
@@ -127,7 +127,7 @@ create the Start
 
   The start.
 
-create the token
+create a token
   a thing, singular
   in the Start
 
@@ -177,7 +177,7 @@ create the Yard
 
   A yard.
 
-create the coin
+create a coin
   a thing, singular
   in the Yard
 
@@ -248,7 +248,7 @@ create the butler
 
   The butler.
 
-create the gallows
+create a gallows
   a thing, singular, scenery
 
   A gallows.

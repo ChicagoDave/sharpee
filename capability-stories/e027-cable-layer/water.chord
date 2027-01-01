@@ -13,7 +13,7 @@ create the Grey Water aka open water
     the Mark Buoy: 5, 2
 
 create Alongside
-  a room, proper
+  a room
   seen from afar: the long black side of the Constant Anne
 
   The foot of the side ladder, wet to the third rung. The ship goes up above you like a wall. The Boat Station is up the ladder, and the Mark Buoy is a red speck to the east.
@@ -24,13 +24,13 @@ create the Mark Buoy
 
   The red buoy rolls and shows its weed. The sea end of the cable hangs under it. The ship is to the west.
 
-create the red buoy aka buoy, flag
+create a red buoy aka buoy, flag
   a thing, singular, scenery
   in the Mark Buoy
 
   An iron barrel with a flag on a stick. The sea end of the cable is made fast to the chain below.
 
-create the messenger line aka line, rope
+create a messenger line aka line, rope
   a thing, singular, needed
   in the Mark Buoy
 
@@ -39,7 +39,7 @@ create the messenger line aka line, rope
   after the player taking
     phrase line-in-hand
 
-create the gig
+create a gig
   a vehicle, singular
   in the Grey Water at 1, 2
   movement: open

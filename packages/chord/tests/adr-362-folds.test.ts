@@ -99,7 +99,7 @@ ${ROOMS}`;
 
   it('a door tail reads on the line, and `exits:` lines mix with single lines', () => {
     const r = compileStory(hall('  exits: east to the B through the oak door\n  north to the C\n') +
-      'create the oak door\n  a door, singular, openable\n\n  An oak door.\n\n');
+      'create an oak door\n  a door, singular, openable\n\n  An oak door.\n\n');
     expect(errors(r)).toEqual([]);
     expect(entity(r, 'hall').exits.map((e) => `${e.direction}>${e.to.kind === 'room' ? e.to.id : e.to.kind}:${e.via}`)).toEqual(['east>b:oak-door', 'north>c:null']);
   });
@@ -175,7 +175,7 @@ ${ROOMS}`));
 
   A hall.
 
-create the lamp
+create a lamp
   a thing, singular
 ${line}  in the Hall
 
@@ -228,7 +228,7 @@ ${ROOMS}`;
 
   A hall.
 
-create the lamp
+create a lamp
   a thing, singular
   in the Hall
 

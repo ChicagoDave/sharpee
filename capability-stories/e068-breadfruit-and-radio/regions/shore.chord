@@ -9,7 +9,7 @@ create the Breadfruit Grove
 
   Old trees with leaves like open hands. The storm has shaken down enough breadfruit for a wedding. The green is north and the sea south.
 
-create the breadfruit
+create a breadfruit
   a thing, singular of breadfruits
   in the Breadfruit Grove
 
@@ -43,13 +43,13 @@ create Canoe Beach
   phrase detail while Canoe Beach is staked:
     Red-topped stakes run across the sand in a line.
 
-create the canoe
+create a canoe
   a thing, singular, scenery
   in the Canoe Beach
 
   A narrow outrigger canoe with a patched hull. It will carry two and their lunch.
 
-create the turtle stakes
+create some turtle stakes
   a thing, plural of turtle stake, scenery
 
   A row of red-topped stakes across the sand, stencilled STERLING COASTAL.
@@ -60,7 +60,7 @@ create the turtle stakes
     show image clear-sheet in turtle-layer
     phrase stakes-up
 
-create the breadfruit stakes
+create some breadfruit stakes
   a thing, plural of breadfruit stake, scenery
 
   A row of red-topped stakes across the sand, stencilled STERLING COASTAL.
@@ -71,7 +71,7 @@ create the breadfruit stakes
     show image clear-sheet in breadfruit-layer
     phrase stakes-up
 
-create the canoe stakes
+create some canoe stakes
   a thing, plural of canoe stake, scenery
 
   A row of red-topped stakes across the sand, stencilled STERLING COASTAL.

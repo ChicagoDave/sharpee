@@ -73,7 +73,7 @@ create the Alley
 
   An alley.
 
-create the crate
+create a crate
   a container, singular
   in the Alley
 
@@ -85,7 +85,7 @@ create Teisha
 
   Teisha.
 
-create the monkey
+create a monkey
   a thing, singular
   in the Stall
 

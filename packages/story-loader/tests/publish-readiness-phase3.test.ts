@@ -31,7 +31,7 @@ create the Weaponsmith's Stall
 
   Blades.
 
-create the pear
+create a pear
   a thing, singular
   in the Weaponsmith's Stall
 
@@ -41,7 +41,7 @@ create the pear
     phrase lift-quietly with ware = the pear when the Weaponsmith's Stall is calm
     phrase another-one with ware = the pear when the Weaponsmith's Stall is chaotic
 
-create the drum
+create a drum
   a thing, singular
   in the Weaponsmith's Stall
 

@@ -561,5 +561,15 @@
  * may now have a line that begins with the word. The owner sets the number
  * when the build of ADR-423 is published, not here. The EBNF hash is
  * re-recorded.
+ *
+ * **Pending publish — ADR-423 changes 1, 3 and 4, 2027-01-01 (session
+ * 1946e9): names.** The article on a `create` line, `some` among them, is the
+ * one printed, and `proper` is refused (`analysis.removed-proper`). A person
+ * created with `the` is a warning. A name is read with or without its article
+ * in a placement, a setting and a machine's trigger. A list of rooms is a
+ * section, and the bracketed list is refused
+ * (`parse.removed-bracketed-list`). `IR_FORMAT` does not move: the fields are
+ * the same, and only the article's value is now acted on. The EBNF hash is
+ * re-recorded.
  */
 export const CHORD_LANGUAGE_VERSION = '4.5.0';

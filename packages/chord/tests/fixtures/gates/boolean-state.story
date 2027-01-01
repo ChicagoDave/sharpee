@@ -5,7 +5,7 @@ story
   id: gate-boolean-state
   story-version: 0.0.1
 
-create the switch panel
+create a switch panel
   a thing, singular, scenery
   states: true, done
 

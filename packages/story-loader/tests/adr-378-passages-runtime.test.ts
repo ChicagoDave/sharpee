@@ -65,20 +65,20 @@ create the Sorting Room
 
   The sorter.
 
-create the rope
+create a rope
   a thing, singular
   in the Sorting Room
 
   A rope.
 
-create the lantern
+create a lantern
   a thing, singular
   in the Cable Trench
   states: cold, warm
 
   A lantern.
 
-create the knob
+create a knob
   a thing, singular, pushable
   in the Cable Trench
 
@@ -87,14 +87,14 @@ create the knob
   on the player pushing
     change the lantern to warm
 
-create the gate
+create a gate
   a thing, singular
   in the Loading Dock
   states: barred, raised
 
   A gate.
 
-create the crank
+create a crank
   a thing, singular, pushable
   in the Loading Dock
 
@@ -103,14 +103,14 @@ create the crank
   on the player pushing
     change the gate to raised
 
-create the seal
+create a seal
   a thing, singular
   in the Sorting Room
   states: sealed, broken
 
   A seal.
 
-create the lever
+create a lever
   a thing, singular, pushable
   in the Sorting Room
 
@@ -119,13 +119,13 @@ create the lever
   on the player pushing
     change the seal to broken
 
-create the trolley aka cart
+create a trolley aka cart
   a thing, singular, pushable
   in the Sorting Room
 
   A flat-bed trolley.
 
-create the crate
+create a crate
   a thing, singular, pushable
   in the Yard
 
@@ -134,7 +134,7 @@ create the crate
   pushing
     from the Yard to the Annex
 
-create the barrel
+create a barrel
   a thing, singular, pushable
   in the Yard
 

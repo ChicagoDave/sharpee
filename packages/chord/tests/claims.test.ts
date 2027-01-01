@@ -33,7 +33,7 @@ create the Landing
 
   A landing.
 
-create the note aka paper
+create a note aka paper
   a thing, singular, scenery, readable
   in the Hall
 
@@ -43,14 +43,14 @@ create the note aka paper
     phrase note-text
       "Back by dawn."
 
-create the kettle
+create a kettle
   a thing, singular
   states: cold, hot
   in the Hall
 
   A kettle.
 
-create the box
+create a box
   a container, singular, openable
   in the Hall
 
@@ -317,14 +317,14 @@ describe('resolution errors, each by code and naming the claim', () => {
   });
 
   describe("a character's word", () => {
-    const PEOPLE = STORY.replace('create the kettle\n', `create Alice
-  a person, proper
+    const PEOPLE = STORY.replace('create a kettle\n', `create Alice
+  a person
   mood calm
   in the Hall
 
   Alice.
 
-create the kettle
+create a kettle
 `);
     const say = (predicate: string) =>
       compileClaims(PEOPLE, `claims\n  needs rooms: the Hall\n  needs things: Alice, Mo, the kettle\n  needs verbs: read\n\n  claim the case\n    ${predicate}\n`);

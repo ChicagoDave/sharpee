@@ -16,7 +16,7 @@
     {
       "assertions": {
         "contains": [
-          "You can see Ketil and crew here"
+          "You can see Ketil and the crew here"
         ]
       },
       "command": "look",

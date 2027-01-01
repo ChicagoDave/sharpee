@@ -210,7 +210,7 @@ create the Room
 
   A room.
 
-create the box
+create a box
   a thing, singular
   in the Room
   states: shut, ajar

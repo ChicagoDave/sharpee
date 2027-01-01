@@ -36,7 +36,7 @@ create the Den
 
   A small square den.
 
-create the metronome
+create a metronome
   a thing, singular, scenery
   in the Den
 

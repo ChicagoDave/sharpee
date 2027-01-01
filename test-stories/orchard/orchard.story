@@ -90,7 +90,7 @@ create the Cellar
 
   A cool cellar of barrels, stacked three high.
 
-create the sign
+create a sign
   a thing, singular, scenery, readable
   in the Gate
 
@@ -99,7 +99,7 @@ create the sign
   on the player reading
     phrase sign-text
 
-create the apple tree aka tree
+create an apple tree aka tree
   a thing, singular, scenery, shakeable
   in the Rows
   states: budding, laden, picked
@@ -109,24 +109,24 @@ create the apple tree aka tree
   after the player shaking while the apple tree is picked, once
     phrase tree-rests
 
-create the windfall aka apple
+create a windfall aka apple
   a thing, singular
 
   One perfect apple, red on the side the sun reached.
 
-create the long pole aka pole
+create a long pole aka pole
   a thing, singular
   in the Press House
 
   A long ash pole with a hook at the end.
 
-create the bee smoker aka smoker
+create a bee smoker aka smoker
   a thing, singular, wearable
   in the Press House
 
   A bee smoker on a leather strap.
 
-create the water valve aka valve
+create a water valve aka valve
   a thing, singular, scenery
   in the Press House
   states: shut, running
@@ -138,7 +138,7 @@ create the water valve aka valve
     change the apple tree to laden
     phrase valve-turns
 
-create the cider press aka press
+create a cider press aka press
   a thing, singular, scenery, crankable
   in the Press House
   states: idle, running, seized
@@ -151,13 +151,13 @@ create the keeper
 
   The orchard keeper, sleeves rolled, watching the press.
 
-create the crank handle aka handle
+create a crank handle aka handle
   a thing, singular
   in the Cellar
 
   An iron crank handle, cold from the cellar.
 
-create the old hive aka hive
+create an old hive aka hive
   a thing, singular, scenery
   in the Hive Yard
   states: calm, stirring, angry
@@ -173,7 +173,7 @@ create the old hive aka hive
   on every turn while the old hive is calm and the player is in the Hive Yard
     change the old hive to stirring
 
-create the green apple
+create a green apple
   a thing, singular, edible
   in the Cellar
 
@@ -182,7 +182,7 @@ create the green apple
   after the player eating
     lose bellyache
 
-create the honeycomb aka comb
+create a honeycomb aka comb
   a thing, singular
   in the Hive Yard
 

@@ -23,7 +23,7 @@ create the Archive Stair
 
   An iron spiral, warm from the pipes. The passage is up, and the archive is down.
 
-create the pipes
+create some pipes
   a thing, plural, scenery
   in the Archive Stair
 
@@ -37,13 +37,13 @@ create the Reading Room
   A long table under green lamps, and shelves on every side. The stair goes up. The plan stacks
   are through an arch to the east.
 
-create the long table aka table
+create a long table aka table
   a supporter, singular, scenery
   in the Reading Room
 
   Polished by a hundred years of elbows.
 
-create the shelves aka green lamps
+create some shelves aka green lamps
   a thing, plural of shelf, scenery
   in the Reading Room
 
@@ -58,7 +58,7 @@ create the Plan Stacks
   Drawers of plans, shallow and very wide, rising out of reach. The Reading Room is west. A wire
   cage stands open to the north.
 
-create the plan drawers aka drawers, plans
+create some plan drawers aka drawers, plans
   a thing, plural, scenery
   in the Plan Stacks
 
@@ -71,7 +71,7 @@ create the plan drawers aka drawers, plans
     move the ledger to Dot
     change Dot to delighted
 
-create the ledger aka renumbering ledger
+create a ledger aka renumbering ledger
   a thing, singular, readable with text "LOCKS RENUMBERED, 1951. Under Vesper Street there are three lines. VS 3 is now C 208. VS 7 is now C 212. VS 12 is now C 221."
 
   A tall thin book with a strap, and an umbrella ticket for a bookmark. It is there to be read.
@@ -82,13 +82,13 @@ create the Key Cage
 
   Hooks, and on the hooks every key the railway has ever stopped using. The stacks are south.
 
-create the hooks aka hook
+create some hooks aka hook
   a thing, plural, scenery
   in the Key Cage
 
   Hundreds of them. VS has three to itself.
 
-create the three key aka key three, key 3
+create a three key aka key three, key 3
   a thing, singular, readable, tagged-key with old-number 3
   in the Key Cage
 
@@ -96,7 +96,7 @@ create the three key aka key three, key 3
     move the three key to the Key Cage
     phrase dot-takes-key-back
 
-create the seven key aka key seven, key 7
+create a seven key aka key seven, key 7
   a thing, singular, readable, tagged-key with old-number 7
   in the Key Cage
 
@@ -104,7 +104,7 @@ create the seven key aka key seven, key 7
     move the seven key to the Key Cage
     phrase dot-takes-key-back
 
-create the twelve key aka key twelve, key 12
+create a twelve key aka key twelve, key 12
   a thing, singular, readable, tagged-key with old-number 12
   in the Key Cage
 
@@ -113,7 +113,7 @@ create the twelve key aka key twelve, key 12
     phrase dot-takes-key-back
 
 create Dot
-  a person, proper, honest
+  a person, honest
   pronouns she
   in the Reading Room
   mood content

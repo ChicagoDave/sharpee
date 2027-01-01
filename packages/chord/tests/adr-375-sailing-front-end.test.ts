@@ -59,7 +59,7 @@ create the Reef
 `;
 
 const SHIP = `
-create the Marigold aka ship, barque
+create a Marigold aka ship, barque
   a vehicle, singular, openable, transparent
   in the Sargasso at 3, 5
   movement: open
@@ -95,7 +95,7 @@ const CONTROLLED_SHIP = SHIP.replace('  drive: player\n  commands: naval\n', '  
 
 /** A weather glass in the ship whose clause body is the statement under test. */
 const glass = (body: string): string => `
-create the weather glass
+create a weather glass
   a thing, singular, pushable
   in the Marigold
 
@@ -294,7 +294,7 @@ describe('the gates (D1)', () => {
 
   it('`commands: naval` on a compass vehicle is analysis.commands-not-for-movement; `wind:` on a room is analysis.expanse-line-owner; a sailing block on a flight vehicle is analysis.sailing-not-open', () => {
     const compassShip = `
-create the dinghy
+create a dinghy
   a vehicle, singular
   in Port Royal
   movement: compass
@@ -309,7 +309,7 @@ create the dinghy
     expect(errorCodes(story(SEA, SHIP, compassShip))).not.toContain('analysis.sailing-not-open');
     expect(errorCodes(story(SEA.replace('  The port.\n', '  wind: from north\n\n  The port.\n'), SHIP))).toContain('analysis.expanse-line-owner');
     const flier = `
-create the Sparrow
+create a Sparrow
   a vehicle, singular
   in Port Royal
   movement: flight

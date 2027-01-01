@@ -28,27 +28,27 @@ create the Hall
 
   A hall.
 
-create the loaf
+create a loaf
   a thing, singular of loaves, edible
   servings 3
   in the Hall
 
   A loaf.
 
-create the biscuit
+create a biscuit
   a thing, singular, edible
   in the Hall
 
   A biscuit.
 
-create the flask
+create a flask
   a thing, singular, drinkable
   servings 2
   in the Hall
 
   A flask.
 
-create the stone
+create a stone
   a thing, singular
   in the Hall
 

@@ -34,7 +34,7 @@ const ALLEY = `create the Alley
   An alley.
 `;
 
-const LAMP = (clauses: string, states = 'dull, bright') => `create the lamp
+const LAMP = (clauses: string, states = 'dull, bright') => `create a lamp
   a thing, singular
   glowing
   in the Stall

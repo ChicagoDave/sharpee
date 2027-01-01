@@ -48,7 +48,7 @@ create the Vault
 
   A cold stone vault, its floor still wet.
 
-create the notice
+create a notice
   a thing, singular, scenery, readable
   in the Porch
 
@@ -68,7 +68,7 @@ create the warden
     change the warden to mellow when the warden has the brandy
     phrase warden-mellows when the warden is mellow
 
-create the valve
+create a valve
   a thing, singular, scenery
   in the Pantry
   states: shut, running
@@ -79,19 +79,19 @@ create the valve
     change the valve to running
     phrase valve-turns
 
-create the brandy aka bottle
+create a brandy aka bottle
   a thing, singular
   in the Pantry
 
   A bottle of brandy, nearly full.
 
-create the hand bell aka bell
+create a hand bell aka bell
   a thing, singular
   in the Pantry
 
   A brass hand bell with a cracked lip.
 
-create the ledger
+create a ledger
   a thing, singular, readable
   in the Study
   states: closed, studied
@@ -102,13 +102,13 @@ create the ledger
     change the ledger to studied
     phrase ledger-text
 
-create the strongbox aka box
+create a strongbox aka box
   a container, singular, openable
   in the Vault
 
   A strongbox bound in iron, light enough to lift.
 
-create the deed
+create a deed
   a thing, singular
   in the strongbox
 

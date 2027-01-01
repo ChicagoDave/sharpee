@@ -1070,6 +1070,8 @@ export interface CreateDecl {
   positionBlock: PositionBlockDecl | null;
   /** The `pushing …` block (ADR-378 D6b), or null. */
   pushingBlock: PushingBlockDecl | null;
+  /** The `route`, `allowed-rooms` and `forbidden-rooms` sections (ADR-423 change 4), in order. */
+  roomLists: RoomListSection[];
   /** The `landmarks …` block (ADR-376 D2), or null. */
   landmarksBlock: LandmarksBlockDecl | null;
   /** `sailing …` on a vehicle (ADR-375 D5), or null. */
@@ -1455,6 +1457,15 @@ export interface StartsStateDecl {
   span: Span;
 }
 
+/** A section naming rooms, one to a line (ADR-423 change 4). */
+export interface RoomListSection {
+  kind: 'room-list';
+  /** The setting it fills: `route`, `allowed-rooms` or `forbidden-rooms`. */
+  field: string;
+  rooms: NameRef[];
+  span: Span;
+}
+
 /** One composition term: `a room`, `scenery`, `a supporter with capacity 1`, `dark while <cond>`. */
 export interface CompositionItem {
   kind: 'composition';
@@ -1471,16 +1482,14 @@ export interface CompositionItem {
 /**
  * One `with` setting. Values are a trailing number/string/word, or — when an
  * article introduces the tail (`with food the handful of feed`, Phase B) — a
- * multi-word entity name (`valueKind: 'name'`, article stripped), or — when
- * a bracket opens the tail (`with route [Hall, Study, Hall]`, ADR-215) — a
- * list of name references (`valueKind: 'list'`, entries in `listValues`).
+ * multi-word entity name (`valueKind: 'name'`, article stripped). A name with
+ * no article arrives split between `key` and `value` as words, and the
+ * analyzer joins it, because only it knows which settings take a name.
  */
 export interface ConfigSetting {
   key: string[];
   value: string;
-  valueKind: 'number' | 'string' | 'word' | 'name' | 'list';
-  /** List entries when valueKind is 'list' (resolution is the analyzer's). */
-  listValues?: NameRef[];
+  valueKind: 'number' | 'string' | 'word' | 'name';
   span: Span;
 }
 

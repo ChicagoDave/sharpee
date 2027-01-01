@@ -44,23 +44,23 @@ create the Hall
 
   A hall.
 
-create the letter
+create a letter
   a thing, singular
 ${s.letter ?? ''}
   A letter.
 
-create the tray
+create a tray
   a thing, singular
 
   A tray.
 
-create the coin
+create a coin
   a thing, singular
   in the Parlor
 
   A coin.
 
-create the vase
+create a vase
   a thing, singular, scenery
   in the Parlor
 

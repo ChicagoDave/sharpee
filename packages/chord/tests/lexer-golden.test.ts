@@ -7,7 +7,7 @@
  * conversation surface (ADR-320: manner, greetings, exchanges, initiative,
  * conversation threads) in `conversation-surface.story`, plus the 3.4.0–3.6.0
  * presence, duration, and chapters surface (ADR-325 timers, ADR-326 move
- * destinations, regions with a landing, `proper`, `, one-way`, `{bare}`,
+ * destinations, regions with a landing, `, one-way`, `{bare}`,
  * ADR-329 D10 goal steps, the ADR-327 player role, ADR-330 chapters) in
  * `presence-and-chapters-surface.story`, plus the 4.0.0 region surface
  * (ADR-360: a `rooms` group, `in the <region>` membership, the plain and
@@ -149,7 +149,8 @@ describe('ADR-258 D7 — lexer golden conformance pin', () => {
       'timer reads': /\b[\w-]+ (is \w+|has (started|expired))\b/,
       'region landing': /^ {2}landing /m,
       'set landing': /^ {4}set .+ landing to /m,
-      'proper': /^ {2}a person, proper$/m,
+      'a name with no article': /^create [A-Z]/m,
+      'a route section': /^ {2}route$/m,
       'pronouns': /^ {2}pronouns he$/m,
       'one-way exit': /^ {2}\w+ to .+, one-way$/m,
       'move offstage / here': /^ {4}move .+ (offstage|here)$/m,
@@ -207,7 +208,7 @@ describe('ADR-258 D7 — lexer golden conformance pin', () => {
       'singular of': /, singular of \w+$/m,
       'a door, singular': /^ {2}a door, singular$/m,
       // ADR-410: aka words ride the head line, of a block and of a group.
-      'aka words on the create line': /^create the [\w ]+ aka [\w ,']+$/m,
+      'aka words on the create line': /^create (?:the|an?|some) [\w ]+ aka [\w ,']+$/m,
       'aka words on a rooms group line': /^ {2}rooms \w+ \d+ to \d+ aka .+$/m,
       'claims needs line': /^ {2}needs (rooms|things|verbs): /m,
       'claim head': /^ {2}claim .+$/m,

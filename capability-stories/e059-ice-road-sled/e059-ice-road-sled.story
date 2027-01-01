@@ -73,7 +73,7 @@ create the Lamp House
   anybody's grandmother. The walls are black with it. Quay Street is south,
   down the worn step.
 
-create the Hallin lamp aka great lamp, cage
+create a Hallin lamp aka great lamp, cage
   a thing, singular, scenery
   in the Lamp House
 
@@ -90,7 +90,7 @@ create Quay Street
   by the noise. The sledge shed stands open to the east. South, the street
   tips down to the slipway, and the Lamp House is north.
 
-create the shuttered houses aka shutters
+create some shuttered houses aka shutters
   a thing, plural of shuttered house, scenery
   in the Quay Street
 
@@ -102,14 +102,14 @@ create the Kennels
   Straw, steam, and thirty dogs lying nose to tail. Harness hangs on one
   wall in loops. The street is back to the east.
 
-create the harness aka loops
+create a harness aka loops
   a thing, singular, scenery
   in the Kennels
 
   Good walrus hide, mended often. It is the keeper's business and nobody
   else's.
 
-create the bone goggles aka goggles
+create some bone goggles aka goggles
   a thing, plural of goggle, wearable
   in the Kennels
 
@@ -154,7 +154,7 @@ define trait sled-dog
     phrase dog-patted
 
 create Brindle
-  a thing, singular, proper, sled-dog
+  a thing, singular, sled-dog
   in the Kennels
 
   The biggest of them, striped like firewood.
@@ -163,7 +163,7 @@ create Brindle
     Brindle leans on you until you have to move your feet.
 
 create Smoke
-  a thing, singular, proper, sled-dog
+  a thing, singular, sled-dog
   in the Kennels
 
   Grey, thin, and quick.
@@ -172,7 +172,7 @@ create Smoke
     Smoke lets you touch the top of her head once, and then is somewhere else.
 
 create Tallow aka lead dog, dog
-  a person, proper, sled-dog
+  a person, sled-dog
   pronouns she
   in the Kennels
   mood calm
@@ -196,7 +196,7 @@ create the Sledge Shed
   on the player going
     refuse when the player is in the sled and the sled is resting: no-dogs
 
-create the sled aka sledge
+create a sled aka sledge
   a vehicle, singular, scenery, unlisted
   in the Sledge Shed
   movement: streets
@@ -228,7 +228,7 @@ create the sled aka sledge
   on the player exiting
     refuse when open-pan: stay-on
 
-create the oil cask aka cask, oil, barrel
+create an oil cask aka cask, oil, barrel
   a thing, singular, pourable
   in the Sledge Shed
 
@@ -237,7 +237,7 @@ create the oil cask aka cask, oil, barrel
   phrase present while the oil cask is in the sled:
     The oil cask is roped down amidships.
 
-create the net anchor aka anchor, iron
+create a net anchor aka anchor, iron
   a thing, singular
   in the Sledge Shed
 
@@ -251,14 +251,14 @@ create the net anchor aka anchor, iron
   phrase present while the net anchor is in the sled:
     The iron anchor sits over the back runners and presses them into the snow.
 
-create the dried fish aka fish
+create a dried fish aka fish
   a thing, singular of dried fishes, edible with nutrition 70
   in the Sledge Shed
 
   Split cod, hard as a shingle.
 
 create Sessa aka lead driver
-  a person, proper
+  a person
   pronouns she
   in the Sledge Shed
   mood calm
@@ -301,7 +301,7 @@ define topics for Sessa
   about "the staff", "the sounding staff", "listening": phrase sessa-on-staff
   about "ostrey": phrase sessa-on-ostrey
 
-create the sounding staff aka staff
+create a sounding staff aka staff
   a thing, singular of sounding staffs
 
   Seven feet of ash with a horn tip.
@@ -316,7 +316,7 @@ define topics for Tallow
     move the team to the sled
     phrase tallow-asked
 
-create the team aka dogs, eight dogs, tallow, lead dog
+create some team aka dogs, eight dogs, tallow, lead dog
   a thing, plural of dog, sled-dog
 
   Eight dogs, breathing all at once. Tallow is in front, with one torn ear up.
@@ -348,7 +348,7 @@ create Shore Ice
   Grey ice, heaped where the tide has worked it. A line of flags starts here
   and goes south across the Long Pan until the eye gives out.
 
-create the flags aka flag, line
+create some flags aka flag, line
   a thing, plural, scenery
   in the Shore Ice and the Stretch 1 and the Stretch 2 and the Stretch 3 and the Stretch 4 and the Stretch 5 and the Stretch 6
 
@@ -390,7 +390,7 @@ create the Stretch 3
   on the player going
     refuse when the player is not in the sled: dogs-would-go
 
-create the white ice aka ice
+create a white ice aka ice
   a thing, singular, scenery
   in the Long Pan
 
@@ -425,7 +425,7 @@ create the Ridge Top
     once a town with a light in it. A hut squats to the east. In front of the
     runners the ridge falls away south in one long polished slope.
 
-create the slope aka polished slope
+create a slope aka polished slope
   a thing, singular, scenery
   in the Ridge Top and the Glass
 
@@ -441,13 +441,13 @@ create the Ridge Hut
   One room, one bench, and a hearth that nobody has lit. Drivers leave things
   here for other drivers. The door is west.
 
-create the bench
+create a bench
   a supporter, singular, scenery
   in the Ridge Hut
 
   A split log.
 
-create the tally stick aka tally, stick
+create a tally stick aka tally, stick
   a thing, singular
   on the bench
 
@@ -455,13 +455,13 @@ create the tally stick aka tally, stick
   every day of the dark: six of them, and the last still has a white edge.
   Somebody left Ostrey alive three days ago and got this far.
 
-create the parcel of seal fat aka fat, seal fat, parcel
+create a parcel of seal fat aka fat, seal fat, parcel
   a thing, singular of parcels of seal fat, edible with nutrition 70
   on the bench
 
   A grey lump in a twist of gut. It tastes of lamp.
 
-create the peat brick aka peat
+create a peat brick aka peat
   a thing, singular
   on the bench
 
@@ -508,7 +508,7 @@ create the Marrow's Camp
     phrase marrow-says-it
 
 create Marrow aka trader
-  a person, proper
+  a person
   pronouns he
   in the Marrow's Camp
   mood calm
@@ -548,7 +548,7 @@ define topics for Marrow
     change Marrow to grasping when Marrow is hardened
 
 create Pell aka boy
-  a person, proper
+  a person
   pronouns he
   in the Marrow's Camp
   mood calm
@@ -559,7 +559,7 @@ create Pell aka boy
 define topics for Pell
   about "ostrey", "his sister", "marrow": phrase pell-on-ostrey
 
-create the long boards aka boards, planks
+create some long boards aka boards, planks
   a thing, plural of long board, scenery, spanning
   in the Marrow's Camp
   states: stacked, laid
@@ -610,7 +610,7 @@ create the Near Lip
   loose cake of ice lies in the gap, so close to both sides that it looks like
   a step. The Glass is north.
 
-create the crack
+create a crack
   a thing, singular, scenery
   in the Near Lip and the Far Lip
 
@@ -688,7 +688,7 @@ create the Net Cellar
   go up.
 
 create Ansa aka lamp keeper
-  a person, proper
+  a person
   pronouns she
   in the Net Cellar
   mood calm
@@ -713,7 +713,7 @@ define greetings for Ansa
 define topics for Ansa
   about "the lamp", "the wick", "ostrey", "the dark", "the fire": phrase ansa-speaks
 
-create the wick
+create a wick
   a thing, singular
 
   A plait of cotton as thick as your thumb, warm from her body.
@@ -724,7 +724,7 @@ create the Dark Lamp House
   The same walls as at Hallin, and the same iron cage. It is as cold as the
   inside of a bell. The square is east.
 
-create the Ostrey lamp aka lamp, great lamp, bowl, clip
+create an Ostrey lamp aka lamp, great lamp, bowl, clip
   a container, singular, scenery, light-source, starts unlit
   in the Dark Lamp House
   states: dry, filled
@@ -760,7 +760,7 @@ define action pouring
   otherwise refuse cannot-pour
 
 create Uluk aka fire carrier
-  a person, proper, open-inventory
+  a person, open-inventory
   pronouns he
   in the Lamp House
   mood anxious
@@ -814,7 +814,7 @@ define initiative for Uluk
   on silence, when the fire pot is open:
     phrase uluk-mutters
 
-create the live coal aka coal, ember
+create a live coal aka coal, ember
   a thing, singular, scenery
   in the fire pot
 
@@ -829,7 +829,7 @@ create the live coal aka coal, ember
   on the player taking, touching, showing
     refuse coal-stays
 
-create the fire pot aka pot, clay pot
+create a fire pot aka pot, clay pot
   a container, singular, openable, starts open, light-source, starts lit
   holds 2
   states, reversible: bright, low, dead
@@ -867,163 +867,163 @@ create the fire pot aka pot, clay pot
         change the fire pot to dead
         lose fire-lost
 
-create the worn step aka step
+create a worn step aka step
   a thing, singular, scenery
   in the Lamp House
 
   Hollowed by three hundred years of the same boots.
 
-create the black walls aka walls, soot
+create some black walls aka walls, soot
   a thing, plural of black wall, scenery
   in the Lamp House
 
   Lamp-black, as thick as a coat. Children are told not to write their names in it, and have.
 
-create the packed snow aka snow, street
+create a packed snow aka snow, street
   a thing, singular of packed snows, scenery
   in the Quay Street
 
   Polished by runners. You can see your own sled's track from last week.
 
-create the straw aka steam
+create a straw aka steam
   a thing, singular, scenery
   in the Kennels
 
   Deep, warm, and moving slightly.
 
-create the kennel dogs aka dogs, thirty dogs, team
+create some kennel dogs aka dogs, thirty dogs, team
   a thing, plural of kennel dog, scenery, sled-dog
   in the Kennels
 
   They open one eye each, and shut it.
 
-create the beams aka beam, rafters, smoke
+create some beams aka beam, rafters, smoke
   a thing, plural of beam, scenery
   in the Sledge Shed
 
   Ship's timbers, from some ship.
 
-create the strap aka peg
+create a strap aka peg
   a thing, singular, scenery
   in the Sledge Shed
 
   A harness strap on a peg. It has been mended already.
 
-create the slipway planks aka planks, ribs
+create some slipway planks aka planks, ribs
   a thing, plural of slipway plank, scenery
   in the Slipway
 
   Greased with seal fat under the snow.
 
-create the frozen sea aka sea, ice
+create a frozen sea aka sea, ice
   a thing, singular, scenery
   in the Slipway
 
   It goes to the edge of the sky, and it makes small noises.
 
-create the grey ice aka ice, tide
+create a grey ice aka ice, tide
   a thing, singular of grey ices, scenery
   in the Shore Ice
 
   Rotten with salt at the edge and sound further out.
 
-create the wall of blocks aka wall, blocks, ice, sled road
+create a wall of blocks aka wall, blocks, ice, sled road
   a thing, singular of walls of blocks, scenery
   in the Ridge Foot
 
   Blocks as big as carts, blue on the broken sides.
 
-create the sod hut aka hut
+create a sod hut aka hut
   a thing, singular, scenery
   in the Ridge Top
 
   It has a door in it, and no window, and it is still standing.
 
-create the black notch aka notch, ostrey, sky
+create a black notch aka notch, ostrey, sky
   a thing, singular of black notches, scenery
   in the Ridge Top
 
   You look at the place where the light should be until your eyes invent one.
 
-create the hearth
+create a hearth
   a thing, singular, scenery
   in the Ridge Hut
 
   Swept clean. Somebody burned the last of the wood and left the peat.
 
-create the black glass aka ice, bubbles, glass
+create a black glass aka ice, bubbles, glass
   a thing, singular of black glasses, scenery
   in the Glass
 
   Under the ice it goes down and down, and it is night there too.
 
-create the tent aka trader's tent
+create a tent aka trader's tent
   a thing, singular, scenery
   in the Glass
 
   Hides over whale rib. A thread of smoke goes up from it.
 
-create the stove
+create a stove
   a thing, singular, scenery
   in the Marrow's Camp
 
   An iron belly on three legs, with a pan of something on top.
 
-create the bales aka bale, nails, hides
+create some bales aka bale, nails, hides
   a thing, plural of bale, scenery
   in the Marrow's Camp
 
   Hides, nails and needles, roped so that they could be on a sled in ten minutes.
 
-create the cake of ice aka cake, floe, step
+create a cake of ice aka cake, floe, step
   a thing, singular of cakes of ice, scenery
   in the Near Lip
 
   Flat, white, and the size of a room. It turns a little as you look at it.
 
-create the berg aka cleft
+create a berg aka cleft
   a thing, singular, scenery
   in the Far Lip
 
   It is aground, and leaning, and the wind has carved a doorway into it.
 
-create the frozen boats aka boats, moorings
+create some frozen boats aka boats, moorings
   a thing, plural of frozen boat, scenery
   in the Harbour Ice
 
   The names on them have been painted fresh, last summer, by people who meant to use them.
 
-create the houses aka doors, roofs, town
+create some houses aka doors, roofs, town
   a thing, plural of house, scenery
   in the Harbour Ice
 
   Shut, and dark, and drifted to the sills.
 
-create the trodden path aka path
+create a trodden path aka path
   a thing, singular, scenery
   in the Ostrey Square
 
   Small boots and large ones, going out and coming back.
 
-create the hatch aka steps, well
+create a hatch aka steps, well
   a thing, singular of hatches, scenery
   in the Ostrey Square
 
   A net-store hatch, with rags stuffed round the edge to keep the warmth in.
 
-create the townspeople aka people, thirty people, faces
+create some townspeople aka people, thirty people, faces
   a thing, plural of townsperson, scenery
   in the Net Cellar
 
   They look back at you. One of the children has your sort of nose.
 
-create the nets aka net
+create some nets aka net
   a thing, plural of net, scenery
   in the Net Cellar
 
   Herring nets, hung double, to keep the cold off.
 
-create the iron cage aka walls, cage
+create an iron cage aka walls, cage
   a thing, singular, scenery
   in the Dark Lamp House
 

@@ -27,31 +27,31 @@ create the Refectory
 
   A long room.
 
-create the candles aka prickets
+create some candles aka prickets
   a thing, scenery, plural
   in the Refectory
 
   Tallow candles.
 
-create the mouse
+create a mouse
   a thing, singular of mice
   in the Refectory
 
   A mouse.
 
-create the red button
+create a red button
   a thing, singular
   in the Refectory
 
   A red button.
 
-create the blue button
+create a blue button
   a thing, singular
   in the Refectory
 
   A blue button.
 
-create the control panel aka brass buttons
+create a control panel aka brass buttons
   a thing, singular
   in the Refectory
 

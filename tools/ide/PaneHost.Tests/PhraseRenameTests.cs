@@ -338,7 +338,7 @@ public sealed class PhraseRenameTests : IDisposable
             Assert.Contains(say, text, StringComparison.Ordinal);
             File.WriteAllText(project.StoryFile, text.Replace(say,
                 "    say:\n      phrase pell-hum when Mr Pell is not interrupted\n      hold their tongue\n", StringComparison.Ordinal)
-                + "\ncreate Ada Finch\n  a person, proper\n  in the Shop\n  interrupts Mr Pell:\n    phrase pell-sorts\n\n  A customer.\n");
+                + "\ncreate Ada Finch\n  a person\n  in the Shop\n  interrupts Mr Pell:\n    phrase pell-sorts\n\n  A customer.\n");
         });
 
     [Fact]

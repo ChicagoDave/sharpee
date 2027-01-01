@@ -10,13 +10,13 @@ create the Garden
   first time
     You smell it before you see it: wet earth, a hundred and sixty years from the nearest field. Rows of beans and tomatoes and one pear tree in a tub stand under lamps that never go down. The Potting Room is north, the Seed Store is east, and the spine is west.
 
-create the pear tree aka tree, pear
+create a pear tree aka tree, pear
   a thing, singular, scenery
   in the Garden
 
   It is forty years old and has never dropped its leaves. The edges of them are brown.
 
-create the garden lamps
+create some garden lamps
   a thing, plural, scenery
   in the Garden
 
@@ -36,7 +36,7 @@ define phrase lamps-by-day while not garden-dark
 define phrase lamps-by-night while garden-dark
   They tick as they cool.
 
-create the bean rows aka beans, tomatoes, rows, plants
+create some bean rows aka beans, tomatoes, rows, plants
   a thing, plural, scenery
   in the Garden
 
@@ -47,25 +47,25 @@ create the Potting Room
 
   A bench, a tap, and a stack of clay pots. The Garden is south.
 
-create the potting bench aka bench
+create a potting bench aka bench
   a supporter, singular of potting benches, scenery
   in the Potting Room
 
   Scrubbed wood, the only wood on board.
 
-create the clay pots
+create some clay pots
   a thing, plural, scenery
   in the Potting Room
 
   Stacked by size. The machine stacks by size.
 
-create the tap
+create a tap
   a thing, singular, scenery
   in the Potting Room
 
   It drips once every nine seconds.
 
-create the cut tomato aka tomato
+create a cut tomato aka tomato
   a thing, singular of cut tomatoes, edible, trace
   on the potting bench
 
@@ -79,13 +79,13 @@ create the Seed Store
 
   Drawers of seed from floor to ceiling, each with a drawn label, for a place nobody has seen. The Garden is west.
 
-create the seed drawers aka drawers, labels
+create some seed drawers aka drawers, labels
   a thing, plural, scenery
   in the Seed Store
 
   Barley. Flax. Apple, six kinds. Somebody has written on one label, in pencil, [em:sorry, I took two].
 
-create the paper packet aka packet, seeds
+create a paper packet aka packet, seeds
   a thing, singular
   in the Seed Store
 

@@ -14,13 +14,13 @@ create the Hall of Waiting
 
   A long hall of plain benches, and the dead sit on them in rows with their hands on their knees. Nobody speaks. A small trial balance stands on a post by the wall, for those who would rather know. Doorways lead west and east, the reeds are north, and the green gate is south.
 
-create the dead aka crowd, rows, people, benches
+create some dead aka crowd, rows, people, benches
   a thing, plural of dead one, scenery
   in the Hall of Waiting
 
   Farmers, mostly. A few of them look at you, look again, and move along the bench.
 
-create the trial balance aka balance, post, scale
+create a trial balance aka balance, post, scale
   a supporter, singular, scenery
   in the Hall of Waiting
   holds 1
@@ -33,13 +33,13 @@ create the Bakehouse That Was
 
   You remember this place with a roof. The oven has been broken up for its bricks, and there is a clean square on the floor where the kneading trough used to stand. The hall is east.
 
-create the oven aka bricks
+create an oven aka bricks
   a thing, singular, scenery
   in the Bakehouse That Was
 
   You valued it at nine measures of barley. He told you that the debt was paid. You found the receipt a year later, in your own hand, behind a shelf, and you put it back behind the shelf.
 
-create the clean square aka floor, trough
+create a clean square aka floor, trough
   a thing, singular, scenery
   in the Bakehouse That Was
 
@@ -55,7 +55,7 @@ create the Street of Accusers
 
   A street of shut doors, and behind every one of them somebody is telling somebody else about you. The granary is north and the threshing floor east. A path goes south to a field, and a lane goes southeast to a yard you would rather not look at. The hall is west.
 
-create the shut doors aka voices, voice
+create some shut doors aka voices, voice
   a thing, plural, scenery
   in the Street of Accusers
 
@@ -67,7 +67,7 @@ create the Granary
 
   Whitewashed bins stand along the wall like eggs in a box. They are all empty but one, and that one has your seal on it. The street is south.
 
-create the sealed bin aka bin, bins
+create a sealed bin aka bin, bins
   a container, singular, scenery, openable, starts closed
   in the Granary
 
@@ -76,7 +76,7 @@ create the sealed bin aka bin, bins
   on the player opening
     the clay seal must be broken: seal-holds
 
-create the clay seal aka seal, cord, clay
+create a clay seal aka seal, cord, clay
   a thing, singular, scenery, breakable
   in the Granary
 
@@ -85,7 +85,7 @@ create the clay seal aka seal, cord, clay
   after the player breaking
     phrase seal-snaps
 
-create the sack of seed corn aka sack, seed corn, corn, seed, grain
+create a sack of seed corn aka sack, seed corn, corn, seed, grain
   a thing, singular of sacks of seed corn, not-for-eating
   in the sealed bin
 
@@ -106,19 +106,19 @@ create the Widow's Yard
 
   A swept yard with a quern in it, and beside the quern a tall jar with nothing in it. Someone has kept it all very clean, since there was nothing else to do. The street is northwest.
 
-create the swept yard aka yard, dust
+create a swept yard aka yard, dust
   a thing, singular, scenery
   in the Widow's Yard
 
   You can see the marks of the broom.
 
-create the quern aka millstone
+create a quern aka millstone
   a thing, singular, scenery
   in the Widow's Yard
 
   The stone is worn into a saddle by one woman's knees and one woman's hands. It is dry.
 
-create the storage jar aka jar, clay jar
+create a storage jar aka jar, clay jar
   a container, singular, scenery
   in the Widow's Yard
   states: swept-out, filled
@@ -137,13 +137,13 @@ create the Threshing Floor
 
   A round floor of beaten earth on a rise, where the wind would be if there were any. Your own grain balance stands in the middle of it, just as you used to set it up. The street is west.
 
-create the beaten earth aka floor, earth, rise
+create a beaten earth aka floor, earth, rise
   a thing, singular of beaten earths, scenery
   in the Threshing Floor
 
   It is swept clean. You used to stand just here, with a list.
 
-create the grain balance aka balance, pan, beam, scale
+create a grain balance aka balance, pan, beam, scale
   a supporter, singular, scenery
   in the Threshing Floor
   holds 1
@@ -154,7 +154,7 @@ create the grain balance aka balance, pan, beam, scale
   after the player putting the false weight
     phrase false-again
 
-create the false weight
+create a false weight
   a thing, singular, not-for-eating
   on the grain balance
 
@@ -166,19 +166,19 @@ create the Moved Field
 
   A strip of black earth beside a dry channel. A boundary stone stands well inside it, and ten paces away there is a square hole in the ground, just the size of the stone. The street is north.
 
-create the black earth aka earth, field, strip, channel, soil
+create a black earth aka earth, field, strip, channel, soil
   a thing, singular of black earths, scenery
   in the Moved Field
 
   Good silt, a hand deep. You had it assessed as if it were two.
 
-create the hole aka socket
+create a hole aka socket
   a thing, singular, scenery
   in the Moved Field
 
   A square socket, cut for the stone by the present owner's great-grandfather. Nothing has grown in the ten paces between. Nobody was sure whose they were.
 
-create the boundary stone aka stone, marker
+create a boundary stone aka stone, marker
   a thing, singular, scenery, liftable-by-servants
   in the Moved Field
   states: misplaced, restored

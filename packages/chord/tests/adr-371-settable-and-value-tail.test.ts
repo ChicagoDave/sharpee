@@ -47,13 +47,13 @@ function ir(source: string): StoryIR {
 
 describe('flammable (ADR-371 D2)', () => {
   it('requires exactly one burning implementation, as cuttable does', () => {
-    expect(codes(story(`create the letter
+    expect(codes(story(`create a letter
   a thing, singular, flammable
   in the Cockpit
 
   A letter.
 `))).toContain('analysis.gerund-implementation');
-    expect(codes(story(`create the letter
+    expect(codes(story(`create a letter
   a thing, singular, flammable
   in the Cockpit
 
@@ -65,13 +65,13 @@ describe('flammable (ADR-371 D2)', () => {
   });
 
   it('carries `with the <tool>` as its single-entity value', () => {
-    const compiled = ir(story(`create the torch
+    const compiled = ir(story(`create a torch
   a thing, singular
   in the Cockpit
 
   A torch.
 
-create the letter
+create a letter
   a thing, singular, flammable with the torch
   in the Cockpit
 
@@ -88,7 +88,7 @@ create the letter
 
 describe('settable (ADR-371 D3)', () => {
   it('needs a states line', () => {
-    expect(codes(story(`create the dial
+    expect(codes(story(`create a dial
   a thing, singular, settable
   in the Cockpit
 
@@ -97,7 +97,7 @@ describe('settable (ADR-371 D3)', () => {
   });
 
   it('needs the states to be reversible', () => {
-    expect(codes(story(`create the dial
+    expect(codes(story(`create a dial
   a thing, singular, settable
   in the Cockpit
   states: low, high
@@ -107,7 +107,7 @@ describe('settable (ADR-371 D3)', () => {
   });
 
   it('compiles with reversible states and lowers to nothing but the adjective', () => {
-    const compiled = ir(story(`create the dial
+    const compiled = ir(story(`create a dial
   a thing, singular, settable
   in the Cockpit
   states, reversible: low, medium, high
@@ -122,7 +122,7 @@ describe('settable (ADR-371 D3)', () => {
 });
 
 describe('the `to <value>` head tail (ADR-371 D4)', () => {
-  const dial = (clauses: string) => story(`create the dial
+  const dial = (clauses: string) => story(`create a dial
   a thing, singular, settable
   in the Cockpit
   states, reversible: low, medium, high

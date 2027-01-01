@@ -79,7 +79,7 @@ create the Hall
 
   A hall.
 
-create the notice
+create a notice
   a thing, singular
   in the Hall
 

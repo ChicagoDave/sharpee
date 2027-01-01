@@ -5,7 +5,7 @@ story
   id: gate-5
   story-version: 0.0.1
 
-create the box
+create a box
   a thing, singular
   states: shut, open
 

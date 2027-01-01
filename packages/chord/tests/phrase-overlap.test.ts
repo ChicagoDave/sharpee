@@ -42,7 +42,7 @@ create the porter
   states: sober, drunk
   mood calm
 
-create the sword
+create a sword
   a thing, singular
   in the Lodge
 

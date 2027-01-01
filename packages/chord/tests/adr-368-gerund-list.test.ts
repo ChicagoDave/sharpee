@@ -59,7 +59,7 @@ create Jack
 ${s.jack ?? ''}
   Jack.
 
-create the sword
+create a sword
   a thing, singular
   in the Hall
 ${s.sword ?? ''}

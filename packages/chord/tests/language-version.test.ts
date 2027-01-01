@@ -353,7 +353,7 @@ const PINNED = {
   // bodies as indented blocks. Breaking: every `end` line is refused
   // (`parse.removed-end-line`). The number moves at the publish of ADR-423's
   // build, so this is the 4.5.0 pin re-recorded.
-  ebnfSha256: '7ac04bc33f4c55afab5a06a8772cb1dd7167b6adeb6c0eac2fa3db6bcbf3cb4c',
+  ebnfSha256: '12fce53c3cf3d50eb042d730684236f222fc638ea7b603e025bd90fb527aefaf',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

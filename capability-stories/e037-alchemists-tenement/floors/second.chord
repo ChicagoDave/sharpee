@@ -12,13 +12,13 @@ create the Second Landing
 
   Felix's door is west, with a note pinned to it. East, the door of Flat 4 stands open on a smell of toast. Stairs go up and down.
 
-create the note
+create a note
   a thing, singular, scenery, readable with text "Sorry! In but not up to it. It isn't locked. Sorry. F."
   in the Second Landing
 
   A small note in small writing, pinned to the west door.
 
-create the scratched door aka west door, Felix's door
+create a scratched door aka west door, Felix's door
   a door, singular
 
   A plain door, a little scratched at the bottom, as if by claws.
@@ -39,25 +39,25 @@ create Felix's Room
   phrase detail while Felix is perched and Felix is in Felix's Room:
     A grey pigeon in a very small tie is standing on the windowsill with his chest out.
 
-create the wardrobe
+create a wardrobe
   a thing, singular, scenery
   in the Felix's Room
 
   Very tall. There are small claw marks along the top.
 
-create the bed aka chair
+create a bed aka chair
   a thing, singular, scenery
   in the Felix's Room
 
   Narrow, and neatly made. The one chair beside it has a perch-worn back.
 
-create the glass door
+create a glass door
   a thing, singular, scenery
   in the Felix's Room and the Felix's Balcony
 
   It is always on the latch, in case somebody has to leave by it suddenly.
 
-create the windowsill aka sill, fluff
+create a windowsill aka sill, fluff
   a thing, singular, scenery
   in the Felix's Room
 
@@ -69,7 +69,7 @@ create Felix's sink aka basin, sink
 
   A small enamel sink under the window.
 
-create the books aka piles, book
+create some books aka piles, book
   a thing, plural, scenery
   in the Felix's Room
 
@@ -81,7 +81,7 @@ create Felix's Balcony
 
   Just big enough for one person, or a great many pigeons. The courtyard is a long way down. The room is south.
 
-create the railing
+create a railing
   a thing, singular, scenery
   in the Felix's Balcony
 
@@ -94,13 +94,13 @@ create Ola's Kitchen
 
   A small bright kitchen. A rota on the fridge shows that Ola's mother works nights at the hospital and sleeps in the day. A door covered in stickers leads north, and the landing is west.
 
-create the rota aka fridge
+create a rota aka fridge
   a thing, singular, scenery, readable with text "Nights, all week. Meetings: Ola has my vote. Be sensible. Mum x"
   in the Ola's Kitchen
 
   Nights, all week. At the bottom: "Meetings: Ola has my vote. Be sensible. Mum x"
 
-create the stickers aka sticker
+create some stickers aka sticker
   a thing, plural, scenery
   in the Ola's Kitchen
 
@@ -112,19 +112,19 @@ create Ola's Bedroom
 
   Planets turn slowly under the ceiling, without strings. A desk is covered with very neat notes. The kitchen is south.
 
-create the planets aka planet
+create some planets aka planet
   a thing, plural, scenery
   in the Ola's Bedroom
 
   Eight of them, going round at the proper speeds. She has put Pluto back.
 
-create the small desk aka desk
+create a small desk aka desk
   a supporter, singular, scenery
   in the Ola's Bedroom
 
   Covered in notes, in order of importance.
 
-create the notes
+create some notes
   a thing, plural of notes page, scenery, readable with text "To make them go quiet: something to SCOUR, something to SWEETEN, something FREELY GIVEN. Any order. Bucket."
   in the Ola's Bedroom
 

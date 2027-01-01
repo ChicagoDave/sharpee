@@ -39,45 +39,45 @@ create the Yard
 
   A yard.
 
-create the bell
+create a bell
   a thing, singular
   in the Cellar
 
   A bell.
 
-create the vase
+create a vase
   a thing, singular
   in the Cellar
 
   A vase.
 
-create the chest
+create a chest
   a container, singular, openable
   in the Cellar
 
   A chest.
 
 create Vey
-  a person, proper, passive, night-vision
+  a person, passive, night-vision
   in the Cellar
 
   Vey.
 
 create Orrin
-  a person, proper, passive, listener
+  a person, passive, listener
   in the Cellar
   mood calm
 
   Orrin.
 
 create Brannoc
-  a person, proper, passive, listener
+  a person, passive, listener
   in the Yard
   mood calm
 
   Brannoc.
 
-create the intercom
+create an intercom
   a thing, singular, scenery
   in the Cellar
 

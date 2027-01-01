@@ -106,33 +106,33 @@ create the Yard
 
   A yard.
 
-create the vine
+create a vine
   a thing, singular, prunable
   scenery
   in the Yard
 
   A vine.
 
-create the rose
+create a rose
   a thing, singular, prunable
   scenery
   in the Yard
 
   A rose.
 
-create the locket
+create a locket
   a thing, singular
   in the Yard
 
   A locket.
 
-create the shears
+create a shears
   a thing, singular
   in the Yard
 
   Shears.
 
-create the lever
+create a lever
   a thing, singular, scenery
   in the Yard
 
@@ -498,7 +498,7 @@ create Alex
   You.
 
 create Bram
-  a person, proper
+  a person
   in the Hall
 
   Bram.
@@ -532,7 +532,7 @@ create the Hall
   A hall.
 
 create Orrin
-  a person, proper
+  a person
   in the Hall
   mood calm
 

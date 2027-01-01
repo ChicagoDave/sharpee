@@ -36,19 +36,19 @@ create the Stall
 
   A stall.
 
-create the pyramid display
+create a pyramid display
   a supporter, singular, scenery
   in the Stall
 
   A display.
 
-create the cheese
+create a cheese
   a thing, singular
   on the pyramid display
 
   A cheese.
 
-create the fuse
+create a fuse
   a thing, singular, scenery
   cuttable with the shears
   in the Yard
@@ -60,14 +60,14 @@ create the fuse
     change the fuse to cut
     phrase fuse-cut-through
 
-create the shears
+create a shears
   a thing, singular
   in the Yard
 
   Shears.
 
 create Kemp
-  a person, proper, impulsive
+  a person, impulsive
   in the Yard
   mood cheerful
   temperament desire over fear
@@ -121,7 +121,7 @@ define phrase kemp-weather-done
   "Enough of weather," says Kemp.
 
 create Jack
-  a person, proper
+  a person
   playable
   starts in the Yard
 

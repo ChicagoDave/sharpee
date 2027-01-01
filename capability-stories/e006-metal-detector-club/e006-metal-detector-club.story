@@ -238,7 +238,7 @@ create the Hall Porch aka porch
   other. The rule about boots is older than the hall. The hall is north and
   the green is south.
 
-create the boot rack aka rack, tape, strip of tape
+create a boot rack aka rack, tape, strip of tape
   a supporter, singular, scenery
   in the Hall Porch
 
@@ -247,48 +247,48 @@ create the boot rack aka rack, tape, strip of tape
   has made you a strip of tape yet.
 
 create Pauline's boots
-  a thing, plural, proper, scenery, porch-boots
+  a thing, plural, scenery, porch-boots
   in the Hall Porch
 
   Lace-up walking boots, white with chalk to the third eyelet. The chalk is
   up on the downs, a long way from any gate of Tam's.
 
 create Reverend Oduya's boots aka Reverend's boots, vicar's boots
-  a thing, plural, proper, scenery, porch-boots
+  a thing, plural, scenery, porch-boots
   in the Hall Porch
 
   Old army boots, black with crumbly churchyard soil. There are grass
   clippings in the laces.
 
 create Nesta's boots aka pink wellingtons, wellies
-  a thing, plural, proper, scenery, porch-boots
+  a thing, plural, scenery, porch-boots
   in the Hall Porch
 
   Pink wellingtons with blue clay on them. The soles are quite smooth, and
   have been for years.
 
 create Gwyn's boots
-  a thing, plural, proper, scenery, porch-boots
+  a thing, plural, scenery, porch-boots
   in the Hall Porch
 
   Green wellingtons with blue clay up to the ankle. When you tip one over,
   there is a bottle top wedged hard into the left heel, crimped edge out.
 
-create the notice board aka board, notices, rota, tortoise
+create a notice board aka board, notices, rota, tortoise
   a supporter, singular, scenery
   in the Hall Porch
 
   A rota for the hoover, a card about a lost tortoise, and one drawing pin
   holding up the note.
 
-create the note
+create a note
   a thing, singular, readable with text "SORRY. IT IS BACK IN THE GROUND."
   on the notice board
 
   Block capitals on the back of a raffle ticket: SORRY. IT IS BACK IN THE
   GROUND. One corner has a thumbprint on it in blue clay, dried hard.
 
-create the club rules aka rules, card
+create some club rules aka rules, card
   a thing, plural, readable with text "1. SHUT THE GATE. 2. FILL THE HOLE. 3. NO KEY WITHOUT SILVER. 4. BOOTS OFF."
   on the notice board
 
@@ -305,7 +305,7 @@ create the Village Hall aka hall
   chairs round the walls. A glass display case stands by itself under the
   clock. The kitchen is east, the committee room west, and the porch south.
 
-create the display case aka case, glass case
+create a display case aka case, glass case
   a container, singular, scenery, transparent, openable, starts closed
   in the Village Hall
   holds 1
@@ -317,19 +317,19 @@ create the display case aka case, glass case
     On the green felt there is a round mark the size of an egg-cup, and no
     cup.
 
-create the badminton court aka court, floor
+create a badminton court aka court, floor
   a thing, singular, scenery
   in the Village Hall
 
   The lines are worn through where people serve.
 
-create the clock
+create a clock
   a thing, singular, scenery
   in the Village Hall
 
   It has said ten to four since the jubilee.
 
-create the stacking chairs aka chairs
+create some stacking chairs aka chairs
   a thing, plural, scenery
   in the Village Hall
 
@@ -342,7 +342,7 @@ create the Kitchen
   A narrow kitchen with a hatch, a steel sink, and a tea urn as big as a
   small boy. The hall is back to the west.
 
-create the tea urn aka urn
+create a tea urn aka urn
   a thing, singular, scenery, switchable, starts off
   in the Kitchen
 
@@ -351,13 +351,13 @@ create the tea urn aka urn
   on the player switching_on, switching_off
     refuse nestas-urn
 
-create the sink aka hatch
+create a sink aka hatch
   a thing, singular, scenery
   in the Kitchen
 
   Clean enough to christen somebody in.
 
-create the mug of tea aka mug, tea
+create a mug of tea aka mug, tea
   a thing, singular of mugs of tea, drinkable
 
   Strong, brown, and hot. The mug says WORLD'S BEST GRANDAD.
@@ -369,20 +369,20 @@ create the Committee Room
   A small cold room with a table, a map of the parish drains, and a steel
   cupboard with three locks, one above another. The hall is east.
 
-create the club table aka table
+create a club table aka table
   a supporter, singular, scenery
   in the Committee Room
 
   Someone has carved a very small detector into one corner.
 
-create the drains map aka drains
+create a drains map aka drains
   a thing, singular, scenery
   in the Committee Room
 
   The parish drains, in four colours. The club knows them well. They all
   beep.
 
-create the steel cupboard aka cupboard
+create a steel cupboard aka cupboard
   a container, singular, scenery, openable, starts closed
   in the Committee Room
 
@@ -398,42 +398,42 @@ create the steel cupboard aka cupboard
   on the player unlocking
     refuse which-lock
 
-create the top lock
+create a top lock
   a thing, singular, scenery, lockable with the brass key, starts locked
   in the Committee Room
 
   A brass lock, polished.
 
-create the middle lock
+create a middle lock
   a thing, singular, scenery, lockable with the iron key, starts locked
   in the Committee Room
 
   An iron lock with a bottle-top scratch beside the keyhole.
 
-create the bottom lock
+create a bottom lock
   a thing, singular, scenery, lockable with the tin key, starts locked
   in the Committee Room
 
   A cheap tin lock, the sort you find on a money box.
 
-create the deep coil aka coil
+create a deep coil aka coil
   a thing, singular, screw-on, club-kit
   in the steel cupboard
 
   A search coil the size of a dustbin lid, wrapped in a towel. It screws on
   to any of the club's detectors, and it hears down past three feet.
 
-create the brass key
+create a brass key
   a thing, singular, club-kit
 
   Polished, with a paper tag: P. CROFT, CHAIR.
 
-create the iron key
+create an iron key
   a thing, singular, club-kit
 
   It is warm, and a bit rusty, and tied to a bottle top.
 
-create the tin key
+create a tin key
   a thing, singular, club-kit
 
   A little tin key on a loop of black cotton.
@@ -450,13 +450,13 @@ create the Village Green aka green
   the nerve to sit on. The hall is north, the bus shelter west, Church Lane
   east, and the farm track goes off south between hedges.
 
-create the pump
+create a pump
   a thing, singular, scenery
   in the Village Green
 
   Painted shut in 1970, and painted again every spring.
 
-create the bench aka brass plate
+create a bench aka brass plate
   a thing, singular, scenery
   in the Village Green
 
@@ -475,19 +475,19 @@ create the Bus Shelter aka shelter
   on the player saying_no while Gwyn is owned-up
     phrase gwyn-stays
 
-create the timetable aka drawing
+create a timetable aka drawing
   a thing, singular, scenery
   in the Bus Shelter
 
   It is quite a good bus.
 
-create the wooden seat aka seat
+create a wooden seat aka seat
   a thing, singular, scenery
   in the Bus Shelter
 
   Worn into one hollow, about the width of Gwyn.
 
-create the biscuit tin aka tin, bottle tops
+create a biscuit tin aka tin, bottle tops
   a thing, singular, scenery
   in the Bus Shelter
 
@@ -502,7 +502,7 @@ create Church Lane
   A lane with a high flint wall on one side and hollyhocks on the other. The
   churchyard gate is north and the green is west.
 
-create the hollyhocks aka flint wall, wall, flowers
+create some hollyhocks aka flint wall, wall, flowers
   a thing, plural, scenery
   in the Church Lane
 
@@ -516,20 +516,20 @@ create the Churchyard
   patches is black and crumbly. The church door is east and the lane is
   south.
 
-create the yew tree aka yew, tree
+create a yew tree aka yew, tree
   a thing, singular, scenery
   in the Churchyard
 
   Older than the church, and in better repair.
 
-create the mower
+create a mower
   a thing, singular, scenery
   in the Churchyard
 
   A petrol mower, ticking as it cools. It has been stopped in the middle of
   a row.
 
-create the gravestones aka stones, soil, grass, grass clippings
+create some gravestones aka stones, soil, grass, grass clippings
   a thing, plural, scenery
   in the Churchyard
 
@@ -542,20 +542,20 @@ create the Church
   Whitewash, cool air and eleven pews. A hymn board still shows last
   Sunday's numbers. The vestry is north and the churchyard is west.
 
-create the hymn board
+create a hymn board
   a thing, singular, scenery
   in the Church
 
   212, 40, 406. The last one has made someone laugh in church, and you can
   guess who.
 
-create the pews
+create some pews
   a thing, plural, scenery
   in the Church
 
   Someone has embroidered a hassock with a metal detector.
 
-create the hassock
+create a hassock
   a thing, singular
   in the Church
 
@@ -568,13 +568,13 @@ create the Vestry
   A cupboard of a room, smelling of candle ends. A tithe map is spread on
   the chest. The church is south.
 
-create the parish chest aka chest
+create a parish chest aka chest
   a supporter, singular, scenery
   in the Vestry
 
   Oak, iron-bound, and empty since the bank opened.
 
-create the tithe map
+create a tithe map
   a thing, singular, readable with text "A PLAN OF THE PARISH OF ADDLESTOCK, WITH THE NATURE OF ITS SOILS."
   on the parish chest
 
@@ -597,7 +597,7 @@ create the Farm Track aka track
   north. A board says PLEASE SHUT THE GATE, and a second board under it says
   I MEAN IT.
 
-create the boards aka sign, signs
+create some boards aka sign, signs
   a thing, plural, scenery
   in the Farm Track
 
@@ -615,7 +615,7 @@ create the Farmyard aka yard
     emit sorry-said
     phrase tam-forgives
 
-create the quad bike aka quad, bike, straw, seat
+create a quad bike aka quad, bike, straw, seat
   a thing, singular, scenery
   in the Farmyard
 
@@ -627,23 +627,23 @@ create the Barn
   Bales to the roof and light coming through the boards in stripes. The yard
   is west.
 
-create the bales aka hay, straw
+create some bales aka hay, straw
   a thing, plural, scenery
   in the Barn
 
   They have been stacked by someone who minds about corners.
 
-create the yard gate
+create a yard gate
   a door, singular, openable, farm-gate
 
   A five-barred gate with a loop of orange twine.
 
-create the middle gate
+create a middle gate
   a door, singular, openable, farm-gate
 
   A steel gate on a long hinge. It swings by itself if you let it.
 
-create the bottom gate aka chain
+create a bottom gate aka chain
   a door, singular, openable, lockable with the gate key, starts locked, farm-gate
 
   An oak gate, grey with age. Withy Bottom is on the other side of it.
@@ -661,13 +661,13 @@ create the Top of Long Acre aka top
   The high end of a barley field, cut to stubble. The ridge is east and the
   dewpond west. The yard gate is north, and the middle gate is south.
 
-create the barley stubble aka stubble, barley
+create a barley stubble aka stubble, barley
   a thing, singular, scenery
   in the Long Acre
 
   It crunches, and it gets in your socks.
 
-create the rooks
+create some rooks
   a thing, plural, scenery
   in the Long Acre
 
@@ -681,13 +681,13 @@ create the Ridge
   bit of pipe. Three furrows look worth a sweep, a left furrow, a middle
   furrow and a right furrow. The rest of the field is west.
 
-create the broken tile aka shell, pipe, oyster shell
+create a broken tile aka shell, pipe, oyster shell
   a thing, singular, scenery
   in the Ridge
 
   People have been dropping things here for two thousand years.
 
-create the left furrow
+create a left furrow
   a thing, singular, scenery, diggable with the trowel, buried-signal with find the horseshoe
   in the Ridge
 
@@ -700,7 +700,7 @@ create the left furrow
   phrase signal-meaning:
     A grunt is iron.
 
-create the middle furrow
+create a middle furrow
   a thing, singular, scenery, diggable with the trowel, buried-signal with find the bottle top
   in the Ridge
 
@@ -714,7 +714,7 @@ create the middle furrow
   phrase signal-meaning:
     A chirp is a bottle top.
 
-create the right furrow
+create a right furrow
   a thing, singular, scenery, diggable with the trowel, buried-signal with find the silver penny
   in the Ridge
 
@@ -729,17 +729,17 @@ create the right furrow
   phrase signal-meaning:
     A clear ring is silver.
 
-create the horseshoe
+create a horseshoe
   a thing, singular
 
   Half of one, and mostly rust.
 
-create the bottle top
+create a bottle top
   a thing, singular
 
   A crimped bottle top from a brewery you have never heard of.
 
-create the silver penny aka penny
+create a silver penny aka penny
   a thing, singular of silver pennies
 
   A silver penny as thin as a leaf, with a long cross on one side and a
@@ -752,7 +752,7 @@ create the Dewpond aka pond
   A round pond lined with straw and chalk. There is a duck. The rest of the
   field is east.
 
-create the duck
+create a duck
   a thing, singular, scenery
   in the Dewpond
 
@@ -766,7 +766,7 @@ create the Ewe Pasture aka pasture
   Short turf, and thirty ewes who all look up at once. The middle gate is
   north, a hurdle pen is east, and a green lane goes on south.
 
-create the ewes aka sheep, ewe
+create some ewes aka sheep, ewe
   a thing, plural of ewe, scenery
   in the Ewe Pasture
 
@@ -777,7 +777,7 @@ create the Hurdle Pen aka pen
 
   A square of wattle hurdles, with a bucket. The pasture is west.
 
-create the bucket aka hurdles
+create a bucket aka hurdles
   a thing, singular, scenery
   in the Hurdle Pen
 
@@ -791,14 +791,14 @@ create the Drove
   gate is south, and the ground in front of it is wet blue clay with one
   good boot print in it.
 
-create the boot print aka print, footprint, blue clay, clay
+create a boot print aka print, footprint, blue clay, clay
   a thing, singular, scenery
   in the Drove
 
   A left boot, heading for Withy Bottom and in a hurry. In the heel there is
   a round mark with a crimped edge, as neat as a stamp.
 
-create the hazels
+create some hazels
   a thing, plural, scenery
   in the Drove
 
@@ -813,7 +813,7 @@ create the Gate End
   Rushes and standing water. Every step brings up blue clay. Willows are
   west, a dead oak is south, and the bottom gate is north.
 
-create the rushes aka clay, blue clay, water
+create some rushes aka clay, blue clay, water
   a thing, plural of rush, scenery
   in the Withy Bottom
 
@@ -827,7 +827,7 @@ create the Willows
   Pollard willows, like a row of fists. The gate end is east and you can
   hear the stream to the south.
 
-create the pollard willows aka willow
+create some pollard willows aka willow
   a thing, plural of pollard willow, scenery
   in the Willows
 
@@ -841,7 +841,7 @@ create the Stream Bank aka bank
   A slow brown stream with cress in it. The willows are north and the oak is
   east.
 
-create the stream aka cress
+create a stream aka cress
   a thing, singular, scenery
   in the Stream Bank
 
@@ -855,7 +855,7 @@ create the Old Oak
   A dead oak, white as a bone, stands on its own. The gate end is north, the
   stream bank west, and there is a hummock to the east.
 
-create the dead oak aka oak
+create a dead oak aka oak
   a thing, singular, scenery
   in the Old Oak
 
@@ -869,7 +869,7 @@ create the Hummock
   A low grassy hump, the only dry place in the field, and as long as a bus.
   From here you cannot see the village lamp. The oak is west.
 
-create the silver cup aka cup
+create a silver cup aka cup
   a thing, singular
   states: buried, found-by-you, found-by-gwyn
 
@@ -884,7 +884,7 @@ create the silver cup aka cup
     win cup-home when the silver cup is found-by-you
     win gwyns-find when the silver cup is found-by-gwyn
 
-create the detector aka loaner, stem, speaker, metal detector
+create a detector aka loaner, stem, speaker, metal detector
   a thing, singular, club-kit
   states: shallow, deep
 
@@ -895,7 +895,7 @@ create the detector aka loaner, stem, speaker, metal detector
   phrase detail while the detector is deep:
     The deep coil is screwed on to the end of it, and it drags at your arm.
 
-create the trowel
+create a trowel
   a thing, singular
 
   New, and far too shiny.
@@ -915,7 +915,7 @@ create the trowel
 ## The members.
 
 create Pauline aka chair, chairwoman
-  a person, proper, suspect
+  a person, suspect
   pronouns she
   in the Village Hall
   mood calm
@@ -946,7 +946,7 @@ create Pauline aka chair, chairwoman
     fill in a form." She writes your name on the clipboard, and underlines
     it.
 
-create the clipboard aka pencil
+create a clipboard aka pencil
   a thing, singular, scenery
   in the Village Hall
 
@@ -981,7 +981,7 @@ define topics for Pauline
   about "reverend", "reverend oduya": phrase pauline-reverend
 
 create Nesta
-  a person, proper, suspect
+  a person, suspect
   pronouns she
   in the Kitchen
   mood cheerful
@@ -1038,7 +1038,7 @@ define topics for Nesta
   about "key", "keys": phrase nesta-keys
 
 create Gwyn
-  a person, proper, guilty, listener
+  a person, guilty, listener
   pronouns he
   in the Bus Shelter
   mood sad
@@ -1110,7 +1110,7 @@ define topics for Gwyn
 define condition gwyn-low: Gwyn is glum or Gwyn is hurt
 
 create Reverend Oduya aka vicar, rev, oduya
-  a person, proper, suspect
+  a person, suspect
   pronouns he
   in the Churchyard
   mood anxious
@@ -1158,7 +1158,7 @@ define topics for Reverend Oduya
   about "boots", "mud", "his boots": phrase reverend-boots
 
 create Tam aka farmer
-  a person, proper, suspect
+  a person, suspect
   pronouns he
   in the Farmyard
   mood suspicious
@@ -1185,7 +1185,7 @@ create Tam aka farmer
     "What'd I do with a cup that size?" says Tam. He seems to be thinking it
     over in case there is an answer.
 
-create the gate key
+create a gate key
   a thing, singular
 
   A padlock key on a bit of twine.

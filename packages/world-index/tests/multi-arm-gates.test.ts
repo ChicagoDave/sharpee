@@ -49,7 +49,7 @@ create the gate warden
 
   The warden.
 
-create the bell
+create a bell
   a thing, singular, scenery
   in the Junction
 

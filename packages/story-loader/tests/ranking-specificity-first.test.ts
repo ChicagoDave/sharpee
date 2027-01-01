@@ -38,13 +38,13 @@ create the Workshop
 
   A cluttered workshop.
 
-create the hat
+create a hat
   a thing, singular, wearable
   in the Workshop
 
   A felt hat.
 
-create the lamp
+create a lamp
   a thing, singular
   in the Workshop
 

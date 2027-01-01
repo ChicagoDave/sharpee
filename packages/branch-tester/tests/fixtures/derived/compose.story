@@ -28,7 +28,7 @@ create the Yard
 
   A yard.
 
-create the lamp
+create a lamp
   a thing, singular, switchable
   in the Hall
   states: cold, warm
@@ -41,7 +41,7 @@ create the lamp
     refuse when one chance in 2 or the bell is still: lamp-flickers
     change the lamp to warm
 
-create the bell
+create a bell
   a thing, singular, ringable
   in the Hall
   states: still, rung
@@ -60,7 +60,7 @@ define trait ringable
     change it to rung
     phrase bell-rings
 
-create the gong
+create a gong
   a thing, singular
   in the Yard
 
@@ -70,7 +70,7 @@ create the gong
     refuse when the cat is here: cat-startled
     phrase gong-shines
 
-create the cat
+create a cat
   a thing, singular
   in the Hall
 
@@ -80,7 +80,7 @@ define condition in-the-yard: it is in the Yard
 define condition lit-or-rung: the lamp is warm or the bell is rung
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

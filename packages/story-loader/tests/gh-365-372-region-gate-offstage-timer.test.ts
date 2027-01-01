@@ -206,8 +206,8 @@ define timer overheard for the raid
   row-five
     Row five.
 
-create the raid
-  a thing, singular, proper
+create raid
+  a thing, singular
   states: pending, aftermath
 
   The raid.

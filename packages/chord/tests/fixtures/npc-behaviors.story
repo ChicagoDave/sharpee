@@ -32,7 +32,11 @@ create the ogre
   A slab-shouldered ogre watching the gate.
 
 create the keeper
-  a person, patrol with route [the Gate, the Yard, the Shed]
+  a person, patrol
+  route
+    the Gate
+    the Yard
+    the Shed
   in the Gate
 
   A watchful keeper on her rounds.
@@ -50,7 +54,9 @@ create the slug
   A monumental slug, entirely still.
 
 create the rat
-  a person, passive with can-move true and forbidden-rooms [the Shed]
+  a person, passive with can-move true
+  forbidden-rooms
+    the Shed
   in the Yard
 
   A watchful rat.

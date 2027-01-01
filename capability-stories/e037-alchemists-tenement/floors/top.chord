@@ -12,7 +12,7 @@ create the Top Landing
 
   The last landing, under a skylight. Something ticks behind the door of Flat 5, west. The common room is east, and a short stair goes up to the roof.
 
-create the skylight
+create a skylight
   a thing, singular, scenery
   in the Top Landing
 
@@ -24,13 +24,13 @@ create Miss Hasp's Workshop
 
   Locks hang on every wall, all of them faintly ticking. A lamp shines on a bench of tiny tools. The landing is east.
 
-create the locks aka lock, tools, bench
+create some locks aka lock, tools, bench
   a thing, plural, scenery
   in the Miss Hasp's Workshop
 
   Padlocks, mortices, a bank vault in miniature. When you lean close, they stop talking.
 
-create the lamp
+create a lamp
   a thing, singular, scenery
   in the Miss Hasp's Workshop
 
@@ -42,19 +42,19 @@ create the Common Room
 
   Stacking chairs, a tea urn and a long table with a handbell on it. A card on the wall says RING FOR MEETING. The landing is west.
 
-create the chairs aka chair, urn, card
+create some chairs aka chair, urn, card
   a thing, plural, scenery
   in the Common Room
 
   Enough chairs for everybody, if everybody came.
 
-create the long table aka table
+create a long table aka table
   a supporter, singular, scenery
   in the Common Room
 
   Marked by eighty years of cups.
 
-create the handbell aka bell
+create a handbell aka bell
   a thing, singular, summoning
   on the long table
 
@@ -67,13 +67,13 @@ create the Roof
 
   Slates, chimneys and the whole wet city. A tarred hut stands to the north, and the stair goes down.
 
-create the chimneys aka chimney, slates, city
+create some chimneys aka chimney, slates, city
   a thing, plural, scenery
   in the Roof
 
   One of them is smoking in pale green rings.
 
-create the tarred hut aka hut
+create a tarred hut aka hut
   a thing, singular, scenery
   in the Roof
 
@@ -85,7 +85,7 @@ create the Tank Room
 
   A hut round a great lead tank. Everybody's tap water starts here. The roof is south.
 
-create the tank aka lead tank
+create a tank aka lead tank
   a thing, singular, scenery
   in the Tank Room
 

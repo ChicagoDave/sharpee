@@ -12,7 +12,7 @@ create the Third Gate
 
   The last wall is limestone, and so white that it is hard to say how near it is. The gate is ivory. The shore is south.
 
-create the white gate aka gate, third gate, sign, lintel, leaves
+create a white gate aka gate, third gate, sign, lintel, leaves
   a door, singular, openable, gateway
 
   Two leaves of ivory. Over the lintel is a sign.
@@ -37,13 +37,13 @@ create the Threshold
 
   A porch with a floor of black stone, and the floor is scored all over in sets of four. The white gate is south. North is a doorway, and a light in it like the light in a schoolroom.
 
-create the doorway aka light
+create a doorway aka light
   a thing, singular, scenery
   in the Threshold
 
   You can see a long bright room, and the arm of an enormous scale.
 
-create the claw marks aka marks, scores, floor
+create some claw marks aka marks, scores, floor
   a thing, plural of claw mark, scenery
   in the Threshold
 
@@ -127,13 +127,13 @@ create the Hall of Two Truths
 
   The hall is long and bare and very well lit. The great scale stands in the middle of it, taller than two men, with the feather in one pan. Along the west wall four judges sit in a row, wrapped to the chin, and over their heads the four denials are carved. A door to the north is made of nothing but daylight. The alcove is east and the porch is south.
 
-create the four judges aka judges, judge
+create some four judges aka judges, judge
   a thing, plural of judge, scenery
   in the Hall of Two Truths
 
   They have the faces of people who have heard it before. They are listening to every word, in order.
 
-create the carved denials aka denials, carving, carvings, inscription, wall
+create some carved denials aka denials, carving, carvings, inscription, wall
   a thing, plural of carved denial, scenery, readable
   in the Hall of Two Truths
 
@@ -143,19 +143,19 @@ create the carved denials aka denials, carving, carvings, inscription, wall
   UNFINISHED BUSINESS: "I have not left a thing half said, and I will say no more."{br}
   MANY WORDS: "I have not multiplied words. I have said no more than two things, and this is one."
 
-create the feather of truth aka white feather, ostrich feather, truth
+create a feather of truth aka white feather, ostrich feather, truth
   a thing, singular of feathers of truth, scenery
   in the Hall of Two Truths
 
   A white ostrich feather. It weighs what it has always weighed.
 
-create the door of daylight aka daylight, light
+create a door of daylight aka daylight, light
   a thing, singular of doors of daylight, scenery
   in the Hall of Two Truths
 
   You can smell barley.
 
-create the great scale aka scale, balance, pan
+create a great scale aka scale, balance, pan
   a supporter, singular, scenery
   in the Hall of Two Truths
   holds 2
@@ -166,7 +166,7 @@ create the great scale aka scale, balance, pan
   on the player putting
     the court sheet must be finished: denials-first
 
-create the court sheet aka sheet
+create a court sheet aka sheet
   a thing, singular, scenery
   in the Hall of Two Truths
   states, reversible: clean, torn, finished
@@ -296,13 +296,13 @@ create the Recorder's Alcove
 
   Shelves to the ceiling, and on the shelves everyone. One roll lies open on a desk, and your name is at the top of it. The hall is west.
 
-create the shelves aka shelf, rolls
+create some shelves aka shelf, rolls
   a thing, plural of shelf, scenery
   in the Recorder's Alcove
 
   You look for the king. He is there, at the same height as everybody else, and his roll is rather long.
 
-create the open roll aka roll, desk, record
+create an open roll aka roll, desk, record
   a thing, singular, scenery, readable
   in the Recorder's Alcove
 

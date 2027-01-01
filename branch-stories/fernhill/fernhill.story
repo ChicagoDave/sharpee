@@ -188,7 +188,7 @@ create the Cellar
   on every turn while the oil lamp is lit, once
     phrase lamplight-startle
 
-create the folly door aka warped door
+create a folly door aka warped door
   a door, singular
 
   A stone-framed door of oak, warped and silvered by the fire. It has
@@ -197,12 +197,12 @@ create the folly door aka warped door
   on the player opening while tobias is not shaken
     refuse folly-jammed
 
-create the pantry door aka white door
+create a pantry door aka white door
   a door, singular, lockable, starts unlocked
 
   A plain white-painted door with a bolt on the pantry side.
 
-create the cellar door aka grey door
+create a cellar door aka grey door
   a door, singular, lockable with the tarnished key
   score unsealed worth 5
 
@@ -212,7 +212,7 @@ create the cellar door aka grey door
   after the player opening, once
     award unsealed
 
-create the doormat aka mat
+create a doormat aka mat
   a supporter, singular, scenery
   in the Fountain Court
 
@@ -220,7 +220,7 @@ create the doormat aka mat
   little proud of the flagstone, as if something kept it from lying
   flat.
 
-create the tarnished key aka key, small, crank
+create a tarnished key aka key, small, crank
   a thing, singular, concealed
   on the doormat
   score found worth 5
@@ -230,13 +230,13 @@ create the tarnished key aka key, small, crank
   after the player taking, once
     award found
 
-create the oil lamp aka lamp
+create an oil lamp aka lamp
   a thing, singular, light-source, switchable
   in the Cellar Stairs
 
   A hurricane lamp with a full reservoir and a clean chimney.
 
-create the boiler aka furnace, cast-iron
+create a boiler aka furnace, cast-iron
   a thing, singular, scenery, switchable
   in the Boiler Shed
   states: cold, filled, primed, running
@@ -252,7 +252,7 @@ create the boiler aka furnace, cast-iron
     refuse when the boiler is filled: boiler-clank
     award lit, once
 
-create the stopcock aka cock, water valve
+create a stopcock aka cock, water valve
   a thing, singular, scenery
   in the Boiler Shed
 
@@ -261,7 +261,7 @@ create the stopcock aka cock, water valve
   on the player turning
     phrase stopcock-turns
 
-create the primer plunger aka primer, plunger
+create a primer plunger aka primer, plunger
   a thing, singular, scenery, pushable
   in the Boiler Shed
 
@@ -297,7 +297,7 @@ define machine the boiler works
       phrase vine-stirs
       play sound boiler-thump
 
-create the solicitor's letter aka summons
+create a solicitor's letter aka summons
   a thing, singular, readable
 
   The letter that brought you here: Fernhill goes to auction at dawn,
@@ -310,7 +310,7 @@ create the solicitor's letter aka summons
       first light. Any party asserting prior title must produce the
       original deed of the estate before the fall of the hammer."
 
-create the travelling trunk aka trunk
+create a travelling trunk aka trunk
   a container, singular, openable
   holds 3
   in the Study
@@ -318,7 +318,7 @@ create the travelling trunk aka trunk
   Verity's old travelling trunk, papered with steamer labels from
   ports she never mentioned. The lid is heavy but unlocked.
 
-create the diary page aka page, diary
+create a diary page aka page, diary
   a thing, singular, readable
   in the travelling trunk
   states: folded, read
@@ -333,14 +333,14 @@ create the diary page aka page, diary
       and only the little silver thing will open it. If I cannot keep
       Fernhill, no bank and no buyer shall have the proof of it."
 
-create the half-burned letter aka burned letter
+create a half-burned letter aka burned letter
   a thing, singular, readable with text "…arrangements with the county bank, where the deed may rest secure until…"
   in the travelling trunk
 
   Only the middle of the letter survived its trip through a grate. It
   seems to say the deed went to the bank in town. It seems to.
 
-create the mantel aka mantelpiece, shelf
+create a mantel aka mantelpiece, shelf
   a supporter, singular, scenery
   holds 2
   in the Entrance Hall
@@ -348,7 +348,7 @@ create the mantel aka mantelpiece, shelf
   A wide stone mantel over the dead fireplace, dusted but bare except
   for a single framed photograph.
 
-create the framed photograph aka photograph, photo, frame
+create a framed photograph aka photograph, photo, frame
   a thing, singular, scenery
   on the mantel
 
@@ -363,26 +363,26 @@ create the framed photograph aka photograph, photo, frame
   after the player examining
     show image folly-photograph when client has images
 
-create the grey overcoat aka overcoat, coat, verity's overcoat
+create a grey overcoat aka overcoat, coat, verity's overcoat
   a container, singular, wearable
   in the Entrance Hall
 
   A great grey wool overcoat hanging by the door, too heavy for
   anyone's shoulders but hers. The pockets are deep.
 
-create the winding key aka clock key
+create a winding key aka clock key
   a thing, singular, concealed
   in the grey overcoat
 
   A small brass crank key — the kind that winds a tall case clock.
 
-create the crowbar aka bar, pry bar
+create a crowbar aka bar, pry bar
   a thing, singular
   in the Cellar
 
   A forge-made crowbar, cold and certain.
 
-create the nailed crate aka crate
+create a nailed crate aka crate
   a container, singular
   openable with the crowbar
   in the Boiler Shed
@@ -390,46 +390,46 @@ create the nailed crate aka crate
   A pine crate nailed shut hard, stencilled FERNHILL ESTATE — BOILER
   SPARES.
 
-create the tin opener aka opener
+create a tin opener aka opener
   a thing, singular
   in the nailed crate
 
   A wooden-handled tin opener, estate issue.
 
-create the brass valve handle aka valve handle, handle
+create a brass valve handle aka valve handle, handle
   a thing, singular
   in the nailed crate
 
   A four-spoked brass handle, sized for the boiler's water valve.
 
-create the kipper tin aka tin
+create a kipper tin aka tin
   a container, singular
   openable with the tin opener
   in the Pantry
 
   A flat tin of kippers with no ring-pull and no mercy.
 
-create the kipper aka fish
+create a kipper aka fish
   a thing, singular, edible
   in the kipper tin
 
   One bronze kipper, pungent enough to summon any cat in the county.
 
-create the garden shears aka shears
+create some garden shears aka shears
   a thing, plural
   in the Kitchen
 
   Long-bladed garden shears, oiled and sharp — Tobias's pride, judging
   by the edge.
 
-create the sherry bottle aka sherry, bottle
+create a sherry bottle aka sherry, bottle
   a thing, singular
   in the Kitchen
 
   A dusty bottle of oloroso, the good stuff, hidden behind the pans at
   hip height where a housekeeper might know to look.
 
-create the vine aka determined vine
+create a vine aka determined vine
   a thing, singular, scenery, prunable
   in the Greenhouse
   states: seedling, flowering, fruiting
@@ -451,7 +451,7 @@ create the vine aka determined vine
     award fruited
 
 create Smoke aka cat, grey cat
-  a person, proper
+  a person
   feedable with food the kipper
   in the Pantry
 
@@ -461,7 +461,7 @@ create Smoke aka cat, grey cat
   on every turn while Smoke is fed and the player is in the Greenhouse, once
     phrase smoke-nose
 
-create the furnace poker aka poker
+create a furnace poker aka poker
   a thing, singular
   in the Boiler Shed
 
@@ -542,7 +542,7 @@ define action winding
     cannot-wind:
       That doesn't wind.
 
-create the fuse aka fireworks fuse
+create a fuse aka fireworks fuse
   a thing, singular, scenery
   cuttable with the garden shears
   in the Folly
@@ -575,7 +575,7 @@ define sequence the long night
   at turn 130
     lose dawn-comes
 
-create the deed box aka box, steel box, silver box
+create a deed box aka box, steel box, silver box
   a container, singular
   openable with the silver locket
   in the Folly
@@ -584,7 +584,7 @@ create the deed box aka box, steel box, silver box
   bright slot in the lid — the exact size of a locket that does not
   open like a locket.
 
-create the deed aka title deed, title
+create a deed aka title deed, title
   a thing, singular, readable
   in the deed box
   score recovered worth 10
@@ -601,7 +601,7 @@ create the deed aka title deed, title
       the family and heirs of the bearer of this instrument."
 
 create Mrs Kettle aka housekeeper, kettle, housekeepers
-  a person, proper, guard
+  a person, guard
   pronouns she
   in the Entrance Hall
   states: guarded, softened
@@ -616,7 +616,11 @@ create Mrs Kettle aka housekeeper, kettle, housekeepers
     phrase kettle-softened when Mrs Kettle is softened
 
 create Tobias aka groundskeeper, groundskeepers
-  a person, proper, patrol with route [the Gravel Drive, the Fountain Court, the Boiler Shed] and wait-turns 5 and announces-movement true
+  a person, patrol with wait-turns 5 and announces-movement true
+  route
+    the Gravel Drive
+    the Fountain Court
+    the Boiler Shed
   pronouns he
   in the Gravel Drive
   states: steady, shaken
@@ -629,7 +633,7 @@ create Tobias aka groundskeeper, groundskeepers
   on the player asking
     phrase tobias-shrug
 
-create the silver locket aka locket
+create a silver locket aka locket
   a thing, singular
 
   A little silver locket on a fine chain, its face engraved with the
@@ -660,7 +664,7 @@ create Wren
   Cold, underslept, and the last of the family who still believes
   Verity hid the deed.
 
-create the auction notice aka notice, sign
+create an auction notice aka notice, sign
   a thing, singular, scenery, readable
   in the Iron Gates
 
@@ -672,41 +676,41 @@ create the auction notice aka notice, sign
       "Sale to be conducted at the property at first light. Viewing by
       arrangement with the solicitors, Messrs. Hobbes & Vane."
 
-create the lime trees aka trees, limes
+create some lime trees aka trees, limes
   a thing, scenery, plural
   in the Gravel Drive
 
   Bare pollarded limes, planted two lifetimes ago, creaking in the
   wind.
 
-create the fountain aka basin
+create a fountain aka basin
   a thing, singular, scenery
   in the Fountain Court
 
   A dry stone basin drifted with last summer's leaves. The cherub in
   the middle has lost his nose to some hard winter.
 
-create the staging benches aka benches, staging, stagings
+create some staging benches aka benches, staging, stagings
   a thing, scenery, plural of staging bench
   in the Greenhouse
 
   Slatted staging the length of the glasshouse, empty but for one
   determined vine at the warm end, over the buried heating pipes.
 
-create the iron pipes aka pipes
+create some iron pipes aka pipes
   a thing, scenery, plural
   in the Boiler Shed
 
   Lagged iron pipes leaving the boiler's flank, running toward the
   greenhouse through the earth.
 
-create the fireplace aka hearth
+create a fireplace aka hearth
   a thing, singular, scenery
   in the Entrance Hall
 
   Cold ash and a firedog, under the wide stone mantel.
 
-create the case clock aka clock, tall clock
+create a case clock aka clock, tall clock
   a thing, singular, scenery, windable
   in the Entrance Hall
   states: stopped, ticking
@@ -719,14 +723,14 @@ create the case clock aka clock, tall clock
     emit estate-clock with hour "evening" when evening
     emit estate-clock with hour "past midnight" when midnight
 
-create the writing desk aka desk
+create a writing desk aka desk
   a supporter, singular, scenery
   in the Study
 
   A leather-topped desk under the window, its blotter still dented by
   a heavy hand.
 
-create the long curtains aka curtains
+create some long curtains aka curtains
   a thing, scenery, plural
   hiding-spot with position behind
   in the Study
@@ -734,33 +738,33 @@ create the long curtains aka curtains
   Floor-to-ceiling curtains of faded bottle green, deep enough to
   swallow a person whole.
 
-create the copper pans aka pans, coppers
+create some copper pans aka pans, coppers
   a thing, scenery, plural
   in the Kitchen
 
   Ranks of copper pans, dull with disuse but hung in strict order.
 
-create the cold range aka range, stove
+create a cold range aka range, stove
   a thing, singular, scenery
   in the Kitchen
 
   A black iron range, cold to the wrist, its fire door hanging open.
 
-create the preserve shelves aka shelves, preserves, jars
+create some preserve shelves aka shelves, preserves, jars
   a thing, scenery, plural of preserve shelf
   in the Pantry
 
   Narrow shelves of preserves in ranked jars: damson, quince, and
   things gone too dark to name.
 
-create the wall niche aka niche
+create a wall niche aka niche
   a thing, singular, scenery
   in the Cellar Stairs
 
   A little arched niche worn smooth at the lip — a lamp has lived here
   a long time.
 
-create the scorched dome aka dome, hole
+create a scorched dome aka dome, hole
   a thing, singular, scenery
   in the Folly
 
@@ -980,7 +984,7 @@ define phrase folly-jammed
 ## the books (per-book first-time counters), vane-story is story text no
 ## book may beat, vane-quiet is covered only by the default book.
 
-create the iron weathervane aka weathervane, vane
+create an iron weathervane aka weathervane, vane
   a thing, singular, scenery, pushable
   in the Iron Gates
 

@@ -764,7 +764,7 @@ public sealed class TransactionRouteTests : IDisposable
         Assert.Equal(typed, scene.Texts()[0]);
 
         Assert.NotNull(await scene.Window.ApplyWorldOfferAsync(add, row));
-        Assert.Contains("create the till aka brass\n", scene.Texts()[0]);
+        Assert.Contains("create a till aka brass\n", scene.Texts()[0]);
         scene.Window.UndoInEditor();
         Assert.Equal(typed, scene.Texts()[0]);
     });

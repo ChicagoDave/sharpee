@@ -45,7 +45,7 @@ create the Reef
 
   Coral under a foot of water.
 
-create the Marigold
+create a Marigold
   a vehicle, singular
   in the Sargasso at 20, 20
   movement: open
@@ -78,13 +78,13 @@ create the Top of the Well
 
   The top of the well, open to the sky.
 
-create the water
+create a water
   a thing, singular
   in the Well Bottom
 
   A pool of clear water.
 
-create the bucket
+create a bucket
   a vehicle, singular
   in the Well Bottom
   movement: line
@@ -123,7 +123,7 @@ create the Loading Dock
 
   A concrete dock.
 
-create the mail trolley
+create a mail trolley
   a thing, singular, pushable
   in the Sorting Room
 
@@ -132,7 +132,7 @@ create the mail trolley
   pushing
     between the Sorting Room and the Loading Dock
 
-create the loaf
+create a loaf
   a thing, singular of loaves, edible
   servings 3
   in the Sorting Room
@@ -145,7 +145,7 @@ create the Hall
 
   A hall.
 
-create the cellar door
+create a cellar door
   a door, singular, lockable with the iron key
   opens when unlocked
 
@@ -156,38 +156,38 @@ create the Cellar
 
   A cellar.
 
-create the iron key
+create an iron key
   a thing, singular
   in the Hall
 
   A key.
 
-create the display case
+create a display case
   a container, singular, openable, switchable
   closes when switched off
   in the Hall
 
   A case.
 
-create the ripe cheese
+create a ripe cheese
   a thing, singular, edible, smelly
   in the Hall
 
   Cheese.
 
-create the brass chime
+create a brass chime
   a thing, singular, loud
   in the Cellar
 
   A chime.
 
-create the cap
+create a cap
   a thing, singular, wearable on the head
   in the Hall
 
   A cap.
 
-create the glove
+create a glove
   a thing, singular, wearable on the left hand
   in the Hall
 
@@ -198,7 +198,7 @@ create the Sandler & Sons
 
   A shop.
 
-create the adder
+create an adder
   a thing, singular, snake
   in the Hall
 

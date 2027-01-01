@@ -15,7 +15,7 @@ create the Hall
 
   A hall.
 
-create the strongbox aka box
+create a strongbox aka box
   a thing, singular, scenery
   in the Hall
 
@@ -24,7 +24,7 @@ create the strongbox aka box
   on the player examining
     win box-opened
 
-create the loose beam aka beam
+create a loose beam aka beam
   a thing, singular, scenery
   in the Hall
 
@@ -34,7 +34,7 @@ create the loose beam aka beam
     kill the player cave-in
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

@@ -42,7 +42,7 @@ create the Lane
 
   A lane.
 
-create the banana
+create a banana
   a thing, singular
   in the Fruit Stall
 
@@ -53,7 +53,7 @@ create the banana
       You slip away to another part of the market.
     move the player to the Grocery Stall
 
-create the apple
+create an apple
   a thing, singular
   in the Fruit Stall
 
@@ -64,7 +64,7 @@ create the apple
       Somewhere, anywhere.
     move the player to a random adjacent room
 
-create the pear
+create a pear
   a thing, singular
   in the Fruit Stall
 

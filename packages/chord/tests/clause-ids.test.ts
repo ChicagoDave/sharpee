@@ -58,7 +58,7 @@ create the Hall
   after the player entering while the lamp is lit
     phrase two
 
-create the lamp
+create a lamp
   a thing, singular, glowing
   in the Hall
   states: dim, lit

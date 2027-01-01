@@ -148,7 +148,7 @@ public sealed class PhraseWrittenWhereUsedTests : IDisposable
     {
         // The refectory story, reordered to end on a description line with no line break after it.
         var refectory = File.ReadAllText(Path.Combine(RepoPaths.RepoRoot, "test-stories", "refectory", "refectory.story"));
-        const string mouse = "create the mouse\n  a thing, singular of mice\n  in the Refectory\n\n  A small grey mouse with one torn ear.\n\n";
+        const string mouse = "create a mouse\n  a thing, singular of mice\n  in the Refectory\n\n  A small grey mouse with one torn ear.\n\n";
         Assert.Contains(mouse, refectory);
         var onDisk = refectory.Replace(mouse, string.Empty).TrimEnd() + "\n\n" + mouse.TrimEnd();
         var folder = Path.Combine(_scratch, "refectory");

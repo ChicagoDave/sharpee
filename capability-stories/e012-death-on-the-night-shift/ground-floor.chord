@@ -8,14 +8,14 @@ create the Loading Bay
 
   Your van stands backed up to the bay with its rear doors open. Rain comes in under the shutter. The dispatch room is north, the yard is out to the south, and the cab is dry if you want to get in.
 
-create the van aka back of the van, racks, rear doors
+create a van aka back of the van, racks, rear doors
   a container, singular, scenery
   in the Loading Bay
   holds 3
 
   ORMEROD'S SINCE 1911, in gold that is mostly brown now. There is racking for three trays.
 
-create the shutter aka rain
+create a shutter aka rain
   a thing, singular, scenery
   in the Loading Bay
 
@@ -27,13 +27,13 @@ create the Cab
 
   The cab smells of diesel and yesterday's bread. The key is in the ignition, because nobody has ever wanted to steal a bread van. When it is loaded, you can drive it from here.
 
-create the ignition aka key, dashboard, steering wheel
+create an ignition aka key, dashboard, steering wheel
   a thing, singular, scenery
   in the Cab
 
   Turn it and the van starts, two times in three.
 
-create the bacon sandwich aka sandwich, greaseproof paper
+create a bacon sandwich aka sandwich, greaseproof paper
   a thing, singular of bacon sandwiches, edible
   in the Cab
 
@@ -51,13 +51,13 @@ create the Yard
 
   Wet setts, stacked bread crates, and a drain that has given up. The boiler room is west and the street is round to the east. The loading bay is back north, where the light is.
 
-create the crates aka bread crates, stacks, drain, setts
+create some crates aka bread crates, stacks, drain, setts
   a thing, plural of crate, scenery
   in the Yard
 
   Blue plastic, other people's names on half of them.
 
-create the tyre marks aka marks, tracks, gatepost, green paint
+create some tyre marks aka marks, tracks, gatepost, green paint
   a thing, plural of tyre mark, scenery
   in the Yard
 
@@ -68,13 +68,13 @@ create the Boiler Room
 
   The boiler mutters to itself behind an iron door. It is the warmest room here apart from one, and there is nothing in it but coal and an old chair. The yard is east.
 
-create the boiler aka iron door, coal
+create a boiler aka iron door, coal
   a thing, singular, scenery
   in the Boiler Room
 
   It was converted from coal to oil in 1971, and nobody has told the coal.
 
-create the old chair aka chair
+create an old chair aka chair
   a supporter, singular, scenery, enterable
   in the Boiler Room
 
@@ -86,7 +86,7 @@ create the Front Street
 
   Mill terraces run down the hill to the river, every window dark but yours. The shop door is north. The yard is back to the west.
 
-create the river aka water, bridge, terraces, hill, blue light
+create a river aka water, bridge, terraces, hill, blue light
   a thing, singular of rivers, scenery
   in the Front Street
 
@@ -98,7 +98,7 @@ create the Shop
 
   The shop is shut until seven. The counter has been wiped and the shelves are empty, waiting on tonight. The passage into the bakery is west, and the street door is south.
 
-create the counter aka shelves
+create a counter aka shelves
   a supporter, singular of counters, scenery
   in the Shop
 
@@ -110,7 +110,7 @@ create the Dispatch Room
 
   Trolleys, trays, and a wall of rubber stamps. Orders go out from here, when there are any to send. The bay is south and the passage is north.
 
-create the trolleys aka trays, rubber stamps, stamps
+create some trolleys aka trays, rubber stamps, stamps
   a thing, plural of trolley, scenery
   in the Dispatch Room
 
@@ -123,7 +123,7 @@ create the Long Passage
 
   A tiled passage, brown to the shoulder and cream above it, with a clock on the wall. The heat comes from the west, where the oven is. The shop is east, dispatch is south, and the back stairs are north.
 
-create the wall clock aka clock
+create a wall clock aka clock
   a thing, singular, scenery
   in the Long Passage
   counter hour starts 2
@@ -149,7 +149,7 @@ create the Back Stairs Foot
 
   The stairs go up from here, stone at the bottom and wood where it stops showing. The canteen is east, the lockers are north, the flour store is west, and the passage is back to the south.
 
-create the stairs aka back stairs
+create some stairs aka back stairs
   a thing, plural of stair, scenery
   in the Back Stairs Foot
 
@@ -160,7 +160,7 @@ create the Canteen
 
   Four tables, a tea urn, and a wireless turned low because the last person to turn it off was shouted at. The stairs are west.
 
-create the wireless aka radio
+create a wireless aka radio
   a thing, singular of wirelesses, scenery
   in the Canteen
 
@@ -169,13 +169,13 @@ create the wireless aka radio
   on every turn while the player is in the Canteen and one chance in 2
     phrase shipping-forecast
 
-create the tea urn aka urn, table
+create a tea urn aka urn, table
   a thing, singular, scenery
   in the Canteen
 
   It has been on since the war.
 
-create the mug of tea aka tea, mug
+create a mug of tea aka tea, mug
   a thing, singular of mugs of tea
   in the Canteen
 
@@ -190,13 +190,13 @@ create the Locker Room
 
   Grey lockers, a peg rail for aprons, and a laundry basket that goes to the wash on Fridays. A low door to the north says SWITCHES. The stairs are south.
 
-create the lockers aka calendar
+create some lockers aka calendar
   a thing, plural, scenery
   in the Locker Room
 
   Yours has no lock. There is nothing in it but a calendar for 1981.
 
-create the currant bun aka bun
+create a currant bun aka bun
   a thing, singular
   in the Locker Room
 
@@ -210,7 +210,7 @@ create the Switch Cupboard
 
   A cupboard with room for one person and a great many fuses. The breaker for the mixing room has a red paint mark on it. The locker room is south.
 
-create the breaker aka switch, fuse, circuit breaker
+create a breaker aka switch, fuse, circuit breaker
   a thing, singular, scenery, switchable, starts on
   in the Switch Cupboard
 
@@ -219,7 +219,7 @@ create the breaker aka switch, fuse, circuit breaker
   phrase detail while the breaker is off:
     It has tripped, and is down.
 
-create the fuses aka fuse board
+create some fuses aka fuse board
   a thing, plural of fuses, scenery
   in the Switch Cupboard
 
@@ -232,13 +232,13 @@ create the Flour Store
 
   White flour, stacked to the shoulder on pallets, and a set of scales. Strong white is all they keep down here. The sack bay is west, the cold store is north, and the stairs are back east.
 
-create the white flour aka flour, sacks of white, pallets
+create a white flour aka flour, sacks of white, pallets
   a thing, singular of white flours, scenery
   in the Flour Store
 
   Strong white, from the mill at Holme. It gets everywhere, and it stays white.
 
-create the scales aka set of scales
+create some scales aka set of scales
   a thing, plural of scale, scenery
   in the Flour Store
 
@@ -249,13 +249,13 @@ create the Sack Bay
 
   A bare stone floor under a square hatch in the ceiling, where sacks come down from the loft on a chain. It has been swept, and then it has been washed. The flour store is east.
 
-create the stone floor aka floor
+create a stone floor aka floor
   a thing, singular, scenery
   in the Sack Bay
 
   Nobody washes the sack bay. It is still wet in the joints, and what has dried there has dried grey: rye.
 
-create the hatch from below aka hatch, chain, ceiling
+create a hatch from below aka hatch, chain, ceiling
   a thing, singular of hatches from below, scenery
   in the Sack Bay
 
@@ -266,13 +266,13 @@ create the Cold Store
 
   Yeast, lard and butter on slatted shelves, and your breath in front of you. The flour store is south.
 
-create the slatted shelves aka shelves, yeast, lard, butter
+create some slatted shelves aka shelves, yeast, lard, butter
   a supporter, plural of slatted shelf, scenery
   in the Cold Store
 
   Everything has a date on it in Magda's writing.
 
-create the caraway tin aka tin, caraway, seeds
+create a caraway tin aka tin, caraway, seeds
   a thing, singular
   on the slatted shelves
 

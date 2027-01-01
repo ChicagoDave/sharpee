@@ -24,32 +24,31 @@ create the Sorting Room aka depot, sorting
 create Postman
   a person
   playable
-  proper
   starts in the Sorting Room
 
   A carrier of the United Planetary Postal Service, in regulation grey.
 
-create the sorting machine aka machine, sorter
+create a sorting machine aka machine, sorter
   a thing, singular, scenery
   in the Sorting Room
 
   A squat steel cabinet the size of a shuttle engine, chuckling to
   itself as it reads addresses. Its out tray is empty for now.
 
-create the mail satchel aka satchel, bag
+create a mail satchel aka satchel, bag
   a container, singular, wearable
   in the Sorting Room
 
   A canvas satchel with the UPPS wing-and-planet badge stitched on the
   flap, worn soft at the strap.
 
-create the route card aka card, route
+create a route card aka card, route
   a thing, singular, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
   in the Sorting Room
 
   A laminated card printed with today's route.
 
-create the dock door aka door, loading door, dock
+create a dock door aka door, loading door, dock
   a thing, singular, scenery
   in the Sorting Room
   states: sealed, cleared
@@ -59,7 +58,7 @@ create the dock door aka door, loading door, dock
 
 ## Room 2 — the bundle in the tray, and the dock beyond the door.
 
-create the mail bundle aka bundle, mail, parcels, route mail
+create a mail bundle aka bundle, mail, parcels, route mail
   a thing, singular
   in the Sorting Room
 
@@ -85,7 +84,7 @@ create the Loading Dock aka dock, loading bay, bay
   after the player entering, once
     phrase dock-arrival
 
-create the courier ship aka ship, courier, ramp, skids
+create a courier ship aka ship, courier, ramp, skids
   a thing, singular, scenery
   in the Loading Dock
 
@@ -93,7 +92,7 @@ create the courier ship aka ship, courier, ramp, skids
   some asteroid got the last word. Its boarding ramp is drawn up, and
   the hull plating is cold to the touch.
 
-create the loader robot aka robot, loader, unit
+create a loader robot aka robot, loader, unit
   a thing, singular, scenery
   in the Loading Dock
 
@@ -101,7 +100,7 @@ create the loader robot aka robot, loader, unit
   its chest. A status light on its brow blinks amber, which means it
   is waiting for something.
 
-create the mail crates aka crates, crate, stack
+create a mail crates aka crates, crate, stack
   a thing, singular, scenery
   in the Loading Dock
 

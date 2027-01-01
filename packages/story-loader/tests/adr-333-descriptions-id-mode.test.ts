@@ -35,7 +35,7 @@ create the Market
 
   Stalls crowd the square{note}.
 
-create the dress
+create a dress
   a thing, singular
   in the Market
 

@@ -97,25 +97,25 @@ create Alex
   playable
   starts in the pen
 
-create the red crate
+create a red crate
   a container, singular
   polishable
   in the pen
   states: dull, gleaming
 
-create the blue crate
+create a blue crate
   a container, singular
   polishable
   in the pen
   states: dull, gleaming
 
-create the green crate
+create a green crate
   a container, singular
   polishable
   in the store room
   states: dull, gleaming
 
-create the dust bunny
+create a dust bunny
   a supporter, singular
   in the pen
 

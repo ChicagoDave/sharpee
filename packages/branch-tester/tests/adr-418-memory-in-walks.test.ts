@@ -41,13 +41,13 @@ create the Crypt
 
   A crypt.
 
-create the relic
+create a relic
   a thing, singular
   in the Crypt
 
   A relic.
 
-create the bell
+create a bell
   a thing, singular, scenery
   in the Hall
 
@@ -56,7 +56,7 @@ create the bell
   after the player touching
     make Ann remember the relic
 
-create the gong
+create a gong
   a thing, singular, scenery
   in the Hall
 
@@ -65,7 +65,7 @@ create the gong
 ${gong}
 
 create Ann
-  a person, proper
+  a person
   playable
   starts in the Hall
 

@@ -18,33 +18,33 @@ create the Cellar
 
   A cool cellar under the pantry.
 
-create the cordial
+create a cordial
   a thing, singular, drinkable
   in the Cellar
 
   A small glass of cordial.
 
-create the cider
+create a cider
   a thing, singular, drinkable
   servings 2
   in the Cellar
 
   A mug of cider.
 
-create the loaf
+create a loaf
   a thing, singular of loaves, edible
   servings 3
   in the Pantry
 
   A round loaf of bread.
 
-create the ration
+create a ration
   a thing, singular, edible
   in the Pantry
 
   A dry ration bar.
 
-create the plum
+create a plum
   a thing, singular, edible
   in the Pantry
 

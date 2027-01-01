@@ -65,7 +65,7 @@ describe('L5 — trait double-add guards are consistent', () => {
     // applyTraitAdjectives. Unguarded, the second `readable` — which carries
     // no text — replaced the configured one and the plaque read as empty.
     const l = load(`${HEADER}${ROOMS}
-create the plaque
+create a plaque
   a thing, singular, readable with text "Est. 1897.", readable
   in the Hall
 
@@ -78,7 +78,7 @@ create the plaque
 
   it('a doubly-declared `wearable` still yields exactly one wearable entity', () => {
     const l = load(`${HEADER}${ROOMS}
-create the cloak
+create a cloak
   a thing, singular, wearable, wearable
   in the Hall
 
@@ -101,7 +101,7 @@ create the Hall
   phrase present while lamp-lit:
     A lamp burns in the corner.
 
-create the brass lamp
+create a brass lamp
   a thing, singular
   in the Hall
 
@@ -142,13 +142,13 @@ create the Hall
 
   A hall.
 
-create the crate
+create a crate
   a container, singular
   in the Hall
 
   A crate.
 
-create the box
+create a box
   a container, singular
   in the Hall
 

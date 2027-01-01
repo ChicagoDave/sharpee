@@ -87,7 +87,7 @@ create the Back Room
 
   Shelves of tins, every one labelled.
 
-create the sample board
+create a sample board
   a thing, singular, scenery, readable
   in the Shop
 
@@ -96,7 +96,7 @@ create the sample board
   on the player reading
     phrase sample-board
 
-create the colour card
+create a colour card
   a thing, singular, scenery, readable
   in the Shop
 
@@ -105,7 +105,7 @@ create the colour card
   on the player reading
     phrase colour-card
 
-create the shop sign
+create a shop sign
   a thing, singular, scenery, readable
   in the Shop
 
@@ -114,7 +114,7 @@ create the shop sign
   on the player reading
     phrase shop-sign
 
-create the ledger
+create a ledger
   a thing, singular, scenery, readable
   in the Shop
 
@@ -123,7 +123,7 @@ create the ledger
   on the player reading
     phrase ledger-page
 
-create the stencil card
+create a stencil card
   a thing, singular, scenery, readable
   in the Shop
 
@@ -132,7 +132,7 @@ create the stencil card
   on the player reading
     phrase stencil-card
 
-create the note
+create a note
   a thing, singular, scenery, readable
   in the Shop
 
@@ -142,7 +142,7 @@ create the note
     phrase door-note
     phrase closing-up
 
-create the gilt jar
+create a gilt jar
   a thing, singular
   in the Shop
 
@@ -152,13 +152,13 @@ create the gilt jar
     phrase jar-label
     phrase named with thing = the gilt jar
 
-create the brush
+create a brush
   a thing, singular
   in the Back Room
 
   A sable brush.
 
-create the gilding book
+create a gilding book
   a thing, singular
   in the Shop
 
@@ -167,7 +167,7 @@ create the gilding book
   on the player taking
     the player must hold the brush: need-brush
 
-create the lamp
+create a lamp
   a thing, singular, switchable
   in the Shop
 
@@ -176,7 +176,7 @@ create the lamp
   phrase detail while the lamp is on:
     It burns with a [color-yellow:yellow] flame.
 
-create the shop bell
+create a shop bell
   a thing, singular, scenery
   in the Shop
 
@@ -186,7 +186,7 @@ create the shop bell
     play sound bell-ring
 
 create Mrs Aldous
-  a person, proper
+  a person
   in the Shop
 
   A customer of long standing.
@@ -209,7 +209,7 @@ define phrase turned, cycling
 or
   You turn {the thing} back.
 
-create the size pot
+create a size pot
   a thing, singular
   in the Back Room
 

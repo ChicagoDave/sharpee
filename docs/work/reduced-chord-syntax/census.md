@@ -246,3 +246,394 @@ The line numbers that come from a file were worked out from the old file and the
 | The eight test stories with a tree | pass | pass, and `tollhouse` with them |
 | The finish line | 199 rows | 200: C38 is added |
 | Derived rule tests that fail in the capability stories | 89 | 89 |
+
+## 10. What Phase 4 changed
+
+Made 2027-01-01, session 1946e9, on top of `586406015`.
+
+**The compiled stories.** 396 files were compiled before and after, and 303 have no error both times. The IR differs in the article, in `proper`, which has left the lists of traits, and in the place of the traits that stood after it. `tollhouse` differs also by what was added to it. One seeded UPPS file with an error points at the same line, which now says `create a`.
+
+**What the script changed**: 6,151 places in 416 Chord files, 224 in 86 pages of the website, and about 1,160 in 277 test files. `create the` became `create a`, `create an` or `create some`, `proper` came off with its article, and each bracketed list became a section.
+
+**Plural things print "some" in a list.** `create the spectacles`, plural, printed "spectacles" and became `create some spectacles`, which prints "some spectacles". This is so in every story that has plural things. David was told of it before the cards below were recorded again (2027-01-01: "yes, fix them all").
+
+**Cards recorded again**, with his word:
+
+| Card | It said | It says |
+|---|---|---|
+| `47669kbt` of `e004-auction-lot-forty` | In the Gladstone bag you see spectacles. | In the Gladstone bag you see some spectacles. |
+| `8jr309qn` of `e026-whale-road` | You can see limpets here | You can see some limpets here |
+| `4qgi8psm` of `e026-whale-road` | You can see Ketil and crew here | You can see Ketil and the crew here |
+
+**Work outside chord, story-loader and Chord Ava**, each with David's word on the day: an author's own `a` or `an` is carried to print (`if-domain`, `stdlib`, `lang-en-us`, and one field on `IdentityTrait` in `world-model`); EXAMINE's line for a thing with no description prints the thing's own article (`lang-en-us`); and `world-index` and `branch-tester` name a thing with "the" in their sentences, where they had copied the article of the `create` line.
+
+**A fault in Chord Ava, made and mended in this phase.** The World tab finds a thing by its `create` line and skipped only `the`, so it could not add a word to a thing created with `a`.
+
+**Faults in the script.** Its first version ran from one block into the next where a test joins strings with `+`, and damaged lines in test files. It was corrected, and the tests it had changed were made again from their committed versions. Files edited by hand were compared with a fresh conversion.
+
+**Found and left.** INVENTORY gives an article to the first thing only: "a coin, brass key, lamp". `stdlib` does this on purpose (`packages/stdlib/src/actions/standard/inventory/inventory.ts:160`), and it did so before this phase.
+
+**The results**, beside Phase 3's:
+
+| Floor | Phase 3 | Phase 4 |
+|---|---|---|
+| `test:ci` | 74 of 74 tasks | 74 of 74 |
+| `test:scripts` | 234 tests | 240 |
+| PaneHost.Tests | 1,440 | 1,440, in six parts. 1,438 passed in the whole run, and the classes of the other two, corrected, 59 of 59 |
+| The Dungeo chain | 949 | no failure |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same |
+| The test stories with a tree | 9 pass | 9 pass |
+| The finish line | 200 rows | 205 |
+| Derived rule tests that fail in the capability stories | 89 | 89 |
+
+### The persons whose printed article moves
+
+**Created with `the`: "a" becomes "the", with the warning** (253 in 199 files)
+
+| File | People |
+|---|---|
+| `branch-stories/familyzoo-v11/familyzoo-v11.story` | zookeeper |
+| `branch-stories/familyzoo-v12/familyzoo-v12.story` | zookeeper |
+| `branch-stories/familyzoo-v13/familyzoo-v13.story` | zookeeper |
+| `branch-stories/familyzoo-v14/familyzoo-v14.story` | zookeeper |
+| `branch-stories/familyzoo-v15/familyzoo-v15.story` | zookeeper |
+| `branch-stories/familyzoo-v16/familyzoo-v16.story` | zookeeper, parrot |
+| `branch-stories/familyzoo/familyzoo.story` | zookeeper, parrot |
+| `branch-stories/ides-of-march/ides-of-march.story` | first hired man, boy player |
+| `branch-stories/upps/seeded/room-03/TEST-003-B.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-C.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-D.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-E.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-F.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-G.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-H.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-I.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-J.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-K.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-L.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-M.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-N.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-O.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-P.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-Q.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-R.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-S.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-T.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-U.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-V.story` | loader robot |
+| `branch-stories/upps/seeded/room-03/TEST-003-Z.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-A.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-B.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-C.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-D.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-E.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-F.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-G.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-H.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-I.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-J.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-K.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-L.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-M.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-N.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-O.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-P.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-Q.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-R.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-S.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-T.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-U.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-V.story` | loader robot |
+| `branch-stories/upps/seeded/room-04/TEST-004-Z.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-A.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-B.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-C.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-D.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-E.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-F.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-G.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-H.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-I.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-J.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-K.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-L.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-M.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-N.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-O.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-P.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-Q.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-R.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-S.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-T.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-U.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-V.story` | loader robot |
+| `branch-stories/upps/seeded/room-05/TEST-005-Z.story` | loader robot |
+| `branch-stories/upps/seeded/room-06/TEST-006-A.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-B.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-C.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-D.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-E.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-F.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-G.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-H.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-I.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-J.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-K.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-L.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-M.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-N.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-O.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-P.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-Q.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-R.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-S.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-T.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-U.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-V.story` | loader robot, pad master |
+| `branch-stories/upps/seeded/room-06/TEST-006-Z.story` | loader robot, pad master |
+| `branch-stories/upps/upps.story` | loader robot, pad master |
+| `branch-stories/wumpus/wumpus.story` | Hunter |
+| `capability-stories/e001-surveyors-chest/e001-surveyors-chest.story` | museum clerk |
+| `capability-stories/e003-desert-caravan-cache/e003-desert-caravan-cache.story` | factor |
+| `capability-stories/e006-metal-detector-club/e006-metal-detector-club.story` | newcomer |
+| `capability-stories/e007-dinner-at-harrow-lock/e007-dinner-at-harrow-lock.story` | pilot |
+| `capability-stories/e008-the-understudy/e008-the-understudy.story` | prompter |
+| `capability-stories/e010-snowbound-chess-club/e010-snowbound-chess-club.story` | arbiter |
+| `capability-stories/e012-death-on-the-night-shift/e012-death-on-the-night-shift.story` | driver |
+| `capability-stories/e014-the-false-door/e014-the-false-door.story` | stranger |
+| `capability-stories/e016-archaeologists-cipher/e016-archaeologists-cipher.story` | draughtsman |
+| `capability-stories/e017-feather-and-scale/regions/court.chord` | Devourer, recorder |
+| `capability-stories/e017-feather-and-scale/regions/reeds.chord` | heron |
+| `capability-stories/e017-feather-and-scale/regions/river.chord` | ferryman |
+| `capability-stories/e017-feather-and-scale/regions/wrongs.chord` | clay servant |
+| `capability-stories/e018-airless/e018-airless.story` | ship's voice |
+| `capability-stories/e019-the-long-sleepers/e019-the-long-sleepers.story` | caretaker |
+| `capability-stories/e019-the-long-sleepers/people/gardener.chord` | gardener machine |
+| `capability-stories/e022-first-contact-kitchen/e022-first-contact-kitchen.story` | cook |
+| `capability-stories/e023-doldrums/e023-doldrums.story` | men |
+| `capability-stories/e024-chronometer/e024-chronometer.story` | assistant |
+| `capability-stories/e025-mail-ship-to-tristan/e025-mail-ship-to-tristan.story` | Cape operator |
+| `capability-stories/e026-whale-road/e026-whale-road.story` | rower, crew |
+| `capability-stories/e027-cable-layer/e027-cable-layer.story` | junior electrician |
+| `capability-stories/e027-cable-layer/wire.chord` | shore operator |
+| `capability-stories/e028-last-tram-to-elm-street/e028-last-tram-to-elm-street.story` | crowd |
+| `capability-stories/e029-bus-driver-strike/e029-bus-driver-strike.story` | radio |
+| `capability-stories/e031-taxi-in-the-rain/e031-taxi-in-the-rain.story` | woman in green |
+| `capability-stories/e032-metro-ghost-station/people/railway.chord` | controller |
+| `capability-stories/e033-parade-day-gridlock/e033-parade-day-gridlock.story` | mayor, courier |
+| `capability-stories/e034-the-borrowed-spell/e034-the-borrowed-spell.story` | tabby cat |
+| `capability-stories/e035-hedge-witch-exam/e035-hedge-witch-exam.story` | beggar, magpie, nine stones, badger, gentleman |
+| `capability-stories/e036-mirror-court/e036-mirror-court.story` | queen, echo keeper, ambassador |
+| `capability-stories/e037-alchemists-tenement/e037-alchemists-tenement.story` | caretaker |
+| `capability-stories/e038-the-weather-guild/e038-the-weather-guild.story` | journeyman, storm |
+| `capability-stories/e039-clockmakers-bridge/e039-clockmakers-bridge.story` | boy, fitter |
+| `capability-stories/e040-automaton-orchestra/e040-automaton-orchestra.story` | harpist |
+| `capability-stories/e042-elevator-inspector/e042-elevator-inspector.story` | lift voice |
+| `capability-stories/e053-snow-school/e053-snow-school.story` | older scholars, small ones |
+| `capability-stories/e056-hospital-in-the-church/e056-hospital-in-the-church.story` | two diggers, nurse |
+| `capability-stories/e059-ice-road-sled/e059-ice-road-sled.story` | dogs' keeper, driver |
+| `capability-stories/e068-breadfruit-and-radio/e068-breadfruit-and-radio.story` | announcer |
+| `capability-stories/e072-ghost-of-the-galleon/e072-ghost-of-the-galleon.story` | diver |
+| `packages/branch-tester/tests/fixtures/derived/counterpart.story` | grocer |
+| `packages/branch-tester/tests/fixtures/derived/phrase-ladder.story` | clerk |
+| `packages/branch-tester/tests/fixtures/derived/physical-state.story` | porter |
+| `packages/branch-tester/tests/fixtures/derived/reach-nouns.story` | clerk, guard, ghost |
+| `packages/branch-tester/tests/fixtures/derived/reach.story` | cook |
+| `packages/branch-tester/tests/fixtures/state-pins/state-pins.story` | first partner |
+| `packages/chord/tests/fixtures/drawing-room.story` | detective |
+| `packages/chord/tests/fixtures/gatehouse.story` | ogre, keeper |
+| `packages/chord/tests/fixtures/gates/unknown-classifier.story` | guard |
+| `packages/chord/tests/fixtures/lexer-golden/alterations-counters.story` | orc, keeper |
+| `packages/chord/tests/fixtures/lexer-golden/browser-classes-surface.story` | gilder |
+| `packages/chord/tests/fixtures/lexer-golden/chord-4-2-0-surface.story` | guards |
+| `packages/chord/tests/fixtures/lexer-golden/presence-and-chapters-surface.story` | wandering mercenaries, wizard |
+| `packages/chord/tests/fixtures/npc-behaviors.story` | ogre, keeper, moth, slug, rat |
+| `packages/chord/tests/fixtures/owner-dispatch.story` | pawnbroker |
+| `packages/chord/tests/fixtures/topic-basic.story` | porter |
+| `packages/chord/tests/fixtures/topic-vignette.story` | gamekeeper |
+| `packages/chord/tests/fixtures/use-combat.story` | troll |
+| `packages/chord/tests/fixtures/zoo-phase-c.story` | zookeeper, parrot |
+| `packages/chord/tests/fixtures/zoo-timeline.story` | parrot |
+| `packages/devkit/tests/fixtures/adr-276-composite.story` | orc |
+| `stories/character-acceptance/chord/b1-no-principle.story` | Witness |
+| `stories/character-acceptance/chord/b1-no-temperament.story` | Witness |
+| `stories/character-acceptance/chord/b3-conscience.story` | Steward |
+| `stories/character-acceptance/chord/character-acceptance.story` | Witness |
+| `stories/friendly-zoo/zoo.story` | zookeeper, parrot |
+| `test-stories/drawing-room/drawing-room.story` | detective |
+| `test-stories/guardroom/guardroom.story` | skeleton, sentry, page |
+| `test-stories/lodge/lodge.story` | warden |
+| `test-stories/orchard/orchard.story` | keeper |
+| `test-stories/orchard/seeded/orchard-T.story` | keeper |
+| `test-stories/orchard/seeded/orchard-U.story` | keeper |
+| `test-stories/orchard/seeded/orchard-Z.story` | keeper |
+| `test-stories/quay/quay.story` | keeper |
+| `test-stories/quay/seeded/quay-clock.story` | keeper |
+| `test-stories/quay/seeded/quay-empty.story` | keeper |
+| `test-stories/quay/seeded/quay-no-banner.story` | keeper |
+| `test-stories/quay/seeded/quay-no-look.story` | keeper |
+| `test-stories/quay/seeded/quay-no-prologue.story` | keeper |
+| `test-stories/quay/seeded/quay-prologue-cycling.story` | keeper |
+| `test-stories/quay/seeded/quay-prologue-literal.story` | keeper |
+| `test-stories/quay/seeded/quay-prologue-paragraphs.story` | keeper |
+| `test-stories/quay/seeded/quay-prologue-verse.story` | keeper |
+| `test-stories/quay/seeded/quay-reordered.story` | keeper |
+| `test-stories/quay/seeded/quay-verse-turn.story` | keeper |
+| `test-stories/signwriter/seeded/signwriter-block-platform.story` | signwriter |
+| `test-stories/signwriter/seeded/signwriter-block-prefix.story` | signwriter |
+| `test-stories/signwriter/seeded/signwriter-block-repeat.story` | signwriter |
+| `test-stories/signwriter/seeded/signwriter-block-spelling.story` | signwriter |
+| `test-stories/signwriter/seeded/signwriter-description-marker.story` | signwriter |
+| `test-stories/signwriter/seeded/signwriter-full-class.story` | signwriter |
+| `test-stories/signwriter/seeded/signwriter-present-marker.story` | signwriter |
+| `test-stories/signwriter/seeded/signwriter-prose-bracket.story` | signwriter |
+| `test-stories/signwriter/seeded/signwriter-second-block.story` | signwriter |
+| `test-stories/signwriter/seeded/signwriter-unregistered.story` | signwriter |
+| `test-stories/signwriter/signwriter.story` | signwriter |
+| `test-stories/tollhouse/tollhouse.story` | carter |
+
+**Created with no article: the article goes** (143 in 141 files)
+
+| File | People |
+|---|---|
+| `branch-stories/familyzoo-v01/familyzoo-v01.story` | Alex |
+| `branch-stories/familyzoo-v02/familyzoo-v02.story` | Alex |
+| `branch-stories/familyzoo-v03/familyzoo-v03.story` | Alex |
+| `branch-stories/familyzoo-v04/familyzoo-v04.story` | Alex |
+| `branch-stories/familyzoo-v05/familyzoo-v05.story` | Alex |
+| `branch-stories/familyzoo-v06/familyzoo-v06.story` | Alex |
+| `branch-stories/familyzoo-v07/familyzoo-v07.story` | Alex |
+| `branch-stories/familyzoo-v08/familyzoo-v08.story` | Alex |
+| `branch-stories/familyzoo-v09/familyzoo-v09.story` | Alex |
+| `branch-stories/familyzoo-v10/familyzoo-v10.story` | Alex |
+| `branch-stories/familyzoo-v11/familyzoo-v11.story` | Alex |
+| `branch-stories/familyzoo-v12/familyzoo-v12.story` | Alex |
+| `branch-stories/familyzoo-v13/familyzoo-v13.story` | Alex |
+| `branch-stories/familyzoo-v14/familyzoo-v14.story` | Alex |
+| `branch-stories/familyzoo-v15/familyzoo-v15.story` | Alex |
+| `branch-stories/familyzoo-v16/familyzoo-v16.story` | Alex |
+| `branch-stories/familyzoo/familyzoo.story` | Alex |
+| `branch-stories/fernhill/fernhill.story` | Wren |
+| `branch-stories/ides-of-march/ides-of-march.story` | Nick Bray |
+| `packages/branch-tester/tests/fixtures/claims/claim-bits-fixture.story` | Nobody |
+| `packages/branch-tester/tests/fixtures/claims/counter-fixture.story` | Nobody |
+| `packages/branch-tester/tests/fixtures/claims/inert-line-fixture.story` | Nobody |
+| `packages/branch-tester/tests/fixtures/claims/outside-set-fixture.story` | Nobody |
+| `packages/branch-tester/tests/fixtures/derived/counterpart.story` | Courier |
+| `packages/branch-tester/tests/fixtures/derived/physical-state.story` | Courier |
+| `packages/branch-tester/tests/fixtures/derived/platform-words.story` | Keeper |
+| `packages/branch-tester/tests/fixtures/lens-fixture/lens-fixture.story` | Nobody |
+| `packages/chord/tests/fixtures/ac5-random.story` | Alex |
+| `packages/chord/tests/fixtures/cloak.story` | Alex |
+| `packages/chord/tests/fixtures/comments-golden.story` | Alex |
+| `packages/chord/tests/fixtures/compass.story` | Alex |
+| `packages/chord/tests/fixtures/death.story` | Alex |
+| `packages/chord/tests/fixtures/door-basic.story` | Alex |
+| `packages/chord/tests/fixtures/door-redundant.story` | Alex |
+| `packages/chord/tests/fixtures/door-vignette.story` | Alex |
+| `packages/chord/tests/fixtures/drawbridge.story` | Alex |
+| `packages/chord/tests/fixtures/each-compile.story` | Alex |
+| `packages/chord/tests/fixtures/each-iteration.story` | Alex |
+| `packages/chord/tests/fixtures/each-package.story` | Alex |
+| `packages/chord/tests/fixtures/emit-payload.story` | Alex |
+| `packages/chord/tests/fixtures/gatehouse.story` | Alex |
+| `packages/chord/tests/fixtures/gates/action-refusal-misplaced.story` | Alex |
+| `packages/chord/tests/fixtures/gates/ambiguous-ref.story` | Alex |
+| `packages/chord/tests/fixtures/gates/boolean-state.story` | Alex |
+| `packages/chord/tests/fixtures/gates/duplicate-clause.story` | Alex |
+| `packages/chord/tests/fixtures/gates/flag-entity.story` | Alex |
+| `packages/chord/tests/fixtures/gates/irreversible-state.story` | Alex |
+| `packages/chord/tests/fixtures/gates/is-word-readers.story` | Alex |
+| `packages/chord/tests/fixtures/gates/match-outside-each.story` | Alex |
+| `packages/chord/tests/fixtures/gates/missing-phrase.story` | Alex |
+| `packages/chord/tests/fixtures/gates/negated-requirement.story` | Alex |
+| `packages/chord/tests/fixtures/gates/negated-state.story` | Alex |
+| `packages/chord/tests/fixtures/gates/noun-dispatch.story` | Alex |
+| `packages/chord/tests/fixtures/gates/phrase-in-phrase.story` | Alex |
+| `packages/chord/tests/fixtures/gates/quantifier-closed.story` | Alex |
+| `packages/chord/tests/fixtures/gates/refusal-after-mutation.story` | Alex |
+| `packages/chord/tests/fixtures/gates/repeats-standard-grammar.story` | Alex |
+| `packages/chord/tests/fixtures/gates/shadow-state.story` | Alex |
+| `packages/chord/tests/fixtures/gates/slot-identity-test.story` | Alex |
+| `packages/chord/tests/fixtures/gates/state-collision.story` | Alex |
+| `packages/chord/tests/fixtures/gates/trait-name-taken.story` | Alex |
+| `packages/chord/tests/fixtures/gates/unbound-marker.story` | Alex |
+| `packages/chord/tests/fixtures/gates/undeclared-state.story` | Alex |
+| `packages/chord/tests/fixtures/gates/unknown-classifier.story` | Alex |
+| `packages/chord/tests/fixtures/gates/unknown-value.story` | Alex |
+| `packages/chord/tests/fixtures/lexer-golden/alterations-counters.story` | Alex |
+| `packages/chord/tests/fixtures/lexer-golden/chord-4-0-3-surface.story` | Alex |
+| `packages/chord/tests/fixtures/lexer-golden/chord-4-surface.story` | Alex |
+| `packages/chord/tests/fixtures/lexer-golden/conversation-surface.story` | Alex |
+| `packages/chord/tests/fixtures/lexer-golden/folds-surface.story` | Alex |
+| `packages/chord/tests/fixtures/lexer-golden/presence-and-chapters-surface.story` | Alex |
+| `packages/chord/tests/fixtures/lexer-golden/regions-surface.story` | Alex |
+| `packages/chord/tests/fixtures/lexer-golden/story-core.story` | Alex |
+| `packages/chord/tests/fixtures/malformed/action-bad-refusal.story` | Alex |
+| `packages/chord/tests/fixtures/malformed/end-mismatch.story` | Alex |
+| `packages/chord/tests/fixtures/malformed/every-bad-header.story` | Alex |
+| `packages/chord/tests/fixtures/malformed/missing-end-after.story` | Alex |
+| `packages/chord/tests/fixtures/malformed/missing-end-when.story` | Alex |
+| `packages/chord/tests/fixtures/malformed/sequence-bad-step.story` | Alex |
+| `packages/chord/tests/fixtures/malformed/trait-unterminated.story` | Alex |
+| `packages/chord/tests/fixtures/malformed/unknown-statement.story` | Alex |
+| `packages/chord/tests/fixtures/malformed/unterminated-string.story` | Alex |
+| `packages/chord/tests/fixtures/maze-sixteen.story` | Alex |
+| `packages/chord/tests/fixtures/media-sugar.story` | Alex |
+| `packages/chord/tests/fixtures/npc-behaviors.story` | Alex |
+| `packages/chord/tests/fixtures/owner-dispatch.story` | Alex |
+| `packages/chord/tests/fixtures/region-forest.story` | Alex |
+| `packages/chord/tests/fixtures/region-nesting.story` | Alex |
+| `packages/chord/tests/fixtures/topic-basic.story` | Alex |
+| `packages/chord/tests/fixtures/topic-vignette.story` | Alex |
+| `packages/chord/tests/fixtures/trait-classification.story` | Alex |
+| `packages/chord/tests/fixtures/traits-basic.story` | Alex |
+| `packages/chord/tests/fixtures/use-combat.story` | Alex |
+| `packages/chord/tests/fixtures/zoo-actions.story` | Alex |
+| `packages/chord/tests/fixtures/zoo-phase-c.story` | Alex |
+| `packages/chord/tests/fixtures/zoo-timeline.story` | Alex, Sam the zookeeper |
+| `packages/devkit/tests/fixtures/adr-276-composite.story` | Alex |
+| `packages/devkit/tests/fixtures/claims-tier/claims-tier.story` | Nobody |
+| `packages/devkit/tests/fixtures/import-basic/harbor.story` | Alex |
+| `packages/platform-browser/tests/fixtures/capture-parity.story` | Alex |
+| `packages/platform-browser/tests/visual/fixtures/slot-visibility.story` | Alex |
+| `packages/story-loader/tests/fixtures/snippet-gate.story` | Alex |
+| `scripts/__tests__/fixtures/check-chord-snippets/edition/snippet-harness/world.story` | Mab |
+| `scripts/__tests__/fixtures/check-chord-snippets/snapshots/chapter-01/fixture.story` | Mab |
+| `stories/character-acceptance/chord/b1-no-principle.story` | Alex |
+| `stories/character-acceptance/chord/b1-no-temperament.story` | Alex |
+| `stories/character-acceptance/chord/b3-conscience.story` | Alex |
+| `stories/character-acceptance/chord/character-acceptance.story` | Alex |
+| `stories/character-acceptance/chord/p10-threads.story` | Alex |
+| `stories/character-acceptance/chord/phase8-scenes.story` | Alex |
+| `stories/cloak-of-darkness/cloak.story` | Alex |
+| `stories/counter-demo/counter-demo.story` | Alex |
+| `stories/eating-removal-test/eating-removal-test.story` | Alex |
+| `stories/expanses/expanses.story` | Alex |
+| `stories/friendly-zoo/zoo.story` | Alex |
+| `stories/grammar-alterations/grammar-alterations.story` | Alex |
+| `stories/hunger-demo/hunger-demo.story` | Alex |
+| `stories/nautical/nautical.story` | Alex |
+| `stories/presence-test/presence-test.story` | Alex |
+| `stories/sailing/sailing.story` | Alex |
+| `stories/thealderman/chord/thealderman.story` | Alex |
+| `stories/trait-classification-test/trait-classification-test.story` | Alex |
+| `stories/trait-field-test/trait-field-test.story` | Alex |
+| `stories/vehicles/vehicles.story` | Alex |
+| `test-stories/bazaar/bazaar.story` | Pell |
+| `test-stories/ferry/ferry.story` | Marsh |
+| `test-stories/guardroom/guardroom.story` | Alex |
+| `test-stories/lodge/lodge.story` | Wren |
+| `test-stories/orchard/orchard.story` | Ash |
+| `test-stories/orchard/seeded/orchard-T.story` | Ash |
+| `test-stories/orchard/seeded/orchard-U.story` | Ash |
+| `test-stories/orchard/seeded/orchard-Z.story` | Ash |
+| `test-stories/refectory/refectory.story` | Wren |
+| `test-stories/scullery/scullery.story` | Wren |
+| `test-stories/stationer/stationer.story` | Alex |
+| `test-stories/typesetter/seeded/broken-and-error/typesetter.story` | Alex |
+| `test-stories/typesetter/seeded/not-imported/typesetter.story` | Alex |
+| `test-stories/typesetter/seeded/two-broken/typesetter.story` | Alex |
+| `test-stories/typesetter/seeded/typed-in-story/typesetter.story` | Alex |
+| `test-stories/typesetter/typesetter.story` | Alex |
+| `tools/explorer-probe/fixtures/declared-state-fixture/declared-state-fixture.story` | Old Tom, Nobody |

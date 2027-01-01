@@ -43,7 +43,7 @@ before the game starts
 const pair = (hallLine: string, cellLine: string, hallFirst = true): string => {
   const hall = `\ncreate the Hall\n  a room\n${hallLine}\n  A hall.\n`;
   const cell = `\ncreate the Cell\n  a room\n${cellLine}\n  A cell.\n`;
-  const door = hallLine.includes('oak door') ? '\ncreate the oak door\n  a door, singular\n  openable\n\n  An oak door.\n' : '';
+  const door = hallLine.includes('oak door') ? '\ncreate an oak door\n  a door, singular\n  openable\n\n  An oak door.\n' : '';
   return HEADER + (hallFirst ? hall + cell : cell + hall) + door + CLOSING;
 };
 
@@ -105,7 +105,7 @@ create the Yard
 
   A yard.
 
-create the clock
+create a clock
   a thing, singular
   in the Hall
 
@@ -122,7 +122,7 @@ create the ${name} friar
 
   A friar.
 
-create the ${name} board
+create a ${name} board
   a thing, singular, scenery
   in the Hall
   states: blank, heard
@@ -152,7 +152,7 @@ describe('acute-hearing and `can hear`', () => {
 
 describe('loudness, and an exit that comes and goes', () => {
   const thing = (name: string, traits: string) => `
-create the ${name}
+create a ${name}
   a thing, singular${traits}
   in the box
   states: quiet, heard
@@ -170,7 +170,7 @@ create the Hall
 
   A hall.
 
-create the box
+create a box
   a container, singular, openable
   in the Hall
 
@@ -197,7 +197,7 @@ create the Cell
 
   A cell.
 
-create the clock
+create a clock
   a thing, singular
   in the Hall
   states: idle, struck

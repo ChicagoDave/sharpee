@@ -15,7 +15,7 @@ create the Courtyard
 
   A cobbled courtyard.
 
-create the well
+create a well
   a thing, singular
   in the Courtyard
 

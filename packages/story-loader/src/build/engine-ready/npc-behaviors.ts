@@ -71,7 +71,7 @@ export function buildNpcBehavior(world: WorldModel, pending: PendingNpcBehavior)
         // `validateIR` refused this IR before the world was built
         // (analysis.patrol-needs-route); the branch stays because the
         // behavior needs a route.
-        throw new LoadError(`A \`patrol\` NPC needs \`with route [ … ]\` naming its rooms.`, pending.span);
+        throw new LoadError(`A \`patrol\` person needs a \`route\` section naming its rooms.`, pending.span);
       }
       const route = (routeSetting.values ?? []).map((irId) => requireEntity(world, irId, pending).id);
       behavior = createPatrolBehavior({

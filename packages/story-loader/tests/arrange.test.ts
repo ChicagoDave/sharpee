@@ -43,38 +43,38 @@ create the Shed
 
   A shed.
 
-create the vine
+create a vine
   a thing, singular, scenery, prunable
   states, reversible: flowering, fruiting
   in the Greenhouse
 
   A vine.
 
-create the garden shears aka shears
+create a garden shears aka shears
   a thing, singular
   in the Shed
 
   Shears.
 
-create the chest
+create a chest
   a container, singular, openable, lockable with the brass key, starts locked
   in the Shed
 
   A chest.
 
-create the brass key
+create a brass key
   a thing, singular
   in the Shed
 
   A key.
 
-create the lantern
+create a lantern
   a thing, singular, switchable
   in the Greenhouse
 
   A lantern.
 
-create the pebble
+create a pebble
   a thing, singular
   in the Greenhouse
 
@@ -96,7 +96,7 @@ create the Orchard
   An orchard.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Greenhouse
 
@@ -381,26 +381,26 @@ create the Cellar
 
   A cellar.
 
-create the stove
+create a stove
   a container, singular, openable
   in the Cellar
   states, reversible: cold, hot
 
   A stove.
 
-create the strongbox
+create a strongbox
   a container, singular, openable, lockable with the small key, starts locked
   in the Cellar
 
   A strongbox.
 
-create the small key
+create a small key
   a thing, singular
   in the Cellar
 
   A key.
 
-create the lantern
+create a lantern
   a thing, singular, switchable
   in the Cellar
   states: dusty, polished
@@ -408,7 +408,7 @@ create the lantern
   A lantern.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Cellar
 
@@ -464,33 +464,33 @@ create the Lamp Room
 
   A lamp room.
 
-create the hand lamp
+create a hand lamp
   a thing, singular, light-source, starts unlit
   in the Lamp Room
   states: dusty, polished
 
   A lamp.
 
-create the torch
+create a torch
   a thing, singular, light-source, switchable
   in the Lamp Room
 
   A torch.
 
-create the cracked lens
+create a cracked lens
   a thing, singular, breakable, starts broken
   in the Lamp Room
 
   A lens.
 
-create the pebble
+create a pebble
   a thing, singular
   in the Lamp Room
 
   A pebble.
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Lamp Room
 

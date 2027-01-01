@@ -1,7 +1,12 @@
 ## Mr Sterling, who gives things away.
 
 create Mr Sterling aka Sterling, developer
-  a person, proper, very vain, cunning, patrol with route [the Rest House Veranda, the Wharf, the Rest House Veranda, Turtle Beach] and wait-turns 9 and announces-movement true
+  a person, very vain, cunning, patrol with wait-turns 9 and announces-movement true
+  route
+    the Rest House Veranda
+    the Wharf
+    the Rest House Veranda
+    Turtle Beach
   pronouns he
   in the Rest House Veranda
   mood content
@@ -64,12 +69,12 @@ define topics for Mr Sterling
   about "the weather", "the storm":
     phrase sterling-storm
 
-create the chrome microphone
+create a chrome microphone
   a thing, singular
 
   American, chrome, with a windshield like a honeycomb. It is far better than anything Radio Lagoon has ever owned.
 
-create the station paper aka lease
+create a station paper aka lease
   a thing, singular, signable
 
   "I give the use of the hut, its plot and its mast to Sterling Coastal, for one dollar a year." There is a line at the bottom for your name.

@@ -40,7 +40,7 @@ create the Hold
 
   A hold.
 
-create the crate
+create a crate
   a container, singular
   in the Hold
 
@@ -71,7 +71,7 @@ function ir(source: string): StoryIR {
 
 describe('backdrop placement (ADR-374 D2)', () => {
   it('lowers a list to every room, the first as its place', () => {
-    const view = ir(story(`create the view of Ceres
+    const view = ir(story(`create a view of Ceres
   a thing, singular of views of Ceres, scenery
   in the Landing Pad, the Tram Platform and the Hold
 
@@ -81,7 +81,7 @@ describe('backdrop placement (ADR-374 D2)', () => {
   });
 
   it('lowers a scenery thing in a region to the region\'s member rooms', () => {
-    const haze = ir(story(`create the dust haze
+    const haze = ir(story(`create a dust haze
   a thing, singular, scenery
   in the Ceres Surface
 
@@ -92,7 +92,7 @@ describe('backdrop placement (ADR-374 D2)', () => {
   });
 
   it('still refuses a portable thing in a region', () => {
-    expect(codes(story(`create the rock
+    expect(codes(story(`create a rock
   a thing, singular
   in the Ceres Surface
 
@@ -101,7 +101,7 @@ describe('backdrop placement (ADR-374 D2)', () => {
   });
 
   it('refuses a list on a thing that is not scenery', () => {
-    expect(codes(story(`create the rock
+    expect(codes(story(`create a rock
   a thing, singular
   in the Landing Pad and the Hold
 
@@ -110,7 +110,7 @@ describe('backdrop placement (ADR-374 D2)', () => {
   });
 
   it('refuses a list that names something other than a room', () => {
-    expect(codes(story(`create the view of Ceres
+    expect(codes(story(`create a view of Ceres
   a thing, singular of views of Ceres, scenery
   in the Landing Pad and the crate
 
@@ -119,13 +119,13 @@ describe('backdrop placement (ADR-374 D2)', () => {
   });
 
   it('refuses a list on `on`', () => {
-    expect(codes(story(`create the shelf
+    expect(codes(story(`create a shelf
   a supporter, singular of shelves
   in the Hold
 
   A shelf.
 
-create the view of Ceres
+create a view of Ceres
   a thing, singular of views of Ceres, scenery
   on the shelf and the crate
 
@@ -134,13 +134,13 @@ create the view of Ceres
   });
 
   it('places into a thing whose name contains `and` by its alias, as every name list does', () => {
-    const lid = ir(story(`create the pots and pans aka cookware
+    const lid = ir(story(`create a pots and pans aka cookware
   a container, singular
   in the Hold
 
   Pots.
 
-create the lid
+create a lid
   a thing, singular
   in the cookware
 
@@ -163,7 +163,7 @@ describe('night-vision (ADR-374 D3)', () => {
   });
 
   it('refuses night-vision on a thing', () => {
-    expect(codes(story(`create the lamp
+    expect(codes(story(`create a lamp
   a thing, singular, night-vision
   in the Hold
 
@@ -174,7 +174,7 @@ describe('night-vision (ADR-374 D3)', () => {
 
 describe('dark as a state name (ADR-374 D8, GH #537)', () => {
   it('refuses a declared `dark` state off a room', () => {
-    expect(codes(story(`create the lamp
+    expect(codes(story(`create a lamp
   a thing, singular
   in the Hold
   states, reversible: dark, glowing
@@ -228,7 +228,7 @@ describe('hearing (ADR-374 D6)', () => {
   });
 
   it('refuses an undeclared sound, `on hearing`, and a missing article', () => {
-    const listener = (head: string) => story(`${sounds}create the robot
+    const listener = (head: string) => story(`${sounds}create a robot
   a person, listener
   in the Hold
 
@@ -263,13 +263,13 @@ describe('hearing (ADR-374 D6)', () => {
 
 describe('two tails on one owner are two clauses (ADR-372 D1, found 2026-10-15)', () => {
   it('compiles throwing at two different things in one block', () => {
-    expect(codes(story(`create the gong
+    expect(codes(story(`create a gong
   a thing, singular, scenery
   in the Hold
 
   A gong.
 
-create the ball
+create a ball
   a thing, singular
   in the Hold
 
@@ -286,31 +286,31 @@ create the ball
 
 describe('lamps (ADR-374 D9, D10)', () => {
   it('lowers `light-source with the <tool>`, `starts unlit` and `powered by` a list', () => {
-    const compiled = ir(story(`create the matchbook
+    const compiled = ir(story(`create a matchbook
   a thing, singular
   in the Hold
 
   A matchbook.
 
-create the lantern
+create a lantern
   a thing, singular, light-source with the matchbook, starts unlit
   in the Hold
 
   A lantern.
 
-create the cell
+create a cell
   a thing, singular
   in the Hold
 
   A cell.
 
-create the spare cell
+create a spare cell
   a thing, singular
   in the Hold
 
   A spare cell.
 
-create the torch
+create a torch
   a container, singular, light-source, switchable, powered by the cell and the spare cell
   in the Hold
 
@@ -324,31 +324,31 @@ create the torch
   });
 
   it('refuses `powered by` off a switchable container, and a power source that names nothing', () => {
-    expect(codes(story(`create the cell
+    expect(codes(story(`create a cell
   a thing, singular
   in the Hold
 
   A cell.
 
-create the torch
+create a torch
   a container, singular, light-source, powered by the cell
   in the Hold
 
   A torch.
 `))).toEqual(['analysis.powered-not-switchable']);
-    expect(codes(story(`create the cell
+    expect(codes(story(`create a cell
   a thing, singular
   in the Hold
 
   A cell.
 
-create the torch
+create a torch
   a thing, singular, light-source, switchable, powered by the cell
   in the Hold
 
   A torch.
 `))).toEqual(['analysis.powered-not-container']);
-    expect(codes(story(`create the torch
+    expect(codes(story(`create a torch
   a container, singular, light-source, switchable, powered by the moon
   in the Hold
 
@@ -357,13 +357,13 @@ create the torch
   });
 
   it('refuses a light-source tool that names nothing, and `starts lit` off a light source', () => {
-    expect(codes(story(`create the lantern
+    expect(codes(story(`create a lantern
   a thing, singular, light-source with the flint
   in the Hold
 
   A lantern.
 `))).toEqual(['analysis.setting-names-no-entity']);
-    expect(codes(story(`create the lantern
+    expect(codes(story(`create a lantern
   a thing, singular, starts lit
   in the Hold
 

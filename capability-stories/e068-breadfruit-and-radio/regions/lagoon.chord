@@ -25,37 +25,37 @@ create the Old Wreck
 
   The ribs of a copra schooner stand out of the water, with a frigate bird on each. The two palms are south. White water breaks somewhere ahead.
 
-create the haze
+create a haze
   a thing, singular, scenery
   in the Inner Lagoon and the Two Palms
 
   It is not thick. It is only thick enough.
 
-create the coral
+create a coral
   a thing, singular, scenery
   in the Inner Lagoon and the Two Palms
 
   Brown where it is close, and closer than it looks.
 
-create the palms aka palm trees
+create some palms aka palm trees
   a thing, plural of palm, scenery
   in the Two Palms
 
   They lean together like two people sharing a joke.
 
-create the wreck aka schooner, ribs
+create a wreck aka schooner, ribs
   a thing, singular, scenery
   in the Old Wreck
 
   She was carrying copra and a piano. The copra was saved.
 
-create the white water aka breakers
+create a white water aka breakers
   a thing, singular, scenery
   in the Old Wreck
 
   It is breaking in two places, with a gap between them.
 
-create the frigate birds
+create some frigate birds
   a thing, plural of frigate bird, scenery
   in the Old Wreck
 
@@ -82,7 +82,7 @@ create the Transmitter Hut
 
   A concrete box with a steel cabinet filling half of it: the transmitter. On its front are a heater switch, a tension lever, a tuning wheel and a meter. A card is screwed to the wall. The landing is south and the mast is east.
 
-create the transmitter aka cabinet
+create a transmitter aka cabinet
   a thing, singular, scenery
   in the Transmitter Hut
   states, reversible: cold, warming, warm, running
@@ -109,19 +109,19 @@ create the transmitter aka cabinet
       when running
         phrase transmitter-sings
 
-create the instruction card aka card
+create an instruction card aka card
   a thing, singular, scenery
   in the Transmitter Hut
 
   "1. HEATERS ON. 2. WAIT till she hums. 3. TENSION LEVER, one good pull. 4. TUNE for the most on the meter. If you pull before she hums, she will bang, and you will jump."
 
-create the heater switch aka heaters, heater
+create a heater switch aka heaters, heater
   a thing, singular of heater switches, scenery, switchable
   in the Transmitter Hut
 
   A round switch marked HEATERS.
 
-create the tension lever aka lever
+create a tension lever aka lever
   a thing, singular, scenery, pullable
   in the Transmitter Hut
 
@@ -130,7 +130,7 @@ create the tension lever aka lever
   on the player pulling
     phrase lever-thrown
 
-create the tuning wheel aka wheel
+create a tuning wheel aka wheel
   a thing, singular, scenery
   in the Transmitter Hut
   states, reversible: low, middling, peak, past
@@ -158,7 +158,7 @@ create the tuning wheel aka wheel
         phrase wheel-low
     emit signal-changed with strength signal
 
-create the meter aka needle
+create a meter aka needle
   a thing, singular, scenery
   in the Transmitter Hut
 
@@ -172,19 +172,19 @@ create the Mast Foot
 
   The mast stands in a concrete block, with rungs up one side and a safety rope running over a wheel at the top. The hut is west.
 
-create the mast aka rungs, ladder
+create a mast aka rungs, ladder
   a thing, singular, scenery
   in the Mast Foot
 
   Ninety feet of steel. From here the top seems to lean.
 
-create the ironwood trees
+create some ironwood trees
   a thing, plural of ironwood tree, scenery
   in the Toa Landing
 
   Toa means ironwood. The trees were here before the name.
 
-create the safety rope aka rope
+create a safety rope aka rope
   a thing, singular, scenery
   in the Mast Foot
 
@@ -199,7 +199,7 @@ create the Masthead
     phrase masthead-wind
       Wind, and under it the feeder tapping on the steel.
 
-create the aerial feeder aka feeder
+create an aerial feeder aka feeder
   a supporter, singular, scenery
   in the Masthead
   states: loose, clamped

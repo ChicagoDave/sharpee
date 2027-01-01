@@ -12,13 +12,13 @@ create the First Landing
 
   A landing with a coconut mat outside each flat. Steam curls from the open door of Flat 1, west. The brass on Flat 2, east, has been polished until it is nearly gone. Stairs go up and down.
 
-create the brass aka letterplate
+create a brass aka letterplate
   a thing, singular of brass plates, scenery
   in the First Landing
 
   You can see your face in it, looking untidy.
 
-create the mats aka mat, coconut mat
+create some mats aka mat, coconut mat
   a thing, plural of bunch, scenery
   in the First Landing
 
@@ -31,19 +31,19 @@ create Mrs Dragomir's Kitchen
 
   Bunches of things hang from the ceiling, and jars of other things stand under them. The bathroom is north, behind a bead curtain, and the landing is east.
 
-create the bunches aka herbs, potion jars
+create some bunches aka herbs, potion jars
   a thing, plural of bunch, scenery
   in the Mrs Dragomir's Kitchen
 
   Labelled in a language that is mostly accents.
 
-create the bead curtain aka curtain, beads
+create a bead curtain aka curtain, beads
   a thing, singular, scenery
   in the Mrs Dragomir's Kitchen and the Mrs Dragomir's Bathroom
 
   Wooden beads, swollen with steam. They rattle when somebody is listening.
 
-create the jar of honey aka honey, jar
+create a jar of honey aka honey, jar
   a thing, singular of jars of honey, tools-of-the-trade
 
   A stone jar of dark honey. However much comes out, there is the same amount in it.
@@ -59,7 +59,7 @@ create Mrs Dragomir's Bathroom
 
   A clawfoot bath takes up the whole of the room that is not Mrs Dragomir's elbow-space. A chain runs over the edge of it to the plug. The kitchen is south.
 
-create the bath aka tub, cordial, courage cordial
+create a bath aka tub, cordial, courage cordial
   a thing, singular, scenery
   in the Mrs Dragomir's Bathroom
   states, reversible: reserved, promised, brewing
@@ -75,7 +75,7 @@ create the bath aka tub, cordial, courage cordial
   when rebrew expires
     change the bath to promised
 
-create the plug aka chain
+create a plug aka chain
   a thing, singular, scenery
   in the Mrs Dragomir's Bathroom
 
@@ -122,13 +122,13 @@ create Mr Achterberg's Parlour
 
   A room with a ruler's idea of comfort. Six pictures hang in a row and not one of them is a hair out of true. A panelled door leads north, and the landing is west.
 
-create the pictures aka picture
+create some pictures aka picture
   a thing, plural of bunch, scenery
   in the Mr Achterberg's Parlour
 
   Six views of canals. There are no marks on the wall round them, and no pencil lines. Nobody measured this. They simply hang straight.
 
-create the study door aka panelled door
+create a study door aka panelled door
   a door, singular, lockable with the master key, starts locked
 
   Dark panels, and a small card: PRIVATE.
@@ -144,13 +144,13 @@ create Mr Achterberg's Study
     change Mr Achterberg's Study to trespassed when Mr Achterberg's Study is private
     phrase key-goes-cold
 
-create the writing desk
+create a writing desk
   a supporter, singular, scenery
   in the Mr Achterberg's Study
 
   The blotter is square to the edge, and the pens are in order of length.
 
-create the offer
+create an offer
   a thing, singular, readable with text "Dear Mr Achterberg, We confirm our offer for Tansy Court, vacant. We note that you grew up there. We regret that we cannot promise to keep the pictures."
   on the writing desk
 

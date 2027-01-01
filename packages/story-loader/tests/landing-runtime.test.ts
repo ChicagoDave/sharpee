@@ -86,7 +86,7 @@ create the Alley
   after the player entering
     ${clause}
 
-create the monkey
+create a monkey
   a thing, singular
   in the Alley
 

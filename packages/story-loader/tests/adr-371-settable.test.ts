@@ -38,7 +38,7 @@ create Pilot
 
   You.
 
-create the guidance selector aka selector
+create a guidance selector aka selector
   a thing, singular, scenery, settable
   in the Cockpit
   states, reversible: ceres, titan, kepler-station
@@ -132,7 +132,7 @@ describe('the clause interceptor claims only its owners (ADR-371 D1a)', () => {
   it('a thing with a clause for another verb is not claimed for setting; the owner is', () => {
     const source = SOURCE.replace(
       'define phrase kepler-last',
-      `create the flight couch aka couch
+      `create a flight couch aka couch
   a thing, singular, scenery
   in the Cockpit
 

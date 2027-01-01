@@ -13,25 +13,25 @@ create the Burial Chamber
 
   The burial chamber is square and low, and painted with a life you would have liked to lead. The coffin fills the middle of it. The chapel is north.
 
-create the paintings aka painting, life, walls, wall
+create some paintings aka painting, life, walls, wall
   a thing, plural, scenery
   in the Burial Chamber
 
   Here you are hunting in the marshes, slim as a reed. Here you are being thanked by farmers. You remember approving the design.
 
-create the coffin aka box, painted box
+create a coffin aka box, painted box
   a container, singular, scenery
   in the Burial Chamber
 
   It is good cedar on the outside and sycamore where it doesn't show. The eyes painted on its side look at the false door in the next room, so that you will know the way.
 
-create the papyrus aka spell, scroll
+create a papyrus aka spell, scroll
   a thing, singular of papyri, not-for-eating
   in the coffin
 
   It is a roll of spells, bought ready-made, with your name written into the gaps in a different ink. Most of it is hymns. One chapter has a picture of a heron beside it, and looks useful: THE CHAPTER OF TAKING THE SHAPE OF THE GREY HERON. LET HIM STAND BY THE REEDS. LET HIM HOLD A FEATHER OF THAT BIRD, AND LET HIM SAY, BE HERON. IF HIS HEART IS LIGHT ENOUGH HE SHALL GO UP. IF IT IS NOT, HE SHALL STAND THERE.
 
-create the scarab
+create a scarab
   a thing, singular, not-for-eating
   in the coffin
 
@@ -54,13 +54,13 @@ create the Offering Chapel
 
   This is the room the living come to, or came to, twice. There is an offering table, and beside it a sign-list cut into the plaster. On the west wall is a false door, carved shut in solid stone, for the use of the dead.
 
-create the offering table aka table
+create an offering table aka table
   a supporter, singular, scenery
   in the Offering Chapel
 
   A slab of limestone carved with pictures of bread, in case nobody brought any. Nobody brought any.
 
-create the true weight
+create a true weight
   a thing, singular, not-for-eating
   on the offering table
 
@@ -72,12 +72,12 @@ create the true weight
     phrase true-at-last
     phrase heart-lighter
 
-create the false door aka stone door, door
+create a false door aka stone door, door
   a thing, singular, scenery
   in the Offering Chapel
 
   Stone jambs, a stone lintel and a stone roller blind, all cut from one block. No living man could go through it. You put out a hand, and the hand goes west.
-create the sign-list aka list, signs, plaster
+create a sign-list aka list, signs, plaster
   a thing, singular, scenery, readable
   in the Offering Chapel
 

@@ -35,7 +35,7 @@ create the Garden
 
   A walled garden.
 
-create the sundial
+create a sundial
   a thing, singular, scenery
   in the Terrace
 

@@ -202,25 +202,25 @@ create the Dry Well
 
   The camp lies round a ring of stones with nothing in it but sand. The water line is to the west, the factor's awning to the east, the camels to the south, and a small fire burns southeast. A path climbs north to a ridge.
 
-create the ring of stones aka coping, grooves, rim
+create a ring of stones aka coping, grooves, rim
   a thing, singular of rings of stones, scenery
   in the Dry Well
 
   Rope has cut grooves as deep as your thumb in the coping. The last of the grooves is full of dust.
 
-create the ridge path aka path, ridge
+create a ridge path aka path, ridge
   a thing, singular of ridge paths, scenery
   in the Dry Well
 
   Goats made it. It goes up north, among black rocks.
 
-create the digging tools aka spade, shovel, tools
+create some digging tools aka spade, shovel, tools
   a thing, plural
   in the Dry Well
 
   A broad spade, two baskets and a coil of rope, tied in one bundle. The tag you wrote says two weights.
 
-create the sleeping tent
+create a sleeping tent
   a thing, singular
   in the Dry Well
 
@@ -232,7 +232,7 @@ create the Lookout Ridge
 
   A spine of black rock above the camp. From here the plain runs level to every side, and there is no mark on it that you could give a name to.
 
-create the plain below aka horizon, level plain
+create a plain below aka horizon, level plain
   a thing, singular, scenery
   in the Lookout Ridge
 
@@ -244,19 +244,19 @@ create the Factor's Awning
 
   A square of striped cloth on four poles, with a carpet under it. The factor's account board leans on one pole.
 
-create the striped awning aka awning, carpet, poles
+create a striped awning aka awning, carpet, poles
   a thing, singular, scenery
   in the Factor's Awning
 
   Red and white, and beaten clean every morning by somebody who is not the factor.
 
-create the account board aka accounts, board
+create an account board aka accounts, board
   a thing, singular, scenery
   in the Factor's Awning
 
   Every line on it is in your own hand. The last one reads: water, ninety measures.
 
-create the bales of cloth aka bales, cloth
+create some bales of cloth aka bales, cloth
   a thing, plural of bale of cloth
   in the Factor's Awning
 
@@ -268,19 +268,19 @@ create the Water Line
 
   Goatskins hang in the shade of a low wall, each one sweating a little. A line has been scratched in the ground in front of them.
 
-create the low wall aka wall, shade
+create a low wall aka wall, shade
   a thing, singular, scenery
   in the Water Line
 
   Loose stones, piled so that the sun never finds the skins.
 
-create the scratched line aka line
+create a scratched line aka line
   a thing, singular, scenery
   in the Water Line
 
   Nobody has stepped over it.
 
-create the waterskins aka water, skins, goatskins
+create some waterskins aka water, skins, goatskins
   a thing, plural
   in the Water Line
 
@@ -295,13 +295,13 @@ create the Song Fire
 
   Three thorn twigs make the whole of the fire. A saddle has been set down beside it for a seat.
 
-create the thorn fire aka fire, twigs, twig, saddle, seat
+create a thorn fire aka fire, twigs, twig, saddle, seat
   a thing, singular, scenery
   in the Song Fire
 
   It gives more smell than heat.
 
-create the date baskets aka dates, baskets
+create some date baskets aka dates, baskets
   a thing, plural
   in the Song Fire
 
@@ -316,33 +316,33 @@ create the Camel Ground
 
   Three pack camels kneel here in a row with their saddles on. The camp is north. South, the road goes out, and once the caravan is on it nobody will come back this way.
 
-create the road south aka road
+create a road south aka road
   a thing, singular of roads south, scenery
   in the Camel Ground
 
   A paler streak in the gravel, and then not even that.
 
-create the grain sacks aka grain, sacks, millet, millets
+create some grain sacks aka grain, sacks, millet, millets
   a thing, plural
   in the Camel Ground
 
   Millet, for people and camels both. The tag says four weights.
 
-create the grey camel aka old camel, grey
+create a grey camel aka old camel, grey
   a supporter, singular, scenery, pack-camel
   in the Camel Ground
   counter burden
 
   An old female with a bald knee. She can rise under four weights.
 
-create the tall camel
+create a tall camel
   a supporter, singular, scenery, pack-camel
   in the Camel Ground
   counter burden
 
   A long-legged male in his best years. He can rise under seven weights.
 
-create the black camel
+create a black camel
   a supporter, singular, scenery, pack-camel
   in the Camel Ground
   counter burden
@@ -351,7 +351,7 @@ create the black camel
 
 ## The sun goes round once in twenty-five turns.
 
-create the sun aka sky, shadow of the sun
+create a sun aka sky, shadow of the sun
   a thing, singular, scenery
   in the Desert
   states, reversible: rising, climbing, overhead, sinking, hidden
@@ -370,7 +370,7 @@ create the sun aka sky, shadow of the sun
       when hidden
         phrase sun-hidden
 
-create the ration
+create a ration
   a thing, singular
   states, reversible: owed, poured
 
@@ -379,7 +379,7 @@ create the ration
 ## The people
 
 create Tariq aka guide
-  a person, proper
+  a person
   pronouns he
   in the Lookout Ridge
   states, reversible: guessing, holding
@@ -433,7 +433,7 @@ define topics for Tariq
     phrase tariq-on-memory
 
 create Zaynab aka water keeper, keeper
-  a person, proper
+  a person
   pronouns she
   in the Water Line
   states: even-handed, warmed
@@ -470,7 +470,7 @@ define topics for Zaynab
     phrase zaynab-on-factor when Zaynab is even-handed
     phrase zaynab-on-factor-warm when Zaynab is warmed
 
-create the wooden bowl aka bowl, cup
+create a wooden bowl aka bowl, cup
   a thing, singular, drinkable
   servings 99
   states, reversible: empty, full
@@ -484,7 +484,7 @@ create the wooden bowl aka bowl, cup
     phrase bowl-drunk
 
 create Old Yusuf aka yusuf, singer
-  a person, proper
+  a person
   pronouns he
   in the Song Fire
   states: resting, sung
@@ -584,7 +584,7 @@ create the Gravel Plain
 
   score loaded worth 10
 
-create the black gravel aka gravel, stones
+create some black gravel aka gravel, stones
   a thing, plural of black gravel, scenery
   in the Gravel Plain and the Stone Sea
 
@@ -615,7 +615,7 @@ create the Two Sisters
   after the player entering, once
     phrase sisters-reached
 
-create the two stones aka stones, sisters
+create some two stones aka stones, sisters
   a thing, plural, scenery
   in the Two Sisters
 
@@ -632,7 +632,7 @@ create the Red Dune
     lower measures by 8
     phrase half-a-day-lost
 
-create the red sand aka dune, sand
+create a red sand aka dune, sand
   a thing, singular, scenery
   in the Red Dune and the Dune Crest
 
@@ -643,7 +643,7 @@ create the Dune Crest
 
   You can see a long way from here. To the southwest a white pan shines, and on the far shore of it stands one bent tree.
 
-create the far tree aka tree, pan, shore
+create a far tree aka tree, pan, shore
   a thing, singular, scenery
   in the Dune Crest
 
@@ -664,7 +664,7 @@ create the White Pan
     the Old Woman Tree: 1, 0
     the Soft Crust: 7, 0
 
-create the riding camel aka white camel, empty saddle
+create a riding camel aka white camel, empty saddle
   a vehicle, singular
   in the White Pan at 5, 3
   movement: open
@@ -694,7 +694,7 @@ create the Soft Crust
     lower measures by 8
     phrase half-a-day-lost
 
-create the grey mud aka mud, crust
+create a grey mud aka mud, crust
   a thing, singular, scenery
   in the Soft Crust
 
@@ -715,7 +715,7 @@ create the Old Woman Tree
     award crossed
     phrase tree-reached
 
-create the bent acacia aka acacia, tree, thorns
+create a bent acacia aka acacia, tree, thorns
   a thing, singular, scenery
   in the Old Woman Tree
 
@@ -728,7 +728,7 @@ create the Bitter Well
 
   This well was bad before it was dry: a white rime lies on the stones. Footholds go down inside it.
 
-create the white rime aka rime, footholds
+create a white rime aka rime, footholds
   a thing, singular, scenery
   in the Bitter Well
 
@@ -739,13 +739,13 @@ create the Bitter Shaft
 
   A round space no wider than your two arms. The light comes from a long way up.
 
-create the merchant's saddlebag aka bag, saddlebag
+create a merchant's saddlebag aka bag, saddlebag
   a container, singular, openable, starts closed
   in the Bitter Shaft
 
   Red leather gone hard as wood. A dead man's bag, thrown down where only a careful person would look.
 
-create the compass box aka brass box, box, compass
+create a compass box aka brass box, box, compass
   a supporter, singular, openable, starts closed
   in the merchant's saddlebag
   score opened worth 10
@@ -760,28 +760,28 @@ create the compass box aka brass box, box, compass
     move the paper slip to the player
     phrase box-opens
 
-create the outer ring
+create an outer ring
   a thing, singular, scenery, settable
   in the compass box
   states, reversible: noon, morning, evening, star
 
   The widest of the three.
 
-create the middle ring
+create a middle ring
   a thing, singular, scenery, settable
   in the compass box
   states, reversible: noon, morning, evening, star
 
   The ring between the other two.
 
-create the inner ring
+create an inner ring
   a thing, singular, scenery, settable
   in the compass box
   states, reversible: noon, morning, evening, star
 
   The smallest, no bigger than a coin.
 
-create the paper slip aka slip, paper
+create a paper slip aka slip, paper
   a thing, singular, readable with text "Of the nine, the tallest. When the sun stands, dig where it points."
 
   A strip of paper in a merchant's quick hand.
@@ -793,7 +793,7 @@ create the River Mouth
 
   Banks of dried mud stand up on both sides of a road of clean sand. The river has not run in your lifetime. It leads north. {night-sky}
 
-create the mud banks aka banks, river, bed
+create some mud banks aka banks, river, bed
   a thing, plural, scenery
   in the River Mouth and the River Bend
 
@@ -817,7 +817,7 @@ create the Blind Canyon
     lower measures by 8
     phrase half-a-day-lost
 
-create the yellow wall aka wall, rock
+create a yellow wall aka wall, rock
   a thing, singular, scenery
   in the Blind Canyon
 
@@ -831,7 +831,7 @@ create the Gorge
 
   The cliffs stand so close that the camels go through in single file. A low opening shows in the rock to the west. The gorge runs on north.
 
-create the cliffs aka cliff, opening
+create some cliffs aka cliff, opening
   a thing, plural, scenery
   in the Gorge
 
@@ -842,13 +842,13 @@ create the Painted Shelter
 
   Under the overhang somebody long ago painted cattle: long horns, dappled sides, a herd of them walking where no cow could live now. The gorge is back east.
 
-create the painted cattle aka cattle, paintings, cows
+create some painted cattle aka cattle, paintings, cows
   a thing, plural of painted cow, scenery
   in the Painted Shelter
 
   The painter knew every animal apart. There was grass here once.
 
-create the merchant's seal aka seal, signet
+create a merchant's seal aka seal, signet
   a thing, singular
   in the Painted Shelter
 
@@ -866,7 +866,7 @@ create the Kneeling Camel
 
   A boulder lies in the way, humped and long-necked, exactly like a camel that has gone down on its knees. Ground dips beyond it to the north. {night-sky}
 
-create the camel rock aka boulder
+create a camel rock aka boulder
   a thing, singular, scenery
   in the Kneeling Camel
 
@@ -879,7 +879,7 @@ create the Hollow of the Nine Stones
 
   Nine stones stand in a ring in a bowl of clean sand. One is taller than the rest. There is smooth sand to the west of it, to the north, and to the east. {night-sky}
 
-create the tallest stone aka stone, nine stones, tall stone
+create a tallest stone aka stone, nine stones, tall stone
   a thing, singular, scenery
   in the Hollow of the Nine Stones
 
@@ -901,19 +901,19 @@ define trait blind-digging
     lower measures by 4
     phrase hole-with-nothing
 
-create the western sand
+create a western sand
   a thing, singular, scenery, blind-digging, diggable with the digging tools
   in the Hollow of the Nine Stones
 
   Smooth sand, with the ripples the wind left.
 
-create the eastern sand
+create an eastern sand
   a thing, singular, scenery, blind-digging, diggable with the digging tools
   in the Hollow of the Nine Stones
 
   Smooth sand, with the ripples the wind left.
 
-create the northern sand
+create a northern sand
   a thing, singular, scenery, diggable with the digging tools
   in the Hollow of the Nine Stones
   states: smooth, opened
@@ -943,7 +943,7 @@ create the Well of Nine Camels
     play sound water-below
     phrase water-at-last
 
-create the black water aka water, stair
+create a black water aka water, stair
   a thing, singular, scenery, drinkable
   in the Well of Nine Camels
 
@@ -957,7 +957,7 @@ create the Salt Store
 
   A dry room cut in the rock. Slabs of salt stand on edge along the wall, each wrapped in palm matting, grey-white and as long as your arm.
 
-create the salt slabs aka salt, slabs, slab
+create some salt slabs aka salt, slabs, slab
   a thing, plural, tallied
   in the Salt Store
 
@@ -967,7 +967,7 @@ create the salt slabs aka salt, slabs, slab
     refuse count-first
 
 create Idris
-  a person, proper
+  a person
   playable
   starts in the Dry Well
 

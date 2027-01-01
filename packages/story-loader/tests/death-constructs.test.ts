@@ -211,7 +211,7 @@ describe('`kill the player` statement', () => {
   id: kill-when
   story-version: 1.0.0
 
-create the amulet
+create an amulet
   a thing, singular
   in the Crypt
 

@@ -92,7 +92,7 @@ describe('the table lowers onto its rooms (D3, AC-1 sixteen rows)', () => {
     const r = compile(hall(`  exits
     the Room 1: east to the Garden through the gate
 `, `
-create the gate
+create a gate
   a door, singular
   openable
 

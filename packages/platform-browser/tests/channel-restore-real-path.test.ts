@@ -57,7 +57,7 @@ create the Library
 
   Shelves to the ceiling.
 
-create the leaf
+create a leaf
   a thing, singular of leaves
   in the Library
 
@@ -66,7 +66,7 @@ create the leaf
   after the player examining
     emit fixture-thing-found with what "leaf" and note "one line of ink"
 
-create the bell
+create a bell
   a thing, singular
   in the Library
 

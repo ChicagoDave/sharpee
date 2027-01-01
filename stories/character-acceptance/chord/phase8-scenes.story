@@ -32,7 +32,7 @@ create Alex
   You, between entrances.
 
 create Nell
-  a person, proper
+  a person
   in the Green Room
   mood cheerful
   knows the rumor, witnessed
@@ -41,7 +41,7 @@ create Nell
   The company's quickest tongue.
 
 create Piers
-  a person, proper
+  a person
   in the Green Room
   mood calm
   spreads nothing

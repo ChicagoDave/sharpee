@@ -94,27 +94,27 @@ define machine the-verdict
       change the passage board to settled
       phrase alibi-broken
 
-create the supper card
+create a supper card
   a thing, singular, passage-card
 
   In your own hand: EDMUND LEAVES THE TABLE.
 
-create the pump card
+create a pump card
   a thing, singular, passage-card
 
   In your own hand: THE WASH HOUSE PUMP RUNS.
 
-create the tray card
+create a tray card
   a thing, singular, passage-card
 
   In your own hand: NAN LEAVES THE COFFEE. NOBODY IN THE PARLOUR.
 
-create the yard card
+create a yard card
   a thing, singular, passage-card
 
   In your own hand: THE OILSKIN CROSSES THE YARD.
 
-create the chair card
+create a chair card
   a thing, singular, passage-card
 
   In your own hand: THE DOCTOR IN HIS CHAIR. COFFEE COLD.
@@ -159,7 +159,7 @@ define trait culprit
 ## ---- Hester ----
 
 create Hester Vane aka hester, mrs vane, widow
-  a person, proper, witness, blameless, very honest
+  a person, witness, blameless, very honest
   pronouns she
   in the Dining Room
   carries the wash house key
@@ -194,7 +194,7 @@ define topics for Hester Vane
     phrase hester-edmund-soft when the wedding photograph is shared
   about "dr amory", "amory", "the doctor", "lyle amory": phrase hester-doctor
 
-create the wash house key
+create a wash house key
   a thing, singular
 
   A plain iron key stamped with the Company's number.
@@ -202,7 +202,7 @@ create the wash house key
 ## ---- The doctor ----
 
 create Dr Amory aka amory, doctor, lyle, lyle amory
-  a person, proper, witness, culprit, very vain, cunning, slightly remorseful
+  a person, witness, culprit, very vain, cunning, slightly remorseful
   temperament desire over fear
   pronouns he
   in the Parlour
@@ -245,7 +245,7 @@ define initiative for Dr Amory
 ## ---- Nan ----
 
 create Nan Tockett aka nan, maid
-  a person, proper, witness, blameless
+  a person, witness, blameless
   pronouns she
   in the Kitchen
   mood nervous
@@ -316,7 +316,7 @@ define topics for Nan Tockett
 ## ---- Captain Rook ----
 
 create Captain Rook aka rook, captain
-  a person, proper, witness, blameless, very stubborn
+  a person, witness, blameless, very stubborn
   pronouns he
   in the Kitchen
   mood calm
@@ -357,7 +357,7 @@ define topics for Captain Rook
 
 ## Where Nan last saw the boy. It stays behind when he runs.
 
-create the last sighting
+create a last sighting
   a thing, singular, scenery, concealed
 
 define trait skittish
@@ -378,7 +378,7 @@ define action reassuring
   otherwise refuse needs-no-comfort
 
 create Jory aka boy, lad, lock boy
-  a person, proper, blameless, skittish, very cowardly
+  a person, blameless, skittish, very cowardly
   pronouns he
   in the Stable
   mood anxious

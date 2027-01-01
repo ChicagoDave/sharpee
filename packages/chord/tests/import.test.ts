@@ -77,7 +77,7 @@ describe('ADR-251 Acceptance — worked example', () => {
       '',
       '  A wooden pier.',
       '',
-      'create the brass gull',
+      'create a brass gull',
       '  a thing, singular',
       '  in the Lighthouse',
       '',

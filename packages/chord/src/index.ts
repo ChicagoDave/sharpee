@@ -44,6 +44,7 @@ export type { MessageOverride, MessageOverrideText, MessageOverrideProblem, Mess
 export { STDLIB_MANIFEST } from './stdlib-manifest.js';
 export type { StdlibManifest, StdlibLocaleFacts, FormRules, FormRewrite, ActSlotType } from './stdlib-manifest.js';
 export { otherFormOfWord, otherFormOfPhrase, workOutAkaForms } from './forms.js';
+export { nameInSentence } from './name-in-sentence.js';
 export type { SingularOrPlural, SingularPluralFacts, NoFormReason } from './forms.js';
 export { actionRoles, seatActBindings } from './act-seats.js';
 export type { ActionRoles, RoleSource, ActSeating, ActSeatResult } from './act-seats.js';

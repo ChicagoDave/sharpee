@@ -13,7 +13,7 @@ define trait tethered
   on the player taking
     refuse when not the actor holds the rope: no-rope
 
-create the rope
+create a rope
   a thing, singular, scenery
 
 create Alex

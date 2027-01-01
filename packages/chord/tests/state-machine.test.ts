@@ -30,7 +30,7 @@ create the Gatehouse
 
   A gatehouse.
 
-create the winch
+create a winch
   a thing, singular
   in the Gatehouse
 

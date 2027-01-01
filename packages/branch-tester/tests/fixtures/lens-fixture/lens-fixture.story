@@ -18,11 +18,11 @@ create the Shed
   A bare shed. A pebble lies on the floor beside a bucket, and a crack
   runs across the ceiling.
 
-create the pebble
+create a pebble
   a thing, singular
   in the Shed
 
-create the bucket
+create a bucket
   a thing, singular
   in the Shed
 

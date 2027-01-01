@@ -91,7 +91,7 @@ create the Bar
 });
 
 describe('GH #335: `phrase … with … when …` parses in both orders', () => {
-  const BODY = (line: string) => `create the pear
+  const BODY = (line: string) => `create a pear
   a thing, singular
   in the Stall
 
@@ -137,7 +137,7 @@ define phrase lift-quietly
 
 describe('GH #337: the `bare` hint marker passes the marker gate', () => {
   it('accepts `{bare item}` for the taking action’s slot and `{bare ware}` for a `with` param', () => {
-    const errors = errorsOf(story(`create the pear
+    const errors = errorsOf(story(`create a pear
   a thing, singular
   in the Stall
 

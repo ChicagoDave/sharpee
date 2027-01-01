@@ -26,7 +26,7 @@ create the Hall
 
   A hall.
 
-create the statue
+create a statue
   a thing, singular, scenery
   in the Hall
   states: dull, gleaming

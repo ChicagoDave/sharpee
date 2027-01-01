@@ -58,13 +58,13 @@ const SOURCE =
   'create the Cell\n  a room\n\n  A cell.\n\n' +
   'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create Aemilia\n' +
-  '  a person, proper\n' +
+  '  a person\n' +
   '  in the Hall\n' +
   '  mood cheerful\n' +
   '  spreads chatty to anyone\n\n' +
   '  The gossip.\n\n' +
   'create Bram\n' +
-  '  a person, proper\n' +
+  '  a person\n' +
   '  in the Cell\n' +
   '  mood calm\n' +
   '  spreads nothing\n\n' +

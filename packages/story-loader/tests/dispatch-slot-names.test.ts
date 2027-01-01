@@ -24,25 +24,25 @@ create the Hall
 
   A hall.
 
-create the coat
+create a coat
   a thing, singular
   in the Hall
 
   A coat.
 
-create the peg
+create a peg
   a thing, singular, scenery
   in the Hall
 
   A peg.
 
 create Bob
-  a person, proper, bob-like
+  a person, bob-like
   in the Hall
 
   Bob.
 
-create the coin
+create a coin
   a thing, singular, coin-like
   in the Hall
 

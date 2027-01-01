@@ -26,7 +26,7 @@ import "regions/reeds"
 import "regions/court"
 
 create Ankhu aka me, myself, collector
-  a person, proper
+  a person
   playable
   pronouns he
   starts in the Burial Chamber
@@ -35,7 +35,7 @@ create Ankhu aka me, myself, collector
 
   You are wrapped in good linen, wound by someone who was being paid by the day. You feel no hunger and no cold. You feel your heart, because you are carrying it.
 
-create the heart
+create a heart
   a thing, singular, not-for-eating
   counter burden starts 4 between 0 and 4
 
@@ -82,7 +82,7 @@ define phrases en-US
   trial-level:
     You lay your heart in the pan. The two pans swing, and stop, and are level.
 
-create the rod of office aka rod, staff
+create a rod of office aka rod, staff
   a thing, singular of rods of office, not-for-eating
 
   An acacia rod banded with copper. For thirty years you had only to lean it against a door. You have not once put it down since they gave it to you, and they buried you holding it.

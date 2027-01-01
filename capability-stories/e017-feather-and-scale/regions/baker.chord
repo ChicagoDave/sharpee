@@ -3,7 +3,7 @@
 ## will not forgive a man who has not said what he did.
 
 create Hepu aka baker
-  a person, proper, stubborn, honest, remorseful, wronged-by-ankhu
+  a person, stubborn, honest, remorseful, wronged-by-ankhu
   pronouns he
   in the Hall of Waiting
   mood resigned
@@ -116,7 +116,7 @@ define action begging
   the person must be visible
   otherwise refuse no-use-here
 
-create the loaf aka bread, loaf of bread
+create a loaf aka bread, loaf of bread
   a thing, singular of loaves, edible
 
   A round flat loaf, still warm. You have no idea how he did it, in here, out of nothing.

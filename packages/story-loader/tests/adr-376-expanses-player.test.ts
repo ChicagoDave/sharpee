@@ -49,7 +49,7 @@ create the Derelict
 
   A hull.
 
-create the skiff aka craft
+create a skiff aka craft
   a vehicle, singular of skiffs
   in the Belt at 3, 3
   movement: open
@@ -63,7 +63,7 @@ create the skiff aka craft
 
   A skiff.
 
-create the dinghy
+create a dinghy
   a vehicle, singular
   in the Belt at 3, 3
   movement: open
@@ -77,26 +77,26 @@ create the dinghy
 
   A dinghy.
 
-create the telescope
+create a telescope
   a thing, singular
   in the skiff
   sight: 12
 
   A brass telescope.
 
-create the anchor
+create an anchor
   a thing, singular
   in the skiff
 
   An anchor.
 
-create the buoy
+create a buoy
   a thing, singular, floats
   in the skiff
 
   A buoy.
 
-create the cask aka cask
+create a cask aka cask
   a thing, singular, floats
   in the Belt at 5, 3
 

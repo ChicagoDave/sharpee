@@ -58,13 +58,13 @@ create the Mud Flat
     award got-past-the-constable
     start sluice
 
-create the sun aka sky, sunlight
+create a sun aka sky, sunlight
   a thing, singular, scenery
   in the Drowned Village
 
   It has been doing this since May. The county has begun to take it personally.
 
-create the silt aka mud, dust, ground
+create a silt aka mud, dust, ground
   a thing, singular, scenery
   in the Drowned Village
 
@@ -86,19 +86,19 @@ create the Overlook
 
   A parapet, a bus stop, and a view of a village that ought not to be there. The dam walk runs north, the Water Board has a hut to the east, and the old road goes down.
 
-create the parapet aka wall
+create a parapet aka wall
   a thing, singular, scenery
   in the Overlook
 
   A brass plate on it says ENJOY THE LAKE.
 
-create the bus stop aka timetable, sign
+create a bus stop aka timetable, sign
   a thing, singular, scenery
   in the Overlook
 
   There is a bus at six. There is always a bus at six; it is the ones before it that are a matter of opinion.
 
-create the view aka village, bowl, valley, tower, church tower, chimney, bridge, humped bridge, lake, dam
+create a view aka village, bowl, valley, tower, church tower, chimney, bridge, humped bridge, lake, dam
   a thing, singular, scenery
   in the Overlook and the Dam Walk
 
@@ -110,26 +110,26 @@ create the Water Board Hut aka hut
 
   Creosote, a cold kettle and a row of pegs. A notice about hats has been pinned over a notice about boots. The door is to the west.
 
-create the pegs aka peg, row of pegs
+create a pegs aka peg, row of pegs
   a supporter, singular of pegses, scenery
   in the Water Board Hut
   holds 3
 
   Three pegs, for a staff of one.
 
-create the kettle
+create a kettle
   a thing, singular, scenery
   in the Water Board Hut
 
   Stone cold, with a dead wasp in it.
 
-create the notice aka notices, hats, boots
+create a notice aka notices, hats, boots
   a thing, singular, scenery, readable with text "HATS ARE TO BE WORN. BOOTS ARE TO BE WORN."
   in the Water Board Hut
 
   HATS ARE TO BE WORN. Under it, more faintly, BOOTS ARE TO BE WORN. Nobody has thought to mention trousers.
 
-create the Water Board coat aka coat, oilskin, uniform
+create a Water Board coat aka coat, oilskin, uniform
   a thing, singular, wearable, unwanted
   on the pegs
 
@@ -146,13 +146,13 @@ create the Dam Walk
 
   A straight walk along the top of the dam, with the dry valley on one side and a long drop on the other. A siren stands on a pole, and an iron valve house shuts off the north end.
 
-create the siren aka pole, horn
+create a siren aka pole, horn
   a thing, singular, scenery
   in the Dam Walk
 
   A grey trumpet the size of a dustbin. [strong:SLUICE OPENING], says the plate. [strong:SIX MINUTES FROM SIREN. CLEAR THE FLAT.]
 
-create the valve house aka iron door, sluice
+create a valve house aka iron door, sluice
   a thing, singular, scenery
   in the Dam Walk
 
@@ -169,7 +169,7 @@ create the Old Road
 
   The old road drops over the edge of the bowl and keeps going, as it did when there was somewhere to go. Halfway down a white line of dried weed marks where the lake used to stop. A slipway lies west, and the street begins below.
 
-create the white line aka weed, dried weed, waterline, line, road, old road
+create a white line aka weed, dried weed, waterline, line, road, old road
   a thing, singular, scenery
   in the Old Road
 
@@ -183,13 +183,13 @@ create the Slipway
 
   A concrete ramp that runs confidently down into nothing, with a rowing boat on trestles at the top of it. A shed stands to the north, and the old road is back to the east.
 
-create the ramp aka concrete, trestles
+create a ramp aka concrete, trestles
   a thing, singular, scenery
   in the Slipway
 
   It stops forty feet above the nearest puddle.
 
-create the rowing boat aka boat, dinghy
+create a rowing boat aka boat, dinghy
   a supporter, singular, scenery, enterable
   in the Slipway
 
@@ -203,7 +203,7 @@ create the rowing boat aka boat, dinghy
     win chest-goes-home
 
 create Orrin Tull aka orrin, tull, diver
-  a person, proper, cunning, slightly honest
+  a person, cunning, slightly honest
   pronouns he
   in the Slipway
   states: caulking, smoking
@@ -242,13 +242,13 @@ create Orrin's Shed aka shed
 
   Shelves on three sides, and on the shelves everything that ever fell out of a boat. It smells of tar and drowned leather. The slipway is south.
 
-create the shelves aka shelf, things
+create some shelves aka shelf, things
   a supporter, plural of shelf, scenery
   in the Orrin's Shed
 
   Bottles, oarlocks, false teeth, a sewing machine. Each has a paper label with a date and a depth.
 
-create the diving boot aka lead boot, boot
+create a diving boot aka lead boot, boot
   a thing, singular
   on the shelves
 
@@ -267,7 +267,7 @@ create the Foot of the Street aka street
 
   The road becomes a street here, by growing doorsteps. The cobbles are cracked mud with cobbles under it. The post office is the ruin on the east side, the market cross is south, and the road climbs back up behind you.
 
-create the cobbles aka doorsteps
+create some cobbles aka doorsteps
   a thing, plural, scenery
   in the Foot of the Street
 
@@ -279,19 +279,19 @@ create the Post Office
 
   Four walls, a counter and the sky. Somebody took the roof in 1923 because slates were worth having, and left the letter rack because letters were not. The street is west.
 
-create the counter
+create a counter
   a supporter, singular, scenery
   in the Post Office
 
   Worn in two places by elbows, on opposite sides.
 
-create the letter rack aka rack, pigeonholes, letters
+create a letter rack aka rack, pigeonholes, letters
   a container, singular, scenery
   in the Post Office
 
   Pigeonholes, A to Z, full of silt from A to Y.
 
-create the postcard aka card
+create a postcard aka card
   a thing, singular, readable, unwanted
   in the letter rack
 
@@ -318,20 +318,20 @@ create the Market Cross
     change Desmond Pike to trailing
     phrase pike-introduces-himself
 
-create the stone cross aka cross, steps
+create a stone cross aka cross, steps
   a supporter, singular of crosses, scenery, enterable
   in the Market Cross
 
   Rounded at the edges, like a sweet somebody has given up on.
 
-create the footprints aka prints
+create some footprints aka prints
   a thing, plural, scenery
   in the Market Cross
 
   Narrow, expensive, and going round in circles.
 
 create Desmond Pike aka desmond, pike, collector, suit, linen suit
-  a person, proper, very vain, curious
+  a person, very vain, curious
   pronouns he
   in the Market Cross
   states: unmet, trailing, corrected
@@ -355,7 +355,7 @@ create Desmond Pike aka desmond, pike, collector, suit, linen suit
   on every turn while Desmond Pike is here and one chance in 5
     phrase pike-remarks
 
-create the field notebook aka notebook
+create a field notebook aka notebook
   a thing, singular
 
   Fray's own field notebook, in red leather. Pike keeps it shut with one finger.
@@ -370,7 +370,7 @@ create the Churchyard
 
   The graves were moved up the hill before the water came, and each left a neat oblong dent behind. The church is west, without its roof. The cross is east.
 
-create the dents aka graves, dent, grave
+create some dents aka graves, dent, grave
   a thing, plural, scenery
   in the Churchyard
 
@@ -383,13 +383,13 @@ create the Nave
 
   A long stone box full of sunlight. The floor is dried mud with the tops of the pews showing, so the congregation would have to sit very low. A stair goes up into the tower. The churchyard is east.
 
-create the pews aka pew, congregation, floor, stair
+create some pews aka pew, congregation, floor, stair
   a thing, plural, scenery
   in the Nave
 
   Oak, black as coal, and still uncomfortable.
 
-create the hymn number aka number, numeral
+create a hymn number aka number, numeral
   a thing, singular, unwanted
   in the Nave
 
@@ -408,7 +408,7 @@ create the Church Tower
     phrase tower-jackdaw
       They say the bell still rings under the water. There is no water, and no bell. A jackdaw says something short.
 
-create the jackdaw aka bird
+create a jackdaw aka bird
   a thing, singular, scenery
   in the Church Tower
 
@@ -423,7 +423,7 @@ create Smithy Lane
 
   A lane one cart wide, between garden walls with no gardens. The smithy is north, a tall lodging house is east, and the school is south. The cross is back to the west.
 
-create the garden walls aka garden wall, walls
+create some garden walls aka garden wall, walls
   a thing, plural, scenery
   in the Smithy Lane
 
@@ -435,19 +435,19 @@ create the Smithy
 
   The forge is a brick hearth with a drift of silt where the fire was. Iron has not done well down here. The lane is south.
 
-create the forge aka hearth, bricks
+create a forge aka hearth, bricks
   a thing, singular, scenery
   in the Smithy
 
   You hold your hand over it. You cannot help it. It is cold.
 
-create the hoof scraper aka scraper, hoof knife
+create a hoof scraper aka scraper, hoof knife
   a thing, singular, blade, unwanted
   in the Smithy
 
   A smith's tool for cleaning hooves, a flat steel blade with a hooked end. It was packed in grease, and it is as good as the day it was drowned.
 
-create the horseshoe
+create a horseshoe
   a thing, singular, unwanted
   in the Smithy
 
@@ -459,13 +459,13 @@ create the Lodging House
 
   A tall narrow house with a tall narrow doorway and nothing behind either of them. The doorstep is the widest thing about it. The lane is west.
 
-create the doorway aka house, painted board, board
+create a doorway aka house, painted board, board
   a thing, singular, scenery
   in the Lodging House
 
   A painted board over it still says DIM, and MEN ONLY.
 
-create the doorstep aka step, crust, letters
+create a doorstep aka step, crust, letters
   a thing, singular, scenery, silted
   in the Lodging House
 
@@ -479,7 +479,7 @@ create the Schoolroom
 
   Two rows of iron desk legs, with the desks gone. The blackboard is slate and went nowhere. The lane is north.
 
-create the blackboard aka slate, desk legs, desks
+create a blackboard aka slate, desk legs, desks
   a thing, singular, scenery
   in the Schoolroom
 
@@ -494,7 +494,7 @@ create the Packhorse Bridge
 
   A humped bridge, just wide enough for a horse and its opinions. The river under it is a brown thread. A farm lies east and a mill west; south, the dry ground gives out at the edge of the flat. The cross is north.
 
-create the river aka thread, stream
+create a river aka thread, stream
   a thing, singular, scenery
   in the Packhorse Bridge
 
@@ -507,14 +507,14 @@ create Crane's Farmyard aka farm, yard
 
   A square yard, swept. Somebody has swept it today. There is a kitchen to the north, or the walls of one, and the bridge is west.
 
-create the broom marks aka swept yard, marks, broom, walls
+create some broom marks aka swept yard, marks, broom, walls
   a thing, plural, scenery
   in the Crane's Farmyard
 
   Long even strokes, right into the corners.
 
 create Mabel Crane aka mabel, farmer
-  a person, proper, stubborn, loyal
+  a person, stubborn, loyal
   pronouns she
   in the Crane's Farmyard
   states: guarded, kindly
@@ -546,7 +546,7 @@ create Mabel Crane aka mabel, farmer
     refuse when dressed-as-the-board: mabel-not-to-the-board
     phrase mabel-not-that
 
-create the tobacco tin aka tobacco, tin, shag
+create a tobacco tin aka tobacco, tin, shag
   a thing, singular of tobacco tins, readable with text "BLACK BELL SHAG. NONE STRONGER."
 
   A flat tin of Black Bell Shag, the seal unbroken.
@@ -558,13 +558,13 @@ define trait belongs-to-mabel
   on the player taking
     refuse when Mabel Crane is guarded: mabel-minds-her-things
 
-create the spade
+create a spade
   a thing, singular, belongs-to-mabel, unwanted
   in the Crane's Farmyard
 
   A garden spade, worn bright.
 
-create the sheep hurdle aka hurdle, fence
+create a sheep hurdle aka hurdle, fence
   a thing, singular, belongs-to-mabel, unwanted
   in the Crane's Farmyard
 
@@ -576,19 +576,19 @@ create the Drowned Kitchen
 
   A range, a stone sink and a window with a view of mud. The dresser fell forward in some past year and is lying on its face. The yard is south.
 
-create the range aka sink, window
+create a range aka sink, window
   a thing, singular, scenery
   in the Drowned Kitchen
 
   Blackleaded once a week for forty years, then not.
 
-create the dresser
+create a dresser
   a container, singular, scenery, openable, starts closed
   in the Drowned Kitchen
 
   Face down, but one cupboard door has ended up on top.
 
-create the china dog aka dog, spaniel
+create a china dog aka dog, spaniel
   a thing, singular
   in the dresser
 
@@ -604,7 +604,7 @@ create the Mill Yard
 
   The mill itself is a heap. Its chimney is not, and stands on a bank of rubble above the yard as if the rest had let it down. A path climbs up to it. The bridge is east.
 
-create the heap aka mill, cogwheel, rubble, bank, path
+create a heap aka mill, cogwheel, rubble, bank, path
   a thing, singular, scenery
   in the Mill Yard
 
@@ -616,7 +616,7 @@ create the Chimney Foot
 
   You stand with your back to ninety feet of brick. From here the tower lines up over the rooftops that are not there, and the wet flat lies open to the south-east. The path goes down.
 
-create the chimney aka mill chimney, brick
+create a chimney aka mill chimney, brick
   a thing, singular, scenery
   in the Chimney Foot
 
@@ -635,14 +635,14 @@ create the Mud Edge
   after the player entering
     change Constable Wren to doubtful when not dressed-as-the-board
 
-create the green knoll aka knoll, heron
+create a green knoll aka knoll, heron
   a thing, singular, scenery
   in the Mud Edge and the Near Flat and the Soft Middle and the Far Flat
 
   An island, when there is a lake to be an island in. The heron has not moved. It may be a post.
 
 create Constable Wren aka wren, constable, policeman
-  a person, proper, honest
+  a person, honest
   pronouns he
   in the Mud Edge
   states: untroubled, doubtful
@@ -656,7 +656,7 @@ create Constable Wren aka wren, constable, policeman
   on the player giving, showing
     refuse wren-no-gifts
 
-create the folding chair aka chair
+create a folding chair aka chair
   a supporter, singular, scenery, enterable
   in the Mud Edge
 
@@ -665,13 +665,13 @@ create the folding chair aka chair
   on the player entering
     refuse wrens-chair
 
-create the skyline aka tower, church tower, church, valley, wet flat, flat
+create a skyline aka tower, church tower, church, valley, wet flat, flat
   a thing, singular, scenery
   in the Church Tower and the Chimney Foot and the Churchyard and the Market Cross and the Packhorse Bridge and the Mill Yard
 
   Take the water away from Nether Skelder and three things still stand up out of it: the church tower, the packhorse bridge and the mill chimney. A man who wanted to be found again would measure from those.
 
-create the humped bridge aka bridge, hump
+create a humped bridge aka bridge, hump
   a thing, singular, scenery
   in the Church Tower and the Market Cross and the Packhorse Bridge and the Mill Yard and the Mud Edge
 
@@ -687,13 +687,13 @@ create the Near Flat
 
   Wet mud, firm underneath if you keep moving. The edge is north. Ahead, to the south, the surface goes the colour of milky tea.
 
-create the wet mud aka mud, surface, milky part
+create a wet mud aka mud, surface, milky part
   a supporter, singular, scenery
   in the Near Flat
 
   It holds you if you are quick and it knows if you are not. The milky part, to the south, does not hold anything narrower than a door.
 
-create the brown mud aka mud, sand, ribs, porridge
+create a brown mud aka mud, sand, ribs, porridge
   a thing, singular, scenery
   in the Soft Middle and the Far Flat
 
@@ -729,7 +729,7 @@ create Heron Knoll
     phrase orrin-brings-the-spade when not the player has the spade and the turf is whole-turf
     move the spade to Heron Knoll when not the player has the spade and the turf is whole-turf
 
-create the turf aka ground, grass, hump
+create a turf aka ground, grass, hump
   a thing, singular of turfs, scenery, diggable with the spade
   in the Heron Knoll
   states: whole-turf, dug
@@ -744,18 +744,18 @@ create the turf aka ground, grass, hump
     move the pay chest to Heron Knoll
     phrase chest-comes-up
 
-create the pay chest aka chest, box
+create a pay chest aka chest, box
   a container, singular, openable, starts closed
 
   An iron box with rope handles and A. FRAY stencilled on the lid. It is about as heavy as a week's wages ought to be.
 
-create the wage packets aka packets, wages, envelopes
+create some wage packets aka packets, wages, envelopes
   a thing, plural
   in the pay chest
 
   Forty-one small brown envelopes, each with a name on it in the same careful hand, and each still sealed.
 
-create the pay book aka ledger, book
+create a pay book aka ledger, book
   a thing, singular, readable
   in the pay chest
 
@@ -1026,14 +1026,14 @@ create the museum clerk
 
   County museum, Prints and Miscellaneous. Your shoes were a mistake.
 
-create the borrowed map aka map, linen
+create a borrowed map aka map, linen
   a thing, singular, readable, unwanted
   states, reversible: blank, one-line, two-lines, crossed
 
 
   Nether Skelder in 1911, on linen, stamped NOT TO BE REMOVED. It is a handsome piece of work with the mill on the wrong bank.
 
-create the brass compass aka compass, needle, slit
+create a brass compass aka compass, needle, slit
   a thing, singular of compasses, unwanted
 
   A surveyor's sighting compass, with a slit to look through and a needle that takes its time.

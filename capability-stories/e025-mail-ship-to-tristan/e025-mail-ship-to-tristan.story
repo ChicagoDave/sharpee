@@ -174,8 +174,8 @@ create the Southern Ocean
   landmarks
     the Anchorage: 39, 34
 
-create the Constant Ellen
-  a vehicle, singular, proper
+create Constant Ellen
+  a vehicle, singular
   in the Southern Ocean at 40, 30
   movement: open
   drive: control
@@ -199,7 +199,7 @@ create the Deck
 create the Cabins
   a region
 
-create the sea aka waves, water, ocean, swell
+create a sea aka waves, water, ocean, swell
   a thing, singular, scenery
   in the Deck
 
@@ -216,13 +216,13 @@ create the sea aka waves, water, ocean, swell
   phrase detail while anchored:
     In the lee of the island it lies almost flat, dark with kelp.
 
-create the wind aka rigging, sails, sail
+create a wind aka rigging, sails, sail
   a thing, singular, scenery
   in the Deck
 
   West, as it nearly always is down here. The tan sails are full of it.
 
-create the ketch aka boat, ship, hull, ellen
+create a ketch aka boat, ship, hull, ellen
   a thing, singular, scenery
   in the Cockpit, the Side Deck, the Foredeck, the Bowsprit, the Lazarette, the Companionway, the Saloon and the Forepeak
 
@@ -244,7 +244,7 @@ create the Cockpit
 
   The middle of the boat, and the only place in her to be cold in comfort. The tiller comes in over the stern beside the compass. The side deck runs forward, a hatch aft opens on the lazarette, and the companionway goes down into the warm.
 
-create the tiller aka helm
+create a tiller aka helm
   a thing, singular, scenery
   in the Cockpit
 
@@ -260,13 +260,13 @@ create the tiller aka helm
     phrase feel-bow-light when bow-light
     phrase feel-right when in-trim
 
-create the hatches aka hatch, companionway, lazarette
+create some hatches aka hatch, companionway, lazarette
   a thing, plural of hatch, scenery
   in the Cockpit
 
   One goes down to the cabins and one goes aft into the lazarette. Both are narrower than they were when you were thirty.
 
-create the compass aka compass card, card
+create a compass aka compass card, card
   a thing, singular, scenery
   in the Cockpit
 
@@ -286,7 +286,7 @@ create the Side Deck
 
   A strip of wet planking between the cabin top and the rail, with a lifeline to hold. This is the dinghy's place. The foredeck is forward and the cockpit aft.
 
-create the dinghy
+create a dinghy
   a thing, singular, scenery, enterable
   in the Side Deck
 
@@ -301,7 +301,7 @@ create the dinghy
     the story must be anchored: dinghy-not-yet
     refuse dinghy-ready
 
-create the lifeline aka rail, planking
+create a lifeline aka rail, planking
   a thing, singular, scenery
   in the Side Deck
 
@@ -314,7 +314,7 @@ create the Foredeck
 
   The narrow end, where the water comes aboard first. The jib sheet leads to a cleat here, and somebody has to stand by it when she tacks. The bowsprit sticks out ahead.
 
-create the jib sheet aka jib, sheet, cleat
+create a jib sheet aka jib, sheet, cleat
   a thing, singular, scenery
   in the Foredeck
 
@@ -326,7 +326,7 @@ create the Bowsprit
 
   You lie along the spar with your boots hooked in the net. The whole of the ketch is behind you, and the sea goes by underneath.
 
-create the bow
+create a bow
   a thing, singular, scenery
   in the Bowsprit
 
@@ -337,7 +337,7 @@ create the bow
     phrase bow-bow-light when bow-light
     phrase bow-right when in-trim
 
-create the net aka spar
+create a net aka spar
   a thing, singular, scenery
   in the Bowsprit
 
@@ -349,7 +349,7 @@ create the Lazarette
 
   A crawling space in the very stern, meant for rope and paint. There is room for heavy things here, over the deep part of the keel. The hatch forward leads back to the cockpit.
 
-create the rope coils aka rope, coils, paint
+create some rope coils aka rope, coils, paint
   a thing, plural of rope coil, scenery
   in the Lazarette
 
@@ -366,7 +366,7 @@ create the Companionway
 
   The foot of the ladder, where everyone drips. The galley is to port and the radio nook to starboard. The saloon is forward.
 
-create the chronometer aka clock
+create a chronometer aka clock
   a thing, singular, scenery
   in the Companionway and the Radio Nook
   states, reversible: quiet-hour, cape-hour
@@ -378,7 +378,7 @@ create the chronometer aka clock
     phrase clock-reads with minutes = the minutes with hours = the hours when the minutes is more than 0
     phrase clock-cape-listens when not cape-deaf
 
-create the ladder aka oilskins
+create a ladder aka oilskins
   a thing, singular, scenery
   in the Companionway
 
@@ -390,19 +390,19 @@ create the Galley
 
   A stove on gimbals and just enough floor to stand on. A tin is wedged on the shelf.
 
-create the stove aka gimbals, shelf
+create a stove aka gimbals, shelf
   a thing, singular, scenery
   in the Galley
 
   It swings to stay level while everything else does not.
 
-create the biscuit tin aka tin
+create a biscuit tin aka tin
   a container, singular, scenery, openable, starts closed
   in the Galley
 
   A dented tin with a picture of a lighthouse on it.
 
-create the ginger biscuit aka biscuit, ginger
+create a ginger biscuit aka biscuit, ginger
   a thing, singular
   in the biscuit tin
 
@@ -422,7 +422,7 @@ create the Radio Nook
 
   A chart table folded into the side of the boat, with a drawer under it and the radio above. A card is pinned beside the set, and the chronometer ticks in its box.
 
-create the radio aka set, wireless
+create a radio aka set, wireless
   a thing, singular of radios, scenery, switchable, starts off
   in the Radio Nook
 
@@ -431,7 +431,7 @@ create the radio aka set, wireless
   after the player switching_on
     play sound radio-static
 
-create the log card aka radio card, notice
+create a log card aka radio card, notice
   a thing, singular, scenery
   in the Radio Nook
 
@@ -440,25 +440,25 @@ create the log card aka radio card, notice
   on the player reading, examining
     phrase card-says
 
-create the chart table aka table, desk
+create a chart table aka table, desk
   a thing, singular, scenery
   in the Radio Nook
 
   The chart of Skerrow is mostly white paper.
 
-create the chart aka chart of skerrow
+create a chart aka chart of skerrow
   a thing, singular of charts, scenery
   in the Radio Nook
 
   Skerrow is a black tooth with one beach marked on it. Everything that goes on or off the island crosses that beach.
 
-create the drawer
+create a drawer
   a container, singular, scenery, openable, starts closed
   in the Radio Nook
 
   A shallow drawer that sticks.
 
-create the withdrawal form aka form, post office form
+create a withdrawal form aka form, post office form
   a thing, singular
   in the drawer
   states: blank, signed
@@ -492,19 +492,19 @@ create the Saloon
 
   A table, two benches, and a lamp that swings in circles. The passengers' cabin is to port and your own berth to starboard. The mail hold is forward, through a low door.
 
-create the saloon table aka bench, benches, lamp
+create a saloon table aka bench, benches, lamp
   a thing, singular, scenery
   in the Saloon
 
   The table has a rail round it to keep the plates on.
 
-create the low door aka door
+create a low door aka door
   a thing, singular, scenery
   in the Saloon
 
   It leads forward to the mail hold, and it is hooked open.
 
-create the island pilot aka pilot book, pilot, book
+create an island pilot aka pilot book, pilot, book
   a thing, singular
   in the Saloon
   states: shut, consulted
@@ -521,13 +521,13 @@ create the Passengers' Cabin
 
   Two bunks and a curtain between them. Miss Rook's side is as neat as a drawer. A valise is strapped to the foot of the other bunk.
 
-create the valise aka suitcase, initials, straps, lock, leather
+create a valise aka suitcase, initials, straps, lock, leather
   a thing, singular, scenery
   in the Passengers' Cabin
 
   Good leather. The initials stamped by the lock are A. T., and somebody has been at them with a penknife.
 
-create the bunks aka bunk, curtain
+create some bunks aka bunk, curtain
   a thing, plural of bunk, scenery
   in the Passengers' Cabin
 
@@ -539,19 +539,19 @@ create the Skipper's Berth
 
   Your own bunk, with a shelf along it where the Post Office work gets done. There is a letter scale on the shelf and a wire rack beside it.
 
-create the bunk aka shelf
+create a bunk aka shelf
   a thing, singular, scenery
   in the Skipper's Berth
 
   You have not been in it for more than two hours together since the Cape.
 
-create the letter scale aka scale, scales
+create a letter scale aka scale, scales
   a thing, singular, scenery
   in the Skipper's Berth
 
   Brass, with a pointer that reads in ounces. WEIGH a letter to use it.
 
-create the wire rack aka rack
+create a wire rack aka rack
   a container, singular, scenery
   in the Skipper's Berth
   holds 1
@@ -565,7 +565,7 @@ create the Mail Hold
 
   A dry cupboard of a place that smells of canvas. The mailbags ought to be here, but there was a cargo of flour to fit in and they went forward instead. The forepeak is through the hatch ahead.
 
-create the flour aka cargo, sacks, mailbags
+create a flour aka cargo, sacks, mailbags
   a thing, singular, scenery
   in the Mail Hold
 
@@ -577,19 +577,19 @@ create the Forepeak
 
   The sharp end of the boat, wet and loud. Every sea she meets goes by an inch from your ear.
 
-create the canvas bag aka mailbag, bag
+create a canvas bag aka mailbag, bag
   a thing, singular, mailbag
   in the Forepeak
 
   A mailbag in new white canvas, sealed with lead. It is a good deal heavier than paper has any right to be.
 
-create the leather bag aka mailbag, bag
+create a leather bag aka mailbag, bag
   a thing, singular, mailbag
   in the Forepeak
 
   A mailbag in cracked brown leather, sealed with lead, and quite as heavy as the others.
 
-create the tarred bag aka mailbag, bag
+create a tarred bag aka mailbag, bag
   a thing, singular, mailbag
   in the Forepeak
 
@@ -626,7 +626,7 @@ define action weighing
   the target must be reachable
   otherwise refuse too-big-for-the-scale
 
-create the registered pouch aka pouch
+create a registered pouch aka pouch
   a container, singular, openable, starts closed
   in the Mail Hold
 
@@ -660,7 +660,7 @@ create the registered pouch aka pouch
   after the player putting the counter
     phrase ruth-waits
 
-create the blue letter aka letter
+create a blue letter aka letter
   a thing, singular, letter
   in the registered pouch
 
@@ -671,7 +671,7 @@ create the blue letter aka letter
   phrase not-this-one:
     One ounce, and posted at Durban. That is not what the Cape described. You take a last look at it in the rack and leave it for the moment.
 
-create the black-edged letter aka letter
+create a black-edged letter aka letter
   a thing, singular, letter
   in the registered pouch
 
@@ -682,7 +682,7 @@ create the black-edged letter aka letter
   phrase not-this-one:
     Dock Road, and the twelfth, but it weighs one ounce and not three. Somebody has died, that is all. It is not this one.
 
-create the long envelope aka envelope, letter
+create a long envelope aka envelope, letter
   a thing, singular, letter, overboardable
   in the registered pouch
   states: unremarked, singled-out
@@ -701,7 +701,7 @@ create the long envelope aka envelope, letter
   phrase not-this-one:
     Dock Road, the twelfth of March, and three ounces. It is the only letter of the five that is all three. This is the one the Cape was asked to stop.
 
-create the brown packet aka packet, letter
+create a brown packet aka packet, letter
   a thing, singular, letter
   in the registered pouch
 
@@ -712,7 +712,7 @@ create the brown packet aka packet, letter
   phrase not-this-one:
     It weighs three ounces, but it was posted at Port Elizabeth, and a hymn sheet is showing at the corner. It is not this one.
 
-create the square letter aka letter
+create a square letter aka letter
   a thing, singular, letter
   in the registered pouch
 
@@ -778,7 +778,7 @@ define manner for the Cape operator
 ## Hal.
 
 create Hal aka deckhand, boy
-  a person, proper, deckhand, very vain, stubborn
+  a person, deckhand, very vain, stubborn
   pronouns he
   in the Cockpit
   mood nervous
@@ -831,7 +831,7 @@ or
 ## Agnes Rook. Ask about the island first and she softens; ask about her sister first and she does not.
 
 create Agnes Rook aka miss rook, agnes, rook
-  a person, proper, stubborn, very loyal
+  a person, stubborn, very loyal
   pronouns she
   in the Saloon
   mood sad
@@ -924,7 +924,7 @@ define manner for Agnes Rook
 ## Mr Penhallow. He gives his own name when he has been shown the letter and has understood what the beach is.
 
 create Mr Penhallow aka penhallow, tillick, ambrose
-  a person, proper, very cowardly, remorseful, somewhat honest
+  a person, very cowardly, remorseful, somewhat honest
   pronouns he
   in the Saloon
   mood anxious
@@ -970,8 +970,8 @@ define topics for Mr Penhallow
   about "the valise", "the initials", "his valise", "tillick", "a t": phrase penhallow-on-the-valise
   about "the letter", "the envelope", "the long envelope": phrase penhallow-on-the-letter
 
-create the Skipper
-  a person, proper
+create Skipper
+  a person
   playable
   starts in the Cockpit
 
@@ -1006,13 +1006,13 @@ create the Anchorage
 
   You are in the dinghy, under the black side of the ketch, with the oars out. The ladder goes up to her deck. North, a short pull through the kelp, is the one beach.
 
-create the oars aka oar
+create some oars aka oar
   a thing, plural of oar, scenery
   in the Anchorage
 
   You can ROW ASHORE.
 
-create the kelp aka weed
+create a kelp aka weed
   a thing, singular, scenery
   in the Anchorage
 
@@ -1026,7 +1026,7 @@ create the Landing Beach
 
   Black sand, steep, and not two hundred yards from end to end. There are boats drawn up on it and flour dust trodden into it. The boat shelter is to the east, a path goes up the cliff to the north, and the dinghy lies to the south.
 
-create the black sand aka sand, beach, boats, dust
+create a black sand aka sand, beach, boats, dust
   a thing, singular, scenery
   in the Landing Beach
 
@@ -1038,7 +1038,7 @@ create the Boat Shelter
 
   A turf roof on whale ribs. The nearest boat is kept apart from the others, with a new coat of blue paint.
 
-create the blue boat aka boat, paint, seawitch
+create a blue boat aka boat, paint, seawitch
   a thing, singular, scenery
   in the Boat Shelter
 
@@ -1051,7 +1051,7 @@ create the Cliff Path
 
   A path cut in the lava, with a chain to hold where it is worst. The beach is below you to the south, very small, and the settlement is over the top to the north.
 
-create the chain
+create a chain
   a thing, singular, scenery
   in the Cliff Path
 
@@ -1067,7 +1067,7 @@ create the Settlement
 
   A dozen low stone houses with their backs to the west. Smoke goes flat from every chimney. The post room is east, the Rook house west, the chapel north, and the headman's house northeast.
 
-create the stone houses aka houses, chimneys, smoke
+create some stone houses aka houses, chimneys, smoke
   a thing, plural of stone house, scenery
   in the Settlement
 
@@ -1079,13 +1079,13 @@ create the Post Room
 
   A lean-to with a counter across it and a row of pigeonholes, one to a family. A notice is nailed above the counter.
 
-create the counter
+create a counter
   a supporter, singular, scenery
   in the Post Room
 
   A ship's hatch cover on two barrels. Whatever goes across it has been delivered.
 
-create the notice
+create a notice
   a thing, singular, scenery
   in the Post Room
 
@@ -1094,14 +1094,14 @@ create the notice
   on the player reading, examining
     phrase notice-says
 
-create the pigeonholes
+create some pigeonholes
   a thing, plural of pigeonhole, scenery
   in the Post Room
 
   Thirteen, all empty since last year.
 
 create Ruth Rook aka ruth, miss rook
-  a person, proper, generous
+  a person, generous
   pronouns she
   in the Post Room
   mood anxious
@@ -1130,7 +1130,7 @@ create the Rook House
 
   One room, one window, one lamp. There are two beds, and both of them are made up.
 
-create the second bed aka bed, beds
+create a second bed aka bed, beds
   a thing, singular, scenery
   in the Rook House
 
@@ -1142,7 +1142,7 @@ create the Potato Walls
 
   Little fields the size of rooms, each with a wall round it against the wind. The potatoes do as well as they can.
 
-create the potatoes aka walls, fields
+create some potatoes aka walls, fields
   a thing, plural of potato, scenery
   in the Potato Walls
 
@@ -1155,7 +1155,7 @@ create the Chapel
 
   Whitewash, a bell from a wreck, and benches made out of the same wreck. A board on the wall has names on it.
 
-create the board aka names
+create a board aka names
   a thing, singular, scenery
   in the Chapel
 
@@ -1164,7 +1164,7 @@ create the board aka names
   on the player reading, examining
     phrase board-says
 
-create the bell
+create a bell
   a thing, singular, scenery
   in the Chapel
 
@@ -1176,7 +1176,7 @@ create the Burial Ground
 
   Wooden markers, facing the sea. From here you can see the ketch, and she looks like a toy.
 
-create the wooden markers aka markers, marker, graves
+create some wooden markers aka markers, marker, graves
   a thing, plural of wooden marker, scenery
   in the Burial Ground
 
@@ -1188,14 +1188,14 @@ create the Headman's House
 
   A stone room like the others, with one real chair in it. The chair is for visitors.
 
-create the chair
+create a chair
   a thing, singular, scenery
   in the Headman's House
 
   It came off the same wreck as the chapel bell.
 
 create Enoch Marl aka enoch, headman, marl
-  a person, proper, honest, somewhat curious
+  a person, honest, somewhat curious
   pronouns he
   in the Headman's House
   mood calm

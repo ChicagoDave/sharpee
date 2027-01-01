@@ -36,7 +36,7 @@ create the Bench
 
   A bench that smells of [em:size]. {tip}
 
-create the leaf book
+create a leaf book
   a thing, singular
   in the Bench
 

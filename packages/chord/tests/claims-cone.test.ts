@@ -72,13 +72,13 @@ create the Yard
   after the player entering
     change the story to hunted
 
-create the pebble
+create a pebble
   a thing, singular
   in the Square
 
   A pebble.
 
-create the apple
+create an apple
   a thing, singular
   states: shelved, nicked
   in the Square
@@ -89,7 +89,7 @@ create the apple
     change the apple to nicked
     move the player to the Lane when hunted
 
-create the bell
+create a bell
   a thing, singular
   in the Square
 
@@ -98,7 +98,7 @@ create the bell
   after the player taking
     move the player to the Lane
 
-create the banana
+create a banana
   a thing, singular
   states: shelved, nicked
   in the Square
@@ -112,7 +112,7 @@ create the banana
     change the banana to nicked
     move the player to the Lane
 
-create the loaf
+create a loaf
   a thing, singular of loaves
   states: shelved, nicked
   in the Square
@@ -122,20 +122,20 @@ create the loaf
   after the player taking
     change the loaf to nicked
 
-create the brass key
+create a brass key
   a thing, singular
   in the Square
 
   A key.
 
-create the box
+create a box
   a container, singular
   openable with the brass key
   in the Square
 
   A box.
 
-create the coin
+create a coin
   a thing, singular
   in the box
 

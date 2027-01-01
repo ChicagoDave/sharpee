@@ -165,6 +165,7 @@ import {
   PushingBlockDecl,
   PushingRowDecl,
   LandmarksBlockDecl,
+  RoomListSection,
   SailingBlockDecl,
   SailingPace,
   SailingRowDecl,
@@ -214,7 +215,11 @@ import { lex, Line, Token } from './lexer.js';
 import { proseLine, recordProseRuns, type ProseLine, type ProseRun } from './prose-brackets.js';
 import { mergeSpans, Span, spanOf } from './span.js';
 
-const ARTICLES = new Set(['the', 'a', 'an']);
+const ARTICLES = new Set(['the', 'a', 'an', 'some']);
+/** ADR-423 change 4: the lines that open a section naming one room to a line. */
+const ROOM_LIST_WORDS = new Set(['route', 'allowed-rooms', 'forbidden-rooms']);
+/** Words that make a machine's trigger a condition and not an act on a thing. */
+const CONDITION_VERBS = new Set(['is', 'are', 'has', 'have', 'can', 'cannot', 'knows', 'remembers', 'chance', 'not', 'and', 'or', 'in', 'on']);
 /** ADR-372 D1: prepositions that may stand before a counterpart's article (`throwing at the gong`). */
 const COUNTERPART_PREPOSITIONS = new Set(['at', 'for', 'from', 'about', 'in']);
 /** ADR-372 D1: prepositions that open a counterpart with no article (`throwing at Tobias`). */
@@ -597,6 +602,7 @@ function newCreateDecl(name: NameRef, span: Span): CreateDecl {
     vehicleLines: [],
     positionBlock: null,
     pushingBlock: null,
+    roomLists: [],
     landmarksBlock: null,
     sailingBlock: null,
     description: null,
@@ -2357,6 +2363,36 @@ class Parser {
   }
 
   /**
+   * `route`, `allowed-rooms` or `forbidden-rooms` (ADR-423 change 4): the
+   * rooms under it, one to a line, in the order written.
+   * @param headLine the section's own line, already consumed
+   * @param field the word it opens with
+   */
+  private parseRoomListSection(headLine: Line, field: string): RoomListSection {
+    const rooms: NameRef[] = [];
+    while (this.pos < this.lines.length) {
+      const line = this.lines[this.pos];
+      if (line.indent <= headLine.indent) break;
+      if (looksLikeComment(line)) {
+        this.skipCommentInsideBlock(line);
+        continue;
+      }
+      this.pos++;
+      const c = new Cursor(line.tokens, line);
+      const room = this.parseNameRef(c, () => false);
+      if (room.words.length === 0 || !c.atEnd()) {
+        this.diagnostics.error('parse.room-list-row', `Expected one room's name on each line under \`${field}\`.`, lineSpan(line));
+        continue;
+      }
+      rooms.push(room);
+    }
+    if (rooms.length === 0) {
+      this.diagnostics.error('parse.room-list-empty', `\`${field}\` names no room — write each room on a line of its own, indented under it.`, lineSpan(headLine));
+    }
+    return { kind: 'room-list', field, rooms, span: mergeSpans(lineSpan(headLine), this.endOfBlock(headLine)) };
+  }
+
+  /**
    * `sailing …` (ADR-375 D5, D7): rows `<a> to <b> degrees: <pace>`
    * — one pace cell, or with sails one `<setting> <pace>` cell per setting,
    * comma-separated — and one `calm: <pace>` row, where a pace is `<n>
@@ -2975,6 +3011,15 @@ class Parser {
         } else {
           decl.positionBlock = block;
         }
+      } else if (word && ROOM_LIST_WORDS.has(word) && line.tokens.length === 1) {
+        // ADR-423 change 4: `route` and its fellows, one room to a line.
+        this.pos++;
+        const section = this.parseRoomListSection(line, word);
+        if (decl.roomLists.some((s) => s.field === word)) {
+          this.diagnostics.error('parse.room-list-duplicate', `This block has a \`${word}\` section already — put its rooms in one.`, section.span);
+        } else {
+          decl.roomLists.push(section);
+        }
       } else if (word === 'pushing' && line.tokens.length === 1) {
         // ADR-378 D6b: the `pushing …` block of a pushable thing.
         this.pos++;
@@ -3047,13 +3092,14 @@ class Parser {
         // and `on the table` both open with an article — block structure
         // tells them apart, not the article.
         decl.onClauses.push(...this.parseOnClauses(line.indent, 'on'));
-      } else if ((word === 'in' || word === 'on') && line.tokens[1] && line.tokens[1].kind === 'word' && ARTICLES.has(line.tokens[1].text)) {
+      } else if ((word === 'in' && !cur.isWord('to', 1) && !cur.isWord('is', 1)) || word === 'on') {
+        // ADR-423 change 3: a place is named with or without its article. An
+        // `on` line with a body under it was read above as a clause; `in to`
+        // and `in is blocked` are exits.
         this.pos++;
         cur.next();
         decl.placement = this.finishPlacement(word as 'in' | 'on', cur, line);
         decl.placementLines.push(decl.placement);
-      } else if (word === 'on') {
-        decl.onClauses.push(...this.parseOnClauses(line.indent, 'on'));
       } else if (word === 'after') {
         decl.onClauses.push(...this.parseOnClauses(line.indent, 'after'));
       } else if (this.isTimerClauseHead(line)) {
@@ -5020,12 +5066,12 @@ class Parser {
       if (c.isWord('attached')) {
         const attachedTok = c.next()!;
         const toTok = c.peek();
-        const articleTok = c.peek(1);
-        if (toTok?.kind === 'word' && toTok.text === 'to' && articleTok?.kind === 'word' && ARTICLES.has(articleTok.text)) {
+        const nameTok = c.peek(1);
+        if (toTok?.kind === 'word' && toTok.text === 'to' && nameTok?.kind === 'word') {
           c.next(); // to
-          c.next(); // article
+          if (ARTICLES.has(nameTok.text)) c.next();
           const nameWords: string[] = [];
-          let lastTok = articleTok;
+          let lastTok = nameTok;
           while (!c.atEnd() && c.peek()!.kind === 'word') {
             lastTok = c.next()!;
             nameWords.push(lastTok.text);
@@ -5035,7 +5081,7 @@ class Parser {
               kind: 'composition',
               article: null,
               words: ['attached'],
-              config: [{ key: [], value: nameWords.join(' '), valueKind: 'name', span: mergeSpans(articleTok.span, lastTok.span) }],
+              config: [{ key: [], value: nameWords.join(' '), valueKind: 'name', span: mergeSpans(nameTok.span, lastTok.span) }],
               condition: null,
               span: mergeSpans(attachedTok.span, lastTok.span),
             });
@@ -5066,17 +5112,17 @@ class Parser {
         if (byTok?.kind === 'word' && byTok.text === 'by') {
           c.next(); // by
           for (;;) {
-            const articleTok = c.peek();
-            if (!(articleTok?.kind === 'word' && ARTICLES.has(articleTok.text))) break;
-            c.next();
+            const nameTok = c.peek();
+            if (nameTok?.kind !== 'word') break;
+            if (ARTICLES.has(nameTok.text)) c.next();
             const nameWords: string[] = [];
-            let nameEnd = articleTok;
+            let nameEnd = nameTok;
             while (!c.atEnd() && c.peek()!.kind === 'word' && !c.isWord('and')) {
               nameEnd = c.next()!;
               nameWords.push(nameEnd.text);
             }
             if (nameWords.length === 0) break;
-            sources.push({ key: [], value: nameWords.join(' '), valueKind: 'name', span: mergeSpans(articleTok.span, nameEnd.span) });
+            sources.push({ key: [], value: nameWords.join(' '), valueKind: 'name', span: mergeSpans(nameTok.span, nameEnd.span) });
             lastTok = nameEnd;
             if (!c.matchWord('and')) break;
           }
@@ -5310,46 +5356,27 @@ class Parser {
         if (!c.matchWord('and')) break;
         continue;
       }
-      // `[ … ]` list value (ADR-215): a bracketed, comma-separated list of
-      // name references (`patrol route [Hall, Study, Hall]`). Narrower than
-      // ADR-216's statement-payload arrays — config lists hold names only.
+      // ADR-423 change 4: a list of rooms is a section of its own.
       const bracketTok = c.peek();
       if (bracketTok && bracketTok.kind === 'lbracket' && key.length > 0) {
-        c.next(); // [
-        const listValues: NameRef[] = [];
-        for (;;) {
-          if (c.peek()?.kind === 'rbracket') break;
-          const ref = this.parseNameRef(c, () => false);
-          if (ref.words.length === 0) {
-            this.diagnostics.error('parse.config-list', 'Expected an entity name inside the `[ … ]` list.', c.restSpan());
-            while (!c.atEnd() && c.peek()!.kind !== 'rbracket') c.next();
-            break;
-          }
-          listValues.push(ref);
-          if (c.peek()?.kind === 'comma') c.next();
-          else break;
-        }
-        const close = c.next();
-        let lastSpan = bracketTok.span;
-        if (!close || close.kind !== 'rbracket') {
-          this.diagnostics.error('parse.config-list', 'Expected `]` to close the list.', c.restSpan());
-        } else {
-          lastSpan = close.span;
-        }
-        if (listValues.length === 0) {
-          this.diagnostics.error('parse.config-list', 'A `[ … ]` list needs at least one entry.', lastSpan);
-        }
-        settings.push({
-          key,
-          value: '',
-          valueKind: 'list',
-          listValues,
-          span: startTok ? mergeSpans(startTok.span, lastSpan) : lastSpan,
-        });
+        let lastTok: Token = bracketTok;
+        while (!c.atEnd() && lastTok.kind !== 'rbracket') lastTok = c.next()!;
+        this.diagnostics.error(
+          'parse.removed-bracketed-list',
+          removedFormMessage('parse.removed-bracketed-list', key.join(' ')),
+          startTok ? mergeSpans(startTok.span, lastTok.span) : lastTok.span,
+        );
         if (!c.matchWord('and')) break;
         continue;
       }
       const valueTok = c.peek();
+      // ADR-423 change 3: one word alone (`lockable with Excalibur`) may be a
+      // name with no article. The analyzer knows which words take one.
+      if (key.length > 0 && startTok && (!valueTok || valueTok.kind === 'comma' || c.isWord('and') || c.isWord('while'))) {
+        settings.push({ key: [], value: key.join(' '), valueKind: 'word', span: startTok.span });
+        if (!c.matchWord('and')) break;
+        continue;
+      }
       if (!valueTok || (valueTok.kind !== 'number' && valueTok.kind !== 'string' && valueTok.kind !== 'word')) {
         this.diagnostics.error('parse.config-value', 'Expected a value to end this `with` setting.', c.restSpan());
         break;
@@ -9492,6 +9519,16 @@ class Parser {
   }
 
   /**
+   * Whether a machine trigger is an act and a name with no article, `taking
+   * Slate` (ADR-423 change 3), and not a condition: it opens with an `-ing`
+   * word and holds no word that makes a condition of it, as `the string is
+   * cut` does.
+   */
+  private isActThenName(head: readonly Token[]): boolean {
+    return head[0].text.endsWith('ing') && head.every((t) => t.kind === 'word' && !CONDITION_VERBS.has(t.text));
+  }
+
+  /**
    * `when <trigger>[ while <condition>]: <target-state>`. Triggers:
    * `event <dotted.key>`, `<gerund> <entity name>` (action on a target),
    * a single bare word (analyzer resolves condition-vs-gerund), or a
@@ -9530,7 +9567,7 @@ class Parser {
       trigger = { kind: 'event', event: key };
     } else if (first.kind === 'word' && !ARTICLES.has(first.text) && head.length === 1) {
       trigger = { kind: 'word', word: first.text, span: first.span };
-    } else if (first.kind === 'word' && !ARTICLES.has(first.text) && head[1]?.kind === 'word' && (ARTICLES.has(head[1].text) || head[1].text === 'it')) {
+    } else if (first.kind === 'word' && !ARTICLES.has(first.text) && head[1]?.kind === 'word' && (ARTICLES.has(head[1].text) || head[1].text === 'it' || this.isActThenName(head))) {
       const action = hc.next()!.text;
       if (hc.isWord('it')) {
         // Machines are story-owned — there is no `it` (mirror of the

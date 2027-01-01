@@ -50,7 +50,7 @@ create the Derelict
 
   A hull.
 
-create the skiff aka craft
+create a skiff aka craft
   a vehicle, singular of skiffs
   in the Belt at 3, 3
   movement: open
@@ -63,7 +63,7 @@ create the skiff aka craft
 
   A skiff.
 
-create the barge
+create a barge
   a vehicle, singular
   in the Belt at 10, 2
   movement: open
@@ -76,7 +76,7 @@ create the barge
 
   A barge.
 
-create the helm
+create a helm
   a thing, singular, pushable
   in the skiff
 
@@ -85,7 +85,7 @@ create the helm
   on the player pushing
     start the skiff heading east
 
-create the compass
+create a compass
   a thing, singular, pushable
   in the skiff
 
@@ -94,7 +94,7 @@ create the compass
   on the player pushing
     start the skiff heading north
 
-create the tiller
+create a tiller
   a thing, singular, pushable
   in the skiff
 
@@ -103,7 +103,7 @@ create the tiller
   on the player pushing
     start the skiff heading west
 
-create the console
+create a console
   a thing, singular, pushable
   in the skiff
 
@@ -112,7 +112,7 @@ create the console
   on the player pushing
     send the skiff to the Derelict
 
-create the plotter
+create a plotter
   a thing, singular, pushable
   in the skiff
 
@@ -121,7 +121,7 @@ create the plotter
   on the player pushing
     send the skiff to 6, 1
 
-create the brake
+create a brake
   a thing, singular, pushable
   in the skiff
 
@@ -130,7 +130,7 @@ create the brake
   on the player pushing
     stop the skiff
 
-create the fog horn aka horn
+create a fog horn aka horn
   a thing, singular, pushable
   in the skiff
 
@@ -139,7 +139,7 @@ create the fog horn aka horn
   on the player pushing
     set the Belt's visibility to 2
 
-create the lookout bell aka bell
+create a lookout bell aka bell
   a thing, singular, pushable
   in the skiff
 
@@ -171,7 +171,7 @@ define phrase close
 define phrase cell
   Cell.
 
-create the winch
+create a winch
   a thing, singular, pushable
   in the skiff
 
@@ -182,13 +182,13 @@ create the winch
     move the bottle to the skiff's location
     move the cask to the skiff's location
 
-create the anchor
+create an anchor
   a thing, singular
   in the skiff
 
   An anchor.
 
-create the bottle
+create a bottle
   a thing, singular
   in the skiff
 
@@ -197,14 +197,14 @@ create the bottle
   phrase lost-overboard:
     The bottle sinks without a trace.
 
-create the telescope
+create a telescope
   a thing, singular
   in the skiff
   sight: 12
 
   A telescope.
 
-create the cask aka cask
+create a cask aka cask
   a thing, singular, floats
   in the Belt at 5, 3
 
@@ -217,7 +217,7 @@ define sequence landfall
   when the Derelict comes into sight
     phrase land-ho
 
-create the beacon
+create a beacon
   a thing, singular, pushable
   in the Mining Platform
 
@@ -226,7 +226,7 @@ create the beacon
   on the player pushing
     start the skiff heading northeast
 
-create the relay
+create a relay
   a thing, singular, pushable
   in the Mining Platform
 
@@ -235,7 +235,7 @@ create the relay
   on the player pushing
     send the skiff to 13, 6
 
-create the hatch
+create a hatch
   a thing, singular, pushable
   in the Mining Platform
 
@@ -244,7 +244,7 @@ create the hatch
   on the player pushing
     move the player to the Derelict
 
-create the harbour bell
+create a harbour bell
   a thing, singular, pushable
   in the Mining Platform
 
@@ -253,7 +253,7 @@ create the harbour bell
   on the player pushing
     phrase skiff-seen when the skiff is in sight
 
-create the hull bell
+create a hull bell
   a thing, singular, pushable
   in the Derelict
 
@@ -293,7 +293,7 @@ create the Upper Station
 
   The upper station.
 
-create the funicular
+create a funicular
   a vehicle, singular
   in the Lower Station
   movement: line
@@ -305,7 +305,7 @@ create the funicular
 
   A funicular car.
 
-create the switch
+create a switch
   a thing, singular, pushable
   in the funicular
 
@@ -645,7 +645,7 @@ create the Southwest Rock
 
   A rock.
 
-create the raft
+create a raft
   a vehicle, singular
   in the Pool at 1, 2
   movement: open
@@ -658,13 +658,13 @@ create the raft
 
   A raft.
 
-create the bottle
+create a bottle
   a thing, singular, floats
   in the Pool at 1, 1
 
   A bottle.
 
-create the lever
+create a lever
   a thing, singular, pushable
   in the North Shore
 

@@ -17,6 +17,7 @@
  */
 import type { InterruptsDecl, NameRef } from '../../ast.js';
 import type { EntitySymbol } from '../../analyzer.js';
+import { nameInSentence } from '../../name-in-sentence.js';
 import { interruptsOnePersonMessage } from '../../who-speaks-words.js';
 import { isPersonDecl, type EntityBuildContext, type EntityLineBuilder } from './context.js';
 
@@ -47,7 +48,7 @@ function resolveInterrupted(line: InterruptsDecl, owner: EntitySymbol | null, on
   const id = context.resolveEntityId(target);
   if (id === null) return null; // resolveEntityId already reported
   const named = context.byId.get(id);
-  const name = named ? written(named.decl.name) : written(target);
+  const name = named ? nameInSentence(named.decl.name.article, named.decl.name.words.join(' ')) : written(target);
   if (id === owner?.id) {
     context.diagnostics.error('analysis.interrupts-self', `\`${name}\` cannot interrupt \`${name}\`. Name another person.`, target.span);
     return null;

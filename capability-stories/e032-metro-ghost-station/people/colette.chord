@@ -1,7 +1,7 @@
 ## Colette, who lives at Vesper Street, and her lantern.
 
 create Colette
-  a person, proper
+  a person
   pronouns she
   in the Waiting Room
   mood suspicious
@@ -36,7 +36,7 @@ define topics for Colette
     change Colette to cold when Colette is guarded
     phrase colette-on-report
 
-create the red lantern aka lantern
+create a red lantern aka lantern
   a thing, singular, needed, light-source
   in the Waiting Room
 

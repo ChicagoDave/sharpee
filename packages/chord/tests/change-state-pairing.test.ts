@@ -116,14 +116,14 @@ create the hand lamp
     change it to lit
     phrase done
 
-create the fuse
+create a fuse
   a thing, singular, wick
   states: coiled, lit
   in the Cellar
 
   A fuse.
 
-create the hand lamp
+create a hand lamp
   a thing, singular, wick
   in the Cellar
 
@@ -141,7 +141,7 @@ create the hand lamp
     change it to lit
     phrase done
 
-create the hand lamp
+create a hand lamp
   a thing, singular, wick
   in the Cellar
 
@@ -157,12 +157,12 @@ describe('change a door to open (GH #707)', () => {
 
   A vault.
 
-create the oak door
+create an oak door
   a door, singular
 
   A door.
 
-create the bell
+create a bell
   a thing, singular
   in the Cellar
 
@@ -204,7 +204,7 @@ describe('a thing may not declare a word of a state trait it carries (GH #707)',
     const source = story(`define trait banked
   states: cold, lit
 
-create the hand lamp
+create a hand lamp
   a thing, singular, light-source, banked
   in the Cellar
 

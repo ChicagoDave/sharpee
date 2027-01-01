@@ -26,7 +26,7 @@ create the Hall
 
   A hall.
 
-create the letter
+create a letter
   a thing, singular
   in the Hall
 

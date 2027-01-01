@@ -64,7 +64,7 @@ const compiled = (source: string): StoryIR => {
 };
 
 const vehicle = (lines: string) => `
-create the launch
+create a launch
   a vehicle, singular
   in the Dock
 ${lines

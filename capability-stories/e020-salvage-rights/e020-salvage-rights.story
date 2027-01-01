@@ -250,25 +250,25 @@ create Alongside Aft
 
   You are floating off the stern half, under the word EREST. The aft airlock is west and the gap is north. A much newer ship is moored farther along with all its lights on, so as to be seen having lights.
 
-create the lettering aka compound, interest, plate, hull, wreck
+create a lettering aka compound, interest, plate, hull, wreck
   a thing, singular, scenery
   in the Alongside Fore, the Break and the Alongside Aft
 
   Orange once. The letters are taller than you are, and the break goes through the middle of the name.
 
-create the debris aka pieces, cable ends, decking, cables
+create a debris aka pieces, cable ends, decking, cables
   a thing, singular of debris fields, scenery
   in the Break
 
   Plate, pipe, and somebody's chair. All of it is moving, and none of it is moving together.
 
-create the Fair Market Value aka newer ship, ship, lights
-  a thing, singular, proper, scenery
+create Fair Market Value aka newer ship, ship, lights
+  a thing, singular, scenery
   in the Alongside Aft
 
   Captain Thorne's ship. It has been washed.
 
-create the tender aka small claims, boat, controls
+create a tender aka small claims, boat, controls
   a vehicle, singular
   in the Alongside Fore
   movement: streets
@@ -286,7 +286,7 @@ create the tender aka small claims, boat, controls
     refuse when the tender is in the Break: nothing-to-step-onto
     refuse when the tender is adrift: would-drift
 
-create the mooring clamp aka clamp, red lever, lever
+create a mooring clamp aka clamp, red lever, lever
   a thing, singular, scenery
   in the tender
   score flown worth 10
@@ -315,7 +315,7 @@ create the Fore Airlock
 
   The inner door has been stuck open for eleven years, and a sign beside it still asks you to close it. The suit locker is west and a passage runs north. The way out to space is east.
 
-create the airlock sign aka sign, inner door
+create an airlock sign aka sign, inner door
   a thing, singular, scenery, readable with text "WERE YOU BORN IN A VACUUM? CLOSE THE DOOR."
   in the Fore Airlock
 
@@ -327,19 +327,19 @@ create the Suit Locker
 
   Twelve hooks and eleven suits. Nobody got as far as putting one on. A shelf runs along the back wall, and the way out is east.
 
-create the old suits aka suits, hooks
+create some old suits aka suits, hooks
   a thing, plural, scenery
   in the Suit Locker
 
   Eleven suits, all with somebody's name inked on the collar. You decide not to read them.
 
-create the shelf
+create a shelf
   a supporter, singular of shelves, scenery
   in the Suit Locker
 
   A steel shelf with a lip, to keep things on it in a turn.
 
-create the hand lamp aka lamp, light
+create a hand lamp aka lamp, light
   a container, singular, light-source, switchable, powered by the power cell
   on the shelf
   holds 1
@@ -363,13 +363,13 @@ create the Fore Passage
 
   Emergency strips along the floor give a thin green light that will outlast everyone. The mess is west, the sick bay east and the bridge lobby north. A ladder goes down into the dark, and the airlock is south.
 
-create the emergency strips aka strips, green light
+create some emergency strips aka strips, green light
   a thing, plural, scenery
   in the Fore Passage
 
   Guaranteed for thirty years. It is the only guarantee aboard that was honoured.
 
-create the ladder
+create a ladder
   a thing, singular, scenery
   in the Fore Passage, the Ladder Well, the Crew Deck and the Bridge
 
@@ -382,19 +382,19 @@ create the Mess
 
   The tables are bolted down, and so was the fun: a notice lists the hours for it. The galley is west and the passage east.
 
-create the tables aka chairs
+create some tables aka chairs
   a thing, plural, scenery
   in the Mess
 
   Somebody has scratched a calendar into one. It stops on the ninth day.
 
-create the notice
+create a notice
   a thing, singular, scenery, readable with text "RECREATION 1900 TO 1915. EXCESS RECREATION WILL BE DEDUCTED."
   in the Mess
 
   RECREATION 1900 TO 1915. EXCESS RECREATION WILL BE DEDUCTED.
 
-create the coffee flask aka flask, coffee
+create a coffee flask aka flask, coffee
   a thing, singular
   in the Mess
   states: sealed, shared
@@ -407,13 +407,13 @@ create the Galley
 
   A narrow steel kitchen where forty meals a day came out of one tap. A food warmer hangs over the counter, still very slightly warm. The mess is east.
 
-create the food warmer aka warmer, counter, tap
+create a food warmer aka warmer, counter, tap
   a container, singular, scenery
   in the Galley
 
   It has been keeping one plate warm since the wreck. Its back is open and you can see the square power cell that did it.
 
-create the power cell aka cell
+create a power cell aka cell
   a thing, singular
   in the food warmer
 
@@ -428,13 +428,13 @@ create the Sick Bay
 
   Two bunks and a cabinet with nothing in it but a price list. The passage is west.
 
-create the price list aka cabinet, list, prices
+create a price list aka cabinet, list, prices
   a thing, singular, scenery, readable with text "BANDAGE, 4. SPLINT, 11. SYMPATHY, NOT STOCKED."
   in the Sick Bay
 
   BANDAGE, 4. SPLINT, 11. SYMPATHY, NOT STOCKED.
 
-create the sick bunks aka bunks
+create some sick bunks aka bunks
   a thing, plural, scenery
   in the Sick Bay
 
@@ -451,7 +451,7 @@ create the Bridge Lobby
 
   Carpet starts here, which is how you know officers did too. The bridge is north, the chart room west and the captain's cabin east. The passage is south.
 
-create the carpet
+create a carpet
   a thing, singular, scenery
   in the Bridge Lobby
 
@@ -463,19 +463,19 @@ create the Chart Room
 
   Charts of places nobody has made money in since, rolled and racked to the ceiling. A small shelf of regulations stands by the door. The lobby is east.
 
-create the charts aka rack
+create some charts aka rack
   a thing, plural, scenery
   in the Chart Room
 
   Belts, claims, and one drawing of a cat.
 
-create the regulations aka small shelf
+create some regulations aka small shelf
   a supporter, plural, scenery
   in the Chart Room
 
   Ships must carry the regulations. Nothing in them says anyone must open them.
 
-create the Salvage Code aka code, law, booklet
+create a Salvage Code aka code, law, booklet
   a thing, singular, readable with text "SALVAGE CODE, SHORT FORM. Look up claims, papers, passage or the beacon."
   on the regulations
 
@@ -487,19 +487,19 @@ create the Captain's Cabin
 
   A wide bunk, a view of nothing, and a safe set in the wall. The lobby is west.
 
-create the wide bunk aka bunk, view
+create a wide bunk aka bunk, view
   a thing, singular, scenery
   in the Captain's Cabin
 
   Wide enough for one captain and a clear conscience. It looks unslept in.
 
-create the wall safe aka safe
+create a wall safe aka safe
   a container, singular of wall safes, scenery, openable, starts closed, ship-powered
   in the Captain's Cabin
 
   A powered safe with a thumb-plate. The lock has forgotten whose thumb.
 
-create the captain's log aka log
+create a captain's log aka log
   a thing, singular, readable with text "DAY 9. The beacon licence lapsed on the first of the month and the company turned our beacon off itself, from an office. Nobody can look for a ship that is not calling. I have given Unit Four one order: hold the bridge for a ranking officer, and let nobody else sell us. Valcourt is senior now. She is asleep. I have not told her there is no more air on the lower deck. There is none up here either."
   in the wall safe
   score learned-why worth 5
@@ -522,13 +522,13 @@ create the Bridge
   phrase detail while powered:
     One by one the consoles have come back and are asking for a password.
 
-create the consoles aka console, window, stars, four chairs
+create some consoles aka console, window, stars, four chairs
   a thing, plural, scenery
   in the Bridge
 
   Built to be looked at by four people at once. You feel outnumbered by the chairs.
 
-create the mast hatch aka hatch
+create a mast hatch aka hatch
   a door, singular of mast hatches, openable, ship-powered, robot-opened
 
   A round hatch without a handle. A plate on it reads UNIT FOUR WILL OPEN THIS FOR AN OFFICER.
@@ -539,7 +539,7 @@ create the Beacon Mast
 
   A pipe with rungs in it, and at the top a space the size of a wardrobe. In front of your nose is the beacon switch. The hatch is below you.
 
-create the beacon switch aka switch, beacon
+create a beacon switch aka switch, beacon
   a thing, singular, scenery, switchable
   in the Beacon Mast
   score beacon-restored worth 15
@@ -561,7 +561,7 @@ create the Ladder Well
 
   The ladder goes on down through a steel shaft. The light of the passage is a small square above you.
 
-create the shaft
+create a shaft
   a thing, singular, scenery
   in the Ladder Well
 
@@ -576,7 +576,7 @@ create the Crew Deck
 
   Bunks in tiers of three, each with a curtain, most of them drawn. You leave them drawn. The mate's cabin is west and hydroponics east. A corridor goes south, and the ladder goes up.
 
-create the crew bunks aka bunks, curtains, curtain, tiers
+create some crew bunks aka bunks, curtains, curtain, tiers
   a thing, plural, scenery
   in the Crew Deck
 
@@ -592,7 +592,7 @@ create the Mate's Cabin
   A small tidy cabin. The mate, Ines Valcourt, lies in her bunk under a blanket, with her hands folded. Her uniform jacket hangs on the door. The crew deck is east.
 
 create Ines Valcourt aka mate, ines, valcourt, body, blanket, bunk
-  a thing, singular, proper, scenery
+  a thing, singular, scenery
   in the Mate's Cabin
 
   She looks like someone who had finished the paperwork. The cold has been kind to her.
@@ -600,13 +600,13 @@ create Ines Valcourt aka mate, ines, valcourt, body, blanket, bunk
   on the player taking, searching, touching, pushing, pulling
     refuse leave-her-be
 
-create the uniform jacket aka jacket, uniform
+create a uniform jacket aka jacket, uniform
   a supporter, singular, scenery
   in the Mate's Cabin
 
   Dark blue, brushed, with one pocket mended by hand.
 
-create the rank badge aka badge, rank, silver bar
+create a rank badge aka badge, rank, silver bar
   a thing, singular, wearable
   on the uniform jacket
   score took-rank worth 10
@@ -629,7 +629,7 @@ create Hydroponics
 
   Trays of dead lettuce, row on row, each with a neat label. The crew deck is west.
 
-create the lettuce aka trays, labels, tray, label
+create some lettuce aka trays, labels, tray, label
   a thing, plural of dead lettuce, scenery
   in the Hydroponics
 
@@ -641,7 +641,7 @@ create the Crushed Section
 
   The corridor folds shut here like a paper cup. The ship was overloaded by a third, and this is the place where it stopped putting up with it. The only way is north.
 
-create the folded corridor aka corridor, wall, steel
+create a folded corridor aka corridor, wall, steel
   a thing, singular, scenery
   in the Crushed Section
 
@@ -656,7 +656,7 @@ create the Aft Airlock
 
   Somebody has got this airlock working, wiped it down and put out a doormat. The aft hold is west and space is east.
 
-create the doormat aka mat
+create a doormat aka mat
   a thing, singular, scenery
   in the Aft Airlock
 
@@ -670,13 +670,13 @@ create the Aft Hold
 
   An ore hold with a folding desk in the middle of it, and a lamp on the desk, and a carpet under the desk. Nobody else's camp has ever looked so much like an office. The airlock is east and the cargo spine south.
 
-create the folding desk aka desk, camp, office, desk lamp, carpet
+create a folding desk aka desk, camp, office, desk lamp, carpet
   a supporter, singular, scenery
   in the Aft Hold
 
   Real wood. Folders are squared to the edges by someone who owns a ruler.
 
-create the folders aka papers, folder, documents
+create some folders aka papers, folder, documents
   a thing, plural, scenery
   in the Aft Hold
 
@@ -694,7 +694,7 @@ create the Cargo Spine
 
   A long gantry over the ore bins, which are full. The assay office is west, the machine shop east, engine control south and the hold north.
 
-create the ore bins aka ore, bins, gantry
+create some ore bins aka ore, bins, gantry
   a thing, plural, scenery
   in the Cargo Spine
 
@@ -706,19 +706,19 @@ create the Assay Office
 
   A booth where the ore was graded, with a bench and a set of scales. Thorne has been using it as a filing cabinet. The spine is east.
 
-create the bench aka scales
+create a bench aka scales
   a supporter, singular of benches, scenery
   in the Assay Office
 
   Two heaps of paper, one eleven years older than the other.
 
-create the assay slip aka slip
+create an assay slip aka slip
   a thing, singular, readable with text "BINS 1 TO 40: PLATINUM GROUP, 31 GRAMS THE TONNE. REMARK: good grief."
   on the bench
 
   A grading slip in faded pencil: BINS 1 TO 40, PLATINUM GROUP, 31 GRAMS THE TONNE. REMARK: good grief.
 
-create the payroll sheet aka payroll, sheet
+create a payroll sheet aka payroll, sheet
   a thing, singular, readable with text "THORNE RECOVERIES, WAGES. Kesh, engineer: seven months owing. Action: defer indefinitely. She has not asked lately."
   on the bench
 
@@ -730,7 +730,7 @@ create the Machine Shop
 
   Lathes under dust sheets and a wall of outlined tools, every outline filled. An engineer loved this room. The spine is west.
 
-create the lathes aka tools, dust sheets, outlines, lathe, wall
+create some lathes aka tools, dust sheets, outlines, lathe, wall
   a thing, plural of lathe, scenery
   in the Machine Shop
 
@@ -748,13 +748,13 @@ create Engine Control
   phrase detail while powered:
     The dials have all swung up to green.
 
-create the dials aka dial, curved desk
+create some dials aka dial, curved desk
   a thing, plural, scenery
   in the Engine Control
 
   They agree with one another completely.
 
-create the brass placard aka placard, rhyme
+create a brass placard aka placard, rhyme
   a thing, singular, scenery, readable with text "FOR APPRENTICES. Water first, to keep it sweet. Magnets next, to hold the heat. Spark comes last, and stand well clear, or stay apprenticed all next year."
   in the Engine Control
 
@@ -766,7 +766,7 @@ create the Coolant Gallery
 
   Pipes as thick as barrels run along both walls and meet at one large coolant valve. Engine control is east.
 
-create the pipes aka pipe
+create some pipes aka pipe
   a thing, plural, scenery
   in the Coolant Gallery
 
@@ -775,7 +775,7 @@ create the pipes aka pipe
   phrase detail while the reactor is not shut-down:
     They are ticking with cold.
 
-create the coolant valve aka valve, wheel
+create a coolant valve aka valve, wheel
   a thing, singular, scenery
   in the Coolant Gallery
 
@@ -796,13 +796,13 @@ create the Magnet Room
 
   Rings of cable the size of a house lie on their sides behind a rail. On the rail is a breaker. Engine control is west.
 
-create the magnets aka magnet, rings, rail
+create some magnets aka magnet, rings, rail
   a thing, plural, scenery
   in the Magnet Room
 
   They hold the fire away from the walls. It is the whole of their job.
 
-create the magnet breaker aka breaker
+create a magnet breaker aka breaker
   a thing, singular, scenery
   in the Magnet Room
 
@@ -821,7 +821,7 @@ create the Reactor Hall
 
   A white hall, very clean, with the reactor standing in the middle like a bell. Beside it is a key panel with one round ignition button. Engine control is north.
 
-create the reactor aka bell
+create a reactor aka bell
   a thing, singular, scenery
   in the Reactor Hall
   states, reversible: shut-down, cooled, contained, running
@@ -839,7 +839,7 @@ create the reactor aka bell
       when running
         phrase reactor-is-running
 
-create the key panel aka panel, slot
+create a key panel aka panel, slot
   a container, singular, scenery
   in the Reactor Hall
   holds 1
@@ -849,7 +849,7 @@ create the key panel aka panel, slot
   after the player inserting the start key
     phrase panel-wakes
 
-create the ignition button aka button, igniter
+create an ignition button aka button, igniter
   a thing, singular, scenery
   in the Reactor Hall
 
@@ -862,7 +862,7 @@ create the ignition button aka button, igniter
     phrase ignition-loose when the reactor is cooled
     phrase ignition-catches when the reactor is contained
 
-create the start key aka key
+create a start key aka key
   a thing, singular
 
   A flat steel key with a red tag: REACTOR.
@@ -870,7 +870,7 @@ create the start key aka key
 ## ---------------------------------------------------------------- Boz
 
 create Boz aka partner
-  a person, proper, loyal, slightly cowardly, persuadable, amused-by-salutes
+  a person, loyal, slightly cowardly, persuadable, amused-by-salutes
   pronouns he
   in the tender
   temperament fear over desire
@@ -916,7 +916,7 @@ define topics for Boz
 ## ---------------------------------------------------------------- Unit Four
 
 create Unit Four aka robot, four, unit
-  a person, proper, obedient
+  a person, obedient
   pronouns it
   in the Bridge Lobby
   mood calm
@@ -957,7 +957,7 @@ define topics for Unit Four
 ## ---------------------------------------------------------------- Thorne
 
 create Captain Thorne aka thorne, captain
-  a person, proper, vain, stubborn, cunning, unmoved-by-salutes
+  a person, vain, stubborn, cunning, unmoved-by-salutes
   pronouns she
   in the Aft Hold
   temperament honor over desire
@@ -1019,7 +1019,7 @@ define topics for Captain Thorne
 ## ---------------------------------------------------------------- Kesh
 
 create Kesh aka engineer
-  a person, proper, listener, honest, stubborn, hireable
+  a person, listener, honest, stubborn, hireable
   pronouns she
   in the Engine Control
   temperament honor over desire
@@ -1085,7 +1085,7 @@ define topics for Kesh
 ## ---------------------------------------------------------------- you
 
 create your reflection aka salvager
-  a person, proper
+  a person
   playable
   starts in the tender
   wears the vacuum suit
@@ -1093,7 +1093,7 @@ create your reflection aka salvager
 
   Forty-one, solvent once, briefly.
 
-create the vacuum suit aka suit
+create a vacuum suit aka suit
   a thing, singular, wearable
 
   Third-hand. The previous owners are represented by patches.
@@ -1101,7 +1101,7 @@ create the vacuum suit aka suit
   on the player taking_off
     refuse suit-stays-on
 
-create the claim form aka form, claim
+create a claim form aka form, claim
   a thing, singular, readable with text "FORM 9. I, the undersigned, saw it first."
   
   Form 9, filled in on your knee. I, the undersigned, saw it first.

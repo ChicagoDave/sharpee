@@ -5,7 +5,7 @@ story
   id: broken-3
   story-version: 0.0.1
 
-create the message
+create a message
   a thing, singular, scenery
   states: intact, trampled
 

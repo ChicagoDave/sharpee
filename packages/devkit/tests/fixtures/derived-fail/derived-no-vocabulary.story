@@ -15,7 +15,7 @@ create the Hall
 
   A hall.
 
-create the mat
+create a mat
   a thing, singular
   in the Hall
 
@@ -25,7 +25,7 @@ create the mat
     phrase mat-seen
 
 create Alex
-  a person, proper
+  a person
   playable
   starts in the Hall
 

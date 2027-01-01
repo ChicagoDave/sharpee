@@ -33,38 +33,38 @@ create the Workshop
 
   A cluttered workshop.
 
-create the brass clock
+create a brass clock
   a thing, singular
   in the Workshop
 
   A brass clock.
 
-create the pair of dice
+create a pair of dice
   a thing, singular of pairs of dice
   in the Workshop
 
   Two dice.
 
-create the wall clock
+create a wall clock
   a thing, singular
   in the Workshop
   scenery
 
   A wall clock.
 
-create the latchkey
+create a latchkey
   a thing, singular
   in the Workshop
 
   An iron latchkey.
 
-create the box
+create a box
   a thing, singular
   in the Workshop
 
   A small box.
 
-create the spool
+create a spool
   a thing, singular
 
   A spool of thread.
