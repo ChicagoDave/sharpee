@@ -17,13 +17,23 @@ define action comparing
     compare the item with or to the other
   the item must be reachable
   the other must be reachable
-  the item must be a floured: only-aprons
-  the other must be a floured: only-aprons
-  refuse when the item is a loft-rye-on-his and the other is a loft-rye-on-his: same-apron
-  refuse when the item is a loft-rye-on-hers and the other is a loft-rye-on-hers: same-apron
-  phrase aprons-match when (the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his)
-  phrase aprons-differ when not ((the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his))
-  change Magda's apron to matched when (the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his)
+
+  on the player comparing while the item is not a floured
+    refuse only-aprons
+
+  on the player comparing while the other is not a floured
+    refuse only-aprons
+
+  on the player comparing while the item is a loft-rye-on-his and the other is a loft-rye-on-his
+    refuse same-apron
+
+  on the player comparing while the item is a loft-rye-on-hers and the other is a loft-rye-on-hers
+    refuse same-apron
+
+  on the player comparing while not (the item is a loft-rye-on-hers and the other is a loft-rye-on-hers)
+    phrase aprons-match when (the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his)
+    phrase aprons-differ when not ((the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his))
+    change Magda's apron to matched when (the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his)
 
 define action driving
   grammar
@@ -32,10 +42,16 @@ define action driving
     start [the] van
     start [the] engine
     drive away or off
-  the player must be in the Cab: get-in-first
-  refuse when any still-to-load: not-without-bread
-  win last-stop when Magda is confessed
-  lose wrong-man when not Magda is confessed
+
+  on the player driving while the player is not in the Cab
+    refuse get-in-first
+
+  on the player driving while any still-to-load
+    refuse not-without-bread
+
+  on the player driving while no still-to-load
+    win last-stop when Magda is confessed
+    lose wrong-man when not Magda is confessed
 
 extend action taking
   grammar

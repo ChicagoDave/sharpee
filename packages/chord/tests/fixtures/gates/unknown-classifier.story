@@ -13,16 +13,23 @@ define trait treasure
 define action appraising
   grammar
     appraise the item
-  the item must be a treasur: worthless
-  refuse when the item is a scenery: worthless
-  refuse when the item is a treasure and the item is a container: worthless
-  phrase priceless
-
   phrases en-US
     worthless:
       Worthless.
     priceless:
       Priceless.
+
+  on the player appraising while the item is not a treasur
+    refuse worthless
+
+  on the player appraising while the item is a scenery
+    refuse worthless
+
+  on the player appraising while the item is a treasure and the item is a container
+    refuse worthless
+
+  on the player appraising while not (the item is a treasure and the item is a container)
+    phrase priceless
 
 create the Hall
   a room

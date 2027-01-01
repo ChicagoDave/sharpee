@@ -15,8 +15,10 @@ define trait treasure
     polished:
       It shines.
 
-  on the player polishing
-    it must be any loose-treasure: already-safe
+  on the player polishing while it is in the vault
+    refuse already-safe
+
+  on the player polishing while it is not in the vault
     phrase polished
 
 define trait cursed
@@ -40,23 +42,28 @@ define trait sweepable
 define action appraising
   grammar
     appraise the item
-  the item must be a treasure: worthless
-  phrase priceless
-
   phrases en-US
     worthless:
       Worthless.
     priceless:
       Priceless.
 
+  on the player appraising while the item is not a treasure
+    refuse worthless
+
+  on the player appraising while the item is a treasure
+    phrase priceless
+
 define action sweeping
   grammar
     sweep the place
-  refuse when no loose-treasure: nothing-loose
 
   phrases en-US
     nothing-loose:
       Every treasure is already in the vault.
+
+  on the player sweeping while no loose-treasure
+    refuse nothing-loose
 
 define action polishing
   grammar

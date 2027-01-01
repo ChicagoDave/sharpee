@@ -49,26 +49,31 @@ create Curtis
     phrase curtis-shrugs
 
 define topics for Curtis
-  about "len", "len garside", "the foreman", "the murder", "the body":
-    refuse when Curtis's wariness is at least 1: curtis-silent
+  about "len", "len garside", "the foreman", "the murder", "the body" while Curtis's wariness is at least 1:
+    refuse curtis-silent
+  about "len", "len garside", "the foreman", "the murder", "the body" while not Curtis's wariness is at least 1:
     phrase curtis-on-len when not Curtis is spoken
     phrase curtis-has-told when Curtis is spoken
-  about "shireen", "the promise", "his promise", "the back door", "the secret":
-    refuse when Curtis's wariness is at least 1: curtis-silent
+  about "shireen", "the promise", "his promise", "the back door", "the secret" while Curtis's wariness is at least 1:
+    refuse curtis-silent
+  about "shireen", "the promise", "his promise", "the back door", "the secret" while not Curtis's wariness is at least 1:
     phrase curtis-wont when not Shireen is releasing
     phrase curtis-tells when Shireen is releasing and not Curtis is spoken
     phrase curtis-has-told when Shireen is releasing and Curtis is spoken
     change Curtis to spoken when Shireen is releasing
-  about "magda":
-    refuse when Curtis's wariness is at least 1: curtis-silent
+  about "magda" while Curtis's wariness is at least 1:
+    refuse curtis-silent
+  about "magda" while not Curtis's wariness is at least 1:
     phrase curtis-on-magda when not Curtis is spoken
     phrase curtis-has-told when Curtis is spoken
-  about "football", "the match", "goalkeeper", "work", "bread":
-    refuse when Curtis's wariness is at least 1: curtis-silent
+  about "football", "the match", "goalkeeper", "work", "bread" while Curtis's wariness is at least 1:
+    refuse curtis-silent
+  about "football", "the match", "goalkeeper", "work", "bread" while not Curtis's wariness is at least 1:
     change feeling toward the driver to likes
     phrase curtis-on-football
-  about "benny", "old benny":
-    refuse when Curtis's wariness is at least 1: curtis-silent
+  about "benny", "old benny" while Curtis's wariness is at least 1:
+    refuse curtis-silent
+  about "benny", "old benny" while not Curtis's wariness is at least 1:
     phrase curtis-on-benny
 
 define phrases en-US

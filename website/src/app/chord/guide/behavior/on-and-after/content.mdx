@@ -11,8 +11,10 @@ create a hive box aka hive, box
 
   A white wooden hive box, lid held down by a brick.
 
-  on the player opening
-    refuse when the hive box is humming: bees-disturbed
+  on the player opening while the hive box is humming
+    refuse bees-disturbed
+
+  on the player opening while the hive box is not humming
     change the hive box to quiet
 
   after the player opening
@@ -204,8 +206,10 @@ create the pad master
   in the Landing Pad
   states: unconvinced, waved-through
 
-  on the player asking_for the tram token
-    refuse when the pad master is unconvinced: quint-no-token
+  on the player asking_for the tram token while the pad master is unconvinced
+    refuse quint-no-token
+
+  on the player asking_for the tram token while the pad master is not unconvinced
     move the tram token to the player
     phrase quint-hands-token
 ```

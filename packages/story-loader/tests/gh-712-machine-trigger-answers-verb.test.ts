@@ -28,8 +28,10 @@ const SEIZED_WINCH = DRAWBRIDGE.replace(
   [
     '  A rusty winch wound with chain.',
     '',
-    '  on the player turning',
-    '    refuse when calm: winch-seized',
+    '  on the player turning while calm',
+    '    refuse winch-seized',
+    '',
+    '  on the player turning while not calm',
     '    phrase winch-turns',
     '',
   ].join('\n'),
@@ -56,7 +58,7 @@ const machineState = (booted: BootedTurns): string | undefined => {
 
 describe('a machine action trigger and the verb it names (GH #712)', () => {
   it('the fixture under test carries the refusing clause', () => {
-    expect(SEIZED_WINCH).toContain('refuse when calm: winch-seized');
+    expect(SEIZED_WINCH).toContain('on the player turning while calm\n    refuse winch-seized');
   });
 
   it('a trigger that names the thing itself, with no role, answers the verb the same way', async () => {

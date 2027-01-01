@@ -115,8 +115,8 @@ extend action talking
 ## thing here that was ever meant to be eaten.
 
 define trait not-for-eating
-  on the player giving
-    refuse when the Devourer is here: not-food
+  on the player giving while the Devourer is here
+    refuse not-food
 
 create the Hall of Two Truths
   a room
@@ -163,8 +163,8 @@ create a great scale aka scale, balance, pan
 
   The beam is cedar and the pans are gold. In one pan is the feather. The other is empty, and at the height of a man's hands.
 
-  on the player putting
-    the court sheet must be finished: denials-first
+  on the player putting while the court sheet is not finished
+    refuse denials-first
 
 create a court sheet aka sheet
   a thing, singular, scenery

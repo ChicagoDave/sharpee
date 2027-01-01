@@ -353,7 +353,11 @@ const PINNED = {
   // bodies as indented blocks. Breaking: every `end` line is refused
   // (`parse.removed-end-line`). The number moves at the publish of ADR-423's
   // build, so this is the 4.5.0 pin re-recorded.
-  ebnfSha256: '12fce53c3cf3d50eb042d730684236f222fc638ea7b603e025bd90fb527aefaf',
+  // Re-pinned 2027-01-01 (session de647a, ADR-423 change 8 and D11): the
+  // `must` and `refuse when` lines leave, a `define action` holds clauses, a
+  // topic row takes a `while`, and a condition reads `holding` and `wearing`.
+  // Breaking; the 4.5.0 pin re-recorded, as above.
+  ebnfSha256: '543a261244df0f5edfee6d887c0b87ca248ac773601a82c1641521821dd82e45',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

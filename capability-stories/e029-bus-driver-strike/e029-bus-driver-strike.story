@@ -468,8 +468,8 @@ create a bus aka forty-one, coach
   windscreen. The seats are a front seat, a heater seat, a side seat and a
   back seat.
 
-  on the player exiting
-    the doors must be open: doors-are-shut
+  on the player exiting while the doors is not open
+    refuse doors-are-shut
 
 create a dashboard aka dash, cab
   a supporter, singular, scenery
@@ -637,8 +637,10 @@ create Mr Ollerton aka ollerton, old man
   Seventy if he is a day, in a Corporation greatcoat with the badges taken
   off.
 
-  on the player talking
-    refuse when the front seat is taken: ollerton-says-nothing
+  on the player talking while the front seat is taken
+    refuse ollerton-says-nothing
+
+  on the player talking while the front seat is not taken
     phrase ollerton-nods
 
   phrase gets-on:
@@ -835,8 +837,8 @@ create a five-pence piece aka coin, five pence, money
 
   Your own. It is meant for a cup of tea at High Moor.
 
-  on the player taking
-    refuse when the five-pence piece is in the fare tin: corporation-money
+  on the player taking while the five-pence piece is in the fare tin
+    refuse corporation-money
 
   after the player inserting the fare tin
     raise the fare tin's takings by 5
@@ -852,9 +854,11 @@ create a bell
 ## What people will talk about. Asking and telling are the same thing here.
 
 define topics for the radio
-  about "detour", "diversion", "leave", "permission", "going round", "leaving the route":
-    refuse when routine: stan-what-detour
-    refuse when cleared: stan-has-said
+  about "detour", "diversion", "leave", "permission", "going round", "leaving the route" while routine:
+    refuse stan-what-detour
+  about "detour", "diversion", "leave", "permission", "going round", "leaving the route" while cleared:
+    refuse stan-has-said
+  about "detour", "diversion", "leave", "permission", "going round", "leaving the route" while not cleared:
     each not-yet-willing
       phrase stan-names-one with who = the match
     phrase stan-gives-leave when no not-yet-willing
@@ -868,29 +872,37 @@ define topics for the radio
     phrase stan-on-fares
 
 define topics for Mr Ollerton
-  about "detour", "diversion", "going round", "leaving the route":
-    refuse when the front seat is taken: ollerton-says-nothing
-    refuse when routine: what-detour
+  about "detour", "diversion", "going round", "leaving the route" while the front seat is taken:
+    refuse ollerton-says-nothing
+  about "detour", "diversion", "going round", "leaving the route" while routine:
+    refuse what-detour
+  about "detour", "diversion", "going round", "leaving the route" while not routine:
     phrase ollerton-agrees
     change Mr Ollerton to agreed
-  about "way round", "way", "old route", "war", "dray lane", "cut", "cooperage", "short cut", "arch":
-    refuse when the front seat is taken: ollerton-says-nothing
+  about "way round", "way", "old route", "war", "dray lane", "cut", "cooperage", "short cut", "arch" while the front seat is taken:
+    refuse ollerton-says-nothing
+  about "way round", "way", "old route", "war", "dray lane", "cut", "cooperage", "short cut", "arch" while the front seat is not taken:
     phrase ollerton-tells-the-way
     change the Cooperage Cut to trusted
-  about "seat", "seats", "front seat", "rules":
-    refuse when the front seat is taken: ollerton-says-nothing
+  about "seat", "seats", "front seat", "rules" while the front seat is taken:
+    refuse ollerton-says-nothing
+  about "seat", "seats", "front seat", "rules" while the front seat is not taken:
     phrase ollerton-on-seats
-  about "wedding", "colin", "groom":
-    refuse when the front seat is taken: ollerton-says-nothing
+  about "wedding", "colin", "groom" while the front seat is taken:
+    refuse ollerton-says-nothing
+  about "wedding", "colin", "groom" while the front seat is not taken:
     phrase ollerton-on-weddings
-  about "strike", "job", "route":
-    refuse when the front seat is taken: ollerton-says-nothing
+  about "strike", "job", "route" while the front seat is taken:
+    refuse ollerton-says-nothing
+  about "strike", "job", "route" while the front seat is not taken:
     phrase ollerton-on-the-job
 
 define topics for Mrs Abara
-  about "detour", "diversion", "going round", "leaving the route":
-    refuse when routine: what-detour
-    refuse when cold-aboard: abara-too-cold
+  about "detour", "diversion", "going round", "leaving the route" while routine:
+    refuse what-detour
+  about "detour", "diversion", "going round", "leaving the route" while cold-aboard:
+    refuse abara-too-cold
+  about "detour", "diversion", "going round", "leaving the route" while not cold-aboard:
     phrase abara-agrees
     change Mrs Abara to agreed
   about "seat", "seats", "front seat", "rules", "who sits where", "unwritten rules", "mr ollerton":
@@ -902,8 +914,9 @@ define topics for Mrs Abara
     phrase abara-on-kit
   about "wedding", "colin", "groom":
     phrase abara-on-weddings
-  about "emmanuel", "husband", "her husband", "conductor", "dip", "hill":
-    refuse when cold-aboard: abara-too-cold
+  about "emmanuel", "husband", "her husband", "conductor", "dip", "hill" while cold-aboard:
+    refuse abara-too-cold
+  about "emmanuel", "husband", "her husband", "conductor", "dip", "hill" while not cold-aboard:
     phrase abara-no-more when the-conductor is concluded
     phrase abara-later when the-conductor is not concluded
 
@@ -923,8 +936,9 @@ define conversation the-conductor for Mrs Abara
     phrase abara-four
 
 define topics for Kit
-  about "detour", "diversion", "going round", "leaving the route":
-    refuse when routine: what-detour
+  about "detour", "diversion", "going round", "leaving the route" while routine:
+    refuse what-detour
+  about "detour", "diversion", "going round", "leaving the route" while not routine:
     phrase kit-goes-with-her when Mrs Abara is not agreed
     phrase kit-agrees when Mrs Abara is agreed
     change Kit to agreed when Mrs Abara is agreed
@@ -959,8 +973,9 @@ define exchange put-off for Kit
     phrase kit-let-be
 
 define topics for Mrs Tranter
-  about "detour", "diversion", "going round", "leaving the route":
-    refuse when routine: what-detour
+  about "detour", "diversion", "going round", "leaving the route" while routine:
+    refuse what-detour
+  about "detour", "diversion", "going round", "leaving the route" while not routine:
     phrase tranter-refuses
   about "basket", "infirmary", "visiting", "stop":
     phrase tranter-on-basket
@@ -968,8 +983,9 @@ define topics for Mrs Tranter
     phrase tranter-on-seats
 
 define topics for Colin
-  about "detour", "diversion", "going round", "leaving the route":
-    refuse when routine: what-detour
+  about "detour", "diversion", "going round", "leaving the route" while routine:
+    refuse what-detour
+  about "detour", "diversion", "going round", "leaving the route" while not routine:
     phrase colin-agrees
     change Colin to agreed
   about "wedding", "bride", "church", "st barnabas", "groom":
@@ -979,13 +995,15 @@ define topics for Colin
     phrase colin-on-the-back-seat when the front seat is not taken
 
 define topics for Miss Dunmore
-  about "detour", "diversion", "going round", "leaving the route":
-    refuse when routine: what-detour
+  about "detour", "diversion", "going round", "leaving the route" while routine:
+    refuse what-detour
+  about "detour", "diversion", "going round", "leaving the route" while not routine:
     phrase dunmore-refuses when not wedding was discussed
     phrase dunmore-agrees when wedding was discussed
     change Miss Dunmore to agreed when wedding was discussed
-  about "wedding", "colin", "groom", "bridegroom":
-    refuse when Colin is waiting: dunmore-what-wedding
+  about "wedding", "colin", "groom", "bridegroom" while Colin is waiting:
+    refuse dunmore-what-wedding
+  about "wedding", "colin", "groom", "bridegroom" while Colin is not waiting:
     phrase dunmore-on-the-wedding
   about "seat", "side seat", "seats", "rules":
     phrase dunmore-on-seats
@@ -1034,10 +1052,14 @@ define action buying-tea while the player is in the Tea Hut
     buy or order or get tea
     buy or order or get cup of tea
     buy or order or get a cup of tea
-  the player must have the five-pence piece: no-tea-money
-  remove the five-pence piece
-  move the mug of tea to the player
-  phrase tea-is-served
+
+  on the player buying-tea while not the player has the five-pence piece
+    refuse no-tea-money
+
+  on the player buying-tea while the player has the five-pence piece
+    remove the five-pence piece
+    move the mug of tea to the player
+    phrase tea-is-served
 
 create a mug of tea aka tea, mug
   a thing, singular of mugs of tea, drinkable
@@ -1049,18 +1071,36 @@ define action paying-in
     pay in
     pay in the tin
     sign off
-  refuse when the player is not in the Paying-In Office: not-at-the-window
-  refuse when tin-left-behind: no-tin
-  refuse when Mrs Tranter is not gone: still-to-do-tranter
-  refuse when Colin is not gone: still-to-do-colin
-  refuse when Miss Dunmore is not gone: still-to-do-dunmore
-  refuse when Mr Ollerton is not gone: still-to-do-ollerton
-  refuse when the bus is not in the Depot Yard: where-is-the-bus
-  refuse when tin-is-short: five-pence-short
   score tin-agrees worth 1
-  award tin-agrees
-  change the waybill to settled
-  win shift-over
+
+  on the player paying-in while the player is not in the Paying-In Office
+    refuse not-at-the-window
+
+  on the player paying-in while tin-left-behind
+    refuse no-tin
+
+  on the player paying-in while Mrs Tranter is not gone
+    refuse still-to-do-tranter
+
+  on the player paying-in while Colin is not gone
+    refuse still-to-do-colin
+
+  on the player paying-in while Miss Dunmore is not gone
+    refuse still-to-do-dunmore
+
+  on the player paying-in while Mr Ollerton is not gone
+    refuse still-to-do-ollerton
+
+  on the player paying-in while the bus is not in the Depot Yard
+    refuse where-is-the-bus
+
+  on the player paying-in while tin-is-short
+    refuse five-pence-short
+
+  on the player paying-in while not tin-is-short
+    award tin-agrees
+    change the waybill to settled
+    win shift-over
 
 extend action exiting
   grammar
@@ -1075,8 +1115,10 @@ extend action talking
 ## Telling somebody where to sit.
 
 define trait seat
-  on the player seating
-    refuse when the front seat is not taken: nobody-moves
+  on the player seating while the front seat is not taken
+    refuse nobody-moves
+
+  on the player seating while the front seat is taken
     phrase sits-there
 
 define trait newcomer
@@ -1089,8 +1131,10 @@ define action seating
     seat the rider in or on the place
   the rider must be reachable
   the place must be reachable
-  refuse when the rider is not a newcomer: nobody-moves
   otherwise refuse nobody-moves
+
+  on the player seating while the rider is not a newcomer
+    refuse nobody-moves
 
 define phrases en-US
   gets-on:

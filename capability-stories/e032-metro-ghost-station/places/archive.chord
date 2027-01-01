@@ -11,8 +11,8 @@ define trait tagged-key
   on the player examining, reading
     phrase tag-reads with figure = its old-number
 
-  on the player taking
-    refuse when it is in the Key Cage: ask-dot-first
+  on the player taking while it is in the Key Cage
+    refuse ask-dot-first
 
 define condition key-in-hand: it is a tagged-key and the player has it
 
@@ -150,9 +150,11 @@ define topics for Dot
     phrase dot-on-station
   about "the ledger":
     phrase dot-on-ledger
-  about "the keys", "the key", "keys to vesper street", "the lock":
-    refuse when Dot is humming: dot-no-keys
-    refuse when Dot is searching: dot-no-keys
+  about "the keys", "the key", "keys to vesper street", "the lock" while Dot is humming:
+    refuse dot-no-keys
+  about "the keys", "the key", "keys to vesper street", "the lock" while Dot is searching:
+    refuse dot-no-keys
+  about "the keys", "the key", "keys to vesper street", "the lock" while Dot is not searching:
     phrase dot-which-key
     then asks which-key
   about "the controller":

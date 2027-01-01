@@ -161,8 +161,8 @@ create a gilding book
 
   A book of gold leaf, twenty-five sheets.
 
-  on the player taking
-    the player must hold the brush: need-brush
+  on the player taking while not the player holds the brush
+    refuse need-brush
 
 create a lamp
   a thing, singular, switchable

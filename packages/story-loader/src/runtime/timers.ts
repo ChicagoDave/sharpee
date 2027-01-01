@@ -20,7 +20,8 @@ import { IFEntity, WorldModel } from '@sharpee/world-model';
 import { directionOfWord } from '../direction-words.js';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
-import { clauseOccurrenceKey, timerKey, type TimerRecord } from '../state-keys.js';
+import { type ChosenClause, chooseClause, recordAnswer } from './clause-choice.js';
+import { timerKey, type TimerRecord } from '../state-keys.js';
 import { ExecContext, SchedulerTick, ACT_DEPTH_CAP, type RuntimeCore } from './core.js';
 
 export class TimersSection {
@@ -291,27 +292,22 @@ export class TimersSection {
    * runtime owns these actions, so reactions run in their report phase).
    */
   fireAfterClauses(actionName: string, target: IFEntity, world: WorldModel, actorId: string): ISemanticEvent[] {
-    const out: ISemanticEvent[] = [];
-    const targetIrId = target.id;
-    const irEntity = this.core.ir.entities.find((e) => e.id === targetIrId);
-    if (!irEntity) return out;
+    const chosen = this.reactionTo(actionName, target, world, actorId);
+    if (!chosen) return [];
+    recordAnswer(world, chosen);
+    // Single pass: one walk cannot disagree with itself, so routing is
+    // decided live and nothing is recorded (ADR-289 D1 as amended).
+    return this.core.statements.execStatements(chosen.clause.body, { world, it: target.id, occurrence: chosen.occurrence });
+  }
 
-    irEntity.onClauses.forEach((clause) => {
-      if (clause.clauseKind !== 'after' || clause.action !== actionName) return;
+  /** The thing's own `after` clause that answers a story verb as the world stands, if one does. */
+  reactionTo(actionName: string, target: IFEntity, world: WorldModel, actorId: string): ChosenClause | undefined {
+    const clauses = this.core.ir.entities.find((e) => e.id === target.id)?.onClauses ?? [];
+    return chooseClause(this.core, clauses.filter((clause) => clause.clauseKind === 'after' && clause.action === actionName), {
+      ctx: { world, it: target.id },
       // ADR-327 D1: the head names who acts.
-      if (!this.core.moveClauses.actorMatches(clause.actor, actorId, world)) return;
-      const ctx: ExecContext = { world, it: targetIrId };
-      if (clause.condition && !this.core.evaluator.evalCondition(clause.condition, ctx)) return;
-      const key = clauseOccurrenceKey(clause.id);
-      const occurrence = ((world.getStateValue(key) as number | undefined) ?? 0) + 1;
-      if (clause.once && occurrence > 1) return; // `, once` (D5)
-      world.setStateValue(key, occurrence);
-      ctx.occurrence = occurrence;
-      // Single pass: one walk cannot disagree with itself, so routing is
-      // decided live and nothing is recorded (ADR-289 D1 as amended).
-      out.push(...this.core.statements.execStatements(clause.body, ctx));
+      fits: (clause) => this.core.moveClauses.actorMatches(clause.actor, actorId, world),
     });
-    return out;
   }
 }
 

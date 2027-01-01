@@ -20,8 +20,10 @@ const SOURCE = `story
   story-version: 0.0.1
 
 define trait hushable
-  on the player touching
-    refuse when it is not tolling: already-quiet
+  on the player touching while it is not tolling
+    refuse already-quiet
+
+  on the player touching while it is tolling
     change it to silent
     phrase bell-hushed
 

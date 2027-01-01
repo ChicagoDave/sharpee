@@ -46,9 +46,13 @@ define action comparing
 ## Every sheet that Ilse Brandt wrote, whatever name it carries.
 
 define trait brandt-written
-  on the player comparing
-    the second must be a brandt-written: two-hands
-    the player must have the magnifying glass: only-a-suspicion
+  on the player comparing while the second is not a brandt-written
+    refuse two-hands
+
+  on the player comparing while not the player has the magnifying glass
+    refuse only-a-suspicion
+
+  on the player comparing while the player has the magnifying glass
     change the official scoresheet to matched
     phrase one-hand
 
@@ -63,9 +67,13 @@ define action following
   otherwise refuse follow-what
 
 define trait square-list
-  on the player following
-    the cellar plan must be studied: squares-and-no-board
-    the player must be in the Vaults: no-squares-here
+  on the player following while the cellar plan is not studied
+    refuse squares-and-no-board
+
+  on the player following while the player is not in the Vaults
+    refuse no-squares-here
+
+  on the player following while the player is in the Vaults
     phrase walk-ends when the player is in Vault f5
     move the player to Vault f5 when the player is in Vault f4
     move the player to Vault f4 when the player is in Vault e3
@@ -78,23 +86,29 @@ define action dialling
     turn or set or spin [the] dial to the square
     dial the square
   the square takes the rest of the line
-  the player must be in the Manager's Office: no-dial-here
-  refuse when the safe dial is released: dial-is-done
-  select on the safe dial's state
-    when at-rest
-      change the safe dial to one-set when the square is "h5"
-      phrase dial-clicks when the square is "h5"
-      phrase dial-spins-back when not the square is "h5"
-    when one-set
-      change the safe dial to two-set when the square is "d1"
-      phrase dial-clicks when the square is "d1"
-      change the safe dial to at-rest when not the square is "d1"
-      phrase dial-spins-back when not the square is "d1"
-    when two-set
-      change the safe dial to released when the square is "g7"
-      phrase dial-falls-home when the square is "g7"
-      change the safe dial to at-rest when not the square is "g7"
-      phrase dial-spins-back when not the square is "g7"
+
+  on the player dialling while the player is not in the Manager's Office
+    refuse no-dial-here
+
+  on the player dialling while the safe dial is released
+    refuse dial-is-done
+
+  on the player dialling while the safe dial is not released
+    select on the safe dial's state
+      when at-rest
+        change the safe dial to one-set when the square is "h5"
+        phrase dial-clicks when the square is "h5"
+        phrase dial-spins-back when not the square is "h5"
+      when one-set
+        change the safe dial to two-set when the square is "d1"
+        phrase dial-clicks when the square is "d1"
+        change the safe dial to at-rest when not the square is "d1"
+        phrase dial-spins-back when not the square is "d1"
+      when two-set
+        change the safe dial to released when the square is "g7"
+        phrase dial-falls-home when the square is "g7"
+        change the safe dial to at-rest when not the square is "g7"
+        phrase dial-spins-back when not the square is "g7"
 
 define action comforting
   grammar
@@ -119,9 +133,13 @@ define trait unthreatened
     phrase warned-the-wrong-one
 
 define trait next-victim
-  on the player warning
-    refuse when it is thinking: teodor-will-not-speak
-    the player must have the vial: warning-without-proof
+  on the player warning while it is thinking
+    refuse teodor-will-not-speak
+
+  on the player warning while not the player has the vial
+    refuse warning-without-proof
+
+  on the player warning while the player has the vial
     change it to warned
     phrase teodor-believes
 
@@ -136,8 +154,10 @@ define trait guiltless
     lose wrong-mate
 
 define trait guilty
-  on the player accusing
-    refuse when case-has-a-hole: ilse-takes-you-apart
+  on the player accusing while case-has-a-hole
+    refuse ilse-takes-you-apart
+
+  on the player accusing while not case-has-a-hole
     win mate
     phrase lena-coda when Lena Roth is open-hearted
 
@@ -190,8 +210,10 @@ create a board-one clock aka clock, tournament clock
   phrase detail while the board-one clock is halted:
     You have stopped it with eleven minutes left to him.
 
-  on the player pushing
-    refuse when the board-one clock is halted: clock-already-stopped
+  on the player pushing while the board-one clock is halted
+    refuse clock-already-stopped
+
+  on the player pushing while the board-one clock is not halted
     change the board-one clock to halted
     phrase clock-stops
 
@@ -317,8 +339,10 @@ create a chess clock aka clock, adjournment clock
   phrase detail while Teodor Vas is thinking:
     Neither side is running. Nobody has started it since the adjournment, and nobody may but you.
 
-  on the player pushing
-    refuse when adjournment-over: clock-has-done-its-work
+  on the player pushing while adjournment-over
+    refuse clock-has-done-its-work
+
+  on the player pushing while not adjournment-over
     phrase adjournment-starts
 
 create some palms aka chairs, glass wall
@@ -475,8 +499,8 @@ create an iron safe aka safe
 
   Older than the hotel's electricity. In place of numbers, its dial has the sixty-four squares of a chessboard.
 
-  on the player opening
-    the safe dial must be released: safe-is-shut
+  on the player opening while the safe dial is not released
+    refuse safe-is-shut
 
 create a safe dial aka dial
   a thing, singular, scenery
@@ -540,8 +564,8 @@ create a corridor window aka window, carpet
   Snow to the top pane.
 
 define trait occupied
-  on the player opening
-    refuse when it is unlocked: guest-has-bolted
+  on the player opening while it is unlocked
+    refuse guest-has-bolted
 
   on the player unlocking
     lower minutes-left by 10
@@ -805,17 +829,21 @@ create Teodor Vas aka Vas, Teodor
     refuse teodor-will-not-speak
 
 define topics for Teodor Vas
-  about "roth", "casimir roth", "casimir":
-    refuse when Teodor Vas is thinking: teodor-will-not-speak
+  about "roth", "casimir roth", "casimir" while Teodor Vas is thinking:
+    refuse teodor-will-not-speak
+  about "roth", "casimir roth", "casimir" while Teodor Vas is not thinking:
     phrase teodor-on-roth
-  about "1952", "the match", "the money":
-    refuse when Teodor Vas is thinking: teodor-will-not-speak
+  about "1952", "the match", "the money" while Teodor Vas is thinking:
+    refuse teodor-will-not-speak
+  about "1952", "the match", "the money" while Teodor Vas is not thinking:
     phrase teodor-on-1952
-  about "brandt", "ilse", "ilse brandt":
-    refuse when Teodor Vas is thinking: teodor-will-not-speak
+  about "brandt", "ilse", "ilse brandt" while Teodor Vas is thinking:
+    refuse teodor-will-not-speak
+  about "brandt", "ilse", "ilse brandt" while Teodor Vas is not thinking:
     phrase teodor-on-ilse
-  about "tea", "poison", "monkshood":
-    refuse when Teodor Vas is thinking: teodor-will-not-speak
+  about "tea", "poison", "monkshood" while Teodor Vas is thinking:
+    refuse teodor-will-not-speak
+  about "tea", "poison", "monkshood" while Teodor Vas is not thinking:
     phrase teodor-on-tea
 
 create Mr Okafor aka Okafor, journalist

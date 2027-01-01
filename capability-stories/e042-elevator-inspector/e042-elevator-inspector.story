@@ -83,11 +83,17 @@ define sequence the chimes
 ## Anything that asks the car to move first has to find it fit to move.
 
 define trait wants-a-working-car
-  on the player pushing, before floor-button, before last-of-the-day
-    refuse when the controller is tripped: brake-is-down
-    refuse when the key switch is test: car-on-test
-    refuse when the inspection switch is inspection: car-on-inspection
-    refuse when over-limit: overloaded
+  on the player pushing while the controller is tripped, before floor-button, before last-of-the-day
+    refuse brake-is-down
+
+  on the player pushing while the key switch is test, before floor-button, before last-of-the-day
+    refuse car-on-test
+
+  on the player pushing while the inspection switch is inspection, before floor-button, before last-of-the-day
+    refuse car-on-inspection
+
+  on the player pushing while over-limit, before floor-button, before last-of-the-day
+    refuse overloaded
 
 define trait floor-button
   data
@@ -124,8 +130,10 @@ define trait out-of-turn
 ## What was pushed into the car can be got out again at any landing.
 
 define trait rolls-out
-  on the player pulling
-    the player must be in the Lift Car: pull-only-from-car
+  on the player pulling while the player is not in the Lift Car
+    refuse pull-only-from-car
+
+  on the player pulling while the player is in the Lift Car
     move it to lift four's location
     phrase rolled-out
     restart dwell when lift four is at the Unnumbered Landing
@@ -137,23 +145,45 @@ extend action pulling
     pull the target out
 
 define trait signable-card
-  on the player signing
-    refuse when it is signed: card-already-signed
-    the player must have the pen: need-pen
+  on the player signing while it is signed
+    refuse card-already-signed
+
+  on the player signing while not the player has the pen
+    refuse need-pen
+
+  on the player signing while the player has the pen
     change it to signed
     phrase card-signed
 
 define trait signable-certificate
-  on the player signing
-    the player must have the pen: need-pen
-    the player must be in the Lobby: sign-in-lobby
-    refuse when Ruthanne is not in the Lobby: sign-needs-ruthanne
-    the controller must be sound: sign-relay-out
-    refuse when the jumper lead is in the terminals: sign-lead-in
-    the key switch must be run: sign-on-test
-    the trunk must be proven: sign-landing
-    the hose cabinet must be known: sign-one-way
-    refuse when Ruthanne is guarded: sign-manager
+  on the player signing while not the player has the pen
+    refuse need-pen
+
+  on the player signing while the player is not in the Lobby
+    refuse sign-in-lobby
+
+  on the player signing while Ruthanne is not in the Lobby
+    refuse sign-needs-ruthanne
+
+  on the player signing while the controller is not sound
+    refuse sign-relay-out
+
+  on the player signing while the jumper lead is in the terminals
+    refuse sign-lead-in
+
+  on the player signing while the key switch is not run
+    refuse sign-on-test
+
+  on the player signing while the trunk is not proven
+    refuse sign-landing
+
+  on the player signing while the hose cabinet is not known
+    refuse sign-one-way
+
+  on the player signing while Ruthanne is guarded
+    refuse sign-manager
+
+  on the player signing while Ruthanne is not guarded
     win certified
 
 define action signing
@@ -388,8 +418,8 @@ create a hose cabinet aka cabinet, fire-hose cabinet, hose
   states: bolted, known
   score way-out worth 10
 
-  on the player opening
-    refuse when the hose cabinet is bolted and the player is in the Service Stair: cabinet-fast
+  on the player opening while the hose cabinet is bolted and the player is in the Service Stair
+    refuse cabinet-fast
 
   after the player opening
     phrase cabinet-gives when the hose cabinet is bolted
@@ -440,8 +470,10 @@ create a shaft aka ladder, open shaft
     phrase doors-show-roof when the landing doors is open and roof-in-reach
     phrase doors-show-nothing when the landing doors is open and not roof-in-reach
 
-  on the player entering, climbing
-    the landing doors must be open: shaft-shut
+  on the player entering, climbing while the landing doors is not open
+    refuse shaft-shut
+
+  on the player entering, climbing while the landing doors is open
     kill the player you-fall when not roof-in-reach
     move the player to the Car Top when roof-in-reach
 
@@ -562,13 +594,17 @@ create a relay
   phrase detail while the relay is drawn:
     It hangs out of its socket on its wires. Push it to put it back.
 
-  on the player pulling
-    the relay must be seated: relay-already-out
+  on the player pulling while the relay is not seated
+    refuse relay-already-out
+
+  on the player pulling while the relay is seated
     change the relay to drawn
     phrase relay-comes-out
 
-  on the player pushing
-    the relay must be drawn: relay-already-in
+  on the player pushing while the relay is not drawn
+    refuse relay-already-in
+
+  on the player pushing while the relay is drawn
     change the relay to seated
     phrase relay-goes-in
 
@@ -581,8 +617,10 @@ create a hand wheel aka wheel
 
   Yellow, spoked, and worn where the hands go.
 
-  on the player turning
-    the controller must be tripped: wheel-not-needed
+  on the player turning while the controller is not tripped
+    refuse wheel-not-needed
+
+  on the player turning while the controller is tripped
     change the relay to seated
     phrase wheel-winds
 
@@ -955,9 +993,13 @@ create an up button aka up
 
   Marked with an arrow, in case.
 
-  on the player pushing
-    the inspection switch must be inspection: box-dead
-    refuse when the controller is tripped: brake-is-down
+  on the player pushing while the inspection switch is not inspection
+    refuse box-dead
+
+  on the player pushing while the controller is tripped
+    refuse brake-is-down
+
+  on the player pushing while the controller is not tripped
     kill the player shaft-ceiling when lift four is at the Fortieth Floor and the up button is warned
     phrase ceiling-warning when lift four is at the Fortieth Floor and the up button is fresh
     change the up button to warned when lift four is at the Fortieth Floor
@@ -986,10 +1028,16 @@ create a down button aka down
 
   Marked with an arrow, the other way.
 
-  on the player pushing
-    the inspection switch must be inspection: box-dead
-    refuse when the controller is tripped: brake-is-down
-    refuse when lift four is at the Lobby: at-the-bottom
+  on the player pushing while the inspection switch is not inspection
+    refuse box-dead
+
+  on the player pushing while the controller is tripped
+    refuse brake-is-down
+
+  on the player pushing while lift four is at the Lobby
+    refuse at-the-bottom
+
+  on the player pushing while lift four is not at the Lobby
     select on lift four's location
       when fourth-floor
         move lift four to the Lobby

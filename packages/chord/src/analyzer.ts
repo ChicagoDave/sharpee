@@ -110,6 +110,7 @@ import { nearest } from './edit-distance.js';
 import { nameInSentence } from './name-in-sentence.js';
 import { removedFormMessage } from './removed-forms.js';
 import { assignClauseIds, assignRowIds } from './clause-ids.js';
+import { clausesAbove, clausesBeside } from './clauses-beside.js';
 import { normalizeTopic } from './analyzer/topic.js';
 import { requiresOrderViolations, type OrderViolation } from './analyzer/requires.js';
 import { windToIR } from './analyzer/sailing.js';
@@ -322,115 +323,6 @@ function isNegationOf(candidate: string, base: string): boolean {
   return candidate === `${base}-less` || candidate === `${base}less`;
 }
 
-/**
- * Span-free structural fingerprint of a condition, for the duplicate-clause
- * gate's per-condition event-clause key. Same shape → same string.
- */
-function conditionFingerprint(cond: ConditionNode): string {
-  const placeKey = (pl: PlaceExpr): string => {
-    switch (pl.kind) {
-      case 'name':
-        return pl.ref.words.join(' ').toLowerCase();
-      case 'location':
-        return `loc:${value(pl.owner)}`;
-      case 'here':
-      case 'offstage':
-      case 'adjacent-room':
-        return pl.kind;
-    }
-  };
-  const value = (v: ValueExpr): string => {
-    switch (v.kind) {
-      case 'literal':
-        return `lit:${v.value}`;
-      case 'ref':
-        return `ref:${v.ref.words.join(' ').toLowerCase()}`;
-      case 'bare':
-        return `bare:${v.words.join(' ').toLowerCase()}`;
-      case 'possessive':
-        return `poss:${value(v.base)}.${v.field.join(' ').toLowerCase()}`;
-      case 'match':
-        return 'match';
-    }
-  };
-  switch (cond.kind) {
-    case 'or':
-    case 'and':
-      return `${cond.kind}(${cond.operands.map(conditionFingerprint).join(',')})`;
-    case 'not':
-      return `not(${conditionFingerprint(cond.operand)})`;
-    case 'chance':
-      return `chance:${cond.n}`;
-    case 'chapter':
-      return `chapter:${cond.relation}:${cond.name}`;
-    case 'client-has':
-      return `client-has:${cond.capability}`;
-    case 'condition-ref':
-      return `cond:${cond.name}`;
-    case 'any-of':
-    case 'none-of':
-      return `${cond.kind}:${cond.condition}`;
-    case 'subject-changes':
-      return 'subject-changes';
-    case 'asked':
-      return `asked:${cond.word}`;
-    case 'predicate': {
-      const p = cond.predicate;
-      switch (p.kind) {
-        case 'is':
-          return `is${p.negated ? '!' : ''}(${value(cond.subject)},${value(p.value)})`;
-        case 'compare':
-          return `cmp:${p.op}(${value(cond.subject)},${value(p.value)})`;
-        case 'is-a':
-          return `is-a${p.negated ? '!' : ''}(${value(cond.subject)},${p.classifier.join(' ').toLowerCase()})`;
-        case 'is-in':
-          return `is-in${p.negated ? '!' : ''}(${value(cond.subject)},${placeKey(p.place)})`;
-        case 'is-here':
-          return `is-here${p.negated ? '!' : ''}(${value(cond.subject)})`;
-        case 'timer-has':
-          return `timer-has-${p.what}${p.negated ? '!' : ''}(${value(cond.subject)})`;
-        case 'has':
-        case 'holds':
-        case 'wears':
-          return `${p.kind}(${value(cond.subject)},${p.thing.words.join(' ').toLowerCase()})`;
-        case 'can':
-          return `can-${p.ability}(${value(cond.subject)},${p.thing.words.join(' ').toLowerCase()})`;
-        case 'feels':
-          return `feels(${value(cond.subject)},${p.disposition},${p.target.words.join(' ').toLowerCase()})`;
-        case 'knows':
-          return `knows(${value(cond.subject)},${p.topic.words.join(' ').toLowerCase()})`;
-        case 'remembers':
-        case 'has-seen':
-        case 'has-examined':
-          return `${p.kind}(${value(cond.subject)},${p.thing.words.join(' ').toLowerCase()})`;
-        case 'is-any':
-          return `is-any(${value(cond.subject)},${p.condition})`;
-        case 'under-way':
-          return `under-way${p.negated ? '!' : ''}(${value(cond.subject)})`;
-        case 'at':
-          return `at${p.negated ? '!' : ''}(${value(cond.subject)},${p.place.words.join(' ').toLowerCase()})`;
-        case 'heading':
-          return `heading${p.negated ? '!' : ''}(${value(cond.subject)},${p.direction ?? `${p.bearing}deg`})`;
-        case 'in-irons':
-          return `in-irons${p.negated ? '!' : ''}(${value(cond.subject)})`;
-        case 'sails':
-          return `sails${p.negated ? '!' : ''}(${value(cond.subject)},${p.setting})`;
-        case 'in-sight':
-          return `in-sight${p.negated ? '!' : ''}(${value(cond.subject)})`;
-        case 'sight-band':
-          return `sight-band${p.negated ? '!' : ''}(${value(cond.subject)},${p.band})`;
-        case 'within':
-          return `within${p.negated ? '!' : ''}(${value(cond.subject)},${p.distance},${p.of.kind === 'coordinates' ? `${p.of.x},${p.of.y}` : p.of.words.join(' ').toLowerCase()})`;
-        case 'recency':
-          return `recency${p.negated ? '!' : ''}(${value(cond.subject)},${p.word})`;
-        case 'was-discussed':
-          return `was-discussed(${value(cond.subject)})`;
-        case 'concluded':
-          return `concluded${p.negated ? '!' : ''}(${value(cond.subject)})`;
-      }
-    }
-  }
-}
 
 /**
  * Curated role vocabulary for standard-semantics actions (design.md §2.2:
@@ -488,6 +380,8 @@ export interface Scope {
   dialogue?: boolean;
   /** What fires the body being read, recorded on each phrase use in it (ADR-415 D9). */
   firedBy?: IRPhraseFiredBy;
+  /** Who acts, in a clause: what `holding` and `wearing` are asked of (ADR-423 change 8). */
+  actor?: IRValue;
   /**
    * Set on a condition that chooses what a character says in a line that can
    * be held (ADR-421 D4): the character. `is asked` holds only there, and
@@ -604,6 +498,8 @@ function conditionReferencesIt(cond: ConditionNode): boolean {
     }
   };
   switch (cond.kind) {
+    case 'actor-has':
+      return nameIsIt(cond.thing);
     case 'or':
     case 'and':
       return cond.operands.some(conditionReferencesIt);
@@ -665,9 +561,6 @@ function conditionReferencesIt(cond: ConditionNode): boolean {
         case 'timer-has':
         // The membership form's condition selects its own entities — the
         // subject was already visited above (E1/P3).
-        case 'is-any':
-        // ADR-320: the subject is a TOPIC (or a D14 thread key), visited
-        // above only for form's sake — a topic is never `it`.
         case 'recency':
         case 'was-discussed':
         case 'concluded':
@@ -2291,26 +2184,21 @@ export class Analyzer {
     }
 
     const rows: IRTopicRow[] = [];
-    const seenEntities = new Map<string, Span>();
-    const seenTexts = new Map<string, Span>();
+    /** The first row on each topic: rows beside it are on the same one (ADR-423 D2). */
+    const seenEntities = new Map<string, TopicRow>();
+    const seenTexts = new Map<string, TopicRow>();
 
     for (let i = 0; i < source.length; i++) {
       const row = source[i];
       if (row.filter.kind === 'entity') {
         const id = resolvedRefs[i];
         if (!id) continue; // unresolved — already reported
-        const dup = seenEntities.get(id);
-        if (dup) {
-          this.diagnostics.error(
-            'analysis.duplicate-topic',
-            `\`${this.byId.get(id)?.nameLower ?? id}\` is already a topic of this table (line ${dup.line}) — a topic answers in one place; merge the rows.`,
-            row.span,
-          );
-          continue;
-        }
-        seenEntities.set(id, row.span);
+        const above = seenEntities.get(id);
+        if (above) this.requireRowWhiles(this.byId.get(id)?.nameLower ?? id, above, row);
+        else seenEntities.set(id, row);
         rows.push({
           filter: { kind: 'entity', id },
+          ...(row.condition ? { condition: this.resolveCondition(row.condition, scope) } : {}),
           // Keyed on the IR row index — the same index the runtime's topic
           // occurrence key uses, so the two cannot drift.
           body: row.body.map((s, i) =>
@@ -2323,17 +2211,14 @@ export class Analyzer {
         let rejected = false;
         for (const text of texts) {
           const norm = normalizeTopic(text);
-          const dup = seenTexts.get(norm);
-          if (dup) {
-            this.diagnostics.error(
-              'analysis.duplicate-topic',
-              `"${text}" is already declared in this table (line ${dup.line}) — aliases included, a topic answers in one place.`,
-              row.filter.span,
-            );
+          const above = seenTexts.get(norm);
+          if (above === row) {
+            this.diagnostics.error('analysis.duplicate-topic', `"${text}" is written twice in this row.`, row.filter.span);
             rejected = true;
             continue;
           }
-          seenTexts.set(norm, row.span);
+          if (above) this.requireRowWhiles(text, above, row);
+          else seenTexts.set(norm, row);
           const collidesWith = entityTierNames.get(norm);
           if (collidesWith) {
             this.diagnostics.error(
@@ -2347,6 +2232,7 @@ export class Analyzer {
         if (rejected) continue;
         rows.push({
           filter: { kind: 'text', primary: row.filter.primary, aliases: row.filter.aliases },
+          ...(row.condition ? { condition: this.resolveCondition(row.condition, scope) } : {}),
           body: row.body.map((s, i) =>
             this.resolveStatement(s, scope, `${keyPrefix}.row-${rows.length}.${i}`),
           ),
@@ -2357,6 +2243,22 @@ export class Analyzer {
     }
     return rows;
   }
+
+  /** Two rows of one table on the same topic each have a `while` (ADR-423 D2); each that lacks one is reported once. */
+  private requireRowWhiles(topic: string, above: TopicRow, below: TopicRow): void {
+    for (const [row, other] of [[above, below], [below, above]] as const) {
+      if (row.condition || this.rowsWithoutWhile.has(row)) continue;
+      this.rowsWithoutWhile.add(row);
+      this.diagnostics.error(
+        'analysis.duplicate-topic',
+        `\`${topic}\` is also answered at line ${other.span.line}, so each row on it needs its own \`while\`. They are read from the top, and the first that holds answers: \`about … while <condition>:\`.`,
+        row.span,
+      );
+    }
+  }
+
+  /** The topic rows requireRowWhiles has reported. */
+  private readonly rowsWithoutWhile = new Set<TopicRow>();
 
   /**
    * ADR-320 D5 (vocabulary frozen 2026-08-17): fold each `define manner`
@@ -2969,8 +2871,6 @@ export class Analyzer {
             case 'win':
             case 'lose':
             case 'kill':
-            case 'must':
-            case 'refuse-when':
             case 'leave':
             case 'hold-tongue':
               break;
@@ -3285,7 +3185,7 @@ export class Analyzer {
       statesReversible: decl.statesReversible,
       scores: decl.scores.map((s) => ({ name: `trait.${decl.name}.${s.name}`, worth: s.worth, span: s.span })),
       onClauses: assignClauseIds(
-        this.checkDuplicateClauses(decl.onClauses, `trait \`${decl.name}\``).map((c) => this.buildOnClause(c, scope, `trait.${decl.name}`)),
+        this.checkClausesBeside(decl.onClauses.map((c) => this.buildOnClause(c, scope, `trait.${decl.name}`))),
         `trait.${decl.name}`,
       ),
       span: decl.span,
@@ -3293,47 +3193,33 @@ export class Analyzer {
   }
 
   /**
-   * Duplicate-clause gate (Phase C P3, adopted from the 2026-07-11 review):
-   * two clauses with the same (action, clauseKind, binding, role) on one
-   * owner silently mask at runtime (interceptor/capability registration is
-   * keyed) — a load error naming the first declaration. `on` vs `after` on
-   * the same action is legal (different lifecycle halves); every-turn
-   * clauses are exempt (daemons all fire). Event-verb clauses bind to the
-   * event stream individually — there the mask is per-condition, so a
-   * `while` condition differentiates (`after entering it while after-hours`
-   * beside `after entering it while not after-hours` is legal; two
-   * identically-conditioned clauses are not).
-   * Returns the clauses unchanged for fluent use.
+   * Clauses beside each other in one block (ADR-423 D2): when one command can
+   * fit two of them, each has its `while`, and they stand at one place
+   * before or behind the block's traits. Returns the clauses unchanged, for
+   * use in an expression.
+   * @param clauses the block's clauses, in source order
    */
-  private checkDuplicateClauses(clauses: OnClause[], ownerDesc: string): OnClause[] {
-    const seen = new Map<string, OnClause>();
-    for (const clause of clauses) {
-      if (clause.binding === 'every-turn') continue;
-      // ADR-327 D1: the head's actor is part of the clause's identity —
-      // `on the player taking` and `on the guards taking` on one owner are
-      // two clauses, each firing for its own actor (Acceptance item 2).
-      const actor = clause.actor ? valueExprText(clause.actor).toLowerCase() : '';
-      // A head's tail is part of its identity: the runtime gates each clause
-      // on its own tail (on-clauses.ts), so `throwing at the gong` and
-      // `throwing at the bin` on one owner are two clauses (ADR-372 D1), as
-      // are `setting to titan` / `to ceres` (ADR-371 D4) and two sounds
-      // heard (ADR-374 D6).
-      const tail = `${clause.counterpart ? valueExprText(clause.counterpart).toLowerCase() : ''}|${clause.valueTail ?? ''}`;
-      let key = `${clause.clauseKind}|${clause.action}|${clause.binding}|${clause.role ?? ''}|${actor}|${tail}`;
-      if (EVENT_VERBS.has(clause.action)) {
-        key += `|${clause.condition ? conditionFingerprint(clause.condition) : ''}`;
-      }
-      const first = seen.get(key);
-      if (first) {
+  private checkClausesBeside(clauses: IROnClause[]): IROnClause[] {
+    const orderOf = (clause: IROnClause) => (clause.ordering ? `, ${clause.ordering.relation} ${clause.ordering.trait}` : '');
+    clauses.forEach((clause, index) => {
+      const others = clauses.filter((other, at) => at !== index && clausesBeside(clause, other));
+      if (others.length === 0) return;
+      if (!clause.condition) {
         this.diagnostics.error(
-          'analysis.duplicate-clause',
-          `A \`${clause.clauseKind} ${clause.action}\` clause is already declared on ${ownerDesc} at line ${first.span.line} — a second one would silently mask it. Merge the bodies (or split intercept/react across \`on\`/\`after\`).`,
-          clause.actionSpan,
+          'analysis.clause-needs-while',
+          `This clause and the one at line ${others[0].span.line} both answer \`${clause.action}\`, so each needs its own \`while\`. They are read from the top, and the first that holds answers. Write \`while <condition>\` on this line.`,
+          clause.actionSpan ?? clause.span,
         );
-        continue;
       }
-      seen.set(key, clause);
-    }
+      const above = clausesAbove(clauses, index)[0];
+      if (above && orderOf(above) !== orderOf(clause)) {
+        this.diagnostics.error(
+          'analysis.clause-order-differs',
+          `This clause and the one at line ${above.span.line} both answer \`${clause.action}\`, so both stand at one place among the block's traits. End both heads the same way${orderOf(above) ? `: \`${orderOf(above)}\`` : ', or take the order off this one'}.`,
+          clause.actionSpan ?? clause.span,
+        );
+      }
+    });
     return clauses;
   }
 
@@ -3475,7 +3361,7 @@ export class Analyzer {
         `\`extend action\` alters grammar only — ${what} belongs to the action's implementation, not an alteration block.`, // ADR-270
         span,
       );
-    if (decl.musts.length > 0) offend('a `must` requirement', decl.musts[0].span);
+    if (decl.onClauses.length > 0) offend('a clause', decl.onClauses[0].span);
     if (decl.refusals.length > 0) offend('a refusal line', decl.refusals[0].span);
     if (decl.otherwise) offend('`otherwise refuse`', decl.otherwise.span);
     if (decl.topics.length > 0) offend('an `about` row', decl.topics[0].span);
@@ -3592,35 +3478,22 @@ export class Analyzer {
 
     const refusals = decl.refusals.map((r) => {
       this.requirePhrase(r.phraseKey, r.nameSpan, { firedBy: scope.firedBy });
-      if (r.kind === 'without') {
-        if (!slots.has(r.slot!)) {
-          this.diagnostics.error(
-            'analysis.unknown-slot',
-            `\`${r.slot}\` is not a grammar slot of \`${decl.name}\` — slots: ${[...slots].join(', ') || '(none)'}${this.suggestText(r.slot!, [...slots])}.`,
-            r.span,
-          );
-        }
-        return { kind: 'without' as const, slot: r.slot!, phraseKey: r.phraseKey, span: r.span };
+      if (!slots.has(r.slot)) {
+        this.diagnostics.error(
+          'analysis.unknown-slot',
+          `\`${r.slot}\` is not a grammar slot of \`${decl.name}\` — slots: ${[...slots].join(', ') || '(none)'}${this.suggestText(r.slot, [...slots])}.`,
+          r.span,
+        );
       }
-      this.checkRefusalPolarity(r.condition!, r.span);
-      return {
-        kind: 'when' as const,
-        condition: this.resolveCondition(r.condition!, scope),
-        phraseKey: r.phraseKey,
-        span: r.span,
-      };
+      return { kind: 'without' as const, slot: r.slot, phraseKey: r.phraseKey, span: r.span };
     });
 
     if (decl.otherwise) this.requirePhrase(decl.otherwise.phraseKey, decl.otherwise.nameSpan, { firedBy: scope.firedBy });
 
-    const musts = decl.musts.map((m) => {
-      this.requirePhrase(m.phraseKey, m.nameSpan, { firedBy: scope.firedBy });
-      return {
-        condition: this.resolveCondition({ kind: 'predicate', subject: m.subject, predicate: m.predicate, span: m.span }, scope),
-        phraseKey: m.phraseKey,
-        span: m.span,
-      };
-    });
+    const onClauses = assignClauseIds(
+      this.checkClausesBeside(this.ownActionClauses(decl).map((c) => this.buildOnClause(c, scope, `action.${decl.name}`))),
+      `action.${decl.name}`,
+    );
 
     // ADR-378 D5: the head's `while` is read by the grammar gate before any
     // slot binds, so it resolves in a scope with no slots — a slot named
@@ -3649,7 +3522,7 @@ export class Analyzer {
     // A grammar file (ADR-269) is grammar surfaces for stdlib actions whose
     // TypeScript reads the seats, so nothing here can show a slot used:
     // the check would only report false warnings (parser review G2).
-    if (!this.ast.grammarHeader) this.checkSlotsUsed(decl, entitySlots, [musts, refusals, body, topics]);
+    if (!this.ast.grammarHeader) this.checkSlotsUsed(decl, entitySlots, [onClauses, refusals, body, topics]);
 
     return {
       name: decl.name,
@@ -3669,8 +3542,8 @@ export class Analyzer {
       // The cast is sound: the gate above errors on any word outside the
       // catalog set, and the IR is meaningful only when `ok` (atomic load).
       constraints: decl.constraints.map((sc) => ({ slot: sc.slot, requirement: sc.requirement as ScopeRequirementWord })),
-      musts,
       refusals,
+      onClauses,
       otherwise: decl.otherwise?.phraseKey ?? null,
       ...(topics.length > 0 ? { topics } : {}),
       scores: decl.scores.map((s) => ({ name: `action.${decl.name}.${s.name}`, worth: s.worth, span: s.span })),
@@ -3680,23 +3553,38 @@ export class Analyzer {
   }
 
   /**
+   * The clauses of a `define action` block that are about the action itself.
+   * A head that names another act, or nobody, is reported and left out.
+   */
+  private ownActionClauses(decl: DefineAction): OnClause[] {
+    return decl.onClauses.filter((clause) => {
+      if (clause.action === decl.name && clause.binding === 'object') return true;
+      this.diagnostics.error(
+        'analysis.action-clause-head',
+        `A clause in \`define action ${decl.name}\` is about that action and names who acts — write \`${clause.clauseKind} the player ${decl.name}\`.`,
+        clause.actionSpan,
+      );
+      return false;
+    });
+  }
+
+  /**
    * ADR-380 D2a: a `define action` slot no line uses is a warning naming
    * it, because `the <word>` written for a fixed noun silently becomes a
    * slot that binds anything. A slot is used when a line of its block
    * constrains it (a scope constraint), refuses without it, types it
    * (`is an instrument`, `takes the rest of the line`), when the action's
    * seat table seats it direct (its entity's clauses are what the action
-   * consults, ADR-383 D6), or when a `must`, a refusal's condition or
-   * the body reads it — read from the resolved IR, where every slot read is
+   * consults, ADR-383 D6), or when a clause or the body reads it — read from the resolved IR, where every slot read is
    * a `slot` value.
    * @param decl the action
    * @param slots its entity slots (a directions block's `direction` excluded)
-   * @param resolved the resolved musts, refusals and body
+   * @param resolved the resolved clauses, refusals, body and rows
    */
   private checkSlotsUsed(decl: DefineAction, slots: ReadonlySet<string>, resolved: readonly unknown[]): void {
     const used = new Set<string>([
       ...decl.constraints.map((c) => c.slot),
-      ...decl.refusals.flatMap((r) => (r.kind === 'without' && r.slot ? [r.slot] : [])),
+      ...decl.refusals.map((r) => r.slot),
       ...decl.slotTypes.map((t) => t.slot),
       ...decl.greedy.map((g) => g.slot),
     ]);
@@ -3766,7 +3654,7 @@ export class Analyzer {
         // ADR-378 D5: the gate is a story-tier instrument; the standard
         // grammar registers none.
         if (decl.condition) offend('a `while` condition on the head', decl.span);
-        if (decl.musts.length > 0) offend('a `must` requirement', decl.musts[0].span);
+        if (decl.onClauses.length > 0) offend('a clause', decl.onClauses[0].span);
         if (decl.refusals.length > 0) offend('a refusal line', decl.refusals[0].span);
         if (decl.otherwise) offend('`otherwise refuse`', decl.otherwise.span);
         if (decl.topics.length > 0) offend('an `about` row', decl.topics[0].span);
@@ -4026,6 +3914,7 @@ export class Analyzer {
         for (const s of decl.scores) this.collectScore(s.name, s.worth, s.span, `action.${decl.name}`);
         if (decl.phrases) this.collectPhrasesBlock(decl.phrases);
         this.collectInlineTexts(decl.body);
+        for (const clause of decl.onClauses) this.collectInlineTexts(clause.body);
       }
       else if (decl.kind === 'define-sequence') {
         for (const step of decl.steps) this.collectInlineTexts(step.body);
@@ -4358,7 +4247,6 @@ export class Analyzer {
         // so that a new kind is a compile error here until this collector has
         // decided whether it registers text.
         case 'refuse':
-        case 'refuse-when':
         case 'emit':
         case 'media':
         case 'set':
@@ -4382,7 +4270,6 @@ export class Analyzer {
         case 'send':
         case 'win':
         case 'lose':
-        case 'must':
         case 'then-open':
         case 'deflect':
         case 'leave':
@@ -5819,7 +5706,7 @@ export class Analyzer {
         buildLanding: (landing) => this.buildLanding(landing),
         descriptionKeysOf: (id, decl) => this.descriptionKeysOf({ id, decl }),
         buildCounterDecl: (counter) => this.buildCounterDecl(counter),
-        checkDuplicateClauses: (clauses, ownerDesc) => this.checkDuplicateClauses(clauses, ownerDesc),
+        checkClausesBeside: (clauses) => this.checkClausesBeside(clauses),
         buildOnClause: (clause, scope, ownerKey) => this.buildOnClause(clause, scope, ownerKey),
         buildTimerClause: (clause, scope, ownerKey, index) => this.buildTimerClause(clause, scope, ownerKey, index),
         buildMoveClause: (clause, scope, ownerKey, index) => this.buildMoveClause(clause, scope, ownerKey, index),
@@ -6093,10 +5980,14 @@ export class Analyzer {
       }
       extraSlots.add(clause.role);
     }
+    const actor = this.checkBareCounterpartName(clause) ? null : this.resolveHeadActor(clause, scope);
+    const acting: IRValue | null = clause.binding === 'self' && scope.owner ? { kind: 'entity', id: scope.owner.id } : actor;
     const clauseScope: Scope = {
       ...scope,
       slots: extraSlots.size ? extraSlots : scope.slots,
-      firedBy: { kind: clause.clauseKind, action: clause.action },
+      // An action's own clause is part of the action, and is told of as it.
+      firedBy: scope.firedBy?.kind === 'action' ? scope.firedBy : { kind: clause.clauseKind, action: clause.action },
+      ...(acting ? { actor: acting } : {}),
     };
 
     // ADR-372 D1: the counterpart tail. One word after `to` on a two-noun
@@ -6114,7 +6005,6 @@ export class Analyzer {
       valueTail = undefined;
     }
     const counterpartId = counterpartExpr ? this.resolveHeadCounterpart(clause, counterpartExpr, ownerKey, isCounterpartAction) : undefined;
-    const bareNameAfterGerund = this.checkBareCounterpartName(clause);
 
     // ADR-371 D4: the `to <value>` tail belongs to a `setting` head on a
     // thing's own block, and names one of that thing's states.
@@ -6134,7 +6024,6 @@ export class Analyzer {
         );
       }
     }
-    const actor = bareNameAfterGerund ? null : this.resolveHeadActor(clause, scope);
     const condition = clause.condition ? this.resolveCondition(clause.condition, clauseScope) : null;
     // A placeholder path for the body's statement ids; `assignClauseIds`
     // overwrites every select id under the clause's final id.
@@ -6219,10 +6108,8 @@ export class Analyzer {
           // vehicle's `send` (ADR-366 D5d).
           state.ended ??= { kind: 'mutation', what: statementWord(stmt) };
           break;
-        case 'refuse':
-        case 'must':
-        case 'refuse-when': {
-          const refusal = stmt.kind === 'must' ? 'must' : `refuse ${stmt.phraseKey}`;
+        case 'refuse': {
+          const refusal = `refuse ${stmt.phraseKey}`;
           if (nestedIn) {
             this.diagnostics.error(
               'analysis.refusal-misplaced',
@@ -6305,8 +6192,7 @@ export class Analyzer {
     if (first === undefined) return;
     const word = statementWord(first);
     const lines: Array<{ label: string; span: Span }> = [
-      ...decl.refusals.map((r) => ({ label: `refuse ${r.kind === 'without' ? 'without' : 'when'} …: ${r.phraseKey}`, span: r.span })),
-      ...decl.musts.map((m) => ({ label: `… must …: ${m.phraseKey}`, span: m.span })),
+      ...decl.refusals.map((r) => ({ label: `refuse without …: ${r.phraseKey}`, span: r.span })),
     ];
     for (const line of lines) {
       if (line.span.line <= first.span.line) continue;
@@ -7061,28 +6947,6 @@ export class Analyzer {
         const phraseKey = stmt.kind === 'kill' && stmt.inlineText ? inlineKillKey(stmt) : stmt.phraseKey;
         return { kind: stmt.kind, phraseKey, stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope), span: stmt.span };
       }
-      case 'must': {
-        // `<subject> must <predicate>: <key>` (ratchet D6) — a positive
-        // requirement; compiled as its predicate condition plus the key.
-        this.requirePhrase(stmt.phraseKey, stmt.nameSpan, clauseSite(scope));
-        return {
-          kind: 'must',
-          condition: this.resolveCondition({ kind: 'predicate', subject: stmt.subject, predicate: stmt.predicate, span: stmt.span }, scope),
-          phraseKey: stmt.phraseKey,
-          span: stmt.span,
-        };
-      }
-      case 'refuse-when': {
-        // Prohibition (D6): refuse with the key while the hazard holds.
-        this.checkRefusalPolarity(stmt.condition, stmt.span);
-        this.requirePhrase(stmt.phraseKey, stmt.nameSpan, clauseSite(scope));
-        return {
-          kind: 'refuse-when',
-          condition: this.resolveCondition(stmt.condition, scope),
-          phraseKey: stmt.phraseKey,
-          span: stmt.span,
-        };
-      }
       case 'media':
         return this.lowerMediaStatement(stmt, scope);
       case 'then-open':
@@ -7581,16 +7445,6 @@ export class Analyzer {
    * top-level `not` inverts a requirement, and requirements have one
    * canonical form (`must`).
    */
-  private checkRefusalPolarity(cond: ConditionNode, span: Span): void {
-    if (cond.kind === 'not') {
-      this.diagnostics.error(
-        'analysis.negated-requirement',
-        'State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.',
-        span,
-      );
-    }
-  }
-
   /** The entity whose `states:` list governs a select-on subject, if determinable. */
   /**
    * Whether a condition subject names a state owner that declares `word` as
@@ -8663,6 +8517,23 @@ export class Analyzer {
         );
         return { kind: 'condition', name: cond.name };
       }
+      case 'actor-has': {
+        if (!scope.actor) {
+          this.diagnostics.error(
+            'analysis.holding-without-actor',
+            `\`${cond.word}\` is asked of whoever a clause's head says is acting, and nobody is acting here — name them: \`the player ${cond.word === 'holding' ? 'holds' : 'wears'} …\`.`,
+            cond.span,
+          );
+          return { kind: 'condition', name: '' };
+        }
+        return {
+          kind: 'predicate',
+          pred: cond.word === 'holding' ? 'holds' : 'wears',
+          negated: false,
+          subject: scope.actor,
+          object: this.resolveEntityValue(cond.thing, scope),
+        };
+      }
       case 'any-of':
       case 'none-of':
         // E1/E2 (ratchet 2026-07-12): existential / negated existential
@@ -8871,12 +8742,6 @@ export class Analyzer {
             // ADR-310 D13: held-topic predicate; topics normalize exactly
             // as the `knows` declaration line's do.
             return { kind: 'knows-topic', subject, topic: normalizeTopic(cond.predicate.topic.words.join(' ')) };
-          case 'is-any':
-            // `<subject> must be any <name>` membership (David, 2026-07-12
-            // — P3): the subject satisfies the named open condition (its
-            // `it` bound to the subject at evaluation).
-            this.requireOpenCondition(cond.predicate.condition, cond.predicate.span, 'any');
-            return { kind: 'satisfies', subject, condition: cond.predicate.condition };
           case 'under-way':
           case 'at':
           case 'heading':

@@ -96,20 +96,30 @@ define action warming
     warm or thaw or melt the target
   the target must be reachable
   the tool must be held
-  refuse when the tool is not a hearthstone: warm-with-what
-  the player must have the soapstone: warm-with-what
   otherwise refuse no-need-to-warm
 
+  on the player warming while the tool is not a hearthstone
+    refuse warm-with-what
+
+  on the player warming while not the player has the soapstone
+    refuse warm-with-what
+
 define trait ice-bound
-  on the player warming
-    refuse when the coal door is thawed: lock-already-warm
-    the soapstone must be hot: stone-not-hot
+  on the player warming while the coal door is thawed
+    refuse lock-already-warm
+
+  on the player warming while the soapstone is not hot
+    refuse stone-not-hot
+
+  on the player warming while the soapstone is hot
     change it to thawed
     phrase lock-melts
 
 define trait splashy
-  on the player pouring
-    refuse when the target is not a ice-bound: pour-what
+  on the player pouring while the target is not a ice-bound
+    refuse pour-what
+
+  on the player pouring while the target is a ice-bound
     phrase water-freezes
 
 define action filling
@@ -120,10 +130,16 @@ define action filling
   otherwise refuse cannot-fill
 
 define trait coal-bucket
-  on the player filling
-    refuse when it is full: already-full
-    the player must be in the Coal Store: no-coal-here
-    refuse when faint-with-hunger: arms-shake
+  on the player filling while it is full
+    refuse already-full
+
+  on the player filling while the player is not in the Coal Store
+    refuse no-coal-here
+
+  on the player filling while faint-with-hunger
+    refuse arms-shake
+
+  on the player filling while not faint-with-hunger
     change it to full
     phrase scuttle-filled
 
@@ -162,12 +178,18 @@ define action counting
     count [the] scholars or children or heads
     count everybody or everyone
     call or take [the] roll
-  refuse when the player is not in the Schoolroom: count-inside
-  refuse when the lamp is not lit: count-dark
-  phrase count-short when any strayed
-  phrase count-esther-out when Esther is in the Cloakroom
-  phrase count-twenty when no strayed
-  change the roll book to settled when no strayed
+
+  on the player counting while the player is not in the Schoolroom
+    refuse count-inside
+
+  on the player counting while the lamp is not lit
+    refuse count-dark
+
+  on the player counting while the lamp is lit
+    phrase count-short when any strayed
+    phrase count-esther-out when Esther is in the Cloakroom
+    phrase count-twenty when no strayed
+    change the roll book to settled when no strayed
 
 ## Dressing somebody else.
 
@@ -178,8 +200,10 @@ define action dressing
   otherwise refuse dress-what
 
 define trait shivering
-  on the player dressing
-    refuse when it is warm: katie-is-warm
+  on the player dressing while it is warm
+    refuse katie-is-warm
+
+  on the player dressing while it is not warm
     refuse katie-arms-tight
 
 ## Feeding the fire.
@@ -192,10 +216,16 @@ define action stoking
   otherwise refuse stoke-what
 
 define trait coal-burner
-  on the player stoking
-    refuse when it is coaled: coaled-already
-    the player must have the coal scuttle: need-coal
-    the coal scuttle must be full: need-coal
+  on the player stoking while it is coaled
+    refuse coaled-already
+
+  on the player stoking while not the player has the coal scuttle
+    refuse need-coal
+
+  on the player stoking while the coal scuttle is not full
+    refuse need-coal
+
+  on the player stoking while the coal scuttle is full
     change it to coaled
     phrase coal-in
 
@@ -212,9 +242,13 @@ define action chipping
   otherwise refuse chip-what
 
 define trait iced-over
-  on the player chipping
-    refuse when it is free: ice-gone
-    the player must have the poker: need-poker
+  on the player chipping while it is free
+    refuse ice-gone
+
+  on the player chipping while not the player has the poker
+    refuse need-poker
+
+  on the player chipping while the player has the poker
     change it to free
     phrase ice-falls
 
@@ -245,17 +279,25 @@ define action calling
   otherwise refuse nobody-answers
 
 define trait barn-eyed
-  on the player calling
-    refuse when the lamp is lit: amos-shrugs
-    refuse when the player has the matches and the player has the lamp: amos-done
-    it must see the matches: rebecca-blind
+  on the player calling while the lamp is lit
+    refuse amos-shrugs
+
+  on the player calling while the player has the matches and the player has the lamp
+    refuse amos-done
+
+  on the player calling while not it can see the matches
+    refuse rebecca-blind
+
+  on the player calling while it can see the matches
     move the matches to the player
     move the lamp to the player
     phrase amos-fetches
 
 define trait lamp-eyed
-  on the player calling
-    refuse when the lamp is lit: she-looks-up
+  on the player calling while the lamp is lit
+    refuse she-looks-up
+
+  on the player calling while the lamp is not lit
     refuse rebecca-blind
 
 ## Pouring.
@@ -268,9 +310,13 @@ define action pouring
   otherwise refuse pour-what
 
 define trait lamp-font
-  on the player filling
-    refuse when it is brimming: already-full
-    the player must have the oil can: need-oil
+  on the player filling while it is brimming
+    refuse already-full
+
+  on the player filling while not the player has the oil can
+    refuse need-oil
+
+  on the player filling while the player has the oil can
     change it to brimming
     phrase lamp-filled
 
@@ -294,12 +340,24 @@ define action watching
     keep watch until or till morning
     wait until or till or for morning
     settle for [the] night
-  refuse when the player is not in the Schoolroom: watch-inside
-  refuse when light-too-weak: watch-light
-  refuse when fire-too-small: watch-fire
-  refuse when Little Benuel is not comforted: watch-benuel
-  refuse when the roll book is doubtful: watch-count
-  win morning-come
+
+  on the player watching while the player is not in the Schoolroom
+    refuse watch-inside
+
+  on the player watching while light-too-weak
+    refuse watch-light
+
+  on the player watching while fire-too-small
+    refuse watch-fire
+
+  on the player watching while Little Benuel is not comforted
+    refuse watch-benuel
+
+  on the player watching while the roll book is doubtful
+    refuse watch-count
+
+  on the player watching while the roll book is not doubtful
+    win morning-come
 
 override message going-too-dark
   You stop on the sill. It is pitch dark in there, and the floor is covered with children.
@@ -460,8 +518,8 @@ create a lamp aka oil lamp, kerosene lamp
   counter oil starts 110
   states: short, brimming
 
-  on the player lighting
-    refuse when the lamp's oil is less than 1: lamp-is-dry
+  on the player lighting while the lamp's oil is less than 1
+    refuse lamp-is-dry
 
   after the player filling
     set the lamp's oil to 600
@@ -553,14 +611,14 @@ create a small coat aka coat
   on the player giving to Katie
     refuse katie-arms-tight
 
-  after the player giving to Esther
+  after the player giving to Esther while not Katie wears the small coat
     make Katie wear the small coat
     change Katie to warm
     phrase esther-dresses-katie
 
-  after the player giving
-    move the small coat to the player when not Katie wears the small coat
-    phrase hands-it-back when not Katie wears the small coat
+  after the player giving while not Katie wears the small coat
+    move the small coat to the player
+    phrase hands-it-back
 
   A very small black coat, fastened with hooks and eyes.
 
@@ -569,8 +627,8 @@ create a wash line aka clothesline, rope, line
   in the Cellar
   states: coiled, strung
 
-  on the player tying
-    refuse when the player is not in the Broken Rail: nothing-to-cross
+  on the player tying while the player is not in the Broken Rail
+    refuse nothing-to-cross
 
   after the player tying to the broken post
     change the wash line to strung
@@ -882,13 +940,13 @@ create a bowl of soup aka bowl, soup
     set Lydia's fasting to 0
     phrase soup-eaten
 
-  after the player giving to Walter Pruitt
+  after the player giving to Walter Pruitt while Walter Pruitt is not fed
     change Walter Pruitt to fed
     phrase pruitt-eats
 
-  after the player giving
-    move the bowl of soup to the teachers desk when Walter Pruitt is not fed
-    phrase hands-it-back when Walter Pruitt is not fed
+  after the player giving while Walter Pruitt is not fed
+    move the bowl of soup to the teachers desk
+    phrase hands-it-back
 
   Bean soup with a piece of ham in it, too hot to hold for long.
 
@@ -917,14 +975,14 @@ create a kitten aka cat
   a thing, singular, loud
   in the dinner hamper
 
-  after the player giving to Little Benuel
+  after the player giving to Little Benuel while not Little Benuel is comforted
     change Little Benuel to comforted
     move Little Benuel to the Schoolroom
     phrase benuel-comforted
 
-  after the player giving
-    move the kitten to the player when not Little Benuel is comforted
-    phrase hands-it-back when not Little Benuel is comforted
+  after the player giving while not Little Benuel is comforted
+    move the kitten to the player
+    phrase hands-it-back
 
   A gray barn kitten with cake crumbs on its whiskers.
 
@@ -997,9 +1055,11 @@ create a coal door aka lock, coal store door
   phrase detail while the coal door is frozen:
     The lock is a white lump of ice.
 
-  on the player unlocking
-    the player must have the store key: no-key
-    the coal door must be thawed: lock-frozen
+  on the player unlocking while not the player has the store key
+    refuse no-key
+
+  on the player unlocking while the coal door is not thawed
+    refuse lock-frozen
 
   after the player unlocking
     phrase coal-slides

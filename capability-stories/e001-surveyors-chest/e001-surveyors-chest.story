@@ -195,9 +195,11 @@ create a rowing boat aka boat, dinghy
 
   Tarred so often that there may be more tar than boat. HOPE is painted on the stern, and under it, in smaller letters, 2.
 
-  on the player entering
-    refuse when the rowing boat is in the Slipway: boat-is-high-and-dry
-    the player must have the pay chest: not-without-the-chest
+  on the player entering while the rowing boat is in the Slipway
+    refuse boat-is-high-and-dry
+
+  on the player entering while not the player has the pay chest
+    refuse not-without-the-chest
 
   after the player entering
     win chest-goes-home
@@ -224,10 +226,10 @@ create Orrin Tull aka orrin, tull, diver
     award paid-the-diver
     phrase orrin-pays
 
-  on the player showing the tobacco tin
+  on the player showing the tobacco tin while Orrin Tull is not smoking
     phrase orrin-hand-it-over
 
-  on the player showing
+  on the player showing while Orrin Tull is not smoking
     phrase orrin-not-that
 
   goal fetch-the-clerk, critical
@@ -526,24 +528,26 @@ create Mabel Crane aka mabel, farmer
 
   A broad woman of sixty in a flowered apron and wellingtons, holding a broom as if it had been issued to her.
 
-  on the player asking, telling, talking
-    refuse when dressed-as-the-board: mabel-not-to-the-board
+  on the player asking, telling, talking while dressed-as-the-board
+    refuse mabel-not-to-the-board
 
-  on the player giving the china dog
+  on the player giving the china dog while not dressed-as-the-board
     move the china dog to Mabel Crane
     move the tobacco tin to the player
     change Mabel Crane to kindly
     award brought-the-dog-home
     phrase mabel-has-the-dog
 
-  on the player showing the china dog
+  on the player showing the china dog while not dressed-as-the-board
     phrase mabel-sees-the-dog
 
-  on the player giving
-    refuse when dressed-as-the-board: mabel-not-to-the-board
+  on the player giving while dressed-as-the-board
+    refuse mabel-not-to-the-board
 
-  on the player showing
-    refuse when dressed-as-the-board: mabel-not-to-the-board
+  on the player showing while dressed-as-the-board
+    refuse mabel-not-to-the-board
+
+  on the player showing while not dressed-as-the-board
     phrase mabel-not-that
 
 create a tobacco tin aka tobacco, tin, shag
@@ -551,12 +555,12 @@ create a tobacco tin aka tobacco, tin, shag
 
   A flat tin of Black Bell Shag, the seal unbroken.
 
-  on the player giving
-    refuse when Mabel Crane is here: mabel-done-with-tobacco
+  on the player giving while Mabel Crane is here
+    refuse mabel-done-with-tobacco
 
 define trait belongs-to-mabel
-  on the player taking
-    refuse when Mabel Crane is guarded: mabel-minds-her-things
+  on the player taking while Mabel Crane is guarded
+    refuse mabel-minds-her-things
 
 create a spade
   a thing, singular, belongs-to-mabel, unwanted
@@ -594,8 +598,8 @@ create a china dog aka dog, spaniel
 
   A china spaniel with one ear chipped and a look of having waited. Not a scratch on it otherwise.
 
-  on the player giving
-    refuse when Orrin Tull is here: orrin-knows-the-dog
+  on the player giving while Orrin Tull is here
+    refuse orrin-knows-the-dog
 
 create the Mill Yard
   a room
@@ -738,8 +742,10 @@ create a turf aka ground, grass, hump
     phrase turf-whole when the turf is whole-turf
     phrase turf-dug when the turf is dug
 
-  on the player digging
-    the turf must be whole-turf: already-dug
+  on the player digging while the turf is not whole-turf
+    refuse already-dug
+
+  on the player digging while the turf is whole-turf
     change the turf to dug
     move the pay chest to Heron Knoll
     phrase chest-comes-up
@@ -767,10 +773,14 @@ create a pay book aka ledger, book
 ## ---- Things nobody will take from you ----
 
 define trait unwanted
-  on the player giving
-    refuse when Orrin Tull is here: orrin-not-that
-    refuse when Mabel Crane is here and dressed-as-the-board: mabel-not-to-the-board
-    refuse when Mabel Crane is here: mabel-not-that
+  on the player giving while Orrin Tull is here
+    refuse orrin-not-that
+
+  on the player giving while Mabel Crane is here and dressed-as-the-board
+    refuse mabel-not-to-the-board
+
+  on the player giving while Mabel Crane is here
+    refuse mabel-not-that
 
 ## ---- Scraping ----
 
@@ -780,9 +790,13 @@ define trait silted
   states: crusted, scraped
   score first-bearing worth 10
 
-  on the player scraping, scraping-with
-    it must be crusted: already-scraped
-    the player must have the hoof scraper: fingers-only
+  on the player scraping, scraping-with while it is not crusted
+    refuse already-scraped
+
+  on the player scraping, scraping-with while not the player has the hoof scraper
+    refuse fingers-only
+
+  on the player scraping, scraping-with while the player has the hoof scraper
     change it to scraped
     award first-bearing
     phrase bearing-in-stone
@@ -799,8 +813,10 @@ define action scraping-with
     scrape or scour or clean or scrub the target with the tool
   the tool is an instrument
   the target must be reachable
-  the tool must be a blade: wrong-tool
   otherwise refuse nothing-to-scrape
+
+  on the player scraping-with while the tool is not a blade
+    refuse wrong-tool
 
 ## ---- Sighting ----
 
@@ -820,28 +836,40 @@ define action sighting
     take [a] bearing or sighting from here
     sight
     use or sight [the] compass
-  the player must have the brass compass: no-compass
-  the player must have the borrowed map: no-map
-  refuse when the borrowed map is crossed: spot-already-fixed
-  refuse when bearings-missing: bearings-not-known
-  refuse when no-landmark-here: nothing-to-sight-on
   score fixed-the-spot worth 10
-  select on the borrowed map's state
-    when blank
-      phrase first-line-drawn when at-the-chimney
-      phrase line-spoiled when not at-the-chimney
-      change the borrowed map to one-line when at-the-chimney
-    when one-line
-      phrase second-line-drawn when at-the-tower
-      phrase line-spoiled when not at-the-tower
-      change the borrowed map to two-lines when at-the-tower
-      change the borrowed map to blank when not at-the-tower
-    when two-lines
-      phrase third-line-drawn when at-the-bridge
-      phrase line-spoiled when not at-the-bridge
-      award fixed-the-spot when at-the-bridge
-      change the borrowed map to crossed when at-the-bridge
-      change the borrowed map to blank when not at-the-bridge
+
+  on the player sighting while not the player has the brass compass
+    refuse no-compass
+
+  on the player sighting while not the player has the borrowed map
+    refuse no-map
+
+  on the player sighting while the borrowed map is crossed
+    refuse spot-already-fixed
+
+  on the player sighting while bearings-missing
+    refuse bearings-not-known
+
+  on the player sighting while no-landmark-here
+    refuse nothing-to-sight-on
+
+  on the player sighting while not no-landmark-here
+    select on the borrowed map's state
+      when blank
+        phrase first-line-drawn when at-the-chimney
+        phrase line-spoiled when not at-the-chimney
+        change the borrowed map to one-line when at-the-chimney
+      when one-line
+        phrase second-line-drawn when at-the-tower
+        phrase line-spoiled when not at-the-tower
+        change the borrowed map to two-lines when at-the-tower
+        change the borrowed map to blank when not at-the-tower
+      when two-lines
+        phrase third-line-drawn when at-the-bridge
+        phrase line-spoiled when not at-the-bridge
+        award fixed-the-spot when at-the-bridge
+        change the borrowed map to crossed when at-the-bridge
+        change the borrowed map to blank when not at-the-bridge
 
 ## ---- The siren and the water ----
 

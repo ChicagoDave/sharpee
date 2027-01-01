@@ -83,10 +83,13 @@ define greetings for Miss Farrow
     phrase farrow-again
 
 define topics for Miss Farrow
-  about "the signal", "the line", "the reading", "the clicks", "the fault":
-    refuse when laying: farrow-nothing-wrong
-    refuse when line-not-dead: farrow-line-after
-    refuse when the sounder is unread: farrow-listen-first
+  about "the signal", "the line", "the reading", "the clicks", "the fault" while laying:
+    refuse farrow-nothing-wrong
+  about "the signal", "the line", "the reading", "the clicks", "the fault" while line-not-dead:
+    refuse farrow-line-after
+  about "the signal", "the line", "the reading", "the clicks", "the fault" while the sounder is unread:
+    refuse farrow-listen-first
+  about "the signal", "the line", "the reading", "the clicks", "the fault" while the sounder is not unread:
     phrase farrow-asks
     then asks the-reading
   about "the makers", "cable makers", "the cable", "the chief", "whitlock":
@@ -195,11 +198,15 @@ define greetings for Captain Orde
     phrase orde-doubts when Captain Orde's doubts is at least 1
 
 define topics for Captain Orde
-  about "stopping", "stopping the ship", "the ship", "the splice", "splicing", "holding", "ten minutes":
-    refuse when too-soon: orde-not-yet
-    refuse when no-line-yet: orde-wants-line
-    refuse when holding-now: orde-is-holding
-    refuse when spliced: orde-proud
+  about "stopping", "stopping the ship", "the ship", "the splice", "splicing", "holding", "ten minutes" while too-soon:
+    refuse orde-not-yet
+  about "stopping", "stopping the ship", "the ship", "the splice", "splicing", "holding", "ten minutes" while no-line-yet:
+    refuse orde-wants-line
+  about "stopping", "stopping the ship", "the ship", "the splice", "splicing", "holding", "ten minutes" while holding-now:
+    refuse orde-is-holding
+  about "stopping", "stopping the ship", "the ship", "the splice", "splicing", "holding", "ten minutes" while spliced:
+    refuse orde-proud
+  about "stopping", "stopping the ship", "the ship", "the splice", "splicing", "holding", "ten minutes" while not spliced:
     change the Constant Anne to holding
     move the cable ends to the Joint Shop
     restart holding

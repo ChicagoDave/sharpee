@@ -449,9 +449,13 @@ define trait feedable
     fed:
       You offer some feed. The animal eats it gratefully.
 
-  on the player feeding
-    the actor must have its food: no-feed
-    it must be hungry: already-fed
+  on the player feeding while not the actor has its food
+    refuse no-feed
+
+  on the player feeding while it is not hungry
+    refuse already-fed
+
+  on the player feeding while it is hungry
     change it to content
     phrase fed
 
@@ -500,16 +504,19 @@ define action photographing
     photo the target
     snap the target
   score snapshot worth 5
-  the player must hold the disposable camera: no-camera
-  award snapshot
-  phrase took-photo
-
   phrases en-US
     no-camera:
       You don't have a camera. There's one in the gift shop.
     took-photo:
       Click! You snap a photo of {the target}. That one's going on the
       fridge.
+
+  on the player photographing while not the player holds the disposable camera
+    refuse no-camera
+
+  on the player photographing while the player holds the disposable camera
+    award snapshot
+    phrase took-photo
 
 create the zookeeper aka keeper, sam
   a person

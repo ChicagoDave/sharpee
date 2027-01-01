@@ -18,11 +18,13 @@ define trait reagent-bottle
   data
     contents: one of salt, nitre, vitriol, ammonia, water
 
-  on the player taking
-    refuse when Dr Roth is waiting: bottles-stay
+  on the player taking while Dr Roth is waiting
+    refuse bottles-stay
 
-  on the player testing
-    the tool must be a testing-tool: no-such-test
+  on the player testing while the tool is not a testing-tool
+    refuse no-such-test
+
+  on the player testing while the tool is a testing-tool
     select on its contents
       when salt
         phrase litmus-red when the tool is a litmus-paper
@@ -50,15 +52,31 @@ define trait reagent-bottle
         phrase copper-dull when the tool is a copper-wire
         phrase splint-wet when the tool is a pine-splint
 
-  on the player pouring
-    refuse when Dr Roth is waiting: roth-not-yet
-    refuse when Dr Roth is satisfied: roth-not-yet
-    the player must be in the Fume Room: pour-in-fume
-    refuse when the flask is spoiled: flask-is-spoiled
-    refuse when the flask is regia: enough-acid
-    refuse when the flask is charged: enough-acid
-    refuse when the flask is dissolved: enough-acid
-    refuse when the flask is salted and its contents is salt: enough-acid
+  on the player pouring while Dr Roth is waiting
+    refuse roth-not-yet
+
+  on the player pouring while Dr Roth is satisfied
+    refuse roth-not-yet
+
+  on the player pouring while the player is not in the Fume Room
+    refuse pour-in-fume
+
+  on the player pouring while the flask is spoiled
+    refuse flask-is-spoiled
+
+  on the player pouring while the flask is regia
+    refuse enough-acid
+
+  on the player pouring while the flask is charged
+    refuse enough-acid
+
+  on the player pouring while the flask is dissolved
+    refuse enough-acid
+
+  on the player pouring while the flask is salted and its contents is salt
+    refuse enough-acid
+
+  on the player pouring while not (the flask is salted and its contents is salt)
     select on its contents
       when salt
         phrase salt-in when the flask's film is 0
@@ -175,10 +193,16 @@ define trait sample
     phrase lies-level when it is in the left pan and beam-is-level
     change it to weighed when it is in the left pan and beam-is-level
 
-  on the player pouring
-    it must be weighed: weigh-first
-    the flask must be regia: no-regia
-    the player must be in the Fume Room: pour-in-fume
+  on the player pouring while it is not weighed
+    refuse weigh-first
+
+  on the player pouring while the flask is not regia
+    refuse no-regia
+
+  on the player pouring while the player is not in the Fume Room
+    refuse pour-in-fume
+
+  on the player pouring while the player is in the Fume Room
     change the flask to charged
     set the flask's simmer to 0
     set the flask's boil to 0
@@ -200,11 +224,19 @@ define condition flask-at-roar: the flask is in the burner and the burner is roa
 define trait reaction-vessel
   states, reversible: empty, salted, regia, charged, dissolved, spoiled
 
-  on the player draining
-    refuse when it is empty: flask-is-empty
-    refuse when it is charged: not-with-gold-in
-    refuse when it is dissolved: not-with-gold-in
-    the player must be in the Scullery: empty-at-sink
+  on the player draining while it is empty
+    refuse flask-is-empty
+
+  on the player draining while it is charged
+    refuse not-with-gold-in
+
+  on the player draining while it is dissolved
+    refuse not-with-gold-in
+
+  on the player draining while the player is not in the Scullery
+    refuse empty-at-sink
+
+  on the player draining while the player is in the Scullery
     change it to empty
     set the flask's film to 1
     phrase flask-emptied
@@ -226,12 +258,16 @@ define action pouring
     add the item to [the] flask
     put the item in or into [the] flask
   the item must be reachable
-  the player must reach the flask: no-flask-here
   otherwise refuse not-in-flask
 
+  on the player pouring while not the player can reach the flask
+    refuse no-flask-here
+
 define trait precipitant
-  on the player pouring
-    the flask must be dissolved: copperas-early
+  on the player pouring while the flask is not dissolved
+    refuse copperas-early
+
+  on the player pouring while the flask is dissolved
     change the flask to spoiled
     set the flask's film to 1
     move the brown heap to the player when the story is deceived
@@ -246,12 +282,16 @@ define action filing
     file the target
     file the target with [the] file
   the target must be reachable
-  the player must have the steel file: need-file
   otherwise refuse nothing-to-file
 
+  on the player filing while not the player has the steel file
+    refuse need-file
+
 define trait soft-metal
-  on the player filing
-    the brass filings must be uncut: filed-enough
+  on the player filing while the brass filings is not uncut
+    refuse filed-enough
+
+  on the player filing while the brass filings is uncut
     change the brass filings to loose
     move the brass filings to the player
     phrase bar-filed
@@ -259,13 +299,19 @@ define trait soft-metal
 ## The burner is worked by its cock, and the pressure in the pipe works it too.
 
 define trait gas-cock
-  on the player brightening
-    the gas meter must be on: no-gas
-    refuse when it is roaring: no-higher
+  on the player brightening while the gas meter is not on
+    refuse no-gas
+
+  on the player brightening while it is roaring
+    refuse no-higher
+
+  on the player brightening while it is not roaring
     phrase cock-opened
     emit cock-opened
-  on the player dimming
-    refuse when it is out: already-out
+  on the player dimming while it is out
+    refuse already-out
+
+  on the player dimming while it is not out
     phrase cock-closed
     emit cock-closed
 
@@ -379,9 +425,13 @@ define trait mine-owner
     phrase quarles-flattered
 
 define trait fillable
-  on the player filling
-    the player must be in the Staff Room: no-tea-here
-    it must be drained: already-full
+  on the player filling while the player is not in the Staff Room
+    refuse no-tea-here
+
+  on the player filling while it is not drained
+    refuse already-full
+
+  on the player filling while it is drained
     change it to full
     phrase tea-poured
 
@@ -1156,8 +1206,10 @@ create Mr Quarles aka Quarles, mine owner
     phrase quarles-helps on witnessed
     phrase quarles-resisted on resisted
 
-  on the player asking_for the iron key
-    refuse when Mr Quarles is smooth: quarles-no-key
+  on the player asking_for the iron key while Mr Quarles is smooth
+    refuse quarles-no-key
+
+  on the player asking_for the iron key while Mr Quarles is not smooth
     refuse quarles-key-given
 
   after the player showing the share certificate

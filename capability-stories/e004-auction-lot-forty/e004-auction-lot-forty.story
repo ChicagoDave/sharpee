@@ -113,35 +113,47 @@ define action bidding
     bid on [the] lot
     raise or wave [the] paddle
     raise [my] hand
-  the player must be in the Saleroom: bid-nowhere
-  the story must be selling: bid-not-yet
-  refuse when the gavel is with-you: bid-against-yourself
-  refuse when Mr Lusk is calling-pike and Nell Harker's coins is less than 2: bid-too-poor
-  refuse when on-forty and Nell Harker's coins is at most the plain desk's price: bid-too-poor
-  select on Mr Lusk's state
-    when calling-pike
-      phrase bid-on-pike
-      change the gavel to with-you
-      restart hammer
-    when calling-bureau
-      phrase bid-over-bureau
-    when calling-roll-top
-      phrase bid-over-roll-top
-    when calling-forty
-      raise the plain desk's price by 1
-      change the gavel to with-you
-      restart hammer
-      phrase you-bid-three when the plain desk's price is 3
-      change the gavel to with-major when the plain desk's price is 3
-      raise the plain desk's price by 1 when the plain desk's price is 3
-      phrase you-bid-five when the plain desk's price is 5
-      phrase major-shakes-head when the plain desk's price is 5
-      phrase fenella-bids-six when the plain desk's price is 5 and fenella-free
-      change the gavel to with-fenella when the plain desk's price is 5 and fenella-free
-      raise the plain desk's price by 1 when the plain desk's price is 5 and fenella-free
-      phrase you-bid-seven when the plain desk's price is 7
-      change the gavel to with-fenella when the plain desk's price is 7
-      raise the plain desk's price by 1 when the plain desk's price is 7
+
+  on the player bidding while the player is not in the Saleroom
+    refuse bid-nowhere
+
+  on the player bidding while the story is not selling
+    refuse bid-not-yet
+
+  on the player bidding while the gavel is with-you
+    refuse bid-against-yourself
+
+  on the player bidding while Mr Lusk is calling-pike and Nell Harker's coins is less than 2
+    refuse bid-too-poor
+
+  on the player bidding while on-forty and Nell Harker's coins is at most the plain desk's price
+    refuse bid-too-poor
+
+  on the player bidding while not (on-forty and Nell Harker's coins is at most the plain desk's price)
+    select on Mr Lusk's state
+      when calling-pike
+        phrase bid-on-pike
+        change the gavel to with-you
+        restart hammer
+      when calling-bureau
+        phrase bid-over-bureau
+      when calling-roll-top
+        phrase bid-over-roll-top
+      when calling-forty
+        raise the plain desk's price by 1
+        change the gavel to with-you
+        restart hammer
+        phrase you-bid-three when the plain desk's price is 3
+        change the gavel to with-major when the plain desk's price is 3
+        raise the plain desk's price by 1 when the plain desk's price is 3
+        phrase you-bid-five when the plain desk's price is 5
+        phrase major-shakes-head when the plain desk's price is 5
+        phrase fenella-bids-six when the plain desk's price is 5 and fenella-free
+        change the gavel to with-fenella when the plain desk's price is 5 and fenella-free
+        raise the plain desk's price by 1 when the plain desk's price is 5 and fenella-free
+        phrase you-bid-seven when the plain desk's price is 7
+        change the gavel to with-fenella when the plain desk's price is 7
+        raise the plain desk's price by 1 when the plain desk's price is 7
 
 define action sitting
   grammar
@@ -150,23 +162,37 @@ define action sitting
     sit [down] on [a] chair
     sit [down] in [a] chair
     take [a] seat
-  the player must be in the Saleroom: sit-nowhere
-  refuse when selling: already-seated
-  refuse when settled: sale-over
-  the player must hold the bidding paddle: no-paddle
-  change the story to selling
-  phrase you-sit
-  phrase lot-called
-  stop Fenella Voss's stroll
-  move Fenella Voss to the Saleroom
-  start hammer
+
+  on the player sitting while the player is not in the Saleroom
+    refuse sit-nowhere
+
+  on the player sitting while selling
+    refuse already-seated
+
+  on the player sitting while settled
+    refuse sale-over
+
+  on the player sitting while not the player holds the bidding paddle
+    refuse no-paddle
+
+  on the player sitting while the player holds the bidding paddle
+    change the story to selling
+    phrase you-sit
+    phrase lot-called
+    stop Fenella Voss's stroll
+    move Fenella Voss to the Saleroom
+    start hammer
 
 define action standing
   grammar
     stand
     get up
-  refuse when selling: keep-your-seat
-  phrase already-standing
+
+  on the player standing while selling
+    refuse keep-your-seat
+
+  on the player standing while not selling
+    phrase already-standing
 
 remove from action revealing
   stand up
@@ -186,8 +212,8 @@ extend action looking_under
 define trait for-sale
   states: on-offer, paid-for
 
-  on the player taking
-    refuse when it is on-offer: pay-first
+  on the player taking while it is on-offer
+    refuse pay-first
 
   after the player buying
     change it to paid-for
@@ -498,8 +524,8 @@ create the Saleroom
 
   The old malting floor, set with rows of chairs facing a rostrum. The tea room is west, the china room east, the furniture room north and the hall south.
 
-  on the player going
-    refuse when selling: keep-your-seat
+  on the player going while selling
+    refuse keep-your-seat
 
 create a rostrum
   a supporter, singular, scenery
@@ -690,8 +716,10 @@ create a wardrobe aka mirror, mahogany
 
   Mahogany, eight feet tall, with a mirror and a lean. It took four men to get it in here, and three of them have retired.
 
-  on the player pulling, pushing
-    refuse when the wardrobe is shifted: wardrobe-enough
+  on the player pulling, pushing while the wardrobe is shifted
+    refuse wardrobe-enough
+
+  on the player pulling, pushing while the wardrobe is not shifted
     kill the player wardrobe-falls
 
 create a plain desk aka ink stain, stain, desk, clerk's desk, lot forty, lot 40
@@ -703,16 +731,18 @@ create a plain desk aka ink stain, stain, desk, clerk's desk, lot forty, lot 40
 
   A plain deal desk with one wide drawer. There is an ink stain on it the shape of Ireland.
 
-  on the player examining
-    refuse when the wardrobe is blocking: desk-behind-wardrobe
+  on the player examining while the wardrobe is blocking
+    refuse desk-behind-wardrobe
 
   after the player examining while viewing and Fenella Voss is here
     each coveted-decoy
       change the match to overlooked
     phrase fenella-wants-forty
 
-  on the player looking_under
-    refuse when the wardrobe is blocking: desk-behind-wardrobe
+  on the player looking_under while the wardrobe is blocking
+    refuse desk-behind-wardrobe
+
+  on the player looking_under while the wardrobe is not blocking
     phrase desk-scratch when Mr Pym is puzzled
     phrase desk-wren when Mr Pym is satisfied
     award knew-the-desk when Mr Pym is satisfied
@@ -842,8 +872,8 @@ create a desk drawer aka drawer, wide drawer
   on the player searching
     phrase drawer-bare when the desk drawer is attached
 
-  on the player pulling
-    refuse when the desk drawer is not open: drawer-will-not-come
+  on the player pulling while the desk drawer is not open
+    refuse drawer-will-not-come
 
   after the player pulling
     move the back panel to the Collection Room
@@ -855,8 +885,10 @@ create a back panel aka panel
 
   A thin panel at the back of the space where the drawer was.
 
-  on the player pushing, touching
-    refuse when the back panel is sprung: panel-done
+  on the player pushing, touching while the back panel is sprung
+    refuse panel-done
+
+  on the player pushing, touching while the back panel is not sprung
     change the back panel to sprung
     move the small drawer to the Collection Room
     phrase panel-springs

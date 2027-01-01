@@ -48,15 +48,19 @@ define conversation the-brake for Wen, assertive
     phrase wen-lets-go
 
 define topics for Wen
-  about "lio", "her husband", "husband", "the dark pod", "pears", "the pear tree":
-    refuse when the-scolding is fresh: wen-go-away
+  about "lio", "her husband", "husband", "the dark pod", "pears", "the pear tree" while the-scolding is fresh:
+    refuse wen-go-away
+  about "lio", "her husband", "husband", "the dark pod", "pears", "the pear tree" while the-scolding is not fresh:
     phrase wen-lio-one when Wen is holding-on
     phrase wen-lio-after when not Wen is holding-on
     change Wen to speaking-of-lio when Wen is holding-on
-  about "the brake", "the long brake", "the handle", "the voyage", "the ship", "stopping":
-    refuse when the-scolding is fresh: wen-go-away
-    refuse when Wen is weighing: wen-still-weighing
-    refuse when Wen is let-go: wen-brake-after
+  about "the brake", "the long brake", "the handle", "the voyage", "the ship", "stopping" while the-scolding is fresh:
+    refuse wen-go-away
+  about "the brake", "the long brake", "the handle", "the voyage", "the ship", "stopping" while Wen is weighing:
+    refuse wen-still-weighing
+  about "the brake", "the long brake", "the handle", "the voyage", "the ship", "stopping" while Wen is let-go:
+    refuse wen-brake-after
+  about "the brake", "the long brake", "the handle", "the voyage", "the ship", "stopping" while Wen is not let-go:
     phrase wen-brake-one when Wen is has-read
     phrase wen-grips when not Wen is has-read
     change Wen to weighing when Wen is has-read
@@ -64,8 +68,9 @@ define topics for Wen
     phrase wen-orders when not Wen is let-go
     phrase wen-orders-after when Wen is let-go
     make Wen know the-scolding, told
-  about "osei", "the old man", "the stranger", "the list":
-    refuse when the-scolding is fresh: wen-go-away
+  about "osei", "the old man", "the stranger", "the list" while the-scolding is fresh:
+    refuse wen-go-away
+  about "osei", "the old man", "the stranger", "the list" while the-scolding is not fresh:
     phrase wen-osei-not-yet when not Osei is confessed
     phrase wen-osei when Osei is confessed
   about "nell", "the hum":

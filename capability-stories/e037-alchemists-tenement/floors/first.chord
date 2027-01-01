@@ -81,9 +81,13 @@ create a plug aka chain
 
   A rubber plug, on a chain.
 
-  on the player pulling
-    refuse when the bath is reserved: plug-not-yours
-    refuse when the bath is brewing: plug-too-soon
+  on the player pulling while the bath is reserved
+    refuse plug-not-yours
+
+  on the player pulling while the bath is brewing
+    refuse plug-too-soon
+
+  on the player pulling while the bath is not brewing
     phrase plug-pulled
     phrase cordial-to-return when goes-to-return
     phrase cordial-to-dragomir when goes-to-dragomir

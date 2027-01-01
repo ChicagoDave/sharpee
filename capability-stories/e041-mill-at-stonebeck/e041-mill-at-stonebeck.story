@@ -82,13 +82,19 @@ define trait belt
     phrase belt-driving when it is driving
     phrase belt-idling when it is idling
 
-  on the player touching, taking, pushing, pulling, throwing
-    refuse when it is driving: belt-by-hand
+  on the player touching, taking, pushing, pulling, throwing while it is driving
+    refuse belt-by-hand
+
+  on the player touching, taking, pushing, pulling, throwing while it is not driving
     refuse belt-wants-pole
 
-  on the player shifting
-    the player must have the belt pole: belt-needs-pole
-    refuse when gathered: belt-jammed
+  on the player shifting while not the player has the belt pole
+    refuse belt-needs-pole
+
+  on the player shifting while gathered
+    refuse belt-jammed
+
+  on the player shifting while not gathered
     select on its state
       when driving
         change it to idling
@@ -117,11 +123,11 @@ define trait meeting-record
 define trait iron-weight
   states, reversible: aside, aboard
 
-  on the player taking
-    refuse when Old Tull is minding: tull-minds
+  on the player taking while Old Tull is minding
+    refuse tull-minds
 
-  on the player inserting, giving, showing, dropping, throwing
-    refuse when Old Tull is minding: tull-minds
+  on the player inserting, giving, showing, dropping, throwing while Old Tull is minding
+    refuse tull-minds
 
   after the player taking, inserting
     set the great wheel's turns to 0
@@ -152,8 +158,10 @@ define trait trip-gear
     win joss-saved when stopped
 
 define trait lamp-gear
-  on the player using
-    refuse when it is lit: lantern-lit-already
+  on the player using while it is lit
+    refuse lantern-lit-already
+
+  on the player using while it is not lit
     change it to lit
     phrase lantern-lit
 
@@ -162,18 +170,24 @@ define trait pole-gear
     phrase pole-how
 
 define trait proud
-  on the player accusing
-    refuse when Mr Royd is promised: royd-past-that
+  on the player accusing while Mr Royd is promised
+    refuse royd-past-that
+
+  on the player accusing while Mr Royd is not promised
     change Mr Royd to stiff
     phrase royd-accused
 
 define trait caught-child
-  on the player rescuing
-    refuse when not-caught: joss-not-caught
+  on the player rescuing while not-caught
+    refuse joss-not-caught
+
+  on the player rescuing while not not-caught
     refuse joss-held
 
-  on the player pulling, taking, touching
-    refuse when not-caught: joss-let-be
+  on the player pulling, taking, touching while not-caught
+    refuse joss-let-be
+
+  on the player pulling, taking, touching while not not-caught
     refuse joss-held
 
 define condition not-caught: not gathered
@@ -194,15 +208,21 @@ define action comparing
     check the item against the other
   the item must be reachable
   the other must be reachable
-  the item must be a record: nothing-to-compare
-  the other must be a record: nothing-to-compare
-  phrase slips-on-high-water when (the item is a belt-record and the other is a water-record) or (the item is a water-record and the other is a belt-record)
-  change the belt book to matched when (the item is a belt-record and the other is a water-record) or (the item is a water-record and the other is a belt-record)
-  phrase hurts-on-high-water when (the item is a hurt-record and the other is a water-record) or (the item is a water-record and the other is a hurt-record)
-  change the accident book to matched when (the item is a hurt-record and the other is a water-record) or (the item is a water-record and the other is a hurt-record)
-  phrase slips-and-hurts when (the item is a hurt-record and the other is a belt-record) or (the item is a belt-record and the other is a hurt-record)
-  phrase slips-and-meetings when (the item is a meeting-record and the other is a belt-record) or (the item is a belt-record and the other is a meeting-record)
-  phrase meetings-and-others when (the item is a meeting-record and the other is a water-record) or (the item is a water-record and the other is a meeting-record) or (the item is a meeting-record and the other is a hurt-record) or (the item is a hurt-record and the other is a meeting-record)
+
+  on the player comparing while the item is not a record
+    refuse nothing-to-compare
+
+  on the player comparing while the other is not a record
+    refuse nothing-to-compare
+
+  on the player comparing while the other is a record
+    phrase slips-on-high-water when (the item is a belt-record and the other is a water-record) or (the item is a water-record and the other is a belt-record)
+    change the belt book to matched when (the item is a belt-record and the other is a water-record) or (the item is a water-record and the other is a belt-record)
+    phrase hurts-on-high-water when (the item is a hurt-record and the other is a water-record) or (the item is a water-record and the other is a hurt-record)
+    change the accident book to matched when (the item is a hurt-record and the other is a water-record) or (the item is a water-record and the other is a hurt-record)
+    phrase slips-and-hurts when (the item is a hurt-record and the other is a belt-record) or (the item is a belt-record and the other is a hurt-record)
+    phrase slips-and-meetings when (the item is a meeting-record and the other is a belt-record) or (the item is a belt-record and the other is a meeting-record)
+    phrase meetings-and-others when (the item is a meeting-record and the other is a water-record) or (the item is a water-record and the other is a meeting-record) or (the item is a meeting-record and the other is a hurt-record) or (the item is a hurt-record and the other is a meeting-record)
 
 define action accusing
   grammar
@@ -386,10 +406,16 @@ create a drawing aka plan
   on the player giving to Mr Royd
     refuse royd-will-not-hold
 
-  on the player showing to Mr Royd
-    refuse when Mr Royd is stiff: royd-shut
-    refuse when Mr Royd is promised: royd-rail-done
-    refuse when puzzled: royd-drawing-why
+  on the player showing to Mr Royd while Mr Royd is stiff
+    refuse royd-shut
+
+  on the player showing to Mr Royd while Mr Royd is promised
+    refuse royd-rail-done
+
+  on the player showing to Mr Royd while puzzled
+    refuse royd-drawing-why
+
+  on the player showing to Mr Royd while not puzzled
     change Mr Royd to promised
     phrase royd-promises
 
@@ -610,8 +636,10 @@ create some bales aka bale, wool, raw wool, fleece
 
   Raw fleece, sewn up in sacking. One bale by the wall stands a hand's breadth further out than its neighbours.
 
-  on the player searching, looking_under, pushing, pulling
-    refuse when the bales is searched: bales-empty
+  on the player searching, looking_under, pushing, pulling while the bales is searched
+    refuse bales-empty
+
+  on the player searching, looking_under, pushing, pulling while the bales is not searched
     move the accident book to the Wool Loft
     change the bales to searched
     phrase book-found
@@ -768,8 +796,10 @@ create Mr Royd aka royd, owner, master
 
   A man of fifty in a good black coat, sitting very straight. He has his father's jaw, and he knows that you have looked at the portrait.
 
-  on the player showing the accident book
-    refuse when Mr Royd is promised: royd-past-that
+  on the player showing the accident book while Mr Royd is promised
+    refuse royd-past-that
+
+  on the player showing the accident book while Mr Royd is not promised
     change Mr Royd to stiff
     phrase royd-accused
 

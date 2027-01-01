@@ -88,7 +88,7 @@
 
 import { typesUndo, type GameLoadRequest } from './game-load-request.js';
 import { captureForkSave, restoreForkSave, type ForkSave, type ForkSaveEngine } from './fork-save.js';
-import { clauseHeadWordsOf, clauseOrdinalOf, expandReadings, lowerParts, samePatternShape, spokenClauseHead, timerKeysFor, type IRCondition, type IRStatement, type IRValue, type Span, type StoryIR } from '@sharpee/chord';
+import { clauseHeadWordsOf, clausesBeside, clauseOrdinalOf, expandReadings, lowerParts, samePatternShape, spokenClauseHead, timerKeysFor, type IRCondition, type IRStatement, type IRValue, type Span, type StoryIR } from '@sharpee/chord';
 import { collectClauseBranches, type BranchClause, type BranchPrecondition, type ClauseBranch } from '@sharpee/world-index';
 import { arrange, CHORD_GONE_PREFIX, CHORD_IR_ID_ATTRIBUTE, CHORD_STATE_PREFIX, counterKey, parsePin, PLATFORM_STATE_READS } from '@sharpee/story-loader';
 import { evaluateStateExpression, runCommand, type AssertionResult, type TestEventInfo, type TranscriptCommand } from '@sharpee/transcript-tester';
@@ -400,7 +400,7 @@ export function planBranch(
   branches: ClauseBranch[],
   actionPatterns: ActionPatterns
 ): DerivedPlan {
-  const siblings = branches.filter((candidate) => sameClause(candidate, branch));
+  const siblings = branches.filter((candidate) => sameBlock(candidate, branch));
   const terms: ArrangeTerm[] = [];
   const intercepting = interceptingGuards(branch, branches);
   if ('intercepted' in intercepting) {
@@ -421,7 +421,11 @@ export function planBranch(
   for (const precondition of [...answeredActionGuards(branch, branches), ...intercepting.guards, ...siblingClauseGuards(branch, branches), ...branch.precondition]) {
     const mapped = preconditionTerms(precondition, { ir, subject: branch.subject, reading: false, expanding: [], clause: branch.clause });
     if ('shape' in mapped) return { kind: 'skip', shape: mapped.shape, detail: mapped.detail };
-    terms.push(...mapped.terms);
+    // A clause's own `while` is often the opposite of the one above it, which
+    // says the same thing twice: each thing is arranged once.
+    for (const term of mapped.terms) {
+      if (!terms.some((known) => JSON.stringify(known) === JSON.stringify(term))) terms.push(term);
+    }
   }
 
   const claims: ClaimPlan[] = [];
@@ -547,10 +551,9 @@ export function planBranch(
 /**
  * For an `after` clause, what every `on` clause intercepting the same
  * action on the same subject needs in order to let the action through: the
- * guard of each refused leaf — its last precondition, the condition that
- * fires that refusal — flipped so it does NOT fire (a `refuse when` guard
- * must fail; a `must` requirement must hold). An `on` clause that refuses
- * unconditionally intercepts every firing, and the reaction can never run.
+ * `while` of each refusing clause — its last precondition — flipped so it
+ * does NOT fire. An `on` clause that refuses with no `while` intercepts
+ * every firing, and the reaction can never run.
  */
 function interceptingGuards(branch: ClauseBranch, branches: ClauseBranch[]): { guards: BranchPrecondition[] } | { intercepted: string } {
   if (branch.clause.kind !== 'on' || branch.clause.clauseKind !== 'after') return { guards: [] };
@@ -568,11 +571,9 @@ function interceptingGuards(branch: ClauseBranch, branches: ClauseBranch[]): { g
     if (candidate.clause.counterpart !== undefined && candidate.clause.counterpart !== branch.clause.counterpart) continue;
     if (candidate.leaf.kind === 'refused') {
       const own = candidate.precondition[candidate.precondition.length - 1];
-      if (own?.kind === 'condition') guards.push({ kind: 'condition', condition: own.condition, holds: !own.holds });
-      continue;
+      if (own?.kind !== 'condition') return { intercepted: candidate.leaf.phraseKey };
+      guards.push({ kind: 'condition', condition: own.condition, holds: !own.holds });
     }
-    const refusal = candidate.effects.find((effect) => effect.kind === 'refuse' && !('stmtWhen' in effect && effect.stmtWhen));
-    if (refusal && refusal.kind === 'refuse') return { intercepted: refusal.phraseKey };
   }
   return { guards };
 }
@@ -586,8 +587,8 @@ function interceptingGuards(branch: ClauseBranch, branches: ClauseBranch[]): { g
  * clauses — its last precondition — is flipped so it does NOT fire, as
  * `interceptingGuards` flips them for an `after` clause.
  *
- * The branch's own clause is excluded: its guards are the branch's own
- * precondition. A sibling that refuses unconditionally contributes nothing
+ * The branch's own block is excluded: of its clauses only one answers, and
+ * the ones above this are already in the branch's precondition. A sibling that refuses unconditionally contributes nothing
  * here; whether it or the branch's clause answers first is the loader's
  * ordering, which the run itself shows.
  *
@@ -600,7 +601,7 @@ function siblingClauseGuards(branch: ClauseBranch, branches: ClauseBranch[]): Br
   const action = branch.clause.action;
   const guards: BranchPrecondition[] = [];
   for (const candidate of branches) {
-    if (candidate.subject !== branch.subject || sameClause(candidate, branch)) continue;
+    if (candidate.subject !== branch.subject || sameBlock(candidate, branch)) continue;
     if (candidate.clause.kind !== 'on' || candidate.clause.clauseKind !== 'on' || candidate.clause.action !== action) continue;
     // A tailed refusal answers only its own value or counterpart (ADR-371
     // D4, ADR-372 D1), as in `interceptingGuards`.
@@ -615,10 +616,10 @@ function siblingClauseGuards(branch: ClauseBranch, branches: ClauseBranch[]): Br
 
 /**
  * For an `on` or `after` clause answering a story action, what that
- * `define action` needs in order to reach the clause at all: the loader runs
- * the action's `refuse when` ladder and its `must` lines before any clause
- * answers, so the guard of each of the action's refused leaves — its last
- * precondition — is flipped so it does NOT fire (GH #714's sibling, #715).
+ * `define action` needs in order to reach the clause at all: the loader asks
+ * the action's own clauses before any other answers, so the `while` of each
+ * that refuses — its last precondition — is flipped so it does NOT fire
+ * (GH #714's sibling, #715).
  * A `without` refusal is absent: it fires on the command's shape, which the
  * typed command already settles. A standard action has no enumerated
  * branches of its own, so it contributes nothing here; its flag
@@ -1360,9 +1361,16 @@ async function vocabularyOf(loadGame: DerivedRowStart): Promise<ActionPatterns> 
   return (actionId) => provider.getActionPatterns(actionId);
 }
 
-/** Whether two records are leaves of the same clause on the same subject. */
-function sameClause(a: ClauseBranch, b: ClauseBranch): boolean {
-  return a.subject === b.subject && JSON.stringify(a.owner) === JSON.stringify(b.owner) && JSON.stringify(a.clause) === JSON.stringify(b.clause);
+/**
+ * Whether two records answer one act from one block, so that only one of them
+ * does: leaves of one clause, or of two clauses beside each other.
+ */
+function sameBlock(a: ClauseBranch, b: ClauseBranch): boolean {
+  if (a.subject !== b.subject || JSON.stringify(a.owner) !== JSON.stringify(b.owner)) return false;
+  if (a.clause.kind === 'on' && b.clause.kind === 'on') {
+    return JSON.stringify(a.clause.root) === JSON.stringify(b.clause.root) && (a.clause.id === b.clause.id || clausesBeside(a.clause, b.clause));
+  }
+  return JSON.stringify(a.clause) === JSON.stringify(b.clause);
 }
 
 /**
@@ -1511,8 +1519,9 @@ export async function runDerivedBranch(
     const intercepts = (irId: string): boolean =>
       action !== null &&
       branches.some((other) => other.subject === irId && other.clause.kind === 'on' && other.command.kind === 'action' && other.command.action === action);
+    const answeredByName = namedByOthers(branch, branches);
     for (const filler of plan.command.fillers ?? []) {
-      const chosen = chooseFiller(filler, plan, ir, world, reachTarget, intercepts);
+      const chosen = chooseFiller(filler, plan, ir, world, reachTarget, intercepts, answeredByName);
       if ('shape' in chosen) return { ...base, status: 'skipped', shape: chosen.shape, detail: chosen.detail, arranged };
       if ('omit' in chosen) {
         input = input!.replace(new RegExp(`\\s+\\w+\\s+${filler.token.replace(/[[\]]/g, '\\$&')}$`), '').trim();
@@ -1865,6 +1874,28 @@ function typedPhrase(world: DerivedWorld, entityId: string): { phrase: string } 
   return { shape: 'name-ambiguous', detail: `every name of ${target.name} is another's in sight: ${colliders.join('; ')}` };
 }
 
+/**
+ * The things a clause's test may not use for the slot the clause leaves
+ * unnamed, because a clause that names them would answer instead: one above
+ * it in the same block, or one elsewhere on the same subject that refuses.
+ * These are the clauses whose `while` is not arranged, in the enumerator and
+ * in `interceptingGuards` and `siblingClauseGuards`.
+ *
+ * @returns their IR ids; empty when the clause names its other thing itself
+ */
+function namedByOthers(branch: ClauseBranch, branches: ClauseBranch[]): ReadonlySet<string> {
+  const names = new Set<string>();
+  const own = branch.clause;
+  if (own.kind !== 'on' || own.counterpart !== undefined) return names;
+  const at = branches.indexOf(branch);
+  branches.forEach((other, index) => {
+    if (other.subject !== branch.subject || other.clause.kind !== 'on' || other.clause.action !== own.action || other.clause.counterpart === undefined) return;
+    const answersFirst = sameBlock(other, branch) ? index < at : other.clause.clauseKind === 'on' && other.leaf.kind === 'refused';
+    if (answersFirst) names.add(other.clause.counterpart);
+  });
+  return names;
+}
+
 /** The IR id of a world entity, when the loader stamped one. */
 function irIdOf(entity: DerivedEntity): string | undefined {
   const irId = entity.attributes[CHORD_IR_ID_ATTRIBUTE];
@@ -1880,6 +1911,8 @@ function irIdOf(entity: DerivedEntity): string | undefined {
  * Deterministic: world order for what is held or present, declaration order
  * for who is brought.
  *
+ * @param answeredByName what may not fill the slot, since another clause
+ *   names it and would answer instead
  * @returns the IR id, the name to type, and the expressions to arrange
  *   first; or the shape of a slot nothing fills
  */
@@ -1889,7 +1922,8 @@ function chooseFiller(
   ir: StoryIR,
   world: DerivedWorld,
   subject: string | null,
-  intercepts: (irId: string) => boolean
+  intercepts: (irId: string) => boolean,
+  answeredByName: ReadonlySet<string>
 ): { entity: string; name: string; expressions: string[] } | { omit: true } | { shape: string; detail: string } {
   const player = world.playerCharacter;
   const named = (irId: string): string => entityName(ir, irId) ?? irId;
@@ -1935,33 +1969,34 @@ function chooseFiller(
     const candidates: string[] = [];
     for (const term of plan.arrange) {
       const held = term.kind === 'pin' && term.mustHold ? /^player\.inventory contains (\S+)$/.exec(term.expression) : null;
-      if (held && held[1] !== subject) candidates.push(held[1]);
+      if (held && held[1] !== subject && !answeredByName.has(held[1])) candidates.push(held[1]);
     }
     for (const entity of world.getAllEntities()) {
       const irId = irIdOf(entity);
-      if (irId !== undefined && irId !== subject && entity.get('actor') === undefined && world.getLocation(entity.id) === player.id) {
+      if (irId !== undefined && irId !== subject && !answeredByName.has(irId) && entity.get('actor') === undefined && world.getLocation(entity.id) === player.id) {
         candidates.push(irId);
       }
     }
     const chosen = candidates.find((irId) => !intercepts(irId)) ?? candidates[0];
     if (chosen !== undefined) return { entity: chosen, name: named(chosen), expressions: [] };
-    return { shape: 'object-unreachable', detail: 'nothing fills [something]: the player holds nothing and no precondition names an item' };
+    return { shape: 'object-unreachable', detail: `nothing fills [something]: the player holds nothing${answeredByName.size > 0 ? ' that no other clause names' : ''} and no precondition names an item` };
   }
 
   const room = world.getContainingRoom(player.id);
   if (!room) return { shape: 'player-offstage', detail: 'the player is in no room' };
   for (const entity of world.getAllEntities()) {
     const irId = irIdOf(entity);
-    if (irId !== undefined && irId !== subject && entity.id !== player.id && entity.get('actor') !== undefined && world.getContainingRoom(entity.id)?.id === room.id) {
+    if (irId !== undefined && irId !== subject && !answeredByName.has(irId) && entity.id !== player.id && entity.get('actor') !== undefined && world.getContainingRoom(entity.id)?.id === room.id) {
       return { entity: irId, name: named(irId), expressions: [] };
     }
   }
   const playerIrId = irIdOf(player);
   for (const entity of ir.entities) {
-    if (entity.id !== subject && entity.id !== playerIrId && isPerson(ir, entity.id) && worldIdOf(world, entity.id) !== undefined) {
+    if (entity.id !== subject && !answeredByName.has(entity.id) && entity.id !== playerIrId && isPerson(ir, entity.id) && worldIdOf(world, entity.id) !== undefined) {
       return { entity: entity.id, name: named(entity.id), expressions: [`${entity.id}.location = ${room.id}`] };
     }
   }
+  if (answeredByName.size > 0) return { shape: 'object-unreachable', detail: 'nothing fills [someone]: another clause names each person who could' };
   return { shape: 'object-unreachable', detail: 'nothing fills [someone]: no person stands in the room and the story declares no other' };
 }
 

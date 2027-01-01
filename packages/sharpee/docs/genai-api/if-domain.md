@@ -3439,6 +3439,12 @@ export interface NounPhrase extends PhraseBase {
     /** Suppresses the article when true. */
     properName?: boolean;
     articleType: 'indefinite' | 'definite' | 'some' | 'none';
+    /**
+     * The indefinite article the author wrote before this name ("a ukulele").
+     * The Assembler prints it in place of its own choice, unless an adjective
+     * stands between the two. Unset when nobody wrote one.
+     */
+    writtenArticle?: string;
     /** Author override for irregular plurals. */
     pluralForm?: string;
     /** Last-mentioned tracking → `Pronoun` resolution (ADR-197). */
@@ -3486,7 +3492,8 @@ export interface Empty {
  * `lemma` is the 3rd-person-singular surface the author types ('is','was',
  * 'has','opens'); the agreed (plural / person-marked) form is the Assembler's
  * Agreement authority to compute — NO conjugation strings live here, exactly as
- * `NounPhrase` carries `articleType` and never the a/an surface.
+ * `NounPhrase` carries `articleType`, and an a/an surface only when the author
+ * wrote one (`writtenArticle`).
  */
 export interface Verb extends PhraseBase {
     kind: 'verb';

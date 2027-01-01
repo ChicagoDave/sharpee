@@ -36,9 +36,11 @@ story
 ## that he has the clock, and that he has the tools he may need for it.
 
 define trait tramcar
-  on the player entering
-    the player must have the clock: not-without-the-clock
-    the player must have the tool roll: not-without-the-tools
+  on the player entering while not the player has the clock
+    refuse not-without-the-clock
+
+  on the player entering while not the player has the tool roll
+    refuse not-without-the-tools
 
 ## The clock's temper: it will bear being carried and nothing else.
 
@@ -112,8 +114,8 @@ create a carrying case aka case, box
   clock sits in the left side of it. The right side is empty, for the
   weights that went missing before the war.
 
-  on the player dropping
-    refuse when the mantel clock is in the carrying case: never-tip-it
+  on the player dropping while the mantel clock is in the carrying case
+    refuse never-tip-it
 
 create a tool roll aka tools, roll
   a thing, singular
@@ -496,8 +498,8 @@ define condition halt-over: university-halt has expired
 define sound car-bell
 
 define trait ticketed
-  on the player entering
-    refuse when the transfer is zone-one: crabbe-bars-the-way
+  on the player entering while the transfer is zone-one
+    refuse crabbe-bars-the-way
 
 define sequence the nine's timetable
   at turn 24
@@ -634,13 +636,19 @@ define action mending
   grammar
     mend or repair or fix or regulate the target
   the target must be visible
-  the player must have the tool roll: no-tools
   otherwise refuse not-broken
 
+  on the player mending while not the player has the tool roll
+    refuse no-tools
+
 define trait mendable
-  on the player mending
-    the player must have it: in-his-hands-first
-    refuse when it is right: not-broken
+  on the player mending while not the player has it
+    refuse in-his-hands-first
+
+  on the player mending while it is right
+    refuse not-broken
+
+  on the player mending while it is not right
     change it to right
     phrase watch-mended
 
@@ -859,18 +867,26 @@ define action telephoning
     use [the] telephone or phone
     lift [the] telephone or phone or receiver
     telephone or phone or ring or call [the] dispatcher or oyelaran
-  the player must be in the Mill Road: no-telephone-here
-  move Dispatcher Oyelaran to the Mill Road
-  change the telephone to connected
-  phrase line-opens
+
+  on the player telephoning while the player is not in the Mill Road
+    refuse no-telephone-here
+
+  on the player telephoning while the player is in the Mill Road
+    move Dispatcher Oyelaran to the Mill Road
+    change the telephone to connected
+    phrase line-opens
 
 define action hanging-up
   grammar
     hang up [the] [telephone]
-  the telephone must be connected: not-on-the-line
-  change the telephone to hung-up
-  move Dispatcher Oyelaran to the Control Room
-  phrase line-closes
+
+  on the player hanging-up while the telephone is not connected
+    refuse not-on-the-line
+
+  on the player hanging-up while the telephone is connected
+    change the telephone to hung-up
+    move Dispatcher Oyelaran to the Control Room
+    phrase line-closes
 
 ## The dispatcher's word takes three turns to reach the barn.
 
@@ -900,9 +916,11 @@ create a number twelve aka twelve, tram, car
     stop the number twelve when the number twelve is under way
 
 define trait last-car
-  on the player entering
-    refuse when it is shedded and the number twelve is at the Car Barn: barn-dark
-    refuse when the number twelve is under way: going-too-fast
+  on the player entering while it is shedded and the number twelve is at the Car Barn
+    refuse barn-dark
+
+  on the player entering while the number twelve is under way
+    refuse going-too-fast
 
 define sequence the twelve's timetable
   at turn 100

@@ -28,9 +28,13 @@ define trait bandsman
     phrase motion-stops with stopper = it when it is not coupled
     change the test crank to stalled when it is not coupled
 
-  on the player coupling
-    refuse when it is coupled: already-coupled
-    refuse when it is bare: nothing-to-couple
+  on the player coupling while it is coupled
+    refuse already-coupled
+
+  on the player coupling while it is bare
+    refuse nothing-to-couple
+
+  on the player coupling while it is not bare
     change it to coupled
     raise mended by 1
     phrase couples
@@ -44,9 +48,13 @@ define trait cogged
   data
     gauge: entity
 
-  on the player fitting
-    refuse when it is coupled: already-coupled
-    refuse when the part is not its gauge: will-not-mesh
+  on the player fitting while it is coupled
+    refuse already-coupled
+
+  on the player fitting while the part is not its gauge
+    refuse will-not-mesh
+
+  on the player fitting while the part is its gauge
     remove the part
     change it to coupled
     raise mended by 1
@@ -61,10 +69,16 @@ define trait one-armed
     award line-turns
     phrase motion-arrives
 
-  on the player fitting
-    refuse when it is coupled: already-coupled
-    refuse when the part is not the conductor's arm: not-an-arm
-    the player must have the screwdriver: arm-needs-screws
+  on the player fitting while it is coupled
+    refuse already-coupled
+
+  on the player fitting while the part is not the conductor's arm
+    refuse not-an-arm
+
+  on the player fitting while not the player has the screwdriver
+    refuse arm-needs-screws
+
+  on the player fitting while the player has the screwdriver
     remove the part
     change it to coupled
     raise mended by 1
@@ -359,8 +373,8 @@ create a spinning top aka top, toy
 
   A tin top, striped red and yellow, with a brass tip. It hums when it spins. Any boy would want it.
 
-  on the player giving
-    refuse when Jem is not here: keep-hold
+  on the player giving while Jem is not here
+    refuse keep-hold
 
 create the Dressing Room
   a room
@@ -464,16 +478,20 @@ define trait tunable
     phrase pipe-true with pipe = it when fork-rings and it is in-tune
     phrase pipe-sharp with pipe = it when fork-rings and it is sharp
 
-  on the player raising
-    refuse when it is sharp: collar-at-top
+  on the player raising while it is sharp
+    refuse collar-at-top
+
+  on the player raising while it is not sharp
     change it to sharp when it is in-tune
     change it to in-tune when it is flat
     change it to flat when it is low
     award pipes-in-tune when pipes-true
     phrase pipe-raised with pipe = it
 
-  on the player lowering
-    refuse when it is low: collar-at-bottom
+  on the player lowering while it is low
+    refuse collar-at-bottom
+
+  on the player lowering while it is not low
     change it to low when it is flat
     change it to flat when it is in-tune
     change it to in-tune when it is sharp
@@ -529,8 +547,10 @@ create a tuning fork aka fork
 
   Two steel prongs on a stem, stamped with a tiny heron. STRIKE it and it will give you the true note for a little while.
 
-  on the player attacking
-    the player must have the tuning fork: fork-not-in-hand
+  on the player attacking while not the player has the tuning fork
+    refuse fork-not-in-hand
+
+  on the player attacking while the player has the tuning fork
     restart ring
     play sound fork-note
     phrase fork-struck
@@ -595,8 +615,10 @@ create a tune drum aka drum, holes
   phrase detail while filled is 4:
     All four holes are filled.
 
-  on the player turning
-    refuse when filled is less than 4: drum-wants-pins
+  on the player turning while filled is less than 4
+    refuse drum-wants-pins
+
+  on the player turning while not filled is less than 4
     phrase drum-true when right is 4
     phrase drum-false when right is less than 4
     change the tune drum to pinned when right is 4
@@ -790,8 +812,8 @@ create a clockwork nightingale aka nightingale, bird
 
   A bird of blue enamel on a silver twig, with a maker's plate that says ZOLLER. Its beak opens when you tilt it. It was made to be stared at.
 
-  on the player giving
-    refuse when Miss Lark is not here: keep-hold
+  on the player giving while Miss Lark is not here
+    refuse keep-hold
 
 create the Gods aka gallery, balcony
   a room
@@ -848,10 +870,16 @@ create the Spring Room
   The mainspring of the whole orchestra fills this room: forty yards of blue steel, coiled in an iron cage. A square peg sticks out of its hub, and beside it there is a starting lever. The way out is south.
 
 define trait windable
-  on the player winding
-    refuse when preparing: spring-is-tight
-    refuse when the story is overture: ratchet-is-loud
-    the player must have the winding key: wants-the-key
+  on the player winding while preparing
+    refuse spring-is-tight
+
+  on the player winding while the story is overture
+    refuse ratchet-is-loud
+
+  on the player winding while not the player has the winding key
+    refuse wants-the-key
+
+  on the player winding while the player has the winding key
     raise windings by 1
     phrase wind-one when windings is 1
     phrase wind-two when windings is 2
@@ -881,12 +909,22 @@ create a starting lever aka lever, knob, plate
 
   A lever with a red knob. PULL TO BEGIN, says the plate. The paint on the wall behind it adds: ONCE BEGUN, WIND AGAIN IN THE APPLAUSE.
 
-  on the player pulling
-    the story must be preparing: already-begun
-    the test crank must be running: line-not-ready
-    the tune drum must be pinned: drum-not-ready
-    refuse when any untuned-pipe: pipes-not-ready
-    the player must have the winding key: key-not-ready
+  on the player pulling while the story is not preparing
+    refuse already-begun
+
+  on the player pulling while the test crank is not running
+    refuse line-not-ready
+
+  on the player pulling while the tune drum is not pinned
+    refuse drum-not-ready
+
+  on the player pulling while any untuned-pipe
+    refuse pipes-not-ready
+
+  on the player pulling while not the player has the winding key
+    refuse key-not-ready
+
+  on the player pulling while the player has the winding key
     phrase lever-goes-over
 
 create a winding key
@@ -967,8 +1005,8 @@ create a letter
 
   A sheet of violet paper with a lark at the top. It is worth reading.
 
-  on the player giving
-    refuse when Mr Tibbet is not here: keep-hold
+  on the player giving while Mr Tibbet is not here
+    refuse keep-hold
 
 create Ness Cordery aka me
   a person
@@ -996,13 +1034,15 @@ create Mr Tibbet aka tibbet, doorkeeper, keeper
 
   An old man in a muffler, with a pencil behind each ear. He does everything once, slowly, and correctly.
 
-  on the player showing the letter
-    refuse when the player has the iron key: tibbet-knows-you
+  on the player showing the letter while the player has the iron key
+    refuse tibbet-knows-you
+
+  on the player showing the letter while not the player has the iron key
     move the iron key to the player
     phrase tibbet-reads
 
-  on the player giving the letter
-    refuse when the player has the iron key: tibbet-knows-you
+  on the player giving the letter while the player has the iron key
+    refuse tibbet-knows-you
 
   after the player giving the letter
     move the letter to the player
@@ -1024,8 +1064,9 @@ define topics for Mr Tibbet
   about "jem": phrase tibbet-jem
   about "madame orsini", "orsini": phrase tibbet-orsini
   about "the players", "the orchestra", "tonight", "the show": phrase tibbet-players
-  about "the arm", "the conductor":
-    refuse when arm-traded: tibbet-arm-out
+  about "the arm", "the conductor" while arm-traded:
+    refuse tibbet-arm-out
+  about "the arm", "the conductor" while not arm-traded:
     phrase tibbet-arm
 
 create Herr Zoller aka zoller, builder
@@ -1093,18 +1134,22 @@ define topics for Herr Zoller
     phrase zoller-players-glad when Herr Zoller is glad
   about "the harpist": phrase zoller-harpist
   about "the conductor", "lotte", "his sister", "the waltz", "the tune": phrase lotte-after
-  about "the cogs", "the cog", "the trombonist", "the violinist":
-    refuse when Jem is honest: zoller-cogs-back
+  about "the cogs", "the cog", "the trombonist", "the violinist" while Jem is honest:
+    refuse zoller-cogs-back
+  about "the cogs", "the cog", "the trombonist", "the violinist" while Jem is not honest:
     phrase zoller-cogs
   about "the flautist", "the cellist", "the coupling", "the couplings": phrase zoller-couplings
-  about "the arm", "his arm", "the glass case":
-    refuse when arm-traded: zoller-arm-out
+  about "the arm", "his arm", "the glass case" while arm-traded:
+    refuse zoller-arm-out
+  about "the arm", "his arm", "the glass case" while not arm-traded:
     phrase zoller-arm
-  about "the drum", "the pins", "the drum room":
-    refuse when the tune drum is pinned: zoller-drum-done
+  about "the drum", "the pins", "the drum room" while the tune drum is pinned:
+    refuse zoller-drum-done
+  about "the drum", "the pins", "the drum room" while the tune drum is not pinned:
     phrase zoller-drum
-  about "the pipes", "the organ":
-    refuse when pipes-true: zoller-pipes-done
+  about "the pipes", "the organ" while pipes-true:
+    refuse zoller-pipes-done
+  about "the pipes", "the organ" while not pipes-true:
     phrase zoller-pipes
   about "the spring", "the key", "the winding key", "the applause", "the lever": phrase zoller-spring
   about "miss lark", "lark": phrase zoller-lark
@@ -1158,9 +1203,13 @@ define trait needed-tonight
     refuse keep-hold
 
 define trait showpiece
-  on the player demanding
-    refuse when the player has the conductor's arm: have-the-arm
-    refuse when Miss Lark is not here: demand-nothing
+  on the player demanding while the player has the conductor's arm
+    refuse have-the-arm
+
+  on the player demanding while Miss Lark is not here
+    refuse demand-nothing
+
+  on the player demanding while Miss Lark is here
     change Miss Lark to offended
     phrase lark-digs-in
 
@@ -1192,8 +1241,8 @@ create Miss Lark aka lark, impresario
     raise tickets by 2
     phrase lark-sells when Miss Lark is here
 
-  on the player giving the clockwork nightingale
-    refuse when Miss Lark is offended: lark-still-cross
+  on the player giving the clockwork nightingale while Miss Lark is offended
+    refuse lark-still-cross
 
   after the player giving the clockwork nightingale
     change the glass case to open
@@ -1205,9 +1254,13 @@ create Miss Lark aka lark, impresario
   on the player showing the clockwork nightingale
     refuse lark-eyes-the-bird
 
-  on the player asking_for the conductor's arm
-    refuse when Miss Lark is offended: lark-still-cross
-    refuse when Miss Lark is brisk: lark-busy
+  on the player asking_for the conductor's arm while Miss Lark is offended
+    refuse lark-still-cross
+
+  on the player asking_for the conductor's arm while Miss Lark is brisk
+    refuse lark-busy
+
+  on the player asking_for the conductor's arm while Miss Lark is not brisk
     refuse lark-names-it
 
   on the player saying_sorry
@@ -1221,8 +1274,9 @@ define greetings for Miss Lark
   on return: phrase lark-again
 
 define topics for Miss Lark
-  about "the arm", "his arm", "the glass case", "the conductor", "the case":
-    refuse when arm-traded: lark-has-traded
+  about "the arm", "his arm", "the glass case", "the conductor", "the case" while arm-traded:
+    refuse lark-has-traded
+  about "the arm", "his arm", "the glass case", "the conductor", "the case" while not arm-traded:
     phrase lark-still-cross when Miss Lark is offended
     phrase lark-busy when Miss Lark is brisk
     phrase lark-names-it when Miss Lark is softened
@@ -1232,13 +1286,16 @@ define topics for Miss Lark
   about "madame orsini", "orsini": phrase lark-orsini
   about "mr tibbet", "tibbet": phrase lark-tibbet
   about "the players", "the orchestra": phrase lark-players
-  about "the nightingale":
-    refuse when arm-traded: lark-has-traded
+  about "the nightingale" while arm-traded:
+    refuse lark-has-traded
+  about "the nightingale" while not arm-traded:
     phrase lark-names-it
 
 define trait easily-frightened
-  on the player threatening
-    refuse when Jem is honest: jem-hurt
+  on the player threatening while Jem is honest
+    refuse jem-hurt
+
+  on the player threatening while Jem is not honest
     change Jem to sulking
     restart Jem's sulk
     phrase jem-clams-up
@@ -1263,8 +1320,8 @@ create Jem aka boy, call boy
 
   The call boy: twelve years old, with a cap too big for him and a jacket pocket that clinks.
 
-  on the player giving the spinning top
-    refuse when Jem is honest: jem-keep-it
+  on the player giving the spinning top while Jem is honest
+    refuse jem-keep-it
 
   after the player giving the spinning top
     move the large cog to the player
@@ -1313,24 +1370,30 @@ define greetings for Jem
 define condition jem-untroubled: Jem's weight is 0
 
 define topics for Jem
-  about "the cogs", "the cog", "his pocket", "the pocket":
-    refuse when Jem is sulking: jem-sulks
-    refuse when Jem is honest: jem-all-given
+  about "the cogs", "the cog", "his pocket", "the pocket" while Jem is sulking:
+    refuse jem-sulks
+  about "the cogs", "the cog", "his pocket", "the pocket" while Jem is honest:
+    refuse jem-all-given
+  about "the cogs", "the cog", "his pocket", "the pocket" while Jem is not honest:
     phrase jem-denies when jem-untroubled
     phrase jem-wavers when not jem-untroubled
     raise Jem's weight by 1
-  about "the players", "the orchestra", "the harpist", "the trombonist", "the violinist", "the conductor":
-    refuse when Jem is sulking: jem-sulks
+  about "the players", "the orchestra", "the harpist", "the trombonist", "the violinist", "the conductor" while Jem is sulking:
+    refuse jem-sulks
+  about "the players", "the orchestra", "the harpist", "the trombonist", "the violinist", "the conductor" while Jem is not sulking:
     phrase jem-loves-them when Jem is hiding
     phrase jem-players-after when Jem is honest
     raise Jem's weight by 1
-  about "herr zoller", "zoller":
-    refuse when Jem is sulking: jem-sulks
+  about "herr zoller", "zoller" while Jem is sulking:
+    refuse jem-sulks
+  about "herr zoller", "zoller" while Jem is not sulking:
     phrase jem-zoller
     raise Jem's weight by 1
-  about "a swap", "a trade", "a bargain", "the top", "the spinning top":
-    refuse when Jem is sulking: jem-sulks
-    refuse when Jem is honest: jem-all-given
+  about "a swap", "a trade", "a bargain", "the top", "the spinning top" while Jem is sulking:
+    refuse jem-sulks
+  about "a swap", "a trade", "a bargain", "the top", "the spinning top" while Jem is honest:
+    refuse jem-all-given
+  about "a swap", "a trade", "a bargain", "the top", "the spinning top" while Jem is not honest:
     phrase jem-might-swap
     then asks jem-bargain
   about "miss lark", "lark": phrase jem-lark
@@ -1359,12 +1422,16 @@ create Madame Orsini aka orsini, singer, madame
 
   A large, splendid woman in sea-green silk, with a throat like a column and a paper cup of honey and lemon.
 
-  on the player asking_for the tuning fork
-    refuse when the player has the tuning fork: orsini-lent-it
+  on the player asking_for the tuning fork while the player has the tuning fork
+    refuse orsini-lent-it
+
+  on the player asking_for the tuning fork while not the player has the tuning fork
     refuse orsini-what-for
 
-  on the player asking_for the song sheet
-    refuse when any untuned-pipe: orsini-not-yet
+  on the player asking_for the song sheet while any untuned-pipe
+    refuse orsini-not-yet
+
+  on the player asking_for the song sheet while no untuned-pipe
     refuse orsini-lent-it
 
   goal hear-the-pipes, high
@@ -1403,8 +1470,9 @@ define topics for Madame Orsini
     phrase orsini-go-tune when not fork-is-hers and not pipes-true
     phrase orsini-pleased when not fork-is-hers and pipes-true
     move the tuning fork to the player when fork-is-hers
-  about "the fork", "the tuning fork", "her fork":
-    refuse when the player has the tuning fork: orsini-lent-it
+  about "the fork", "the tuning fork", "her fork" while the player has the tuning fork:
+    refuse orsini-lent-it
+  about "the fork", "the tuning fork", "her fork" while not the player has the tuning fork:
     phrase orsini-what-for
     then asks what-for
   about "singing", "tonight", "the show", "the song", "the waltz":

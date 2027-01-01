@@ -24,7 +24,7 @@ export const clausesBuilder: EntityLineBuilder = {
     // ADR-388 D2: ids are assigned over the whole list, so identical heads
     // can be numbered among themselves.
     entity.onClauses = assignClauseIds(
-      context.checkDuplicateClauses(decl.onClauses, decl.name.words.join(' ').toLowerCase()).map((c) => context.buildOnClause(c, scope, id)),
+      context.checkClausesBeside(decl.onClauses.map((c) => context.buildOnClause(c, scope, id))),
       id,
     );
     if (decl.timerClauses.length > 0) {

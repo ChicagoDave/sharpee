@@ -155,8 +155,8 @@ create a charged battery
 
   A square battery with a green light on it.
 
-  on the player taking
-    refuse when the charged battery is in the handlamp: battery-stays
+  on the player taking while the charged battery is in the handlamp
+    refuse battery-stays
 
 create a lamp counter aka counter
   a supporter, singular, scenery
@@ -184,8 +184,8 @@ create a handlamp aka lamp, torch, hand lamp
   on the player dropping, throwing
     refuse keep-your-lamp
 
-  on the player emptying
-    refuse when the charged battery is in the handlamp: battery-stays
+  on the player emptying while the charged battery is in the handlamp
+    refuse battery-stays
 
 create a flat battery aka dead battery
   a thing, singular

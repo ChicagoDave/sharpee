@@ -120,9 +120,13 @@ define sound water-below
 ## A wrong way costs the whole caravan half a day.
 
 define trait pack-camel
-  on the player watering
-    the player must have the wooden bowl: no-cup-to-give
-    the wooden bowl must be full: cup-is-empty
+  on the player watering while not the player has the wooden bowl
+    refuse no-cup-to-give
+
+  on the player watering while the wooden bowl is not full
+    refuse cup-is-empty
+
+  on the player watering while the wooden bowl is full
     change the wooden bowl to empty
     change Zaynab to warmed
     raise the factor's patience by 10
@@ -443,9 +447,13 @@ create Zaynab aka water keeper, keeper
 
   A broad woman with a wooden bowl at her belt. She counts under her breath and does not stop to talk.
 
-  on the player asking_for the waterskins
-    refuse when the wooden bowl is full: zaynab-finish-that
-    refuse when the ration is poured: zaynab-no-second
+  on the player asking_for the waterskins while the wooden bowl is full
+    refuse zaynab-finish-that
+
+  on the player asking_for the waterskins while the ration is poured
+    refuse zaynab-no-second
+
+  on the player asking_for the waterskins while the ration is not poured
     change the ration to poured
     change the wooden bowl to full
     move the wooden bowl to the player
@@ -477,8 +485,10 @@ create a wooden bowl aka bowl, cup
 
   A bowl of tamarisk wood, dark with use. It holds what one person may have in one watch.
 
-  on the player drinking
-    the wooden bowl must be full: cup-is-empty
+  on the player drinking while the wooden bowl is not full
+    refuse cup-is-empty
+
+  on the player drinking while the wooden bowl is full
     change the wooden bowl to empty
     set thirst to 0
     phrase bowl-drunk
@@ -752,10 +762,16 @@ create a compass box aka brass box, box, compass
 
   A brass box as big as a loaf. Three rings turn on its lid, one inside another, and each has four words cut on it: morning, noon, evening, star.
 
-  on the player opening
-    the outer ring must be morning: rings-click
-    the middle ring must be star: rings-click
-    the inner ring must be evening: rings-click
+  on the player opening while the outer ring is not morning
+    refuse rings-click
+
+  on the player opening while the middle ring is not star
+    refuse rings-click
+
+  on the player opening while the inner ring is not evening
+    refuse rings-click
+
+  on the player opening while the inner ring is evening
     award opened
     move the paper slip to the player
     phrase box-opens
@@ -921,8 +937,10 @@ create a northern sand
 
   Sand to the north of the stone.
 
-  on the player digging
-    refuse when the northern sand is opened: already-dug
+  on the player digging while the northern sand is opened
+    refuse already-dug
+
+  on the player digging while the northern sand is not opened
     lower measures by 4 when not the sun is overhead
     phrase hole-with-nothing when not the sun is overhead
     award found-the-planks when the sun is overhead

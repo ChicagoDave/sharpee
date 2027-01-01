@@ -221,14 +221,14 @@ describe('AC-4 — repeats', () => {
     expect(d).toBeDefined();
     expect(d.message).toContain('`taking`');
     expect(d.span.column).toBeGreaterThan('  on the player taking, '.length);
-    expect(e.map((d) => d.code)).not.toContain('analysis.duplicate-clause');
+    expect(e.map((d) => d.code)).not.toContain('analysis.clause-needs-while');
   });
 
-  it('a folded head and a separate clause sharing a gerund is `analysis.duplicate-clause` on the later one', () => {
+  it('a folded head and a separate clause sharing a gerund each need a `while`, and the later one is told so too', () => {
     const e = errors({ sword: `  on the player taking, touching\n${REFUSE}  on the player touching\n${REFUSE}` });
-    const d = e.find((d) => d.code === 'analysis.duplicate-clause')!;
+    const d = e.filter((d) => d.code === 'analysis.clause-needs-while').at(-1)!;
     expect(d).toBeDefined();
-    expect(d.message).toContain('`on touching`');
+    expect(d.message).toContain('`touching`');
     // The later clause is the unfolded one, three lines below the folded head.
     const foldedHeadLine = world({ sword: '' }).split('\n').findIndex((l) => l === '  A sword.');
     expect(d.span.line).toBeGreaterThan(foldedHeadLine);

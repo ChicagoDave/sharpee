@@ -24,14 +24,18 @@ const source = (traits: string): string => `story
   story-version: 0.0.1
 
 define trait wick
-  on the player kindling
-    refuse when it is lit: already-burning
+  on the player kindling while it is lit
+    refuse already-burning
+
+  on the player kindling while it is not lit
     change it to lit
     phrase kindled
 
 define trait lens-seat
-  on the player kindling
-    the glass lens must be in it: lantern-empty
+  on the player kindling while the glass lens is not in it
+    refuse lantern-empty
+
+  on the player kindling while the glass lens is in it
     phrase light-thrown
 
 define trait gilded
@@ -63,8 +67,12 @@ define action rubbing-down
   grammar
     burnish the target
   the target must be reachable
-  refuse when the player has the glass lens: body-refuses
-  phrase rubbed
+
+  on the player rubbing-down while the player has the glass lens
+    refuse body-refuses
+
+  on the player rubbing-down while not the player has the glass lens
+    phrase rubbed
 
 define action stoking
   grammar
@@ -173,10 +181,11 @@ define phrase nothing-to-kindle
 const lanternIsLit = (b: BootedTurns): boolean =>
   (b.world.getEntity(b.id('great-lantern'))!.get(TraitType.LIGHT_SOURCE) as LightSourceTrait).isLit === true;
 
-/** How many times a trait's kindling clause has passed its validation on a thing (the lantern unless named). */
+/** How many times the kindling clause of a trait that does not refuse has answered on a thing (the lantern unless named). */
 function firings(b: BootedTurns, trait: string, thing = 'great-lantern'): number {
   const def = compileSource(source('lens-seat, wick')).traits.find((candidate) => candidate.name === trait)!;
-  return (b.world.getStateValue(clauseOccurrenceKey(def.onClauses[0].id, b.id(thing))) as number | undefined) ?? 0;
+  const acts = def.onClauses.find((clause) => clause.body.every((statement) => statement.kind !== 'refuse'))!;
+  return (b.world.getStateValue(clauseOccurrenceKey(acts.id, b.id(thing))) as number | undefined) ?? 0;
 }
 
 describe.each([['lens-seat, wick'], ['wick, lens-seat']])('a lantern composing `%s`, kindled', (traits) => {

@@ -141,8 +141,10 @@ extend action going
       means direction east
 
 define trait store
-  on the player taking
-    refuse when any carried-store: one-at-a-time
+  on the player taking while any carried-store
+    refuse one-at-a-time
+
+  on the player taking while no carried-store
     phrase store-taken with load = it
 
 define trait three-hundred
@@ -162,10 +164,16 @@ define action sealing
   otherwise refuse nothing-to-seal
 
 define trait leaky
-  on the player sealing
-    the player must have the sealant gun: no-sealant
-    it must be whistling: already-sealed
-    the patch plate must be in the hole: sealant-sucked-out
+  on the player sealing while not the player has the sealant gun
+    refuse no-sealant
+
+  on the player sealing while it is not whistling
+    refuse already-sealed
+
+  on the player sealing while the patch plate is not in the hole
+    refuse sealant-sucked-out
+
+  on the player sealing while the patch plate is in the hole
     change it to sealed
     phrase hole-is-sealed
 
@@ -175,15 +183,21 @@ define action keying
     type the code on [the] keypad
     key the code
   the code takes the rest of the line
-  the player must be in the Suit Locker: no-keypad-here
-  refuse when the keypad is released: keypad-already-green
-  raise wrong-codes by 1 when the code is not "296"
-  phrase code-refused when the code is not "296" and wrong-codes is less than 3
-  phrase code-costs-air when the code is not "296" and wrong-codes is at least 3
-  lower air by 1 when the code is not "296" and wrong-codes is at least 3
-  set wrong-codes to 0 when wrong-codes is at least 3
-  phrase code-accepted when the code is "296"
-  change the keypad to released when the code is "296"
+
+  on the player keying while the player is not in the Suit Locker
+    refuse no-keypad-here
+
+  on the player keying while the keypad is released
+    refuse keypad-already-green
+
+  on the player keying while the keypad is not released
+    raise wrong-codes by 1 when the code is not "296"
+    phrase code-refused when the code is not "296" and wrong-codes is less than 3
+    phrase code-costs-air when the code is not "296" and wrong-codes is at least 3
+    lower air by 1 when the code is not "296" and wrong-codes is at least 3
+    set wrong-codes to 0 when wrong-codes is at least 3
+    phrase code-accepted when the code is "296"
+    change the keypad to released when the code is "296"
 
 define counter wrong-codes
 
@@ -245,8 +259,8 @@ create a bulkhead door aka bulkhead
   phrase detail while the Aft Section is filled:
     The needle stands in the green.
 
-  on the player opening
-    the Aft Section must be filled: bulkhead-held
+  on the player opening while the Aft Section is not filled
+    refuse bulkhead-held
 
 create a pressure gauge aka gauge, needle, small window, window
   a thing, singular, scenery
@@ -328,13 +342,17 @@ create a hatch lever aka lever, long lever, lab lever, lamp
   phrase detail while the lab hatch is closed:
     It is down, and the lamp beside it says SHUT.
 
-  on the player pulling
-    refuse when the lab hatch is closed: lever-already-down
+  on the player pulling while the lab hatch is closed
+    refuse lever-already-down
+
+  on the player pulling while the lab hatch is not closed
     change the lab hatch to closed
     phrase lever-shuts-hatch
 
-  on the player pushing
-    refuse when the lab hatch is open: lever-already-up
+  on the player pushing while the lab hatch is open
+    refuse lever-already-up
+
+  on the player pushing while the lab hatch is not open
     phrase lever-opens-hatch when the Aft Section is airless
     phrase lever-loses-air when the Aft Section is filled
     lower air by 1 when the Aft Section is filled
@@ -348,8 +366,10 @@ create a red wheel aka wheel, big red wheel, aft valve, iron wheel
 
   A red iron wheel as wide as your chest. It lets air into the aft section.
 
-  on the player turning
-    refuse when the Aft Section is filled: wheel-already-open
+  on the player turning while the Aft Section is filled
+    refuse wheel-already-open
+
+  on the player turning while the Aft Section is not filled
     phrase wheel-roars when the lab hatch is open
     lower air by 1 when the lab hatch is open
     raise fillings by 1 when the lab hatch is closed
@@ -366,8 +386,10 @@ create a green tap aka tap, small green tap, garden valve
 
   A small green tap on the line from the Garden Deck.
 
-  on the player turning
-    refuse when the green tap is run-out: tap-is-dry
+  on the player turning while the green tap is run-out
+    refuse tap-is-dry
+
+  on the player turning while the green tap is not run-out
     change the green tap to run-out
     raise air by 1
     phrase tap-breathes with left = air
@@ -462,11 +484,11 @@ create a helmet
   A pressure helmet with a gold line round the neck ring. The visor is
   narrow. Once it is on, you will not see your own hands.
 
-  on the player wearing
-    the player must wear the captain's suit: helmet-needs-suit
+  on the player wearing while not the player wears the captain's suit
+    refuse helmet-needs-suit
 
-  on the player taking_off
-    refuse when in-the-open: not-out-here
+  on the player taking_off while in-the-open
+    refuse not-out-here
 
   after the player wearing
     change the ship's voice to fooled when suited
@@ -595,11 +617,11 @@ create a cooling liner aka liner
   A thin grey undersuit with water tubes sewn through it. It goes on next to
   the skin, under everything.
 
-  on the player wearing
-    refuse when the player wears the captain's suit: liner-goes-under
+  on the player wearing while the player wears the captain's suit
+    refuse liner-goes-under
 
-  on the player taking_off
-    refuse when the player wears the captain's suit: liner-is-under
+  on the player taking_off while the player wears the captain's suit
+    refuse liner-is-under
 
 create the Aft Spine
   a room
@@ -699,8 +721,8 @@ create a patch plate aka plate, patch
 
   A disc of hull steel as big as a saucer, with a soft grey rim.
 
-  on the player taking
-    refuse when the hole is sealed: plate-is-part-of-hull
+  on the player taking while the hole is sealed
+    refuse plate-is-part-of-hull
 
 create Okafor aka geologist
   a person, curious
@@ -811,13 +833,17 @@ create a captain's suit aka suit, pressure suit
   A white pressure suit with RUIZ across the chest and a gold line down each
   arm. The ship reads the name through a chip in the collar.
 
-  on the player wearing
-    the player must wear the cooling liner: suit-needs-liner
+  on the player wearing while not the player wears the cooling liner
+    refuse suit-needs-liner
 
-  on the player taking_off
-    refuse when in-the-open: not-out-here
-    refuse when the player wears the heated gloves: gloves-first
-    refuse when the player wears the helmet: helmet-first
+  on the player taking_off while in-the-open
+    refuse not-out-here
+
+  on the player taking_off while the player wears the heated gloves
+    refuse gloves-first
+
+  on the player taking_off while the player wears the helmet
+    refuse helmet-first
 
 create a keypad
   a thing, singular, scenery
@@ -837,11 +863,17 @@ create an inner door
 
   A thick door with an eye over it. The eye looks at what you are wearing.
 
-  on the player opening
-    refuse when the outer door is open: other-door-open
-    the player must wear the captain's suit: lock-refuses-junior
-    the player must wear the heated gloves: lock-wants-gloves
-    the player must wear the helmet: lock-wants-helmet
+  on the player opening while the outer door is open
+    refuse other-door-open
+
+  on the player opening while not the player wears the captain's suit
+    refuse lock-refuses-junior
+
+  on the player opening while not the player wears the heated gloves
+    refuse lock-wants-gloves
+
+  on the player opening while not the player wears the helmet
+    refuse lock-wants-helmet
 
 create the Airlock
   a room
@@ -856,11 +888,17 @@ create an outer door
 
   A round door with a yellow edge.
 
-  on the player opening
-    the keypad must be released: outer-is-held
-    refuse when the inner door is open: other-door-open
-    the player must wear the heated gloves: lock-wants-gloves
-    the player must wear the helmet: lock-wants-helmet
+  on the player opening while the keypad is not released
+    refuse outer-is-held
+
+  on the player opening while the inner door is open
+    refuse other-door-open
+
+  on the player opening while not the player wears the heated gloves
+    refuse lock-wants-gloves
+
+  on the player opening while not the player wears the helmet
+    refuse lock-wants-helmet
 
 create the Hull Ladder
   a room
@@ -1060,8 +1098,10 @@ create Ito aka pilot
   phrase detail while Ito wears the heated gloves:
     He is wearing a pair of heated gloves against the frost.
 
-  on the player asking_for the heated gloves
-    refuse when tumbling: ito-keeps-gloves
+  on the player asking_for the heated gloves while tumbling
+    refuse ito-keeps-gloves
+
+  on the player asking_for the heated gloves while not tumbling
     move the heated gloves to the player
     phrase ito-gives-gloves
 
@@ -1093,12 +1133,14 @@ create some heated gloves aka gloves
   Thick grey gloves with a steel ring at each wrist. The rings lock to the
   cuffs of a pressure suit.
 
-  on the player wearing
-    the player must wear the captain's suit: gloves-need-suit
-    refuse when the player wears the helmet: helmet-hides-wrists
+  on the player wearing while not the player wears the captain's suit
+    refuse gloves-need-suit
 
-  on the player taking_off
-    refuse when in-the-open: not-out-here
+  on the player wearing while the player wears the helmet
+    refuse helmet-hides-wrists
+
+  on the player taking_off while in-the-open
+    refuse not-out-here
 
   after the player taking_off
     change the ship's voice to watchful

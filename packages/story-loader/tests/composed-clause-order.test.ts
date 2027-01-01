@@ -38,25 +38,27 @@ before the game starts
 `;
 
 const SOURCE = `${HEAD}define trait corded
-  on the player pulling
-    the charm must be in the tin: no-charm
+  on the player pulling while the charm is not in the tin
+    refuse no-charm
+
+  on the player pulling while the charm is in the tin
     phrase cord-gives
 
 define trait stuck
-  on the player pulling
-    refuse when it is in the Bell Room: stuck-fast
+  on the player pulling while it is in the Bell Room
+    refuse stuck-fast
 
 define trait jammed
-  on the player pulling
-    refuse when it is in the Bell Room: jammed-tight
+  on the player pulling while it is in the Bell Room
+    refuse jammed-tight
 
 define trait barred
-  on the player pulling, before stuck
-    refuse when it is in the Bell Room: barred-shut
+  on the player pulling while it is in the Bell Room, before stuck
+    refuse barred-shut
 
 define trait latched
-  on the player pulling, after stuck
-    refuse when it is in the Bell Room: latched-down
+  on the player pulling while it is in the Bell Room, after stuck
+    refuse latched-down
 
 define trait chiming
   after the player pulling
@@ -92,8 +94,8 @@ create a lantern
 
   A lantern.
 
-  on the player pulling
-    the lens must be in the lantern: lantern-empty
+  on the player pulling while the lens is not in the lantern
+    refuse lantern-empty
 
   after the player pulling
     change the lantern to glowing
@@ -116,8 +118,8 @@ create a bell
 
   A bell.
 
-  on the player pulling
-    refuse when the bell is in the Bell Room: own-refusal
+  on the player pulling while the bell is in the Bell Room
+    refuse own-refusal
 
 create a gong
   a thing, singular, stuck
@@ -125,8 +127,8 @@ create a gong
 
   A gong.
 
-  on the player pulling, after stuck
-    refuse when the gong is in the Bell Room: own-refusal
+  on the player pulling while the gong is in the Bell Room, after stuck
+    refuse own-refusal
 
 create a drum
   a thing, singular, stuck
@@ -134,8 +136,8 @@ create a drum
 
   A drum.
 
-  on the player pulling, before stuck
-    refuse when the drum is in the Bell Room: own-refusal
+  on the player pulling while the drum is in the Bell Room, before stuck
+    refuse own-refusal
 
 create a lamp
   a thing, singular, corded
@@ -386,8 +388,8 @@ define phrase nope
 `;
 
 const refusing = (name: string, modifier = ''): string => `define trait ${name}
-  on the player pulling${modifier}
-    refuse when it is in the Bell Room: nope
+  on the player pulling${modifier} while it is in the Bell Room
+    refuse nope
 
 `;
 
@@ -399,8 +401,8 @@ describe('a stated order that cannot be honored refuses to load', () => {
 
   it('refuses a thing\'s own clause ordered against a name that is no trait', async () => {
     const own = `
-  on the player pulling, after sealed
-    refuse when the bell is in the Bell Room: nope
+  on the player pulling while the bell is in the Bell Room, after sealed
+    refuse nope
 `;
     const source = withTraits(refusing('stuck'), 'a thing, stuck', own);
     await expect(bootTurns(source)).rejects.toThrow(/`, after sealed` names no trait/);
@@ -484,8 +486,8 @@ describe('the priority a trait\'s clauses are registered under', () => {
 
   it('places one trait between two others when it states both', () => {
     const torn = `define trait torn
-  on the player pulling, before stuck
-    refuse when it is in the Bell Room: nope
+  on the player pulling while it is in the Bell Room, before stuck
+    refuse nope
 
   after the player pulling, after jammed
     phrase nope

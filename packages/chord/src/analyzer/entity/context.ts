@@ -246,7 +246,7 @@ export interface EntityBuildContext {
   /** The phrase keys a block's description and `first time` prose are registered under. */
   descriptionKeysOf(id: string, decl: CreateDecl): { description: string; initialDescription: string };
   buildCounterDecl(decl: CounterDecl): IRCounterDecl;
-  checkDuplicateClauses(clauses: OnClause[], ownerDesc: string): OnClause[];
+  checkClausesBeside(clauses: IROnClause[]): IROnClause[];
   buildOnClause(clause: OnClause, scope: Scope, ownerKey: string): IROnClause;
   buildTimerClause(clause: TimerClause, scope: Scope, ownerKey: string, index: number): IRTimerClause;
   buildMoveClause(clause: MoveClause, scope: Scope, ownerKey: string, index: number): IRMoveClause;

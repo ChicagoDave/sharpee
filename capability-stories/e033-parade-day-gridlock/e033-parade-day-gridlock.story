@@ -60,8 +60,10 @@ define action icing
 define condition near-ice: the player is in the Fish Market or the player is in the Tea Urn
 
 define trait needs-ice
-  on the player icing
-    refuse when not-near-ice: no-ice-here
+  on the player icing while not-near-ice
+    refuse no-ice-here
+
+  on the player icing while not not-near-ice
     set the cold box's ice to 60
     phrase odile-ices when the player is in the Fish Market
     phrase you-pack-the-box when the player is in the Tea Urn
@@ -252,9 +254,13 @@ create a bell cord aka cord, bell
 
   A cord along the ceiling, worn shiny in the middle.
 
-  on the player pulling
-    refuse when the city bus is under way: bell-under-way
-    refuse when the city bus is at the Linden Road Stop: bell-not-needed
+  on the player pulling while the city bus is under way
+    refuse bell-under-way
+
+  on the player pulling while the city bus is at the Linden Road Stop
+    refuse bell-not-needed
+
+  on the player pulling while the city bus is not at the Linden Road Stop
     start the city bus
     start bus-ride
     phrase bell-rung
@@ -503,13 +509,15 @@ define action keying
     type or key the code
     type or key the code on [the] keypad
   the code is a topic
-  the player must see the keypad: no-keypad
   score opened-the-barrier worth 10
   about "4471":
     change the road barrier to raised
     award opened-the-barrier
     phrase barrier-rises
   otherwise refuse wrong-code
+
+  on the player keying while not the player can see the keypad
+    refuse no-keypad
 
 create Colm aka steward
   a person, sociable, careful, slightly cowardly
@@ -660,9 +668,11 @@ create a dragon float aka dragon, float
     first time
       phrase dragon-first-seen
 
-  on the player entering
-    the player must wear the lobster costume: marshal-lifts-you-off
-    refuse when Bao is not willing: bao-has-not-offered
+  on the player entering while not the player wears the lobster costume
+    refuse marshal-lifts-you-off
+
+  on the player entering while Bao is not willing
+    refuse bao-has-not-offered
 
   after the player entering
     start the dragon float

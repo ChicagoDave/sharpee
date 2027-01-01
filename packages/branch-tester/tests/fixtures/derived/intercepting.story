@@ -30,8 +30,10 @@ create a banana
 
   A banana.
 
-  on the player taking while the banana is shelved
-    refuse when calm: banana-blocked
+  on the player taking while the banana is shelved and calm
+    refuse banana-blocked
+
+  on the player taking while the banana is shelved and not calm
     phrase banana-lifted
 
   after the player taking while the banana is shelved
@@ -44,8 +46,8 @@ create a crate
 
   A crate.
 
-  on the player opening
-    refuse when the crate is locked: crate-stuck
+  on the player opening while the crate is locked
+    refuse crate-stuck
 
   after the player opening
     change the crate to breached
@@ -63,8 +65,8 @@ create a lamp
 
   A lamp.
 
-  on the player examining
-    refuse when the lamp is dim: too-dark
+  on the player examining while the lamp is dim
+    refuse too-dark
 
   after the player examining
     change the lamp to dim

@@ -1,0 +1,237 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Fish Market"
+        ]
+      },
+      "id": "fshopen1",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have nothing in your hands to pour."
+        ]
+      },
+      "command": "pour jar into beacon",
+      "id": "fshpour1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take jar",
+      "id": "fshtake1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is no rain in the jar."
+        ]
+      },
+      "command": "pour jar into beacon",
+      "id": "fshpour2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The pump fills the jar with rain."
+        ]
+      },
+      "command": "touch pump",
+      "id": "fshpump1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The rain goes into the beacon."
+        ]
+      },
+      "command": "pour jar into beacon",
+      "id": "fshpour3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The pump fills the jar with rain."
+        ]
+      },
+      "command": "touch pump",
+      "id": "fshpump2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The beacon is full to the brim."
+        ]
+      },
+      "command": "pour jar into beacon",
+      "id": "fshpour4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The gull pecks you."
+        ],
+        "notContains": [
+          "The gull cries out over the tray."
+        ]
+      },
+      "command": "touch gull",
+      "id": "fshgull1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Pecks 1, cries 0, shoves 0."
+        ]
+      },
+      "command": "examine ledger",
+      "id": "fshbook1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The gull gulps a herring and settles."
+        ]
+      },
+      "command": "push gull",
+      "id": "fshfeed1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The gull cries out over the tray."
+        ]
+      },
+      "command": "touch gull",
+      "id": "fshgull2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Pecks 1, cries 1, shoves 0."
+        ]
+      },
+      "command": "examine ledger",
+      "id": "fshbook2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You sweep the tray bare."
+        ]
+      },
+      "command": "touch tray",
+      "id": "fshtray1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The gull is solid and immovable."
+        ]
+      },
+      "command": "touch gull",
+      "id": "fshgull3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The crate is roped down."
+        ]
+      },
+      "command": "push crate",
+      "id": "fshpush1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Pecks 1, cries 1, shoves 0."
+        ]
+      },
+      "command": "examine ledger",
+      "id": "fshbook3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You untie the crate."
+        ]
+      },
+      "command": "touch crate",
+      "id": "fshloos1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The crate slides."
+        ]
+      },
+      "command": "push crate",
+      "id": "fshpush2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Pecks 1, cries 1, shoves 1."
+        ]
+      },
+      "command": "examine ledger",
+      "id": "fshbook4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The scales are for gold and silver."
+        ]
+      },
+      "command": "weigh medal",
+      "id": "fshweig1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The tin comes up silver under your thumb."
+        ]
+      },
+      "command": "touch medal",
+      "id": "fshrubs1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The scales tip."
+        ]
+      },
+      "command": "weigh medal",
+      "id": "fshweig2",
+      "type": "turn"
+    }
+  ],
+  "id": "fshmain1"
+}

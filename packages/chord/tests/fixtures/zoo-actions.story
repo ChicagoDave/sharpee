@@ -61,8 +61,10 @@ define trait pettable
     glass-way:
       You press your hand to the glass. The snake regards you coolly from the other side.
 
-  on the player petting
-    refuse when kind is snake: glass-way
+  on the player petting while kind is snake
+    refuse glass-way
+
+  on the player petting while kind is not snake
     emit petted
     award petted
     select on kind
@@ -86,9 +88,13 @@ define trait feedable
     fed:
       {capitalize the animal} eagerly gobbles up the feed.
 
-  on the player feeding
-    the actor must have its food: no-food
-    it must be hungry: already-fed
+  on the player feeding while not the actor has its food
+    refuse no-food
+
+  on the player feeding while it is not hungry
+    refuse already-fed
+
+  on the player feeding while it is hungry
     change it to content
     emit fed
     phrase fed

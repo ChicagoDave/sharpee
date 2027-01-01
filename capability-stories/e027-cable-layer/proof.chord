@@ -2,8 +2,8 @@
 ## given away.
 
 define trait needed
-  on the player throwing
-    refuse when afloat: not-overboard
+  on the player throwing while afloat
+    refuse not-overboard
 
   on the player giving
     refuse hold-on-to-it
@@ -26,13 +26,17 @@ create an iron nail
 
   A cut nail three inches long, square in the shank, with a carpenter's mark under the head. No cable works ever used it. Somebody drove it.
 
-  on the player showing to Captain Orde
-    refuse when the iron nail is laid: seen-that
+  on the player showing to Captain Orde while the iron nail is laid
+    refuse seen-that
+
+  on the player showing to Captain Orde while the iron nail is not laid
     change the iron nail to laid
     phrase orde-sees-nail
 
-  on the player showing to Chief Whitlock
-    refuse when Chief Whitlock is convinced: whitlock-seen-it
+  on the player showing to Chief Whitlock while Chief Whitlock is convinced
+    refuse whitlock-seen-it
+
+  on the player showing to Chief Whitlock while Chief Whitlock is not convinced
     change Chief Whitlock to stung when any onlooker
     change Chief Whitlock to convinced when no onlooker
     phrase whitlock-scorns when Chief Whitlock is stung
@@ -57,8 +61,10 @@ create a carpenter's book aka book, stores book
   phrase book-text:
     NAILS, THREE-INCH CUT: ONE POUND TO TOLLEY, CABLE HAND, FOR A MESS SHELF. Nobody else has drawn a nail since the ship sailed.
 
-  on the player showing to Captain Orde
-    refuse when the carpenter's book is laid: seen-that
+  on the player showing to Captain Orde while the carpenter's book is laid
+    refuse seen-that
+
+  on the player showing to Captain Orde while the carpenter's book is not laid
     raise Captain Orde's case by 1
     change the carpenter's book to laid
     phrase orde-sees-book
@@ -82,8 +88,10 @@ create a watch bill aka bill, list
   phrase bill-text:
     MONDAY, MIDDLE WATCH: TOLLEY, MERROW.{br}WEDNESDAY, FORENOON WATCH: TOLLEY, HALE.{br}TODAY, MORNING WATCH: TOLLEY, STRICK.
 
-  on the player showing to Captain Orde
-    refuse when the watch bill is laid: seen-that
+  on the player showing to Captain Orde while the watch bill is laid
+    refuse seen-that
+
+  on the player showing to Captain Orde while the watch bill is not laid
     raise Captain Orde's case by 1
     change the watch bill to laid
     phrase orde-sees-bill
@@ -94,8 +102,10 @@ create some canvas rolls aka canvas, rolls, sails
 
   One roll at the back does not lie flat with the rest.
 
-  on the player searching
-    refuse when the muffled mallet is found: canvas-empty
+  on the player searching while the muffled mallet is found
+    refuse canvas-empty
+
+  on the player searching while the muffled mallet is not found
     move the muffled mallet to the Sail Locker
     change the muffled mallet to found
     phrase mallet-found
@@ -106,8 +116,10 @@ create a muffled mallet aka mallet, hammer
 
   A wooden mallet with its head bound up in sailcloth, so that a blow makes no more noise than a cough. The cloth is dented with small square marks.
 
-  on the player showing to Captain Orde
-    refuse when the muffled mallet is laid: seen-that
+  on the player showing to Captain Orde while the muffled mallet is laid
+    refuse seen-that
+
+  on the player showing to Captain Orde while the muffled mallet is not laid
     raise Captain Orde's case by 1
     change the muffled mallet to laid
     phrase orde-sees-mallet
@@ -118,8 +130,10 @@ create a twist of rag aka twist, rag, doyle's nails
 
   Two square nails in a bit of rag, each with the day scratched on it: Monday, Wednesday.
 
-  on the player showing to Captain Orde
-    refuse when the twist of rag is laid: seen-that
+  on the player showing to Captain Orde while the twist of rag is laid
+    refuse seen-that
+
+  on the player showing to Captain Orde while the twist of rag is not laid
     raise Captain Orde's case by 1
     change the twist of rag to laid
     phrase orde-sees-twist
@@ -130,10 +144,16 @@ define trait blameless
     phrase orde-asks-proof
 
 define trait to-blame
-  on the player accusing
-    refuse when settled: already-named
-    the iron nail must be laid: orde-wants-nail
-    refuse when thin-case: orde-wants-more
+  on the player accusing while settled
+    refuse already-named
+
+  on the player accusing while the iron nail is not laid
+    refuse orde-wants-nail
+
+  on the player accusing while thin-case
+    refuse orde-wants-more
+
+  on the player accusing while not thin-case
     change the story to named
     change Tolley to owned-up
     phrase tolley-owns-up
@@ -145,8 +165,10 @@ define action accusing
   grammar
     accuse or name or blame the suspect
   the suspect must be remembered
-  the player must see Captain Orde: nobody-to-tell
   otherwise refuse accuse-a-thing
+
+  on the player accusing while not the player can see Captain Orde
+    refuse nobody-to-tell
 
 define phrases en-US
   not-overboard:

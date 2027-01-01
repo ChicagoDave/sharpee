@@ -65,35 +65,29 @@ describe('three-ring boolean-state gate (D9)', () => {
   });
 });
 
-describe('refuse-when polarity gate (D6)', () => {
-  it('top-level `not` in a body refuse-when is a load error with the must-form fix-it', () => {
-    const errors = gateErrors('negated-requirement.story');
-    expect(errors).toHaveLength(1);
-    expect(errors[0].code).toBe('analysis.negated-requirement');
-    expect(errors[0].span.line).toBe(14);
-    expect(errors[0].message).toContain('must');
+describe('a refusing clause may be negated (ADR-423 change 8)', () => {
+  it('`while not …` on a clause that refuses is an ordinary condition', () => {
+    const result = compile(fixture('gates/negated-requirement.story'));
+    expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    expect(result.ir.traits[0].onClauses[0]).toMatchObject({ condition: { kind: 'not' }, body: [{ kind: 'refuse', phraseKey: 'no-rope' }] });
   });
 });
 
-describe('duplicate-clause gate (Phase C P3)', () => {
+describe('clauses beside each other each have a `while` (ADR-423 D2)', () => {
   const errors = gateErrors('duplicate-clause.story');
 
-  it('flags a second same-action clause on one trait even when condition-differentiated', () => {
-    const traitError = errors.find((e) => e.span.line === 18)!;
-    expect(traitError.code).toBe('analysis.duplicate-clause');
-    expect(traitError.message).toContain('trait `guarded`');
-    expect(traitError.message).toContain('line 15');
+  it('asks it of the clause that lacks one, and not of the one that has it', () => {
+    expect(errors.map((e) => `${e.span.line} ${e.code}`)).toEqual([
+      '15 analysis.clause-needs-while',
+      '29 analysis.clause-needs-while',
+      '33 analysis.clause-needs-while',
+    ]);
   });
 
-  it('flags identically-conditioned event clauses on one entity', () => {
-    const entityError = errors.find((e) => e.span.line === 33)!;
-    expect(entityError.code).toBe('analysis.duplicate-clause');
-    expect(entityError.message).toContain('foyer');
-    expect(entityError.message).toContain('line 29');
-  });
-
-  it('reports exactly the two masks', () => {
-    expect(errors).toHaveLength(2);
+  it('names the act, the other clause and what to write', () => {
+    expect(errors[0].message).toBe(
+      'This clause and the one at line 18 both answer `taking`, so each needs its own `while`. They are read from the top, and the first that holds answers. Write `while <condition>` on this line.',
+    );
   });
 
   it('condition-differentiated event clauses are legal (the aviary pattern)', () => {
@@ -103,7 +97,7 @@ describe('duplicate-clause gate (Phase C P3)', () => {
         `  after the player entering while not after-hours\n    phrase notices\n      Notices.\n\n` +
         `create Alex\n  a person\n  playable\n  starts in the Aviary\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`,
     );
-    expect(errors.filter((e) => e.code === 'analysis.duplicate-clause')).toEqual([]);
+    expect(errors.filter((e) => e.code === 'analysis.clause-needs-while')).toEqual([]);
   });
 });
 

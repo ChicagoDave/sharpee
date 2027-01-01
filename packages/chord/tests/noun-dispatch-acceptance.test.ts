@@ -6,8 +6,8 @@
  *
  * `gates/noun-dispatch.story` carries each refused form once: an undeclared
  * sort after `is a`, `is a` before a trait adjective, a slot identity test as
- * a refusal, as a statement's `when`, as a `select on` and as a requirement,
- * a refusal written below a statement, a bare refusal after a mutation, a
+ * a clause's `while` (in both polarities), as a statement's `when` and as a
+ * `select on`, a refusal after a mutation, a
  * story action that repeats a standard pattern, a flag thing that only holds
  * a state, a thing's own `on` clause on a story action, and a bare head on
  * one. `owner-dispatch.story` is the rewrite, using the two forms a story
@@ -37,15 +37,15 @@ describe('a noun-dispatch story is refused form by form', () => {
       '8 warning analysis.flag-entity',
       '44 error analysis.story-action-on-clause',
       '60 error analysis.story-action-bare-head',
-      '66 error analysis.unknown-classifier',
-      '67 error analysis.unknown-classifier',
-      '68 error analysis.slot-identity-test',
-      '69 error analysis.slot-identity-test',
-      '70 error analysis.slot-identity-test',
-      '73 error analysis.refusal-misplaced',
-      '95 error analysis.slot-identity-test',
-      '98 error analysis.refusal-after-mutation',
-      '108 error analysis.repeats-standard-grammar',
+      '80 error analysis.unknown-classifier',
+      '83 error analysis.unknown-classifier',
+      '86 error analysis.slot-identity-test',
+      '93 error analysis.slot-identity-test',
+      '94 error analysis.slot-identity-test',
+      '112 error analysis.slot-identity-test',
+      '115 error analysis.slot-identity-test',
+      '118 error analysis.refusal-after-mutation',
+      '120 error analysis.repeats-standard-grammar',
     ]);
   });
 

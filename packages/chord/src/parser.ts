@@ -112,7 +112,6 @@ import {
   SetRememberingStmt,
   SlotTypeDecl,
   RemoveStmt,
-  MustRequirement,
   NameRef,
   PlaceExpr,
   OnClause,
@@ -6553,7 +6552,7 @@ class Parser {
     const greedy: GreedySlotDecl[] = [];
     const slotTypes: SlotTypeDecl[] = [];
     const directions: DirectionEntry[] = [];
-    const musts: MustRequirement[] = [];
+    const onClauses: OnClause[] = [];
     const refusals: ActionRefusal[] = [];
     let otherwise: DefineAction['otherwise'] = null;
     const topics: TopicRow[] = [];
@@ -6574,12 +6573,11 @@ class Parser {
         this.pos++;
         patterns.push(...this.parseActionPatterns(line));
       } else if (lineHasMust(line)) {
-        // With a `: <key>` tail it is a must-requirement (ratchet D6);
-        // without one it is the scope-constraint kit (`must be reachable`).
+        // With a `: <key>` tail it is the removed requirement; without one
+        // it is the scope-constraint kit (`must be reachable`).
         this.pos++;
         if (line.tokens.some((t) => t.kind === 'colon')) {
-          const m = this.parseMustLine(line);
-          if (m) musts.push(m);
+          this.reportRemovedMust(line);
         } else {
           const sc = this.parseScopeConstraint(line);
           if (sc) constraints.push(sc);
@@ -6611,7 +6609,14 @@ class Parser {
         this.pos++;
         const s = this.parseScoreLine(line);
         if (s) scores.push(s);
-      } else if (word === 'refuse' && (line.tokens[1]?.text === 'without' || line.tokens[1]?.text === 'when')) {
+      } else if (word === 'on' || word === 'after') {
+        // The action's own clauses (ADR-423 D2). The block's lines are read
+        // by parseOnClauses, which leaves the cursor after them.
+        const clauses = this.parseOnClauses(line.indent, word);
+        onClauses.push(...clauses);
+        if (clauses.length > 0) span = mergeSpans(span, clauses[0].span);
+        continue;
+      } else if (word === 'refuse' && line.tokens[1]?.text === 'without') {
         this.pos++;
         const r = this.parseActionRefusal(line);
         if (r) refusals.push(r);
@@ -6645,7 +6650,7 @@ class Parser {
       span = mergeSpans(span, lineSpan(line));
     }
 
-    return { patterns, constraints, greedy, slotTypes, directions, musts, refusals, otherwise, topics, scores, phrases, body, span };
+    return { patterns, constraints, greedy, slotTypes, directions, refusals, onClauses, otherwise, topics, scores, phrases, body, span };
   }
 
   /**
@@ -6710,108 +6715,19 @@ class Parser {
     return { kind: 'remove-from-action', name: nameTok.text, patterns, span: mergeSpans(lineSpan(headLine), last.span) };
   }
 
-  /**
-   * `<subject> must <predicate>: <phrase-key>` — the D6 requirement form
-   * (define-action line AND body statement). The predicate is infinitive
-   * (`be hungry`, `have its food`, `hold the camera`) and normalized here.
-   */
-  private parseMustLine(line: Line): MustRequirement | null {
-    const colonIndex = line.tokens.map((t) => t.kind === 'colon').lastIndexOf(true);
-    if (colonIndex === -1 || colonIndex >= line.tokens.length - 1) {
-      this.diagnostics.error('parse.must', 'Expected `<subject> must <predicate>: <phrase-key>`.', lineSpan(line));
-      return null;
+  /** A `<subject> must …: <phrase>` line, removed by ADR-423 change 8 and, for `must be any`, D11. */
+  private reportRemovedMust(line: Line): void {
+    const must = line.tokens.findIndex((t) => t.kind === 'word' && t.text === 'must');
+    if (line.tokens[must + 1]?.text === 'be' && line.tokens[must + 2]?.text === 'any') {
+      this.diagnostics.error('parse.removed-must-be-any', removedFormMessage('parse.removed-must-be-any'), lineSpan(line));
+    } else {
+      this.diagnostics.error('parse.removed-must', removedFormMessage('parse.removed-must'), lineSpan(line));
     }
-    const keyCursor = new Cursor(line.tokens.slice(colonIndex + 1), line);
-    const name = this.readLabelName(keyCursor); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-    if (!name || !keyCursor.atEnd()) {
-      this.diagnostics.error('parse.must', 'Expected a phrase key after the colon in the `must` requirement.', line.tokens[colonIndex + 1].span);
-      return null;
-    }
-    const c = new Cursor(line.tokens.slice(0, colonIndex), line);
-    const subject = this.parseValueExpr(c, line, new Set(['must']));
-    if (!c.matchWord('must')) {
-      this.diagnostics.error('parse.must', 'Expected `must` after the subject in the requirement.', c.restSpan());
-      return null;
-    }
-    if (c.isWord('not')) {
-      // Requirements are positive by design (decision 6) — same stance as
-      // the analysis.negated-requirement gate on `refuse when not`.
-      this.diagnostics.error('parse.must-negative', 'State requirements positively — `must not …` is not a form. Use `refuse when <condition>: <key>` for prohibitions.', c.restSpan());
-      return null;
-    }
-    const predicate = this.parseInfinitivePredicate(c, line);
-    if (!predicate) return null;
-    return { kind: 'must', subject, predicate, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
   }
 
-  /** Infinitive predicate after `must`: be / have / hold / wear / see / reach. */
-  private parseInfinitivePredicate(c: Cursor, line: Line): Predicate | null {
-    const t = c.next();
-    if (!t || t.kind !== 'word') {
-      this.diagnostics.error('parse.must-predicate', 'Expected a predicate after `must`: be, have, hold, wear, see, or reach.', t?.span ?? c.restSpan());
-      return null;
-    }
-    switch (t.text) {
-      case 'be': {
-        if (c.isWord('a') || c.isWord('an')) {
-          c.next();
-          const cls = this.collectWords(c, new Set());
-          return { kind: 'is-a', negated: false, classifier: cls.words, span: cls.span ?? t.span };
-        }
-        if (c.isWord('in')) {
-          c.next();
-          const place = this.parsePlace(c, line, new Set());
-          return { kind: 'is-in', negated: false, place, span: place.span };
-        }
-        // `be any <name>` — membership over a named open condition (David,
-        // 2026-07-12, each package P3). Same standalone-name rule as the
-        // condition-position quantifiers: a value that merely starts with
-        // `any` keeps its ordinary parse.
-        if (c.isWord('any')) {
-          const nameTok = c.peek(1);
-          if (nameTok && nameTok.kind === 'word' && this.isBareConditionRef(c, 1)) {
-            const anyTok = c.next()!;
-            c.next();
-            return { kind: 'is-any', condition: nameTok.text, span: mergeSpans(anyTok.span, nameTok.span) };
-          }
-        }
-        // `be no <name>` — a negated requirement in disguise (decision 6):
-        // same stance as `must not`.
-        if (c.isWord('no')) {
-          const nameTok = c.peek(1);
-          if (nameTok && nameTok.kind === 'word' && this.isBareConditionRef(c, 1)) {
-            this.diagnostics.error(
-              'parse.must-negative',
-              'State requirements positively — `must be no <name>` is not a form. Use `refuse when <condition>: <key>` for prohibitions.',
-              c.restSpan(),
-            );
-            return null;
-          }
-        }
-        const value = this.parseValueExpr(c, line, new Set());
-        return { kind: 'is', negated: false, value, span: value.span };
-      }
-      case 'have': {
-        const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
-        return { kind: 'has', thing, span: thing.span };
-      }
-      case 'hold': {
-        const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
-        return { kind: 'holds', thing, span: thing.span };
-      }
-      case 'wear': {
-        const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
-        return { kind: 'wears', thing, span: thing.span };
-      }
-      case 'see':
-      case 'reach': {
-        const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
-        return { kind: 'can', ability: t.text, thing, span: mergeSpans(t.span, thing.span) };
-      }
-      default:
-        this.diagnostics.error('parse.must-predicate', `Unknown predicate \`${t.text}\` after \`must\` — expected be, have, hold, wear, see, or reach.`, t.span);
-        return null;
-    }
+  /** A `refuse when <condition>: <phrase>` line, removed by ADR-423 change 8. */
+  private reportRemovedRefuseWhen(line: Line): void {
+    this.diagnostics.error('parse.removed-refuse-when', removedFormMessage('parse.removed-refuse-when'), lineSpan(line));
   }
 
   /**
@@ -7061,40 +6977,19 @@ class Parser {
     return { slot: slot.text, requirement: req.text, span: lineSpan(line) };
   }
 
-  /** `refuse without <slot>: <key>` / `refuse when <condition>: <key>` */
+  /** `refuse without <slot>: <key>` */
   private parseActionRefusal(line: Line): ActionRefusal | null {
     const c = new Cursor(line.tokens, line);
     c.next(); // refuse
-    const form = c.next()!.text as 'without' | 'when';
-    if (form === 'without') {
-      const slot = c.next();
-      const colon = c.next();
-      if (!slot || slot.kind !== 'word' || !colon || colon.kind !== 'colon') {
-        this.diagnostics.error('parse.action-refusal', 'Expected `refuse without <slot>: <phrase-key>`.', lineSpan(line));
-        return null;
-      }
-      const name = this.readLabelName(c); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-      if (!name) {
-        this.diagnostics.error('parse.action-refusal', 'Expected `refuse without <slot>: <phrase-key>`.', lineSpan(line));
-        return null;
-      }
-      return { kind: 'without', slot: slot.text, condition: null, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
-    }
-    // when: condition runs to the LAST colon; the key follows it.
-    const colonIndex = line.tokens.map((t) => t.kind === 'colon').lastIndexOf(true);
-    if (colonIndex === -1 || colonIndex >= line.tokens.length - 1) {
-      this.diagnostics.error('parse.action-refusal', 'Expected `refuse when <condition>: <phrase-key>`.', lineSpan(line));
+    c.next(); // without
+    const slot = c.next();
+    const colon = c.next();
+    const name = slot?.kind === 'word' && colon?.kind === 'colon' ? this.readLabelName(c) : null; // label-key = single WORD (ADR-254)
+    if (!slot || !name) {
+      this.diagnostics.error('parse.action-refusal', 'Expected `refuse without <slot>: <phrase-key>`.', lineSpan(line));
       return null;
     }
-    const condCursor = new Cursor(line.tokens.slice(2, colonIndex), line);
-    const condition = this.parseCondition(condCursor, line);
-    const keyCursor = new Cursor(line.tokens.slice(colonIndex + 1), line);
-    const name = this.readLabelName(keyCursor); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-    if (!name || !keyCursor.atEnd()) {
-      this.diagnostics.error('parse.action-refusal', 'Expected a phrase key after the colon.', lineSpan(line));
-      return null;
-    }
-    return { kind: 'when', slot: null, condition, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
+    return { kind: 'without', slot: slot.text, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
   }
 
   /** `define sequence <name>` … steps — timeline (§2.5/§3.3). */
@@ -7273,7 +7168,7 @@ class Parser {
       }
       filter = { kind: 'text', primary: first.text, aliases, span };
     } else {
-      const ref = this.parseNameRef(c, () => false);
+      const ref = this.parseNameRef(c, (t) => t.kind === 'word' && t.text === 'while');
       if (ref.words.length === 0) {
         this.diagnostics.error('parse.topics-row', 'Expected an entity name or a quoted topic after `about`.', c.restSpan());
         this.pos++;
@@ -7282,6 +7177,14 @@ class Parser {
       filter = { kind: 'entity', ref };
     }
 
+    // The row's `while` runs to the colon, and is read on its own so that its
+    // last word ends the condition.
+    let condition: ConditionNode | null = null;
+    if (c.matchWord('while')) {
+      const end = headLine.tokens.findIndex((t, at) => at >= c.i && t.kind === 'colon');
+      condition = this.parseCondition(new Cursor(headLine.tokens.slice(c.i, end < 0 ? undefined : end), headLine), headLine);
+      c.i = end < 0 ? headLine.tokens.length : end;
+    }
     const colon = c.next();
     if (!colon || colon.kind !== 'colon') {
       this.diagnostics.error('parse.topics-colon', 'Expected `:` after the topic key.', colon?.span ?? c.restSpan());
@@ -7308,7 +7211,7 @@ class Parser {
       this.diagnostics.error('parse.topics-response', 'Expected a response — a one-line statement after the `:`, or an indented statement body.', lineSpan(headLine));
       return null;
     }
-    return { kind: 'topic-row', filter, body, span };
+    return { kind: 'topic-row', filter, condition, body, span };
   }
 
   /**
@@ -9634,14 +9537,10 @@ class Parser {
       return this.parseOrdinalBlock(line, blockKeyword);
     }
 
-    // `<subject> must <predicate>: <key>` body statement (ratchet D6).
     if (lineHasMust(line)) {
       this.pos++;
-      if (isReactionBlock(blockKeyword)) {
-        this.reportRefusalInAfter(line, blockKeyword);
-        return null;
-      }
-      return this.parseMustLine(line);
+      this.reportRemovedMust(line);
+      return null;
     }
 
     switch (word) {
@@ -9649,14 +9548,9 @@ class Parser {
       case 'phrase': {
         this.pos++;
         c.next();
-        // `refuse when <condition>: <key>` — the prohibition form (D6) in
-        // body position; same shape as the define-action line.
         if (word === 'refuse' && c.isWord('when')) {
-          if (isReactionBlock(blockKeyword)) {
-            this.reportRefusalInAfter(line, blockKeyword);
-            return null;
-          }
-          return this.parseRefuseWhenStatement(line);
+          this.reportRemovedRefuseWhen(line);
+          return null;
         }
         const name = this.readLabelName(c);
         if (!name) {
@@ -9677,7 +9571,7 @@ class Parser {
           if (c.isWord('when')) {
             this.diagnostics.error(
               'parse.refuse-order',
-              `The condition comes first — write \`refuse when <condition>: ${key}\`.`,
+              `\`refuse\` takes no \`when\` — put the condition in the \`while\` of a clause of its own, with \`refuse ${key}\` under it.`,
               c.restSpan(),
             );
             return null;
@@ -10361,24 +10255,6 @@ class Parser {
     return this.parseStatementWhen(c, line);
   }
 
-  /** `refuse when <condition>: <key>` as a body statement (prohibition, D6). */
-  private parseRefuseWhenStatement(line: Line): Statement | null {
-    const colonIndex = line.tokens.map((t) => t.kind === 'colon').lastIndexOf(true);
-    if (colonIndex === -1 || colonIndex >= line.tokens.length - 1) {
-      this.diagnostics.error('parse.refuse-when', 'Expected `refuse when <condition>: <phrase-key>`.', lineSpan(line));
-      return null;
-    }
-    const keyCursor = new Cursor(line.tokens.slice(colonIndex + 1), line);
-    const name = this.readLabelName(keyCursor); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-    if (!name || !keyCursor.atEnd()) {
-      this.diagnostics.error('parse.refuse-when', 'Expected a phrase key after the colon.', line.tokens[colonIndex + 1].span);
-      return null;
-    }
-    const condCursor = new Cursor(line.tokens.slice(2, colonIndex), line);
-    const condition = this.parseCondition(condCursor, line);
-    return { kind: 'refuse-when', condition, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
-  }
-
   /**
    * The second line a misparsed prose paragraph's diagnostic carries (ADR-289
    * D8 §3.1, Acceptance 21). Empty for every line that was not sitting in
@@ -10393,13 +10269,13 @@ class Parser {
     return ' If this was meant to be prose, capitalize the first word or quote the paragraph — a lowercase keyword in this position reads as a statement.';
   }
 
-  /** `refuse`/`must` inside an `after` clause — reactions cannot refuse (D3). */
+  /** `refuse` inside an `after` clause — reactions cannot refuse (D3). */
   private reportRefusalInAfter(line: Line, blockKeyword: string): void {
     this.diagnostics.error(
       'parse.react-refusal',
       blockKeyword === 'when'
-        ? 'Refusals (`refuse`, `must`) cannot appear in a `when … moves` or `when … expires` clause — the event has already happened. A refusal belongs on the mover\'s own `on going`.'
-        : 'Refusals (`refuse`, `must`) cannot appear in an `after` clause — reactions run after the action succeeded. Use an `on` clause to intercept.',
+        ? 'A refusal cannot appear in a `when … moves` or `when … expires` clause — the event has already happened. A refusal belongs on the mover\'s own `on going`.'
+        : 'A refusal cannot appear in an `after` clause — reactions run after the action succeeded. Use an `on` clause to intercept.',
       lineSpan(line),
     );
   }
@@ -10960,6 +10836,14 @@ class Parser {
       c.next();
       const name = c.next()!;
       return { kind: 'chapter', relation: t.text as 'during' | 'before' | 'after', name: name.text.toLowerCase(), span: mergeSpans(t.span, name.span) };
+    }
+
+    // `holding <thing>` / `wearing <thing>` (ADR-423 change 8): of whoever
+    // the clause's head says is acting.
+    if (t.kind === 'word' && (t.text === 'holding' || t.text === 'wearing') && c.peek(1)?.kind === 'word' && !this.isBareConditionRef(c)) {
+      c.next();
+      const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
+      return { kind: 'actor-has', word: t.text, thing, span: mergeSpans(t.span, thing.span) };
     }
 
     // Bare single word (before a connective or end of condition): a named

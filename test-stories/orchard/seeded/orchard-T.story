@@ -16,8 +16,10 @@ story
   story-version: 0.0.1
 
 define trait shakeable
-  on the player shaking
-    the player must hold the long pole: need-pole
+  on the player shaking while not the player holds the long pole
+    refuse need-pole
+
+  on the player shaking while the player holds the long pole
     select on its state
       when budding
         phrase tree-too-early
@@ -29,9 +31,13 @@ define trait shakeable
         phrase tree-done
 
 define trait crankable
-  on the player cranking
-    the player must hold the crank handle: need-handle
-    it must be idle: press-already-running
+  on the player cranking while not the player holds the crank handle
+    refuse need-handle
+
+  on the player cranking while it is not idle
+    refuse press-already-running
+
+  on the player cranking while it is idle
     change it to running
     phrase press-starts
 

@@ -52,7 +52,7 @@ create the Hall
 
   A hall.
 
-  after the player entering, once
+  after the player entering while the lamp is dim, once
     phrase one
 
   after the player entering while the lamp is lit

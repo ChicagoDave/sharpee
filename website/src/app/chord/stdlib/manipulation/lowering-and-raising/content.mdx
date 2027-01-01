@@ -35,8 +35,10 @@ define trait windlass-basket
     already-down:
       The basket is already at the bottom.
 
-  on the player lowering
-    it must be raised: already-down
+  on the player lowering while it is not raised
+    refuse already-down
+
+  on the player lowering while it is raised
     change it to lowered
     phrase basket-lowered
 

@@ -640,6 +640,8 @@ export interface TopicRow {
   filter:
     | { kind: 'entity'; ref: NameRef }
     | { kind: 'text'; primary: string; aliases: string[]; span: Span };
+  /** The row's `while`: rows on one topic are read from the top, and the first that holds answers. */
+  condition: ConditionNode | null;
   body: Statement[];
   span: Span;
 }
@@ -2005,10 +2007,10 @@ export interface DefineAction {
   slotTypes: SlotTypeDecl[];
   /** `directions` block entries — bound to the `direction` slot (ADR-267 D12). */
   directions: DirectionEntry[];
-  /** `<subject> must <predicate>: <key>` requirement lines (ratchet D6). */
-  musts: MustRequirement[];
-  /** `refuse without <slot>: <key>` / `refuse when <cond>: <key>` lines. */
+  /** `refuse without <slot>: <key>` lines. */
   refusals: ActionRefusal[];
+  /** The action's own `on`/`after` clauses, asked before its rows and the thing's traits (ADR-423 D2). */
+  onClauses: OnClause[];
   /** `otherwise refuse <key>` — the dispatch-miss phrase. */
   otherwise: { phraseKey: string; nameSpan: Span; span: Span } | null;
   /**
@@ -2022,23 +2024,6 @@ export interface DefineAction {
   phrases: DefinePhrases | null;
   /** Standard-semantics body statements (design.md §2.3 taking), if any. */
   body: Statement[];
-  span: Span;
-}
-
-/**
- * `<subject> must <predicate>: <phrase-key>` — a positive requirement
- * (ratchet D6); failing it refuses with the key. The predicate is written
- * in the infinitive (`be hungry`, `have its food`, `hold the camera`) and
- * normalized to the finite Predicate forms at parse.
- * Doubles as a body statement.
- */
-export interface MustRequirement {
-  kind: 'must';
-  subject: ValueExpr;
-  predicate: Predicate;
-  phraseKey: string;
-  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
-  nameSpan: Span;
   span: Span;
 }
 
@@ -2108,8 +2093,8 @@ export interface ExtendAction {
   slotTypes: SlotTypeDecl[];
   directions: DirectionEntry[];
   /** Behavior sections — parsed but analyzer-rejected (ADR-270 D2). */
-  musts: MustRequirement[];
   refusals: ActionRefusal[];
+  onClauses: OnClause[];
   otherwise: { phraseKey: string; nameSpan: Span; span: Span } | null;
   topics: TopicRow[];
   scores: ScoreDecl[];
@@ -2133,13 +2118,11 @@ export interface RemoveFromAction {
   span: Span;
 }
 
-/** `refuse without <slot>: <key>` or `refuse when <condition>: <key>`. */
+/** `refuse without <slot>: <key>`. */
 export interface ActionRefusal {
-  kind: 'without' | 'when';
-  /** Slot name for `without`. */
-  slot: string | null;
-  /** Condition for `when`. */
-  condition: ConditionNode | null;
+  kind: 'without';
+  /** The slot the command left empty. */
+  slot: string;
   phraseKey: string;
   /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
   nameSpan: Span;
@@ -2365,7 +2348,6 @@ export interface SequenceStep {
 
 export type Statement =
   | RefuseStmt
-  | RefuseWhenStmt
   | PhraseStmt
   | EmitStmt
   | MediaStmt
@@ -2387,7 +2369,6 @@ export type Statement =
   | WinStmt
   | LoseStmt
   | KillStmt
-  | MustRequirement
   | SelectOnStmt
   | SelectStrategyStmt
   | OrdinalBlock
@@ -2469,20 +2450,8 @@ export interface EachStmt {
   span: Span;
 }
 
-/**
- * `refuse when <condition>: <key>` in body position — the prohibition half
- * of decision 6 (requirements are `must`; prohibitions are `refuse when`).
- */
-export interface RefuseWhenStmt {
-  kind: 'refuse-when';
-  condition: ConditionNode;
-  phraseKey: string;
-  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
-  nameSpan: Span;
-  span: Span;
-}
-// `if` was removed (given 4 amended, ratchet 2026-07-11): guards are `must`
-// requirements; moment conditionals are the statement `when` suffix
+// `if` was removed (given 4 amended, ratchet 2026-07-11): a reason to refuse
+// is a clause with a `while`; moment conditionals are the statement `when` suffix
 // (`stmtWhen` below); branching is `select`.
 
 /** `refuse <phrase-key> [with <param> = <value>]…` */
@@ -2886,7 +2855,16 @@ export type ConditionNode =
   | ClientHasNode
   | SubjectChangesNode
   | AskedNode
-  | ChapterConditionNode;
+  | ChapterConditionNode
+  | ActorHasNode;
+
+/** `holding <thing>` / `wearing <thing>`: of whoever the clause's head says is acting (R18). */
+export interface ActorHasNode {
+  kind: 'actor-has';
+  word: 'holding' | 'wearing';
+  thing: NameRef;
+  span: Span;
+}
 
 /**
  * `during <chapter>` / `before <chapter>` / `after <chapter>` (ADR-330 D5) —
@@ -3067,14 +3045,7 @@ export type Predicate =
   /** `<thing> is close by | in the distance | on the horizon` (ADR-376 D7) — the distance band it is seen in. */
   | { kind: 'sight-band'; negated: boolean; band: 'close-by' | 'in-the-distance' | 'on-the-horizon'; span: Span }
   /** `<vehicle> is within <n> of <landmark | x, y>` (ADR-376 D7) — an open vehicle's distance. */
-  | { kind: 'within'; negated: boolean; distance: number; of: NameRef | CoordinatesExpr; span: Span }
-  /**
-   * `must be any <open-condition>` membership (David, 2026-07-12 — each
-   * package P3): the subject satisfies the named open condition. Parsed
-   * only in the `must` infinitive-predicate position, never in ordinary
-   * condition predicates.
-   */
-  | { kind: 'is-any'; condition: string; span: Span };
+  | { kind: 'within'; negated: boolean; distance: number; of: NameRef | CoordinatesExpr; span: Span };
 
 /**
  * A value position: a name reference, possessive chain, literal, bare word,

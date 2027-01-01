@@ -55,8 +55,8 @@ define trait loose-spell
       From the direction of the Issue Hall comes one dry tap of a pencil. You
       are wanted.
 
-  on the player taking
-    refuse when quiet: spell-asleep
+  on the player taking while quiet
+    refuse spell-asleep
 
   after the player putting
     phrase shelf-throws with item = it when it is in the quiet shelf and not its neighbour is in the quiet shelf
@@ -91,9 +91,13 @@ define trait turned
       Corvin puts his right hand behind his back and keeps it there. It would
       have to be off him first.
 
-  on the player returning
-    refuse when wordless: only-a-word
-    refuse when it is guarded and it is worn: hand-hidden
+  on the player returning while wordless
+    refuse only-a-word
+
+  on the player returning while it is guarded and it is worn
+    refuse hand-hidden
+
+  on the player returning while not (it is guarded and it is worn)
     phrase book-bites when it is worn
     change it to guarded when it is worn
     phrase turned-back with old = it with new = its before when it is not worn
@@ -113,9 +117,13 @@ define trait jinxed
       You say the word, and it is a paste pot again. Pim says thank you
       without meeting your eye.
 
-  on the player returning
-    refuse when wordless: only-a-word
-    refuse when it is gluey: pot-as-ever
+  on the player returning while wordless
+    refuse only-a-word
+
+  on the player returning while it is gluey
+    refuse pot-as-ever
+
+  on the player returning while it is not gluey
     change it to gluey
     phrase pot-restored
 
@@ -153,8 +161,10 @@ define trait pourable
       You tip the kettle, and the basin fills with water just short of too
       hot. Steam climbs the window.
 
-  on the player pouring
-    the basin must be empty: basin-full
+  on the player pouring while the basin is not empty
+    refuse basin-full
+
+  on the player pouring while the basin is empty
     change the basin to steaming
     phrase basin-filled
     phrase chair-scrapes when persuaded and Corvin is clinging
@@ -172,8 +182,12 @@ define action murmuring
   grammar
     cast returning
     say returning
-  refuse when wordless: only-a-word
-  phrase returning-at-what
+
+  on the player murmuring while wordless
+    refuse only-a-word
+
+  on the player murmuring while not wordless
+    phrase returning-at-what
 
 define action thanking
   grammar
@@ -187,8 +201,10 @@ define action pouring
     fill the vessel with or from the source
   the source must be reachable
   the vessel must be reachable
-  the vessel must be a washbowl: pour-elsewhere
   otherwise refuse nothing-to-pour
+
+  on the player pouring while the vessel is not a washbowl
+    refuse pour-elsewhere
 
 define action paying
   grammar
@@ -1109,8 +1125,8 @@ create a grey glove aka glove
   phrase detail while Corvin wears the grey glove:
     It has been pasted to him by eight years of use.
 
-  on the player taking
-    refuse when Corvin wears the grey glove: glove-stuck
+  on the player taking while Corvin wears the grey glove
+    refuse glove-stuck
 
   on the player wearing
     refuse glove-not-yours
@@ -1148,8 +1164,8 @@ create a daybook aka diary, day book
   on the player reading, examining
     phrase daybook-text
 
-  on the player giving for Madam Threlkeld
-    the Steady must be home: nothing-due
+  on the player giving for Madam Threlkeld while the Steady is not home
+    refuse nothing-due
 
   after the player giving for Madam Threlkeld
     change the daybook to received

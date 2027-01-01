@@ -1,75 +1,149 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > matches the golden IR snapshot 1`] = `
+exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the golden IR snapshot 1`] = `
 {
   "actions": [
     {
-      "body": [
+      "body": [],
+      "constraints": [],
+      "name": "tallying",
+      "onClauses": [
         {
+          "action": "tallying",
+          "actionSpan": {
+            "column": 17,
+            "endColumn": 25,
+            "endLine": 44,
+            "line": 44,
+          },
+          "actor": {
+            "kind": "player",
+          },
+          "binding": "object",
           "body": [
             {
-              "entity": {
-                "kind": "match",
-              },
-              "kind": "move",
-              "place": {
-                "id": "trophy-barn",
-                "kind": "entity",
-              },
+              "kind": "refuse",
+              "params": [],
+              "phraseKey": "not-here",
               "span": {
                 "column": 5,
-                "endColumn": 38,
-                "endLine": 42,
-                "line": 42,
+                "endColumn": 20,
+                "endLine": 45,
+                "line": 45,
               },
-              "stmtWhen": null,
             },
           ],
-          "condition": "stray-treasure",
-          "kind": "each",
-          "span": {
-            "column": 3,
-            "endColumn": 38,
-            "endLine": 42,
-            "line": 41,
-          },
-        },
-        {
-          "kind": "phrase",
-          "params": [],
-          "phraseKey": "tally-note",
-          "span": {
-            "column": 3,
-            "endColumn": 44,
-            "endLine": 43,
-            "line": 43,
-          },
-          "stmtWhen": {
-            "condition": "stray-treasure",
-            "kind": "any-of",
-          },
-        },
-      ],
-      "constraints": [],
-      "musts": [
-        {
+          "clauseKind": "on",
           "condition": {
-            "condition": "barn-occupant",
-            "kind": "satisfies",
+            "kind": "predicate",
+            "negated": true,
+            "object": {
+              "id": "trophy-barn",
+              "kind": "entity",
+            },
+            "pred": "is-in",
             "subject": {
               "kind": "player",
             },
           },
-          "phraseKey": "not-here",
+          "id": "action.tallying.on-tallying-by-player#1",
+          "narration": "presence",
+          "once": false,
+          "ordering": null,
+          "role": null,
+          "routing": "capability",
           "span": {
             "column": 3,
-            "endColumn": 49,
-            "endLine": 33,
-            "line": 33,
+            "endColumn": 20,
+            "endLine": 45,
+            "line": 44,
+          },
+        },
+        {
+          "action": "tallying",
+          "actionSpan": {
+            "column": 17,
+            "endColumn": 25,
+            "endLine": 47,
+            "line": 47,
+          },
+          "actor": {
+            "kind": "player",
+          },
+          "binding": "object",
+          "body": [
+            {
+              "body": [
+                {
+                  "entity": {
+                    "kind": "match",
+                  },
+                  "kind": "move",
+                  "place": {
+                    "id": "trophy-barn",
+                    "kind": "entity",
+                  },
+                  "span": {
+                    "column": 7,
+                    "endColumn": 40,
+                    "endLine": 49,
+                    "line": 49,
+                  },
+                  "stmtWhen": null,
+                },
+              ],
+              "condition": "stray-treasure",
+              "kind": "each",
+              "span": {
+                "column": 5,
+                "endColumn": 40,
+                "endLine": 49,
+                "line": 48,
+              },
+            },
+            {
+              "kind": "phrase",
+              "params": [],
+              "phraseKey": "tally-note",
+              "span": {
+                "column": 5,
+                "endColumn": 46,
+                "endLine": 50,
+                "line": 50,
+              },
+              "stmtWhen": {
+                "condition": "stray-treasure",
+                "kind": "any-of",
+              },
+            },
+          ],
+          "clauseKind": "on",
+          "condition": {
+            "kind": "predicate",
+            "negated": false,
+            "object": {
+              "id": "trophy-barn",
+              "kind": "entity",
+            },
+            "pred": "is-in",
+            "subject": {
+              "kind": "player",
+            },
+          },
+          "id": "action.tallying.on-tallying-by-player#2",
+          "narration": "presence",
+          "once": false,
+          "ordering": null,
+          "role": null,
+          "routing": "capability",
+          "span": {
+            "column": 3,
+            "endColumn": 46,
+            "endLine": 50,
+            "line": 47,
           },
         },
       ],
-      "name": "tallying",
       "otherwise": null,
       "patterns": [
         {
@@ -86,9 +160,9 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
       "scores": [],
       "span": {
         "column": 1,
-        "endColumn": 44,
-        "endLine": 43,
-        "line": 30,
+        "endColumn": 46,
+        "endLine": 50,
+        "line": 34,
       },
     },
   ],
@@ -250,8 +324,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 3,
             "endColumn": 54,
-            "endLine": 47,
-            "line": 47,
+            "endLine": 54,
+            "line": 54,
           },
         },
       ],
@@ -276,8 +350,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 46,
-            "line": 46,
+            "endLine": 53,
+            "line": 53,
           },
         },
       ],
@@ -290,8 +364,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
       "span": {
         "column": 1,
         "endColumn": 44,
-        "endLine": 49,
-        "line": 45,
+        "endLine": 56,
+        "line": 52,
       },
       "startsStates": [],
       "states": [],
@@ -322,8 +396,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 52,
-            "line": 52,
+            "endLine": 59,
+            "line": 59,
           },
         },
       ],
@@ -335,15 +409,15 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "span": {
           "column": 3,
           "endColumn": 28,
-          "endLine": 54,
-          "line": 54,
+          "endLine": 61,
+          "line": 61,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 28,
-        "endLine": 54,
-        "line": 51,
+        "endLine": 61,
+        "line": 58,
       },
       "startsStates": [],
       "states": [],
@@ -380,8 +454,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 57,
-            "line": 57,
+            "endLine": 64,
+            "line": 64,
           },
         },
       ],
@@ -393,15 +467,15 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 58,
-          "line": 58,
+          "endLine": 65,
+          "line": 65,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 21,
-        "endLine": 58,
-        "line": 56,
+        "endLine": 65,
+        "line": 63,
       },
       "startsStates": [],
       "states": [
@@ -418,8 +492,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 57,
-            "line": 57,
+            "endLine": 64,
+            "line": 64,
           },
         },
         {
@@ -429,8 +503,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 22,
             "endColumn": 30,
-            "endLine": 57,
-            "line": 57,
+            "endLine": 64,
+            "line": 64,
           },
         },
       ],
@@ -464,8 +538,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 61,
-            "line": 61,
+            "endLine": 68,
+            "line": 68,
           },
         },
       ],
@@ -476,8 +550,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "actionSpan": {
             "column": 20,
             "endColumn": 27,
-            "endLine": 65,
-            "line": 65,
+            "endLine": 72,
+            "line": 72,
           },
           "actor": {
             "kind": "player",
@@ -494,8 +568,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
                       "span": {
                         "column": 28,
                         "endColumn": 46,
-                        "endLine": 67,
-                        "line": 67,
+                        "endLine": 74,
+                        "line": 74,
                       },
                       "value": {
                         "kind": "match",
@@ -506,8 +580,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
                   "span": {
                     "column": 7,
                     "endColumn": 46,
-                    "endLine": 67,
-                    "line": 67,
+                    "endLine": 74,
+                    "line": 74,
                   },
                   "stmtWhen": null,
                 },
@@ -518,8 +592,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
                   "span": {
                     "column": 7,
                     "endColumn": 50,
-                    "endLine": 68,
-                    "line": 68,
+                    "endLine": 75,
+                    "line": 75,
                   },
                   "stmtWhen": {
                     "kind": "predicate",
@@ -548,8 +622,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
                       "span": {
                         "column": 9,
                         "endColumn": 42,
-                        "endLine": 70,
-                        "line": 70,
+                        "endLine": 77,
+                        "line": 77,
                       },
                       "stmtWhen": null,
                     },
@@ -559,8 +633,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
                   "span": {
                     "column": 7,
                     "endColumn": 42,
-                    "endLine": 70,
-                    "line": 69,
+                    "endLine": 77,
+                    "line": 76,
                   },
                 },
               ],
@@ -569,8 +643,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 5,
                 "endColumn": 42,
-                "endLine": 70,
-                "line": 66,
+                "endLine": 77,
+                "line": 73,
               },
             },
           ],
@@ -588,8 +662,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 3,
             "endColumn": 42,
-            "endLine": 70,
-            "line": 65,
+            "endLine": 77,
+            "line": 72,
           },
         },
       ],
@@ -599,15 +673,15 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 62,
-          "line": 62,
+          "endLine": 69,
+          "line": 69,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 50,
-        "endLine": 65,
-        "line": 60,
+        "endLine": 72,
+        "line": 67,
       },
       "startsStates": [],
       "states": [
@@ -624,15 +698,15 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 61,
-            "line": 61,
+            "endLine": 68,
+            "line": 68,
           },
         },
       ],
       "wears": [],
     },
   ],
-  "format": "story language 9",
+  "format": "story language 10",
   "identity": {
     "chapters": [],
     "clauses": [
@@ -641,7 +715,15 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "once": false,
       },
       {
-        "id": "trait.skittish.on-prodding-by-player",
+        "id": "trait.skittish.on-prodding-by-player#1",
+        "once": false,
+      },
+      {
+        "id": "trait.skittish.on-prodding-by-player#2",
+        "once": false,
+      },
+      {
+        "id": "trait.skittish.on-prodding-by-player#3",
         "once": false,
       },
     ],
@@ -681,7 +763,7 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
     "exits": [],
     "landings": [],
     "selects": [],
-    "stamp": "9f9ca8ca2499670238a58aa457a54a67d37415a59a036bf3b18ff1888d4ee935",
+    "stamp": "3cd00775da2660b6ad315b8f336de3f31bda52d300fc10b6e0cd7a60492a3745",
     "timers": [],
   },
   "languageVersion": "4.5.0",
@@ -697,7 +779,7 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
       ],
       "description": {
         "kind": "literal",
-        "value": "E1 any / E2 no / E3 each + the match + must-be-any compiling to IR (each package P3).",
+        "value": "E1 any / E2 no / E3 each + the match compiling to IR (each package P3).",
       },
       "id": "each-package-compile",
       "storyVersion": "0.0.1",
@@ -746,14 +828,14 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "nameSpan": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 81,
-            "line": 81,
+            "endLine": 88,
+            "line": 88,
           },
           "span": {
             "column": 3,
             "endColumn": 27,
-            "endLine": 82,
-            "line": 81,
+            "endLine": 89,
+            "line": 88,
           },
           "strategy": null,
           "variants": [
@@ -762,8 +844,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 5,
                 "endColumn": 27,
-                "endLine": 82,
-                "line": 82,
+                "endLine": 89,
+                "line": 89,
               },
               "text": "Chewing sounds nearby.",
             },
@@ -775,14 +857,14 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "nameSpan": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 83,
-            "line": 83,
+            "endLine": 90,
+            "line": 90,
           },
           "span": {
             "column": 3,
             "endColumn": 19,
-            "endLine": 84,
-            "line": 83,
+            "endLine": 91,
+            "line": 90,
           },
           "strategy": null,
           "variants": [
@@ -791,8 +873,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 5,
                 "endColumn": 19,
-                "endLine": 84,
-                "line": 84,
+                "endLine": 91,
+                "line": 91,
               },
               "text": "Still peckish.",
             },
@@ -804,14 +886,14 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "nameSpan": {
             "column": 5,
             "endColumn": 13,
-            "endLine": 36,
-            "line": 36,
+            "endLine": 39,
+            "line": 39,
           },
           "span": {
             "column": 5,
             "endColumn": 31,
-            "endLine": 37,
-            "line": 36,
+            "endLine": 40,
+            "line": 39,
           },
           "strategy": null,
           "variants": [
@@ -820,8 +902,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 7,
                 "endColumn": 31,
-                "endLine": 37,
-                "line": 37,
+                "endLine": 40,
+                "line": 40,
               },
               "text": "You are not in the barn.",
             },
@@ -862,14 +944,14 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "nameSpan": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 79,
-            "line": 79,
+            "endLine": 86,
+            "line": 86,
           },
           "span": {
             "column": 3,
             "endColumn": 47,
-            "endLine": 80,
-            "line": 79,
+            "endLine": 87,
+            "line": 86,
           },
           "strategy": null,
           "variants": [
@@ -878,8 +960,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 5,
                 "endColumn": 47,
-                "endLine": 80,
-                "line": 80,
+                "endLine": 87,
+                "line": 87,
               },
               "text": "The doors are sealed while treasure walks.",
             },
@@ -891,14 +973,14 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "nameSpan": {
             "column": 3,
             "endColumn": 13,
-            "endLine": 85,
-            "line": 85,
+            "endLine": 92,
+            "line": 92,
           },
           "span": {
             "column": 3,
             "endColumn": 32,
-            "endLine": 86,
-            "line": 85,
+            "endLine": 93,
+            "line": 92,
           },
           "strategy": null,
           "variants": [
@@ -907,8 +989,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 5,
                 "endColumn": 32,
-                "endLine": 86,
-                "line": 86,
+                "endLine": 93,
+                "line": 93,
               },
               "text": "The keeper sweeps the yard.",
             },
@@ -920,14 +1002,14 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "nameSpan": {
             "column": 5,
             "endColumn": 15,
-            "endLine": 38,
-            "line": 38,
+            "endLine": 41,
+            "line": 41,
           },
           "span": {
             "column": 5,
             "endColumn": 31,
-            "endLine": 39,
-            "line": 38,
+            "endLine": 42,
+            "line": 41,
           },
           "strategy": null,
           "variants": [
@@ -936,8 +1018,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 7,
                 "endColumn": 31,
-                "endLine": 39,
-                "line": 39,
+                "endLine": 42,
+                "line": 42,
               },
               "text": "One more for the ledger.",
             },
@@ -948,8 +1030,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 3,
             "endColumn": 44,
-            "endLine": 49,
-            "line": 49,
+            "endLine": 56,
+            "line": 56,
           },
           "strategy": null,
           "variants": [
@@ -971,8 +1053,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "phrase": "all-clear",
         "place": "line",
         "span": {
-          "column": 35,
-          "endColumn": 44,
+          "column": 12,
+          "endColumn": 21,
           "endLine": 24,
           "line": 24,
         },
@@ -986,10 +1068,10 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "phrase": "all-clear",
         "place": "line",
         "span": {
-          "column": 36,
-          "endColumn": 45,
-          "endLine": 25,
-          "line": 25,
+          "column": 12,
+          "endColumn": 21,
+          "endLine": 27,
+          "line": 27,
         },
       },
       {
@@ -1003,8 +1085,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "span": {
           "column": 12,
           "endColumn": 19,
-          "endLine": 28,
-          "line": 28,
+          "endLine": 32,
+          "line": 32,
         },
       },
       {
@@ -1016,10 +1098,10 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "phrase": "not-here",
         "place": "line",
         "span": {
-          "column": 41,
-          "endColumn": 49,
-          "endLine": 33,
-          "line": 33,
+          "column": 12,
+          "endColumn": 20,
+          "endLine": 45,
+          "line": 45,
         },
       },
       {
@@ -1031,10 +1113,10 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "phrase": "tally-note",
         "place": "line",
         "span": {
-          "column": 10,
-          "endColumn": 20,
-          "endLine": 43,
-          "line": 43,
+          "column": 12,
+          "endColumn": 22,
+          "endLine": 50,
+          "line": 50,
         },
       },
       {
@@ -1045,8 +1127,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "span": {
           "column": 45,
           "endColumn": 54,
-          "endLine": 47,
-          "line": 47,
+          "endLine": 54,
+          "line": 54,
         },
       },
       {
@@ -1061,8 +1143,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "span": {
           "column": 14,
           "endColumn": 22,
-          "endLine": 67,
-          "line": 67,
+          "endLine": 74,
+          "line": 74,
         },
       },
       {
@@ -1077,8 +1159,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "span": {
           "column": 14,
           "endColumn": 25,
-          "endLine": 68,
-          "line": 68,
+          "endLine": 75,
+          "line": 75,
         },
       },
       {
@@ -1088,8 +1170,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "span": {
           "column": 12,
           "endColumn": 22,
-          "endLine": 74,
-          "line": 74,
+          "endLine": 81,
+          "line": 81,
         },
       },
     ],
@@ -1104,8 +1186,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
       "span": {
         "column": 1,
         "endColumn": 34,
-        "endLine": 76,
-        "line": 72,
+        "endLine": 83,
+        "line": 79,
       },
       "steps": [
         {
@@ -1118,8 +1200,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 5,
                 "endColumn": 54,
-                "endLine": 74,
-                "line": 74,
+                "endLine": 81,
+                "line": 81,
               },
               "stmtWhen": {
                 "kind": "predicate",
@@ -1145,8 +1227,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
                   "span": {
                     "column": 7,
                     "endColumn": 34,
-                    "endLine": 76,
-                    "line": 76,
+                    "endLine": 83,
+                    "line": 83,
                   },
                   "state": "spooked",
                   "stmtWhen": null,
@@ -1157,16 +1239,16 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 5,
                 "endColumn": 34,
-                "endLine": 76,
-                "line": 75,
+                "endLine": 83,
+                "line": 82,
               },
             },
           ],
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 73,
-            "line": 73,
+            "endLine": 80,
+            "line": 80,
           },
           "timing": "at-turn",
           "turns": 3,
@@ -1185,8 +1267,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         "span": {
           "column": 3,
           "endColumn": 28,
-          "endLine": 89,
-          "line": 89,
+          "endLine": 96,
+          "line": 96,
         },
         "stmtWhen": null,
       },
@@ -1194,8 +1276,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
     "span": {
       "column": 1,
       "endColumn": 28,
-      "endLine": 89,
-      "line": 88,
+      "endLine": 96,
+      "line": 95,
     },
   },
   "story": {
@@ -1224,36 +1306,117 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "binding": "object",
           "body": [
             {
-              "condition": {
-                "condition": "barn-occupant",
-                "kind": "satisfies",
-                "subject": {
-                  "kind": "it",
-                },
-              },
-              "kind": "must",
+              "kind": "refuse",
+              "params": [],
               "phraseKey": "all-clear",
               "span": {
                 "column": 5,
-                "endColumn": 44,
+                "endColumn": 21,
                 "endLine": 24,
                 "line": 24,
               },
             },
-            {
-              "condition": {
-                "condition": "stray-treasure",
-                "kind": "none-of",
+          ],
+          "clauseKind": "on",
+          "condition": {
+            "kind": "and",
+            "operands": [
+              {
+                "condition": "alarm-trigger",
+                "kind": "any-of",
               },
-              "kind": "refuse-when",
+              {
+                "kind": "predicate",
+                "negated": true,
+                "object": {
+                  "id": "trophy-barn",
+                  "kind": "entity",
+                },
+                "pred": "is-in",
+                "subject": {
+                  "kind": "it",
+                },
+              },
+            ],
+          },
+          "id": "trait.skittish.on-prodding-by-player#1",
+          "narration": "presence",
+          "once": false,
+          "ordering": null,
+          "role": null,
+          "routing": "interceptor",
+          "span": {
+            "column": 3,
+            "endColumn": 21,
+            "endLine": 24,
+            "line": 23,
+          },
+        },
+        {
+          "action": "prodding",
+          "actionSpan": {
+            "column": 17,
+            "endColumn": 25,
+            "endLine": 26,
+            "line": 26,
+          },
+          "actor": {
+            "kind": "player",
+          },
+          "binding": "object",
+          "body": [
+            {
+              "kind": "refuse",
+              "params": [],
               "phraseKey": "all-clear",
               "span": {
                 "column": 5,
-                "endColumn": 45,
-                "endLine": 25,
-                "line": 25,
+                "endColumn": 21,
+                "endLine": 27,
+                "line": 27,
               },
             },
+          ],
+          "clauseKind": "on",
+          "condition": {
+            "kind": "and",
+            "operands": [
+              {
+                "condition": "alarm-trigger",
+                "kind": "any-of",
+              },
+              {
+                "condition": "stray-treasure",
+                "kind": "none-of",
+              },
+            ],
+          },
+          "id": "trait.skittish.on-prodding-by-player#2",
+          "narration": "presence",
+          "once": false,
+          "ordering": null,
+          "role": null,
+          "routing": "interceptor",
+          "span": {
+            "column": 3,
+            "endColumn": 21,
+            "endLine": 27,
+            "line": 26,
+          },
+        },
+        {
+          "action": "prodding",
+          "actionSpan": {
+            "column": 17,
+            "endColumn": 25,
+            "endLine": 29,
+            "line": 29,
+          },
+          "actor": {
+            "kind": "player",
+          },
+          "binding": "object",
+          "body": [
             {
               "body": [
                 {
@@ -1264,8 +1427,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
                   "span": {
                     "column": 7,
                     "endColumn": 34,
-                    "endLine": 27,
-                    "line": 27,
+                    "endLine": 31,
+                    "line": 31,
                   },
                   "state": "spooked",
                   "stmtWhen": null,
@@ -1276,8 +1439,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 5,
                 "endColumn": 34,
-                "endLine": 27,
-                "line": 26,
+                "endLine": 31,
+                "line": 30,
               },
             },
             {
@@ -1287,18 +1450,27 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
               "span": {
                 "column": 5,
                 "endColumn": 19,
-                "endLine": 28,
-                "line": 28,
+                "endLine": 32,
+                "line": 32,
               },
               "stmtWhen": null,
             },
           ],
           "clauseKind": "on",
           "condition": {
-            "condition": "alarm-trigger",
-            "kind": "any-of",
+            "kind": "and",
+            "operands": [
+              {
+                "condition": "alarm-trigger",
+                "kind": "any-of",
+              },
+              {
+                "condition": "stray-treasure",
+                "kind": "any-of",
+              },
+            ],
           },
-          "id": "trait.skittish.on-prodding-by-player",
+          "id": "trait.skittish.on-prodding-by-player#3",
           "narration": "presence",
           "once": false,
           "ordering": null,
@@ -1307,8 +1479,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "span": {
             "column": 3,
             "endColumn": 19,
-            "endLine": 28,
-            "line": 23,
+            "endLine": 32,
+            "line": 29,
           },
         },
       ],
@@ -1316,7 +1488,7 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
       "span": {
         "column": 1,
         "endColumn": 19,
-        "endLine": 28,
+        "endLine": 32,
         "line": 14,
       },
       "states": [
@@ -1333,8 +1505,8 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
       "span": {
         "column": 1,
         "endColumn": 22,
-        "endLine": 91,
-        "line": 91,
+        "endLine": 98,
+        "line": 98,
       },
       "states": [],
       "statesReversible": false,

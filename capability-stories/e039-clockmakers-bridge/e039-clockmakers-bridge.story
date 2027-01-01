@@ -86,8 +86,8 @@ define machine leaf
 ## Kinds of thing.
 
 define trait ballast
-  on the player taking
-    refuse when any carried-weight: one-weight-at-a-time
+  on the player taking while any carried-weight
+    refuse one-weight-at-a-time
 
 define trait needed
   on the player giving
@@ -98,33 +98,41 @@ define trait hands-full
     refuse no-hands-free
 
 define trait fuel
-  on the player taking
-    refuse when it is in the firebox and the firebox is lit: fuel-burning
+  on the player taking while it is in the firebox and the firebox is lit
+    refuse fuel-burning
 
 define trait tunnel
   on the player listening
     phrase tunnel-roars when engine-turning
 
 define trait shaft-bearing
-  on the player listening
-    the steam valve must be open: shaft-still
-    the player must have the stethoscope: bearing-roar
+  on the player listening while the steam valve is not open
+    refuse shaft-still
+
+  on the player listening while not the player has the stethoscope
+    refuse bearing-roar
+
+  on the player listening while the player has the stethoscope
     phrase bearing-mended-sound when the new brass is in it
     phrase bearing-sound when the new brass is not in it
 
 define trait water-source
 
 define trait pail
-  on the player filling
-    refuse when not-at-water: no-water-here
+  on the player filling while not-at-water
+    refuse no-water-here
+
+  on the player filling while not not-at-water
     phrase pail-stays-brackish when it is brackish and the player is in the Yard
     phrase pail-sweet when it is not brackish and the player is in the Yard
     phrase pail-brackish when river-water-here
     change it to sweet when it is not brackish and the player is in the Yard
     change it to brackish when river-water-here
 
-  on the player tipping
-    refuse when it is dry: pail-dry
+  on the player tipping while it is dry
+    refuse pail-dry
+
+  on the player tipping while it is not dry
     phrase pail-tipped-out when the player is not in the Boiler Room
     phrase tank-sweet when the player is in the Boiler Room and it is sweet and the feed tank is not brackish
     phrase tank-brackish when the player is in the Boiler Room and (it is brackish or the feed tank is brackish)
@@ -135,16 +143,24 @@ define trait pail
 define condition not-at-water: not river-water-here and the player is not in the Yard
 
 define trait hot-bottle
-  on the player filling
-    the player must be in the Boiler Room: bottle-wants-hot
-    the boiler must be steaming: bottle-no-hot-water
-    refuse when it is hot: bottle-already-hot
+  on the player filling while the player is not in the Boiler Room
+    refuse bottle-wants-hot
+
+  on the player filling while the boiler is not steaming
+    refuse bottle-no-hot-water
+
+  on the player filling while it is hot
+    refuse bottle-already-hot
+
+  on the player filling while it is not hot
     change it to hot
     phrase bottle-filled
 
 define trait tank-like
-  on the player filling
-    the player must have the bucket: tank-needs-pail
+  on the player filling while not the player has the bucket
+    refuse tank-needs-pail
+
+  on the player filling while the player has the bucket
     phrase tank-pour-it
 
 ## Verbs the trade needs.
@@ -155,8 +171,10 @@ define action filling
     fill the vessel from or with or at the source
     draw the vessel
   the vessel must be reachable
-  refuse when the source is not a water-source: fill-from-what
   otherwise refuse cannot-fill
+
+  on the player filling while the source is not a water-source
+    refuse fill-from-what
 
 remove from action emptying
   empty the target
@@ -169,8 +187,10 @@ define action tipping
     empty or pour out the vessel
     empty or pour the vessel into or in the place
   the vessel must be held
-  refuse when the place is not a tank-like: pour-where
   otherwise refuse cannot-empty
+
+  on the player tipping while the place is not a tank-like
+    refuse pour-where
 
 define action accusing
   grammar
@@ -179,9 +199,13 @@ define action accusing
   otherwise refuse cannot-accuse
 
 define trait accusable
-  on the player accusing
-    refuse when Mr Sallow is confessed: accuse-after
-    refuse when Mr Sallow is stiff: sallow-stiff
+  on the player accusing while Mr Sallow is confessed
+    refuse accuse-after
+
+  on the player accusing while Mr Sallow is stiff
+    refuse sallow-stiff
+
+  on the player accusing while Mr Sallow is not stiff
     phrase accuse-in-company when Dr Penrose is here
     phrase accuse-alone when Dr Penrose is not here
     raise Mr Sallow's lies by 1
@@ -382,9 +406,11 @@ create a brass wheel aka brass gear, clock weight
   A brass gear wheel as wide as a dinner plate, thirty teeth, cut by hand. The
   grease on it is fresh.
 
-  on the player putting the gear frame
-    refuse when engine-turning: wheels-moving
-    refuse when the big iron wheel is in the gear frame: no-room-for-small
+  on the player putting the gear frame while engine-turning
+    refuse wheels-moving
+
+  on the player putting the gear frame while the big iron wheel is in the gear frame
+    refuse no-room-for-small
 
   after the player putting the gear frame
     phrase small-wheel-on when train-short
@@ -439,14 +465,28 @@ create a great lever aka lever, handle, quadrant
   An ash handle worn to a shine, on an iron quadrant. A brass label is
   screwed beneath it.
 
-  on the player pulling, pushing
-    the boiler must be steaming: lever-no-steam
-    the steam valve must be open: lever-no-engine
-    refuse when train-gapped: lever-no-train
-    refuse when train-backward: lever-backward
-    the new brass must be in the east bearing: lever-knock
-    refuse when the trimming box's load is less than 100: lever-light
-    refuse when the trimming box's load is more than 100: lever-heavy
+  on the player pulling, pushing while the boiler is not steaming
+    refuse lever-no-steam
+
+  on the player pulling, pushing while the steam valve is not open
+    refuse lever-no-engine
+
+  on the player pulling, pushing while train-gapped
+    refuse lever-no-train
+
+  on the player pulling, pushing while train-backward
+    refuse lever-backward
+
+  on the player pulling, pushing while the new brass is not in the east bearing
+    refuse lever-knock
+
+  on the player pulling, pushing while the trimming box's load is less than 100
+    refuse lever-light
+
+  on the player pulling, pushing while the trimming box's load is more than 100
+    refuse lever-heavy
+
+  on the player pulling, pushing while not the trimming box's load is more than 100
     phrase lever-over
 
   after the player pulling
@@ -655,9 +695,11 @@ create a small iron wheel aka small wheel, iron gear
 
   An iron gear wheel as wide as a dinner plate, thirty teeth, newly cleaned.
 
-  on the player putting the gear frame
-    refuse when engine-turning: wheels-moving
-    refuse when the big iron wheel is in the gear frame: no-room-for-small
+  on the player putting the gear frame while engine-turning
+    refuse wheels-moving
+
+  on the player putting the gear frame while the big iron wheel is in the gear frame
+    refuse no-room-for-small
 
   after the player putting the gear frame
     phrase small-wheel-on when train-short
@@ -690,12 +732,14 @@ create a new brass aka spare brass, shell, spare
   The spare lining for a shaft bearing: a half-pipe of bright metal, wrapped in
   oiled paper. There is only one.
 
-  on the player inserting
-    refuse when engine-turning: shaft-moving
-    the player must have the spanner: needs-spanner
+  on the player inserting while engine-turning
+    refuse shaft-moving
 
-  on the player taking
-    refuse when bearing-mended: brass-bolted-in
+  on the player inserting while not the player has the spanner
+    refuse needs-spanner
+
+  on the player taking while bearing-mended
+    refuse brass-bolted-in
 
   after the player inserting the east bearing
     phrase bearing-repaired
@@ -776,14 +820,28 @@ create a firebox aka fire, grate, firebox door
 
   An iron door, a grate, and a good deal of old ash.
 
-  on the player lighting
-    refuse when the boiler is raising: fire-already
-    refuse when the boiler is steaming: fire-already
-    refuse when the boiler is smothered: fire-raking
-    refuse when the boiler is foaming: fire-raking
-    refuse when charge-missing: fire-no-fuel
-    refuse when the feed tank is dry: fire-no-water
-    the player must have the matches: fire-no-match
+  on the player lighting while the boiler is raising
+    refuse fire-already
+
+  on the player lighting while the boiler is steaming
+    refuse fire-already
+
+  on the player lighting while the boiler is smothered
+    refuse fire-raking
+
+  on the player lighting while the boiler is foaming
+    refuse fire-raking
+
+  on the player lighting while charge-missing
+    refuse fire-no-fuel
+
+  on the player lighting while the feed tank is dry
+    refuse fire-no-water
+
+  on the player lighting while not the player has the matches
+    refuse fire-no-match
+
+  on the player lighting while the player has the matches
     phrase fire-smothers when charge-smothers
     phrase fire-foams when charge-foams
     phrase fire-catches when charge-good
@@ -846,8 +904,8 @@ create a steam valve aka valve
   A red iron handwheel. Open, it lets steam to the engine, and closed, it
   stops it.
 
-  on the player opening
-    the boiler must be steaming: valve-no-steam
+  on the player opening while the boiler is not steaming
+    refuse valve-no-steam
 
   after the player opening
     play ambient engine-beat
@@ -909,10 +967,14 @@ create a big iron wheel aka big wheel, large wheel
   A sixty-tooth iron wheel, a yard across. It is leaning on the wall beside the
   gap as if someone had just tried it.
 
-  on the player putting the gear frame
-    refuse when engine-turning: wheels-moving
-    refuse when train-short: no-room-for-big
-    refuse when train-right: no-room-for-big
+  on the player putting the gear frame while engine-turning
+    refuse wheels-moving
+
+  on the player putting the gear frame while train-short
+    refuse no-room-for-big
+
+  on the player putting the gear frame while train-right
+    refuse no-room-for-big
 
   after the player putting the gear frame
     phrase big-wheel-on
@@ -923,8 +985,10 @@ create a hand crank aka crank
 
   A cranked handle for turning the train by hand, a tooth at a time.
 
-  on the player turning
-    refuse when engine-turning: crank-spinning
+  on the player turning while engine-turning
+    refuse crank-spinning
+
+  on the player turning while not engine-turning
     phrase crank-empty when train-empty
     phrase crank-short when train-short
     phrase crank-backward when train-backward
@@ -1194,9 +1258,13 @@ create Mr Sallow aka sallow, master, bridge master
     phrase sallow-stiff when Mr Sallow is stiff
     phrase sallow-waits when Mr Sallow is not stiff and Mr Sallow is not interrupted
 
-  on the player showing the scrap ticket
-    refuse when Mr Sallow is stiff: sallow-stiff
-    refuse when Mr Sallow is confessed: sallow-ticket-again
+  on the player showing the scrap ticket while Mr Sallow is stiff
+    refuse sallow-stiff
+
+  on the player showing the scrap ticket while Mr Sallow is confessed
+    refuse sallow-ticket-again
+
+  on the player showing the scrap ticket while Mr Sallow is not confessed
     change Mr Sallow to confessed
     phrase sallow-confesses
 
@@ -1355,8 +1423,10 @@ create Dr Penrose aka penrose, doctor
     phrase penrose-boy when the player has the stethoscope
     phrase penrose-bottle when not the player has the stethoscope
 
-  on the player giving the stone bottle
-    the stone bottle must be hot: bottle-still-cold
+  on the player giving the stone bottle while the stone bottle is not hot
+    refuse bottle-still-cold
+
+  on the player giving the stone bottle while the stone bottle is hot
     move the stone bottle to Dr Penrose
     move the stethoscope to the player
     phrase penrose-lends

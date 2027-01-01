@@ -185,11 +185,11 @@ create an offering bread aka bread, loaf
 
   A tall white loaf, baked in a mould and shaped like a cone. It is for Khenu.
 
-  on the player taking
-    refuse when the offering table is accepted: already-given
+  on the player taking while the offering table is accepted
+    refuse already-given
 
-  on the player putting the offering table
-    refuse when Merit is dusty: dirty-hands
+  on the player putting the offering table while Merit is dusty
+    refuse dirty-hands
 
   after the player putting the offering table
     phrase bread-too-soon when the offering table is bare
@@ -325,11 +325,19 @@ create a censer aka incense, burner, smoke
   phrase detail while the censer is lit:
     They are burning, and a thread of blue smoke goes up from them.
 
-  on the player lighting
-    refuse when the censer is lit: already-smoking
-    the oil lamp must be lit: no-flame
-    the player must be in the Offering Chamber: incense-is-for-the-door
-    refuse when Merit is dusty: dirty-hands
+  on the player lighting while the censer is lit
+    refuse already-smoking
+
+  on the player lighting while the oil lamp is not lit
+    refuse no-flame
+
+  on the player lighting while the player is not in the Offering Chamber
+    refuse incense-is-for-the-door
+
+  on the player lighting while Merit is dusty
+    refuse dirty-hands
+
+  on the player lighting while Merit is not dusty
     phrase smoke-rises when not night
     phrase smoke-is-pulled when night
 
@@ -352,8 +360,8 @@ create a clothes chest aka chest
   phrase detail while the clothes chest is bound:
     A lump of dried mud holds the knot, and your father's seal is pressed into it.
 
-  on the player opening
-    the clothes chest must be released: chest-bound
+  on the player opening while the clothes chest is not released
+    refuse chest-bound
 
 create a leopard skin aka skin, leopard, leopardskin
   a thing, singular, wearable
@@ -603,8 +611,10 @@ create a sliding block aka block
 
   A square block with grease on its lower edge.
 
-  on the player pushing, pulling, opening
-    refuse when the west wall is parted: block-is-back
+  on the player pushing, pulling, opening while the west wall is parted
+    refuse block-is-back
+
+  on the player pushing, pulling, opening while the west wall is not parted
     change the west wall to parted
     phrase block-slides
 
@@ -927,8 +937,10 @@ create the stranger aka man, old man
   when the stranger moves, while the player is in the Offering Chamber and the stranger is in the Offering Chamber
     phrase stranger-comes-out
 
-  on the player talking
-    the player must wear the leopard skin: stranger-turns-away
+  on the player talking while not the player wears the leopard skin
+    refuse stranger-turns-away
+
+  on the player talking while the player wears the leopard skin
     change the stranger to met when the stranger is aloof
     phrase stranger-title
 
@@ -997,8 +1009,10 @@ define manner for the stranger
     beat "He inclines his head by the width of a finger."
 
 define trait sleeper
-  on the player waking
-    refuse when Hor is awake: hor-is-up
+  on the player waking while Hor is awake
+    refuse hor-is-up
+
+  on the player waking while Hor is not awake
     change Hor to awake
     phrase hor-wakes
 
@@ -1012,25 +1026,45 @@ define action calling-iru
   grammar
     say or call or speak iru
     say or call or speak iru to the target
-  the player must be in the Unfinished Gallery: nobody-answers
-  the player must wear the leopard skin: stranger-turns-away
-  refuse when the stranger is called: stranger-once-is-enough
-  phrase stranger-half-turns when not band-in-hand
-  phrase stranger-is-called when band-in-hand
-  award called-by-name when band-in-hand
-  change the story to dawn when band-in-hand
-  change the stranger to called when band-in-hand
+
+  on the player calling-iru while the player is not in the Unfinished Gallery
+    refuse nobody-answers
+
+  on the player calling-iru while not the player wears the leopard skin
+    refuse stranger-turns-away
+
+  on the player calling-iru while the stranger is called
+    refuse stranger-once-is-enough
+
+  on the player calling-iru while the stranger is not called
+    phrase stranger-half-turns when not band-in-hand
+    phrase stranger-is-called when band-in-hand
+    award called-by-name when band-in-hand
+    change the story to dawn when band-in-hand
+    change the stranger to called when band-in-hand
 
 define action speaking-names
   grammar
     say or speak or recite [the] names
     say or speak or recite [the] nine names
-  the player must be in the Offering Chamber: not-here
-  the player must have the woven band: names-missing-one
-  the player must wear the leopard skin: not-as-a-girl
-  the stranger must be in the Offering Chamber: ninth-not-here
-  the priest must be in the Offering Chamber: father-not-here
-  win names-spoken
+
+  on the player speaking-names while the player is not in the Offering Chamber
+    refuse not-here
+
+  on the player speaking-names while not the player has the woven band
+    refuse names-missing-one
+
+  on the player speaking-names while not the player wears the leopard skin
+    refuse not-as-a-girl
+
+  on the player speaking-names while the stranger is not in the Offering Chamber
+    refuse ninth-not-here
+
+  on the player speaking-names while the priest is not in the Offering Chamber
+    refuse father-not-here
+
+  on the player speaking-names while the priest is in the Offering Chamber
+    win names-spoken
 
 create Merit
   a person
@@ -1046,15 +1080,19 @@ create Merit
 define trait sketch
 
 define trait ring-of-hotepib
-  on the player comparing
-    the limestone flake must be drawn: flake-is-blank
+  on the player comparing while the limestone flake is not drawn
+    refuse flake-is-blank
+
+  on the player comparing while the limestone flake is drawn
     change the strange ring to known
     award ring-read
     phrase rings-match
 
 define trait ring-of-khaka
-  on the player comparing
-    the limestone flake must be drawn: flake-is-blank
+  on the player comparing while the limestone flake is not drawn
+    refuse flake-is-blank
+
+  on the player comparing while the limestone flake is drawn
     phrase rings-differ
 
 define trait drawable
@@ -1082,10 +1120,16 @@ define trait draughty
     change the west wall to cracked when smoke-leans
 
 define trait pourable
-  on the player pouring
-    the player must be in the Offering Chamber: not-here
-    refuse when Merit is dusty: dirty-hands
-    refuse when the offering table is accepted: already-given
+  on the player pouring while the player is not in the Offering Chamber
+    refuse not-here
+
+  on the player pouring while Merit is dusty
+    refuse dirty-hands
+
+  on the player pouring while the offering table is accepted
+    refuse already-given
+
+  on the player pouring while the offering table is not accepted
     phrase beer-too-soon when the offering table is bare or the offering table is censed
     phrase beer-poured when the offering table is fed
     change the offering table to watered when the offering table is fed
@@ -1095,10 +1139,16 @@ define action drawing
     draw or copy the target
     draw or copy the target on or onto the surface
   the target must be reachable
-  refuse when the surface is not a sketch: nothing-to-draw-on
-  the player must have the limestone flake: nothing-to-draw-on
-  the player must have the charcoal: nothing-to-draw-with
   otherwise refuse not-worth-drawing
+
+  on the player drawing while the surface is not a sketch
+    refuse nothing-to-draw-on
+
+  on the player drawing while not the player has the limestone flake
+    refuse nothing-to-draw-on
+
+  on the player drawing while not the player has the charcoal
+    refuse nothing-to-draw-with
 
 define action comparing
   grammar
@@ -1106,17 +1156,23 @@ define action comparing
     compare or match the item with or to the target
     hold the item against the target
   the target must be reachable
-  the player must have the limestone flake: compare-what
-  refuse when the item is not a sketch: compare-what
   otherwise refuse no-ring-there
+
+  on the player comparing while not the player has the limestone flake
+    refuse compare-what
+
+  on the player comparing while the item is not a sketch
+    refuse compare-what
 
 define action censing
   grammar
     cense the target
     hold [the] censer near or to the target
   the target must be reachable
-  the censer must be lit: no-smoke
   otherwise refuse smoke-goes-up
+
+  on the player censing while the censer is not lit
+    refuse no-smoke
 
 define action pouring
   grammar
@@ -1130,24 +1186,36 @@ define action washing
     wash
     wash [my] hands
     wash in or with the target
-  the player must be in the Washing Place: no-water-here
-  change Merit to washed
-  phrase hands-washed
+
+  on the player washing while the player is not in the Washing Place
+    refuse no-water-here
+
+  on the player washing while the player is in the Washing Place
+    change Merit to washed
+    phrase hands-washed
 
 define action reciting
   grammar
     recite
     recite or say or speak [the] words or formula or offering
     say an offering which the king gives
-  the player must be in the Offering Chamber: not-here
-  refuse when the offering table is accepted: already-given
-  the offering table must be watered: words-too-soon
-  change the offering table to accepted
-  award offering-made
-  change the story to dusk
-  change Hor to awake
-  restart Hor's round
-  phrase offering-accepted
+
+  on the player reciting while the player is not in the Offering Chamber
+    refuse not-here
+
+  on the player reciting while the offering table is accepted
+    refuse already-given
+
+  on the player reciting while the offering table is not watered
+    refuse words-too-soon
+
+  on the player reciting while the offering table is watered
+    change the offering table to accepted
+    award offering-made
+    change the story to dusk
+    change Hor to awake
+    restart Hor's round
+    phrase offering-accepted
 
 define phrase loaves-there while the taken loaves is in the Offering Chamber
   Three extra loaves have been left under the table, wrapped in a cloth.

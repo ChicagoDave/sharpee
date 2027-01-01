@@ -15,8 +15,8 @@ create a drum brake aka brake, lever, iron lever
   phrase detail while the drum brake is hard:
     It stands at HARD.
 
-  on the player setting
-    the story must be laying: brake-not-yours
+  on the player setting while the story is not laying
+    refuse brake-not-yours
 
   after the player setting
     phrase brake-set

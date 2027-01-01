@@ -10,8 +10,8 @@ define trait tethered
     no-rope:
       It is tied down and you have no rope.
 
-  on the player taking
-    refuse when not the actor holds the rope: no-rope
+  on the player taking while not the actor holds the rope
+    refuse no-rope
 
 create a rope
   a thing, singular, scenery

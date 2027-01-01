@@ -105,8 +105,8 @@ create a banana
 
   A banana.
 
-  on the player taking while the banana is shelved
-    refuse when calm: no-bananas
+  on the player taking while the banana is shelved and calm
+    refuse no-bananas
 
   after the player taking while the banana is shelved
     change the banana to nicked

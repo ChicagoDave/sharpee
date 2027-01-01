@@ -27,14 +27,17 @@ define trait gathering
 define action appraising
   grammar
     appraise the item
-  the item must be a treasure: worthless
-  phrase priceless
-
   phrases en-US
     worthless:
       Worthless, I'm afraid.
     priceless:
       Priceless!
+
+  on the player appraising while the item is not a treasure
+    refuse worthless
+
+  on the player appraising while the item is a treasure
+    phrase priceless
 
 define action tapping
   grammar
@@ -51,11 +54,13 @@ define action tapping
 define action rattling
   grammar
     rattle the item
-  refuse when no loose-treasure: nothing-loose
 
   phrases en-US
     nothing-loose:
       The sack stays still. Nothing loose is treasure any more.
+
+  on the player rattling while no loose-treasure
+    refuse nothing-loose
 
 create the Gallery
   a room

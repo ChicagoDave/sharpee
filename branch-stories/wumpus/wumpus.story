@@ -195,12 +195,6 @@ define action shooting
     fire at the target
   the target must be visible
   refuse without target: shoot-what
-  refuse when the player's arrows is 0: no-arrows
-  lower the player's arrows by 1
-  win wumpus-slain when the Wumpus is in the distance
-  phrase arrow-misses when the Wumpus is not in the distance
-  lose out-of-arrows when the player's arrows is 0
-
   phrases en-US
     shoot-what:
       Shoot what? The dark does not count.
@@ -215,3 +209,12 @@ define action shooting
     out-of-arrows:
       That was your last arrow, and it is somewhere in the dark now.
       So is the Wumpus, and it knows where you are.
+
+  on the player shooting while the player's arrows is 0
+    refuse no-arrows
+
+  on the player shooting while the player's arrows is not 0
+    lower the player's arrows by 1
+    win wumpus-slain when the Wumpus is in the distance
+    phrase arrow-misses when the Wumpus is not in the distance
+    lose out-of-arrows when the player's arrows is 0

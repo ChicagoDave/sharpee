@@ -243,8 +243,8 @@ create a courier ship aka ship, courier, sparrow, ramp, skids
   some asteroid got the last word. Its boarding ramp is drawn up, and
   the hull plating is cold to the touch.
 
-  on the player entering
-    refuse when the courier ship is buttoned: ramp-up
+  on the player entering while the courier ship is buttoned
+    refuse ramp-up
 
   on the player lowering, raising
     phrase ramp-is-the-robots
@@ -490,17 +490,19 @@ create a fold drive aka drive, fold, fold switch, red switch, switch
   The red-covered switch that wakes the Sparrow's fold drive. Route 7
   runs on it: Ceres is a long way to go the slow way.
 
-  on the player switching_on
-    the player must be in the flight couch: not-strapped-in
-    refuse when the outer hatch is open: fold-hatch-open
+  on the player switching_on while the player is not in the flight couch
+    refuse not-strapped-in
+
+  on the player switching_on while the outer hatch is open
+    refuse fold-hatch-open
 
   after the player switching_on
     send the courier ship to the Landing Pad when the guidance selector is ceres
     send the courier ship to the Collar Vestibule when the guidance selector is titan
     phrase fold-begins
 
-  on the player switching_off
-    refuse when the courier ship is under way: fold-no-abort
+  on the player switching_off while the courier ship is under way
+    refuse fold-no-abort
 
 create a flight manual aka manual, handbook, pilot's handbook
   a thing, singular, readable with text "UPPS COURIER, SPARROW CLASS: PILOT'S HANDBOOK. Consult the index for the system you need."
@@ -542,8 +544,8 @@ create an outer hatch aka hatch, outer door, wheel, slab, window
   one small window. What the window shows is whatever the Sparrow is
   passing through.
 
-  on the player opening
-    refuse when the courier ship is at the Loading Dock: hatch-in-dock
+  on the player opening while the courier ship is at the Loading Dock
+    refuse hatch-in-dock
 
   after the player opening
     kill the player hatch-into-the-fold when the courier ship is under way
@@ -599,8 +601,10 @@ create the pad master aka quint, dolores, master, dolores quint, pad master quin
   after the player giving
     lose parcel-signed-away when the pad master has the mail bundle
 
-  on the player asking_for the tram token
-    refuse when the pad master is unconvinced: quint-no-token
+  on the player asking_for the tram token while the pad master is unconvinced
+    refuse quint-no-token
+
+  on the player asking_for the tram token while the pad master is not unconvinced
     move the tram token to the player
     phrase quint-hands-token
 
@@ -639,8 +643,8 @@ create a tram car aka car, open car, tram's car
   An open car on the tram line, a bench along each side and a brake
   lever at the front.
 
-  on the player entering
-    refuse when the pad master is unconvinced: quint-blocks
+  on the player entering while the pad master is unconvinced
+    refuse quint-blocks
 
 create a brake lever aka brake, lever
   a thing, singular, pushable
@@ -711,8 +715,10 @@ create a drop lever aka lever, drop, handle
   A lever painted DROP in letters that have been touched up more
   than once.
 
-  on the player pushing
-    refuse when the drop shuttle is under way: shuttle-already-dropping
+  on the player pushing while the drop shuttle is under way
+    refuse shuttle-already-dropping
+
+  on the player pushing while the drop shuttle is not under way
     phrase shuttle-drops when the drop shuttle is at the Shuttle Gate
     phrase shuttle-rises when the drop shuttle is at the Kraken Landing
     start the drop shuttle

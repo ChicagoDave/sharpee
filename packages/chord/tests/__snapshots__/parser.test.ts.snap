@@ -343,6 +343,34 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
               },
               "stmtWhen": null,
             },
+            {
+              "inlineText": null,
+              "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 25,
+                "endLine": 26,
+                "line": 26,
+              },
+              "params": [],
+              "phraseKey": "lucky-draught",
+              "span": {
+                "column": 5,
+                "endColumn": 46,
+                "endLine": 26,
+                "line": 26,
+              },
+              "stmtWhen": {
+                "kind": "chance",
+                "n": 3,
+                "span": {
+                  "column": 31,
+                  "endColumn": 46,
+                  "endLine": 26,
+                  "line": 26,
+                },
+              },
+            },
           ],
           "clauseKind": "after",
           "condition": null,
@@ -352,83 +380,9 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "role": null,
           "span": {
             "column": 3,
-            "endColumn": 27,
-            "endLine": 25,
+            "endColumn": 46,
+            "endLine": 26,
             "line": 24,
-          },
-        },
-        {
-          "action": "entering",
-          "actionSpan": {
-            "column": 20,
-            "endColumn": 28,
-            "endLine": 27,
-            "line": 27,
-          },
-          "actor": {
-            "kind": "ref",
-            "ref": {
-              "article": "the",
-              "kind": "name",
-              "span": {
-                "column": 9,
-                "endColumn": 19,
-                "endLine": 27,
-                "line": 27,
-              },
-              "words": [
-                "player",
-              ],
-            },
-            "span": {
-              "column": 9,
-              "endColumn": 19,
-              "endLine": 27,
-              "line": 27,
-            },
-          },
-          "binding": "object",
-          "body": [
-            {
-              "inlineText": null,
-              "kind": "phrase",
-              "nameSpan": {
-                "column": 12,
-                "endColumn": 25,
-                "endLine": 28,
-                "line": 28,
-              },
-              "params": [],
-              "phraseKey": "lucky-draught",
-              "span": {
-                "column": 5,
-                "endColumn": 25,
-                "endLine": 28,
-                "line": 28,
-              },
-              "stmtWhen": null,
-            },
-          ],
-          "clauseKind": "after",
-          "condition": {
-            "kind": "chance",
-            "n": 3,
-            "span": {
-              "column": 35,
-              "endColumn": 50,
-              "endLine": 27,
-              "line": 27,
-            },
-          },
-          "kind": "on-clause",
-          "once": false,
-          "ordering": null,
-          "role": null,
-          "span": {
-            "column": 3,
-            "endColumn": 25,
-            "endLine": 28,
-            "line": 27,
           },
         },
       ],
@@ -449,8 +403,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "servings": [],
       "span": {
         "column": 1,
-        "endColumn": 50,
-        "endLine": 27,
+        "endColumn": 28,
+        "endLine": 24,
         "line": 18,
       },
       "spreads": [],
@@ -478,8 +432,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 31,
-            "line": 31,
+            "endLine": 29,
+            "line": 29,
           },
           "words": [
             "person",
@@ -493,8 +447,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 32,
-            "line": 32,
+            "endLine": 30,
+            "line": 30,
           },
           "words": [
             "playable",
@@ -511,8 +465,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         "span": {
           "column": 3,
           "endColumn": 22,
-          "endLine": 35,
-          "line": 35,
+          "endLine": 33,
+          "line": 33,
         },
         "text": "Determined-looking.",
       },
@@ -537,8 +491,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         "span": {
           "column": 8,
           "endColumn": 12,
-          "endLine": 30,
-          "line": 30,
+          "endLine": 28,
+          "line": 28,
         },
         "words": [
           "Alex",
@@ -557,8 +511,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 13,
             "endColumn": 26,
-            "endLine": 33,
-            "line": 33,
+            "endLine": 31,
+            "line": 31,
           },
           "words": [
             "East",
@@ -569,8 +523,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         "span": {
           "column": 3,
           "endColumn": 26,
-          "endLine": 33,
-          "line": 33,
+          "endLine": 31,
+          "line": 31,
         },
       },
       "placementLines": [
@@ -582,8 +536,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             "span": {
               "column": 13,
               "endColumn": 26,
-              "endLine": 33,
-              "line": 33,
+              "endLine": 31,
+              "line": 31,
             },
             "words": [
               "East",
@@ -594,8 +548,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 26,
-            "endLine": 33,
-            "line": 33,
+            "endLine": 31,
+            "line": 31,
           },
         },
       ],
@@ -613,8 +567,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "span": {
         "column": 1,
         "endColumn": 22,
-        "endLine": 35,
-        "line": 30,
+        "endLine": 33,
+        "line": 28,
       },
       "spreads": [],
       "startsStates": [],
@@ -634,14 +588,14 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "nameSpan": {
         "column": 15,
         "endColumn": 30,
-        "endLine": 37,
-        "line": 37,
+        "endLine": 35,
+        "line": 35,
       },
       "span": {
         "column": 1,
         "endColumn": 29,
-        "endLine": 42,
-        "line": 37,
+        "endLine": 40,
+        "line": 35,
       },
       "strategy": "randomly",
       "variants": [
@@ -652,8 +606,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 32,
-            "endLine": 38,
-            "line": 38,
+            "endLine": 36,
+            "line": 36,
           },
           "text": "You mutter about the weather.",
         },
@@ -664,8 +618,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 27,
-            "endLine": 40,
-            "line": 40,
+            "endLine": 38,
+            "line": 38,
           },
           "text": "You hum a scrap of tune.",
         },
@@ -676,8 +630,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 29,
-            "endLine": 42,
-            "line": 42,
+            "endLine": 40,
+            "line": 40,
           },
           "text": "Your footsteps echo oddly.",
         },
@@ -691,14 +645,14 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "nameSpan": {
             "column": 3,
             "endColumn": 16,
-            "endLine": 45,
-            "line": 45,
+            "endLine": 43,
+            "line": 43,
           },
           "span": {
             "column": 3,
             "endColumn": 44,
-            "endLine": 46,
-            "line": 45,
+            "endLine": 44,
+            "line": 43,
           },
           "value": {
             "form": "prose",
@@ -707,8 +661,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             "span": {
               "column": 5,
               "endColumn": 44,
-              "endLine": 46,
-              "line": 46,
+              "endLine": 44,
+              "line": 44,
             },
             "text": "A lucky draught of air sweeps past you.",
           },
@@ -719,8 +673,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "span": {
         "column": 1,
         "endColumn": 44,
-        "endLine": 46,
-        "line": 44,
+        "endLine": 44,
+        "line": 42,
       },
     },
     {
@@ -730,8 +684,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 28,
-            "endLine": 49,
-            "line": 49,
+            "endLine": 47,
+            "line": 47,
           },
           "stmtWhen": null,
           "target": {
@@ -740,8 +694,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             "span": {
               "column": 24,
               "endColumn": 28,
-              "endLine": 49,
-              "line": 49,
+              "endLine": 47,
+              "line": 47,
             },
             "words": [
               "Alex",
@@ -753,8 +707,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "span": {
         "column": 1,
         "endColumn": 28,
-        "endLine": 49,
-        "line": 48,
+        "endLine": 47,
+        "line": 46,
       },
     },
   ],
@@ -800,7 +754,7 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
   "span": {
     "column": 1,
     "endColumn": 28,
-    "endLine": 49,
+    "endLine": 47,
     "line": 1,
   },
 }
@@ -2430,8 +2384,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
       "directions": [],
       "greedy": [],
       "kind": "extend-action",
-      "musts": [],
       "name": "putting",
+      "onClauses": [],
       "otherwise": null,
       "patterns": [
         {

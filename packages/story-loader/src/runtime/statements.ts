@@ -456,8 +456,6 @@ export class StatementsSection {
           break;
         }
         case 'refuse':
-        case 'must':
-        case 'refuse-when':
           // The refusal partition is consumed by findRefusal (validate
           // phase); nothing to do in execute/report passes.
           break;
@@ -975,14 +973,6 @@ export class StatementsSection {
   findRefusal(body: IRStatement[], ctx: ExecContext): RefusalVeto | null {
     for (const stmt of body) {
       if (stmt.kind === 'refuse') return this.refusalOf(stmt.phraseKey, ctx);
-      if (stmt.kind === 'must') {
-        if (!this.core.evaluator.evalCondition(stmt.condition, ctx)) return this.refusalOf(stmt.phraseKey, ctx);
-        continue;
-      }
-      if (stmt.kind === 'refuse-when') {
-        if (this.core.evaluator.evalCondition(stmt.condition, ctx)) return this.refusalOf(stmt.phraseKey, ctx);
-        continue;
-      }
       break; // first non-refusal statement ends the validate partition
     }
     return null;

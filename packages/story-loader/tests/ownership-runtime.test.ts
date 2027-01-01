@@ -391,8 +391,10 @@ define trait pokeable
     poked:
       Poked. It bristles.
 
-  on the player poking
-    it must be calm: too-angry
+  on the player poking while it is not calm
+    refuse too-angry
+
+  on the player poking while it is calm
     change it to angry
     phrase poked
 

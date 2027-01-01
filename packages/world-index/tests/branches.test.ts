@@ -57,8 +57,10 @@ define phrases en-US
 
 define trait prunable
   states: seedling, flowering, fruiting
-  on the player pruning
-    the player must hold the shears: need-shears
+  on the player pruning while not the player holds the shears
+    refuse need-shears
+
+  on the player pruning while the player holds the shears
     select on its state
       when seedling
         phrase too-young
@@ -73,10 +75,14 @@ define action pruning
   grammar
     prune the target
   the target must be reachable
-  the player must hold the shears: need-shears
   refuse without target: nope
-  refuse when Tom is alert: clank
   otherwise refuse nope
+
+  on the player pruning while not the player holds the shears
+    refuse need-shears
+
+  on the player pruning while Tom is alert
+    refuse clank
 
 define timer bell for Tom
   ringing
@@ -143,8 +149,10 @@ create Tom
   in the Yard
   states, reversible: calm, alert
 
+  on the player pushing while Tom is alert, once
+    refuse clank
+
   on the player pushing while Tom is calm, once
-    refuse when Tom is alert: clank
     change Tom to alert
 
   after the player prodding
@@ -191,13 +199,13 @@ before the game starts
  * The hand count of the fixture's branches, by clause, from its source:
  *
  *   story `on every turn`                                   1
- *   trait `prunable` on the vine: must + 3 arms             4
- *   trait `prunable` on the rose: must + 3 arms             4
- *   action `pruning`: without + must + refuse-when + through 4
+ *   trait `prunable` on the vine: refused + 3 arms           4
+ *   trait `prunable` on the rose: refused + 3 arms           4
+ *   action `pruning`: without + two refused        3
  *   timer `bell` meanwhile                                  1
  *   machine: shut→open, open→shut                           2
  *   sequence: at turn 14, becomes                           2
- *   Tom `pushing`: refuse-when + through                    2
+ *   Tom `pushing`: refused + through                        2
  *   Tom `prodding`: first + second + through                3
  *   Tom `kicking`: two alternatives                         2
  *   Tom `when bell expires`                                 1
@@ -206,7 +214,7 @@ before the game starts
  *   Tom greetings row (surface)                             1
  *   start block                                             1
  */
-const HAND_COUNT = 30;
+const HAND_COUNT = 29;
 
 const ir = compileSource(FIXTURE);
 const branches = collectClauseBranches(ir);
@@ -245,39 +253,43 @@ describe('ADR-356 AC-1 — total and deterministic', () => {
   });
 });
 
-describe('guards — a `must` refusal and the path past it', () => {
-  it('a `must` yields a refusal leaf whose precondition is the guard failing, the guard statement as its effect', () => {
+describe('a refusing clause, and the clause below it', () => {
+  it('a clause that refuses is one refused leaf whose last term is its own `while`, the refusal as its effect', () => {
     const [refused] = onClause('pruning', 'vine').filter((b) => b.leaf.kind === 'refused');
-    expect(refused.leaf).toEqual({ kind: 'refused', guard: 'must', phraseKey: 'need-shears' });
+    expect(refused.leaf).toEqual({ kind: 'refused', guard: 'while', phraseKey: 'need-shears' });
     expect(refused.precondition).toEqual([
-      { kind: 'condition', condition: expect.objectContaining({ kind: 'predicate', pred: 'holds' }), holds: false },
+      { kind: 'condition', condition: { kind: 'not', operand: expect.objectContaining({ kind: 'predicate', pred: 'holds' }) }, holds: true },
     ]);
-    expect(refused.effects.map((e) => e.kind)).toEqual(['must']);
+    expect(refused.effects.map((e) => e.kind)).toEqual(['refuse']);
   });
 
-  it('a refusal leaf points at its guard statement\'s line — the predicate inside carries no span (GH #521)', () => {
+  it('a refused leaf points at its clause — the predicate inside carries no span (GH #521)', () => {
     const [refused] = onClause('pruning', 'vine').filter((b) => b.leaf.kind === 'refused');
-    expect(refused.span?.line).toBe(lineOf('the player must hold the shears'));
-    expect(refused.spanSource).toBe('branch');
+    expect(refused.span?.line).toBe(lineOf('on the player pruning while not the player holds the shears'));
+    expect(refused.spanSource).toBe('clause');
   });
 
-  it('a `refuse when` yields a refusal leaf on the guard holding, and the through-leaf requires it failing', () => {
+  it('a clause needs the one above it not to hold, and its own `while` to', () => {
     const pushing = onClause('pushing', 'tom');
     const refused = pushing.find((b) => b.leaf.kind === 'refused');
     const through = pushing.find((b) => b.leaf.kind === 'through');
-    expect(refused?.leaf).toEqual({ kind: 'refused', guard: 'refuse-when', phraseKey: 'clank' });
+    expect(refused?.leaf).toEqual({ kind: 'refused', guard: 'while', phraseKey: 'clank' });
     expect(refused?.precondition.at(-1)).toEqual({ kind: 'condition', condition: expect.objectContaining({ pred: 'is' }), holds: true });
-    expect(through?.precondition.at(-1)).toEqual({ kind: 'condition', condition: expect.objectContaining({ pred: 'is' }), holds: false });
+    const alert = expect.objectContaining({ pred: 'is', object: expect.objectContaining({ name: 'alert' }) });
+    const calm = expect.objectContaining({ pred: 'is', object: expect.objectContaining({ name: 'calm' }) });
+    expect(through?.precondition).toEqual([
+      { kind: 'unfired' },
+      { kind: 'condition', condition: alert, holds: false },
+      { kind: 'condition', condition: calm, holds: true },
+    ]);
     expect(through?.effects.map((e) => e.kind)).toEqual(['change']);
   });
 
-  it('a `, once` clause with a `while` guard puts `unfired` and the guard, holding, ahead of every leaf', () => {
+  it('a `, once` clause with a `while` guard puts `unfired` first and the guard, holding, last', () => {
     for (const branch of onClause('pushing', 'tom')) {
       expect(branch.clause).toMatchObject({ kind: 'on', once: true });
-      expect(branch.precondition.slice(0, 2)).toEqual([
-        { kind: 'unfired' },
-        { kind: 'condition', condition: expect.objectContaining({ pred: 'is' }), holds: true },
-      ]);
+      expect(branch.precondition[0]).toEqual({ kind: 'unfired' });
+      expect(branch.precondition.at(-1)).toEqual({ kind: 'condition', condition: expect.objectContaining({ pred: 'is' }), holds: true });
     }
   });
 });
@@ -286,6 +298,7 @@ describe('`select on` — one leaf per arm, no through-leaf', () => {
   it('an arm over `its state` yields a state term on the bound entity, after the guards passed', () => {
     const flowering = onClause('pruning', 'vine').find((b) => b.leaf.kind === 'arm' && b.leaf.value === 'flowering');
     expect(flowering?.precondition).toEqual([
+      { kind: 'condition', condition: { kind: 'not', operand: expect.objectContaining({ pred: 'holds' }) }, holds: false },
       { kind: 'condition', condition: expect.objectContaining({ pred: 'holds' }), holds: true },
       { kind: 'state', entity: 'vine', state: 'flowering' },
     ]);
@@ -303,9 +316,9 @@ describe('`select on` — one leaf per arm, no through-leaf', () => {
     expect(flowering?.spanSource).toBe('branch');
   });
 
-  it('a clause whose body selects has no through-leaf: the vine\'s pruning is exactly must + three arms', () => {
+  it('a clause whose body selects has no through-leaf: the vine\'s pruning is exactly the refusal and three arms', () => {
     expect(onClause('pruning', 'vine').map((b) => b.leaf)).toEqual([
-      { kind: 'refused', guard: 'must', phraseKey: 'need-shears' },
+      { kind: 'refused', guard: 'while', phraseKey: 'need-shears' },
       { kind: 'arm', value: 'seedling' },
       { kind: 'arm', value: 'flowering' },
       { kind: 'arm', value: 'fruiting' },
@@ -374,23 +387,19 @@ describe('clause kinds beyond `on`', () => {
     expect(clause.effects.map((e) => e.kind)).toEqual(['change']);
   });
 
-  it('a `define action` yields a `without` leaf per missing slot, then its guards in the loader\'s order (refuse-when before must) and the through-path', () => {
+  it('a `define action` yields a `without` leaf per missing slot, then its clauses in source order, each with the ones above it not holding', () => {
     const action = of('action');
     expect(action.map((b) => b.leaf)).toEqual([
       { kind: 'refused', guard: 'without', phraseKey: 'nope', slot: 'target' },
-      { kind: 'refused', guard: 'refuse-when', phraseKey: 'clank' },
-      { kind: 'refused', guard: 'must', phraseKey: 'need-shears' },
-      { kind: 'through' },
+      { kind: 'refused', guard: 'while', phraseKey: 'need-shears' },
+      { kind: 'refused', guard: 'while', phraseKey: 'clank' },
     ]);
     expect(action[0].effects).toEqual([expect.objectContaining({ kind: 'refuse', phraseKey: 'nope' })]);
-    // The `must` leaf runs behind the refusal ladder, so its precondition carries the ladder passed.
+    const noShears = { kind: 'not', operand: expect.objectContaining({ pred: 'holds' }) };
+    expect(action[1].precondition).toEqual([{ kind: 'condition', condition: noShears, holds: true }]);
     expect(action[2].precondition).toEqual([
-      { kind: 'condition', condition: expect.objectContaining({ pred: 'is' }), holds: false },
-      { kind: 'condition', condition: expect.objectContaining({ pred: 'holds' }), holds: false },
-    ]);
-    expect(action[3].precondition).toEqual([
-      { kind: 'condition', condition: expect.objectContaining({ pred: 'is' }), holds: false },
-      { kind: 'condition', condition: expect.objectContaining({ pred: 'holds' }), holds: true },
+      { kind: 'condition', condition: noShears, holds: false },
+      { kind: 'condition', condition: expect.objectContaining({ pred: 'is' }), holds: true },
     ]);
     for (const branch of action) {
       expect(branch.command).toEqual({ kind: 'action', actor: 'player', action: 'pruning', object: null, role: null });
@@ -448,7 +457,7 @@ describe('clause identity — root and compiler id (ADR-356 D2, occurrence ordin
     const pushing = onClause('pushing', 'tom');
     const prodding = onClause('prodding', 'tom');
     const kicking = onClause('kicking', 'tom');
-    expect(pushing[0].clause).toMatchObject({ kind: 'on', root: { kind: 'entity', id: 'tom' }, id: 'tom.on-pushing-by-player' });
+    expect(pushing[0].clause).toMatchObject({ kind: 'on', root: { kind: 'entity', id: 'tom' }, id: 'tom.on-pushing-by-player#1' });
     expect(prodding[0].clause).toMatchObject({ kind: 'on', root: { kind: 'entity', id: 'tom' }, id: 'tom.after-prodding-by-player' });
     expect(kicking[0].clause).toMatchObject({ kind: 'on', root: { kind: 'entity', id: 'tom' }, id: 'tom.on-kicking-by-player' });
     // Every leaf of one clause shares the identity.
@@ -463,8 +472,8 @@ describe('clause identity — root and compiler id (ADR-356 D2, occurrence ordin
       { kind: 'trait', name: 'prunable', entity: 'vine' },
       { kind: 'trait', name: 'prunable', entity: 'rose' },
     ]));
-    // One trait clause, one id; the carrier is the root's, not the id's.
-    expect(new Set(roots.map((c) => c.id))).toEqual(new Set(['trait.prunable.on-pruning-by-player']));
+    // Two trait clauses, two ids; the carrier is the root's, not the id's.
+    expect(new Set(roots.map((c) => c.id))).toEqual(new Set(['trait.prunable.on-pruning-by-player#1', 'trait.prunable.on-pruning-by-player#2']));
   });
 
   it('a story every-turn clause carries the story\'s id for it', () => {

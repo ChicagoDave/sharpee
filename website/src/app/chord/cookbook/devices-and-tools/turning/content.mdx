@@ -33,8 +33,10 @@ define trait stiff-valve
     valve-already-open:
       It's already open as far as it goes.
 
-  on the player turning
-    it must be shut: valve-already-open
+  on the player turning while it is not shut
+    refuse valve-already-open
+
+  on the player turning while it is shut
     change it to wide-open
     phrase valve-opened
 

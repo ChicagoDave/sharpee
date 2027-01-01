@@ -1,5 +1,5 @@
 /**
- * ir.ts — the Story IR wire types (`story language 9`).
+ * ir.ts — the Story IR wire types (`story language 10`).
  *
  * Purpose: the versioned, JSON-serializable product of Chord compilation
  * (ADR-210: the IR is the product). Everything is resolved — entity
@@ -40,8 +40,12 @@ import type { Span } from './span.js';
  * of entries in `phrases` where it held one `phraseKey`, and every
  * initiative row has an `id`; a loader reading the older step would say
  * nothing.
+ * `story language 10` (ADR-423, 2027-01-01): one clause answers for each act
+ * in a block, an action holds clauses of its own, a topic row has a
+ * `condition`, and the `must` and `refuse when` statements are gone; a
+ * loader reading the older form would run every clause.
  */
-export const IR_FORMAT = 'story language 9';
+export const IR_FORMAT = 'story language 10';
 
 /**
  * The key prefix a passage exit carries in `IRExit.direction` (ADR-378 D1):
@@ -1168,6 +1172,8 @@ export interface IRTopicRow {
   filter:
     | { kind: 'entity'; id: string }
     | { kind: 'text'; primary: string; aliases: string[] };
+  /** The row's `while`. Rows on one topic are read from the top, and the first that holds answers. Present only when written. */
+  condition?: IRCondition;
   body: IRStatement[];
   span: Span;
 }
@@ -1683,9 +1689,9 @@ export interface IRActionDef {
    * vocabulary, never compass-hardcoded. Present only when declared.
    */
   directions?: Array<{ canonical: string; aliases: string[] }>;
-  /** `must` requirement lines (ratchet D6) — checked before the body. */
-  musts: IRMust[];
   refusals: IRActionRefusal[];
+  /** The action's own clauses: one `on` and one `after` answer, the first of each that holds (ADR-423 D2). */
+  onClauses: IROnClause[];
   /** Dispatch-miss phrase key (`otherwise refuse …`), or null. */
   otherwise: string | null;
   /**
@@ -1697,13 +1703,6 @@ export interface IRActionDef {
   /** Action-owned scores (D12); names owner-qualified (`action.<name>.<score>`). */
   scores: IRScoreDef[];
   body: IRStatement[];
-  span: Span;
-}
-
-/** A resolved `must` requirement: refuse with the key unless the condition holds. */
-export interface IRMust {
-  condition: IRCondition;
-  phraseKey: string;
   span: Span;
 }
 
@@ -1719,9 +1718,13 @@ export interface IRActionPattern {
   means?: Array<{ key: string; value: string }>;
 }
 
-export type IRActionRefusal =
-  | { kind: 'without'; slot: string; phraseKey: string; span: Span }
-  | { kind: 'when'; condition: IRCondition; phraseKey: string; span: Span };
+/** `refuse without <slot>: <key>`: said when the command left the slot empty. */
+export interface IRActionRefusal {
+  kind: 'without';
+  slot: string;
+  phraseKey: string;
+  span: Span;
+}
 
 /**
  * `extend action <name>` (ADR-270 D2/D6) — the grammar-surface subset of
@@ -2188,10 +2191,6 @@ export type IRStatement =
   | { kind: 'win'; phraseKey: string | null; stmtWhen?: IRCondition | null; span: Span }
   | { kind: 'lose'; phraseKey: string | null; stmtWhen?: IRCondition | null; span: Span }
   | { kind: 'kill'; phraseKey: string | null; stmtWhen?: IRCondition | null; span: Span }
-  /** `must` requirement as a body statement (ratchet D6). */
-  | { kind: 'must'; condition: IRCondition; phraseKey: string; span: Span }
-  /** `refuse when <cond>: <key>` as a body statement (prohibition, D6). */
-  | { kind: 'refuse-when'; condition: IRCondition; phraseKey: string; span: Span }
   | { kind: 'select-on'; subject: IRValue; arms: IRSelectArm[]; span: Span }
   | {
       kind: 'select-strategy';
@@ -2322,13 +2321,6 @@ export type IRCondition =
    * satisfies the condition; true over the empty set.
    */
   | { kind: 'none-of'; condition: string }
-  /**
-   * `<subject> must be any <open-condition>` membership (David,
-   * 2026-07-12 — P3 decision, a dated addition to the proposal's §3.5
-   * contract): the subject satisfies the named open condition (the
-   * condition's `it` bound to the subject).
-   */
-  | { kind: 'satisfies'; subject: IRValue; condition: string }
   /**
    * `client has <capability>` (ADR-216): the live negotiated client
    * capability flag, by its PLATFORM camelCase key. Text-only when no

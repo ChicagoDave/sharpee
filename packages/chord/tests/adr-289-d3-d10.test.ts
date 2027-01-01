@@ -72,16 +72,16 @@ function errorsOf(source: string) {
 }
 
 describe('D3 — the leading validate partition (Acceptance 8, 9, 10)', () => {
-  it('a refusal leading the clause is clean, mutations after it and all', () => {
+  it('a refusal that leads the clause is clean', () => {
     const errors = errorsOf(
-      innkeeper('refuse when the innkeeper is roused: nope\nchange the innkeeper to roused\nphrase fine'),
+      innkeeper('refuse nope'),
     );
     expect(errors).toEqual([]);
   });
 
   it('Acceptance 9: `raise` counts as a mutation', () => {
     const errors = errorsOf(
-      innkeeper('raise suspicion by 1\nrefuse when the innkeeper is roused: nope', 'define counter suspicion starts 0\n\n'),
+      innkeeper('raise suspicion by 1\nrefuse nope', 'define counter suspicion starts 0\n\n'),
     );
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.refusal-after-mutation');
@@ -89,14 +89,14 @@ describe('D3 — the leading validate partition (Acceptance 8, 9, 10)', () => {
 
   it('`lower` counts as a mutation too', () => {
     const errors = errorsOf(
-      innkeeper('lower suspicion by 1\nrefuse when the innkeeper is roused: nope', 'define counter suspicion starts 1\n\n'),
+      innkeeper('lower suspicion by 1\nrefuse nope', 'define counter suspicion starts 1\n\n'),
     );
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.refusal-after-mutation');
   });
 
   it('Acceptance 8: a refusal after a `phrase` is misplaced, and the message names the position', () => {
-    const errors = errorsOf(innkeeper('phrase fine\nrefuse when the innkeeper is roused: nope'));
+    const errors = errorsOf(innkeeper('phrase fine\nrefuse nope'));
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.refusal-misplaced');
     expect(errors[0].message).toContain('phrase');
@@ -139,7 +139,7 @@ describe('D3 — the leading validate partition (Acceptance 8, 9, 10)', () => {
   it('a select whose arms all mutate still ends the partition — a refusal after it is after-mutation', () => {
     const errors = errorsOf(
       innkeeper(
-        'select on the innkeeper\'s state\n  when idle\n    change the innkeeper to roused\n  when roused\n    phrase fine\nrefuse when the innkeeper is roused: nope',
+        'select on the innkeeper\'s state\n  when idle\n    change the innkeeper to roused\n  when roused\n    phrase fine\nrefuse nope',
       ),
     );
     expect(errors).toHaveLength(1);
@@ -148,7 +148,7 @@ describe('D3 — the leading validate partition (Acceptance 8, 9, 10)', () => {
 
   it('a select with no mutation in any arm still ends the partition', () => {
     const errors = errorsOf(
-      innkeeper('select cycling\n  phrase fine\nor\n  phrase nope\nrefuse when the innkeeper is roused: nope'),
+      innkeeper('select cycling\n  phrase fine\nor\n  phrase nope\nrefuse nope'),
     );
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.refusal-misplaced');
@@ -179,7 +179,7 @@ ${PHRASES}`;
     expect(errors[0].code).toBe('parse.react-refusal');
   });
 
-  it('a `must` nested in an ordinal block inside an `after` clause is still `parse.react-refusal`', () => {
+  it('a refusal nested in an ordinal block inside an `after` clause is still `parse.react-refusal`', () => {
     const source = `${HEADER}${WORLD}
 create an innkeeper
   a thing, singular
@@ -190,7 +190,7 @@ create an innkeeper
 
   after the player prodding
     first time
-      the player must be in the Bar: nope
+      refuse nope
 
 ${PHRASES}`;
     const errors = errorsOf(source);

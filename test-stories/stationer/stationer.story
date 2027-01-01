@@ -129,10 +129,16 @@ define action stamping
   grammar
     stamp the item
   refuse without item: stamp-what
-  refuse when the lamp is off: too-dark
-  the player must hold the rubber stamp: need-stamp
   otherwise refuse only-paper
-  phrase stamped-line
+
+  on the player stamping while the lamp is off
+    refuse too-dark
+
+  on the player stamping while not the player holds the rubber stamp
+    refuse need-stamp
+
+  on the player stamping while the player holds the rubber stamp
+    phrase stamped-line
 
 define trait priced
   on the player touching
@@ -255,14 +261,14 @@ create an ink bottle
 
   A bottle of blue-black ink.
 
-  on the player taking
-    the player must hold the rubber stamp: need-stamp
+  on the player taking while not the player holds the rubber stamp
+    refuse need-stamp
 
   on the player dropping
     refuse need-stamp
 
-  on the player pushing
-    refuse when the lamp is off: too-dark
+  on the player pushing while the lamp is off
+    refuse too-dark
 
   after the player examining
     lose ink-everywhere when the lamp is off

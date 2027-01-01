@@ -503,25 +503,25 @@ create an hour clock aka clock
   phrase detail while the hour clock is ten:
     It is set to ten.
 
-  on the player setting
-    the pressed sheet must be timed: which-hour
+  on the player setting while the pressed sheet is not timed
+    refuse which-hour
 
-  on the player setting to noon
+  on the player setting to noon while the pressed sheet is timed
     change the hour clock to noon
 
-  on the player setting to six
+  on the player setting to six while the pressed sheet is timed
     change the hour clock to six
 
-  on the player setting to eight
+  on the player setting to eight while the pressed sheet is timed
     change the hour clock to eight
 
-  on the player setting to nine
+  on the player setting to nine while the pressed sheet is timed
     change the hour clock to nine
 
-  on the player setting to ten
+  on the player setting to ten while the pressed sheet is timed
     change the hour clock to ten
 
-  on the player setting to three
+  on the player setting to three while the pressed sheet is timed
     change the hour clock to three
 
 create some vents aka vent, louvres, lever, vent lever
@@ -681,8 +681,6 @@ define action typing
     type the word
   the word is a topic
   score opened-the-log worth 20
-  the player must be in the Records Office: no-keyboard
-  refuse when the terminal is unlocked: log-already-open
   about "fan palm", "palm":
     change the terminal to one-name
     phrase name-taken
@@ -701,6 +699,12 @@ define action typing
     change the terminal to locked-out
     phrase name-refused
   otherwise refuse name-unknown
+
+  on the player typing while the player is not in the Records Office
+    refuse no-keyboard
+
+  on the player typing while the terminal is unlocked
+    refuse log-already-open
 
 ## The sleeve. Pollen shows only under violet light, in the dark.
 

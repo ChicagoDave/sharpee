@@ -13,6 +13,18 @@ Secondary does not mean subordinate. **Sharpee and Chord need to align as elegan
 
 So the test for a `packages/` change is not "did Chord ask for this." It is whether the change makes the platform and the language fit together more elegantly than they did before. A change that does neither — that serves the platform's own internal tidiness while the seam stays where it was — is a change to question rather than a detail to sort out later.
 
+### Chord has no default clauses
+
+David has settled this, and it is not to be asked again (ADR-423 D2). It is a rule of the language's design. The compiler enforces it from Phase 5 of `docs/work/reduced-chord-syntax/plan.md`.
+
+- **Every clause beside another has its own `while`, the last one too.** Two clauses in one block are beside each other when one command can fit both. A general clause and one that names a thing are such a pair, in any order: `showing` beside `showing the tobacco tin`. So are two topic rows on one subject, two answers and two greetings.
+- **They are read from the top, and the first that holds answers.** When none holds, the platform or the action answers.
+- **A clause that stands alone needs no `while`.** It means every time.
+- **The words `then`, `otherwise` and `else` are not proposed for any new form.**
+- **The one place for a stock reply is `default responses`**, on a story's own action or on a person.
+
+Do not propose a clause that means "the rest of the time", even where the rule leaves something an author cannot say. Name the limit and go on.
+
 ### Before you build anything
 
 A build, a test run, a commit, and a publish each have prerequisites that announce

@@ -86,8 +86,10 @@ describe('change to a platform state word on a named thing (GH #707)', () => {
 
 describe('change it to a platform state word inside a trait (GH #707)', () => {
   const wick = (lampCompositions: string) => story(`define trait wick
-  on the player touching
-    refuse when it is lit: done
+  on the player touching while it is lit
+    refuse done
+
+  on the player touching while it is not lit
     change it to lit
     phrase done
 

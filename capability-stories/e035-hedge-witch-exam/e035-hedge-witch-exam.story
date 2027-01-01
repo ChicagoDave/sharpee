@@ -59,8 +59,8 @@ define trait gift
   data
     meant: entity
 
-  on the player giving
-    refuse when its meant is not here and Mr Thwaite is not here: wants-keeping
+  on the player giving while its meant is not here and Mr Thwaite is not here
+    refuse wants-keeping
 
   after the player giving while Mr Thwaite is here
     move it to the player
@@ -94,14 +94,20 @@ define action clabbering
   grammar
     say clabber
     clabber
-  refuse when word-unlearned: wrong-stress
-  refuse when the pan of milk is not here: no-milk-here
-  remove the pan of milk
-  move the cheese here
-  award turned
-  play sound pen-scratch
-  phrase milk-turns
   score turned worth 10
+
+  on the player clabbering while word-unlearned
+    refuse wrong-stress
+
+  on the player clabbering while the pan of milk is not here
+    refuse no-milk-here
+
+  on the player clabbering while the pan of milk is here
+    remove the pan of milk
+    move the cheese here
+    award turned
+    play sound pen-scratch
+    phrase milk-turns
 
 define phrases en-US
   wrong-stress:
@@ -509,8 +515,10 @@ create a drains notice aka notice, drains, paper
   phrase detail while blowing:
     The wind has got under it, and it flaps like a caught hen.
 
-  on the player reading
-    refuse when blowing: notice-flaps
+  on the player reading while blowing
+    refuse notice-flaps
+
+  on the player reading while not blowing
     first time
       phrase drains-one
     second time
@@ -551,8 +559,8 @@ create an examination paper aka exam paper, paper
   on the player reading
     phrase the-questions
 
-  on the player giving
-    refuse when Mr Thwaite is not here: paper-waits
+  on the player giving while Mr Thwaite is not here
+    refuse paper-waits
 
 define phrases en-US
   the-questions:
@@ -597,8 +605,10 @@ create Bram aka hedge, bush
 
   Hawthorn, holly, and a hundred years of listening. If I look at it sideways it has something like a face, and the face looks shy.
 
-  on the player telling
-    refuse when Bram is slighted: bram-rustles
+  on the player telling while Bram is slighted
+    refuse bram-rustles
+
+  on the player telling while Bram is not slighted
     change feeling toward Tansy to trusts
     phrase bram-gossip
 
@@ -637,8 +647,9 @@ define greetings for Bram
 
 define topics for Bram
   about "the exam", "the examination": phrase bram-on-exam
-  about "the wind", "the nag", "the tor":
-    refuse when Bram is slighted: bram-rustles
+  about "the wind", "the nag", "the tor" while Bram is slighted:
+    refuse bram-rustles
+  about "the wind", "the nag", "the tor" while Bram is not slighted:
     phrase bram-name-again when the-winds-tale is concluded
     phrase bram-too-shy when not the-winds-tale is concluded
   about "dorcas", "the name": phrase bram-name-again when the-winds-tale is concluded
@@ -703,8 +714,8 @@ create some seven hooks aka hooks
 define condition stewing-herb: it is a quarrelsome and it is in the pot
 
 define trait quarrelsome
-  on the player taking
-    refuse when it is in the pot: herb-holds-on
+  on the player taking while it is in the pot
+    refuse herb-holds-on
 
   after the player examining
     phrase grumble
@@ -714,8 +725,10 @@ define action stirring
     stir the target
     stir the target with [the] spoon
   the target must be reachable
-  the player must have the wooden spoon: need-a-spoon
   otherwise refuse cannot-stir
+
+  on the player stirring while not the player has the wooden spoon
+    refuse need-a-spoon
 
 define trait stirrable
   on the player stirring
@@ -819,9 +832,13 @@ define action filling
   otherwise refuse cannot-fill
 
 define trait fillable
-  on the player filling
-    refuse when the pot is not here: nothing-to-fill-from
-    the pot must be settled: not-worth-bottling
+  on the player filling while the pot is not here
+    refuse nothing-to-fill-from
+
+  on the player filling while the pot is not settled
+    refuse not-worth-bottling
+
+  on the player filling while the pot is settled
     remove it
     move the bottle of cure to the player
     phrase bottled
@@ -1009,8 +1026,8 @@ create a vainglory aka purple flower, flower
 
   A tall purple flower that has got itself a good light to stand in.
 
-  on the player taking
-    refuse when the magpie has the vainglory: magpie-laughs
+  on the player taking while the magpie has the vainglory
+    refuse magpie-laughs
 
   phrase grumble:
     It lets me know that it does not share. If it has to go in with others, it will want somebody to stir it in directly and tell it that it is lovely.
@@ -1091,14 +1108,22 @@ define action calling
     say dorcas
     call dorcas
     dorcas
-  refuse when becalmed: wind-already-in
-  refuse when name-unlearned: only-guessing
-  refuse when off-the-tor: too-far-down
-  change the story to becalmed
-  award named-wind
-  play sound pen-scratch
-  phrase wind-stops
   score named-wind worth 10
+
+  on the player calling while becalmed
+    refuse wind-already-in
+
+  on the player calling while name-unlearned
+    refuse only-guessing
+
+  on the player calling while off-the-tor
+    refuse too-far-down
+
+  on the player calling while not off-the-tor
+    change the story to becalmed
+    award named-wind
+    play sound pen-scratch
+    phrase wind-stops
 
 define condition off-the-tor: not the player is in the High Tor
 
@@ -1107,11 +1132,17 @@ define action miscalling
     call [the] wind nag
     call [the] wind [the] nag
     say nag
-  refuse when becalmed: wind-already-in
-  refuse when off-the-tor: too-far-down
-  raise slips by 1 when the wind is restless
-  change the wind to insulted
-  phrase wind-worse
+
+  on the player miscalling while becalmed
+    refuse wind-already-in
+
+  on the player miscalling while off-the-tor
+    refuse too-far-down
+
+  on the player miscalling while not off-the-tor
+    raise slips by 1 when the wind is restless
+    change the wind to insulted
+    phrase wind-worse
 
 define phrases en-US
   wind-already-in:
@@ -1203,8 +1234,8 @@ create a grudgeroot aka root
 
   A root like a clenched fist.
 
-  on the player taking
-    refuse when the badger is here: badger-sits
+  on the player taking while the badger is here
+    refuse badger-sits
 
   phrase grumble:
     It remembers every wrong ever done to it. It will only go in last, when the others have been stirred and settled, so that it can say it was left till last.

@@ -6,10 +6,10 @@
  * The interceptor registry is keyed (trait type, action), so the bind step
  * groups every owner's clauses by action and registers one dispatching
  * interceptor per action that routes by the consulted entity, in front of
- * the owner's composed traits' bindings (../clause-order.ts); each arm is
- * the clause's validate/execute/report partition over the shared evaluator,
- * with its select decisions ledgered so the report pass replays what the
- * mutations pass decided.
+ * the owner's composed traits' bindings (../clause-order.ts). An arm is one
+ * block's clauses for the action: the first that holds answers
+ * (clause-choice.ts), and its select decisions are ledgered so the report
+ * pass replays what the mutations pass decided.
  *
  * Public interface: OnClausesSection.
  * Owner context: @sharpee/story-loader (one section of the Chord runtime).
@@ -24,7 +24,7 @@ import { DecisionLedger, type DecisionRecord } from '../decisions.js';
 import { LoadError } from '../errors.js';
 import { EVENT_TRIGGERS, REGION_EVENT_TRIGGERS } from '../event-contract.js';
 import { worldIdOf } from '../identity.js';
-import { clauseOccurrenceKey } from '../state-keys.js';
+import { type ChosenClause, chooseClause, type ClauseSite, clausesOfKind, recordAnswer } from './clause-choice.js';
 import { ChordLateBehaviorTrait, LATE_OWN_CLAUSE_PRIORITY, OWN_CLAUSE_PRIORITY, assertOrderingTrait, refuseUnplacedOrdering } from '../clause-order.js';
 import { ExecContext, ChordBehaviorTrait, TOPIC_GERUNDS, topicGerundServes, toEffect, type RuntimeCore } from './core.js';
 
@@ -53,7 +53,8 @@ export class OnClausesSection {
     // shared), so `, before <trait>` asks for where the clause already is.
     const byLateAction = new Map<string, Array<{ entity: IREntity; clause: IROnClause | null }>>();
     for (const entity of this.core.ir.entities) {
-      entity.onClauses.forEach((clause, clauseIndex) => {
+      this.core.eventClauses.bindEventClauses(world, entity);
+      entity.onClauses.forEach((clause) => {
         // A stated order names a story trait, whatever the clause is; a
         // clause that is bound outside the consultation order (each early
         // return below) may not state one.
@@ -71,7 +72,6 @@ export class OnClausesSection {
         const triggers = this.core.eventClauses.eventTriggersFor(entity, clause);
         if (triggers.length > 0) {
           refuseUnplacedOrdering(clause);
-          this.core.eventClauses.bindEventClause(world, entity, clause, clauseIndex, triggers);
           return;
         }
         if (REGION_EVENT_TRIGGERS[clause.action] && !EVENT_TRIGGERS[clause.action]) {
@@ -265,52 +265,102 @@ export class OnClausesSection {
   }
 
   /**
-   * Merge one owner's clause interceptors into a single arm, in declaration
-   * order (the ratchet D3 contract, previously broken by first-match arm
-   * routing — an `on`/`after` pair on the same owner+gerund silently
-   * shadowed the second clause): the first refusal wins preValidate; every
-   * arm's postValidate/postExecute runs (own namespaced state); postReport
-   * merges — the first `on` override wins (only `on` clauses override),
-   * every arm's emits APPEND (the `after` half of D3).
+   * One block's answer to one action: its `on` clauses and its `after`
+   * clauses, each read from the top with the first that holds answering
+   * (clause-choice.ts). Both are chosen before the act — an `on` before the
+   * platform's own checks, an `after` once they have passed — and the choice
+   * is kept in the consultation's data, so that the changes and the text come
+   * from the same clause.
+   *
+   * A refusal stops the command and counts as the clause's answer. An `on`
+   * clause's first phrase takes the place of the platform's line; an `after`
+   * clause's phrases are added to it.
+   *
+   * @param clauses the block's clauses for the action, in source order
+   * @param ns names the block's part of the shared data
+   * @param siteOf what the clauses are asked against, for one consultation
    */
-  mergeArms(arms: ActionInterceptor[]): ActionInterceptor {
-    if (arms.length === 1) return arms[0];
+  buildBlockInterceptor(
+    clauses: readonly IROnClause[],
+    ns: string,
+    siteOf: (target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData) => ClauseSite,
+  ): ActionInterceptor {
+    const runtime = this;
+    const ofKind = { on: clausesOfKind(clauses, 'on'), after: clausesOfKind(clauses, 'after') };
+    type Kind = keyof typeof ofKind;
+    const bagOf = (data: InterceptorSharedData, kind: Kind) => runtime.clauseBag(data, `${ns}.${kind}`);
+    const choose = (kind: Kind, target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): ChosenClause | undefined => {
+      const bag = bagOf(data, kind);
+      if (!('chosen' in bag)) bag.chosen = chooseClause(runtime.core, ofKind[kind], siteOf(target, world, actorId, data));
+      return bag.chosen as ChosenClause | undefined;
+    };
+    /** The clause that answers, counted the first time it is asked for in this consultation. */
+    const answer = (kind: Kind, target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): ChosenClause | undefined => {
+      const chosen = choose(kind, target, world, actorId, data);
+      const bag = bagOf(data, kind);
+      if (chosen && bag.occurrence === undefined) {
+        recordAnswer(world, chosen);
+        bag.occurrence = chosen.occurrence;
+      }
+      return chosen;
+    };
+
     return {
       preValidate(target, world, actorId, data): InterceptorResult | null {
-        for (const arm of arms) {
-          const veto = arm.preValidate?.(target, world, actorId, data);
-          if (veto) return veto;
-        }
-        return null;
+        const chosen = choose('on', target, world, actorId, data);
+        if (!chosen) return null;
+        const refusal = runtime.core.statements.findRefusal(chosen.clause.body, siteOf(target, world, actorId, data).ctx);
+        if (!refusal) return null;
+        recordAnswer(world, chosen);
+        return { valid: false, ...refusal };
       },
+
       postValidate(target, world, actorId, data): InterceptorResult | null {
-        for (const arm of arms) arm.postValidate?.(target, world, actorId, data);
+        for (const kind of ['on', 'after'] as const) answer(kind, target, world, actorId, data);
         return null;
       },
+
       postExecute(target, world, actorId, data): void {
-        for (const arm of arms) arm.postExecute?.(target, world, actorId, data);
-      },
-      postReport(target, world, actorId, data): InterceptorReportResult {
-        const merged: InterceptorReportResult = {};
-        const emit: CapabilityEffect[] = [];
-        for (const arm of arms) {
-          const result = arm.postReport?.(target, world, actorId, data) ?? {};
-          if (result.override && !merged.override) merged.override = result.override;
-          if (result.emit) emit.push(...result.emit);
+        // A consequence such as breaking starts here, with no check before it,
+        // so both are chosen before either changes anything.
+        const answers = (['on', 'after'] as const).map((kind) => ({ kind, chosen: answer(kind, target, world, actorId, data) }));
+        for (const { kind, chosen } of answers) {
+          if (!chosen) continue;
+          runtime.core.statements.execStatements(chosen.clause.body, runtime.restoreCtx(world, target.id, bagOf(data, kind), 'mutations'), 'mutations');
         }
-        if (emit.length) merged.emit = emit;
-        return merged;
+      },
+
+      postReport(target, world, actorId, data): InterceptorReportResult {
+        const result: InterceptorReportResult = {};
+        const emit: CapabilityEffect[] = [];
+        for (const kind of ['on', 'after'] as const) {
+          const chosen = answer(kind, target, world, actorId, data);
+          if (!chosen) continue;
+          const reports = runtime.core.statements.execStatements(chosen.clause.body, runtime.restoreCtx(world, target.id, bagOf(data, kind), 'reports'), 'reports');
+          for (const event of reports) {
+            const payload = (event.data ?? {}) as Record<string, unknown>;
+            if (kind === 'on' && event.type === 'chord.phrase' && !result.override) {
+              result.override = {
+                messageId: String(payload.messageId),
+                params: (payload.params as Record<string, unknown>) ?? {},
+              };
+            } else {
+              emit.push(toEffect(event));
+            }
+          }
+        }
+        if (emit.length) result.emit = emit;
+        return result;
       },
     };
   }
 
   /**
    * One interceptor per action: each hook forwards to the arm whose entity
-   * is the action's target. An owner's arm is the D3-merged composite of
-   * ALL its clauses for this action (each clause keeps its own namespaced
-   * occurrence keys and decision snapshots). On the topic gerunds
+   * is the action's target. An owner's arm is its block's clauses for the
+   * action, of which one `on` and one `after` answer. On the topic gerunds
    * (asking/telling, ADR-239) a table owner's arm consults its declared
-   * topic table first; the merged clause composite serves as the
+   * topic table first; the clauses serve as the
    * catch-all, firing only on a table miss (D5).
    *
    * @param servesTopics false for the late binding, whose arms are clauses
@@ -330,10 +380,9 @@ export class OnClausesSection {
       byEntity.set(entity.id, group);
     }
     const arms = [...byEntity.values()].map(({ entity, entityClauses }) => {
-      const built = entityClauses.map((clause, index) =>
-        this.buildInterceptor(entity, clause, `${entity.id}.${action}.${clause.clauseKind}.${index}`),
-      );
-      const catchAll = built.length ? this.mergeArms(built) : undefined;
+      const catchAll = entityClauses.length
+        ? this.buildBlockInterceptor(entityClauses, `${entity.id}.${action}`, (target, world, actorId, data) => this.ownSite(entity, target, world, actorId, data))
+        : undefined;
       const interceptor = isTopicAction && (entity.topics ?? []).length && topicGerundServes(action, entity)
         ? this.core.threads.buildTopicArm(entity, catchAll, action)
         : catchAll ?? {};
@@ -368,101 +417,20 @@ export class OnClausesSection {
   }
 
   /**
-   * Compile one `on`/`after` clause to an ActionInterceptor via the §5.4
-   * partition: leading refusals → preValidate (`on` only — `after` reacts
-   * and cannot refuse, ratchet D3); mutations → postExecute; phrase/emit/
-   * win/lose → postReport. An `on` clause's first phrase OVERRIDES the
-   * primary message; an `after` clause's phrases APPEND (D3).
+   * What an entity's own clauses are asked against. The consulted entity is
+   * the owner: as the action's object, or as the one acting for a bare head
+   * (ADR-327 D1). A head's tails are part of the fit: the value set
+   * (ADR-371 D4) and the other thing named (ADR-372 D1), both seeded in the
+   * consultation's data by the action's slot.
    */
-  private buildInterceptor(entity: IREntity, clause: IROnClause, ns: string): ActionInterceptor {
-    const runtime = this;
-    // ADR-327 D1: the hook's target is always the owner — consulted as the
-    // action's object (explicit head: fire when the head's actor is acting)
-    // or as the actor itself (bare head: fire when the owner is the actor).
-    // ADR-371 D4: a `to <value>` tail fires the clause only for that value,
-    // read from the consultation's seeded `value` (the setting action's slot).
-    const isMine = (target: IFEntity, world: WorldModel, actorId: string, data?: InterceptorSharedData): boolean =>
-      target.id === entity.id &&
-      (clause.binding === 'self' ? actorId === target.id : runtime.core.moveClauses.actorMatches(clause.actor, actorId, world)) &&
-      (clause.valueTail === undefined || normalizeTailValue(data?.value) === clause.valueTail) &&
-      // ADR-372 D1: a counterpart tail fires only when the command's other
-      // noun — seeded by the slot as `counterpartId` — is the named thing.
-      (clause.counterpart === undefined || data?.counterpartId === worldIdOf(world, clause.counterpart));
-    const occurrenceKey = clauseOccurrenceKey(clause.id);
-
+  private ownSite(entity: IREntity, target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): ClauseSite {
     return {
-      preValidate(target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): InterceptorResult | null {
-        if (!isMine(target, world, actorId, data) || clause.clauseKind === 'after') return null;
-        const bag = runtime.clauseBag(data, ns);
-        const ctx: ExecContext = { world, it: entity.id };
-        // D8 (ADR-228): the `while` gate is evaluated once per firing, at
-        // validate time, BEFORE findRefusal — a gated-out clause sits out
-        // entirely, refusals included. preValidate and postValidate may both
-        // evaluate the gate: no mutation occurs between them within one
-        // action, so the answers cannot differ. Do not move this evaluation.
-        if (clause.condition && !runtime.core.evaluator.evalCondition(clause.condition, ctx)) {
-          bag.skip = true;
-          return null;
-        }
-        // `, once`: a clause that has already fired keeps its refusal out
-        // too (peek only — the occurrence bump stays in postValidate).
-        if (clause.once && ((world.getStateValue(occurrenceKey) as number | undefined) ?? 0) >= 1) {
-          bag.skip = true;
-          return null;
-        }
-        const refusal = runtime.core.statements.findRefusal(clause.body, ctx);
-        return refusal ? { valid: false, ...refusal } : null;
-      },
-
-      postValidate(target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): InterceptorResult | null {
-        if (!isMine(target, world, actorId, data)) return null;
-        const bag = runtime.clauseBag(data, ns);
-        const ctx: ExecContext = { world, it: entity.id };
-        // D8: same gate, same evaluation point (see preValidate).
-        if (clause.condition && !runtime.core.evaluator.evalCondition(clause.condition, ctx)) {
-          bag.skip = true; // `while <cond>` gate — clause sits out this firing
-          return null;
-        }
-        const occurrence = ((world.getStateValue(occurrenceKey) as number | undefined) ?? 0) + 1;
-        if (clause.once && occurrence > 1) {
-          bag.skip = true; // `, once` — one lifetime firing (D5)
-          return null;
-        }
-        world.setStateValue(occurrenceKey, occurrence);
-        ctx.occurrence = occurrence;
-        bag.occurrence = occurrence;
-        return null;
-      },
-
-      postExecute(target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): void {
-        const bag = runtime.clauseBag(data, ns);
-        if (!isMine(target, world, actorId, data) || bag.skip === true) return;
-        const ctx = runtime.restoreCtx(world, entity.id, bag, 'mutations');
-        runtime.core.statements.execStatements(clause.body, ctx, 'mutations');
-      },
-
-      postReport(target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): InterceptorReportResult {
-        const bag = runtime.clauseBag(data, ns);
-        if (!isMine(target, world, actorId, data) || bag.skip === true) return {};
-        const ctx = runtime.restoreCtx(world, entity.id, bag, 'reports');
-        const reports = runtime.core.statements.execStatements(clause.body, ctx, 'reports');
-
-        const result: InterceptorReportResult = {};
-        const emit: CapabilityEffect[] = [];
-        for (const event of reports) {
-          const payload = (event.data ?? {}) as Record<string, unknown>;
-          if (clause.clauseKind === 'on' && event.type === 'chord.phrase' && !result.override) {
-            result.override = {
-              messageId: String(payload.messageId),
-              params: (payload.params as Record<string, unknown>) ?? {},
-            };
-          } else {
-            emit.push(toEffect(event));
-          }
-        }
-        if (emit.length) result.emit = emit;
-        return result;
-      },
+      ctx: { world, it: entity.id },
+      fits: (clause) =>
+        target.id === entity.id &&
+        (clause.binding === 'self' ? actorId === target.id : this.core.moveClauses.actorMatches(clause.actor, actorId, world)) &&
+        (clause.valueTail === undefined || normalizeTailValue(data.value) === clause.valueTail) &&
+        (clause.counterpart === undefined || data.counterpartId === worldIdOf(world, clause.counterpart)),
     };
   }
 

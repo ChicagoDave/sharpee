@@ -23,7 +23,8 @@ import { SOUND_EVENT_TYPES } from '@sharpee/if-domain';
 import { SPOKEN_LINE_EVENTS, spokenLineOf, WorldModel } from '@sharpee/world-model';
 import { crossingRegionId, enteringDestination, EVENT_TRIGGERS, heardLine, heardSound, LISTENER_EVENT_TRIGGERS, movedActorId, REGION_EVENT_TRIGGERS } from '../event-contract.js';
 import { worldIdOf } from '../identity.js';
-import { CHORD_VISITED_PREFIX, clauseOccurrenceKey } from '../state-keys.js';
+import { CHORD_VISITED_PREFIX } from '../state-keys.js';
+import { chooseClause, recordAnswer } from './clause-choice.js';
 import { ExecContext, type RuntimeCore } from './core.js';
 
 export class EventClausesSection {
@@ -66,15 +67,30 @@ export class EventClausesSection {
    * replacement for floating `when` rules: the same firing semantics,
    * owned by the entity the event is about.
    */
-  bindEventClause(world: WorldModel, entity: IREntity, clause: IROnClause, clauseIndex: number, triggers: readonly string[]): void {
-    const key = `chord.clause.${entity.id}.${clause.action}.${clauseIndex}`;
-    for (const trigger of triggers) {
-      world.chainEvent(
-        trigger,
-        (event, w) => this.fireEventClause(entity, clause, key, event, w as WorldModel),
-        { key },
-      );
+  bindEventClauses(world: WorldModel, entity: IREntity): void {
+    for (const { key, triggers, clauses } of this.eventBlocksOf(entity)) {
+      for (const trigger of triggers) {
+        world.chainEvent(trigger, (event, w) => this.fireFirstOf(entity, clauses, event, w as WorldModel), { key });
+      }
     }
+  }
+
+  /**
+   * The owner's event clauses, those for one act and one kind of event
+   * together: they are read from the top and one answers (clause-choice.ts).
+   */
+  private eventBlocksOf(entity: IREntity): Array<{ key: string; triggers: readonly string[]; clauses: IROnClause[] }> {
+    const blocks = new Map<string, { key: string; triggers: readonly string[]; clauses: IROnClause[] }>();
+    entity.onClauses.forEach((clause, index) => {
+      if (clause.binding === 'every-turn') return;
+      const triggers = this.eventTriggersFor(entity, clause);
+      if (triggers.length === 0) return;
+      const act = `${clause.clauseKind}|${clause.action}|${triggers.join(',')}`;
+      const block = blocks.get(act) ?? { key: `chord.clause.${entity.id}.${clause.action}.${index}`, triggers, clauses: [] };
+      block.clauses.push(clause);
+      blocks.set(act, block);
+    });
+    return [...blocks.values()];
   }
 
   /** The event types a clause reacts to, by its head and its owner's kind; empty for non-event clauses. */
@@ -102,16 +118,11 @@ export class EventClausesSection {
 
   /** Test/debug entry: run every event clause bound to this event type. */
   fireEventClauses(world: WorldModel, event: ISemanticEvent): ISemanticEvent[] {
-    const out: ISemanticEvent[] = [];
-    for (const entity of this.core.ir.entities) {
-      entity.onClauses.forEach((clause, clauseIndex) => {
-        if (clause.binding === 'every-turn' || !this.eventTriggersFor(entity, clause).includes(event.type)) return;
-        const key = `chord.clause.${entity.id}.${clause.action}.${clauseIndex}`;
-        const produced = this.fireEventClause(entity, clause, key, event, world);
-        if (produced) out.push(...produced);
-      });
-    }
-    return out;
+    return this.core.ir.entities.flatMap((entity) =>
+      this.eventBlocksOf(entity)
+        .filter((block) => block.triggers.includes(event.type))
+        .flatMap((block) => this.fireFirstOf(entity, block.clauses, event, world) ?? []),
+    );
   }
 
   /**
@@ -130,45 +141,38 @@ export class EventClausesSection {
     return this.core.perceptionService.perceive(event, hearer, world).perceived;
   }
 
-  private fireEventClause(
-    entity: IREntity,
-    clause: IROnClause,
-    key: string,
-    event: ISemanticEvent,
-    world: WorldModel,
-  ): ISemanticEvent[] | null {
+  /** Run the first of an act's clauses that holds for this event; null when none does. */
+  private fireFirstOf(entity: IREntity, clauses: readonly IROnClause[], event: ISemanticEvent, world: WorldModel): ISemanticEvent[] | null {
+    const ctx: ExecContext = { world, it: entity.id };
+    const chosen = chooseClause(this.core, clauses, { ctx, fits: (clause) => this.clauseFitsEvent(entity, clause, event, world) });
+    if (!chosen) return null;
+    recordAnswer(world, chosen);
+    // Single pass — routing decided live, nothing recorded (ADR-289 D1).
+    return this.core.statements.execStatements(chosen.clause.body, { ...ctx, occurrence: chosen.occurrence });
+  }
+
+  /** Whether this event is the one the clause's head names, for this owner. */
+  private clauseFitsEvent(entity: IREntity, clause: IROnClause, event: ISemanticEvent, world: WorldModel): boolean {
     // The clause is about its owner. Region owners (ADR-236 D6): the
     // crossing event names which boundary was crossed — fire only for this
     // region's own boundary (the emitter's getRegionCrossings already made
     // parent reactions crossing-accurate; no transitive widening here).
     if (clause.line !== undefined) {
-      if (!this.perceivesLine(entity, clause.line, event, world)) return null;
+      if (!this.perceivesLine(entity, clause.line, event, world)) return false;
     } else if (LISTENER_EVENT_TRIGGERS[clause.action]) {
       // ADR-374 D6: this listener heard this sound, read through the contract.
       const heard = heardSound(event);
-      if (!heard || heard.listenerId !== entity.id || heard.kind !== clause.sound) return null;
+      if (!heard || heard.listenerId !== entity.id || heard.kind !== clause.sound) return false;
     } else if (entity.kinds.some((k) => k.name === 'region')) {
-      if (crossingRegionId(event.data) !== entity.id) return null;
+      if (crossingRegionId(event.data) !== entity.id) return false;
     } else if (clause.action === 'entering' && enteringDestination(event.data) !== entity.id) {
       // Room/enterable owners: `after the player entering` fires when the
       // movement's destination IS the owner — read through the AC-9 payload
       // guard, never a blind cast (the stdlib event is a foreign surface).
-      return null;
+      return false;
     }
     // ADR-327 D1: the head names who arrives — the event's actor (the
     // walker, or the `move`d entity under D5) must be the head's actor.
-    if (!this.core.moveClauses.actorMatches(clause.actor, movedActorId(event), world)) return null;
-
-    const ctx: ExecContext = { world, it: entity.id };
-    if (clause.condition && !this.core.evaluator.evalCondition(clause.condition, ctx)) return null;
-
-    const occKey = clauseOccurrenceKey(clause.id);
-    const occurrence = ((world.getStateValue(occKey) as number | undefined) ?? 0) + 1;
-    if (clause.once && occurrence > 1) return null; // `, once` — one lifetime firing (D5)
-    world.setStateValue(occKey, occurrence);
-    ctx.occurrence = occurrence;
-
-    // Single pass — routing decided live, nothing recorded (ADR-289 D1).
-    return this.core.statements.execStatements(clause.body, ctx);
+    return this.core.moveClauses.actorMatches(clause.actor, movedActorId(event), world);
   }
 }

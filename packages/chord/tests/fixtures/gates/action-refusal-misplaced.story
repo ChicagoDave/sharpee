@@ -9,22 +9,16 @@ define action valuing
   grammar
     value the item
   refuse without item: what
-  refuse when the player holds the item: held
   phrase valued
-  refuse when the item is in the Hall: here
-  the item must be in the Hall: elsewhere
+  refuse without item: here
   otherwise refuse cant
   refuse nope
 
   phrases en-US
     what:
       What?
-    held:
-      Put it down first.
     here:
       Not here.
-    elsewhere:
-      Not there.
     cant:
       You can't.
     nope:

@@ -68,8 +68,12 @@ define action peering
     north or n
     northeast or ne
     east or e
-  refuse when the direction is east: peer-where
-  phrase peered-generic
+
+  on the player peering while the direction is east
+    refuse peer-where
+
+  on the player peering while the direction is not east
+    phrase peered-generic
 
 define phrase peer-where
   Not that way.

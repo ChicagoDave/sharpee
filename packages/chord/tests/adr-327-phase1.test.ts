@@ -138,8 +138,8 @@ describe('D1 — actor-explicit heads carry the actor in the IR', () => {
     expect(ir.entities.find((e) => e.id === 'sword')!.onClauses.map((c) => c.actor)).toEqual([{ kind: 'player' }, { kind: 'entity', id: 'jack' }]);
   });
 
-  it('the same actor twice on one owner is still analysis.duplicate-clause', () => {
-    expect(codes({ sword: '  on the player taking\n    refuse nope\n\n  on the player taking\n    refuse note\n' })).toEqual(['analysis.duplicate-clause']);
+  it('the same actor twice on one owner needs a `while` on each', () => {
+    expect(codes({ sword: '  on the player taking\n    refuse nope\n\n  on the player taking\n    refuse note\n' })).toEqual(['analysis.clause-needs-while', 'analysis.clause-needs-while']);
   });
 
   it('`while` and `, once` still follow the head', () => {
@@ -273,8 +273,10 @@ describe('D8 — inside `define trait`, `it`/`its` are the carrier in every posi
   const TRAIT = `define trait kick-escape
   states, reversible: oblivious, aggressive
 
-  on the player kicking
-    refuse when it is oblivious: nope
+  on the player kicking while it is oblivious
+    refuse nope
+
+  on the player kicking while it is not oblivious
     phrase note when it is aggressive
     change it to aggressive
     select on its state
@@ -287,15 +289,15 @@ describe('D8 — inside `define trait`, `it`/`its` are the carrier in every posi
   it('condition, statement, and possessive positions lower to the carrier without diagnostics', () => {
     const ir = ok({ top: TRAIT });
     const trait = ir.traits.find((t) => t.name === 'kick-escape')!;
-    const body = trait.onClauses[0].body;
+    const body = trait.onClauses[1].body;
     expect(trait.onClauses[0]).toMatchObject({ action: 'kicking', binding: 'object', actor: { kind: 'player' } });
-    expect(body[0]).toMatchObject({ kind: 'refuse-when', condition: { kind: 'predicate', subject: { kind: 'it' } } });
-    expect(body[2]).toMatchObject({ kind: 'change', entity: { kind: 'it' } });
-    expect(body[3]).toMatchObject({ kind: 'select-on', subject: { kind: 'field', base: { kind: 'it' }, field: 'state' } });
+    expect(trait.onClauses[0].condition).toMatchObject({ kind: 'predicate', subject: { kind: 'it' } });
+    expect(body[1]).toMatchObject({ kind: 'change', entity: { kind: 'it' } });
+    expect(body[2]).toMatchObject({ kind: 'select-on', subject: { kind: 'field', base: { kind: 'it' }, field: 'state' } });
   });
 
   it('the identical lines one block out are analysis.it-removed', () => {
-    const found = errors({ sword: '  on the player kicking\n    refuse when it is sheathed: nope\n    change it to drawn\n' });
+    const found = errors({ sword: '  on the player kicking\n    phrase nope when it is sheathed\n    change it to drawn\n' });
     expect(found.map((d) => d.code)).toEqual(['analysis.it-removed', 'analysis.it-removed']);
     expect(found.every((d) => d.message.includes('`the sword`'))).toBe(true);
   });
@@ -357,10 +359,10 @@ describe('placement vs head — split by block structure, not by the article', (
 });
 
 describe('the wire stamps move with the major', () => {
-  it('IR format is `story language 9` and the IR carries the current language version', () => {
+  it('IR format is `story language 10` and the IR carries the current language version', () => {
     const ir = ok({});
-    expect(IR_FORMAT).toBe('story language 9');
-    expect(ir.format).toBe('story language 9');
+    expect(IR_FORMAT).toBe('story language 10');
+    expect(ir.format).toBe('story language 10');
     // The 4.x major this phase landed was folded into public 3.5.0 by the
     // owner's consolidation ruling (2026-08-29, version.ts) — the IR carries
     // whatever the public number is; the major itself is no longer asserted.

@@ -14,7 +14,7 @@
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
 import { activeThreadFor, advanceThreadBeat, arbitrateConfidedReveal, type ConversationMemoryAccess, createTraitMemoryAccess, dialogueTurn, drainPressure, giveChosenLine, markConversationTurn, openThread, parkThread, pinAllowsClaim, readyThreadMove, recordAsked, recordClaimDelivery, resumeThread, revealConfidedTopic, selectMannerBeat, stampThreadContinuability, threadContinuabilityFor, type ThreadMove, threadStateFor, witnessActs } from '@sharpee/character';
-import { conditionRequiresSelfBreaking, type IRCondition, type IRConversation, type IREntity, type IRStatement, type IRTopicRow, normalizeTopic } from '@sharpee/chord';
+import { conditionRequiresSelfBreaking, type IRCondition, type IRConversation, type IREntity, type IRStatement, type IRTopicRow } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { hasTraversableExit } from '@sharpee/stdlib';
 import { type ActionInterceptor, type CapabilityEffect, CharacterModelTrait, type ChosenPhrase, type ConversationIntent, type ConversationSceneState, type DialogueSelectionContext, type DialogueSelectionResult, IFEntity, type InitiativeSeizure, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, type PendingLine, type PendingLineSource, type SceneStrength, type SceneWireEvent, sceneWith, spokenLineEntities, TraitType, WorldModel } from '@sharpee/world-model';
@@ -64,7 +64,7 @@ export class ConversationThreadsSection {
     actorId: string,
     activeKey: string,
   ): boolean {
-    if (this.core.dialogue.matchTopicFilters((owner.topics ?? []).map((r) => r.filter), intent, world) >= 0) return true;
+    if (this.core.dialogue.topicRowFor(owner, intent, world, actorId) >= 0) return true;
     for (const thread of threads) {
       if (thread.name === activeKey || !this.matchesThreadFilter(thread, intent, world)) continue;
       const state = threadStateFor(world, npcWorldId, actorId, thread.name);
@@ -398,7 +398,7 @@ export class ConversationThreadsSection {
     if (say.kind === 'list') return say.listId === this.partKey(ownerId, thread, 'resuming');
     const owner = this.core.dialogue.irOwnerOf(ownerId);
     const bodies = owner && line.deflection
-      ? this.core.dialogue.bodiesToward(owner, thread.onResuming, line.deflection.topic)
+      ? this.core.dialogue.bodiesToward(world, owner, thread.onResuming, line.deflection.topic, line.deflection.partnerId)
       : [thread.onResuming];
     return (bodies ?? []).some((body) =>
       this.collectPhraseStatements(body).some((s) => isPhraseKeyOf(s.phraseKey, say.messageId, ownerId)));
@@ -697,7 +697,8 @@ export class ConversationThreadsSection {
       };
       const when = (stmt as IRStatement & { stmtWhen?: IRCondition | null }).stmtWhen;
       if (when && !this.core.evaluator.evalCondition(when, { world, it: entity.id, ...frame })) continue;
-      const index = this.core.dialogue.deflectedRow(entity, stmt);
+      const index = this.core.dialogue.deflectedRow(entity, stmt, world, actorId);
+      if (index === undefined) continue;
       const key = `${CHORD_OCCURRENCE_PREFIX}topic.${entity.id}.${index}`;
       const occurrence = ((world.getStateValue(key) as number | undefined) ?? 0) + 1;
       world.setStateValue(key, occurrence);
@@ -880,22 +881,18 @@ export class ConversationThreadsSection {
       return keys;
     });
 
-    /** Match once per firing; memoized on the consultation's sharedData. */
-    const rowIndexFor = (world: WorldModel, data: InterceptorSharedData): number => {
+    /** Decided once per firing; memoized on the consultation's sharedData. */
+    const rowIndexFor = (world: WorldModel, actorId: string, data: InterceptorSharedData): number => {
       if (typeof data.chordTopicRow === 'number') return data.chordTopicRow;
-      const askedEntity = typeof data.topicEntityId === 'string' ? data.topicEntityId : null;
-      const askedText = typeof data.topic === 'string' ? normalizeTopic(data.topic) : null;
-      let index = -1;
-      if (askedEntity !== null) {
-        index = rows.findIndex((r) => r.filter.kind === 'entity' && worldIdOf(world, r.filter.id) === askedEntity);
-      }
-      if (index === -1 && askedText !== null && askedText !== '') {
-        index = rows.findIndex(
-          (r) =>
-            r.filter.kind === 'text' &&
-            (normalizeTopic(r.filter.primary) === askedText || r.filter.aliases.some((a) => normalizeTopic(a) === askedText)),
-        );
-      }
+      const index = runtime.core.dialogue.decideTopicRow(
+        entity,
+        {
+          ...(typeof data.topic === 'string' ? { text: data.topic } : {}),
+          ...(typeof data.topicEntityId === 'string' ? { topicEntityId: data.topicEntityId } : {}),
+        },
+        world,
+        actorId,
+      );
       data.chordTopicRow = index;
       return index;
     };
@@ -936,7 +933,7 @@ export class ConversationThreadsSection {
     const characterGate = (world: WorldModel, actorId: string, data: InterceptorSharedData): CharacterGate | null => {
       if ('chordCharacterGate' in data) return data.chordCharacterGate as CharacterGate | null;
       const compute = (): CharacterGate | null => {
-        const row = rows[rowIndexFor(world, data)];
+        const row = rows[rowIndexFor(world, actorId, data)];
         if (!row) return null;
         const speaker = speakerOf(world);
         if (!speaker) return null;
@@ -968,16 +965,21 @@ export class ConversationThreadsSection {
 
     return {
       preValidate(target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): InterceptorResult | null {
-        const index = rowIndexFor(world, data);
+        const index = rowIndexFor(world, actorId, data);
         const row = rows[index];
         if (!row) return catchAll?.preValidate?.(target, world, actorId, data) ?? null;
         const ctx: ExecContext = { world, it: entity.id, ...frameOf(row, actorId) };
         const refusal = runtime.core.statements.findRefusal(rowParts[index].plain, ctx);
-        return refusal ? { valid: false, ...refusal } : null;
+        if (!refusal) return null;
+        // A refusal is the row's answer, and counts as a clause's does.
+        // postValidate, which counts the rest, does not run after one.
+        const key = occurrenceKeyOf(index);
+        world.setStateValue(key, ((world.getStateValue(key) as number | undefined) ?? 0) + 1);
+        return { valid: false, ...refusal };
       },
 
       postValidate(target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): InterceptorResult | null {
-        const index = rowIndexFor(world, data);
+        const index = rowIndexFor(world, actorId, data);
         const row = rows[index];
         if (!row) return catchAll?.postValidate?.(target, world, actorId, data) ?? null;
         // A refuse/evade reveal verdict suppresses the row entirely — no
@@ -1036,7 +1038,7 @@ export class ConversationThreadsSection {
       },
 
       postExecute(target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): void {
-        const index = rowIndexFor(world, data);
+        const index = rowIndexFor(world, actorId, data);
         const row = rows[index];
         if (!row) {
           catchAll?.postExecute?.(target, world, actorId, data);
@@ -1054,7 +1056,7 @@ export class ConversationThreadsSection {
         const modeledSpeaker = speakerOf(world);
         if (modeledSpeaker) markConversationTurn(modeledSpeaker.trait, actorId, runtime.core.dialogueTurn(world), 'during-command');
 
-        const rowIndex = rowIndexFor(world, data);
+        const rowIndex = rowIndexFor(world, actorId, data);
         const row = rows[rowIndex];
         if (!row) return catchAll?.postReport?.(target, world, actorId, data) ?? {};
         const gate = characterGate(world, actorId, data);
@@ -1172,7 +1174,7 @@ export class ConversationThreadsSection {
           // crack line IS the confession — the curve drains to `clear`
           // (curve only; the claims path above already released this
           // audience's pin when the line told the truth, seam 3).
-          if (dischargeKeys[rowIndexFor(world, data)]?.has(result.override.messageId)) {
+          if (dischargeKeys[rowIndexFor(world, actorId, data)]?.has(result.override.messageId)) {
             const transition = drainPressure(speaker.trait);
             emit.push({
               type: 'character.author.pressure_drain',

@@ -46,7 +46,11 @@ function* statementBodies(ir: StoryIR): Generator<IRStatement[]> {
     yield* entity.topics.map((row) => row.body);
   }
   for (const trait of ir.traits) yield* trait.onClauses.map((c) => c.body);
-  for (const action of ir.actions) yield action.body;
+  for (const action of ir.actions) {
+    yield action.body;
+    yield* action.onClauses.map((c) => c.body);
+    yield* (action.topics ?? []).map((row) => row.body);
+  }
   for (const sequence of ir.sequences) yield* sequence.steps.map((s) => s.body);
   for (const machine of ir.machines) {
     for (const state of machine.states) {

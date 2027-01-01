@@ -129,7 +129,7 @@ describe('a trait-owned clause runs `each` over a trait-based condition', () => 
     expect(messageIds(events)).toContain('swept');
   });
 
-  it('a second sweep is refused by `refuse when no loose-treasure`, moving nothing', () => {
+  it('a second sweep is refused while there is `no loose-treasure`, moving nothing', () => {
     const l = load();
     runAction(l, 'chord.action.sweeping', 'hall');
     l.world.moveEntity('clay-pot', 'vault');
@@ -139,7 +139,7 @@ describe('a trait-owned clause runs `each` over a trait-based condition', () => 
   });
 });
 
-describe('`must be a <story trait>` on an action slot', () => {
+describe('`is a <story trait>` of an action slot', () => {
   it('refuses a thing that does not compose the trait', () => {
     const l = load();
     const { validation } = runAction(l, 'chord.action.appraising', 'clay-pot');

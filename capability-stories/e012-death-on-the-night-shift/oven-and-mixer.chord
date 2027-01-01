@@ -4,19 +4,25 @@
 define trait batch
   states: dough, baked
 
-  on the player taking
-    refuse when it is in the oven and the oven is baking: still-pale
-    refuse when it is in the oven and not the player has the long peel: need-the-peel
-    refuse when the driver's emptiness is at least 95: hands-shake
+  on the player taking while it is in the oven and the oven is baking
+    refuse still-pale
+
+  on the player taking while it is in the oven and not the player has the long peel
+    refuse need-the-peel
+
+  on the player taking while the driver's emptiness is at least 95
+    refuse hands-shake
 
   after the player taking
     phrase tray-drawn when just-drawn
     change it to baked when just-drawn
     change the oven to cold when just-drawn
 
-  on the player inserting
-    refuse when it is baked and the player is in the Oven Floor: baked-once
-    refuse when it is dough and the player is in the Loading Bay: not-raw
+  on the player inserting while it is baked and the player is in the Oven Floor
+    refuse baked-once
+
+  on the player inserting while it is dough and the player is in the Loading Bay
+    refuse not-raw
 
   after the player inserting
     set the oven's minutes to 0 when it is in the oven
@@ -143,9 +149,11 @@ create a lever
   phrase detail while the lever is reverse:
     It is at reverse.
 
-  on the player setting
-    refuse when the dough mixer is unwinding: not-while-turning
-    refuse when the dough mixer is mixing: not-while-turning
+  on the player setting while the dough mixer is unwinding
+    refuse not-while-turning
+
+  on the player setting while the dough mixer is mixing
+    refuse not-while-turning
 
   after the player setting to forward
     change the lever to forward
@@ -165,12 +173,22 @@ create a green button aka green
 
   START.
 
-  on the player pushing
-    refuse when the breaker is off: button-dead
-    refuse when the dough mixer is unwinding: already-turning
-    refuse when the dough mixer is mixing: already-turning
-    refuse when the lever is middle: motor-hums
-    refuse when the dough mixer is clear and the lever is reverse: nothing-more
+  on the player pushing while the breaker is off
+    refuse button-dead
+
+  on the player pushing while the dough mixer is unwinding
+    refuse already-turning
+
+  on the player pushing while the dough mixer is mixing
+    refuse already-turning
+
+  on the player pushing while the lever is middle
+    refuse motor-hums
+
+  on the player pushing while the dough mixer is clear and the lever is reverse
+    refuse nothing-more
+
+  on the player pushing while not (the dough mixer is clear and the lever is reverse)
     phrase green-pressed
 
 create a red button aka red
@@ -179,10 +197,16 @@ create a red button aka red
 
   STOP.
 
-  on the player pushing
-    refuse when the dough mixer is jammed: already-stopped
-    refuse when the dough mixer is clear: already-stopped
-    refuse when the dough mixer is mixing: leave-it-mixing
+  on the player pushing while the dough mixer is jammed
+    refuse already-stopped
+
+  on the player pushing while the dough mixer is clear
+    refuse already-stopped
+
+  on the player pushing while the dough mixer is mixing
+    refuse leave-it-mixing
+
+  on the player pushing while the dough mixer is not mixing
     phrase red-pressed
 
 define machine kneading

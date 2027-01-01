@@ -12,10 +12,13 @@ define condition the-sword: it is the sword
 define action valuing
   grammar
     value the item
-  refuse when the item is the sword: nope
-  the item must be the sword: nope
-  refuse when the item is a treasure and the player holds the item: nope
-  the item must be any the-sword: nope
+
+  on the player valuing while the item is the sword
+    refuse nope
+
+  on the player valuing while the item is a treasure and the player holds the item
+    refuse nope
+
   phrase valued when the item is not the sword
   phrase valued when the item is a treasure
   select on the item

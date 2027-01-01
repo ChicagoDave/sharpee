@@ -28,11 +28,19 @@ define trait flavour
     word: name
   states: cryptic, understood
 
-  on the player adding
-    it must be understood: word-not-known
-    refuse when its pinch is in the stockpot: already-in-pot
-    refuse when pinches is at least 2: pot-is-full
-    the player must be in the Galley: no-pot-here
+  on the player adding while it is not understood
+    refuse word-not-known
+
+  on the player adding while its pinch is in the stockpot
+    refuse already-in-pot
+
+  on the player adding while pinches is at least 2
+    refuse pot-is-full
+
+  on the player adding while the player is not in the Galley
+    refuse no-pot-here
+
+  on the player adding while the player is in the Galley
     move its pinch to the stockpot
     raise pinches by 1
     phrase pinch-goes-in with thing = it
@@ -66,8 +74,8 @@ define trait pinchful
 ## A course can be tasted, and it is served at one table only.
 
 define trait course
-  on the player serving
-    the player must be in the Banquet Hall: not-at-the-table
+  on the player serving while the player is not in the Banquet Hall
+    refuse not-at-the-table
 
   on the player giving
     refuse course-is-served
@@ -155,12 +163,18 @@ define action scraping
   grammar
     scrape or empty [out] [the] pot
     scrape or empty [out] [the] stockpot
-  the player must be in the Galley: no-pot-here
-  refuse when pinches is 0: pot-is-empty
-  each in-pot
-    move the match offstage
-  set pinches to 0
-  phrase pot-scraped
+
+  on the player scraping while the player is not in the Galley
+    refuse no-pot-here
+
+  on the player scraping while pinches is 0
+    refuse pot-is-empty
+
+  on the player scraping while pinches is not 0
+    each in-pot
+      move the match offstage
+    set pinches to 0
+    phrase pot-scraped
 
 define action cooking
   grammar
@@ -168,46 +182,54 @@ define action cooking
     cook dinner
     cook or stir or simmer [the] pot
     stir or simmer
-  the player must be in the Galley: no-pot-here
-  refuse when pinches is 0: pot-is-empty
-  refuse when pinches is 1: pot-wants-another
-  phrase cooked-broth when we-afraid
-  phrase cooked-soup when we-sorry
-  phrase cooked-parcels when home-shared
-  move the black broth to the player when we-afraid
-  move the sharp soup to the player when we-sorry
-  move the smoked parcels to the player when home-shared
-  phrase cooked-odd when not wanted-dish
-  change the odd plate to we-are-you when we-you
-  phrase odd-we-are-you when we-you
-  change the odd plate to our-home when we-home
-  phrase odd-our-home when we-home
-  change the odd plate to we-share when we-shared
-  phrase odd-we-share when we-shared
-  change the odd plate to be-sorry when you-sorry
-  phrase odd-be-sorry when you-sorry
-  change the odd plate to be-afraid when you-afraid
-  phrase odd-be-afraid when you-afraid
-  change the odd plate to go-home when you-home
-  phrase odd-go-home when you-home
-  change the odd plate to divide-you when you-shared
-  phrase odd-divide-you when you-shared
-  change the odd plate to afraid-to-say-sorry when sorry-afraid
-  phrase odd-afraid-to-say-sorry when sorry-afraid
-  change the odd plate to pity-your-home when sorry-home
-  phrase odd-pity-your-home when sorry-home
-  change the odd plate to regret-sharing when sorry-shared
-  phrase odd-regret-sharing when sorry-shared
-  change the odd plate to haunted-home when afraid-home
-  phrase odd-haunted-home when afraid-home
-  change the odd plate to all-afraid when afraid-shared
-  phrase odd-all-afraid when afraid-shared
-  move the odd plate to the player when not wanted-dish
-  each in-pot
-    move the match offstage
-  set pinches to 0
-  phrase hobart-hears-the-pot when Hobart is not in the Anteroom
-  move Hobart to the Anteroom when Hobart is not in the Anteroom
+
+  on the player cooking while the player is not in the Galley
+    refuse no-pot-here
+
+  on the player cooking while pinches is 0
+    refuse pot-is-empty
+
+  on the player cooking while pinches is 1
+    refuse pot-wants-another
+
+  on the player cooking while pinches is not 1
+    phrase cooked-broth when we-afraid
+    phrase cooked-soup when we-sorry
+    phrase cooked-parcels when home-shared
+    move the black broth to the player when we-afraid
+    move the sharp soup to the player when we-sorry
+    move the smoked parcels to the player when home-shared
+    phrase cooked-odd when not wanted-dish
+    change the odd plate to we-are-you when we-you
+    phrase odd-we-are-you when we-you
+    change the odd plate to our-home when we-home
+    phrase odd-our-home when we-home
+    change the odd plate to we-share when we-shared
+    phrase odd-we-share when we-shared
+    change the odd plate to be-sorry when you-sorry
+    phrase odd-be-sorry when you-sorry
+    change the odd plate to be-afraid when you-afraid
+    phrase odd-be-afraid when you-afraid
+    change the odd plate to go-home when you-home
+    phrase odd-go-home when you-home
+    change the odd plate to divide-you when you-shared
+    phrase odd-divide-you when you-shared
+    change the odd plate to afraid-to-say-sorry when sorry-afraid
+    phrase odd-afraid-to-say-sorry when sorry-afraid
+    change the odd plate to pity-your-home when sorry-home
+    phrase odd-pity-your-home when sorry-home
+    change the odd plate to regret-sharing when sorry-shared
+    phrase odd-regret-sharing when sorry-shared
+    change the odd plate to haunted-home when afraid-home
+    phrase odd-haunted-home when afraid-home
+    change the odd plate to all-afraid when afraid-shared
+    phrase odd-all-afraid when afraid-shared
+    move the odd plate to the player when not wanted-dish
+    each in-pot
+      move the match offstage
+    set pinches to 0
+    phrase hobart-hears-the-pot when Hobart is not in the Anteroom
+    move Hobart to the Anteroom when Hobart is not in the Anteroom
 
 define action tasting
   grammar
@@ -252,15 +274,19 @@ define action coaxing
     ask the person to eat or taste or try the dish
     offer the person the dish
   the dish must be reachable
-  the dish must be a course: not-a-course
   otherwise refuse nobody-tastes
+
+  on the player coaxing while the dish is not a course
+    refuse not-a-course
 
 define action commanding
   grammar
     tell or order the person to eat or taste or try the dish
   the dish must be reachable
-  the dish must be a course: not-a-course
   otherwise refuse nobody-tastes
+
+  on the player commanding while the dish is not a course
+    refuse not-a-course
 
 ## ---- Slate's temper ----
 
@@ -524,8 +550,8 @@ create a cup of camomile tea aka tea, cup, camomile tea
   on the player drinking
     refuse tea-is-for-lund
 
-  on the player giving
-    refuse when Lund is not here: tea-is-for-lund
+  on the player giving while Lund is not here
+    refuse tea-is-for-lund
 
   after the player giving
     move the cup of camomile tea offstage
@@ -662,9 +688,13 @@ create a boarding pass aka pass
 
   A white card signed LUND, very neatly, and then signed again underneath in case.
 
-  on the player asking_for
-    refuse when Lund is frantic: lund-cannot-sign
-    refuse when Lund is signed: lund-has-signed
+  on the player asking_for while Lund is frantic
+    refuse lund-cannot-sign
+
+  on the player asking_for while Lund is signed
+    refuse lund-has-signed
+
+  on the player asking_for while Lund is not signed
     change Lund to signed
     move the boarding pass to the player
     phrase lund-signs
@@ -930,8 +960,8 @@ create a ration biscuit aka biscuit, ration
   on the player eating
     refuse biscuit-tried-once
 
-  on the player giving
-    refuse when Rust is not here: keep-hold-of-it
+  on the player giving while Rust is not here
+    refuse keep-hold-of-it
 
   after the player giving
     move the lume jar to the player

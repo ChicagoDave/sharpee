@@ -24,7 +24,7 @@ describe('cloak.story IR', () => {
   });
 
   it('stamps the IR format version', () => {
-    expect(ir.format).toBe('story language 9');
+    expect(ir.format).toBe('story language 10');
     expect(ir.format).toBe(IR_FORMAT);
   });
 
@@ -180,14 +180,13 @@ describe('ac5-random.story IR', () => {
     expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
   });
 
-  it('keeps the randomly strategy and the chance clause condition', () => {
+  it('keeps the randomly strategy and the chance on a phrase', () => {
     const table = result.ir.phrases.locales['en-US'];
     expect(table['crossing-mutter']).toMatchObject({ strategy: 'randomly' });
     expect(table['crossing-mutter'].variants).toHaveLength(3);
     const west = result.ir.entities.find((e) => e.id === 'west-room')!;
-    expect(west.onClauses).toHaveLength(2);
-    expect(west.onClauses[1].clauseKind).toBe('after');
-    expect(west.onClauses[1].condition).toEqual({ kind: 'chance', n: 3 });
+    expect(west.onClauses).toHaveLength(1);
+    expect(west.onClauses[0].body[1]).toMatchObject({ kind: 'phrase', phraseKey: 'lucky-draught', stmtWhen: { kind: 'chance', n: 3 } });
   });
 });
 

@@ -193,8 +193,8 @@ create the Sledge Shed
   phrase detail while the sled is resting:
     Your sled lies along the middle of the floor with nothing in front of it.
 
-  on the player going
-    refuse when the player is in the sled and the sled is resting: no-dogs
+  on the player going while the player is in the sled and the sled is resting
+    refuse no-dogs
 
 create a sled aka sledge
   a vehicle, singular, scenery, unlisted
@@ -225,8 +225,8 @@ create a sled aka sledge
   phrase detail while the sled is not resting:
     Eight dogs stand in the traces, with Tallow at the head.
 
-  on the player exiting
-    refuse when open-pan: stay-on
+  on the player exiting while open-pan
+    refuse stay-on
 
 create an oil cask aka cask, oil, barrel
   a thing, singular, pourable
@@ -278,8 +278,8 @@ create Sessa aka lead driver
     active when Sessa is trusting
     move to the Quay Street
 
-  on the player giving the bone goggles
-    refuse when Sessa is proud: sessa-pretends
+  on the player giving the bone goggles while Sessa is proud
+    refuse sessa-pretends
 
   after the player giving the bone goggles
     change Sessa to trusting
@@ -387,8 +387,8 @@ create the Stretch 3
 
   {pan-ice}
 
-  on the player going
-    refuse when the player is not in the sled: dogs-would-go
+  on the player going while the player is not in the sled
+    refuse dogs-would-go
 
 create a white ice aka ice
   a thing, singular, scenery
@@ -431,8 +431,10 @@ create a slope aka polished slope
 
   Forty yards of ice at the pitch of a church roof, with not a scratch on it.
 
-  on the player climbing
-    refuse when the player is in the Ridge Top: slope-goes-down
+  on the player climbing while the player is in the Ridge Top
+    refuse slope-goes-down
+
+  on the player climbing while the player is not in the Ridge Top
     refuse no-way-back
 
 create the Ridge Hut
@@ -467,8 +469,8 @@ create a peat brick aka peat
 
   Dry as biscuit. It would burn slowly and for a long time.
 
-  on the player inserting the fire pot
-    refuse when the fire pot is bright: pot-needs-nothing
+  on the player inserting the fire pot while the fire pot is bright
+    refuse pot-needs-nothing
 
   after the player inserting the fire pot
     change the fire pot to bright
@@ -523,8 +525,10 @@ create Marrow aka trader
     makes mood sad
     phrase marrow-despair on witnessed
 
-  on the player showing the tally stick
-    refuse when Marrow is hardened: marrow-will-not-look
+  on the player showing the tally stick while Marrow is hardened
+    refuse marrow-will-not-look
+
+  on the player showing the tally stick while Marrow is not hardened
     change Marrow to turned
     move the long boards to the sled
     phrase marrow-turns
@@ -570,14 +574,20 @@ create some long boards aka boards, planks
   phrase present while the long boards is laid:
     Two long boards lie side by side across the crack.
 
-  on the player taking
-    refuse when Marrow is not turned: boards-are-marrows
-    refuse when the long boards is laid: boards-are-down
+  on the player taking while Marrow is not turned
+    refuse boards-are-marrows
+
+  on the player taking while the long boards is laid
+    refuse boards-are-down
 
 define trait spanning
-  on the player bridging
-    refuse when the player is not in the Near Lip: nothing-to-bridge
-    refuse when it is laid: boards-are-down
+  on the player bridging while the player is not in the Near Lip
+    refuse nothing-to-bridge
+
+  on the player bridging while it is laid
+    refuse boards-are-down
+
+  on the player bridging while it is not laid
     change it to laid
     move it to the Near Lip
     phrase boards-go-down
@@ -698,8 +708,8 @@ create Ansa aka lamp keeper
   The keeper of Ostrey's lamp, very old and very upright. She keeps one hand
   flat on the front of her coat.
 
-  on the player showing the fire pot
-    refuse when the fire pot is not open: ansa-doubts
+  on the player showing the fire pot while the fire pot is not open
+    refuse ansa-doubts
 
   after the player showing the fire pot
     change Ansa to convinced
@@ -732,11 +742,17 @@ create an Ostrey lamp aka lamp, great lamp, bowl, clip
   A bronze bowl you could bathe a child in, with a clip at the centre for the
   wick.
 
-  on the player lighting
-    the wick must be in the Ostrey lamp: lamp-needs-wick
-    the player must have the fire pot: lamp-needs-fire
-    the fire pot must be open: lamp-needs-fire
-    refuse when oil-within-reach: lamp-needs-oil
+  on the player lighting while the wick is not in the Ostrey lamp
+    refuse lamp-needs-wick
+
+  on the player lighting while not the player has the fire pot
+    refuse lamp-needs-fire
+
+  on the player lighting while the fire pot is not open
+    refuse lamp-needs-fire
+
+  on the player lighting while oil-within-reach
+    refuse lamp-needs-oil
 
   after the player lighting
     play music lamp-theme when client has music
@@ -744,8 +760,10 @@ create an Ostrey lamp aka lamp, great lamp, bowl, clip
     phrase lamp-catches-dry when the Ostrey lamp is dry
 
 define trait pourable
-  on the player pouring
-    refuse when the player is not in the Dark Lamp House: nowhere-to-pour
+  on the player pouring while the player is not in the Dark Lamp House
+    refuse nowhere-to-pour
+
+  on the player pouring while the player is in the Dark Lamp House
     change the Ostrey lamp to filled
     remove it
     phrase oil-goes-in
@@ -842,8 +860,8 @@ create a fire pot aka pot, clay pot
   phrase detail while the fire pot is not open:
     It is warm through the hide.
 
-  on the player taking
-    refuse when Uluk has the fire pot: uluk-holds-on
+  on the player taking while Uluk has the fire pot
+    refuse uluk-holds-on
 
   after the player opening
     change the fire pot to lit
@@ -1042,8 +1060,8 @@ create the driver
     phrase only-wind when not the player has the sounding staff
     change the Long Pan to understood when ear-to-the-ice
 
-  on taking, opening, closing
-    refuse when the player has the oil cask: arms-full
+  on taking, opening, closing while the player has the oil cask
+    refuse arms-full
 
 override message going-too-dark
   It is black in here. You can hear your own breath and nothing else.

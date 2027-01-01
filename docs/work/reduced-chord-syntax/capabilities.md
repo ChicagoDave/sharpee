@@ -296,7 +296,7 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | C5 | A clause with two things is written as the player types it | 1 | Phase 7 | to be written |
 | C6 | An act is written as the player types it, with no underscore | 1 | Phase 7 | to be written |
 | C7 | A thing answers the story's own verb in its own block | 1 | Phase 7 | to be written |
-| C8 | Each reason is a clause of its own | 1 | Phase 5 | to be written |
+| C8 | Each reason is a clause of its own | 1 | Phase 5 | card `fshpour2` of `fish-market`: `There is no rain in the jar.` |
 | C9 | What a story's own action needs, and what it says by default | 1 | Phase 6 | to be written |
 | C10 | A trait may answer for the person who acts | 1 | Phase 7 | to be written |
 | C11 | A plural thing takes `are` | 1 | Phase 8 | to be written |

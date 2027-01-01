@@ -73,8 +73,8 @@ create a sealed bin aka bin, bins
 
   A mud-brick bin with a wooden hatch. A cord runs across the hatch, and on the cord is a lump of clay with your seal in it.
 
-  on the player opening
-    the clay seal must be broken: seal-holds
+  on the player opening while the clay seal is not broken
+    refuse seal-holds
 
 create a clay seal aka seal, cord, clay
   a thing, singular, scenery, breakable
@@ -91,8 +91,8 @@ create a sack of seed corn aka sack, seed corn, corn, seed, grain
 
   One sack, put by for sowing. A year's field, if it had been sown.
 
-  on the player taking
-    refuse when the storage jar is filled: corn-stays
+  on the player taking while the storage jar is filled
+    refuse corn-stays
 
   after the player inserting the storage jar
     change the storage jar to filled
@@ -191,8 +191,10 @@ create a boundary stone aka stone, marker
   phrase detail while the boundary stone is restored:
     It stands in its own socket, and the field is the size it was.
 
-  on the player taking, pushing, pulling, raising
-    refuse when the boundary stone is restored: stone-home
+  on the player taking, pushing, pulling, raising while the boundary stone is restored
+    refuse stone-home
+
+  on the player taking, pushing, pulling, raising while the boundary stone is not restored
     refuse stone-too-heavy
 
 create the clay servant aka servant, answerer, figure, blue figure, shabti
@@ -212,8 +214,8 @@ create the clay servant aka servant, answerer, figure, blue figure, shabti
   phrase detail while the clay servant is awake:
     Its eyes are open, and it is looking at you the way your own clerks used to, and waiting.
 
-  on going
-    refuse when the clay servant is asleep: servant-asleep
+  on going while the clay servant is asleep
+    refuse servant-asleep
 
 define topics for the clay servant
   about "work", "job", "stone", "boundary stone", "field":
@@ -221,8 +223,10 @@ define topics for the clay servant
     phrase servant-ready when the clay servant is awake
 
 define trait rousable
-  on the player rousing
-    refuse when the clay servant is awake: servant-already
+  on the player rousing while the clay servant is awake
+    refuse servant-already
+
+  on the player rousing while the clay servant is not awake
     change the clay servant to awake
     phrase here-i-am
 
@@ -236,10 +240,16 @@ define action rousing
   otherwise refuse not-asleep
 
 define trait liftable-by-servants
-  on the player ordering
-    the player must see the clay servant: nobody-to-ask
-    the clay servant must be awake: servant-asleep
-    it must be misplaced: stone-home
+  on the player ordering while not the player can see the clay servant
+    refuse nobody-to-ask
+
+  on the player ordering while the clay servant is not awake
+    refuse servant-asleep
+
+  on the player ordering while it is not misplaced
+    refuse stone-home
+
+  on the player ordering while it is misplaced
     change it to restored
     lower the heart's burden by 1
     phrase stone-restored

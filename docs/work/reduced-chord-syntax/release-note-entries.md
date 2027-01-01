@@ -10,9 +10,22 @@ Each phase adds what an author will see. The language phase of the plan checks t
 
 - **`proper`** (Phase 4). Take it out, and write the `create` line with no article: `create Slate`. The compiler reports it as `analysis.removed-proper`.
 - **A bracketed list of rooms**, as in `patrol with route [the Hall, the Study]` (Phase 4). Write `route` on a line of its own in the block, and each room on a line under it. `allowed-rooms` and `forbidden-rooms` are written the same way. The compiler reports it as `parse.removed-bracketed-list`.
+- **`must` with a phrase, and `refuse when`** (Phase 5). Write a clause for each reason, with `refuse` and the phrase under it: `on the player pouring while the jar is dry`, then `refuse jar-dry`. The clause that does the work takes the opposite: `on the player pouring while the jar is not dry`. The compiler reports the old lines as `parse.removed-must` and `parse.removed-refuse-when`.
+  - In a topic row, write a row for each reason: `about "the lift" while the porter is asleep:`.
+  - `the target must be reachable`, and the other lines that say how near a thing must be, stay as they are.
+- **`must be any`** (Phase 5). Write the condition out in the clause's `while`. The compiler reports it as `parse.removed-must-be-any`.
 
 ## Changed
 
+- **A block may answer one act with several clauses** (Phase 5). They are read from the top, and the first whose `while` holds answers. When none holds, the platform's own line is printed.
+  - Each of them needs its `while`, the last one too. So do a general clause and one that names a thing, such as `giving` beside `giving to the warden`. The compiler reports one that is missing as `analysis.clause-needs-while`.
+  - Rows on one topic work the same way.
+- **The reasons an action gives for refusing are asked in the order you write them** (Phase 5). `refuse when` lines used to be asked before `must` lines, wherever they stood.
+- **A refusal uses up a clause marked `, once`** (Phase 5). The next time, that clause is passed over. A topic row that refuses is counted too, so `first time` in the row moves on.
+- **`holding` and `wearing`** (Phase 5) ask about whoever the clause says is acting: `on the player pouring while not holding the jar`.
+- **`define action` holds clauses** (Phase 5), headed by its own act: `on the player tolling while the bell is cracked`. They are asked before any thing's clauses.
+  - A `while` that reads a slot the command left empty does not hold, so that clause is passed over. The old `must` refused.
+  - A clause headed `the player` does not answer when another character does the act.
 - **The article on a `create` line is the one the player reads** (Phase 4). `create a coin` is listed "a coin", `create the queen` "the queen", `create some salt` "some salt", and `create Slate` "Slate". It used to be ignored, so a thing created with `the` was listed with "a". An `a` or `an` you write is kept, as in "a ukulele".
   - Look at each `create the` in your story. For a thing, write `create a` or `create an` to keep what it printed. A plural thing created with `some` is listed "some shears", where it was "shears".
   - A person created with `the` gets a warning that says what will be printed.

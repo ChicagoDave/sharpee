@@ -20,9 +20,13 @@ define trait feedable
     fed:
       The feed vanishes in seconds.
 
-  on the player feeding
-    the player must have its food: no-food
-    it must be hungry: already-fed
+  on the player feeding while not the player has its food
+    refuse no-food
+
+  on the player feeding while it is not hungry
+    refuse already-fed
+
+  on the player feeding while it is hungry
     change it to content
     award fed
     phrase fed

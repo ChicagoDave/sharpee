@@ -582,8 +582,8 @@ create a green piece aka green linen
 
   Oiled linen, a little faded, with green lines on it. In the corner: B.
 
-  on the player taking
-    refuse when the green piece is in the shop frame: brite-not-that-way
+  on the player taking while the green piece is in the shop frame
+    refuse brite-not-that-way
 
 create a red piece aka red linen
   a thing, singular, map-piece
@@ -656,9 +656,13 @@ define action fitting
   otherwise refuse nothing-to-fit
 
 define trait half-key
-  on the player fitting
-    the player must have the brass handle: only-half-a-key
-    the player must have the iron shank: only-half-a-key
+  on the player fitting while not the player has the brass handle
+    refuse only-half-a-key
+
+  on the player fitting while not the player has the iron shank
+    refuse only-half-a-key
+
+  on the player fitting while the player has the iron shank
     remove the brass handle
     remove the iron shank
     move the gate key to the player
@@ -808,8 +812,8 @@ create Brite aka shopkeeper, sister
     change Brite to warm when Brite is cool
     phrase brite-forgives
 
-  on the player giving the silver crown
-    refuse when Brite is cool: brite-pushes-it-back
+  on the player giving the silver crown while Brite is cool
+    refuse brite-pushes-it-back
 
   after the player giving the silver crown
     phrase brite-sells when Brite is in the Brite's Shop
@@ -914,9 +918,13 @@ define conversation the-bad-night for Colm
     phrase colm-never-look
 
 define trait lined
-  on the player searching, looking_under, touching
-    the fiddle case must be open: case-is-shut
-    refuse when the blue piece is found: lining-empty
+  on the player searching, looking_under, touching while the fiddle case is not open
+    refuse case-is-shut
+
+  on the player searching, looking_under, touching while the blue piece is found
+    refuse lining-empty
+
+  on the player searching, looking_under, touching while the blue piece is not found
     change the blue piece to found
     move the blue piece to the player
     award never-looked
@@ -938,8 +946,8 @@ create a fiddle case aka case
   on the player taking
     refuse case-stays
 
-  on the player opening
-    refuse when Colm is guarded: case-is-his-grief
+  on the player opening while Colm is guarded
+    refuse case-is-his-grief
 
 create a fiddle
   a thing, singular
@@ -1011,8 +1019,9 @@ create Dagny
 define condition reading-the-wind: the wind bell's gusts is ringing
 
 define topics for Dagny
-  about "the table", "ansgar", "brite", "ansgar and brite", "the others", "the family":
-    refuse when reading-the-wind: dagny-taking-reading
+  about "the table", "ansgar", "brite", "ansgar and brite", "the others", "the family" while reading-the-wind:
+    refuse dagny-taking-reading
+  about "the table", "ansgar", "brite", "ansgar and brite", "the others", "the family" while not reading-the-wind:
     phrase dagny-knows-better when not gathered
     phrase dagny-gives when gathered and Dagny is watching
     phrase dagny-content when gathered and Dagny is persuaded
@@ -1020,14 +1029,17 @@ define topics for Dagny
     move the iron shank to the player when gathered and Dagny is watching
     award told-the-truth when gathered
     change Dagny to persuaded when gathered
-  about "the map", "her piece", "the brown piece", "the pieces":
-    refuse when reading-the-wind: dagny-taking-reading
+  about "the map", "her piece", "the brown piece", "the pieces" while reading-the-wind:
+    refuse dagny-taking-reading
+  about "the map", "her piece", "the brown piece", "the pieces" while not reading-the-wind:
     phrase dagny-map
-  about "colm", "the fiddle":
-    refuse when reading-the-wind: dagny-taking-reading
+  about "colm", "the fiddle" while reading-the-wind:
+    refuse dagny-taking-reading
+  about "colm", "the fiddle" while not reading-the-wind:
     phrase dagny-colm
-  about "the key", "the shank", "the gate":
-    refuse when reading-the-wind: dagny-taking-reading
+  about "the key", "the shank", "the gate" while reading-the-wind:
+    refuse dagny-taking-reading
+  about "the key", "the shank", "the gate" while not reading-the-wind:
     phrase dagny-key
 
 define conversation the-watch for Dagny

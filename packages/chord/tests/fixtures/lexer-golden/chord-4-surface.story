@@ -224,11 +224,7 @@ define action petting
   the animal must be reachable
   score gentle-hands worth 5
   refuse without animal: pet-what
-  refuse when the animal is a snake: glass-way
   otherwise refuse cant-pet
-  award gentle-hands
-  phrase petted
-
   phrases en-US
     pet-what:
       Pet what?
@@ -238,6 +234,13 @@ define action petting
       {capitalize the animal} really is not the sort of thing you can pet.
     petted:
       You give a good long scritch.
+
+  on the player petting while the animal is a snake
+    refuse glass-way
+
+  on the player petting while the animal is not a snake
+    award gentle-hands
+    phrase petted
 
 define phrase ice-fields
   Ice closes the way north.

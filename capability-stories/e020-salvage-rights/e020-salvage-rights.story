@@ -44,36 +44,52 @@ define sound beacon-call
 ## Doors that run on the ship's own power.
 
 define trait ship-powered
-  on the player opening
-    the story must be powered: no-ship-power
+  on the player opening while the story is not powered
+    refuse no-ship-power
 
 ## A door the robot works. Hands do nothing for it, and it asks who is giving the order.
 
 define trait robot-opened
-  on the player opening, after ship-powered
-    refuse when it is closed: four-opens-that
+  on the player opening while it is closed, after ship-powered
+    refuse four-opens-that
 
 define trait obedient
   score hatch-ordered worth 5
 
-  on the player commanding
-    the door must be a robot-opened: four-cannot-open-that
-    the player must wear the rank badge: four-not-your-order
-    the story must be powered: four-no-power
-    refuse when the mast hatch is open: hatch-already-open
+  on the player commanding while the door is not a robot-opened
+    refuse four-cannot-open-that
+
+  on the player commanding while not the player wears the rank badge
+    refuse four-not-your-order
+
+  on the player commanding while the story is not powered
+    refuse four-no-power
+
+  on the player commanding while the mast hatch is open
+    refuse hatch-already-open
+
+  on the player commanding while the mast hatch is not open
     change the mast hatch to open
     award hatch-ordered
     phrase four-opens-hatch
 
-  on the player summoning
-    the player must wear the rank badge: four-not-your-order
-    refuse when Unit Four is following: four-already-following
+  on the player summoning while not the player wears the rank badge
+    refuse four-not-your-order
+
+  on the player summoning while Unit Four is following
+    refuse four-already-following
+
+  on the player summoning while Unit Four is not following
     change Unit Four to following
     phrase four-will-follow
 
-  on the player dismissing
-    the player must wear the rank badge: four-not-your-order
-    refuse when Unit Four is waiting: four-already-waiting
+  on the player dismissing while not the player wears the rank badge
+    refuse four-not-your-order
+
+  on the player dismissing while Unit Four is waiting
+    refuse four-already-waiting
+
+  on the player dismissing while Unit Four is not waiting
     change Unit Four to waiting
     phrase four-will-wait
 
@@ -90,18 +106,26 @@ define trait amused-by-salutes
     phrase boz-salute
 
 define trait persuadable
-  on the player persuading
-    refuse when Boz is not restless: boz-pressed
+  on the player persuading while Boz is not restless
+    refuse boz-pressed
+
+  on the player persuading while Boz is restless
     change Boz to settled
     phrase boz-stays-a-while
 
 define trait hireable
   score hired worth 15
 
-  on the player offering-a-share
-    refuse when Kesh is resigned: kesh-already-yours
-    refuse when Kesh is loyal: kesh-tired-no
-    refuse when Boz is not agreed: share-not-yours-to-give
+  on the player offering-a-share while Kesh is resigned
+    refuse kesh-already-yours
+
+  on the player offering-a-share while Kesh is loyal
+    refuse kesh-tired-no
+
+  on the player offering-a-share while Boz is not agreed
+    refuse share-not-yours-to-give
+
+  on the player offering-a-share while Boz is agreed
     change Kesh to resigned
     award hired
     phrase kesh-resigns-to-you
@@ -282,9 +306,11 @@ create a tender aka small claims, boat, controls
   phrase detail while the tender is clamped:
     The clamp is on.
 
-  on the player exiting
-    refuse when the tender is in the Break: nothing-to-step-onto
-    refuse when the tender is adrift: would-drift
+  on the player exiting while the tender is in the Break
+    refuse nothing-to-step-onto
+
+  on the player exiting while the tender is adrift
+    refuse would-drift
 
 create a mooring clamp aka clamp, red lever, lever
   a thing, singular, scenery
@@ -293,14 +319,20 @@ create a mooring clamp aka clamp, red lever, lever
 
   A red lever as long as your forearm. Pull it to let go and push it to hold on.
 
-  on the player pulling
-    refuse when the tender is adrift: clamp-already-off
+  on the player pulling while the tender is adrift
+    refuse clamp-already-off
+
+  on the player pulling while the tender is not adrift
     change the tender to adrift
     phrase clamp-off
 
-  on the player pushing
-    refuse when the tender is clamped: clamp-already-on
-    refuse when the tender is in the Break: nothing-to-clamp
+  on the player pushing while the tender is clamped
+    refuse clamp-already-on
+
+  on the player pushing while the tender is in the Break
+    refuse nothing-to-clamp
+
+  on the player pushing while the tender is not in the Break
     change the tender to clamped
     award flown when the tender is in the Alongside Aft
     phrase clamp-on
@@ -419,8 +451,8 @@ create a power cell aka cell
 
   A square cell the size of a sandwich, with most of its charge left.
 
-  on the player taking
-    refuse when the hand lamp is lit and the power cell is in the hand lamp: cell-is-busy
+  on the player taking while the hand lamp is lit and the power cell is in the hand lamp
+    refuse cell-is-busy
 
 create the Sick Bay
   a room
@@ -781,9 +813,13 @@ create a coolant valve aka valve, wheel
 
   A blue wheel a metre across. It turns.
 
-  on the player turning
-    refuse when powered: leave-it-running
-    the start key must be in the key panel: panel-asleep
+  on the player turning while powered
+    refuse leave-it-running
+
+  on the player turning while the start key is not in the key panel
+    refuse panel-asleep
+
+  on the player turning while the start key is in the key panel
     phrase valve-opens when the reactor is shut-down
     phrase valve-shuts when the reactor is not shut-down
 
@@ -808,9 +844,13 @@ create a magnet breaker aka breaker
 
   A two-handed breaker, for pulling.
 
-  on the player pulling
-    refuse when powered: leave-it-running
-    the start key must be in the key panel: panel-asleep
+  on the player pulling while powered
+    refuse leave-it-running
+
+  on the player pulling while the start key is not in the key panel
+    refuse panel-asleep
+
+  on the player pulling while the start key is in the key panel
     phrase breaker-too-soon when the reactor is shut-down
     phrase breaker-holds when the reactor is cooled
     phrase breaker-drops when the reactor is contained
@@ -855,9 +895,13 @@ create an ignition button aka button, igniter
 
   Round, red, and polished by generations of people not quite pressing it.
 
-  on the player pushing
-    refuse when powered: leave-it-running
-    the start key must be in the key panel: panel-asleep
+  on the player pushing while powered
+    refuse leave-it-running
+
+  on the player pushing while the start key is not in the key panel
+    refuse panel-asleep
+
+  on the player pushing while the start key is in the key panel
     phrase ignition-dry when the reactor is shut-down
     phrase ignition-loose when the reactor is cooled
     phrase ignition-catches when the reactor is contained
@@ -890,8 +934,10 @@ create Boz aka partner
   on the player asking
     phrase boz-shrugs
 
-  on the player showing the assay slip
-    refuse when Boz is agreed: boz-seen-slip
+  on the player showing the assay slip while Boz is agreed
+    refuse boz-seen-slip
+
+  on the player showing the assay slip while Boz is not agreed
     change Boz to settled when Boz is restless
     phrase boz-sees-slip
 
@@ -904,8 +950,9 @@ define topics for Boz
   about "staying", "patience":
     phrase boz-on-staying when Boz is restless
     phrase boz-pressed when Boz is not restless
-  about "share", "kesh", "hiring kesh", "shares":
-    refuse when Boz is restless: boz-no-share
+  about "share", "kesh", "hiring kesh", "shares" while Boz is restless:
+    refuse boz-no-share
+  about "share", "kesh", "hiring kesh", "shares" while Boz is not restless:
     phrase boz-agrees when Boz is settled
     phrase boz-agreed-already when Boz is agreed
     change Boz to agreed
@@ -969,8 +1016,10 @@ create Captain Thorne aka thorne, captain
   on the player showing the claim form
     refuse thorne-reads-form
 
-  on the player showing the Salvage Code
-    refuse when Captain Thorne is not confident: thorne-knows-the-code
+  on the player showing the Salvage Code while Captain Thorne is not confident
+    refuse thorne-knows-the-code
+
+  on the player showing the Salvage Code while Captain Thorne is confident
     award passage-won
     change Captain Thorne to yielding
     phrase thorne-yields
@@ -1045,13 +1094,15 @@ create Kesh aka engineer
     change the coffee flask to shared
     phrase kesh-drinks
 
-  on the player showing the payroll sheet
-    refuse when Kesh is not loyal: kesh-has-read-it
+  on the player showing the payroll sheet while Kesh is not loyal
+    refuse kesh-has-read-it
+
+  on the player showing the payroll sheet while Kesh is loyal
     change Kesh to doubting
     phrase kesh-reads-payroll
 
-  on the player asking_for the start key
-    refuse when Kesh is not resigned: kesh-will-not-steal
+  on the player asking_for the start key while Kesh is not resigned
+    refuse kesh-will-not-steal
 
   after the player offering-a-share
     move the start key to the player

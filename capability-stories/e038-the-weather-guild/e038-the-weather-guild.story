@@ -684,9 +684,11 @@ create a beacon
   phrase detail while the beacon is lit:
     It is burning, blue-white and quite silent.
 
-  on the player lighting
-    the beacon must be filled: beacon-dry
-    refuse when the beacon is lit: beacon-burning-already
+  on the player lighting while the beacon is not filled
+    refuse beacon-dry
+
+  on the player lighting while the beacon is lit
+    refuse beacon-burning-already
 
   after the player lighting
     phrase beacon-catches
@@ -694,8 +696,8 @@ create a beacon
     phrase wants-road when the knotted cord is not spent
     phrase wants-storm when the storm is not homesick
 
-  on the player extinguishing
-    refuse when the beacon is lit: beacon-stays-lit
+  on the player extinguishing while the beacon is lit
+    refuse beacon-stays-lit
 
 create the journeyman
   a person
@@ -717,10 +719,16 @@ define trait guild-issue
     refuse keep-your-tools
 
 define trait rain-burning
-  on the player pouring, filling
-    the player must have the rain jar: nothing-to-pour
-    the rain jar must be rainy: jar-not-rain
-    refuse when it is filled: beacon-full
+  on the player pouring, filling while not the player has the rain jar
+    refuse nothing-to-pour
+
+  on the player pouring, filling while the rain jar is not rainy
+    refuse jar-not-rain
+
+  on the player pouring, filling while it is filled
+    refuse beacon-full
+
+  on the player pouring, filling while it is not filled
     change it to filled
     change the rain jar to empty
     phrase beacon-filled
@@ -805,10 +813,14 @@ create Umber aka clerk, clerk umber
 
   Clerk Umber is a long grey man behind the counter, with sleeves protected by other sleeves. A rubber stamp hangs from his waistcoat on a chain.
 
-  on the player giving the recall form
-    refuse when Umber is busy: umber-does-not-see
-    refuse when the recall form is blank: umber-unsigned
-    refuse when the recall form is stamped: umber-already
+  on the player giving the recall form while Umber is busy
+    refuse umber-does-not-see
+
+  on the player giving the recall form while the recall form is blank
+    refuse umber-unsigned
+
+  on the player giving the recall form while the recall form is stamped
+    refuse umber-already
 
   after the player giving the recall form
     change the recall form to stamped
@@ -855,10 +867,14 @@ create Hale aka guildmaster, guildmaster hale
   phrase detail while Hale is offended:
     He has turned his shoulder to you.
 
-  on the player giving the recall form
-    refuse when Hale is offended: hale-offended-still
-    refuse when Hale is guarded: hale-nothing-to-recall
-    the recall form must be blank: hale-signed-already
+  on the player giving the recall form while Hale is offended
+    refuse hale-offended-still
+
+  on the player giving the recall form while Hale is guarded
+    refuse hale-nothing-to-recall
+
+  on the player giving the recall form while the recall form is not blank
+    refuse hale-signed-already
 
   after the player giving the recall form
     change the recall form to signed
@@ -985,8 +1001,8 @@ define action loosening
   otherwise refuse cannot-untie
 
 define trait wind-knot
-  on the player loosening
-    the player must be in the Gale Gallery: not-indoors
+  on the player loosening while the player is not in the Gale Gallery
+    refuse not-indoors
 
 ## One cord, three winds. How far the untying has got is a fact about the cord.
 
@@ -1150,20 +1166,36 @@ define topics for the storm
     phrase storm-sulks
 
 define trait warmable
-  on the player warming
-    the player must have the rain jar: jar-in-hand
-    refuse when the rain jar is rainy: jar-warm-already
-    the rain jar must be snowy: jar-nothing-to-warm
+  on the player warming while not the player has the rain jar
+    refuse jar-in-hand
+
+  on the player warming while the rain jar is rainy
+    refuse jar-warm-already
+
+  on the player warming while the rain jar is not snowy
+    refuse jar-nothing-to-warm
+
+  on the player warming while the rain jar is snowy
     phrase jar-not-warm-here when the player is not in the Kitchen and the player is not in the Airing Cupboard
     move the rain jar to the iron range when the player is in the Kitchen
     move the rain jar to the slatted rack when the player is in the Airing Cupboard
 
-  on the player filling
-    the player must have the rain jar: jar-in-hand
-    refuse when the rain jar is rainy: jar-full-of-rain
-    refuse when the rain jar is snowy: jar-full-of-snow
-    refuse when the player is in the Cistern: cistern-dry
-    the player must be in the Snow Cellar: nothing-to-fill-with
+  on the player filling while not the player has the rain jar
+    refuse jar-in-hand
+
+  on the player filling while the rain jar is rainy
+    refuse jar-full-of-rain
+
+  on the player filling while the rain jar is snowy
+    refuse jar-full-of-snow
+
+  on the player filling while the player is in the Cistern
+    refuse cistern-dry
+
+  on the player filling while the player is not in the Snow Cellar
+    refuse nothing-to-fill-with
+
+  on the player filling while the player is in the Snow Cellar
     change the rain jar to snowy
     phrase jar-takes-snow
 

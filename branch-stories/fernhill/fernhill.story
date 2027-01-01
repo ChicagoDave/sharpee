@@ -247,9 +247,13 @@ create a boiler aka furnace, cast-iron
   plunger stand ready on its flank, and a small brass plate reads:
   FILL. PRIME. LIGHT. IN THAT ORDER.
 
-  on the player switching_on
-    refuse when the boiler is cold: boiler-clank
-    refuse when the boiler is filled: boiler-clank
+  on the player switching_on while the boiler is cold
+    refuse boiler-clank
+
+  on the player switching_on while the boiler is filled
+    refuse boiler-clank
+
+  on the player switching_on while the boiler is not filled
     award lit, once
 
 create a stopcock aka cock, water valve
@@ -484,9 +488,13 @@ define trait feedable
       The kipper vanishes with terrifying efficiency, and something is
       decided about you. From now on, you have a shadow.
 
-  on the player feeding
-    the actor must have its food: no-morsel
-    it must be peckish: already-fed-cat
+  on the player feeding while not the actor has its food
+    refuse no-morsel
+
+  on the player feeding while it is not peckish
+    refuse already-fed-cat
+
+  on the player feeding while it is peckish
     change it to fed
     phrase cat-eats
 
@@ -501,8 +509,10 @@ define action feeding
       That has no appetite you can help with.
 
 define trait prunable
-  on the player pruning
-    the player must hold the garden shears: need-shears
+  on the player pruning while not the player holds the garden shears
+    refuse need-shears
+
+  on the player pruning while the player holds the garden shears
     select on its state
       when seedling
         phrase vine-too-young
@@ -514,9 +524,13 @@ define trait prunable
         phrase vine-done
 
 define trait windable
-  on the player winding
-    the player must hold the winding key: need-winding-key
-    it must be stopped: clock-already-going
+  on the player winding while not the player holds the winding key
+    refuse need-winding-key
+
+  on the player winding while it is not stopped
+    refuse clock-already-going
+
+  on the player winding while it is stopped
     change it to ticking
     phrase clock-wound
 

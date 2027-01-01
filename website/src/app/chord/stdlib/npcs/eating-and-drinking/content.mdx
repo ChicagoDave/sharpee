@@ -54,8 +54,10 @@ create a ship's biscuit aka biscuit
   phrase detail while the ship's biscuit is gnawed:
     One corner is missing.
 
-  on the player eating
-    refuse when the ship's biscuit is gnawed: biscuit-enough
+  on the player eating while the ship's biscuit is gnawed
+    refuse biscuit-enough
+
+  on the player eating while the ship's biscuit is not gnawed
     change the ship's biscuit to gnawed
 
 define phrase biscuit-enough

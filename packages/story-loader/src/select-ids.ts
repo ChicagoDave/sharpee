@@ -27,6 +27,7 @@ function* onClauses(ir: StoryIR): Generator<[string, IROnClause]> {
   for (const clause of ir.story.onClauses) yield ['the story', clause];
   for (const entity of ir.entities) for (const clause of entity.onClauses) yield [entity.id, clause];
   for (const trait of ir.traits) for (const clause of trait.onClauses) yield [`trait ${trait.name}`, clause];
+  for (const action of ir.actions) for (const clause of action.onClauses) yield [`action ${action.name}`, clause];
 }
 
 /** Every statement list in a compiled story, in no particular order. */
@@ -37,7 +38,11 @@ function* statementBodies(ir: StoryIR): Generator<IRStatement[]> {
     yield* entity.topics.map((row) => row.body);
   }
   for (const trait of ir.traits) yield* trait.onClauses.map((c) => c.body);
-  for (const action of ir.actions) yield action.body;
+  for (const action of ir.actions) {
+    yield action.body;
+    yield* action.onClauses.map((c) => c.body);
+    yield* (action.topics ?? []).map((row) => row.body);
+  }
   for (const sequence of ir.sequences) yield* sequence.steps.map((s) => s.body);
   for (const machine of ir.machines) {
     for (const state of machine.states) {
@@ -96,8 +101,6 @@ function* walk(body: IRStatement[]): Generator<IRStatement> {
       case 'win':
       case 'lose':
       case 'kill':
-      case 'must':
-      case 'refuse-when':
       case 'then-open':
       case 'deflect':
       case 'leave':

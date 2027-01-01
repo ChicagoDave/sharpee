@@ -149,13 +149,13 @@ describe('a goal step in an action\'s own words — ADR-329 Acceptance item 7, t
     expect(b.step()).toBe(1);
   });
 
-  it("a story action's `the actor must …` binds the actor to the character performing it, not to the player", async () => {
+  it("a story action's own clause binds `the actor` to the character performing it, not to the player", async () => {
     // The wizard is in the Tower; the player is in the Vault. A requirement
     // on the actor's whereabouts passes for the wizard and would fail for
     // the player — so the key moving proves who `the actor` was.
     const b = await boot(SOURCE({
       steps: '    conjure the key into the Vault\n    act wizard-gloats\n',
-      must: '  the actor must be in the Tower: not-now\n',
+      must: '  on the wizard conjuring while the actor is not in the Tower\n    refuse not-now\n',
       playerStart: 'the Vault',
     }));
 

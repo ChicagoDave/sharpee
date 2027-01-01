@@ -42,8 +42,8 @@ create a schoolroom door
 
   A yellow door with a brass plate that says SCHOOL. There is a line of light under it.
 
-  on the player opening
-    refuse when Osei is hiding: door-is-held
+  on the player opening while Osei is hiding
+    refuse door-is-held
 
 create the Unlived House
   a room, dark

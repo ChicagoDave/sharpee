@@ -1,40 +1,56 @@
-A `must` line states what has to be true for the action to proceed, and
-names the phrase spoken when it is not. The subject opens the line in
-lowercase, which is how a requirement stays distinct from prose — a
-name (`the player`, `the secateurs`) anywhere, or `it`/`its` for the
-carrier inside a `define trait` body, as here. One fixture exercises
-every form:
+An act often has more than one reason to fail. Each reason is a clause of
+its own: its `while` says when the act fails, and `refuse` under it names
+the phrase the player reads. The last clause does the act's work, and its
+`while` says when it can. Inside a `define trait` body, `it` is the thing
+that carries the trait:
 
 ```chord
 define trait stockable
-  on the player stocking
-    it must be a tool: not-a-tool
-    it must be any loose-tool: already-racked
-    the player must be in the Potting Bench: too-far-away
-    the player must hold the secateurs: hands-empty
-    the player must see the tool rack: too-dark
-    the player must reach the tool rack: out-of-reach
+  on the player stocking while it is not a tool
+    refuse not-a-tool
+
+  on the player stocking while it is in the tool rack
+    refuse already-racked
+
+  on the player stocking while the player is not in the Potting Bench
+    refuse too-far-away
+
+  on the player stocking while not holding the secateurs
+    refuse hands-empty
+
+  on the player stocking while not the player can see the tool rack
+    refuse too-dark
+
+  on the player stocking while not the player can reach the tool rack
+    refuse out-of-reach
+
+  on the player stocking while the player can reach the tool rack
     phrase racked
 ```
 
-`must be a/an` tests kind, `must be in` tests place, `must be any`
-tests membership in an open condition, plain `must be` compares
-a state or value, `must have`/`hold`/`wear` test possession, and `must
-see`/`reach` test scope. Requirements are legal in `on` bodies and as
-`define action` lines, never in
-`after` bodies.
+The clauses are read from the top, and the first whose `while` is true
+answers. The player reads one reason, the first that is so, and each clause
+states only its own. When none of them is true, the platform's own answer
+is given.
 
-There is deliberately no `must not`. Requirements are positive;
-prohibitions are refusals, and the two forms sit naturally side by
-side:
+Every clause beside another needs a `while`, the last one too. Two clauses
+are beside each other when one command can fit both, so a clause on
+`showing` and one on `showing the tobacco tin` each need one. A clause
+that stands alone needs none, and means every time.
+
+`holding` and `wearing` ask about whoever the clause says is acting:
 
 ```chord
-  on the player sharpening
-    the secateurs must be dull: already-sharp
-    refuse when the player wears the gardening mittens: mittens-on
+  on the player sharpening while the secateurs is not dull
+    refuse already-sharp
+
+  on the player sharpening while wearing the gardening mittens
+    refuse mittens-on
+
+  on the player sharpening while not wearing the gardening mittens
     change the secateurs to sharp
     phrase sharpened
 ```
 
-Writing `must not …` (or `must be no …`) is a parse error
-(`parse.must-negative`) whose fix-it points at `refuse when`.
+A refusal belongs to an `on` clause. An `after` clause runs when the act is
+done, so it has nothing left to refuse.

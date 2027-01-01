@@ -63,18 +63,6 @@ create Alex
 define action appraising
   grammar
     appraise the item
-  refuse when the item is a scenery: fixed
-  the item must be a treasure: worthless
-  refuse when the item is the glass eye: paste
-  change the brass lamp to priced when the item is the brass lamp
-  select on the item
-    when silver spoon
-      change the silver spoon to priced
-  refuse when the player holds the item: put-it-down
-  phrase appraised
-  phrase first-appraisal when the narrator is listening
-  change the narrator to finished
-
   phrases en-US
     fixed:
       That is part of the shop.
@@ -89,14 +77,30 @@ define action appraising
     first-appraisal:
       The pawnbroker screws a loupe into one eye.
 
+  on the player appraising while the item is a scenery
+    refuse fixed
+
+  on the player appraising while the item is not a treasure
+    refuse worthless
+
+  on the player appraising while the item is the glass eye
+    refuse paste
+
+  on the player appraising while the player holds the item
+    refuse put-it-down
+
+  on the player appraising while not the player holds the item
+    change the brass lamp to priced when the item is the brass lamp
+    select on the item
+      when silver spoon
+        change the silver spoon to priced
+    phrase appraised
+    phrase first-appraisal when the narrator is listening
+    change the narrator to finished
+
 define action polishing
   grammar
     polish the item
-  the item must be the tin cup: cant-polish
-  change the tin cup to shiny
-  phrase polished
-  refuse already-polished
-
   phrases en-US
     cant-polish:
       That will not take a shine.
@@ -104,6 +108,14 @@ define action polishing
       You rub until it shines.
     already-polished:
       It shines already.
+
+  on the player polishing while the item is not the tin cup
+    refuse cant-polish
+
+  on the player polishing while the item is the tin cup
+    change the tin cup to shiny
+    phrase polished
+    refuse already-polished
 
 define action pocketing
   grammar

@@ -4,38 +4,56 @@ define action praising
   grammar
     praise or compliment or flatter or thank the listener
   the listener must be reachable
-  the listener must be a person: only-people-hear
-  phrase you-praise
+
+  on the player praising while the listener is not a person
+    refuse only-people-hear
+
+  on the player praising while the listener is a person
+    phrase you-praise
 
 define action threatening
   grammar
     threaten or accuse or blame the listener
   the listener must be reachable
-  the listener must be a person: only-people-hear
-  phrase you-threaten
+
+  on the player threatening while the listener is not a person
+    refuse only-people-hear
+
+  on the player threatening while the listener is a person
+    phrase you-threaten
 
 define action begging
   grammar
     beg the listener
     plead with the listener
   the listener must be reachable
-  the listener must be a person: only-people-hear
-  phrase you-beg
+
+  on the player begging while the listener is not a person
+    refuse only-people-hear
+
+  on the player begging while the listener is a person
+    phrase you-beg
 
 define action apologising
   grammar
     apologise or apologize to the listener
     say sorry to the listener
   the listener must be reachable
-  the listener must be a person: only-people-hear
-  phrase you-apologise
+
+  on the player apologising while the listener is not a person
+    refuse only-people-hear
+
+  on the player apologising while the listener is a person
+    phrase you-apologise
 
 define action feeding
   grammar
     feed the listener
   the listener must be reachable
-  the player must have the twist of corn: nothing-to-feed-with
   otherwise refuse not-hungry
+
+  on the player feeding while not the player has the twist of corn
+    refuse nothing-to-feed-with
 
 remove from action taking
   grab the item
@@ -53,9 +71,13 @@ define action signing
   otherwise refuse nothing-to-sign
 
 define trait signable
-  on the player signing
-    the player must have the master key: sign-without-key
-    refuse when the master key is yours: signed-already
+  on the player signing while not the player has the master key
+    refuse sign-without-key
+
+  on the player signing while the master key is yours
+    refuse signed-already
+
+  on the player signing while the master key is not yours
     change the master key to yours
     phrase book-signed
 
@@ -72,9 +94,13 @@ define action ringing
   otherwise refuse does-not-ring
 
 define trait summoning
-  on the player ringing
-    refuse when meeting: meeting-already
-    the player must be in the Common Room: ring-it-there
+  on the player ringing while meeting
+    refuse meeting-already
+
+  on the player ringing while the player is not in the Common Room
+    refuse ring-it-there
+
+  on the player ringing while the player is in the Common Room
     change the story to meeting
     move Mrs Dragomir to the Common Room
     move Mr Achterberg to the Common Room
@@ -108,25 +134,29 @@ define action voting
     vote
     call [the] vote
     call for [a] vote
-  the story must be meeting: no-meeting
-  set ayes to 0
-  phrase vote-foul when pipes-foul
-  raise ayes by 1 when dragomir-votes-with-you
-  raise ayes by 1 when felix-votes-with-you
-  raise ayes by 1 when ola-votes-with-you
-  raise ayes by 1 when hasp-votes-with-you
-  phrase dragomir-aye when dragomir-votes-with-you and not pipes-foul
-  phrase dragomir-nay when not dragomir-votes-with-you and not pipes-foul
-  phrase felix-aye when felix-votes-with-you and not pipes-foul
-  phrase felix-nay when not felix-votes-with-you and not pipes-foul
-  phrase ola-aye when ola-votes-with-you and not pipes-foul
-  phrase ola-nay when not ola-votes-with-you and not pipes-foul
-  phrase hasp-aye when hasp-votes-with-you and not pipes-foul
-  phrase hasp-nay when not hasp-votes-with-you and not pipes-foul
-  phrase vote-lost when vote-fails
-  change the story to ordinary when not vote-carries
-  win vote-carried when vote-carries
-  change the story to kept when vote-carries
+
+  on the player voting while the story is not meeting
+    refuse no-meeting
+
+  on the player voting while the story is meeting
+    set ayes to 0
+    phrase vote-foul when pipes-foul
+    raise ayes by 1 when dragomir-votes-with-you
+    raise ayes by 1 when felix-votes-with-you
+    raise ayes by 1 when ola-votes-with-you
+    raise ayes by 1 when hasp-votes-with-you
+    phrase dragomir-aye when dragomir-votes-with-you and not pipes-foul
+    phrase dragomir-nay when not dragomir-votes-with-you and not pipes-foul
+    phrase felix-aye when felix-votes-with-you and not pipes-foul
+    phrase felix-nay when not felix-votes-with-you and not pipes-foul
+    phrase ola-aye when ola-votes-with-you and not pipes-foul
+    phrase ola-nay when not ola-votes-with-you and not pipes-foul
+    phrase hasp-aye when hasp-votes-with-you and not pipes-foul
+    phrase hasp-nay when not hasp-votes-with-you and not pipes-foul
+    phrase vote-lost when vote-fails
+    change the story to ordinary when not vote-carries
+    win vote-carried when vote-carries
+    change the story to kept when vote-carries
 
 define phrases en-US
   you-praise:

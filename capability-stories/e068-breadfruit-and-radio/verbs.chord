@@ -49,22 +49,32 @@ define action answering-the-telephone
   grammar
     answer [the] telephone or phone
     pick up [the] telephone or phone
-  the player must be in the Studio: no-telephone
-  the telephone must be ringing: nobody-ringing
-  move Granny Fetu to the Studio
-  change the telephone to engaged
-  phrase fetu-picks-up
+
+  on the player answering-the-telephone while the player is not in the Studio
+    refuse no-telephone
+
+  on the player answering-the-telephone while the telephone is not ringing
+    refuse nobody-ringing
+
+  on the player answering-the-telephone while the telephone is ringing
+    move Granny Fetu to the Studio
+    change the telephone to engaged
+    phrase fetu-picks-up
 
 define action hanging-up
   grammar
     hang up
     hang up [the] telephone or phone
     put down [the] telephone or phone
-  the telephone must be engaged: not-on-the-telephone
-  move Granny Fetu to Granny Fetu's Veranda
-  set the telephone's minutes to 0
-  change the telephone to quiet
-  phrase hung-up
+
+  on the player hanging-up while the telephone is not engaged
+    refuse not-on-the-telephone
+
+  on the player hanging-up while the telephone is engaged
+    move Granny Fetu to Granny Fetu's Veranda
+    set the telephone's minutes to 0
+    change the telephone to quiet
+    phrase hung-up
 
 define action asking-listeners
   grammar
@@ -72,9 +82,13 @@ define action asking-listeners
     ask listeners about the subject
     ask listeners what they can see
   the subject is a topic
-  the player must be in the Studio: no-microphone
-  restart the telephone's sightings
-  phrase listeners-asked
+
+  on the player asking-listeners while the player is not in the Studio
+    refuse no-microphone
+
+  on the player asking-listeners while the player is in the Studio
+    restart the telephone's sightings
+    phrase listeners-asked
 
 define timer sightings for the telephone
   granny-sees
@@ -89,14 +103,22 @@ define action recording
     record the speaker
     tape the speaker
   the speaker must be reachable
-  the player must have the tape recorder: no-recorder
   otherwise refuse nothing-to-record
 
+  on the player recording while not the player has the tape recorder
+    refuse no-recorder
+
 define trait outspoken
-  on the player recording
-    refuse when the telephone is engaged: line-too-poor
-    refuse when it is recorded: recorded-already
-    it must be roused: fetu-not-roused
+  on the player recording while the telephone is engaged
+    refuse line-too-poor
+
+  on the player recording while it is recorded
+    refuse recorded-already
+
+  on the player recording while it is not roused
+    refuse fetu-not-roused
+
+  on the player recording while it is roused
     change it to recorded
     move the veranda tape to the player
     phrase fetu-recorded
@@ -106,21 +128,33 @@ define action broadcasting
     broadcast
     go on air
     go on the air
-  the player must be in the Studio: no-microphone
-  refuse when signal is less than 95: air-too-weak
-  refuse when any peg-still-bare: pegs-not-full
-  refuse when papers-missing: folder-empty
-  refuse when case-unproved: cannot-prove
-  phrase air-no-conch when not conch-first
-  phrase air-call-early when conch-first and not call-last
-  phrase air-papers-early when conch-first and call-last and not granny-second
-  change the story to heard when order-right
-  each beachfront-place
-    change the match to saved when order-right
-  show image clear-sheet in turtle-layer when order-right
-  show image clear-sheet in canoe-layer when order-right
-  show image clear-sheet in breadfruit-layer when order-right
-  win beaches-kept when order-right
+
+  on the player broadcasting while the player is not in the Studio
+    refuse no-microphone
+
+  on the player broadcasting while signal is less than 95
+    refuse air-too-weak
+
+  on the player broadcasting while any peg-still-bare
+    refuse pegs-not-full
+
+  on the player broadcasting while papers-missing
+    refuse folder-empty
+
+  on the player broadcasting while case-unproved
+    refuse cannot-prove
+
+  on the player broadcasting while not case-unproved
+    phrase air-no-conch when not conch-first
+    phrase air-call-early when conch-first and not call-last
+    phrase air-papers-early when conch-first and call-last and not granny-second
+    change the story to heard when order-right
+    each beachfront-place
+      change the match to saved when order-right
+    show image clear-sheet in turtle-layer when order-right
+    show image clear-sheet in canoe-layer when order-right
+    show image clear-sheet in breadfruit-layer when order-right
+    win beaches-kept when order-right
 
 define condition beachfront-place: it is a beachfront
 define condition conch-first: the conch recording is in the first peg

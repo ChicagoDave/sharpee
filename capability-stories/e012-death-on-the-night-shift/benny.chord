@@ -12,19 +12,19 @@ create Old Benny aka benny
 
   Benny Tranter, thirty-one years on nights, with a broom he made the handle for. His memory is short these days, and he knows it. What you talk to him about will not stay long.
 
-  on the player showing the currant bun
+  on the player showing the currant bun while Old Benny is not sorted
     make Old Benny know sacks-tuesday, inferred, certain
     phrase benny-sees-bun
     change Old Benny to sorted when Old Benny knows thump-tonight
     phrase benny-sorted when Old Benny knows thump-tonight
 
-  on the player showing the caraway tin
+  on the player showing the caraway tin while Old Benny is not sorted
     make Old Benny know thump-tonight, inferred, certain
     phrase benny-smells-caraway
     change Old Benny to sorted when Old Benny knows sacks-tuesday
     phrase benny-sorted when Old Benny knows sacks-tuesday
 
-  on the player showing
+  on the player showing while Old Benny is not sorted
     phrase benny-other-story
 
   after the player accusing

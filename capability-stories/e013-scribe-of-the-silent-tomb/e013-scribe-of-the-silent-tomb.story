@@ -91,10 +91,16 @@ define action insulting
 ## The gate opens to the three names in the order the wall gives them.
 
 define trait guardian
-  on the player naming
-    the player must be in the Hall of Gates: named-to-nobody
-    refuse when Nebnefer is formal: named-unheard
-    refuse when Nebnefer is satisfied: named-already
+  on the player naming while the player is not in the Hall of Gates
+    refuse named-to-nobody
+
+  on the player naming while Nebnefer is formal
+    refuse named-unheard
+
+  on the player naming while Nebnefer is satisfied
+    refuse named-already
+
+  on the player naming while Nebnefer is not satisfied
     phrase name-spoken
 
 define action naming
@@ -143,10 +149,16 @@ define condition slab-seated: the east bed is spent and the west bed is spent
 define trait sand-bed
   states, reversible: full, half, spent
 
-  on the player tapping
-    the player must have the mallet: no-mallet
-    refuse when slab-tilted: slab-bound
-    refuse when it is spent: bed-empty
+  on the player tapping while not the player has the mallet
+    refuse no-mallet
+
+  on the player tapping while slab-tilted
+    refuse slab-bound
+
+  on the player tapping while it is spent
+    refuse bed-empty
+
+  on the player tapping while it is not spent
     phrase sand-runs
     select on its state
       when full
@@ -157,9 +169,13 @@ define trait sand-bed
     phrase theft-told when slab-seated and the grain sack is known
     win tomb-finished when slab-seated
 
-  on the player shovelling
-    the player must have the basket: no-basket
-    refuse when it is full: bed-is-full
+  on the player shovelling while not the player has the basket
+    refuse no-basket
+
+  on the player shovelling while it is full
+    refuse bed-is-full
+
+  on the player shovelling while it is not full
     phrase sand-back
     select on its state
       when half
@@ -192,9 +208,6 @@ define action accusing
   grammar
     accuse the man
   the man is a topic
-  the player must be in the Draughtsmen's Room: nobody-to-judge
-  the mallet must be in Khaemwaset: judged-already
-  refuse when proof-lacking: no-proof
   about "huy":
     change Huy to named
     phrase huy-named
@@ -202,6 +215,15 @@ define action accusing
   about "ipy", "qen":
     phrase wrong-man
   otherwise refuse not-a-carver
+
+  on the player accusing while the player is not in the Draughtsmen's Room
+    refuse nobody-to-judge
+
+  on the player accusing while the mallet is not in Khaemwaset
+    refuse judged-already
+
+  on the player accusing while proof-lacking
+    refuse no-proof
 
 define condition proof-lacking: not proof-ready
 
@@ -404,9 +426,11 @@ create a cedar gate
 
   Cedar from over the sea, with a bolt as thick as my wrist.
 
-  on the player opening
-    refuse when Nebnefer is formal: gate-not-greeted
-    refuse when Nebnefer is asking: gate-not-named
+  on the player opening while Nebnefer is formal
+    refuse gate-not-greeted
+
+  on the player opening while Nebnefer is asking
+    refuse gate-not-named
 
 create the Burial Chamber
   a room, dark
@@ -534,9 +558,13 @@ create a gate text
 ## The first task: water for the master's ink.
 
 define trait fillable
-  on the player filling
-    the player must be in the Water Station: no-water-here
-    refuse when it is full: already-full
+  on the player filling while the player is not in the Water Station
+    refuse no-water-here
+
+  on the player filling while it is full
+    refuse already-full
+
+  on the player filling while it is not full
     change it to full
     phrase dips-it
 
@@ -564,8 +592,8 @@ create a water jar aka jar
   phrase detail while the water jar is full:
     It is full to the shoulder.
 
-  on the player giving to Khaemwaset
-    the water jar must be full: jar-is-dry
+  on the player giving to Khaemwaset while the water jar is not full
+    refuse jar-is-dry
 
 create Khaemwaset aka master, scribe
   a person, honest, stubborn, devout
@@ -589,21 +617,29 @@ define greetings for Khaemwaset
     phrase master-names-tasks
 
 define topics for Khaemwaset
-  about the leaf sign:
-    the water jar must be in Khaemwaset: sign-not-earned
-    refuse when the leaf sign is in the potsherd: sign-already-taught
+  about the leaf sign while the water jar is not in Khaemwaset:
+    refuse sign-not-earned
+  about the leaf sign while the leaf sign is in the potsherd:
+    refuse sign-already-taught
+  about the leaf sign while the leaf sign is not in the potsherd:
     phrase leaf-asked-again
     then asks the-leaf-question
-  about the arms sign:
-    the pattern ostracon must be in Khaemwaset: sign-not-earned
-    refuse when the arms sign is in the potsherd: sign-already-taught
+  about the arms sign while the pattern ostracon is not in Khaemwaset:
+    refuse sign-not-earned
+  about the arms sign while the arms sign is in the potsherd:
+    refuse sign-already-taught
+  about the arms sign while the arms sign is not in the potsherd:
     phrase arms-asked-again
     then asks the-arms-question
-  about the balance sign:
-    the lamp must be lit: sign-not-earned
-    the linen strip must be in the lamp: sign-not-earned
-    the linen strip must be salted: sign-not-earned
-    refuse when the balance sign is in the potsherd: sign-already-taught
+  about the balance sign while the lamp is not lit:
+    refuse sign-not-earned
+  about the balance sign while the linen strip is not in the lamp:
+    refuse sign-not-earned
+  about the balance sign while the linen strip is not salted:
+    refuse sign-not-earned
+  about the balance sign while the balance sign is in the potsherd:
+    refuse sign-already-taught
+  about the balance sign while the balance sign is not in the potsherd:
     phrase balance-asked-again
     then asks the-balance-question
   about "the tasks", "task", "work", "signs":
@@ -1136,8 +1172,10 @@ define trait wick
 define trait mineral
 
 define trait saltable
-  on the player salting
-    it must be plain: already-salted
+  on the player salting while it is not plain
+    refuse already-salted
+
+  on the player salting while it is plain
     change it to salted
     phrase salts-it
 
@@ -1147,8 +1185,10 @@ define action salting
     rub the item into or on the target
   the item must be held
   the target must be reachable
-  the item must be a mineral: only-salt
   otherwise refuse salt-wasted
+
+  on the player salting while the item is not a mineral
+    refuse only-salt
 
 create a shelf
   a supporter, singular of shelves, scenery
@@ -1168,9 +1208,11 @@ create a lamp
   phrase detail while burning-clear:
     It burns with a small clean flame and no smoke at all.
 
-  on the player lighting
-    refuse when no fitted-wick: no-wick
-    refuse when the player is in the Lower Tomb and not clear-wick: never-down-here
+  on the player lighting while no fitted-wick
+    refuse no-wick
+
+  on the player lighting while the player is in the Lower Tomb and not clear-wick
+    refuse never-down-here
 
   after the player lighting
     phrase lights-clear when clear-wick

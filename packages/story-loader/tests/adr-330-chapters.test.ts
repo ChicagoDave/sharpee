@@ -79,9 +79,11 @@ create an apples
 
   Apples.
 
-  on the player smelling
-    refuse when during market: smell-market
-    refuse when after market: smell-later
+  on the player smelling while during market
+    refuse smell-market
+
+  on the player smelling while after market
+    refuse smell-later
 
 create the Street
   a room

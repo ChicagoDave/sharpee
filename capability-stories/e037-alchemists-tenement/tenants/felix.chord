@@ -7,10 +7,16 @@ define trait shy-of-hands
     phrase felix-grabbed-human when Felix is human
     change Felix to startled when Felix is not aloft
 
-  on the player feeding
-    refuse when Felix is human: felix-corn-human
-    refuse when Felix is aloft: felix-corn-aloft
-    refuse when Felix is at-hand: felix-corn-at-hand
+  on the player feeding while Felix is human
+    refuse felix-corn-human
+
+  on the player feeding while Felix is aloft
+    refuse felix-corn-aloft
+
+  on the player feeding while Felix is at-hand
+    refuse felix-corn-at-hand
+
+  on the player feeding while Felix is not at-hand
     phrase felix-comes-to-hand
     change Felix to at-hand
 
@@ -42,10 +48,16 @@ create Felix aka pigeon, bird
     phrase felix-talks when Felix is human
     change Felix to human when Felix is at-hand
 
-  on the player giving the twist of corn
-    refuse when Felix is human: felix-corn-human
-    refuse when Felix is aloft: felix-corn-aloft
-    refuse when Felix is at-hand: felix-corn-at-hand
+  on the player giving the twist of corn while Felix is human
+    refuse felix-corn-human
+
+  on the player giving the twist of corn while Felix is aloft
+    refuse felix-corn-aloft
+
+  on the player giving the twist of corn while Felix is at-hand
+    refuse felix-corn-at-hand
+
+  on the player giving the twist of corn while Felix is not at-hand
     phrase felix-comes-to-hand
     change Felix to at-hand
 

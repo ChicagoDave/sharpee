@@ -73,9 +73,11 @@ create a Constance aka ship, barque, constance lund
     45 to 180 degrees: 1 turn
     calm: stopped
 
-  on the player steering
-    the player must be in the Quarterdeck: not-at-the-wheel
-    refuse when dead-calm: no-wind-to-steer-by
+  on the player steering while the player is not in the Quarterdeck
+    refuse not-at-the-wheel
+
+  on the player steering while dead-calm
+    refuse no-wind-to-steer-by
 
 ## The bow is north on the map, so that fore and aft can be typed anywhere aboard.
 
@@ -450,8 +452,10 @@ define trait hollow-cask
 define trait water-cask
   states: plain, chalked
 
-  on the player attacking, sounding
-    the player must have the mallet: knuckles
+  on the player attacking, sounding while not the player has the mallet
+    refuse knuckles
+
+  on the player attacking, sounding while the player has the mallet
     raise casks-struck by 1 when it is plain
     change it to chalked
     phrase it-rings with cask = it when it is a hollow-cask
@@ -571,9 +575,11 @@ create Mr Dace aka mate, first mate
     give the tally book to the player
 
 define topics for Mr Dace
-  about "the casks", "the water", "the count":
-    refuse when Mr Dace is checking: dace-says-wait
-    refuse when Mr Dace is agreed: dace-says-done
+  about "the casks", "the water", "the count" while Mr Dace is checking:
+    refuse dace-says-wait
+  about "the casks", "the water", "the count" while Mr Dace is agreed:
+    refuse dace-says-done
+  about "the casks", "the water", "the count" while Mr Dace is not agreed:
     phrase dace-by-the-book when casks-struck is 0
     phrase dace-asks when not casks-struck is 0
     then asks how-many
@@ -682,8 +688,10 @@ define action accusing
   otherwise refuse cannot-accuse
 
 define trait accusable
-  on the player accusing
-    refuse when nobody-to-accuse: too-soon-to-accuse
+  on the player accusing while nobody-to-accuse
+    refuse too-soon-to-accuse
+
+  on the player accusing while not nobody-to-accuse
     phrase denies-it
 
 define action threatening
@@ -708,19 +716,27 @@ define action asking-to-whistle
   otherwise refuse no-whistler
 
 define trait ringleader
-  on the player threatening
-    refuse when not-at-the-rail: pratt-laughs
+  on the player threatening while not-at-the-rail
+    refuse pratt-laughs
+
+  on the player threatening while not not-at-the-rail
     lower patience by 2
     phrase pratt-threatened
 
-  on the player pleading
-    refuse when not-at-the-rail: pratt-laughs
+  on the player pleading while not-at-the-rail
+    refuse pratt-laughs
+
+  on the player pleading while not not-at-the-rail
     phrase pratt-unmoved
 
 define trait whistler
-  on the player asking-to-whistle
-    refuse when dead-calm and not confessed: tolly-dare-not
-    refuse when blowing or raining: tolly-has-whistled
+  on the player asking-to-whistle while dead-calm and not confessed
+    refuse tolly-dare-not
+
+  on the player asking-to-whistle while blowing or raining
+    refuse tolly-has-whistled
+
+  on the player asking-to-whistle while not (blowing or raining)
     set the Doldrums' wind to southwest
     change the story to blowing
     move Bosun Pratt to the Foredeck
@@ -732,8 +748,10 @@ define condition not-at-the-rail: becalmed or searching or confessed or blowing 
 ## The captain answers truly only in private, and only to two proofs.
 
 define trait confessor
-  on the player accusing
-    refuse when nobody-to-accuse: too-soon-to-accuse
+  on the player accusing while nobody-to-accuse
+    refuse too-soon-to-accuse
+
+  on the player accusing while not nobody-to-accuse
     phrase isaksen-confesses when captain-will-answer
     phrase isaksen-no-proof when in-private and not captain-will-answer
     phrase isaksen-denies when not in-private
@@ -896,8 +914,10 @@ create some water jars aka jars, stone jars, jar
 
   Four stone jars, corked and waxed, with her mark on every one. She paid for the water in them.
 
-  on the player taking
-    refuse when not-with-okoro: jars-too-heavy
+  on the player taking while not-with-okoro
+    refuse jars-too-heavy
+
+  on the player taking while not not-with-okoro
     phrase jars-are-hers
 
   after the player taking
@@ -986,9 +1006,13 @@ define action rigging
 define trait riggable
   states: salty, spread, rinsed
 
-  on the player rigging
-    the player must be in the Waist: rig-in-the-waist
-    refuse when it is spread or it is rinsed: awning-is-up
+  on the player rigging while the player is not in the Waist
+    refuse rig-in-the-waist
+
+  on the player rigging while it is spread or it is rinsed
+    refuse awning-is-up
+
+  on the player rigging while not (it is spread or it is rinsed)
     move it to the Waist
     change it to spread
     phrase awning-spread
@@ -1003,8 +1027,8 @@ create an awning aka canvas
 
   The big waist awning, with a brass drain in the middle of it for a hose. The canvas is white with dried salt.
 
-  on the player taking
-    refuse when the awning is spread or the awning is rinsed: awning-is-up
+  on the player taking while the awning is spread or the awning is rinsed
+    refuse awning-is-up
 
   on every turn while raining and the awning is spread and the hose is in the breaker
     change the breaker to brackish
@@ -1038,8 +1062,10 @@ define action tipping-out
 define trait tippable
   states, reversible: dry, brackish
 
-  on the player tipping-out
-    it must be brackish: breaker-is-dry
+  on the player tipping-out while it is not brackish
+    refuse breaker-is-dry
+
+  on the player tipping-out while it is brackish
     change it to dry
     move the canvas hose to the player when the canvas hose is in the breaker
     phrase breaker-emptied
@@ -1050,9 +1076,11 @@ create a canvas hose aka hose
 
   Three fathoms of canvas hose, made to fit the awning's drain.
 
-  on the player inserting
-    refuse when the awning is salty: nothing-to-lead-from
-    refuse when not-in-the-waist: nothing-to-lead-from
+  on the player inserting while the awning is salty
+    refuse nothing-to-lead-from
+
+  on the player inserting while not-in-the-waist
+    refuse nothing-to-lead-from
 
   after the player inserting
     phrase hose-led

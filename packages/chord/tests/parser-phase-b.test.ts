@@ -49,7 +49,8 @@ describe('zoo-actions.story (design.md §3.4 + ownership package)', () => {
       { name: ['kind'], type: 'one-of', oneOf: ['goats', 'rabbits', 'parrot', 'snake'], optional: false },
     ]);
     expect(pettable.phrases?.entries).toHaveLength(4);
-    expect(pettable.onClauses).toMatchObject([{ clauseKind: 'on', action: 'petting', binding: 'object', role: null }]);
+    const petting = { clauseKind: 'on', action: 'petting', binding: 'object', role: null };
+    expect(pettable.onClauses).toMatchObject([petting, petting]);
   });
 
   it('parses entity data fields and trait states with reversible', () => {
@@ -59,13 +60,14 @@ describe('zoo-actions.story (design.md §3.4 + ownership package)', () => {
     expect(feedable.statesReversible).toBe(true);
   });
 
-  it('parses must requirements and refuse-when statements in trait clauses', () => {
+  it('parses each reason an act fails as a clause of its own, in source order', () => {
     const feedable = decls.find((d): d is DefineTrait => d.kind === 'define-trait' && d.name === 'feedable')!;
-    expect(feedable.onClauses[0].body.map((s) => s.kind)).toEqual(['must', 'must', 'change', 'emit', 'phrase']);
-    expect(feedable.onClauses[0].body[0]).toMatchObject({ kind: 'must', phraseKey: 'no-food', predicate: { kind: 'has' } });
-    expect(feedable.onClauses[0].body[1]).toMatchObject({ kind: 'must', phraseKey: 'already-fed', predicate: { kind: 'is' } });
+    expect(feedable.onClauses.map((c) => c.body.map((s) => s.kind))).toEqual([['refuse'], ['refuse'], ['change', 'emit', 'phrase']]);
+    expect(feedable.onClauses[0]).toMatchObject({ body: [{ phraseKey: 'no-food' }], condition: { kind: 'not', operand: { predicate: { kind: 'has' } } } });
+    expect(feedable.onClauses[1]).toMatchObject({ body: [{ phraseKey: 'already-fed' }], condition: { predicate: { kind: 'is', negated: true } } });
+    expect(feedable.onClauses[2].condition).toMatchObject({ predicate: { kind: 'is', negated: false } });
     const pettable = decls.find((d): d is DefineTrait => d.kind === 'define-trait' && d.name === 'pettable')!;
-    expect(pettable.onClauses[0].body[0]).toMatchObject({ kind: 'refuse-when', phraseKey: 'glass-way' });
+    expect(pettable.onClauses[0].body[0]).toMatchObject({ kind: 'refuse', phraseKey: 'glass-way' });
   });
 
   it('parses entity-name config values and prose-block overrides in create', () => {
@@ -171,7 +173,7 @@ describe('traits-basic.story (design.md §2.2/§3.2 + ownership package)', () =>
   it('parses before-ordering and role binding', () => {
     const barrable = decls.find((d): d is DefineTrait => d.kind === 'define-trait' && d.name === 'barrable')!;
     expect(barrable.onClauses[0].ordering).toEqual({ relation: 'before', trait: 'sealable' });
-    expect(barrable.onClauses[0].body[0]).toMatchObject({ kind: 'refuse-when', phraseKey: 'barred' });
+    expect(barrable.onClauses[0].body[0]).toMatchObject({ kind: 'refuse', phraseKey: 'barred' });
 
     const limit = decls.find((d): d is DefineTrait => d.kind === 'define-trait' && d.name === 'carrying-limit')!;
     expect(limit.onClauses[0]).toMatchObject({ action: 'taking', binding: 'role', role: 'taker' });
@@ -181,15 +183,15 @@ describe('traits-basic.story (design.md §2.2/§3.2 + ownership package)', () =>
     ]);
   });
 
-  it('parses trait states with reversible and must/change/when-suffix statements', () => {
+  it('parses trait states with reversible, a refusing clause, and change/when-suffix statements', () => {
     const sealable = decls.find((d): d is DefineTrait => d.kind === 'define-trait' && d.name === 'sealable')!;
     expect(sealable.states.map((s) => s.name)).toEqual(['sealed', 'ajar']);
     expect(sealable.statesReversible).toBe(true);
-    const body = sealable.onClauses[0].body;
-    expect(body.map((s) => s.kind)).toEqual(['must', 'change', 'emit', 'phrase']);
-    expect(body[0]).toMatchObject({ kind: 'must', phraseKey: 'already-ajar', predicate: { kind: 'is' } });
-    expect(body[1]).toMatchObject({ kind: 'change', state: 'ajar' });
-    expect((body[3] as PhraseStmt).stmtWhen).toMatchObject({ kind: 'and' });
+    expect(sealable.onClauses[0]).toMatchObject({ body: [{ kind: 'refuse', phraseKey: 'already-ajar' }], condition: { predicate: { kind: 'is', negated: true } } });
+    const body = sealable.onClauses[1].body;
+    expect(body.map((s) => s.kind)).toEqual(['change', 'emit', 'phrase']);
+    expect(body[0]).toMatchObject({ kind: 'change', state: 'ajar' });
+    expect((body[2] as PhraseStmt).stmtWhen).toMatchObject({ kind: 'and' });
   });
 
   it('parses the action-owned score line', () => {

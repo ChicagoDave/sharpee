@@ -13,13 +13,19 @@ define trait rhyme
     portrait: entity
   states: puzzling, understood, pinned
 
-  on the player taking
-    refuse when it is pinned: card-stays-pinned
+  on the player taking while it is pinned
+    refuse card-stays-pinned
 
-  on the player pinning
-    refuse when it is pinned: card-stays-pinned
-    it must be understood: only-a-guess
-    the frame must be its portrait: clip-gapes
+  on the player pinning while it is pinned
+    refuse card-stays-pinned
+
+  on the player pinning while it is not understood
+    refuse only-a-guess
+
+  on the player pinning while the frame is not its portrait
+    refuse clip-gapes
+
+  on the player pinning while the frame is its portrait
     change it to pinned
     move it to the Portrait Passage
     phrase clip-closes with card = it
@@ -271,8 +277,8 @@ create a medal board aka board, medals, baize, baize board
   Ten medals on ribbons: MARRAM REGATTA, 1909; MARRAM REGATTA, 1910; and so on,
   in rows. The smallest hangs in the bottom corner on the best ribbon of all.
 
-  on the player touching, pushing, pulling
-    refuse when Bertram is in the Parlour: wrist-slapped
+  on the player touching, pushing, pulling while Bertram is in the Parlour
+    refuse wrist-slapped
 
 create a little medal aka medal, smallest medal, key, small key, brass key, ribbon
   a thing, singular, hunters-own
@@ -281,8 +287,8 @@ create a little medal aka medal, smallest medal, key, small key, brass key, ribb
   It is not a medal. It is a small brass key on a blue ribbon, hung among the
   rest where anybody could see it and nobody would look.
 
-  on the player taking
-    refuse when Bertram is in the Parlour: wrist-slapped
+  on the player taking while Bertram is in the Parlour
+    refuse wrist-slapped
 
 create a cabin trunk aka trunk
   a container, singular, scenery, openable, lockable with the little medal, starts locked
@@ -313,8 +319,8 @@ create a loose board aka board, boards, floorboard, floor
 
   Narrow boards, forty or so, all painted grey.
 
-  on the player opening
-    the loose board must be pointed-out: forty-boards
+  on the player opening while the loose board is not pointed-out
+    refuse forty-boards
 
   phrase detail while the loose board is pointed-out:
     The third from the window has no nails in it.
@@ -327,17 +333,25 @@ create a wick trimmer aka trimmer, scissors, brass scissors
   Brass scissors with a little box on one blade, to catch the burnt wick. The
   finger-holes are worn thin.
 
-  on the player showing to Great-Uncle Silas
-    refuse when Great-Uncle Silas is napping: silas-snores
-    the yellow card must be puzzling: silas-already-told
+  on the player showing to Great-Uncle Silas while Great-Uncle Silas is napping
+    refuse silas-snores
+
+  on the player showing to Great-Uncle Silas while the yellow card is not puzzling
+    refuse silas-already-told
+
+  on the player showing to Great-Uncle Silas while the yellow card is puzzling
     change the yellow card to understood
     award light-kept
     move the green card to the player
     phrase silas-remembers
 
-  on the player giving to Great-Uncle Silas
-    refuse when Great-Uncle Silas is napping: silas-snores
-    the yellow card must be puzzling: silas-already-told
+  on the player giving to Great-Uncle Silas while Great-Uncle Silas is napping
+    refuse silas-snores
+
+  on the player giving to Great-Uncle Silas while the yellow card is not puzzling
+    refuse silas-already-told
+
+  on the player giving to Great-Uncle Silas while the yellow card is puzzling
     change the yellow card to understood
     award light-kept
     move the green card to the player
@@ -405,8 +419,8 @@ create a hatbox aka box, label
   Striped pasteboard over steel, which is very like her. The lid is held by a
   four-figure brass dial. The label says: THE SUMMER I WAS HAPPIEST.
 
-  on the player opening
-    the brass dial must be aligned: hatbox-holds
+  on the player opening while the brass dial is not aligned
+    refuse hatbox-holds
 
   after the player opening
     phrase hatbox-opens

@@ -32,8 +32,10 @@ create a bell push aka bell, push
 
   A bell push for telling the driver that the train may go.
 
-  on the player pushing
-    refuse when the train is under way: already-moving
+  on the player pushing while the train is under way
+    refuse already-moving
+
+  on the player pushing while the train is not under way
     phrase two-on-the-bell
     send the train to Signal Fifty-One when the train is at the Cordwain Road Platform and the signal handle is danger
     send the train to the Harbour Cross Platform when the train is at the Cordwain Road Platform and the signal handle is clear

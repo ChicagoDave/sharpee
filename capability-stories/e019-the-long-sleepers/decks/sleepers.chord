@@ -164,8 +164,8 @@ create a middle pod aka middle panel, nell
     phrase middle-hums when the middle pod is not steady
     phrase pod-quiet when the middle pod is steady
 
-  on the player opening
-    refuse when any leaking-pod: close-that-first
+  on the player opening while any leaking-pod
+    refuse close-that-first
 
   after the player opening
     change the middle pod to located when the middle pod is humming-badly

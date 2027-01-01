@@ -73,8 +73,10 @@ define timer cooling for the compound pot
   sixteen
 
 define trait measured
-  on the player adding
-    refuse when the compound pot's fill is 4: pot-full
+  on the player adding while the compound pot's fill is 4
+    refuse pot-full
+
+  on the player adding while the compound pot's fill is not 4
     raise the compound pot's fill by 1
 
 define action adding while the player is in the Galley
@@ -83,15 +85,25 @@ define action adding while the player is in the Galley
     add the stuff to [the] pot or compound or mixture
     put the stuff in or into [the] pot or compound or mixture
   the stuff must be reachable
-  the player must reach the compound pot: pot-not-here
   otherwise refuse not-in-the-pot
 
+  on the player adding while not the player can reach the compound pot
+    refuse pot-not-here
+
 define trait meltable
-  on the player heating
-    the player must be in the Galley: no-fire-here
-    refuse when nothing-in-pot: pot-empty
-    refuse when the compound pot is spoiled: pot-spoiled-already
-    the compound pot's fill must be 4: pot-not-full
+  on the player heating while the player is not in the Galley
+    refuse no-fire-here
+
+  on the player heating while nothing-in-pot
+    refuse pot-empty
+
+  on the player heating while the compound pot is spoiled
+    refuse pot-spoiled-already
+
+  on the player heating while the compound pot's fill is not 4
+    refuse pot-not-full
+
+  on the player heating while the compound pot's fill is 4
     change the compound pot to molten when good-mix
     restart the compound pot's cooling when good-mix
     change the compound pot to spoiled when not good-mix
@@ -99,13 +111,25 @@ define trait meltable
     phrase melt-treacle when too-much-tar
     phrase melt-cracks when too-much-gum
 
-  on the player pouring
-    the player must see the cable ends: nothing-to-pour-on
-    refuse when the cable ends is raw-ended: strip-first
-    refuse when the cable ends is stripped: twist-first
-    the cable ends must be twisted: step-done
-    the player must have the compound pot: needs-compound
-    the compound pot must be molten: compound-not-ready
+  on the player pouring while not the player can see the cable ends
+    refuse nothing-to-pour-on
+
+  on the player pouring while the cable ends is raw-ended
+    refuse strip-first
+
+  on the player pouring while the cable ends is stripped
+    refuse twist-first
+
+  on the player pouring while the cable ends is not twisted
+    refuse step-done
+
+  on the player pouring while not the player has the compound pot
+    refuse needs-compound
+
+  on the player pouring while the compound pot is not molten
+    refuse compound-not-ready
+
+  on the player pouring while the compound pot is molten
     change the cable ends to sealed
     change the compound pot to raw
     set the compound pot's gum to 0
@@ -123,13 +147,19 @@ define action tipping
   grammar
     empty or tip or clean [out] [the] pot or compound
     tip [the] pot out
-  the player must reach the compound pot: pot-not-here
-  refuse when nothing-in-pot: pot-empty
-  change the compound pot to raw
-  set the compound pot's gum to 0
-  set the compound pot's fill to 0
-  reset the compound pot's cooling
-  phrase pot-tipped
+
+  on the player tipping while not the player can reach the compound pot
+    refuse pot-not-here
+
+  on the player tipping while nothing-in-pot
+    refuse pot-empty
+
+  on the player tipping while not nothing-in-pot
+    change the compound pot to raw
+    set the compound pot's gum to 0
+    set the compound pot's fill to 0
+    reset the compound pot's cooling
+    phrase pot-tipped
 
 define sound minute-bell
 
@@ -158,25 +188,45 @@ define timer holding
 define trait jointed
   states, reversible: raw-ended, stripped, twisted, sealed, bound
 
-  on the player stripping
-    refuse when it is stripped: step-done
-    refuse when it is twisted: step-done
-    refuse when it is sealed: step-done
-    the player must have the jointer's knife: needs-knife
+  on the player stripping while it is stripped
+    refuse step-done
+
+  on the player stripping while it is twisted
+    refuse step-done
+
+  on the player stripping while it is sealed
+    refuse step-done
+
+  on the player stripping while not the player has the jointer's knife
+    refuse needs-knife
+
+  on the player stripping while the player has the jointer's knife
     change it to stripped
     phrase ends-stripped
 
-  on the player turning
-    refuse when it is raw-ended: strip-first
-    it must be stripped: step-done
+  on the player turning while it is raw-ended
+    refuse strip-first
+
+  on the player turning while it is not stripped
+    refuse step-done
+
+  on the player turning while it is stripped
     change it to twisted
     phrase ends-twisted
 
-  on the player binding
-    refuse when it is raw-ended: strip-first
-    refuse when it is stripped: twist-first
-    refuse when it is twisted: seal-first
-    the player must have the reel of yarn: needs-yarn
+  on the player binding while it is raw-ended
+    refuse strip-first
+
+  on the player binding while it is stripped
+    refuse twist-first
+
+  on the player binding while it is twisted
+    refuse seal-first
+
+  on the player binding while not the player has the reel of yarn
+    refuse needs-yarn
+
+  on the player binding while the player has the reel of yarn
     change it to bound
     stop holding
     change the Constant Anne to steaming

@@ -72,8 +72,10 @@ define action prodding
 define trait skittish
   states, reversible: tame, feral
 
-  on the player taking while wild-day
-    refuse when it is tame: taboo
+  on the player taking while wild-day and it is tame
+    refuse taboo
+
+  on the player taking while wild-day and it is not tame
     change it to feral
     phrase taken-wild
 
@@ -84,8 +86,10 @@ define trait shy
 define trait poddable
   states, reversible: tame, feral
 
-  on the player prodding while wild-day
-    refuse when it is tame: taboo
+  on the player prodding while wild-day and it is tame
+    refuse taboo
+
+  on the player prodding while wild-day and it is not tame
     change it to feral
     phrase taken-wild
 
@@ -134,8 +138,10 @@ create a badger
 
   A badger.
 
-  on the player taking while wild-day
-    refuse when the badger is tame: taboo
+  on the player taking while wild-day and the badger is tame
+    refuse taboo
+
+  on the player taking while wild-day and the badger is not tame
     change the badger to feral
     phrase taken-wild
 

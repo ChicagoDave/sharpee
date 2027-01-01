@@ -19,8 +19,10 @@ define trait sealable
     unsealed-empty:
       {You} {open} {the container}, which is empty.
 
-  on the player opening
-    it must be sealed: already-ajar
+  on the player opening while it is not sealed
+    refuse already-ajar
+
+  on the player opening while it is sealed
     change it to ajar
     emit unsealed
     phrase unsealed-empty when it is a container and it holds nothing
@@ -33,8 +35,8 @@ define trait barrable
     barred:
       {capitalize the item} {verb:is item} barred shut.
 
-  on the player opening, before sealable
-    refuse when its key is in the Break Room: barred
+  on the player opening while its key is in the Break Room, before sealable
+    refuse barred
 
 define trait carrying-limit
   data
@@ -45,8 +47,8 @@ define trait carrying-limit
     hands-full:
       {You're} carrying too much already.
 
-  on the player taking anything as the taker
-    refuse when the taker holds the flimsy basket: hands-full
+  on the player taking anything as the taker while the taker holds the flimsy basket
+    refuse hands-full
 
 remove from action sleeping
   nap

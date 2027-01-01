@@ -56,27 +56,43 @@ define topics for Hepu
     phrase hepu-rod
 
 define trait wronged-by-ankhu
-  on the player flattering
-    refuse when the player has the rod of office: hepu-rod
-    refuse when Hepu is forgiving: hepu-at-peace
+  on the player flattering while the player has the rod of office
+    refuse hepu-rod
+
+  on the player flattering while Hepu is forgiving
+    refuse hepu-at-peace
+
+  on the player flattering while Hepu is not forgiving
     change Hepu to cold
     phrase hepu-flattered
 
-  on the player threatening
-    refuse when Hepu is forgiving: hepu-at-peace
+  on the player threatening while Hepu is forgiving
+    refuse hepu-at-peace
+
+  on the player threatening while Hepu is not forgiving
     change Hepu to cold
     phrase hepu-threatened
 
-  on the player confessing
-    refuse when the player has the rod of office: hepu-rod
-    refuse when Hepu is forgiving: hepu-at-peace
+  on the player confessing while the player has the rod of office
+    refuse hepu-rod
+
+  on the player confessing while Hepu is forgiving
+    refuse hepu-at-peace
+
+  on the player confessing while Hepu is not forgiving
     change Hepu to listening
     phrase hepu-hears-it
 
-  on the player begging
-    refuse when the player has the rod of office: hepu-rod
-    refuse when Hepu is forgiving: hepu-at-peace
-    it must be listening: hepu-for-what
+  on the player begging while the player has the rod of office
+    refuse hepu-rod
+
+  on the player begging while Hepu is forgiving
+    refuse hepu-at-peace
+
+  on the player begging while it is not listening
+    refuse hepu-for-what
+
+  on the player begging while it is listening
     change Hepu to forgiving
     change feeling toward Ankhu to neutral
     lower the heart's burden by 1

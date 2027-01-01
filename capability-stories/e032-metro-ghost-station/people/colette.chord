@@ -42,12 +42,16 @@ create a red lantern aka lantern
 
   An oil lantern with a red glass, and a handle worn bright.
 
-  on the player taking
-    refuse when Colette is guarded: lantern-is-hers
-    refuse when Colette is cold: lantern-is-hers
+  on the player taking while Colette is guarded
+    refuse lantern-is-hers
 
-  on the player waving
-    refuse when the story is halted: swung-already
+  on the player taking while Colette is cold
+    refuse lantern-is-hers
+
+  on the player waving while the story is halted
+    refuse swung-already
+
+  on the player waving while the story is not halted
     phrase swung-elsewhere when the player is not in the Platform End
     phrase swung-at-nothing when the player is in the Platform End and rail-quiet
     phrase swung-at-wall when the player is in the Platform End and wall-train

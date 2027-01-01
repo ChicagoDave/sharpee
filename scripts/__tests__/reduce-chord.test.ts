@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { compileRecord, countForms, differences, isLeftOut, kindOf, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, withoutPositions } from '../reduce-chord.mjs';
+import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteRequirements, withoutPositions } from '../reduce-chord.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
@@ -86,6 +86,69 @@ describe('the rewrite for names', () => {
 
   it('leaves a thing that says neither number, and reports it', () => {
     expect(rewriteNames('create the rock\n  a thing\n').left).toEqual([{ line: 1, text: 'create the rock' }]);
+  });
+});
+
+describe('the rewrite for requirements', () => {
+  const requirements = (text: string): string => rewriteRequirements(text).text;
+
+  it('says the opposite of a condition', () => {
+    const table: Array<[string, string]> = [
+      ['the jar is dry', 'the jar is not dry'],
+      ['the jar is not dry', 'the jar is dry'],
+      ['the player has the jar', 'not the player has the jar'],
+      ['not the player has the jar', 'the player has the jar'],
+      ['any stray-crate', 'no stray-crate'],
+      ['no stray-crate', 'any stray-crate'],
+      ['air is at most 6', 'not air is at most 6'],
+      ['it is low or it is flat', 'not (it is low or it is flat)'],
+      ['not (it is low or it is flat)', 'it is low or it is flat'],
+    ];
+    for (const [condition, opposite] of table) expect(oppositeOf(condition)).toBe(opposite);
+  });
+
+  it('makes a clause of each reason, in order, and gives the last the opposite of the one above it', () => {
+    expect(rewriteRequirements('  on the player pouring\n    the player must have the jar: no-jar\n    refuse when the jar is dry: jar-dry\n    phrase poured\n')).toEqual({
+      text: '  on the player pouring while not the player has the jar\n    refuse no-jar\n\n  on the player pouring while the jar is dry\n    refuse jar-dry\n\n  on the player pouring while the jar is not dry\n    phrase poured\n',
+      changed: 2,
+      left: [],
+    });
+  });
+
+  it('keeps the clause\'s own `while` on every clause it makes', () => {
+    expect(requirements('  on the player pushing while calm or late\n    refuse when the crate is tied: tied-down\n    phrase slides\n'))
+      .toBe('  on the player pushing while (calm or late) and the crate is tied\n    refuse tied-down\n\n  on the player pushing while (calm or late) and the crate is not tied\n    phrase slides\n');
+  });
+
+  it('makes rows of a list in a topic row, on the same topic', () => {
+    expect(requirements('  about "the lift":\n    refuse when the porter is asleep: snores\n    phrase lift-told\n'))
+      .toBe('  about "the lift" while the porter is asleep:\n    refuse snores\n  about "the lift" while the porter is not asleep:\n    phrase lift-told\n');
+  });
+
+  it('keeps an action\'s grammar lines, and puts its body in the last clause', () => {
+    expect(requirements('define action tolling\n  grammar\n    toll the target\n  refuse when the bell is cracked: cracked\n  otherwise refuse no-toll\n  phrase tolls\n'))
+      .toBe('define action tolling\n  grammar\n    toll the target\n  otherwise refuse no-toll\n\n  on the player tolling while the bell is cracked\n    refuse cracked\n\n  on the player tolling while the bell is not cracked\n    phrase tolls\n');
+  });
+
+  it('leaves `must be any`, a `must` with an `or` and a head with `, once` to a person', () => {
+    const lists = [
+      '  on the player showing\n    it must be any treasure: dull\n',
+      '  on the player showing\n    it must be gold or silver: dull\n',
+      '  on the player showing, once\n    refuse when it is dull: dull\n',
+    ];
+    for (const text of lists) expect(rewriteRequirements(text)).toEqual({ text, changed: 0, left: [{ line: 1, text: text.split('\n')[0].trim() }] });
+  });
+
+  it('leaves a slot\'s reach and text with no old line, and changes nothing the second time', () => {
+    const reach = 'define action tolling\n  grammar\n    toll the target\n  the target must be reachable\n';
+    expect(rewriteRequirements(reach)).toEqual({ text: reach, changed: 0, left: [] });
+    const once = requirements('  on the player pushing\n    refuse when the crate is tied: tied-down\n    phrase slides\n');
+    expect(rewriteRequirements(once)).toEqual({ text: once, changed: 0, left: [] });
+  });
+
+  it('reports a list written in a one-line string inside a test', () => {
+    const source = "const line = '    refuse when calm: seized';";
+    expect(REWRITES.requirements.inline!(source)).toEqual({ text: source, changed: 0, left: [{ line: 1, text: source }] });
   });
 });
 

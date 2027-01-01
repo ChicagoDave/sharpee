@@ -432,7 +432,7 @@ function buildAppendixD(ebnf, pin) {
   const conditions = alternativesOf(rules, 'unary');
   const predicates = alternativesOf(rules, 'predicate');
   const supporting = [
-    'stmt-when', 'timer-verb', 'place', 'verb-words', 'phrase-key', 'param', 'must-subject', 'infinitive',
+    'stmt-when', 'timer-verb', 'place', 'verb-words', 'phrase-key', 'param',
     'emit-field', 'emit-value', 'disposition', 'repetition-words', 'recency-word', 'word-compare', 'compare-op',
     'counter-ref', 'value-expr', 'name', 'inline-prose', 'prose-paragraph', 'STRATEGY', 'ORDINAL', 'DIRECTION',
   ].map(asWritten);

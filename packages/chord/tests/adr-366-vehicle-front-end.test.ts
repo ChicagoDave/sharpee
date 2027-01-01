@@ -552,8 +552,8 @@ create a lever
 
   A lever.
 
-  on the player pulling
-    refuse when ${condition}: not-now
+  on the player pulling while ${condition}
+    refuse not-now
 
 define phrase not-now
   Not now.
@@ -562,8 +562,8 @@ define phrase not-now
   it('`is under way`, `is at` and `is heading` lower to the vehicle conditions', () => {
     const ir = compiled(story(MARIGOLD, guarded('the Marigold is under way or the Marigold is not at the Well Bottom or the Marigold is heading north')));
     const clause = ir.entities.find((e) => e.id === 'lever')!.onClauses[0];
-    expect(clause.body[0]).toMatchObject({
-      kind: 'refuse-when',
+    expect(clause).toMatchObject({
+      body: [{ kind: 'refuse' }],
       condition: {
         kind: 'or',
         operands: [

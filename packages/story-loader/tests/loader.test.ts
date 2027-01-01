@@ -370,7 +370,7 @@ describe('atomic load rejections', () => {
   it('rejects an unknown IR format', () => {
     const ir = { ...cloakIr(), format: 'story language 99' } as unknown as StoryIR;
     expect(() => createStory(ir)).toThrow(LoadError);
-    expect(() => createStory(ir)).toThrow(/story language 9/);
+    expect(() => createStory(ir)).toThrow(/story language 10/);
   });
 
   it('rejects the retired `story language 1` (ADR-289 D2, AC6)', () => {

@@ -20,9 +20,13 @@ define action knocking
   otherwise refuse knock-dull
 
 define trait knockable
-  on the player knocking
-    it must be closed: nobody-to-knock-for
-    refuse when stranger-unknown: held-breath
+  on the player knocking while it is not closed
+    refuse nobody-to-knock-for
+
+  on the player knocking while stranger-unknown
+    refuse held-breath
+
+  on the player knocking while not stranger-unknown
     change it to open
     change Osei to found
     phrase osei-opens
@@ -71,8 +75,8 @@ define trait shut-lid
 ## A drawer of belongings under a pod. You go into one only when you know why.
 
 define trait belongings
-  on the player opening
-    refuse when no-reason-to-pry: not-without-reason
+  on the player opening while no-reason-to-pry
+    refuse not-without-reason
 
 define condition no-reason-to-pry: Marguerite is not asked-for-the-key
 
@@ -82,8 +86,8 @@ define trait sound-pod
   on the player listening
     phrase pod-quiet
 
-  on the player opening
-    refuse when any leaking-pod: close-that-first
+  on the player opening while any leaking-pod
+    refuse close-that-first
 
   after the player opening
     phrase warmth-lost
@@ -101,14 +105,24 @@ define action joining
     join or fit the item
     join or fit the item to or with the partner
     put [the] halves together
-  refuse when the item is not a key-half: nothing-to-join
-  refuse when the partner is not a key-half: nothing-to-join
-  the player must have the toothed half: other-half-wanted
-  the player must have the looped half: other-half-wanted
-  remove the toothed half
-  remove the looped half
-  move the archive key to the player
-  phrase halves-meet
+
+  on the player joining while the item is not a key-half
+    refuse nothing-to-join
+
+  on the player joining while the partner is not a key-half
+    refuse nothing-to-join
+
+  on the player joining while not the player has the toothed half
+    refuse other-half-wanted
+
+  on the player joining while not the player has the looped half
+    refuse other-half-wanted
+
+  on the player joining while the player has the looped half
+    remove the toothed half
+    remove the looped half
+    move the archive key to the player
+    phrase halves-meet
 
 define trait key-half
 

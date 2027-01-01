@@ -28,6 +28,8 @@ export { CHORD_LANGUAGE_VERSION } from './version.js';
 export { analyze, normalizeTopic } from './analyzer.js';
 export { clauseHeadWordsOf, clauseHeadId, spokenClauseHead, clauseIdOf, clauseOrdinalOf, assignClauseIds, assignSelectIds } from './clause-ids.js';
 export type { ClauseHeadWords, ClauseHeadFields } from './clause-ids.js';
+export { clausesBeside, clausesAbove } from './clauses-beside.js';
+export type { BesideFields } from './clauses-beside.js';
 export { buildIdentity } from './identity.js';
 export { validateIR } from './validate-ir.js';
 export { sha256Hex } from './sha256.js';

@@ -56,8 +56,10 @@ define trait banked
     phrase flame-wakes
 
 define trait wick
-  on the player touching
-    refuse when it is lit: already-burning
+  on the player touching while it is lit
+    refuse already-burning
+
+  on the player touching while it is not lit
     change it to lit
     phrase flame-wakes
 

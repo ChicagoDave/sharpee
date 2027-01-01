@@ -113,15 +113,27 @@ define action becoming
     become [a] heron
     say be [a] heron
     turn into a heron
-  refuse when the player is the heron: heron-already
-  the player must have the grey feather: no-feather
-  the player must have the heart: no-heart
-  refuse when away-from-the-reeds: not-at-the-water
-  refuse when the heart's burden is more than 2: too-heavy-to-fly
-  move the heron here
-  change the player to the heron
-  move Ankhu offstage
-  phrase heron-now
+
+  on the player becoming while the player is the heron
+    refuse heron-already
+
+  on the player becoming while not the player has the grey feather
+    refuse no-feather
+
+  on the player becoming while not the player has the heart
+    refuse no-heart
+
+  on the player becoming while away-from-the-reeds
+    refuse not-at-the-water
+
+  on the player becoming while the heart's burden is more than 2
+    refuse too-heavy-to-fly
+
+  on the player becoming while not the heart's burden is more than 2
+    move the heron here
+    change the player to the heron
+    move Ankhu offstage
+    phrase heron-now
 
 define phrases en-US
   reeds-too-deep:

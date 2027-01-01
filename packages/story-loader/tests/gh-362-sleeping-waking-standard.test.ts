@@ -32,8 +32,10 @@ create the Dormitory
 
   A long room of bunks.
 
-  on the player sleeping
-    refuse when the orphans is asleep: dont-wake-them
+  on the player sleeping while the orphans is asleep
+    refuse dont-wake-them
+
+  on the player sleeping while the orphans is not asleep
     phrase bunk-dozing
     change the orphans to asleep
 

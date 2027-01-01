@@ -637,3 +637,42 @@ Made 2027-01-01, session 1946e9, on top of `586406015`.
 | `test-stories/typesetter/seeded/typed-in-story/typesetter.story` | Alex |
 | `test-stories/typesetter/typesetter.story` | Alex |
 | `tools/explorer-probe/fixtures/declared-state-fixture/declared-state-fixture.story` | Old Tom, Nobody |
+
+## 11. What Phase 5 changed
+
+Made 2027-01-01, sessions 708678 and de647a, on top of `7288614ca`.
+
+**What the script changed**: 1,395 lines in 196 Chord files, 36 in 18 test files and 16 in 10 pages of the website. It left 33 places for a person. The files finished by hand are in `by-hand.md`, found by running the script on the committed files and comparing.
+
+**A refusal written below a change.** The script moves such a line up into a clause of its own, where it is asked first. A count of the committed files found none in a story that is not a planted mistake.
+
+**What two people now say.** David was told of both. Orrin in `e001-surveyors-chest`, once he is smoking, and Old Benny in `e012-death-on-the-night-shift`, once he is sorted, give the platform's line for SHOW.
+
+**Changes in play**, each told to David on the day:
+
+- A refusal uses up a clause marked `, once`.
+- An action's reasons are asked in the order they are written.
+- A `while` in an action that reads a slot the command left empty does not hold, where `must` refused.
+- An action's clause headed `the player` does not answer for another character.
+- A topic row that refuses is counted, as a clause is ("yes to both").
+
+**Moved forward**: a topic row's `while` (change 26, Phase 11), because 117 old lines stood in topic rows; and a thing's own `after` clause as its answer to a story verb (Phase 7).
+
+**The IR** loses the condition kind `satisfies`, which only `must be any` wrote.
+
+**What `test:scripts` showed.** The generator of the book's appendices named two grammar rules that are gone. Three tests pinned line numbers of `orchard.story`, which moved by six.
+
+**Found and filed**: the compiler ignores the rest of a line after a phrase's first `with` value (issue 1104), and walking at a closed door counts its opening clauses (issue 1105).
+
+**The results**, beside Phase 4's:
+
+| Floor | Phase 4 | Phase 5 |
+|---|---|---|
+| `test:ci` | 74 of 74 tasks | 73 of 74 in the whole run. In the other, channel-service, one test ran past its time limit while six packages were tested at once. Run alone, 143 of 143 |
+| `test:scripts` | 240 tests | 248 |
+| PaneHost.Tests | 1,440 | all pass, in five parts |
+| The Dungeo chain | no failure | no failure |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same, and the same tests |
+| The test stories with a tree | 9 pass | 10 pass |
+| The finish line | 205 rows | 206 |
+| Derived rule tests that fail in the capability stories | 89 | 89 |

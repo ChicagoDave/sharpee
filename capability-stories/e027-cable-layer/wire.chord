@@ -56,10 +56,16 @@ create a telegraph key aka key
 
   A black knob on a brass lever, worn to the shape of a finger. To send a signal, press it.
 
-  on the player pushing
-    refuse when silent: key-into-leak
-    refuse when line-in-two: key-into-nothing
-    refuse when laying: key-not-now
+  on the player pushing while silent
+    refuse key-into-leak
+
+  on the player pushing while line-in-two
+    refuse key-into-nothing
+
+  on the player pushing while laying
+    refuse key-not-now
+
+  on the player pushing while not laying
     win cable-speaks
 
 create a slate aka log, log of faults
@@ -91,11 +97,21 @@ define action signalling
     send [a] signal or message
     signal [the] shore
     tap or press [the] key
-  the player must be in the Testing Room: no-key-here
-  refuse when silent: key-into-leak
-  refuse when line-in-two: key-into-nothing
-  refuse when laying: key-not-now
-  win cable-speaks
+
+  on the player signalling while the player is not in the Testing Room
+    refuse no-key-here
+
+  on the player signalling while silent
+    refuse key-into-leak
+
+  on the player signalling while line-in-two
+    refuse key-into-nothing
+
+  on the player signalling while laying
+    refuse key-not-now
+
+  on the player signalling while not laying
+    win cable-speaks
 
 define phrases en-US
   lively-clicks:

@@ -38,9 +38,11 @@ define exchange the-log for Osei, assertive
     phrase osei-calls-after
 
 define topics for Osei
-  about "the log", "the report", "reporting", "reporting him", "trust":
-    refuse when Osei is trusting: osei-log-settled
-    refuse when Osei is confessed: osei-log-settled
+  about "the log", "the report", "reporting", "reporting him", "trust" while Osei is trusting:
+    refuse osei-log-settled
+  about "the log", "the report", "reporting", "reporting him", "trust" while Osei is confessed:
+    refuse osei-log-settled
+  about "the log", "the report", "reporting", "reporting him", "trust" while Osei is not confessed:
     phrase osei-asks-again
     then asks the-log
   about "the list", "the passenger list", "names", "the order":

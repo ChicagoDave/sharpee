@@ -35,10 +35,16 @@ create a lamp
 
   A lamp.
 
-  on the player switching_on
-    refuse when the bell is rung: lamp-bell-first
-    refuse when the bell is rung and the lamp is cold: lamp-contradiction
-    refuse when one chance in 2 or the bell is still: lamp-flickers
+  on the player switching_on while the bell is rung
+    refuse lamp-bell-first
+
+  on the player switching_on while the bell is rung and the lamp is cold
+    refuse lamp-contradiction
+
+  on the player switching_on while one chance in 2 or the bell is still
+    refuse lamp-flickers
+
+  on the player switching_on while not (one chance in 2 or the bell is still)
     change the lamp to warm
 
 create a bell
@@ -48,15 +54,23 @@ create a bell
 
   A bell.
 
-  on the player examining
-    refuse when the bell is still and the lamp is cold: too-dark
+  on the player examining while the bell is still and the lamp is cold
+    refuse too-dark
+
+  on the player examining while not (the bell is still and the lamp is cold)
     change the bell to rung
 
 define trait ringable
-  on the player ringing
-    refuse when in-the-yard: bell-outside
-    refuse when the lamp is warm and the bell is rung: ring-done
-    refuse when lit-or-rung: ring-quiet
+  on the player ringing while in-the-yard
+    refuse bell-outside
+
+  on the player ringing while the lamp is warm and the bell is rung
+    refuse ring-done
+
+  on the player ringing while lit-or-rung
+    refuse ring-quiet
+
+  on the player ringing while not lit-or-rung
     change it to rung
     phrase bell-rings
 
@@ -66,8 +80,10 @@ create a gong
 
   A gong.
 
-  on the player examining
-    refuse when the cat is here: cat-startled
+  on the player examining while the cat is here
+    refuse cat-startled
+
+  on the player examining while the cat is not here
     phrase gong-shines
 
 create a cat

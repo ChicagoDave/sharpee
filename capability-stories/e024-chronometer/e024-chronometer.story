@@ -85,10 +85,16 @@ define trait spare
     part: entity
   states: complete, robbed
 
-  on the player stripping
-    the player must hold the turnscrew: need-turnscrew
-    the player must hold it: need-it-in-hand
-    it must be complete: robbed-already
+  on the player stripping while not the player holds the turnscrew
+    refuse need-turnscrew
+
+  on the player stripping while not the player holds it
+    refuse need-it-in-hand
+
+  on the player stripping while it is not complete
+    refuse robbed-already
+
+  on the player stripping while it is complete
     change it to robbed
     move its part to the player
     phrase part-comes-out with prize = its part
@@ -110,17 +116,27 @@ define action stripping
 ## The chronometer.
 
 define trait clockwork
-  on the player stripping
-    refuse when the chronometer is not sealed: already-open
-    the player must hold the turnscrew: need-turnscrew
+  on the player stripping while the chronometer is not sealed
+    refuse already-open
+
+  on the player stripping while not the player holds the turnscrew
+    refuse need-turnscrew
+
+  on the player stripping while the player holds the turnscrew
     change the chronometer to open
     change the chronometer to bared
     phrase clock-bared
 
-  on the player winding
-    refuse when the chronometer is sealed: wind-sealed
-    refuse when the chronometer is bared: wind-bared
-    refuse when the chronometer is running or the chronometer is right: wind-running
+  on the player winding while the chronometer is sealed
+    refuse wind-sealed
+
+  on the player winding while the chronometer is bared
+    refuse wind-bared
+
+  on the player winding while the chronometer is running or the chronometer is right
+    refuse wind-running
+
+  on the player winding while not (the chronometer is running or the chronometer is right)
     select on the chronometer's state
       when sprung
         change the chronometer to bared
@@ -166,17 +182,25 @@ define action setting-the-hour
       means hour three
     set [the] hands to three
       means hour three
-  the player must reach the chronometer: no-clock-here
-  refuse when the chronometer is right: clock-is-right
-  the chronometer must be running: hands-stand
-  change the chronometer to right when hour is eight and the notebook is low
-  change the chronometer to right when hour is eleven and the notebook is middling
-  change the chronometer to right when hour is three and the notebook is wide
-  phrase set-from-sight when the chronometer is right
-  phrase set-by-guess when the chronometer is running
-  award hour-found when the chronometer is right
-  raise the assistant's standing by 1 when the chronometer is right
   score hour-found worth 10
+
+  on the player setting-the-hour while not the player can reach the chronometer
+    refuse no-clock-here
+
+  on the player setting-the-hour while the chronometer is right
+    refuse clock-is-right
+
+  on the player setting-the-hour while the chronometer is not running
+    refuse hands-stand
+
+  on the player setting-the-hour while the chronometer is running
+    change the chronometer to right when hour is eight and the notebook is low
+    change the chronometer to right when hour is eleven and the notebook is middling
+    change the chronometer to right when hour is three and the notebook is wide
+    phrase set-from-sight when the chronometer is right
+    phrase set-by-guess when the chronometer is running
+    award hour-found when the chronometer is right
+    raise the assistant's standing by 1 when the chronometer is right
 
 ## A sight of the moon.
 
@@ -189,21 +213,33 @@ define action taking-a-sight
     measure [the] moon with [the] sextant
     measure [the] angle
     use [the] sextant
-  the player must hold the sextant: need-sextant
-  the player must be in the Open Decks: need-sky
-  the assistant must be taught: sight-means-nothing
-  the player must hold the silver watch: sight-goes-stale
-  refuse when the chronometer is right: no-more-sights
-  select on the moon's state
-    when low
-      change the notebook to low
-      phrase sight-low
-    when climbing
-      change the notebook to middling
-      phrase sight-middling
-    when westering
-      change the notebook to wide
-      phrase sight-wide
+
+  on the player taking-a-sight while not the player holds the sextant
+    refuse need-sextant
+
+  on the player taking-a-sight while the player is not in the Open Decks
+    refuse need-sky
+
+  on the player taking-a-sight while the assistant is not taught
+    refuse sight-means-nothing
+
+  on the player taking-a-sight while not the player holds the silver watch
+    refuse sight-goes-stale
+
+  on the player taking-a-sight while the chronometer is right
+    refuse no-more-sights
+
+  on the player taking-a-sight while the chronometer is not right
+    select on the moon's state
+      when low
+        change the notebook to low
+        phrase sight-low
+      when climbing
+        change the notebook to middling
+        phrase sight-middling
+      when westering
+        change the notebook to wide
+        phrase sight-wide
 
 ## The lock on the captain's desk.
 
@@ -215,14 +251,20 @@ define action dialling
     set [the] brass lock to the number
     turn [the] lock to the number
   the number takes the rest of the line
-  the player must reach the brass lock: no-lock-here
-  refuse when the brass lock is freed: lock-is-freed
-  change the brass lock to freed when the number is 1612
-  award desk-opened when the number is 1612
-  raise the assistant's standing by 1 when the number is 1612
-  phrase lock-gives when the number is 1612
-  phrase lock-clicks when the number is not 1612
   score desk-opened worth 10
+
+  on the player dialling while not the player can reach the brass lock
+    refuse no-lock-here
+
+  on the player dialling while the brass lock is freed
+    refuse lock-is-freed
+
+  on the player dialling while the brass lock is not freed
+    change the brass lock to freed when the number is 1612
+    award desk-opened when the number is 1612
+    raise the assistant's standing by 1 when the number is 1612
+    phrase lock-gives when the number is 1612
+    phrase lock-clicks when the number is not 1612
 
 ## Things the player must not be able to give away.
 
@@ -348,8 +390,8 @@ create a captain's desk aka desk, chart desk, paper, note, slip, lid
 
   A chart desk with a sloping lid. The lock is let into the lid, and a slip of paper is pasted beside it in the captain's upright hand: "The last noon I took with my own hand."
 
-  on the player opening
-    the brass lock must be freed: desk-is-shut
+  on the player opening while the brass lock is not freed
+    refuse desk-is-shut
 
 create a brass lock aka lock, wheels
   a thing, singular, scenery
@@ -364,8 +406,8 @@ create a reef chart aka chart, map
 
   A Spanish pilot's sketch, seventy years old and carefully inked. A line of reefs runs across it at 149 degrees west, drawn with the short angry strokes of a man who had seen them. Beside it the captain has written: "No observation given. Not to be relied on until I have a longitude of my own."
 
-  on the player giving
-    the player must be in the Quarterdeck: keep-it
+  on the player giving while the player is not in the Quarterdeck
+    refuse keep-it
 
 create the Stern Gallery
   a room
@@ -439,8 +481,8 @@ create a silver pencil case aka pencil case, case, pencil
 
   Your mother gave it to you on the quay at Deptford, and had your name put on it so that you would have to bring it home.
 
-  on the player giving
-    the player must be in the Surgeon's Cabin: keep-it
+  on the player giving while the player is not in the Surgeon's Cabin
+    refuse keep-it
 
 create the Astronomer's Cabin
   a room
@@ -459,24 +501,24 @@ create a pedometer
 
   A brass case like a fat watch, worn on the belt. It counts a walker's paces, and in a ship it counts nothing at all. Mr Halloran is very fond of it.
 
-  on the player taking
-    refuse when Halloran is not told: halloran-keeps-it
+  on the player taking while Halloran is not told
+    refuse halloran-keeps-it
 
 create a small spring aka spring
   a thing, singular, kept
 
   A blued steel spiral no wider than your thumbnail.
 
-  on the player taking
-    refuse when the small spring is in the chronometer: leave-it-in
+  on the player taking while the small spring is in the chronometer
+    refuse leave-it-in
 
 create a brass screw aka screw
   a thing, singular, kept
 
   A screw you could lose in a ship's biscuit.
 
-  on the player taking
-    refuse when the brass screw is in the chronometer: leave-it-in
+  on the player taking while the brass screw is in the chronometer
+    refuse leave-it-in
 
 create the Instrument Room
   a room
@@ -512,9 +554,13 @@ create a chronometer aka clock, ship's clock, hands, box
   on the player taking, pushing, pulling
     refuse clock-is-bolted
 
-  on the player opening
-    refuse when the chronometer is not sealed: already-open
-    the player must hold the turnscrew: need-turnscrew
+  on the player opening while the chronometer is not sealed
+    refuse already-open
+
+  on the player opening while not the player holds the turnscrew
+    refuse need-turnscrew
+
+  on the player opening while the player holds the turnscrew
     phrase clock-bared
 
   after the player opening
@@ -523,16 +569,22 @@ create a chronometer aka clock, ship's clock, hands, box
   on the player closing
     refuse leave-the-back-off
 
-  on the player inserting the small spring
-    refuse when the chronometer is sealed: still-sealed
+  on the player inserting the small spring while the chronometer is sealed
+    refuse still-sealed
+
+  on the player inserting the small spring while the chronometer is not sealed
     phrase spring-goes-in
 
   after the player inserting the small spring
     change the chronometer to sprung
 
-  on the player inserting the brass screw
-    refuse when the chronometer is sealed: still-sealed
-    refuse when the chronometer is bared: screw-too-soon
+  on the player inserting the brass screw while the chronometer is sealed
+    refuse still-sealed
+
+  on the player inserting the brass screw while the chronometer is bared
+    refuse screw-too-soon
+
+  on the player inserting the brass screw while the chronometer is not bared
     phrase screw-goes-in
 
   after the player inserting the brass screw
@@ -700,8 +752,8 @@ create a ginger jar aka ginger, jar, preserved ginger
 
   A blue and white jar of ginger preserved in syrup.
 
-  on the player giving
-    the player must be in the Surgeon's Cabin: keep-it
+  on the player giving while the player is not in the Surgeon's Cabin
+    refuse keep-it
 
 ## The people.
 
@@ -885,8 +937,10 @@ create Bligh-Cole aka surgeon, surgeon bligh-cole, mr bligh-cole
   after the player giving the ginger jar
     change Bligh-Cole to settled
 
-  on the player giving the silver pencil case
-    refuse when Bligh-Cole is queasy: surgeon-too-sick
+  on the player giving the silver pencil case while Bligh-Cole is queasy
+    refuse surgeon-too-sick
+
+  on the player giving the silver pencil case while Bligh-Cole is not queasy
     phrase surgeon-trades
 
   after the player giving the silver pencil case
@@ -945,8 +999,10 @@ create Obed Tansy aka tansy, carpenter
 
   A small bald man who planes things when he has nothing to mend.
 
-  on the player asking_for the turnscrew
-    refuse when the player has the turnscrew: tansy-has-lent
+  on the player asking_for the turnscrew while the player has the turnscrew
+    refuse tansy-has-lent
+
+  on the player asking_for the turnscrew while not the player has the turnscrew
     phrase tansy-lends
     move the turnscrew to the player
 
@@ -1088,19 +1144,19 @@ create a cutter aka boat
     45 to 180 degrees: 1 turn
     calm: 1 turn
 
-  on the player entering
-    refuse when Tama feels wary of the player: no-pilot
+  on the player entering while Tama feels wary of the player
+    refuse no-pilot
 
   after the player entering
     move Tama to the cutter
     phrase cutter-boarded
     phrase side-swell
 
-  on the player exiting
-    refuse when the cutter is not at the Ship's Side: no-swimming
+  on the player exiting while the cutter is not at the Ship's Side
+    refuse no-swimming
 
-  on the player steering
-    refuse when the cutter is within 0 of the Lagoon: nowhere-better
+  on the player steering while the cutter is within 0 of the Lagoon
+    refuse nowhere-better
 
   after the player steering
     phrase coral-scrapes when not safe-course and the cutter is sound
@@ -1123,8 +1179,8 @@ create a blue light aka signal, signal light, light, flare
   on the player taking
     refuse blue-light-stays
 
-  on the player lighting
-    refuse when the cutter is not within 0 of the Lagoon: light-too-soon
+  on the player lighting while the cutter is not within 0 of the Lagoon
+    refuse light-too-soon
 
   after the player lighting
     raise Tama's standing by 5

@@ -241,9 +241,11 @@ define topics for Will Kemp
       "Will watches. Will writes what he watches. Say nothing near
       Will that you would not have spoken back to you from the stage
       in two years' time."
-  about "the rose", "the admirals men", "henslowe", "the offer":
-    refuse when the-blow-up is fresh: kemp-too-raw
-    refuse when the-blow-up is recent: kemp-too-raw
+  about "the rose", "the admirals men", "henslowe", "the offer" while the-blow-up is fresh:
+    refuse kemp-too-raw
+  about "the rose", "the admirals men", "henslowe", "the offer" while the-blow-up is recent:
+    refuse kemp-too-raw
+  about "the rose", "the admirals men", "henslowe", "the offer" while the-blow-up is not recent:
     phrase kemp-rose-settled when the-defection is concluded
     phrase kemp-brushes-off
   about "the ale", "the drink", "the pot":

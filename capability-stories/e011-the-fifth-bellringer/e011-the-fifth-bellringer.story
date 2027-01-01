@@ -273,8 +273,8 @@ create a letter aka invitation
 ## The ropes. Nobody pulls one until Amos has heard the stranger's ear.
 
 define trait bell-rope
-  on the player pulling
-    refuse when Amos Fell is unconvinced: ropes-forbidden
+  on the player pulling while Amos Fell is unconvinced
+    refuse ropes-forbidden
 
   after the player pulling
     emit rope-pulled
@@ -512,8 +512,10 @@ create a long ladder aka ladder
     change the long ladder to lying
     phrase ladder-taken
 
-  on the player climbing
-    the long ladder must be raised: ladder-flat
+  on the player climbing while the long ladder is not raised
+    refuse ladder-flat
+
+  on the player climbing while the long ladder is raised
     move the player to the Spire Loft
 
 define action leaning
@@ -527,8 +529,10 @@ define action leaning
   otherwise refuse leans-badly
 
 define trait leanable
-  on the player leaning
-    the player must be in the Bell Frame: nothing-to-reach
+  on the player leaning while the player is not in the Bell Frame
+    refuse nothing-to-reach
+
+  on the player leaning while the player is in the Bell Frame
     move it here
     change it to raised
     phrase ladder-raised
@@ -988,11 +992,13 @@ create Percy Gant aka smith
     phrase percy-shrugs when Percy Gant is not sullen
 
 define topics for Percy Gant
-  about "josiah", "josiah crane":
-    refuse when Percy Gant is sullen: percy-sullen
+  about "josiah", "josiah crane" while Percy Gant is sullen:
+    refuse percy-sullen
+  about "josiah", "josiah crane" while Percy Gant is not sullen:
     phrase percy-nodded
-  about "ear", "his ear", "hearing", "deafness":
-    refuse when Percy Gant is sullen: percy-sullen
+  about "ear", "his ear", "hearing", "deafness" while Percy Gant is sullen:
+    refuse percy-sullen
+  about "ear", "his ear", "hearing", "deafness" while Percy Gant is not sullen:
     change Percy Gant to trusting
     phrase percy-owns-ear
 
@@ -1027,8 +1033,10 @@ define trait thin-skinned
     change it to sullen
     phrase percy-mocked
 
-  on the player apologising
-    it must be sullen: nothing-to-mend
+  on the player apologising while it is not sullen
+    refuse nothing-to-mend
+
+  on the player apologising while it is sullen
     change it to guarded
     phrase percy-mended
 
@@ -1135,8 +1143,10 @@ define action accusing
   grammar
     accuse the suspect
   the suspect must be remembered
-  the player must be in the Lychgate: nobody-to-tell
   otherwise refuse accuse-nobody
+
+  on the player accusing while the player is not in the Lychgate
+    refuse nobody-to-tell
 
 define trait innocent
   on the player accusing
@@ -1191,8 +1201,9 @@ create Amos Fell aka captain
     phrase amos-glove
 
 define topics for Amos Fell
-  about "the ropes", "ringing", "the test", "ear", "ringer":
-    refuse when Amos Fell is not unconvinced: amos-tested
+  about "the ropes", "ringing", "the test", "ear", "ringer" while Amos Fell is not unconvinced:
+    refuse amos-tested
+  about "the ropes", "ringing", "the test", "ear", "ringer" while Amos Fell is unconvinced:
     phrase amos-offers-test
     Ned Tull pulls the fourth rope
     then asks first-bell

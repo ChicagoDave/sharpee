@@ -365,16 +365,16 @@ describe('reach for every noun the command names (GH #549 Phase 2)', () => {
     const { run } = await runFixture('reach-nouns');
     const byStatus = Object.fromEntries(run.outcomes.map((o) => [o.label, o.status]));
     expect(byStatus).toEqual({
-      'clerk · on showing': 'passed',
-      'clerk · on giving': 'passed',
-      'apron · on wearing': 'passed',
-      'dough · on touching': 'passed',
-      'locket · on showing': 'passed',
-      'medal · on showing': 'passed',
-      'guard · on giving': 'passed',
-      'ghost · on showing': 'skipped',
-      'plank · on inserting': 'passed',
-      'coin · on giving': 'passed',
+      'clerk · on showing · refused clerk-shrug': 'passed',
+      'clerk · on giving · refused clerk-shrug': 'passed',
+      'apron · on wearing · refused apron-no': 'passed',
+      'dough · on touching · refused dough-no': 'passed',
+      'locket · on showing · refused locket-glint': 'passed',
+      'medal · on showing · refused medal-shine': 'passed',
+      'guard · on giving · refused guard-no': 'passed',
+      'ghost · on showing · refused ghost-fade': 'skipped',
+      'plank · on inserting · refused plank-no': 'passed',
+      'coin · on giving · refused coin-keep': 'passed',
       'story · before the game starts': 'passed',
     });
 
@@ -436,20 +436,43 @@ describe('reach for every noun the command names (GH #549 Phase 2)', () => {
   }, 30_000);
 });
 
+describe('a general clause beside one that names a person (ADR-423 D2)', () => {
+  it('fills the slot with a person no clause above names, and names the gap when there is none', async () => {
+    const { run } = await runFixture('beside-named');
+    const byStatus = Object.fromEntries(run.outcomes.map((o) => [o.label, o.status]));
+    expect(byStatus).toEqual({
+      'stela · on giving · refused warden-no': 'passed',
+      'stela · on giving · refused keep-stela': 'passed',
+      'seal · on giving · refused warden-no': 'passed',
+      'seal · on giving · refused clerk-no': 'passed',
+      'seal · on giving · refused keep-seal': 'skipped',
+      'scroll · on giving · refused keep-scroll': 'passed',
+      'scroll · on giving · refused warden-no': 'passed',
+      'story · before the game starts': 'passed',
+    });
+    // The warden comes first in the room, and the clause above names them.
+    expect(outcome(run, 'refused keep-stela').command).toBe('give stela to clerk');
+    const gap = outcome(run, 'refused keep-seal');
+    expect(gap.shape).toBe('object-unreachable');
+    expect(gap.detail).toBe('nothing fills [someone]: another clause names each person who could');
+    expect(gap.command).toBeUndefined();
+    // A clause below is not asked first, so the person it names may be used.
+    expect(outcome(run, 'refused keep-scroll').command).toBe('give scroll to warden');
+  }, 30_000);
+});
+
 describe('keys, typed names, and trait words (GH #549 Phase 3)', () => {
   it('types the key, drops the slot a lock does not name, picks the alias nothing else answers to, and writes a flag word as the flag', async () => {
     const { run } = await runFixture('keys-and-names');
     const byStatus = Object.fromEntries(run.outcomes.map((o) => [o.label, o.status]));
     expect(byStatus).toEqual({
       'cellar door · after unlocking': 'passed',
-      'padlock · on unlocking': 'passed',
+      'padlock · on unlocking · refused padlock-rusted': 'passed',
       'strongbox · on opening · refused box-locked': 'passed',
-      'strongbox · on opening': 'skipped',
-      'pear · on taking': 'passed',
-      'shadow · on examining': 'skipped',
+      'pear · on taking · refused pear-bruised': 'passed',
+      'shadow · on examining · refused shadow-shifts': 'skipped',
       'stove · on examining · refused stove-hot-closed': 'passed',
       'stove · on examining · refused stove-hot-open': 'passed',
-      'stove · on examining': 'skipped',
       'story · before the game starts': 'passed',
     });
 
@@ -493,12 +516,10 @@ describe('selecting state — intercepting guards, guard order, two-valued negat
       'banana · on taking': 'skipped',
       'banana · after taking': 'skipped',
       'crate · on opening · refused crate-stuck': 'passed',
-      'crate · on opening': 'skipped',
       'crate · after opening': 'passed',
       'lamp · on examining · refused too-dark': 'passed',
-      'lamp · on examining': 'skipped',
       'lamp · after examining': 'passed',
-      'relic · on taking': 'passed',
+      'relic · on taking · refused relic-cursed': 'passed',
       'relic · after taking': 'skipped',
       'story · before the game starts': 'passed',
     });
@@ -506,7 +527,7 @@ describe('selecting state — intercepting guards, guard order, two-valued negat
     // Three story phases: `not calm` has no complement, so the reaction is a named gap — not blocked by a guard the runner itself arranged.
     const banana = outcome(run, 'banana · after taking');
     expect(banana.shape).toBe('negation');
-    expect(banana.detail).toBe('`story.state = calm` already holds in the arranged world');
+    expect(banana.detail).toBe('every operand of `banana is shelved and story.state = calm` holds in the arranged world');
     expect(banana.arranged).not.toContain('story.state = calm');
 
     // `not locked` is a flag: written as unlocked, and the reaction runs.
@@ -525,7 +546,7 @@ describe('selecting state — intercepting guards, guard order, two-valued negat
     expect(relic.detail).toContain('relic-cursed');
   }, 30_000);
 
-  it('a define action\'s must line is tested behind its refuse-when ladder, as the loader runs it', async () => {
+  it('a define action\'s reasons to refuse are tested in the order they are written', async () => {
     const { run } = await runFixture('must-order');
     const byStatus = Object.fromEntries(run.outcomes.map((o) => [o.label, o.status]));
     expect(byStatus).toEqual({
@@ -534,25 +555,26 @@ describe('selecting state — intercepting guards, guard order, two-valued negat
       'story · define action bathing': 'passed',
       'story · before the game starts': 'passed',
     });
-    const must = outcome(run, 'refused nowhere-to-bathe');
-    expect(must.arranged).toEqual(['stove is hot']);
-    expect(must.claims).toEqual([{ claim: 'emitted nowhere-to-bathe', passed: true }]);
+    const first = outcome(run, 'refused nowhere-to-bathe');
+    // The first reason asks nothing of the stove.
+    expect(first.arranged).toEqual([]);
+    expect(first.claims).toEqual([{ claim: 'emitted nowhere-to-bathe', passed: true }]);
     const through = run.outcomes.find((o) => o.label === 'story · define action bathing')!;
-    expect(through.arranged).toEqual(['stove is hot', expect.stringMatching(/^player\.location = /)]);
+    // Both reasons are arranged not to hold, in the order they are asked.
+    expect(through.arranged).toEqual(['player.location = bath', 'stove is hot']);
     expect(through.claims).toEqual([{ claim: 'emitted the-bath', passed: true }]);
   }, 30_000);
 
-  it('a trait clause answering a story action is arranged past the action\'s own must and refuse-when lines (GH #715)', async () => {
+  it('a trait clause answering a story action is arranged past the action\'s own refusing clauses (GH #715)', async () => {
     const { run } = await runFixture('action-guards');
     expect(run.failed).toBe(0);
     expect(run.errored).toBe(0);
 
-    // The through leaf: the action's refusal guard is written to fail and
-    // its requirement written to hold — in the loader's order, the ladder
-    // before the musts — and then the clause's own guard.
+    // The through leaf: each of the action's refusing clauses is arranged not
+    // to hold, in the order they are written, and then the clause's own guard.
     const hushed = run.outcomes.find((o) => o.label === 'bell · on hushing')!;
     expect(hushed.status).toBe('passed');
-    expect(hushed.arranged.slice(0, 3)).toEqual(['wind is calm', 'hush-page is learned', 'bell is tolling']);
+    expect(hushed.arranged.slice(0, 3)).toEqual(['hush-page is learned', 'wind is calm', 'bell is tolling']);
     expect(hushed.claims).toContainEqual({ claim: 'bell is still', passed: true });
     expect(hushed.claims).toContainEqual({ claim: 'emitted bell-hushed', passed: true });
 

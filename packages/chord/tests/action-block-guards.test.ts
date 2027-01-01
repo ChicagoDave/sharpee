@@ -7,8 +7,8 @@
  * for identity with a named thing, or a `select on` over an entity slot),
  * and names the thing and the clause to write on it instead. The refusal
  * placement gate refuses a refusal line written below the action's first
- * body statement: a bare `refuse` there never fires, and a `refuse when`,
- * `refuse without` or requirement there runs before the body anyway.
+ * body statement: a bare `refuse` there never fires, and a `refuse without`
+ * there runs before the body anyway.
  *
  * References:
  * - ADR-394 D4 — an action does not dispatch on which thing was named.
@@ -35,13 +35,12 @@ function sortedErrors(name: string) {
 describe('an action that tests which thing was named is refused (analysis.slot-identity-test)', () => {
   const { ok, errors } = sortedErrors('slot-identity-test.story');
 
-  it('reports the refusal, the requirement, the negated `when` suffix and the `select on`, and nothing else', () => {
+  it('reports the clause, the negated `when` suffix and the `select on`, and nothing else', () => {
     expect(ok).toBe(false);
     expect(errors.map((d) => `${d.span.line} ${d.code}`)).toEqual([
-      '15 analysis.slot-identity-test',
       '16 analysis.slot-identity-test',
-      '19 analysis.slot-identity-test',
-      '21 analysis.slot-identity-test',
+      '22 analysis.slot-identity-test',
+      '24 analysis.slot-identity-test',
     ]);
   });
 
@@ -49,19 +48,18 @@ describe('an action that tests which thing was named is refused (analysis.slot-i
     expect(errors[0].message).toBe(
       '`the item is the sword` asks which thing the player named. A response that belongs to one thing is written on that thing: in `create the sword`, write `after the player valuing` to react once the action succeeds, or give the sword a trait whose `on the player valuing` clause refuses or answers in the action\'s place. To ask what sort of thing it is, `the item is a <kind or trait>` is the test.',
     );
-    expect(errors[2].message).toContain('`the item is not the sword` asks which thing the player named.');
+    expect(errors[1].message).toContain('`the item is not the sword` asks which thing the player named.');
   });
 
   it('names the `select on` spelling as the same test', () => {
-    expect(errors[3].message).toContain('`select on the item` picks a response by which thing the player named.');
-    expect(errors[3].message).toContain('write `after the player valuing` to react once the action succeeds, or give it a trait whose `on the player valuing` clause');
+    expect(errors[2].message).toContain('`select on the item` picks a response by which thing the player named.');
+    expect(errors[2].message).toContain('write `after the player valuing` to react once the action succeeds, or give it a trait whose `on the player valuing` clause');
   });
 
   it('leaves `is a <trait>`, `holds the item`, a named condition, a direction slot and an owner\'s own clause alone', () => {
-    // Lines 17, 18, 20: is-a with holds, `must be any`, is-a in a `when`;
-    // line 37: the directions slot tested against a word; line 56: the
-    // sword's own clause.
-    for (const line of [17, 18, 20, 37, 56]) {
+    // Line 19: is-a with holds; line 23: is-a in a `when`; line 40: the
+    // directions slot tested against a word; line 59: the sword's own clause.
+    for (const line of [19, 23, 40, 59]) {
       expect(errors.some((d) => d.span.line === line)).toBe(false);
     }
   });
@@ -71,8 +69,12 @@ describe('an action that tests which thing was named is refused (analysis.slot-i
     expect(clean.ok).toBe(true);
     const ir = structuredClone(clean.ir);
     const appraising = ir.actions.find((a) => a.name === 'appraising')!;
-    appraising.refusals.push({
-      kind: 'when',
+    const written = appraising.onClauses[0];
+    const at = { line: 99, column: 3, endLine: 99, endColumn: 40 };
+    appraising.onClauses.push({
+      ...written,
+      id: 'action.appraising.on-appraising-by-player#3',
+      actionSpan: at,
       condition: {
         kind: 'predicate',
         pred: 'is',
@@ -80,8 +82,7 @@ describe('an action that tests which thing was named is refused (analysis.slot-i
         subject: { kind: 'slot', name: 'item' },
         object: { kind: 'entity', id: 'clay-pot' },
       },
-      phraseKey: 'worthless',
-      span: { line: 99, column: 3, endLine: 99, endColumn: 40 },
+      span: at,
     });
     const diagnostics = validateIR(ir);
     expect(diagnostics.map((d) => `${d.span.line} ${d.code}`)).toEqual(['99 analysis.slot-identity-test']);
@@ -92,28 +93,26 @@ describe('an action that tests which thing was named is refused (analysis.slot-i
 describe('refusals lead the action block (analysis.refusal-misplaced)', () => {
   const { ok, errors } = sortedErrors('action-refusal-misplaced.story');
 
-  it('reports the hoisted refusal, the hoisted requirement and the bare refusal below the first statement, and nothing else', () => {
+  it('reports the `refuse without` and the bare refusal below the first statement, and nothing else', () => {
     expect(ok).toBe(false);
     expect(errors.map((d) => `${d.span.line} ${d.code}`)).toEqual([
-      '14 analysis.refusal-misplaced',
+      '13 analysis.refusal-misplaced',
       '15 analysis.refusal-misplaced',
-      '17 analysis.refusal-misplaced',
     ]);
   });
 
   it('says a hoisted line runs before the body wherever it is written', () => {
     expect(errors[0].message).toBe(
-      'Refusal below `phrase` — it runs before the action\'s body whatever line it is written on, so it must lead the block. Move `refuse when …: here` above the first `phrase`.',
+      'Refusal below `phrase` — it runs before the action\'s body whatever line it is written on, so it must lead the block. Move `refuse without …: here` above the first `phrase`.',
     );
-    expect(errors[1].message).toContain('Move `… must …: elsewhere` above the first `phrase`.');
   });
 
   it('keeps the dead bare refusal on the existing clause-body wording', () => {
-    expect(errors[2].message).toBe('Refusal after `phrase` — refusals must lead the clause. Move `refuse nope` above the first `phrase`.');
+    expect(errors[1].message).toBe('Refusal after `phrase` — refusals must lead the clause. Move `refuse nope` above the first `phrase`.');
   });
 
-  it('leaves refusal lines above the first statement and `otherwise refuse` below it alone (lines 11, 12, 16)', () => {
-    for (const line of [11, 12, 16]) {
+  it('leaves refusal lines above the first statement and `otherwise refuse` below it alone (lines 11 and 14)', () => {
+    for (const line of [11, 14]) {
       expect(errors.some((d) => d.span.line === line)).toBe(false);
     }
   });

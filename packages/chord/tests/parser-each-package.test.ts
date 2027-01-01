@@ -38,21 +38,18 @@ describe('each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12)', ()
   const goat = decls.find((d): d is CreateDecl => d.kind === 'create' && d.name.words.join(' ') === 'pygmy goat')!;
   const sequence = decls.find((d): d is DefineSequence => d.kind === 'define-sequence')!;
 
-  it('parses any/no in clause while, blocked exits, action refusals, refuse-when, and when suffixes', () => {
-    expect(trait.onClauses[0].condition).toMatchObject({ kind: 'any-of', condition: 'alarm-trigger' });
-    expect(trait.onClauses[0].body[0]).toMatchObject({
-      kind: 'refuse-when',
-      condition: { kind: 'none-of', condition: 'stray-treasure' },
-      phraseKey: 'all-clear',
+  it('parses any/no in clause while, blocked exits, and when suffixes', () => {
+    expect(trait.onClauses[0]).toMatchObject({
+      condition: { kind: 'and', operands: [{ kind: 'any-of', condition: 'alarm-trigger' }, { kind: 'none-of', condition: 'stray-treasure' }] },
+      body: [{ kind: 'refuse', phraseKey: 'all-clear' }],
     });
     const barn = decls.find((d): d is CreateDecl => d.kind === 'create' && d.name.words.join(' ') === 'Trophy Barn')!;
     expect(barn.blockedExits[0].condition).toMatchObject({ kind: 'any-of', condition: 'alarm-trigger' });
-    expect(action.refusals[0]).toMatchObject({
-      kind: 'when',
+    expect(action.onClauses[0]).toMatchObject({
       condition: { kind: 'none-of', condition: 'stray-treasure' },
-      phraseKey: 'nothing-stray',
+      body: [{ kind: 'refuse', phraseKey: 'nothing-stray' }],
     });
-    const tallyNote = action.body[1] as PhraseStmt;
+    const tallyNote = action.onClauses[1].body[1] as PhraseStmt;
     expect(tallyNote.stmtWhen).toMatchObject({ kind: 'any-of', condition: 'stray-treasure' });
     expect(goat.onClauses[0].condition).toMatchObject({ kind: 'none-of', condition: 'alarm-trigger' });
   });
@@ -67,10 +64,10 @@ describe('each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12)', ()
   });
 
   it('parses each blocks in trait clause bodies and action bodies', () => {
-    const traitEach = trait.onClauses[0].body[1] as EachStmt;
+    const traitEach = trait.onClauses[1].body[0] as EachStmt;
     expect(traitEach).toMatchObject({ kind: 'each', condition: 'hungry-neighbor' });
     expect(traitEach.body.map((s) => s.kind)).toEqual(['change']);
-    const actionEach = action.body[0] as EachStmt;
+    const actionEach = action.onClauses[1].body[0] as EachStmt;
     expect(actionEach).toMatchObject({ kind: 'each', condition: 'stray-treasure' });
     expect(actionEach.body.map((s) => s.kind)).toEqual(['move']);
   });
@@ -114,33 +111,19 @@ describe('each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12)', ()
   });
 });
 
-describe('must be any <name> (membership, David 2026-07-12 — P3)', () => {
-  const mustLine = (predicate: string) =>
-    ['create the shed', '  a room', '', '  on the player prodding', `    it must ${predicate}: nope`].join('\n');
+describe('`must` with a phrase is removed (ADR-423 change 8, D11)', () => {
+  const codesOf = (predicate: string) =>
+    parse(['create the shed', '  a room', '', '  on the player prodding', `    it must ${predicate}: nope`].join('\n'))
+      .diagnostics.filter((d) => d.severity === 'error')
+      .map((d) => d.code);
 
-  it('parses standalone `be any <name>` as the is-any predicate', () => {
-    const result = parse(mustLine('be any barn-occupant'));
-    expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
-    const shed = result.ast.declarations.find((d): d is CreateDecl => d.kind === 'create')!;
-    expect(shed.onClauses[0].body[0]).toMatchObject({
-      kind: 'must',
-      predicate: { kind: 'is-any', condition: 'barn-occupant' },
-      phraseKey: 'nope',
-    });
-  });
-
-  it('keeps a value that merely starts with `any` on the ordinary parse', () => {
-    const result = parse(mustLine('be any old thing'));
-    const shed = result.ast.declarations.find((d): d is CreateDecl => d.kind === 'create')!;
-    expect(shed.onClauses[0].body[0]).toMatchObject({
-      kind: 'must',
-      predicate: { kind: 'is' },
-    });
-  });
-
-  it('rejects standalone `be no <name>` with parse.must-negative', () => {
-    const result = parse(mustLine('be no stray-treasure'));
-    expect(result.diagnostics.some((d) => d.code === 'parse.must-negative')).toBe(true);
+  it.each([
+    ['be any barn-occupant', 'parse.removed-must-be-any'],
+    ['be no stray-treasure', 'parse.removed-must'],
+    ['be hungry', 'parse.removed-must'],
+    ['be in the Yard or in the Barn', 'parse.removed-must'],
+  ])('`must %s` is %s, once', (predicate, code) => {
+    expect(codesOf(predicate)).toEqual([code]);
   });
 });
 

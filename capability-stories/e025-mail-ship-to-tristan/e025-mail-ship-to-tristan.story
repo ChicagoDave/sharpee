@@ -44,8 +44,10 @@ define condition cape-deaf: the chronometer is quiet-hour or the minutes is at l
 ## Trim. She sails with one mailbag forward and two right aft, and no other way.
 
 define trait mailbag
-  on the player taking
-    refuse when any bag-in-hand: one-bag-at-a-time
+  on the player taking while any bag-in-hand
+    refuse one-bag-at-a-time
+
+  on the player taking while no bag-in-hand
     phrase bag-lifted
 
   after the player dropping
@@ -107,15 +109,29 @@ define action tacking
     put or bring [the] ketch or her or boat about
     tack
     ready about
-  refuse when the player is not in the Cockpit: not-at-the-tiller
-  refuse when anchored: she-is-anchored
-  refuse when running: already-about
-  refuse when head-heavy: misses-stays
-  refuse when bow-light: falls-off
-  refuse when Hal is not in the Foredeck: nobody-at-the-jib
-  send the Constant Ellen to the Anchorage
-  change the story to running
-  phrase comes-about
+
+  on the player tacking while the player is not in the Cockpit
+    refuse not-at-the-tiller
+
+  on the player tacking while anchored
+    refuse she-is-anchored
+
+  on the player tacking while running
+    refuse already-about
+
+  on the player tacking while head-heavy
+    refuse misses-stays
+
+  on the player tacking while bow-light
+    refuse falls-off
+
+  on the player tacking while Hal is not in the Foredeck
+    refuse nobody-at-the-jib
+
+  on the player tacking while Hal is in the Foredeck
+    send the Constant Ellen to the Anchorage
+    change the story to running
+    phrase comes-about
 
 define action ordering
   grammar
@@ -127,9 +143,13 @@ define action ordering
   otherwise refuse not-crew
 
 define trait deckhand
-  on the player ordering
-    refuse when it is in the Foredeck: hal-already-forward
-    refuse when Hal is bristling: hal-will-not-hear
+  on the player ordering while it is in the Foredeck
+    refuse hal-already-forward
+
+  on the player ordering while Hal is bristling
+    refuse hal-will-not-hear
+
+  on the player ordering while Hal is not bristling
     move it to the Foredeck
     phrase hal-goes-forward
 
@@ -297,8 +317,10 @@ create a dinghy
   phrase detail while anchored:
     It has been turned over and put in the water. The ladder is down to it.
 
-  on the player entering, untying, taking
-    the story must be anchored: dinghy-not-yet
+  on the player entering, untying, taking while the story is not anchored
+    refuse dinghy-not-yet
+
+  on the player entering, untying, taking while the story is anchored
     refuse dinghy-ready
 
 create a lifeline aka rail, planking
@@ -469,11 +491,17 @@ create a withdrawal form aka form, post office form
     phrase form-says
     phrase form-says-signed when the withdrawal form is signed
 
-  on the player giving to Mr Penhallow
-    refuse when Mr Penhallow is composed: form-means-nothing
-    refuse when Mr Penhallow is shaken: form-false-name
-    refuse when Mr Penhallow is relieved: form-is-done
-    the player must have the long envelope: form-needs-the-letter
+  on the player giving to Mr Penhallow while Mr Penhallow is composed
+    refuse form-means-nothing
+
+  on the player giving to Mr Penhallow while Mr Penhallow is shaken
+    refuse form-false-name
+
+  on the player giving to Mr Penhallow while Mr Penhallow is relieved
+    refuse form-is-done
+
+  on the player giving to Mr Penhallow while not the player has the long envelope
+    refuse form-needs-the-letter
 
   after the player giving
     phrase form-is-for-the-sender when not Mr Penhallow has the withdrawal form
@@ -598,8 +626,10 @@ create a tarred bag aka mailbag, bag
 ## The registered mail.
 
 define trait letter
-  on the player weighing
-    the player must reach the letter scale: needs-scale
+  on the player weighing while not the player can reach the letter scale
+    refuse needs-scale
+
+  on the player weighing while the player can reach the letter scale
     phrase weighs
 
   on the player opening, reading
@@ -634,9 +664,11 @@ create a registered pouch aka pouch
 
   counter doubts
 
-  on the player giving to Ruth Rook
-    refuse when any stray-letter: ruth-counts-short
-    refuse when Mr Penhallow is relieved and not the player has the withdrawal form: ruth-wants-the-form
+  on the player giving to Ruth Rook while any stray-letter
+    refuse ruth-counts-short
+
+  on the player giving to Ruth Rook while Mr Penhallow is relieved and not the player has the withdrawal form
+    refuse ruth-wants-the-form
 
   after the player giving to Ruth Rook
     lose notice-served when Mr Penhallow is not relieved and the registered pouch's doubts is at least 1
@@ -689,8 +721,10 @@ create a long envelope aka envelope, letter
   counter second-thoughts
 
 
-  on the player showing to Mr Penhallow
-    refuse when the long envelope is unremarked: penhallow-one-letter-like-another
+  on the player showing to Mr Penhallow while the long envelope is unremarked
+    refuse penhallow-one-letter-like-another
+
+  on the player showing to Mr Penhallow while the long envelope is not unremarked
     change Mr Penhallow to shaken when Mr Penhallow is composed
     phrase penhallow-sees-it
 
@@ -728,8 +762,10 @@ define action jettisoning
     throw or toss or drop the item overboard
     throw or toss or drop the item in or into [the] sea
   the item must be held
-  refuse when the player is not in the Deck: not-on-deck
   otherwise refuse keep-that
+
+  on the player jettisoning while the player is not in the Deck
+    refuse not-on-deck
 
 define trait overboardable
   on the player jettisoning
@@ -744,12 +780,22 @@ define action calling
     call or raise or radio or hail [the] Cape
     call or raise or radio or hail [the] operator
     call
-  refuse when the player is not in the Radio Nook: not-at-the-set
-  refuse when the radio is off: set-is-off
-  refuse when cape-deaf: only-static
-  refuse when the Cape operator is in the Radio Nook: already-through
-  move the Cape operator to the Radio Nook
-  phrase cape-answers
+
+  on the player calling while the player is not in the Radio Nook
+    refuse not-at-the-set
+
+  on the player calling while the radio is off
+    refuse set-is-off
+
+  on the player calling while cape-deaf
+    refuse only-static
+
+  on the player calling while the Cape operator is in the Radio Nook
+    refuse already-through
+
+  on the player calling while the Cape operator is not in the Radio Nook
+    move the Cape operator to the Radio Nook
+    phrase cape-answers
 
 create the Cape operator aka operator, voice, cape
   a person, unlisted
@@ -759,9 +805,11 @@ create the Cape operator aka operator, voice, cape
   A voice, and a hiss behind it. You have never met.
 
 define topics for the Cape operator
-  about "the letter", "letters", "the mail", "the message", "the posting", "the sender", "the telegram":
-    refuse when the-wire is fresh: cape-said-that
-    refuse when the-wire is recent: cape-said-that
+  about "the letter", "letters", "the mail", "the message", "the posting", "the sender", "the telegram" while the-wire is fresh:
+    refuse cape-said-that
+  about "the letter", "letters", "the mail", "the message", "the posting", "the sender", "the telegram" while the-wire is recent:
+    refuse cape-said-that
+  about "the letter", "letters", "the mail", "the message", "the posting", "the sender", "the telegram" while the-wire is not recent:
     make the Cape operator know the-wire, told, certain
     change the Cape operator to heard
     change the long envelope to singled-out when the long envelope is in the wire rack

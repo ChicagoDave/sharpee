@@ -69,9 +69,9 @@ describe('a classifier that names nothing is refused (analysis.unknown-classifie
   it('reports exactly the three unknown classifiers and nothing else', () => {
     expect(result.ok).toBe(false);
     expect(errors.map((d) => `${d.span.line} ${d.code}`)).toEqual([
-      '16 analysis.unknown-classifier',
-      '17 analysis.unknown-classifier',
-      '35 analysis.unknown-classifier',
+      '22 analysis.unknown-classifier',
+      '25 analysis.unknown-classifier',
+      '42 analysis.unknown-classifier',
     ]);
   });
 
@@ -89,8 +89,8 @@ describe('a classifier that names nothing is refused (analysis.unknown-classifie
     expect(errors[2].message).toContain('A scope is `anyone`, a kind (`a person`), a `define trait` name, or one entity.');
   });
 
-  it('accepts a declared trait and a kind noun on the same line (line 18 reports nothing)', () => {
-    expect(errors.some((d) => d.span.line === 18)).toBe(false);
+  it('accepts a declared trait and a kind noun on the same line (line 28 reports nothing)', () => {
+    expect(errors.some((d) => d.span.line === 28)).toBe(false);
   });
 });
 

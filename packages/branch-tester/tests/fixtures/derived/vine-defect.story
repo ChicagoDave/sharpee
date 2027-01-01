@@ -56,8 +56,10 @@ create Alex
   starts in the Greenhouse
 
 define trait prunable
-  on the player pruning
-    the player must hold the garden shears: need-shears
+  on the player pruning while not the player holds the garden shears
+    refuse need-shears
+
+  on the player pruning while the player holds the garden shears
     select on its state
       when seedling
         phrase vine-too-young

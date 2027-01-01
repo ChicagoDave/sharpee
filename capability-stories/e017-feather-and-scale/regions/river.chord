@@ -181,14 +181,18 @@ define action prompting
     continue
     tell me more
     and then
-  the player must be in the Ferry: nobody-mid-story
-  phrase nothing-to-go-on when the ferryman is waiting
-  phrase ferryman-done when the ferryman is finished
-  phrase ferry-three when the ferryman is midway
-  change the reed boat to crossed when the ferryman is midway
-  change the ferryman to finished when the ferryman is midway
-  phrase ferry-two when the ferryman is begun
-  change the ferryman to midway when the ferryman is begun
+
+  on the player prompting while the player is not in the Ferry
+    refuse nobody-mid-story
+
+  on the player prompting while the player is in the Ferry
+    phrase nothing-to-go-on when the ferryman is waiting
+    phrase ferryman-done when the ferryman is finished
+    phrase ferry-three when the ferryman is midway
+    change the reed boat to crossed when the ferryman is midway
+    change the ferryman to finished when the ferryman is midway
+    phrase ferry-two when the ferryman is begun
+    change the ferryman to midway when the ferryman is begun
 
 define phrases en-US
   nobody-mid-story:

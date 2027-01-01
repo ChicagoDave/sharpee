@@ -393,6 +393,128 @@ export function rewriteNames(text) {
   return { text: out, changed: edits.length, left };
 }
 
+// ---- requirements (change 8)
+
+/** Whether a condition joins two at its top level, outside parentheses. */
+function isJoined(condition, word = '(?:and|or)') {
+  let flat = condition;
+  while (/\([^()]*\)/.test(flat)) flat = flat.replace(/\([^()]*\)/g, '_');
+  return new RegExp(` ${word} `).test(flat);
+}
+
+/** The opposite of a condition, in Chord's words. */
+export function oppositeOf(condition) {
+  if (isJoined(condition)) return `not (${condition})`;
+  if (condition.startsWith('not ')) return condition.slice(4).replace(/^\((.*)\)$/, '$1');
+  const quantified = condition.match(/^(any|no) ([\w-]+)$/);
+  if (quantified) return `${quantified[1] === 'any' ? 'no' : 'any'} ${quantified[2]}`;
+  const is = condition.match(/^(.+?) is (not )?(.+)$/);
+  if (is && !/^(?:at least|at most|more than|less than|fewer than|any|no)\b/.test(is[3])) return `${is[1]} is ${is[2] ? '' : 'not '}${is[3]}`;
+  return `not ${condition}`;
+}
+
+/** What a `must` line requires, as a condition; null when it cannot be said by rule. */
+function requirementOf(subject, predicate) {
+  const verbs = { be: 'is', have: 'has', hold: 'holds', wear: 'wears', see: 'can see', reach: 'can reach' };
+  const [verb, ...rest] = predicate.split(' ');
+  if (!verbs[verb] || (verb === 'be' && rest[0] === 'any') || / or /.test(predicate)) return null;
+  return [subject, verbs[verb], ...rest].join(' ');
+}
+
+const both = (guard, reason) => (guard === null ? reason : [guard, reason].map((one) => (isJoined(one, 'or') ? `(${one})` : one)).join(' and '));
+
+/**
+ * Turn each list of `must` and `refuse when` lines into clauses, one for each
+ * line and one for what the act does, whose `while` is the opposite of the
+ * last refusal (Rd4). A list in a topic row becomes rows on the same topic. In
+ * a `define action` block the lines of its body go into the last clause.
+ *
+ * Left for a person: `must be any`, a `must` with an `or`, a head with
+ * `, once` or `during`, and an `on every turn` clause.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteRequirements(text) {
+  const lines = text.split('\n');
+  const left = [];
+  let changed = 0;
+  const indentOf = (line) => line.match(/^[ \t]*/)[0].length;
+  const isBlank = (line) => line.trim() === '';
+  /** The condition under which a line refuses, and its phrase; undefined for another line, null for one a person rewrites. */
+  const refusalOf = (line) => {
+    const when = line.match(/^\s+refuse when (.+): *([\w-]+)\s*$/);
+    if (when) return { reason: when[1], phrase: when[2] };
+    const must = line.match(/^\s+((?:the|it|its)\b.*?) must (.+): *([\w-]+)\s*$/);
+    if (!must) return undefined;
+    const needed = requirementOf(must[1], must[2]);
+    return needed === null ? null : { reason: oppositeOf(needed), phrase: must[3] };
+  };
+  const out = [];
+  for (let at = 0; at < lines.length; at++) {
+    const head = lines[at];
+    const clause = head.match(/^(\s+)(on (?!every turn).+?)((?:, (?:once|(?:before|after) [\w-]+))*)\s*$/);
+    const row = head.match(/^(\s+)(about .+):\s*$/);
+    const action = head.match(/^(\s*)define action ([\w-]+)(?: while .*)?\s*$/);
+    const indent = indentOf(head);
+    if (!clause && !row && !action) { out.push(head); continue; }
+    let end = at + 1;
+    while (end < lines.length && (isBlank(lines[end]) || indentOf(lines[end]) > indent)) end++;
+    while (end > at + 1 && isBlank(lines[end - 1])) end--;
+    const body = lines.slice(at + 1, end);
+    const inner = body.length ? indentOf(body.find((line) => !isBlank(line)) ?? '') : 0;
+    const found = body.map((line) => (indentOf(line) === inner ? refusalOf(line) : undefined));
+    if (!found.some((one) => one !== undefined)) { out.push(head); continue; }
+    const [base, guard] = (clause ? clause[2] : row ? row[2] : `on the player ${action[2]}`).split(/ while (.*)/s);
+    if (found.includes(null) || (clause && (/once/.test(clause[3]) || / during /.test(base)))) {
+      left.push({ line: at + 1, text: head.trim() });
+      out.push(head);
+      continue;
+    }
+    const pad = ' '.repeat(action ? inner : indent);
+    const tail = clause ? clause[3] : row ? ':' : '';
+    const headFor = (reason) => `${pad}${base} while ${both(action ? null : guard ?? null, reason)}${tail}`;
+    const pieces = [];
+    const rest = [];
+    const kept = [];
+    let notes = [];
+    let last = null;
+    let inBody = false;
+    body.forEach((line, index) => {
+      const one = found[index];
+      if (one) {
+        pieces.push([...notes, headFor(one.reason), `${pad}  refuse ${one.phrase}`]);
+        notes = [];
+        last = one.reason;
+        changed++;
+        return;
+      }
+      if (/^\s*#/.test(line) && found.slice(index).some(Boolean)) { notes.push(action ? line : line.slice(Math.min(2, inner - indent))); return; }
+      if (action) {
+        if (indentOf(line) === inner && !isBlank(line)) inBody = !/^\s+(?:grammar|directions|phrases\b.*|score .*|refuse without .*|otherwise refuse .*|about .*|(?:the|a) \S+ (?:must be|takes|is) .*|on .*|after .*)\s*$/.test(line);
+        (inBody ? rest : kept).push(line);
+      } else rest.push(line);
+    });
+    const trim = (some) => { while (some.length && isBlank(some[0])) some.shift(); while (some.length && isBlank(some.at(-1))) some.pop(); return some; };
+    trim(rest); trim(kept);
+    if (rest.length) pieces.push([headFor(oppositeOf(last)), ...rest.map((line) => (action && !isBlank(line) ? `  ${line}` : line))]);
+    const between = row ? [] : [''];
+    const joined = pieces.flatMap((piece, index) => (index ? [...between, ...piece] : piece));
+    if (action) out.push(head, ...kept, '', ...joined);
+    else out.push(...joined);
+    at = end - 1;
+  }
+  return { text: out.join('\n'), changed, left };
+}
+
+/** The same for a test's source, where a list written inside one-line strings is left for a person. */
+function rewriteInlineRequirements(text) {
+  const done = rewriteRequirements(text);
+  done.text.split('\n').forEach((line, index) => {
+    if (/\brefuse when .+: ?[\w-]+/.test(line) || /\bmust (?:be|have|hold|wear|see|reach) [^.]*: [\w-]+/.test(line)) done.left.push({ line: index + 1, text: line.trim().slice(0, 140) });
+  });
+  return done;
+}
+
 /**
  * The rewrites, by name. Each says what it does to each kind of file; a kind it
  * leaves out is not touched. A phase of the plan adds its own here.
@@ -408,6 +530,11 @@ export const REWRITES = {
     chord: rewriteNames,
     guide: (text) => rewriteFences(text, rewriteNames),
     inline: rewriteNames,
+  },
+  requirements: {
+    chord: rewriteRequirements,
+    guide: (text) => rewriteFences(text, rewriteRequirements),
+    inline: rewriteInlineRequirements,
   },
 };
 

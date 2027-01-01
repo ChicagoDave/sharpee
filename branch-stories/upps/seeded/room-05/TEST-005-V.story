@@ -205,8 +205,8 @@ create a fold drive aka drive, fold, fold switch, red switch, switch
   The red-covered switch that wakes the Sparrow's fold drive. Route 7
   runs on it: Ceres is a long way to go the slow way.
 
-  on the player switching_on
-    the player must be in the flight couch: not-strapped-in
+  on the player switching_on while the player is not in the flight couch
+    refuse not-strapped-in
 
   after the player switching_on, once
     change the courier ship to underway
@@ -246,9 +246,11 @@ create an outer hatch aka hatch, outer door, wheel, slab, window
   one small window. What the window shows is whatever the Sparrow is
   passing through.
 
-  on the player opening
-    refuse when the courier ship is buttoned: hatch-in-dock
-    refuse when the courier ship is boarding: hatch-in-dock
+  on the player opening while the courier ship is buttoned
+    refuse hatch-in-dock
+
+  on the player opening while the courier ship is boarding
+    refuse hatch-in-dock
 
 create a pressure gauge aka gauge, dial
   a thing, singular, scenery

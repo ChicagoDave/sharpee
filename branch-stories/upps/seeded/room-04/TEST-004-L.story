@@ -206,7 +206,7 @@ create a fold drive aka drive, fold, fold switch, red switch, switch
   runs on it: Ceres is a long way to go the slow way.
 
   after the player switching_on, once
-    the player must be in the flight couch: not-strapped-in
+    refuse not-strapped-in
     change the courier ship to underway
     phrase fold-begins
 

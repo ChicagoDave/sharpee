@@ -49,63 +49,87 @@ define trait cue-slip
   data
     place: number
 
-  on the player putting
-    its place must be the cue board's pinned: out-of-order
+  on the player putting while its place is not the cue board's pinned
+    refuse out-of-order
 
   after the player putting
     raise the cue board's pinned by 1
     phrase slip-pinned
     phrase board-complete when running-order
 
-  on the player taking
-    refuse when it is in the cue board: leave-it-pinned
+  on the player taking while it is in the cue board
+    refuse leave-it-pinned
 
 ## Both halves of the maid's costume belong to Miss Quill until she lends them.
 
 define trait borrowed
-  on the player taking
-    refuse when Miss Quill is not told: quill-stops-you
+  on the player taking while Miss Quill is not told
+    refuse quill-stops-you
 
-  on the player wearing
-    refuse when Miss Quill is not told: quill-stops-you
+  on the player wearing while Miss Quill is not told
+    refuse quill-stops-you
 
-  on the player taking_off
-    refuse when the player is in the Stage and the house curtain is jammed: not-out-here
+  on the player taking_off while the player is in the Stage and the house curtain is jammed
+    refuse not-out-here
 
 define trait drinking-glass
   states: tainted, rinsed, filled
 
-  on the player comparing
-    refuse when it is rinsed: print-has-gone
-    refuse when it is filled: print-has-gone
+  on the player comparing while it is rinsed
+    refuse print-has-gone
+
+  on the player comparing while it is filled
+    refuse print-has-gone
+
+  on the player comparing while it is not filled
     phrase pink-does-not-match when the target is the pink stick
     phrase carmine-does-not-match when the target is the carmine stick
     phrase brick-matches when the target is the brick stick
     change the brick stick to matched when the target is the brick stick
 
-  on the player rinsing
-    the player must have it: pick-it-up-first
-    refuse when it is filled: already-filled
-    refuse when it is rinsed: already-rinsed
-    the player must be in the Dye Room: no-tap-here
-    the brick stick must be matched: evidence-first
+  on the player rinsing while not the player has it
+    refuse pick-it-up-first
+
+  on the player rinsing while it is filled
+    refuse already-filled
+
+  on the player rinsing while it is rinsed
+    refuse already-rinsed
+
+  on the player rinsing while the player is not in the Dye Room
+    refuse no-tap-here
+
+  on the player rinsing while the brick stick is not matched
+    refuse evidence-first
+
+  on the player rinsing while the brick stick is matched
     change it to rinsed
     phrase glass-rinsed
 
-  on the player filling
-    the player must have it: pick-it-up-first
-    refuse when it is tainted: dregs-still-in-it
-    refuse when it is filled: already-filled
-    the player must reach the decanter: nothing-to-pour
+  on the player filling while not the player has it
+    refuse pick-it-up-first
+
+  on the player filling while it is tainted
+    refuse dregs-still-in-it
+
+  on the player filling while it is filled
+    refuse already-filled
+
+  on the player filling while not the player can reach the decanter
+    refuse nothing-to-pour
+
+  on the player filling while the player can reach the decanter
     change it to filled
     phrase glass-filled
 
 ## A stick of paint is only ever tried against the thumbprint on the glass.
 
 define trait greasepaint
-  on the player comparing
-    the player must have the wine glass: nothing-to-match
-    the wine glass must be tainted: print-has-gone
+  on the player comparing while not the player has the wine glass
+    refuse nothing-to-match
+
+  on the player comparing while the wine glass is not tainted
+    refuse print-has-gone
 
 ## What the case rests on is not to be handed about.
 
@@ -150,10 +174,16 @@ define trait heavy-conscience
 define trait late-lamented
   states: mourned, toasted
 
-  on the player toasting
-    the story must be gathered: nobody-to-drink-with
-    the wine glass must be filled: nothing-to-drink
-    refuse when it is toasted: toasted-already
+  on the player toasting while the story is not gathered
+    refuse nobody-to-drink-with
+
+  on the player toasting while the wine glass is not filled
+    refuse nothing-to-drink
+
+  on the player toasting while it is toasted
+    refuse toasted-already
+
+  on the player toasting while it is not toasted
     change it to toasted
     phrase toast-proposed
 
@@ -228,10 +258,18 @@ define action accusing
     name the suspect
     tell pomfret it was the suspect
   the suspect must be remembered
-  the suspect must be a person: accuse-the-furniture
-  the player must see Mr Pomfret: nobody-to-tell
-  the cue board's pinned must be 4: not-on-the-sheet
-  phrase finger-on-the-board
+
+  on the player accusing while the suspect is not a person
+    refuse accuse-the-furniture
+
+  on the player accusing while not the player can see Mr Pomfret
+    refuse nobody-to-tell
+
+  on the player accusing while the cue board's pinned is not 4
+    refuse not-on-the-sheet
+
+  on the player accusing while the cue board's pinned is 4
+    phrase finger-on-the-board
 
 extend action putting
   grammar
@@ -524,9 +562,13 @@ create a wine glass aka glass
   phrase detail while the wine glass is filled:
     It is full of cold tea, and looks exactly like sherry.
 
-  on the player drinking
-    refuse when the wine glass is tainted: drink-poison
-    refuse when the wine glass is filled: keep-it-for-him
+  on the player drinking while the wine glass is tainted
+    refuse drink-poison
+
+  on the player drinking while the wine glass is filled
+    refuse keep-it-for-him
+
+  on the player drinking while the wine glass is not filled
     refuse nothing-in-it
 
 create a pink stick aka pink greasepaint, pink paint
@@ -554,8 +596,8 @@ create a brick stick aka brick greasepaint, brick paint
 
   A stick of greasepaint, number nine brick. It makes a man look as if he had been in India.
 
-  on the player taking
-    refuse when Roland Thane is here: not-my-paint
+  on the player taking while Roland Thane is here
+    refuse not-my-paint
 
   after the player comparing
     change the brick stick to matched
@@ -976,12 +1018,20 @@ create Roland Thane
     active when gathered
     say roland-protests to the player
 
-  on the player giving the wine glass
-    the story must be gathered: roland-not-here
-    the wine glass must be filled: that-would-make-two
-    refuse when Roland Thane is stiff: roland-too-stiff
-    refuse when Roland Thane is cool: roland-declines
-    refuse when Helena Marchant is mourned: roland-wants-a-reason
+  on the player giving the wine glass while the story is not gathered
+    refuse roland-not-here
+
+  on the player giving the wine glass while the wine glass is not filled
+    refuse that-would-make-two
+
+  on the player giving the wine glass while Roland Thane is stiff
+    refuse roland-too-stiff
+
+  on the player giving the wine glass while Roland Thane is cool
+    refuse roland-declines
+
+  on the player giving the wine glass while Helena Marchant is mourned
+    refuse roland-wants-a-reason
 
   after the player giving the wine glass
     change the story to unmasked
@@ -1106,8 +1156,9 @@ define exchange is-she-dead for Miss Quill
     phrase quill-sniffs
 
 define topics for Miss Quill
-  about "the costume", "the dress", "the cap", "the maid", "helena", "helena marchant", "the murder":
-    refuse when Miss Quill is told: quill-on-helena
+  about "the costume", "the dress", "the cap", "the maid", "helena", "helena marchant", "the murder" while Miss Quill is told:
+    refuse quill-on-helena
+  about "the costume", "the dress", "the cap", "the maid", "helena", "helena marchant", "the murder" while Miss Quill is not told:
     phrase quill-asks-again
     then asks is-she-dead
   about "roland", "roland thane": phrase quill-roland

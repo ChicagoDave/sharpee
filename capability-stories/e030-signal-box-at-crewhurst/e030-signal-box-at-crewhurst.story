@@ -86,7 +86,6 @@ define action ringing
     send the code
     tap out the code
   the code is a topic
-  refuse when the player is not in the Operating Floor: no-tapper
   about "1", "one", "1 beat", "one beat":
     phrase marl-offers when quiet
     phrase marl-present when not quiet
@@ -143,6 +142,9 @@ define action ringing
   about "bell", "block bell", "tapper", "code":
     phrase how-to-ring
   otherwise refuse code-silent
+
+  on the player ringing while the player is not in the Operating Floor
+    refuse no-tapper
 
 define condition nothing-to-give-clear: not goods-in and not branch-in and not branch-away and not (the runaway wagon is sanded and the express is held)
 
@@ -228,14 +230,18 @@ define action oiling
     oil or grease or lubricate the target with the tool
   the tool is an instrument
   the target must be reachable
-  the player must have the oil can: nothing-to-oil-with
   otherwise refuse needs-no-oil
+
+  on the player oiling while not the player has the oil can
+    refuse nothing-to-oil-with
 
 define trait bearing
   states: dry, oiled
 
-  on the player oiling
-    refuse when it is oiled: oiled-already
+  on the player oiling while it is oiled
+    refuse oiled-already
+
+  on the player oiling while it is not oiled
     change it to oiled
     phrase slide-takes-oil
 
@@ -266,8 +272,10 @@ define action apologising
   otherwise refuse no-offence
 
 define trait touchy
-  on the player apologising
-    refuse when it is not offended: no-offence
+  on the player apologising while it is not offended
+    refuse no-offence
+
+  on the player apologising while it is offended
     change it to distant
     change mood to calm
     phrase trask-forgives
@@ -280,8 +288,10 @@ extend action attacking
 define trait sealed
   states: intact, parted
 
-  on the player attacking
-    refuse when it is parted: seal-gone
+  on the player attacking while it is parted
+    refuse seal-gone
+
+  on the player attacking while it is not parted
     change it to parted
     phrase seal-parts
 
@@ -548,19 +558,27 @@ create an express lever aka lever 1, 1, lever one, express signal
   Painted red. The plate says: 1, EXPRESS SIGNAL. 8 TO BE PULLED. 4 AND 6
   TO BE NORMAL.
 
-  on the player pulling
-    refuse when the express lever is reversed: already-reversed
-    refuse when express-not-given: no-train-given
-    the gate lever must be reversed: held-by-the-gates
-    the loop lever must be normal: held-by-the-loop
-    the junction lever must be normal: held-by-the-junction
+  on the player pulling while the express lever is reversed
+    refuse already-reversed
+
+  on the player pulling while express-not-given
+    refuse no-train-given
+
+  on the player pulling while the gate lever is not reversed
+    refuse held-by-the-gates
+
+  on the player pulling while the loop lever is not normal
+    refuse held-by-the-loop
+
+  on the player pulling while the junction lever is not normal
+    refuse held-by-the-junction
 
   after the player pulling
     phrase express-pulled-off-early when the express is coming
     win the-road-is-clear when the express is freed
 
-  on the player pushing
-    refuse when the express lever is normal: already-normal
+  on the player pushing while the express lever is normal
+    refuse already-normal
 
 create a goods lever aka lever 2, 2, lever two of levers two, goods signal
   a thing, singular, scenery, pullable, pushable, lever with plate 2
@@ -568,18 +586,24 @@ create a goods lever aka lever 2, 2, lever two of levers two, goods signal
 
   Painted red. The plate says: 2, GOODS SIGNAL. 8 AND 5 TO BE PULLED.
 
-  on the player pulling
-    refuse when the goods lever is reversed: already-reversed
-    the gate lever must be reversed: held-by-the-gates
-    the bolt lever must be reversed: held-for-want-of-the-bolt
-    refuse when the story is not goods-taken: no-train-given
+  on the player pulling while the goods lever is reversed
+    refuse already-reversed
+
+  on the player pulling while the gate lever is not reversed
+    refuse held-by-the-gates
+
+  on the player pulling while the bolt lever is not reversed
+    refuse held-for-want-of-the-bolt
+
+  on the player pulling while the story is not goods-taken
+    refuse no-train-given
 
   after the player pulling
     change the story to goods-coming
     start drawing-in
 
-  on the player pushing
-    refuse when the goods lever is normal: already-normal
+  on the player pushing while the goods lever is normal
+    refuse already-normal
 
 create a branch lever aka lever 3, 3, lever three, branch signal
   a thing, singular, scenery, pullable, pushable, lever with plate 3
@@ -587,17 +611,21 @@ create a branch lever aka lever 3, 3, lever three, branch signal
 
   Painted red. The plate says: 3, BRANCH SIGNAL. 6 TO BE PULLED.
 
-  on the player pulling
-    refuse when the branch lever is reversed: already-reversed
-    the junction lever must be reversed: held-for-want-of-the-junction
-    refuse when the story is not branch-taken: no-train-given
+  on the player pulling while the branch lever is reversed
+    refuse already-reversed
+
+  on the player pulling while the junction lever is not reversed
+    refuse held-for-want-of-the-junction
+
+  on the player pulling while the story is not branch-taken
+    refuse no-train-given
 
   after the player pulling
     change the story to branch-coming
     start running-in
 
-  on the player pushing
-    refuse when the branch lever is normal: already-normal
+  on the player pushing while the branch lever is normal
+    refuse already-normal
 
 create a loop lever aka lever 4, 4, lever four, loop points
   a thing, singular, scenery, pullable, pushable, lever with plate 4
@@ -605,13 +633,17 @@ create a loop lever aka lever 4, 4, lever four, loop points
 
   Painted black. The plate says: 4, LOOP POINTS. 5 AND 1 TO BE NORMAL.
 
-  on the player pulling
-    refuse when the loop lever is reversed: already-reversed
-    the express lever must be normal: held-by-the-express
+  on the player pulling while the loop lever is reversed
+    refuse already-reversed
 
-  on the player pushing
-    refuse when the loop lever is normal: already-normal
-    the bolt lever must be normal: held-by-the-bolt
+  on the player pulling while the express lever is not normal
+    refuse held-by-the-express
+
+  on the player pushing while the loop lever is normal
+    refuse already-normal
+
+  on the player pushing while the bolt lever is not normal
+    refuse held-by-the-bolt
 
 create a bolt lever aka lever 5, 5, lever five, loop bolt
   a thing, singular, scenery, pullable, pushable, lever with plate 5
@@ -619,14 +651,20 @@ create a bolt lever aka lever 5, 5, lever five, loop bolt
 
   Painted blue. The plate says: 5, LOOP BOLT. 4 TO BE PULLED.
 
-  on the player pulling
-    refuse when the bolt lever is reversed: already-reversed
-    the loop lever must be reversed: held-for-want-of-the-loop
+  on the player pulling while the bolt lever is reversed
+    refuse already-reversed
 
-  on the player pushing
-    refuse when the bolt lever is normal: already-normal
-    the goods lever must be normal: held-by-the-goods
-    refuse when goods-coming: train-on-the-points
+  on the player pulling while the loop lever is not reversed
+    refuse held-for-want-of-the-loop
+
+  on the player pushing while the bolt lever is normal
+    refuse already-normal
+
+  on the player pushing while the goods lever is not normal
+    refuse held-by-the-goods
+
+  on the player pushing while goods-coming
+    refuse train-on-the-points
 
 create a junction lever aka lever 6, 6, lever six of levers six, junction points
   a thing, singular, scenery, pullable, pushable, stiff-looking, lever with plate 6
@@ -634,15 +672,23 @@ create a junction lever aka lever 6, 6, lever six of levers six, junction points
 
   Painted black. The plate says: 6, JUNCTION POINTS. 1 AND 3 TO BE NORMAL.
 
-  on the player pulling
-    refuse when the junction lever is reversed: already-reversed
-    the express lever must be normal: held-by-the-express
-    refuse when the rusty slide is dry: junction-stiff
+  on the player pulling while the junction lever is reversed
+    refuse already-reversed
 
-  on the player pushing
-    refuse when the junction lever is normal: already-normal
-    the branch lever must be normal: held-by-the-branch
-    refuse when branch-coming: train-on-the-points
+  on the player pulling while the express lever is not normal
+    refuse held-by-the-express
+
+  on the player pulling while the rusty slide is dry
+    refuse junction-stiff
+
+  on the player pushing while the junction lever is normal
+    refuse already-normal
+
+  on the player pushing while the branch lever is not normal
+    refuse held-by-the-branch
+
+  on the player pushing while branch-coming
+    refuse train-on-the-points
 
 create a drag lever aka lever 7, 7, lever seven, sand drag points
   a thing, singular, scenery, pullable, pushable, lever with plate 7
@@ -651,16 +697,20 @@ create a drag lever aka lever 7, 7, lever seven, sand drag points
   Painted black, with a white band. The plate says: 7, SAND DRAG POINTS.
   LOCKED BY THE QUARRY LINE.
 
-  on the player pulling
-    refuse when the drag lever is reversed: already-reversed
-    the lever lock must be open: held-by-the-quarry-line
+  on the player pulling while the drag lever is reversed
+    refuse already-reversed
+
+  on the player pulling while the lever lock is not open
+    refuse held-by-the-quarry-line
 
   after the player pulling
     phrase drag-set
 
-  on the player pushing
-    refuse when the drag lever is normal: already-normal
-    refuse when the runaway wagon is running: leave-the-drag
+  on the player pushing while the drag lever is normal
+    refuse already-normal
+
+  on the player pushing while the runaway wagon is running
+    refuse leave-the-drag
 
 create a gate lever aka lever 8, 8, lever eight, crossing gates lever
   a thing, singular, scenery, pullable, pushable, lever with plate 8
@@ -668,14 +718,20 @@ create a gate lever aka lever 8, 8, lever eight, crossing gates lever
 
   Painted brown. The plate says: 8, CROSSING GATES. 1 AND 2 TO BE NORMAL.
 
-  on the player pulling
-    refuse when the gate lever is reversed: already-reversed
+  on the player pulling while the gate lever is reversed
+    refuse already-reversed
 
-  on the player pushing
-    refuse when the gate lever is normal: already-normal
-    the express lever must be normal: held-by-the-express
-    the goods lever must be normal: held-by-the-goods
-    refuse when goods-coming: train-on-the-points
+  on the player pushing while the gate lever is normal
+    refuse already-normal
+
+  on the player pushing while the express lever is not normal
+    refuse held-by-the-express
+
+  on the player pushing while the goods lever is not normal
+    refuse held-by-the-goods
+
+  on the player pushing while goods-coming
+    refuse train-on-the-points
 
 create a block bell aka bell
   a thing, singular, scenery
@@ -818,9 +874,11 @@ create a locking pin aka pin
 
   A steel pin as long as your hand, with a ring in its head.
 
-  on the player taking
-    refuse when the lead seal is intact: seal-in-the-way
-    refuse when the lever lock is magnetised: magnet-grips
+  on the player taking while the lead seal is intact
+    refuse seal-in-the-way
+
+  on the player taking while the lever lock is magnetised
+    refuse magnet-grips
 
   on the player pulling
     phrase draw-it-out
@@ -937,8 +995,8 @@ create a trolley aka hand trolley, platelayers' trolley
   Four small wheels, a deck of planks, and a see-saw handle to pump it
   along by. The platelayers cross the viaduct on it.
 
-  on the player exiting
-    refuse when the player is in the Viaduct: nowhere-to-stand
+  on the player exiting while the player is in the Viaduct
+    refuse nowhere-to-stand
 
 ## What the notice says.
 

@@ -1,8 +1,7 @@
-## A dedicated fixture for GH #549 Phase 4: a `define action` whose `must`
-## line is written before its `refuse when` line. The loader runs the
-## refusal ladder first, so the `must` refusal fires only once `the stove
-## is cold` fails — a two-valued declared state, written as `hot`. Not
-## story content.
+## A dedicated fixture for GH #549 Phase 4 and fault 40: a `define action`
+## with two reasons to fail. They are asked in the order they are written, so
+## being in the wrong place is told before the cold stove is. Not story
+## content.
 
 story
   title: Derived Must Order
@@ -31,9 +30,15 @@ create a stove
 define action bathing
   grammar
     bathe
-  the player must be in the Bath: nowhere-to-bathe
-  refuse when the stove is cold: water-cold
-  phrase the-bath
+
+  on the player bathing while the player is not in the Bath
+    refuse nowhere-to-bathe
+
+  on the player bathing while the stove is cold
+    refuse water-cold
+
+  on the player bathing while the stove is not cold
+    phrase the-bath
 
 define phrase nowhere-to-bathe
   Not here.

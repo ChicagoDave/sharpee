@@ -44,15 +44,21 @@ create a gate
 
   A gate.
 
-  on the player examining
-    refuse when the player is in the Grounds: gate-from-inside
+  on the player examining while the player is in the Grounds
+    refuse gate-from-inside
+
+  on the player examining while the player is not in the Grounds
     phrase gate-from-outside
 
 define action whistling
   grammar
     whistle
-  refuse when the player is in the Grounds: hush
-  phrase whistle-free
+
+  on the player whistling while the player is in the Grounds
+    refuse hush
+
+  on the player whistling while the player is not in the Grounds
+    phrase whistle-free
 
 define phrase gate-from-inside
   Iron bars, seen from the wrong side.

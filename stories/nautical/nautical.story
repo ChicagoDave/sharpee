@@ -21,9 +21,6 @@ define action sailing
     fore
     aft
   refuse without direction: sail-where
-  refuse when the direction is aft: no-aft
-  phrase sailed
-
   phrases en-US
     sail-where:
       Sail which way?
@@ -31,6 +28,12 @@ define action sailing
       The boom slams across — never aft, not in this wind.
     sailed:
       You lean on the tiller and the sloop swings {the direction}.
+
+  on the player sailing while the direction is aft
+    refuse no-aft
+
+  on the player sailing while the direction is not aft
+    phrase sailed
 
 create the Cockpit
   a room

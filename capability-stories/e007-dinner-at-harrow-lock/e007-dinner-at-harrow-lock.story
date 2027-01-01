@@ -146,13 +146,17 @@ define action accusing
   otherwise refuse not-a-suspect
 
 define trait blameless
-  on the player accusing
-    the story must be gathered: not-gathered
+  on the player accusing while the story is not gathered
+    refuse not-gathered
+
+  on the player accusing while the story is gathered
     lose wrong-launch
 
 define trait culprit
-  on the player accusing
-    the story must be gathered: not-gathered
+  on the player accusing while the story is not gathered
+    refuse not-gathered
+
+  on the player accusing while the story is gathered
     win the-fog-lifts when case-complete
     phrase amory-unpicks when not case-complete
 
@@ -363,9 +367,13 @@ create a last sighting
 define trait skittish
   states: frightened, warmed, heartened, calm
 
-  on the player reassuring
-    refuse when it is calm: jory-is-calm
-    refuse when it is heartened: jory-needs-warmth
+  on the player reassuring while it is calm
+    refuse jory-is-calm
+
+  on the player reassuring while it is heartened
+    refuse jory-needs-warmth
+
+  on the player reassuring while it is not heartened
     phrase jory-heartened when it is frightened
     phrase jory-calms when it is warmed
     change it to calm when it is warmed
@@ -396,9 +404,13 @@ create Jory aka boy, lad, lock boy
       move Jory to the Stable when Jory is not calm
     phrase jory-said-it when Jory is calm
 
-  on the player giving the tin mug
-    the tin mug must be filled: jory-empty-mug
-    refuse when the tin mug's heat is 0: jory-cold-mug
+  on the player giving the tin mug while the tin mug is not filled
+    refuse jory-empty-mug
+
+  on the player giving the tin mug while the tin mug's heat is 0
+    refuse jory-cold-mug
+
+  on the player giving the tin mug while the tin mug's heat is not 0
     phrase jory-warmed when Jory is frightened
     phrase jory-calms when Jory is heartened
     change Jory to calm when Jory is heartened
@@ -411,9 +423,13 @@ create Jory aka boy, lad, lock boy
 ## ---- Cocoa ----
 
 define trait fillable
-  on the player filling
-    the player must be in the Kitchen: no-cocoa-here
-    the player must hold the tin mug: mug-not-held
+  on the player filling while the player is not in the Kitchen
+    refuse no-cocoa-here
+
+  on the player filling while not the player holds the tin mug
+    refuse mug-not-held
+
+  on the player filling while the player holds the tin mug
     change it to filled
     set the tin mug's heat to 16
     phrase mug-filled

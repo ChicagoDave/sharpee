@@ -100,18 +100,30 @@ define trait sovereign
     change the queen to withdrawn when the queen is offended and not the queen has the wooden top
     change the queen to warmed when the queen is offended and the queen has the wooden top
 
-  on the player ordering
-    refuse when the queen is coming: queen-already-coming
+  on the player ordering while the queen is coming
+    refuse queen-already-coming
+
+  on the player ordering while the queen is not coming
     change the queen to offended
     change mood to angry
     phrase queen-affronted
 
-  on the player inviting
-    refuse when the queen is coming: queen-already-coming
-    refuse when the queen is offended: queen-turned-away
-    refuse when the queen is withdrawn: queen-elsewhere
-    the moth hanging must be drawn: queen-asks-where
-    the player must have the oath: queen-asks-what
+  on the player inviting while the queen is coming
+    refuse queen-already-coming
+
+  on the player inviting while the queen is offended
+    refuse queen-turned-away
+
+  on the player inviting while the queen is withdrawn
+    refuse queen-elsewhere
+
+  on the player inviting while the moth hanging is not drawn
+    refuse queen-asks-where
+
+  on the player inviting while not the player has the oath
+    refuse queen-asks-what
+
+  on the player inviting while the player has the oath
     change the queen to coming
     phrase queen-rises
 
@@ -414,11 +426,13 @@ create a listening door aka door, bronze ears, ears
 
   Bronze, and covered from top to bottom with small bronze ears.
 
-  on the player opening
-    refuse when the listening door is closed: door-is-listening
+  on the player opening while the listening door is closed
+    refuse door-is-listening
 
-  on the player closing
-    refuse when the listening door is closed: door-already
+  on the player closing while the listening door is closed
+    refuse door-already
+
+  on the player closing while the listening door is not closed
     refuse door-stays
 
 create the Mirror Court
@@ -536,8 +550,8 @@ create a small bead
 
   A bead of white glass. Held to the ear, it says [voice:I give my word.]
 
-  on the player taking
-    refuse when the small bead is in the oath frame: bead-holds
+  on the player taking while the small bead is in the oath frame
+    refuse bead-holds
 
   on the player putting the oath frame
     phrase first-notch
@@ -701,9 +715,13 @@ create a moth hanging aka moth
   A moth with its wings spread, sewn in white on white. Of the three it
   is the only creature that makes no noise.
 
-  on the player searching, pulling
-    refuse when the moth hanging is ordinary: moth-plaster
-    refuse when the moth hanging is drawn: moth-already
+  on the player searching, pulling while the moth hanging is ordinary
+    refuse moth-plaster
+
+  on the player searching, pulling while the moth hanging is drawn
+    refuse moth-already
+
+  on the player searching, pulling while the moth hanging is not drawn
     change the moth hanging to drawn
     award stillness-found
     phrase moth-opens
@@ -735,8 +753,10 @@ create a grey bead
   A bead of river-grey glass. Held to the ear, it says [voice:as long as the
   river runs.] The queen must have hidden it here herself.
 
-  on the player putting the oath frame
-    the green bead must be in the oath frame: grey-rolls-out
+  on the player putting the oath frame while the green bead is not in the oath frame
+    refuse grey-rolls-out
+
+  on the player putting the oath frame while the green bead is in the oath frame
     phrase third-notch
 
   after the player putting the oath frame
@@ -753,11 +773,13 @@ create a green bead
   A bead of green glass. Held to the ear, it says [voice:that the river gates
   shall stand open.]
 
-  on the player taking
-    refuse when the green bead is in the oath frame: bead-holds
+  on the player taking while the green bead is in the oath frame
+    refuse bead-holds
 
-  on the player putting the oath frame
-    the small bead must be in the oath frame: green-rolls-out
+  on the player putting the oath frame while the small bead is not in the oath frame
+    refuse green-rolls-out
+
+  on the player putting the oath frame while the small bead is in the oath frame
     phrase second-notch
 
   after the player putting the oath frame
@@ -769,9 +791,13 @@ create an oath aka rod, glass rod
   One rod of glass, white and green and grey. Held to the ear, it says the
   whole of it in a queen's voice, at three different ages.
 
-  on the player giving to the queen
-    refuse when the queen is in the Throne Room: oath-not-here
-    the queen must be in the Still Room: oath-not-yet
+  on the player giving to the queen while the queen is in the Throne Room
+    refuse oath-not-here
+
+  on the player giving to the queen while the queen is not in the Still Room
+    refuse oath-not-yet
+
+  on the player giving to the queen while the queen is in the Still Room
     phrase oath-taken-up
 
   after the player giving to the queen
@@ -866,8 +892,10 @@ create the queen aka her majesty, majesty
   on the player talking
     phrase queen-no-words
 
-  on the player giving the wooden top
-    refuse when the queen is offended: queen-wont-look
+  on the player giving the wooden top while the queen is offended
+    refuse queen-wont-look
+
+  on the player giving the wooden top while the queen is not offended
     phrase queen-takes-top
 
   after the player giving the wooden top
@@ -924,8 +952,9 @@ create Lord Vesper aka vesper, lord
     phrase vesper-tastes
 
 define topics for Lord Vesper
-  about "promises", "promise", "queen's promises", "bead", "beads", "price", "trade", "jars", "gates":
-    refuse when Lord Vesper is paid: vesper-paid-already
+  about "promises", "promise", "queen's promises", "bead", "beads", "price", "trade", "jars", "gates" while Lord Vesper is paid:
+    refuse vesper-paid-already
+  about "promises", "promise", "queen's promises", "bead", "beads", "price", "trade", "jars", "gates" while Lord Vesper is not paid:
     phrase vesper-names-price
     then asks the-price
   about "secret", "secrets", "my secret", "instructions", "army", "no army":
@@ -939,8 +968,9 @@ define topics for Lord Vesper
     phrase vesper-on-queen
   about "ninian", "page":
     phrase vesper-on-ninian
-  about "oath", "sale", "terms":
-    the player must have the oath: vesper-no-oath
+  about "oath", "sale", "terms" while not the player has the oath:
+    refuse vesper-no-oath
+  about "oath", "sale", "terms" while the player has the oath:
     phrase vesper-bids
     then asks the-sale
 

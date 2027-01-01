@@ -101,8 +101,8 @@ define sound tone-sings
 define trait farm-gate
   states, reversible: untried, shut-behind
 
-  on the player opening
-    refuse when Tam is barring: tam-reaches-over
+  on the player opening while Tam is barring
+    refuse tam-reaches-over
 
   after the player closing
     change it to shut-behind
@@ -116,15 +116,21 @@ define trait buried-signal
     find: entity
   states: loaded, dug
 
-  on the player digging
-    refuse when it is dug: already-dug
-    the player must have the trowel: need-trowel
+  on the player digging while it is dug
+    refuse already-dug
+
+  on the player digging while not the player has the trowel
+    refuse need-trowel
+
+  on the player digging while the player has the trowel
     change it to dug
     move its find to the player
     phrase furrow-yields
 
-  on the player sweeping-over
-    refuse when it is dug: hole-is-quiet
+  on the player sweeping-over while it is dug
+    refuse hole-is-quiet
+
+  on the player sweeping-over while it is not dug
     phrase signal-noise
     phrase noise-means-nothing when not the newcomer knows the tones
     phrase signal-meaning when the newcomer knows the tones
@@ -157,43 +163,61 @@ define action sweeping
     sweep around
     sweep with [the] detector
     detect
-  the player must have the detector: need-detector
-  phrase sweep-drains when not the player is in Long Acre and not the player is in Withy Bottom
-  phrase sweep-ridge when the player is in the Ridge
-  phrase sweep-stubble when the player is in Long Acre and not the player is in the Ridge
-  phrase too-deep when the player is in Withy Bottom and the detector is shallow
-  phrase hum-is-low when the player is in the Gate End and the detector is deep
-  play sound tone-low when the player is in the Gate End and the detector is deep
-  phrase hum-climbs when one-room-off and the detector is deep
-  play sound tone-fair when one-room-off and the detector is deep
-  phrase hum-sags when the player is in the Willows and the detector is deep
-  play sound tone-falling when the player is in the Willows and the detector is deep
-  phrase detector-sings when over-the-cup
-  play sound tone-sings when over-the-cup
-  phrase hole-is-quiet when the player is in the Hummock and the silver cup is not buried
+
+  on the player sweeping while not the player has the detector
+    refuse need-detector
+
+  on the player sweeping while the player has the detector
+    phrase sweep-drains when not the player is in Long Acre and not the player is in Withy Bottom
+    phrase sweep-ridge when the player is in the Ridge
+    phrase sweep-stubble when the player is in Long Acre and not the player is in the Ridge
+    phrase too-deep when the player is in Withy Bottom and the detector is shallow
+    phrase hum-is-low when the player is in the Gate End and the detector is deep
+    play sound tone-low when the player is in the Gate End and the detector is deep
+    phrase hum-climbs when one-room-off and the detector is deep
+    play sound tone-fair when one-room-off and the detector is deep
+    phrase hum-sags when the player is in the Willows and the detector is deep
+    play sound tone-falling when the player is in the Willows and the detector is deep
+    phrase detector-sings when over-the-cup
+    play sound tone-sings when over-the-cup
+    phrase hole-is-quiet when the player is in the Hummock and the silver cup is not buried
 
 define action sweeping-over
   grammar
     sweep [over] the target
     scan the target
   the target must be reachable
-  the player must have the detector: need-detector
   otherwise refuse sweep-nothing-there
+
+  on the player sweeping-over while not the player has the detector
+    refuse need-detector
 
 define action digging-down
   grammar
     dig [here]
     dig [a] hole
     dig with [the] trowel
-  the player must have the trowel: need-trowel
-  refuse when the player is in Long Acre: which-furrow
-  the player must be in the Withy Bottom: not-here
-  refuse when the player is in the Hummock and the detector is shallow: where-to-start
-  refuse when the silver cup is not buried: nothing-more
-  phrase wet-hole when not the player is in the Hummock
-  move the silver cup to the player when over-the-cup
-  phrase you-dig-it-up when over-the-cup
-  change the silver cup to found-by-you when over-the-cup
+
+  on the player digging-down while not the player has the trowel
+    refuse need-trowel
+
+  on the player digging-down while the player is in Long Acre
+    refuse which-furrow
+
+  on the player digging-down while the player is not in the Withy Bottom
+    refuse not-here
+
+  on the player digging-down while the player is in the Hummock and the detector is shallow
+    refuse where-to-start
+
+  on the player digging-down while the silver cup is not buried
+    refuse nothing-more
+
+  on the player digging-down while the silver cup is buried
+    phrase wet-hole when not the player is in the Hummock
+    move the silver cup to the player when over-the-cup
+    phrase you-dig-it-up when over-the-cup
+    change the silver cup to found-by-you when over-the-cup
 
 define action accusing
   grammar
@@ -211,8 +235,10 @@ define action fitting
   otherwise refuse will-not-fit
 
 define trait screw-on
-  on the player fitting, tying
-    the player must have the detector: need-detector
+  on the player fitting, tying while not the player has the detector
+    refuse need-detector
+
+  on the player fitting, tying while the player has the detector
     change the detector to deep
     remove it
     phrase coil-fitted
@@ -390,10 +416,14 @@ create a steel cupboard aka cupboard
   a falling-out in 1994 and this was the settlement: three members, a key
   each.
 
-  on the player opening
-    the top lock must be unlocked: top-lock-holds
-    the middle lock must be unlocked: middle-lock-holds
-    the bottom lock must be unlocked: bottom-lock-holds
+  on the player opening while the top lock is not unlocked
+    refuse top-lock-holds
+
+  on the player opening while the middle lock is not unlocked
+    refuse middle-lock-holds
+
+  on the player opening while the bottom lock is not unlocked
+    refuse bottom-lock-holds
 
   on the player unlocking
     refuse which-lock
@@ -900,11 +930,17 @@ create a trowel
 
   New, and far too shiny.
 
-  on the player giving to Gwyn
-    the Gwyn must be coming: gwyn-no-trowel
-    the player must be in the Hummock: gwyn-not-yet
-    the detector must be deep: gwyn-not-yet
-    the silver cup must be buried: nothing-more
+  on the player giving to Gwyn while the Gwyn is not coming
+    refuse gwyn-no-trowel
+
+  on the player giving to Gwyn while the player is not in the Hummock
+    refuse gwyn-not-yet
+
+  on the player giving to Gwyn while the detector is not deep
+    refuse gwyn-not-yet
+
+  on the player giving to Gwyn while the silver cup is not buried
+    refuse nothing-more
 
   after the player giving to Gwyn
     change the silver cup to found-by-gwyn

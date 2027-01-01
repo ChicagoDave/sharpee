@@ -39,19 +39,23 @@ define browser classes
 
 ## The player has reason to doubt a group of signs once the player has looked at the column that teaches its rule.
 
-define condition taught-sign: it is a sign-group and the player has examined its lesson
-
 define trait misspelt
 
 define trait sign-group
   data
     lesson: entity
 
-  on the player marking
-    the player must have the pen: need-pen
-    refuse when the tracing is marked: ring-drawn
-    it must be any taught-sign: no-reason-yet
-    it must be a misspelt: sound-spelling
+  on the player marking while not the player has the pen
+    refuse need-pen
+
+  on the player marking while the tracing is marked
+    refuse ring-drawn
+
+  on the player marking while not the player has examined its lesson
+    refuse no-reason-yet
+
+  on the player marking while it is not a misspelt
+    refuse sound-spelling
 
 define action marking
   grammar
@@ -68,9 +72,13 @@ define trait chemical
   data
     turn: number
 
-  on the player adding
-    refuse when the dish is spoiled: bath-already-ruined
-    refuse when developer-ready: bath-already-right
+  on the player adding while the dish is spoiled
+    refuse bath-already-ruined
+
+  on the player adding while developer-ready
+    refuse bath-already-right
+
+  on the player adding while not developer-ready
     change the dish to spoiled when the dish's stage is not its turn
     move the mess of brown muck to the dish when the dish is spoiled
     phrase bath-ruined when the dish is spoiled
@@ -81,10 +89,16 @@ define trait chemical
     phrase bath-right when developer-ready
 
 define trait water-carrier
-  on the player adding
-    refuse when the jug is empty: jug-is-empty
-    refuse when the dish is spoiled: bath-already-ruined
-    refuse when developer-ready: bath-already-right
+  on the player adding while the jug is empty
+    refuse jug-is-empty
+
+  on the player adding while the dish is spoiled
+    refuse bath-already-ruined
+
+  on the player adding while developer-ready
+    refuse bath-already-right
+
+  on the player adding while not developer-ready
     change the dish to spoiled when the jug is gritty or the dish's stage is not 0
     move the mess of brown muck to the dish when the dish is spoiled
     phrase bath-ruined when the dish is spoiled
@@ -98,8 +112,10 @@ define action adding
     add the stuff to [the] dish
     pour or tip or mix the stuff in or into [the] dish
   the stuff must be reachable
-  the player must be in the Darkroom: nowhere-to-pour
   otherwise refuse not-in-the-dish
+
+  on the player adding while the player is not in the Darkroom
+    refuse nowhere-to-pour
 
 ## Things the player will need again are not given away.
 
@@ -108,16 +124,24 @@ define trait keepsake
     refuse not-giving
 
 define trait clear-water
-  on the player drawing
-    the player must have the jug: need-jug
-    the jug must be empty: jug-is-full
+  on the player drawing while not the player has the jug
+    refuse need-jug
+
+  on the player drawing while the jug is not empty
+    refuse jug-is-full
+
+  on the player drawing while the jug is empty
     change the jug to clear
     phrase jug-filled-clear
 
 define trait gritty-water
-  on the player drawing
-    the player must have the jug: need-jug
-    the jug must be empty: jug-is-full
+  on the player drawing while not the player has the jug
+    refuse need-jug
+
+  on the player drawing while the jug is not empty
+    refuse jug-is-full
+
+  on the player drawing while the jug is empty
     change the jug to gritty
     phrase jug-filled-gritty
 
@@ -483,10 +507,10 @@ create a print aka photograph
 
   The queen's stela, sharp from edge to edge. Every sign can be read: the sedge, the vulture, the swallow, and the queen's name hard up against the swallow's tail.
 
-  on the player giving to Professor Aldous Wick
+  on the player giving to Professor Aldous Wick while holding the print
     refuse wick-put-it-down
 
-  on the player giving
+  on the player giving while holding the print
     refuse not-giving
 
 define trait developable
@@ -862,8 +886,8 @@ create a limestone chip aka chip, trial piece, paperweight, flake, practice sign
   on the player examining
     change Yusra to wary when Yusra is neutral and Yusra is here
 
-  on the player buying
-    refuse when Yusra is not at-ease: chip-not-for-sale
+  on the player buying while Yusra is not at-ease
+    refuse chip-not-for-sale
 
   after the player buying
     award chip-bought
@@ -930,8 +954,10 @@ create Professor Aldous Wick aka professor, wick, aldous
     makes mood nervous
     phrase wick-looms on witnessed
 
-  on the player showing the tracing
-    refuse when the tracing is clean: wick-sees-clean
+  on the player showing the tracing while the tracing is clean
+    refuse wick-sees-clean
+
+  on the player showing the tracing while the tracing is not clean
     lose telegram-sent when Professor Aldous Wick is offended
     phrase wick-insulted when Professor Aldous Wick is courteous
     change Professor Aldous Wick to offended when Professor Aldous Wick is courteous
@@ -939,8 +965,8 @@ create Professor Aldous Wick aka professor, wick, aldous
   on the player showing the print
     phrase wick-put-it-down
 
-  on the player giving the limestone chip
-    refuse when Professor Aldous Wick is not doubting: wick-no-paperweight
+  on the player giving the limestone chip while Professor Aldous Wick is not doubting
+    refuse wick-no-paperweight
 
   after the player giving the limestone chip
     phrase wick-has-chip when the stela is not reported
@@ -963,22 +989,26 @@ create Professor Aldous Wick aka professor, wick, aldous
 define condition print-to-hand: the print is in the study desk
 
 define topics for Professor Aldous Wick
-  about "the endings", "feminine endings", "words for women", "the loaf", "grammar", "the feminine", "agreement":
-    refuse when Professor Aldous Wick is doubting: wick-knows-now
+  about "the endings", "feminine endings", "words for women", "the loaf", "grammar", "the feminine", "agreement" while Professor Aldous Wick is doubting:
+    refuse wick-knows-now
+  about "the endings", "feminine endings", "words for women", "the loaf", "grammar", "the feminine", "agreement" while Professor Aldous Wick is not doubting:
     phrase wick-finds-it when Professor Aldous Wick is courteous and print-to-hand
     phrase wick-uses-a-book when Professor Aldous Wick is courteous and not print-to-hand
     phrase wick-asked-nicely when Professor Aldous Wick is offended
     award error-found when Professor Aldous Wick is courteous and print-to-hand
     change Professor Aldous Wick to doubting when Professor Aldous Wick is courteous and print-to-hand
     change Professor Aldous Wick to courteous when Professor Aldous Wick is offended
-  about "the error", "the forgery", "the mistake", "the swallow", "forger", "fake":
-    refuse when Professor Aldous Wick is doubting: wick-wants-more
+  about "the error", "the forgery", "the mistake", "the swallow", "forger", "fake" while Professor Aldous Wick is doubting:
+    refuse wick-wants-more
+  about "the error", "the forgery", "the mistake", "the swallow", "forger", "fake" while Professor Aldous Wick is not doubting:
     lose telegram-sent when Professor Aldous Wick is offended
     phrase wick-insulted when Professor Aldous Wick is courteous
     change Professor Aldous Wick to offended when Professor Aldous Wick is courteous
-  about "the tool marks", "marks", "chisel marks", "the low light":
-    refuse when the stela is smooth: wick-what-marks
-    refuse when Professor Aldous Wick is not doubting: wick-marks-too-soon
+  about "the tool marks", "marks", "chisel marks", "the low light" while the stela is smooth:
+    refuse wick-what-marks
+  about "the tool marks", "marks", "chisel marks", "the low light" while Professor Aldous Wick is not doubting:
+    refuse wick-marks-too-soon
+  about "the tool marks", "marks", "chisel marks", "the low light" while Professor Aldous Wick is doubting:
     change the stela to reported
     phrase wick-hears-marks when not Professor Aldous Wick has the limestone chip
     win telegram-torn when Professor Aldous Wick has the limestone chip
@@ -1008,9 +1038,13 @@ create Reis Mahmoud aka reis, foreman
 
   A lean man of sixty in a grey galabeya, who has dug for four expeditions and taught three of them how. He sits as if waiting to be asked something.
 
-  on the player showing the tracing
-    refuse when the tracing is clean: reis-sees-clean
-    refuse when Reis Mahmoud is unburdened: reis-has-told
+  on the player showing the tracing while the tracing is clean
+    refuse reis-sees-clean
+
+  on the player showing the tracing while Reis Mahmoud is unburdened
+    refuse reis-has-told
+
+  on the player showing the tracing while Reis Mahmoud is not unburdened
     change Reis Mahmoud to unburdened
     phrase reis-tells
     move the magazine key to the player
@@ -1203,10 +1237,10 @@ create a purse
   on the player examining
     phrase purse-count with count = the draughtsman's piastres
 
-  on the player giving to Reis Mahmoud
+  on the player giving to Reis Mahmoud while holding the purse
     refuse reis-no-money
 
-  on the player giving
+  on the player giving while holding the purse
     refuse not-giving
 
 define phrase girgis-fidgets, cycling

@@ -197,7 +197,7 @@ describe('ADR-258 D7 — lexer golden conformance pin', () => {
       'closes when switched off': /^ {2}closes when switched off$/m,
       smelly: /^ {2}a thing, .*\bsmelly\b/m,
       loud: /^ {2}a thing, .*\bloud\b/m,
-      'story trait read after is a': /^ {2}refuse when .+ is a snake: /m,
+      'story trait read after is a': / while .+ is a snake$/m,
       'a name carrying &': /^create the \w+ & \w+$/m,
       'claims block': /^claims\n {2}\S/m,
       // The 4.2.0 singular and plural surface (ADR-409) — the corpus the

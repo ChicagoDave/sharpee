@@ -85,13 +85,6 @@ create Alex
 define action appraising
   grammar
     appraise the item
-  refuse when the item is scenery: fixed
-  the item must be a treasure: worthless
-  refuse when the player holds the item: put-it-down
-  phrase appraised
-  phrase first-appraisal when the pawnbroker is watchful
-  change the pawnbroker to chatty
-
   phrases en-US
     fixed:
       That is part of the shop.
@@ -104,17 +97,34 @@ define action appraising
     first-appraisal:
       The pawnbroker screws a loupe into one eye.
 
+  on the player appraising while the item is scenery
+    refuse fixed
+
+  on the player appraising while the item is not a treasure
+    refuse worthless
+
+  on the player appraising while the player holds the item
+    refuse put-it-down
+
+  on the player appraising while not the player holds the item
+    phrase appraised
+    phrase first-appraisal when the pawnbroker is watchful
+    change the pawnbroker to chatty
+
 define action polishing
   grammar
     polish the item
-  the item must be a polishable: cant-polish
-  phrase polished
-
   phrases en-US
     cant-polish:
       That will not take a shine.
     polished:
       You rub until it shines.
+
+  on the player polishing while the item is not a polishable
+    refuse cant-polish
+
+  on the player polishing while the item is a polishable
+    phrase polished
 
 before the game starts
   change the player to Alex

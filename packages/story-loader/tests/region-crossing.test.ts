@@ -30,7 +30,7 @@ const STORY = `story
 create the Underground
   a region
 
-  after the player entering
+  after the player entering while not stormy
     phrase under-in
 
   after the player leaving
@@ -190,7 +190,7 @@ describe('region crossing reactions (ADR-236 D6, REAL-PATH)', () => {
     expect(go(Direction.DOWN)).not.toContain('under-storm'); // calm
     go(Direction.UP);
     world.setStateValue(CHORD_STORY_STATE_KEY, 'stormy');
-    expect(go(Direction.DOWN)).toContain('under-storm');
+    expect(go(Direction.DOWN)).toEqual(['under-storm']); // one clause answers, and only that one
   });
 
   it('refuses `after the player leaving` on a non-region owner at load (never silently dead)', () => {

@@ -45,10 +45,12 @@
        holds is the one that runs. Each states only its own reason, and every
        one of them has its `while`, the last included: none is a default. A
        clause with no `while` stands alone and means every time (R18, R69,
-       R76, R77). Clauses stand beside each other only
-       when they are for one act on the same things. `setting to noon`,
-       `setting to six` and plain `setting` are three acts, and so are showing
-       the captain the form and showing the captain the book. An exit and its
+       R76, R77). Clauses stand beside each other
+       when one command can fit both. `setting to noon` and `setting to
+       six` never fit one command, and need no `while`. Plain `setting`
+       fits every setting, so beside either of them each has its `while`,
+       in any order (David, 2027-01-01). Showing the captain the form and
+       showing the captain the book are two acts. An exit and its
        `is blocked` lines are not beside each other.
      - That is the rule inside one block. Between blocks it is as in 4.5.0
        (ADR-118). A story's own action asks its own clauses first, before its

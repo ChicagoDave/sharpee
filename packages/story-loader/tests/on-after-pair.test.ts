@@ -5,12 +5,13 @@
  * the two real casualties from Fernhill Phase 7: an `on`-text + `after`-state
  * pair (the diary shape) and an `on`-refusal + `after`-award pair (the
  * boiler shape), plus the trait-registration variant (last-wins overwrite)
- * and the capability-pair legible refusal.
+ * and the same pair on a story verb, in a trait.
  */
 import { describe, expect, it } from 'vitest';
 import { compile } from '@sharpee/chord';
 import { WorldModel, ActorTrait } from '@sharpee/world-model';
-import { createStory, LoadError } from '../src';
+import { createStory } from '../src';
+import { bootTurns } from './helpers/boot-turns';
 
 const SOURCE = `story
   title: Pairs
@@ -134,36 +135,26 @@ describe('D3 pair in a TRAIT: merged registration, no last-wins overwrite', () =
   });
 });
 
-describe('capability pair: refused legibly, never silently overwritten', () => {
-  it('two trait clauses on one dispatch action throw a LoadError naming the merge fix', () => {
-    const source = SOURCE.replace(`define trait chimed
-  on the player pushing`, `define action ringing
+describe('the pair on a story verb, in a trait', () => {
+  it('both clauses answer, each with its own count', async () => {
+    const source = TRAIT_SOURCE.replace('on the player pushing', 'on the player ringing')
+      .replace('after the player pushing, once', 'after the player ringing, once')
+      .concat(`
+define action ringing
   grammar
     ring the target
   the target must be reachable
-  otherwise refuse cant-ring
+`);
+    const b = await bootTurns(source);
+    expect(b.world.getStateValue('chord.state.bell')).toBe('silent');
 
-  phrases en-US
-    cant-ring:
-      You can't ring that.
+    const first = await b.turnText('ring bell');
+    expect(first.text).toContain('The bell swings.');
+    expect(first.text).toContain('The echo hangs on.');
+    expect(b.world.getStateValue('chord.state.bell')).toBe('rung');
 
-define trait chimed
-  on the player ringing`).replace('after the player pushing, once', 'after the player ringing, once')
-      .replace(`create a bell
-  a thing, singular, scenery
-  in the Shrine`, `create a bell
-  a thing, singular, scenery, chimed
-  in the Shrine`);
-    const result = compile(source);
-    expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
-    const story = createStory(result.ir);
-    let err: unknown;
-    try {
-      story.initializeWorld(new WorldModel());
-    } catch (e) {
-      err = e;
-    }
-    expect(err).toBeInstanceOf(LoadError);
-    expect(String(err)).toMatch(/one behavior per \(trait, action\)/);
+    const second = await b.turnText('ring bell');
+    expect(second.text).toContain('The bell swings.');
+    expect(second.text).not.toContain('The echo hangs on.');
   });
 });

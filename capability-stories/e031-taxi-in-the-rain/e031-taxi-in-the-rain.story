@@ -106,9 +106,13 @@ define trait fare
     destination: entity
     leaves: entity
 
-  on the player setting-down
-    refuse when it is not in the cab: not-riding
-    it must be in its destination: not-here
+  on the player setting-down while it is not in the cab
+    refuse not-riding
+
+  on the player setting-down while it is not in its destination
+    refuse not-here
+
+  on the player setting-down while it is in its destination
     move its leaves to the back seat
     phrase sets-down
 
@@ -794,8 +798,8 @@ create a light case aka cello case, light cello case
   cello in it, and the lining has been cut out to make more room for
   whatever there is going to be instead.
 
-  on the player taking
-    refuse when Wilf is in the cab: wilf-holds-on
+  on the player taking while Wilf is in the cab
+    refuse wilf-holds-on
 
 create a luggage label aka label
   a thing, singular, kept
@@ -1021,12 +1025,22 @@ create Driver aka me, myself, self
     move the woman in green offstage when professor-fare
     phrase wilf-arrives when Wilf is in the cab and the cab is in Cornmarket
 
-  on sleeping
-    the player must be in the cab: doze-where
-    refuse when fare-waiting: doze-fare
-    the story must be quiet: doze-late
-    refuse when wrong-case: doze-case
-    refuse when Dot is puzzled: doze-table
+  on sleeping while the player is not in the cab
+    refuse doze-where
+
+  on sleeping while fare-waiting
+    refuse doze-fare
+
+  on sleeping while the story is not quiet
+    refuse doze-late
+
+  on sleeping while wrong-case
+    refuse doze-case
+
+  on sleeping while Dot is puzzled
+    refuse doze-table
+
+  on sleeping while Dot is not puzzled
     set hour to 1
     set minute to 19
     set Constable Pugh's paces to 9

@@ -1,7 +1,6 @@
 /**
  * each-runtime.test.ts — the each package's Phase 4 gate: quantifier
- * evaluation (E1 any-of / E2 none-of with empty-set semantics), `satisfies`
- * membership (must-be-any, David 2026-07-12), is-a classification over IR
+ * evaluation (E1 any-of / E2 none-of with empty-set semantics), is-a classification over IR
  * kind compositions, creation-order enumeration, `each` execution with
  * `the match` bound (nesting, `it` coexistence), the pre-mutation match-set
  * snapshot (§5.4 — the report pass visits the execute pass's set), and
@@ -102,7 +101,7 @@ function enter(l: Loaded, roomIrId: string): ISemanticEvent[] {
   });
 }
 
-describe('quantifier evaluation (E1/E2 + satisfies + is-a)', () => {
+describe('quantifier evaluation (E1/E2 + is-a)', () => {
   const l = load();
   const ev = new Evaluator(l.ir, 42);
   const ctx = { world: l.world };
@@ -133,16 +132,6 @@ describe('quantifier evaluation (E1/E2 + satisfies + is-a)', () => {
     expect(ev2.matchesOf('stray-crate', ctx2)).toEqual([]);
     expect(ev2.evalCondition({ kind: 'any-of', condition: 'stray-crate' }, ctx2)).toBe(false);
     expect(ev2.evalCondition({ kind: 'none-of', condition: 'stray-crate' }, ctx2)).toBe(true);
-  });
-
-  it('satisfies binds the condition to the subject: membership, not the bare existential', () => {
-    const of = (id: string) =>
-      ev.evalCondition({ kind: 'satisfies', subject: { kind: 'entity', id }, condition: 'penned-crate' }, ctx);
-    expect(of('red-crate')).toBe(true);
-    expect(of('green-crate')).toBe(false); // in the store room
-    expect(
-      ev.evalCondition({ kind: 'satisfies', subject: { kind: 'player' }, condition: 'penned-crate' }, ctx),
-    ).toBe(false); // the player is not a crate
   });
 
   it('is-a classifies by IR kind compositions', () => {
@@ -237,7 +226,7 @@ describe('tidying: two-phase each with the pre-mutation match snapshot (§5.4)',
     expect(l.world.getScore()).toBe(3);
   });
 
-  it('second tidy refuses via `refuse when no stray-crate` (E2 over the now-empty set)', () => {
+  it('second tidy refuses while there is `no stray-crate` (E2 over the now-empty set)', () => {
     const l = load();
     runAction(l, 'chord.action.tidying', 'pen');
     const { validation, events } = runAction(l, 'chord.action.tidying', 'pen');
@@ -246,7 +235,7 @@ describe('tidying: two-phase each with the pre-mutation match snapshot (§5.4)',
   });
 });
 
-describe('polishing: `it must be any penned-crate` (satisfies through the must ladder)', () => {
+describe('polishing: a clause for a crate in the pen, and one for a crate outside it', () => {
   it('passes for a penned crate and mutates its state', () => {
     const l = load();
     const { validation, events } = runAction(l, 'chord.action.polishing', 'red-crate');

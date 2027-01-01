@@ -55,11 +55,11 @@ describe('AC-1: the runtime is thirteen section modules over one core', () => {
     }
   });
 
-  it('a section imports only the core among its siblings, and never the facade', () => {
+  it('a section imports only the core and the choice of a clause among its siblings, and never the facade', () => {
     for (const name of SECTIONS) {
       const src = readFileSync(join(RUNTIME_DIR, `${name}.ts`), 'utf8');
       const siblings = [...src.matchAll(/from '\.\/([^']+)'/g)].map((m) => m[1]);
-      expect(siblings, `${name}.ts sibling imports`).toEqual(siblings.length ? ['core.js'] : []);
+      expect(siblings.filter((one) => one !== 'clause-choice.js'), `${name}.ts sibling imports`).toEqual(siblings.length ? ['core.js'] : []);
       expect(src.includes("from '../runtime.js'"), `${name}.ts imports the facade`).toBe(false);
     }
   });

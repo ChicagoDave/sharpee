@@ -155,9 +155,17 @@ describe('where a phrase name may stand', () => {
     ['    phrase pell-patter on witnessed', 'pell-patter'],
     ['    say pell-hum', 'pell-hum'],
     ['    act pell-sorts', 'pell-sorts'],
-    ['    refuse need-stamp', 'need-stamp'],
     ['    phrase nib-talk', 'nib-talk'],
   ];
+
+  it('answers on a `refuse` line in a clause, at the name', () => {
+    const clause = '  on the player dropping\n    refuse need-stamp';
+    const caret = inStory(clause, clause.replace('need-stamp', '|need-stamp'));
+    const answer = ask(caret);
+    expect(answer.quiet).toBe(false);
+    expect(replaced(caret, answer)).toBe('need-stamp');
+    expect(names(answer)).toEqual(NAMES);
+  });
 
   it.each(LINES)('answers on `%s`, at the name and on the empty spot it leaves', (line, name) => {
     const atName = inStory(line, line.replace(name, `|${name}`));
@@ -449,7 +457,6 @@ describe('what follows from asking the compiler', () => {
   // answers yes on a word that is not a name's place. These rows record what
   // happens today; when the parser refuses the dropped words they turn quiet.
   it.each([
-    ['the `when` of `refuse when`', 'stamp-what\n  refuse when the lamp is off: too-dark', 'stamp-what\n  refuse wh|en the lamp is off: too-dark'],
     ['the `without` of `refuse without`', '  refuse without item: stamp-what', '  refuse with|out item: stamp-what'],
     ['the empty spot between a colon and the name after it', '  deadly: yard-fall', '  deadly:| yard-fall'],
   ])('answers yes at %s, because the parser drops the words after a name (issue 964)', (_what, find, replacement) => {

@@ -16,8 +16,10 @@ before the game starts
   change the player to Keeper
 
 define trait wick
-  on the player kindling
-    refuse when it is lit: already-burning
+  on the player kindling while it is lit
+    refuse already-burning
+
+  on the player kindling while it is not lit
     change it to lit
     phrase kindled
 
@@ -25,8 +27,8 @@ define trait wick
     refuse light-needs-the-word
 
 define trait lens-seat
-  on the player kindling
-    the glass lens must be in it: lantern-empty
+  on the player kindling while the glass lens is not in it
+    refuse lantern-empty
 
 define action kindling
   grammar

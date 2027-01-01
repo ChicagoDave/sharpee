@@ -361,94 +361,51 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "binding": "object",
           "body": [
             {
-              "condition": {
-                "condition": "stray-treasure",
-                "kind": "none-of",
-                "span": {
-                  "column": 17,
-                  "endColumn": 34,
-                  "endLine": 23,
-                  "line": 23,
-                },
-              },
-              "kind": "refuse-when",
+              "kind": "refuse",
               "nameSpan": {
-                "column": 36,
-                "endColumn": 45,
+                "column": 12,
+                "endColumn": 21,
                 "endLine": 23,
                 "line": 23,
               },
+              "params": [],
               "phraseKey": "all-clear",
               "span": {
                 "column": 5,
-                "endColumn": 45,
+                "endColumn": 21,
                 "endLine": 23,
                 "line": 23,
               },
-            },
-            {
-              "body": [
-                {
-                  "entity": {
-                    "article": "the",
-                    "kind": "name",
-                    "span": {
-                      "column": 14,
-                      "endColumn": 23,
-                      "endLine": 25,
-                      "line": 25,
-                    },
-                    "words": [
-                      "match",
-                    ],
-                  },
-                  "kind": "change",
-                  "span": {
-                    "column": 7,
-                    "endColumn": 34,
-                    "endLine": 25,
-                    "line": 25,
-                  },
-                  "state": "spooked",
-                  "stmtWhen": null,
-                },
-              ],
-              "condition": "hungry-neighbor",
-              "kind": "each",
-              "span": {
-                "column": 5,
-                "endColumn": 34,
-                "endLine": 25,
-                "line": 24,
-              },
-            },
-            {
-              "inlineText": null,
-              "kind": "phrase",
-              "nameSpan": {
-                "column": 12,
-                "endColumn": 19,
-                "endLine": 26,
-                "line": 26,
-              },
-              "params": [],
-              "phraseKey": "scatter",
-              "span": {
-                "column": 5,
-                "endColumn": 19,
-                "endLine": 26,
-                "line": 26,
-              },
-              "stmtWhen": null,
             },
           ],
           "clauseKind": "on",
           "condition": {
-            "condition": "alarm-trigger",
-            "kind": "any-of",
+            "kind": "and",
+            "operands": [
+              {
+                "condition": "alarm-trigger",
+                "kind": "any-of",
+                "span": {
+                  "column": 32,
+                  "endColumn": 49,
+                  "endLine": 22,
+                  "line": 22,
+                },
+              },
+              {
+                "condition": "stray-treasure",
+                "kind": "none-of",
+                "span": {
+                  "column": 54,
+                  "endColumn": 71,
+                  "endLine": 22,
+                  "line": 22,
+                },
+              },
+            ],
             "span": {
               "column": 32,
-              "endColumn": 49,
+              "endColumn": 71,
               "endLine": 22,
               "line": 22,
             },
@@ -459,9 +416,140 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "role": null,
           "span": {
             "column": 3,
-            "endColumn": 19,
-            "endLine": 26,
+            "endColumn": 21,
+            "endLine": 23,
             "line": 22,
+          },
+        },
+        {
+          "action": "prodding",
+          "actionSpan": {
+            "column": 17,
+            "endColumn": 25,
+            "endLine": 25,
+            "line": 25,
+          },
+          "actor": {
+            "kind": "ref",
+            "ref": {
+              "article": "the",
+              "kind": "name",
+              "span": {
+                "column": 6,
+                "endColumn": 16,
+                "endLine": 25,
+                "line": 25,
+              },
+              "words": [
+                "player",
+              ],
+            },
+            "span": {
+              "column": 6,
+              "endColumn": 16,
+              "endLine": 25,
+              "line": 25,
+            },
+          },
+          "binding": "object",
+          "body": [
+            {
+              "body": [
+                {
+                  "entity": {
+                    "article": "the",
+                    "kind": "name",
+                    "span": {
+                      "column": 14,
+                      "endColumn": 23,
+                      "endLine": 27,
+                      "line": 27,
+                    },
+                    "words": [
+                      "match",
+                    ],
+                  },
+                  "kind": "change",
+                  "span": {
+                    "column": 7,
+                    "endColumn": 34,
+                    "endLine": 27,
+                    "line": 27,
+                  },
+                  "state": "spooked",
+                  "stmtWhen": null,
+                },
+              ],
+              "condition": "hungry-neighbor",
+              "kind": "each",
+              "span": {
+                "column": 5,
+                "endColumn": 34,
+                "endLine": 27,
+                "line": 26,
+              },
+            },
+            {
+              "inlineText": null,
+              "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 19,
+                "endLine": 28,
+                "line": 28,
+              },
+              "params": [],
+              "phraseKey": "scatter",
+              "span": {
+                "column": 5,
+                "endColumn": 19,
+                "endLine": 28,
+                "line": 28,
+              },
+              "stmtWhen": null,
+            },
+          ],
+          "clauseKind": "on",
+          "condition": {
+            "kind": "and",
+            "operands": [
+              {
+                "condition": "alarm-trigger",
+                "kind": "any-of",
+                "span": {
+                  "column": 32,
+                  "endColumn": 49,
+                  "endLine": 25,
+                  "line": 25,
+                },
+              },
+              {
+                "condition": "stray-treasure",
+                "kind": "any-of",
+                "span": {
+                  "column": 54,
+                  "endColumn": 72,
+                  "endLine": 25,
+                  "line": 25,
+                },
+              },
+            ],
+            "span": {
+              "column": 32,
+              "endColumn": 72,
+              "endLine": 25,
+              "line": 25,
+            },
+          },
+          "kind": "on-clause",
+          "once": false,
+          "ordering": null,
+          "role": null,
+          "span": {
+            "column": 3,
+            "endColumn": 19,
+            "endLine": 28,
+            "line": 25,
           },
         },
       ],
@@ -535,7 +623,7 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "span": {
         "column": 1,
         "endColumn": 19,
-        "endLine": 26,
+        "endLine": 28,
         "line": 13,
       },
       "states": [
@@ -561,100 +649,227 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "statesReversible": false,
     },
     {
-      "body": [
-        {
-          "body": [
-            {
-              "entity": {
-                "article": "the",
-                "kind": "name",
-                "span": {
-                  "column": 10,
-                  "endColumn": 19,
-                  "endLine": 40,
-                  "line": 40,
-                },
-                "words": [
-                  "match",
-                ],
-              },
-              "kind": "move",
-              "place": {
-                "kind": "name",
-                "ref": {
-                  "article": "the",
-                  "kind": "name",
-                  "span": {
-                    "column": 23,
-                    "endColumn": 38,
-                    "endLine": 40,
-                    "line": 40,
-                  },
-                  "words": [
-                    "Trophy",
-                    "Barn",
-                  ],
-                },
-                "span": {
-                  "column": 23,
-                  "endColumn": 38,
-                  "endLine": 40,
-                  "line": 40,
-                },
-              },
-              "span": {
-                "column": 5,
-                "endColumn": 38,
-                "endLine": 40,
-                "line": 40,
-              },
-              "stmtWhen": null,
-            },
-          ],
-          "condition": "stray-treasure",
-          "kind": "each",
-          "span": {
-            "column": 3,
-            "endColumn": 38,
-            "endLine": 40,
-            "line": 39,
-          },
-        },
-        {
-          "inlineText": null,
-          "kind": "phrase",
-          "nameSpan": {
-            "column": 10,
-            "endColumn": 20,
-            "endLine": 41,
-            "line": 41,
-          },
-          "params": [],
-          "phraseKey": "tally-note",
-          "span": {
-            "column": 3,
-            "endColumn": 44,
-            "endLine": 41,
-            "line": 41,
-          },
-          "stmtWhen": {
-            "condition": "stray-treasure",
-            "kind": "any-of",
-            "span": {
-              "column": 26,
-              "endColumn": 44,
-              "endLine": 41,
-              "line": 41,
-            },
-          },
-        },
-      ],
+      "body": [],
       "constraints": [],
       "directions": [],
       "greedy": [],
       "kind": "define-action",
-      "musts": [],
       "name": "tallying",
+      "onClauses": [
+        {
+          "action": "tallying",
+          "actionSpan": {
+            "column": 17,
+            "endColumn": 25,
+            "endLine": 40,
+            "line": 40,
+          },
+          "actor": {
+            "kind": "ref",
+            "ref": {
+              "article": "the",
+              "kind": "name",
+              "span": {
+                "column": 6,
+                "endColumn": 16,
+                "endLine": 40,
+                "line": 40,
+              },
+              "words": [
+                "player",
+              ],
+            },
+            "span": {
+              "column": 6,
+              "endColumn": 16,
+              "endLine": 40,
+              "line": 40,
+            },
+          },
+          "binding": "object",
+          "body": [
+            {
+              "kind": "refuse",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 25,
+                "endLine": 41,
+                "line": 41,
+              },
+              "params": [],
+              "phraseKey": "nothing-stray",
+              "span": {
+                "column": 5,
+                "endColumn": 25,
+                "endLine": 41,
+                "line": 41,
+              },
+            },
+          ],
+          "clauseKind": "on",
+          "condition": {
+            "condition": "stray-treasure",
+            "kind": "none-of",
+            "span": {
+              "column": 32,
+              "endColumn": 49,
+              "endLine": 40,
+              "line": 40,
+            },
+          },
+          "kind": "on-clause",
+          "once": false,
+          "ordering": null,
+          "role": null,
+          "span": {
+            "column": 3,
+            "endColumn": 25,
+            "endLine": 41,
+            "line": 40,
+          },
+        },
+        {
+          "action": "tallying",
+          "actionSpan": {
+            "column": 17,
+            "endColumn": 25,
+            "endLine": 43,
+            "line": 43,
+          },
+          "actor": {
+            "kind": "ref",
+            "ref": {
+              "article": "the",
+              "kind": "name",
+              "span": {
+                "column": 6,
+                "endColumn": 16,
+                "endLine": 43,
+                "line": 43,
+              },
+              "words": [
+                "player",
+              ],
+            },
+            "span": {
+              "column": 6,
+              "endColumn": 16,
+              "endLine": 43,
+              "line": 43,
+            },
+          },
+          "binding": "object",
+          "body": [
+            {
+              "body": [
+                {
+                  "entity": {
+                    "article": "the",
+                    "kind": "name",
+                    "span": {
+                      "column": 12,
+                      "endColumn": 21,
+                      "endLine": 45,
+                      "line": 45,
+                    },
+                    "words": [
+                      "match",
+                    ],
+                  },
+                  "kind": "move",
+                  "place": {
+                    "kind": "name",
+                    "ref": {
+                      "article": "the",
+                      "kind": "name",
+                      "span": {
+                        "column": 25,
+                        "endColumn": 40,
+                        "endLine": 45,
+                        "line": 45,
+                      },
+                      "words": [
+                        "Trophy",
+                        "Barn",
+                      ],
+                    },
+                    "span": {
+                      "column": 25,
+                      "endColumn": 40,
+                      "endLine": 45,
+                      "line": 45,
+                    },
+                  },
+                  "span": {
+                    "column": 7,
+                    "endColumn": 40,
+                    "endLine": 45,
+                    "line": 45,
+                  },
+                  "stmtWhen": null,
+                },
+              ],
+              "condition": "stray-treasure",
+              "kind": "each",
+              "span": {
+                "column": 5,
+                "endColumn": 40,
+                "endLine": 45,
+                "line": 44,
+              },
+            },
+            {
+              "inlineText": null,
+              "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 22,
+                "endLine": 46,
+                "line": 46,
+              },
+              "params": [],
+              "phraseKey": "tally-note",
+              "span": {
+                "column": 5,
+                "endColumn": 46,
+                "endLine": 46,
+                "line": 46,
+              },
+              "stmtWhen": {
+                "condition": "stray-treasure",
+                "kind": "any-of",
+                "span": {
+                  "column": 28,
+                  "endColumn": 46,
+                  "endLine": 46,
+                  "line": 46,
+                },
+              },
+            },
+          ],
+          "clauseKind": "on",
+          "condition": {
+            "condition": "stray-treasure",
+            "kind": "any-of",
+            "span": {
+              "column": 32,
+              "endColumn": 50,
+              "endLine": 43,
+              "line": 43,
+            },
+          },
+          "kind": "on-clause",
+          "once": false,
+          "ordering": null,
+          "role": null,
+          "span": {
+            "column": 3,
+            "endColumn": 46,
+            "endLine": 46,
+            "line": 43,
+          },
+        },
+      ],
       "otherwise": null,
       "patterns": [
         {
@@ -666,8 +881,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
               "span": {
                 "column": 5,
                 "endColumn": 10,
-                "endLine": 30,
-                "line": 30,
+                "endLine": 32,
+                "line": 32,
               },
               "word": "tally",
             },
@@ -675,8 +890,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 5,
             "endColumn": 10,
-            "endLine": 30,
-            "line": 30,
+            "endLine": 32,
+            "line": 32,
           },
         },
       ],
@@ -687,14 +902,14 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "nameSpan": {
               "column": 5,
               "endColumn": 18,
-              "endLine": 34,
-              "line": 34,
+              "endLine": 35,
+              "line": 35,
             },
             "span": {
               "column": 5,
               "endColumn": 30,
-              "endLine": 35,
-              "line": 34,
+              "endLine": 36,
+              "line": 35,
             },
             "value": {
               "form": "prose",
@@ -703,8 +918,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
               "span": {
                 "column": 7,
                 "endColumn": 30,
-                "endLine": 35,
-                "line": 35,
+                "endLine": 36,
+                "line": 36,
               },
               "text": "Every treasure is home.",
             },
@@ -714,14 +929,14 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "nameSpan": {
               "column": 5,
               "endColumn": 15,
-              "endLine": 36,
-              "line": 36,
+              "endLine": 37,
+              "line": 37,
             },
             "span": {
               "column": 5,
               "endColumn": 31,
-              "endLine": 37,
-              "line": 36,
+              "endLine": 38,
+              "line": 37,
             },
             "value": {
               "form": "prose",
@@ -730,8 +945,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
               "span": {
                 "column": 7,
                 "endColumn": 31,
-                "endLine": 37,
-                "line": 37,
+                "endLine": 38,
+                "line": 38,
               },
               "text": "One more for the ledger.",
             },
@@ -742,46 +957,18 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "span": {
           "column": 3,
           "endColumn": 31,
-          "endLine": 37,
-          "line": 33,
+          "endLine": 38,
+          "line": 34,
         },
       },
-      "refusals": [
-        {
-          "condition": {
-            "condition": "stray-treasure",
-            "kind": "none-of",
-            "span": {
-              "column": 15,
-              "endColumn": 32,
-              "endLine": 31,
-              "line": 31,
-            },
-          },
-          "kind": "when",
-          "nameSpan": {
-            "column": 34,
-            "endColumn": 47,
-            "endLine": 31,
-            "line": 31,
-          },
-          "phraseKey": "nothing-stray",
-          "slot": null,
-          "span": {
-            "column": 3,
-            "endColumn": 47,
-            "endLine": 31,
-            "line": 31,
-          },
-        },
-      ],
+      "refusals": [],
       "scores": [],
       "slotTypes": [],
       "span": {
         "column": 1,
-        "endColumn": 44,
-        "endLine": 41,
-        "line": 28,
+        "endColumn": 46,
+        "endLine": 46,
+        "line": 30,
       },
       "topics": [],
     },
@@ -795,8 +982,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "span": {
               "column": 26,
               "endColumn": 43,
-              "endLine": 45,
-              "line": 45,
+              "endLine": 50,
+              "line": 50,
             },
           },
           "direction": "north",
@@ -804,15 +991,15 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "nameSpan": {
             "column": 45,
             "endColumn": 54,
-            "endLine": 45,
-            "line": 45,
+            "endLine": 50,
+            "line": 50,
           },
           "phraseKey": "sealed-up",
           "span": {
             "column": 3,
             "endColumn": 54,
-            "endLine": 45,
-            "line": 45,
+            "endLine": 50,
+            "line": 50,
           },
         },
       ],
@@ -828,8 +1015,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 44,
-            "line": 44,
+            "endLine": 49,
+            "line": 49,
           },
           "words": [
             "room",
@@ -846,8 +1033,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "span": {
           "column": 3,
           "endColumn": 44,
-          "endLine": 47,
-          "line": 47,
+          "endLine": 52,
+          "line": 52,
         },
         "text": "A barn with a ledger and strong opinions.",
       },
@@ -872,8 +1059,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "span": {
           "column": 8,
           "endColumn": 23,
-          "endLine": 43,
-          "line": 43,
+          "endLine": 48,
+          "line": 48,
         },
         "words": [
           "Trophy",
@@ -901,8 +1088,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "span": {
         "column": 1,
         "endColumn": 44,
-        "endLine": 47,
-        "line": 43,
+        "endLine": 52,
+        "line": 48,
       },
       "spreads": [],
       "startsStates": [],
@@ -929,8 +1116,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 50,
-            "line": 50,
+            "endLine": 55,
+            "line": 55,
           },
           "words": [
             "person",
@@ -944,8 +1131,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 51,
-            "line": 51,
+            "endLine": 56,
+            "line": 56,
           },
           "words": [
             "playable",
@@ -977,8 +1164,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "span": {
           "column": 8,
           "endColumn": 12,
-          "endLine": 49,
-          "line": 49,
+          "endLine": 54,
+          "line": 54,
         },
         "words": [
           "Alex",
@@ -997,8 +1184,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 13,
             "endColumn": 28,
-            "endLine": 52,
-            "line": 52,
+            "endLine": 57,
+            "line": 57,
           },
           "words": [
             "Trophy",
@@ -1009,8 +1196,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "span": {
           "column": 3,
           "endColumn": 28,
-          "endLine": 52,
-          "line": 52,
+          "endLine": 57,
+          "line": 57,
         },
       },
       "placementLines": [
@@ -1022,8 +1209,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "span": {
               "column": 13,
               "endColumn": 28,
-              "endLine": 52,
-              "line": 52,
+              "endLine": 57,
+              "line": 57,
             },
             "words": [
               "Trophy",
@@ -1034,8 +1221,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 3,
             "endColumn": 28,
-            "endLine": 52,
-            "line": 52,
+            "endLine": 57,
+            "line": 57,
           },
         },
       ],
@@ -1053,8 +1240,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "span": {
         "column": 1,
         "endColumn": 28,
-        "endLine": 52,
-        "line": 49,
+        "endLine": 57,
+        "line": 54,
       },
       "spreads": [],
       "startsStates": [],
@@ -1081,8 +1268,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 55,
-            "line": 55,
+            "endLine": 60,
+            "line": 60,
           },
           "words": [
             "thing",
@@ -1096,8 +1283,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 55,
-            "line": 55,
+            "endLine": 60,
+            "line": 60,
           },
           "words": [
             "singular",
@@ -1111,8 +1298,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 22,
             "endColumn": 30,
-            "endLine": 55,
-            "line": 55,
+            "endLine": 60,
+            "line": 60,
           },
           "words": [
             "skittish",
@@ -1144,8 +1331,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "span": {
           "column": 8,
           "endColumn": 20,
-          "endLine": 54,
-          "line": 54,
+          "endLine": 59,
+          "line": 59,
         },
         "words": [
           "pygmy",
@@ -1160,8 +1347,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "actionSpan": {
             "column": 20,
             "endColumn": 27,
-            "endLine": 59,
-            "line": 59,
+            "endLine": 64,
+            "line": 64,
           },
           "actor": {
             "kind": "ref",
@@ -1171,8 +1358,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
               "span": {
                 "column": 9,
                 "endColumn": 19,
-                "endLine": 59,
-                "line": 59,
+                "endLine": 64,
+                "line": 64,
               },
               "words": [
                 "player",
@@ -1181,8 +1368,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "span": {
               "column": 9,
               "endColumn": 19,
-              "endLine": 59,
-              "line": 59,
+              "endLine": 64,
+              "line": 64,
             },
           },
           "binding": "object",
@@ -1196,8 +1383,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                     "span": {
                       "column": 14,
                       "endColumn": 23,
-                      "endLine": 61,
-                      "line": 61,
+                      "endLine": 66,
+                      "line": 66,
                     },
                     "words": [
                       "match",
@@ -1207,8 +1394,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                   "span": {
                     "column": 7,
                     "endColumn": 34,
-                    "endLine": 61,
-                    "line": 61,
+                    "endLine": 66,
+                    "line": 66,
                   },
                   "state": "content",
                   "stmtWhen": null,
@@ -1219,8 +1406,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                   "nameSpan": {
                     "column": 14,
                     "endColumn": 22,
-                    "endLine": 62,
-                    "line": 62,
+                    "endLine": 67,
+                    "line": 67,
                   },
                   "params": [
                     {
@@ -1230,16 +1417,16 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                       "span": {
                         "column": 28,
                         "endColumn": 46,
-                        "endLine": 62,
-                        "line": 62,
+                        "endLine": 67,
+                        "line": 67,
                       },
                       "value": {
                         "kind": "match",
                         "span": {
                           "column": 37,
                           "endColumn": 46,
-                          "endLine": 62,
-                          "line": 62,
+                          "endLine": 67,
+                          "line": 67,
                         },
                       },
                     },
@@ -1248,8 +1435,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                   "span": {
                     "column": 7,
                     "endColumn": 46,
-                    "endLine": 62,
-                    "line": 62,
+                    "endLine": 67,
+                    "line": 67,
                   },
                   "stmtWhen": null,
                 },
@@ -1259,16 +1446,16 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                   "nameSpan": {
                     "column": 14,
                     "endColumn": 25,
-                    "endLine": 63,
-                    "line": 63,
+                    "endLine": 68,
+                    "line": 68,
                   },
                   "params": [],
                   "phraseKey": "hungry-note",
                   "span": {
                     "column": 7,
                     "endColumn": 50,
-                    "endLine": 63,
-                    "line": 63,
+                    "endLine": 68,
+                    "line": 68,
                   },
                   "stmtWhen": {
                     "kind": "predicate",
@@ -1278,8 +1465,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                       "span": {
                         "column": 44,
                         "endColumn": 50,
-                        "endLine": 63,
-                        "line": 63,
+                        "endLine": 68,
+                        "line": 68,
                       },
                       "value": {
                         "kind": "ref",
@@ -1289,8 +1476,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                           "span": {
                             "column": 44,
                             "endColumn": 50,
-                            "endLine": 63,
-                            "line": 63,
+                            "endLine": 68,
+                            "line": 68,
                           },
                           "words": [
                             "hungry",
@@ -1299,24 +1486,24 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                         "span": {
                           "column": 44,
                           "endColumn": 50,
-                          "endLine": 63,
-                          "line": 63,
+                          "endLine": 68,
+                          "line": 68,
                         },
                       },
                     },
                     "span": {
                       "column": 31,
                       "endColumn": 50,
-                      "endLine": 63,
-                      "line": 63,
+                      "endLine": 68,
+                      "line": 68,
                     },
                     "subject": {
                       "kind": "match",
                       "span": {
                         "column": 31,
                         "endColumn": 40,
-                        "endLine": 63,
-                        "line": 63,
+                        "endLine": 68,
+                        "line": 68,
                       },
                     },
                   },
@@ -1330,8 +1517,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                         "span": {
                           "column": 14,
                           "endColumn": 23,
-                          "endLine": 65,
-                          "line": 65,
+                          "endLine": 70,
+                          "line": 70,
                         },
                         "words": [
                           "match",
@@ -1346,8 +1533,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                           "span": {
                             "column": 27,
                             "endColumn": 42,
-                            "endLine": 65,
-                            "line": 65,
+                            "endLine": 70,
+                            "line": 70,
                           },
                           "words": [
                             "Trophy",
@@ -1357,15 +1544,15 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                         "span": {
                           "column": 27,
                           "endColumn": 42,
-                          "endLine": 65,
-                          "line": 65,
+                          "endLine": 70,
+                          "line": 70,
                         },
                       },
                       "span": {
                         "column": 9,
                         "endColumn": 42,
-                        "endLine": 65,
-                        "line": 65,
+                        "endLine": 70,
+                        "line": 70,
                       },
                       "stmtWhen": null,
                     },
@@ -1375,8 +1562,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                   "span": {
                     "column": 7,
                     "endColumn": 42,
-                    "endLine": 65,
-                    "line": 64,
+                    "endLine": 70,
+                    "line": 69,
                   },
                 },
               ],
@@ -1385,8 +1572,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
               "span": {
                 "column": 5,
                 "endColumn": 42,
-                "endLine": 65,
-                "line": 60,
+                "endLine": 70,
+                "line": 65,
               },
             },
           ],
@@ -1397,8 +1584,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "span": {
               "column": 34,
               "endColumn": 50,
-              "endLine": 59,
-              "line": 59,
+              "endLine": 64,
+              "line": 64,
             },
           },
           "kind": "on-clause",
@@ -1408,8 +1595,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 3,
             "endColumn": 42,
-            "endLine": 65,
-            "line": 59,
+            "endLine": 70,
+            "line": 64,
           },
         },
       ],
@@ -1423,8 +1610,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 6,
             "endColumn": 21,
-            "endLine": 56,
-            "line": 56,
+            "endLine": 61,
+            "line": 61,
           },
           "words": [
             "Trophy",
@@ -1435,8 +1622,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 56,
-          "line": 56,
+          "endLine": 61,
+          "line": 61,
         },
       },
       "placementLines": [
@@ -1448,8 +1635,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "span": {
               "column": 6,
               "endColumn": 21,
-              "endLine": 56,
-              "line": 56,
+              "endLine": 61,
+              "line": 61,
             },
             "words": [
               "Trophy",
@@ -1460,8 +1647,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 3,
             "endColumn": 21,
-            "endLine": 56,
-            "line": 56,
+            "endLine": 61,
+            "line": 61,
           },
         },
       ],
@@ -1479,8 +1666,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "span": {
         "column": 1,
         "endColumn": 50,
-        "endLine": 59,
-        "line": 54,
+        "endLine": 64,
+        "line": 59,
       },
       "spreads": [],
       "startsStates": [],
@@ -1490,8 +1677,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 11,
             "endColumn": 17,
-            "endLine": 57,
-            "line": 57,
+            "endLine": 62,
+            "line": 62,
           },
         },
         {
@@ -1499,8 +1686,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 19,
             "endColumn": 26,
-            "endLine": 57,
-            "line": 57,
+            "endLine": 62,
+            "line": 62,
           },
         },
       ],
@@ -1520,8 +1707,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "span": {
         "column": 1,
         "endColumn": 34,
-        "endLine": 72,
-        "line": 67,
+        "endLine": 77,
+        "line": 72,
       },
       "steps": [
         {
@@ -1532,16 +1719,16 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
               "nameSpan": {
                 "column": 12,
                 "endColumn": 22,
-                "endLine": 69,
-                "line": 69,
+                "endLine": 74,
+                "line": 74,
               },
               "params": [],
               "phraseKey": "sweep-note",
               "span": {
                 "column": 5,
                 "endColumn": 45,
-                "endLine": 69,
-                "line": 69,
+                "endLine": 74,
+                "line": 74,
               },
               "stmtWhen": {
                 "condition": "alarm-trigger",
@@ -1549,8 +1736,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                 "span": {
                   "column": 28,
                   "endColumn": 45,
-                  "endLine": 69,
-                  "line": 69,
+                  "endLine": 74,
+                  "line": 74,
                 },
               },
             },
@@ -1560,16 +1747,16 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
               "nameSpan": {
                 "column": 12,
                 "endColumn": 22,
-                "endLine": 70,
-                "line": 70,
+                "endLine": 75,
+                "line": 75,
               },
               "params": [],
               "phraseKey": "guard-note",
               "span": {
                 "column": 5,
                 "endColumn": 54,
-                "endLine": 70,
-                "line": 70,
+                "endLine": 75,
+                "line": 75,
               },
               "stmtWhen": {
                 "kind": "predicate",
@@ -1579,8 +1766,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                   "span": {
                     "column": 47,
                     "endColumn": 54,
-                    "endLine": 70,
-                    "line": 70,
+                    "endLine": 75,
+                    "line": 75,
                   },
                   "value": {
                     "kind": "ref",
@@ -1590,8 +1777,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                       "span": {
                         "column": 47,
                         "endColumn": 54,
-                        "endLine": 70,
-                        "line": 70,
+                        "endLine": 75,
+                        "line": 75,
                       },
                       "words": [
                         "spooked",
@@ -1600,16 +1787,16 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                     "span": {
                       "column": 47,
                       "endColumn": 54,
-                      "endLine": 70,
-                      "line": 70,
+                      "endLine": 75,
+                      "line": 75,
                     },
                   },
                 },
                 "span": {
                   "column": 28,
                   "endColumn": 54,
-                  "endLine": 70,
-                  "line": 70,
+                  "endLine": 75,
+                  "line": 75,
                 },
                 "subject": {
                   "kind": "ref",
@@ -1619,8 +1806,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                     "span": {
                       "column": 28,
                       "endColumn": 43,
-                      "endLine": 70,
-                      "line": 70,
+                      "endLine": 75,
+                      "line": 75,
                     },
                     "words": [
                       "no",
@@ -1631,8 +1818,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                   "span": {
                     "column": 28,
                     "endColumn": 43,
-                    "endLine": 70,
-                    "line": 70,
+                    "endLine": 75,
+                    "line": 75,
                   },
                 },
               },
@@ -1646,8 +1833,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                     "span": {
                       "column": 14,
                       "endColumn": 23,
-                      "endLine": 72,
-                      "line": 72,
+                      "endLine": 77,
+                      "line": 77,
                     },
                     "words": [
                       "match",
@@ -1657,8 +1844,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                   "span": {
                     "column": 7,
                     "endColumn": 34,
-                    "endLine": 72,
-                    "line": 72,
+                    "endLine": 77,
+                    "line": 77,
                   },
                   "state": "content",
                   "stmtWhen": null,
@@ -1669,8 +1856,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
               "span": {
                 "column": 5,
                 "endColumn": 34,
-                "endLine": 72,
-                "line": 71,
+                "endLine": 77,
+                "line": 76,
               },
             },
           ],
@@ -1679,8 +1866,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 68,
-            "line": 68,
+            "endLine": 73,
+            "line": 73,
           },
           "state": null,
           "timing": "at-turn",
@@ -1695,14 +1882,14 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "nameSpan": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 75,
-            "line": 75,
+            "endLine": 80,
+            "line": 80,
           },
           "span": {
             "column": 3,
             "endColumn": 47,
-            "endLine": 76,
-            "line": 75,
+            "endLine": 81,
+            "line": 80,
           },
           "value": {
             "form": "prose",
@@ -1711,8 +1898,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "span": {
               "column": 5,
               "endColumn": 47,
-              "endLine": 76,
-              "line": 76,
+              "endLine": 81,
+              "line": 81,
             },
             "text": "The doors are sealed while treasure walks.",
           },
@@ -1722,14 +1909,14 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "nameSpan": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 77,
-            "line": 77,
+            "endLine": 82,
+            "line": 82,
           },
           "span": {
             "column": 3,
             "endColumn": 34,
-            "endLine": 78,
-            "line": 77,
+            "endLine": 83,
+            "line": 82,
           },
           "value": {
             "form": "prose",
@@ -1740,16 +1927,16 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                 "span": {
                   "column": 25,
                   "endColumn": 33,
-                  "endLine": 78,
-                  "line": 78,
+                  "endLine": 83,
+                  "line": 83,
                 },
               },
             ],
             "span": {
               "column": 5,
               "endColumn": 34,
-              "endLine": 78,
-              "line": 78,
+              "endLine": 83,
+              "line": 83,
             },
             "text": "Chewing sounds from {animal}.",
           },
@@ -1759,14 +1946,14 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "nameSpan": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 79,
-            "line": 79,
+            "endLine": 84,
+            "line": 84,
           },
           "span": {
             "column": 3,
             "endColumn": 19,
-            "endLine": 80,
-            "line": 79,
+            "endLine": 85,
+            "line": 84,
           },
           "value": {
             "form": "prose",
@@ -1775,8 +1962,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "span": {
               "column": 5,
               "endColumn": 19,
-              "endLine": 80,
-              "line": 80,
+              "endLine": 85,
+              "line": 85,
             },
             "text": "Still peckish.",
           },
@@ -1786,14 +1973,14 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "nameSpan": {
             "column": 3,
             "endColumn": 13,
-            "endLine": 81,
-            "line": 81,
+            "endLine": 86,
+            "line": 86,
           },
           "span": {
             "column": 3,
             "endColumn": 32,
-            "endLine": 82,
-            "line": 81,
+            "endLine": 87,
+            "line": 86,
           },
           "value": {
             "form": "prose",
@@ -1802,8 +1989,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "span": {
               "column": 5,
               "endColumn": 32,
-              "endLine": 82,
-              "line": 82,
+              "endLine": 87,
+              "line": 87,
             },
             "text": "The keeper sweeps the yard.",
           },
@@ -1813,14 +2000,14 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "nameSpan": {
             "column": 3,
             "endColumn": 13,
-            "endLine": 83,
-            "line": 83,
+            "endLine": 88,
+            "line": 88,
           },
           "span": {
             "column": 3,
             "endColumn": 27,
-            "endLine": 84,
-            "line": 83,
+            "endLine": 89,
+            "line": 88,
           },
           "value": {
             "form": "prose",
@@ -1829,8 +2016,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "span": {
               "column": 5,
               "endColumn": 27,
-              "endLine": 84,
-              "line": 84,
+              "endLine": 89,
+              "line": 89,
             },
             "text": "The sign hangs steady.",
           },
@@ -1841,8 +2028,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "span": {
         "column": 1,
         "endColumn": 27,
-        "endLine": 84,
-        "line": 74,
+        "endLine": 89,
+        "line": 79,
       },
     },
     {
@@ -1852,8 +2039,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "span": {
             "column": 3,
             "endColumn": 28,
-            "endLine": 87,
-            "line": 87,
+            "endLine": 92,
+            "line": 92,
           },
           "stmtWhen": null,
           "target": {
@@ -1862,8 +2049,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             "span": {
               "column": 24,
               "endColumn": 28,
-              "endLine": 87,
-              "line": 87,
+              "endLine": 92,
+              "line": 92,
             },
             "words": [
               "Alex",
@@ -1875,8 +2062,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "span": {
         "column": 1,
         "endColumn": 28,
-        "endLine": 87,
-        "line": 86,
+        "endLine": 92,
+        "line": 91,
       },
     },
     {
@@ -1889,8 +2076,8 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "span": {
         "column": 1,
         "endColumn": 22,
-        "endLine": 89,
-        "line": 89,
+        "endLine": 94,
+        "line": 94,
       },
       "states": [],
       "statesReversible": false,
@@ -1938,7 +2125,7 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
   "span": {
     "column": 1,
     "endColumn": 22,
-    "endLine": 89,
+    "endLine": 94,
     "line": 1,
   },
 }

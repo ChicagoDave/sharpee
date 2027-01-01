@@ -1,8 +1,7 @@
 /**
  * analyzer-each-package.test.ts — the each package's Phase 3 gate: IR
  * shapes for E1/E2/E3 (`any-of`/`none-of` conditions, the `each` statement,
- * the `match` value) plus the 2026-07-12 P3 decisions (`must be any <name>`
- * membership → `satisfies`; `match` as a reserved declaration name), and
+ * the `match` value) plus `match` as a reserved declaration name, and
  * the never-guess gates (`analysis.closed-condition-selection` revived,
  * `analysis.match-outside-each`, the open-condition-truth fix-it naming
  * the live forms). Parse-only coverage lives in parser-each-package.test.ts.
@@ -32,7 +31,7 @@ function errorsOf(source: string) {
   return compile(source).diagnostics.filter((d) => d.severity === 'error');
 }
 
-describe('each-compile.story — E1/E2/E3 + must-be-any IR (each package P3)', () => {
+describe('each-compile.story — E1/E2/E3 IR (each package P3)', () => {
   const ir = compiledClean('each-compile.story');
   const trait = ir.traits.find((t) => t.name === 'skittish')!;
   const action = ir.actions.find((a) => a.name === 'tallying')!;
@@ -49,44 +48,36 @@ describe('each-compile.story — E1/E2/E3 + must-be-any IR (each package P3)', (
     ]);
   });
 
-  it('compiles any/no to any-of/none-of in while, refuse-when, blocked exits, and when suffixes', () => {
-    expect(trait.onClauses[0].condition).toEqual({ kind: 'any-of', condition: 'alarm-trigger' });
-    expect(trait.onClauses[0].body[1]).toMatchObject({
-      kind: 'refuse-when',
-      condition: { kind: 'none-of', condition: 'stray-treasure' },
-      phraseKey: 'all-clear',
+  it('compiles any/no to any-of/none-of in while, joined conditions, blocked exits, and when suffixes', () => {
+    expect(trait.onClauses[1]).toMatchObject({
+      condition: { kind: 'and', operands: [{ kind: 'any-of', condition: 'alarm-trigger' }, { kind: 'none-of', condition: 'stray-treasure' }] },
+      body: [{ kind: 'refuse', phraseKey: 'all-clear' }],
     });
     expect(barn.blockedExits[0].condition).toEqual({ kind: 'any-of', condition: 'alarm-trigger' });
     expect(goat.onClauses[0].condition).toEqual({ kind: 'none-of', condition: 'alarm-trigger' });
-    expect(action.body[1]).toMatchObject({
+    expect(action.onClauses[1].body[1]).toMatchObject({
       kind: 'phrase',
       phraseKey: 'tally-note',
       stmtWhen: { kind: 'any-of', condition: 'stray-treasure' },
     });
   });
 
-  it('compiles `must be any <name>` to satisfies with the subject bound (statement and action-level)', () => {
-    // Statement form inside the trait clause: subject `it` (the owner).
-    expect(trait.onClauses[0].body[0]).toMatchObject({
-      kind: 'must',
-      condition: { kind: 'satisfies', subject: { kind: 'it' }, condition: 'barn-occupant' },
-      phraseKey: 'all-clear',
-    });
-    // Action-level must line: subject `the player`.
-    expect(action.musts).toMatchObject([
-      { condition: { kind: 'satisfies', subject: { kind: 'player' }, condition: 'barn-occupant' }, phraseKey: 'not-here' },
+  it('keeps an action\'s refusing clause and its working clause in source order', () => {
+    expect(action.onClauses).toMatchObject([
+      { condition: { pred: 'is-in', negated: true, subject: { kind: 'player' } }, body: [{ kind: 'refuse', phraseKey: 'not-here' }] },
+      { condition: { pred: 'is-in', negated: false, subject: { kind: 'player' } } },
     ]);
   });
 
   it('compiles each blocks in trait clause bodies and action bodies with match targets', () => {
-    expect(trait.onClauses[0].body[2]).toMatchObject({
+    expect(trait.onClauses[2].body[0]).toMatchObject({
       kind: 'each',
       // Only what is calm declares `spooked`: the loader refuses a match
       // that does not declare the state it is changed to (GH #709).
       condition: 'calm-occupant',
       body: [{ kind: 'change', entity: { kind: 'match' }, state: 'spooked' }],
     });
-    expect(action.body[0]).toMatchObject({
+    expect(action.onClauses[1].body[0]).toMatchObject({
       kind: 'each',
       condition: 'stray-treasure',
       body: [{ kind: 'move', entity: { kind: 'match' }, place: { kind: 'entity', id: 'trophy-barn' } }],
@@ -184,15 +175,6 @@ describe('never-guess gates (each package P3)', () => {
     expect(errors[0].message).toContain('did you mean `barn-occupant`');
   });
 
-  it('`must be any <closed-condition>` hits the same closed-condition gate', () => {
-    const errors = errorsOf(
-      `${HEADER}define condition sweep-time: the player is in the Barn\n\ncreate the Barn\n  a room\n\ncreate a goat
-  a thing, singular\n\n  on the player prodding\n    the goat must be any sweep-time: nope\n\ndefine phrases en-US\n  nope:\n    Nope.\n`,
-    );
-    expect(errors).toHaveLength(1);
-    expect(errors[0].code).toBe('analysis.closed-condition-selection');
-  });
-
   it('the open-condition-truth fix-it names the live forms', () => {
     const errors = errorsOf(
       `${HEADER}define condition barn-occupant: it is in the Barn\n\ncreate the Barn\n  a room\n\ndefine sequence sweep\n  at turn 2\n    phrase nope when barn-occupant\n\ndefine phrases en-US\n  nope:\n    Nope.\n`,
@@ -208,7 +190,7 @@ describe('each-body descent (P2 flag 1)', () => {
   it('phase order descends into each bodies — a refusal after an each mutation errors', () => {
     const errors = errorsOf(
       `${HEADER}define condition barn-occupant: it is in the Barn\n\ncreate the Barn\n  a room\n\ncreate a goat
-  a thing, singular\n  states: hungry, content\n\n  on the player prodding\n    each barn-occupant\n      change the match to content\n    refuse when no barn-occupant: nope\n\ndefine phrases en-US\n  nope:\n    Nope.\n`,
+  a thing, singular\n  states: hungry, content\n\n  on the player prodding\n    each barn-occupant\n      change the match to content\n    refuse nope\n\ndefine phrases en-US\n  nope:\n    Nope.\n`,
     );
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.refusal-after-mutation');

@@ -103,6 +103,23 @@ function strike(game: BootedTurns, victim: string): void {
 const TO_THE_WEATHER = ['talk to will', 'ask will about the offer', 'ask will about the weather'];
 
 describe('`deflect to` in an `initiative` row', () => {
+  it('goes to the first row on the topic whose `while` holds, and says nothing when none does', async () => {
+    const two = (source: string) => source.replace(
+      '  about "the offer", "ten pounds":\n    phrase offer\n',
+      '  about "the offer" while Will Kemp\'s tally is 1:\n    phrase offer\n  about "the offer" while Will Kemp\'s tally is 2:\n    phrase offer-again\n',
+    );
+    const saidAt = async (tallyAt: number) => {
+      const game = await bootTurns(two(tavern()));
+      game.world.setStateValue(counterKey('tally', 'will-kemp'), 1);
+      await play(game, 'talk to will', 'ask will about the offer');
+      game.world.setStateValue(counterKey('tally', 'will-kemp'), tallyAt);
+      return (await play(game, 'ask will about the weather', 'wait')).flat();
+    };
+    expect(await saidAt(1)).toEqual(['weather', 'offer']);
+    expect(await saidAt(2)).toEqual(['weather', 'offer-again']);
+    expect(await saidAt(3)).toEqual(['weather']);
+  });
+
   it('says the topic row\'s line, a turn after he has answered (the approved transcript)', async () => {
     const game = await bootTurns(tavern({ rows: SUBJECT_ROW.replace('changes:', 'changes, high:') }));
     expect(await play(game, ...TO_THE_WEATHER, 'wait')).toEqual([[], ['offer'], ['weather'], ['offer']]);

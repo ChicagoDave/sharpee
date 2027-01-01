@@ -116,7 +116,10 @@ function selectIds(ir: StoryIR): string[] {
     e.topics.forEach((r) => walk(r.body));
   });
   ir.traits.forEach((t) => t.onClauses.forEach((c) => walk(c.body)));
-  ir.actions.forEach((a) => walk(a.body));
+  ir.actions.forEach((a) => {
+    walk(a.body);
+    a.onClauses.forEach((c) => walk(c.body));
+  });
   ir.sequences.forEach((s) => s.steps.forEach((step) => walk(step.body)));
   ir.machines.forEach((m) =>
     m.states.forEach((s) => {
@@ -128,9 +131,9 @@ function selectIds(ir: StoryIR): string[] {
 }
 
 describe('ADR-289 D2 / ADR-388 D2 — compiler-assigned select ids', () => {
-  it('IR_FORMAT is `story language 9`', () => {
-    expect(IR_FORMAT).toBe('story language 9');
-    expect(compiled().format).toBe('story language 9');
+  it('IR_FORMAT is `story language 10`', () => {
+    expect(IR_FORMAT).toBe('story language 10');
+    expect(compiled().format).toBe('story language 10');
   });
 
   it('names the clause by its head and the select by its index among the body\'s selects', () => {
@@ -261,5 +264,28 @@ describe('ADR-388 D6 — a restore leaves live counters untouched; no sweep runs
     world.setStateValue('chord.occurrence.select.40', 3);
     story.onWorldRestored(world, 7);
     expect(world.getStateValue('chord.occurrence.select.40')).toBe(3);
+  });
+});
+
+describe('a select inside an action\'s own clause', () => {
+  it('has an id, and the loader refuses it without one', () => {
+    const result = compile(`${SOURCE}define action tolling
+  grammar
+    toll the target
+  on the player tolling
+    select cycling
+      phrase peal
+        A peal.
+    or
+      phrase knell
+        A knell.
+`);
+    expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+    const [select] = result.ir.actions[0].onClauses[0].body;
+    if (select.kind !== 'select-strategy') throw new Error('the clause holds no select');
+    expect(select.id).toContain(result.ir.actions[0].onClauses[0].id);
+    expect(() => assertSelectIds(result.ir)).not.toThrow();
+    select.id = '';
+    expect(() => assertSelectIds(result.ir)).toThrow(LoadError);
   });
 });

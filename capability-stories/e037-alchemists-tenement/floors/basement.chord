@@ -105,8 +105,10 @@ define action pouring
   otherwise refuse nothing-to-pour
 
 define trait pourable
-  on the player pouring
-    refuse when bucket-is-empty: bucket-empty
+  on the player pouring while bucket-is-empty
+    refuse bucket-empty
+
+  on the player pouring while not bucket-is-empty
     phrase poured-away when not the player is in the Old Cistern
     phrase dregs-settle when poured-right
     phrase dregs-fed when poured-short
@@ -151,9 +153,11 @@ create a twist of corn aka corn, twist, birdseed, maize
 
   A paper twist of cracked corn. Mr Pell seems to have been on good terms with pigeons.
 
-  on the player giving
-    refuse when Felix is not here: corn-is-for-birds
-    refuse when meeting: corn-is-for-birds
+  on the player giving while Felix is not here
+    refuse corn-is-for-birds
+
+  on the player giving while meeting
+    refuse corn-is-for-birds
 
 create the Valve Room
   a room
@@ -259,8 +263,10 @@ create some Dregs aka dreg, thing, grey thing, water, sludge
   phrase detail while the Dregs is settled:
     Now they are only water, very clear, with the whole vault upside down in it.
 
-  on the player touching
-    refuse when the Dregs is settled: dregs-only-water
+  on the player touching while the Dregs is settled
+    refuse dregs-only-water
+
+  on the player touching while the Dregs is not settled
     first time
       phrase dregs-warn
     second time

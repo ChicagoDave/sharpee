@@ -1,5 +1,5 @@
 ## A dedicated fixture for GH #714 and GH #715. A `define action` carries a
-## `must` line and a `refuse when` line of its own, and a trait's clause
+## two refusing clauses of its own, and a trait's clause
 ## answers the action: the derived test for that clause must arrange the
 ## action's guards as well as the clause's. The clause body plays an ambient
 ## bed unconditionally, which the story spells `media-ambient-play` and the
@@ -17,13 +17,19 @@ define sound lapping from "audio/lapping.mp3"
 define action hushing
   grammar
     hush the target
-  the hush page must be learned: no-such-word
-  refuse when the wind is howling: too-loud
   otherwise refuse nothing-to-hush
 
+  on the player hushing while the hush page is not learned
+    refuse no-such-word
+
+  on the player hushing while the wind is howling
+    refuse too-loud
+
 define trait hushable
-  on the player hushing
-    refuse when it is not tolling: already-quiet
+  on the player hushing while it is not tolling
+    refuse already-quiet
+
+  on the player hushing while it is tolling
     change it to still
     play ambient lapping
     phrase bell-hushed

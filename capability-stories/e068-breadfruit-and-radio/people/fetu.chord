@@ -11,8 +11,10 @@ create Granny Fetu aka Fetu, granny, voice
     phrase fetu-on-the-line when the telephone is engaged
     phrase fetu-in-person when not the telephone is engaged
 
-  on the player showing the Breadfruit Beach paper
-    refuse when the telephone is engaged: fetu-cannot-see
+  on the player showing the Breadfruit Beach paper while the telephone is engaged
+    refuse fetu-cannot-see
+
+  on the player showing the Breadfruit Beach paper while the telephone is not engaged
     change Granny Fetu to roused when Granny Fetu is grumbling
     phrase fetu-sees-paper
 

@@ -19,8 +19,10 @@ define trait skittish
     scatter:
       Everything scatters.
 
-  on the player prodding while any alarm-trigger
-    refuse when no stray-treasure: all-clear
+  on the player prodding while any alarm-trigger and no stray-treasure
+    refuse all-clear
+
+  on the player prodding while any alarm-trigger and any stray-treasure
     each hungry-neighbor
       change the match to spooked
     phrase scatter
@@ -28,7 +30,6 @@ define trait skittish
 define action tallying
   grammar
     tally
-  refuse when no stray-treasure: nothing-stray
 
   phrases en-US
     nothing-stray:
@@ -36,9 +37,13 @@ define action tallying
     tally-note:
       One more for the ledger.
 
-  each stray-treasure
-    move the match to the Trophy Barn
-  phrase tally-note when any stray-treasure
+  on the player tallying while no stray-treasure
+    refuse nothing-stray
+
+  on the player tallying while any stray-treasure
+    each stray-treasure
+      move the match to the Trophy Barn
+    phrase tally-note when any stray-treasure
 
 create the Trophy Barn
   a room

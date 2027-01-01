@@ -32,8 +32,12 @@ const SAILING = `${HEADER}define action sailing
     fore
     aft
   refuse without direction: sail-where
-  refuse when the direction is aft: no-aft
-  phrase sailed
+
+  on the player sailing while the direction is aft
+    refuse no-aft
+
+  on the player sailing while the direction is not aft
+    phrase sailed
 
   phrases en-US
     sail-where:
@@ -113,7 +117,7 @@ describe('entity-less dispatch (ADR-275)', () => {
     expect(sailing.validate(ctx)).toEqual({ valid: false, error: 'sail-where' });
   });
 
-  it('D4: `sail aft` refuses by word equality in the refuse-when arm', () => {
+  it('D4: `sail aft` refuses by word equality in a clause\'s `while`', () => {
     const ctx = ctxOf(world, player, { direction: 'aft' });
     expect(sailing.validate(ctx)).toEqual({ valid: false, error: 'no-aft' });
   });
@@ -133,9 +137,10 @@ describe('entity-less dispatch (ADR-275)', () => {
     expect(text).not.toContain('contraband');
   });
 
-  it('D6: a must whose subject cannot be bound on this shape refuses with its key (fails closed)', () => {
-    // Mixed-shape action: `sail the boat` binds an entity slot the
-    // entity-less `sail port` never fills — the must fails CLOSED.
+  it.each(['the boat holds the tiller', 'not the boat holds the tiller'])('D6: a clause whose `while` is %s does not hold when the command names no boat', (condition) => {
+    // Mixed-shape action: `sail the boat` binds a slot that `sail port`
+    // never fills. A `while` about it is about another command, in either
+    // polarity, so `sail port` sails (ADR-275 D6, ADR-423 D2).
     const source = `${HEADER}define action sailing
   grammar
     sail the boat
@@ -144,39 +149,10 @@ describe('entity-less dispatch (ADR-275)', () => {
   directions
     port or p
     starboard or sb
-  the boat must hold the tiller: boat-gone
   phrase sailed
 
-  phrases en-US
-    boat-gone:
-      No boat under you.
-    sailed:
-      The sloop swings {the direction}.
-
-${WORLD}`;
-    const loaded = load(source);
-    const action = loaded.actions.get('chord.action.sailing')!;
-    const ctx = ctxOf(loaded.world, loaded.player, { direction: 'port' });
-    expect(runValidatePhase(action, ctx)).toEqual({ valid: false, error: 'boat-gone' });
-  });
-
-  it('D6: a refuse-when arm over an unbindable subject does NOT fire (fails open) — ADR-289 Acceptance 11', () => {
-    // The mirror of the must above, and the case ADR-289 D3 must leave
-    // alone: same mixed-shape action, same unfillable `the boat` binding,
-    // but written as a prohibition. Requirements fail closed; prohibitions
-    // fail open, so `sail port` sails. D3 governs where a refusal may be
-    // WRITTEN — this arm is in the leading validate partition and stays
-    // legal — never whether it evaluates.
-    const source = `${HEADER}define action sailing
-  grammar
-    sail the boat
-    sail the direction
-    the direction
-  directions
-    port or p
-    starboard or sb
-  refuse when the boat holds the tiller: boat-fouled
-  phrase sailed
+  on the player sailing while ${condition}
+    refuse boat-fouled
 
   phrases en-US
     boat-fouled:

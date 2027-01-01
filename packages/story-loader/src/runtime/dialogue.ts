@@ -66,27 +66,74 @@ export class DialogueSection {
    * @param filters the rows' filters, in row order
    * @param intent the asked topic: the entity the validator resolved, and the typed text
    * @param world the live world, which an entity filter naming the player role is read against
+   * @param holds whether the row at an index has a `while` that is true, or none; rows on one
+   *   topic are read from the top and the first that holds is the match
    * @returns The matched index, or -1
    */
   matchTopicFilters(
     filters: Array<{ kind: 'entity'; id: string } | { kind: 'text'; primary: string; aliases: string[] } | null>,
     intent: Pick<ConversationIntent, 'text' | 'topicEntityId'>,
     world: WorldModel,
+    holds: (index: number) => boolean = () => true,
   ): number {
     const askedEntity = intent.topicEntityId ?? null;
     const askedText = intent.text !== undefined ? normalizeTopic(intent.text) : null;
     if (askedEntity !== null) {
-      const index = filters.findIndex((f) => f?.kind === 'entity' && worldIdOf(world, f.id) === askedEntity);
+      const index = filters.findIndex((f, at) => f?.kind === 'entity' && worldIdOf(world, f.id) === askedEntity && holds(at));
       if (index !== -1) return index;
     }
     if (askedText !== null && askedText !== '') {
       return filters.findIndex(
-        (f) =>
+        (f, at) =>
           f?.kind === 'text' &&
-          (normalizeTopic(f.primary) === askedText || f.aliases.some((a) => normalizeTopic(a) === askedText)),
+          (normalizeTopic(f.primary) === askedText || f.aliases.some((a) => normalizeTopic(a) === askedText)) &&
+          holds(at),
       );
     }
     return -1;
+  }
+
+  /**
+   * The row of the owner's topic table that answers, decided now and kept
+   * for the command: the row's own changes may make its `while` false before
+   * the reply is put together.
+   *
+   * @param owner whose table
+   * @param intent the asked topic
+   * @param world the live world
+   * @param actorId who is asking
+   * @returns the row's index, or -1 when no row on the topic holds
+   */
+  decideTopicRow(owner: IREntity, intent: Pick<ConversationIntent, 'text' | 'topicEntityId'>, world: WorldModel, actorId: string): number {
+    const rows = owner.topics ?? [];
+    const index = this.matchTopicFilters(rows.map((row) => row.filter), intent, world, (at) => this.topicRowHolds(owner, at, world, actorId));
+    this.decidedRow = { key: this.topicCommandKey(owner, intent, world, actorId), index };
+    return index;
+  }
+
+  /** The row decideTopicRow chose for this command, or the one that holds now when it was not asked. */
+  topicRowFor(owner: IREntity, intent: Pick<ConversationIntent, 'text' | 'topicEntityId'>, world: WorldModel, actorId: string): number {
+    if (this.decidedRow?.key === this.topicCommandKey(owner, intent, world, actorId)) return this.decidedRow.index;
+    return this.decideTopicRow(owner, intent, world, actorId);
+  }
+
+  /** The last topic row decided, and the command it was decided for. */
+  private decidedRow: { key: string; index: number } | undefined;
+
+  private topicCommandKey(owner: IREntity, intent: Pick<ConversationIntent, 'text' | 'topicEntityId'>, world: WorldModel, actorId: string): string {
+    return [this.core.dialogueTurn(world), owner.id, actorId, intent.topicEntityId ?? '', normalizeTopic(intent.text ?? '')].join('|');
+  }
+
+  /** Whether a topic row has no `while`, or one that is true as the owner talks with `partnerId`. */
+  private topicRowHolds(owner: IREntity, index: number, world: WorldModel, partnerId: string | undefined): boolean {
+    const { condition, filter } = owner.topics[index];
+    if (!condition) return true;
+    return this.core.evaluator.evalCondition(condition, {
+      world,
+      it: owner.id,
+      ...(partnerId !== undefined ? { conversationPartnerId: partnerId } : {}),
+      conversationTopic: this.canonicalTopic(filter),
+    });
   }
 
   /** The matched `answer`-row index of an open exchange for typed input. */
@@ -183,20 +230,25 @@ export class DialogueSection {
   }
 
   /**
-   * The row of the owner's own topic table a `deflect to` names.
+   * The row of the owner's own topic table a `deflect to` leads to: of the
+   * rows on the topic it names, the first that holds.
    *
    * @param owner - Whose table
    * @param stmt - The deflection
-   * @returns The row's index
+   * @param world - The live world
+   * @param partnerId - Whom the owner is talking with
+   * @returns The row's index, or undefined when no row on the topic holds
    * @throws LoadError when the table has no such row, which the compiler refuses
    */
-  deflectedRow(owner: IREntity, { target, span }: DeflectStatement): number {
-    const index = (owner.topics ?? []).findIndex(({ filter }) => {
-      if (target.kind === 'entity') return filter.kind === 'entity' && filter.id === target.id;
-      return filter.kind === 'text' && this.topicCandidates(filter).includes(normalizeTopic(target.primary));
+  deflectedRow(owner: IREntity, { target, span }: DeflectStatement, world: WorldModel, partnerId: string | undefined): number | undefined {
+    const onTopic = (owner.topics ?? []).flatMap(({ filter }, index) => {
+      const named = target.kind === 'entity'
+        ? filter.kind === 'entity' && filter.id === target.id
+        : filter.kind === 'text' && this.topicCandidates(filter).includes(normalizeTopic(target.primary));
+      return named ? [index] : [];
     });
-    if (index < 0) throw new LoadError(`\`deflect to\` names no row of \`${owner.id}\`'s own table.`, span);
-    return index;
+    if (onTopic.length === 0) throw new LoadError(`\`deflect to\` names no row of \`${owner.id}\`'s own table.`, span);
+    return onTopic.find((index) => this.topicRowHolds(owner, index, world, partnerId));
   }
 
   /**
@@ -207,16 +259,17 @@ export class DialogueSection {
    * @param owner - Whose rows they are
    * @param body - The body that ran
    * @param topic - The canonical key of the topic row that has the line
+   * @param partnerId - Whom the owner was talking with
    * @returns The bodies in order, or undefined when no deflection leads there
    */
-  bodiesToward(owner: IREntity, body: IRStatement[], topic: string, seen: ReadonlySet<number> = new Set()): IRStatement[][] | undefined {
+  bodiesToward(world: WorldModel, owner: IREntity, body: IRStatement[], topic: string, partnerId: string | undefined, seen: ReadonlySet<number> = new Set()): IRStatement[][] | undefined {
     for (const stmt of body) {
       if (stmt.kind !== 'deflect') continue;
-      const index = this.deflectedRow(owner, stmt);
-      if (seen.has(index)) continue;
+      const index = this.deflectedRow(owner, stmt, world, partnerId);
+      if (index === undefined || seen.has(index)) continue;
       const row = owner.topics[index];
       if (this.canonicalTopic(row.filter) === topic) return [body, row.body];
-      const rest = this.bodiesToward(owner, row.body, topic, new Set([...seen, index]));
+      const rest = this.bodiesToward(world, owner, row.body, topic, partnerId, new Set([...seen, index]));
       if (rest) return [body, ...rest];
     }
     return undefined;
@@ -239,7 +292,8 @@ export class DialogueSection {
     if (this.core.threads.collectPhraseStatements(body).length > 0) return true;
     return partnerId !== undefined && body.some((stmt) => {
       if (stmt.kind !== 'deflect') return false;
-      const index = this.deflectedRow(owner, stmt);
+      const index = this.deflectedRow(owner, stmt, world, partnerId);
+      if (index === undefined) return false;
       const row = owner.topics[index];
       return !seen.has(index)
         && !this.isOnTopic(world, owner.id, partnerId, this.canonicalTopic(row.filter))
@@ -386,7 +440,8 @@ export class DialogueSection {
           openedAnother = true;
         } else if (stmt.kind === 'deflect') {
           const rows = owner.topics ?? [];
-          const index = this.deflectedRow(owner, stmt);
+          const index = this.deflectedRow(owner, stmt, world, actorId);
+          if (index === undefined) continue;
           // The deflection response serves the target row under ITS
           // occurrence key, so `first time` ordinals agree across paths.
           processBody(
@@ -514,7 +569,7 @@ export class DialogueSection {
         // interceptor phases are skipped) and unmatched asks.
         if (intent.type === 'ask') {
           const tableMatched =
-            runtime.matchTopicFilters((owner.topics ?? []).map((r) => r.filter), intent, world) >= 0;
+            runtime.topicRowFor(owner, intent, world, actorId) >= 0;
           if (grippedRow >= 0 || !tableMatched) {
             const topicKey = runtime.askedTopicKey(owner, intent, world);
             if (topicKey !== undefined) {
@@ -562,7 +617,7 @@ export class DialogueSection {
             // for gripped firings; the unmatched case was recorded above).
             if (
               intent.type === 'ask' &&
-              runtime.matchTopicFilters((owner.topics ?? []).map((r) => r.filter), intent, world) >= 0
+              runtime.topicRowFor(owner, intent, world, actorId) >= 0
             ) {
               const topicKey = runtime.askedTopicKey(owner, intent, world);
               if (topicKey !== undefined) {
@@ -579,7 +634,7 @@ export class DialogueSection {
         if (!ctx.scene && (owner.greetings ?? []).length > 0) {
           if (
             (intent.type === 'ask' || intent.type === 'tell') &&
-            runtime.matchTopicFilters((owner.topics ?? []).map((r) => r.filter), intent, world) >= 0
+            runtime.topicRowFor(owner, intent, world, actorId) >= 0
           ) {
             return undefined;
           }
@@ -794,7 +849,7 @@ export class DialogueSection {
     const body = this.bodyOfLine(world, speakerId, line);
     const owner = this.irOwnerOf(speakerId);
     if (!body || !owner || !line.deflection) return body && [body];
-    return this.bodiesToward(owner, body, line.deflection.topic);
+    return this.bodiesToward(world, owner, body, line.deflection.topic, line.deflection.partnerId);
   }
 
   /** The row or thread part a line came from; undefined for a goal's line. */
@@ -961,7 +1016,8 @@ export class DialogueSection {
     partnerId: string | undefined,
     depth: number,
   ): RanBody | undefined {
-    const index = this.deflectedRow(owner, stmt);
+    const index = this.deflectedRow(owner, stmt, world, partnerId);
+    if (index === undefined) return undefined;
     const row = owner.topics[index];
     const topic = this.canonicalTopic(row.filter);
     if (partnerId === undefined || this.isOnTopic(world, owner.id, partnerId, topic)) return undefined;

@@ -49,7 +49,7 @@ describe('zoo-actions IR (§3.4 + ownership package)', () => {
       { name: 'pygmy-goats.fed', worth: 10 },
     ]);
     const pettable = ir.traits.find((t) => t.name === 'pettable')!;
-    const award = pettable.onClauses[0].body.find((s) => s.kind === 'award');
+    const award = pettable.onClauses[1].body.find((s) => s.kind === 'award');
     expect(award).toMatchObject({ kind: 'award', expression: ['trait.pettable.petted'] });
     const goats = ir.entities.find((e) => e.id === 'pygmy-goats')!;
     expect(goats.onClauses[0].body[0]).toMatchObject({ kind: 'award', expression: ['pygmy-goats.fed'] });
@@ -66,13 +66,11 @@ describe('zoo-actions IR (§3.4 + ownership package)', () => {
     ]);
   });
 
-  it('compiles refuse-when against trait fields and validates one-of members', () => {
+  it('compiles a refusing clause against trait fields and validates one-of members', () => {
     const pettable = ir.traits.find((t) => t.name === 'pettable')!;
-    const body = pettable.onClauses[0].body;
-    // `refuse when kind is snake: glass-way` — field subject, member object.
-    expect(body[0]).toMatchObject({
-      kind: 'refuse-when',
-      phraseKey: 'glass-way',
+    // `while kind is snake` — field subject, member object.
+    expect(pettable.onClauses[0]).toMatchObject({
+      body: [{ kind: 'refuse', phraseKey: 'glass-way' }],
       condition: {
         kind: 'predicate',
         pred: 'is',
@@ -82,27 +80,27 @@ describe('zoo-actions IR (§3.4 + ownership package)', () => {
     });
   });
 
-  it('compiles trait states and must requirements on feedable (D6/D8)', () => {
+  it('compiles trait states and each reason feeding fails on feedable (D8)', () => {
     const feedable = ir.traits.find((t) => t.name === 'feedable')!;
     expect(feedable.states).toEqual(['hungry', 'content']);
     expect(feedable.statesReversible).toBe(true);
-    const body = feedable.onClauses[0].body;
-    expect(body[0]).toMatchObject({
-      kind: 'must',
-      phraseKey: 'no-food',
+    const [noFood, alreadyFed, feeds] = feedable.onClauses;
+    expect(noFood).toMatchObject({
+      body: [{ kind: 'refuse', phraseKey: 'no-food' }],
       condition: {
-        kind: 'predicate',
-        pred: 'has',
-        subject: { kind: 'slot', name: 'actor' },
-        object: { kind: 'field', base: { kind: 'it' }, field: 'food' },
+        kind: 'not',
+        operand: {
+          kind: 'predicate',
+          pred: 'has',
+          subject: { kind: 'slot', name: 'actor' },
+          object: { kind: 'field', base: { kind: 'it' }, field: 'food' },
+        },
       },
     });
-    expect(body[1]).toMatchObject({
-      kind: 'must',
-      phraseKey: 'already-fed',
-      condition: { kind: 'predicate', pred: 'is', subject: { kind: 'it' }, object: { kind: 'symbol', name: 'hungry' } },
-    });
-    expect(body[2]).toMatchObject({ kind: 'change', entity: { kind: 'it' }, state: 'content' });
+    const hungry = { kind: 'predicate', pred: 'is', subject: { kind: 'it' }, object: { kind: 'symbol', name: 'hungry' } };
+    expect(alreadyFed).toMatchObject({ body: [{ kind: 'refuse', phraseKey: 'already-fed' }], condition: { ...hungry, negated: true } });
+    expect(feeds.condition).toMatchObject({ ...hungry, negated: false });
+    expect(feeds.body[0]).toMatchObject({ kind: 'change', entity: { kind: 'it' }, state: 'content' });
   });
 
   it('matches the golden IR snapshot', () => {
@@ -184,7 +182,7 @@ describe('traits-basic IR (§2.2/§3.2 + ownership package)', () => {
     expect(sealable.onClauses[0].routing).toBe('interceptor');
     expect(sealable.states).toEqual(['sealed', 'ajar']);
     expect(sealable.statesReversible).toBe(true);
-    expect(sealable.onClauses[0].body.map((s) => s.kind)).toEqual(['must', 'change', 'emit', 'phrase']);
+    expect(sealable.onClauses.map((c) => c.body.map((s) => s.kind))).toEqual([['refuse'], ['change', 'emit', 'phrase']]);
   });
 
   it('validates role bindings against curated standard-action roles', () => {
@@ -209,22 +207,18 @@ describe('traits-basic IR (§2.2/§3.2 + ownership package)', () => {
 });
 
 describe('ownership-package additions — inline sources', () => {
-  it('compiles define-action must lines with infinitive normalization (D6)', () => {
+  it('compiles an action\'s own clause, with `holding` read of whoever acts', () => {
     const result = compile(
-      `${HEADER}define action bowing\n  grammar\n    bow the noble\n  the noble must be reachable\n  the actor must hold the hat: no-hat\n  otherwise refuse cant-bow\n\n  phrases en-US\n    no-hat:\n      You need your hat.\n    cant-bow:\n      No.\n\ncreate the Hall\n  a room\n\n  A hall.\n\ncreate a hat
+      `${HEADER}define action bowing\n  grammar\n    bow the noble\n  the noble must be reachable\n  otherwise refuse cant-bow\n\n  on the player bowing while not holding the hat\n    refuse no-hat\n\n  phrases en-US\n    no-hat:\n      You need your hat.\n    cant-bow:\n      No.\n\ncreate the Hall\n  a room\n\n  A hall.\n\ncreate a hat
   a thing, singular\n  in the Hall\n\n  A hat.\n\ncreate Alex\n  a person\n  playable\n  starts in the Hall\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const bowing = result.ir.actions.find((a) => a.name === 'bowing')!;
-    expect(bowing.musts).toMatchObject([
+    expect(bowing.onClauses).toMatchObject([
       {
-        phraseKey: 'no-hat',
-        condition: {
-          kind: 'predicate',
-          pred: 'holds', // `must hold` normalizes to the finite form
-          subject: { kind: 'slot', name: 'actor' },
-          object: { kind: 'entity', id: 'hat' },
-        },
+        id: 'action.bowing.on-bowing-by-player',
+        body: [{ kind: 'refuse', phraseKey: 'no-hat' }],
+        condition: { kind: 'not', operand: { kind: 'predicate', pred: 'holds', subject: { kind: 'player' }, object: { kind: 'entity', id: 'hat' } } },
       },
     ]);
   });
@@ -273,7 +267,7 @@ describe('Phase B gate classes', () => {
 
   it('open condition as a bare truth test without `it` in scope', () => {
     const errors = errorsOf(
-      `${HEADER}define condition shiny-thing: it is a room\n\ndefine action waving\n  grammar\n    wave\n  refuse when shiny-thing: no-wave\n  otherwise refuse no-wave\n\n  phrases en-US\n    no-wave:\n      Nope.\n`,
+      `${HEADER}define condition shiny-thing: it is a room\n\ndefine action waving\n  grammar\n    wave\n  otherwise refuse no-wave\n\n  on the player waving while shiny-thing\n    refuse no-wave\n\n  phrases en-US\n    no-wave:\n      Nope.\n`,
     );
     expect(errors.some((e) => e.code === 'analysis.open-condition-truth')).toBe(true);
   });

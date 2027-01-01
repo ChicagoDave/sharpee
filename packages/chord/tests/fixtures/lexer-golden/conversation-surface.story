@@ -69,9 +69,11 @@ define greetings for Will Kemp
     phrase kemp-turns-away
 
 define topics for Will Kemp
-  about "the rose", "the offer":
-    refuse when the-blow-up is fresh: kemp-too-raw
-    refuse when the-blow-up is recent: kemp-too-raw
+  about "the rose", "the offer" while the-blow-up is fresh:
+    refuse kemp-too-raw
+  about "the rose", "the offer" while the-blow-up is recent:
+    refuse kemp-too-raw
+  about "the rose", "the offer" while the-blow-up is not recent:
     phrase kemp-rose-settled when the-defection is concluded
     phrase kemp-warms when the-grievance was discussed and the-defection is not concluded
     phrase kemp-brushes-off

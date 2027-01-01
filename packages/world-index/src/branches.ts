@@ -57,9 +57,11 @@
  * @packageDocumentation
  */
 
+import { clausesAbove, normalizeTopic } from '@sharpee/chord';
 import type {
   IRCondition,
   IRMachineTransition,
+  IROnClause,
   IRStatement,
   IRTopicRow,
   IRValue,
@@ -148,7 +150,8 @@ export type BranchClause =
 /** Which leaf path through the clause's body a branch is. */
 export type BranchLeaf =
   | { kind: 'through' }
-  | { kind: 'refused'; guard: 'must' | 'refuse-when' | 'without'; phraseKey: string; slot?: string }
+  /** A clause or row that refuses (`while`), or a story action's `refuse without`. */
+  | { kind: 'refused'; guard: 'while' | 'without'; phraseKey: string; slot?: string }
   | { kind: 'arm'; value: string }
   | { kind: 'ordinal'; ordinal: number }
   | { kind: 'alternative'; id: string; index: number }
@@ -231,7 +234,7 @@ type IRNode = Record<string, unknown>;
 const STATEMENT_KINDS = new Set<string>([
   'refuse', 'phrase', 'emit', 'set', 'change', 'change-player', 'change-mood', 'change-feeling',
   'move', 'act', 'remove', 'award', 'raise', 'lower', 'set-counter', 'timer', 'win', 'lose',
-  'kill', 'must', 'refuse-when', 'select-on', 'select-strategy', 'ordinal', 'each', 'then-open',
+  'kill', 'select-on', 'select-strategy', 'ordinal', 'each', 'then-open',
   'deflect', 'leave', 'hold-tongue',
 ]);
 
@@ -290,8 +293,7 @@ function armTerm(subject: unknown, value: string, itBinding: string | undefined)
 /**
  * Every leaf path through a statement body.
  *
- * Guards add a refusal leaf and then join the path, passed, for everything
- * after them. A `select on` or `select` strategy replaces the level's
+ * A `refuse` is the one leaf of its body: the command stops there. A `select on` or `select` strategy replaces the level's
  * through-leaf with one leaf per arm or alternative, each carrying the
  * level's straight statements around its own. An ordinal adds leaves and
  * leaves the through-leaf in place, since the rest of the level still runs.
@@ -309,7 +311,6 @@ function armTerm(subject: unknown, value: string, itBinding: string | undefined)
  */
 function leavesOf(body: IRStatement[], path: BranchPrecondition[], itBinding: string | undefined, ladder = false): Leaf[] {
   const straight: IRStatement[] = [];
-  const guardLeaves: Leaf[] = [];
   /** Leaves from selects and ordinals, with where in `straight` their own effects belong. */
   const nested: Array<{ leaf: Leaf; at: number }> = [];
   let pre = path;
@@ -344,28 +345,9 @@ function leavesOf(body: IRStatement[], path: BranchPrecondition[], itBinding: st
       continue;
     }
     switch (statement.kind) {
-      case 'must': {
-        const { condition, phraseKey } = statement;
-        guardLeaves.push({
-          leaf: { kind: 'refused', guard: 'must', phraseKey },
-          pre: [...pre, { kind: 'condition', condition, holds: false }],
-          effects: [statement],
-          span: spanOf(statement as unknown as IRNode),
-        });
-        pre = [...pre, { kind: 'condition', condition, holds: true }];
-        break;
-      }
-      case 'refuse-when': {
-        const { condition, phraseKey } = statement;
-        guardLeaves.push({
-          leaf: { kind: 'refused', guard: 'refuse-when', phraseKey },
-          pre: [...pre, { kind: 'condition', condition, holds: true }],
-          effects: [statement],
-          span: spanOf(statement as unknown as IRNode),
-        });
-        pre = [...pre, { kind: 'condition', condition, holds: false }];
-        break;
-      }
+      case 'refuse':
+        // A refusal answers the command: nothing below it runs.
+        return [{ leaf: { kind: 'refused', guard: 'while', phraseKey: statement.phraseKey }, pre, effects: [statement], span: null }];
       case 'select-on': {
         branched = true;
         for (const arm of statement.arms) {
@@ -425,7 +407,7 @@ function leavesOf(body: IRStatement[], path: BranchPrecondition[], itBinding: st
     }
   }
 
-  const leaves: Leaf[] = [...guardLeaves];
+  const leaves: Leaf[] = [];
   for (const { leaf, at } of nested) {
     leaves.push({ ...leaf, effects: [...straight.slice(0, at), ...leaf.effects, ...straight.slice(at)] });
   }
@@ -474,6 +456,35 @@ function emitClause(frame: ClauseFrame, into: ClauseBranch[]): void {
   }
 }
 
+/**
+ * What a clause needs to be the one that answers: not yet used up when it
+ * says `, once`, each clause above it for the same act not holding, and its
+ * own `while` true. Its own condition is the last term. A clause above with
+ * a tail this one has not is left out: the run names no such thing.
+ */
+function ownTerms(clauses: readonly IROnClause[], index: number): BranchPrecondition[] {
+  const own = clauses[index];
+  const above = clausesAbove(clauses, index).filter(
+    (one) => (one.valueTail === undefined || one.valueTail === own.valueTail) && (one.counterpart === undefined || one.counterpart === own.counterpart),
+  );
+  return [
+    ...(own.once ? [{ kind: 'unfired' } as BranchPrecondition] : []),
+    ...above.flatMap((one): BranchPrecondition[] => (one.condition ? [{ kind: 'condition', condition: one.condition, holds: false }] : [])),
+    ...guardTerms(own.condition),
+  ];
+}
+
+/** What a topic row needs to be the one that answers: the rows above it on the same topic not holding, and its own `while` true. */
+function rowTerms(rows: readonly IRTopicRow[], index: number): BranchPrecondition[] {
+  const wordsOf = ({ filter }: IRTopicRow) => (filter.kind === 'entity' ? [`#${filter.id}`] : [filter.primary, ...filter.aliases].map(normalizeTopic));
+  const own = wordsOf(rows[index]);
+  const above = rows.slice(0, index).filter((row) => wordsOf(row).some((word) => own.includes(word)));
+  return [
+    ...above.flatMap((row): BranchPrecondition[] => (row.condition ? [{ kind: 'condition', condition: row.condition, holds: false }] : [])),
+    ...guardTerms(rows[index].condition),
+  ];
+}
+
 /** A guard's `holds: true` term, or nothing when the clause has no guard. */
 function guardTerms(condition: unknown): BranchPrecondition[] {
   return isWalkable(condition) && !Array.isArray(condition)
@@ -512,38 +523,24 @@ const isTimerClause = (n: IRNode): boolean => typeof n.timer === 'string' && Arr
 const isMoveClause = (n: IRNode): boolean => isWalkable(n.mover) && Array.isArray(n.body);
 const isTopicRow = (n: IRNode): boolean => isWalkable(n.filter) && Array.isArray(n.body) && !('kind' in n);
 const isActionDef = (n: IRNode): boolean =>
-  Array.isArray(n.patterns) && Array.isArray(n.musts) && Array.isArray(n.refusals) && Array.isArray(n.body);
+  Array.isArray(n.patterns) && Array.isArray(n.onClauses) && Array.isArray(n.refusals) && Array.isArray(n.body);
 const isMachineDef = (n: IRNode): boolean =>
   Array.isArray(n.roles) && Array.isArray(n.states) && typeof n.initialState === 'string';
 const isSequenceDef = (n: IRNode): boolean => Array.isArray(n.steps) && typeof n.name === 'string';
 const isTimerDef = (n: IRNode): boolean => typeof n.qualified === 'string' && 'meanwhile' in n;
 
 /**
- * Every branch of a `define action`: its `refuse when` lines and then its
- * `must` lines are guards ahead of the body — in the order the loader runs
- * them (`dispatch-verbs.ts`: the refusal ladder first, the requirements
- * after it, whatever order the source wrote them in) — and each `without`
- * refusal is a leaf of its own, since it fires on the command's shape
- * rather than on state.
+ * Every branch of a `define action`: each of its clauses with the ones above
+ * it not holding, its bare lines, and its `about` rows. Each `refuse without`
+ * line is a leaf of its own, since it fires on the command's shape rather
+ * than on state.
  */
 function emitActionDef(node: IRNode, owner: WriterOwner, into: ClauseBranch[]): void {
   const action = String(node.name);
   const clause: BranchClause = { kind: 'action', action };
   const command: BranchCommand = { kind: 'action', actor: 'player', action, object: null, role: null };
   const span = spanOf(node);
-  const guards: IRStatement[] = [];
   for (const refusal of node.refusals as IRNode[]) {
-    if (refusal.kind === 'when') {
-      guards.push({ kind: 'refuse-when', condition: refusal.condition as IRCondition, phraseKey: String(refusal.phraseKey), span: refusal.span as Span });
-    }
-  }
-  for (const must of node.musts as IRNode[]) {
-    guards.push({ kind: 'must', condition: must.condition as IRCondition, phraseKey: String(must.phraseKey), span: must.span as Span });
-  }
-  for (const refusal of node.refusals as IRNode[]) {
-    if (refusal.kind === 'when') {
-      continue;
-    } else if (refusal.kind === 'without') {
       const phraseKey = String(refusal.phraseKey);
       const refuse: IRStatement = { kind: 'refuse', phraseKey, params: [], span: refusal.span as Span };
       const leafSpan = spanOf(refusal);
@@ -558,9 +555,14 @@ function emitActionDef(node: IRNode, owner: WriterOwner, into: ClauseBranch[]): 
         span: leafSpan ?? span,
         spanSource: leafSpan ? 'branch' : span ? 'clause' : 'none',
       });
-    }
   }
-  emitClause({ clause, owner, subject: null, command, pre: [], body: [...guards, ...(node.body as IRStatement[])], span }, into);
+  const clauses = node.onClauses as IROnClause[];
+  clauses.forEach((own, index) => {
+    emitClause({ clause, owner, subject: null, command, pre: ownTerms(clauses, index), body: own.body, span: own.span }, into);
+  });
+  const body = node.body as IRStatement[];
+  // An action with neither clauses nor lines has one branch: it does nothing of its own.
+  if (body.length > 0 || clauses.length === 0) emitClause({ clause, owner, subject: null, command, pre: [], body, span }, into);
 }
 
 /** Every transition of a `define machine`, its effects the exit and entry bodies it runs. */
@@ -678,6 +680,7 @@ function emitTimerDef(node: IRNode, storyOwner: WriterOwner, into: ClauseBranch[
  * @param subject the entity `it` refers to here, if any
  * @param into the accumulator to append to
  * @param root what owns the `onClauses` list clauses here belong to
+ * @param terms what this node needs to answer among the ones beside it, when its list decides that
  */
 function classify(
   node: unknown,
@@ -686,10 +689,12 @@ function classify(
   subject: string | null,
   into: ClauseBranch[],
   root: ClauseRoot,
+  terms?: BranchPrecondition[],
 ): void {
   if (!isWalkable(node)) return;
   if (Array.isArray(node)) {
-    node.forEach((child, index) => classify(child, `${path}[${index}]`, owner, subject, into, root));
+    const rows = node.length > 0 && node.every((child) => isWalkable(child) && !Array.isArray(child) && isTopicRow(child)) ? (node as IRTopicRow[]) : null;
+    node.forEach((child, index) => classify(child, `${path}[${index}]`, owner, subject, into, root, rows ? rowTerms(rows, index) : undefined));
     return;
   }
   const n = node as IRNode;
@@ -716,7 +721,7 @@ function classify(
         owner,
         subject,
         command: onClauseCommand(n, subject),
-        pre: [...(n.once === true ? [{ kind: 'unfired' } as BranchPrecondition] : []), ...guardTerms(n.condition)],
+        pre: terms ?? [...(n.once === true ? [{ kind: 'unfired' } as BranchPrecondition] : []), ...guardTerms(n.condition)],
         body: n.body as IRStatement[],
         span,
       },
@@ -743,7 +748,7 @@ function classify(
   if (isTopicRow(n) && subject !== null) {
     const filter = n.filter as IRTopicRow['filter'];
     emitClause(
-      { clause: { kind: 'topic', filter }, owner, subject, command: { kind: 'ask', owner: subject, filter }, pre: [], body: n.body as IRStatement[], span },
+      { clause: { kind: 'topic', filter }, owner, subject, command: { kind: 'ask', owner: subject, filter }, pre: terms ?? guardTerms(n.condition), body: n.body as IRStatement[], span },
       into,
     );
     return;
@@ -780,7 +785,7 @@ function classify(
     } else if (key === 'onClauses' && Array.isArray(value)) {
       // A clause's identity is its compiler-assigned id, read off the node
       // (ADR-388 D2); its position in this list is not identity.
-      value.forEach((child, index) => classify(child, `${path}.${key}[${index}]`, owner, subject, into, root));
+      value.forEach((child, index) => classify(child, `${path}.${key}[${index}]`, owner, subject, into, root, ownTerms(value as IROnClause[], index)));
     } else {
       classify(value, `${path}.${key}`, owner, subject, into, root);
     }

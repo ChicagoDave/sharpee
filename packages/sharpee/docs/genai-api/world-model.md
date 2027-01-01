@@ -2567,6 +2567,12 @@ export declare class IdentityTrait implements ITrait {
     /** Article to use with the name ("a", "an", "the", "some", or empty for proper names) */
     article: string;
     /**
+     * Whether the author wrote `article`, so that an `a` or `an` prints as it
+     * is. Unset, `a` may be this trait's default, and the language layer picks
+     * `a` or `an` by the name's sound.
+     */
+    articleAsWritten?: boolean;
+    /**
      * Pronoun set for gendered / neopronoun reference (ADR-242 D6): one of
      * the standard sets ('he' | 'she' | 'it' | 'they') or a named set
      * registered with the language provider. Absent = the phrase chain's

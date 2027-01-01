@@ -137,8 +137,10 @@ create a tuning wheel aka wheel
 
   A bakelite wheel with a pointer. You turn it and watch the meter.
 
-  on the player turning
-    the transmitter must be running: wheel-does-nothing
+  on the player turning while the transmitter is not running
+    refuse wheel-does-nothing
+
+  on the player turning while the transmitter is running
     select on the tuning wheel's state
       when low
         change the tuning wheel to middling

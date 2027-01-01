@@ -52,11 +52,19 @@ define trait drowned
     phrase drowned-cold
 
 define trait watch-standing
-  on the player relieving
-    the great lamp must be lit: relieve-no-light
-    it must be heeding: relieve-no-word
-    the half-hour glass must be running: relieve-no-glass
-    the ship's bell must be struck: relieve-no-bell
+  on the player relieving while the great lamp is not lit
+    refuse relieve-no-light
+
+  on the player relieving while it is not heeding
+    refuse relieve-no-word
+
+  on the player relieving while the half-hour glass is not running
+    refuse relieve-no-glass
+
+  on the player relieving while the ship's bell is not struck
+    refuse relieve-no-bell
+
+  on the player relieving while the ship's bell is struck
     change the story to watch-ended
     award watch-stood
     play music last-watch when client has music
@@ -65,23 +73,33 @@ define trait watch-standing
   score watch-stood worth 1
 
 define trait ringable
-  on the player ringing, attacking
-    refuse when it is dumb: bell-dumb
-    refuse when the half-hour glass is run-out: bell-before-glass
+  on the player ringing, attacking while it is dumb
+    refuse bell-dumb
+
+  on the player ringing, attacking while the half-hour glass is run-out
+    refuse bell-before-glass
+
+  on the player ringing, attacking while the half-hour glass is not run-out
     change it to struck
     phrase bell-struck
     play sound eight-bells
 
 define trait fillable
-  on the player filling
-    the player must have the oil can: no-oil
-    refuse when it is filled: already-filled
+  on the player filling while not the player has the oil can
+    refuse no-oil
+
+  on the player filling while it is filled
+    refuse already-filled
+
+  on the player filling while it is not filled
     change it to filled
     phrase lamp-filled
 
 define trait cowable
-  on the player threatening
-    refuse when it is confessed: threat-too-late
+  on the player threatening while it is confessed
+    refuse threat-too-late
+
+  on the player threatening while it is not confessed
     change it to sullen
     restart Old Tregear's sulk
     phrase tregear-shuts
@@ -379,8 +397,8 @@ create a great lamp aka beacon lamp, wick
   phrase detail while the great lamp is dry:
     The reservoir is dry.
 
-  on the player lighting
-    refuse when the great lamp is dry: wick-scorched
+  on the player lighting while the great lamp is dry
+    refuse wick-scorched
 
   after the player lighting
     award true-light
@@ -475,8 +493,10 @@ create a signal cord aka cord
 
   It runs up through a gland in the crown of the bell to the barge.
 
-  on the player pulling
-    refuse when nell-away: nobody-above
+  on the player pulling while nell-away
+    refuse nobody-above
+
+  on the player pulling while not nell-away
     select on the winch's state
       when forward
         change the winch to aft
@@ -537,9 +557,13 @@ create a half-hour glass aka glass, sandglass, hourglass
     award boy-eased
     phrase wat-lets-go
 
-  on the player turning
-    refuse when the half-hour glass is running: glass-running
-    refuse when Boatswain Creed is not here: glass-unseen
+  on the player turning while the half-hour glass is running
+    refuse glass-running
+
+  on the player turning while Boatswain Creed is not here
+    refuse glass-unseen
+
+  on the player turning while Boatswain Creed is here
     change the half-hour glass to running
     restart glass-time
     phrase glass-turned

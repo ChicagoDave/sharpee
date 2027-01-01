@@ -59,8 +59,8 @@ create a silk
 
   A silk.
 
-  on the player taking
-    refuse when the necklace is not in the player and the necklace is not in the Tent: silks-no-money
+  on the player taking while the necklace is not in the player and the necklace is not in the Tent
+    refuse silks-no-money
 
 create a drum
   a thing, singular

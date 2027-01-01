@@ -569,8 +569,6 @@ function conditionReads(condition: IRCondition, owner: string | null, world: Con
     case 'any-of':
     case 'none-of':
       return [...WILDCARD_READS];
-    case 'satisfies':
-      return [...WILDCARD_READS, ...resolveValue(condition.subject, { owner }).flatMap((id) => [`state:${id}`, `place:${id}`, `flag:${id}`])];
     case 'compare':
       return [...valueReads(condition.left, { owner }, world.ir), ...valueReads(condition.right, { owner }, world.ir)];
     case 'feels':

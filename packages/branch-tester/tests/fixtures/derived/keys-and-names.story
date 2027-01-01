@@ -47,8 +47,8 @@ create a strongbox
 
   A strongbox.
 
-  on the player opening
-    refuse when the strongbox is locked: box-locked
+  on the player opening while the strongbox is locked
+    refuse box-locked
 
 create a padlock
   a thing, singular, lockable, starts locked
@@ -96,9 +96,11 @@ create a stove
 
   A stove.
 
-  on the player examining
-    refuse when the stove is hot and the stove is closed: stove-hot-closed
-    refuse when the stove is hot: stove-hot-open
+  on the player examining while the stove is hot and the stove is closed
+    refuse stove-hot-closed
+
+  on the player examining while the stove is hot
+    refuse stove-hot-open
 
 define phrase box-locked
   The strongbox is locked.

@@ -50,9 +50,6 @@ define action chanting
   the subject is a topic
   score voice worth 2
   score sunlight worth 3
-  refuse when the player is in the Yard: chant-outside
-  award voice
-  phrase chanted
   about "the sun":
     award sunlight
     phrase chanted-sun
@@ -64,6 +61,13 @@ define action chanting
       The sun warms the stones.
     chant-outside:
       You won't chant about {the subject} out here.
+
+  on the player chanting while the player is in the Yard
+    refuse chant-outside
+
+  on the player chanting while the player is not in the Yard
+    award voice
+    phrase chanted
 
 define action wandering
   grammar

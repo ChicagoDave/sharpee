@@ -4,7 +4,7 @@ story
     Sharpee Platform
   id: each-iteration
   story-version: 0.0.1
-  description: E1/E2/E3 + must-be-any end-to-end through story-loader (each package P4).
+  description: E1/E2/E3 end-to-end through story-loader (each package P4).
   use scoring
 
 define condition stray-crate: it is a container and it is not in the store room
@@ -15,11 +15,13 @@ define condition keeper-present: it is a person and it is in the store room
 define action tidying
   grammar
     tidy the target
-  refuse when no stray-crate: already-tidy
 
   phrases en-US
     already-tidy:
       Nothing is loose.
+
+  on the player tidying while no stray-crate
+    refuse already-tidy
 
 define action polishing
   grammar
@@ -67,8 +69,10 @@ define trait polishable
     polished:
       Gleaming now.
 
-  on the player polishing
-    it must be any penned-crate: not-penned
+  on the player polishing while it is not a container or it is not in the pen
+    refuse not-penned
+
+  on the player polishing while it is a container and it is in the pen
     change it to gleaming
     phrase polished
 

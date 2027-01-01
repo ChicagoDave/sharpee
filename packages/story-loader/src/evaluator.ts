@@ -297,16 +297,6 @@ export class Evaluator {
       case 'none-of':
         // E2: the negated existential — true over the empty set.
         return !this.someMatch(cond.condition, ctx);
-      case 'satisfies': {
-        // `<subject> must be any <name>` membership (David, 2026-07-12):
-        // the subject satisfies the open condition — its `it` bound to
-        // the subject. A subject outside the quantification domain (no
-        // story identity) is not one of the matches: false, not a throw.
-        const named = this.namedCondition(cond.condition);
-        const subjectId = this.entityValue(cond.subject, ctx);
-        if (!this.irEntityById.has(subjectId)) return false;
-        return this.evalCondition(named, { ...ctx, it: subjectId });
-      }
       case 'predicate':
         return this.evalPredicate(cond, ctx);
       case 'feels': {

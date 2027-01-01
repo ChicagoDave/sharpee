@@ -29,8 +29,10 @@ define trait gauge
     script: one of plain, carved
   states: unread, taken
 
-  on the player measuring
-    refuse when its script is carved and Henu is unlettered: only-strokes
+  on the player measuring while its script is carved and Henu is unlettered
+    refuse only-strokes
+
+  on the player measuring while not (its script is carved and Henu is unlettered)
     lower readings-wanted by 1 when it is unread
     phrase reading
     select on its unit
@@ -48,8 +50,8 @@ define trait gauge
 ## Sitre's pole is hers. She lends the reading when she has decided about you.
 
 define trait lent
-  on the player measuring
-    refuse when Sitre is guarded: pole-not-yours
+  on the player measuring while Sitre is guarded
+    refuse pole-not-yours
 
 define action measuring
   grammar
@@ -66,8 +68,10 @@ define trait cut-mark
     age: one of fresh, old
   states: grimed, washed, matched
 
-  on the player washing
-    it must be grimed: already-washed
+  on the player washing while it is not grimed
+    refuse already-washed
+
+  on the player washing while it is grimed
     change the water jar to drained
     change it to washed
     select on its age
@@ -76,9 +80,13 @@ define trait cut-mark
       when old
         phrase stays-dark
 
-  on the player comparing
-    refuse when it is grimed: too-dirty
-    refuse when its age is old: chisel-too-narrow
+  on the player comparing while it is grimed
+    refuse too-dirty
+
+  on the player comparing while its age is old
+    refuse chisel-too-narrow
+
+  on the player comparing while its age is not old
     change it to matched
     phrase chisel-fits
 
@@ -93,8 +101,10 @@ define action comparing
     match the tool with or to the target
   the target must be reachable
   the tool must be held
-  the tool must be a blade: wrong-tool
   otherwise refuse nothing-to-compare
+
+  on the player comparing while the tool is not a blade
+    refuse wrong-tool
 
 define action washing
   grammar
@@ -102,14 +112,22 @@ define action washing
     wash the target with water
     pour or throw or splash water on or over or at the target
   the target must be reachable
-  the player must have the water jar: no-jar
-  the water jar must be filled: jar-dry
   otherwise refuse nothing-to-wash
 
+  on the player washing while not the player has the water jar
+    refuse no-jar
+
+  on the player washing while the water jar is not filled
+    refuse jar-dry
+
 define trait fillable
-  on the player filling
-    the player must reach the river: no-water-here
-    refuse when the water jar is filled: jar-full-already
+  on the player filling while not the player can reach the river
+    refuse no-water-here
+
+  on the player filling while the water jar is filled
+    refuse jar-full-already
+
+  on the player filling while the water jar is not filled
     change the water jar to filled
     phrase jar-fills
 
@@ -125,9 +143,13 @@ define action filling
 define trait clay-sealed
   states, reversible: loose, sealed
 
-  on the player sealing
-    refuse when it is sealed: sealed-already
-    the player must have the gauge seal: no-seal
+  on the player sealing while it is sealed
+    refuse sealed-already
+
+  on the player sealing while not the player has the gauge seal
+    refuse no-seal
+
+  on the player sealing while the player has the gauge seal
     change it to sealed
     phrase seal-pressed
 
@@ -138,10 +160,6 @@ define action writing
     write the number
     write the number on or in [the] papyrus or report or sheet
   the number is a topic
-  the player must have the papyrus: no-papyrus
-  the player must have the reed brush: no-brush
-  refuse when the papyrus is sealed: report-is-sealed
-  refuse when readings-wanted > 0: too-few-readings
   about "twelve", "12", "twelve cubits", "12 cubits":
     phrase hand-will-not when sixteen-promised
     set the papyrus's figure to 12 when not sixteen-promised
@@ -153,6 +171,18 @@ define action writing
     phrase wrong-unit
   otherwise refuse wrong-number
 
+  on the player writing while not the player has the papyrus
+    refuse no-papyrus
+
+  on the player writing while not the player has the reed brush
+    refuse no-brush
+
+  on the player writing while the papyrus is sealed
+    refuse report-is-sealed
+
+  on the player writing while readings-wanted > 0
+    refuse too-few-readings
+
 define action sealing
   grammar
     seal the target
@@ -163,19 +193,23 @@ define action sealing
 ## The old keeper's seal can be broken. The new report's seal is not for breaking.
 
 define trait brittle-seal
-  on the player unsealing
-    it must be sealed: nothing-to-unseal
+  on the player unsealing while it is not sealed
+    refuse nothing-to-unseal
+
+  on the player unsealing while it is sealed
     change it to loose
     phrase commission-opened
 
 ## The report wants a number before it wants a seal.
 
 define trait blank-form
-  on the player sealing
-    refuse when the papyrus's figure is 0: nothing-written
+  on the player sealing while the papyrus's figure is 0
+    refuse nothing-written
 
-  on the player unsealing
-    the papyrus must be sealed: nothing-to-unseal
+  on the player unsealing while the papyrus is not sealed
+    refuse nothing-to-unseal
+
+  on the player unsealing while the papyrus is sealed
     phrase report-is-sealed
 
 define action unsealing
@@ -192,8 +226,10 @@ define trait timid
     raise its fright by 1
     phrase ipi-freezes
 
-  on the player comforting
-    refuse when Ipi's fright is 0: ipi-calm-enough
+  on the player comforting while Ipi's fright is 0
+    refuse ipi-calm-enough
+
+  on the player comforting while Ipi's fright is not 0
     lower its fright by 1
     phrase ipi-breathes
 
@@ -202,8 +238,10 @@ define trait proud
     raise its chill by 1
     phrase sehetep-goes-cold
 
-  on the player making-amends
-    refuse when Sehetep's chill is 0: no-offence-taken
+  on the player making-amends while Sehetep's chill is 0
+    refuse no-offence-taken
+
+  on the player making-amends while Sehetep's chill is not 0
     lower its chill by 1
     phrase sehetep-thaws
 
@@ -235,11 +273,17 @@ define action crossing
   grammar
     cross
     cross [the] river or water
-  the player must be in the ferry: not-in-the-ferry
-  refuse when the ferry is under way: already-crossing
-  phrase sitre-pushes-off
-  send the ferry to the Far Bank when the ferry is at the Ferry Landing
-  send the ferry to the Ferry Landing when the ferry is at the Far Bank
+
+  on the player crossing while the player is not in the ferry
+    refuse not-in-the-ferry
+
+  on the player crossing while the ferry is under way
+    refuse already-crossing
+
+  on the player crossing while the ferry is not under way
+    phrase sitre-pushes-off
+    send the ferry to the Far Bank when the ferry is at the Ferry Landing
+    send the ferry to the Ferry Landing when the ferry is at the Far Bank
 
 extend action exiting
   grammar
@@ -952,9 +996,13 @@ create Khety aka scribe
     change feeling toward Henu to trusts when the commission is sealed and Khety is doubting
     change Khety to trusting when the commission is sealed
 
-  on the player giving the papyrus
-    the papyrus must be sealed: khety-wants-seal
-    refuse when the papyrus's figure is 12 and not Khety knows the-confession: khety-other-number
+  on the player giving the papyrus while the papyrus is not sealed
+    refuse khety-wants-seal
+
+  on the player giving the papyrus while the papyrus's figure is 12 and not Khety knows the-confession
+    refuse khety-other-number
+
+  on the player giving the papyrus while not (the papyrus's figure is 12 and not Khety knows the-confession)
     phrase khety-takes-it
 
   after the player giving the papyrus

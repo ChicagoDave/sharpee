@@ -24,14 +24,18 @@ define exchange the-question for Marguerite, passive
   on leaving: phrase marguerite-leaving
 
 define topics for Marguerite
-  about "the list", "the passenger list", "names":
-    refuse when the list is fresh: marguerite-just-played
-    refuse when the list is recent: marguerite-list-second
-    refuse when the list is stale: marguerite-list-second
+  about "the list", "the passenger list", "names" while the list is fresh:
+    refuse marguerite-just-played
+  about "the list", "the passenger list", "names" while the list is recent:
+    refuse marguerite-list-second
+  about "the list", "the passenger list", "names" while the list is stale:
+    refuse marguerite-list-second
+  about "the list", "the passenger list", "names" while the list is not stale:
     make Marguerite know list, told
     phrase marguerite-list
-  about "the key", "the archive key", "the archive", "halves":
-    refuse when the key is fresh: marguerite-just-played
+  about "the key", "the archive key", "the archive", "halves" while the key is fresh:
+    refuse marguerite-just-played
+  about "the key", "the archive key", "the archive", "halves" while the key is not fresh:
     make Marguerite know key, told
     change Marguerite to asked-for-the-key
     phrase marguerite-key

@@ -87,7 +87,7 @@ grammar-file   = [ comment-run ] grammar-header
                  { define-action | "import" STRING NL | comment-run } ;
                                                   (* ADR-269 D8: a grammar file carries
                                                      define-action GRAMMAR surfaces only —
-                                                     behavior lines (must / refuse /
+                                                     behavior lines (clauses / refuse /
                                                      otherwise / score / phrases / body)
                                                      and every other declaration kind are
                                                      analyzer errors
@@ -797,7 +797,12 @@ counterpart  = [ "at" | "for" | "from" | "about" | "in" ] ARTICLE name
 clause-modifier = "once"                          (* D5: one lifetime firing *)
              | ( "before" | "after" ) WORD ;      (* trait ordering *)
 
-(* `refuse`/`refuse when`/`must` inside an `after` body are parse errors;
+(* Two clauses of one block are beside each other when one command can fit
+   both heads, a general head and one that names a thing included. Each then
+   has its `while` (analysis.clause-needs-while). They are read from the top,
+   and the first that holds answers; when none holds, the platform or the
+   action does. `on every turn` clauses never stand beside each other. *)
+(* `refuse` inside an `after` body is a parse error;
    `after every turn` is a parse error. A role tail on a bare head is
    parse.on-head — a role head names who acts. *)
 
@@ -1865,17 +1870,16 @@ define-action  = "define" "action" WORD [ "while" condition ] NL action-line* ;
                                                               test one of its entity
                                                               slots for identity with a
                                                               named thing (`the item is
-                                                              the sword`, in a refusal, a
-                                                              requirement or a `when`
+                                                              the sword`, in a clause's
+                                                              `while` or a `when`
                                                               suffix), and no `select on`
                                                               may route on an entity
                                                               slot: the response belongs
                                                               on that thing, as `on the
                                                               player <gerund>` (analysis.
                                                               slot-identity-test). Every
-                                                              `refuse`, `refuse when`,
-                                                              `refuse without` and `must`
-                                                              line stands above the
+                                                              `refuse` and `refuse
+                                                              without` line stands above the
                                                               block's first statement
                                                               (analysis.refusal-
                                                               misplaced); `otherwise
@@ -1901,10 +1905,14 @@ action-line    = "grammar" NL >>> { pattern-line }
                | "directions" NL >>> { WORD { "or" WORD } NL }
                                                            (* direction map bound to the `direction`
                                                               slot; per-action vocabulary (D12) *)
-               | must-line                                 (* D6 requirement (has colon) *)
+               | on-clause                                 (* the action's own clauses
+                                                              (ADR-423 D2): `on` or `after`,
+                                                              headed by this action alone
+                                                              (analysis.action-clause-head);
+                                                              asked before the rows and
+                                                              before any thing's clause *)
                | score-line
                | "refuse" "without" WORD ":" phrase-key NL
-               | "refuse" "when" condition ":" phrase-key NL
                | "otherwise" "refuse" phrase-key NL        (* dispatch miss *)
                | topic-row                                 (* ADR-383 D9: answers the
                                                               action's topic slot, matched
@@ -1931,7 +1939,7 @@ pattern-line   = pattern [ "→" token { token } ] NL
 
 extend-action  = "extend" "action" WORD NL action-line* ;  (* dedent-terminated. Grammar
                                                               surfaces only: behavior lines
-                                                              (must-line, score-line, refuse,
+                                                              (on-clause, score-line, refuse,
                                                               otherwise, topic-row, phrases,
                                                               statements)
                                                               parse but are analyzer errors
@@ -2065,8 +2073,12 @@ define-topics  = "define" "topics" "for" name NL           (* ADR-239 D3 as amen
                                                               (parse.topics-empty) *)
                  >>> { topic-row }
                  ;
-topic-row      = "about" topic-key ":" ( statement         (* one-line response *)
-                                       | NL >>> { statement } ) ;
+topic-row      = "about" topic-key [ "while" condition ] ":"
+                 ( statement                               (* one-line response *)
+                 | NL >>> { statement } ) ;                (* rows on one subject each
+                                                              have a `while` (analysis.
+                                                              duplicate-topic); the first
+                                                              that holds answers *)
                                                            (* indented statement body;
                                                               `it` = the owner; the
                                                               phrase declare-and-emit
@@ -2303,32 +2315,9 @@ step-anchor    = "at" "turn" NUMBER                        (* absolute from stor
                                                               the state `in sight` *)
 
 
-(* ---- must requirements (D6) -------------------------------------------- *)
-(* Legal as a define-action line AND as a body statement (never in `after`).
-   The line must OPEN with lowercase `the`/`it`/`its` so capitalized prose
-   stays prose. `must not …` and `must be no <name>` are parse errors —
-   prohibitions use `refuse when <condition>: <key>`. *)
-
-must-line    = must-subject "must" infinitive ":" phrase-key NL ;
-must-subject = value-expr ;
-infinitive   = "be" ( ( "a" | "an" ) WORD { WORD }         (* is-a: a kind noun or a
-                                                              story `define trait`
-                                                              name, as `predicate`'s
-                                                              is-a below (analysis.
-                                                              unknown-classifier) *)
-                    | "in" name                            (* is-in *)
-                    | "any" WORD                           (* membership over a named
-                                                              open condition *)
-                    | value-expr )                         (* is *)
-             | ( "have" | "hold" | "wear" ) name           (* has/holds/wears *)
-             | ( "see" | "reach" ) name ;                  (* can see/reach *)
-
-
 (* ---- Statements --------------------------------------------------------- *)
 
 statement    = "refuse" phrase-key { param } NL            (* not in `after` bodies *)
-             | "refuse" "when" condition ":" phrase-key NL (* prohibition; not in `after` *)
-             | must-line                                   (* not in `after` *)
              | "phrase" phrase-key { param } [ stmt-when ] NL [ inline-prose ]
              | "emit" phrase-key
                [ "with" emit-field { "and" emit-field } ]
@@ -2632,6 +2621,10 @@ unary        = "not" unary
                                                               split-pane, …); `client`
                                                               reserved in subject
                                                               position; closed flag set *)
+             | ( "holding" | "wearing" ) name              (* ADR-423 change 8: of whoever
+                                                              the clause says acts
+                                                              (analysis.holding-without-
+                                                              actor) *)
              | ( "any" | "no" ) WORD                       (* E1/E2 quantifiers: only when
                                                               the WORD stands alone *)
              | "the" "subject" "changes"                   (* ADR-320 D9 (frozen

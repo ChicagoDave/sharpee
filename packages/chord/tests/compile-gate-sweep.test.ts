@@ -229,11 +229,11 @@ define phrase no-petting
     const codes = result.diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
     expect(codes).toContain('parse.refuse-order');
     const message = result.diagnostics.find((d) => d.code === 'parse.refuse-order')!.message;
-    expect(message).toContain('refuse when <condition>: no-petting');
+    expect(message).toContain('with `refuse no-petting` under it');
   });
 
-  it('accepts the correct order `refuse when <condition>: <key>`', () => {
-    expect(errorCodes(withAction('refuse when raining: no-petting'))).toEqual([]);
+  it('accepts the form the fix-it names', () => {
+    expect(errorCodes(withAction('on the player pet while raining\n    refuse no-petting\n'))).toEqual([]);
   });
 });
 

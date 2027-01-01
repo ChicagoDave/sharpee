@@ -29,8 +29,8 @@ create a garden breaker
 
   GARDEN LAMPS. ONE LOAD.
 
-  on the player switching_off
-    the gardener machine must be ready-for-night: lamps-are-guarded
+  on the player switching_off while the gardener machine is not ready-for-night
+    refuse lamps-are-guarded
 
   after the player switching_off
     phrase garden-freed
@@ -41,8 +41,8 @@ create a heat breaker
 
   HEAT, LOWER DECKS (UNOCCUPIED). ONE LOAD. Somebody has crossed out the word UNOCCUPIED in pencil, and then rubbed the line away.
 
-  on the player switching_off
-    refuse when Osei is in the Empty Decks: somebody-lives-there
+  on the player switching_off while Osei is in the Empty Decks
+    refuse somebody-lives-there
 
   after the player switching_off
     phrase heat-freed
@@ -65,13 +65,25 @@ create a coupling lever aka lever
 
   As long as your forearm, with a spring behind it.
 
-  on the player pulling
-    refuse when the middle pod is humming-badly: which-pod
-    refuse when the middle pod is steadying: lever-down-already
-    refuse when the middle pod is steady: lever-down-already
-    refuse when nothing-freed: nothing-to-send
-    refuse when garden-only: lever-trips
-    refuse when heat-only: lever-trips
+  on the player pulling while the middle pod is humming-badly
+    refuse which-pod
+
+  on the player pulling while the middle pod is steadying
+    refuse lever-down-already
+
+  on the player pulling while the middle pod is steady
+    refuse lever-down-already
+
+  on the player pulling while nothing-freed
+    refuse nothing-to-send
+
+  on the player pulling while garden-only
+    refuse lever-trips
+
+  on the player pulling while heat-only
+    refuse lever-trips
+
+  on the player pulling while not heat-only
     change the middle pod to steadying
     phrase lever-holds
     play sound lever-locks
@@ -118,10 +130,14 @@ create a sealed letter aka letter, envelope
   on the player opening, reading
     refuse not-yours-to-open
 
-  on the player giving to Wen
-    refuse when Wen is beside-lio: wen-wont-look
-    refuse when Wen is holding-on: wen-wont-look
-    refuse when Wen is speaking-of-lio: wen-wont-look
+  on the player giving to Wen while Wen is beside-lio
+    refuse wen-wont-look
+
+  on the player giving to Wen while Wen is holding-on
+    refuse wen-wont-look
+
+  on the player giving to Wen while Wen is speaking-of-lio
+    refuse wen-wont-look
 
   after the player giving to Wen
     change Wen to has-read
@@ -152,8 +168,10 @@ create a red handle aka handle, brake, long brake
 
   [strong:LONG BRAKE. STOPS THE SHIP. WAKES ALL. CANNOT BE UNDONE.]
 
-  on the player pulling
-    refuse when wen-at-the-brake: wen-hand-on-it
+  on the player pulling while wen-at-the-brake
+    refuse wen-hand-on-it
+
+  on the player pulling while not wen-at-the-brake
     first time
       phrase brake-warning
     second time

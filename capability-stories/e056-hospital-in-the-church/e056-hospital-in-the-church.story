@@ -118,21 +118,35 @@ define action halving
     give [a] half [powder] to the target
     measure [a] half [powder] for the target
   the target must be reachable
-  the player must have the morphia packet: no-morphia
-  refuse when the morphia packet is shared: morphia-done
-  the player must have the penknife: no-blade
-  refuse when halves < 1: paper-empty
   otherwise refuse not-a-patient
+
+  on the player halving while not the player has the morphia packet
+    refuse no-morphia
+
+  on the player halving while the morphia packet is shared
+    refuse morphia-done
+
+  on the player halving while not the player has the penknife
+    refuse no-blade
+
+  on the player halving while halves < 1
+    refuse paper-empty
 
 define action wholing
   grammar
     give [a] whole [powder] to the target
     measure [a] whole [powder] for the target
   the target must be reachable
-  the player must have the morphia packet: no-morphia
-  refuse when the morphia packet is shared: morphia-done
-  refuse when halves < 2: paper-empty
   otherwise refuse not-a-patient
+
+  on the player wholing while not the player has the morphia packet
+    refuse no-morphia
+
+  on the player wholing while the morphia packet is shared
+    refuse morphia-done
+
+  on the player wholing while halves < 2
+    refuse paper-empty
 
 define action counting
   grammar
@@ -140,16 +154,22 @@ define action counting
     check [the] doses
     count [the] cups
     check [the] cups
-  refuse when Sister Agathe is not here: agathe-must-count
-  refuse when the morphia packet is shared: morphia-done
-  change the morphia packet to shared when no wrong-cup
-  phrase count-is-right when the morphia packet is shared
-  phrase count-is-wrong when any wrong-cup
-  each wrong-cup
-    phrase cup-is-wrong with cup = the match
-  each used-cup
-    change the match to undosed when the morphia packet is not shared
-  set halves to 6 when the morphia packet is not shared
+
+  on the player counting while Sister Agathe is not here
+    refuse agathe-must-count
+
+  on the player counting while the morphia packet is shared
+    refuse morphia-done
+
+  on the player counting while the morphia packet is not shared
+    change the morphia packet to shared when no wrong-cup
+    phrase count-is-right when the morphia packet is shared
+    phrase count-is-wrong when any wrong-cup
+    each wrong-cup
+      phrase cup-is-wrong with cup = the match
+    each used-cup
+      change the match to undosed when the morphia packet is not shared
+    set halves to 6 when the morphia packet is not shared
 
 ## The church
 
@@ -369,9 +389,13 @@ create an altar cloth aka cloth, white cloth, flag
   on the player taking while Reverend Poole is dreading
     refuse cloth-is-pooles
 
-  on the player raising, waving
-    the player must have the altar cloth: cloth-not-held
-    refuse when the altar cloth is raised: cloth-is-up
+  on the player raising, waving while not the player has the altar cloth
+    refuse cloth-not-held
+
+  on the player raising, waving while the altar cloth is raised
+    refuse cloth-is-up
+
+  on the player raising, waving while the altar cloth is not raised
     change the altar cloth to raised
     phrase cloth-goes-up
 
@@ -806,8 +830,10 @@ create a Union coat aka coat, jacket, lining
 
   A private's blue coat with a mended hole under the arm. The lining crackles when you press it.
 
-  on the player searching
-    refuse when the Union coat is opened: coat-empty
+  on the player searching while the Union coat is opened
+    refuse coat-empty
+
+  on the player searching while the Union coat is not opened
     change the Union coat to opened
     move the mother's letter to the player
     phrase letter-found
@@ -825,10 +851,16 @@ create a mother's letter aka letter
   on the player giving
     refuse show-instead
 
-  on the player showing to Amos Dunn
-    refuse when Amos Dunn is confessed: dunn-has-told
-    refuse when the mother's letter is unread: dunn-unread
-    refuse when the left hand is shut: dunn-hides-hand
+  on the player showing to Amos Dunn while Amos Dunn is confessed
+    refuse dunn-has-told
+
+  on the player showing to Amos Dunn while the mother's letter is unread
+    refuse dunn-unread
+
+  on the player showing to Amos Dunn while the left hand is shut
+    refuse dunn-hides-hand
+
+  on the player showing to Amos Dunn while the left hand is not shut
     change Amos Dunn to confessed
     phrase dunn-breaks
 
@@ -885,8 +917,10 @@ create a willow draught aka draught, medicine
   phrase detail while the willow draught is rough:
     There are splinters and strings of bark all through it.
 
-  on the player giving to Corporal Rudd
-    refuse when the willow draught is rough: rudd-chokes
+  on the player giving to Corporal Rudd while the willow draught is rough
+    refuse rudd-chokes
+
+  on the player giving to Corporal Rudd while the willow draught is not rough
     remove the willow draught
     change Corporal Rudd to cooled
     phrase rudd-cools
@@ -1012,12 +1046,16 @@ create Elam's note aka note, message
   on the player opening
     phrase seal-broken
 
-  on the player reading
-    refuse when Elam's note is closed: note-is-shut
+  on the player reading while Elam's note is closed
+    refuse note-is-shut
+
+  on the player reading while Elam's note is not closed
     phrase note-text
 
-  on the player giving to Sergeant Tate
-    refuse when Elam's note is closed: tate-wont-touch
+  on the player giving to Sergeant Tate while Elam's note is closed
+    refuse tate-wont-touch
+
+  on the player giving to Sergeant Tate while Elam's note is not closed
     remove Elam's note
     move the twist of tobacco to the player
     phrase tate-reads
@@ -1038,15 +1076,19 @@ create a pass
   on the player examining, reading
     phrase pass-text
 
-  on the player giving to Corporal Strake
-    refuse when Josiah is not held: strake-shrugs
+  on the player giving to Corporal Strake while Josiah is not held
+    refuse strake-shrugs
+
+  on the player giving to Corporal Strake while Josiah is held
     change Josiah to passed
     move Corporal Strake to Church Lane
     remove the pass
     phrase strake-goes
 
-  on the player giving to Hester Cole
-    refuse when Josiah is held: give-it-to-strake
+  on the player giving to Hester Cole while Josiah is held
+    refuse give-it-to-strake
+
+  on the player giving to Hester Cole while Josiah is not held
     change Josiah to passed
     remove the pass
     phrase hester-has-pass
@@ -1073,8 +1115,8 @@ define trait needed
     refuse keep-that
 
 define trait for-elam
-  on the player giving
-    the player must be in the East Aisle: keep-that
+  on the player giving while the player is not in the East Aisle
+    refuse keep-that
 
 define action accusing
   grammar
@@ -1089,13 +1131,19 @@ define action filling
     fill the target from [the] well
     fill the target with water
   the target must be held
-  the player must be in the Wagon Yard: no-water-here
   otherwise refuse no-filling
 
+  on the player filling while the player is not in the Wagon Yard
+    refuse no-water-here
+
 define trait fillable
-  on the player filling
-    refuse when the kettle is watered: kettle-has-water
-    refuse when the kettle is boiled: kettle-has-boiled
+  on the player filling while the kettle is watered
+    refuse kettle-has-water
+
+  on the player filling while the kettle is boiled
+    refuse kettle-has-boiled
+
+  on the player filling while the kettle is not boiled
     change the kettle to watered
     phrase kettle-filled
 
@@ -1104,14 +1152,22 @@ define action boiling
     boil the target
     boil the target on [the] stove
   the target must be reachable
-  the player must be in the Vestry: no-stove-here
   otherwise refuse no-boiling
 
+  on the player boiling while the player is not in the Vestry
+    refuse no-stove-here
+
 define trait boilable
-  on the player boiling
-    refuse when the kettle is dry: kettle-dry-boil
-    refuse when the kettle is boiled: kettle-has-boiled
-    the willow bark must be in the kettle: only-water
+  on the player boiling while the kettle is dry
+    refuse kettle-dry-boil
+
+  on the player boiling while the kettle is boiled
+    refuse kettle-has-boiled
+
+  on the player boiling while the willow bark is not in the kettle
+    refuse only-water
+
+  on the player boiling while the willow bark is in the kettle
     move the kettle to the iron stove
     change the kettle to boiled
     phrase kettle-boils
@@ -1124,11 +1180,19 @@ define action pouring
   otherwise refuse no-pouring
 
 define trait pourable
-  on the player pouring
-    refuse when the kettle is dry: kettle-dry-boil
-    refuse when the kettle is watered: bark-gave-nothing
-    refuse when Corporal Rudd is cooled: rudd-needs-none
-    refuse when the player has the willow draught: mug-is-full
+  on the player pouring while the kettle is dry
+    refuse kettle-dry-boil
+
+  on the player pouring while the kettle is watered
+    refuse bark-gave-nothing
+
+  on the player pouring while Corporal Rudd is cooled
+    refuse rudd-needs-none
+
+  on the player pouring while the player has the willow draught
+    refuse mug-is-full
+
+  on the player pouring while not the player has the willow draught
     change the willow draught to rough
     move the willow draught to the player
     phrase draught-poured
@@ -1139,12 +1203,16 @@ define action straining
     strain the target through [the] lint
     strain the target into [the] mug
   the target must be reachable
-  the player must have the square of lint: no-lint
   otherwise refuse no-straining
 
+  on the player straining while not the player has the square of lint
+    refuse no-lint
+
 define trait strainable
-  on the player straining
-    refuse when the willow draught is clear: is-strained
+  on the player straining while the willow draught is clear
+    refuse is-strained
+
+  on the player straining while the willow draught is not clear
     change the willow draught to clear
     phrase draught-strained
 
@@ -1154,13 +1222,25 @@ define action writing
     write [down] [the] message
     write [elam's] note
     take down [the] message
-  the player must be in the East Aisle: nothing-to-write
-  refuse when Elam Tate is answered: nothing-to-write
-  refuse when the Broken Bridge is answered: nothing-to-write
-  refuse when the player has Elam's note: nothing-to-write
-  the player must have the writing case: no-pencil
-  move Elam's note to the player
-  phrase note-written
+
+  on the player writing while the player is not in the East Aisle
+    refuse nothing-to-write
+
+  on the player writing while Elam Tate is answered
+    refuse nothing-to-write
+
+  on the player writing while the Broken Bridge is answered
+    refuse nothing-to-write
+
+  on the player writing while the player has Elam's note
+    refuse nothing-to-write
+
+  on the player writing while not the player has the writing case
+    refuse no-pencil
+
+  on the player writing while the player has the writing case
+    move Elam's note to the player
+    phrase note-written
 
 define action registering
   grammar
@@ -1168,11 +1248,19 @@ define action registering
     write [the] name in [the] register
     correct [the] register
   the truth takes the rest of the line
-  the player must be in the Linen Room: register-elsewhere
-  refuse when Amos Dunn is hidden: register-no-reason
-  refuse when the register is corrected: register-done
-  change the register to corrected
-  phrase register-written
+
+  on the player registering while the player is not in the Linen Room
+    refuse register-elsewhere
+
+  on the player registering while Amos Dunn is hidden
+    refuse register-no-reason
+
+  on the player registering while the register is corrected
+    refuse register-done
+
+  on the player registering while the register is not corrected
+    change the register to corrected
+    phrase register-written
 
 extend action raising
   grammar
@@ -1185,10 +1273,16 @@ define action answering
     call out
     say nurse
     stand still
-  the player must be in the Broken Bridge: nobody-calls
-  refuse when the Broken Bridge is answered: nobody-calls
-  change the Broken Bridge to answered
-  phrase sentry-answered
+
+  on the player answering while the player is not in the Broken Bridge
+    refuse nobody-calls
+
+  on the player answering while the Broken Bridge is answered
+    refuse nobody-calls
+
+  on the player answering while the Broken Bridge is not answered
+    change the Broken Bridge to answered
+    phrase sentry-answered
 
 define action ordering-off
   grammar

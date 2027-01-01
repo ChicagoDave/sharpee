@@ -30,11 +30,6 @@ define action photographing
   grammar
     photo the target
   score snapshot worth 5
-  the player must hold the camera: no-camera
-  award snapshot
-  phrase took-photo
-  phrase framed with subject = the gnome
-
   phrases en-US
     no-camera:
       You don't have a camera.
@@ -42,6 +37,14 @@ define action photographing
       Click! You snap {the target}.
     framed:
       Framed: {the subject}.
+
+  on the player photographing while not the player holds the camera
+    refuse no-camera
+
+  on the player photographing while the player holds the camera
+    award snapshot
+    phrase took-photo
+    phrase framed with subject = the gnome
 
 define action sweeping
   grammar
@@ -145,15 +148,15 @@ function run(l: Loaded, actionId: string, targetIrId: string) {
 const messageIds = (events: ISemanticEvent[]) =>
   events.filter((e) => e.type === 'chord.phrase').map((e) => (e.data as { messageId?: string }).messageId);
 
-describe('action-level musts (D6) gate the dispatch in validate', () => {
-  it('refuses with the must phrase key while the requirement fails, mutating nothing', () => {
+describe('an action\'s own refusing clause gates the dispatch in validate', () => {
+  it('refuses with the clause\'s phrase while it holds, mutating nothing', () => {
     const l = load();
     const { validation } = run(l, 'chord.action.photographing', 'gnome');
     expect(validation).toEqual({ valid: false, error: 'no-camera' });
     expect(l.world.getScore()).toBe(0);
   });
 
-  it('passes once the requirement holds', () => {
+  it('passes once it does not', () => {
     const l = load();
     l.world.moveEntity('camera', l.player.id);
     const { validation } = run(l, 'chord.action.photographing', 'gnome');

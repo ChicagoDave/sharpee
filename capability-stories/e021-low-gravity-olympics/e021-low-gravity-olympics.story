@@ -108,8 +108,10 @@ create the Practice Pit aka pit
   first time
     You peel yourself off a padded wall. It has a dent in it now, about your height. Behind you is a long trough of grey sand with a white mark painted across the middle, which is where you were meant to land, and a springboard, which is where you were when things last made sense. The Ballast Bay is east and the village is south.
 
-  on the player jumping
-    the player must wear the ballast belt: jump-no-belt
+  on the player jumping while not the player wears the ballast belt
+    refuse jump-no-belt
+
+  on the player jumping while the player wears the ballast belt
     phrase jump-long when load is less than 14
     phrase jump-short when load is more than 14
     phrase hands-full when load is more than 14 and any slug-in-hand
@@ -794,8 +796,10 @@ define action fitting
     compare the tool with or to the workpiece
   the tool must be held
   the workpiece must be reachable
-  the workpiece must be a five-sided-head: nothing-to-fit
   otherwise refuse not-a-tool
+
+  on the player fitting while the workpiece is not a five-sided-head
+    refuse nothing-to-fit
 
 ## The hurdler cannot give away what the final will need.
 
@@ -853,8 +857,10 @@ create Coach Adeyemi aka coach, adeyemi
   phrase detail while Coach Adeyemi is waiting:
     She is holding your start card, unsigned.
 
-  on the player asking_for the pocket tool
-    refuse when the player has the pocket tool: tool-lent
+  on the player asking_for the pocket tool while the player has the pocket tool
+    refuse tool-lent
+
+  on the player asking_for the pocket tool while not the player has the pocket tool
     move the pocket tool to the player
     phrase coach-lends
 
@@ -981,8 +987,10 @@ create Mags
     change Mags to trusting
     phrase mags-washer
 
-  on the player giving the protest form
-    refuse when Mags is wary: mags-wont-sign
+  on the player giving the protest form while Mags is wary
+    refuse mags-wont-sign
+
+  on the player giving the protest form while Mags is not wary
     change the protest form to witnessed
     phrase mags-signs
     move the protest form to the player
@@ -1030,14 +1038,28 @@ create Judge Prewitt aka prewitt, judge
 
   Judge Prewitt is long, grey and upright, and appears to have been ruled with a straight edge. He is wearing three watches.
 
-  on the player giving the protest form
-    the player must wear the green sash: rule-sash
-    the player must be in the white line: rule-line
-    the judge must be addressed: rule-respect
-    the protest form must be witnessed: rule-witness
-    the player must have the loose bolt: rule-evidence
-    the player must have the champion's key: rule-tool
-    the loose bolt must be matched: rule-fit
+  on the player giving the protest form while not the player wears the green sash
+    refuse rule-sash
+
+  on the player giving the protest form while the player is not in the white line
+    refuse rule-line
+
+  on the player giving the protest form while the judge is not addressed
+    refuse rule-respect
+
+  on the player giving the protest form while the protest form is not witnessed
+    refuse rule-witness
+
+  on the player giving the protest form while not the player has the loose bolt
+    refuse rule-evidence
+
+  on the player giving the protest form while not the player has the champion's key
+    refuse rule-tool
+
+  on the player giving the protest form while the loose bolt is not matched
+    refuse rule-fit
+
+  on the player giving the protest form while the loose bolt is matched
     change the story to upheld
     change the hurdle to bolted-down
     start final-call
@@ -1070,9 +1092,13 @@ define action paying-respect
   grammar
     with respect
     say with respect
-  the player must see the judge: respect-to-nobody
-  change Judge Prewitt to addressed
-  phrase respect-paid
+
+  on the player paying-respect while not the player can see the judge
+    refuse respect-to-nobody
+
+  on the player paying-respect while the player can see the judge
+    change Judge Prewitt to addressed
+    phrase respect-paid
 
 create Tansy aka steward
   a person

@@ -51,7 +51,7 @@ describe('extend action (ADR-270 D2/D6)', () => {
   });
 
   it.each([
-    ['a must requirement', '  the item must be open: not-open\n'],
+    ['a clause', '  on the player taking while the item is not open\n    refuse not-open\n'],
     ['a refusal line', '  refuse without item: take-what\n'],
     ['otherwise refuse', '  otherwise refuse cant\n'],
     ['a score line', '  score grabbed worth 5\n'],

@@ -6,9 +6,13 @@ define trait gate-name
   data
     gate: entity
 
-  on the player naming
-    the player must see its gate: name-not-here
-    refuse when its gate is open: name-already-said
+  on the player naming while not the player can see its gate
+    refuse name-not-here
+
+  on the player naming while its gate is open
+    refuse name-already-said
+
+  on the player naming while its gate is not open
     change its gate to open
     phrase gate-opens
 

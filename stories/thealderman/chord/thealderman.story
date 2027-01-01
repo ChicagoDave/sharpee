@@ -265,8 +265,9 @@ create Ross Bielack aka ross, ballplayer
 
 
 define topics for Ross Bielack
-  about "stephanie", "stephanie bordeau", "the murder", "the victim":
-    refuse when Ross Bielack is threatened: ross-stephanie-angry
+  about "stephanie", "stephanie bordeau", "the murder", "the victim" while Ross Bielack is threatened:
+    refuse ross-stephanie-angry
+  about "stephanie", "stephanie bordeau", "the murder", "the victim" while Ross Bielack is not threatened:
     phrase ross-stephanie-sad
   about "the relationship", "the lover", "the romance":
     phrase ross-relationship-admits when Ross Bielack is not threatened

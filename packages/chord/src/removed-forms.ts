@@ -294,14 +294,37 @@ const FORMS = {
     message: (field: string) =>
       `\`${field} [ … ]\` was removed — write \`${field}\` on a line of its own in this block, and each room on a line under it, indented.`,
   }),
+  // ADR-423 change 8: each reason an act fails is a clause of its own.
+  'parse.removed-must': spec({
+    form: '`must` with a phrase, as in `the player must have the key: no-key`',
+    replacement: 'a clause of its own: `on the player opening while not holding the key`, with `refuse no-key` under it',
+    example: 'create the chest\n  a thing, singular\n\n  on the player opening\n    the player must have the key: no-key\n',
+    message: () =>
+      '`must … : <phrase>` was removed — write a clause of its own whose `while` is the opposite: `on the player opening while not holding the key`, with `refuse no-key` under it. Each clause beside another needs its `while`. In a topic row, write a row of its own: `about "the key" while …:`.',
+  }),
+  'parse.removed-refuse-when': spec({
+    form: '`refuse when <condition>: <phrase>`',
+    replacement: 'a clause of its own: `on the player opening while <condition>`, with `refuse <phrase>` under it',
+    example: 'create the chest\n  a thing, singular\n\n  on the player opening\n    refuse when the chest is locked: stuck\n',
+    message: () =>
+      '`refuse when … : <phrase>` was removed — write a clause of its own: `on the player opening while <condition>`, with `refuse <phrase>` under it. Each clause beside another needs its `while`. In a topic row, write a row of its own: `about "the key" while …:`.',
+  }),
+  // ADR-423 D11.
+  'parse.removed-must-be-any': spec({
+    form: '`must be any <condition>`',
+    replacement: 'a clause whose `while` writes the condition out',
+    example: 'create the chest\n  a thing, singular\n\n  on the player opening\n    the chest must be any treasure: dull\n',
+    message: () =>
+      '`must be any <condition>` was removed — write a clause of its own, and write the condition out in its `while`: `on the player showing while not (it is gold or it is silver)`, with `refuse <phrase>` under it.',
+  }),
   // Given 4, amended: no `if`.
   'parse.removed-if': spec({
     form: '`if` blocks',
-    replacement: 'a `must` line, a `when` suffix on a statement, or `select`',
+    replacement: 'a `while` on a clause, a `when` suffix on a statement, or `select`',
     example:
       'create the Hall\n  a room\n\n  on the player entering\n    if the lamp is lit\n      win\n    end if\n',
     message: () =>
-      '`if` was removed — use a `must` requirement for guards (`it must be hungry: already-fed`), a statement `when` suffix for conditionals (`award X when <condition>`), or `select` for branching.',
+      '`if` was removed — use a clause with a `while` for a reason to refuse (`on the player feeding while it is fed`), a statement `when` suffix for conditionals (`award X when <condition>`), or `select` for branching.',
   }),
 };
 

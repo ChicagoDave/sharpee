@@ -12,8 +12,10 @@ create a vine aka determined vine
 
 ```chord
 define trait prunable
-  on the player pruning
-    the player must hold the garden shears: need-shears
+  on the player pruning while not the player holds the garden shears
+    refuse need-shears
+
+  on the player pruning while the player holds the garden shears
     select on its state
       when seedling
         phrase vine-too-young
@@ -70,9 +72,13 @@ define trait feedable
     cat-eats:
       The kipper vanishes with terrifying efficiency…
 
-  on the player feeding
-    the actor must have its food: no-morsel
-    it must be peckish: already-fed-cat
+  on the player feeding while not the actor has its food
+    refuse no-morsel
+
+  on the player feeding while it is not peckish
+    refuse already-fed-cat
+
+  on the player feeding while it is peckish
     change it to fed
     phrase cat-eats
 ```

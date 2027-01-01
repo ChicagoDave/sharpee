@@ -41,7 +41,7 @@ Everything this record rests on is in `docs/work/archive/chord-elegance/`:
 
 **D1. Features stay, and what an author has to write or know is what gets trimmed** (R10). A form is judged by whether it is friendly to the author, then whether it is clear, then whether it is short (R18). A longer form is fine when it reads more plainly.
 
-**D2. No clause is a default for the others** (R18, R77). When several clauses or rows answer the same act, each has its own `while`, the last one too. They are read from the top, and the first that holds answers. Each states only its own reason (R69, R76). A clause that stands alone needs no `while`. When no clause holds, the story gives no reply of its own, and the platform or the action answers.
+**D2. No clause is a default for the others** (R18, R77). When several clauses or rows answer the same act, each has its own `while`, the last one too. They are read from the top, and the first that holds answers. Each states only its own reason (R69, R76). A clause that stands alone needs no `while`. A general clause and one that names a thing, such as `showing` and `showing the tobacco tin`, can answer the same act, so each has its `while` wherever they stand (David, 2027-01-01). When no clause holds, the story gives no reply of its own, and the platform or the action answers.
 
 That is the rule inside one block. Between blocks the order is the one 4.5.0 has (ADR-118), and the draft grammar states it:
 

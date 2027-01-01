@@ -23,9 +23,7 @@ create the West Room
 
   after the player entering
     phrase crossing-mutter
-
-  after the player entering while one chance in 3
-    phrase lucky-draught
+    phrase lucky-draught when one chance in 3
 
 create Alex
   a person

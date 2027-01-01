@@ -221,13 +221,12 @@ describe('ac5-random.story (determinism fixture)', () => {
     ]);
   });
 
-  it('parses one chance in 3 as an after-clause while condition', () => {
+  it('parses one chance in 3 as a phrase\'s when condition', () => {
     const west = result.ast.declarations.filter((d): d is CreateDecl => d.kind === 'create')[1];
     expect(west.name.words).toEqual(['West', 'Room']);
-    expect(west.onClauses).toHaveLength(2);
+    expect(west.onClauses).toHaveLength(1);
     expect(west.onClauses[0]).toMatchObject({ clauseKind: 'after', action: 'entering', condition: null });
-    expect(west.onClauses[1]).toMatchObject({ clauseKind: 'after', action: 'entering' });
-    expect(west.onClauses[1].condition).toMatchObject({ kind: 'chance', n: 3 });
+    expect(west.onClauses[0].body[1]).toMatchObject({ kind: 'phrase', stmtWhen: { kind: 'chance', n: 3 } });
   });
 
   it('matches the golden AST snapshot', () => {
@@ -315,14 +314,14 @@ describe('ownership-package removals — parse errors with fix-its (ratchet 2026
     expect(errors[0].message).toContain('score <name> worth N');
   });
 
-  it('if statement: removed, fix-it names must, the when suffix, and select', () => {
+  it('if statement: removed, fix-it names a clause, the when suffix, and select', () => {
     const errors = errorsOf(
       `${HEADER}create the Hall\n  a room\n\n  A hall.\n\n  on the player entering\n    if it is a room\n      win\n`,
     );
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('parse.removed-if');
     expect(errors[0].span.line).toBe(14);
-    expect(errors[0].message).toContain('must');
+    expect(errors[0].message).toContain('a clause with a `while`');
     expect(errors[0].message).toContain('select');
   });
 
@@ -340,11 +339,11 @@ describe('ownership-package removals — parse errors with fix-its (ratchet 2026
     expect(errors[0].message).toContain('`on` clause');
   });
 
-  it('must not: negative requirements are not a form (D6)', () => {
+  it('must not: removed with the rest of `must`', () => {
     const errors = errorsOf(`${HEADER}define trait guard\n  on the player opening\n    it must not be locked: nope\n`);
     expect(errors).toHaveLength(1);
-    expect(errors[0].code).toBe('parse.must-negative');
-    expect(errors[0].message).toContain('refuse when');
+    expect(errors[0].code).toBe('parse.removed-must');
+    expect(errors[0].message).toContain('with `refuse no-key` under it');
   });
 });
 

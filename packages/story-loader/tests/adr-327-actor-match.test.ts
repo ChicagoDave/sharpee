@@ -183,8 +183,10 @@ describe('`the player` is the role, read at fire time (D1 / ADR-132)', () => {
 });
 
 describe('bare heads ride the actor consultation (D1 own-block exception, Q1 any gerund)', () => {
-  const JACK = `  on taking
-    refuse when Jack is busy: jack-grabs
+  const JACK = `  on taking while Jack is busy
+    refuse jack-grabs
+
+  on taking while Jack is not busy
     change Jack to busy
 `;
 

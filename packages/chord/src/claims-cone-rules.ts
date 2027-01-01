@@ -322,7 +322,7 @@ class RuleExtractor {
     }
     const reach = `reach:${owner}`;
     for (const row of entity.topics ?? []) {
-      this.push({ kind: 'converse', owner }, owner, [], [reach], row.body, row.span, `a topic of ${entity.name}`, [{ fact: 'event:if.event.asked', value: null }]);
+      this.push({ kind: 'converse', owner }, owner, guardsOf(row.condition ?? null, row.span), [reach], row.body, row.span, `a topic of ${entity.name}`, [{ fact: 'event:if.event.asked', value: null }]);
     }
     for (const row of entity.greetings ?? []) {
       this.push({ kind: 'always' }, owner, [], [reach], row.body, row.span, `a greeting of ${entity.name}`);
@@ -420,16 +420,15 @@ class RuleExtractor {
     if (owner && trigger.byPlayer && clause.clauseKind === 'after') this.afterRules.push({ rule, owner, action: clause.action });
     if (owner && trigger.byPlayer) {
       // An `on` clause may refuse or replace the standard action whenever its
-      // conditions hold; a `must` or `refuse when` in either kind may refuse it.
-      // The walk's own command on this owner reads all of them.
-      const conditions = clause.clauseKind === 'on' ? [...guards, ...preconditionsOf(clause.body)] : preconditionsOf(clause.body);
+      // conditions hold. The walk's own command on this owner reads them.
+      const conditions = clause.clauseKind === 'on' ? guards : [];
       if (conditions.length) {
         const byAction = this.refusals.get(owner) ?? new Map<string, ConeGuard[]>();
         byAction.set(clause.action, [...(byAction.get(clause.action) ?? []), ...conditions]);
         this.refusals.set(owner, byAction);
       }
       if (clause.clauseKind === 'on') {
-        const certain = definiteRefusalsOf(clause.body).map((when) => ({ guards, when }));
+        const certain = clause.body.some((stmt) => stmt.kind === 'refuse') ? [{ guards, when: null }] : [];
         if (certain.length) {
           const byAction = this.definiteRefusals.get(owner) ?? new Map<string, ConeRefusal[]>();
           byAction.set(clause.action, [...(byAction.get(clause.action) ?? []), ...certain]);
@@ -481,11 +480,15 @@ class RuleExtractor {
   private actionRules(): void {
     for (const action of this.ir.actions ?? []) {
       if (!this.verbReaches(action.name)) continue;
-      const preconditions: ConeGuard[] = [
-        ...action.musts.map((must) => ({ condition: must.condition, span: must.span })),
-        ...action.refusals.flatMap((r) => (r.kind === 'when' ? [{ condition: r.condition, span: r.span }] : [])),
-      ];
-      this.push({ kind: 'always' }, null, [], [], action.body, action.span, `the action \`${action.name}\``, [], undefined, preconditions);
+      // A refusing clause decides whether anything else of the action runs.
+      const preconditions: ConeGuard[] = action.onClauses
+        .filter((clause) => clause.body.some((stmt) => stmt.kind === 'refuse'))
+        .flatMap((clause) => guardsOf(clause.condition, clause.span));
+      const label = `the action \`${action.name}\``;
+      this.push({ kind: 'always' }, null, [], [], action.body, action.span, label, [], undefined, preconditions);
+      for (const clause of action.onClauses) {
+        this.push({ kind: 'always' }, null, guardsOf(clause.condition, clause.span), [], clause.body, clause.span, label, [], undefined, preconditions);
+      }
     }
   }
 
@@ -606,7 +609,7 @@ class RuleExtractor {
     const statements: ConeStatement[] = [];
     if (synthetic.length) statements.push({ writes: synthetic, whens: [], reads: [], span, label });
     this.flatten(body, [], { owner, slots }, statements, label);
-    const rule: ConeRule = { trigger, owner, guards, readConditions: [...readConditions, ...preconditionsOf(body)], reads, refusedBy: [], body: statements, span, label };
+    const rule: ConeRule = { trigger, owner, guards, readConditions, reads, refusedBy: [], body: statements, span, label };
     this.rules.push(rule);
     return rule;
   }
@@ -725,8 +728,6 @@ class RuleExtractor {
       case 'award':
       case 'refuse':
       case 'phrase':
-      case 'must':
-      case 'refuse-when':
       case 'then-open':
       case 'deflect':
       case 'hold-tongue':
@@ -750,7 +751,9 @@ class RuleExtractor {
     const story = this.actionsByName.get(stmt.action);
     if (story) {
       const out: ConeStatement[] = [];
-      this.flatten(story.body, [], { owner: binding.owner, slots }, out, `the action \`${story.name}\``);
+      for (const body of [story.body, ...story.onClauses.map((clause) => clause.body)]) {
+        this.flatten(body, [], { owner: binding.owner, slots }, out, `the action \`${story.name}\``);
+      }
       return { writes: out.flatMap((s) => s.writes), reads: [...out.flatMap((s) => s.reads), ...objects.map((id) => `place:${id}`)] };
     }
     // The first slot is the thing acted on; any later slot is where it may end up.
@@ -761,48 +764,6 @@ class RuleExtractor {
 
 /** Standard actions whose second object is where the first may end up. */
 const TWO_OBJECT_ACTIONS = new Set(['putting', 'inserting', 'giving', 'throwing', 'showing']);
-
-/** The conditions of every `must` and `refuse when` in a body, at any depth, each with its line. */
-function preconditionsOf(body: readonly IRStatement[]): ConeGuard[] {
-  const out: ConeGuard[] = [];
-  for (const stmt of body) {
-    switch (stmt.kind) {
-      case 'must':
-      case 'refuse-when':
-        out.push({ condition: stmt.condition, span: stmt.span });
-        break;
-      case 'select-on':
-        for (const arm of stmt.arms) out.push(...preconditionsOf(arm.body));
-        break;
-      case 'select-strategy':
-        for (const alternative of stmt.alternatives) out.push(...preconditionsOf(alternative));
-        break;
-      case 'ordinal':
-      case 'each':
-        out.push(...preconditionsOf(stmt.body));
-        break;
-      default:
-        break;
-    }
-  }
-  return out;
-}
-
-/**
- * The refusals an `on` clause body is certain to reach when it runs: a bare
- * `refuse` or a `refuse when <cond>` at the top level (null = unconditional,
- * else the condition), and a top-level `must <cond>` as `not <cond>`.
- * Nested statements are not certain to run and are left out.
- */
-function definiteRefusalsOf(body: readonly IRStatement[]): Array<ConeGuard | null> {
-  const out: Array<ConeGuard | null> = [];
-  for (const stmt of body) {
-    if (stmt.kind === 'refuse') out.push(null);
-    else if (stmt.kind === 'refuse-when') out.push({ condition: stmt.condition, span: stmt.span });
-    else if (stmt.kind === 'must') out.push({ condition: { kind: 'not', operand: stmt.condition }, span: stmt.span });
-  }
-  return out;
-}
 
 /** The standard actions in the order a reason should name them. */
 const EVERYDAY_ACTIONS = [

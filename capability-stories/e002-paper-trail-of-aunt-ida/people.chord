@@ -102,8 +102,10 @@ create Great-Uncle Silas aka Silas, uncle, great uncle
   on the player asking, telling, talking while Great-Uncle Silas is napping
     refuse silas-snores
 
-  on the player showing
-    refuse when Great-Uncle Silas is napping: silas-snores
+  on the player showing while Great-Uncle Silas is napping
+    refuse silas-snores
+
+  on the player showing while Great-Uncle Silas is not napping
     phrase silas-very-nice
 
   after the player rousing
@@ -206,9 +208,11 @@ define greetings for Cousin Bertram
   asked many times: phrase bertram-pestered
 
 define topics for Cousin Bertram
-  about "boathouse", "lookout", "attic", "cellar", "clue", "hiding place", "treasure":
-    refuse when Cousin Bertram is digging: bertram-busy
-    refuse when Cousin Bertram is returning: bertram-busy
+  about "boathouse", "lookout", "attic", "cellar", "clue", "hiding place", "treasure" while Cousin Bertram is digging:
+    refuse bertram-busy
+  about "boathouse", "lookout", "attic", "cellar", "clue", "hiding place", "treasure" while Cousin Bertram is returning:
+    refuse bertram-busy
+  about "boathouse", "lookout", "attic", "cellar", "clue", "hiding place", "treasure" while Cousin Bertram is not returning:
     change Cousin Bertram to digging
     phrase bertram-hurries-off
     Cousin Bertram goes east
@@ -311,11 +315,13 @@ define greetings for Mrs Pell
   on return: phrase pell-again
 
 define topics for Mrs Pell
-  about "white door", "ida's door", "miss ida's door", "her door", "ida's room", "key", "house key":
-    the bronze gong must be answered: pell-keeps-the-rule
+  about "white door", "ida's door", "miss ida's door", "her door", "ida's room", "key", "house key" while the bronze gong is not answered:
+    refuse pell-keeps-the-rule
+  about "white door", "ida's door", "miss ida's door", "her door", "ida's room", "key", "house key" while the bronze gong is answered:
     phrase pell-door-open
-  about "answers", "rhymes", "hunt", "cards", "game":
-    the bronze gong must be answered: pell-keeps-the-rule
+  about "answers", "rhymes", "hunt", "cards", "game" while the bronze gong is not answered:
+    refuse pell-keeps-the-rule
+  about "answers", "rhymes", "hunt", "cards", "game" while the bronze gong is answered:
     phrase pell-answers
   about "gong", "abroad": phrase pell-gong
   about "ida", "aunt ida": phrase pell-ida

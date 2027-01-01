@@ -382,12 +382,16 @@ create some limpets aka limpet
 
   Grey cones, each one in the groove that it has worn for itself. They sit a little proud of the rock until something touches them.
 
-  on the player taking
-    the limpets must be loose: limpets-clamp
+  on the player taking while the limpets is not loose
+    refuse limpets-clamp
 
-  on the player attacking
-    the player must have the hammer stone: need-a-hammer
-    refuse when the limpets is loose: limpets-already
+  on the player attacking while not the player has the hammer stone
+    refuse need-a-hammer
+
+  on the player attacking while the limpets is loose
+    refuse limpets-already
+
+  on the player attacking while the limpets is not loose
     change the limpets to loose
     move the limpets to the player
     phrase limpets-knocked
@@ -462,10 +466,16 @@ create a hearth aka ring, fireplace, fire
     change the hearth to lit when the hearth is laid
     change the hearth to burning when the hearth is laid
 
-  on the player lighting
-    refuse when the hearth is burning: burning-already
-    the hearth must be laid: no-wood-yet
-    the player must have the ember pot: need-an-ember
+  on the player lighting while the hearth is burning
+    refuse burning-already
+
+  on the player lighting while the hearth is not laid
+    refuse no-wood-yet
+
+  on the player lighting while not the player has the ember pot
+    refuse need-an-ember
+
+  on the player lighting while the player has the ember pot
     change the hearth to burning
     phrase fire-catches
 
@@ -516,10 +526,16 @@ define trait cookpot
   states, reversible: clean, spoiled
   score made-the-cakes worth 10
 
-  on the player cooking
-    refuse when it is spoiled and any in-the-pot: tip-it-first
-    the hearth must be burning: needs-a-fire
-    refuse when no in-the-pot: nothing-in-the-pot
+  on the player cooking while it is spoiled and any in-the-pot
+    refuse tip-it-first
+
+  on the player cooking while the hearth is not burning
+    refuse needs-a-fire
+
+  on the player cooking while no in-the-pot
+    refuse nothing-in-the-pot
+
+  on the player cooking while any in-the-pot
     phrase cakes-made when keeping-mix
     award made-the-cakes when keeping-mix
     phrase slime-made when slime-mix
@@ -560,12 +576,22 @@ define trait raven
   on the player taking
     refuse raven-pecks
 
-  on the player loosing
-    refuse when it is flown: raven-gone
-    refuse when no-raven-water: asa-not-for-fun
-    refuse when Asa is unmet: asa-begin-again
-    refuse when the Sea-Hind is under way: raven-wait
-    its moment must be the sea's state: raven-comes-back
+  on the player loosing while it is flown
+    refuse raven-gone
+
+  on the player loosing while no-raven-water
+    refuse asa-not-for-fun
+
+  on the player loosing while Asa is unmet
+    refuse asa-begin-again
+
+  on the player loosing while the Sea-Hind is under way
+    refuse raven-wait
+
+  on the player loosing while its moment is not the sea's state
+    refuse raven-comes-back
+
+  on the player loosing while its moment is the sea's state
     change it to flown
 
 remove from action dropping
@@ -636,26 +662,40 @@ define action rowing
     row on
     row west
     pull
-  the player must be in Your Bench: row-from-the-bench
-  refuse when no-raven-water: not-rowing-now
-  refuse when the Sea-Hind is under way: rowing-already
-  refuse when way-back-unknown: ragnfrid-wants-the-way
-  refuse when sea-unsearched: ragnfrid-wants-a-look
-  refuse when way-on-unknown: ragnfrid-wants-a-guide
-  select on the sea's state
-    when astern
-      change the sea to empty
-      send the Sea-Hind to 22, 5
-      phrase rowing-to-empty
-    when empty
-      change the sea to crossing
-      send the Sea-Hind to 16, 5
-      phrase rowing-to-crossing
-    when crossing
-      change the sea to rocky
-      change the story to skerried
-      send the Sea-Hind to the Gap Mouth
-      phrase rowing-to-skerries
+
+  on the player rowing while the player is not in Your Bench
+    refuse row-from-the-bench
+
+  on the player rowing while no-raven-water
+    refuse not-rowing-now
+
+  on the player rowing while the Sea-Hind is under way
+    refuse rowing-already
+
+  on the player rowing while way-back-unknown
+    refuse ragnfrid-wants-the-way
+
+  on the player rowing while sea-unsearched
+    refuse ragnfrid-wants-a-look
+
+  on the player rowing while way-on-unknown
+    refuse ragnfrid-wants-a-guide
+
+  on the player rowing while not way-on-unknown
+    select on the sea's state
+      when astern
+        change the sea to empty
+        send the Sea-Hind to 22, 5
+        phrase rowing-to-empty
+      when empty
+        change the sea to crossing
+        send the Sea-Hind to 16, 5
+        phrase rowing-to-crossing
+      when crossing
+        change the sea to rocky
+        change the story to skerried
+        send the Sea-Hind to the Gap Mouth
+        phrase rowing-to-skerries
 
 define sequence putting to sea
   when the story becomes westering
@@ -709,29 +749,33 @@ define action calling while skerried
     steerboard or starboard
     larboard or port
     back or astern
-  the player must be in the Stem: call-from-the-stem
-  each this-water
-    raise scrapes by 1 when the direction is not the match's safe-way
-    phrase keel-scrapes when the direction is not the match's safe-way
-    phrase ragnfrid-bails when the direction is not the match's safe-way and scrapes is 3
-    phrase good-call when the direction is the match's safe-way
-  award threaded-the-skerries when the Sea-Hind is at the Seal Water and the direction is ahead
-  select on the Sea-Hind's location
-    when gap-mouth
-      send the Sea-Hind to the Tooth Channel when the direction is ahead
-    when tooth-channel
-      send the Sea-Hind to the Kelp Street when the direction is steerboard
-      send the Sea-Hind to the Gap Mouth when the direction is not steerboard
-    when kelp-street
-      send the Sea-Hind to the Kettle when the direction is larboard
-      send the Sea-Hind to the Gap Mouth when the direction is not larboard
-    when kettle
-      send the Sea-Hind to the Seal Water when the direction is steerboard
-      send the Sea-Hind to the Gap Mouth when the direction is not steerboard
-    when seal-water
-      send the Sea-Hind to the Broad Beach when the direction is ahead
-      send the Sea-Hind to the Gap Mouth when the direction is not ahead
-  phrase water-view
+
+  on the player calling while the player is not in the Stem
+    refuse call-from-the-stem
+
+  on the player calling while the player is in the Stem
+    each this-water
+      raise scrapes by 1 when the direction is not the match's safe-way
+      phrase keel-scrapes when the direction is not the match's safe-way
+      phrase ragnfrid-bails when the direction is not the match's safe-way and scrapes is 3
+      phrase good-call when the direction is the match's safe-way
+    award threaded-the-skerries when the Sea-Hind is at the Seal Water and the direction is ahead
+    select on the Sea-Hind's location
+      when gap-mouth
+        send the Sea-Hind to the Tooth Channel when the direction is ahead
+      when tooth-channel
+        send the Sea-Hind to the Kelp Street when the direction is steerboard
+        send the Sea-Hind to the Gap Mouth when the direction is not steerboard
+      when kelp-street
+        send the Sea-Hind to the Kettle when the direction is larboard
+        send the Sea-Hind to the Gap Mouth when the direction is not larboard
+      when kettle
+        send the Sea-Hind to the Seal Water when the direction is steerboard
+        send the Sea-Hind to the Gap Mouth when the direction is not steerboard
+      when seal-water
+        send the Sea-Hind to the Broad Beach when the direction is ahead
+        send the Sea-Hind to the Gap Mouth when the direction is not ahead
+    phrase water-view
 
 define counter scrapes
 
@@ -822,9 +866,13 @@ define action blowing
   otherwise refuse cannot-blow
 
 define trait blowable
-  on the player blowing
-    the player must be in the Council Stone: blow-it-there
-    refuse when the crew is gathered: horn-already
+  on the player blowing while the player is not in the Council Stone
+    refuse blow-it-there
+
+  on the player blowing while the crew is gathered
+    refuse horn-already
+
+  on the player blowing while the crew is not gathered
     change the crew to gathered
     play sound horn-call
     phrase people-come
@@ -1002,8 +1050,10 @@ define action pointing
 define trait cloudbank
   states: looming, parted
 
-  on the player pointing
-    refuse when it is parted: bank-gone
+  on the player pointing while it is parted
+    refuse bank-gone
+
+  on the player pointing while it is not parted
     change it to parted
     change Ketil to sunk
     phrase bank-parts
@@ -1014,9 +1064,13 @@ define trait cloudbank
 define trait landfall
   score called-the-land worth 10
 
-  on the player pointing
-    the birds must be read: how-do-you-know
-    the second swell must be felt: how-do-you-know
+  on the player pointing while the birds is not read
+    refuse how-do-you-know
+
+  on the player pointing while the second swell is not felt
+    refuse how-do-you-know
+
+  on the player pointing while the second swell is felt
     change the story to sighted
     change Ketil to steady
     award called-the-land
@@ -1121,13 +1175,25 @@ create Ragnfrid aka chieftain, steerswoman
     active when the crew is gathered
     move to the Council Stone
 
-  on the player showing the green branch
-    refuse when Ragnfrid is hard: ragnfrid-is-hard
-    refuse when no-council: ragnfrid-wants-council
-    refuse when stood-by-nobody: nobody-stands
-    refuse when stood-by-skorri: only-skorri-stands
-    refuse when stood-by-ketil: only-ketil-stands
-    refuse when the hard cakes is wanted: no-food-no-road
+  on the player showing the green branch while Ragnfrid is hard
+    refuse ragnfrid-is-hard
+
+  on the player showing the green branch while no-council
+    refuse ragnfrid-wants-council
+
+  on the player showing the green branch while stood-by-nobody
+    refuse nobody-stands
+
+  on the player showing the green branch while stood-by-skorri
+    refuse only-skorri-stands
+
+  on the player showing the green branch while stood-by-ketil
+    refuse only-ketil-stands
+
+  on the player showing the green branch while the hard cakes is wanted
+    refuse no-food-no-road
+
+  on the player showing the green branch while the hard cakes is not wanted
     change the story to westering
     phrase you-hold-it-up
 
@@ -1168,8 +1234,10 @@ create Ketil aka neighbour
     active when the crew is gathered
     move to the Council Stone
 
-  on the player giving the hard cakes
-    refuse when Ketil is merry: ketil-full
+  on the player giving the hard cakes while Ketil is merry
+    refuse ketil-full
+
+  on the player giving the hard cakes while Ketil is not merry
     change Ketil to merry
     phrase ketil-eats
 
@@ -1255,35 +1323,49 @@ or
 ## What they say.
 
 define topics for Ragnfrid
-  about "land", "west", "old man":
-    refuse when Ragnfrid is hard: ragnfrid-is-hard
+  about "land", "west", "old man" while Ragnfrid is hard:
+    refuse ragnfrid-is-hard
+  about "land", "west", "old man" while Ragnfrid is not hard:
     phrase ragnfrid-on-land
-  about "geese", "my sign", "going on", "going west":
-    refuse when Ragnfrid is hard: ragnfrid-is-hard
-    refuse when no-council and the crew is gathered: ragnfrid-wait-for-council
-    refuse when no-council: ragnfrid-on-geese
-    refuse when stood-by-nobody: nobody-stands
-    refuse when stood-by-skorri: only-skorri-stands
-    refuse when stood-by-ketil: only-ketil-stands
-    refuse when the hard cakes is wanted: no-food-no-road
+  about "geese", "my sign", "going on", "going west" while Ragnfrid is hard:
+    refuse ragnfrid-is-hard
+  about "geese", "my sign", "going on", "going west" while no-council and the crew is gathered:
+    refuse ragnfrid-wait-for-council
+  about "geese", "my sign", "going on", "going west" while no-council:
+    refuse ragnfrid-on-geese
+  about "geese", "my sign", "going on", "going west" while stood-by-nobody:
+    refuse nobody-stands
+  about "geese", "my sign", "going on", "going west" while stood-by-skorri:
+    refuse only-skorri-stands
+  about "geese", "my sign", "going on", "going west" while stood-by-ketil:
+    refuse only-ketil-stands
+  about "geese", "my sign", "going on", "going west" while the hard cakes is wanted:
+    refuse no-food-no-road
+  about "geese", "my sign", "going on", "going west" while the hard cakes is not wanted:
     phrase ragnfrid-asks-for-proof
     then asks the-proof
-  about "clouds", "bank", "banks", "low bank", "tall bank", "white bank":
-    refuse when Ragnfrid is hard: ragnfrid-is-hard
+  about "clouds", "bank", "banks", "low bank", "tall bank", "white bank" while Ragnfrid is hard:
+    refuse ragnfrid-is-hard
+  about "clouds", "bank", "banks", "low bank", "tall bank", "white bank" while Ragnfrid is not hard:
     phrase ragnfrid-says-point
-  about "home", "turning back":
-    refuse when Ragnfrid is hard: ragnfrid-is-hard
+  about "home", "turning back" while Ragnfrid is hard:
+    refuse ragnfrid-is-hard
+  about "home", "turning back" while Ragnfrid is not hard:
     phrase ragnfrid-on-home
-  about "hearth", "warm hearth", "people", "hosts", "fire", "hearthstones", "basket":
-    refuse when hearth-unseen: ragnfrid-what-hearth
-    refuse when basket-stolen: ragnfrid-put-it-back
-    refuse when the hearthstones is told: ragnfrid-go-and-leave-it
+  about "hearth", "warm hearth", "people", "hosts", "fire", "hearthstones", "basket" while hearth-unseen:
+    refuse ragnfrid-what-hearth
+  about "hearth", "warm hearth", "people", "hosts", "fire", "hearthstones", "basket" while basket-stolen:
+    refuse ragnfrid-put-it-back
+  about "hearth", "warm hearth", "people", "hosts", "fire", "hearthstones", "basket" while the hearthstones is told:
+    refuse ragnfrid-go-and-leave-it
+  about "hearth", "warm hearth", "people", "hosts", "fire", "hearthstones", "basket" while the hearthstones is not told:
     change the hearthstones to told
     award told-of-the-hosts
     move the whalebone comb to the player
     phrase ragnfrid-gives-comb
-  about "food", "rules", "her rules", "council":
-    refuse when Ragnfrid is hard: ragnfrid-is-hard
+  about "food", "rules", "her rules", "council" while Ragnfrid is hard:
+    refuse ragnfrid-is-hard
+  about "food", "rules", "her rules", "council" while Ragnfrid is not hard:
     phrase ragnfrid-rules
 
 define exchange the-proof for Ragnfrid, blocking
@@ -1318,10 +1400,13 @@ define topics for Ketil
     phrase ketil-on-skorri
   about "ragnfrid":
     phrase ketil-on-ragnfrid
-  about "home", "his daughters", "turning home", "my answer":
-    refuse when during the-land and Ketil knows the homesickness: ketil-on-the-beach-yes
-    refuse when during the-land and Ketil knows the stubbornness: ketil-on-the-beach-no
-    refuse when during the-land: ketil-on-the-beach
+  about "home", "his daughters", "turning home", "my answer" while during the-land and Ketil knows the homesickness:
+    refuse ketil-on-the-beach-yes
+  about "home", "his daughters", "turning home", "my answer" while during the-land and Ketil knows the stubbornness:
+    refuse ketil-on-the-beach-no
+  about "home", "his daughters", "turning home", "my answer" while during the-land:
+    refuse ketil-on-the-beach
+  about "home", "his daughters", "turning home", "my answer" while not during the-land:
     phrase ketil-asks-you
     then asks would-you-turn
 
@@ -1371,19 +1456,23 @@ define manner for Skorri
     beat "He makes room for you beside him."
 
 define topics for Asa
-  about "ravens", "birds":
-    refuse when Asa is unmet: asa-begin-again
+  about "ravens", "birds" while Asa is unmet:
+    refuse asa-begin-again
+  about "ravens", "birds" while Asa is not unmet:
     phrase asa-on-ravens
   about "home", "land":
     phrase asa-on-land
-  about "old mother":
-    refuse when Asa is unmet: asa-begin-again
+  about "old mother" while Asa is unmet:
+    refuse asa-begin-again
+  about "old mother" while Asa is not unmet:
     phrase asa-on-old-mother
-  about "hop":
-    refuse when Asa is unmet: asa-begin-again
+  about "hop" while Asa is unmet:
+    refuse asa-begin-again
+  about "hop" while Asa is not unmet:
     phrase asa-on-hop
-  about "glede":
-    refuse when Asa is unmet: asa-begin-again
+  about "glede" while Asa is unmet:
+    refuse asa-begin-again
+  about "glede" while Asa is not unmet:
     phrase asa-on-glede
 
 define greetings for Asa

@@ -103,7 +103,7 @@ describe('planBranch — a sibling `on` clause\'s guard is arranged so it does n
 
 describe('planBranch — a pattern the story removed is not typed', () => {
   it('types the pattern the standard action still has, leaving its other slot to be filled', () => {
-    const plan = planBranch(branchOf(ir, branches, 'hand lamp · on lighting'), ir, branches, language);
+    const plan = planBranch(branchOf(ir, branches, 'hand lamp · on lighting · refused light-needs-the-word'), ir, branches, language);
     expect(plan.kind).toBe('run');
     if (plan.kind !== 'run') return;
     expect(plan.command).toEqual({
@@ -116,7 +116,7 @@ describe('planBranch — a pattern the story removed is not typed', () => {
   it('SKIPS as command-removed when the story removed every pattern of the action', () => {
     const everyPattern = compileSource(source.replace('  light the target\n\nextend action kindling', '  light the target\n  light the target with or using the tool\n\nextend action kindling'));
     const all = collectClauseBranches(everyPattern);
-    const plan = planBranch(branchOf(everyPattern, all, 'hand lamp · on lighting'), everyPattern, all, language);
+    const plan = planBranch(branchOf(everyPattern, all, 'hand lamp · on lighting · refused light-needs-the-word'), everyPattern, all, language);
     expect(plan).toEqual({ kind: 'skip', shape: 'command-removed', detail: 'the story removed every pattern of if.action.lighting' });
   });
 });
@@ -167,17 +167,16 @@ describe('derived runner — platform words, a gated action and moved grammar, o
   });
 
   it('a lighting clause is reached by the pattern lighting still has, not the one moved to kindling', () => {
-    const lighting = outcome('hand lamp · on lighting');
+    const lighting = outcome('hand lamp · on lighting · refused light-needs-the-word');
     expect(lighting.status).toBe('passed');
     expect(lighting.command).toBe('light hand lamp with wax taper');
     expect(lighting.claims.map((claim) => [claim.claim, claim.passed])).toEqual([['emitted light-needs-the-word', true]]);
   });
 
   it('a thing composing two traits that answer one action arranges the other trait\'s requirement', () => {
-    // Two branches carry this label, one per trait; the lens-seat's has no
-    // body to claim and is SKIPPED, so the wick's is the one that ran.
+    // Only the wick does anything; the lens-seat's one clause refuses.
     const labelled = run.outcomes.filter((candidate) => candidate.label === 'great lantern · on kindling');
-    expect(labelled.map((candidate) => (candidate.status === 'error' || candidate.status === 'failed' ? `${candidate.status}: ${candidate.detail}` : candidate.status)).sort()).toEqual(['passed', 'skipped']);
+    expect(labelled.map((candidate) => (candidate.status === 'error' || candidate.status === 'failed' ? `${candidate.status}: ${candidate.detail}` : candidate.status)).sort()).toEqual(['passed']);
     const kindled = labelled.find((candidate) => candidate.status === 'passed')!;
     expect(kindled.arranged).toContain('glass-lens.location = great-lantern');
     expect(kindled.claims.map((claim) => [claim.claim, claim.passed])).toEqual(

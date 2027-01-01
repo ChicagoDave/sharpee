@@ -4,7 +4,7 @@ story
     Sharpee Platform
   id: each-package-compile
   story-version: 0.0.1
-  description: E1 any / E2 no / E3 each + the match + must-be-any compiling to IR (each package P3).
+  description: E1 any / E2 no / E3 each + the match compiling to IR (each package P3).
 
 define condition stray-treasure: it is a treasure and it is not in the Trophy Barn
 define condition alarm-trigger: it is a treasure and the player holds it
@@ -20,9 +20,13 @@ define trait skittish
     scatter:
       Everything scatters.
 
-  on the player prodding while any alarm-trigger
-    it must be any barn-occupant: all-clear
-    refuse when no stray-treasure: all-clear
+  on the player prodding while any alarm-trigger and it is not in the Trophy Barn
+    refuse all-clear
+
+  on the player prodding while any alarm-trigger and no stray-treasure
+    refuse all-clear
+
+  on the player prodding while any alarm-trigger and any stray-treasure
     each calm-occupant
       change the match to spooked
     phrase scatter
@@ -30,7 +34,6 @@ define trait skittish
 define action tallying
   grammar
     tally
-  the player must be any barn-occupant: not-here
 
   phrases en-US
     not-here:
@@ -38,9 +41,13 @@ define action tallying
     tally-note:
       One more for the ledger.
 
-  each stray-treasure
-    move the match to the Trophy Barn
-  phrase tally-note when any stray-treasure
+  on the player tallying while the player is not in the Trophy Barn
+    refuse not-here
+
+  on the player tallying while the player is in the Trophy Barn
+    each stray-treasure
+      move the match to the Trophy Barn
+    phrase tally-note when any stray-treasure
 
 create the Trophy Barn
   a room

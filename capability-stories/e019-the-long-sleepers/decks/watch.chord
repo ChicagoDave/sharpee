@@ -6,9 +6,13 @@ create the Waking Room
 
   A white room the size of a pantry, with one open pod in it and one hook for one coat. The corridor is north.
 
-  on the player sleeping
-    refuse when nell-in-danger: cannot-sleep-hum
-    refuse when wen-undecided: cannot-sleep-wen
+  on the player sleeping while nell-in-danger
+    refuse cannot-sleep-hum
+
+  on the player sleeping while wen-undecided
+    refuse cannot-sleep-wen
+
+  on the player sleeping while not wen-undecided
     win the-watch-kept
 
   first time
@@ -20,9 +24,13 @@ create an open pod aka pod
 
   Your pod, with the lid up and the shape of you still in the bedding.
 
-  on the player entering
-    refuse when nell-in-danger: cannot-sleep-hum
-    refuse when wen-undecided: cannot-sleep-wen
+  on the player entering while nell-in-danger
+    refuse cannot-sleep-hum
+
+  on the player entering while wen-undecided
+    refuse cannot-sleep-wen
+
+  on the player entering while not wen-undecided
     win the-watch-kept
 
 define condition nell-in-danger: the middle pod is not steady

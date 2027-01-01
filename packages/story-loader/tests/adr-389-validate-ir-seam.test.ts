@@ -94,11 +94,13 @@ create the keeper
 define action valuing
   grammar
     value the item
-  the item must be a treasure: worthless
 
   phrases en-US
     worthless:
       Worthless.
+
+  on the player valuing while the item is not a treasure
+    refuse worthless
 `;
     const ir = compileClean(BASE + VALUING);
     expect(() => createStory(ir)).not.toThrow();
