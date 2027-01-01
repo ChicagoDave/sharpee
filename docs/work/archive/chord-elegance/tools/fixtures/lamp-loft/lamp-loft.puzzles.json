@@ -1,0 +1,12 @@
+{
+  "ending": "loft-lit",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Light the lamp out of the wind",
+      "mechanism": "light-and-dark",
+      "solve": "lit",
+      "wrong": ["windy"]
+    }
+  ]
+}

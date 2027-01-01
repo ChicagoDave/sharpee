@@ -1,0 +1,21 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "peels off the brown tape"
+        ],
+        "states": [
+          "the story is halted"
+        ]
+      },
+      "command": "show order to controller",
+      "ending": "back-on-the-map",
+      "id": "2uw43zbm",
+      "type": "turn"
+    }
+  ],
+  "id": "4cq9ny4f",
+  "ordinal": 0,
+  "parent": "g66odegw"
+}

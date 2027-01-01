@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "command": "ask pell about lottie",
+      "id": "wzeigvl5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pell about thomas",
+      "id": "1p4yqcr2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "4qtnuan7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "3562a9zj",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "50k43n4h",
+  "ordinal": 1,
+  "parent": "kut080jl"
+}

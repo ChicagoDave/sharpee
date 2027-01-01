@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "did not say to bring crumbs"
+        ]
+      },
+      "command": "eat bun",
+      "id": "g7zyo0ey",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It's a wonder what they say in front of one"
+        ]
+      },
+      "command": "ask beggar about exam",
+      "id": "68b7sg5j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Beggar, bird and bush"
+        ]
+      },
+      "command": "ask beggar about strangers",
+      "id": "c3bitb8l",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "generally out when"
+        ]
+      },
+      "command": "ask beggar about granny ashlock",
+      "id": "2uby405e",
+      "type": "turn"
+    }
+  ],
+  "id": "1tfpv6g4",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

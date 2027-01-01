@@ -1,0 +1,98 @@
+## The people of the working railway.
+
+create Ferhat aka driver
+  a person, proper
+  pronouns he
+  in the Front Carriage
+  mood nervous
+  knows the-lantern, witnessed, certain
+  burdened by the-lantern
+  states: hiding-it, owned-up
+
+  A broad man in a cardigan, watching the dark ahead instead of you.
+
+  goal say-hello, medium
+    active when the player is in the Front Carriage
+    say ferhat-hello to the player
+  end goal
+
+define initiative for Ferhat
+  on silence, when Ferhat is hiding-it:
+    phrase ferhat-fills-silence
+end initiative
+
+define topics for Ferhat
+  about "stopping", "stop", "stopping the train", "stopping here":
+    phrase ferhat-will-not-stop
+  about "the wave", "waving", "slowing", "slowing down", "the slowdown", "why trains slow":
+    phrase ferhat-knows-you-know when Ferhat is owned-up
+    phrase ferhat-confesses when Ferhat is hiding-it and the player has seen the enamel sign
+    phrase ferhat-excuse when Ferhat is hiding-it and not the player has seen the enamel sign
+    change Ferhat to owned-up when the player has seen the enamel sign
+  about "vesper street", "the station", "the lantern", "colette", "the closed station":
+    phrase ferhat-knows-you-know when Ferhat is owned-up
+    phrase ferhat-confesses when Ferhat is hiding-it and the player has seen the enamel sign
+    phrase ferhat-excuse when Ferhat is hiding-it and not the player has seen the enamel sign
+    change Ferhat to owned-up when the player has seen the enamel sign
+end topics
+
+create the controller
+  a person
+  pronouns he
+  in the Control Room
+  mood calm
+  never lies
+  never breaks a promise
+  answers honestly
+  states: unaware, told
+  interrupts Nils:
+    phrase controller-cuts-nils
+
+  A thin man with a very clean collar. He has not looked up.
+
+  goal ask-for-it-in-writing, high
+    active when the player is in the Control Room and not the player has seen the enamel sign
+    say controller-greets to the player
+  end goal
+
+  on the player showing the closure order
+    phrase controller-reads-order when the story is running
+    phrase controller-gives-way when the story is halted
+    win back-on-the-map when the story is halted and the controller is unaware
+    win back-on-the-map-without-her when the story is halted and the controller is told
+  end on
+
+  after the player giving the closure order
+    phrase controller-reads-order when the story is running
+    phrase controller-gives-way when the story is halted
+    win back-on-the-map when the story is halted and the controller is unaware
+    win back-on-the-map-without-her when the story is halted and the controller is told
+  end after
+
+define topics for the controller
+  about "vesper street", "the station", "the closed station", "the tape", "mile four":
+    phrase controller-on-station
+  about "the trains", "slowing", "the delay":
+    phrase controller-on-trains
+  about "the crack", "the rail", "the cracked rail":
+    phrase controller-on-rail
+  about "colette", "the woman":
+    change the controller to told
+    phrase controller-on-colette
+end topics
+
+create Nils Torrick aka Nils
+  a person, proper
+  pronouns he
+  in the Control Room
+  mood nervous
+
+  A junior signaller, on his second week, with a biro behind each ear.
+
+  phrase detail while Nils Torrick is interrupted:
+    He has his mouth open to say something, and has thought better of it.
+
+  goal tell-about-the-handle, medium
+    active when the player is in the Control Room and the signal handle is clear
+    say nils-on-handle to the player
+  end goal

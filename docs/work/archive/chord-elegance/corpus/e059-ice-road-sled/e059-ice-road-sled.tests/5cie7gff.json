@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "by watching Marrow"
+        ],
+        "notContains": [
+          "Dead as nails"
+        ]
+      },
+      "command": "east",
+      "id": "2jv2krj1",
+      "type": "turn"
+    }
+  ],
+  "id": "5cie7gff",
+  "ordinal": 1,
+  "parent": "37zltgas"
+}

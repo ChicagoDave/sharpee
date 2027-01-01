@@ -57,8 +57,8 @@ describe('the unproven line and the inert count', () => {
     const result = await runClaims(IR, CLAIMS, loadGame, { seed: SEED, maxStates: 5000, maxSeconds: 30, maxDepth: 40 });
     const claim = result.claims[0];
     expect([claim.verdict, claim.settledBy, claim.inertInSet]).toEqual(['unproven', 'exhaustion', 1]);
-    // hall / landing, each with the pebble on the floor or in hand, times the rooms' visited marks, which
-    // the identity counts (4 before 2026-11-12, under the include-list identity).
+    // hall / landing, each with the pebble on the floor or in hand, times the rooms the player has
+    // arrived in, which Chord keeps in world state and the identity counts.
     expect(result.walks[0].statesDiscovered).toBe(16);
     expect(formatClaimsRun(result).split('\n').at(-1)).toBe('UNPROVEN  the note leaves the Hall — no reachable state under its set satisfies it (the declared set)');
   }, 60_000);

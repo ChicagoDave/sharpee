@@ -1,0 +1,285 @@
+## Everything at street level, from the van to the back stairs.
+
+create the Loading Bay
+  a room
+  in to the Cab
+  south to the Yard
+  north to the Dispatch Room
+
+  Your van stands backed up to the bay with its rear doors open. Rain comes in under the shutter. The dispatch room is north, the yard is out to the south, and the cab is dry if you want to get in.
+
+create the van aka back of the van, racks, rear doors
+  a container, singular, scenery
+  in the Loading Bay
+  holds 3
+
+  ORMEROD'S SINCE 1911, in gold that is mostly brown now. There is racking for three trays.
+
+create the shutter aka rain
+  a thing, singular, scenery
+  in the Loading Bay
+
+  It stops a foot short of the ground and always has.
+
+create the Cab
+  a room
+  out to the Loading Bay
+
+  The cab smells of diesel and yesterday's bread. The key is in the ignition, because nobody has ever wanted to steal a bread van. When it is loaded, you can drive it from here.
+
+create the ignition aka key, dashboard, steering wheel
+  a thing, singular, scenery
+  in the Cab
+
+  Turn it and the van starts, two times in three.
+
+create the bacon sandwich aka sandwich, greaseproof paper
+  a thing, singular of bacon sandwiches, edible
+  in the Cab
+
+  White bread, cold bacon, brown sauce, wrapped in greaseproof. You were saving it for four o'clock.
+
+  after the player eating
+    set the driver's emptiness to 0
+    change the driver to fed
+    phrase sandwich-eaten
+  end after
+
+create the Yard
+  a room
+  west to the Boiler Room
+  east to the Front Street
+
+  Wet setts, stacked bread crates, and a drain that has given up. The boiler room is west and the street is round to the east. The loading bay is back north, where the light is.
+
+create the crates aka bread crates, stacks, drain, setts
+  a thing, plural of crate, scenery
+  in the Yard
+
+  Blue plastic, other people's names on half of them.
+
+create the tyre marks aka marks, tracks, gatepost, green paint
+  a thing, plural of tyre mark, scenery
+  in the Yard
+
+  A narrow van has stood by the boiler room more than once. There is a scrape of green paint on the gatepost.
+
+create the Boiler Room
+  a room
+
+  The boiler mutters to itself behind an iron door. It is the warmest room here apart from one, and there is nothing in it but coal and an old chair. The yard is east.
+
+create the boiler aka iron door, coal
+  a thing, singular, scenery
+  in the Boiler Room
+
+  It was converted from coal to oil in 1971, and nobody has told the coal.
+
+create the old chair aka chair
+  a supporter, singular, scenery, enterable
+  in the Boiler Room
+
+  The stuffing has a dent in it the shape of Benny.
+
+create the Front Street
+  a room
+  north to the Shop
+
+  Mill terraces run down the hill to the river, every window dark but yours. The shop door is north. The yard is back to the west.
+
+create the river aka water, bridge, terraces, hill, blue light
+  a thing, singular of rivers, scenery
+  in the Front Street
+
+  You can hear it from here, which you should not be able to. A blue light turns on the far side of the bridge and comes no nearer.
+
+create the Shop
+  a room
+  west to the Long Passage
+
+  The shop is shut until seven. The counter has been wiped and the shelves are empty, waiting on tonight. The passage into the bakery is west, and the street door is south.
+
+create the counter aka shelves
+  a supporter, singular of counters, scenery
+  in the Shop
+
+  Marble, cold, with a groove worn by eighty years of change.
+
+create the Dispatch Room
+  a room
+  north to the Long Passage
+
+  Trolleys, trays, and a wall of rubber stamps. Orders go out from here, when there are any to send. The bay is south and the passage is north.
+
+create the trolleys aka trays, rubber stamps, stamps
+  a thing, plural of trolley, scenery
+  in the Dispatch Room
+
+  One of them has a bad wheel. It is always the one you get.
+
+create the Long Passage
+  a room
+  west to the Oven Floor
+  north to the Back Stairs Foot
+
+  A tiled passage, brown to the shoulder and cream above it, with a clock on the wall. The heat comes from the west, where the oven is. The shop is east, dispatch is south, and the back stairs are north.
+
+create the wall clock aka clock
+  a thing, singular, scenery
+  in the Long Passage
+  counter hour starts 2
+  counter minute starts 20
+
+  A factory clock with a cracked glass.
+
+  on the player examining
+    phrase clock-face with hour = the wall clock's hour with minute = the wall clock's minute when the wall clock's minute is at least 1
+    phrase clock-on-the-hour with hour = the wall clock's hour when the wall clock's minute is 0
+  end on
+
+  on every turn
+    raise the wall clock's minute by 1
+    raise the wall clock's hour by 1 when the wall clock's minute is 60
+    set the wall clock's minute to 0 when the wall clock's minute is 60
+  end on
+
+create the Back Stairs Foot
+  a room
+  east to the Canteen
+  north to the Locker Room
+  west to the Flour Store
+  up to the Landing
+
+  The stairs go up from here, stone at the bottom and wood where it stops showing. The canteen is east, the lockers are north, the flour store is west, and the passage is back to the south.
+
+create the stairs aka back stairs
+  a thing, plural of stair, scenery
+  in the Back Stairs Foot
+
+  Swept. Benny sweeps them every night, some nights twice.
+
+create the Canteen
+  a room
+
+  Four tables, a tea urn, and a wireless turned low because the last person to turn it off was shouted at. The stairs are west.
+
+create the wireless aka radio
+  a thing, singular of wirelesses, scenery
+  in the Canteen
+
+  Walnut veneer. It gets the long wave and nothing else.
+
+  on every turn while the player is in the Canteen and one chance in 2
+    phrase shipping-forecast
+  end on
+
+create the tea urn aka urn, table
+  a thing, singular, scenery
+  in the Canteen
+
+  It has been on since the war.
+
+create the mug of tea aka tea, mug
+  a thing, singular of mugs of tea
+  in the Canteen
+
+  Strong enough to stand on, two sugars. Benny makes one for whoever is next.
+
+  on the player drinking
+    refuse not-your-tea
+  end on
+
+create the Locker Room
+  a room
+  north to the Switch Cupboard
+
+  Grey lockers, a peg rail for aprons, and a laundry basket that goes to the wash on Fridays. A low door to the north says SWITCHES. The stairs are south.
+
+create the lockers aka calendar
+  a thing, plural, scenery
+  in the Locker Room
+
+  Yours has no lock. There is nothing in it but a calendar for 1981.
+
+create the currant bun aka bun
+  a thing, singular
+  in the Locker Room
+
+  A currant bun, sugar-topped and hard as a cobble. They only bake these once a week.
+
+  on the player eating
+    refuse bun-too-hard
+  end on
+
+create the Switch Cupboard
+  a room
+
+  A cupboard with room for one person and a great many fuses. The breaker for the mixing room has a red paint mark on it. The locker room is south.
+
+create the breaker aka switch, fuse, circuit breaker
+  a thing, singular, scenery, switchable, starts on
+  in the Switch Cupboard
+
+  A heavy switch marked MIXER. Up is on.
+
+  phrase detail while the breaker is off:
+    It has tripped, and is down.
+
+create the fuses aka fuse board
+  a thing, plural of fuses, scenery
+  in the Switch Cupboard
+
+  Somebody has labelled them in three different hands.
+
+create the Flour Store
+  a room
+  west to the Sack Bay
+  north to the Cold Store
+
+  White flour, stacked to the shoulder on pallets, and a set of scales. Strong white is all they keep down here. The sack bay is west, the cold store is north, and the stairs are back east.
+
+create the white flour aka flour, sacks of white, pallets
+  a thing, singular of white flours, scenery
+  in the Flour Store
+
+  Strong white, from the mill at Holme. It gets everywhere, and it stays white.
+
+create the scales aka set of scales
+  a thing, plural of scale, scenery
+  in the Flour Store
+
+  They read a pound heavy. Everybody knows, and takes it off.
+
+create the Sack Bay
+  a room
+
+  A bare stone floor under a square hatch in the ceiling, where sacks come down from the loft on a chain. It has been swept, and then it has been washed. The flour store is east.
+
+create the stone floor aka floor
+  a thing, singular, scenery
+  in the Sack Bay
+
+  Nobody washes the sack bay. It is still wet in the joints, and what has dried there has dried grey: rye.
+
+create the hatch from below aka hatch, chain, ceiling
+  a thing, singular of hatches from below, scenery
+  in the Sack Bay
+
+  Fourteen feet up, and open.
+
+create the Cold Store
+  a room
+
+  Yeast, lard and butter on slatted shelves, and your breath in front of you. The flour store is south.
+
+create the slatted shelves aka shelves, yeast, lard, butter
+  a supporter, plural of slatted shelf, scenery
+  in the Cold Store
+
+  Everything has a date on it in Magda's writing.
+
+create the caraway tin aka tin, caraway, seeds
+  a thing, singular
+  on the slatted shelves
+
+  A round tin of caraway seed. The label says THURSDAYS, RYE ONLY. Even shut, it smells.

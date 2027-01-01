@@ -1,0 +1,91 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "shudders from the feet up"
+        ],
+        "states": [
+          "Archie Dell is steady"
+        ]
+      },
+      "command": "give coffee to archie",
+      "id": "4wm14xln",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "right through"
+        ]
+      },
+      "command": "ask archie about ghost",
+      "id": "1wmzvwqc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "just been shot"
+        ]
+      },
+      "command": "go on",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A dead man walking"
+        ]
+      },
+      "command": "tell me more",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "gives you a strip of the cue sheet"
+        ],
+        "states": [
+          "shot-slip.location = player"
+        ]
+      },
+      "command": "go on",
+      "id": "6atk2dct",
+      "type": "turn"
+    },
+    {
+      "command": "take carmine stick",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is it true I'm to go on"
+        ]
+      },
+      "command": "talk to vivian",
+      "id": "1rur93az",
+      "type": "turn"
+    }
+  ],
+  "id": "1gtzr6hw",
+  "ordinal": 0,
+  "parent": "2qy54l06"
+}

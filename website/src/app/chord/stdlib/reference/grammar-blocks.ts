@@ -14,6 +14,7 @@
 export const grammarBlocks: Record<string, string> = {
   "if.action.looking": "define action looking\n  grammar\n    look\n    l\n    look [around]",
   "if.action.examining": "define action examining\n  grammar\n    examine the target\n    x the target\n    inspect the target\n    check the target\n    view the target\n    observe the target\n    look at the target\n    look [carefully] at the target",
+  "if.action.remembering": "define action remembering\n  grammar\n    remember\n    remember places or locations\n    remember things or objects\n    remember people\n    remember the subject",
   "if.action.searching": "define action searching\n  grammar\n    search [carefully]\n    search the target\n    look in or inside the target\n    look through the target\n    rummage in or through the target",
   "if.action.dropping": "define action dropping\n  grammar\n    drop the item\n    discard the item\n    release the item\n    put down the item\n    throw away the item\n    let go of the item",
   "if.action.wearing": "define action wearing\n  grammar\n    wear the item\n    don the item\n    equip the item\n    put on the item",

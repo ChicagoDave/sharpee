@@ -1,0 +1,3202 @@
+intent 92ad05a032b70011
+
+=== compile 1 — exit 1
+--- changed
+@@ -0,0 +1,719 @@
++:::: e037-alchemists-tenement.story
++story
++  title: The Tenement of Small Magics
++  id: e037-alchemists-tenement
++  story-version: 1.0.0
++  ifid: 3C7E1A52-8D0F-4B61-A4E9-52F0B7D6C137
++  states, reversible: ordinary, meeting
++  authors:
++    The Chord Elegance Corpus
++  description: A caretaker, an apartment block, and what comes of tipping magic down the sink.
++  prologue:
++    Tansy Court has four floors, five tenants and one set of pipes. The advertisement said "some light plumbing". It did not say what was in the plumbing.
++    {br}{br}Mr Pell, the caretaker before you, has retired to the seaside in something of a hurry. The office is yours now: west of the entrance hall, just inside the front door.
++
++import "floors/ground"
++
++import "floors/basement"
++
++import "floors/first"
++
++import "floors/second"
++
++import "floors/top"
++
++import "voices/house"
++
++create the caretaker aka me, myself, self
++  a person
++  playable
++  starts in the Front Steps
++
++  You have sensible shoes and a new job.
++
++before the game starts
++  change the player to the caretaker
++end before
++
++:::: floors/basement.chord
++## The basement: boiler, cages, valves, and the cistern under them all.
++
++create the Basement
++  a region
++
++  on every turn while one chance in 7
++    phrase pipes-in-the-basement
++  end on
++
++  after the player entering
++    phrase basement-smell
++  end after
++
++create the Basement Passage
++  a room
++  in the Basement
++  west to the Boiler Room
++  east to the Storage Cages
++  north to the Valve Room through the valve room door
++
++  A brick passage under a ceiling of pipes. The boiler room is west and the storage cages are east. North is a steel door marked VALVES. The stairs go up to the hall.
++
++create the pipes aka pipe
++  a thing, plural, scenery
++  in the Basement
++
++  Lead, copper and something greenish. They run from every flat to every other flat, which explains a good deal.
++
++create the valve room door aka steel door
++  a door, singular, lockable with the master key, starts locked
++
++  Grey steel, with a keyhole that looks at you.
++
++create the Boiler Room
++  a room
++  in the Basement
++
++  The boiler fills most of the room and mutters. A brass drain cock sticks out of the main pipe at waist height. The passage is east.
++
++create the boiler
++  a thing, singular, scenery
++  in the Boiler Room
++
++  Cast iron, about the size of a hippopotamus, and with the same expression.
++
++create the drain cock aka cock, brass handle, handle
++  a thing, singular, scenery
++  in the Boiler Room
++
++  A brass handle on the main pipe, for letting the pressure down. It is worn bright: Mr Pell must have pulled it often.
++
++create the bucket aka zinc bucket, pail
++  a container, singular
++  in the Boiler Room
++
++  A zinc bucket with a good handle and no holes.
++
++create the Storage Cages
++  a room
++  in the Basement
++
++  Five wire cages, one for each flat, and a sixth marked CARETAKER that has no lock and very little in it. The passage is west.
++
++create the cages aka cage, wire
++  a thing, plural, scenery
++  in the Storage Cages
++
++  Flat 2's cage is swept. Flat 5's has eleven padlocks and nothing inside.
++
++create the peg
++  a supporter, singular, scenery
++  in the Storage Cages
++
++  A wooden peg in the caretaker's cage.
++
++create the brown coat aka coat, pocket, old coat
++  a container, singular, wearable
++  on the peg
++
++  A brown warehouse coat with A. PELL stitched over the pocket. It smells of pipe tobacco and brass polish.
++
++create the twist of corn aka corn, twist, birdseed, maize
++  a thing, singular of twists of corn
++  in the brown coat
++
++  A paper twist of cracked corn. Mr Pell seems to have been on good terms with pigeons.
++
++create the Valve Room
++  a room
++  in the Basement
++  down to the Old Cistern
++
++  Every pipe in the building comes to this room to be told where to go. On a board are a lever, a wheel and a small red valve, with a painted diagram above them. Rungs go down through a hatch. The door is south.
++
++create the diagram aka board, painted diagram
++  a thing, singular, scenery
++  in the Valve Room
++
++  FROM THE BATH, FLAT 1, it says at the bottom, and then the paint divides. The lever chooses the side of the house, west or east. The wheel chooses the storey, lower or upper. West and lower is Flat 1 itself; east and lower is Flat 2; west and upper is Flat 3; east and upper is Flat 4. The little red valve is marked RETURN: open, it takes everything straight down to the cistern, whatever the others say.
++
++create the lever
++  a thing, singular, scenery, settable
++  in the Valve Room
++  states, reversible: eastward, westward
++
++  A long iron lever, for west or east.
++
++  phrase detail while the lever is eastward:
++    It points east.
++
++  phrase detail while the lever is westward:
++    It points west.
++
++  on the player setting to west
++    change the lever to westward
++    phrase lever-goes-west
++  end on
++
++  on the player setting to east
++    change the lever to eastward
++    phrase lever-goes-east
++  end on
++
++create the rungs aka hatch
++  a thing, plural, scenery
++  in the Valve Room
++
++  Iron rungs, going down into the dark and the smell.
++
++create the Old Cistern
++  a room
++  in the Basement
++
++  A vaulted brick tank as old as the house, with a ledge round it wide enough to stand on. Rungs lead back up to the valves.
++
++create the Dregs aka dreg, thing, grey thing, water, sludge
++  a thing, plural of dreg, scenery
++  in the Old Cistern
++  states: climbing, settled
++  counter pressure
++  counter level between 0 and 4
++
++  Eighty years of spells that did not quite work.
++
++  phrase detail while the Dregs are climbing:
++    They have gone grey and thick and grown opinions.
++
++:::: floors/first.chord
++## The first floor: Mrs Dragomir on the west, Mr Achterberg on the east.
++
++create the First Floor
++  a region
++
++  on every turn while one chance in 9
++    phrase pipes-on-the-first-floor
++  end on
++
++create the First Landing
++  a room
++  in the First Floor
++  west to Mrs Dragomir's Kitchen
++  east to Mr Achterberg's Parlour
++  up to the Second Landing
++
++  A landing with a coconut mat outside each flat. Steam curls from the open door of Flat 1, west. The brass on Flat 2, east, has been polished until it is nearly gone. Stairs go up and down.
++
++create the mats aka mat, coconut mat
++  a thing, plural, scenery
++  in the First Landing
++
++  One says WELCOME. The other says WIPE.
++
++create Mrs Dragomir's Kitchen
++  a room
++  in the First Floor
++  north to Mrs Dragomir's Bathroom
++
++  Bunches of things hang from the ceiling, and jars of other things stand under them. The bathroom is north, behind a bead curtain, and the landing is east.
++
++create the jars aka bunches, herbs
++  a thing, plural, scenery
++  in Mrs Dragomir's Kitchen
++
++  Labelled in a language that is mostly accents.
++
++create the honey aka jar of honey
++  a thing, singular
++  states, reversible: jarred, stirred-in
++
++  A stone jar of dark honey. However much comes out, there is the same amount in it.
++
++create Mrs Dragomir's Bathroom
++  a room
++  in the First Floor
++
++  A clawfoot bath takes up the whole of the room that is not Mrs Dragomir's elbow-space. A chain runs over the edge of it to the plug. The kitchen is south.
++
++create the bath aka tub, cordial, courage cordial
++  a thing, singular, scenery
++  in Mrs Dragomir's Bathroom
++  states, reversible: reserved, promised, brewing
++
++  A clawfoot bath, with a wooden paddle across it.
++
++  phrase detail while the bath is not brewing:
++    It is full of something golden that hums in a brave sort of way.
++
++  phrase detail while the bath is brewing:
++    The next batch is coming to the boil by itself.
++
++create the plug aka chain
++  a thing, singular, scenery
++  in Mrs Dragomir's Bathroom
++
++  A rubber plug, on a chain.
++
++create Mr Achterberg's Parlour
++  a room
++  in the First Floor
++  north to Mr Achterberg's Study through the study door
++
++  A room with a ruler's idea of comfort. Six pictures hang in a row and not one of them is a hair out of true. A panelled door leads north, and the landing is west.
++
++create the pictures aka picture
++  a thing, plural, scenery
++  in Mr Achterberg's Parlour
++
++  Six views of canals. There are no marks on the wall round them, and no pencil lines. Nobody measured this. They simply hang straight.
++
++create the study door aka panelled door
++  a door, singular, lockable with the master key, starts locked
++
++  Dark panels, and a small card: PRIVATE.
++
++create Mr Achterberg's Study
++  a room
++  in the First Floor
++  states: private, trespassed, forgiven
++
++  A desk with everything on it at right angles. You have no business in here. The parlour is south.
++
++create the writing desk
++  a supporter, singular, scenery
++  in Mr Achterberg's Study
++
++  The blotter is square to the edge, and the pens are in order of length.
++
++create the offer
++  a thing, singular, readable with text "Dear Mr Achterberg, We confirm our offer for Tansy Court, vacant. We note that you grew up there. We regret that we cannot promise to keep the pictures."
++  on the writing desk
++
++  A letter from a property company, on heavy paper.
++
++:::: floors/ground.chord
++## The ground floor: the way in, the office, the laundry and the yard.
++
++create the Ground Floor
++  a region
++
++  on every turn while one chance in 9
++    phrase pipes-on-the-ground-floor
++  end on
++
++create the Front Steps
++  a room
++  in the Ground Floor
++  north to the Entrance Hall
++
++  Five worn steps climb from the street to the front door of Tansy Court. A brass bell-plate beside the door lists the tenants. The way in is north.
++
++create the bell-plate aka plate, bells, tenants, names
++  a thing, singular, scenery
++  in the Front Steps
++
++  Flat 1, Dragomir, Infusions. Flat 2, J. Achterberg. Flat 3, Felix, with "please don't ring" in very small letters. Flat 4, Ola and Mum, in crayon. Flat 5, Hasp, Locks Listened To.
++
++create the steps aka street
++  a thing, plural, scenery
++  in the Front Steps
++
++  Worn in the middle by a hundred years of shopping.
++
++create the Entrance Hall
++  a room
++  in the Ground Floor
++  west to the Caretaker's Office
++  east to the Laundry
++  north to the Courtyard
++  up to the First Landing
++  down to the Basement Passage
++
++  Black and white tiles, a row of letterboxes and a noticeboard. The office is west, the laundry east and the courtyard north. The stairs go up to the flats and down to the basement.
++
++create the letterboxes
++  a thing, plural, scenery
++  in the Entrance Hall
++
++  Five of them. The one marked HASP has no keyhole, and has never been broken into.
++
++create the noticeboard aka board
++  a thing, singular, scenery
++  in the Entrance Hall
++
++  Cork, drawing pins, and a card about a lost umbrella that has since come home by itself.
++
++  phrase detail while the sale notice is in the Entrance Hall:
++    Mr Achterberg's notice is pinned dead centre, and dead level.
++
++create the Caretaker's Office
++  a room
++  in the Ground Floor
++
++  A desk, a kettle and a window on the hall, which is east. An iron hook by the door is labelled MASTER in Mr Pell's square handwriting.
++
++  first time
++    Your office, as of this morning. There is a desk with the caretaker's book open on it and a letter propped against the kettle. An iron hook by the door is labelled MASTER in Mr Pell's square handwriting. The hall is back east.
++
++create the kettle
++  a thing, singular, scenery
++  in the Caretaker's Office
++
++  It boils in ten seconds and will not say how.
++
++create the desk
++  a supporter, singular, scenery
++  in the Caretaker's Office
++
++  Scarred oak, with a pencil tied to it by a string.
++
++create the pencil aka string
++  a thing, singular, scenery
++  in the Caretaker's Office
++
++  Tied to the desk. Mr Pell trusted people, but not with pencils.
++
++create the key hook aka hook, iron hook
++  a supporter, singular, scenery
++  in the Caretaker's Office
++  holds 1
++
++  A plain iron hook, polished by one key coming home to it.
++
++create Mr Pell's letter aka letter
++  a thing, singular of Mr Pell's letters, readable with text "Dear Successor. (1) The master key is loyal. It thinks it is mine, and will go home to its hook from anybody else. It is not clever, mind: it goes by the coat. My old brown one is in the storage cages. Once it is in your hand, sign the book, and it will be yours. (2) There is something in the pipes. When it gets above itself, pull the drain cock in the boiler room; that always takes it down a floor, and you can do it as often as you like. Do not touch it. (3) Ola on the second floor is nine. Listen to her. Regards, A. Pell."
++  on the desk
++
++  A page of square handwriting, propped against the kettle.
++
++create the Laundry
++  a room
++  in the Ground Floor
++
++  Two machines, a stone sink and a shelf of things for getting other things clean. The hall is west.
++
++create the machines aka washing machines, machine
++  a thing, plural, scenery
++  in the Laundry
++
++  One washes. The other has been washing the same sock since spring, and nobody likes to interrupt.
++
++create the stone sink aka sink
++  a thing, singular, scenery
++  in the Laundry
++
++  A sign over it says NO SPELLS PLEASE. The sign is new. The stains are not.
++
++create the shelf
++  a supporter, singular, scenery
++  in the Laundry
++
++  Slate, with rings on it where bottles have stood.
++
++create the washing soda aka soda, box, crystals
++  a thing, singular
++  states, reversible: boxed, stirred-in
++  on the shelf
++
++  A big cardboard box of soda crystals. "Scours anything", it says.
++
++create the bleach
++  a thing, singular
++  states, reversible: bottled, stirred-in
++  on the shelf
++
++  A blue bottle with a skull on it. Under the skull somebody has written NOT WITH ANYTHING. EVER.
++
++create the Courtyard
++  a room
++  in the Ground Floor
++  south to the Entrance Hall
++  east to the Bin Store
++
++  A square of flagstones with washing lines overhead and a drain in the middle. Pigeons look down from every ledge. The hall is south and the bins are east.
++
++create the drain aka grating
++  a thing, singular, scenery
++  in the Courtyard
++
++  An iron grating. The breath that comes up through it smells of old magic and cabbage.
++
++create the pigeons aka ledge
++  a thing, plural, scenery
++  in the Courtyard
++
++  Ordinary pigeons, as far as you can tell. One is missing from the second-floor ledge, and the others keep looking at the gap.
++
++create the washing lines aka lines, washing
++  a thing, plural of washing line, scenery
++  in the Courtyard
++
++  One shirt, pegged by the cuffs, waving slowly.
++
++create the Bin Store
++  a room
++  in the Ground Floor
++
++  Five dustbins with five painted numbers, in a brick lean-to. The courtyard is west.
++
++create the dustbins aka bins, bin, dustbin
++  a thing, plural, scenery
++  in the Bin Store
++
++  Number two is much the tidiest: everything in it has been folded, except one torn packet that has blown out beside it.
++
++create the torn packet aka packet, paper, sachet
++  a thing, singular
++  states: unexplained, explained
++  in the Bin Store
++
++  A paper sachet, torn across. GROWING POWDER, FOR USE ON DORMANT RESIDUES, it says, and under that in neat upright writing: "One toffee now, five after." It smells of drains and toffee.
++
++:::: floors/second.chord
++## The second floor: Felix on the west, Ola and her mother on the east.
++
++create the Second Floor
++  a region
++
++  on every turn while one chance in 9
++    phrase pipes-on-the-second-floor
++  end on
++
++create the Second Landing
++  a room
++  in the Second Floor
++  west to Felix's Room through Felix's door
++  east to Ola's Kitchen
++  up to the Top Landing
++
++  Felix's door is west, with a note pinned to it. East, the door of Flat 4 stands open on a smell of toast. Stairs go up and down.
++
++create the note
++  a thing, singular, scenery, readable with text "Sorry! In but not up to it. It isn't locked. Sorry. F."
++  in the Second Landing
++
++  A small note in small writing, pinned to the west door.
++
++create Felix's door aka west door
++  a door, singular of Felix's doors
++
++  A plain door, a little scratched at the bottom, as if by claws.
++
++create Felix's Room
++  a room
++  in the Second Floor
++  north to Felix's Balcony
++
++  One bed, one chair, and books in piles on the floor. A tall wardrobe stands by the sink, and the windowsill is scattered with grey fluff. A glass door leads north to the balcony. The landing is east.
++
++create the wardrobe
++  a thing, singular, scenery
++  in Felix's Room
++
++  Very tall. There are small claw marks along the top.
++
++create the windowsill aka sill, fluff
++  a thing, singular, scenery
++  in Felix's Room
++
++  A broad sill, with grey fluff on it.
++
++create Felix's sink aka basin, sink
++  a thing, singular of Felix's sinks, scenery
++  in Felix's Room
++
++  A small enamel sink under the window.
++
++create the books aka piles, book
++  a thing, plural, scenery
++  in Felix's Room
++
++  Mostly poetry. One is called How to Be in a Room.
++
++create Felix's Balcony
++  a room
++  in the Second Floor
++
++  Just big enough for one person, or a great many pigeons. The courtyard is a long way down. The room is south.
++
++create the railing
++  a thing, singular, scenery
++  in Felix's Balcony
++
++  Iron, and well perched on.
++
++create Ola's Kitchen
++  a room
++  in the Second Floor
++  north to Ola's Bedroom
++
++  A small bright kitchen. A rota on the fridge shows that Ola's mother works nights at the hospital and sleeps in the day. A door covered in stickers leads north, and the landing is west.
++
++create the rota aka fridge
++  a thing, singular, scenery
++  in Ola's Kitchen
++
++  Nights, all week. At the bottom: "Meetings: Ola has my vote. Be sensible. Mum x"
++
++create the stickers aka sticker
++  a thing, plural, scenery
++  in Ola's Kitchen
++
++  Stars, moons, and one that says TRESPASSERS WILL BE FROGS.
++
++create Ola's Bedroom
++  a room
++  in the Second Floor
++
++  Planets turn slowly under the ceiling, without strings. A desk is covered with very neat notes. The kitchen is south.
++
++create the planets aka planet
++  a thing, plural, scenery
++  in Ola's Bedroom
++
++  Eight of them, going round at the proper speeds. She has put Pluto back.
++
++create the notes
++  a thing, plural of notes page, scenery
++  in Ola's Bedroom
++
++  Four pages on the Dregs. One line is underlined twice: "To make them go quiet: something to SCOUR, something to SWEETEN, something FREELY GIVEN. Any order. Bucket."
++
++:::: floors/top.chord
++## The top floor: Miss Hasp, the Common Room, and the roof with its tank.
++
++create the Top Floor
++  a region
++
++  on every turn while one chance in 9
++    phrase pipes-on-the-top-floor
++  end on
++
++create the Top Landing
++  a room
++  in the Top Floor
++  west to Miss Hasp's Workshop
++  east to the Common Room
++  up to the Roof
++
++  The last landing, under a skylight. Something ticks behind the door of Flat 5, west. The common room is east, and a short stair goes up to the roof.
++
++create the skylight
++  a thing, singular, scenery
++  in the Top Landing
++
++  It is raining on one half of it.
++
++create Miss Hasp's Workshop
++  a room
++  in the Top Floor
++
++  Locks hang on every wall, all of them faintly ticking. A lamp shines on a bench of tiny tools. The landing is east.
++
++create the locks aka lock, tools, bench
++  a thing, plural, scenery
++  in Miss Hasp's Workshop
++
++  Padlocks, mortices, a bank vault in miniature. When you lean close, they stop talking.
++
++create the Common Room
++  a room
++  in the Top Floor
++
++  Stacking chairs, a tea urn and a long table with a handbell on it. A card on the wall says RING FOR MEETING. The landing is west.
++
++create the chairs aka chair, urn, card
++  a thing, plural, scenery
++  in the Common Room
++
++  Enough chairs for everybody, if everybody came.
++
++create the long table aka table
++  a supporter, singular, scenery
++  in the Common Room
++
++  Marked by eighty years of cups.
++
++create the handbell aka bell
++  a thing, singular
++  on the long table
++
++  A brass handbell with a wooden grip. TENANTS' ASSOCIATION is engraved round the rim.
++
++create the Roof
++  a room
++  in the Top Floor
++  north to the Tank Room
++
++  Slates, chimneys and the whole wet city. A tarred hut stands to the north, and the stair goes down.
++
++create the chimneys aka chimney, slates, city
++  a thing, plural, scenery
++  in the Roof
++
++  One of them is smoking in pale green rings.
++
++create the Tank Room
++  a room
++  in the Top Floor
++
++  A hut round a great lead tank. Everybody's tap water starts here. The roof is south.
++
++create the tank aka lead tank
++  a thing, singular, scenery
++  in the Tank Room
++
++  The water in it is still clear. You can hear the pipe below it breathing.
++
++:::: voices/house.chord
++## The house has a voice of its own, and it changes when the pipes are cured.
++
++define phrasebook quiet-house while the Dregs are settled
++  pipes-on-the-ground-floor, cycling:
++    The pipes tick, cooling. It is only water.
++  or
++    Somewhere a tap runs, and stops when it is asked to.
++
++  pipes-in-the-basement:
++    Water goes by overhead, minding its own business.
++
++  pipes-on-the-first-floor:
++    The first-floor pipes hum a tune with hardly any menace in it.
++
++  pipes-on-the-second-floor:
++    The second-floor pipes gurgle politely.
++
++  pipes-on-the-top-floor:
++    The top-floor pipes are perfectly silent, and seem proud of it.
++
++  basement-smell:
++    The basement smells of brick.
++end phrasebook
++
++define phrasebook troubled-house
++  pipes-on-the-ground-floor, cycling:
++    The letterboxes rattle as something goes past inside the wall.
++  or
++    A pipe behind the plaster says a word it should not know.
++
++  pipes-in-the-basement, cycling:
++    The pipes overhead swallow.
++  or
++    Something under the floor turns over, like a sleeper.
++
++  pipes-on-the-first-floor:
++    A cough comes out of the first-floor pipes, and then a second one, answering it.
++
++  pipes-on-the-second-floor:
++    The second-floor radiator taps out half a tune, and waits.
++
++  pipes-on-the-top-floor:
++    High in the wall, the pipes hold their breath.
++
++  basement-smell:
++    The basement smells of cold soup and old promises.
++end phrasebook
++
++define phrases en-US
++  lever-goes-west:
++    The lever goes over to the west with a clank.
++  lever-goes-east:
++    The lever goes over to the east with a clank.
+--- compiler
+floors/basement.chord:145:33 error [parse.predicate] [floors/basement.chord] Unknown predicate `are` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.
+floors/basement.chord:145:33 error [analysis.import-fragment-content] [floors/basement.chord] This import's fragment did not parse into complete declarations.
+voices/house.chord:3:47 error [parse.predicate] [voices/house.chord] Unknown predicate `are` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.
+voices/house.chord:3:47 error [analysis.import-fragment-content] [voices/house.chord] This import's fragment did not parse into complete declarations.
+floors/ground.chord:173:11 error [analysis.negated-state] `unexplained` names the absence of `explained`, not a condition of torn packet. Name what it IS when not explained — feedable's answer was `hungry`/`content`. A state names what the thing IS, never the absence of another state.
+floors/ground.chord:52:23 error [analysis.unknown-entity] No entity named `sale notice`.
+floors/basement.chord:145:33 error [analysis.unknown-condition] `are` is not a declared condition or story state.
+floors/ground.chord:41:12 error [analysis.singular-plural-unsafe-ending] `letterboxes`: write `plural of <its singular>` — the rule cannot tell the other form of `letterboxes`.
+floors/ground.chord:114:16 error [analysis.singular-plural-unsafe-ending] `shelf`: write `singular of <its plural>` — the rule cannot tell the other form of `shelf`.
+floors/basement.chord:114:17 error [analysis.setting-tail-unknown] `to west` — the lever has no state `west`; its states are eastward, westward.
+floors/basement.chord:119:17 error [analysis.setting-tail-unknown] `to east` — the lever has no state `east`; its states are eastward, westward.
+voices/house.chord:3:47 error [analysis.unknown-condition] `are` is not a declared condition or story state.
+floors/basement.chord:30:21 error [analysis.setting-names-no-entity] `master key` (config `key`) names no entity.
+floors/first.chord:34:3 error [analysis.trait-not-declared] Trait `in mrs dragomir's kitchen` is not declared (`define trait in mrs dragomir's kitchen`) and is not a v1 adjective.
+floors/first.chord:52:3 error [analysis.trait-not-declared] Trait `in mrs dragomir's bathroom` is not declared (`define trait in mrs dragomir's bathroom`) and is not a v1 adjective.
+floors/first.chord:65:3 error [analysis.trait-not-declared] Trait `in mrs dragomir's bathroom` is not declared (`define trait in mrs dragomir's bathroom`) and is not a v1 adjective.
+floors/first.chord:78:3 error [analysis.trait-not-declared] Trait `in mr achterberg's parlour` is not declared (`define trait in mr achterberg's parlour`) and is not a v1 adjective.
+floors/first.chord:83:21 error [analysis.setting-names-no-entity] `master key` (config `key`) names no entity.
+floors/first.chord:96:3 error [analysis.trait-not-declared] Trait `in mr achterberg's study` is not declared (`define trait in mr achterberg's study`) and is not a v1 adjective.
+floors/second.chord:39:3 error [analysis.trait-not-declared] Trait `in felix's room` is not declared (`define trait in felix's room`) and is not a v1 adjective.
+floors/second.chord:45:3 error [analysis.trait-not-declared] Trait `in felix's room` is not declared (`define trait in felix's room`) and is not a v1 adjective.
+floors/second.chord:51:3 error [analysis.trait-not-declared] Trait `in felix's room` is not declared (`define trait in felix's room`) and is not a v1 adjective.
+floors/second.chord:57:3 error [analysis.trait-not-declared] Trait `in felix's room` is not declared (`define trait in felix's room`) and is not a v1 adjective.
+floors/second.chord:69:3 error [analysis.trait-not-declared] Trait `in felix's balcony` is not declared (`define trait in felix's balcony`) and is not a v1 adjective.
+floors/second.chord:82:3 error [analysis.trait-not-declared] Trait `in ola's kitchen` is not declared (`define trait in ola's kitchen`) and is not a v1 adjective.
+floors/second.chord:88:3 error [analysis.trait-not-declared] Trait `in ola's kitchen` is not declared (`define trait in ola's kitchen`) and is not a v1 adjective.
+floors/second.chord:100:3 error [analysis.trait-not-declared] Trait `in ola's bedroom` is not declared (`define trait in ola's bedroom`) and is not a v1 adjective.
+floors/second.chord:106:3 error [analysis.trait-not-declared] Trait `in ola's bedroom` is not declared (`define trait in ola's bedroom`) and is not a v1 adjective.
+floors/top.chord:33:3 error [analysis.trait-not-declared] Trait `in miss hasp's workshop` is not declared (`define trait in miss hasp's workshop`) and is not a v1 adjective.
+compose: e037-alchemists-tenement.story failed the load-time gates (29 error(s))
+
+=== compile 2 — exit 1
+--- changed
+@@ -14,2 +14,32 @@
+ 
++  on every turn while one chance in 9
++    phrase pipes-in-the-basement when the player is in the Basement
++    phrase pipes-on-the-ground-floor when the player is in the Ground Floor
++    phrase pipes-on-the-first-floor when the player is in the First Floor
++    phrase pipes-on-the-second-floor when the player is in the Second Floor
++    phrase pipes-on-the-top-floor when the player is in the Top Floor
++  end on
++
++  on every turn while the Dregs is climbing
++    raise the Dregs's pressure by 1
++    raise the Dregs's level by 1 when dregs-surge
++    phrase dregs-at-first when dregs-surge and the Dregs's level is 1
++    phrase dregs-at-second when dregs-surge and the Dregs's level is 2
++    phrase dregs-at-top when dregs-surge and the Dregs's level is 3
++    set the Dregs's pressure to 0 when dregs-surge
++    lose dregs-in-the-tank when the Dregs's level is 4
++  end on
++
++import "verbs"
++
++import "tenants/dragomir"
++
++import "tenants/achterberg"
++
++import "tenants/felix"
++
++import "tenants/ola"
++
++import "tenants/hasp"
++
+ import "floors/ground"
+@@ -37,2 +67,12 @@
+ 
++define phrases en-US
++  dregs-at-first:
++    There is a long wet heave inside the walls, all the way up to the first floor. The Dregs are climbing. Mr Pell's drain cock would take them down again.
++  dregs-at-second:
++    Something hauls itself up behind the plaster. The Dregs have reached the second floor. The drain cock in the boiler room would take them down again.
++  dregs-at-top:
++    The whole building shudders. The Dregs are on the top floor, just below the water tank. If they get into that, it is all over. The drain cock in the boiler room is the thing to pull, and soon.
++  dregs-in-the-tank:
++    High overhead there is a heavy, satisfied splash. The Dregs are in the tank, and out of every tap in Tansy Court comes something grey that knows your name. By evening the council has put a red sign on the door. The building is condemned, and Mr Achterberg did not even need his vote.
++
+ :::: floors/basement.chord
+@@ -43,6 +83,2 @@
+ 
+-  on every turn while one chance in 7
+-    phrase pipes-in-the-basement
+-  end on
+-
+   after the player entering
+@@ -89,3 +125,11 @@
+ 
+-create the bucket aka zinc bucket, pail
++  on the player pulling, turning, opening
++    phrase cock-settled when the Dregs is settled
++    phrase cock-lowest when the Dregs is climbing and the Dregs's level is 0
++    phrase cock-drops when the Dregs is climbing and the Dregs's level is at least 1
++    lower the Dregs's level by 1 when the Dregs is climbing
++    set the Dregs's pressure to 0
++  end on
++
++create the bucket aka zinc bucket, pail, mixture
+   a container, singular
+@@ -95,2 +139,45 @@
+ 
++  phrase detail while the washing soda is stirred-in:
++    There is washing soda in it.
++
++  phrase detail while the honey is stirred-in:
++    There is honey in it.
++
++  phrase detail while the bleach is stirred-in:
++    There is bleach in it, and it has started to smoke.
++
++  phrase detail while mixture-is-right:
++    The mixture turns slowly by itself, and smells of a clean kitchen.
++
++  on the player emptying
++    refuse when bucket-is-empty: bucket-empty
++    phrase poured-away when not the player is in the Old Cistern
++    phrase dregs-settle when poured-right
++    phrase dregs-fed when poured-short
++    change the Dregs to settled when poured-right
++    raise the Dregs's level by 1 when poured-short
++    kill the player bleach-death when poured-bleach
++    change the washing soda to boxed
++    change the honey to jarred
++    change the bleach to bottled
++    move the white feather to Felix when the white feather is in the bucket
++  end on
++
++define condition bucket-is-empty: the washing soda is boxed and the honey is jarred and the bleach is bottled and the white feather is not in the bucket
++
++define condition mixture-is-right: the washing soda is stirred-in and the honey is stirred-in and the bleach is bottled and the white feather is in the bucket
++
++define condition poured-bleach: the player is in the Old Cistern and the bleach is stirred-in
++
++define condition poured-right: the player is in the Old Cistern and mixture-is-right and the Dregs is climbing
++
++define condition poured-short: the player is in the Old Cistern and not mixture-is-right and the bleach is bottled and the Dregs is climbing
++
++extend action emptying
++  grammar
++    pour the target
++    pour out the target
++    tip out the target
++    pour the target in or into the destination
++
+ create the Storage Cages
+@@ -141,3 +228,3 @@
+   in the Valve Room
+-  states, reversible: eastward, westward
++  states, reversible: east, west
+ 
+@@ -145,6 +232,6 @@
+ 
+-  phrase detail while the lever is eastward:
++  phrase detail while the lever is east:
+     It points east.
+ 
+-  phrase detail while the lever is westward:
++  phrase detail while the lever is west:
+     It points west.
+@@ -152,3 +239,3 @@
+   on the player setting to west
+-    change the lever to westward
++    change the lever to west
+     phrase lever-goes-west
+@@ -157,3 +244,3 @@
+   on the player setting to east
+-    change the lever to eastward
++    change the lever to east
+     phrase lever-goes-east
+@@ -161,2 +248,31 @@
+ 
++create the wheel
++  a thing, singular, scenery, settable
++  in the Valve Room
++  states, reversible: lower, upper
++
++  An iron wheel, for the lower storey or the upper.
++
++  phrase detail while the wheel is lower:
++    It is set to lower.
++
++  phrase detail while the wheel is upper:
++    It is set to upper.
++
++  on the player setting to lower
++    change the wheel to lower
++    phrase wheel-goes-lower
++  end on
++
++  on the player setting to upper
++    change the wheel to upper
++    phrase wheel-goes-upper
++  end on
++
++create the red valve aka valve, return, return valve, little red valve
++  a thing, singular, scenery, openable, starts open
++  in the Valve Room
++
++  Small, red, and marked RETURN.
++
+ create the rungs aka hatch
+@@ -173,2 +289,6 @@
+ 
++## The climb. The pressure builds for sixty turns, and then the Dregs take a floor.
++
++define condition dregs-surge: the Dregs is climbing and the Dregs's pressure is at least 60
++
+ create the Dregs aka dreg, thing, grey thing, water, sludge
+@@ -182,5 +302,44 @@
+ 
+-  phrase detail while the Dregs are climbing:
++  phrase detail while the Dregs is climbing:
+     They have gone grey and thick and grown opinions.
++
++  phrase detail while the Dregs is settled:
++    Now they are only water, very clear, with the whole vault upside down in it.
++
++  on the player touching, taking
++    refuse when the Dregs is settled: dregs-only-water
++    first time
++      phrase dregs-warn
++    second time
++      kill the player damp-patch
++  end on
+ 
++define phrases en-US
++  cock-settled:
++    The drain cock lets out a cupful of perfectly clean water.
++  cock-lowest:
++    You pull the handle. A gurgle, a sulk, and nothing more: the Dregs are as low as they go. It should be a while before they try the stairs again.
++  cock-drops:
++    You pull the handle. Overhead, something loses its grip on the inside of a pipe and slides down a whole floor, complaining.
++  bucket-empty:
++    There is nothing in the bucket to pour.
++  poured-away:
++    You tip the bucket out down the nearest drain, and rinse it. You can start again.
++  dregs-settle:
++    You pour. The mixture goes into the grey without a splash. For a moment, nothing happens. Then eighty years of unfinished spells let out one long breath, like somebody putting down shopping, and the grey goes out of the water from the edges in. You can see the bottom. All the way up the building, the pipes begin to tick like ordinary pipes.
++  dregs-fed:
++    You pour. The Dregs swallow it, and you hear it go down. It was not the right mixture, but it was a meal. They heave up a floor's worth in the pipes, looking for more. The bucket is empty again, at least.
++  bleach-death:
++    You pour. The Dregs were a little sad and a little lonely, and now they are furious as well. A yellow cloud comes up out of the cistern with a great many voices in it. The last thing you read is the label. NOT WITH ANYTHING, it says. EVER.
++  dregs-only-water:
++    It is cold, clean water, and it does nothing at all.
++  dregs-warn:
++    You put a finger out. The grey leans up to meet it, and for a moment you cannot remember which of you is the caretaker. You snatch your hand back. Doing that twice would be a great mistake.
++  damp-patch:
++    You put your hand in, and the Dregs, who have been lonely for eighty years, take it. The next caretaker will notice a damp patch on the cistern wall, about your height, that no paint will cover.
++  wheel-goes-lower:
++    The wheel comes round to lower.
++  wheel-goes-upper:
++    The wheel comes round to upper.
++
+ :::: floors/first.chord
+@@ -191,6 +350,2 @@
+ 
+-  on every turn while one chance in 9
+-    phrase pipes-on-the-first-floor
+-  end on
+-
+ create the First Landing
+@@ -219,3 +374,3 @@
+   a thing, plural, scenery
+-  in Mrs Dragomir's Kitchen
++  in the Mrs Dragomir's Kitchen
+ 
+@@ -229,2 +384,8 @@
+ 
++  after the player inserting the bucket
++    move the honey to the player
++    change the honey to stirred-in
++    phrase honey-goes-in
++  end after
++
+ create Mrs Dragomir's Bathroom
+@@ -237,3 +398,3 @@
+   a thing, singular, scenery
+-  in Mrs Dragomir's Bathroom
++  in the Mrs Dragomir's Bathroom
+   states, reversible: reserved, promised, brewing
+@@ -248,5 +409,9 @@
+ 
++  when rebrew expires
++    change the bath to promised
++  end when
++
+ create the plug aka chain
+   a thing, singular, scenery
+-  in Mrs Dragomir's Bathroom
++  in the Mrs Dragomir's Bathroom
+ 
+@@ -254,2 +419,38 @@
+ 
++  on the player pulling, taking
++    refuse when the bath is reserved: plug-not-yours
++    refuse when the bath is brewing: plug-too-soon
++    phrase plug-pulled
++    phrase cordial-to-return when goes-to-return
++    phrase cordial-to-dragomir when goes-to-dragomir
++    phrase cordial-to-achterberg when goes-to-achterberg
++    phrase cordial-to-felix when goes-to-felix
++    phrase cordial-to-ola when goes-to-ola
++    raise the Dregs's level by 1 when goes-to-return and the Dregs is climbing
++    change Felix to perched when goes-to-felix and Felix is aloft
++    change Mrs Dragomir to cross when not goes-to-felix
++    change the bath to brewing
++    restart the bath's rebrew
++  end on
++
++## Where the bath drains to, by the valves in the basement.
++
++define condition goes-to-return: the red valve is open
++
++define condition goes-to-dragomir: not goes-to-return and the lever is west and the wheel is lower
++
++define condition goes-to-achterberg: not goes-to-return and the lever is east and the wheel is lower
++
++define condition goes-to-felix: not goes-to-return and the lever is west and the wheel is upper
++
++define condition goes-to-ola: not goes-to-return and the lever is east and the wheel is upper
++
++define timer rebrew for the bath
++  filling
++    The bath fills itself with a gurgle.
++  steeping
++  humming
++    The new bath begins to hum.
++end timer
++
+ create Mr Achterberg's Parlour
+@@ -263,3 +464,3 @@
+   a thing, plural, scenery
+-  in Mr Achterberg's Parlour
++  in the Mr Achterberg's Parlour
+ 
+@@ -279,5 +480,10 @@
+ 
++  after the player entering
++    change Mr Achterberg's Study to trespassed when Mr Achterberg's Study is private
++    phrase key-goes-cold
++  end after
++
+ create the writing desk
+   a supporter, singular, scenery
+-  in Mr Achterberg's Study
++  in the Mr Achterberg's Study
+ 
+@@ -291,2 +497,24 @@
+ 
++define phrases en-US
++  honey-goes-in:
++    You let a long spoonful run in, and keep the jar. It is still full.
++  plug-not-yours:
++    "Ah-ah," calls Mrs Dragomir from the kitchen. "That is a whole bath of courage. Ask me first."
++  plug-too-soon:
++    The bath is still brewing. It gives the chain a small tug back.
++  plug-pulled:
++    You pull the plug. The bath goes down with a long golden swallow, humming all the way to the basement.
++  cordial-to-return:
++    You listen for it to come up again, and it does not. Far below, something says "Mmm." The return valve must be open. The Dregs have had the lot, and they feel up to anything. Mrs Dragomir looks round the curtain. "And that was for WHO?"
++  cordial-to-dragomir:
++    A moment later it comes up again in the kitchen sink next door. Mrs Dragomir, who had no need of it, slams a cupboard with tremendous courage. "My own cordial, back in my own sink!"
++  cordial-to-achterberg:
++    It comes up across the landing, in Flat 2. There is a pause, and then Mr Achterberg can be heard singing a sea shanty with all the verses. Then he can be heard being ashamed of it. "Not HIM," says Mrs Dragomir round the curtain. "One bath, wasted!"
++  cordial-to-felix:
++    You follow the hum by ear: down, across, and up the west side to the second floor. There is a gurgle in Felix's sink, a flutter, and a small, astonished, courageous "Croo!" Mrs Dragomir claps her wet hands. "That is him!"
++  cordial-to-ola:
++    It comes up on the second floor, on the east side. "No, thank you!" calls a clear voice down the pipe. "I've got plenty!" Mrs Dragomir looks round the curtain. "That child needs LESS courage. One bath, wasted!"
++  key-goes-cold:
++    The master key goes cold in your hand. It opened the door because you asked it to. It would like you to know that it did not enjoy it.
++
+ :::: floors/ground.chord
+@@ -294,2 +522,8 @@
+ 
++## The key goes by the coat, until the book is signed.
++
++define condition key-is-at-ease: the master key is yours or the player wears the brown coat
++
++define condition key-is-astray: not key-is-at-ease and the master key is not in the key hook
++
+ create the Ground Floor
+@@ -297,6 +531,2 @@
+ 
+-  on every turn while one chance in 9
+-    phrase pipes-on-the-ground-floor
+-  end on
+-
+ create the Front Steps
+@@ -332,3 +562,3 @@
+ create the letterboxes
+-  a thing, plural, scenery
++  a thing, plural of letterbox, scenery
+   in the Entrance Hall
+@@ -380,2 +610,32 @@
+ 
++create the master key aka key
++  a thing, singular
++  on the key hook
++  states: pells, yours
++
++  A long steel key, worn thin where a thumb goes.
++
++  phrase detail while the master key is pells:
++    It has the look of a dog outside a shop, waiting for somebody else.
++
++  phrase detail while the master key is yours:
++    It sits in your hand as if it had always been there.
++
++  on every turn while key-is-astray
++    move the master key to the key hook
++    phrase key-goes-home
++  end on
++
++create the caretaker's book aka book, page
++  a thing, singular of caretaker's books, scenery, signable
++  on the desk
++
++  phrase detail while the master key is pells:
++    The last name in it is "A. Pell, Caretaker, WITH KEY". The line below is empty. You could sign it.
++
++  phrase detail while the master key is yours:
++    The last name in it is yours.
++
++  A ledger with a column of caretakers' signatures going back to 1903.
++
+ create Mr Pell's letter aka letter
+@@ -405,3 +665,3 @@
+ create the shelf
+-  a supporter, singular, scenery
++  a supporter, singular of shelves, scenery
+   in the Laundry
+@@ -417,2 +677,8 @@
+ 
++  after the player inserting the bucket
++    move the washing soda to the player
++    change the washing soda to stirred-in
++    phrase soda-goes-in
++  end after
++
+ create the bleach
+@@ -424,2 +690,8 @@
+ 
++  after the player inserting the bucket
++    move the bleach to the player
++    change the bleach to stirred-in
++    phrase bleach-goes-in
++  end after
++
+ create the Courtyard
+@@ -464,3 +736,3 @@
+   a thing, singular
+-  states: unexplained, explained
++  states: anonymous, explained
+   in the Bin Store
+@@ -469,2 +741,10 @@
+ 
++define phrases en-US
++  key-goes-home:
++    The master key gives a wriggle, and is not there. A small clink comes from the direction of the office, where it is back on its hook. You do not feel like Mr Pell, and it can tell.
++  soda-goes-in:
++    You shake in a good scoop and keep the box. There seems to be as much in it as before.
++  bleach-goes-in:
++    You pour in a glug and keep the bottle. The bucket hisses, and a smell comes off it that makes your eyes stream. This is not a mixture for anybody. Emptying it somewhere would be a good idea, and not in the cistern.
++
+ :::: floors/second.chord
+@@ -475,6 +755,2 @@
+ 
+-  on every turn while one chance in 9
+-    phrase pipes-on-the-second-floor
+-  end on
+-
+ create the Second Landing
+@@ -508,3 +784,3 @@
+   a thing, singular, scenery
+-  in Felix's Room
++  in the Felix's Room
+ 
+@@ -514,3 +790,3 @@
+   a thing, singular, scenery
+-  in Felix's Room
++  in the Felix's Room
+ 
+@@ -520,3 +796,3 @@
+   a thing, singular of Felix's sinks, scenery
+-  in Felix's Room
++  in the Felix's Room
+ 
+@@ -526,3 +802,3 @@
+   a thing, plural, scenery
+-  in Felix's Room
++  in the Felix's Room
+ 
+@@ -538,3 +814,3 @@
+   a thing, singular, scenery
+-  in Felix's Balcony
++  in the Felix's Balcony
+ 
+@@ -551,3 +827,3 @@
+   a thing, singular, scenery
+-  in Ola's Kitchen
++  in the Ola's Kitchen
+ 
+@@ -557,3 +833,3 @@
+   a thing, plural, scenery
+-  in Ola's Kitchen
++  in the Ola's Kitchen
+ 
+@@ -569,3 +845,3 @@
+   a thing, plural, scenery
+-  in Ola's Bedroom
++  in the Ola's Bedroom
+ 
+@@ -575,3 +851,3 @@
+   a thing, plural of notes page, scenery
+-  in Ola's Bedroom
++  in the Ola's Bedroom
+ 
+@@ -585,6 +861,2 @@
+ 
+-  on every turn while one chance in 9
+-    phrase pipes-on-the-top-floor
+-  end on
+-
+ create the Top Landing
+@@ -612,3 +884,3 @@
+   a thing, plural, scenery
+-  in Miss Hasp's Workshop
++  in the Miss Hasp's Workshop
+ 
+@@ -635,3 +907,3 @@
+ create the handbell aka bell
+-  a thing, singular
++  a thing, singular, summoning
+   on the long table
+@@ -664,3 +936,824 @@
+   The water in it is still clear. You can hear the pipe below it breathing.
++
++:::: tenants/achterberg.chord
++## Mr Achterberg, Flat 2. He wants everybody out, himself included.
++
++create Mr Achterberg
++  a person, proper, very vain, stubborn
++  pronouns he
++  in the Mr Achterberg's Parlour
++  mood calm
++  carries the sale notice
++  carries the petition
++
++  A narrow man in a pressed suit. His tie is so straight that the wall behind him looks crooked.
++
++  influence disapproval, passive, room
++    phrase disapproval-felt on witnessed
++  end influence
++
++  goal attend, critical
++    active when meeting
++    move to the Common Room
++    wait for ordinary
++  end goal
++
++  goal post-the-notice, high
++    active when ordinary and Mr Achterberg has the sale notice
++    move to the Entrance Hall
++    act achterberg-pins-notice
++    drop the sale notice
++  end goal
++
++  goal carry-the-petition, medium
++    active when ordinary and not Mr Achterberg has the sale notice
++    move to the Second Landing
++    act achterberg-petitions
++    move to the Top Landing
++    act achterberg-petitions
++    move to Mr Achterberg's Parlour
++  end goal
++
++  when Mr Achterberg moves, while the player can see Mr Achterberg
++    phrase achterberg-straightens
++  end when
++
++  after the player praising
++    phrase achterberg-flattered when ordinary
++    phrase achterberg-for-what when meeting
++    then asks for-what when meeting
++  end after
++
++  after the player threatening
++    phrase achterberg-digs-in when ordinary
++    phrase achterberg-walks-out when meeting
++    change the story to ordinary when meeting
++  end after
++
++  after the player begging
++    phrase achterberg-begged
++  end after
++
++  after the player apologising
++    phrase achterberg-apologised
++  end after
++
++  on the player showing the torn packet
++    phrase achterberg-digs-in when ordinary
++    phrase achterberg-walks-out when meeting
++    change the story to ordinary when meeting
++  end on
++
++create the sale notice aka notice
++  a thing, singular, readable with text "TO ALL TENANTS. The undersigned proposes the sale of this building, vacant. A meeting will be held as soon as somebody rings for one. J. Achterberg."
++
++  A typed notice, with margins you could rule a line by.
++
++create the petition
++  a thing, singular, readable with text "We, the undersigned, wish to leave. Signed: J. Achterberg."
++
++  One sheet, on a clipboard. It has room for a great many names, and one name.
++
++define condition achterberg-can-be-turned: meeting and the Dregs is settled and the torn packet is explained
++
++define condition achterberg-is-named: meeting and not achterberg-can-be-turned
++
++define exchange for-what for Mr Achterberg
++  answer "pictures", "the pictures", "straightening", "straightening pictures", "magic", "his magic", "your magic", "neatness":
++    phrase achterberg-not-yet when achterberg-is-named
++    win house-kept when achterberg-can-be-turned
++end exchange
+ 
++define topics for Mr Achterberg
++  about "pictures", "picture", "straightening", "straightening pictures", "magic", "his magic":
++    phrase achterberg-on-pictures when ordinary
++    phrase achterberg-not-yet when achterberg-is-named
++    win house-kept when achterberg-can-be-turned
++  about "sale", "notice", "petition", "meeting", "offer": phrase achterberg-on-sale
++  about "dregs", "pipes": phrase achterberg-on-dregs
++  about "packet", "torn packet", "powder", "toffee": phrase achterberg-on-packet
++  about "felix", "ola", "mrs dragomir", "miss hasp", "tenants": phrase achterberg-on-tenants
++end topics
++
++define greetings for Mr Achterberg
++  first time:
++    phrase achterberg-hello
++  on return:
++    phrase achterberg-hello-again
++end greetings
++
++define phrase achterberg-straightens, cycling
++  Mr Achterberg comes past, and something that had been hanging crooked on the wall all day is suddenly straight.
++or
++  As Mr Achterberg goes by, the banister squares its shoulders.
++or
++  Mr Achterberg passes. The doormats line up behind him. He pretends not to notice.
++end phrase
++
++define phrases en-US
++  disapproval-felt:
++    Mr Achterberg looks at your shoes, and you find yourself standing straighter.
++  achterberg-hello:
++    "{your-title}," says Mr Achterberg, as if reading it off a label. "I should not unpack. The building is to be sold."
++  achterberg-hello-again:
++    "Yes?" says Mr Achterberg, and looks at a watch that is exactly right.
++  achterberg-pins-notice:
++    Mr Achterberg pins a notice to the board with four pins, one at each corner.
++  achterberg-petitions:
++    Mr Achterberg holds out his clipboard to the landing in general. "One signature. No? I shall note that I asked."
++  achterberg-flattered:
++    "Well," says Mr Achterberg, and touches his tie. "One does try to keep up a standard. Few people remark on it." For a moment, he almost seems to like you.
++  achterberg-for-what:
++    Mr Achterberg looks up sharply. "Praise? For what, precisely?" The room waits. He seems really to want to know.
++  achterberg-digs-in:
++    "I see," says Mr Achterberg. "Unpleasantness. I shall make a note of the time." He is more certain than ever that he is right.
++  achterberg-walks-out:
++    Mr Achterberg stands up. He is quite white. "I will not be spoken to like that in front of my neighbours," he says, and he picks up his cushion and goes, with dignity. Without a proposer there is no motion, and without a motion there is no vote. The others drift away. You will have to ring again, and leave him some way to stay in the room.
++  achterberg-begged:
++    "Please don't," says Mr Achterberg, stifling a yawn. "It creases the knees."
++  achterberg-apologised:
++    "Accepted," says Mr Achterberg, and makes a small tick in a small book.
++  achterberg-on-pictures:
++    "They are hung correctly," he says, too quickly. "That is all. I do not do anything to them." Behind him, one that had slipped goes straight.
++  achterberg-not-yet:
++    "Pictures!" says Mr Achterberg, and goes pink. "We are here about drains and deeds, not pictures. There are things nobody in this room has owned up to." He is right about that, or the pipes are not yet clean, or both.
++  achterberg-on-sale:
++    "It is a good offer. Everybody will be happier somewhere with less in the pipes."
++  achterberg-on-dregs:
++    "A health hazard," says Mr Achterberg, with some satisfaction. "I have written to the council. They will condemn it, if it reaches the tank."
++  achterberg-on-packet:
++    "I know nothing about any packet." He says it to the wall, and the wall straightens.
++  achterberg-on-tenants:
++    "Theatrical people," says Mr Achterberg. "All of them doing something. One would feel quite left out, if one minded."
++  house-kept:
++    "For the pictures," you say. "They hang straight when you walk past. The banisters, too. I should think it is the neatest small magic in the building."{br}{br}Nobody breathes. "I had supposed," says Mr Achterberg at last, "that nobody had noticed. It is not much. In a house like this, one does not like to say." "It's very hard," says Ola. "I can't do straight." Felix nods. Mrs Dragomir is already crying.{br}{br}Mr Achterberg takes the motion out of his notebook, folds it exactly in half, and in half again, and puts it in his pocket. "Withdrawn," he says. "I wonder whether the caretaker would like the hall done. Those letterboxes are a disgrace."{br}{br}The taps run clear. On the fourth stair, something crooked goes straight.
++
++:::: tenants/dragomir.chord
++## Mrs Dragomir, Flat 1. She likes to be useful, and she likes to be told so.
++
++create Mrs Dragomir
++  a person, proper, generous, impulsive
++  pronouns she
++  in the Mrs Dragomir's Kitchen
++  mood content
++  states, reversible: pleased, cross
++  carries the honey
++
++  A broad woman with rolled sleeves and steam in her hair.
++
++  phrase detail while Mrs Dragomir is cross:
++    Her mouth has gone very straight.
++
++  after the player praising
++    phrase dragomir-forgives when Mrs Dragomir is cross
++    phrase dragomir-beams when Mrs Dragomir is pleased
++    change mood to content
++    change Mrs Dragomir to pleased
++  end after
++
++  after the player threatening
++    phrase dragomir-threatened
++    change mood to angry
++    change Mrs Dragomir to cross
++  end after
++
++  after the player begging
++    phrase dragomir-begged
++  end after
++
++  after the player apologising
++    phrase dragomir-forgives when Mrs Dragomir is cross
++    phrase dragomir-nothing-to-forgive when Mrs Dragomir is pleased
++    change mood to content
++    change Mrs Dragomir to pleased
++  end after
++
++  goal go-home, high
++    active when ordinary and Mrs Dragomir is not in Mrs Dragomir's Kitchen
++    move to Mrs Dragomir's Kitchen
++  end goal
++
++define greetings for Mrs Dragomir
++  first time:
++    phrase dragomir-hello
++  on return:
++    phrase dragomir-hello-again
++end greetings
++
++define exchange who-is-it-for for Mrs Dragomir
++  answer "felix", "for felix", "the pigeon", "flat 3", "him", "the boy":
++    change the bath to promised
++    phrase dragomir-gives-cordial
++  answer "me", "myself", "for me":
++    phrase dragomir-not-for-you
++  answer "mr achterberg", "achterberg", "ola", "miss hasp":
++    phrase dragomir-not-for-them
++end exchange
++
++define exchange what-is-it-for for Mrs Dragomir
++  answer "the dregs", "dregs", "the pipes", "pipes", "the bucket", "for the dregs", "for the pipes", "the thing in the pipes":
++    phrase dragomir-gives-honey
++    move the honey to the player
++  answer "tea", "toast", "me":
++    phrase dragomir-honey-for-tea
++end exchange
++
++define topics for Mrs Dragomir
++  about "cordial", "courage cordial", "bath", "courage", "potion", "brew":
++    phrase dragomir-asks-who when the bath is reserved
++    phrase dragomir-cordial-ready when the bath is promised
++    phrase dragomir-cordial-brewing when the bath is brewing
++    then asks who-is-it-for
++  about "felix", "pigeon", "the boy", "flat 3":
++    phrase dragomir-gives-cordial when the bath is reserved
++    phrase dragomir-on-felix when the bath is not reserved
++    change the bath to promised when the bath is reserved
++  about "honey", "jar":
++    phrase dragomir-asks-what
++    then asks what-is-it-for
++  about "dregs", "pipes", "pipe", "thing in the pipes", "bucket":
++    phrase dragomir-gives-honey when Mrs Dragomir has the honey
++    phrase dragomir-on-dregs when not Mrs Dragomir has the honey
++    move the honey to the player when Mrs Dragomir has the honey
++  about "mr achterberg", "achterberg", "sale", "notice", "petition": phrase dragomir-on-achterberg
++  about "ola": phrase dragomir-on-ola
++  about "miss hasp", "hasp": phrase dragomir-on-hasp
++  about "mr pell", "pell", "key", "master key": phrase dragomir-on-pell
++end topics
++
++define phrases en-US
++  dragomir-hello:
++    "So, {your-title}!" says Mrs Dragomir, and shakes your hand with a wet one. "You are thin. Never mind. I brew: tonics, cordials. If you want something, you ask me, and I ask you why."
++  dragomir-hello-again:
++    "You again. Good. Mind the steam."
++  dragomir-beams:
++    "It is nothing," says Mrs Dragomir, glowing like a stove. "It is a bath. But it is a good bath."
++  dragomir-forgives:
++    "Hm," says Mrs Dragomir. Her mouth holds out a moment longer, and then the corners go. "Well. A bath is only a bath. We say no more."
++  dragomir-nothing-to-forgive:
++    "What for? Did you break something? Then don't tell me."
++  dragomir-threatened:
++    "In my own kitchen!" says Mrs Dragomir, and bangs a lid on something that had been enjoying the conversation.
++  dragomir-begged:
++    "Stand up, stand up, the floor is sticky. Just ask me."
++  dragomir-asks-who:
++    "The courage cordial? It is a whole bath of courage," says Mrs Dragomir. "I don't pour it out for nobody. Who is it for? Tell me about him."
++  dragomir-gives-cordial:
++    "Felix! That poor boy. All day a pigeon, because somebody said good morning to him." Mrs Dragomir wipes her eyes with a sleeve. "Yes, for him. But he won't open the door to a cup, so it goes by the pipes. You set the valves in the basement for Flat 3, and then you pull the plug. In that order, please."
++  dragomir-not-for-you:
++    "You? You came to work here. You have enough courage already."
++  dragomir-not-for-them:
++    "That one needs many things. Courage is not one of them. Think who does."
++  dragomir-cordial-ready:
++    "The valves first, the plug after. Then he drinks. What is difficult?"
++  dragomir-cordial-brewing:
++    "It is coming, it is coming. A bath takes as long as a bath takes."
++  dragomir-on-felix:
++    "A lovely boy. When he is a pigeon, he eats from your hand. When he is a boy, you say his name, softly, like to a person. People forget to."
++  dragomir-asks-what:
++    "My honey?" Mrs Dragomir puts a hand over the jar. "It is not for toast. What is it for? What is the trouble?"
++  dragomir-gives-honey:
++    "For that thing in the pipes? Take it, take it. It never runs out, that jar; that is the only thing wrong with it." The jar is in your hands before you have finished nodding.
++  dragomir-honey-for-tea:
++    "For tea you buy honey in a shop. This is for trouble. When you have trouble, come and tell me about it."
++  dragomir-on-dregs:
++    "Eighty years we pour things away. Now it is all down there, talking to itself. We are ashamed, a little. Ola has read about it. Ask her."
++  dragomir-on-achterberg:
++    "He was born in that flat. Now he wants to sell it from under himself. A man doesn't do that because he is happy."
++  dragomir-on-ola:
++    "Nine years old, and she corrected my recipe. She was right! Say hello to her properly. She is particular."
++  dragomir-on-hasp:
++    "She talks to locks. The locks, I think, talk more."
++  dragomir-on-pell:
++    "Always the same brown coat, winter and summer. I think it is the coat that was the caretaker. He left it downstairs in the cages."
++
++:::: tenants/felix.chord
++## Felix, Flat 3. A person, and for much of the day a pigeon.
++
++create Felix aka pigeon, bird
++  a person, proper, very cowardly, honest
++  pronouns he
++  in the Felix's Room
++  mood nervous
++  temperament fear over duty
++  states, reversible: aloft, startled, perched, at-hand, human
++  carries the white feather
++
++  on the player examining
++    select on Felix's state
++      when aloft
++        phrase felix-seen-aloft
++      when startled
++        phrase felix-seen-startled
++      when perched
++        phrase felix-seen-perched
++      when at-hand
++        phrase felix-seen-at-hand
++      when human
++        phrase felix-seen-human
++    end select
++  end on
++
++  on the player taking
++    phrase felix-out-of-reach when Felix is aloft or Felix is startled
++    phrase felix-grabbed when Felix is perched or Felix is at-hand
++    phrase felix-grabbed-human when Felix is human
++    change Felix to startled when Felix is not aloft
++  end on
++
++  on the player talking
++    phrase felix-turns when Felix is at-hand
++    phrase felix-coos when Felix is not at-hand and Felix is not human
++    phrase felix-talks when Felix is human
++    change Felix to human when Felix is at-hand
++  end on
++
++  on the player giving the twist of corn
++    refuse when Felix is human: felix-corn-human
++    refuse when Felix is aloft: felix-corn-aloft
++    refuse when Felix is at-hand: felix-corn-at-hand
++    refuse felix-comes-to-hand
++  end on
++
++  after the player praising
++    phrase felix-praised when Felix is human
++    phrase felix-coos when Felix is not human
++  end after
++
++  after the player threatening
++    phrase felix-frightened when Felix is human
++    phrase felix-coos when Felix is not human
++    change Felix to startled when Felix is human
++  end after
++
++  after the player begging
++    phrase felix-begged when Felix is human
++    phrase felix-coos when Felix is not human
++  end after
++
++  after the player apologising
++    phrase felix-apologised when Felix is human
++    phrase felix-coos when Felix is not human
++  end after
++
++  goal go-home, high
++    active when ordinary and Felix is not in Felix's Room
++    move to Felix's Room
++  end goal
++
++define topics for Felix
++  about "feather", "white feather", "feathers":
++    phrase felix-coos when Felix is not human
++    phrase felix-gives-feather when Felix is human and Felix has the white feather
++    phrase felix-gave-feather when Felix is human and not Felix has the white feather
++    move the white feather to the player when Felix is human and Felix has the white feather
++  about "pigeon", "pigeons", "felix", "being a pigeon":
++    phrase felix-coos when Felix is not human
++    phrase felix-on-pigeons when Felix is human
++  about "meeting", "sale", "vote", "mr achterberg", "achterberg":
++    phrase felix-coos when Felix is not human
++    phrase felix-on-meeting when Felix is human
++  about "dregs", "pipes":
++    phrase felix-coos when Felix is not human
++    phrase felix-on-dregs when Felix is human
++end topics
++
++define initiative for Felix
++  on silence, when Felix is human:
++    phrase felix-speaks-up
++end initiative
++
++create the white feather aka feather
++  a thing, singular
++
++  A white pigeon's feather, warm, as if somebody were still using it.
++
++define phrase felix-speaks-up, stopping
++  "I like it here," Felix says suddenly, to the floor. "I don't think I've said that before."
++or
++  "I heard Mr Achterberg hum once," Felix offers. "Through the wall. He was walking past his pictures, and they were all going straight. He looked so happy. Then he saw me."
++or
++  Felix nearly says something, and smiles instead.
++end phrase
++
++define phrases en-US
++  felix-seen-aloft:
++    A grey pigeon, pressed as flat as it will go against the ceiling, on top of the wardrobe. It is wearing a very small tie. This is Felix, and he is not up to it today.
++  felix-seen-startled:
++    Felix is a pigeon again, on top of the wardrobe with his feathers all on end. But he keeps looking down at your hands.
++  felix-seen-perched:
++    Felix the pigeon stands on the windowsill, chest out, a drop of golden cordial on his beak. He looks braver, and hungry.
++  felix-seen-at-hand:
++    Felix the pigeon stands on your wrist, warm and nearly weightless. He looks at you sideways, as if he were waiting to be spoken to like anybody else.
++  felix-seen-human:
++    A thin young man in a grey cardigan and a tie, with a bit of fluff in his hair. He meets your eye for nearly a second.
++  felix-out-of-reach:
++    You reach up. The pigeon shuffles back until there is nothing of him but two orange feet.
++  felix-grabbed:
++    You make a grab. There is a clap of wings, and Felix is on top of the wardrobe again, breathing hard. One does not grab a neighbour.
++  felix-grabbed-human:
++    You take hold of his sleeve. There is a soft pop, the sleeve is empty, and a pigeon is on top of the nearest high thing.
++  felix-turns:
++    "Hello, Felix," you say, as you might to anybody on the stairs.{br}{br}The pigeon looks at you. Then there is a good deal more of him than there was, and a thin young man in a cardigan is sitting on the bed. "Hello," he says. "Sorry. Hello. Nobody usually gets that far."
++  felix-coos:
++    Felix says "Croo," and moves one foot.
++  felix-talks:
++    "Hello," says Felix. "Is it going all right? Being {your-title}? Sorry. You can ask me things. I might answer."
++  felix-corn-human:
++    "I'd better not," says Felix. "It's a slippery slope, corn."
++  felix-corn-aloft:
++    You hold up the corn. The pigeon looks at it, and at you, and at the great drop to the floor, and stays where he is. It is not corn he is short of. It is courage.
++  felix-corn-at-hand:
++    He is already on your wrist, eating as politely as a pigeon can.
++  felix-comes-to-hand:
++    You hold out a palmful of corn and look at something else. After a while there is a small weight on your wrist, and a tickle.
++  felix-praised:
++    Felix goes red to the ears, but he stays a person. "Thank you," he manages.
++  felix-frightened:
++    Felix opens his mouth. Nothing comes out but a feather. The next moment, there is a pigeon on the highest thing in sight, and an empty cardigan falling.
++  felix-begged:
++    "Please don't," says Felix. "I'd do it anyway. I only need asking quietly."
++  felix-apologised:
++    "Oh, no, my fault," says Felix, who has done nothing.
++  felix-gives-feather:
++    "One of mine? What, freely? Of course, freely." Felix feels behind his ear and gives you a white feather. "I always have another."
++  felix-gave-feather:
++    "Didn't I give you one? I think it is still about somewhere."
++  felix-on-pigeons:
++    "It's not that I want to be one. It's that somebody looks at me, and then I am. The corn helps. And people saying hello as if I were there."
++  felix-on-meeting:
++    "I can't make a speech. Sorry. But I can put a hand up, if I've got one. Ring the bell, and I'll come."
++  felix-on-dregs:
++    "It knocks on my radiator at night. I think it's lonely. That doesn't mean I want it in the bath."
++
++:::: tenants/hasp.chord
++## Miss Hasp, Flat 5. She listens to locks, and they tell her things.
++
++create Miss Hasp
++  a person, proper, curious, honest
++  pronouns she
++  in the Miss Hasp's Workshop
++  mood calm
++
++  A tiny woman with a jeweller's glass in one eye. She holds her head on one side, like somebody on the telephone.
++
++  after the player praising
++    phrase hasp-praised
++  end after
++
++  after the player threatening
++    phrase hasp-threatened
++  end after
++
++  after the player begging
++    phrase hasp-begged
++  end after
++
++  after the player apologising
++    phrase hasp-forgives when Mr Achterberg's Study is trespassed
++    phrase hasp-nothing-to-forgive when Mr Achterberg's Study is not trespassed
++    change Mr Achterberg's Study to forgiven when Mr Achterberg's Study is trespassed
++  end after
++
++  goal go-home, high
++    active when ordinary and Miss Hasp is not in Miss Hasp's Workshop
++    move to Miss Hasp's Workshop
++  end goal
++
++define greetings for Miss Hasp
++  first time:
++    phrase hasp-hello when Mr Achterberg's Study is not trespassed
++    phrase hasp-knows when Mr Achterberg's Study is trespassed
++  on return:
++    phrase hasp-hello-again when Mr Achterberg's Study is not trespassed
++    phrase hasp-knows when Mr Achterberg's Study is trespassed
++end greetings
++
++define topics for Miss Hasp
++  about "key", "master key", "hook":
++    phrase hasp-on-key when the master key is pells
++    phrase hasp-on-your-key when the master key is yours
++  about "coat", "brown coat", "mr pell", "pell": phrase hasp-on-pell
++  about "locks", "lock": phrase hasp-on-locks
++  about "study", "private door", "study door":
++    phrase hasp-knows when Mr Achterberg's Study is trespassed
++    phrase hasp-on-study when Mr Achterberg's Study is not trespassed
++  about "mr achterberg", "achterberg", "pictures": phrase hasp-on-achterberg
++  about "dregs", "pipes": phrase hasp-on-dregs
++  about "meeting", "vote", "sale": phrase hasp-on-meeting
++  about "ola", "felix", "mrs dragomir": phrase hasp-on-neighbours
++end topics
++
++define phrases en-US
++  hasp-hello:
++    "Come in, come in. The door said you were {your-title}," says Miss Hasp. "It likes your hands."
++  hasp-hello-again:
++    "One moment," says Miss Hasp to a padlock. "Yes, dear?"
++  hasp-knows:
++    Miss Hasp takes the glass out of her eye. "That key has been in Mr Achterberg's study," she says. "It didn't care for it. It came out quite cold. I think somebody is sorry, and ought to say so."
++  hasp-forgives:
++    "There," says Miss Hasp. "Doors are only doors, but private is private. We won't mention it again, and nor will the key."
++  hasp-nothing-to-forgive:
++    "What a polite person," says Miss Hasp to the nearest lock.
++  hasp-praised:
++    "Oh, I only listen," says Miss Hasp, and a dozen locks click modestly.
++  hasp-threatened:
++    Every lock in the building turns over at once. "They don't like that," says Miss Hasp.
++  hasp-begged:
++    "No need, dear. I vote as I find."
++  hasp-on-key:
++    "The master key? It belongs to Mr Pell, and it is loyal. It goes home from anybody else. But a key only sees as far as a sleeve. Wear his brown coat, and it will take you for him. Then sign the book while you hold it, and it will know you for yourself."
++  hasp-on-your-key:
++    "It's happy with you. I can hear it from here."
++  hasp-on-pell:
++    "He left his coat in the storage cages. He said the sea was no place for it. The key took it very hard."
++  hasp-on-locks:
++    "People think a lock is there to say no. It is there to say: not yet, and who's asking?"
++  hasp-on-study:
++    "The study is private. A master key will open it, but that is not the same as being asked in."
++  hasp-on-achterberg:
++    "His locks are very lonely. And his pictures hang straight whenever he walks by. He thinks nobody knows. It would do him good to hear somebody say it."
++  hasp-on-dregs:
++    "It tries the locks at night. It has no idea what it wants."
++  hasp-on-meeting:
++    "Ring the handbell in the common room, dear, and we shall all come. See to the pipes first. Nobody votes well with that in the taps."
++  hasp-on-neighbours:
++    "Good neighbours. All of them a little ashamed of something."
++
++:::: tenants/ola.chord
++## Ola, Flat 4. Nine, and better at it than the rest of them.
++
++create Ola
++  a person, proper, very honest, cunning, remorseful
++  pronouns she
++  in the Ola's Bedroom
++  mood calm
++  temperament honor over fear
++  knows the-packet, witnessed, certain
++  burdened by the-packet
++  states: unmet, met
++  counter qualms
++
++  A small girl in a large jumper, with ink on her nose. A planet has stopped to look over her shoulder.
++
++  on the player showing the torn packet
++    phrase ola-packet-again when the torn packet is explained
++    phrase ola-confesses when the torn packet is anonymous
++    change the torn packet to explained
++    change Ola to met
++  end on
++
++  after the player praising
++    phrase ola-praised
++  end after
++
++  after the player threatening
++    phrase ola-threatened
++  end after
++
++  after the player begging
++    phrase ola-begged
++  end after
++
++  after the player apologising
++    phrase ola-apologised
++  end after
++
++  goal go-home, high
++    active when ordinary and Ola is not in Ola's Bedroom
++    move to Ola's Bedroom
++  end goal
++
++define greetings for Ola
++  first time:
++    change Ola to met
++    phrase ola-hello
++  on return:
++    phrase ola-hello-again
++end greetings
++
++define topics for Ola
++  about "dregs", "pipes", "recipe", "cistern":
++    phrase ola-wants-hello when Ola is unmet
++    phrase ola-recipe when Ola is met
++  about "packet", "torn packet", "powder", "toffee", "sweets", "who woke it":
++    phrase ola-wants-hello when Ola is unmet
++    phrase ola-uneasy when Ola is met and the torn packet is anonymous and Ola's qualms is less than 2
++    phrase ola-confesses when Ola is met and the torn packet is anonymous and Ola's qualms is at least 2
++    phrase ola-packet-again when Ola is met and the torn packet is explained
++    change the torn packet to explained when Ola is met and Ola's qualms is at least 2
++    raise Ola's qualms by 1 when Ola is met
++  about "felix", "pigeon":
++    phrase ola-wants-hello when Ola is unmet
++    phrase ola-on-felix when Ola is met
++  about "mr achterberg", "achterberg", "pictures":
++    phrase ola-wants-hello when Ola is unmet
++    phrase ola-on-achterberg when Ola is met
++  about "meeting", "vote", "mum", "mother":
++    phrase ola-wants-hello when Ola is unmet
++    phrase ola-on-vote when Ola is met
++  about "mrs dragomir", "miss hasp", "magic", "planets":
++    phrase ola-wants-hello when Ola is unmet
++    phrase ola-on-magic when Ola is met
++end topics
++
++define phrases en-US
++  ola-wants-hello:
++    Ola looks at you patiently. "You have to say hello first," she says. "That's how it works. With people, and with most other things."
++  ola-hello:
++    "Hello," says Ola, and holds out an inky hand. "I'm Ola, I'm nine, and you're {your-title}. There. Now we can talk about things. I expect it's the Dregs."
++  ola-hello-again:
++    "Hello again," says Ola. "You don't have to do the whole thing every time."
++  ola-recipe:
++    "It's only old spells that nobody finished. It wants finishing," says Ola. "You need something to scour, something to sweeten, and something freely given. Washing soda does for the first, and Mrs Dragomir's honey does for the second. The third has to be a bit of somebody. Mix them in a bucket, any order, and pour it in the cistern. Don't put bleach in. Honestly, don't."
++  ola-uneasy:
++    Ola goes very still, and so do the planets. "What packet?" she says. It is not quite a lie, because it is a question. She looks as though it is sitting on her chest.
++  ola-confesses:
++    Ola looks at the floor for a long time. "I did it," she says. "Mr Achterberg gave me a toffee to drop it down our sink. He said it was for the drains. I read the packet after. It says GROWING powder. It was asleep before that." She wipes her nose, and spreads the ink. "I don't tell lies. I just hadn't told anybody."
++  ola-packet-again:
++    "I've said it now," says Ola. "It's a lot lighter, said. I still think he's sorry, too. He just hasn't got anybody to tell."
++  ola-praised:
++    "Thank you," says Ola. "It's mostly reading."
++  ola-threatened:
++    Ola considers you. "I could turn you into something," she says, quite kindly. "I'm not going to."
++  ola-begged:
++    "You don't need to do that. You only need to say hello and ask."
++  ola-apologised:
++    "That's all right," says Ola. "Grown-ups are always learning."
++  ola-on-felix:
++    "He's nice. He needs to be brave enough to come down, then he needs feeding, and then he needs somebody to say hello as if he was a person. Which he is."
++  ola-on-achterberg:
++    "Pictures go straight when he walks past. It's proper magic. Nobody's ever told him they've seen, so he thinks he's the only one here who can't do anything."
++  ola-on-vote:
++    "Mum's got a vote and I've got Mum's. She's asleep. I have to be sensible with it."
++  ola-on-magic:
++    "Everybody here can do one thing. I can do some of the others too, but it's rude to go on about it."
++
++:::: verbs.chord
++## What a caretaker can do that is not in the ordinary run of things.
++
++define action praising
++  grammar
++    praise or compliment or flatter or thank the listener
++  the listener must be reachable
++  the listener must be a person: only-people-hear
++
++define action threatening
++  grammar
++    threaten or accuse or blame the listener
++  the listener must be reachable
++  the listener must be a person: only-people-hear
++
++define action begging
++  grammar
++    beg the listener
++    plead with the listener
++  the listener must be reachable
++  the listener must be a person: only-people-hear
++
++define action apologising
++  grammar
++    apologise or apologize to the listener
++    say sorry to the listener
++  the listener must be reachable
++  the listener must be a person: only-people-hear
++
++define action feeding
++  grammar
++    feed the listener
++  the listener must be reachable
++  the player must have the twist of corn: nothing-to-feed-with
++  otherwise refuse not-hungry
++
++define action signing
++  grammar
++    sign the page
++  the page must be reachable
++  otherwise refuse nothing-to-sign
++
++define trait signable
++  on the player signing
++    the player must have the master key: sign-without-key
++    refuse when the master key is yours: signed-already
++    change the master key to yours
++    phrase book-signed
++  end on
++end trait
++
++define action ringing
++  grammar
++    ring the target
++  the target must be reachable
++  otherwise refuse does-not-ring
++
++define trait summoning
++  on the player ringing
++    refuse when meeting: meeting-already
++    the player must be in the Common Room: ring-it-there
++    change the story to meeting
++    move Mrs Dragomir to the Common Room
++    move Mr Achterberg to the Common Room
++    move Felix to the Common Room when Felix is human
++    move Ola to the Common Room
++    move Miss Hasp to the Common Room
++    phrase meeting-gathers
++    phrase felix-absent when Felix is not human
++    phrase motion-put
++  end on
++end trait
++
++## The vote. Three of the four neighbours are enough.
++
++define counter ayes
++
++define condition dragomir-votes-with-you: Mrs Dragomir is pleased
++
++define condition felix-votes-with-you: Felix is human and Felix is in the Common Room
++
++define condition ola-votes-with-you: the torn packet is explained
++
++define condition hasp-votes-with-you: Mr Achterberg's Study is not trespassed
++
++define condition pipes-foul: the Dregs is climbing
++
++define condition vote-carries: ayes is at least 3 and not pipes-foul
++
++define condition vote-fails: ayes is less than 3 and not pipes-foul
++
++define action voting
++  grammar
++    vote
++    call [the] vote
++    call for [a] vote
++  the story must be meeting: no-meeting
++  set ayes to 0
++  phrase vote-foul when pipes-foul
++  raise ayes by 1 when dragomir-votes-with-you
++  raise ayes by 1 when felix-votes-with-you
++  raise ayes by 1 when ola-votes-with-you
++  raise ayes by 1 when hasp-votes-with-you
++  phrase dragomir-aye when dragomir-votes-with-you and not pipes-foul
++  phrase dragomir-nay when not dragomir-votes-with-you and not pipes-foul
++  phrase felix-aye when felix-votes-with-you and not pipes-foul
++  phrase felix-nay when not felix-votes-with-you and not pipes-foul
++  phrase ola-aye when ola-votes-with-you and not pipes-foul
++  phrase ola-nay when not ola-votes-with-you and not pipes-foul
++  phrase hasp-aye when hasp-votes-with-you and not pipes-foul
++  phrase hasp-nay when not hasp-votes-with-you and not pipes-foul
++  phrase vote-lost when vote-fails
++  change the story to ordinary when not vote-carries
++  win vote-carried when vote-carries
++
++define phrases en-US
++  only-people-hear:
++    It takes no notice. It has been in this building longer than you have.
++  nothing-to-feed-with:
++    You have nothing a bird would want.
++  not-hungry:
++    That is not looking for a meal.
++  nothing-to-sign:
++    Your signature would not improve it.
++  sign-without-key:
++    You pick up the pencil and stop. The line under "A. Pell" says "Caretaker, WITH KEY". You ought to be holding the master key.
++  signed-already:
++    Your name is there already, and the key knows it.
++  book-signed:
++    You write your name under Mr Pell's. In your hand the master key gives a small shiver, like a dog changing its mind, and settles. It is yours now, coat or no coat.
++  does-not-ring:
++    That does not ring.
++  meeting-already:
++    Everybody is already here, and looking at you.
++  ring-it-there:
++    It gives a dull clack. It seems to want to be rung in the common room.
++  meeting-gathers:
++    You ring, and for so small a bell it goes a long way down. Doors open. Mrs Dragomir comes in drying her elbows. Ola arrives sliding on her socks, Miss Hasp is suddenly in the corner chair, and Mr Achterberg has brought his own cushion.
++  felix-absent:
++    Nobody comes from Flat 3. Something flaps, two floors down.
++  motion-put:
++    "I move," says Mr Achterberg, "that Tansy Court be sold, and vacated by the quarter day." He looks round. "We shall want a vote. The caretaker calls it. That is in the rules." You may talk to people first, and call the vote when you are ready.
++  no-meeting:
++    There is no meeting to vote in. The handbell in the common room is what calls one.
++  vote-foul:
++    You call the vote. As if it had been waiting, every tap in the building coughs up something grey. One by one, not looking at you, they all vote to sell. "I can't brew in that," says Mrs Dragomir. "Not while that thing is in the pipes," says Miss Hasp. "But the sale is not signed today," she adds, "and the bell still rings." The meeting breaks up.
++  dragomir-aye:
++    "I stay," says Mrs Dragomir. "Who else has such a bath?"
++  dragomir-nay:
++    Mrs Dragomir folds her arms. "One bath of good cordial, wasted, and not even a thank you. I vote to sell."
++  felix-aye:
++    Felix puts his hand up. It shakes, but it stays up, and it stays a hand.
++  felix-nay:
++    There is nobody in Felix's chair to put a hand up.
++  ola-aye:
++    "Mum says be sensible," says Ola. "So, stay."
++  ola-nay:
++    Ola looks at her socks. "I'm not voting. I'm not allowed to say why." There is something she is not telling.
++  hasp-aye:
++    "The locks would miss me," says Miss Hasp. "Stay."
++  hasp-nay:
++    "A caretaker who opens private doors," says Miss Hasp, "ought at least to say sorry for it. Sell."
++  vote-lost:
++    It is not enough. Mr Achterberg writes the number down in very neat figures, and the meeting breaks up. But the papers are not signed, and there is nothing in the rules against ringing that bell again.
++  vote-carried:
++    That is enough. Tansy Court is not for sale.{br}{br}Mr Achterberg closes his notebook, picks up his cushion and goes down to his flat without a word. For weeks afterwards, every picture in the building hangs very slightly crooked. But the taps run clear, and the caretaker's book has a name in it that nobody expects to change.
++
+ :::: voices/house.chord
+@@ -668,3 +1761,3 @@
+ 
+-define phrasebook quiet-house while the Dregs are settled
++define phrasebook quiet-house while the Dregs is settled
+   pipes-on-the-ground-floor, cycling:
+@@ -714,6 +1807,12 @@
+ 
+-define phrases en-US
+-  lever-goes-west:
+-    The lever goes over to the west with a clank.
+-  lever-goes-east:
+-    The lever goes over to the east with a clank.
++## What people call you, before and after the book is signed.
++
++define phrasebook proper-caretaker while the master key is yours
++  your-title:
++    the caretaker
++end phrasebook
++
++define phrasebook new-caretaker
++  your-title:
++    the new caretaker
++end phrasebook
+--- compiler
+tenants/achterberg.chord:46:5 error [parse.then-context] [tenants/achterberg.chord] `then asks`/`then invites` belongs to conversation rows — topic, greetings, exchange, and initiative bodies only.
+tenants/achterberg.chord:46:5 error [analysis.import-fragment-content] [tenants/achterberg.chord] This import's fragment did not parse into complete declarations.
+tenants/ola.chord:11:11 error [analysis.negated-state] `unmet` names the absence of `met`, not a condition of ola. Name what it IS when not met — feedable's answer was `hungry`/`content`. A state names what the thing IS, never the absence of another state.
+floors/basement.chord:163:12 error [analysis.missing-phrase] Phrase `lever-goes-west` is not declared in en-US.
+floors/basement.chord:168:12 error [analysis.missing-phrase] Phrase `lever-goes-east` is not declared in en-US.
+tenants/dragomir.chord:73:5 error [analysis.phrase-overlap] `dragomir-asks-who` (line 72) and `dragomir-cordial-ready` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+tenants/dragomir.chord:74:5 error [analysis.phrase-overlap] `dragomir-asks-who` (line 72) and `dragomir-cordial-brewing` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+tenants/dragomir.chord:74:5 error [analysis.phrase-overlap] `dragomir-cordial-ready` (line 73) and `dragomir-cordial-brewing` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+tenants/achterberg.chord:92:5 error [analysis.phrase-overlap] `achterberg-on-pictures` (line 91) and `achterberg-not-yet` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+tenants/ola.chord:60:5 error [analysis.phrase-overlap] `ola-uneasy` (line 58) and `ola-packet-again` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+tenants/ola.chord:60:5 error [analysis.phrase-overlap] `ola-confesses` (line 59) and `ola-packet-again` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+tenants/hasp.chord:46:5 error [analysis.phrase-overlap] `hasp-on-key` (line 45) and `hasp-on-your-key` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+tenants/dragomir.chord:63:10 error [analysis.duplicate-answer] "dregs" is already declared in this exchange (line 63) — aliases included, an answer answers in one place.
+tenants/dragomir.chord:63:10 error [analysis.duplicate-answer] "pipes" is already declared in this exchange (line 63) — aliases included, an answer answers in one place.
+tenants/achterberg.chord:84:10 error [analysis.duplicate-answer] "the pictures" is already declared in this exchange (line 84) — aliases included, an answer answers in one place.
+compose: e037-alchemists-tenement.story failed the load-time gates (15 error(s))
+
+=== compile 3 — exit 0
+--- changed
+@@ -343,2 +343,6 @@
+     The wheel comes round to upper.
++  lever-goes-west:
++    The lever goes over to the west with a clank.
++  lever-goes-east:
++    The lever goes over to the east with a clank.
+ 
+@@ -983,3 +987,2 @@
+     phrase achterberg-for-what when meeting
+-    then asks for-what when meeting
+   end after
+@@ -1018,14 +1021,6 @@
+ 
+-define condition achterberg-is-named: meeting and not achterberg-can-be-turned
+-
+-define exchange for-what for Mr Achterberg
+-  answer "pictures", "the pictures", "straightening", "straightening pictures", "magic", "his magic", "your magic", "neatness":
+-    phrase achterberg-not-yet when achterberg-is-named
+-    win house-kept when achterberg-can-be-turned
+-end exchange
+-
+ define topics for Mr Achterberg
+-  about "pictures", "picture", "straightening", "straightening pictures", "magic", "his magic":
+-    phrase achterberg-on-pictures when ordinary
+-    phrase achterberg-not-yet when achterberg-is-named
++  about "pictures", "picture", "straightening", "straightening pictures", "magic", "his magic", "neatness":
++    phrase achterberg-on-pictures when not meeting
++    phrase achterberg-not-yet when meeting and not achterberg-can-be-turned
+     win house-kept when achterberg-can-be-turned
+@@ -1066,3 +1061,3 @@
+   achterberg-for-what:
+-    Mr Achterberg looks up sharply. "Praise? For what, precisely?" The room waits. He seems really to want to know.
++    Mr Achterberg looks up sharply. "Praise? For what, precisely?" The room waits. He seems really to want to know. You could tell him about whatever it is he does well.
+   achterberg-digs-in:
+@@ -1153,3 +1148,3 @@
+ define exchange what-is-it-for for Mrs Dragomir
+-  answer "the dregs", "dregs", "the pipes", "pipes", "the bucket", "for the dregs", "for the pipes", "the thing in the pipes":
++  answer "dregs", "pipes", "bucket", "for the dregs", "for the pipes", "the thing in the pipes":
+     phrase dragomir-gives-honey
+@@ -1160,7 +1155,11 @@
+ 
++define condition cordial-is-hers: the bath is reserved
++
++define condition cordial-is-brewing: the bath is brewing
++
+ define topics for Mrs Dragomir
+   about "cordial", "courage cordial", "bath", "courage", "potion", "brew":
+-    phrase dragomir-asks-who when the bath is reserved
+-    phrase dragomir-cordial-ready when the bath is promised
+-    phrase dragomir-cordial-brewing when the bath is brewing
++    phrase dragomir-asks-who when cordial-is-hers
++    phrase dragomir-cordial-ready when not cordial-is-hers and not cordial-is-brewing
++    phrase dragomir-cordial-brewing when not cordial-is-hers and cordial-is-brewing
+     then asks who-is-it-for
+@@ -1433,3 +1432,3 @@
+   about "key", "master key", "hook":
+-    phrase hasp-on-key when the master key is pells
++    phrase hasp-on-key when not the master key is yours
+     phrase hasp-on-your-key when the master key is yours
+@@ -1493,3 +1492,3 @@
+   burdened by the-packet
+-  states: unmet, met
++  states: waiting, met
+   counter qualms
+@@ -1534,24 +1533,28 @@
+ 
++## Asked about it twice, she can hardly hold it. The third time, it comes out.
++
++define condition ola-is-bursting: Ola's qualms is at least 2
++
+ define topics for Ola
+   about "dregs", "pipes", "recipe", "cistern":
+-    phrase ola-wants-hello when Ola is unmet
++    phrase ola-wants-hello when Ola is waiting
+     phrase ola-recipe when Ola is met
+   about "packet", "torn packet", "powder", "toffee", "sweets", "who woke it":
+-    phrase ola-wants-hello when Ola is unmet
+-    phrase ola-uneasy when Ola is met and the torn packet is anonymous and Ola's qualms is less than 2
+-    phrase ola-confesses when Ola is met and the torn packet is anonymous and Ola's qualms is at least 2
++    phrase ola-wants-hello when Ola is waiting
++    phrase ola-uneasy when Ola is met and not the torn packet is explained and not ola-is-bursting
++    phrase ola-confesses when Ola is met and not the torn packet is explained and ola-is-bursting
+     phrase ola-packet-again when Ola is met and the torn packet is explained
+-    change the torn packet to explained when Ola is met and Ola's qualms is at least 2
++    change the torn packet to explained when Ola is met and ola-is-bursting
+     raise Ola's qualms by 1 when Ola is met
+   about "felix", "pigeon":
+-    phrase ola-wants-hello when Ola is unmet
++    phrase ola-wants-hello when Ola is waiting
+     phrase ola-on-felix when Ola is met
+   about "mr achterberg", "achterberg", "pictures":
+-    phrase ola-wants-hello when Ola is unmet
++    phrase ola-wants-hello when Ola is waiting
+     phrase ola-on-achterberg when Ola is met
+   about "meeting", "vote", "mum", "mother":
+-    phrase ola-wants-hello when Ola is unmet
++    phrase ola-wants-hello when Ola is waiting
+     phrase ola-on-vote when Ola is met
+   about "mrs dragomir", "miss hasp", "magic", "planets":
+-    phrase ola-wants-hello when Ola is unmet
++    phrase ola-wants-hello when Ola is waiting
+     phrase ola-on-magic when Ola is met
+--- compiler
+compose: Chord 4.5.0 — e037-alchemists-tenement.story is gate-clean (--check: IR not emitted)
+
+=== compile 4 — exit 0
+--- changed
+@@ -14,3 +14,3 @@
+ 
+-  on every turn while one chance in 9
++  on every turn while one chance in 16
+     phrase pipes-in-the-basement when the player is in the Basement
+@@ -139,11 +139,2 @@
+ 
+-  phrase detail while the washing soda is stirred-in:
+-    There is washing soda in it.
+-
+-  phrase detail while the honey is stirred-in:
+-    There is honey in it.
+-
+-  phrase detail while the bleach is stirred-in:
+-    There is bleach in it, and it has started to smoke.
+-
+   phrase detail while mixture-is-right:
+@@ -152,3 +143,2 @@
+   on the player emptying
+-    refuse when bucket-is-empty: bucket-empty
+     phrase poured-away when not the player is in the Old Cistern
+@@ -156,8 +146,9 @@
+     phrase dregs-fed when poured-short
+-    change the Dregs to settled when poured-right
++    phrase poured-into-clean when the player is in the Old Cistern and the Dregs is settled
+     raise the Dregs's level by 1 when poured-short
+     kill the player bleach-death when poured-bleach
+-    change the washing soda to boxed
+-    change the honey to jarred
+-    change the bleach to bottled
++    change the Dregs to settled when poured-right
++    move the white froth offstage
++    move the golden swirl offstage
++    move the yellow smoke offstage
+     move the white feather to Felix when the white feather is in the bucket
+@@ -165,11 +156,32 @@
+ 
+-define condition bucket-is-empty: the washing soda is boxed and the honey is jarred and the bleach is bottled and the white feather is not in the bucket
++## What the soda, the honey and the bleach turn into. The jar and the boxes stay full.
+ 
+-define condition mixture-is-right: the washing soda is stirred-in and the honey is stirred-in and the bleach is bottled and the white feather is in the bucket
++define trait dissolved
++  on the player taking
++    refuse too-wet-to-take
++  end on
++end trait
+ 
+-define condition poured-bleach: the player is in the Old Cistern and the bleach is stirred-in
++create the white froth aka froth
++  a thing, singular, dissolved
++
++  Washing soda, scouring away at nothing in particular.
++
++create the golden swirl aka swirl
++  a thing, singular, dissolved
++
++  Honey, going round and round.
+ 
++create the yellow smoke aka smoke
++  a thing, singular, dissolved
++
++  Bleach, looking for something to quarrel with.
++
++define condition mixture-is-right: the white froth is in the bucket and the golden swirl is in the bucket and the white feather is in the bucket and the yellow smoke is not in the bucket
++
++define condition poured-bleach: the player is in the Old Cistern and the yellow smoke is in the bucket and the Dregs is climbing
++
+ define condition poured-right: the player is in the Old Cistern and mixture-is-right and the Dregs is climbing
+ 
+-define condition poured-short: the player is in the Old Cistern and not mixture-is-right and the bleach is bottled and the Dregs is climbing
++define condition poured-short: the player is in the Old Cistern and not mixture-is-right and the yellow smoke is not in the bucket and the Dregs is climbing
+ 
+@@ -276,2 +288,8 @@
+   Small, red, and marked RETURN.
++
++  phrase detail while the red valve is open:
++    It is open.
++
++  phrase detail while the red valve is closed:
++    It is shut.
+ 
+@@ -308,3 +326,3 @@
+ 
+-  on the player touching, taking
++  on the player touching
+     refuse when the Dregs is settled: dregs-only-water
+@@ -323,4 +341,6 @@
+     You pull the handle. Overhead, something loses its grip on the inside of a pipe and slides down a whole floor, complaining.
+-  bucket-empty:
+-    There is nothing in the bucket to pour.
++  too-wet-to-take:
++    It runs through your fingers. If you want it out of the bucket, you will have to empty the bucket.
++  poured-into-clean:
++    You rinse the bucket out in the clean water. Nothing objects.
+   poured-away:
+@@ -384,3 +404,2 @@
+   a thing, singular
+-  states, reversible: jarred, stirred-in
+ 
+@@ -390,3 +409,3 @@
+     move the honey to the player
+-    change the honey to stirred-in
++    move the golden swirl to the bucket
+     phrase honey-goes-in
+@@ -423,3 +442,3 @@
+ 
+-  on the player pulling, taking
++  on the player pulling
+     refuse when the bath is reserved: plug-not-yours
+@@ -644,4 +663,4 @@
+ 
+-create Mr Pell's letter aka letter
+-  a thing, singular of Mr Pell's letters, readable with text "Dear Successor. (1) The master key is loyal. It thinks it is mine, and will go home to its hook from anybody else. It is not clever, mind: it goes by the coat. My old brown one is in the storage cages. Once it is in your hand, sign the book, and it will be yours. (2) There is something in the pipes. When it gets above itself, pull the drain cock in the boiler room; that always takes it down a floor, and you can do it as often as you like. Do not touch it. (3) Ola on the second floor is nine. Listen to her. Regards, A. Pell."
++create the letter
++  a thing, singular, readable with text "Dear Successor. (1) The master key is loyal. It thinks it is mine, and will go home to its hook from anybody else. It is not clever, mind: it goes by the coat. My old brown one is in the storage cages. Once it is in your hand, sign the book, and it will be yours. (2) There is something in the pipes. When it gets above itself, pull the drain cock in the boiler room; that always takes it down a floor, and you can do it as often as you like. Do not touch it. (3) Ola on the second floor is nine. Listen to her. Regards, A. Pell."
+   on the desk
+@@ -676,3 +695,2 @@
+   a thing, singular
+-  states, reversible: boxed, stirred-in
+   on the shelf
+@@ -683,3 +701,3 @@
+     move the washing soda to the player
+-    change the washing soda to stirred-in
++    move the white froth to the bucket
+     phrase soda-goes-in
+@@ -689,3 +707,2 @@
+   a thing, singular
+-  states, reversible: bottled, stirred-in
+   on the shelf
+@@ -696,3 +713,3 @@
+     move the bleach to the player
+-    change the bleach to stirred-in
++    move the yellow smoke to the bucket
+     phrase bleach-goes-in
+@@ -762,3 +779,3 @@
+   in the Second Floor
+-  west to Felix's Room through Felix's door
++  west to Felix's Room through the scratched door
+   east to Ola's Kitchen
+@@ -774,4 +791,4 @@
+ 
+-create Felix's door aka west door
+-  a door, singular of Felix's doors
++create the scratched door aka west door, Felix's door
++  a door, singular
+ 
+@@ -786,2 +803,11 @@
+ 
++  phrase detail while Felix is aloft and Felix is in Felix's Room:
++    On top of the wardrobe is a grey pigeon in a very small tie, trying to look like a hat.
++
++  phrase detail while Felix is startled and Felix is in Felix's Room:
++    A grey pigeon has got back on top of the wardrobe, and is breathing hard.
++
++  phrase detail while Felix is perched and Felix is in Felix's Room:
++    A grey pigeon in a very small tie is standing on the windowsill with his chest out.
++
+ create the wardrobe
+@@ -1050,4 +1076,2 @@
+     Mr Achterberg looks at your shoes, and you find yourself standing straighter.
+-  achterberg-hello:
+-    "{your-title}," says Mr Achterberg, as if reading it off a label. "I should not unpack. The building is to be sold."
+   achterberg-hello-again:
+@@ -1183,4 +1207,2 @@
+ define phrases en-US
+-  dragomir-hello:
+-    "So, {your-title}!" says Mrs Dragomir, and shakes your hand with a wet one. "You are thin. Never mind. I brew: tonics, cordials. If you want something, you ask me, and I ask you why."
+   dragomir-hello-again:
+@@ -1358,4 +1380,2 @@
+     Felix says "Croo," and moves one foot.
+-  felix-talks:
+-    "Hello," says Felix. "Is it going all right? Being {your-title}? Sorry. You can ask me things. I might answer."
+   felix-corn-human:
+@@ -1446,4 +1466,2 @@
+ define phrases en-US
+-  hasp-hello:
+-    "Come in, come in. The door said you were {your-title}," says Miss Hasp. "It likes your hands."
+   hasp-hello-again:
+@@ -1565,4 +1583,2 @@
+     Ola looks at you patiently. "You have to say hello first," she says. "That's how it works. With people, and with most other things."
+-  ola-hello:
+-    "Hello," says Ola, and holds out an inky hand. "I'm Ola, I'm nine, and you're {your-title}. There. Now we can talk about things. I expect it's the Dregs."
+   ola-hello-again:
+@@ -1602,2 +1618,3 @@
+   the listener must be a person: only-people-hear
++  phrase you-praise
+ 
+@@ -1608,2 +1625,3 @@
+   the listener must be a person: only-people-hear
++  phrase you-threaten
+ 
+@@ -1615,2 +1633,3 @@
+   the listener must be a person: only-people-hear
++  phrase you-beg
+ 
+@@ -1622,2 +1641,3 @@
+   the listener must be a person: only-people-hear
++  phrase you-apologise
+ 
+@@ -1710,2 +1730,10 @@
+ define phrases en-US
++  you-praise:
++    You say something kind, and find that you mean it.
++  you-threaten:
++    You use a voice you did not know you had.
++  you-beg:
++    You go down on one knee.
++  you-apologise:
++    You say that you are sorry.
+   only-people-hear:
+@@ -1813,4 +1841,16 @@
+ define phrasebook proper-caretaker while the master key is yours
+-  your-title:
+-    the caretaker
++  dragomir-hello:
++    "So, the caretaker!" says Mrs Dragomir, and shakes your hand with a wet one. "You are thin. Never mind. I brew: tonics, cordials. If you want something, you ask me, and I ask you why."
++
++  achterberg-hello:
++    "Ah, the caretaker," says Mr Achterberg, as if reading it off a label. "I should not unpack. The building is to be sold."
++
++  felix-talks:
++    "Hello," says Felix. "Is it going all right? Being the caretaker? Sorry. You can ask me things. I might answer."
++
++  ola-hello:
++    "Hello," says Ola, and holds out an inky hand. "I'm Ola, I'm nine, and you're the caretaker. There. Now we can talk about things. I expect it's the Dregs."
++
++  hasp-hello:
++    "Come in, come in. The door said you were the caretaker," says Miss Hasp. "It likes your hands."
+ end phrasebook
+@@ -1818,4 +1858,16 @@
+ define phrasebook new-caretaker
+-  your-title:
+-    the new caretaker
++  dragomir-hello:
++    "So, the new caretaker!" says Mrs Dragomir, and shakes your hand with a wet one. "You are thin. Never mind. I brew: tonics, cordials. If you want something, you ask me, and I ask you why."
++
++  achterberg-hello:
++    "Ah, the new caretaker," says Mr Achterberg, as if reading it off a label. "I should not unpack. The building is to be sold."
++
++  felix-talks:
++    "Hello," says Felix. "Is it going all right? Being the new caretaker? Sorry. You can ask me things. I might answer."
++
++  ola-hello:
++    "Hello," says Ola, and holds out an inky hand. "I'm Ola, I'm nine, and you're the new caretaker. There. Now we can talk about things. I expect it's the Dregs."
++
++  hasp-hello:
++    "Come in, come in. The door said you were the new caretaker," says Miss Hasp. "It likes your hands."
+ end phrasebook
+--- compiler
+compose: Chord 4.5.0 — e037-alchemists-tenement.story is gate-clean (--check: IR not emitted)
+
+=== compile 5 — exit 1
+--- changed
+@@ -192,3 +192,4 @@
+     tip out the target
+-    pour the target in or into the destination
++    pour the target in or into [the] dregs or cistern or water or drain or sink
++    empty the target in or into [the] dregs or cistern or water or drain or sink
+ 
+@@ -232,3 +233,3 @@
+ create the diagram aka board, painted diagram
+-  a thing, singular, scenery
++  a thing, singular, scenery, readable with text "WEST, LOWER: Flat 1. EAST, LOWER: Flat 2. WEST, UPPER: Flat 3. EAST, UPPER: Flat 4. RETURN OPEN: straight down, whatever the rest say."
+   in the Valve Room
+@@ -396,3 +397,3 @@
+ 
+-create the jars aka bunches, herbs
++create the bunches aka herbs, potion jars
+   a thing, plural, scenery
+@@ -402,4 +403,4 @@
+ 
+-create the honey aka jar of honey
+-  a thing, singular
++create the jar of honey aka honey, jar
++  a thing, singular of jars of honey
+ 
+@@ -408,3 +409,3 @@
+   after the player inserting the bucket
+-    move the honey to the player
++    move the jar of honey to the player
+     move the golden swirl to the bucket
+@@ -562,3 +563,3 @@
+ create the bell-plate aka plate, bells, tenants, names
+-  a thing, singular, scenery
++  a thing, singular, scenery, readable with text "Dragomir, Infusions. J. Achterberg. Felix (please don't ring). Ola and Mum. Hasp, Locks Listened To."
+   in the Front Steps
+@@ -693,4 +694,4 @@
+ 
+-create the washing soda aka soda, box, crystals
+-  a thing, singular
++create the box of washing soda aka soda, washing soda, box, crystals, soda crystals
++  a thing, singular of boxes of washing soda
+   on the shelf
+@@ -700,3 +701,3 @@
+   after the player inserting the bucket
+-    move the washing soda to the player
++    move the box of washing soda to the player
+     move the white froth to the bucket
+@@ -705,4 +706,4 @@
+ 
+-create the bleach
+-  a thing, singular
++create the bottle of bleach aka bleach, bottle
++  a thing, singular of bottles of bleach
+   on the shelf
+@@ -712,3 +713,3 @@
+   after the player inserting the bucket
+-    move the bleach to the player
++    move the bottle of bleach to the player
+     move the yellow smoke to the bucket
+@@ -756,3 +757,3 @@
+ create the torn packet aka packet, paper, sachet
+-  a thing, singular
++  a thing, singular, readable with text "GROWING POWDER, FOR USE ON DORMANT RESIDUES. And in neat upright handwriting: One toffee now, five after."
+   states: anonymous, explained
+@@ -856,3 +857,3 @@
+ create the rota aka fridge
+-  a thing, singular, scenery
++  a thing, singular, scenery, readable with text "Nights, all week. Meetings: Ola has my vote. Be sensible. Mum x"
+   in the Ola's Kitchen
+@@ -880,3 +881,3 @@
+ create the notes
+-  a thing, plural of notes page, scenery
++  a thing, plural of notes page, scenery, readable with text "To make them go quiet: something to SCOUR, something to SWEETEN, something FREELY GIVEN. Any order. Bucket."
+   in the Ola's Bedroom
+@@ -1018,2 +1019,3 @@
+     phrase achterberg-walks-out when meeting
++    move Mr Achterberg to the Top Landing when meeting
+     change the story to ordinary when meeting
+@@ -1032,2 +1034,3 @@
+     phrase achterberg-walks-out when meeting
++    move Mr Achterberg to the Top Landing when meeting
+     change the story to ordinary when meeting
+@@ -1118,3 +1121,3 @@
+   states, reversible: pleased, cross
+-  carries the honey
++  carries the jar of honey
+ 
+@@ -1125,2 +1128,6 @@
+ 
++  on the player talking
++    phrase dragomir-hello
++  end on
++
+   after the player praising
+@@ -1153,9 +1160,2 @@
+   end goal
+-
+-define greetings for Mrs Dragomir
+-  first time:
+-    phrase dragomir-hello
+-  on return:
+-    phrase dragomir-hello-again
+-end greetings
+ 
+@@ -1174,3 +1174,3 @@
+     phrase dragomir-gives-honey
+-    move the honey to the player
++    move the jar of honey to the player
+   answer "tea", "toast", "me":
+@@ -1197,5 +1197,5 @@
+   about "dregs", "pipes", "pipe", "thing in the pipes", "bucket":
+-    phrase dragomir-gives-honey when Mrs Dragomir has the honey
+-    phrase dragomir-on-dregs when not Mrs Dragomir has the honey
+-    move the honey to the player when Mrs Dragomir has the honey
++    phrase dragomir-gives-honey when Mrs Dragomir has the jar of honey
++    phrase dragomir-on-dregs when not Mrs Dragomir has the jar of honey
++    move the jar of honey to the player when Mrs Dragomir has the jar of honey
+   about "mr achterberg", "achterberg", "sale", "notice", "petition": phrase dragomir-on-achterberg
+@@ -1207,4 +1207,2 @@
+ define phrases en-US
+-  dragomir-hello-again:
+-    "You again. Good. Mind the steam."
+   dragomir-beams:
+@@ -1253,4 +1251,21 @@
+ 
++define trait shy-of-hands
++  on the player grabbing
++    phrase felix-out-of-reach when Felix is aloft or Felix is startled
++    phrase felix-grabbed when Felix is perched or Felix is at-hand
++    phrase felix-grabbed-human when Felix is human
++    change Felix to startled when Felix is not aloft
++  end on
++
++  on the player feeding
++    refuse when Felix is human: felix-corn-human
++    refuse when Felix is aloft: felix-corn-aloft
++    refuse when Felix is at-hand: felix-corn-at-hand
++    phrase felix-comes-to-hand
++    change Felix to at-hand
++  end on
++end trait
++
+ create Felix aka pigeon, bird
+-  a person, proper, very cowardly, honest
++  a person, proper, very cowardly, honest, shy-of-hands
+   pronouns he
+@@ -1275,9 +1290,2 @@
+     end select
+-  end on
+-
+-  on the player taking
+-    phrase felix-out-of-reach when Felix is aloft or Felix is startled
+-    phrase felix-grabbed when Felix is perched or Felix is at-hand
+-    phrase felix-grabbed-human when Felix is human
+-    change Felix to startled when Felix is not aloft
+   end on
+@@ -1295,5 +1303,16 @@
+     refuse when Felix is at-hand: felix-corn-at-hand
+-    refuse felix-comes-to-hand
++    phrase felix-comes-to-hand
++    change Felix to at-hand
+   end on
+ 
++  after the player giving the twist of corn
++    move the twist of corn to the player
++  end after
++
++  on the player asking for the white feather
++    phrase felix-coos when Felix is not human
++    phrase felix-gives-feather when Felix is human
++    move the white feather to the player when Felix is human
++  end on
++
+   after the player praising
+@@ -1418,2 +1437,7 @@
+ 
++  on the player talking
++    phrase hasp-hello when Mr Achterberg's Study is not trespassed
++    phrase hasp-knows when Mr Achterberg's Study is trespassed
++  end on
++
+   after the player praising
+@@ -1440,11 +1464,2 @@
+   end goal
+-
+-define greetings for Miss Hasp
+-  first time:
+-    phrase hasp-hello when Mr Achterberg's Study is not trespassed
+-    phrase hasp-knows when Mr Achterberg's Study is trespassed
+-  on return:
+-    phrase hasp-hello-again when Mr Achterberg's Study is not trespassed
+-    phrase hasp-knows when Mr Achterberg's Study is trespassed
+-end greetings
+ 
+@@ -1466,4 +1481,2 @@
+ define phrases en-US
+-  hasp-hello-again:
+-    "One moment," says Miss Hasp to a padlock. "Yes, dear?"
+   hasp-knows:
+@@ -1515,2 +1528,7 @@
+ 
++  on the player talking
++    change Ola to met
++    phrase ola-hello
++  end on
++
+   on the player showing the torn packet
+@@ -1542,10 +1560,2 @@
+   end goal
+-
+-define greetings for Ola
+-  first time:
+-    change Ola to met
+-    phrase ola-hello
+-  on return:
+-    phrase ola-hello-again
+-end greetings
+ 
+@@ -1583,4 +1593,2 @@
+     Ola looks at you patiently. "You have to say hello first," she says. "That's how it works. With people, and with most other things."
+-  ola-hello-again:
+-    "Hello again," says Ola. "You don't have to do the whole thing every time."
+   ola-recipe:
+@@ -1649,2 +1657,8 @@
+   otherwise refuse not-hungry
++
++define action grabbing
++  grammar
++    grab or catch or seize the target
++  the target must be reachable
++  otherwise refuse no-need-to-grab
+ 
+@@ -1744,2 +1758,4 @@
+     That is not looking for a meal.
++  no-need-to-grab:
++    There is no need to grab. Nothing else in the building is trying to get away.
+   nothing-to-sign:
+@@ -1841,4 +1857,6 @@
+ define phrasebook proper-caretaker while the master key is yours
+-  dragomir-hello:
++  dragomir-hello, stopping:
+     "So, the caretaker!" says Mrs Dragomir, and shakes your hand with a wet one. "You are thin. Never mind. I brew: tonics, cordials. If you want something, you ask me, and I ask you why."
++  or
++    "You again. Good. Mind the steam."
+ 
+@@ -1850,7 +1868,11 @@
+ 
+-  ola-hello:
++  ola-hello, stopping:
+     "Hello," says Ola, and holds out an inky hand. "I'm Ola, I'm nine, and you're the caretaker. There. Now we can talk about things. I expect it's the Dregs."
++  or
++    "Hello again," says Ola. "You don't have to do the whole thing every time."
+ 
+-  hasp-hello:
++  hasp-hello, stopping:
+     "Come in, come in. The door said you were the caretaker," says Miss Hasp. "It likes your hands."
++  or
++    "One moment," says Miss Hasp to a padlock. "Yes, dear?"
+ end phrasebook
+@@ -1858,4 +1880,6 @@
+ define phrasebook new-caretaker
+-  dragomir-hello:
++  dragomir-hello, stopping:
+     "So, the new caretaker!" says Mrs Dragomir, and shakes your hand with a wet one. "You are thin. Never mind. I brew: tonics, cordials. If you want something, you ask me, and I ask you why."
++  or
++    "You again. Good. Mind the steam."
+ 
+@@ -1867,7 +1891,11 @@
+ 
+-  ola-hello:
++  ola-hello, stopping:
+     "Hello," says Ola, and holds out an inky hand. "I'm Ola, I'm nine, and you're the new caretaker. There. Now we can talk about things. I expect it's the Dregs."
++  or
++    "Hello again," says Ola. "You don't have to do the whole thing every time."
+ 
+-  hasp-hello:
++  hasp-hello, stopping:
+     "Come in, come in. The door said you were the new caretaker," says Miss Hasp. "It likes your hands."
++  or
++    "One moment," says Miss Hasp to a padlock. "Yes, dear?"
+ end phrasebook
+--- compiler
+tenants/felix.chord:63:28 error [analysis.head-counterpart-one-noun] `asking` acts on one thing, so this head cannot name `the white feather` as a second. A head's other noun is read from its end: the last `the`, `a` or `an` opens it (with `at`, `for`, `from`, `about` or `in` before it). If `the white feather` is part of a name, refer to that thing by an alias without the article.
+floors/first.chord:29:12 error [analysis.singular-plural-unsafe-ending] `bunches`: write `plural of <its singular>` — the rule cannot tell the other form of `bunches`.
+verbs.chord:40:1 error [analysis.repeats-standard-grammar] `grab :target` is already the standard `taking` grammar, so this action would take that command from it. To give a thing its own response, write `on the player taking` in that thing's block or its trait's. To add new wording, use `extend action taking`. To replace the standard action, first remove its shape with `remove from action taking`.
+compose: e037-alchemists-tenement.story failed the load-time gates (3 error(s))
+
+=== compile 6 — exit 0
+--- changed
+@@ -385,3 +385,3 @@
+ create the mats aka mat, coconut mat
+-  a thing, plural, scenery
++  a thing, plural of bunch, scenery
+   in the First Landing
+@@ -398,3 +398,3 @@
+ create the bunches aka herbs, potion jars
+-  a thing, plural, scenery
++  a thing, plural of bunch, scenery
+   in the Mrs Dragomir's Kitchen
+@@ -487,3 +487,3 @@
+ create the pictures aka picture
+-  a thing, plural, scenery
++  a thing, plural of bunch, scenery
+   in the Mr Achterberg's Parlour
+@@ -1311,3 +1311,3 @@
+ 
+-  on the player asking for the white feather
++  on the player asking-for
+     phrase felix-coos when Felix is not human
+@@ -1657,2 +1657,5 @@
+   otherwise refuse not-hungry
++
++remove from action taking
++  grab the item
+ 
+@@ -1759,3 +1762,3 @@
+   no-need-to-grab:
+-    There is no need to grab. Nothing else in the building is trying to get away.
++    There is no need to grab. You could simply take it.
+   nothing-to-sign:
+--- compiler
+compose: Chord 4.5.0 — e037-alchemists-tenement.story is gate-clean (--check: IR not emitted)
+
+=== compile 7 — exit 0
+--- changed
+@@ -1310,8 +1310,2 @@
+   end after
+-
+-  on the player asking-for
+-    phrase felix-coos when Felix is not human
+-    phrase felix-gives-feather when Felix is human
+-    move the white feather to the player when Felix is human
+-  end on
+ 
+@@ -1807,2 +1801,6 @@
+     That is enough. Tansy Court is not for sale.{br}{br}Mr Achterberg closes his notebook, picks up his cushion and goes down to his flat without a word. For weeks afterwards, every picture in the building hangs very slightly crooked. But the taps run clear, and the caretaker's book has a name in it that nobody expects to change.
++
++override message asking-for-refused
++  {capitalize the recipient} does not say no. People here like to be asked about a thing before they are asked for it.
++end override
+ 
+--- compiler
+compose: Chord 4.5.0 — e037-alchemists-tenement.story is gate-clean (--check: IR not emitted)
+
+=== compile 8 — exit 0
+--- changed
+@@ -134,3 +134,3 @@
+ create the bucket aka zinc bucket, pail, mixture
+-  a container, singular
++  a container, singular, pourable
+   in the Boiler Room
+@@ -142,16 +142,2 @@
+ 
+-  on the player emptying
+-    phrase poured-away when not the player is in the Old Cistern
+-    phrase dregs-settle when poured-right
+-    phrase dregs-fed when poured-short
+-    phrase poured-into-clean when the player is in the Old Cistern and the Dregs is settled
+-    raise the Dregs's level by 1 when poured-short
+-    kill the player bleach-death when poured-bleach
+-    change the Dregs to settled when poured-right
+-    move the white froth offstage
+-    move the golden swirl offstage
+-    move the yellow smoke offstage
+-    move the white feather to Felix when the white feather is in the bucket
+-  end on
+-
+ ## What the soda, the honey and the bleach turn into. The jar and the boxes stay full.
+@@ -187,10 +173,36 @@
+ 
+-extend action emptying
++## Pouring belongs to the bucket. Nothing else in the building needs emptying.
++
++remove from action emptying
++  empty the target
++
++define action pouring
+   grammar
+     pour the target
+-    pour out the target
+-    tip out the target
+-    pour the target in or into [the] dregs or cistern or water or drain or sink
+-    empty the target in or into [the] dregs or cistern or water or drain or sink
++    empty the target
++    pour or tip out the target
++    pour or tip the target out
++    pour or empty the target in or into or down [the] dregs or cistern or water or drain or sink
++  the target must be reachable
++  otherwise refuse nothing-to-pour
+ 
++define trait pourable
++  on the player pouring
++    refuse when bucket-is-empty: bucket-empty
++    phrase poured-away when not the player is in the Old Cistern
++    phrase dregs-settle when poured-right
++    phrase dregs-fed when poured-short
++    phrase poured-into-clean when the player is in the Old Cistern and the Dregs is settled
++    raise the Dregs's level by 1 when poured-short
++    kill the player bleach-death when poured-bleach
++    change the Dregs to settled when poured-right
++    move the white froth offstage
++    move the golden swirl offstage
++    move the yellow smoke offstage
++    move the white feather to Felix when the white feather is in the bucket
++  end on
++end trait
++
++define condition bucket-is-empty: the white froth is not in the bucket and the golden swirl is not in the bucket and the yellow smoke is not in the bucket and the white feather is not in the bucket
++
+ create the Storage Cages
+@@ -342,2 +354,6 @@
+     You pull the handle. Overhead, something loses its grip on the inside of a pipe and slides down a whole floor, complaining.
++  nothing-to-pour:
++    There is nothing in that to pour out.
++  bucket-empty:
++    There is nothing in the bucket to pour.
+   too-wet-to-take:
+--- compiler
+compose: Chord 4.5.0 — e037-alchemists-tenement.story is gate-clean (--check: IR not emitted)
+
+=== compile 9 — exit 0
+--- changed
+@@ -6,3 +6,3 @@
+   ifid: 3C7E1A52-8D0F-4B61-A4E9-52F0B7D6C137
+-  states, reversible: ordinary, meeting
++  states, reversible: ordinary, meeting, kept
+   authors:
+@@ -134,3 +134,3 @@
+ create the bucket aka zinc bucket, pail, mixture
+-  a container, singular, pourable
++  a container, singular, pourable, tools-of-the-trade
+   in the Boiler Room
+@@ -226,3 +226,3 @@
+ create the brown coat aka coat, pocket, old coat
+-  a container, singular, wearable
++  a container, singular, wearable, tools-of-the-trade
+   on the peg
+@@ -237,2 +237,7 @@
+ 
++  on the player giving
++    refuse when Felix is not here: corn-is-for-birds
++    refuse when meeting: corn-is-for-birds
++  end on
++
+ create the Valve Room
+@@ -358,2 +363,4 @@
+     There is nothing in the bucket to pour.
++  corn-is-for-birds:
++    You think better of it. It is for somebody with a beak.
+   too-wet-to-take:
+@@ -420,3 +427,3 @@
+ create the jar of honey aka honey, jar
+-  a thing, singular of jars of honey
++  a thing, singular of jars of honey, tools-of-the-trade
+ 
+@@ -651,3 +658,3 @@
+ create the master key aka key
+-  a thing, singular
++  a thing, singular, tools-of-the-trade
+   on the key hook
+@@ -711,3 +718,3 @@
+ create the box of washing soda aka soda, washing soda, box, crystals, soda crystals
+-  a thing, singular of boxes of washing soda
++  a thing, singular of boxes of washing soda, tools-of-the-trade
+   on the shelf
+@@ -723,3 +730,3 @@
+ create the bottle of bleach aka bleach, bottle
+-  a thing, singular of bottles of bleach
++  a thing, singular of bottles of bleach, tools-of-the-trade
+   on the shelf
+@@ -773,3 +780,3 @@
+ create the torn packet aka packet, paper, sachet
+-  a thing, singular, readable with text "GROWING POWDER, FOR USE ON DORMANT RESIDUES. And in neat upright handwriting: One toffee now, five after."
++  a thing, singular, tools-of-the-trade, readable with text "GROWING POWDER, FOR USE ON DORMANT RESIDUES. And in neat upright handwriting: One toffee now, five after."
+   states: anonymous, explained
+@@ -1071,2 +1078,3 @@
+     win house-kept when achterberg-can-be-turned
++    change the story to kept when achterberg-can-be-turned
+   about "sale", "notice", "petition", "meeting", "offer": phrase achterberg-on-sale
+@@ -1176,2 +1184,4 @@
+   end goal
++
++define condition cordial-is-hers: the bath is reserved
+ 
+@@ -1179,4 +1189,5 @@
+   answer "felix", "for felix", "the pigeon", "flat 3", "him", "the boy":
+-    change the bath to promised
+-    phrase dragomir-gives-cordial
++    phrase dragomir-gives-cordial when cordial-is-hers
++    phrase dragomir-cordial-ready when not cordial-is-hers
++    change the bath to promised when cordial-is-hers
+   answer "me", "myself", "for me":
+@@ -1189,4 +1200,5 @@
+   answer "dregs", "pipes", "bucket", "for the dregs", "for the pipes", "the thing in the pipes":
+-    phrase dragomir-gives-honey
+-    move the jar of honey to the player
++    phrase dragomir-gives-honey when Mrs Dragomir has the jar of honey
++    phrase dragomir-on-dregs when not Mrs Dragomir has the jar of honey
++    move the jar of honey to the player when Mrs Dragomir has the jar of honey
+   answer "tea", "toast", "me":
+@@ -1195,4 +1207,2 @@
+ 
+-define condition cordial-is-hers: the bath is reserved
+-
+ define condition cordial-is-brewing: the bath is brewing
+@@ -1210,3 +1220,4 @@
+   about "honey", "jar":
+-    phrase dragomir-asks-what
++    phrase dragomir-asks-what when Mrs Dragomir has the jar of honey
++    phrase dragomir-honey-gone when not Mrs Dragomir has the jar of honey
+     then asks what-is-it-for
+@@ -1249,2 +1260,4 @@
+     "My honey?" Mrs Dragomir puts a hand over the jar. "It is not for toast. What is it for? What is the trouble?"
++  dragomir-honey-gone:
++    "You have it. Did you lose it already?"
+   dragomir-gives-honey:
+@@ -1376,3 +1389,3 @@
+ create the white feather aka feather
+-  a thing, singular
++  a thing, singular, tools-of-the-trade
+ 
+@@ -1392,3 +1405,3 @@
+   felix-seen-startled:
+-    Felix is a pigeon again, on top of the wardrobe with his feathers all on end. But he keeps looking down at your hands.
++    Felix is a pigeon again, on the highest perch in the room with his feathers all on end. But he keeps looking down at your hands.
+   felix-seen-perched:
+@@ -1691,3 +1704,11 @@
+ end trait
++
++## What the job depends on is not to be given away.
+ 
++define trait tools-of-the-trade
++  on the player giving
++    refuse keep-it-by-you
++  end on
++end trait
++
+ define action ringing
+@@ -1755,2 +1776,3 @@
+   win vote-carried when vote-carries
++  change the story to kept when vote-carries
+ 
+@@ -1765,2 +1787,4 @@
+     You say that you are sorry.
++  keep-it-by-you:
++    You think better of it. You are the caretaker, and that is part of the job.
+   only-people-hear:
+--- compiler
+compose: Chord 4.5.0 — e037-alchemists-tenement.story is gate-clean (--check: IR not emitted)
+
+=== compile 10 — exit 0
+--- changed
+@@ -1017,4 +1017,3 @@
+     move to the Entrance Hall
+-    act achterberg-pins-notice
+-    drop the sale notice
++    pin the sale notice
+   end goal
+@@ -1059,6 +1058,19 @@
+     change the story to ordinary when meeting
++  end on
++
++define action pinning
++  grammar
++    pin the target
++  the target must be reachable
++  otherwise refuse nothing-to-pin
++
++define trait postable
++  on Mr Achterberg pinning
++    move it to the Entrance Hall
++    phrase achterberg-pins-notice
+   end on
++end trait
+ 
+ create the sale notice aka notice
+-  a thing, singular, readable with text "TO ALL TENANTS. The undersigned proposes the sale of this building, vacant. A meeting will be held as soon as somebody rings for one. J. Achterberg."
++  a thing, singular, scenery, postable, readable with text "TO ALL TENANTS. The undersigned proposes the sale of this building, vacant. A meeting will be held as soon as somebody rings for one. J. Achterberg."
+ 
+@@ -1107,2 +1119,4 @@
+     Mr Achterberg pins a notice to the board with four pins, one at each corner.
++  nothing-to-pin:
++    You have no pins, and nothing to say to everybody at once.
+   achterberg-petitions:
+@@ -1824,3 +1838,3 @@
+   dragomir-nay:
+-    Mrs Dragomir folds her arms. "One bath of good cordial, wasted, and not even a thank you. I vote to sell."
++    Mrs Dragomir folds her arms. "First I am put out, and then nobody says so much as a thank you. I vote to sell."
+   felix-aye:
+--- compiler
+compose: Chord 4.5.0 — e037-alchemists-tenement.story is gate-clean (--check: IR not emitted)
+
+=== compile 11 — exit 0
+--- changed
+@@ -276,2 +276,6 @@
+     phrase lever-goes-east
++  end on
++
++  on the player pulling, pushing, turning
++    phrase lever-wants-telling
+   end on
+@@ -299,2 +303,6 @@
+     phrase wheel-goes-upper
++  end on
++
++  on the player pulling, pushing, turning
++    phrase wheel-wants-telling
+   end on
+@@ -383,2 +391,6 @@
+     You put your hand in, and the Dregs, who have been lonely for eighty years, take it. The next caretaker will notice a damp patch on the cistern wall, about your height, that no paint will cover.
++  lever-wants-telling:
++    It wobbles, and waits to be told which way. You could set the lever to west, or set it to east.
++  wheel-wants-telling:
++    It turns under your hand and will not stop anywhere by itself. You could set the wheel to lower, or set it to upper.
+   wheel-goes-lower:
+--- compiler
+compose: Chord 4.5.0 — e037-alchemists-tenement.story is gate-clean (--check: IR not emitted)
+
+=== compile 12 — exit 0
+--- changed
+@@ -100,3 +100,3 @@
+ 
+-  Lead, copper and something greenish. They run from every flat to every other flat, which explains a good deal.
++  Lead, brass and something greenish. They run from every flat to every other flat, which explains a good deal.
+ 
+@@ -418,2 +418,8 @@
+   A landing with a coconut mat outside each flat. Steam curls from the open door of Flat 1, west. The brass on Flat 2, east, has been polished until it is nearly gone. Stairs go up and down.
++
++create the brass aka letterplate
++  a thing, singular of brass plates, scenery
++  in the First Landing
++
++  You can see your face in it, looking untidy.
+ 
+@@ -438,2 +444,8 @@
+ 
++create the bead curtain aka curtain, beads
++  a thing, singular, scenery
++  in the Mrs Dragomir's Kitchen and the Mrs Dragomir's Bathroom
++
++  Wooden beads, swollen with steam. They rattle when somebody is listening.
++
+ create the jar of honey aka honey, jar
+@@ -619,2 +631,14 @@
+   Black and white tiles, a row of letterboxes and a noticeboard. The office is west, the laundry east and the courtyard north. The stairs go up to the flats and down to the basement.
++
++create the stairs aka stair, staircase, banister
++  a thing, plural, scenery
++  in the Entrance Hall and the First Landing and the Second Landing and the Top Landing and the Basement Passage
++
++  Stone stairs with an iron banister. Generations of tenants have slid down it, and at least one has flown.
++
++create the tiles aka tile
++  a thing, plural, scenery
++  in the Entrance Hall
++
++  Black, white, black, white, and one by the stairs that changes its mind.
+ 
+@@ -644,2 +668,8 @@
+ 
++create the window
++  a thing, singular, scenery
++  in the Caretaker's Office
++
++  A hatch on the hall, for watching the post and being asked things.
++
+ create the kettle
+@@ -853,3 +883,15 @@
+   Very tall. There are small claw marks along the top.
++
++create the bed aka chair
++  a thing, singular, scenery
++  in the Felix's Room
++
++  Narrow, and neatly made. The one chair beside it has a perch-worn back.
++
++create the glass door
++  a thing, singular, scenery
++  in the Felix's Room and the Felix's Balcony
+ 
++  It is always on the latch, in case somebody has to leave by it suddenly.
++
+ create the windowsill aka sill, fluff
+@@ -954,2 +996,8 @@
+ 
++create the lamp
++  a thing, singular, scenery
++  in the Miss Hasp's Workshop
++
++  A green shade on a bent arm, looking over her shoulder.
++
+ create the Common Room
+--- compiler
+compose: Chord 4.5.0 — e037-alchemists-tenement.story is gate-clean (--check: IR not emitted)
+
+=== compile 13 — exit 0
+--- changed
+@@ -956,2 +956,8 @@
+   Eight of them, going round at the proper speeds. She has put Pluto back.
++
++create the small desk aka desk
++  a supporter, singular, scenery
++  in the Ola's Bedroom
++
++  Covered in notes, in order of importance.
+ 
+@@ -1038,2 +1044,8 @@
+   One of them is smoking in pale green rings.
++
++create the tarred hut aka hut
++  a thing, singular, scenery
++  in the Roof
++
++  Black boards, and a door that has never needed a lock.
+ 
+--- compiler
+compose: Chord 4.5.0 — e037-alchemists-tenement.story is gate-clean (--check: IR not emitted)

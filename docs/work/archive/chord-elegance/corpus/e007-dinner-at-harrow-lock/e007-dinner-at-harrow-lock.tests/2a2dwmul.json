@@ -1,0 +1,147 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northeast",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "southwest",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's Vane's coat"
+        ],
+        "states": [
+          "the yellow oilskin is presumed"
+        ]
+      },
+      "command": "show oilskin to rook",
+      "id": "5blaiqd8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "couldn't have hit that with a broom"
+        ],
+        "states": [
+          "the yellow oilskin is disowned"
+        ]
+      },
+      "command": "show photograph to rook",
+      "id": "4d0cyz8f",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tall enough"
+        ]
+      },
+      "command": "ask rook about amory",
+      "id": "2kw15q1z",
+      "type": "turn"
+    },
+    {
+      "command": "fill mug",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "both hands"
+        ],
+        "states": [
+          "Jory is warmed"
+        ]
+      },
+      "command": "give mug to jory",
+      "id": "fboloztp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I saw him come out"
+        ],
+        "states": [
+          "Jory is calm"
+        ]
+      },
+      "command": "comfort jory",
+      "id": "42jgml7v",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northwest",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2a2dwmul",
+  "ordinal": 0,
+  "parent": "4n3ste3z"
+}

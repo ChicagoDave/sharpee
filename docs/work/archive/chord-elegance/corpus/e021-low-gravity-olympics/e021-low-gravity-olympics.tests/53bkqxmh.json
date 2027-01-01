@@ -1,0 +1,57 @@
+{
+  "cards": [
+    {
+      "command": "with respect",
+      "id": "33k2rja2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop key",
+      "id": "2wob9gph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the tool that loosened it"
+        ]
+      },
+      "command": "give form to judge",
+      "id": "31jyjc0m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "From the carpet one asks"
+        ]
+      },
+      "command": "ask judge about the gun",
+      "id": "5u0uouez",
+      "type": "turn"
+    },
+    {
+      "command": "talk to judge",
+      "id": "4r9qb1v0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask judge about cheese",
+      "id": "17i8yaoz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give bolt to judge",
+      "id": "3inwvhpw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "53bkqxmh",
+  "ordinal": 2,
+  "parent": "40203oce"
+}

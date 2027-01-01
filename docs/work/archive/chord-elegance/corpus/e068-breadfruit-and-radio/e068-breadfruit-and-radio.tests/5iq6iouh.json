@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"So do I.\""
+        ]
+      },
+      "command": "yes",
+      "id": "e9rrl4un",
+      "type": "turn"
+    },
+    {
+      "command": "ask tomasi about canoe beach",
+      "id": "1mz12dec",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5iq6iouh",
+  "ordinal": 1,
+  "parent": "1d4iyrf5"
+}

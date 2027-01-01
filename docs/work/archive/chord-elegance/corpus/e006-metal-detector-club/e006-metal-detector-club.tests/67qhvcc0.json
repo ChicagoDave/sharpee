@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "1qut6s66",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'll know"
+        ],
+        "states": [
+          "the bottom gate is locked"
+        ]
+      },
+      "command": "ask tam about bottom gate",
+      "id": "dzp6iz9b",
+      "type": "turn"
+    }
+  ],
+  "id": "67qhvcc0",
+  "ordinal": 1,
+  "parent": "1ljwqsmj"
+}

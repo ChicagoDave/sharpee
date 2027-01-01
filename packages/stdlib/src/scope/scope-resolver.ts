@@ -13,7 +13,7 @@
  * evaluation during parsing).
  */
 
-import { IFEntity, WorldModel, TraitType, HearingBehavior, SmellBehavior, VisibilityBehavior } from '@sharpee/world-model';
+import { IFEntity, WorldModel, TraitType, HearingBehavior, RecallBehavior, SmellBehavior, VisibilityBehavior } from '@sharpee/world-model';
 import { ScopeLevel, ScopeResolver } from './types.js';
 
 /**
@@ -35,7 +35,7 @@ export class StandardScopeResolver implements ScopeResolver {
    * Get the highest level of scope for a target entity.
    *
    * Returns numeric ScopeLevel values for easy comparison:
-   * - CARRIED (4) > REACHABLE (3) > VISIBLE (2) > AWARE (1) > UNAWARE (0)
+   * - CARRIED > REACHABLE > VISIBLE > AWARE > REMEMBERED > UNAWARE
    *
    * Note: AUDIBLE and DETECTABLE (smell) map to AWARE for the numeric hierarchy,
    * since being able to hear or smell something means you're aware of it but
@@ -87,9 +87,10 @@ export class StandardScopeResolver implements ScopeResolver {
       return ScopeLevel.AWARE;
     }
 
-    // TODO: Check witness system for things player has seen before
-    // For now, things out of perception are UNAWARE
-    return ScopeLevel.UNAWARE;
+    // Out of perception, and remembered or not (ADR-418 D3)
+    return RecallBehavior.recall(actor, target.id, this.world) === 'held'
+      ? ScopeLevel.REMEMBERED
+      : ScopeLevel.UNAWARE;
   }
 
   /**

@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "baize board"
+        ]
+      },
+      "command": "west",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "smallest hangs in the bottom corner"
+        ]
+      },
+      "command": "examine board",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "small brass key"
+        ]
+      },
+      "command": "examine little medal",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "slaps your wrist"
+        ]
+      },
+      "command": "take key",
+      "id": "5ocol6fy",
+      "type": "turn"
+    },
+    {
+      "command": "talk to bertram",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "49p0mviz",
+  "ordinal": 0,
+  "parent": "1s4tu2kp"
+}

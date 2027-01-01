@@ -1,0 +1,146 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Can you keep a secret"
+        ]
+      },
+      "command": "ask lottie about hiding places",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "third board from the window"
+        ],
+        "states": [
+          "lottie is trusting"
+        ]
+      },
+      "command": "yes",
+      "id": "70ibarqx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "would you come"
+        ],
+        "states": [
+          "the white card is understood"
+        ]
+      },
+      "command": "ask lottie about hiding",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like a dropped coat"
+        ]
+      },
+      "command": "yes",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "command": "ask lottie about secrets",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "has no nails"
+        ]
+      },
+      "command": "examine board",
+      "id": "5k45b8jh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wick trimmer"
+        ],
+        "states": [
+          "the loose board is open"
+        ]
+      },
+      "command": "open board",
+      "id": "5nx2cmaf",
+      "type": "turn"
+    },
+    {
+      "command": "take trimmer",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the white card is pinned"
+        ]
+      },
+      "command": "pin white card under shell frame",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "543ogd8g",
+  "ordinal": 0,
+  "parent": "196y3u2u"
+}

@@ -32,6 +32,7 @@ describe('ENTITY_LINE_BUILDERS order', () => {
       'character-host',
       'character-lines',
       'interrupts',
+      'memory-lines',
       'normative-lines',
       'host-gates',
       'placement',

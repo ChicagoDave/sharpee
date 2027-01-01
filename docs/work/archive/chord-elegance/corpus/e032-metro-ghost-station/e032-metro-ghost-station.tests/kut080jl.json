@@ -1,0 +1,270 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Dot goes to the cage"
+        ]
+      },
+      "command": "seven",
+      "id": "aivycxfz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "VS 7"
+        ]
+      },
+      "command": "read seven key",
+      "id": "1zphbu3t",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter train",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push bell",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"When the rail sings. Not the wall. The rail.\""
+        ],
+        "states": [
+          "Colette is warm"
+        ]
+      },
+      "command": "give tea to colette",
+      "id": "427rin0j",
+      "type": "turn"
+    },
+    {
+      "command": "x colette",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nineteen reports"
+        ]
+      },
+      "command": "ask colette about crack",
+      "id": "2phu0qae",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "write the name first"
+        ]
+      },
+      "command": "ask colette about reporting",
+      "id": "5153rjmr",
+      "type": "turn"
+    },
+    {
+      "command": "x pencil lines",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the lattice gate is unlocked"
+        ]
+      },
+      "command": "unlock gate with seven key",
+      "id": "31z6nhid",
+      "type": "turn"
+    },
+    {
+      "command": "open gate",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x clock",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take penny",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open desk",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "order"
+        ]
+      },
+      "command": "take order",
+      "id": "37bfupcm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "IN THE CARE OF THE RAILWAY"
+        ]
+      },
+      "command": "read order",
+      "id": "5bdw37ik",
+      "type": "turn"
+    }
+  ],
+  "id": "kut080jl",
+  "ordinal": 0,
+  "parent": "137pkmc0"
+}

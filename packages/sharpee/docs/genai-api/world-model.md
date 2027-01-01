@@ -11,6 +11,7 @@ import { type IEntity, type EntityId, type IEntityCreationParams } from '@sharpe
 import { ITrait, ITraitConstructor } from '../traits/trait.js';
 import { TraitType } from '../traits/trait-types.js';
 import { Annotation, AnnotationCondition } from '../annotations/types.js';
+import { ScopeLevel } from './scope-level.js';
 /**
  * The current trait-membership epoch.
  *
@@ -40,12 +41,12 @@ export declare class IFEntity implements IEntity {
      * Author-controlled minimum scope levels
      * Allows entities to be "in scope" regardless of spatial location.
      * Key is room ID (or '*' for all rooms)
-     * Value is minimum scope level (0=UNAWARE, 1=AWARE, 2=VISIBLE, 3=REACHABLE, 4=CARRIED)
+     * Value is a ScopeLevel
      *
      * Example uses:
-     * - sky.setMinimumScope(2) - always visible everywhere
-     * - mountain.setMinimumScope(2, ['overlook']) - visible from specific room
-     * - butterfly.setMinimumScope(3, ['garden']) - reachable in garden
+     * - sky.setMinimumScope(ScopeLevel.VISIBLE) - always visible everywhere
+     * - mountain.setMinimumScope(ScopeLevel.VISIBLE, ['overlook']) - visible from specific room
+     * - butterfly.setMinimumScope(ScopeLevel.REACHABLE, ['garden']) - reachable in garden
      */
     private minimumScopes;
     /**
@@ -139,37 +140,33 @@ export declare class IFEntity implements IEntity {
      * The scope resolver will return the maximum of the physical scope
      * and the minimum scope (additive only - can raise scope, not lower it).
      *
-     * Scope levels (numeric values match ScopeLevel enum in stdlib):
-     * - 0: UNAWARE - not in scope
-     * - 1: AWARE - can hear/smell but not see
-     * - 2: VISIBLE - can see but not reach
-     * - 3: REACHABLE - can physically interact
-     * - 4: CARRIED - in inventory (rarely used for minimum)
+     * Of the levels, AWARE is heard or smelled and not seen, VISIBLE is seen and
+     * not reached, and REACHABLE can be touched.
      *
-     * @param level The minimum scope level (0-4)
+     * @param level The minimum scope level, by name
      * @param rooms Optional array of room IDs where this applies. If omitted, applies everywhere.
      *
      * @example
      * // Sky is always visible everywhere
-     * sky.setMinimumScope(2);
+     * sky.setMinimumScope(ScopeLevel.VISIBLE);
      *
      * // Mountain visible only from overlook and trail
-     * mountain.setMinimumScope(2, ['overlook', 'mountain_trail']);
+     * mountain.setMinimumScope(ScopeLevel.VISIBLE, ['overlook', 'mountain_trail']);
      *
      * // Butterfly reachable (but may escape) in garden areas
-     * butterfly.setMinimumScope(3, ['garden', 'meadow', 'pond']);
+     * butterfly.setMinimumScope(ScopeLevel.REACHABLE, ['garden', 'meadow', 'pond']);
      *
      * // Ticking clock audible from adjacent rooms
-     * clock.setMinimumScope(1, ['hallway', 'study']);
+     * clock.setMinimumScope(ScopeLevel.AWARE, ['hallway', 'study']);
      */
-    setMinimumScope(level: number, rooms?: string[]): this;
+    setMinimumScope(level: ScopeLevel, rooms?: string[]): this;
     /**
      * Get the minimum scope level for this entity in a specific room.
      *
      * @param roomId The room to check (or null to get global minimum)
-     * @returns The minimum scope level, or 0 (UNAWARE) if not set
+     * @returns The minimum scope level, or UNAWARE if not set
      */
-    getMinimumScope(roomId: string | null): number;
+    getMinimumScope(roomId: string | null): ScopeLevel;
     /**
      * Clear minimum scope for specific rooms or all rooms.
      *
@@ -179,7 +176,7 @@ export declare class IFEntity implements IEntity {
     /**
      * Get all minimum scopes for serialization
      */
-    getMinimumScopes(): Record<string, number>;
+    getMinimumScopes(): Record<string, ScopeLevel>;
     /**
      * Add a presentation annotation to this entity.
      *
@@ -331,6 +328,39 @@ export declare class IFEntity implements IEntity {
      * Alias for has() method - for backwards compatibility
      */
     hasTrait(type: TraitType | string): boolean;
+}
+```
+
+### entities/scope-level
+
+```typescript
+/**
+ * scope-level.ts: how close something is to an actor (ADR-418 D3).
+ *
+ * Here and not in stdlib, because a minimum scope is kept on an entity and
+ * some of the world's own code sets one.
+ *
+ * Public interface: ScopeLevel.
+ * Owner context: `@sharpee/world-model`, entities. `@sharpee/stdlib` exports
+ * it again for the actions and the scope resolver.
+ */
+/**
+ * Ordered from the farthest to the closest. Each level includes the ones
+ * below it, so compare with `>=`. Write the name and never the number.
+ */
+export declare enum ScopeLevel {
+    /** Not known to the actor at all */
+    UNAWARE = 0,
+    /** Remembered, and not perceived now: it can be named where a slot asks for no more */
+    REMEMBERED = 1,
+    /** Heard or smelled now (talk to, listen to, smell) */
+    AWARE = 2,
+    /** Can be seen (examine, look at, read) */
+    VISIBLE = 3,
+    /** Can be touched (take, push, open) */
+    REACHABLE = 4,
+    /** In the actor's hands or worn (drop, eat, insert) */
+    CARRIED = 5
 }
 ```
 
@@ -2172,6 +2202,7 @@ export declare const TraitType: {
     readonly COMBATANT: 'combatant';
     readonly EQUIPPED: 'equipped';
     readonly HEALTH: 'health';
+    readonly MEMORY: 'if.trait.memory';
     readonly DEADLY_ROOM: 'deadlyRoom';
     readonly NPC: 'npc';
     readonly OPEN_INVENTORY: 'openInventory';
@@ -2274,6 +2305,7 @@ import { DestructibleTrait } from './destructible/destructibleTrait.js';
 import { CombatantTrait } from './combatant/combatantTrait.js';
 import { EquippedTrait } from './equipped/equippedTrait.js';
 import { HealthTrait } from './health/healthTrait.js';
+import { MemoryTrait } from './memory/memoryTrait.js';
 import { DeadlyRoomTrait } from './deadly-room/deadlyRoomTrait.js';
 import { NpcTrait } from './npc/npcTrait.js';
 import { OpenInventoryTrait } from './open-inventory/openInventoryTrait.js';
@@ -2322,7 +2354,7 @@ export declare function createTrait(type: TraitType, data?: any): InstanceType<I
 export declare function rehydrateTrait(traitData: {
     type: string;
 } & Record<string, unknown>): ITrait;
-export { IdentityTrait, ContainerTrait, SupporterTrait, RoomTrait, WearableTrait, EdibleTrait, SceneryTrait, OpenableTrait, LockableTrait, CuttableTrait, DiggableTrait, FlammableTrait, PurchasableTrait, SwitchableTrait, ReadableTrait, LightSourceTrait, DoorTrait, RegionTrait, SceneTrait, ActorTrait, ClimbableTrait, PullableTrait, AttachedTrait, PushableTrait, ButtonTrait, MoveableSceneryTrait, WeaponTrait, BreakableTrait, DestructibleTrait, CombatantTrait, EquippedTrait, HealthTrait, DeadlyRoomTrait, NpcTrait, OpenInventoryTrait, CharacterModelTrait, VehicleTrait, AboardTrait, EnterableTrait, ExpanseTrait, FloatingTrait, SightTrait, LandmarkTrait, StoryInfoTrait };
+export { IdentityTrait, ContainerTrait, SupporterTrait, RoomTrait, WearableTrait, EdibleTrait, SceneryTrait, OpenableTrait, LockableTrait, CuttableTrait, DiggableTrait, FlammableTrait, PurchasableTrait, SwitchableTrait, ReadableTrait, LightSourceTrait, DoorTrait, RegionTrait, SceneTrait, ActorTrait, ClimbableTrait, PullableTrait, AttachedTrait, PushableTrait, ButtonTrait, MoveableSceneryTrait, WeaponTrait, BreakableTrait, DestructibleTrait, CombatantTrait, EquippedTrait, HealthTrait, MemoryTrait, DeadlyRoomTrait, NpcTrait, OpenInventoryTrait, CharacterModelTrait, VehicleTrait, AboardTrait, EnterableTrait, ExpanseTrait, FloatingTrait, SightTrait, LandmarkTrait, StoryInfoTrait };
 ```
 
 ### state-adjectives
@@ -2794,7 +2826,7 @@ export interface NamingSurface {
     /** True when the self words name this entity. */
     readonly isObserver: boolean;
     /** The language's self words and name stopwords, from the world this surface was built from. */
-    readonly words: LanguageWords;
+    readonly words: Pick<LanguageWords, 'selfWords' | 'nameStopwords'>;
 }
 /**
  * A noun phrase as the matcher reads it. An `INounPhrase` is one. The
@@ -3014,8 +3046,6 @@ export interface IExitInfo {
     audible?: boolean;
 }
 export interface IRoomData {
-    /** Whether this room has been visited by the player */
-    visited?: boolean;
     /** Exits from this room, by compass direction or passage key (ADR-378 D1a) */
     exits?: Partial<Record<ExitKey, IExitInfo>>;
     /** Custom messages for blocked exits */
@@ -3093,7 +3123,6 @@ export interface IRoomData {
 export declare class RoomTrait implements ITrait, IRoomData {
     static readonly type: "room";
     readonly type: "room";
-    visited: boolean;
     exits: Partial<Record<ExitKey, IExitInfo>>;
     blockedExits?: Partial<Record<ExitKey, string>>;
     outdoor: boolean;
@@ -3179,14 +3208,6 @@ export declare class RoomBehavior extends Behavior {
      * Remove an exit from this room
      */
     static removeExit(room: IFEntity, direction: ExitKey): void;
-    /**
-     * Mark room as visited
-     */
-    static markVisited(room: IFEntity, actor: IFEntity): ISemanticEvent[];
-    /**
-     * Check if room has been visited
-     */
-    static hasBeenVisited(room: IFEntity): boolean;
     /**
      * Get all exits from the room
      */
@@ -3833,9 +3854,7 @@ export declare class BackdropTrait implements ITrait, IBackdropData {
  * actor) or none at all; that fallback is the scope layer's, not this
  * trait's.
  *
- * The scale is the one the witness events already used for scent
- * (`WitnessScentEvent.intensity`), exported from here so both read one
- * type. `descriptionId` is reserved for the per-sense prose line the
+ * `descriptionId` is reserved for the per-sense prose line the
  * senses round adds (what the thing smells of); nothing reads it yet.
  *
  * Pure data (ADR-346 D1): a default, no policing.
@@ -8781,6 +8800,218 @@ export declare class HealthTrait implements ITrait, IHealthData {
 }
 ```
 
+### traits/memory/memoryTrait
+
+```typescript
+/**
+ * MemoryTrait: what one actor remembers (ADR-418 Amendment 1, A3 and A5).
+ *
+ * A memory is one actor's record of one thing, person or room. It is not the
+ * character model's knowledge, which holds topics. The trait is data only:
+ * `MemoryBehavior` makes every change to it, and `RecallBehavior` answers
+ * every question about it. `memory-readers.test.ts` fails when any other
+ * file reads it.
+ *
+ * Public interface: MemoryTrait, IMemoryData, Memory, MemoryMark, Remembering.
+ * Owner context: `@sharpee/world-model`, memory.
+ */
+import type { EntityId } from '@sharpee/core';
+import type { ITrait } from '../trait.js';
+/** What a memory records of how it came about. */
+export type MemoryMark = 'seen'
+/** Set by the examining action. */
+ | 'examined'
+/** A room the actor has been in. */
+ | 'been-in'
+/** Given by the author, by a line or a statement. It never fades. */
+ | 'given';
+/** One actor's record of one thing, person or room. */
+export interface Memory {
+    marks: MemoryMark[];
+    /** Where it was last perceived; null when it was in no place, or that is not known. */
+    place: EntityId | null;
+    /** The turn it was last perceived or marked in, or given in when it never was. */
+    turn: number;
+}
+/** How a statement has set an actor's memory: nothing new goes in, or each memory lasts this many turns. */
+export type Remembering = 'stopped' | number;
+/** Constructor and save data for {@link MemoryTrait}. */
+export interface IMemoryData {
+    memories?: Record<EntityId, Memory>;
+    forgotten?: Record<EntityId, Memory>;
+    usualLength?: number;
+    remembering?: Remembering;
+}
+/**
+ * One actor's memories. An actor gets the trait when it first forms or is
+ * given a memory, or when its memory is set.
+ */
+export declare class MemoryTrait implements ITrait, IMemoryData {
+    static readonly type: 'if.trait.memory';
+    readonly type: 'if.trait.memory';
+    /** By the entity remembered, in the order they were formed or brought back. */
+    memories: Record<EntityId, Memory>;
+    /** The memories a statement set aside. Remembering brings them back. */
+    forgotten: Record<EntityId, Memory>;
+    /** How many turns the actor's memories usually last. Absent, they last for good. */
+    usualLength?: number;
+    /** Absent, the actor remembers as usual. */
+    remembering?: Remembering;
+    constructor(data?: IMemoryData);
+}
+```
+
+### traits/memory/memoryBehavior
+
+```typescript
+/**
+ * MemoryBehavior: every change to what an actor remembers (ADR-418
+ * Amendment 1, A3 to A5).
+ *
+ * Forming a memory raises no event: it happens for every actor on every turn.
+ * A change an author states returns one event with no message, so it prints
+ * nothing, and returns none when it changes nothing.
+ *
+ * Public interface: MemoryBehavior, MemoryEvents.
+ * Owner context: `@sharpee/world-model`, memory. `RecallBehavior` answers the
+ * questions.
+ */
+import { type EntityId, type ISemanticEvent } from '@sharpee/core';
+import { Behavior } from '../../behaviors/behavior.js';
+import type { IFEntity } from '../../entities/if-entity.js';
+import type { WorldModel } from '../../world/WorldModel.js';
+import { type MemoryMark } from './memoryTrait.js';
+/** The events an author's statements raise. None carries a message. */
+export declare const MemoryEvents: {
+    readonly GIVEN: 'if.event.memory_given';
+    readonly FORGOTTEN: 'if.event.memory_forgotten';
+    readonly CHANGED: 'if.event.memory_changed';
+};
+export declare class MemoryBehavior extends Behavior {
+    static requiredTraits: "if.trait.memory"[];
+    /**
+     * Whether an actor takes anything in: alive, awake (D20), and not stopped (A3).
+     *
+     * @param actor who is asked about
+     * @returns false when no memory forms for them
+     */
+    static takesIn(actor: IFEntity): boolean;
+    /**
+     * Form or refresh an actor's memory of something they perceive now.
+     * Nothing changes when the actor takes nothing in.
+     *
+     * @param actor who perceives it
+     * @param subject the thing, person or room
+     * @param seen whether they see it; false when it comes by another sense only
+     * @param place where it is, or null when it is in no place
+     * @param world the world
+     */
+    static perceive(actor: IFEntity, subject: EntityId, seen: boolean, place: EntityId | null, world: WorldModel): void;
+    /**
+     * Record that an actor examined something or has been in a room. Nothing
+     * changes when the actor takes nothing in.
+     *
+     * @param actor whose memory it is
+     * @param subject what they examined or were in
+     * @param mark which of the two
+     * @param world the world
+     */
+    static mark(actor: IFEntity, subject: EntityId, mark: Extract<MemoryMark, 'examined' | 'been-in'>, world: WorldModel): void;
+    /**
+     * Say that a turn's memory step has run. The next turn is "now" from here on.
+     *
+     * @param turn the turn that ran
+     * @param world the world
+     */
+    static finishTurn(turn: number, world: WorldModel): void;
+    /**
+     * Give an actor a memory, with whatever they had of it before. It never
+     * fades from then on. It works while they have stopped remembering.
+     *
+     * @param actor who is to remember
+     * @param subject the thing, person or room
+     * @param world the world
+     * @returns the `memory_given` event; none when they had been given it already
+     */
+    static remember(actor: IFEntity, subject: EntityId, world: WorldModel): ISemanticEvent[];
+    /**
+     * Give an actor back everything they have forgotten, and everything that
+     * had faded, as {@link remember} gives one thing.
+     *
+     * @param actor who is to remember
+     * @param world the world
+     * @returns the `memory_given` event; none when they remember it all already
+     */
+    static rememberEverything(actor: IFEntity, world: WorldModel): ISemanticEvent[];
+    /**
+     * Set an actor's memory of something aside. Perceiving it again makes a new
+     * one, and {@link remember} brings this one back.
+     *
+     * @param actor who is to forget
+     * @param subject the thing, person or room
+     * @returns the `memory_forgotten` event; none when they had no memory of it
+     */
+    static forget(actor: IFEntity, subject: EntityId): ISemanticEvent[];
+    /**
+     * Set every memory an actor has aside.
+     *
+     * @param actor who is to forget
+     * @returns the `memory_forgotten` event; none when they had no memories
+     */
+    static forgetEverything(actor: IFEntity): ISemanticEvent[];
+    /**
+     * Let nothing new into an actor's memory. They keep what they have, for as
+     * long as it usually lasts.
+     *
+     * @param actor the actor
+     * @returns the `memory_changed` event; none when they had stopped already
+     */
+    static stopRemembering(actor: IFEntity): ISemanticEvent[];
+    /**
+     * Have each of an actor's memories last this many turns, until they start
+     * remembering as usual. One who had stopped takes things in again.
+     *
+     * @param actor the actor
+     * @param turns a whole number, 1 or more
+     * @returns the `memory_changed` event; none when it was so already
+     * @throws when `turns` is not a whole number of 1 or more
+     */
+    static rememberFor(actor: IFEntity, turns: number): ISemanticEvent[];
+    /**
+     * Have an actor remember as usual.
+     *
+     * @param actor the actor
+     * @returns the `memory_changed` event; none when they do already
+     */
+    static startRemembering(actor: IFEntity): ISemanticEvent[];
+    /**
+     * Say how many turns an actor's memories usually last. This is how the
+     * actor is and not a change to them, so it raises no event.
+     *
+     * @param actor the actor
+     * @param turns a whole number, 1 or more
+     * @throws when `turns` is not a whole number of 1 or more
+     */
+    static setUsualLength(actor: IFEntity, turns: number): void;
+    /**
+     * Drop everyone's memory of an entity that is being deleted (D20). One that
+     * is only moved offstage is still remembered.
+     *
+     * @param id the entity's id
+     * @param world the world
+     */
+    static forgetEntity(id: EntityId, world: WorldModel): void;
+    private static traitOf;
+    /** The actor's memory of a subject as of this turn: a new one when there is none, or when the old one had faded. */
+    private static refreshed;
+    /** @returns false when the subject was not forgotten */
+    private static bringBack;
+    private static setAside;
+    private static setRemembering;
+    private static stated;
+}
+```
+
 ### traits/deadly-room/deadlyRoomTrait
 
 ```typescript
@@ -9251,6 +9482,8 @@ export interface IWorldModel {
     canReach(observerId: string, targetId: string): boolean;
     /** ADR-273 D4: all physically reachable entities — subset of getVisible(). */
     getReachable(observerId: string): IFEntity[];
+    /** ADR-418 D3: everything someone remembers or can sense now, places among them, and nothing hidden. */
+    getRemembered(actorId: string): IFEntity[];
     getRelated(entityId: string, relationshipType: string): string[];
     areRelated(entity1Id: string, entity2Id: string, relationshipType: string): boolean;
     addRelationship(entity1Id: string, entity2Id: string, relationshipType: string): void;
@@ -9709,6 +9942,18 @@ export declare class WorldModel implements IWorldModel {
      * @returns Array of entities that are physically reachable
      */
     getReachable(observerId: string): IFEntity[];
+    /**
+     * Everything someone remembers, or can sense at all now: what can be named
+     * where being remembered is enough (ADR-418 D3). A thing the author has put
+     * in scope counts as well. The places are those remembered and the one they
+     * are in. A thing that is hidden now is left out, though its memory stands.
+     * The parser's `.where()` remembered scope base and the command validator
+     * both read this.
+     *
+     * @param actorId - The one remembering
+     * @returns each entity once, themselves among them; empty for an unknown id
+     */
+    getRemembered(actorId: string): IFEntity[];
     /**
      * Create a bidirectional connection between two rooms.
      * Sets exits in both directions (e.g. NORTH on room1, SOUTH on room2).
@@ -10376,6 +10621,101 @@ export declare class PresenceBehavior {
 }
 ```
 
+### world/RecallBehavior
+
+```typescript
+/**
+ * RecallBehavior: does this actor remember this now? (ADR-418 D18, and A4 of
+ * its Amendment 1)
+ *
+ * The one home for that question, a system under ADR-379. The scope resolver,
+ * the remembering action and Chord's conditions all ask it, and nothing else
+ * compares a memory's turn to a length. It changes nothing; `MemoryBehavior`
+ * makes the changes.
+ *
+ * "Now" is the turn being played: one more than the last turn whose memory
+ * step has run. A memory is held while no more turns than its length have
+ * passed since the subject was last perceived. One the author gave is held
+ * whatever its age.
+ *
+ * Public interface: RecallBehavior, RecallState, RecalledMemory, and
+ * MEMORY_TURN_KEY, the world-state key memory owns.
+ * Owner context: `@sharpee/world-model`, memory.
+ */
+import type { EntityId } from '@sharpee/core';
+import type { IFEntity } from '../entities/if-entity.js';
+import { type MemoryMark } from '../traits/memory/memoryTrait.js';
+import type { WorldModel } from './WorldModel.js';
+/** World state: the last turn whose memory step has run. */
+export declare const MEMORY_TURN_KEY = "memory.turn";
+/** Whether an actor remembers a subject: `faded` by its age, `forgotten` by a statement, or `none` when there is no memory. */
+export type RecallState = 'held' | 'faded' | 'forgotten' | 'none';
+/** A memory an actor holds. */
+export interface RecalledMemory {
+    /** The thing, person or room. */
+    readonly subject: EntityId;
+    readonly marks: ReadonlySet<MemoryMark>;
+    /** Where the subject was last perceived; null when that is not known, or the place is gone. */
+    readonly lastPlace: EntityId | null;
+}
+export declare class RecallBehavior {
+    /**
+     * The turn being played.
+     *
+     * @param world the world
+     * @returns one more than the last finished turn, or 1 before any has finished
+     */
+    static currentTurn(world: WorldModel): number;
+    /**
+     * Whether an actor remembers a subject now.
+     *
+     * @param actor who is asked about
+     * @param subject the thing, person or room
+     * @param world the world
+     * @returns `held`, `faded`, `forgotten` or `none`
+     */
+    static recall(actor: IFEntity, subject: EntityId, world: WorldModel): RecallState;
+    /**
+     * An actor's memory of a subject.
+     *
+     * @param actor who is asked about
+     * @param subject the thing, person or room
+     * @param world the world
+     * @returns the memory, or undefined when it is not held
+     */
+    static recalled(actor: IFEntity, subject: EntityId, world: WorldModel): RecalledMemory | undefined;
+    /**
+     * Whether a memory an actor holds has a mark: they have seen it, examined
+     * it, been in it.
+     *
+     * @param actor who is asked about
+     * @param subject the thing, person or room
+     * @param mark the mark
+     * @param world the world
+     * @returns false when the memory is not held
+     */
+    static hasMark(actor: IFEntity, subject: EntityId, mark: MemoryMark, world: WorldModel): boolean;
+    /**
+     * Where an actor last perceived a subject.
+     *
+     * @param actor who is asked about
+     * @param subject the thing, person or room
+     * @param world the world
+     * @returns the place, or null when the memory is not held or gives none
+     */
+    static lastPlace(actor: IFEntity, subject: EntityId, world: WorldModel): EntityId | null;
+    /**
+     * Everything an actor remembers now.
+     *
+     * @param actor who is asked about
+     * @param world the world
+     * @returns each held memory, in the order they were formed or brought back
+     */
+    static heldBy(actor: IFEntity, world: WorldModel): readonly RecalledMemory[];
+    private static isHeld;
+}
+```
+
 ### world/TraversalBehavior
 
 ```typescript
@@ -10733,6 +11073,18 @@ export declare class HearingBehavior {
      * @returns false when the hearer hears nothing at all, or the thing is nowhere
      */
     static canHear(hearer: IFEntity, thing: IFEntity, world: WorldModel): boolean;
+    /**
+     * Whether a thing's sound reaches someone fully, so that they know what
+     * makes it.
+     *
+     * @param hearer - Who might hear it
+     * @param thing - What they might hear
+     * @param world - The live world
+     * @returns false when it does not reach them, or arrives fainter
+     */
+    static hearsFully(hearer: IFEntity, thing: IFEntity, world: WorldModel): boolean;
+    /** How a thing's sound reaches a hearer from each room the thing is present in. */
+    private static hearingsOf;
     /**
      * How clearly a sound arrives where an entity is, over the given ways,
      * without asking whether the entity is a hearer. Use `hear` for what

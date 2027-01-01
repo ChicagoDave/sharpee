@@ -1,0 +1,474 @@
+opening
+  + peoples met for the first time
+> look
+  + Your kitchen
+branch starving
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+    + They find you face down in your own stockpot
+end branch
+> read menu
+  + We were afraid
+branch no pot in the garden
+  > ask pim about next
+    + take it up to Amber
+  > ask pim about lund
+    + a cup of something
+  > thank pim
+    + pink to the ears
+  > insult pim
+    + never been offended
+  > ask pim to taste loaf
+    + That is not a dish
+  > cook
+    + nothing in the pot but hot stock
+end branch
+> w
+  + Pantry
+> take salt
+> e
+> add salt to pot #cannot-read
+  + You are not sending out a word you cannot read
+> s
+> take chicory
+> n
+> d
+> take butter
+> u
+> n
+> x urn
+  + worth steeping
+> e
+> take lemon
+> take camomile
+branch honey
+  > e
+    + forty thousand residents
+  > take honey
+  > taste honey
+    + no idea what it says
+  > x bees
+    + having a meeting
+end branch
+> w
+> n
+  + walking on tiptoe.
+branch lund first
+  > w
+  > talk to lund
+    + You haven't said anything to them?
+  > ask lund about the ship
+    + shaking too much to hold the pen
+  > hurry lund #lund-worse
+    + That has made it worse.
+    = Lund is frantic
+  > ask lund for pass
+    + shaking too much
+  > w
+  > read record
+    + RECORD OF THE FIRST DINNER
+  > consult record about menu
+    + WHAT WERE WE SAYING?
+  > look up ending in record
+    + a stain on the carpet
+  > e
+  > e
+  > e
+  > read logbook
+    + NOBODY SAID ANYTHING ABOUT IT
+  > w
+  > d
+  > e
+  > n
+  > n #no-pass
+    + does not so much as rattle
+end branch
+> u
+> talk to amber
+  + Ask me what a flavour says
+> ask amber about salt #salt-read
+  + This is we.
+  = the salt cellar is understood
+branch language room
+  > e
+    + a smell of menthol
+  > x chart
+    + HAND THEM SOMETHING TO TASTE
+end branch
+> give chicory to amber
+  + This is afraid
+  = the head of chicory is understood
+> ask amber about the first dinner #dinner-one
+  + Course after course
+  + Officer Hobart clears her throat
+branch walk off in the middle
+  > d
+  > u
+  > ask amber about dinner
+  > z
+  > z
+  > yes
+  > z
+  > z
+  > ask amber about dinner
+end branch
+> wait #hobart-cuts-in
+  + Sorry, Amber. Security
+  + What is in the soup?
+> x amber
+  + holding a sentence that somebody walked through
+  + Are you afraid of us?
+branch leave the question
+  > d
+  > u
+  > yes
+  > ask amber about dinner
+  > z
+  > z
+  > z
+  > ask amber about dinner
+end branch
+branch answer no
+  > no
+    + But you were, once, all of you
+end branch
+> yes
+  + Then it can be said
+> wait
+  + First what was. Then what is owed. Then what may be.
+> wait
+  + It can be cooked again
+> ask amber about dinner
+  + as gently as the first time
+> give lemon to amber
+  + This is sorry
+> show butter to amber
+  + This is home
+> ask amber about lume
+  + This is shared
+> read notebook
+  + the salt cellar: we
+  + the lume jar: shared
+> d
+> s
+> put camomile in urn
+  + a cup of camomile tea
+> drink tea
+  + He needs it more than anybody
+> s
+> ask pim about next
+  + That's what was, isn't it?
+> add salt to pot
+  + You add a little from the salt cellar
+> cook
+  + One word is not a sentence
+> add salt to pot
+  + Saying it twice is shouting
+> add butter to pot
+> add chicory to pot
+  + Cook it, or scrape it out
+> x pot
+  + a pinch of brine and a wisp of smokiness
+> cook #cooked-wrong
+  + The dish says this is our home
+> x odd plate
+  + this is our home
+> add salt to pot
+> scrape pot
+  + clean stock
+> add salt
+> add chicory
+> cook #cooked-broth
+  + We were afraid
+  = black broth.location = cook
+> ask pim about next
+  + Officer Hobart won't let that past
+> n
+> n
+> n
+> n #barred
+  + Nothing untested goes past me
+> ask hobart to taste broth #hobart-no
+  + I don't eat on duty
+> tell hobart to eat broth #ordered
+  + take orders from the kitchen
+> thank hobart
+  + Nobody notices
+  = Hobart is mollified
+branch order her after all
+  > tell hobart to eat broth
+    + take orders from the kitchen
+    = Hobart is wary
+end branch
+> n
+  + waiting to be asked
+> ask hobart to taste broth #hobart-tastes
+  + That is exactly my job
+  = Hobart is satisfied
+> ask hobart to taste broth
+  + For safety
+> n
+  + the silence has been ironed.
+  + You find that you are standing up straight
+> talk to slate
+  + The order matters
+> serve odd plate
+  + I do not follow why you said them
+> give broth to slate
+  + In the Banquet Hall you serve it
+branch rude and ruder
+  > insult slate
+    + fronds rise like a hedge
+    = Slate is stiff
+  > hurry slate
+    + Something sour would still say sorry
+    = Slate is offended
+  > x slate
+    + One more insult would be the last
+  > insult slate
+    + lets go of the station
+    ! visitors-leave
+end branch
+> serve broth
+  + And so, Cook, were we
+  = the story is admitted
+> ask slate about talks
+  + Now, what is owed?
+> s
+> s
+  + almost humming
+> w
+> talk to lund
+> give tea to lund #lund-calm
+  + in a whole new voice
+  = Lund is steady
+> hurry lund
+  + I don't believe I shall
+> ask lund about the ship #pass-signed
+  + He signs a boarding pass
+  = Lund is signed
+> e
+> d
+> w
+> open locker
+> take biscuit
+> eat biscuit
+  + still not sure that you did
+> e
+> e
+> n
+> n
+  + smells hang in bands
+> smell
+  + Most of the queue is salt
+> w
+> smell
+  + home, home, home
+> e
+> u
+> smell
+  + shared, shared
+> talk to rust
+  + Everything in here is talking
+> ask rust about lume
+  + Lume is not for money
+> ask rust about quiet
+  + said nothing at all
+> give lemon to rust #rust-refuses
+  + It does not make it quieter
+> give biscuit to rust #traded
+  + It is so quiet
+  = lume jar.location = cook
+branch raw lume
+  > eat lume
+    + Then your heart stops
+    + Infirmary
+end branch
+> d
+> s
+> s
+> w
+> u
+> eat loaf
+  + back to its proper size
+> s
+> s
+> add butter
+> add lume
+> cook
+  + A home, shared
+> add salt
+> add lemon
+> cook
+  + We are sorry
+> n
+> n
+> n
+> n
+  + one empty bowl stands on the cloth
+> serve parcels #too-soon
+  + before the rest is said?
+  = Slate is stiff
+> sorry
+  + Bring me the word
+> apologise to slate
+  + hand over the word itself
+> give lemon to slate
+  + The insult is put away
+  = Slate is composed
+> serve soup #apologised
+  + and it was still hot
+  = the story is apologised
+> look
+  + two empty bowls
+> serve parcels #supper
+  + How much butter, exactly?
+  = the story is agreed
+  ! supper-shared

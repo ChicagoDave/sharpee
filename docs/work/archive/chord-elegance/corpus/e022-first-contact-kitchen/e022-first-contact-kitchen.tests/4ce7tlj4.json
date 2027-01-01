@@ -1,0 +1,905 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "1c7iz2wi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "54ty9ebl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "521n90cz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "67z7ve2s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5fd98gu1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1wq01k2v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "14e80v7l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "523w4c2h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "w1l7t8gq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2d07ijs4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2qgcri45",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "m7vte76d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "26q9g7oe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4wynwnwo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "594abzpy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "fucmx6a8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "cgtow931",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3u41d8fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2rr52agi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3px91tt3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5zh4ho7p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2txlp8ur",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2pl2awmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2nig9pe0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "69y8t60b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2zff042m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1rmd7pd2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5u6v8ztg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3ouarfv2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3ytdbry5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2n2sc2mn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "685af0p6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "scfs9mmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "xfkr73jz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "tradnb2a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "wj26c4et",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1ixkv7d7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "25i7eyaj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "47xasx32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1pfkvy58",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "zmppkmal",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6bkioweo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4q6j8uvq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1xvk0ff1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5e7fbl0q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "19ct7ndd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5fmqu6wj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4u60n6q0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "rvmkwcch",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5e5kjv66",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2g40sjsr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6d2ijm0j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "187ygqt7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5s4n37qo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2u3ysrek",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "466di2d7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "48xztrdl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3wmicye5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "639akd99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5ykrehju",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "57pf8w5n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2kae5zly",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2uduvml8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "15ayqep0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "56bw77fh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2yr4ubfj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "50372rz0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "abj20qlv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2s498hyb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5y34nr14",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5jwxtl8m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1org8uxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "24fszz8n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5ppek5km",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1vjvmdjc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3p7u85do",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "522d9pj0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5nkv9j9k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3y3oazl3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "fv5mf54q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4qhu9fja",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2k2skwit",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2r8bxrir",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "wvdc6zvi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2lgy9pgd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "j19gyrk3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6buzhex8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4xdag9uh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "39pvqj6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1ukg4z36",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "50t6m4jn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "jly3m06s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "56nvlsof",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4t5gqgsx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "54oqsmqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4tynsnpt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5sny1zbq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1tymhii2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3o5cip7j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1diyhhto",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "67w048xp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1fg22tdm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5gw1suse",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6aa9bm5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "eaxjfeta",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4c66hxq8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "236ffggm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5e7b21sv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "a5qptx8p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "604cg3oa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2omfzu2r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4tnwkaoq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "31xbyolr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5kdanhf4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3n7mdycc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "286r802q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "18i09i0a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2h12hy94",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "33dntuc1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5mo58dcb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1tdayk14",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "m8zjb5ru",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "563603nw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1toqnlbg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2msopv3h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4ejmr5wy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "64uytlzz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "477bn3hv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4nn7sr29",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3r6svnr8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "907af35c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5lgaqp06",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "mpc4jybl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1wv0envu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5v2a6klp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5aicfp1k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1qxe8hgr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "66k9zdfq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "jg8uuv9a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4wba16e7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "37fai9no",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1z46gw9w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "12prn7ae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2k2xahk1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "e8a1pvqd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1jb19e27",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1f1k8do9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2petn0o5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They find you face down in your own stockpot"
+        ]
+      },
+      "command": "z",
+      "id": "5vwfr66e",
+      "type": "turn"
+    }
+  ],
+  "id": "4ce7tlj4",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

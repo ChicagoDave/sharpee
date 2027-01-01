@@ -1,0 +1,94 @@
+{
+  "cards": [
+    {
+      "id": "12t0p6p2",
+      "skip": true,
+      "type": "opening"
+    },
+    {
+      "command": "ask wren about harbour",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask wren about wreck",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask wren about boats",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask wren about wreck",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "touch bell",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask wren about boats",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask wren about harbour",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

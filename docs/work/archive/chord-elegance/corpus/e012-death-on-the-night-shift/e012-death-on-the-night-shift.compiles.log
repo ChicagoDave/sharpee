@@ -1,0 +1,2085 @@
+intent 4961c65916f3e3db
+
+=== compile 1 — exit 1
+--- changed
+@@ -0,0 +1,1425 @@
++:::: e012-death-on-the-night-shift.story
++story
++  title: The Night Shift
++  id: e012-death-on-the-night-shift
++  ifid: 3E7A9C14-52B8-4D0F-9A61-C0D8E4B7F212
++  story-version: 1.0.0
++  authors:
++    The Chord Elegance Corpus
++  description: The foreman is dead in the proving room, and the bread still has to go out at five.
++  prologue:
++    November 1984. Twenty past two on a Thursday night, though by the calendar it has been Friday for a while.
++
++    You came to Ormerod's to load a van. Instead Magda met you at the bay door with flour to her elbows and said that Len Garside was dead in the proving room, that the bridge at Holme was under water, and that the police would be here at five, when it went down.
++
++    "Bread goes at five as well," she said. "Two of us have rung round. There's nobody else coming. So you can stand there, love, or you can help."
++
++    You are only the driver. People say things to a driver.
++
++  on every turn
++    raise the driver's emptiness by 1
++    phrase feeling-peckish when the driver's emptiness is 50
++    phrase feeling-hungry when the driver's emptiness is 90
++    phrase feeling-shaky when the driver's emptiness is 120
++  end on
++
++  on every turn while the oven is not cold
++    raise the oven's minutes by 1
++    phrase oven-bell when the oven is baking and the oven's minutes is at least 15
++    change the oven to ready when the oven is baking and the oven's minutes is at least 15
++    phrase oven-smell when the oven is ready and the oven's minutes is 30
++    raise the oven's burnt by 1 when the oven's minutes is at least 35
++    lose cold-oven when the oven's burnt is at least 3
++    phrase batch-burns when the oven's minutes is at least 35
++    change the oven to baking when the oven's minutes is at least 35
++    set the oven's minutes to 0 when the oven's minutes is at least 35
++  end on
++
++## The case against Magda needs all three: what fell, whose apron, and who
++## was seen.
++
++define condition case-made: Old Benny is sorted and Magda's apron is matched and Curtis is spoken
++
++define condition still-to-load: it is a batch and it is not in the van
++define condition van-tray: it is a batch and it is in the van
++define condition hung-apron: it is a floured and it is on the peg rail
++
++import "verbs"
++import "ground-floor"
++import "upstairs"
++import "oven-and-mixer"
++import "aprons"
++import "magda"
++import "curtis"
++import "benny"
++import "shireen"
++import "words"
++
++create the driver
++  a person
++  playable
++  starts in the Loading Bay
++  carries the docket
++  counter emptiness
++
++  A brown warehouse coat, a biro behind one ear, and boots that have been wet since Holme.
++
++create the docket aka clipboard, list
++  a thing, singular
++
++  Three lines, one round. TINS. COBS. RYE. Underneath, for want of anywhere else to write it, you have started another list.
++
++  phrase detail while Old Benny is sorted:
++    Something heavy fell in the sack bay tonight.
++  phrase detail while Magda's apron is matched:
++    Len and Magda both have loft rye on their aprons.
++  phrase detail while Curtis is spoken:
++    Curtis saw Magda come out of the proving room at one, grey to the shoulders.
++
++define sequence the night
++  at turn 10
++    phrase half-past-two
++  at turn 40
++    phrase three-oclock
++  at turn 70
++    phrase half-past-three
++  at turn 100
++    phrase four-oclock
++  at turn 130
++    phrase half-past-four
++  at turn 150
++    phrase ten-to-five
++  at turn 160
++    lose five-oclock
++end sequence
++
++before the game starts
++  change the player to the driver
++end before
++
++:::: aprons.chord
++## Two kinds of flour: strong white, which is everywhere, and rye, which is
++## only in the loft.
++
++define trait floured
++end trait
++
++define trait rye-dusted
++end trait
++
++create Len's apron
++  a thing, singular of Len's aprons, floured, rye-dusted
++  on Len Garside
++
++  Grey all over with coarse dark flour, and torn at the pocket where the keys were.
++
++create Magda's apron
++  a thing, singular of Magda's aprons, floured, rye-dusted
++  in the laundry basket
++  states: soiled, matched
++
++  M.K. in red thread. White flour down the front, as you would expect. Across the shoulder and both forearms it is grey, as if she had carried something heavy that was covered in it.
++
++create Curtis's apron
++  a thing, singular of Curtis's aprons, floured
++  on the peg rail
++
++  White flour, and a drawing of a goalkeeper in biro.
++
++create Benny's apron
++  a thing, singular of Benny's aprons, floured
++  on the peg rail
++
++  White flour, very old, and a great deal of floor.
++
++create the peg rail aka pegs, rail
++  a supporter, singular, scenery
++  in the Locker Room
++
++  Six pegs with names over them. Nobody has taken down the names of the ones who left.
++
++  after the player examining
++    each hung-apron
++      phrase peg-line with apron = the match
++    end each
++  end after
++
++create the laundry basket aka basket, laundry
++  a container, singular, scenery
++  in the Locker Room
++
++  Wicker, on wheels.
++
++:::: benny.chord
++## Benny has two true memories and one night to keep them on.
++
++create Old Benny aka benny
++  a person, proper, accusable, patrol with route [the Back Stairs Foot, the Canteen, the Flour Store]
++  pronouns he
++  in the Back Stairs Foot
++  mood content
++  remembers for 12 turns
++  states: muddled, sorted
++
++  Benny Tranter, thirty-one years on nights, with a broom he made the handle for. His memory is short these days, and he knows it. What you talk to him about will not stay long.
++
++  on the player showing the currant bun
++    make Old Benny know sacks-tuesday, inferred, certain
++    phrase benny-sees-bun
++    change Old Benny to sorted when Old Benny knows thump-tonight
++    phrase benny-sorted when Old Benny knows thump-tonight
++  end on
++
++  on the player showing the caraway tin
++    make Old Benny know thump-tonight, inferred, certain
++    phrase benny-smells-caraway
++    change Old Benny to sorted when Old Benny knows sacks-tuesday
++    phrase benny-sorted when Old Benny knows sacks-tuesday
++  end on
++
++  on the player showing
++    phrase benny-other-story
++  end on
++
++  after the player accusing
++    change feeling toward the driver to neutral
++    phrase benny-accused
++  end after
++
++  on the player asking
++    phrase benny-shrugs
++  end on
++
++define greetings for Old Benny
++  first time:
++    phrase benny-hello
++  on return:
++    phrase benny-knows-you when Old Benny remembers the driver
++    phrase benny-new-face when not Old Benny remembers the driver
++end greetings
++
++define topics for Old Benny
++  about "the thump", "the noise", "the sack bay", "len", "len garside", "the foreman":
++    phrase benny-thump when not asked again and not Old Benny knows thump-tonight
++    phrase benny-asked-already when asked again and not Old Benny knows thump-tonight
++    phrase benny-thump-tonight when Old Benny knows thump-tonight
++  about "the sacks", "the van", "the green van", "rye", "the rye":
++    phrase benny-sacks when not Old Benny knows sacks-tuesday
++    phrase benny-sacks-tuesday when Old Benny knows sacks-tuesday
++  about "the smell", "the smells", "smell", "smells", "baking":
++    phrase benny-on-smells
++  about "monday", "tuesday", "wednesday", "thursday", "friday", "tonight", "last night":
++    phrase benny-agrees
++  about "the night", "which night", "that night":
++    phrase benny-which-night
++  about "magda":
++    phrase benny-on-magda
++  about "curtis":
++    phrase benny-on-curtis
++end topics
++
++define phrases en-US
++  benny-hello:
++    "Now then," says Benny. "Mind the wet. There was a right thump out of that sack bay, did you hear it? The same night Len was humping sacks to that green van." He leans on the broom. "Tell me if I've said. I lose things if you leave them long."
++  benny-knows-you:
++    "Now then, driver," says Benny.
++  benny-new-face:
++    Benny looks at you politely. "Now then. Are you the new driver?" he says. You have been the driver for six years.
++  benny-shrugs:
++    "I couldn't tell you," says Benny. "I might have been able to once."
++  benny-thump:
++    "A great thump, and then nothing. I went to look and Magda said it was only a sack come down." He frowns at the floor. "It was the night he had the sacks out to the green van. Same night. I think it was the same night. I can smell it, if that's any use."
++  benny-asked-already:
++    "You asked me that just now," says Benny. He is a little hurt. "I'm slow, love. I'm not daft. A thump, in the sack bay."
++  benny-thump-tonight:
++    "Tonight," says Benny. "It was tonight, was the thump. The caraway was out."
++  benny-sacks:
++    "Len, with a sack on each shoulder, going out by the boiler room to a green van. No lights on it. And then that thump. All the one night." He does not sound sure.
++  benny-sacks-tuesday:
++    "Tuesday, that was, with the green van. The buns were on the rack."
++  benny-on-smells:
++    "Buns, when he had the sacks out. Currant buns, hot sugar. And when I heard the thump it was caraway, strong, like when you first have the lid off." He smiles. "Funny night, to have both."
++  benny-agrees:
++    "That'll be it," says Benny at once. "That'll have been the night." He would have said the same whatever you told him.
++  benny-which-night:
++    "They're all the one night, love, when you've done enough of them. Show me something and I might get hold of it."
++  benny-on-magda:
++    "I taught her to plait a loaf when she was sixteen. She has better hands than me."
++  benny-on-curtis:
++    "Good lad. Lets folk in."
++  benny-sees-bun:
++    Benny takes the bun and knocks on it. "Tuesday," he says. "It's only Tuesdays, is buns. They were on the rack when he went by with his sacks." He holds it a bit longer. "So it was Tuesday, was the green van."
++  benny-smells-caraway:
++    You take off the lid. Benny shuts his eyes. "That's Thursday. That's now. She'd just had the lid off it, and I heard him come down." He opens them again. "I heard it come down," he says. "Whatever it was."
++  benny-sorted:
++    He sets the broom against the wall. "They're not the same night, then, are they? The sacks was Tuesday. The thump was tonight. I've been stood here thinking I'd dreamt one of them."
++  benny-other-story:
++    Benny turns it over and tells you about the winter of 1963, when the river froze and they took the bread out on sledges. It is a good story. It has nothing to do with this.
++  benny-accused:
++    He thinks about it, honestly, for longer than you can stand. "I don't think I did," he says. "Did I?" You feel about an inch high.
++
++:::: curtis.chord
++## Curtis made a promise to Shireen, and only she can let him off it.
++
++create Curtis
++  a person, proper, accusable, pressable, loyal
++  pronouns he
++  in the Table Room
++  mood nervous
++  temperament honor over fear
++  knows the-back-door, witnessed, certain
++  burdened by the-back-door
++  never breaks a promise
++  states: promised, spoken
++  counter wariness
++  counter weight
++
++  Nineteen, long in the arm, shaping loaves two at a time.
++
++  phrase detail while Curtis is promised and Curtis's weight is less than 40:
++    He is keeping his eyes on the table.
++  phrase detail while Curtis is promised and Curtis's weight is at least 40 and Curtis's weight is less than 90:
++    He has shaped the same loaf three times. He looks as if he might be sick.
++  phrase detail while Curtis is promised and Curtis's weight is at least 90:
++    He has stopped shaping anything. He is just holding on to the table.
++  phrase detail while Curtis is spoken:
++    He is working fast now, and well.
++  phrase detail while Curtis feels likes toward the driver:
++    He nods when he sees you.
++
++  on every turn
++    raise Curtis's weight by 1 when Curtis is promised
++    lower Curtis's wariness by 1 when Curtis's wariness is at least 1
++  end on
++
++  after the player pressing
++    set Curtis's wariness to 8
++    phrase curtis-shuts
++  end after
++
++  after the player accusing
++    set Curtis's wariness to 8
++    change feeling toward the driver to dislikes
++    phrase curtis-accused
++  end after
++
++  on the player asking
++    phrase curtis-shrugs
++  end on
++
++define greetings for Curtis
++  first time:
++    phrase curtis-hello
++  on return:
++    phrase curtis-again
++end greetings
++
++define topics for Curtis
++  about "len", "len garside", "the foreman", "the murder", "the body":
++    refuse when Curtis's wariness is at least 1: curtis-silent
++    phrase curtis-on-len when not Curtis is spoken
++    phrase curtis-has-told when Curtis is spoken
++  about "shireen", "the promise", "his promise", "the back door", "the secret":
++    refuse when Curtis's wariness is at least 1: curtis-silent
++    phrase curtis-wont when not Shireen is releasing
++    phrase curtis-tells when Shireen is releasing and not Curtis is spoken
++    phrase curtis-has-told when Shireen is releasing and Curtis is spoken
++    change Curtis to spoken when Shireen is releasing
++  about "magda":
++    refuse when Curtis's wariness is at least 1: curtis-silent
++    phrase curtis-on-magda when not Curtis is spoken
++    phrase curtis-has-told when Curtis is spoken
++  about "football", "the match", "goalkeeper", "the goalkeeper", "work", "bread":
++    refuse when Curtis's wariness is at least 1: curtis-silent
++    change feeling toward the driver to likes
++    phrase curtis-on-football
++  about "benny", "old benny":
++    refuse when Curtis's wariness is at least 1: curtis-silent
++    phrase curtis-on-benny
++end topics
++
++define phrases en-US
++  curtis-hello:
++    "All right," says Curtis, to the dough.
++  curtis-again:
++    Curtis looks up and down again.
++  curtis-shrugs:
++    "Dunno," says Curtis.
++  curtis-silent:
++    Curtis shakes his head and will not look at you. Better to leave him be for a few minutes.
++  curtis-shuts:
++    You put your knuckles on the table and tell him he had better say. The colour goes out of him. "I've nowt to say," he says, and his mouth shuts like a till.
++  curtis-accused:
++    "Me?" His voice goes up like a boy's. "I never touched him. I never." He turns his back to you, and it is some time before his shoulders come down.
++  curtis-on-len:
++    "I didn't do owt to him," says Curtis. "I know what it looks like. I know I look like I'm hiding summat." He cuts a piece of dough and weighs it. "It's not mine to say, that's all. It's somebody else's."
++  curtis-wont:
++    "I promised," says Curtis. "It doesn't matter if you know. It doesn't matter if you've guessed. I said I wouldn't say, and they'd have to be the one to let me off."
++  curtis-tells:
++    "Shireen's let you off," you say.
++
++    He breathes out for what might be the first time since one o'clock.
++
++    "I let her in. By the yard, at one. She said not to tell. And when I'd got the door I looked back down through the mixing room and Magda were coming out of the proving room. She'd nothing in her hands. She was grey, all up her arms and over her shoulder, like she'd been carrying rye. Only we'd no rye down." He looks at the loaf in front of him. "I thought, she'll say. She'll say in a minute. And she just asked me if I'd done the cobs."
++  curtis-has-told:
++    "I've told you what I saw," says Curtis. "Proving room, one o'clock, grey to the shoulders. Don't be hard on her."
++  curtis-on-magda:
++    "She taught me this," says Curtis, and shapes a loaf to show you what he means. He starts to say something else, and doesn't.
++  curtis-on-football:
++    It turns out he keeps goal for the Sunday league, and let in six last week. You tell him about the time you drove to Hull and forgot the bread. He nearly laughs.
++  curtis-on-benny:
++    "He taught Magda," says Curtis. "He's all right if you don't rush him."
++
++:::: ground-floor.chord
++## Everything at street level, from the van to the back stairs.
++
++create the Loading Bay
++  a room
++  in to the Cab
++  south to the Yard
++  north to the Dispatch Room
++
++  Your van stands backed up to the bay with its rear doors open and its racks bare. Rain comes in under the shutter. The dispatch room is north, the yard is out to the south, and the cab is dry if you want to get in.
++
++create the van aka back of the van, racks, rear doors
++  a container, singular, scenery
++  in the Loading Bay
++  holds 3
++
++  ORMEROD'S SINCE 1911, in gold that is mostly brown now. There is racking for three trays.
++
++  after the player examining
++    phrase van-bare when no van-tray
++    each van-tray
++      phrase van-line with tray = the match
++    end each
++  end after
++
++create the shutter aka rain
++  a thing, singular, scenery
++  in the Loading Bay
++
++  It stops a foot short of the ground and always has.
++
++create the Cab
++  a room
++  out to the Loading Bay
++
++  The cab smells of diesel and yesterday's bread. The key is in the ignition, because nobody has ever wanted to steal a bread van. When it is loaded, you can drive it from here.
++
++create the ignition aka key, dashboard, steering wheel
++  a thing, singular, scenery
++  in the Cab
++
++  Turn it and the van starts, two times in three.
++
++create the bacon sandwich aka sandwich, greaseproof paper
++  a thing, singular of bacon sandwiches, edible
++  in the Cab
++
++  White bread, cold bacon, brown sauce, wrapped in greaseproof. You were saving it for four o'clock.
++
++  after the player eating
++    set the driver's emptiness to 0
++    phrase sandwich-eaten
++  end after
++
++create the Yard
++  a room
++  west to the Boiler Room
++  east to the Front Street
++
++  Wet setts, stacked bread crates, and a drain that has given up. The boiler room is west and the street is round to the east. The loading bay is back north, where the light is.
++
++create the crates aka bread crates, stacks, drain, setts
++  a thing, plural of crate, scenery
++  in the Yard
++
++  Blue plastic, other people's names on half of them.
++
++create the tyre marks aka marks, tracks
++  a thing, plural of tyre mark, scenery
++  in the Yard
++
++  A narrow van has stood by the boiler room more than once. There is a scrape of green paint on the gatepost.
++
++create the Boiler Room
++  a room
++
++  The boiler mutters to itself behind an iron door. It is the warmest room here apart from one, and there is nothing in it but coal and an old chair. The yard is east.
++
++create the boiler aka iron door, coal
++  a thing, singular, scenery
++  in the Boiler Room
++
++  It was converted from coal to oil in 1971, and nobody has told the coal.
++
++create the old chair aka chair
++  a supporter, singular, scenery, enterable
++  in the Boiler Room
++
++  The stuffing has a dent in it the shape of Benny.
++
++create the Front Street
++  a room
++  north to the Shop
++
++  Mill terraces run down the hill to the river, every window dark but yours. The shop door is north. The yard is back to the west.
++
++create the river aka water, bridge, terraces, hill
++  a thing, singular of rivers, scenery
++  in the Front Street
++
++  You can hear it from here, which you should not be able to. A blue light turns on the far side of the bridge and comes no nearer.
++
++create the Shop
++  a room
++  west to the Long Passage
++
++  The shop is shut until seven. The counter has been wiped and the shelves are empty, waiting on tonight. The passage into the bakery is west, and the street door is south.
++
++create the counter aka shelves
++  a supporter, singular of counters, scenery
++  in the Shop
++
++  Marble, cold, with a groove worn by eighty years of change.
++
++create the Dispatch Room
++  a room
++  north to the Long Passage
++
++  Trolleys, trays, and a wall of rubber stamps. Orders go out from here, when there are any to send. The bay is south and the passage is north.
++
++create the trolleys aka trays, rubber stamps, stamps
++  a thing, plural of trolley, scenery
++  in the Dispatch Room
++
++  One of them has a bad wheel. It is always the one you get.
++
++create the Long Passage
++  a room
++  west to the Oven Floor
++  north to the Back Stairs Foot
++
++  A tiled passage, brown to the shoulder and cream above it, with a clock on the wall. The heat comes from the west, where the oven is. The shop is east, dispatch is south, and the back stairs are north.
++
++create the wall clock aka clock
++  a thing, singular, scenery
++  in the Long Passage
++  counter hour starts 2
++  counter minute starts 20
++
++  A factory clock with a cracked glass.
++
++  on the player examining
++    phrase clock-face with hour = the wall clock's hour with minute = the wall clock's minute
++  end on
++
++  on every turn
++    raise the wall clock's minute by 1
++    raise the wall clock's hour by 1 when the wall clock's minute is 60
++    set the wall clock's minute to 0 when the wall clock's minute is 60
++  end on
++
++create the Back Stairs Foot
++  a room
++  east to the Canteen
++  north to the Locker Room
++  west to the Flour Store
++  up to the Landing
++
++  The stairs go up from here, stone at the bottom and wood where it stops showing. The canteen is east, the lockers are north, the flour store is west, and the passage is back to the south.
++
++create the stairs aka back stairs
++  a thing, plural of stair, scenery
++  in the Back Stairs Foot
++
++  Swept. Benny sweeps them every night, some nights twice.
++
++create the Canteen
++  a room
++
++  Four tables, a tea urn, and a wireless turned low because the last person to turn it off was shouted at. The stairs are west.
++
++create the wireless aka radio
++  a thing, singular of wirelesses, scenery
++  in the Canteen
++
++  Walnut veneer. It gets the long wave and nothing else.
++
++  on every turn while the player is in the Canteen and one chance in 2
++    phrase shipping-forecast
++  end on
++
++create the tea urn aka urn, tables
++  a thing, singular, scenery
++  in the Canteen
++
++  It has been on since the war.
++
++create the mug of tea aka tea, mug
++  a thing, singular of mugs of tea
++  in the Canteen
++
++  Strong enough to stand on, two sugars. Benny makes one for whoever is next.
++
++  on the player drinking
++    refuse not-your-tea
++  end on
++
++create the Locker Room
++  a room
++  north to the Switch Cupboard
++
++  Grey lockers, a peg rail for aprons, and a laundry basket that goes to the wash on Fridays. A low door to the north says SWITCHES. The stairs are south.
++
++create the lockers aka locker
++  a thing, plural, scenery
++  in the Locker Room
++
++  Yours has no lock. There is nothing in it but a calendar for 1981.
++
++create the currant bun aka bun
++  a thing, singular
++  in the Locker Room
++
++  A currant bun, sugar-topped and hard as a cobble. They only bake these once a week.
++
++  on the player eating
++    refuse bun-too-hard
++  end on
++
++create the Switch Cupboard
++  a room
++
++  A cupboard with room for one person and a great many fuses. The breaker for the mixing room has a red paint mark on it. The locker room is south.
++
++create the breaker aka switch, fuse, circuit breaker
++  a thing, singular, scenery, switchable, starts on
++  in the Switch Cupboard
++
++  A heavy switch marked MIXER. Up is on.
++
++  phrase detail while the breaker is off:
++    It has tripped, and is down.
++
++create the fuses aka fuse board
++  a thing, plural of fuses, scenery
++  in the Switch Cupboard
++
++  Somebody has labelled them in three different hands.
++
++create the Flour Store
++  a room
++  west to the Sack Bay
++  north to the Cold Store
++
++  White flour, stacked to the shoulder on pallets, and a set of scales. Strong white is all they keep down here. The sack bay is west, the cold store is north, and the stairs are back east.
++
++create the white flour aka flour, sacks of white, pallets
++  a thing, singular of white flours, scenery
++  in the Flour Store
++
++  Strong white, from the mill at Holme. It gets everywhere, and it stays white.
++
++create the scales
++  a thing, plural of scale, scenery
++  in the Flour Store
++
++  They read a pound heavy. Everybody knows, and takes it off.
++
++create the Sack Bay
++  a room
++
++  A bare stone floor under a square hatch in the ceiling, where sacks come down from the loft on a chain. It has been swept, and then it has been washed. The flour store is east.
++
++create the stone floor aka floor
++  a thing, singular, scenery
++  in the Sack Bay
++
++  Nobody washes the sack bay. It is still wet in the joints, and what has dried there has dried grey: rye.
++
++create the hatch from below aka hatch, chain, ceiling
++  a thing, singular of hatches from below, scenery
++  in the Sack Bay
++
++  Fourteen feet up, and open.
++
++create the Cold Store
++  a room
++
++  Yeast, lard and butter on slatted shelves, and your breath in front of you. The flour store is south.
++
++create the slatted shelves aka shelves, yeast, lard, butter
++  a supporter, plural of slatted shelf, scenery
++  in the Cold Store
++
++  Everything has a date on it in Magda's writing.
++
++create the caraway tin aka tin, caraway, seeds
++  a thing, singular
++  on the slatted shelves
++
++  A round tin of caraway seed. The label says THURSDAYS, RYE ONLY. Even shut, it smells.
++
++:::: magda.chord
++## Magda wants the bread out. She does not lie, and she does not volunteer.
++
++create Magda
++  a person, proper, accusable, honest, stubborn
++  pronouns she
++  in the Oven Floor
++  mood resigned
++  temperament duty over fear
++  never lies
++  protects Old Benny
++  states: working, confessed
++
++  Sixty, small, and stronger than you. She has a clean apron on, and it is only half past two. Her eyes are on the bread.
++
++  phrase detail while Magda is confessed:
++    She looks like someone who has put down a sack.
++
++  goal see-to-the-rye, high
++    active when the dough mixer is mixing
++    move to the Mixing Room
++    act magda-tips-the-flour
++    move to the Oven Floor
++    act magda-back-at-the-oven
++  end goal
++
++  after the player accusing
++    phrase magda-deflects when not case-made
++    phrase magda-tells when case-made and not Magda is confessed
++    phrase magda-has-told when case-made and Magda is confessed
++    change Magda to confessed when case-made
++  end after
++
++  on the player asking
++    phrase magda-shrugs
++  end on
++
++define greetings for Magda
++  first time:
++    phrase magda-hello
++  on return:
++    phrase magda-again
++end greetings
++
++define topics for Magda
++  about "len", "len garside", "the foreman", "the body", "the murder":
++    phrase magda-on-len when not Magda is confessed
++    phrase magda-has-told when Magda is confessed
++  about "the bread", "the oven", "the round", "work", "the cobs", "the tins":
++    phrase magda-on-bread
++  about "the rye", "the mixer", "the dough mixer":
++    phrase magda-on-rye when the dough mixer is jammed
++    phrase magda-rye-coming when not the dough mixer is jammed
++  about "the loft", "the flour loft", "the keys":
++    phrase magda-on-loft
++  about "benny", "old benny":
++    phrase magda-on-benny
++  about "curtis":
++    phrase magda-on-curtis
++  about "shireen", "accounts":
++    phrase magda-on-shireen
++  about "her apron", "the apron", "aprons", "magda's apron":
++    phrase magda-on-apron
++end topics
++
++define phrases en-US
++  magda-hello:
++    "You're soaked," says Magda. "Peel's by the wall. When the bell goes, draw the tins and get them on your van. Cobs want to go in straight after. They're in the proving room." She stops. "With him."
++  magda-again:
++    "Is it the bell?" says Magda.
++  magda-shrugs:
++    "I've bread on, love," says Magda.
++  magda-on-len:
++    "He'd eleven years here," says Magda. "I've tins wants drawing. What have you got to do?"
++
++    It isn't an answer. She watches you notice that.
++  magda-on-bread:
++    "Tins, cobs, rye. One in, one out, and don't stand talking when the bell's gone. Three trays on that van and you can go."
++  magda-on-rye:
++    "Mixer's jammed. I started it at one and it stopped dead. If you force it forward it takes the fuse with it." She rubs flour off one wrist. "What's wound on will wind off."
++  magda-rye-coming:
++    "It'll want twenty minutes to prove, and then it's yours to bake."
++  magda-on-loft:
++    "Kept locked, is the loft. Len had the key," says Magda, and goes back to the oven door.
++  magda-on-benny:
++    "You be kind to him. He's put his whole life in here and he can't always find it. Ask him again if you leave it a while. He'll have lost it."
++  magda-on-curtis:
++    "He's a good lad. He's not said ten words tonight. If he's hiding something, it's not his."
++  magda-on-shireen:
++    "Shireen's days," says Magda. Then she looks at the ceiling. "Is she up there now?"
++  magda-on-apron:
++    "I changed it," says Magda. "It was dirty."
++  magda-tips-the-flour:
++    Magda comes in with a sack on her shoulder, listens to the mixer, and tips the flour in without spilling any.
++  magda-back-at-the-oven:
++    Magda comes back to the oven and lays her palm on the brick.
++  magda-deflects:
++    She doesn't stop working. "Pass me that cloth," she says. When you have, she says, "If you think it, you'll have a reason. Come back when you've got all of it."
++  magda-tells:
++    Magda puts down the cloth.
++
++    "I weighed a sack," she says. "I went up with his keys while he had his tea. They were short, all of them, and Benny's name on every line. They'd have had Benny up in court, and he'd have said yes, because he'd have thought he must have done.
++
++    "Len came up. He got hold of the book and I got hold of the book. I pushed him off me, and there's no rail." She looks at her hands. "I couldn't leave him on that stone. It's cold, is that floor. So I took him where it's warm.
++
++    "I threw the keys in the mixer and I started the bread. I'd have told them at five. I'll tell them now, if you'll run me down. Only let it go out first."
++  magda-has-told:
++    "I've told you, love," says Magda. "Bread first."
++
++:::: oven-and-mixer.chord
++## The work of the night: one oven, three batches, and a mixer that will
++## not turn.
++
++define trait batch
++  states: dough, baked
++
++  on the player taking
++    refuse when it is in the oven and the oven is baking: still-pale
++    refuse when it is in the oven and not the player has the long peel: need-the-peel
++    refuse when the driver's emptiness is at least 120: hands-shake
++    phrase tray-drawn with tray = it when it is in the oven
++    change the oven to cold when it is in the oven
++    change it to baked when it is in the oven
++  end on
++
++  on the player inserting
++    refuse when it is baked and the player is in the Oven Floor: baked-once
++    refuse when it is dough and the player is in the Loading Bay: not-raw
++  end on
++
++  after the player inserting
++    set the oven's minutes to 0 when it is in the oven
++    change the oven to baking when it is in the oven
++    phrase oven-loaded when it is in the oven
++    phrase tray-on-van when it is in the van
++  end after
++end trait
++
++create the Oven Floor
++  a room
++  north to the Table Room
++  west to the Proving Room
++
++  The oven takes up one whole wall, and the room is arranged around keeping her happy. A slate board says what is baked on which night. The passage is east, the table room is north, and the proving room is west.
++
++create the oven aka old oven
++  a container, singular, scenery
++  in the Oven Floor
++  holds 1
++  states, reversible: baking, ready, cold
++  counter minutes starts 5
++  counter burnt
++
++  Brick and iron, built in 1911, with a bell on a clockwork timer. Everybody calls her she.
++
++  phrase detail while the oven is baking:
++    There is a batch in her, and it is not done.
++  phrase detail while the oven is ready:
++    The batch in her is done and wants drawing.
++  phrase detail while the oven is cold:
++    She is hot, and empty.
++
++create the slate board aka board, slate
++  a thing, singular, scenery, readable
++  in the Oven Floor
++
++  MON, tins and baps. TUES, tins and CURRANT BUNS. WED, tins and cobs. THURS, tins, cobs, CARAWAY RYE. FRI, everything, God help us.
++
++create the oven bell aka bell, timer
++  a thing, singular, scenery
++  in the Oven Floor
++
++  You can hear it in the street when it goes.
++
++create the long peel aka peel
++  a thing, singular
++  in the Oven Floor
++
++  Nine feet of ash with a blade on the end, for drawing a batch from the back of the oven.
++
++create the tray of tins aka tins, tin loaves
++  a thing, singular of trays of tins, batch
++  in the oven
++
++  phrase detail while the tray of tins is dough:
++    Tin loaves, still in their tins.
++  phrase detail while the tray of tins is baked:
++    Tin loaves, square and gold, ticking as they cool.
++
++create the tray of cobs aka cobs
++  a thing, singular of trays of cobs, batch
++  in the Proving Room
++
++  phrase detail while the tray of cobs is dough:
++    Cobs, risen and pale, ready for the oven.
++  phrase detail while the tray of cobs is baked:
++    Cobs, brown and split across the top.
++
++create the tray of rye aka rye, rye loaves
++  a thing, singular of trays of rye, batch
++
++  phrase detail while the tray of rye is dough:
++    Rye loaves, dark and close, smelling of caraway. They want baking.
++  phrase detail while the tray of rye is baked:
++    Rye loaves, nearly black, and meant to be.
++
++create the Table Room
++  a room
++  west to the Mixing Room
++
++  A long scrubbed table under a strip light, where dough is cut and shaped. The mixing room is west and the oven is south.
++
++create the scrubbed table aka table, strip light
++  a supporter, singular, scenery
++  in the Table Room
++
++  Sycamore, dished in the middle.
++
++create the Mixing Room
++  a room
++  south to the Proving Room
++
++  A dough mixer the size of a small car stands in the middle of a wet floor. On its side are a lever, a green button and a red button. The table room is east and the proving room is south.
++
++create the dough mixer aka mixer, bowl, dough hook
++  a thing, singular, scenery
++  in the Mixing Room
++  states: jammed, unwinding, clear, mixing
++
++  Grey enamel, with a hook like a bent elbow.
++
++  phrase detail while the dough mixer is jammed:
++    It has stopped with half a rye dough in it. The hook is wound tight round something that is not dough.
++  phrase detail while the dough mixer is unwinding:
++    The hook is walking slowly backwards round an empty circle.
++  phrase detail while the dough mixer is clear:
++    The hook is free.
++  phrase detail while the dough mixer is mixing:
++    It is thumping round with tonight's rye in it.
++
++create the lever
++  a thing, singular, scenery, settable
++  in the Mixing Room
++  states, reversible: forward, middle, reverse
++
++  Three notches: FORWARD, MIDDLE, REVERSE.
++
++  phrase detail while the lever is forward:
++    It is at forward.
++  phrase detail while the lever is middle:
++    It is in the middle.
++  phrase detail while the lever is reverse:
++    It is at reverse.
++
++  on the player setting
++    refuse when the dough mixer is unwinding: not-while-turning
++    refuse when the dough mixer is mixing: not-while-turning
++  end on
++
++create the green button aka green
++  a thing, singular, scenery, pushable
++  in the Mixing Room
++
++  START.
++
++  on the player pushing
++    refuse when the breaker is off: button-dead
++    refuse when the dough mixer is unwinding: already-turning
++    refuse when the dough mixer is mixing: already-turning
++    refuse when the lever is middle: motor-hums
++    refuse when the dough mixer is clear and the lever is reverse: nothing-more
++    phrase green-pressed
++  end on
++
++create the red button aka red
++  a thing, singular, scenery, pushable
++  in the Mixing Room
++
++  STOP.
++
++  on the player pushing
++    refuse when the dough mixer is jammed: already-stopped
++    refuse when the dough mixer is clear: already-stopped
++    refuse when the dough mixer is mixing: leave-it-mixing
++    phrase red-pressed
++  end on
++
++define machine kneading
++  role start is the green button
++  role stop is the red button
++  role supply is the breaker
++  starts jammed
++
++  state jammed
++    when pushing the start while the lever is forward: tripped
++    when pushing the start while the lever is reverse: unwinding
++
++  state tripped
++    on enter
++      change the breaker to off
++      phrase fuse-blows
++    end on
++    when switching_on the supply: jammed
++
++  state unwinding
++    on enter
++      change the dough mixer to unwinding
++      move the bunch of keys to the Mixing Room
++      phrase keys-come-up
++    end on
++    when pushing the stop: clear
++
++  state clear
++    on enter
++      change the dough mixer to clear
++    end on
++    when pushing the start while the lever is forward: mixing
++
++  state mixing, terminal
++    on enter
++      change the dough mixer to mixing
++      phrase mixer-runs
++    end on
++end machine
++
++## Rye wants twenty minutes between the bowl and the proving room.
++
++define sequence the rye
++  when the dough mixer becomes mixing
++    phrase rye-begun
++  20 turns later
++    move the tray of rye to the Proving Room
++    phrase rye-proved
++end sequence
++
++create the bunch of keys aka keys, len's keys
++  a thing, singular of bunches of keys
++
++  Len's keys, clotted with dough. There are two big ones, for two doors.
++
++create the Proving Room
++  a room
++
++  Racks, steam, and a heat like a held breath. Len Garside lies along the back wall under the cobs, with his hands folded. Somebody folded them. The oven is east and the mixing room is north.
++
++create the proving racks aka racks, steam
++  a thing, plural of proving rack, scenery
++  in the Proving Room
++
++  Dough rises here because it is warm. That is all the room is for.
++
++create Len Garside aka len, foreman, body
++  a supporter, singular of Len Garsides, scenery, proper
++  in the Proving Room
++
++  Fifty, heavy, and dead some hours. The back of his head is broken, but there is no blood on the tiles under it. He did not die in here. Somebody carried him in, and took trouble over it.
++
++:::: shireen.chord
++## Shireen came in to copy a ledger, and knows nothing of what is downstairs.
++
++create the Accounts Office
++  a room
++
++  Two desks, an adding machine, and a gas fire with one bar lit. The flour ledger is open under the lamp, and somebody has been copying it out. The landing is west.
++
++create the flour ledger aka ledger, adding machine, lamp, gas fire
++  a thing, singular, scenery, readable
++  in the Accounts Office
++
++  Forty sacks of rye that nobody baked. Beside the last of them Shireen has written NO and underlined it twice.
++
++create Shireen
++  a person, proper, accusable
++  pronouns she
++  in the Accounts Office
++  mood nervous
++  feels wary of the driver
++  states: guarded, trusting, releasing
++
++  She keeps the books, and she keeps them in the daytime. She has her coat on and a biro in her fist.
++
++  phrase detail while Shireen is guarded:
++    She has put herself between you and the ledger.
++  phrase detail while not Shireen is guarded:
++    She has sat down.
++
++  after the player giving
++    change Shireen to trusting when Shireen is guarded and Shireen has the mug of tea
++    change feeling toward the driver to trusts when Shireen has the mug of tea
++    phrase shireen-takes-tea when Shireen has the mug of tea
++  end after
++
++  after the player accusing
++    change feeling toward the driver to dislikes
++    phrase shireen-accused
++  end after
++
++  on the player asking
++    phrase shireen-brief when Shireen is guarded
++    phrase shireen-shrugs when not Shireen is guarded
++  end on
++
++define manner for Shireen
++  when Shireen is guarded:
++    voice clipped
++    beat "She looks past you at the stairs."
++    beat "She clicks the biro in and out."
++  when Shireen is trusting:
++    beat "She has both hands round the mug."
++end manner
++
++define greetings for Shireen
++  first time:
++    phrase shireen-hello
++  on return:
++    phrase shireen-again
++end greetings
++
++define topics for Shireen
++  about "len", "len garside", "the foreman", "the murder", "the body":
++    phrase shireen-hears-of-len when not Shireen knows lens-death
++    phrase shireen-on-len-short when Shireen knows lens-death and Shireen is guarded
++    phrase shireen-on-len when Shireen knows lens-death and not Shireen is guarded
++    make Shireen know lens-death, told, certain
++  about "curtis", "the promise", "the back door", "blame":
++    phrase shireen-frightened when Shireen is guarded
++    phrase shireen-releases when Shireen is trusting
++    phrase shireen-released when Shireen is releasing
++    make Shireen know curtis-blamed, told, certain
++    change Shireen to releasing when Shireen is trusting
++  about "the ledger", "the flour ledger", "the books", "the rye", "the figures", "flour":
++    phrase shireen-ledger-short when Shireen is guarded
++    phrase shireen-ledger when not Shireen is guarded
++  about "who is here", "the building", "tonight", "who":
++    phrase shireen-who-alone when not Shireen knows lens-death and not Shireen knows curtis-blamed
++    phrase shireen-who-knows when Shireen knows lens-death or Shireen knows curtis-blamed
++  about "magda":
++    phrase shireen-on-magda
++  about "benny", "old benny":
++    phrase shireen-on-benny
++end topics
++
++define phrases en-US
++  shireen-hello:
++    "Who's that? Oh. The driver." Shireen has not let go of the desk. "I'm only finishing something."
++  shireen-again:
++    "Yes?" says Shireen.
++  shireen-brief:
++    "I don't know," says Shireen.
++  shireen-shrugs:
++    "I'd tell you if I knew," says Shireen. "I only know the books, and what the books say isn't right."
++  shireen-takes-tea:
++    She looks at the mug as if it might be a trick, and then sits down, all at once, and drinks half of it. "Thank you," says Shireen. "I've been up here since one with my coat on. I'd forgotten there was such a thing as tea."
++  shireen-hears-of-len:
++    You tell her. She sits very still. "Dead," says Shireen. "I heard them moving about. I thought he'd come up and find me. I thought that was the worst thing it could be."
++  shireen-on-len-short:
++    "He told me to leave it wrong," says Shireen. "That's all."
++  shireen-on-len:
++    "He told me to leave the figures wrong," says Shireen. "He was quite pleasant about it. He said who would they believe, a girl in accounts or a foreman, and anyway it was Benny's name on the dockets. So I came in at night to copy it all out before he could lose the book. I was going to take it to Mr Ormerod in the morning."
++  shireen-frightened:
++    "What about him?" says Shireen, too quickly. "Is he all right?" You start to tell her what people are saying, but she is too frightened to take it in. She is shaking with cold as much as anything.
++  shireen-releases:
++    You tell her that everybody downstairs thinks Curtis is hiding something, and that he will not say what.
++
++    "Oh, the daft lad," says Shireen. "He let me in. That's all it is. I made him promise, because I thought if Len found out I'd lose my place." She puts down the mug. "Well, he's let off. You tell him that. Say it was me that said so, or he won't have it."
++  shireen-released:
++    "He's let off," says Shireen. "Go and tell him, please. Don't leave him down there with it."
++  shireen-ledger-short:
++    "It's the ledger," says Shireen. "I keep it."
++  shireen-ledger:
++    "Forty sacks of rye went out since August that we never baked and never sold," says Shireen. "Every one's signed for by Benny. I've seen Benny sign for his wages. It takes him a minute and a half, and it doesn't look like that."
++  shireen-who-alone:
++    "Nobody knows I'm here," says Shireen. "There's you. There's Benny, I heard the broom. I don't know who else."
++  shireen-who-knows:
++    "You, and Benny, and Curtis, and Magda," says Shireen, counting on her fingers. She gets to the thumb and stops. "And him."
++  shireen-on-magda:
++    "She'd have found it out," says Shireen. "She can tell a short sack by picking it up."
++  shireen-on-benny:
++    "He'd have gone to prison for it and apologised," says Shireen.
++  shireen-accused:
++    "With what?" says Shireen. "A biro?" She stands up again, and pulls her coat closed. "I thought you were nice."
++
++:::: upstairs.chord
++## Above the bakery: the offices, and the loft Len kept locked.
++
++create the Landing
++  a room
++  east to the Accounts Office
++  north to the Foreman's Office through the office door
++  west to the Loft Stairs
++
++  Brown lino and a bulb with no shade. There is a line of light under the accounts office door to the east. The foreman's office is north. A narrower stair goes up from the west side, towards the loft.
++
++create the bulb aka lino, light
++  a thing, singular, scenery
++  in the Landing
++
++  Forty watts, and every one of them tired.
++
++create the office door
++  a door, singular, openable, lockable with the bunch of keys, starts locked
++
++  L. GARSIDE, in gold leaf he paid for himself.
++
++create the Foreman's Office
++  a room
++
++  A desk, a filing cabinet, and a window that looks down on nothing. The chair is the only new one in the building. The landing is south.
++
++create the desk aka filing cabinet, cabinet, window
++  a supporter, singular, scenery
++  in the Foreman's Office
++
++  Very tidy. He was not a tidy man.
++
++create the order book aka book
++  a thing, singular
++  on the desk
++
++  Rye, forty sacks out this autumn that no baker here ever used. Every one is signed for by B. TRANTER, in a good clear hand. Benny has not had a clear hand in ten years.
++
++  after the player examining
++    make the driver know the-fiddle, witnessed, certain
++  end after
++
++create the Loft Stairs
++  a room
++  up to the Flour Loft through the loft door
++
++  A steep wooden stair, shut in on both sides. There is a door at the top. The landing is back to the east.
++
++create the wooden stair aka treads
++  a thing, singular, scenery
++  in the Loft Stairs
++
++  There is grey flour in the corners of the treads.
++
++create the loft door
++  a door, singular, openable, lockable with the bunch of keys, starts locked
++
++  Tarred planks. Len had the only key.
++
++create the Flour Loft
++  a room
++
++  Rye, and nothing but rye, in sacks the colour of a wet road. A square hatch stands open in the floor with a chain hanging through it, and there is no rail. The stair is down.
++
++create the rye sacks aka sacks, rye flour
++  a thing, plural of rye sack, scenery
++  in the Flour Loft
++
++  Dark rye, stone ground. It is the only place in the building it is kept. One sack has been put on the hanging scale, and the scale says it is eleven pounds short.
++
++create the loft hatch aka hatch, chain, rail
++  a thing, singular of loft hatches, scenery
++  in the Flour Loft
++
++  You look down through it at the wet floor of the sack bay. The flour on the boards has been scuffed by two pairs of feet. Only one pair walks away.
++
++create the torn page aka page, ledger page
++  a thing, singular
++  in the Flour Loft
++
++  A page from the flour ledger, torn across where two people had hold of it. The weights are in Len's writing, and the corrections beside them are in Magda's.
++
++:::: verbs.chord
++## The commands this night needs beyond the ordinary ones.
++
++define trait accusable
++  on the player accusing
++    phrase you-say-it
++  end on
++end trait
++
++define action accusing
++  grammar
++    accuse the suspect
++    accuse the suspect of murder
++    blame the suspect
++  the suspect must be visible
++  otherwise refuse cannot-accuse
++
++define trait pressable
++  on the player pressing
++    phrase you-lean
++  end on
++end trait
++
++define action pressing
++  grammar
++    press the witness
++    pressure the witness
++    lean on the witness
++  the witness must be visible
++  otherwise refuse cannot-press
++
++define action comparing
++  grammar
++    compare the item with or to the other
++  the item must be reachable
++  the other must be reachable
++  the item must be a floured: only-aprons
++  the other must be a floured: only-aprons
++  refuse when the item is the other: same-apron
++  phrase aprons-match when the item is a rye-dusted and the other is a rye-dusted
++  phrase aprons-differ when not (the item is a rye-dusted and the other is a rye-dusted)
++  change Magda's apron to matched when the item is a rye-dusted and the other is a rye-dusted
++
++define action driving
++  grammar
++    drive
++    drive [the] van
++    start [the] van
++    start [the] engine
++    drive away or off
++  the player must be in the Cab: get-in-first
++  refuse when any still-to-load: not-without-bread
++  win last-stop when Magda is confessed
++  lose wrong-man when not Magda is confessed
++
++extend action taking
++  grammar
++    draw the item
++    lift the item
++
++extend action inserting
++  grammar
++    load the item into or in the container
++
++extend action switching_on
++  grammar
++    reset the device
++
++:::: words.chord
++## Lines that belong to the night itself, and to the work.
++
++define phrase shipping-forecast, cycling
++  The wireless, low: "...Forties, Cromarty, Forth. South-westerly gale eight, veering westerly..."
++or
++  The wireless: "...Tyne, Dogger. Severe gale nine. Rain, then squally showers..."
++or
++  The wireless: "...Humber, Thames. South-west seven, occasionally gale eight. Moderate or poor..."
++or
++  The wireless: "...Irish Sea. Westerly gale eight, decreasing five later. Good."
++end phrase
++
++define phrases en-US
++  feeling-peckish:
++    You could eat something.
++  feeling-hungry:
++    You are properly hungry now. There is a sandwich in the cab of the van.
++  feeling-shaky:
++    Your hands have started to shake. You will not be lifting any trays until you have eaten.
++  hands-shake:
++    Your hands are shaking too much to lift a full tray. You need to eat something first.
++  sandwich-eaten:
++    You eat it in four bites, standing up. The shake goes out of your hands.
++  bun-too-hard:
++    You would lose a tooth.
++  not-your-tea:
++    Benny made it for whoever is next. You have a feeling that is not you.
++  van-bare:
++    The racks are empty.
++  van-line:
++    On the racking is {the tray}.
++  clock-face:
++    It is {number:minute} minutes past {number:hour}.
++  half-past-two:
++    Somewhere up the hill a church clock strikes the half. Half past two.
++  three-oclock:
++    The church clock strikes three.
++  half-past-three:
++    The half strikes. Half past three.
++  four-oclock:
++    The church clock strikes four. An hour to go.
++  half-past-four:
++    The half strikes. Half past four, and the rain is easing.
++  ten-to-five:
++    You can hear an engine being started on the far side of the river. It is ten to five.
++  oven-bell:
++    The oven bell goes, all through the building. There is a batch ready to draw.
++  oven-smell:
++    There is a smell of crust going too far. Whatever is in the oven has about five minutes.
++  batch-burns:
++    Too late. You smell it from wherever you are. Magda rakes out the black loaves without a word, cuts the same again, and slides it in.
++  still-pale:
++    You look through the peephole. They are as pale as you are. They want longer.
++  need-the-peel:
++    They are at the back of a very hot oven, and you like your hands. You want the long peel for that.
++  tray-drawn:
++    You run the peel in, find the edge, and draw {the tray} out on to your arm.
++  baked-once:
++    That has been baked. Twice would not improve it.
++  not-raw:
++    That is still dough. Nobody ordered dough.
++  oven-loaded:
++    You slide it off the peel to the back of the oven, shut the door, and wind the bell.
++  tray-on-van:
++    The tray clicks home in the racking.
++  not-while-turning:
++    Not while it is turning. It would have your arm.
++  button-dead:
++    The button clicks. Nothing else does. There is no power to it.
++  already-turning:
++    It is already turning.
++  motor-hums:
++    The motor hums to itself. The lever is in the middle, driving nothing.
++  nothing-more:
++    There is nothing more to unwind.
++  green-pressed:
++    You press the green button.
++  red-pressed:
++    You press the red button, and the hook coasts to a stop.
++  already-stopped:
++    It is already stopped.
++  leave-it-mixing:
++    That is tonight's rye. You leave it be.
++  fuse-blows:
++    The mixer gives one grunt, strains against whatever is wound round the hook, and dies with a bang from somewhere beyond the stairs. That was the breaker.
++  keys-come-up:
++    The hook shudders and begins to walk backwards. The dough comes off it in a long grey rope, and out of the rope, one after another, come the keys. The bunch drops on the wet floor at your feet. They are Len's.
++  mixer-runs:
++    The hook takes hold and the whole machine settles to a thump you can feel in your teeth.
++  rye-begun:
++    From along the passage Magda shouts, "I'm coming. Don't touch it."
++  rye-proved:
++    Curtis puts his head round the door. "Rye's proved," he says. "It's on the rack next to him."
++  only-aprons:
++    You could compare two aprons. That would tell you something.
++  same-apron:
++    It is exactly like itself.
++  aprons-match:
++    You hold them side by side under the light. The same coarse grey flour is on both. That is rye, and rye is only kept in the loft, and the loft is locked. They were both up there tonight, or she has carried him.
++  aprons-differ:
++    You hold them side by side. One flour is fine and white and the other is not, or they are both plain white like everything else in here. They do not tell you anything about the loft.
++  peg-line:
++    There is {the apron}.
++  you-say-it:
++    You say it out loud.
++  cannot-accuse:
++    That did not kill anybody.
++  you-lean:
++    You lean on him.
++  cannot-press:
++    That would do no good.
++  get-in-first:
++    You would have to be in the cab.
++  not-without-bread:
++    Not without all three trays. The bread goes out.
++  last-stop:
++    Magda comes out across the bay in her good coat, and gets up beside you without being asked. You do the whole round together. She knows every doorstep. At the last one she stands a minute with a warm loaf in her arms, and gives it to the woman, and asks after her knee.
++
++    Then you drive down to the bridge. The water has gone from it. "Here'll do," says Magda, at the police station, and she squeezes your arm with a hand that has stopped shaking. "You've a good way with a tray," she says.
++
++    The bread was on time.
++  wrong-man:
++    You take the bread out, and it is good bread, and it is on time. When you get back there is a police car in the yard. They have asked everybody what they know, and there was only one who would not say. Curtis looks at you out of the back window as they drive him away. He has not said whose secret it was. He promised.
++  cold-oven:
++    The third batch comes out black. Magda looks at it for a while, and then she turns off the burners. "That's the flour done," she says. You have never before heard the oven tick as it cools.
++  five-oclock:
++    The church clock strikes five. There are headlamps in the yard, and wet capes, and loud kind voices asking everybody to stay where they are. The bread is not on its way. Nobody has had time to say anything the way it ought to be said, and now it will be said in a room with a tape recorder in it.
+--- compiler
+aprons.chord:14:3 error [parse.unterminated-block] [aprons.chord] Missing `end on` for the block opened at line 12.
+aprons.chord:14:3 error [analysis.import-fragment-content] [aprons.chord] This import's fragment did not parse into complete declarations.
+e012-death-on-the-night-shift.story:44:56 error [analysis.unknown-entity] No entity named `on the peg rail`.
+verbs.chord:38:27 error [analysis.unknown-value] `other` is not a state or a known trait.
+aprons.chord:12:3 error [analysis.head-actor] `on Len Garside` — `Len` cannot act; a head names the player or a character (`a person`): `on the player Garside`.
+curtis.chord:71:9 error [analysis.duplicate-topic] "the goalkeeper" is already declared in this table (line 71) — aliases included, a topic answers in one place.
+benny.chord:53:9 error [analysis.duplicate-topic] "the rye" is already declared in this table (line 53) — aliases included, a topic answers in one place.
+benny.chord:56:9 error [analysis.duplicate-topic] "smell" is already declared in this table (line 56) — aliases included, a topic answers in one place.
+benny.chord:56:9 error [analysis.duplicate-topic] "smells" is already declared in this table (line 56) — aliases included, a topic answers in one place.
+shireen.chord:78:5 error [analysis.phrase-overlap] `shireen-who-alone` (line 77) and `shireen-who-knows` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+verbs.chord:23:1 error [analysis.repeats-standard-grammar] `press :witness` is already the standard `pushing` grammar, so this action would take that command from it. To give a thing its own response, write `on the player pushing` in that thing's block or its trait's. To add new wording, use `extend action pushing`. To replace the standard action, first remove its shape with `remove from action pushing`.
+upstairs.chord:40:5 error [analysis.know-not-character] `driver` cannot know a topic: only a person with a character line (`mood`, `knows`, `feels`, a goal) keeps knowledge. Add one to that block, e.g. `mood calm`.
+compose: e012-death-on-the-night-shift.story failed the load-time gates (12 error(s))
+
+=== compile 2 — exit 1
+--- changed
+@@ -44,3 +44,3 @@
+ define condition van-tray: it is a batch and it is in the van
+-define condition hung-apron: it is a floured and it is on the peg rail
++define condition hung-apron: it is a floured and it is in the peg rail
+ 
+@@ -106,8 +106,11 @@
+ 
+-define trait rye-dusted
++define trait loft-rye-on-his
+ end trait
+ 
++define trait loft-rye-on-hers
++end trait
++
+ create Len's apron
+-  a thing, singular of Len's aprons, floured, rye-dusted
+-  on Len Garside
++  a thing, singular of Len's aprons, floured, loft-rye-on-his
++  in Len Garside
+ 
+@@ -116,3 +119,3 @@
+ create Magda's apron
+-  a thing, singular of Magda's aprons, floured, rye-dusted
++  a thing, singular of Magda's aprons, floured, loft-rye-on-hers
+   in the laundry basket
+@@ -205,6 +208,6 @@
+     phrase benny-thump-tonight when Old Benny knows thump-tonight
+-  about "the sacks", "the van", "the green van", "rye", "the rye":
++  about "the sacks", "the van", "the green van", "rye":
+     phrase benny-sacks when not Old Benny knows sacks-tuesday
+     phrase benny-sacks-tuesday when Old Benny knows sacks-tuesday
+-  about "the smell", "the smells", "smell", "smells", "baking":
++  about "smell", "baking":
+     phrase benny-on-smells
+@@ -264,3 +267,3 @@
+ create Curtis
+-  a person, proper, accusable, pressable, loyal
++  a person, proper, accusable, loyal
+   pronouns he
+@@ -294,6 +297,6 @@
+ 
+-  after the player pressing
++  on the player pushing
+     set Curtis's wariness to 8
+     phrase curtis-shuts
+-  end after
++  end on
+ 
+@@ -331,3 +334,3 @@
+     phrase curtis-has-told when Curtis is spoken
+-  about "football", "the match", "goalkeeper", "the goalkeeper", "work", "bread":
++  about "football", "the match", "goalkeeper", "work", "bread":
+     refuse when Curtis's wariness is at least 1: curtis-silent
+@@ -1098,3 +1101,3 @@
+   about "who is here", "the building", "tonight", "who":
+-    phrase shireen-who-alone when not Shireen knows lens-death and not Shireen knows curtis-blamed
++    phrase shireen-who-alone when not (Shireen knows lens-death or Shireen knows curtis-blamed)
+     phrase shireen-who-knows when Shireen knows lens-death or Shireen knows curtis-blamed
+@@ -1185,6 +1188,2 @@
+ 
+-  after the player examining
+-    make the driver know the-fiddle, witnessed, certain
+-  end after
+-
+ create the Loft Stairs
+@@ -1246,16 +1245,2 @@
+ 
+-define trait pressable
+-  on the player pressing
+-    phrase you-lean
+-  end on
+-end trait
+-
+-define action pressing
+-  grammar
+-    press the witness
+-    pressure the witness
+-    lean on the witness
+-  the witness must be visible
+-  otherwise refuse cannot-press
+-
+ define action comparing
+@@ -1267,6 +1252,7 @@
+   the other must be a floured: only-aprons
+-  refuse when the item is the other: same-apron
+-  phrase aprons-match when the item is a rye-dusted and the other is a rye-dusted
+-  phrase aprons-differ when not (the item is a rye-dusted and the other is a rye-dusted)
+-  change Magda's apron to matched when the item is a rye-dusted and the other is a rye-dusted
++  refuse when the item is a loft-rye-on-his and the other is a loft-rye-on-his: same-apron
++  refuse when the item is a loft-rye-on-hers and the other is a loft-rye-on-hers: same-apron
++  phrase aprons-match when (the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his)
++  phrase aprons-differ when not ((the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his))
++  change Magda's apron to matched when (the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his)
+ 
+@@ -1297,2 +1283,7 @@
+ 
++extend action pushing
++  grammar
++    pressure the target
++    lean on the target
++
+ :::: words.chord
+@@ -1405,6 +1396,2 @@
+     That did not kill anybody.
+-  you-lean:
+-    You lean on him.
+-  cannot-press:
+-    That would do no good.
+   get-in-first:
+--- compiler
+shireen.chord:78:5 error [analysis.phrase-overlap] `shireen-who-alone` (line 77) and `shireen-who-knows` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+aprons.chord:15:3 error [analysis.trait-not-declared] Trait `in len garside` is not declared (`define trait in len garside`) and is not a v1 adjective.
+compose: e012-death-on-the-night-shift.story failed the load-time gates (2 error(s))
+
+=== compile 3 — exit 0
+--- changed
+@@ -42,2 +42,4 @@
+ 
++define condition told-who-is-here: Shireen knows lens-death or Shireen knows curtis-blamed
++
+ define condition still-to-load: it is a batch and it is not in the van
+@@ -114,3 +116,3 @@
+   a thing, singular of Len's aprons, floured, loft-rye-on-his
+-  in Len Garside
++  on the foreman
+ 
+@@ -1018,7 +1020,7 @@
+ 
+-create Len Garside aka len, foreman, body
+-  a supporter, singular of Len Garsides, scenery, proper
++create the foreman aka len garside, len, garside, body
++  a supporter, singular, scenery
+   in the Proving Room
+ 
+-  Fifty, heavy, and dead some hours. The back of his head is broken, but there is no blood on the tiles under it. He did not die in here. Somebody carried him in, and took trouble over it.
++  Len Garside, fifty, heavy, and dead some hours. The back of his head is broken, but there is no blood on the tiles under it. He did not die in here. Somebody carried him in, and took trouble over it.
+ 
+@@ -1101,4 +1103,4 @@
+   about "who is here", "the building", "tonight", "who":
+-    phrase shireen-who-alone when not (Shireen knows lens-death or Shireen knows curtis-blamed)
+-    phrase shireen-who-knows when Shireen knows lens-death or Shireen knows curtis-blamed
++    phrase shireen-who-alone when not told-who-is-here
++    phrase shireen-who-knows when told-who-is-here
+   about "magda":
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 4 — exit 0
+--- changed
+@@ -45,2 +45,4 @@
+ define condition still-to-load: it is a batch and it is not in the van
++define condition oven-load: it is a batch and it is in the oven
++define condition just-drawn: the oven is not cold and no oven-load
+ define condition van-tray: it is a batch and it is in the van
+@@ -115,3 +117,3 @@
+ create Len's apron
+-  a thing, singular of Len's aprons, floured, loft-rye-on-his
++  a thing, singular of Len's aprons, proper, floured, loft-rye-on-his
+   on the foreman
+@@ -121,3 +123,3 @@
+ create Magda's apron
+-  a thing, singular of Magda's aprons, floured, loft-rye-on-hers
++  a thing, singular of Magda's aprons, proper, floured, loft-rye-on-hers
+   in the laundry basket
+@@ -128,3 +130,3 @@
+ create Curtis's apron
+-  a thing, singular of Curtis's aprons, floured
++  a thing, singular of Curtis's aprons, proper, floured
+   on the peg rail
+@@ -134,3 +136,3 @@
+ create Benny's apron
+-  a thing, singular of Benny's aprons, floured
++  a thing, singular of Benny's aprons, proper, floured
+   on the peg rail
+@@ -789,7 +791,10 @@
+     refuse when the driver's emptiness is at least 120: hands-shake
+-    phrase tray-drawn with tray = it when it is in the oven
+-    change the oven to cold when it is in the oven
+-    change it to baked when it is in the oven
+   end on
+ 
++  after the player taking
++    phrase tray-drawn when just-drawn
++    change it to baked when just-drawn
++    change the oven to cold when just-drawn
++  end after
++
+   on the player inserting
+@@ -1347,3 +1352,3 @@
+   tray-drawn:
+-    You run the peel in, find the edge, and draw {the tray} out on to your arm.
++    You run the peel in, find the edge, and bring it out on to your arm, hot as a stove lid.
+   baked-once:
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 5 — exit 0
+--- changed
+@@ -48,3 +48,2 @@
+ define condition van-tray: it is a batch and it is in the van
+-define condition hung-apron: it is a floured and it is in the peg rail
+ 
+@@ -75,2 +74,9 @@
+ 
++  after the player examining
++    phrase none-ticked when no van-tray
++    each van-tray
++      phrase ticked-off with tray = the match
++    end each
++  end after
++
+   phrase detail while Old Benny is sorted:
+@@ -146,8 +152,2 @@
+   Six pegs with names over them. Nobody has taken down the names of the ones who left.
+-
+-  after the player examining
+-    each hung-apron
+-      phrase peg-line with apron = the match
+-    end each
+-  end after
+ 
+@@ -163,3 +163,3 @@
+ create Old Benny aka benny
+-  a person, proper, accusable, patrol with route [the Back Stairs Foot, the Canteen, the Flour Store]
++  a person, proper, accusable, patrol with route [the Back Stairs Foot, the Canteen, the Back Stairs Foot, the Flour Store]
+   pronouns he
+@@ -397,9 +397,2 @@
+ 
+-  after the player examining
+-    phrase van-bare when no van-tray
+-    each van-tray
+-      phrase van-line with tray = the match
+-    end each
+-  end after
+-
+ create the shutter aka rain
+@@ -1318,3 +1311,3 @@
+   sandwich-eaten:
+-    You eat it in four bites, standing up. The shake goes out of your hands.
++    You eat it in four bites, standing up. You feel the better for it.
+   bun-too-hard:
+@@ -1323,6 +1316,6 @@
+     Benny made it for whoever is next. You have a feeling that is not you.
+-  van-bare:
+-    The racks are empty.
+-  van-line:
+-    On the racking is {the tray}.
++  none-ticked:
++    Nothing on the round is ticked off yet.
++  ticked-off:
++    There is a tick against {the tray}.
+   clock-face:
+@@ -1394,7 +1387,5 @@
+   aprons-match:
+-    You hold them side by side under the light. The same coarse grey flour is on both. That is rye, and rye is only kept in the loft, and the loft is locked. They were both up there tonight, or she has carried him.
++    You hold them side by side under the light. The same coarse grey flour is on both. That is rye, and rye is only kept in the loft, and the loft is locked. Either two people went up there tonight, or one of them has carried the other.
+   aprons-differ:
+     You hold them side by side. One flour is fine and white and the other is not, or they are both plain white like everything else in here. They do not tell you anything about the loft.
+-  peg-line:
+-    There is {the apron}.
+   you-say-it:
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 6 — exit 0
+--- changed
+@@ -163,3 +163,3 @@
+ create Old Benny aka benny
+-  a person, proper, accusable, patrol with route [the Back Stairs Foot, the Canteen, the Back Stairs Foot, the Flour Store]
++  a person, proper, accusable
+   pronouns he
+@@ -169,2 +169,3 @@
+   states: muddled, sorted
++  counter rounds
+ 
+@@ -172,2 +173,12 @@
+ 
++  on every turn while not Old Benny is here
++    raise Old Benny's rounds by 1
++    move Old Benny to the Canteen when Old Benny's rounds is 6
++    move Old Benny to the Back Stairs Foot when Old Benny's rounds is 12
++    move Old Benny to the Flour Store when Old Benny's rounds is 18
++    move Old Benny to the Back Stairs Foot when Old Benny's rounds is 24
++    set Old Benny's rounds to 0 when Old Benny's rounds is 24
++    phrase benny-comes-in when Old Benny is here
++  end on
++
+   on the player showing the currant bun
+@@ -228,2 +239,4 @@
+ define phrases en-US
++  benny-comes-in:
++    Old Benny comes in behind his broom.
+   benny-hello:
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 7 — exit 0
+--- changed
+@@ -35,2 +35,12 @@
+     set the oven's minutes to 0 when the oven's minutes is at least 35
++  end on
++
++  on every turn while not Old Benny is here
++    raise Old Benny's rounds by 1
++    move Old Benny to the Canteen when Old Benny's rounds is 6
++    move Old Benny to the Back Stairs Foot when Old Benny's rounds is 12
++    move Old Benny to the Flour Store when Old Benny's rounds is 18
++    move Old Benny to the Back Stairs Foot when Old Benny's rounds is 24
++    set Old Benny's rounds to 0 when Old Benny's rounds is 24
++    phrase benny-comes-in when Old Benny is here
+   end on
+@@ -172,12 +182,2 @@
+   Benny Tranter, thirty-one years on nights, with a broom he made the handle for. His memory is short these days, and he knows it. What you talk to him about will not stay long.
+-
+-  on every turn while not Old Benny is here
+-    raise Old Benny's rounds by 1
+-    move Old Benny to the Canteen when Old Benny's rounds is 6
+-    move Old Benny to the Back Stairs Foot when Old Benny's rounds is 12
+-    move Old Benny to the Flour Store when Old Benny's rounds is 18
+-    move Old Benny to the Back Stairs Foot when Old Benny's rounds is 24
+-    set Old Benny's rounds to 0 when Old Benny's rounds is 24
+-    phrase benny-comes-in when Old Benny is here
+-  end on
+ 
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 8 — exit 0
+--- changed
+@@ -18,7 +18,7 @@
+ 
+-  on every turn
++  on every turn while the driver is fasting
+     raise the driver's emptiness by 1
+-    phrase feeling-peckish when the driver's emptiness is 50
+-    phrase feeling-hungry when the driver's emptiness is 90
+-    phrase feeling-shaky when the driver's emptiness is 120
++    phrase feeling-peckish when the driver's emptiness is 40
++    phrase feeling-hungry when the driver's emptiness is 70
++    phrase feeling-shaky when the driver's emptiness is 95
+   end on
+@@ -75,2 +75,3 @@
+   carries the docket
++  states: fasting, fed
+   counter emptiness
+@@ -436,2 +437,3 @@
+     set the driver's emptiness to 0
++    change the driver to fed
+     phrase sandwich-eaten
+@@ -796,3 +798,3 @@
+     refuse when it is in the oven and not the player has the long peel: need-the-peel
+-    refuse when the driver's emptiness is at least 120: hands-shake
++    refuse when the driver's emptiness is at least 95: hands-shake
+   end on
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 9 — exit 0
+--- changed
+@@ -31,4 +31,4 @@
+     raise the oven's burnt by 1 when the oven's minutes is at least 35
++    phrase batch-burns when the oven's minutes is at least 35 and the oven's burnt is less than 3
+     lose cold-oven when the oven's burnt is at least 3
+-    phrase batch-burns when the oven's minutes is at least 35
+     change the oven to baking when the oven's minutes is at least 35
+@@ -402,3 +402,3 @@
+ 
+-  Your van stands backed up to the bay with its rear doors open and its racks bare. Rain comes in under the shutter. The dispatch room is north, the yard is out to the south, and the cab is dry if you want to get in.
++  Your van stands backed up to the bay with its rear doors open. Rain comes in under the shutter. The dispatch room is north, the yard is out to the south, and the cab is dry if you want to get in.
+ 
+@@ -1025,3 +1025,3 @@
+ 
+-  Racks, steam, and a heat like a held breath. Len Garside lies along the back wall under the cobs, with his hands folded. Somebody folded them. The oven is east and the mixing room is north.
++  Racks, steam, and a heat like a held breath. Len Garside lies along the back wall behind the racks, with his hands folded. Somebody folded them. The oven is east and the mixing room is north.
+ 
+@@ -1420,3 +1420,3 @@
+   wrong-man:
+-    You take the bread out, and it is good bread, and it is on time. When you get back there is a police car in the yard. They have asked everybody what they know, and there was only one who would not say. Curtis looks at you out of the back window as they drive him away. He has not said whose secret it was. He promised.
++    You take the bread out, and it is good bread, and it is on time. When you get back there is a police car in the yard. They have asked everybody what they know, and they did not like the look of the one who had been keeping something back. Curtis watches you out of the rear window as they drive him away. Magda stands at the bay door with her hands in her apron. Neither of you says anything, and then it is too late to.
+   cold-oven:
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 10 — exit 1
+--- changed
+@@ -221,4 +221,4 @@
+   about "the thump", "the noise", "the sack bay", "len", "len garside", "the foreman":
+-    phrase benny-thump when not asked again and not Old Benny knows thump-tonight
+-    phrase benny-asked-already when asked again and not Old Benny knows thump-tonight
++    phrase benny-thump when (not asked again or the thump is stale) and not Old Benny knows thump-tonight
++    phrase benny-asked-already when asked again and the thump is not stale and not Old Benny knows thump-tonight
+     phrase benny-thump-tonight when Old Benny knows thump-tonight
+@@ -921,2 +921,6 @@
+     It is thumping round with tonight's rye in it.
++
++  on the player switching_on
++    refuse use-the-buttons
++  end on
+ 
+@@ -939,2 +943,6 @@
+     refuse when the dough mixer is mixing: not-while-turning
++  end on
++
++  on the player pulling, pushing
++    refuse three-notches
+   end on
+@@ -1369,2 +1377,6 @@
+     The tray clicks home in the racking.
++  three-notches:
++    It has three notches. You can set it to forward, middle or reverse.
++  use-the-buttons:
++    There is a green button for that, and a red one for when you wish you hadn't.
+   not-while-turning:
+--- compiler
+benny.chord:52:5 error [analysis.phrase-overlap] `benny-thump` (line 51) and `benny-asked-already` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+compose: e012-death-on-the-night-shift.story failed the load-time gates (1 error(s))
+
+=== compile 11 — exit 0
+--- changed
+@@ -221,3 +221,4 @@
+   about "the thump", "the noise", "the sack bay", "len", "len garside", "the foreman":
+-    phrase benny-thump when (not asked again or the thump is stale) and not Old Benny knows thump-tonight
++    phrase benny-thump when not asked again and not Old Benny knows thump-tonight
++    phrase benny-thump when asked again and the thump is stale and not Old Benny knows thump-tonight
+     phrase benny-asked-already when asked again and the thump is not stale and not Old Benny knows thump-tonight
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 12 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 13 — exit 0
+--- changed
+@@ -945,3 +945,15 @@
+   end on
++
++  after the player setting to forward
++    change the lever to forward
++  end after
++
++  after the player setting to middle
++    change the lever to middle
++  end after
+ 
++  after the player setting to reverse
++    change the lever to reverse
++  end after
++
+   on the player pulling, pushing
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 14 — exit 0
+--- changed
+@@ -47,2 +47,6 @@
+ 
++  on every turn while Old Benny is here and not Old Benny remembers the driver
++    phrase benny-new-face
++  end on
++
+ ## The case against Magda needs all three: what fell, whose apron, and who
+@@ -207,2 +211,10 @@
+ 
++  on the player talking
++    select stopping
++      phrase benny-hello
++    or
++      phrase benny-knows-you
++    end select
++  end on
++
+   on the player asking
+@@ -211,10 +223,2 @@
+ 
+-define greetings for Old Benny
+-  first time:
+-    phrase benny-hello
+-  on return:
+-    phrase benny-knows-you when Old Benny remembers the driver
+-    phrase benny-new-face when not Old Benny remembers the driver
+-end greetings
+-
+ define topics for Old Benny
+@@ -248,3 +252,3 @@
+   benny-new-face:
+-    Benny looks at you politely. "Now then. Are you the new driver?" he says. You have been the driver for six years.
++    Benny looks up at you politely. "Are you the new driver?" he says. You have been the driver for six years.
+   benny-shrugs:
+@@ -327,2 +331,10 @@
+ 
++  on the player talking
++    select stopping
++      phrase curtis-hello
++    or
++      phrase curtis-again
++    end select
++  end on
++
+   on the player asking
+@@ -331,9 +343,2 @@
+ 
+-define greetings for Curtis
+-  first time:
+-    phrase curtis-hello
+-  on return:
+-    phrase curtis-again
+-end greetings
+-
+ define topics for Curtis
+@@ -712,2 +717,10 @@
+   end after
++
++  on the player talking
++    select stopping
++      phrase magda-hello
++    or
++      phrase magda-again
++    end select
++  end on
+ 
+@@ -717,9 +730,2 @@
+ 
+-define greetings for Magda
+-  first time:
+-    phrase magda-hello
+-  on return:
+-    phrase magda-again
+-end greetings
+-
+ define topics for Magda
+@@ -1099,2 +1105,10 @@
+   end after
++
++  on the player talking
++    select stopping
++      phrase shireen-hello
++    or
++      phrase shireen-again
++    end select
++  end on
+ 
+@@ -1114,9 +1128,2 @@
+ 
+-define greetings for Shireen
+-  first time:
+-    phrase shireen-hello
+-  on return:
+-    phrase shireen-again
+-end greetings
+-
+ define topics for Shireen
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 15 — exit 0
+--- changed
+@@ -185,2 +185,3 @@
+   counter rounds
++  counter lull starts 12
+ 
+@@ -211,2 +212,6 @@
+ 
++  on every turn
++    raise Old Benny's lull by 1
++  end on
++
+   on the player talking
+@@ -225,6 +230,6 @@
+   about "the thump", "the noise", "the sack bay", "len", "len garside", "the foreman":
+-    phrase benny-thump when not asked again and not Old Benny knows thump-tonight
+-    phrase benny-thump when asked again and the thump is stale and not Old Benny knows thump-tonight
+-    phrase benny-asked-already when asked again and the thump is not stale and not Old Benny knows thump-tonight
++    phrase benny-thump when Old Benny's lull is at least 12 and not Old Benny knows thump-tonight
++    phrase benny-asked-already when Old Benny's lull is less than 12 and not Old Benny knows thump-tonight
+     phrase benny-thump-tonight when Old Benny knows thump-tonight
++    set Old Benny's lull to 0
+   about "the sacks", "the van", "the green van", "rye":
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)
+
+=== compile 16 — exit 0
+--- changed
+@@ -465,3 +465,3 @@
+ 
+-create the tyre marks aka marks, tracks
++create the tyre marks aka marks, tracks, gatepost, green paint
+   a thing, plural of tyre mark, scenery
+@@ -494,3 +494,3 @@
+ 
+-create the river aka water, bridge, terraces, hill
++create the river aka water, bridge, terraces, hill, blue light
+   a thing, singular of rivers, scenery
+@@ -540,3 +540,4 @@
+   on the player examining
+-    phrase clock-face with hour = the wall clock's hour with minute = the wall clock's minute
++    phrase clock-face with hour = the wall clock's hour with minute = the wall clock's minute when the wall clock's minute is at least 1
++    phrase clock-on-the-hour with hour = the wall clock's hour when the wall clock's minute is 0
+   end on
+@@ -579,3 +580,3 @@
+ 
+-create the tea urn aka urn, tables
++create the tea urn aka urn, table
+   a thing, singular, scenery
+@@ -601,3 +602,3 @@
+ 
+-create the lockers aka locker
++create the lockers aka calendar
+   a thing, plural, scenery
+@@ -650,3 +651,3 @@
+ 
+-create the scales
++create the scales aka set of scales
+   a thing, plural of scale, scenery
+@@ -1079,3 +1080,3 @@
+ 
+-create the flour ledger aka ledger, adding machine, lamp, gas fire
++create the flour ledger aka ledger, adding machine, lamp, gas fire, desks
+   a thing, singular, scenery, readable
+@@ -1224,3 +1225,3 @@
+ 
+-create the desk aka filing cabinet, cabinet, window
++create the desk aka filing cabinet, cabinet, window, chair
+   a supporter, singular, scenery
+@@ -1258,3 +1259,3 @@
+ 
+-create the rye sacks aka sacks, rye flour
++create the rye sacks aka sacks, rye flour, hanging scale
+   a thing, plural of rye sack, scenery
+@@ -1370,2 +1371,4 @@
+     It is {number:minute} minutes past {number:hour}.
++  clock-on-the-hour:
++    It is {number:hour} o'clock.
+   half-past-two:
+--- compiler
+compose: Chord 4.5.0 — e012-death-on-the-night-shift.story is gate-clean (--check: IR not emitted)

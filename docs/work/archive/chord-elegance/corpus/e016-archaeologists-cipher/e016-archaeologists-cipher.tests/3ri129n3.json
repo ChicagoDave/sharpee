@@ -1,0 +1,270 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "post rider is in the courtyard"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "On the drawing table"
+        ]
+      },
+      "command": "look",
+      "id": "53verupl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the sedge, the vulture and the swallow"
+        ]
+      },
+      "command": "x tracing",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing in between"
+        ]
+      },
+      "command": "x swallow",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "command": "take pen",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You could not say why"
+        ]
+      },
+      "command": "mark swallow",
+      "id": "62ym6u2a",
+      "type": "turn"
+    },
+    {
+      "command": "take tracing",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "inventory",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "4 piastres"
+        ]
+      },
+      "command": "x purse",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "iron bed"
+        ]
+      },
+      "command": "south",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "somebody will write it for him"
+        ]
+      },
+      "command": "read note",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "square of hard blue sky"
+        ]
+      },
+      "command": "east",
+      "id": "42873tft",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody has it"
+        ]
+      },
+      "command": "talk to girgis",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "faster than she looks"
+        ]
+      },
+      "command": "ask girgis about donkey",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "command": "ask girgis about telegram",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "waiting for a joke"
+        ]
+      },
+      "command": "ask girgis about dunmore",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I do not read them"
+        ]
+      },
+      "command": "ask girgis about cheese",
+      "id": "16h2jxda",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x view",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "arranged around the Professor"
+        ]
+      },
+      "command": "east",
+      "id": "15gk6d5d",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "My dear fellow"
+        ]
+      },
+      "command": "talk to wick",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "page forty"
+        ]
+      },
+      "command": "ask wick about grammar",
+      "id": "4fwpwkqf",
+      "type": "turn"
+    },
+    {
+      "command": "x telegram",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "he would only write another"
+        ]
+      },
+      "command": "take telegram",
+      "id": "5lf1gerw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You will want that yourself"
+        ]
+      },
+      "command": "give purse to wick",
+      "id": "65fxsutn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What marks"
+        ]
+      },
+      "command": "ask wick about tool marks",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Leave it as it is"
+        ]
+      },
+      "command": "show tracing to wick",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "command": "ask wick about queen",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

@@ -1,0 +1,8 @@
+(* A small language, for the tests of forms.mjs. *)
+WORD       = letter { letter } ;
+story-file = { create | statement } ;
+create     = "create" WORD NL ;
+bell-line  = "bell" WORD NL ;
+statement  = "ring" WORD [ "twice" ] NL
+           | ( "raise" | "lower" ) WORD NL
+           | bell-line ;

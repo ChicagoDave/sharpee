@@ -1,0 +1,178 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "let the bucket down"
+        ]
+      },
+      "command": "fill kettle",
+      "id": "6dceogh0",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "told it to a horse"
+        ]
+      },
+      "command": "ask josiah about news",
+      "id": "fboloztp",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Josiah by the arm"
+        ]
+      },
+      "command": "north",
+      "id": "1zphbu3t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Hester Cole gives a small shake of the head"
+        ]
+      },
+      "command": "ask hester about secret",
+      "id": "47hfswm9",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He took that coat off a dead boy"
+        ]
+      },
+      "command": "ask hester about secret",
+      "id": "29e1dkmz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It still weighs"
+        ]
+      },
+      "command": "ask hester about telling",
+      "id": "2qko8p6j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not to be moved nor hindered"
+        ]
+      },
+      "command": "read pass",
+      "id": "4igqjft2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lets go of the arm"
+        ],
+        "states": [
+          "Josiah is passed"
+        ]
+      },
+      "command": "give pass to strake",
+      "id": "5vblyqiv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "between the wool and the lining"
+        ]
+      },
+      "command": "search coat",
+      "id": "3rglqcdr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the left one, in the cold"
+        ]
+      },
+      "command": "read letter",
+      "id": "5rlw5s3u",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "three long strips"
+        ]
+      },
+      "command": "cut willow",
+      "id": "4qgi8psm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does nothing"
+        ]
+      },
+      "command": "put bark in kettle",
+      "id": "1fpum2e0",
+      "type": "turn"
+    }
+  ],
+  "id": "oyqd4tgj",
+  "ordinal": 0,
+  "parent": "5qk6crc0"
+}

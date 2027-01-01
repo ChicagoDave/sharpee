@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Robin Vale.location = Statue's Palm"
+        ]
+      },
+      "command": "jump",
+      "id": "64g06hoz",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "cn0tyk3h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask judge about protest",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask judge about mercy",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "No gifts to the bench"
+        ]
+      },
+      "command": "give wrench to judge",
+      "id": "40zd2w9p",
+      "type": "turn"
+    }
+  ],
+  "id": "65vutxvg",
+  "ordinal": 0,
+  "parent": "2tjtw9vr"
+}

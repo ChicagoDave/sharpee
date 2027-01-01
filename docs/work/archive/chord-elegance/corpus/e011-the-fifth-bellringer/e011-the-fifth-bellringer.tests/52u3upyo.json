@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "box pews"
+        ]
+      },
+      "command": "north",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    }
+  ],
+  "id": "52u3upyo",
+  "ordinal": 0,
+  "parent": "1qb4frgc"
+}

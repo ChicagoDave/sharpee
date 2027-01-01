@@ -1,0 +1,79 @@
+{
+  "cards": [
+    {
+      "command": "drop rod",
+      "id": "68s1wawn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Forgive you for what?\""
+        ],
+        "states": [
+          "Hepu is bitter"
+        ]
+      },
+      "command": "ask hepu for forgiveness",
+      "id": "a92d2dxx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"You taxed it.\""
+        ],
+        "states": [
+          "Hepu is cold"
+        ]
+      },
+      "command": "flatter hepu",
+      "id": "2n6410uq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"With what?\""
+        ]
+      },
+      "command": "threaten hepu",
+      "id": "4chvpd5r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"I paid it,\""
+        ]
+      },
+      "command": "ask hepu about oven",
+      "id": "5kw2eanr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It weighs like wet dough"
+        ]
+      },
+      "command": "ask hepu about hatred",
+      "id": "1o9nikil",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You will have to say it to somebody"
+        ]
+      },
+      "command": "confess",
+      "id": "3mcpilnp",
+      "type": "turn"
+    }
+  ],
+  "id": "3ku62f0x",
+  "ordinal": 1,
+  "parent": "298l66pk"
+}

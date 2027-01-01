@@ -1012,6 +1012,10 @@ create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet 
                                                               lines: person blocks only
                                                               (analysis.character-line-
                                                               person-only) *)
+             | remembers-line                              (* ADR-418; person blocks
+                                                              only (analysis.memory-not-
+                                                              person), no character model
+                                                              needed *)
              | spreads-line
              | resists-line
              | interrupts-line                             (* ADR-421 D3; person blocks
@@ -1089,6 +1093,21 @@ knows-line   = "knows" name { "," WORD } NL ;              (* D3: a valueless to
                                                               (ADR-318 D4). A source
                                                               is required (analysis.
                                                               knows-missing-source) *)
+remembers-line = "remembers" "for" NUMBER ( "turns" | "turn" ) NL
+                                                           (* ADR-418: how long a memory
+                                                              lasts after the thing was
+                                                              last perceived; without the
+                                                              line, for good. A whole
+                                                              number, 1 or more (parse.
+                                                              memory-length); one line
+                                                              (analysis.remembers-
+                                                              duplicate) *)
+               | "remembers" name NL ;                     (* a memory from before the
+                                                              story, of a thing, a person
+                                                              or a room; it never fades.
+                                                              A region is analysis.
+                                                              memory-subject. `for` is
+                                                              read before a name *)
 thinks-line  = "thinks" name "is" name { "," WORD } NL ;   (* D14: a valued belief —
                                                               the fact is a `define
                                                               fact` name, the value one
@@ -1861,7 +1880,9 @@ define-action  = "define" "action" WORD [ "while" condition ] NL action-line* ;
                                                               and `extend action` are
                                                               exempt *)
 action-line    = "grammar" NL >>> { pattern-line }
-               | "the" WORD "must" "be" WORD NL            (* scope constraint (no colon) *)
+               | "the" WORD "must" "be" WORD NL            (* scope constraint (no colon):
+                                                              reachable | visible | held |
+                                                              remembered (ADR-418) *)
                | "the" WORD "takes" "the" "rest" "of" "the" "line" NL
                                                            (* greedy slot → :slot... (D10) *)
                | "the" WORD "is" ( "an" | "a" ) WORD NL    (* typed slot — instrument | topic (D11) *)
@@ -2364,6 +2385,25 @@ statement    = "refuse" phrase-key { param } NL            (* not in `after` bod
                                                               `believes`). Narrates
                                                               nothing. analysis.know-
                                                               not-character *)
+             | "make" name ( "remember" | "forget" )
+               ( "everything" | name ) [ stmt-when ] NL    (* ADR-418: gives a memory or
+                                                              brings it back; or sets it
+                                                              aside. `everything` alone
+                                                              is every memory. The first
+                                                              name is a person
+                                                              (analysis.memory-not-
+                                                              person), the second a thing,
+                                                              a person or a room
+                                                              (analysis.memory-subject).
+                                                              Narrates nothing *)
+             | "make" name
+               ( "remember" "for" NUMBER ( "turns" | "turn" )
+               | ( "stop" | "start" ) "remembering" )
+               [ stmt-when ] NL                            (* ADR-418: each memory lasts
+                                                              that many turns; nothing new
+                                                              goes in; back to the
+                                                              person's own `remembers for`
+                                                              line *)
              | "make" name ( "wear" | "take" "off" ) name
                [ stmt-when ] NL                            (* ADR-325 Amendment W1: a
                                                               put in the `move` family —
@@ -2724,6 +2764,15 @@ predicate    = "is" [ "not" ] ( ( "a" | "an" ) WORD { WORD }   (* is-a: the clas
                                                                   reads its named turn;
                                                                   `is expired` is analysis.
                                                                   timer-is-expired *)
+             | "has" ( "seen" | "examined" ) name             (* ADR-418: the subject is a
+                                                                  person who remembers it, and
+                                                                  saw or examined it. Tried
+                                                                  before `has` name. `has not
+                                                                  seen` is parse.has-not-seen:
+                                                                  `not` goes in front of the
+                                                                  condition *)
+             | "remembers" name                               (* ADR-418: the memory is held
+                                                                  now *)
              | ( "has" | "holds" | "wears" ) name
              | "feels" disposition [ "toward" ] name           (* ADR-310 D13: the subject's
                                                                   disposition toward an
@@ -2759,6 +2808,6 @@ name         = [ ARTICLE ] WORD { WORD } [ NUMBER ] ;      (* a trailing number 
                                                               61` (ADR-360 D1) *)
 ARTICLE      = "the" | "a" | "an" ;
 
-(* Noun phrases stop at: is has holds wears can feels knows was and or then to while with.
+(* Noun phrases stop at: is has holds wears can feels knows remembers was and or then to while with.
    State adjectives (open, closed, locked, unlocked, on, off, worn, lit) are
    the plain `is <value>` predicate — a closed analyzer catalog, not syntax. *)

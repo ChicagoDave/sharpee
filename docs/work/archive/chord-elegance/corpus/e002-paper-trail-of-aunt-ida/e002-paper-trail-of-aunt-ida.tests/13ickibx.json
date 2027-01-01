@@ -1,0 +1,95 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "not guess"
+        ]
+      },
+      "command": "ask tansley about rules",
+      "id": "1ic0cdc2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "completes the hunt"
+        ]
+      },
+      "command": "ask tansley about will",
+      "id": "3xqw7f7x",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in my papers"
+        ]
+      },
+      "command": "ask tansley about bertram",
+      "id": "2gj58su0",
+      "type": "turn"
+    },
+    {
+      "command": "ask tansley about silas",
+      "id": "2opj9sdh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tansley about pell",
+      "id": "4hmet4y6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tansley about lottie",
+      "id": "5tkbq2q0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Thon has asked me"
+        ]
+      },
+      "command": "ask tansley about perry",
+      "id": "44xjzq4m",
+      "type": "turn"
+    },
+    {
+      "command": "ask tansley about ida",
+      "id": "30z1ap4r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tansley about gong",
+      "id": "2w36dixi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tansley about whelks",
+      "id": "5xlgobwe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pin white card under tansley",
+      "id": "39rowc9u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "6ct15yas",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "13ickibx",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

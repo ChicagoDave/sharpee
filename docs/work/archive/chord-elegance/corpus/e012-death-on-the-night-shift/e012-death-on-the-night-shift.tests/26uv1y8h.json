@@ -1,0 +1,64 @@
+{
+  "cards": [
+    {
+      "command": "set lever to reverse",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "come the keys"
+        ],
+        "states": [
+          "the dough mixer is unwinding"
+        ]
+      },
+      "command": "push green button",
+      "id": "69qv81ty",
+      "type": "turn"
+    },
+    {
+      "command": "take keys",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "have your arm"
+        ]
+      },
+      "command": "set lever to forward",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "command": "push red button",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set lever to forward",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the dough mixer is mixing"
+        ]
+      },
+      "command": "push green button",
+      "id": "2lbhr7pc",
+      "type": "turn"
+    }
+  ],
+  "id": "26uv1y8h",
+  "ordinal": 0,
+  "parent": "13poufvn"
+}

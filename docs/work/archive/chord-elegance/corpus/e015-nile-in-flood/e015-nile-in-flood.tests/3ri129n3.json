@@ -1,0 +1,60 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "stopped rising nine days ago"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "command": "look",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take papyrus",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take brush",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You take"
+        ]
+      },
+      "command": "take rod",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "command": "take jar",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open chest",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take commission",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

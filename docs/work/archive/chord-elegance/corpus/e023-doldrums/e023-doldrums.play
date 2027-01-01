@@ -1,0 +1,277 @@
+opening
+  + Nine days ago
+> aft
+  + Quarterdeck
+branch no wind
+  > port 90
+    + There is no wind to steer by
+end branch
+> ask dace about the casks
+  + That is what the book says
+branch a guess #guess-branch
+  > five #guessed
+    + That is a guess
+    = Mr Dace is counting
+end branch
+> ask dace about signing
+  + a number I have not checked
+> down
+> fore
+  + Mother Okoro
+branch her water
+  > take jars
+    + Those are mine
+    = Mother Okoro is stiff
+end branch
+> ask okoro about jars
+  + Will you write them in your book
+branch written down
+  > yes
+    + Spell my name properly
+    = Mother Okoro is stiff
+end branch
+> no
+  + Sit down, Mr Hale
+  = Mother Okoro is trusting
+> aft
+> port
+> take lantern
+> light lantern
+> starboard
+> starboard
+> take log
+> read log
+  + Wind fell away at four bells
+> port
+  + with a small cup
+  = Mother Okoro is unburdened
+branch unannounced
+  > open cabin door
+  > aft
+    + on his knees with his back to you
+  > ask captain about the calm
+    + It is weather
+  > accuse captain
+    + Nobody has asked you for a name
+end branch
+> knock on cabin door
+  + A knee cracks
+> open cabin door
+> aft
+  + You knock. It is a thing I notice
+> ask captain about the calm
+  + there will be rain in it
+> aft
+> take cup
+  + would have it to hand
+> fore
+> fore
+> up
+> fore
+> ask tolly about whistling
+  + flat over his mouth
+> ask tolly about the wind
+  + along one side and then along the other
+branch up top
+  > up
+  > up
+    + the size of a table
+  > look through spyglass
+    + to the southwest
+end branch
+branch the galley
+  > starboard
+    + A black iron stove
+end branch
+branch the poop
+  > aft
+  > up
+    + The highest deck
+end branch
+> fore
+branch the bowsprit
+  > fore
+    + astride the root
+end branch
+> down
+  + Forecastle
+branch pratt on luck
+  > ask pratt about luck
+    + something answers
+  > z
+    + played cards with us
+  > z
+    + what they did with Jonah
+  > z
+    + The men can think
+  > ask pratt about luck
+    + say things twice
+end branch
+> aft
+> take mallet
+> take hose
+> fore
+> up
+> aft
+> down
+> down
+> aft
+  + Water Tier
+> strike anchor cask
+  + It thuds
+> strike crown cask
+  + It rings
+> strike star cask
+  + It rings
+> strike hand cask
+  + It thuds
+> strike thistle cask
+  + It rings
+> strike moon cask
+  + It rings
+> strike rose cask
+  + It thuds
+> strike bell cask
+  + It rings
+  = the bell cask is chalked
+> take wax
+  + a church candle
+branch the well
+  > fore
+  > fore
+    + the foot of the pump
+end branch
+> z
+> z
+> ask dace about the casks
+  + How many ring hollow
+branch the wrong number
+  > three #three-hollow
+    + Go and strike them again
+end branch
+> five #five-hollow
+  + I must hear it for myself
+  = Mr Dace is checking
+> fore
+> up
+> up
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> plead with pratt
+  + They are all only something
+branch the men wait
+  > threaten pratt #threatened
+    + You have not helped him
+  > show log to pratt
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z #boy-lost
+    + It is a small splash
+    ! boy-overboard
+end branch
+> show tally book to pratt
+  + A curse does not pull a bung
+> show tally book to pratt
+  + I have seen that
+> show log to pratt #boy-safe
+  + Pratt opens his hand
+  = the story is searching
+> accuse pratt #accuse-pratt
+  + a shipmate's water
+> accuse okoro
+  + Look at my corks
+> aft
+> z
+> accuse captain #accused-aloud
+  + say anything else on an open deck
+> z
+> z
+> z
+> z
+> z
+> down
+> knock on cabin door
+> aft
+  + You knock
+> accuse captain #confession
+  + She was four
+  = the story is confessed
+> fore
+> up
+> fore
+> down
+> unlock locker door with brass key
+> open locker door
+> fore
+> take awning
+> aft
+> up
+> spread awning
+  + from rail to rail
+> port
+> take breaker
+> starboard
+> drop breaker
+> ask tolly to whistle
+  + water talking along the hull
+  = the story is blowing
+> aft
+branch into the wind
+  > hard to port
+  > port 45
+  > ahead #in-irons
+    + She must bear away
+end branch
+> hard to port
+  + 270 degrees
+> ahead
+  + gathers way
+> z
+> z
+> z
+> look
+  + The Rain
+> hard to port
+  + 180 degrees
+> z
+> z
+> z
+branch led too soon
+  > fore
+  > put hose in breaker #salted
+    + takes nine days of salt with it
+    = the breaker is brackish
+  > tip out breaker
+    + tip the salt water out
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z #dry-again
+    + through the scuppers into the sea
+    ! squall-gone
+end branch
+> z #rain-reached
+  + becomes a wall
+  = the story is raining
+> fore
+> z
+> put hose in breaker #filled
+  + his grace out loud
+  = the awning is rinsed
+  ! wind-and-water

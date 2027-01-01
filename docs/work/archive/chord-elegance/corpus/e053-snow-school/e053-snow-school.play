@@ -1,0 +1,651 @@
+opening
+  + No father can bring a horse through this
+  + Schoolroom
+> look
+  + stove stands in the middle
+branch small kindnesses
+  > talk to esther
+    + spoon in her hand
+  > goodbye
+  > talk to rebecca
+  > goodbye
+  > talk to amos
+    + Amos nods
+  > goodbye
+  > talk to katie
+    + looks at your shoes
+  > goodbye
+  > ask amos about milking
+    + Cows know where they are
+  > ask benuel about bell
+    + But I can
+  > ask esther about soup
+  > south
+  > take coat
+  > open hamper
+  > take kitten
+  > north
+  > give coat to rebecca
+    + It comes straight back
+  > give kitten to benuel
+  > hug benuel
+    + when he remembers he is six
+  > north
+  > take toy chest
+  > sing
+    + nobody listens to the wind
+end branch
+branch the desks go in
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #desks-gone
+    + You burn them one by one
+    ! desks-burned
+end branch
+branch round the yard
+  > south
+  > open front door
+  > south
+  > east #off-the-porch
+    + no rail at the end of the porch
+  > south
+  > west
+    + tall white hat
+  > north
+    + Girls Outhouse
+  > south
+  > south
+    + Boys Outhouse
+  > north
+  > west
+    + warmer here by exactly one horse
+  > examine dolly
+    + more sense than to go out
+  > east
+  > east
+  > southwest
+    + Ball Field
+  > south
+    + Open Field
+    + the world goes
+  > look
+  > west
+    + School Yard
+  > south
+  > south
+  > south
+  > east
+  > in
+    + forty hairbrushes
+  > out
+end branch
+> examine esther
+  + She has already tied on an apron
+> examine katie #katie-cold
+  + shivering in a thin shawl
+> attack benuel #no-word-for-it
+  + I don't understand that
+> count children #first-count
+  + All twenty
+> ask katie about key #key-refused
+  + "Too cold," she whispers
+  = Katie is cold
+> ask esther about katie #chest-heard
+  + If I had her coat I would put it on her
+  + You hear a faint creak
+> south
+  + small coat
+> smell #smell-lid
+  + You smell food nearby
+> listen #hear-lid
+  + You hear a kitten
+> listen to hamper
+  + faint sounds from inside the dinner hamper
+> take coat
+> north
+> give coat to katie #coat-refused
+  + Katie clamps both arms to her sides
+  = Katie is cold
+> dress katie
+  + Katie clamps both arms
+> give coat to esther #katie-dressed
+  + works Katie's stiff arms into the sleeves
+  = Katie is warm
+> examine katie #katie-in-coat
+  + very small bishop
+> look
+> put stone on stove #stone-on
+  + on the flat top of the stove to warm
+> take scuttle
+> take poker
+> take stone #stone-hot
+  + The heat comes right through
+branch coat to rebecca
+  > give stone to rebecca #handed-back
+    + It comes straight back to you
+    = soapstone.location = lydia
+  > give stone to esther
+    + It comes straight back to you
+end branch
+branch the lock and the dipper
+  > south
+  > take dipper
+  > open front door
+  > south
+  > south
+  > pour dipper on lock #water-on-lock
+    + ice before it stops moving
+    = the coal door is frozen
+  > z
+  > z
+    + given up the last of its heat
+  > hold stone against lock #stone-cold-lock
+    + as cold as the lock is
+end branch
+> south
+> open front door
+> south
+> south
+> unlock lock with key #key-stops
+  + packed solid with ice
+  = the coal door is frozen
+> hold stone against lock #lock-thawed
+  + lets go with a click
+  = the coal door is thawed
+> unlock lock with key #coal-open
+  + and it swings open
+  + rattling out over your boots
+  = the coal door is open
+branch too hungry
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > east
+  > fill scuttle #arms-shake
+    + your arms shake
+end branch
+> east #in-coal-store
+  + heaped to the rafters
+> fill scuttle
+  + until the scuttle is full
+> west
+> north
+> north
+> ring bell #thud
+  + like a boot on a barn floor
+  = the bell is iced
+> north
+> stoke stove #benuel-bolts
+  + goes roaring down into the stove
+  + Benuel is on his feet
+  + Small boots hammer
+  = the stove is coaled
+> wait
+> wait
+> wait
+> wait #front-door-goes
+  + Benuel does not come back
+> wait
+> count children #one-short
+  + Somebody is missing
+> ask esther about going out #esther-refuses
+  + Not while there is one of us not here
+> ask esther about small ones
+  + I will not tell them all is well
+> south
+> up
+> examine bell
+  + closed on the clapper
+branch ice by hand
+  > drop poker
+  > knock ice off bell
+end branch
+> knock ice off bell with poker #bell-free
+  + The clapper swings free
+  = the bell is free
+> down
+branch ring with the door shut
+  > close front door
+  > pull rope
+    + most of the noise stays in here
+  > wait
+  > wait
+  > wait
+  > open front door
+  > pull rope
+  > wait
+  > wait
+  > wait #heard-this-time
+end branch
+> pull rope #bell-rung
+  + one great round note
+> north
+> wait
+> wait #two-come-in
+  + He didn't. I heard it all the way
+> look #dark
+  + pitch dark
+> take matches #no-matches
+  + You can't see
+> count children #count-dark
+  + lose your place at seven
+> call rebecca #rebecca-blind
+  + I cannot see my own hand
+branch esther in the dark
+  > call esther
+    + says Esther out of the dark
+end branch
+> call amos #amos-sees
+  + walk straight to where the matches lie, in the pitch dark
+  = matches.location = lydia
+> light lamp #lamp-lit
+  + the darkness draws back
+  = the lamp is lit
+> put lamp on desk
+branch the radio is let in
+  > talk to pruitt
+  > yes
+    + eighteen interested faces
+end branch
+branch the radio on the porch
+  > talk to pruitt
+  > say porch
+    + snow on his hat
+end branch
+branch the radio is put away
+  > talk to pruitt
+    + turned it on, for the weather
+  > no
+    + He puts it away
+  > ask pruitt about bell
+    + I never heard any bell
+  > ask pruitt about oil #pruitt-evades
+    + drops his hat
+  > ask rebecca about grandmother
+    + waits for you to be done
+end branch
+branch soup for somebody else
+  > give bowl to esther
+    + It comes straight back
+  > eat soup #soup-eaten
+    + your hands stop shaking
+  > look
+  > give key to pruitt
+  > give matches to amos
+end branch
+branch both doors shut
+  > close plank door
+  > close inside door
+  > talk to benuel
+    + how thick is the wall
+  > wait
+  > wait
+  > wait
+  > wait #cannot-get-out
+    + Benuel throws himself at a door
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > count children
+    = Little Benuel is watchful
+end branch
+branch only the little room
+  > close inside door
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #crying-heard
+    + Somebody small is crying in the next room
+  > wait
+  > wait
+  > wait
+  > wait
+  > north #found-him
+    + Little Benuel
+    = Little Benuel is lost
+  > count children
+  > south
+  > open inside door
+  > south
+  > pull rope
+  > north
+  > wait
+  > wait #home-again
+    + I heard the bell
+  > wait
+end branch
+> give bowl to pruitt #pruitt-fed
+  + You don't know a thing about me
+  = Walter Pruitt is fed
+> ask rebecca about kitten #rebecca-holds-back
+  + I should not carry tales
+> ask rebecca about grandmother
+  + he tied the wash line to the door
+> wait
+  + the lamp in the window
+> wait
+  + They rang the dinner bell
+  + Benuel is up and running
+> wait #boots
+  + Small boots hammer out through the south doorway
+> ask rebecca about kitten #rebecca-tells
+  + scrambling up the ladder to the bell
+  + climb in the dinner hamper
+> inventory
+> south
+> open hamper #hamper-open
+  + a ginger cake and a kitten
+> eat cake
+> take kitten
+> give kitten to benuel #benuel-calm
+  + only puts his hand over her ears
+  = Little Benuel is comforted
+> down
+> take wash line
+> up
+> north
+> examine benuel
+  + only its ears show
+> put lamp on window sill
+> keep watch #too-little-oil
+  + oil enough in it to burn until morning
+> south
+> open front door
+> south
+> south
+> south
+> south
+> south
+> east
+> unlock trunk with trunk key
+> open trunk
+> take oil can #oil-found
+> west
+> north
+> north
+> north
+> north
+> north
+> north
+> fill lamp #lamp-full
+  + a whole night's light
+  = the lamp is brimming
+> keep watch #no-wood
+  + coal and good oak both
+> south
+> south
+> south
+> northeast
+> touch rail #rail-felt
+  + from the post to the east
+branch let go of the rail
+  > north #lost
+    + the world goes
+  > north
+    + School Yard
+end branch
+> east
+> touch rail
+  + on to the north
+> north
+> touch rail
+  + on to the northeast
+> northeast
+> north #gap-refused
+  + you will not find your way back
+> tie line to post #gap-crossed
+  + Nine steps, ten
+  = the wash line is strung
+> north
+> touch rail
+  + bark and sawdust
+> east #at-woodshed
+  + Split oak stacked to the eaves
+  = player.location = woodshed
+> take wood
+> west
+> south
+> southwest
+> south
+> west
+> southwest
+> north
+> north
+> north
+> put wood in stove
+  + It will hold till morning now
+> keep watch #unsure-count
+  + You have not counted them
+> count children #twenty-again
+  + All twenty
+  = the roll book is settled
+> keep watch
+  + straight line
+  ! morning-come

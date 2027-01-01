@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "command": "put fire on shelf",
+      "id": "1wtc6gpr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put rain on shelf",
+      "id": "2e7fbfww",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Moths takes one look"
+        ]
+      },
+      "command": "put moths on shelf",
+      "id": "3kl3lhjo",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "61mwj4l4",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5qzxll3v",
+  "ordinal": 2,
+  "parent": "3xeqkuvz"
+}

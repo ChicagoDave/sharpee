@@ -73,7 +73,6 @@ export const IFEvents = {
   ROOM_ENTERED: 'room_entered',
   ROOM_EXITED: 'room_exited',
   ROOM_DESCRIBED: 'room_described',
-  ROOM_FIRST_ENTERED: 'room_first_entered',
   ROOM_ILLUMINATED: 'room_illuminated',
   ROOM_DARKENED: 'room_darkened',
   NEW_EXIT_REVEALED: 'new_exit_revealed',

@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "1xyqk1w2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2doq30s7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say secret",
+      "id": "fy426zwz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask vesper about promises",
+      "id": "195145nh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say secret",
+      "id": "1fabb28r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell vesper about secret",
+      "id": "56l1vsa0",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2k751ik3",
+  "ordinal": 1,
+  "parent": "1sl83yo3"
+}

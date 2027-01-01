@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "still says that Amos Dunn will recover"
+        ]
+      },
+      "command": "south",
+      "id": "6d64l3w1",
+      "type": "turn"
+    }
+  ],
+  "id": "2xk6hy9q",
+  "ordinal": 1,
+  "parent": "6c0slnvp"
+}

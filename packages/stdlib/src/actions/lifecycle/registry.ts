@@ -66,6 +66,7 @@ import { wearingLifecycle } from '../standard/wearing/wearing.js';
 // ADR-370: stock verbs without an object side
 import { jumpingLifecycle } from '../standard/jumping/jumping.js';
 import { kissingLifecycle } from '../standard/kissing/kissing.js';
+import { rememberingLifecycle } from '../standard/remembering/remembering.js';
 import { wavingLifecycle } from '../standard/waving/waving.js';
 import { sayingYesLifecycle } from '../standard/saying_yes/saying-yes.js';
 import { sayingNoLifecycle } from '../standard/saying_no/saying-no.js';
@@ -149,6 +150,7 @@ export const actionLifecycleDescriptors: readonly ActionLifecycleDescriptor[] = 
   // ADR-370: stock verbs without an object side
   jumpingLifecycle,
   kissingLifecycle,
+  rememberingLifecycle,
   wavingLifecycle,
   sayingYesLifecycle,
   sayingNoLifecycle,

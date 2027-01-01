@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "pats your hand"
+        ]
+      },
+      "command": "show trimmer to silas",
+      "id": "22ipgv7p",
+      "type": "turn"
+    }
+  ],
+  "id": "27vlfs8y",
+  "ordinal": 3,
+  "parent": "1hl44egd"
+}

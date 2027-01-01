@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Nine days ago"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Quarterdeck"
+        ]
+      },
+      "command": "aft",
+      "id": "43hrapll",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

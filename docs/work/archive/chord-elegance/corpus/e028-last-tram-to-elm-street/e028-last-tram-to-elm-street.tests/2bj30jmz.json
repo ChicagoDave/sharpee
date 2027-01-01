@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "comes down across the step"
+        ]
+      },
+      "command": "board nine",
+      "id": "2fx4w930",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have never taken a gift"
+        ]
+      },
+      "command": "give coin to crabbe",
+      "id": "6aw9v7k0",
+      "type": "turn"
+    }
+  ],
+  "id": "2bj30jmz",
+  "ordinal": 1,
+  "parent": "2ou7ayyf"
+}

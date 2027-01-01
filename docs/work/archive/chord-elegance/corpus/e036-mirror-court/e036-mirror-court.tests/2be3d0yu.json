@@ -1,0 +1,64 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "61u4atrm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "18halpbx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5a14yb8x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ve70op9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "594kdys8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give oath to vesper",
+      "id": "3806bbav",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "your embassy is over"
+        ]
+      },
+      "command": "ask vesper about oath",
+      "id": "wx4f9m3b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "from under a stopper"
+        ]
+      },
+      "command": "say yes",
+      "ending": "oath-sold",
+      "id": "45ubz96p",
+      "type": "turn"
+    }
+  ],
+  "id": "2be3d0yu",
+  "ordinal": 1,
+  "parent": "4lmv55wk"
+}

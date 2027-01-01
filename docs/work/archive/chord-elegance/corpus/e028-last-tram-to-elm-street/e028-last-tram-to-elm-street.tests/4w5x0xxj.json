@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "read board",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Which do you want"
+        ]
+      },
+      "command": "ask rosalind about the twelve",
+      "id": "4p9l5ede",
+      "type": "turn"
+    }
+  ],
+  "id": "4w5x0xxj",
+  "ordinal": 0,
+  "parent": "3mnbhhk0"
+}

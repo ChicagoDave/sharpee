@@ -1,0 +1,842 @@
+# One entry for each place a condition may be written. `%cond%` is the
+# condition. YESTEXT is seen when the condition is taken as true.
+#   play    what is typed to have the place read
+#   turn    what is typed instead of `play` when the change is on another turn
+#   again   what is typed before it is read a second time
+#   yes     what is seen when the condition is taken as true, if not YESTEXT
+#   shown   `when false`: YESTEXT is seen when the condition is taken as false
+#   later   the condition and its opposite, changed by a command on another
+#           turn: `the coin is bright / not the coin is bright` when not given
+#   act     the condition and its opposite, which `play` itself changes, then
+#           what the first was before the act: `false` or `true`. `none` where
+#           the place has no act of its own
+#   once    the place can be read once in a game, so each reading is a new game
+#   expects `after` where the words lead a reader to think the act is over when
+#           the place is read; `before` when not given
+# `%above%` and `%below%` are where the body itself changes the coin.
+
+== on-phrase — `phrase … when`, in an `on` clause
+form: when-suffix
+play: take hat
+again: drop hat
+@hat
+  on the player taking
+    %above%
+    phrase yes-text when %cond%
+    %below%
+  end on
+
+== on-change — `change … when`, in an `on` clause
+form: when-suffix
+play: take hat / check
+again: drop hat / clean
+@hat
+  on the player taking
+    %above%
+    change the mark to marked when %cond%
+    %below%
+  end on
+
+== after-phrase — `phrase … when`, in an `after` clause
+form: when-suffix
+play: take hat
+expects: after
+again: drop hat
+@hat
+  after the player taking
+    %above%
+    phrase yes-text when %cond%
+    %below%
+  end after
+
+== after-change — `change … when`, in an `after` clause
+form: when-suffix
+play: take hat / check
+expects: after
+again: drop hat / clean
+@hat
+  after the player taking
+    %above%
+    change the mark to marked when %cond%
+    %below%
+  end after
+
+== trait-on-phrase — `phrase … when`, in a trait's `on` clause
+form: when-suffix
+play: take hat
+again: drop hat
+@hat words
+, touchy
+@top
+define trait touchy
+  on the player taking
+    %above%
+    phrase yes-text when %cond%
+    %below%
+  end on
+end trait
+
+== trait-after-phrase — `phrase … when`, in a trait's `after` clause
+form: when-suffix
+play: take hat
+expects: after
+again: drop hat
+@hat words
+, touchy
+@top
+define trait touchy
+  after the player taking
+    %above%
+    phrase yes-text when %cond%
+    %below%
+  end after
+end trait
+
+== each-phrase — `phrase … when`, inside `each`
+form: each
+play: take hat
+expects: after
+again: drop hat
+@top
+define condition a-lever: it is the lever
+@hat
+  after the player taking
+    each a-lever
+      %above%
+      phrase yes-text when %cond%
+      %below%
+    end each
+  end after
+
+== every-turn-phrase — `phrase … when`, in `on every turn`
+form: when-suffix
+play: take hat
+expects: after
+again: drop hat
+@lever
+  on every turn
+    %above%
+    phrase yes-text when %cond%
+    %below%
+  end on
+
+== action-phrase — `phrase … when`, in a story action's body
+form: when-suffix
+play: hum
+act: none
+@top
+define action humming
+  grammar
+    hum
+  %above%
+  phrase yes-text when %cond%
+  %below%
+
+== action-change — `change … when`, in a story action's body
+form: when-suffix
+play: hum / check
+again: clean
+act: none
+@top
+define action humming
+  grammar
+    hum
+  %above%
+  change the mark to marked when %cond%
+  %below%
+
+== topic-phrase — `phrase … when`, in a topic row
+form: when-suffix
+play: ask rook about weather
+act: none
+@top
+define topics for Rook
+  about "weather":
+    %above%
+    phrase yes-text when %cond%
+    phrase no-text when not (%cond%)
+    %below%
+end topics
+
+== named-on — a named condition, asked in an `on` clause
+form: define-condition
+play: take hat
+again: drop hat
+@top
+define condition the-fact: %cond%
+@hat
+  on the player taking
+    %above%
+    phrase yes-text when the-fact
+    %below%
+  end on
+
+== named-after — a named condition, asked in an `after` clause
+form: define-condition
+play: take hat
+expects: after
+again: drop hat
+@top
+define condition the-fact: %cond%
+@hat
+  after the player taking
+    %above%
+    phrase yes-text when the-fact
+    %below%
+  end after
+
+== select-arm-on — an arm of `select on`, in an `on` clause
+form: select-on
+play: take hat
+again: drop hat
+later: bright / dull
+act: none
+@hat
+  on the player taking
+    %above%
+    select on the coin's state
+      when %cond%
+        phrase yes-text
+    end select
+    %below%
+  end on
+
+== select-arm-after — an arm of `select on`, in an `after` clause
+form: select-on
+play: take hat
+again: drop hat
+later: bright / dull
+act: none
+@hat
+  after the player taking
+    %above%
+    select on the coin's state
+      when %cond%
+        phrase yes-text
+    end select
+    %below%
+  end after
+
+== refuse-when-on — `refuse when`, in an `on` clause
+form: refuse-when
+play: take hat
+later: the coin is bright / the coin is dull
+act: the player has the hat / the hat is in the Yard / false
+again: drop hat
+@hat
+  on the player taking
+    %above%
+    refuse when %cond%: yes-text
+    %below%
+  end on
+
+== must-on — `must`, in an `on` clause
+form: must
+shown: when false
+play: take hat
+again: drop hat
+later: the coin must be bright / the coin must be dull
+act: none
+@hat
+  on the player taking
+    %above%
+    %cond%: yes-text
+    %below%
+  end on
+
+== must-on-act — `must`, of what the act itself changes
+form: must
+shown: when false
+play: take hat
+again: drop hat
+later: none
+act: the player must have the hat / the hat must be in the Yard / false
+@hat
+  on the player taking
+    %cond%: yes-text
+  end on
+
+== refuse-when-action — `refuse when`, in a story action
+form: refuse-when
+play: hum
+later: the coin is bright / the coin is dull
+act: none
+@top
+define action humming
+  grammar
+    hum
+  refuse when %cond%: yes-text
+  phrase no-text
+  %below%
+
+== must-action — `must`, in a story action
+form: must
+shown: when false
+play: hum
+later: the coin must be bright / the coin must be dull
+act: none
+@top
+define action humming
+  grammar
+    hum
+  %cond%: yes-text
+  phrase no-text
+  %below%
+
+== while-on — `while` on an `on` head
+form: clause-while
+play: take hat
+again: drop hat
+@hat
+  on the player taking while %cond%
+    phrase yes-text
+    %below%
+  end on
+
+== while-after — `while` on an `after` head
+form: clause-while
+play: take hat
+expects: after
+again: drop hat
+@hat
+  after the player taking while %cond%
+    phrase yes-text
+    %below%
+  end after
+
+== while-trait-after — `while` on a trait's `after` head
+form: clause-while
+play: take hat
+expects: after
+again: drop hat
+@hat words
+, touchy
+@top
+define trait touchy
+  after the player taking while %cond%
+    phrase yes-text
+    %below%
+  end after
+end trait
+
+== while-every-turn — `while` on a thing's `on every turn`
+form: clause-while
+play: take hat
+expects: after
+again: drop hat
+@lever
+  on every turn while %cond%
+    phrase yes-text
+    %below%
+  end on
+
+== while-story-every-turn — `while` on the story's `on every turn`
+form: story-every-turn
+play: take hat
+expects: after
+again: drop hat
+@story
+  on every turn while %cond%
+    phrase yes-text
+    %below%
+  end on
+
+== while-room-after — `while` on a room's `after the player entering`
+form: clause-while
+play: north
+expects: after
+again: home
+act: the player is in the Yard / not the player is in the Yard / true
+@yard
+  north to the Barn
+@barn
+  after the player entering while %cond%
+    phrase yes-text
+    %below%
+  end after
+
+== when-room-after — `phrase … when`, in a room's `after the player entering`
+form: when-suffix
+play: north
+expects: after
+again: home
+act: the player is in the Yard / not the player is in the Yard / true
+@yard
+  north to the Barn
+@barn
+  after the player entering
+    %above%
+    phrase yes-text when %cond%
+    %below%
+  end after
+
+== exit-while — `while` on an exit
+form: exit-while
+yes: BARNTEXT
+play: north
+again: home
+act: the player is in the Yard / not the player is in the Yard / true
+@yard
+  north to the Barn while %cond%
+
+== blocked-while — `is blocked while`
+form: blocked-exit
+play: north
+again: home
+act: the player is in the Yard / not the player is in the Yard / true
+@yard
+  north to the Barn
+  north is blocked while %cond%: yes-text
+
+== passage-while — `while` in a passage
+form: passage
+yes: BARNTEXT
+play: climb over the wall
+again: home
+act: the player is in the Yard / not the player is in the Yard / true
+@yard
+  passage to the Barn
+    grammar
+      climb over the wall
+    while %cond%
+  end passage
+
+== passage-blocked — `blocked while` in a passage
+form: passage
+play: climb over the wall
+again: home
+act: the player is in the Yard / not the player is in the Yard / true
+@yard
+  passage to the Barn
+    grammar
+      climb over the wall
+    blocked while %cond%: yes-text
+  end passage
+
+== dark-while — `dark while`, on entering the room
+form: dark
+yes: BARNTEXT
+shown: when false
+play: north
+expects: after
+again: home
+act: the player is in the Yard / not the player is in the Yard / true
+@yard
+  north to the Barn
+@barn words
+, dark while %cond%
+
+== trait-while — a trait word with `while`
+form: trait-while
+yes: fixed
+play: take stone
+again: drop stone
+act: the player has the stone / not the player has the stone / false
+@stone words
+, scenery while %cond%
+
+== own-trait-while — a story trait with `while`
+form: trait-while
+play: take stone
+again: drop stone
+act: the player has the stone / not the player has the stone / false
+@stone words
+, touchy while %cond%
+@top
+define trait touchy
+  after the player taking
+    phrase yes-text
+  end after
+end trait
+
+== own-trait-daemon — a story trait with `while`, whose only clause is `on every turn`
+form: trait-while
+play: take stone
+again: drop stone
+expects: after
+act: the player has the stone / not the player has the stone / false
+@stone words
+, touchy while %cond%
+@top
+define trait touchy
+  on every turn
+    phrase yes-text
+  end on
+end trait
+
+== detail-while — `phrase detail while`, in a room's description
+form: detail
+play: north
+expects: after
+again: home
+act: the player is in the Yard / not the player is in the Yard / true
+@yard
+  north to the Barn
+@barn
+  phrase detail while %cond%:
+    YESTEXT.
+
+== detail-thing — `phrase detail while`, on a thing
+form: detail
+play: examine hat
+expects: after
+act: none
+@hat
+  phrase detail while %cond%:
+    YESTEXT.
+
+== room-name-while — `room name while`
+form: room-name
+play: north
+expects: after
+again: home
+act: the player is in the Yard / not the player is in the Yard / true
+@yard
+  north to the Barn
+@barn
+  room name while %cond%:
+    YESTEXT
+
+== define-phrase-while — `define phrase … while`
+form: phrase-while
+play: take hat
+expects: after
+again: drop hat
+@hat
+  after the player taking
+    %above%
+    phrase gated-text
+    %below%
+  end after
+@top
+define phrase gated-text while %cond%
+  YESTEXT.
+end phrase
+
+== define-phrase-while-marker — `define phrase … while`, as a marker in a description
+form: phrase-while
+play: examine lever
+act: none
+@lever words
+ {gated-text}
+@top
+define phrase gated-text while %cond%
+  where YESTEXT hangs
+end phrase
+
+== phrasebook-while — `define phrasebook … while`
+form: phrasebook
+play: take hat
+expects: after
+again: drop hat
+@hat
+  after the player taking
+    %above%
+    phrase book-text
+    %below%
+  end after
+@top
+define phrasebook first-book while %cond%
+  book-text:
+    YESTEXT.
+end phrasebook
+
+define phrasebook second-book
+  book-text:
+    NOTEXT.
+end phrasebook
+
+== action-while — `define action … while`
+form: action-while
+play: hum
+act: none
+@top
+define action humming while %cond%
+  grammar
+    hum
+  phrase yes-text
+
+== expires-while — `when <timer> expires while`
+form: timer-expires
+play: wind / take hat / wait
+expects: after
+again: drop hat
+@story
+  when short-wait expires while %cond%
+    phrase yes-text
+  end when
+@top
+define timer short-wait
+  first-step
+end timer
+
+define action winding
+  grammar
+    wind
+  restart short-wait
+
+== moves-while — `when <thing> moves while`
+form: when-moves
+play: shove
+expects: after
+again: unshove
+act: the crate is in the Barn / not the crate is in the Barn / false
+@crate
+  when the crate moves while %cond%
+    phrase yes-text
+  end when
+
+== machine-condition — a machine that waits for a condition
+form: machine
+play: pull lever
+turn: wait
+expects: after
+once: yes
+later: the coin is bright / the coin is dull
+act: the coin is bright / the coin is dull / false
+@lever
+  after the player pulling
+    change the coin to bright
+  end after
+@top
+define machine watcher
+  starts idle
+  state idle
+    when %cond%: busy
+  state busy
+    on enter
+      phrase yes-text
+    end on
+    when touching the lever: idle
+end machine
+
+== machine-not — a machine that waits for a condition with `not` in front
+form: machine
+play: take hat / wait
+again: drop hat / wait
+later: not the coin is dull / not the coin is bright
+act: none
+@top
+define machine watcher
+  starts idle
+  state idle
+    when %cond%: busy
+  state busy
+    on enter
+      phrase yes-text
+    end on
+    when touching the lever: idle
+end machine
+
+== machine-while — `while` on what moves a machine
+form: machine
+play: pull lever
+expects: after
+again: touch lever / unshove
+act: the crate is in the Barn / not the crate is in the Barn / false
+@lever
+  after the player pulling
+    move the crate to the Barn
+  end after
+@top
+define machine watcher
+  starts idle
+  state idle
+    when pulling the lever while %cond%: busy
+  state busy
+    on enter
+      phrase yes-text
+    end on
+    when touching the lever: idle
+end machine
+
+== position-when — a row of a `position` block
+form: position
+play: take hat / where
+expects: after
+again: drop hat
+@top
+create the tram
+  a vehicle, singular
+  in the Yard
+  movement: line
+  carries: in
+  drive: state
+  stops: the Yard, the Barn
+  direction: both
+  position
+    when %cond%: the Barn
+    otherwise: the Yard
+  end position
+
+  A tram.
+
+define action locating
+  grammar
+    where
+  phrase yes-text when the tram is at the Barn
+
+== manner-when — a row of `define manner`
+form: manner
+play: ask rook about weather
+act: none
+@top
+define topics for Rook
+  about "weather":
+    phrase no-text
+end topics
+
+define manner for Rook
+  when %cond%:
+    beat "YESTEXT."
+end manner
+
+== initiative-when — a row of `define initiative`
+form: initiative
+once: yes
+play: talk to rook / wait / wait
+act: none
+@top
+define initiative for Rook
+  on silence, when %cond%:
+    phrase yes-text
+end initiative
+
+== opens-when — a conversation's `opens when`
+form: conversation
+once: yes
+play: talk to rook / wait
+act: none
+@top
+define conversation body-thread for Rook
+  opens when %cond%
+  beat:
+    phrase yes-text
+  conclusion:
+    phrase no-text
+end conversation
+
+== opens-when-about — `opens when`, beside `about`, when the player asks
+form: conversation
+once: yes
+play: ask rook about harvest
+act: none
+@top
+define conversation body-thread for Rook
+  about "harvest"
+  opens when %cond%
+  beat:
+    phrase yes-text
+  conclusion:
+    phrase no-text
+end conversation
+
+== beat-when — a conversation's `beat, when`
+form: conversation
+once: yes
+play: ask rook about harvest
+act: none
+@top
+define conversation body-thread for Rook
+  about "harvest"
+  beat, when %cond%:
+    phrase yes-text
+  conclusion:
+    phrase no-text
+end conversation
+
+== goal-active — a goal's `active when`
+form: goal
+play: wait
+act: none
+@rook
+  goal chatter, high
+    active when %cond%
+    say yes-text
+    say yes-text
+    say yes-text
+    say yes-text
+    say yes-text
+    say yes-text
+    say yes-text
+    say yes-text
+  end goal
+
+== goal-wait — a goal's `wait for`
+form: goal
+once: yes
+play: wait / wait
+act: none
+@rook
+  goal chatter, high
+    wait for %cond%
+    say yes-text
+  end goal
+
+== goal-say — `when` in a goal's list of things to say
+form: say-list
+once: yes
+play: shove / wait / wait
+act: none
+@rook
+  goal chatter, high
+    wait for the crate is in the Barn
+    say to the player:
+      phrase yes-text when %cond%
+      phrase no-text
+  end goal
+
+== interrupts-while — `interrupts … while`
+form: interrupts
+once: yes
+play: shove / wait / wait
+act: none
+@rook
+  interrupts Nell while %cond%:
+    phrase yes-text
+
+  goal chatter, high
+    wait for the crate is in the Barn
+    say no-text to the player
+  end goal
+@nell
+  goal gossip, high
+    wait for the crate is in the Barn
+    say nell-text to the player
+  end goal
+@phrases
+  nell-text:
+    NELLTEXT.
+
+== sequence-becomes — a sequence step's `when … becomes`
+form: sequence
+once: yes
+play: wait
+later: bright / dull
+act: none
+@top
+define sequence body-steps
+  when the coin becomes %cond%
+    phrase yes-text
+end sequence
+
+== chapter-becomes — a chapter's `begins when … becomes`
+form: chapters
+once: yes
+play: which
+later: bright / dull
+act: none
+@story
+  use chapters
+@top
+define chapters
+  opener - Chapter One
+    begins when the game starts
+  second - Chapter Two
+    begins when the coin becomes %cond%
+end chapters
+
+define action asking-chapter
+  grammar
+    which
+  phrase yes-text when during second

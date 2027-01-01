@@ -1,0 +1,244 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "1xl5zpjq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1j87elf0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "669jz0wn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1eppi805",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take iron block",
+      "id": "58syxnwo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "159xjsms",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4yrap3bd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2p00rxlj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6b4z6jjv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "26hglgrx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "484bdxfg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1203bb1i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "up7rea7k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1thg1q34",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put iron block in trimming box",
+      "id": "1or5rb70",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3kdldhk7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "exactly to LEVEL"
+        ],
+        "states": [
+          "lead pig.location = trimming box"
+        ]
+      },
+      "command": "x needle",
+      "id": "4ss2tx7b",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "222tljcb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "62ngi4xn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3v1q6ci5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3j6babl5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "66jzukwn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4aighpg2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it stands on end"
+        ],
+        "notContains": [
+          "up already"
+        ],
+        "states": [
+          "the story is ship-through"
+        ]
+      },
+      "command": "pull lever",
+      "id": "gbuizrkw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "PUSH to lower"
+        ]
+      },
+      "command": "pull lever",
+      "id": "3ulda4n8",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "33fm47vi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1m69l9eo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "ynv60m7s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "28lnk42y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3q7vul54",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x ship",
+      "id": "3g7a3y14",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1a28wmit",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4qgkwkas",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1fl08c63",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sitting up to watch the wheels",
+          "you can hear a"
+        ]
+      },
+      "command": "push lever",
+      "ending": "bridge-honest",
+      "id": "2uw43zbm",
+      "type": "turn"
+    }
+  ],
+  "id": "4gdg91mx",
+  "ordinal": 0,
+  "parent": "nu1uqxke"
+}

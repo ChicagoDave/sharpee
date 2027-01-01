@@ -1,0 +1,174 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "3eqv7iit",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2jw6smw5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5wa091mh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "9fdgam7l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5p3fd39b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "24woc31n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3uphvr67",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "39fmb3yc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3tvszuvi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "144udr5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter train",
+      "id": "5n5fssi0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push bell",
+      "id": "1wqi6mt6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5uibs5n9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "nfpvowfn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "3o29liw9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter train",
+      "id": "5tc1fp19",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push bell",
+      "id": "wc7lzj30",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "wfv7evxp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3tt6bson",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "6dh7mdvm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "35sm6ks9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5m9tq63h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3h51wogo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "But a place is not a fault"
+        ],
+        "states": [
+          "the story is running"
+        ]
+      },
+      "command": "show order to controller",
+      "id": "5im8ik5m",
+      "type": "turn"
+    },
+    {
+      "command": "give order to controller",
+      "id": "3mtzueoq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "closure order"
+        ]
+      },
+      "command": "i",
+      "id": "1ie9tnl3",
+      "type": "turn"
+    }
+  ],
+  "id": "ny2x83wq",
+  "ordinal": 1,
+  "parent": "kut080jl"
+}

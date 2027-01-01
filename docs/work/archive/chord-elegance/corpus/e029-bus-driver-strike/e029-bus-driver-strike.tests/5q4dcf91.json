@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "command": "ask kit about fare",
+      "id": "3s20o8hl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "1xghaya8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tin",
+      "id": "518pxgb1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "25 pence"
+        ]
+      },
+      "command": "examine tin",
+      "id": "d8bm8267",
+      "type": "turn"
+    },
+    {
+      "command": "open doors",
+      "id": "qr154k45",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "3csystbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "rq664oli",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pay in",
+      "id": "514s855l",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5q4dcf91",
+  "ordinal": 2,
+  "parent": "3s7kynps"
+}

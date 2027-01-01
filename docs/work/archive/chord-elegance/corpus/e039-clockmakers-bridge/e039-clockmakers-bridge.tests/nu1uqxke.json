@@ -1,0 +1,500 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "wk33i1m9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2r469uk4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "xz3lc6sf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "qb7mplwe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "fourteen shillings"
+        ]
+      },
+      "command": "read ticket",
+      "id": "kdsq4ehf",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1eq5eag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "56w92e0g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1xxhftvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You could show it"
+        ]
+      },
+      "command": "give ticket to sallow",
+      "id": "68x1nkx2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I am glad to have it said"
+        ],
+        "states": [
+          "Mr Sallow is confessed"
+        ]
+      },
+      "command": "show ticket to sallow",
+      "id": "4ciqmvxx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What will you put in it?"
+        ]
+      },
+      "command": "ask sallow about report",
+      "id": "569howm0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Late, but I told you"
+        ]
+      },
+      "command": "that you helped",
+      "id": "i3xns21i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ten years younger"
+        ]
+      },
+      "command": "x sallow",
+      "id": "h0o8rk2e",
+      "type": "turn"
+    },
+    {
+      "command": "show ticket to sallow",
+      "id": "3722en5a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "accused himself already"
+        ]
+      },
+      "command": "accuse sallow",
+      "id": "18mll3c7",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "dy0aso4x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "20cwd29f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "qicwdj3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The old fool"
+        ]
+      },
+      "command": "show ticket to edie",
+      "id": "3ocr55o5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He sold her iron"
+        ]
+      },
+      "command": "ask edie about sallow",
+      "id": "3jpjhhwf",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6a1r6cst",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "17m084px",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tooth finds tooth"
+        ],
+        "states": [
+          "brass wheel.location = gear frame"
+        ]
+      },
+      "command": "put brass wheel on frame",
+      "id": "4t1pxzor",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sweet as a watch"
+        ]
+      },
+      "command": "turn crank",
+      "id": "3vjj1ejd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Two small wheels"
+        ]
+      },
+      "command": "x frame",
+      "id": "1u7pfy9j",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5poh1ovh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1lqtw1pt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1pv6d29i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2rufrvo8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take iron block",
+      "id": "sv5vdkiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "zd3kbq2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "kl1bcfhz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4t2tm5sf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2byfijhf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "PULL to raise"
+        ]
+      },
+      "command": "x label",
+      "id": "4fumelh9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The engine is stopped"
+        ]
+      },
+      "command": "pull lever",
+      "id": "21keo2c2",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4h44i91w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "hiq6zuxa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1zjw8k4l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tell me straight"
+        ]
+      },
+      "command": "talk to tarn",
+      "id": "ov3sq2y0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "We'll hold on"
+        ],
+        "states": [
+          "Mr Tarn is patient"
+        ]
+      },
+      "command": "tell tarn about bridge",
+      "id": "nkoz0qgi",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4o94fjwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "22rpn7sl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4wq1xw0f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One of those at a time"
+        ]
+      },
+      "command": "take lead",
+      "id": "akspm9b9",
+      "type": "turn"
+    },
+    {
+      "command": "drop iron block",
+      "id": "2ohifjak",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lead",
+      "id": "sqb3v68g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4c98foux",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3qtyeipc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "39rax2fv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3b94x8mv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5lpkaas5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "67v7ffxo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "584zjb5r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open valve",
+      "id": "21jasj1b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2zdxl9wq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "120s9r84",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put lead in trimming box",
+      "id": "53lx9jli",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x trimming box",
+      "id": "3q80zm1t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5w6fy4uy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "60 pounds loaded"
+        ]
+      },
+      "command": "x needle",
+      "id": "1bdnmfn0",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4tbjtmn2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "khy306l3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1jb1eh59",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4vf5vguz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "zub9ebhx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "44fccmso",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "too heavy for its"
+        ]
+      },
+      "command": "pull lever",
+      "id": "52eudogy",
+      "type": "turn"
+    }
+  ],
+  "id": "nu1uqxke",
+  "ordinal": 0,
+  "parent": "3s8chna0"
+}

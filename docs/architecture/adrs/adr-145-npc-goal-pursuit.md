@@ -5,6 +5,8 @@
 
 ## Status: DRAFT
 
+**Replaced in part by ADR-423** (accepted 2026-12-31, session 7a10ea; not built yet, so Chord 4.5.0 still works as this record says): what stops a goal (change 32).
+
 ## Date: 2026-04-05
 
 ## Context

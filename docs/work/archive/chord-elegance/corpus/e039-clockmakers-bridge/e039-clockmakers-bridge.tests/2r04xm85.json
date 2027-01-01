@@ -1,0 +1,70 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "his mouth shuts like a till"
+        ],
+        "states": [
+          "Mr Sallow is stiff"
+        ]
+      },
+      "command": "accuse sallow",
+      "id": "2yzlwwu4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have nothing to say to that"
+        ]
+      },
+      "command": "ask sallow about pit",
+      "id": "4q0y1zte",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "483hfyri",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "24osod3r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "yvdkcdi7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4cmnym5n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "47ni6bqa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Mr Sallow is guarded"
+        ]
+      },
+      "command": "wait",
+      "id": "5x3j26de",
+      "type": "turn"
+    }
+  ],
+  "id": "2r04xm85",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

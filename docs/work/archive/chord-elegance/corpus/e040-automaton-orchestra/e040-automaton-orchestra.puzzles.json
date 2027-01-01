@@ -1,0 +1,15 @@
+{
+  "ending": "the-larkspur-plays",
+  "puzzles": [
+    { "id": "p1", "title": "Couple the twelve players so that motion passes along", "mechanism": "machine-with-states", "solve": "line-turns", "wrong": ["first-crank", "wrong-cog"] },
+    { "id": "p2", "title": "Set the pins in the order of the song", "mechanism": "ordering", "solve": "drum-pinned", "wrong": ["wrong-tune"] },
+    { "id": "p3", "title": "Tune three pipes against the fork", "mechanism": "sound", "solve": "pipes-true", "wrong": ["pipe-alone", "bass-still-flat"] },
+    { "id": "p4", "title": "Get the cogs back from Jem", "mechanism": "trade", "solve": "cogs-back", "wrong": ["jem-threatened"] },
+    { "id": "p5", "title": "Rewind the spring in the applause", "mechanism": "timed", "solve": "encore", "wrong": ["ratchet", "ran-down"] },
+    { "id": "p6", "title": "Win back the conductor's arm and fit it", "mechanism": "persuasion", "solve": "arm-fitted", "wrong": ["demanded", "no-screwdriver"] }
+  ],
+  "derivedFailures": [
+    { "label": "conductor · on every-turn", "entry": "F1" },
+    { "label": "Herr Zoller · topic the conductor", "entry": "F19" }
+  ]
+}

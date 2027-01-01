@@ -1,0 +1,101 @@
+{
+  "cards": [
+    {
+      "command": "aft",
+      "id": "23hn01d1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "worked from the Valve Station"
+        ]
+      },
+      "command": "open lab hatch",
+      "id": "4n9u0c1k",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "quiet"
+        ]
+      },
+      "command": "aft",
+      "id": "2d9p4jsk",
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "3jt570di",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "1xh6u14a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not rated for the lock"
+        ]
+      },
+      "command": "open inner door",
+      "id": "5qmxjqg2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "burn with cold"
+        ]
+      },
+      "command": "wear suit",
+      "id": "56tucggh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stays red"
+        ]
+      },
+      "command": "type 111",
+      "id": "579bxmre",
+      "type": "turn"
+    },
+    {
+      "command": "type 222",
+      "id": "422wsgwg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "LOCK PURGED"
+        ]
+      },
+      "command": "type 333",
+      "id": "1lkowyy5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goes green"
+        ]
+      },
+      "command": "type 296 on keypad",
+      "id": "12l7c1dq",
+      "type": "turn"
+    }
+  ],
+  "id": "beci72a9",
+  "ordinal": 1,
+  "parent": "216phe2y"
+}

@@ -1,0 +1,135 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine tomasi",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tomasi for the clamp",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine feeder",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You close the clamp round the feeder"
+        ],
+        "states": [
+          "the aerial feeder is clamped"
+        ]
+      },
+      "command": "fit clamp to feeder",
+      "id": "1gvj36yq",
+      "type": "turn"
+    },
+    {
+      "command": "examine feeder",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn on heaters",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a hum comes up through the floor"
+        ],
+        "states": [
+          "the transmitter is warm"
+        ]
+      },
+      "command": "wait",
+      "id": "3xiwfyg2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Radio Lagoon is on the air, faintly"
+        ],
+        "states": [
+          "the transmitter is running",
+          "the story is transmitting"
+        ]
+      },
+      "command": "throw lever",
+      "id": "2lnqct2k",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The needle stands at 30."
+        ]
+      },
+      "command": "examine meter",
+      "id": "5t76r1ff",
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "uie6ob4s",
+  "ordinal": 0,
+  "parent": "543ogd8g"
+}

@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "First the spell"
+        ]
+      },
+      "command": "give daybook to threlkeld",
+      "id": "6a11njzy",
+      "type": "turn"
+    }
+  ],
+  "id": "5fwbju9k",
+  "ordinal": 1,
+  "parent": "4v5fdynn"
+}

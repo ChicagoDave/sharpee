@@ -1,0 +1,146 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "hanging true"
+        ],
+        "states": [
+          "the number twelve is crossing"
+        ]
+      },
+      "command": "put sand in case",
+      "id": "4ezxhk8i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dead in the middle"
+        ]
+      },
+      "command": "x level",
+      "id": "1zphbu3t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mind the clock"
+        ]
+      },
+      "command": "east",
+      "id": "13c84da9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not through that again"
+        ]
+      },
+      "command": "west",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "street lamps are gas"
+        ]
+      },
+      "command": "east",
+      "id": "49nt1msp",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "brick houses"
+        ]
+      },
+      "command": "east",
+      "id": "5vblyqiv",
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x ilse",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "and it fits"
+        ]
+      },
+      "command": "put clock on mantelpiece",
+      "id": "4ktg8wkq",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The last tram goes by"
+        ]
+      },
+      "command": "z",
+      "id": "1fpum2e0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "strikes twelve"
+        ],
+        "states": [
+          "the story is home"
+        ]
+      },
+      "command": "z",
+      "ending": "midnight-on-elm-street",
+      "id": "1py64r4a",
+      "type": "turn"
+    }
+  ],
+  "id": "kut080jl",
+  "ordinal": 0,
+  "parent": "5tk5so0u"
+}

@@ -1,0 +1,531 @@
+opening
+  + SHE HAS LEFT A GAME
+> look
+branch the shore
+  > south
+    + Shut kiosks
+  > south
+    + Ribbed sand
+  > examine sand
+  > east
+    + keel-up on trestles
+  > examine skiff
+    + SECOND HELPING
+  > west
+  > north
+  > north
+end branch
+> north
+  + bronze gong
+> examine stairs
+> east #envelope-given
+  + cream envelope
+> open envelope #envelope-opened
+  + cracks like a biscuit
+  = the story is hunting
+> read letter
+  + PIN it UNDER the right frame
+> take white card
+> read white card
+  + the dark behind each door
+> talk to tansley
+  + You are the last
+branch asking the solicitor
+  > ask tansley about rules
+    + not guess
+  > ask tansley about will
+    + completes the hunt
+  > ask tansley about bertram
+    + in my papers
+  > ask tansley about silas
+  > ask tansley about pell
+  > ask tansley about lottie
+  > ask tansley about perry
+    + Thon has asked me
+  > ask tansley about ida
+  > ask tansley about gong
+  > ask tansley about whelks
+  > pin white card under tansley
+  > goodbye
+end branch
+> read scrapbook
+  + ASK MY BROTHER
+> west
+> read notice
+  + Lived, mind
+branch ringing three
+  > ring gong
+    + ONE
+  > ring gong
+    + TWO
+  > ring gong
+    + THREE
+  > wait #rang-three
+    + That's not it
+    = the bronze gong is waiting
+  > ring gong
+    + ONE
+  > ring gong
+  > ring gong
+  > ring gong
+  > ring gong
+    + not altogether kindly
+  > wait
+    + That's not it
+  > ring umbrellas
+    + poor sort of noise
+end branch
+> west
+  + baize board
+> examine board
+  + smallest hangs in the bottom corner
+> examine little medal
+  + small brass key
+> take key #wrist
+  + slaps your wrist
+> talk to bertram
+branch asking bertram
+  > ask bertram about medals
+  > ask bertram about medals
+  > ask bertram about medals
+    + for once does not go on
+  > ask bertram about little medal
+  > ask bertram about trunk
+    + Only shirts
+  > ask bertram about red card
+    + Never saw a red card
+  > ask bertram about doctor
+    + Never been ill
+  > ask bertram about ida
+  > ask bertram about silas
+  > ask bertram about lottie
+  > ask bertram about pell
+  > ask bertram about me
+    + croquet
+  > touch board
+    + slaps your wrist
+end branch
+> tell bertram about the lookout #bertram-sent
+  + always the boathouse
+  = Cousin Bertram is digging
+branch following bertram
+  > wait
+  > east
+  > south
+  > wait
+  > south
+  > wait
+  > south
+  > wait
+  > look
+  > east
+  > wait
+  > look
+  > ask bertram about clue
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > west
+  > north
+  > north
+  > north
+  > west
+  > look
+  > wait
+  > wait
+  > wait
+  > wait
+end branch
+> take key
+  + You take the little medal
+> east
+> up
+> open blue door
+> west
+> open trunk #trunk-locked
+  + locked
+> unlock trunk with key
+> open trunk #trunk-open
+  + red card
+  = the cabin trunk is open
+> take red card
+branch pinning before reading
+  > east
+  > north
+  > pin red card under oak frame #guessed
+    + You could make a guess
+    = the red card is puzzling
+end branch
+> take receipts
+> read receipts
+  + Paid, B. Ashby
+  = the red card is understood
+> east
+> north
+  + Five frames
+> pin red card under black frame #wrong-frame
+  + this is not the face for it
+  = the red card is understood
+> pin receipts under black frame
+  + made for Ida's rhymes
+> pin red card under oak frame #red-pinned
+  + satisfied click
+  = the red card is pinned
+> take red card
+  + stay where it belongs
+> north
+  + locked
+> south
+> up
+> east
+> take beach snapshot
+> examine beach snapshot
+  + enormous hat
+> turn over beach snapshot
+  + 1919
+> west
+> west
+> talk to lottie
+  + the one Aunt Ida didn't like
+branch no secret
+  > ask lottie about secrets
+  > no
+    + shan't tell you
+  > east
+  > up
+  > up
+  > open board #no-secret-board
+    + forty boards
+    = the loose board is ordinary
+  > down
+  > down
+  > west
+  > look
+end branch
+branch walking away
+  > ask lottie about secrets
+  > east
+  > west
+  > look
+  > ask lottie about secrets
+  > yes
+end branch
+branch asking lottie
+  > ask lottie about medals
+  > ask lottie about bertram
+  > ask lottie about silas
+  > ask lottie about pell
+  > ask lottie about perry
+    + Thon let me
+  > ask lottie about ida
+  > show white card to lottie
+  > show key to lottie
+  > give white card to lottie
+    + I couldn't
+  > examine lottie
+  > examine her
+  > frobnicate
+  > dance
+  > south
+  > examine unicorn
+  > ask lottie about whelks
+end branch
+> ask lottie about hiding places
+  + Can you keep a secret
+> yes #lottie-told
+  + third board from the window
+  = lottie is trusting
+> ask lottie about hiding
+  + would you come
+  = the white card is understood
+> yes
+  + like a dropped coat
+> ask lottie about secrets
+> east
+> up
+> up
+> examine board
+  + has no nails
+> open board #board-open
+  + wick trimmer
+  = the loose board is open
+> take trimmer
+> down
+> down
+> down
+> north
+> pin white card under shell frame
+  = the white card is pinned
+> south
+branch the linen room
+  > east
+    + size of a ten-year-old
+  > examine shelves
+end branch
+> down
+> east
+> north
+> look
+> examine silas
+> wake silas
+  + only listening
+> talk to silas
+  + Things go out of my head
+> win
+  + The one with the opinions
+branch asking silas
+  > ask silas about light
+    + I used to have something in my hand
+  > ask silas about dinner
+    + kippers
+  > ask silas about dinner
+    + You asked me that just now
+  > wake silas
+  > ask silas about abroad
+    + It will not come
+  > ask silas about ida
+  > ask silas about bertram
+  > ask silas about lottie
+  > wake silas
+  > ask silas about pell
+  > ask silas about thomas
+  > ask silas about me
+  > ask silas about memory
+    + big stone
+  > ask silas about doctor
+  > ask silas about dinner
+    + kippers
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+end branch
+branch the wrong object
+  > show envelope to silas #wrong-object
+    + Was it mine
+    = the yellow card is puzzling
+  > give envelope to silas
+    + It's your hunt
+end branch
+> wait
+> wait
+> wait
+> wait
+> wait
+> show trimmer to silas
+> wake silas
+branch handing it over
+  > give trimmer to silas
+    + Trim at dusk
+    = the yellow card is understood
+end branch
+> show trimmer to silas #silas-told
+  + Trim at dusk, trim at two
+  = the yellow card is understood
+> read green card
+  + She keeps a place
+> ask silas about abroad
+  + Valparaiso
+branch forgetting
+  > south
+  > west
+  > north
+  > north
+  > west
+  > east
+  > down
+  > up
+  > ask pell about white door
+    + I gave Miss Ida my word
+  > ask pell about answers
+    + my word
+  > ask pell about gong
+  > ask pell about ida
+  > ask pell about bertram
+  > ask pell about silas
+  > ask pell about lottie
+  > ask pell about perry
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > east
+  > south
+  > examine hoop
+  > west
+    + never met
+  > talk to silas #silas-forgot
+    + It's gone, my dear
+  > lottie
+  > winifred
+    + The one with the opinions
+end branch
+branch back again soon
+  > south
+  > north
+    + finger from the rug
+end branch
+branch giving the trimmer again
+  > show trimmer to silas
+    + pats your hand
+end branch
+> south
+> west
+> ring gong
+  + ONE
+> hit gong
+  + TWO
+> ring gong
+  + THREE
+> ring gong
+  + FOUR
+> wait #gong-rung
+  + Lisbon, Bergen, Smyrna
+  = the bronze gong is answered
+> look
+> read yellow card
+  + A thousand ships
+> north
+  + laid for dinner
+> examine table
+  + Seven places
+> north
+> look
+> talk to pell
+> ask pell about white door
+  + aired it
+> ask pell about croquet
+  + You'd caught her
+  = the grey card is understood
+> ask pell about table
+  + because there's seven
+branch dropping the thread
+  > ask pell about lottie
+  > ask pell about thomas
+  > go on
+  > go on
+end branch
+branch leaving the thread
+  > goodbye
+  > south
+  > north
+  > talk to pell
+  > wait
+  > ask pell about table
+end branch
+> go on
+  + the Provider
+> go on
+  + folded like a landsman
+  = the green card is understood
+> ask pell about table
+> look
+> south
+> south
+> up
+> north
+> pin green card under black frame
+> pin yellow card under brass frame
+> open white door
+> north
+> east
+  + Three snapshots
+> examine lisbon snapshot
+> turn over lisbon snapshot
+  + 1888
+> turn pier snapshot
+> flip camel snapshot
+> examine hatbox
+  + THE SUMMER I WAS HAPPIEST
+> open hatbox
+  + do not agree
+> set dial to 1888 #wrong-year
+  + nothing else happens
+  = the brass dial is astray
+> dial 1919 #right-year
+  + falls softly into place
+  = the brass dial is aligned
+> open hatbox #hatbox-open
+  + one grey card
+  = the story is nearly-there
+> take grey card
+> read grey card
+  + She told me to my face
+> score
+branch perry
+  > west
+  > south
+  > south
+  > up
+  > north
+  > talk to perry
+    + it's 'thon'
+  > examine perry
+  > show receipts to perry
+    + thons best manners
+  > examine perry
+  > examine thon
+  > ask perry about thon
+  > ask perry about ida
+  > ask perry about puzzles
+  > ask perry about gong
+  > ask perry about hatbox
+  > ask perry about bertram
+  > ask perry about lottie
+  > ask perry about silas
+  > ask perry about pell
+  > examine dictionary
+  > south
+  > up
+  > up
+  > examine lighthouse
+end branch
+branch bertram afterwards
+  > west
+  > south
+  > south
+  > down
+  > west
+  > look
+  > ask bertram about receipts
+  > ask bertram about red card
+  > show receipts to bertram
+end branch
+> west
+> south
+> examine mirror
+  + nothing in it
+> examine mirror
+  + family chin
+> pin grey card under brass frame #wrong-face
+  + this is not the face for it
+> pin grey card under mirror #last-pin
+  + That's seven for dinner
+  = the story is settled
+  ! house-is-yours

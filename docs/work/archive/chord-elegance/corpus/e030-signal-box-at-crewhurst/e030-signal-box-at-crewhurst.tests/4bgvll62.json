@@ -1,0 +1,101 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "clear road into"
+        ]
+      },
+      "command": "pull 1",
+      "id": "62ym6u2a",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "60kru44i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "13wd8l67",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4awe74xh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "55lwpjp8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4e80f7l9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2lzv5ef4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2isobkvx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1sinvrih",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "blalr0pt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5vlkxlik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "c5xerd3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "57ny8h9l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "63k3elpx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "ending": "wagon-meets-express",
+      "id": "3xxves8c",
+      "type": "turn"
+    }
+  ],
+  "id": "4bgvll62",
+  "ordinal": 2,
+  "parent": "4cq9ny4f"
+}

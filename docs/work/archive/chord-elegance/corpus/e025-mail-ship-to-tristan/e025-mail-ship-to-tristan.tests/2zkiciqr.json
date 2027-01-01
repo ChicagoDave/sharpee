@@ -1,0 +1,344 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "long envelope"
+        ]
+      },
+      "command": "put long envelope in pouch",
+      "id": "4l10cgw4",
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "1h9j3eqx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "54p7n8ay",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "4wc8hcvd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take leather bag",
+      "id": "5rhyi9pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "5nktdpsx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "60oygzza",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "1ep63ujl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4purnh9e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "send hal forward",
+      "id": "3swkvr6r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "4arfnlfx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop leather bag",
+      "id": "2btb72yd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "36s6t360",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "9f4ej3ix",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "5in08ndy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "5lh738tm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "3ktvuafu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tarred bag",
+      "id": "2er54wd8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "5vac4f3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "3c3j541u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "12ljyp6a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "27nspbjs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "4uv8dggs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop tarred bag",
+      "id": "b39wt09t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "3cqx45u6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "come about",
+      "id": "2eiau3kz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2t0ocgy7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "20w0iig3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1t9nbvg6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6a5cvg47",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "57yjfx7f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ry0kx08",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2hotluo1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "dc0kejvv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1uhq7pzk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "53mym6a0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6d11p7sg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1wdqlff6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ko59dao",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "43fs2u78",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "z629tqxe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "185w1ik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Side Deck"
+        ]
+      },
+      "command": "fore",
+      "id": "3jqhihat",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Anchorage"
+        ]
+      },
+      "command": "down",
+      "id": "5fc28dq2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Landing Beach"
+        ]
+      },
+      "command": "row ashore",
+      "id": "5b7bzmyq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cliff Path"
+        ]
+      },
+      "command": "north",
+      "id": "1i6s11qw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Settlement"
+        ]
+      },
+      "command": "north",
+      "id": "5e2hvroe",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Post Room"
+        ]
+      },
+      "command": "east",
+      "id": "4selledy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there's no taking anything back"
+        ]
+      },
+      "command": "give pouch to ruth",
+      "id": "ow3nmjrb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "reads it aloud"
+        ]
+      },
+      "command": "give pouch to ruth",
+      "ending": "notice-served",
+      "id": "3l4fxu2j",
+      "type": "turn"
+    }
+  ],
+  "id": "2zkiciqr",
+  "ordinal": 1,
+  "parent": "t3l17gm2"
+}

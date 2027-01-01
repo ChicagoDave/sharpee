@@ -26,7 +26,7 @@ import { getHungerSeverity } from '@sharpee/ext-hunger';
 import { EnglishLanguageProvider } from '@sharpee/lang-en-us';
 import { EnglishParser } from '@sharpee/parser-en-us';
 import { PerceptionService } from '@sharpee/stdlib';
-import { RoomTrait, TraitType, WorldModel } from '@sharpee/world-model';
+import { RecallBehavior, WorldModel } from '@sharpee/world-model';
 import { ChordStory, LoadError, createStory } from '../src';
 import { timerKey } from '../src/state-keys';
 
@@ -110,10 +110,9 @@ function partOf(packet: TurnPacket): Part {
 const textOf = (packet: TurnPacket): string => JSON.stringify(packet.payload);
 const textOfAll = (packets: TurnPacket[]): string => packets.map(textOf).join('\n');
 
-/** The room the player is in, and whether it has been visited. */
+/** Whether the player remembers having been in the room they are in. */
 function quayVisited(world: WorldModel): boolean {
-  const room = world.getEntity(world.getLocation(world.playerCharacter.id)!)!;
-  return (room.get(TraitType.ROOM) as RoomTrait).visited;
+  return RecallBehavior.hasMark(world.playerCharacter, world.getLocation(world.playerCharacter.id)!, 'been-in', world);
 }
 
 describe.skipIf(!testStories)('the opening block reaches the engine as the story\'s opening list', () => {

@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I can't take that shut"
+        ],
+        "states": [
+          "Elam Tate is waiting"
+        ]
+      },
+      "command": "give note to sergeant tate",
+      "id": "512ttvwm",
+      "type": "turn"
+    }
+  ],
+  "id": "5q8ru3qv",
+  "ordinal": 1,
+  "parent": "5zz76ejn"
+}

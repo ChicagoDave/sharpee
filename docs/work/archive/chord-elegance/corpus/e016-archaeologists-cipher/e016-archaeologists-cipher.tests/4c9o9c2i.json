@@ -1,0 +1,58 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Never tell him a thing"
+        ]
+      },
+      "command": "ask clemence about wick",
+      "id": "5dhrsw8o",
+      "type": "turn"
+    },
+    {
+      "command": "ask clemence about water",
+      "id": "21wexh88",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "9626tahk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "494lxxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does not take orders"
+        ],
+        "states": [
+          "Clemence Hart is cool"
+        ]
+      },
+      "command": "yes",
+      "id": "4v6vstpa",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I took its picture"
+        ]
+      },
+      "command": "ask clemence about stone",
+      "id": "4jvdgc6s",
+      "type": "turn"
+    }
+  ],
+  "id": "4c9o9c2i",
+  "ordinal": 1,
+  "parent": "4p0no7x3"
+}

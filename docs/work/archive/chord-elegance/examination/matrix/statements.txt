@@ -1,0 +1,335 @@
+# One entry for each statement. `%score%` is a score the body's owner holds.
+#   seen      a condition that holds only when the statement worked
+#   says      text it prints, or several with ` or ` between them
+#   event     an event the turn raised, as a test's `events` claim sees it
+#   channel   what a channel carried, as a test's `channels` claim sees it
+#   then      what is typed after the body has run, so that the effect shows
+#   voice     it speaks: a talking row takes one phrase, so there it stands alone
+#   ends      it stops the body, and has to stand first in it
+#   alone     it has to be the only line
+
+== refuse — `refuse <phrase>`
+form: refuse
+ends: yes
+says: NOTHANKS
+  refuse no-thanks
+
+== refuse-when — `refuse when <condition>`
+form: refuse-when
+ends: yes
+says: NOTHANKS
+  refuse when the coin is dull: no-thanks
+
+== must — `<thing> must be …`
+form: must
+ends: yes
+says: NOTHANKS
+  the coin must be bright: no-thanks
+
+== phrase — `phrase <name>`
+form: phrase-statement
+voice: yes
+says: SAIDIT
+  phrase said
+
+== phrase-prose — `phrase <name>` with its text under it
+form: inline-prose
+voice: yes
+says: SAIDHERE
+  phrase said-here
+    SAIDHERE.
+
+== emit-to-machine — `emit <event>`, heard by a machine
+form: emit
+seen: bells is at least 1
+  emit bell-rung
+
+== emit — `emit <event>`, raised
+form: emit
+event: bell-rung
+  emit bell-rung
+
+== set-field — `set <thing>'s <field> to …`
+form: set
+seen: the lever's strength is 7
+  set the lever's strength to 7
+
+== set-counter — `set <counter> to …`
+form: set
+seen: tally is 7
+  set tally to 7
+
+== change-mood — `change mood to …`
+form: mood
+voice: yes
+says: MOODYNOW
+  change mood to panicked
+  phrase moody-now when Rook is panicked or Nell is panicked
+
+== mood-lasts — `change mood to …`, a turn later
+form: mood
+seen: Rook is panicked or Nell is panicked
+  change mood to panicked
+
+== change-feeling — `change feeling toward …`
+form: feels
+seen: Rook feels hates Ives or Nell feels hates Ives
+  change feeling toward Ives to hates
+
+== change-player — `change the player to …`
+form: change-player
+then: examine me
+says: Rook keeps the yard
+  change the player to Rook
+
+== change-state — `change <thing> to <state>`
+form: change-state
+seen: the coin is bright
+  change the coin to bright
+
+== change-story — `change the story to <state>`
+form: change-state
+seen: the story is evening
+  change the story to evening
+
+== move-to — `move <thing> to <place>`
+form: move
+seen: the parcel is in the Barn
+  move the parcel to the Barn
+
+== move-here — `move <thing> here`
+form: move
+seen: not the jar is in the Loft
+  move the jar here
+
+== move-offstage — `move <thing> offstage`
+form: move
+seen: not the stool is in the Yard
+  move the stool offstage
+
+== move-random — `move <thing> to a random adjacent room`
+form: move
+seen: goat-moves is at least 1
+  move the goat to a random adjacent room
+
+== make-know — `make <person> know <topic>`
+form: knows
+seen: Rook knows the price
+  make Rook know the price
+
+== make-remember — `make <person> remember <thing>`
+form: memory
+seen: Rook remembers the jar
+  make Rook remember the jar
+
+== make-forget — `make <person> forget <thing>`
+form: memory
+seen: not Rook remembers the urn
+  make Rook forget the urn
+
+== remember-for — `make <person> remember for <n> turns`
+form: memory
+then: vanish / wait / wait
+seen: not Rook remembers the moth
+  make Rook remember for 1 turn
+
+== stop-remembering — `make <person> stop remembering`
+form: memory
+then: reveal / wait
+seen: not Rook remembers the newt
+  make Rook stop remembering
+
+== make-wear — `make <person> wear <thing>`
+form: make-wear
+seen: Rook wears the hat
+  make Rook wear the hat
+
+== make-take-off — `make <person> take off <thing>`
+form: make-wear
+seen: not Rook wears the scarf
+  make Rook take off the scarf
+
+== start-timer — `start <timer>`
+form: timer-verbs
+seen: idle-one has started
+  start idle-one
+
+== restart-timer — `restart <timer>`
+form: timer-verbs
+seen: idle-two has started
+  restart idle-two
+
+== stop-timer — `stop <timer>`
+form: timer-verbs
+then: zero / wait / wait
+seen: ticks is at most 1
+  stop busy-one
+
+== reset-timer — `reset <timer>`
+form: timer-verbs
+seen: not busy-two has started
+  reset busy-two
+
+== interrupt-timer — `interrupt <timer>`
+form: timer-verbs
+seen: busy-three has expired
+  interrupt busy-three
+
+== start-vehicle — `start <vehicle>`
+form: timer-verbs
+seen: the cart is under way
+  start the cart
+
+== send — `send <vehicle> to <place>`
+form: send
+then: wait / wait
+seen: not the ferry is in the Yard
+  send the ferry to the Cellar
+
+== kill — `kill the player`
+form: kill
+says: DEATHTEXT
+  kill the player death-text
+
+== acting — `<person> takes <thing>`
+form: acting
+seen: Rook has the spade
+  Rook takes the spade
+
+== remove — `remove <thing>`
+form: remove
+seen: not the brick is in the Yard
+  remove the brick
+
+== award — `award <score>`
+form: score
+then: score
+says: 77 out of
+  award %score%
+
+== raise — `raise <counter> by <n>`
+form: counters
+seen: upward is at least 1
+  raise upward by 3
+
+== lower — `lower <counter> by <n>`
+form: counters
+seen: downward is less than 9
+  lower downward by 3
+
+== win — `win <phrase>`
+form: win-lose
+says: WONTEXT
+  win won-text
+
+== lose — `lose <phrase>`
+form: win-lose
+says: LOSTTEXT
+  lose lost-text
+
+== then-asks — `then asks <exchange>`
+form: then-asks
+then: yes
+says: SIDEANSWER
+  then asks side-question
+
+== then-invites — `then invites <exchange>`
+form: then-asks
+then: yes
+says: SIDEANSWER
+  then invites side-question
+
+== deflect — `deflect to "<topic>"`
+form: steering
+says: WEATHERTEXT
+  deflect to "weather"
+
+== leave — `leave`
+form: steering
+says: ROOKLEAVES
+  leave
+
+== hold-tongue — `hold their tongue`
+form: steering
+alone: yes
+  hold their tongue
+
+== select-on — `select on <value>`
+form: select-on
+voice: yes
+says: PICKED
+  select on the coin's state
+    when dull
+      phrase picked
+    when bright
+      phrase said
+  end select
+
+== select-strategy — `select cycling`
+form: select-strategy
+voice: yes
+says: CYCLED or PICKED
+  select cycling
+    phrase cycled
+  or
+    phrase picked
+  end select
+
+== first-time — `first time`
+form: ordinal
+voice: yes
+says: FIRSTED
+  first time
+    phrase firsted
+
+== each — `each <condition>`
+form: each
+seen: no aglow
+  each aglow
+    change the match to faded
+  end each
+
+== play-sound — `play sound`
+form: media
+channel: sound carries gong.mp3
+  play sound gong-sound
+
+== play-music — `play music`
+form: media
+event: media.music.play
+  play music band-music
+
+== play-ambient — `play ambient`
+form: media
+event: media.ambient.play
+  play ambient bell-sound
+
+== stop-music — `stop music`
+form: media
+event: media.music.stop
+  stop music
+
+== stop-ambient — `stop ambient`
+form: media
+event: media.ambient.stop
+  stop ambient
+
+== show-image — `show image`
+form: media
+event: media.image.show
+  show image yard-view
+
+== hide-image — `hide image`
+form: media
+event: media.image.hide
+  hide image
+
+== transition — `transition <name>`
+form: media
+event: media.transition
+  transition fade
+
+== clear — `clear`
+form: media
+event: media.clear
+  clear

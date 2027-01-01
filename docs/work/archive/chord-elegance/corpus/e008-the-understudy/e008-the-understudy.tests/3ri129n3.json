@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "At twelve minutes to nine",
+          "the curtain must still go up"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "your whole kingdom",
+          "Mr Pomfret"
+        ]
+      },
+      "command": "look",
+      "id": "1qnbaidb",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

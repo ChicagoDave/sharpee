@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "People who want a thing never say so"
+        ],
+        "states": [
+          "the walnut bureau is overlooked"
+        ]
+      },
+      "command": "ask fenella about bureau",
+      "id": "4xrp5nnd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Something caught your eye"
+        ]
+      },
+      "command": "examine bureau",
+      "id": "2nycel55",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3cxs9rg0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody who wants a thing ever says so"
+        ],
+        "states": [
+          "the walnut bureau is overlooked"
+        ]
+      },
+      "command": "yes",
+      "id": "11wi6zpn",
+      "type": "turn"
+    }
+  ],
+  "id": "32jdslxc",
+  "ordinal": 1,
+  "parent": "1sh9xli2"
+}

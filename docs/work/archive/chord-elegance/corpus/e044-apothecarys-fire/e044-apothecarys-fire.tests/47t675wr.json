@@ -1,0 +1,65 @@
+{
+  "cards": [
+    {
+      "command": "say nothing",
+      "id": "10xpgfde",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4nsn9xzb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then it spits"
+        ]
+      },
+      "command": "say nitre",
+      "id": "1z8ckzou",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1i8t1ixz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "My question still stands"
+        ]
+      },
+      "command": "west",
+      "id": "5gpm69v3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Which acid goes into the flask first?"
+        ]
+      },
+      "command": "ask roth about question",
+      "id": "4stydu8k",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You may use the Fume Room"
+        ]
+      },
+      "command": "say salt",
+      "id": "5yzmbizu",
+      "type": "turn"
+    }
+  ],
+  "id": "47t675wr",
+  "ordinal": 1,
+  "parent": "3r6t1j37"
+}

@@ -1,0 +1,6 @@
+/* A voice left hanging in a room, as against somebody speaking now. */
+.voice {
+  font-style: italic;
+  letter-spacing: 0.03em;
+  opacity: 0.75;
+}

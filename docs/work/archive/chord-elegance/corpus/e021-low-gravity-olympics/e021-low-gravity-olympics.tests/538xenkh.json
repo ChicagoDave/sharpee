@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You have no card"
+        ]
+      },
+      "command": "drop card",
+      "ending": "no-card",
+      "id": "2cf7kww6",
+      "type": "turn"
+    }
+  ],
+  "id": "538xenkh",
+  "ordinal": 1,
+  "parent": "3k4xcet9"
+}

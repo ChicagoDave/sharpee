@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "5seuvsvb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4mo8xpb9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "45uogsdt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1yyy073w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5jz0eah9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I've a knot here"
+        ]
+      },
+      "command": "south",
+      "id": "3ioexbac",
+      "type": "turn"
+    }
+  ],
+  "id": "5cie7gff",
+  "ordinal": 1,
+  "parent": "3iwthkhg"
+}

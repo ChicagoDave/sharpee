@@ -1,0 +1,450 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Granary"
+        ]
+      },
+      "command": "north",
+      "id": "5x7k58ff",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The cord holds"
+        ],
+        "states": [
+          "the sealed bin is closed"
+        ]
+      },
+      "command": "open bin",
+      "id": "83ww2rys",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goes to crumbs"
+        ]
+      },
+      "command": "break seal",
+      "id": "2loegx55",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a sack of seed corn"
+        ]
+      },
+      "command": "open bin",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "command": "take corn",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Widow's Yard"
+        ]
+      },
+      "command": "southeast",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a sound like rain"
+        ],
+        "states": [
+          "the storage jar is filled"
+        ]
+      },
+      "command": "put corn in jar",
+      "id": "5ckbdvxa",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "this is a new experience"
+        ]
+      },
+      "command": "take corn",
+      "id": "3dq9oy5p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is nothing in it now but the heart"
+        ]
+      },
+      "command": "examine heart",
+      "id": "43x3sghs",
+      "type": "turn"
+    },
+    {
+      "command": "northwest",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "are level"
+        ]
+      },
+      "command": "put heart on trial balance",
+      "id": "1zgh3up3",
+      "type": "turn"
+    },
+    {
+      "command": "take heart",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Reed Shore"
+        ]
+      },
+      "command": "north",
+      "id": "4xrif027",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the thing under you is air"
+        ],
+        "states": [
+          "heron.location = Reed Shore"
+        ]
+      },
+      "command": "be heron",
+      "id": "53v537r7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "None of it looks difficult now"
+        ]
+      },
+      "command": "look",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one green animal lying asleep"
+        ]
+      },
+      "command": "north",
+      "id": "2ztcb8bc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Heron's Islet"
+        ]
+      },
+      "command": "east",
+      "id": "2twkgnnf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have wings where that would need hands"
+        ]
+      },
+      "command": "take nest",
+      "id": "1fhorg4z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "LADY OF THE LAST WORD"
+        ]
+      },
+      "command": "examine stone",
+      "id": "56qr8s6t",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are a man in linen again"
+        ]
+      },
+      "command": "north",
+      "id": "2kw15q1z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Third Gate"
+        ]
+      },
+      "command": "north",
+      "id": "3yfpo4rm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "when you were a bird"
+        ]
+      },
+      "command": "examine gate",
+      "id": "6dceogh0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the doors swing back"
+        ],
+        "states": [
+          "the white gate is open"
+        ]
+      },
+      "command": "say lady of the last word",
+      "id": "69atcn18",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Threshold"
+        ]
+      },
+      "command": "north",
+      "id": "421q0jr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You put the foot back where it was"
+        ],
+        "states": [
+          "the Devourer is bored"
+        ]
+      },
+      "command": "north",
+      "id": "50j7ydsq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as if she has read you already"
+        ]
+      },
+      "command": "examine devourer",
+      "id": "fboloztp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They mostly scream"
+        ],
+        "states": [
+          "the Devourer is amused"
+        ]
+      },
+      "command": "talk to devourer",
+      "id": "2xjv65ph",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "anything that was made to be eaten"
+        ]
+      },
+      "command": "ask devourer about food",
+      "id": "1zphbu3t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Did nobody ever make anything to be eaten"
+        ]
+      },
+      "command": "give scarab to devourer",
+      "id": "4sx2dhho",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She eats the crumbs"
+        ],
+        "states": [
+          "the Devourer is fed"
+        ]
+      },
+      "command": "give loaf to devourer",
+      "id": "121wj55h",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Hall of Two Truths"
+        ]
+      },
+      "command": "north",
+      "id": "13c84da9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"The four denials first,\""
+        ]
+      },
+      "command": "put heart on great scale",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "MANY WORDS"
+        ]
+      },
+      "command": "examine denials",
+      "id": "49nt1msp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The recorder tears the sheet across"
+        ],
+        "states": [
+          "the court sheet is torn"
+        ]
+      },
+      "command": "deny silence",
+      "id": "b4g0ouzp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You say it"
+        ]
+      },
+      "command": "deny speaking",
+      "id": "ehqdj3oi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You say it"
+        ]
+      },
+      "command": "deny many words",
+      "id": "2qko8p6j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You say it"
+        ]
+      },
+      "command": "deny silence",
+      "id": "4igqjft2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is not a lie in it"
+        ],
+        "states": [
+          "the court sheet is finished"
+        ]
+      },
+      "command": "deny unfinished business",
+      "id": "5q3bdtds",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"True of voice,\""
+        ],
+        "states": [
+          "the great scale is level"
+        ]
+      },
+      "command": "put heart on great scale",
+      "id": "4ss2tx7b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "to show you where there is room to work"
+        ]
+      },
+      "command": "north",
+      "ending": "true-of-voice",
+      "id": "1yjut0cc",
+      "type": "turn"
+    }
+  ],
+  "id": "220nn2y9",
+  "ordinal": 0,
+  "parent": "39klqzzq"
+}

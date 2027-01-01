@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "painted cattle"
+        ]
+      },
+      "command": "west",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "command": "take seal",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "gone down on its knees"
+        ]
+      },
+      "command": "north",
+      "id": "3zwt8hp7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nine stones stand in a ring"
+        ]
+      },
+      "command": "north",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "command": "x tallest stone",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask zaynab about water",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "bhmn6z4f",
+  "ordinal": 0,
+  "parent": "26uv1y8h"
+}

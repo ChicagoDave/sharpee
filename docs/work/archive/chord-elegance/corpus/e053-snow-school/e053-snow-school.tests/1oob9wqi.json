@@ -1,0 +1,201 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "on to the north"
+        ]
+      },
+      "command": "touch rail",
+      "id": "421q0jr3",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "on to the northeast"
+        ]
+      },
+      "command": "touch rail",
+      "id": "2xjv65ph",
+      "type": "turn"
+    },
+    {
+      "command": "northeast",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you will not find your way back"
+        ]
+      },
+      "command": "north",
+      "id": "2pemcu4c",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nine steps, ten"
+        ],
+        "states": [
+          "the wash line is strung"
+        ]
+      },
+      "command": "tie line to post",
+      "id": "2ce59y8s",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bark and sawdust"
+        ]
+      },
+      "command": "touch rail",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Split oak stacked to the eaves"
+        ],
+        "states": [
+          "player.location = woodshed"
+        ]
+      },
+      "command": "east",
+      "id": "34apzee8",
+      "type": "turn"
+    },
+    {
+      "command": "take wood",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "southwest",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "southwest",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It will hold till morning now"
+        ]
+      },
+      "command": "put wood in stove",
+      "id": "1fpum2e0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have not counted them"
+        ]
+      },
+      "command": "keep watch",
+      "id": "1idsgvqs",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "All twenty"
+        ],
+        "states": [
+          "the roll book is settled"
+        ]
+      },
+      "command": "count children",
+      "id": "5f6ysb83",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "straight line"
+        ]
+      },
+      "command": "keep watch",
+      "ending": "morning-come",
+      "id": "1py64r4a",
+      "type": "turn"
+    }
+  ],
+  "id": "1oob9wqi",
+  "ordinal": 0,
+  "parent": "26uv1y8h"
+}

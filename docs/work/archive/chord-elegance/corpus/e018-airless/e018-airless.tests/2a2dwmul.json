@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "command": "aft",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stays red"
+        ],
+        "states": [
+          "the keypad is holding"
+        ]
+      },
+      "command": "type 417",
+      "id": "2wwevvst",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goes green"
+        ],
+        "states": [
+          "the keypad is released"
+        ]
+      },
+      "command": "type 296",
+      "id": "553f5f5c",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bare wrists will not do"
+        ]
+      },
+      "command": "wear gloves",
+      "id": "4wsz2ynd",
+      "type": "turn"
+    },
+    {
+      "command": "wear suit",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Hands"
+        ]
+      },
+      "command": "open inner door",
+      "id": "56qr8s6t",
+      "type": "turn"
+    }
+  ],
+  "id": "2a2dwmul",
+  "ordinal": 0,
+  "parent": "44h71ro4"
+}

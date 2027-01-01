@@ -1,0 +1,156 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NOT IN THAT ORDER"
+        ]
+      },
+      "command": "type queen of the night",
+      "id": "b4g0ouzp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the terminal is one-name"
+        ]
+      },
+      "command": "type fan palm",
+      "id": "27bm8twh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NOT IN THAT ORDER"
+        ],
+        "states": [
+          "the terminal is locked-out"
+        ]
+      },
+      "command": "type blue vanda",
+      "id": "1e7zkgu2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NO SUCH PLANT"
+        ]
+      },
+      "command": "type banana",
+      "id": "2ai63v3g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "draws a line under the name"
+        ]
+      },
+      "command": "type fan palm",
+      "id": "1xbscz5y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One name has been taken"
+        ]
+      },
+      "command": "examine terminal",
+      "id": "59egrqes",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the terminal is two-names"
+        ]
+      },
+      "command": "type staghorn fern",
+      "id": "4wjwsf32",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "KEY: FOUNDER"
+        ],
+        "states": [
+          "the terminal is unlocked"
+        ]
+      },
+      "command": "type queen of the night",
+      "id": "1jt786ta",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "do not want to be the one who closes it"
+        ]
+      },
+      "command": "type fan palm",
+      "id": "f2p2xxjl",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pitch dark"
+        ]
+      },
+      "command": "down",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "command": "turn on torch",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn on ultraviolet lamp",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "L. CARROW"
+        ],
+        "states": [
+          "the dinner jacket is plain-cloth"
+        ]
+      },
+      "command": "examine dinner jacket",
+      "id": "50v7431b",
+      "type": "turn"
+    }
+  ],
+  "id": "3qf6m887",
+  "ordinal": 0,
+  "parent": "62mf81u7"
+}

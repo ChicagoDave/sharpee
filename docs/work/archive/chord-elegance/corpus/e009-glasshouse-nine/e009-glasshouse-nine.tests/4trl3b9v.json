@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "too heavy"
+        ]
+      },
+      "command": "take queen",
+      "id": "3ayiswgd",
+      "type": "turn"
+    }
+  ],
+  "id": "4trl3b9v",
+  "ordinal": 1,
+  "parent": "2zwtuk72"
+}

@@ -1,0 +1,153 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Two benches and a stair"
+        ]
+      },
+      "command": "south",
+      "id": "hke33zsq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "made to sit up here"
+        ]
+      },
+      "command": "up",
+      "id": "lrzil8na",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dinah"
+        ]
+      },
+      "command": "examine rail",
+      "id": "4sozw1o8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "both picket lines"
+        ]
+      },
+      "command": "up",
+      "id": "5l0v9ccm",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5xiyx7qh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3uufom31",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "64o2fas2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "two diggers"
+        ]
+      },
+      "command": "west",
+      "id": "29dh0966",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "We pencil them again"
+        ]
+      },
+      "command": "ask diggers about names",
+      "id": "1n28ud7b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "buried here"
+        ]
+      },
+      "command": "west",
+      "id": "1j1ojwxz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a blue glass bead"
+        ]
+      },
+      "command": "examine fieldstones",
+      "id": "4ryl3ni3",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1uuiz3iu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "eleven men"
+        ]
+      },
+      "command": "south",
+      "id": "nq11o7nt",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3kg11w08",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "29nhuigs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Corporal Strake"
+        ]
+      },
+      "command": "south",
+      "id": "vi0prujv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I only enjoy it"
+        ]
+      },
+      "command": "ask strake about passes",
+      "id": "174n7ujz",
+      "type": "turn"
+    }
+  ],
+  "id": "294d13hi",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

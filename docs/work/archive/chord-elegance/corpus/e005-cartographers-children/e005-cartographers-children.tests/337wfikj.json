@@ -1,0 +1,70 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I'll not sit down with a thief"
+        ],
+        "states": [
+          "Ansgar is unforgiving"
+        ]
+      },
+      "command": "invite ansgar",
+      "id": "2vufdfsy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "meant to be straight"
+        ]
+      },
+      "command": "praise ansgar",
+      "id": "29n7v55q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shuts like a door"
+        ]
+      },
+      "command": "shame ansgar",
+      "id": "4ahmbnyr",
+      "type": "turn"
+    },
+    {
+      "command": "take red piece",
+      "id": "16ii7ic9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x headstone",
+      "id": "drgc7svj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to ansgar",
+      "id": "3vpt5eyt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ansgar about key",
+      "id": "5dcomn4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ansgar about brite",
+      "id": "1qcknn80",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "337wfikj",
+  "ordinal": 1,
+  "parent": "oef2vupt"
+}

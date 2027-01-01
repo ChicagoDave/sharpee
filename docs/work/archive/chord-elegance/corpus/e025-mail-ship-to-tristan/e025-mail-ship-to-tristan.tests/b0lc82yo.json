@@ -1,0 +1,107 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "down",
+      "id": "12afqi1j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Saloon"
+        ]
+      },
+      "command": "fore",
+      "id": "57maau6y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mail Hold"
+        ]
+      },
+      "command": "fore",
+      "id": "36u0duqo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Forepeak"
+        ]
+      },
+      "command": "fore",
+      "id": "1syo8e23",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "heave it up"
+        ]
+      },
+      "command": "take canvas bag",
+      "id": "68ddzhnf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mail Hold"
+        ]
+      },
+      "command": "aft",
+      "id": "4po0xfog",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Saloon"
+        ]
+      },
+      "command": "aft",
+      "id": "63ab42ct",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "aft",
+      "id": "11cn39ej",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cockpit"
+        ]
+      },
+      "command": "up",
+      "id": "45rz1hku",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something forward to hold her nose down"
+        ]
+      },
+      "command": "come about",
+      "id": "140a9yra",
+      "type": "turn"
+    }
+  ],
+  "id": "b0lc82yo",
+  "ordinal": 1,
+  "parent": "4wyjzlqa"
+}

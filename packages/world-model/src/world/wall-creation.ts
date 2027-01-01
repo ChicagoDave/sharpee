@@ -19,6 +19,7 @@
 
 import { type EntityId } from '@sharpee/core';
 import { IFEntity } from '../entities/if-entity.js';
+import { ScopeLevel } from '../entities/scope-level.js';
 import {
   WallEntity,
   IWallSpec,
@@ -83,9 +84,9 @@ export function createWall(
 
   // ADR-173 Phase 3 — make the wall reachable for parser/validator scope from
   // either connecting room. Walls have no spatial containment, so the default
-  // scope rules (room contents + the room itself) do not include them. Numeric
-  // 2 corresponds to ScopeLevel.VISIBLE (see if-entity.ts setMinimumScope).
-  wall.setMinimumScope(2, [roomAId, roomBId]);
+  // scope rules (room contents + the room itself) do not include them. See
+  // if-entity.ts setMinimumScope.
+  wall.setMinimumScope(ScopeLevel.VISIBLE, [roomAId, roomBId]);
 
   world.registerWall(wall);
 

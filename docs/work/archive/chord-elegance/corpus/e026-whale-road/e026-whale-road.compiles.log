@@ -1,0 +1,2853 @@
+intent 51d221d4e62dedb8
+
+=== compile 1 — exit 0
+--- changed
+@@ -0,0 +1,248 @@
++story
++  title: The Whale Road
++  id: e026-whale-road
++  story-version: 0.1.0
++  ifid: 7F0B6A52-3D1E-4C0B-9A57-2E6C8D41F0A3
++  states: seeking, sighted, ashore, called, westering, skerried, landed
++  use scoring
++    rank "Mouth to Feed" at 0
++    rank "Steady Oar" at 10
++    rank "Voice at the Stone" at 30
++    rank "Pilot of the Skerries" at 45
++    rank "Far-Seer" at 60
++  use chapters
++  use expanses
++  use sailing
++  authors:
++    The Elegance Corpus
++  description: A longship, a land nobody aboard has seen, and the youngest at the oars.
++  prologue:
++    There was a woman named Ragnfrid who heard an old man speak of a land in the west, and she did not forget it. In the spring she took a ship and seventeen people and went to look.
++
++    You are the last of the seventeen and the youngest. On your dawn watch, while the others slept, you saw geese going west, high and in good order, as if they had somewhere to be.
++
++    Nobody else was awake. You told Ketil. Ketil said that you had dreamed it.
++
++define chapters
++  open-sea - The First Part: The Open Sea
++    Of the ship, and of what was seen from it.
++    begins when the game starts
++  limpet-isle - The Second Part: The Limpet Isle
++    Of a small island, and of a council held there.
++    begins when the player visits the Shingle Landing for the first time
++  raven-water - The Third Part: The Raven Water
++    Of three birds, and of the way between the rocks.
++    begins when the story becomes westering
++  the-land - The Fourth Part: The Land
++    Of the land in the west, and of who had come there before.
++    begins when the player visits the Broad Beach for the first time
++end chapters
++
++## The sea, and the ship on it.
++
++create the Whale Road
++  an expanse
++  size: 40 by 12
++  wind: from northeast
++
++  Grey water, and the swell coming down it in long hills.
++
++  landmarks
++    the Shingle Landing: 27, 4
++    the Broad Beach: 2, 6
++  end landmarks
++
++create the Sea-Hind aka ship, longship, sea hind
++  a vehicle, singular of Sea-Hinds
++  in the Whale Road at 33, 6
++  movement: open
++  drive: control
++  aboard: the Stem, Your Bench, the Raven Hold, the Steerboard, the Awning
++  boarded through: Your Bench
++  stride: 1 unit
++  sight: 5
++  seen from afar: a low hull and a striped sail
++
++  Sixteen oars, one sail, and a stem carved like the neck of a deer.
++
++  sailing
++    0 to 30 degrees: 2 turns
++    31 to 180 degrees: 1 turn
++    calm: 2 turns
++  end sailing
++
++create the Deck
++  a region
++
++create the Stem aka bow, prow
++  a room
++  in the Deck
++  east to Your Bench
++
++  The planks narrow here and run up into the carved neck of the Sea-Hind. There is nothing in front of you but the sea and the sky, and the line where they meet. Your Bench is aft, to the east.
++
++  passage to Your Bench
++    grammar
++      go aft
++      aft
++  end passage
++
++create Your Bench aka bench, benches
++  a room
++  in the Deck
++  east to the Raven Hold
++  out to outside
++  out is blocked while the Sea-Hind is in the Whale Road: cold-water
++
++  Eight benches a side, and yours is the third on the south side, worn smooth by somebody who is dead now. The Stem is forward, to the west. The Raven Hold is aft, to the east.
++
++  passage to the Stem
++    grammar
++      go forward
++      forward
++      fore
++  end passage
++
++  passage to the Raven Hold
++    grammar
++      go aft
++      aft
++  end passage
++
++create the Raven Hold aka hold
++  a room
++  in the Deck
++  east to the Steerboard
++  south to the Awning
++
++  An open well in the middle of the ship, with sea chests, water casks and a wicker cage lashed down where the motion is least. The benches are forward, to the west, the steering place is aft, to the east, and the Awning is on the south side.
++
++  passage to Your Bench
++    grammar
++      go forward
++      forward
++      fore
++  end passage
++
++  passage to the Steerboard
++    grammar
++      go aft
++      aft
++  end passage
++
++create the Steerboard aka steering place, stern
++  a room
++  in the Deck
++
++  The steering oar hangs over the north side on a strap of walrus hide, and its handle has been polished by one pair of hands. The whole ship lies in front of you. The Raven Hold is forward, to the west.
++
++  passage to the Raven Hold
++    grammar
++      go forward
++      forward
++      fore
++  end passage
++
++create the Awning
++  a room
++  in the Deck
++
++  A tent of oiled wool stretched over a spar, with sleeping bags of skin laid two and two beneath it. It smells of sheep. The Raven Hold is out to the north.
++
++create the Shingle Landing
++  a room
++  seen from afar: a small green hump of an island with a white collar of surf
++
++  Grey stones slope down to the water, and they rattle when each wave goes out.
++
++create the Broad Beach
++  a room
++  seen from afar: a long white shore with a dark edge of trees behind it
++
++  White sand runs away on both sides.
++
++## What is at the edge of the sea.
++
++define trait cloudbank
++  on the player pointing
++    phrase bank-parts
++  end on
++end trait
++
++define action pointing
++  grammar
++    point at or to the target
++    point out the target
++    point the target out
++  the target must be visible
++  otherwise refuse nothing-to-point-at
++
++create the tall bank aka tall cloud
++  a thing, singular, scenery, cloudbank
++  in the Deck
++
++  It stands up like a headland, with a flat top.
++
++create the white bank aka white cloud
++  a thing, singular, scenery, cloudbank
++  in the Deck
++
++  It shines like snow on a mountain.
++
++create the low bank aka smudge
++  a thing, singular, scenery
++  in the Deck
++
++  A low brown smear, no thicker than a finger.
++
++create the birds aka auks, auk
++  a thing, plural of bird, scenery
++  in the Deck
++
++  Black and white birds with whirring wings.
++
++  on the player examining
++    phrase birds-read when the rower knows the bird sign
++    phrase birds-unread when not the rower knows the bird sign
++  end on
++
++create the rower aka me, myself
++  a person
++  playable
++  starts in Your Bench
++  mood calm
++
++  You are thirteen winters old, or fourteen. Nobody wrote it down.
++
++create Skorri aka hunter
++  a person, proper
++  pronouns he
++  in the Stem
++  feels dislikes the rower
++  knows the bird sign, witnessed, certain
++
++  A narrow man wrapped in sealskin, looking at the sea as if it owed him something.
++
++define topics for Skorri
++  about "land", "cloud", "signs":
++    phrase skorri-teaches-birds
++    make the rower know the bird sign, told
++end topics
++
++define phrases en-US
++  cold-water:
++    There is nothing out there but the Whale Road, and it is cold.
++  bank-parts:
++    You point. The bank comes apart as everyone looks at it.
++  nothing-to-point-at:
++    You point. Nobody can see why.
++  birds-read:
++    Auks, with fish crosswise in their beaks, all going toward the low bank.
++  birds-unread:
++    Birds go by, low and fast.
++  skorri-teaches-birds:
++    "An auk with a fish in its beak is going home," says Skorri. "Watch which way."
++
++before the game starts
++  change the player to the rower
++end before
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 2 — exit 1
+--- changed
+@@ -4,4 +4,4 @@
+   story-version: 0.1.0
+-  ifid: 7F0B6A52-3D1E-4C0B-9A57-2E6C8D41F0A3
+-  states: seeking, sighted, ashore, called, westering, skerried, landed
++  ifid: EA5FD0C1-FC25-41E6-A8B1-55A35274A48B
++  states: seeking, sighted, ashore, westering, skerried, landed
+   use scoring
+@@ -16,3 +16,3 @@
+   authors:
+-    The Elegance Corpus
++    The Sharpee Story Corpus
+   description: A longship, a land nobody aboard has seen, and the youngest at the oars.
+@@ -50,3 +50,3 @@
+   landmarks
+-    the Shingle Landing: 27, 4
++    the Shingle Landing: 26, 4
+     the Broad Beach: 2, 6
+@@ -56,3 +56,3 @@
+   a vehicle, singular of Sea-Hinds
+-  in the Whale Road at 33, 6
++  in the Whale Road at 30, 5
+   movement: open
+@@ -62,3 +62,3 @@
+   stride: 1 unit
+-  sight: 5
++  sight: 1
+   seen from afar: a low hull and a striped sail
+@@ -76,2 +76,6 @@
+ 
++  on the player listening
++    phrase deck-sounds
++  end on
++
+ create the Stem aka bow, prow
+@@ -93,4 +97,3 @@
+   east to the Raven Hold
+-  out to outside
+-  out is blocked while the Sea-Hind is in the Whale Road: cold-water
++  out to the Shingle Landing while the Sea-Hind is at the Shingle Landing
+ 
+@@ -165,7 +168,3 @@
+ 
+-define trait cloudbank
+-  on the player pointing
+-    phrase bank-parts
+-  end on
+-end trait
++define condition signs-read: the birds are read and the second swell is felt
+ 
+@@ -179,3 +178,35 @@
+ 
+-create the tall bank aka tall cloud
++define trait cloudbank
++  on the player pointing
++    change Ketil to sunk
++    remove it
++    phrase bank-parts
++  end on
++end trait
++
++define trait landfall
++  score called-the-land worth 10
++
++  on the player pointing
++    the birds must be read: how-do-you-know
++    the second swell must be felt: how-do-you-know
++    change the story to sighted
++    change Ketil to steady
++    award called-the-land
++    send the Sea-Hind to the Shingle Landing
++    phrase the-oar-goes-over
++  end on
++end trait
++
++create the sea aka water, waves, horizon
++  a thing, singular, scenery
++  in the Deck
++  states: open, astern, empty, crossing, rocky
++
++  Grey water in long hills, one behind another, all the way to the sky.
++
++  phrase detail while the sea is open:
++    Along the western edge lie three grey banks: a tall one, a white one and a low one.
++
++create the tall bank aka tall cloud, headland
+   a thing, singular, scenery, cloudbank
+@@ -183,5 +214,5 @@
+ 
+-  It stands up like a headland, with a flat top.
++  It stands up like a headland, with a flat top and a steep side. It looks more like land than anything else out there.
+ 
+-create the white bank aka white cloud
++create the white bank aka white cloud, snow
+   a thing, singular, scenery, cloudbank
+@@ -191,15 +222,17 @@
+ 
+-create the low bank aka smudge
+-  a thing, singular, scenery
++create the low bank aka smear, smudge, low cloud
++  a thing, singular, scenery, landfall
+   in the Deck
+ 
+-  A low brown smear, no thicker than a finger.
++  A low brown smear, no thicker than a finger, and easy to miss.
+ 
+-create the birds aka auks, auk
++create the birds aka auks, auk, puffins
+   a thing, plural of bird, scenery
+   in the Deck
++  states: passing, read
+ 
+-  Black and white birds with whirring wings.
++  Black and white birds go by, low and fast.
+ 
+   on the player examining
++    change the birds to read when the rower knows the bird sign
+     phrase birds-read when the rower knows the bird sign
+@@ -208,2 +241,17 @@
+ 
++create the second swell aka swell, beat, planks, hull
++  a thing, singular of swells, scenery
++  in the Raven Hold
++  states: unfelt, felt
++
++  You cannot see the swell from in here. You can only feel what it does to the planks.
++
++  on the player touching
++    change the second swell to felt when the rower knows the swell sign
++    phrase swell-felt when the rower knows the swell sign
++    phrase swell-unread when not the rower knows the swell sign
++  end on
++
++## The people of the ship.
++
+ create the rower aka me, myself
+@@ -214,4 +262,40 @@
+ 
+-  You are thirteen winters old, or fourteen. Nobody wrote it down.
++  You are thirteen winters old, or fourteen. Nobody wrote it down. Your hands have only just stopped bleeding.
+ 
++create Ragnfrid aka chieftain, steerswoman
++  a person, proper
++  pronouns she
++  in the Steerboard
++  states, reversible: open, hard
++  mood calm
++  never breaks a promise
++  never steals
++  answers honestly
++  protects Ketil
++
++  A long grey braid, a grey cloak, and one hand always on the steering oar. She looks at people as she looks at weather.
++
++  influence steadiness, passive, room
++    makes mood calm
++    phrase ragnfrid-steadies on witnessed
++  end influence
++
++create Ketil aka neighbour
++  a person, proper
++  pronouns he
++  in Your Bench
++  states, reversible: low, sunk, steady, merry
++  mood sad
++
++  He has the oar beside yours. He is a big man with a soft voice, and he left two daughters at home.
++
++  phrase detail while Ketil is low:
++    He keeps looking back over the stern, toward the east.
++  phrase detail while Ketil is sunk:
++    He will not look at you.
++  phrase detail while Ketil is steady:
++    He nods to you when he sees you looking.
++  phrase detail while Ketil is merry:
++    He is humming.
++
+ create Skorri aka hunter
+@@ -220,18 +304,153 @@
+   in the Stem
++  mood suspicious
+   feels dislikes the rower
+   knows the bird sign, witnessed, certain
++  knows the swell sign, witnessed, certain
+ 
+-  A narrow man wrapped in sealskin, looking at the sea as if it owed him something.
++  A narrow man wrapped in sealskin, watching the sea as if it owed him something.
+ 
+-define topics for Skorri
+-  about "land", "cloud", "signs":
+-    phrase skorri-teaches-birds
+-    make the rower know the bird sign, told
++  on every turn while the story is ashore, once
++    change feeling toward the rower to neutral
++  end on
++
++create Asa aka raven keeper
++  a person, proper
++  pronouns she
++  in the Raven Hold
++  states: unmet, greeted
++  mood content
++
++  A broad woman with peck marks on both hands. There is a black feather in her hair, and it is probably not there on purpose.
++
++create the crew aka rowers, others, men, women
++  a person, plural of rower
++  in Your Bench
++  states, reversible: rowing, idle, gathered
++
++  A dozen people who have been wet for eleven days.
++
++  on every turn while the crew is here and one chance in 4
++    phrase crew-mutters
++  end on
++
++define phrase crew-mutters, cycling
++  Somebody on the north side starts the rowing song and gives it up.
++or
++  "Eleven days," says someone behind you, to nobody.
++or
++  Two of the rowers are arguing in low voices about whose bread that was.
++or
++  A woman laughs, and then the whole bench is quiet again.
++or
++  Somebody says that the old man at the winter fire was drunk. Somebody else says that he was always drunk, and usually right.
++end phrase
++
++## What they say.
++
++define topics for Ragnfrid
++  about "the land", "the west", "the old man":
++    phrase ragnfrid-on-land
++  about "the geese", "geese", "my sign":
++    phrase ragnfrid-on-geese
++  about "the clouds", "the bank", "the banks", "the low bank", "the tall bank", "the white bank":
++    phrase ragnfrid-says-point
++  about "home", "turning back":
++    phrase ragnfrid-on-home
++  about "food", "the rules", "her rules", "council", "the council":
++    phrase ragnfrid-rules
+ end topics
+ 
++define greetings for Ragnfrid
++  first time:
++    phrase ragnfrid-hello
++  on return:
++    phrase ragnfrid-again
++end greetings
++
++define topics for Ketil
++  about "the geese", "geese", "my sign", "the dream":
++    phrase ketil-on-geese when before raven-water
++    phrase ketil-on-geese-now when not before raven-water
++  about "the clouds", "the banks", "land":
++    phrase ketil-on-clouds
++  about "skorri":
++    phrase ketil-on-skorri
++  about "ragnfrid":
++    phrase ketil-on-ragnfrid
++end topics
++
++define greetings for Ketil
++  first time:
++    phrase ketil-hello
++  on return:
++    phrase ketil-again
++end greetings
++
++define manner for Ketil
++  when Ketil is low:
++    beat "He says it to his oar."
++    beat "He sighs through his nose."
++  when Ketil is sunk:
++    voice flat
++    beat "He does not turn his head."
++  when Ketil is merry:
++    beat "He knocks his shoulder against yours."
++    beat "He grins, and he has a tooth missing that you never noticed."
++end manner
++
++define topics for Skorri
++  about "land", "cloud", "clouds", "signs", "the banks":
++    phrase skorri-land-short when Skorri feels dislikes the rower
++    phrase skorri-land-long when not Skorri feels dislikes the rower
++  about "birds", "the birds", "auks", "the auks":
++    phrase skorri-birds
++    make the rower know the bird sign, told, certain
++  about "swell", "the swell", "waves", "the waves", "the second swell":
++    phrase skorri-swell
++    make the rower know the swell sign, told, certain
++  about "geese", "the geese", "my sign":
++    phrase skorri-geese
++end topics
++
++define greetings for Skorri
++  first time:
++    phrase skorri-hello
++  on return:
++    phrase skorri-again
++end greetings
++
++define manner for Skorri
++  when Skorri feels dislikes the rower:
++    beat "He does not take his eyes off the water."
++    beat "He spits over the side."
++  when Skorri feels trusts the rower:
++    beat "He makes room for you beside him."
++end manner
++
++define topics for Asa
++  about "ravens", "the ravens", "birds", "the birds":
++    refuse when Asa is unmet: asa-begin-again
++    phrase asa-on-ravens
++  about "home", "the land":
++    phrase asa-on-land
++end topics
++
++define greetings for Asa
++  first time:
++    change Asa to greeted
++    phrase asa-hello
++  on return:
++    phrase asa-again
++end greetings
++
+ define phrases en-US
+-  cold-water:
+-    There is nothing out there but the Whale Road, and it is cold.
++  deck-sounds:
++    The oars knock in their holes, the water runs along the hull, and in the hold a raven is saying one word over and over.
+   bank-parts:
+-    You point. The bank comes apart as everyone looks at it.
++    You put out your arm and shout. Every head turns. While they look, the bank leans over, comes apart in the middle and is only weather. Somebody laughs, and then most of them do. Ketil looks at his feet.
++  how-do-you-know:
++    "That one," you say. Ragnfrid's voice comes the whole length of the ship. "How do you know?" You open your mouth, and find that you do not know. You only like the look of it. "Come back when you can tell me what the birds say, and what the swell says," she calls. "Skorri can read both."
++  the-oar-goes-over:
++    "That one!" you shout. "The low one. The birds are carrying fish to it, and the swell comes back from it."{br}
++    It is quiet for as long as it takes a wave to pass. Then Skorri says, "The child is right," as if the words had been pulled out with tongs. Ragnfrid leans on the steering oar and the Sea-Hind comes round.
+   nothing-to-point-at:
+@@ -239,7 +458,63 @@
+   birds-read:
+-    Auks, with fish crosswise in their beaks, all going toward the low bank.
++    You look at the beaks, as Skorri told you to. These are auks, and they have small fish laid crosswise in their bills. A bird that is only feeding swallows what it catches. These are taking it home. Every one of them is flying toward the low bank.
+   birds-unread:
+-    Birds go by, low and fast.
+-  skorri-teaches-birds:
+-    "An auk with a fish in its beak is going home," says Skorri. "Watch which way."
++    Birds go by, low and fast, a few at a time. They mean something to somebody. Skorri watches them all day.
++  swell-felt:
++    You lay your hand flat on the planks and shut your eyes, as Skorri told you to. The big swell lifts the ship from the northeast, slow as breathing. Under it there is another one, small and quick, coming the wrong way. It comes from the side where the low bank lies.
++  swell-unread:
++    You put your hand on the planks. They lift and fall, lift and fall. If there is a word in it, nobody has taught it to you. Skorri might know.
++  ragnfrid-steadies:
++    Nobody hurries, near Ragnfrid. The ship seems to lie quieter at this end.
++  ragnfrid-hello:
++    "The third bench on the south side," says Ragnfrid. "You keep good time. What is it?"
++  ragnfrid-again:
++    "Yes?" says Ragnfrid.
++  ragnfrid-on-land:
++    "An old man told me about it at a winter fire," says Ragnfrid. "Low hills, a white beach, and a river full of salmon. He was blown there once, and did not dare to land. He was sorry about it all his life. I listened to him being sorry, and I thought that I would rather drown."
++  ragnfrid-on-geese:
++    "I did not see them," says Ragnfrid. "You did. I cannot steer by what somebody else saw. Bring me something that I can put my hand on."
++  ragnfrid-says-point:
++    "Do not tell me about it," says Ragnfrid. "When you are sure, point, so that I can steer by your arm."
++  ragnfrid-on-home:
++    "Home is where it was," says Ragnfrid.
++  ragnfrid-rules:
++    "There are three," says Ragnfrid. "Nobody goes further than their food. Nobody speaks at a council without two to stand beside them. And nobody takes from a hearth that somebody else has lit. I did not make them. I have only seen what happens without them."
++  ketil-hello:
++    "You were talking in your sleep again," says Ketil. "Geese, geese."
++  ketil-again:
++    "Well?" says Ketil.
++  ketil-on-geese:
++    "You were cold and it was dark," says Ketil. "I have seen my own mother walk on the sea, at that hour. She was not there either."
++  ketil-on-geese-now:
++    "I will say it once," says Ketil. "There were geese."
++  ketil-on-clouds:
++    "On the third day I called a cloud land," says Ketil. "They still bring it up. Ask Skorri, if he will talk to you. He is always right, and nobody can stand it."
++  ketil-on-skorri:
++    "He is not angry with you," says Ketil. "That is only his face."
++  ketil-on-ragnfrid:
++    "She would sail off the edge to be sure that it was there," says Ketil. "But she counts us every night. I have heard her do it."
++  skorri-hello:
++    "You are standing in my view," says Skorri.
++  skorri-again:
++    "You again," says Skorri.
++  skorri-land-short:
++    "Look at the birds," says Skorri. "Feel the swell." He seems to think that this is an answer. You could ask him about the one or the other.
++  skorri-land-long:
++    "People look at the shape," says Skorri. "Shape is nothing. A cloud can have any shape it likes. Ask what the birds want, and ask where the swell has been. They cannot lie to you."
++  skorri-birds:
++    "Look at the beak," says Skorri. "If an auk has a fish in its beak and does not swallow it, there is a chick somewhere. A chick needs a rock to sit on. So look where the bird is going."
++  skorri-swell:
++    "The big swell comes from the northeast, and it has come a long way," says Skorri. "When it hits land some of it comes back, small and quick. You will not see that. Go down in the hold and put your hand on the planks."
++  skorri-geese:
++    "I heard them," says Skorri. "Before light. Going west." He looks at you for the first time. "Nobody asked me."
++  asa-hello:
++    "Good day to you," says Asa, very pleased. "And good day from the ladies." She means the ravens.
++  asa-again:
++    "Good day, good day," says Asa.
++  asa-begin-again:
++    "No good day?" says Asa. "No how are you, Asa, how are the ladies? Go back and begin again."
++  asa-on-ravens:
++    "Old Mother, Hop and Glede," says Asa. "I had them out of the nest. They are for finding land with, when there is no land to see. It is not a thing to do for fun."
++  asa-on-land:
++    "I want a stone house with a hole in the roof for the ladies to come and go," says Asa. "I do not mind where it is."
+ 
+--- compiler
+e026-whale-road.story:169:40 error [parse.predicate] Unknown predicate `are` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.
+e026-whale-road.story:245:11 error [analysis.negated-state] `unfelt` names the absence of `felt`, not a condition of second swell. Name what it IS when not felt — feedable's answer was `hungry`/`content`. A state names what the thing IS, never the absence of another state.
+e026-whale-road.story:10:5 error [analysis.rank-above-max] Rank "Voice at the Stone" sits at 30, above the 10 points this story declares — no player could reach it.
+e026-whale-road.story:11:5 error [analysis.rank-above-max] Rank "Pilot of the Skerries" sits at 45, above the 10 points this story declares — no player could reach it.
+e026-whale-road.story:12:5 error [analysis.rank-above-max] Rank "Far-Seer" sits at 60, above the 10 points this story declares — no player could reach it.
+e026-whale-road.story:169:40 error [analysis.unknown-condition] `are` is not a declared condition or story state.
+e026-whale-road.story:353:9 error [analysis.duplicate-topic] "geese" is already declared in this table (line 353) — aliases included, a topic answers in one place.
+e026-whale-road.story:359:9 error [analysis.duplicate-topic] "the council" is already declared in this table (line 359) — aliases included, a topic answers in one place.
+e026-whale-road.story:371:9 error [analysis.duplicate-topic] "geese" is already declared in this table (line 371) — aliases included, a topic answers in one place.
+e026-whale-road.story:405:9 error [analysis.duplicate-topic] "the birds" is already declared in this table (line 405) — aliases included, a topic answers in one place.
+e026-whale-road.story:405:9 error [analysis.duplicate-topic] "the auks" is already declared in this table (line 405) — aliases included, a topic answers in one place.
+e026-whale-road.story:408:9 error [analysis.duplicate-topic] "the swell" is already declared in this table (line 408) — aliases included, a topic answers in one place.
+e026-whale-road.story:408:9 error [analysis.duplicate-topic] "the waves" is already declared in this table (line 408) — aliases included, a topic answers in one place.
+e026-whale-road.story:411:9 error [analysis.duplicate-topic] "the geese" is already declared in this table (line 411) — aliases included, a topic answers in one place.
+e026-whale-road.story:431:9 error [analysis.duplicate-topic] "the ravens" is already declared in this table (line 431) — aliases included, a topic answers in one place.
+e026-whale-road.story:431:9 error [analysis.duplicate-topic] "the birds" is already declared in this table (line 431) — aliases included, a topic answers in one place.
+e026-whale-road.story:286:3 error [analysis.trait-not-declared] Trait `in your bench` is not declared (`define trait in your bench`) and is not a v1 adjective.
+e026-whale-road.story:327:3 error [analysis.trait-not-declared] Trait `in your bench` is not declared (`define trait in your bench`) and is not a v1 adjective.
+compose: e026-whale-road.story failed the load-time gates (18 error(s))
+
+=== compile 3 — exit 0
+--- changed
+@@ -9,5 +9,2 @@
+     rank "Steady Oar" at 10
+-    rank "Voice at the Stone" at 30
+-    rank "Pilot of the Skerries" at 45
+-    rank "Far-Seer" at 60
+   use chapters
+@@ -168,3 +165,3 @@
+ 
+-define condition signs-read: the birds are read and the second swell is felt
++define condition signs-read: the birds is read and the second swell is felt
+ 
+@@ -244,3 +241,3 @@
+   in the Raven Hold
+-  states: unfelt, felt
++  states: faint, felt
+ 
+@@ -285,3 +282,3 @@
+   pronouns he
+-  in Your Bench
++  in the Your Bench
+   states, reversible: low, sunk, steady, merry
+@@ -326,3 +323,3 @@
+   a person, plural of rower
+-  in Your Bench
++  in the Your Bench
+   states, reversible: rowing, idle, gathered
+@@ -350,7 +347,7 @@
+ define topics for Ragnfrid
+-  about "the land", "the west", "the old man":
++  about "land", "west", "old man":
+     phrase ragnfrid-on-land
+-  about "the geese", "geese", "my sign":
++  about "geese", "my sign":
+     phrase ragnfrid-on-geese
+-  about "the clouds", "the bank", "the banks", "the low bank", "the tall bank", "the white bank":
++  about "clouds", "bank", "banks", "low bank", "tall bank", "white bank":
+     phrase ragnfrid-says-point
+@@ -358,3 +355,3 @@
+     phrase ragnfrid-on-home
+-  about "food", "the rules", "her rules", "council", "the council":
++  about "food", "rules", "her rules", "council":
+     phrase ragnfrid-rules
+@@ -370,6 +367,6 @@
+ define topics for Ketil
+-  about "the geese", "geese", "my sign", "the dream":
++  about "geese", "my sign", "dream":
+     phrase ketil-on-geese when before raven-water
+     phrase ketil-on-geese-now when not before raven-water
+-  about "the clouds", "the banks", "land":
++  about "clouds", "banks", "land":
+     phrase ketil-on-clouds
+@@ -401,12 +398,12 @@
+ define topics for Skorri
+-  about "land", "cloud", "clouds", "signs", "the banks":
++  about "land", "cloud", "clouds", "signs", "banks":
+     phrase skorri-land-short when Skorri feels dislikes the rower
+     phrase skorri-land-long when not Skorri feels dislikes the rower
+-  about "birds", "the birds", "auks", "the auks":
++  about "birds", "auks":
+     phrase skorri-birds
+     make the rower know the bird sign, told, certain
+-  about "swell", "the swell", "waves", "the waves", "the second swell":
++  about "swell", "waves", "second swell":
+     phrase skorri-swell
+     make the rower know the swell sign, told, certain
+-  about "geese", "the geese", "my sign":
++  about "geese", "my sign":
+     phrase skorri-geese
+@@ -430,6 +427,6 @@
+ define topics for Asa
+-  about "ravens", "the ravens", "birds", "the birds":
++  about "ravens", "birds":
+     refuse when Asa is unmet: asa-begin-again
+     phrase asa-on-ravens
+-  about "home", "the land":
++  about "home", "land":
+     phrase asa-on-land
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 4 — exit 1
+--- changed
+@@ -10,2 +10,12 @@
+   use chapters
++  on every turn while the Sea-Hind is at the Shingle Landing, once
++    change the story to ashore
++    change the crew to idle
++    move Ragnfrid to the Shingle Landing
++    move Asa to the Shingle Landing
++    move Ketil to the Spring
++    move Skorri to the Cliff Path
++    move the crew to the Hearth Hollow
++    phrase keel-on-stones
++  end on
+   use expanses
+@@ -37,2 +47,16 @@
+ 
++## Listening is the same wherever you stand on the ship, on the isle and on the land.
++
++define trait aboard-sounds
++  on the player listening
++    phrase deck-sounds
++  end on
++end trait
++
++define trait isle-sounds
++  on the player listening
++    phrase isle-heard
++  end on
++end trait
++
+ ## The sea, and the ship on it.
+@@ -52,3 +76,3 @@
+ create the Sea-Hind aka ship, longship, sea hind
+-  a vehicle, singular of Sea-Hinds
++  a vehicle, singular of Sea-Hinds, proper
+   in the Whale Road at 30, 5
+@@ -72,9 +96,4 @@
+   a region
+-
+-  on the player listening
+-    phrase deck-sounds
+-  end on
+-
+ create the Stem aka bow, prow
+-  a room
++  a room, aboard-sounds
+   in the Deck
+@@ -91,3 +110,3 @@
+ create Your Bench aka bench, benches
+-  a room
++  a room, aboard-sounds
+   in the Deck
+@@ -112,3 +131,3 @@
+ create the Raven Hold aka hold
+-  a room
++  a room, aboard-sounds
+   in the Deck
+@@ -133,3 +152,3 @@
+ create the Steerboard aka steering place, stern
+-  a room
++  a room, aboard-sounds
+   in the Deck
+@@ -146,3 +165,3 @@
+ create the Awning
+-  a room
++  a room, aboard-sounds
+   in the Deck
+@@ -151,8 +170,298 @@
+ 
+-create the Shingle Landing
+-  a room
++## The isle.
++
++create the Shingle Landing aka shingle, landing
++  a room, isle-sounds
+   seen from afar: a small green hump of an island with a white collar of surf
++  north to the Tide Pools
++  south to the Hearth Hollow
++  up to the Council Stone
+ 
+-  Grey stones slope down to the water, and they rattle when each wave goes out.
++  Grey stones slope down to the water, and they rattle when each wave goes out. The Sea-Hind lies with her keel on them, and her plank is out. There are rock pools to the north and a grassy hollow to the south, and a path goes up.
++
++create the Tide Pools aka pools
++  a room, isle-sounds
++  north to the Wrack Shelf
++
++  Flat black rock, cut into basins that the sea fills twice a day. Limpets stand on it in rows, like small tents. The shingle is south, and to the north there is a shelf brown with weed.
++
++create the Wrack Shelf aka shelf
++  a room, isle-sounds
++  west to the Seal Cave
++
++  The rock lies just under the tide line and everything on it is slippery. Two kinds of weed grow here, a thin red one and a fat brown one with bladders. The pools are south. A cave opens to the west.
++
++create the Seal Cave aka cave
++  a room, isle-sounds
++
++  It is a long, low cave that faces the open west, and it stinks of seal. The sea has thrown everything it did not want up to the back of it, above the reach of the tide. The way out is east.
++
++create the Hearth Hollow aka hollow
++  a room, isle-sounds
++  east to the Spring
++
++  A dip in the turf, out of the wind. The crew have set a ring of stones here and carried up the pot from the ship. The shingle is north, and you can hear water running to the east.
++
++create the Spring
++  a room, isle-sounds
++
++  Sweet water comes out of the rock, no thicker than your wrist, and fills a basin of moss. The water casks stand beside it in a row. The hollow is west.
++
++create the Council Stone aka stone, council
++  a room, isle-sounds
++  up to the Cliff Path
++
++  A flat grey stone stands in the grass, as high as a table, with room around it for a ship's crew. The shingle is down the slope. A path goes on up toward the cliff.
++
++create the Cliff Path
++  a room, isle-sounds
++  up to the Cliff Top
++
++  The path goes up between burrows, and an indignant bird looks out of each one. It is a good place to twist an ankle. The council stone is below, and the top is above.
++
++create the Cliff Top aka cliff
++  a room, isle-sounds
++
++  From here you can see that the isle is very small. There is sea on every side of it, and the only way is down. To the west the light is different, a little greener, along one stretch of the horizon.
++
++create the green light aka light, greener light
++  a thing, singular, scenery
++  in the Cliff Top
++
++  Low down in the west, the bottom of the sky is faintly green, as if it were lying over grass. You think of the geese.
++
++create the burrows aka burrow, indignant bird, puffin
++  a thing, plural, scenery
++  in the Cliff Path
++
++  Each hole has a puffin in it, and each puffin has an opinion of you.
++
++create the auk feather aka feather
++  a thing, singular
++  in the Cliff Path
++
++  A small black feather with a white edge.
++
++create the seals aka seal
++  a thing, plural of seal, scenery
++  in the Seal Cave
++
++  Six or seven seals lie on the lower ledge. They look at you with great wet eyes, and do not get up.
++
++create the water casks aka casks, cask
++  a thing, plural of cask, scenery
++  in the Spring
++
++  Four of them, and Ketil has filled three.
++
++create the hammer stone aka hammer
++  a thing, singular
++  in the Shingle Landing
++
++  A round stone, heavy for its size, that sits in your hand as if it had been made for you.
++
++create the limpets aka limpet
++  a thing, plural of limpet, ingredient
++  in the Tide Pools
++  states, reversible: clamped, loose
+ 
++  Grey cones, each one in the groove that it has worn for itself. They sit a little proud of the rock until something touches them.
++
++  on the player taking
++    the limpets must be loose: limpets-clamp
++  end on
++
++  on the player attacking
++    the player must have the hammer stone: need-a-hammer
++    refuse when the limpets is loose: limpets-already
++    change the limpets to loose
++    move the limpets to the player
++    phrase limpets-knocked
++  end on
++
++extend action attacking
++  grammar
++    knock off the target
++    knock the target off
++    knock the target
++
++create the dulse aka red weed, thin weed
++  a thing, singular of dulses, ingredient
++  in the Wrack Shelf
++
++  Thin red weed, like wet leather. It dries as hard as leather too, and then it keeps all winter.
++
++create the bladderwrack aka wrack, brown weed, fat weed
++  a thing, singular, ingredient
++  in the Wrack Shelf
++
++  Fat brown weed with bladders that pop. It is slimy now, and it looks as if it would go on being slimy.
++
++create the driftwood aka wood, sticks
++  a thing, singular
++  in the Seal Cave
++
++  An armful of grey sticks, dry as bone, from above the tide.
++
++create the green branch aka branch, twig
++  a thing, singular of green branches
++  in the Seal Cave
++
++  A branch as long as your arm, torn off at one end. The bark is still wet underneath, and there are buds on it, fat and green and just opening. It has not been in the sea for more than a few days. It has come in at the west side of the isle. Nothing taller than grass grows here.
++
++  after the player taking, once
++    phrase branch-found
++  end after
++
++create the ember pot aka ember, embers
++  a thing, singular of ember pots
++  in the Hearth Hollow
++
++  A clay pot packed with ash. Deep in the ash there is one red eye.
++
++create the tallow aka fat, suet
++  a thing, singular of tallows, ingredient
++  in the Hearth Hollow
++
++  A hard white cake of mutton fat. It keeps the air out of whatever it is melted into.
++
++create the hearth aka ring, fireplace, fire
++  a container, singular, scenery
++  in the Hearth Hollow
++  states: cold, laid, burning
++
++  A ring of stones, black on the inside.
++
++  phrase detail while the hearth is cold:
++    There is nothing in it to burn.
++  phrase detail while the hearth is laid:
++    Dry wood is stacked in it, ready for an ember.
++  phrase detail while the hearth is burning:
++    A small hot fire is burning in it.
++
++  after the player inserting the driftwood
++    change the hearth to laid
++    phrase hearth-laid
++  end after
++
++  after the player inserting the ember pot
++    move the ember pot to the player
++    phrase no-wood-yet when the hearth is cold
++    phrase fire-catches when the hearth is laid
++    change the hearth to burning when the hearth is laid
++  end after
++
++  on the player lighting
++    refuse when the hearth is burning: burning-already
++    the hearth must be laid: no-wood-yet
++    the player must have the ember pot: need-an-ember
++    change the hearth to burning
++    phrase fire-catches
++  end on
++
++create the soapstone pot aka pot
++  a container, singular, cookpot
++  in the Hearth Hollow
++  holds 5
++
++  A round pot cut from one piece of soapstone, as heavy as a child.
++
++  on the player taking
++    refuse pot-too-heavy
++  end on
++
++create the hard cakes aka cakes, cake, food
++  a thing, plural of hard cake
++
++  Flat dark cakes in a sealskin bag. They look like something you would mend a roof with.
++
++create the horn
++  a thing, singular, blowable
++  in the Council Stone
++
++  A long horn, bound with bronze. The last person to blow it has left it lying on the stone, where anybody could pick it up.
++
++## Cooking.
++
++define condition keeping-mix: the soapstone pot has the limpets and the soapstone pot has the dulse and the soapstone pot has the tallow and not the soapstone pot has the bladderwrack
++define condition supper-mix: the soapstone pot has the limpets and not the soapstone pot has the tallow and not the soapstone pot has the bladderwrack
++define condition slime-mix: the soapstone pot has the bladderwrack
++define condition in-the-pot: it is an ingredient and it is in the soapstone pot
++
++define action cooking
++  grammar
++    cook or boil or simmer the target
++  the target must be reachable
++  otherwise refuse not-for-cooking
++
++define trait ingredient
++  on the player cooking
++    refuse cook-in-the-pot
++  end on
++end trait
++
++define trait cookpot
++  states, reversible: clean, spoiled
++  score made-the-cakes worth 10
++
++  on the player cooking
++    refuse when it is spoiled: tip-it-first
++    the hearth must be burning: needs-a-fire
++    refuse when no in-the-pot: nothing-in-the-pot
++    phrase cakes-made when keeping-mix
++    award made-the-cakes when keeping-mix
++    phrase slime-made when slime-mix
++    phrase supper-made when supper-mix
++    phrase half-made when not keeping-mix and not slime-mix and not supper-mix
++    change it to spoiled when not keeping-mix
++    move the hard cakes to the player when keeping-mix
++    each in-the-pot
++      move the match offstage when keeping-mix
++    end each
++  end on
++
++  after the player emptying
++    move the limpets to the Tide Pools
++    change the limpets to clamped
++    move the dulse to the Wrack Shelf
++    move the bladderwrack to the Wrack Shelf
++    move the tallow to the Hearth Hollow
++    change it to clean
++    phrase pot-tipped
++  end after
++end trait
++
++extend action emptying
++  grammar
++    tip out the target
++    tip the target out
++
++## The council.
++
++define condition council-met: the crew is gathered and Ragnfrid is in the Council Stone and the player is in the Council Stone
++define condition ketil-stands: Ketil is merry and Ketil is in the Council Stone
++define condition skorri-stands: Skorri feels trusts the rower and Skorri is in the Council Stone
++
++define sound horn-call
++  heard: The horn makes one long flat note that you can feel in your teeth.
++  heard from afar: A horn is sounding, a long way off.
++end sound
++
++define action blowing
++  grammar
++    blow the target
++    sound the target
++  the target must be reachable
++  otherwise refuse cannot-blow
++
++define trait blowable
++  on the player blowing
++    the player must be in the Council Stone: blow-it-there
++    refuse when the crew is gathered: horn-already
++    change the crew to gathered
++    play sound horn-call
++    phrase people-come
++  end on
++end trait
++
+ create the Broad Beach
+@@ -176,7 +485,14 @@
+ define trait cloudbank
++  states: looming, parted
++
+   on the player pointing
++    refuse when it is parted: bank-gone
++    change it to parted
+     change Ketil to sunk
+-    remove it
+     phrase bank-parts
+   end on
++
++  on the player examining
++    phrase bank-gone when it is parted or not seeking
++  end on
+ end trait
+@@ -205,3 +521,3 @@
+   phrase detail while the sea is open:
+-    Along the western edge lie three grey banks: a tall one, a white one and a low one.
++    Three grey banks have been lying along the western edge since first light: a tall one, a white one and a low one.
+ 
+@@ -225,2 +541,6 @@
+ 
++  on the player examining
++    phrase bank-gone when not seeking
++  end on
++
+ create the birds aka auks, auk, puffins
+@@ -234,4 +554,5 @@
+     change the birds to read when the rower knows the bird sign
+-    phrase birds-read when the rower knows the bird sign
+-    phrase birds-unread when not the rower knows the bird sign
++    phrase birds-now when not seeking
++    phrase birds-read when seeking and the rower knows the bird sign
++    phrase birds-unread when seeking and not the rower knows the bird sign
+   end on
+@@ -279,2 +600,13 @@
+ 
++  goal answer-the-horn, high
++    active when the crew is gathered
++    move to the Council Stone
++  end goal
++
++  on the player saying_sorry
++    phrase ragnfrid-pardons when Ragnfrid is hard
++    phrase ragnfrid-nothing-to-pardon when Ragnfrid is open
++    change Ragnfrid to open
++  end on
++
+ create Ketil aka neighbour
+@@ -297,2 +629,17 @@
+ 
++  goal answer-the-horn, high
++    active when the crew is gathered
++    move to the Council Stone
++  end goal
++
++  on the player giving the hard cakes
++    refuse when Ketil is merry: ketil-full
++    change Ketil to merry
++    phrase ketil-eats
++  end on
++
++  after the player giving the hard cakes
++    move the hard cakes to the player
++  end after
++
+ create Skorri aka hunter
+@@ -312,2 +659,12 @@
+ 
++  goal answer-the-horn, high
++    active when the crew is gathered
++    move to the Council Stone
++  end goal
++
++  on the player showing the green branch
++    change feeling toward the rower to trusts
++    phrase skorri-sees-branch
++  end on
++
+ create Asa aka raven keeper
+@@ -320,3 +677,23 @@
+   A broad woman with peck marks on both hands. There is a black feather in her hair, and it is probably not there on purpose.
++
++  goal feed-the-ladies, medium
++    active when the story is ashore
++    move to the Tide Pools
++    act asa-hunts-crabs
++    acquire the crab
++    move to the Shingle Landing
++    act asa-feeds-ladies
++  end goal
++
++  goal answer-the-horn, high
++    active when the crew is gathered
++    move to the Council Stone
++  end goal
++
++create the crab aka crabs, scraps
++  a thing, singular
++  in the Tide Pools
+ 
++  A small green crab, very angry.
++
+ create the crew aka rowers, others, men, women
+@@ -349,4 +726,12 @@
+     phrase ragnfrid-on-land
+-  about "geese", "my sign":
+-    phrase ragnfrid-on-geese
++  about "geese", "my sign", "going on", "going west":
++    refuse when Ragnfrid is hard: ragnfrid-is-hard
++    refuse when not council-met and the crew is gathered: ragnfrid-wait-for-council
++    refuse when not council-met: ragnfrid-on-geese
++    refuse when not ketil-stands and not skorri-stands: nobody-stands
++    refuse when not ketil-stands: only-skorri-stands
++    refuse when not skorri-stands: only-ketil-stands
++    refuse when the hard cakes is offstage: no-food-no-road
++    phrase ragnfrid-asks-for-proof
++    then asks the-proof
+   about "clouds", "bank", "banks", "low bank", "tall bank", "white bank":
+@@ -359,2 +744,19 @@
+ 
++define exchange the-proof for Ragnfrid, blocking
++  answer the green branch:
++    phrase branch-convinces
++  answer "trust me", "i am sure", "i know", "i am never wrong":
++    phrase boast-fails
++  answer "please", "i beg you", "i am begging":
++    phrase plea-fails
++  answer "coward", "you are afraid", "are you afraid", "you are a coward":
++    change Ragnfrid to hard
++    phrase shame-fails
++  answer "home", "go home", "turn back", "we should go home":
++    phrase home-warning when asked once
++    lose the-way-home when asked again
++  on showing:
++    phrase branch-convinces
++end exchange
++
+ define greetings for Ragnfrid
+@@ -443,2 +845,103 @@
+ define phrases en-US
++  isle-heard:
++    The surf goes round and round the isle and never gets anywhere. Under it there are the birds, a great many of them, all complaining.
++  keel-on-stones:
++    The keel grinds on stones, and the Sea-Hind stops moving for the first time in eleven days. People go over the side laughing, and fall over, because the ground does not lift. The plank goes out from the middle of the ship, beside your bench.
++  bank-gone:
++    There is no bank there now. There is only sky.
++  birds-now:
++    The birds go by with their fish. You know what they are saying now, and you will never not know it again.
++  limpets-clamp:
++    You put your fingers round one. It feels you, and clamps down, and becomes part of the rock. You could pull until the tide came in.
++  need-a-hammer:
++    You slap at one with your hand, and hurt your hand. It wants one quick blow from something hard, before it knows that you are there.
++  limpets-already:
++    You have knocked off all that you need.
++  limpets-knocked:
++    One quick knock, sideways, and the limpet is in your palm looking surprised. You go along the row before the news can spread, and gather up a capful.
++  branch-found:
++    You turn it over twice before you understand it. There are no trees on this isle. There are no trees behind you for eleven days.
++  hearth-laid:
++    You build the sticks up crosswise, as Ketil showed you.
++  no-wood-yet:
++    There is nothing in the ring to burn. It wants dry wood.
++  need-an-ember:
++    You have nothing to light it with.
++  fire-catches:
++    You tip the ember in under the sticks and blow. It thinks about it, and then the whole pile catches at once. You keep back a coal for the pot of ash.
++  burning-already:
++    It is burning well.
++  pot-too-heavy:
++    It took two people to bring it up from the ship. It can stay where it is, beside the fire.
++  not-for-cooking:
++    Nobody would eat that.
++  cook-in-the-pot:
++    It wants to go into the pot first, and then you can cook the pot.
++  tip-it-first:
++    Nobody could cook in that until it has been tipped out.
++  needs-a-fire:
++    There is no fire under it.
++  nothing-in-the-pot:
++    There is nothing in it to cook.
++  cakes-made:
++    You stir until your arm aches. The limpets give up being leather, the dulse melts, and the tallow binds them. You spread it on the hot stones and it dries into flat dark cakes as hard as shingle. You bite one. It will still be here when all of you are dead. The crew fill a sealskin bag with them, and hand it to you to carry.
++  slime-made:
++    The bladders burst one after another, and what comes out of them turns the whole pot to slime. It climbs up the spoon. Even the ravens would not have it. It will have to be tipped out.
++  supper-made:
++    It makes a good hot stew, and the crew finish it standing up. "And tomorrow?" says somebody, scraping the pot. There is no fat in it to keep the air out, and by tomorrow it would stink. The pot wants tipping out.
++  half-made:
++    It bubbles, and it smells, but it is not a meal and it is not going to turn into one. Something is missing. It will have to be tipped out.
++  pot-tipped:
++    You tip it out on the grass and scour the pot with sand. There is more where all of that came from.
++  cannot-blow:
++    You blow on it. Nothing happens.
++  blow-it-there:
++    You put it to your mouth and think better of it. A horn calls people to where it is blown, and the place for that is the council stone.
++  horn-already:
++    You have called them once. They heard you.
++  people-come:
++    Down on the shingle, heads turn. It is done now. They will all come up here to see who wants them, and it will turn out to be you.
++  ragnfrid-pardons:
++    "I spoke badly," you say. Ragnfrid looks at you until you want to be somewhere else. "You did," she says. "Now you have spoken well. Go on."
++  ragnfrid-nothing-to-pardon:
++    "For what?" says Ragnfrid.
++  ragnfrid-is-hard:
++    Ragnfrid looks over your head. "I do not hear anybody," she says. She will not hear you until you have said that you are sorry.
++  ragnfrid-wait-for-council:
++    "Not here," says Ragnfrid. "The horn has blown. Say it at the stone, where they can all hear you."
++  nobody-stands:
++    You step up to the stone and begin. "Who stands with you?" says Ragnfrid. You look round. Nobody moves. "Two," she says, and holds up two fingers, not unkindly. "Then I will hear you. Sit down."
++  only-skorri-stands:
++    You step up to the stone, and Skorri comes and stands at your shoulder, scowling at everybody. "One," says Ragnfrid. "It must be two." You look at Ketil. Ketil looks at the ground, like a man with nothing warm inside him.
++  only-ketil-stands:
++    You step up to the stone, and Ketil comes and stands beside you like a wall. "One," says Ragnfrid. "It must be two." You look at Skorri. "Show me something," says Skorri. "Then I will stand."
++  no-food-no-road:
++    Ketil and Skorri stand beside you, and Ragnfrid holds up her hand before you can speak. "Before I hear it. How much food is in the ship?" Nobody answers. "Nobody goes further than their food. Fill the hold with something that will keep, and then ask me."
++  ragnfrid-asks-for-proof:
++    Ketil stands on one side of you and Skorri on the other. The crew go quiet. "Two," says Ragnfrid. "Then I hear you. They want to go home, and you want to go west. I will not go on words. What have you got to show me?"
++  boast-fails:
++    "I am sure you are," says Ragnfrid. "I have known a great many sure people. Most of them are at the bottom of the sea." Somebody laughs. You could still show her something, if you raised it again.
++  plea-fails:
++    "Do not beg," says Ragnfrid. "It makes it look as if you had nothing better." You have something better. You could raise it again, and show it to her.
++  shame-fails:
++    It is very quiet. Ragnfrid's face shuts like a door. "I will not be called that in front of my own people," she says, "by somebody whose hands I bandaged." You wish that you had not said it. You had better say that you are sorry.
++  home-warning:
++    There is a stir among the crew, and some of them look hopeful. "You are the one who wanted to go west," says Ragnfrid. "If you say it too, there is nobody left who does not. Raise it again and tell me to go home, and I will turn the ship. Think first."
++  branch-convinces:
++    You hold up the branch. You do not say anything.{br}
++    Ragnfrid takes it. She runs her thumb under the bark, and her thumb comes away wet. She opens a bud with her nail, and it is green all the way in. She looks to see which way the cave faces, and then she looks west for a long time.{br}
++    "This was on a tree last week," she says to everybody. "Who still wants to go home?"
++  the-way-home:
++    "Then we go home," says Ragnfrid. She does not say it angrily.{br}
++    You row east for eleven days. Nobody blames you, and Ketil sees his daughters. Every spring for the rest of your life, geese go over your house in the dark, going west, and you lie and listen to them.
++  ketil-eats:
++    Ketil turns the cake over, knocks on it with his knuckles and bites. He chews for some time. "It is still warm," he says, in a changed voice. "It is horrible. My girls would eat the whole bag." He wipes his eyes with the back of his hand and begins to hum. "Go and stand up in front of them," he says. "I will stand with you."
++  ketil-full:
++    "I am still chewing the last one," says Ketil.
++  skorri-sees-branch:
++    Skorri takes the branch, smells it, bites the bark, and gives it back to you with both hands, as people give things to a grown person. "Birch," he says. "Four days in the water. Five." He looks at you for some time. "I heard your geese," he says. "I should have told them. If you stand up at the stone, I will stand there too."
++  asa-hunts-crabs:
++    Asa is on her knees at a pool with her sleeve rolled up, talking to something under a ledge.
++  asa-feeds-ladies:
++    Asa cracks a crab on a stone and shares it out through the bars of the cage, in three exactly equal parts.
+   deck-sounds:
+--- compiler
+e026-whale-road.story:730:5 error [analysis.negated-requirement] State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.
+e026-whale-road.story:732:5 error [analysis.negated-requirement] State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.
+e026-whale-road.story:733:5 error [analysis.negated-requirement] State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.
+e026-whale-road.story:734:35 error [analysis.unknown-value] `offstage` is not a state of hard cakes or a known trait.
+compose: e026-whale-road.story failed the load-time gates (4 error(s))
+
+=== compile 5 — exit 0
+--- changed
+@@ -374,2 +374,3 @@
+   a thing, plural of hard cake
++  states: wanted, made
+ 
+@@ -416,2 +417,3 @@
+     change it to spoiled when not keeping-mix
++    change the hard cakes to made when keeping-mix
+     move the hard cakes to the player when keeping-mix
+@@ -444,2 +446,7 @@
+ 
++define condition no-council: not council-met
++define condition stood-by-nobody: not ketil-stands and not skorri-stands
++define condition stood-by-skorri: skorri-stands and not ketil-stands
++define condition stood-by-ketil: ketil-stands and not skorri-stands
++
+ define sound horn-call
+@@ -728,8 +735,8 @@
+     refuse when Ragnfrid is hard: ragnfrid-is-hard
+-    refuse when not council-met and the crew is gathered: ragnfrid-wait-for-council
+-    refuse when not council-met: ragnfrid-on-geese
+-    refuse when not ketil-stands and not skorri-stands: nobody-stands
+-    refuse when not ketil-stands: only-skorri-stands
+-    refuse when not skorri-stands: only-ketil-stands
+-    refuse when the hard cakes is offstage: no-food-no-road
++    refuse when no-council and the crew is gathered: ragnfrid-wait-for-council
++    refuse when no-council: ragnfrid-on-geese
++    refuse when stood-by-nobody: nobody-stands
++    refuse when stood-by-skorri: only-skorri-stands
++    refuse when stood-by-ketil: only-ketil-stands
++    refuse when the hard cakes is wanted: no-food-no-road
+     phrase ragnfrid-asks-for-proof
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 6 — exit 0
+--- changed
+@@ -287,4 +287,4 @@
+ 
+-create the dulse aka red weed, thin weed
+-  a thing, singular of dulses, ingredient
++create the handful of dulse aka dulse, red weed, thin weed, handful
++  a thing, singular of handfuls of dulse, ingredient
+   in the Wrack Shelf
+@@ -293,4 +293,4 @@
+ 
+-create the bladderwrack aka wrack, brown weed, fat weed
+-  a thing, singular, ingredient
++create the hank of bladderwrack aka bladderwrack, wrack, brown weed, fat weed, hank
++  a thing, singular of hanks of bladderwrack, ingredient
+   in the Wrack Shelf
+@@ -299,4 +299,4 @@
+ 
+-create the driftwood aka wood, sticks
+-  a thing, singular
++create the armful of driftwood aka driftwood, wood, sticks, armful
++  a thing, singular of armfuls of driftwood
+   in the Seal Cave
+@@ -321,4 +321,4 @@
+ 
+-create the tallow aka fat, suet
+-  a thing, singular of tallows, ingredient
++create the lump of tallow aka tallow, fat, suet, lump
++  a thing, singular of lumps of tallow, ingredient
+   in the Hearth Hollow
+@@ -328,3 +328,3 @@
+ create the hearth aka ring, fireplace, fire
+-  a container, singular, scenery
++  a container, singular, scenery, light-source, starts unlit
+   in the Hearth Hollow
+@@ -341,3 +341,3 @@
+ 
+-  after the player inserting the driftwood
++  after the player inserting the armful of driftwood
+     change the hearth to laid
+@@ -350,2 +350,3 @@
+     phrase fire-catches when the hearth is laid
++    change the hearth to lit when the hearth is laid
+     change the hearth to burning when the hearth is laid
+@@ -386,5 +387,5 @@
+ 
+-define condition keeping-mix: the soapstone pot has the limpets and the soapstone pot has the dulse and the soapstone pot has the tallow and not the soapstone pot has the bladderwrack
+-define condition supper-mix: the soapstone pot has the limpets and not the soapstone pot has the tallow and not the soapstone pot has the bladderwrack
+-define condition slime-mix: the soapstone pot has the bladderwrack
++define condition keeping-mix: the soapstone pot has the limpets and the soapstone pot has the handful of dulse and the soapstone pot has the lump of tallow and not the soapstone pot has the hank of bladderwrack
++define condition supper-mix: the soapstone pot has the limpets and not the soapstone pot has the lump of tallow and not the soapstone pot has the hank of bladderwrack
++define condition slime-mix: the soapstone pot has the hank of bladderwrack
+ define condition in-the-pot: it is an ingredient and it is in the soapstone pot
+@@ -420,3 +421,3 @@
+     each in-the-pot
+-      move the match offstage when keeping-mix
++      move the match offstage when the hard cakes is made
+     end each
+@@ -427,5 +428,5 @@
+     change the limpets to clamped
+-    move the dulse to the Wrack Shelf
+-    move the bladderwrack to the Wrack Shelf
+-    move the tallow to the Hearth Hollow
++    move the handful of dulse to the Wrack Shelf
++    move the hank of bladderwrack to the Wrack Shelf
++    move the lump of tallow to the Hearth Hollow
+     change it to clean
+@@ -717,3 +718,3 @@
+ define phrase crew-mutters, cycling
+-  Somebody on the north side starts the rowing song and gives it up.
++  Somebody starts the rowing song and gives it up.
+ or
+@@ -723,3 +724,3 @@
+ or
+-  A woman laughs, and then the whole bench is quiet again.
++  A woman laughs, and then everybody is quiet again.
+ or
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 7 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 8 — exit 1
+--- changed
+@@ -9,2 +9,7 @@
+     rank "Steady Oar" at 10
++    rank "Voice at the Stone" at 35
++    rank "Pilot of the Skerries" at 60
++    rank "Far-Seer" at 70
++  score heard-at-the-stone worth 15
++  score threaded-the-skerries worth 10
+   use chapters
+@@ -18,4 +23,15 @@
+     move the crew to the Hearth Hollow
++    move the wicker cage to the Shingle Landing
+     phrase keel-on-stones
+   end on
++  on every turn while the Sea-Hind is at the Broad Beach, once
++    change the story to landed
++    change the crew to idle
++    move Ragnfrid to the Broad Beach
++    move Ketil to the Broad Beach
++    move Asa to the River Mouth
++    move Skorri to the Birch Wood
++    move the crew to the Headland
++    phrase keel-on-sand
++  end on
+   use expanses
+@@ -71,4 +87,9 @@
+   landmarks
+-    the Shingle Landing: 26, 4
+-    the Broad Beach: 2, 6
++    the Shingle Landing: 32, 4
++    the Gap Mouth: 13, 5
++    the Tooth Channel: 10, 5
++    the Kelp Street: 10, 2
++    the Kettle: 8, 4
++    the Seal Water: 6, 2
++    the Broad Beach: 2, 3
+   end landmarks
+@@ -77,3 +98,3 @@
+   a vehicle, singular of Sea-Hinds, proper
+-  in the Whale Road at 30, 5
++  in the Whale Road at 38, 5
+   movement: open
+@@ -82,3 +103,3 @@
+   boarded through: Your Bench
+-  stride: 1 unit
++  stride: 3 units
+   sight: 1
+@@ -101,3 +122,3 @@
+ 
+-  The planks narrow here and run up into the carved neck of the Sea-Hind. There is nothing in front of you but the sea and the sky, and the line where they meet. Your Bench is aft, to the east.
++  The planks narrow here and run up into the carved neck of the Sea-Hind. Nobody aboard sees further ahead than the one who stands here. Your Bench is aft, to the east. {gap-view} {tooth-view} {kelp-view} {kettle-view} {seal-view}
+ 
+@@ -114,2 +135,10 @@
+   out to the Shingle Landing while the Sea-Hind is at the Shingle Landing
++
++  passage to the Broad Beach
++    grammar
++      out
++      go ashore
++      ashore
++    while the Sea-Hind is at the Broad Beach
++  end passage
+ 
+@@ -212,2 +241,3 @@
+   up to the Cliff Path
++  states: undecided, warned
+ 
+@@ -440,3 +470,258 @@
+     tip the target out
++
++## The ravens, and the water that each of them is for.
++
++define condition no-raven-water: not westering
++define condition way-back-unknown: the sea is astern and Old Mother is caged
++define condition sea-unsearched: the sea is empty and Hop is caged
++define condition way-on-unknown: the sea is crossing and Glede is caged
++
++define trait raven
++  data
++    moment: one of astern, empty, crossing
++  states: caged, flown
++
++  on the player taking
++    refuse raven-pecks
++  end on
++
++  on the player loosing
++    refuse when it is flown: raven-gone
++    refuse when no-raven-water: asa-not-for-fun
++    refuse when Asa is unmet: asa-begin-again
++    refuse when the Sea-Hind is under way: raven-wait
++    its moment must be the sea's state: raven-comes-back
++    change it to flown
++  end on
++end trait
++
++define action loosing
++  grammar
++    loose or release or free the target
++    let the target go
++    let go of the target
++  the target must be reachable
++  otherwise refuse not-to-loose
++
++create the wicker cage aka cage
++  a container, singular, scenery, transparent
++  in the Raven Hold
+ 
++  A cage of willow, as long as a bench, with a peg to hold the door. It has been mended in many places from the inside.
++
++create Old Mother aka mother, ravens, raven
++  a thing, proper, singular of Old Mothers, raven with moment astern
++  in the wicker cage
++  score loosed-old-mother worth 5
++
++  The largest of the three, and grey about the beak. She watches you with one eye and then checks with the other.
++
++  after the player loosing
++    award loosed-old-mother
++    phrase old-mother-goes-back
++    move Old Mother offstage
++  end after
++
++  phrase raven-comes-back:
++    You open the cage, and Old Mother walks out along your arm, goes once round the mast and comes back to Asa's wrist. "She only ever goes to the last land that she stood on," says Asa. "She is no use to us when we cannot see where that was."
++
++create Hop
++  a thing, proper, singular of Hops, raven with moment empty
++  in the wicker cage
++  score loosed-hop worth 5
++
++  The smallest, with one crooked foot. She never stays in one place.
++
++  after the player loosing
++    award loosed-hop
++    phrase hop-sees-nothing
++  end after
++
++  phrase raven-comes-back:
++    Hop goes up the mast, looks round and comes straight down to Asa's wrist. "Hop is for looking when there is nothing to see," says Asa. "She goes high, and if there is no land she comes back and says so. It has to be empty sea, or she tells us nothing."
++
++create Glede
++  a thing, proper, singular of Gledes, raven with moment crossing
++  in the wicker cage
++  score loosed-glede worth 5
++
++  Long and thin and always hungry. She has eaten part of the cage.
++
++  after the player loosing
++    award loosed-glede
++    phrase glede-goes-ahead
++    move Glede offstage
++  end after
++
++  phrase raven-comes-back:
++    Glede goes round the mast twice, sees Asa with a crust in her hand, and comes back to it. "Glede goes to the nearest dinner," says Asa, "and just now that is me. Keep her for the water where the swell crosses. Then the nearest dinner will be the land."
++
++define action rowing
++  grammar
++    row
++    row on
++    row west
++    pull
++  the player must be in Your Bench: row-from-the-bench
++  refuse when no-raven-water: not-rowing-now
++  refuse when the Sea-Hind is under way: rowing-already
++  refuse when way-back-unknown: ragnfrid-wants-the-way
++  refuse when sea-unsearched: ragnfrid-wants-a-look
++  refuse when way-on-unknown: ragnfrid-wants-a-guide
++  select on the sea's state
++    when astern
++      change the sea to empty
++      send the Sea-Hind to 22, 5
++      phrase rowing-to-empty
++    when empty
++      change the sea to crossing
++      send the Sea-Hind to 16, 5
++      phrase rowing-to-crossing
++    when crossing
++      change the sea to rocky
++      change the story to skerried
++      send the Sea-Hind to the Gap Mouth
++      phrase rowing-to-skerries
++  end select
++
++define sequence putting to sea
++  when the story becomes westering
++    award heard-at-the-stone
++    change the crew to rowing
++    change the sea to astern
++    move the wicker cage to the Raven Hold
++    move Ragnfrid to the Steerboard
++    move Asa to the Raven Hold
++    move Skorri to the Stem
++    move Ketil to Your Bench
++    move the crew to Your Bench
++    send the Sea-Hind to 28, 5
++    phrase branch-convinces
++    move the player to Your Bench
++end sequence
++
++define conversation the-empty-sea for Ketil
++  opens when the sea is empty
++  beat:
++    phrase ketil-asks-you
++    then asks would-you-turn
++  conclusion:
++    phrase ketil-comforted when Ketil knows the homesickness
++    phrase ketil-thoughtful when not Ketil knows the homesickness
++end conversation
++
++define exchange would-you-turn for Ketil, passive
++  answer "yes", "i would", "aye":
++    make Ketil know the homesickness, told, certain
++    phrase ketil-hears-yes
++  answer "no", "i would not", "never":
++    phrase ketil-hears-no
++end exchange
++
++## The skerries. Every water has one safe way through it, and shows it.
++
++define trait skerry
++  data
++    safe-way: one of ahead, steerboard, larboard, back
++end trait
++
++define condition this-water: it is a skerry and the Sea-Hind is at it
++
++define action calling while the player is in the Stem and skerried
++  grammar
++    call the direction
++    call out the direction
++    shout the direction
++    the direction
++  directions
++    ahead
++    steerboard or starboard
++    larboard or port
++    back or astern
++  each this-water
++    raise scrapes by 1 when the direction is not the match's safe-way
++    phrase keel-scrapes when the direction is not the match's safe-way
++    phrase ragnfrid-bails when the direction is not the match's safe-way and scrapes is 3
++    phrase good-call when the direction is the match's safe-way
++  end each
++  phrase tooth-view when the Sea-Hind is at the Gap Mouth and the direction is ahead
++  phrase kelp-view when the Sea-Hind is at the Tooth Channel and the direction is steerboard
++  phrase kettle-view when the Sea-Hind is at the Kelp Street and the direction is larboard
++  phrase seal-view when the Sea-Hind is at the Kettle and the direction is steerboard
++  award threaded-the-skerries when the Sea-Hind is at the Seal Water and the direction is ahead
++  select on the Sea-Hind's location
++    when gap-mouth
++      send the Sea-Hind to the Tooth Channel when the direction is ahead
++    when tooth-channel
++      send the Sea-Hind to the Kelp Street when the direction is steerboard
++      send the Sea-Hind to the Gap Mouth when the direction is not steerboard
++    when kelp-street
++      send the Sea-Hind to the Kettle when the direction is larboard
++      send the Sea-Hind to the Gap Mouth when the direction is not larboard
++    when kettle
++      send the Sea-Hind to the Seal Water when the direction is steerboard
++      send the Sea-Hind to the Gap Mouth when the direction is not steerboard
++    when seal-water
++      send the Sea-Hind to the Broad Beach when the direction is ahead
++      send the Sea-Hind to the Gap Mouth when the direction is not ahead
++  end select
++
++define counter scrapes
++
++create the Gap Mouth
++  a room, skerry with safe-way ahead
++  seen from afar: a break in a line of rocks
++
++  Open water before the first of the rocks.
++
++create the Tooth Channel
++  a room, skerry with safe-way steerboard
++  seen from afar: one black rock like a tooth
++
++  A narrow water with one black rock in it.
++
++create the Kelp Street
++  a room, skerry with safe-way larboard
++  seen from afar: a long brown stain of kelp
++
++  A long water full of kelp.
++
++create the Kettle
++  a room, skerry with safe-way steerboard
++  seen from afar: water going round and round
++
++  A round water that never lies still.
++
++create the Seal Water
++  a room, skerry with safe-way ahead
++  seen from afar: a quiet pool behind the rocks
++
++  Slack water, inside the last of the rocks.
++
++define phrase gap-view while the Sea-Hind is at the Gap Mouth
++  Rocks stand out of the sea from one side to the other, with white water round their feet. Dead ahead there is one gap. The water in the gap is dark, and on both sides of it the water is green.
++end phrase
++
++define phrase tooth-view while the Sea-Hind is at the Tooth Channel
++  A black rock like a tooth stands dead ahead with foam on it. To larboard the water is as green as a bottle. To steerboard it is dark.
++end phrase
++
++define phrase kelp-view while the Sea-Hind is at the Kelp Street
++  Kelp fills the water ahead and to steerboard, and all of it lies combed over in one direction, to larboard, like hair.
++end phrase
++
++define phrase kettle-view while the Sea-Hind is at the Kettle
++  The water here goes round and round, and it is green ahead and white to larboard. To steerboard five seals lie asleep on a ledge, with their chins on the water.
++end phrase
++
++define phrase seal-view while the Sea-Hind is at the Seal Water
++  The seals watch you come in. On both sides there are green shallows. Ahead the water is dark all the way to a long white beach.
++end phrase
++
++## What Ragnfrid may be told, and when.
++
++define condition hearth-unseen: not the rower has seen the hearthstones
++define condition basket-home: the mended basket is in the drying rack or the mended basket is in the Warm Hearth
++define condition basket-stolen: the player has the mended basket or not basket-home
++
+ ## The council.
+@@ -474,8 +759,136 @@
+ 
+-create the Broad Beach
+-  a room
++## The land.
++
++define trait shore-sounds
++  on the player listening
++    phrase shore-heard
++  end on
++end trait
++
++create the Broad Beach aka beach
++  a room, shore-sounds
+   seen from afar: a long white shore with a dark edge of trees behind it
++  north to the River Mouth
++  west to the Birch Wood
++  south to the Headland
++  in to Your Bench while the Sea-Hind is at the Broad Beach
+ 
+-  White sand runs away on both sides.
++  White sand runs away on both sides until it goes blue. The Sea-Hind lies with her neck over the tide line, as if she were cropping the weed. There are trees to the west, real ones, and a river comes out to the north. A headland closes the beach to the south.
+ 
++create the River Mouth
++  a room, shore-sounds
++  west to the Salmon Pool
++
++  Brown sweet water spreads out over the sand and into the sea. The beach is south, and a path goes west along the bank. It is a well worn path.
++
++create the Salmon Pool aka pool
++  a room, shore-sounds
++
++  The river stands still here under the trees, and the salmon in it lie side by side like ships in a harbour. A row of stakes crosses the pool from bank to bank. The path back is east.
++
++create the Birch Wood aka wood
++  a room, shore-sounds
++  west to the Meadow
++
++  Birches, thin and white, with the green just out on them. You put your hand on one. Nobody has done that for sixteen days. The beach is east, and it is lighter to the west, where the trees stop.
++
++create the Meadow
++  a room, shore-sounds
++  north to the Warm Hearth
++
++  Grass to your waist, a stream, and a low hill to keep off the north wind. Anybody would build here. The wood is east, and a trodden way goes north round the hill.
++
++create the Warm Hearth
++  a room, shore-sounds
++
++  A half circle of ground under the hill, swept clean. Somebody lives here for part of the year, and has gone out for part of the day. There is a ring of hearthstones with a flat stone beside it, and a rack for drying fish. The trodden way goes south to the meadow.
++
++create the Headland
++  a room, shore-sounds
++
++  Bare rock and short grass, with the whole beach on one side of you and the sea that you crossed on the other. Nobody has built here, and nobody has lit a fire. There is room for a ship's tents. The beach is north.
++
++create the stakes aka weir, fish weir, stake
++  a thing, plural of stake, scenery
++  in the Salmon Pool
++
++  Each stake was cut to a point with a few clean strokes, and driven in straight. Woven willow closes the gaps. A river does not do that.
++
++create the salmon
++  a thing, plural of salmon, scenery
++  in the Salmon Pool
++
++  Long grey backs, all facing upstream. The old man at the winter fire did not lie about them.
++
++create the birches aka birch, trees, tree, buds
++  a thing, plural of birch, scenery
++  in the Birch Wood
++
++  Fat green buds, just opening. You have carried one of these branches in your arms.
++
++create the cut stump aka stump
++  a thing, singular, scenery
++  in the Birch Wood
++
++  It was cut last year, or the year before, by somebody who wanted one straight pole and took only one.
++
++create the hearthstones aka hearthstone, ashes, ash, warm stones
++  a thing, plural, scenery
++  in the Warm Hearth
++  states: found, told
++  score told-of-the-hosts worth 10
++
++  A ring of stones, set close by someone with patience, and raked ash inside it.
++
++  on the player touching
++    phrase stones-are-warm
++  end on
++
++create the flat stone
++  a supporter, singular, scenery
++  in the Warm Hearth
++  holds 3
++
++  A flat stone, at the height where you would put something down to have it near you.
++
++  after the player putting the whalebone comb
++    win guests-of-the-land
++  end after
++
++create the drying rack aka rack
++  a supporter, singular, scenery
++  in the Warm Hearth
++  holds 4
++
++  Peeled poles tied with root, and tied well. Split fish hang on it in rows. They have been turned this morning.
++
++create the split fish aka fish
++  a thing, plural of split fish, scenery
++  in the Warm Hearth
++
++  Salmon, opened like books.
++
++  on the player taking
++    refuse not-your-fish
++  end on
++
++create the mended basket aka basket
++  a thing, singular
++  on the drying rack
++
++  A basket of split root. One side has been broken and mended, and the mending is finer than the basket.
++
++  after the player taking
++    phrase basket-taken
++  end after
++
++create the whalebone comb aka comb
++  a thing, singular
++
++  A comb as long as your hand, with two deer cut into the back of it. Ragnfrid has worn it every day that you have known her.
++
++  after the player dropping
++    win guests-of-the-land when the player is in the Warm Hearth
++  end after
++
+ ## What is at the edge of the sea.
+@@ -526,4 +939,10 @@
+ 
+-  Grey water in long hills, one behind another, all the way to the sky.
++  Grey water in long hills, one behind another. {gap-view} {tooth-view} {kelp-view} {kettle-view} {seal-view}
+ 
++  phrase detail while the sea is astern:
++    The isle lies behind you, small and green. Ahead there is thin cloud from edge to edge, and the sun is somewhere inside it.
++  phrase detail while the sea is empty:
++    There is nothing on it anywhere. You turn all the way round to be sure.
++  phrase detail while the sea is crossing:
++    The big swell comes from behind, and across it runs another, short and quick, from somewhere ahead.
+   phrase detail while the sea is open:
+@@ -611,4 +1030,27 @@
+     move to the Council Stone
++  end goal
++
++  on the player showing the green branch
++    refuse when Ragnfrid is hard: ragnfrid-is-hard
++    refuse when no-council: ragnfrid-wants-council
++    refuse when stood-by-nobody: nobody-stands
++    refuse when stood-by-skorri: only-skorri-stands
++    refuse when stood-by-ketil: only-ketil-stands
++    refuse when the hard cakes is wanted: no-food-no-road
++    change the story to westering
++    phrase you-hold-it-up
++  end on
++
++  goal walk-the-meadow, medium
++    active when the story is landed
++    move to the Meadow
++    act ragnfrid-paces
+   end goal
+ 
++  goal see-the-hearth, high
++    active when the hearthstones is told
++    move to the Warm Hearth
++    act ragnfrid-warms-hand
++  end goal
++
+   on the player saying_sorry
+@@ -748,2 +1190,10 @@
+     phrase ragnfrid-on-home
++  about "hearth", "warm hearth", "people", "hosts", "fire", "hearthstones", "basket":
++    refuse when hearth-unseen: ragnfrid-what-hearth
++    refuse when basket-stolen: ragnfrid-put-it-back
++    refuse when the hearthstones is told: ragnfrid-go-and-leave-it
++    change the hearthstones to told
++    award told-of-the-hosts
++    move the whalebone comb to the player
++    phrase ragnfrid-gives-comb
+   about "food", "rules", "her rules", "council":
+@@ -754,3 +1204,3 @@
+   answer the green branch:
+-    phrase branch-convinces
++    change the story to westering
+   answer "trust me", "i am sure", "i know", "i am never wrong":
+@@ -763,6 +1213,5 @@
+   answer "home", "go home", "turn back", "we should go home":
+-    phrase home-warning when asked once
+-    lose the-way-home when asked again
+-  on showing:
+-    phrase branch-convinces
++    lose the-way-home when the Council Stone is warned
++    phrase home-warning when the Council Stone is undecided
++    change the Council Stone to warned
+ end exchange
+@@ -786,2 +1235,5 @@
+     phrase ketil-on-ragnfrid
++  about "home", "his daughters", "turning home", "my answer":
++    phrase ketil-asks-you
++    then asks would-you-turn
+ end topics
+@@ -819,2 +1271,4 @@
+     phrase skorri-geese
++  about "skerries", "rocks", "verse", "rowing verse", "strokes", "calling":
++    phrase skorri-verse
+ end topics
+@@ -842,2 +1296,11 @@
+     phrase asa-on-land
++  about "old mother":
++    refuse when Asa is unmet: asa-begin-again
++    phrase asa-on-old-mother
++  about "hop":
++    refuse when Asa is unmet: asa-begin-again
++    phrase asa-on-hop
++  about "glede":
++    refuse when Asa is unmet: asa-begin-again
++    phrase asa-on-glede
+ end topics
+@@ -853,2 +1316,103 @@
+ define phrases en-US
++  keel-on-sand:
++    The keel runs up on sand with a sound like a long breath. Nobody cheers. Ragnfrid lets go of the steering oar and looks at her hand, as if she had forgotten that it opened. "Well," she says. "Somebody go ashore." They are all looking at you.
++  shore-heard:
++    Small waves, and wind in leaves. You had forgotten leaves.
++  stones-are-warm:
++    You hold your palm over the stones, and then lay it on them. They are warm. Somebody ate here this morning.
++  not-your-fish:
++    Somebody caught that, and split it, and hung it up. It was not you.
++  basket-taken:
++    It weighs almost nothing. You feel as if somebody were standing behind you.
++  ragnfrid-wants-council:
++    Ragnfrid looks at the branch, and then round at the crew. "Do not show it to me," she says quietly. "Show it to them. Blow the horn at the council stone, and do it properly."
++  you-hold-it-up:
++    You hold up the branch. You do not say anything.
++  ragnfrid-paces:
++    Ragnfrid walks along one side of a house that is not there yet, counting her steps.
++  ragnfrid-warms-hand:
++    Ragnfrid stoops and holds her hand over the hearthstones for a long time. Then she takes a step back from them.
++  ragnfrid-what-hearth:
++    "What people?" says Ragnfrid. "I have seen nobody. If you find somebody, come and tell me before you do anything else."
++  ragnfrid-put-it-back:
++    "Whose basket is that?" says Ragnfrid. You tell her. "Then I will hear about the rest when it is back where you found it," she says. "Go."
++  ragnfrid-go-and-leave-it:
++    "Leave the comb where they will find it," says Ragnfrid. "On the flat stone, not in the ash."
++  ragnfrid-gives-comb:
++    You tell her about the stones, and that they were warm. Ragnfrid looks round at the grass and the stream and the low hill, for as long as it takes to give something up.{br}
++    "Then it is their meadow," she says, "and we are guests in it. We will put up the tents on the headland, where nobody has lit a fire." She pulls the comb out of her braid and puts it in your hand. "A guest brings something. Leave this at their hearth. You found it, so it is yours to do."
++  guests-of-the-land:
++    You set the comb down where a hand would find it, and go away without looking behind you.{br}
++    That night the ship's tents stand on the headland, and Ragnfrid counts everybody twice. In the morning you go back alone. The comb is gone from the stone. In its place, on a square of birch bark, there is a salmon, cooked, and still warm.{br}
++    It is said that Ragnfrid's people stayed that summer, and other summers, and that they always asked first. The one who saw the geese is remembered too.
++  raven-pecks:
++    She looks at your finger as if it had been brought to her on a plate. You take it away.
++  raven-gone:
++    She has done her part.
++  asa-not-for-fun:
++    "Not now," says Asa, and puts her hand flat on the cage door. "They are for the empty water, when there is nothing else to ask."
++  raven-wait:
++    "Let the ship lie still first," says Asa. "They will not fly from a moving perch."
++  raven-comes-back:
++    She goes round the mast and comes back.
++  not-to-loose:
++    That is not something that you can let go.
++  old-mother-goes-back:
++    Asa pulls the peg. Old Mother walks along your arm, looks at the cloud with contempt, and goes. She does not circle. She goes back over the stern, low and straight, until she is a dot over the isle.{br}
++    "There," says Asa. "That is the way behind us. So the other way is on." Ragnfrid has already put the oar over.
++  hop-sees-nothing:
++    Hop goes up in a spiral until you lose her against the cloud. Everybody has stopped rowing. You count to two hundred. Then something drops out of the sky and lands on Asa's head.{br}
++    "No land," says Asa, "on any side, from up there. So there is no reason to turn. We go on until the water changes."
++  glede-goes-ahead:
++    Glede goes up, tips her head, and smells something. She does not look at Asa's crust. She goes away over the stem in a dead straight line, a little north of west, and nobody breathes until she is out of sight. She does not come back.{br}
++    "Dinner," says Asa, and wipes her eyes. "Follow her."
++  row-from-the-bench:
++    Your oar is at your bench.
++  not-rowing-now:
++    This is not the time for it. When the ship is ready to go on, you will hear about it.
++  rowing-already:
++    You bend and pull with the others. She is moving.
++  ragnfrid-wants-the-way:
++    You take hold of your oar, but nobody else does. "Which way?" says Ragnfrid. "The sun is in a sack. I will not row until somebody shows me where that isle is, so that I can put it behind me." In the hold, a raven croaks.
++  ragnfrid-wants-a-look:
++    "Rest," says Ragnfrid. "We could be rowing past it. I want somebody to look from higher up than I can climb." In the hold, a raven croaks.
++  ragnfrid-wants-a-guide:
++    "It is close," says Ragnfrid. "Feel her shake. But close on which side? I want something to follow." In the hold, a raven is throwing itself at the bars.
++  rowing-to-empty:
++    You pull. The isle goes down behind you, first the shingle, and then the green, and then the birds. After that there is nothing at all.
++  rowing-to-crossing:
++    You pull all that day and all that night. Toward morning the ship begins to shake under you, as if two people had hold of her. A second swell is crossing the first.
++  rowing-to-skerries:
++    You pull, and the whole ship pulls, along the line that Glede drew. At noon somebody shouts. There are rocks ahead, a great many of them, with white water in between.{br}
++    "I cannot see past the stem," calls Ragnfrid. "You, with the eyes. Go forward and call me the strokes. Ahead, steerboard, larboard or back. Look at the water before you open your mouth."
++  ketil-asks-you:
++    "Tell me something," says Ketil, between strokes. "If you could turn round now, and nobody would ever say a word about it, would you?"
++  ketil-hears-yes:
++    "Good," says Ketil. "I thought that it was only me."
++  ketil-hears-no:
++    Ketil pulls three strokes without a word. "No," he says. "I see that."
++  ketil-comforted:
++    "It is easier to go on," says Ketil, "with somebody else who does not want to."
++  ketil-thoughtful:
++    "I was like you," says Ketil. "I will try to remember what it was like."
++  ketil-on-the-beach-yes:
++    "We both wanted to go home," says Ketil, "and look at us. I am going to bring my girls here."
++  ketil-on-the-beach-no:
++    "You said that you would not turn round," says Ketil. "I was angry with you for a whole day. Now I am going to bring my girls here."
++  asa-on-old-mother:
++    "Old Mother goes to the last land that she stood on," says Asa. "Always. So you loose her while that land is just behind us, and she shows you the way back. Then you know the way on."
++  asa-on-hop:
++    "Hop goes up higher than anybody, and she is afraid of the sea," says Asa. "You loose her on empty water, with nothing in sight. If she sees land she goes. If she does not, she comes back to me."
++  asa-on-glede:
++    "Glede thinks with her stomach," says Asa. "She goes to the nearest land there is, for the crabs. You loose her last, when the swell crosses and we are near, and you go where she goes."
++  skorri-verse:
++    "There is a rowing verse," says Skorri. He says it to the water, in a flat voice.{br}
++    "Dark is deep, and green is shoal. White is where the last one died. Kelp lies down the way to go. Seals sleep on the quiet side."{br}
++    "Call what the water tells you," he says. "Do not call what you would like."
++  good-call:
++    You call it as loud as you can. The oars answer all together, and the Sea-Hind goes where you said.
++  keel-scrapes:
++    You call it, and the oars answer, and there is a long groan under your feet as the keel finds something. "Back!" shouts Ragnfrid. "Back water!" When it is quiet again, the ship is lying outside the rocks, off the gap where you came in.
++  ragnfrid-bails:
++    Water is coming in between two planks. Ragnfrid sets six people to bail, and comes forward herself to stand beside you. "Do not guess," she says. "Look at the water, say to yourself what it is telling you, and then call. Dark is deep. Skorri has a verse about it. Ask him." She goes back to her oar.
+   isle-heard:
+--- compiler
+e026-whale-road.story:1196:5 error [analysis.unknown-score] `told-of-the-hosts` is not a declared score of this owner or the story — did you mean `told-of-the-hosts`?.
+e026-whale-road.story:498:1 error [analysis.repeats-standard-grammar] `release :target` is already the standard `dropping` grammar, so this action would take that command from it. To give a thing its own response, write `on the player dropping` in that thing's block or its trait's. To add new wording, use `extend action dropping`. To replace the standard action, first remove its shape with `remove from action dropping`.
+e026-whale-road.story:498:1 error [analysis.repeats-standard-grammar] `let go of :target` is already the standard `dropping` grammar, so this action would take that command from it. To give a thing its own response, write `on the player dropping` in that thing's block or its trait's. To add new wording, use `extend action dropping`. To replace the standard action, first remove its shape with `remove from action dropping`.
+compose: e026-whale-road.story failed the load-time gates (3 error(s))
+
+=== compile 9 — exit 0
+--- changed
+@@ -496,2 +496,6 @@
+ end trait
++
++remove from action dropping
++  release the item
++  let go of the item
+ 
+@@ -838,3 +842,2 @@
+   states: found, told
+-  score told-of-the-hosts worth 10
+ 
+@@ -1014,2 +1017,3 @@
+   states, reversible: open, hard
++  score told-of-the-hosts worth 10
+   mood calm
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 10 — exit 0
+--- changed
+@@ -777,3 +777,3 @@
+   south to the Headland
+-  in to Your Bench while the Sea-Hind is at the Broad Beach
++  in to Your Bench, one-way while the Sea-Hind is at the Broad Beach
+ 
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 11 — exit 1
+--- changed
+@@ -32,2 +32,3 @@
+     move Asa to the River Mouth
++    move the wicker cage to the River Mouth
+     move Skorri to the Birch Wood
+@@ -65,5 +66,8 @@
+ 
++define condition afloat: seeking or sighted or westering or skerried
++
+ define trait aboard-sounds
+   on the player listening
+-    phrase deck-sounds
++    phrase deck-sounds when afloat
++    phrase beached-sounds when not afloat
+   end on
+@@ -122,3 +126,3 @@
+ 
+-  The planks narrow here and run up into the carved neck of the Sea-Hind. Nobody aboard sees further ahead than the one who stands here. Your Bench is aft, to the east. {gap-view} {tooth-view} {kelp-view} {kettle-view} {seal-view}
++  The planks narrow here and run up into the carved neck of the Sea-Hind. Nobody aboard sees further ahead than the one who stands here. Your Bench is aft, to the east. {water-view}
+ 
+@@ -134,3 +138,4 @@
+   east to the Raven Hold
+-  out to the Shingle Landing while the Sea-Hind is at the Shingle Landing
++  out to the Shingle Landing
++  out is blocked while the Sea-Hind is not at the Shingle Landing: cold-water
+ 
+@@ -199,6 +204,42 @@
+ 
++## The parts of the ship.
++
++create the timbers aka ship, longship, sea-hind, mast, sail, stem, neck, carved neck
++  a thing, plural of timber, scenery
++  in the Deck
++
++  The Sea-Hind has sixteen oars, one striped sail and a neck carved like a deer's. She is made of oak and iron and pitch, and she creaks in all of them.
++
++create the oars aka oar, my oar
++  a thing, plural of oar, scenery
++  in the Your Bench
++
++  Sixteen of them. Yours has a dark patch where your hands go, and some of the dark is you.
++
++create the sea chests aka chests, chest, casks, cask, water casks
++  a thing, plural of sea chest, scenery
++  in the Raven Hold
++
++  Everything that seventeen people own, tied down with walrus rope. The casks are lower than you would like.
++
++create the steering oar aka handle, strap
++  a thing, singular, scenery
++  in the Steerboard
++
++  A single blade as long as a man, and a handle worn to the shape of Ragnfrid's hand. Nobody else touches it.
++
++create the sleeping bags aka bag, bags, skins, tent, wool
++  a thing, plural of sleeping bag, scenery
++  in the Awning
++
++  Two people to a bag, for the warmth. Yours is the one nearest the edge, because you came last.
++
+ ## The isle.
+ 
++create the Isle
++  a region
++
+ create the Shingle Landing aka shingle, landing
+   a room, isle-sounds
++  in the Isle
+   seen from afar: a small green hump of an island with a white collar of surf
+@@ -212,2 +253,3 @@
+   a room, isle-sounds
++  in the Isle
+   north to the Wrack Shelf
+@@ -218,2 +260,3 @@
+   a room, isle-sounds
++  in the Isle
+   west to the Seal Cave
+@@ -224,2 +267,3 @@
+   a room, isle-sounds
++  in the Isle
+ 
+@@ -229,2 +273,3 @@
+   a room, isle-sounds
++  in the Isle
+   east to the Spring
+@@ -235,2 +280,3 @@
+   a room, isle-sounds
++  in the Isle
+ 
+@@ -240,2 +286,3 @@
+   a room, isle-sounds
++  in the Isle
+   up to the Cliff Path
+@@ -247,2 +294,3 @@
+   a room, isle-sounds
++  in the Isle
+   up to the Cliff Top
+@@ -253,2 +301,3 @@
+   a room, isle-sounds
++  in the Isle
+ 
+@@ -256,2 +305,38 @@
+ 
++create the surf aka sea, water, waves
++  a thing, singular, scenery
++  in the Isle
++
++  White water, going round and round a small island.
++
++create the grey stones aka stones, pebbles, plank
++  a thing, plural of grey stone, scenery
++  in the Shingle Landing
++
++  Grey, round and wet, and no two alike.
++
++create the rock pools aka basins, basin, rock
++  a thing, plural of rock pool, scenery
++  in the Tide Pools
++
++  Small cold rooms with the roof off. Things move about under the ledges.
++
++create the grass aka turf, moss
++  a thing, singular of grasses, scenery
++  in the Isle
++
++  Short and thick and very green. Nothing on the isle grows any taller than this.
++
++create the trickle aka spring water, sweet water
++  a thing, singular, scenery
++  in the Spring
++
++  You drink from your hands. After eleven days of cask water it tastes like being forgiven.
++
++create the flat grey stone aka table
++  a thing, singular, scenery
++  in the Council Stone
++
++  It has a hollow in the middle, where rain collects. A great many people have stood round it, at one time or another, and disagreed.
++
+ create the green light aka light, greener light
+@@ -607,3 +692,3 @@
+ define conversation the-empty-sea for Ketil
+-  opens when the sea is empty
++  opens when the sea is empty and not home was discussed
+   beat:
+@@ -650,6 +735,2 @@
+   end each
+-  phrase tooth-view when the Sea-Hind is at the Gap Mouth and the direction is ahead
+-  phrase kelp-view when the Sea-Hind is at the Tooth Channel and the direction is steerboard
+-  phrase kettle-view when the Sea-Hind is at the Kelp Street and the direction is larboard
+-  phrase seal-view when the Sea-Hind is at the Kettle and the direction is steerboard
+   award threaded-the-skerries when the Sea-Hind is at the Seal Water and the direction is ahead
+@@ -671,2 +752,3 @@
+   end select
++  phrase water-view
+ 
+@@ -704,22 +786,37 @@
+ 
+-define phrase gap-view while the Sea-Hind is at the Gap Mouth
+-  Rocks stand out of the sea from one side to the other, with white water round their feet. Dead ahead there is one gap. The water in the gap is dark, and on both sides of it the water is green.
+-end phrase
+-
+-define phrase tooth-view while the Sea-Hind is at the Tooth Channel
+-  A black rock like a tooth stands dead ahead with foam on it. To larboard the water is as green as a bottle. To steerboard it is dark.
+-end phrase
++define phrasebook at-the-gap while the Sea-Hind is at the Gap Mouth
++  water-view:
++    Rocks stand out of the sea from one side to the other, with white water round their feet. Dead ahead there is one gap. The water in the gap is dark, and on both sides of it the water is green.
++end phrasebook
+ 
+-define phrase kelp-view while the Sea-Hind is at the Kelp Street
+-  Kelp fills the water ahead and to steerboard, and all of it lies combed over in one direction, to larboard, like hair.
+-end phrase
++define phrasebook at-the-tooth while the Sea-Hind is at the Tooth Channel
++  water-view:
++    A black rock like a tooth stands dead ahead with foam on it. To larboard the water is as green as a bottle. To steerboard it is dark.
++end phrasebook
+ 
+-define phrase kettle-view while the Sea-Hind is at the Kettle
+-  The water here goes round and round, and it is green ahead and white to larboard. To steerboard five seals lie asleep on a ledge, with their chins on the water.
+-end phrase
++define phrasebook at-the-kelp while the Sea-Hind is at the Kelp Street
++  water-view:
++    Kelp fills the water ahead and to steerboard, and all of it lies combed over in one direction, to larboard, like hair.
++end phrasebook
+ 
+-define phrase seal-view while the Sea-Hind is at the Seal Water
+-  The seals watch you come in. On both sides there are green shallows. Ahead the water is dark all the way to a long white beach.
+-end phrase
++define phrasebook at-the-kettle while the Sea-Hind is at the Kettle
++  water-view:
++    The water here goes round and round, and it is green ahead and white to larboard. To steerboard five seals lie asleep on a ledge, with their chins on the water.
++end phrasebook
+ 
++define phrasebook at-the-seal while the Sea-Hind is at the Seal Water
++  water-view:
++    The seals watch you come in. On both sides there are green shallows. Ahead the water is dark all the way to a long white beach.
++end phrasebook
++
++define phrasebook on-the-open-sea while seeking or westering
++  water-view:
++    There is nothing in front of you but the sea and the sky, and the line where they meet.
++end phrasebook
++
++define phrasebook at-rest
++  water-view:
++    The ship lies still.
++end phrasebook
++
+ ## What Ragnfrid may be told, and when.
+@@ -771,4 +868,8 @@
+ 
++create the Shore
++  a region
++
+ create the Broad Beach aka beach
+   a room, shore-sounds
++  in the Shore
+   seen from afar: a long white shore with a dark edge of trees behind it
+@@ -783,2 +884,3 @@
+   a room, shore-sounds
++  in the Shore
+   west to the Salmon Pool
+@@ -789,2 +891,3 @@
+   a room, shore-sounds
++  in the Shore
+ 
+@@ -794,2 +897,3 @@
+   a room, shore-sounds
++  in the Shore
+   west to the Meadow
+@@ -800,2 +904,3 @@
+   a room, shore-sounds
++  in the Shore
+   north to the Warm Hearth
+@@ -806,2 +911,3 @@
+   a room, shore-sounds
++  in the Shore
+ 
+@@ -811,2 +917,3 @@
+   a room, shore-sounds
++  in the Shore
+ 
+@@ -814,2 +921,26 @@
+ 
++create the shallows aka sea, water, waves, sand
++  a thing, plural, scenery
++  in the Shore
++
++  Green water over white sand, and then only sand.
++
++create the river aka stream, brown water, bank
++  a thing, singular, scenery
++  in the River Mouth
++
++  It is brown and clear, like ale. You drink some of it. There is no salt in it at all.
++
++create the path aka well worn path, footprints
++  a thing, singular, scenery
++  in the River Mouth
++
++  It is one foot wide and a hand deep. Somebody's mother walked here, and hers before her.
++
++create the tall grass aka meadow grass, hill, low hill
++  a thing, singular, scenery
++  in the Meadow
++
++  It moves all together when the wind goes over it. You can hear Ragnfrid counting in it.
++
+ create the stakes aka weir, fish weir, stake
+@@ -942,3 +1073,3 @@
+ 
+-  Grey water in long hills, one behind another. {gap-view} {tooth-view} {kelp-view} {kettle-view} {seal-view}
++  Grey water in long hills, one behind another. {water-view}
+ 
+@@ -998,4 +1129,5 @@
+     change the second swell to felt when the rower knows the swell sign
+-    phrase swell-felt when the rower knows the swell sign
+-    phrase swell-unread when not the rower knows the swell sign
++    phrase swell-later when not seeking
++    phrase swell-felt when seeking and the rower knows the swell sign
++    phrase swell-unread when seeking and not the rower knows the swell sign
+   end on
+@@ -1157,4 +1289,8 @@
+ 
+-  A dozen people who have been wet for eleven days.
++  A dozen people who have been wet for a long time.
+ 
++  on the player talking
++    phrase crew-talk
++  end on
++
+   on every turn while the crew is here and one chance in 4
+@@ -1179,2 +1315,3 @@
+   about "land", "west", "old man":
++    refuse when Ragnfrid is hard: ragnfrid-is-hard
+     phrase ragnfrid-on-land
+@@ -1191,4 +1328,6 @@
+   about "clouds", "bank", "banks", "low bank", "tall bank", "white bank":
++    refuse when Ragnfrid is hard: ragnfrid-is-hard
+     phrase ragnfrid-says-point
+   about "home", "turning back":
++    refuse when Ragnfrid is hard: ragnfrid-is-hard
+     phrase ragnfrid-on-home
+@@ -1203,2 +1342,3 @@
+   about "food", "rules", "her rules", "council":
++    refuse when Ragnfrid is hard: ragnfrid-is-hard
+     phrase ragnfrid-rules
+@@ -1208,2 +1348,3 @@
+   answer the green branch:
++    phrase you-hold-it-up
+     change the story to westering
+@@ -1240,2 +1381,4 @@
+   about "home", "his daughters", "turning home", "my answer":
++    refuse when during the-land and Ketil knows the homesickness: ketil-on-the-beach-yes
++    refuse when during the-land: ketil-on-the-beach-no
+     phrase ketil-asks-you
+@@ -1392,3 +1535,3 @@
+   ketil-asks-you:
+-    "Tell me something," says Ketil, between strokes. "If you could turn round now, and nobody would ever say a word about it, would you?"
++    "Tell me something," says Ketil. "If you could turn round now, and nobody would ever say a word about it, would you?"
+   ketil-hears-yes:
+@@ -1425,2 +1568,8 @@
+     The keel grinds on stones, and the Sea-Hind stops moving for the first time in eleven days. People go over the side laughing, and fall over, because the ground does not lift. The plank goes out from the middle of the ship, beside your bench.
++  beached-sounds:
++    It is strange how quiet a ship is when she is lying on the land. She ticks as she dries.
++  swell-later:
++    You lay your hand on the planks out of habit. They tell you nothing that you do not know already.
++  crew-talk:
++    They stop talking when you come near, and one of them moves over to let you sit down. You are too young to be told what they were saying, and too useful to be sent away.
+   bank-gone:
+@@ -1506,3 +1655,2 @@
+   branch-convinces:
+-    You hold up the branch. You do not say anything.{br}
+     Ragnfrid takes it. She runs her thumb under the bark, and her thumb comes away wet. She opens a bud with her nail, and it is green all the way in. She looks to see which way the cave faces, and then she looks west for a long time.{br}
+--- compiler
+e026-whale-road.story:140:68 error [analysis.missing-phrase] Phrase `cold-water` is not declared in en-US.
+e026-whale-road.story:307:12 error [analysis.singular-plural-unsafe-ending] `surf`: write `singular of <its plural>` — the rule cannot tell the other form of `surf`.
+compose: e026-whale-road.story failed the load-time gates (2 error(s))
+
+=== compile 12 — exit 0
+--- changed
+@@ -306,3 +306,3 @@
+ create the surf aka sea, water, waves
+-  a thing, singular, scenery
++  a thing, singular of surfs, scenery
+   in the Isle
+@@ -1568,2 +1568,4 @@
+     The keel grinds on stones, and the Sea-Hind stops moving for the first time in eleven days. People go over the side laughing, and fall over, because the ground does not lift. The plank goes out from the middle of the ship, beside your bench.
++  cold-water:
++    There is nothing out there but the Whale Road, and it is cold.
+   beached-sounds:
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 13 — exit 0
+--- changed
+@@ -126,3 +126,7 @@
+ 
+-  The planks narrow here and run up into the carved neck of the Sea-Hind. Nobody aboard sees further ahead than the one who stands here. Your Bench is aft, to the east. {water-view}
++  The planks narrow here and run up into the carved neck of the Sea-Hind. Nobody aboard sees further ahead than the one who stands here. Your Bench is aft, to the east.
++
++  after the player looking, entering
++    phrase water-view
++  end after
+ 
+@@ -1073,3 +1077,7 @@
+ 
+-  Grey water in long hills, one behind another. {water-view}
++  Grey water in long hills, one behind another.
++
++  after the player examining
++    phrase water-view
++  end after
+ 
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 14 — exit 0
+--- changed
+@@ -128,3 +128,6 @@
+ 
+-  after the player looking, entering
++  phrase detail while skerried:
++    There are rocks on every side, and the water between them is worth a long look before you call anything.
++
++  after the player entering
+     phrase water-view
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 15 — exit 0
+--- changed
+@@ -81,2 +81,16 @@
+ 
++## What cannot be reached, and what ought not to be given away.
++
++define trait far-off
++  on the player touching, taking
++    refuse too-far
++  end on
++end trait
++
++define trait needful
++  on the player giving
++    refuse keep-it
++  end on
++end trait
++
+ ## The sea, and the ship on it.
+@@ -361,3 +375,3 @@
+ create the auk feather aka feather
+-  a thing, singular
++  a thing, singular, needful
+   in the Cliff Path
+@@ -379,3 +393,3 @@
+ create the hammer stone aka hammer
+-  a thing, singular
++  a thing, singular, needful
+   in the Shingle Landing
+@@ -385,3 +399,3 @@
+ create the limpets aka limpet
+-  a thing, plural of limpet, ingredient
++  a thing, plural of limpet, ingredient, needful
+   in the Tide Pools
+@@ -410,3 +424,3 @@
+ create the handful of dulse aka dulse, red weed, thin weed, handful
+-  a thing, singular of handfuls of dulse, ingredient
++  a thing, singular of handfuls of dulse, ingredient, needful
+   in the Wrack Shelf
+@@ -416,3 +430,3 @@
+ create the hank of bladderwrack aka bladderwrack, wrack, brown weed, fat weed, hank
+-  a thing, singular of hanks of bladderwrack, ingredient
++  a thing, singular of hanks of bladderwrack, ingredient, needful
+   in the Wrack Shelf
+@@ -422,3 +436,3 @@
+ create the armful of driftwood aka driftwood, wood, sticks, armful
+-  a thing, singular of armfuls of driftwood
++  a thing, singular of armfuls of driftwood, needful
+   in the Seal Cave
+@@ -428,3 +442,3 @@
+ create the green branch aka branch, twig
+-  a thing, singular of green branches
++  a thing, singular of green branches, needful
+   in the Seal Cave
+@@ -438,3 +452,3 @@
+ create the ember pot aka ember, embers
+-  a thing, singular of ember pots
++  a thing, singular of ember pots, needful
+   in the Hearth Hollow
+@@ -444,3 +458,3 @@
+ create the lump of tallow aka tallow, fat, suet, lump
+-  a thing, singular of lumps of tallow, ingredient
++  a thing, singular of lumps of tallow, ingredient, needful
+   in the Hearth Hollow
+@@ -501,4 +515,9 @@
+ 
++  after the player giving
++    move the hard cakes to the player
++    phrase bag-comes-back
++  end after
++
+ create the horn
+-  a thing, singular, blowable
++  a thing, singular, blowable, needful
+   in the Council Stone
+@@ -531,3 +550,3 @@
+   on the player cooking
+-    refuse when it is spoiled: tip-it-first
++    refuse when it is spoiled and any in-the-pot: tip-it-first
+     the hearth must be burning: needs-a-fire
+@@ -577,2 +596,6 @@
+     refuse raven-pecks
++  end on
++
++  on the player talking
++    phrase raven-greeted
+   end on
+@@ -725,3 +748,3 @@
+ 
+-define action calling while the player is in the Stem and skerried
++define action calling while skerried
+   grammar
+@@ -736,2 +759,3 @@
+     back or astern
++  the player must be in the Stem: call-from-the-stem
+   each this-water
+@@ -820,3 +844,3 @@
+   water-view:
+-    There is nothing in front of you but the sea and the sky, and the line where they meet.
++    A long way off, the sea and the sky meet in a line. There is nothing on it that you would swear to.
+ end phrasebook
+@@ -1016,3 +1040,3 @@
+ create the mended basket aka basket
+-  a thing, singular
++  a thing, singular, needful
+   on the drying rack
+@@ -1026,3 +1050,3 @@
+ create the whalebone comb aka comb
+-  a thing, singular
++  a thing, singular, needful
+ 
+@@ -1096,3 +1120,3 @@
+ create the tall bank aka tall cloud, headland
+-  a thing, singular, scenery, cloudbank
++  a thing, singular, scenery, cloudbank, far-off
+   in the Deck
+@@ -1102,3 +1126,3 @@
+ create the white bank aka white cloud, snow
+-  a thing, singular, scenery, cloudbank
++  a thing, singular, scenery, cloudbank, far-off
+   in the Deck
+@@ -1108,3 +1132,3 @@
+ create the low bank aka smear, smudge, low cloud
+-  a thing, singular, scenery, landfall
++  a thing, singular, scenery, landfall, far-off
+   in the Deck
+@@ -1118,3 +1142,3 @@
+ create the birds aka auks, auk, puffins
+-  a thing, plural of bird, scenery
++  a thing, plural of bird, scenery, far-off
+   in the Deck
+@@ -1237,6 +1261,2 @@
+ 
+-  after the player giving the hard cakes
+-    move the hard cakes to the player
+-  end after
+-
+ create Skorri aka hunter
+@@ -1299,4 +1319,10 @@
+   states, reversible: rowing, idle, gathered
++  mood calm
+ 
+   A dozen people who have been wet for a long time.
++
++  goal answer-the-horn, medium
++    active when the crew is gathered
++    move to the Council Stone
++  end goal
+ 
+@@ -1510,3 +1536,3 @@
+   asa-not-for-fun:
+-    "Not now," says Asa, and puts her hand flat on the cage door. "They are for the empty water, when there is nothing else to ask."
++    Nobody lets the ladies out for fun. They are for the empty water, when there is nothing else to ask, and Asa can hear that peg move from the other end of the ship.
+   raven-wait:
+@@ -1587,2 +1613,12 @@
+     They stop talking when you come near, and one of them moves over to let you sit down. You are too young to be told what they were saying, and too useful to be sent away.
++  too-far:
++    It is a long way off, on the other side of a great deal of cold water.
++  keep-it:
++    You hold it out, and then you keep it. You are going to want that yourself.
++  bag-comes-back:
++    One cake goes, and the bag comes back to you.
++  raven-greeted:
++    "Good day," you say. She puts her head on one side, and says something in the back of her throat that is very nearly the same thing.
++  call-from-the-stem:
++    You cannot see the water from here. The strokes have to be called from the stem.
+   bank-gone:
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 16 — exit 0
+--- changed
+@@ -596,6 +596,2 @@
+     refuse raven-pecks
+-  end on
+-
+-  on the player talking
+-    phrase raven-greeted
+   end on
+@@ -1339,3 +1335,3 @@
+ or
+-  "Eleven days," says someone behind you, to nobody.
++  "Wet again," says somebody, to nobody.
+ or
+@@ -1619,4 +1615,2 @@
+     One cake goes, and the bag comes back to you.
+-  raven-greeted:
+-    "Good day," you say. She puts her head on one side, and says something in the back of her throat that is very nearly the same thing.
+   call-from-the-stem:
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 17 — exit 0
+--- changed
+@@ -1296,2 +1296,3 @@
+     acquire the crab
++    act asa-has-crab
+     move to the Shingle Landing
+@@ -1711,2 +1712,4 @@
+     Asa is on her knees at a pool with her sleeve rolled up, talking to something under a ledge.
++  asa-has-crab:
++    Asa sits back on her heels with a crab in her fist. "There," she says to it. "The ladies are going to be so pleased to see you."
+   asa-feeds-ladies:
+@@ -1733,3 +1736,3 @@
+   ragnfrid-steadies:
+-    Nobody hurries, near Ragnfrid. The ship seems to lie quieter at this end.
++    Nobody hurries when Ragnfrid is near. Even the noise seems to be done more quietly.
+   ragnfrid-hello:
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 18 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 19 — exit 0
+--- changed
+@@ -1055,4 +1055,2 @@
+ ## What is at the edge of the sea.
+-
+-define condition signs-read: the birds is read and the second swell is felt
+ 
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)
+
+=== compile 20 — exit 0
+--- changed
+@@ -724,3 +724,4 @@
+     phrase ketil-comforted when Ketil knows the homesickness
+-    phrase ketil-thoughtful when not Ketil knows the homesickness
++    phrase ketil-thoughtful when Ketil knows the stubbornness and not Ketil knows the homesickness
++    phrase ketil-let-it-go when not Ketil knows the stubbornness and not Ketil knows the homesickness
+ end conversation
+@@ -732,2 +733,3 @@
+   answer "no", "i would not", "never":
++    make Ketil know the stubbornness, told, certain
+     phrase ketil-hears-no
+@@ -1414,3 +1416,4 @@
+     refuse when during the-land and Ketil knows the homesickness: ketil-on-the-beach-yes
+-    refuse when during the-land: ketil-on-the-beach-no
++    refuse when during the-land and Ketil knows the stubbornness: ketil-on-the-beach-no
++    refuse when during the-land: ketil-on-the-beach
+     phrase ketil-asks-you
+@@ -1576,2 +1579,6 @@
+     "I was like you," says Ketil. "I will try to remember what it was like."
++  ketil-let-it-go:
++    "Never mind," says Ketil. "It was only something to say."
++  ketil-on-the-beach:
++    "I looked behind me the whole way," says Ketil, "and now there is a beach in front of me. I am going to bring my girls here."
+   ketil-on-the-beach-yes:
+--- compiler
+compose: Chord 4.5.0 — e026-whale-road.story is gate-clean (--check: IR not emitted)

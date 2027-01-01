@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "3hct6pgo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "dnc0ol6d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lio about hard feelings",
+      "id": "3bzggarf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Lio is forgiven"
+        ]
+      },
+      "command": "no",
+      "id": "4vpgfp64",
+      "type": "turn"
+    }
+  ],
+  "id": "31z4q8g9",
+  "ordinal": 2,
+  "parent": "3jcaw7d5"
+}

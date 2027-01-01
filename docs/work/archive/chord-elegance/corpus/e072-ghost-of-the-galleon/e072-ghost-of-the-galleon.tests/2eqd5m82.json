@@ -1,0 +1,141 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "4uidwh7n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2q8994mi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That hung in our shed"
+        ]
+      },
+      "command": "show lantern to nell",
+      "id": "5n8ti8fm",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "386shb9o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "64vynyls",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5zgjcx6e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "62kc0kog",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3sdxii8n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nell Tregear"
+        ]
+      },
+      "command": "west",
+      "id": "4gut3hft",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not in front of him"
+        ]
+      },
+      "command": "ask nell about the light",
+      "id": "1arkdleu",
+      "type": "turn"
+    },
+    {
+      "command": "show lantern to old tregear",
+      "id": "dwsi9san",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask old tregear about the light",
+      "id": "613ojq4w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2e13xyad",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "31yfujt9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "xrkh4mqm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Nell Tregear"
+        ]
+      },
+      "command": "look",
+      "id": "49pb1hqe",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2o2vdy3s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "38m8kljl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nell Tregear"
+        ]
+      },
+      "command": "east",
+      "id": "3z2i8j1f",
+      "type": "turn"
+    }
+  ],
+  "id": "2eqd5m82",
+  "ordinal": 1,
+  "parent": "5ofu9tsw"
+}

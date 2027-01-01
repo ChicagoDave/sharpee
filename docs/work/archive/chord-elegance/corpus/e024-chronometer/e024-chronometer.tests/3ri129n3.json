@@ -1,0 +1,148 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Nobody has told the captain"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Gunroom"
+        ]
+      },
+      "command": "look",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Instrument Room"
+        ]
+      },
+      "command": "south",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ten minutes past four"
+        ]
+      },
+      "command": "examine chronometer",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns without biting"
+        ]
+      },
+      "command": "wind chronometer",
+      "id": "ky8ilayb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wants a proper turnscrew"
+        ]
+      },
+      "command": "open chronometer",
+      "id": "3mlew53y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one good sextant in the ship"
+        ]
+      },
+      "command": "strip sextant",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "quicksilver"
+        ]
+      },
+      "command": "strip barometer",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take sextant and octant",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Assistant's Cabin"
+        ]
+      },
+      "command": "west",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "command": "take almanac and pencil case",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Deptford"
+        ]
+      },
+      "command": "examine pencil case",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Waist"
+        ]
+      },
+      "command": "up",
+      "id": "25a2fwmq",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

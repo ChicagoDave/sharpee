@@ -1,0 +1,54 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "fronds rise like a hedge"
+        ],
+        "states": [
+          "Slate is stiff"
+        ]
+      },
+      "command": "insult slate",
+      "id": "2xal8vju",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Something sour would still say sorry"
+        ],
+        "states": [
+          "Slate is offended"
+        ]
+      },
+      "command": "hurry slate",
+      "id": "5akquwpp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One more insult would be the last"
+        ]
+      },
+      "command": "x slate",
+      "id": "4x427adt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lets go of the station"
+        ]
+      },
+      "command": "insult slate",
+      "ending": "visitors-leave",
+      "id": "55hpm5lf",
+      "type": "turn"
+    }
+  ],
+  "id": "1iazods2",
+  "ordinal": 1,
+  "parent": "1uv3n0ez"
+}

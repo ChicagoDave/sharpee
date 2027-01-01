@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A siren stands on a pole"
+        ]
+      },
+      "command": "north",
+      "id": "3lyr6dcv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "SIX MINUTES FROM SIREN"
+        ]
+      },
+      "command": "x siren",
+      "id": "4mxswggz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the humming inside it does not stop"
+        ]
+      },
+      "command": "north",
+      "id": "474taapv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "is locked"
+        ]
+      },
+      "command": "open valve house",
+      "id": "3n4b80rn",
+      "type": "turn"
+    }
+  ],
+  "id": "5t8ijbgl",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

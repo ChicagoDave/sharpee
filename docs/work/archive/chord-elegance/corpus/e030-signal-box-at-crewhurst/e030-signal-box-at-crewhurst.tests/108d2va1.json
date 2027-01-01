@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "command": "ask eames about the levers",
+      "id": "64nachdn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask eames about the bells",
+      "id": "17pif4ar",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask eames about the bells",
+      "id": "3oqlwxkl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "36ksq3ak",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask eames about the levers",
+      "id": "1biyk8fw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "108d2va1",
+  "ordinal": 2,
+  "parent": "5e15xqni"
+}

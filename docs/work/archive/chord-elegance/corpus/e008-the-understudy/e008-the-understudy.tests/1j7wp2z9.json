@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "4e1ktxgb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4v5irvng",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3wklcyw3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "49qockiw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1scwpy6w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "half a parlourmaid"
+        ]
+      },
+      "command": "east",
+      "id": "5aalioqa",
+      "type": "turn"
+    }
+  ],
+  "id": "1j7wp2z9",
+  "ordinal": 1,
+  "parent": "5ovvqs72"
+}

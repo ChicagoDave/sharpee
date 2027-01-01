@@ -62,7 +62,6 @@ export declare const IFEvents: {
     readonly ROOM_ENTERED: 'room_entered';
     readonly ROOM_EXITED: 'room_exited';
     readonly ROOM_DESCRIBED: 'room_described';
-    readonly ROOM_FIRST_ENTERED: 'room_first_entered';
     readonly ROOM_ILLUMINATED: 'room_illuminated';
     readonly ROOM_DARKENED: 'room_darkened';
     readonly NEW_EXIT_REVEALED: 'new_exit_revealed';
@@ -1447,7 +1446,11 @@ export interface LanguageWords {
     readonly selfWords: readonly string[];
     /** Words dropped when a name's content words are derived ("the", "of"). */
     readonly nameStopwords: readonly string[];
+    /** The words for each kind of thing someone can list from memory, the one to print first ("things", "objects"). */
+    readonly memoryKinds: Readonly<Record<MemoryKind, readonly string[]>>;
 }
+/** What a memory can be listed as (ADR-418 D8). */
+export type MemoryKind = 'places' | 'things' | 'people';
 /** The grammatical person a possessive determiner refers to. */
 export type PossessivePerson = 'first' | 'second' | 'third';
 /**
@@ -1731,6 +1734,8 @@ export interface ScopeBuilder {
     touchable(): ScopeBuilder;
     carried(): ScopeBuilder;
     nearby(): ScopeBuilder;
+    /** Remembered, or sensed at all now, wherever it is (ADR-418 D3). */
+    remembered(): ScopeBuilder;
     matching(constraint: PropertyConstraint | FunctionConstraint): ScopeBuilder;
     orExplicitly(entityIds: string[]): ScopeBuilder;
     /**
@@ -1744,7 +1749,7 @@ export interface ScopeBuilder {
  * Internal scope constraint representation
  */
 export interface ScopeConstraint {
-    base: 'visible' | 'touchable' | 'carried' | 'nearby' | 'all';
+    base: 'visible' | 'touchable' | 'carried' | 'nearby' | 'remembered' | 'all';
     filters: Array<PropertyConstraint | FunctionConstraint>;
     /** Required trait types the entity must have */
     traitFilters: string[];
@@ -2386,7 +2391,7 @@ export declare function compareGrammarRank(a: GrammarRank, b: GrammarRank): numb
 /**
  * @file Scope Builder Implementation
  * @description Concrete implementation of the scope builder interface. A
- *   constraint is a base (visible, touchable, carried, nearby, all), property
+ *   constraint is a base (visible, touchable, carried, nearby, remembered, all), property
  *   or function filters, required traits, and explicit entity ids — exactly
  *   what the scope resolver reads, and nothing it does not.
  *
@@ -2406,6 +2411,7 @@ export declare class ScopeBuilderImpl implements ScopeBuilder {
     touchable(): ScopeBuilder;
     carried(): ScopeBuilder;
     nearby(): ScopeBuilder;
+    remembered(): ScopeBuilder;
     matching(constraint: PropertyConstraint | FunctionConstraint): ScopeBuilder;
     orExplicitly(entityIds: string[]): ScopeBuilder;
     hasTrait(traitType: string): ScopeBuilder;

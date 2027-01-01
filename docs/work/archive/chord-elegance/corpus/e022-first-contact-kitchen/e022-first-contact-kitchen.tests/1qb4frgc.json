@@ -1,0 +1,109 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Pantry"
+        ]
+      },
+      "command": "w",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "command": "take salt",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are not sending out a word you cannot read"
+        ]
+      },
+      "command": "add salt to pot",
+      "id": "6kv25rnb",
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take chicory",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take butter",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "worth steeping"
+        ]
+      },
+      "command": "x urn",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lemon",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take camomile",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1qb4frgc",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

@@ -1,0 +1,32 @@
+# Places for the tests of matrix-conditions.mjs, each built to come out one way.
+
+== heard — a condition that is read, and after the act
+play: take hat
+again: drop hat
+expects: after
+@hat
+  after the player taking
+    %above%
+    phrase yes-text when %cond%
+    %below%
+  end after
+
+== deaf — a condition that nothing reads
+play: take hat
+again: drop hat
+act: none
+@hat
+  after the player taking
+    phrase gated-text
+  end after
+@top
+define phrase gated-text while %cond%
+  YESTEXT.
+end phrase
+
+== barred — a condition the compiler refuses
+play: take stone
+again: drop stone
+act: none
+@stone words
+, scenery while %cond%

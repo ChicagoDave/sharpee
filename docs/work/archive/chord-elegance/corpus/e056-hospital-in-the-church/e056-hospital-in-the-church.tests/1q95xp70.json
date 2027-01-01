@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "jumps and splinters"
+        ]
+      },
+      "command": "south",
+      "id": "muv3xvdv",
+      "type": "turn"
+    }
+  ],
+  "id": "1q95xp70",
+  "ordinal": 1,
+  "parent": "4jedyvvc"
+}

@@ -1,0 +1,572 @@
+opening
+  + birthday cards
+  + Alongside Fore
+> look
+branch wait too long
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+    + a long checklist
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+    + Boz again
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+    ! boz-leaves
+end branch
+branch boz early
+  > talk to boz
+    + going home
+  > ask boz about staying
+    + Give me a reason
+  > ask boz about home
+  > persuade boz
+    + be frightened with him
+    = Boz is settled
+  > persuade boz
+    + Ask me again
+  > ask boz about debt
+  > ask boz about thorne
+  > ask boz about robot
+  > ask boz about share
+    = Boz is agreed
+  > salute boz
+    + Do the face
+  > examine me
+  > take off suit
+    + air
+  > pull clamp
+  > south
+  > east
+    + the size of a door
+  > push clamp
+    + closes on nothing
+  > examine lettering
+  > examine debris
+end branch
+> south #clamped-tight
+  + the clamp holds
+> exit
+> south #on-foot
+  + not doing that without the tender
+> west
+> west
+> take lamp
+> switch on lamp
+> east
+> north
+> down
+  + nothing you own is shining
+> down #too-dark
+  + without a light
+> up
+> west
+> take flask
+> west
+> take cell
+> put cell in lamp
+> switch on lamp #lamp-lit
+  = the hand lamp is lit
+> take cell
+  + makes the lamp a lamp
+> east
+> east
+branch side rooms
+  > east
+  > read price list
+  > west
+  > north
+  > ask four about crew
+  > ask four about mate
+    + told not to wake her
+  > ask four about hatch
+  > ask four about orders
+  > ask four about power
+  > ask four about badge
+    + Who wears it is the mate
+  > tell four to follow me
+    + You are not listed
+  > salute four
+    + a little sadly
+  > attack four
+  > ask four about lettuce
+    + no entry
+end branch
+> north
+> talk to four
+  + unlisted person
+> north #not-listed
+  + You are not listed
+> west
+> take code
+> look up passage in code
+  + SECTION NINE
+> read code
+> east
+> south
+> down
+> down
+> west
+> search ines
+  + leave her as she is
+> take badge
+> east
+> south
+> north
+> east
+> west
+> up
+> up
+> north
+> north #badge-carried
+  + A badge is worn
+> wear badge
+  + Welcome back
+> salute four
+  + pings
+> tell four to follow me #badge-obeyed
+  = Unit Four is following
+> north
+  + Unit Four walks in behind you
+> open hatch
+  + no power
+> tell four to open hatch #no-power-yet
+  + The motor has no power
+branch four chores
+  > tell four to wait
+    = Unit Four is waiting
+  > tell four to wait
+  > tell four to open window
+    + does not open that
+  > talk to four
+  > ask four about mate
+    + It does not lie
+  > tell four to follow me
+  > south
+  > take off badge
+    + nobody again
+    = Unit Four is waiting
+  > north
+    + A badge is worn
+end branch
+> south
+> east
+> open safe
+  + makes it a wall
+> west
+> south
+> south
+> east
+  + belongs to the ship
+  = Unit Four is waiting
+> enter tender
+> ask boz about share
+  + Settle that first
+> pull clamp
+> west
+  + takes people
+> exit
+  + will not come back for you
+> south
+> exit
+  + nothing here to step out onto
+> south
+> push clamp #docked-aft
+  + The clamp bites
+  = the tender is clamped
+> exit
+> west
+> west
+  + Do you withdraw?
+branch withdraw
+  > yes
+    ! claim-withdrawn
+end branch
+branch walk out on thorne
+  > east
+  > west
+  > goodbye
+end branch
+branch ignore thorne
+  > look
+  > wait
+  > wait
+  > ask thorne about papers
+  > ask thorne about claim
+  > ask thorne about kesh
+  > ask thorne about robot
+  > ask thorne about law
+  > ask thorne about lettuce
+  > salute thorne
+    + waits for you to finish
+  > take folders
+  > east
+  > west
+  > yes
+  > show code to thorne
+    = Captain Thorne is yielding
+  > show code to thorne
+    + make me listen
+  > ask thorne about claim
+end branch
+> no
+  + admires stamina
+> show claim form to thorne #wrong-form
+  + misspelled
+> south
+  + under my papers
+> show code to thorne #thorne-yields
+  + How democratic
+  = Captain Thorne is yielding
+> south
+> west
+> take slip
+> take payroll
+> east
+> south
+> talk to kesh
+> give flask to kesh
+  = the coffee flask is shared
+> ask kesh for key
+  + never walked off with anything
+> offer kesh a share #no-proof
+  + my wages are only late
+branch kesh talk
+  > ask kesh about lettuce
+  > ask kesh about wages
+  > ask kesh about thorne
+  > ask kesh about key
+  > ask kesh about reactor
+  > ask kesh about share
+  > ask kesh about robot
+  > west
+  > turn valve
+    + wants its key
+  > east
+  > north
+  > east
+  > examine lathes
+end branch
+> show payroll to kesh
+  = Kesh is doubting
+> offer kesh a share #not-yours
+  + ask Boz about a share
+> read placard
+> north
+> north
+> east
+> east
+> enter tender
+> show slip to boz
+  = Boz is settled
+> ask boz about share
+  = Boz is agreed
+> exit
+> west
+> west
+> south
+> south
+> offer kesh a share #kesh-hired
+  + I've resigned
+  = Kesh is resigned
+branch follow kesh
+  > north
+  > north
+  > wait
+  > wait
+  > ask thorne about kesh
+    + former staff
+  > south
+  > south
+  > south
+  > wait
+  > wait
+  > look
+  > wait
+  > wait
+end branch
+> west
+> turn valve
+  + wants its key
+> east
+> south
+> examine reactor
+> put key in panel
+> push button #ignition-first
+  + NO COOLANT
+> north
+> east
+> pull breaker #magnets-first
+  + hot varnish
+  = the reactor is shut-down
+> west
+> west
+> turn valve
+  = the reactor is cooled
+branch wrong orders
+  > east
+  > south
+  > push button #sun-loose
+    + THINK
+    = the reactor is shut-down
+  > north
+  > west
+  > turn valve
+    = the reactor is cooled
+  > turn valve
+    + back at the beginning
+    = the reactor is shut-down
+  > turn valve
+  > east
+  > east
+  > pull breaker
+    = the reactor is contained
+  > pull breaker
+    = the reactor is shut-down
+end branch
+> east
+> east
+> pull breaker
+  = the reactor is contained
+> west
+> south
+> examine reactor
+> push button #reactor-lit
+  + awake from end to end
+  = the reactor is running
+> examine reactor
+> talk to kesh
+> north
+> north
+> north
+> talk to thorne
+  + taken my engineer
+> east
+> east
+> enter tender
+> pull clamp
+> north
+> north
+> push clamp
+> exit
+> west
+> tell four to follow me
+> north
+branch lower deck lit
+  > switch off lamp
+  > down
+    - dark in there
+  > down
+    + Bunks in tiers
+end branch
+> north
+> east
+> open safe
+> read log
+> west
+> north
+> up
+> tell four to open hatch #hatch-open
+  + After you, Mate
+  = the mast hatch is open
+> up
+branch badge off
+  > take off badge
+    ! put-off-the-ship
+end branch
+> score
+> push switch #beacon-on
+  + three rising notes
+  ! beacon-lit

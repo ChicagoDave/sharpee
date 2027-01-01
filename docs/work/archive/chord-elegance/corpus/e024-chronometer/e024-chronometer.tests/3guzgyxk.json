@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It goes, but it is not right"
+        ]
+      },
+      "command": "show chart to reeve",
+      "id": "3pbejk4x",
+      "type": "turn"
+    }
+  ],
+  "id": "3guzgyxk",
+  "ordinal": 1,
+  "parent": "4qzydy9c"
+}

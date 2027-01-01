@@ -1,0 +1,95 @@
+{
+  "cards": [
+    {
+      "command": "accuse vivian",
+      "id": "4g5780l5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "slaps your hand"
+        ]
+      },
+      "command": "push bell",
+      "id": "7f3xqb1y",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2esduore",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dustbins"
+        ]
+      },
+      "command": "south",
+      "id": "3ruq9512",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4z5skbpb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "316crbiu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Twelve pegs"
+        ]
+      },
+      "command": "northwest",
+      "id": "3v22vezj",
+      "type": "turn"
+    },
+    {
+      "command": "southeast",
+      "id": "17gch1fj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2lgz5ygp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3iy7rfn0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3ctug1w5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "boiled rabbit"
+        ]
+      },
+      "command": "north",
+      "id": "35nm7f9p",
+      "type": "turn"
+    }
+  ],
+  "id": "2kmazn6v",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

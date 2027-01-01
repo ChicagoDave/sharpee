@@ -25,7 +25,7 @@ influence, the lie ledger, and arbitration were built so NPCs could hold up thei
 complex conversation (David, 2026-08-16: "the other side of NPC agency and why we built
 the character features — actual dialogue and complex conversation"). *Reflections*
 (three actors, iMessage-style chat, rotating PC) is the forcing story for the multi-party
-and NPC-initiated end.
+and NPC-initiated end. **Replaced in part by ADR-423** (accepted 2026-12-31, session 7a10ea; not built yet, so Chord 4.5.0 still works as this record says): `then asks` and `then invites` (change 23).
 
 ---
 

@@ -1,0 +1,21 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "comes up the valley at a run"
+        ],
+        "states": [
+          "the parish dial is two"
+        ]
+      },
+      "command": "set parish dial to two",
+      "ending": "storm-delivered-below",
+      "id": "1yjut0cc",
+      "type": "turn"
+    }
+  ],
+  "id": "4ovlhb1h",
+  "ordinal": 0,
+  "parent": "17l35hyp"
+}

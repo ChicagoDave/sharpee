@@ -1,0 +1,84 @@
+## Miss Hasp, Flat 5. She listens to locks, and they tell her things.
+
+create Miss Hasp
+  a person, proper, curious, honest
+  pronouns she
+  in the Miss Hasp's Workshop
+  mood calm
+
+  A tiny woman with a jeweller's glass in one eye. She holds her head on one side, like somebody on the telephone.
+
+  on the player talking
+    phrase hasp-hello when Mr Achterberg's Study is not trespassed
+    phrase hasp-knows when Mr Achterberg's Study is trespassed
+  end on
+
+  after the player praising
+    phrase hasp-praised
+  end after
+
+  after the player threatening
+    phrase hasp-threatened
+  end after
+
+  after the player begging
+    phrase hasp-begged
+  end after
+
+  after the player apologising
+    phrase hasp-forgives when Mr Achterberg's Study is trespassed
+    phrase hasp-nothing-to-forgive when Mr Achterberg's Study is not trespassed
+    change Mr Achterberg's Study to forgiven when Mr Achterberg's Study is trespassed
+  end after
+
+  goal go-home, high
+    active when ordinary and Miss Hasp is not in Miss Hasp's Workshop
+    move to Miss Hasp's Workshop
+  end goal
+
+define topics for Miss Hasp
+  about "key", "master key", "hook":
+    phrase hasp-on-key when not the master key is yours
+    phrase hasp-on-your-key when the master key is yours
+  about "coat", "brown coat", "mr pell", "pell": phrase hasp-on-pell
+  about "locks", "lock": phrase hasp-on-locks
+  about "study", "private door", "study door":
+    phrase hasp-knows when Mr Achterberg's Study is trespassed
+    phrase hasp-on-study when Mr Achterberg's Study is not trespassed
+  about "mr achterberg", "achterberg", "pictures": phrase hasp-on-achterberg
+  about "dregs", "pipes": phrase hasp-on-dregs
+  about "meeting", "vote", "sale": phrase hasp-on-meeting
+  about "ola", "felix", "mrs dragomir": phrase hasp-on-neighbours
+end topics
+
+define phrases en-US
+  hasp-knows:
+    Miss Hasp takes the glass out of her eye. "That key has been in Mr Achterberg's study," she says. "It didn't care for it. It came out quite cold. I think somebody is sorry, and ought to say so."
+  hasp-forgives:
+    "There," says Miss Hasp. "Doors are only doors, but private is private. We won't mention it again, and nor will the key."
+  hasp-nothing-to-forgive:
+    "What a polite person," says Miss Hasp to the nearest lock.
+  hasp-praised:
+    "Oh, I only listen," says Miss Hasp, and a dozen locks click modestly.
+  hasp-threatened:
+    Every lock in the building turns over at once. "They don't like that," says Miss Hasp.
+  hasp-begged:
+    "No need, dear. I vote as I find."
+  hasp-on-key:
+    "The master key? It belongs to Mr Pell, and it is loyal. It goes home from anybody else. But a key only sees as far as a sleeve. Wear his brown coat, and it will take you for him. Then sign the book while you hold it, and it will know you for yourself."
+  hasp-on-your-key:
+    "It's happy with you. I can hear it from here."
+  hasp-on-pell:
+    "He left his coat in the storage cages. He said the sea was no place for it. The key took it very hard."
+  hasp-on-locks:
+    "People think a lock is there to say no. It is there to say: not yet, and who's asking?"
+  hasp-on-study:
+    "The study is private. A master key will open it, but that is not the same as being asked in."
+  hasp-on-achterberg:
+    "His locks are very lonely. And his pictures hang straight whenever he walks by. He thinks nobody knows. It would do him good to hear somebody say it."
+  hasp-on-dregs:
+    "It tries the locks at night. It has no idea what it wants."
+  hasp-on-meeting:
+    "Ring the handbell in the common room, dear, and we shall all come. See to the pipes first. Nobody votes well with that in the taps."
+  hasp-on-neighbours:
+    "Good neighbours. All of them a little ashamed of something."

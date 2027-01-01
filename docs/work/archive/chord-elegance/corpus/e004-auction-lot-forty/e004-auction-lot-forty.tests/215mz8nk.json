@@ -1,0 +1,112 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The pike has a friend"
+        ]
+      },
+      "command": "bid",
+      "id": "2az2gym4",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2uw97hwq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5x5ey4ei",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you are given a pike"
+        ]
+      },
+      "command": "wait",
+      "id": "4k1ibv6a",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1xaiyt7w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5gozq6s9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1ah3exb4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2ypx5ad9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "67sx8apt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2j7acdsd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Four, the Major"
+        ]
+      },
+      "command": "bid",
+      "id": "2t0ifnek",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have not got it"
+        ]
+      },
+      "command": "bid",
+      "id": "1d9x2l3t",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4ihlykb1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Sold to the Major"
+        ]
+      },
+      "command": "wait",
+      "ending": "outbid-by-major",
+      "id": "39w692lb",
+      "type": "turn"
+    }
+  ],
+  "id": "215mz8nk",
+  "ordinal": 1,
+  "parent": "3su4er5x"
+}

@@ -1,0 +1,172 @@
+{
+  "cards": [
+    {
+      "id": "12t0p6p2",
+      "skip": true,
+      "type": "opening"
+    },
+    {
+      "command": "inventory",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn on lamp",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take cell",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put cell in lamp",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "eat loaf",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "eat loaf",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "eat loaf",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drink tea",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read card",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read sign",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wear cap",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wear hood",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "sit on stool",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter stool",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get off stool",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set dial to high",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set dial to medium",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "cut rope",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take knife",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "cut rope",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push crate",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x jar",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open jar",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put cap in jar",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "hide behind curtain",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

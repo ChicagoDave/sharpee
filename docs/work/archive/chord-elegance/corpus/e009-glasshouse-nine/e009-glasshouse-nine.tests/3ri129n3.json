@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "one flat line"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Gatehouse"
+        ]
+      },
+      "command": "look",
+      "id": "43hrapll",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

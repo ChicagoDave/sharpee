@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "standing on the carpet"
+        ]
+      },
+      "command": "give form to judge",
+      "id": "61a1zc71",
+      "type": "turn"
+    },
+    {
+      "command": "stand on line",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "two words that come first"
+        ]
+      },
+      "command": "give form to judge",
+      "id": "49lt6aku",
+      "type": "turn"
+    }
+  ],
+  "id": "40203oce",
+  "ordinal": 0,
+  "parent": "65vutxvg"
+}

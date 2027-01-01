@@ -1,0 +1,137 @@
+{
+  "cards": [
+    {
+      "command": "n",
+      "id": "6d40xvj2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3hpnz51r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2fe57kh6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2ky1gpfl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is a lake again"
+        ]
+      },
+      "command": "z",
+      "id": "u48f28f0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a yard of brown water"
+        ]
+      },
+      "command": "s",
+      "id": "5ldtl7ot",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sliding past"
+        ]
+      },
+      "command": "look",
+      "id": "5r4j5ckm",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4lzvebkg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1oiprsr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4lhu1tex",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1lddadsy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1vwgpsqa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "wfps6q0u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2yum5vje",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "22s19sy2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3d5yp13w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "20dgxfix",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6lasaiu8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the siren on the dam goes off"
+        ]
+      },
+      "command": "s",
+      "id": "2xdkz7ms",
+      "type": "turn"
+    }
+  ],
+  "id": "4kqx2ozx",
+  "ordinal": 2,
+  "parent": "5xpf7qen"
+}

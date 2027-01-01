@@ -1,0 +1,343 @@
+opening
+  + eleven days
+> look
+> x frame
+> x card
+> x gong
+> x tapper
+> z
+> talk to hobday
+> ask hobday about order
+> ask hobday about rule
+branch bell from below
+  > down
+  > z
+  > z
+  > s
+  > z
+  > z
+  > w
+  > z
+  > z
+end branch
+branch nonsense codes
+  > ring 7 #nonsense
+    + Nothing comes back
+  > ring bell
+    + ring 2-1
+  > ring 3
+    + louder
+end branch
+> ring 1 #answered
+  = the story is answered
+> z
+> ring 4 #express-first
+  + six quick beats
+> ring 1-3
+  + six quick beats
+> ring 2-1
+> pull 2 #goods-too-soon
+  + Lever 8 is holding it
+> pull 8
+> pull 5
+> pull lever 2
+> pull 4
+> pull 5
+> pull lever 2
+> x frame
+> ring 3
+  = the story is goods-taken
+> pull 2 #goods-road
+  = the goods lever is reversed
+  = the story is goods-coming
+> push 5
+> z
+> z
+> ring 1-3 #not-clear
+  + six quick beats
+> ring 2-1
+  = the story is goods-clear
+> push 4
+> push 5
+> push 2
+> push 5
+> push 4
+> ring 1-3
+> pull 3
+> pull 6 #junction-sticks
+  + grates and sticks
+> oil 6
+> down
+> w #locked-out
+  + locked
+> n
+> e
+> w
+> s
+> s
+> s
+> w
+> look
+> talk to eames
+branch eames left alone
+  > ask eames about the levers
+  > z
+  > z
+  > ask eames about the bells
+  > e
+  > w
+  > talk to eames
+  > ask eames about the bells
+  > ask eames about the levers
+  > ask eames about cabbages
+end branch
+branch eames interrupted
+  > ask eames about the levers
+  > ask eames about the bells
+  > ask eames about the bells
+  > go on
+  > ask eames about the levers
+end branch
+> ask eames about the levers
+> go on
+> ask eames about the levers
+> ask eames about the card
+> ask eames about the bells
+> go on
+> ask eames about the card
+> go on
+> ask eames about lever 7
+> continue
+> ask eames about the key
+> talk to eames
+> e
+> s
+> take oil can
+> n
+> n
+> w
+> n
+> x notice
+> s
+> s
+> talk to orchard
+> give oil can to orchard
+> ask orchard about eames
+> drink tea
+> n
+> w
+> s
+> talk to jessop
+> ask jessop about horse box
+> give tea to jessop
+> n
+> e
+> e
+> s
+> w
+> give tea to eames #tea-given
+  = Signaller Eames is rallied
+> ask eames about the key
+> e
+> n
+> n
+> unlock door with brass key
+> unlock door with key
+> open door
+> w
+> x slide
+> oil slide #slide-oiled
+  = the rusty slide is oiled
+> oil slide
+> x lock
+> take pin
+> e
+> up
+> pull 6
+> pull 3
+> z
+> z
+> ring 2-1
+> down
+> s
+> up
+> e
+> look
+> s #dock
+> ask trask about the horse box #trask-offended
+  + turns her back
+> ask trask about the mare
+> apologise to trask
+> talk to trask
+> ask trask about the mare
+> ask trask about the horse box #label-won
+  = Lady Trask is satisfied
+> x label
+branch express with a gap
+  > give label to eames
+  > n
+  > w
+  > w
+  > w
+  > w
+  > s
+  > give newspaper to jessop
+  > give label to jessop
+  > ask jessop about key
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > n
+  > e
+  > e
+  > n
+  > up
+  > ring 4
+    + six quick beats
+  > ring 2-1
+  > ring 4 #stopped-by-the-gap
+    + still a gap in the card
+  > remember register
+  > ring 4
+    + four back
+  > ring 3-5-5
+  > ring 4-5-5
+end branch
+> give label to trask
+> n
+> e
+> open door
+> n
+> s
+> e
+> e #viaduct-walk
+  + no footway
+> n
+> s
+> enter trolley
+> e
+> get off trolley
+> e
+> get off trolley
+> n
+> x register #code-learned
+  = the code card is completed
+> take register
+> remember register
+> s
+> enter trolley
+> w
+> w
+> get off trolley
+> w
+> w
+> w
+> w
+> w
+> w
+> s
+> give label to jessop
+branch follow the porter
+  > n
+  > e
+  > e
+  > up
+  > e
+  > s
+  > z
+    + reads the label through twice
+  > z
+  > z
+  > look
+  > n
+end branch
+> n
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> e
+> e
+> n
+> up
+> ring 2-1
+  = the story is branch-clear
+> pull 1
+> push 3
+> push 6
+> pull 1
+> x card
+> ring 4 #express-taken
+  = the story is express-taken
+branch no code
+  > z
+  > pull 7
+    + does not stir
+  > ring 6 #six-only
+    + the lock on lever 7 has not made a sound
+  > ring 2-5-5 #wrong-line
+    + frowning
+  > pull 1
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+    ! wagon-through
+end branch
+branch express pulled
+  > pull 1 #early
+    + clear road into
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+    ! wagon-meets-express
+end branch
+> z
+> pull 7
+> ring 4-5-5 #right-line
+  = the express is held
+> down
+> w
+> take pin
+> break seal
+> take pin
+  = the lever lock is open
+> e
+> up
+> pull 7 #drag-over
+  = the drag lever is reversed
+> pull 1
+> z
+> z
+> z
+> z #sanded
+  = the runaway wagon is sanded
+> pull 1
+> ring 2-1
+> pull 1 #passed
+  ! the-road-is-clear

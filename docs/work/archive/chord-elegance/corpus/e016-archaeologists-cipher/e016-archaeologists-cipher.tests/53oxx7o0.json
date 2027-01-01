@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "onions and cumin"
+        ]
+      },
+      "command": "west",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "command": "take jug",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take soda",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x jug",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "53oxx7o0",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

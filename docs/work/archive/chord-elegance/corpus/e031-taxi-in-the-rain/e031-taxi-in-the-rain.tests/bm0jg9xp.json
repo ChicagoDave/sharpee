@@ -1,0 +1,81 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A man should be where people expect him.",
+          "Round to the rank with you."
+        ]
+      },
+      "command": "yes",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Past the bank for the second time."
+        ]
+      },
+      "command": "north",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "very nearly smiles"
+        ]
+      },
+      "command": "no",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"You have never seen me,\""
+        ],
+        "states": [
+          "the story is professor-fare"
+        ]
+      },
+      "command": "north",
+      "id": "3it1ujma",
+      "type": "turn"
+    }
+  ],
+  "id": "bm0jg9xp",
+  "ordinal": 0,
+  "parent": "1qb4frgc"
+}

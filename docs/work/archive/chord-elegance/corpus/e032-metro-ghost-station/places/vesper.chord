@@ -1,0 +1,185 @@
+## Vesper Street, closed in 1932.
+
+create the Closed Station
+  a region
+
+create the Vesper Street Platform
+  a room, trackside
+  in the Closed Station
+  west to the Waiting Room
+  east to the Platform End
+  north to the Cross Passage
+  south is blocked while no-light: barked-shins
+  south is blocked while train-near: thrown-back-up
+
+  Cream tiles, green at the edges, and a name in letters a foot high: VESPER STREET. A few of
+  the old lamps still burn. The platform runs east into the damp. A door with a curtain behind
+  it is west, and an arch leads north. The track is a step down to the south.
+
+  phrase detail while Colette is warm:
+    Someone has wiped the dust from every lamp on the platform.
+
+create the enamel sign aka sign, name, letters, tiles
+  a thing, singular, scenery, readable with text "VESPER STREET"
+  in the Vesper Street Platform
+
+  VESPER STREET. The tiles round it have been washed, and not in 1932.
+
+create the old lamps aka lamps, lamp glass
+  a thing, plural, scenery
+  in the Vesper Street Platform
+
+  Six bulbs, each a different age. Somebody replaces them.
+
+create the old ticket aka ticket
+  a thing, singular, needed, readable with text "VESPER STREET, THIRD CLASS, SINGLE. 31 MARCH 1932."
+  in the Vesper Street Platform
+
+  A third-class single from VESPER STREET, dated the last day of March 1932. It has never been
+  clipped.
+
+create the Platform End
+  a room, trackside
+  in the Closed Station
+
+  The tiles stop, and water runs down the bare iron and in under the track. From the edge you
+  can lean out over the eastbound rail and see a long way into the tunnel. The platform goes back
+  to the west.
+
+create the crack aka cracked rail, break
+  a thing, singular, scenery
+  in the Platform End
+
+  It starts at a bolt hole and runs up through the web of the rail to within a thumb's width of
+  the top. The edges are bright. It is still growing, and tonight's trains are all loaded.
+
+create the ballast train aka headlamp, driver of the ballast train
+  a thing, singular, scenery
+
+  Twelve wagons of stone, standing a carriage length short of the crack. The driver is sitting on
+  his step with his head in his hands.
+
+  phrase present:
+    A ballast train stands in the tunnel mouth with its headlamp full on you.
+
+create the water aka damp, bare iron
+  a thing, singular, scenery
+  in the Platform End
+
+  It has been washing the bed out from under the rail for years.
+
+create the Waiting Room
+  a room
+  in the Closed Station
+
+  A waiting room with a bed in it, made up square. Books stand along the benches in order of
+  size, and nineteen pencil lines are ruled on the wall. The platform is through the curtain, east.
+
+create the bed aka benches, books, book
+  a thing, singular, scenery
+  in the Waiting Room
+
+  Everything here is mended, and everything is in its place.
+
+create the pencil lines aka lines, wall
+  a thing, plural, scenery
+  in the Waiting Room
+
+  Each has a date and a length in millimetres. The lengths get longer.
+
+create the Cross Passage
+  a room
+  in the Closed Station
+  north to the Old Booking Hall through the lattice gate
+
+  A short tiled passage, with a draught in it. A lattice gate closes the north end. The platform
+  is south.
+
+create the lattice gate aka gate, lock
+  a door, singular, lockable with the seven key, starts locked
+
+  An iron lattice, older than the lock on it. The lock is steel, and stamped C 212.
+
+create the Old Booking Hall
+  a room
+  in the Closed Station
+  east to the Ticket Office
+  west to the Stationmaster's Office
+  up to the Bricked Stair
+
+  A round hall under a dome of dirty glass. Leaves of paper have drifted against the walls. The
+  ticket office is east and the stationmaster's office west. A broad stair goes up, and the gate
+  is south.
+
+create the stopped clock aka clock
+  a thing, singular, scenery
+  in the Old Booking Hall
+
+  Five minutes to midnight. It was wound for the last time on the last day.
+
+  phrase present:
+    A clock hangs over the stair, stopped.
+
+create the handbills aka paper, leaves, drifted paper
+  a thing, plural, scenery
+  in the Old Booking Hall
+
+  Handbills: THIS STATION WILL CLOSE. PASSENGERS ARE THANKED.
+
+create the Ticket Office
+  a room
+  in the Closed Station
+
+  A brass window, a drawer of small change, and a rack of tickets that were never sold. The hall
+  is west.
+
+create the ticket rack aka tickets, brass window, window
+  a thing, singular, scenery
+  in the Ticket Office
+
+  Harbour Cross, threepence. Cordwain Road, twopence. Vesper Street was a place you could come
+  from.
+
+create the old penny aka penny, change, small change
+  a thing, singular of pennies
+  in the Ticket Office
+
+  A big copper penny with a king on it.
+
+create the Stationmaster's Office
+  a room
+  in the Closed Station
+
+  A high desk, a hat stand, and a square on the wallpaper where a map used to hang. The hall is
+  east.
+
+create the high desk aka desk, drawer
+  a container, singular, scenery, openable, starts closed
+  in the Stationmaster's Office
+
+  A sloping desk with a lid.
+
+create the hat stand aka stand, wallpaper, square
+  a thing, singular, scenery
+  in the Stationmaster's Office
+
+  There is no hat. He took that with him.
+
+create the closure order aka order
+  a thing, singular, needed, readable with text "VESPER STREET STATION, MILE FOUR, CHAIN ELEVEN, to be closed to passengers from midnight on 31 March 1932. THE LINE THROUGH IT REMAINS IN THE CARE OF THE RAILWAY."
+  in the high desk
+
+  A sheet of heavy paper headed CLOSURE ORDER, signed and sealed. Somebody should have filed it.
+
+create the Bricked Stair
+  a room
+  in the Closed Station
+
+  Twenty steps up, and then a wall. Through the bricks you can hear a night bus go by. The hall
+  is down.
+
+create the bricks aka brick wall
+  a thing, plural, scenery
+  in the Bricked Stair
+
+  Neat work. On the other side it is probably a shop.

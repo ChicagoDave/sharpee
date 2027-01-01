@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "bad for the circulation"
+        ]
+      },
+      "command": "wait",
+      "id": "4gsp27gq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The whole time"
+        ]
+      },
+      "command": "ask amory about the evening",
+      "id": "14gilqe7",
+      "type": "turn"
+    }
+  ],
+  "id": "3tcg8kmf",
+  "ordinal": 1,
+  "parent": "52u3upyo"
+}

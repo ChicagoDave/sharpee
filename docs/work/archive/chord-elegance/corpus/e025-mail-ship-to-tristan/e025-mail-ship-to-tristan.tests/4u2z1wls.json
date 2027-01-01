@@ -1,0 +1,107 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Southwest"
+        ]
+      },
+      "command": "x compass",
+      "id": "3wieeb50",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "candle wax"
+        ]
+      },
+      "command": "x hal",
+      "id": "39grns56",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Side Deck"
+        ]
+      },
+      "command": "fore",
+      "id": "41qm9owl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lashings"
+        ]
+      },
+      "command": "x dinghy",
+      "id": "5p78brdy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "until the ketch is anchored"
+        ]
+      },
+      "command": "take dinghy",
+      "id": "2rjn48t8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no way through there"
+        ]
+      },
+      "command": "down",
+      "id": "2amskgmi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Foredeck"
+        ]
+      },
+      "command": "fore",
+      "id": "49r0crmy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bowsprit"
+        ]
+      },
+      "command": "fore",
+      "id": "kzpz37o5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "third plank"
+        ]
+      },
+      "command": "x bow",
+      "id": "3gmtkdgd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sixteen years"
+        ]
+      },
+      "command": "x net",
+      "id": "1kq75rja",
+      "type": "turn"
+    }
+  ],
+  "id": "4u2z1wls",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

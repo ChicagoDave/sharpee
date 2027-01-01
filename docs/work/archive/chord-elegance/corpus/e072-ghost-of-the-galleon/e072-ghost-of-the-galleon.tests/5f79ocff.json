@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I've heard no bell"
+        ]
+      },
+      "command": "relieve creed",
+      "id": "6bqyscg7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Eight bells"
+        ],
+        "states": [
+          "the ship's bell is struck"
+        ]
+      },
+      "command": "strike eight bells",
+      "id": "3glo9ign",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I stand relieved"
+        ],
+        "states": [
+          "the story is watch-ended"
+        ]
+      },
+      "command": "relieve creed",
+      "ending": "watch-relieved",
+      "id": "1pdu0kzz",
+      "type": "turn"
+    }
+  ],
+  "id": "5f79ocff",
+  "ordinal": 0,
+  "parent": "67hq95on"
+}

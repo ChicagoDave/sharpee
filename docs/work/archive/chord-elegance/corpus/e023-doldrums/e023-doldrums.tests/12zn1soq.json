@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "command": "up",
+      "id": "d1m9hs5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the size of a table"
+        ]
+      },
+      "command": "up",
+      "id": "enh0xgu3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "to the southwest"
+        ]
+      },
+      "command": "look through spyglass",
+      "id": "3u7n5dmy",
+      "type": "turn"
+    }
+  ],
+  "id": "12zn1soq",
+  "ordinal": 1,
+  "parent": "216phe2y"
+}

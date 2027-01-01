@@ -1,0 +1,853 @@
+# One entry for each block of the grammar, written as it should be. `ends` is
+# the word on its end line, or `none` when it has no end line, and then `word`
+# is the word an author would guess. The block's first line is the first line
+# under `@place`, unless `head` gives the words that open it.
+
+== create — `create`
+production: create
+ends: none
+word: create
+@top
+create the anvil
+  a thing, singular
+  in the Yard
+
+  An anvil.
+
+== first-visit — a room's `first time`
+production: create-line
+ends: none
+word: time
+@yard
+  first time
+    You have not been here before.
+
+== own-phrase — a thing's own `phrase`
+production: phrase-override
+ends: none
+word: phrase
+@lever
+  phrase opened:
+    The lever is opened.
+
+== room-name — `room name`
+production: room-name-block
+ends: none
+word: name
+@yard
+  room name:
+    The Old Yard
+
+== on-clause — `on`
+production: on-clause
+ends: on
+@lever
+  on the player pulling
+    phrase opened
+  end on
+
+== after-clause — `after`
+production: on-clause
+ends: after
+@lever
+  after the player pulling
+    phrase opened
+  end after
+
+== timer-clause — `when <timer> expires`
+production: timer-clause
+ends: when
+@story
+  when busy-two expires
+    phrase opened
+  end when
+
+== move-clause — `when <thing> moves`
+production: move-clause
+ends: when
+@lever
+  when the crate moves
+    phrase opened
+  end when
+
+== position — `position`
+production: position-block
+ends: position
+head: position
+@top
+create the lift
+  a vehicle, singular
+  in the Yard
+  movement: line
+  carries: in
+  drive: state
+  stops: the Yard, the Barn
+  direction: both
+  position
+    when the lever is raw: the Yard
+    otherwise: the Barn
+  end position
+
+  A lift.
+
+== pushing — `pushing`
+production: pushing-block
+ends: pushing
+head: pushing
+@top
+create the barrow
+  a thing, singular, pushable
+  in the Yard
+  pushing
+    between the Yard and the Barn
+  end pushing
+
+  A barrow.
+
+== landmarks — `landmarks`
+production: landmarks-block
+ends: landmarks
+head: landmarks
+@story
+  use expanses
+@top
+create the Moor
+  an expanse
+  size: 9 by 9
+  landmarks
+    the Cairn: 4, 4
+  end landmarks
+
+  A moor.
+
+create the Cairn
+  a room
+  sight: 3
+  seen from afar: a cairn on the moor
+
+  A cairn.
+
+== sailing — `sailing`
+production: sailing-block
+ends: sailing
+head: sailing
+@story
+  use expanses
+  use sailing
+@top
+create the Bay
+  an expanse
+  size: 9 by 9
+  wind: from north
+  landmarks
+    the Jetty: 4, 4
+  end landmarks
+
+  A bay.
+
+create the Jetty
+  a room
+  sight: 3
+  seen from afar: a jetty
+
+  A jetty.
+
+create the yawl
+  a vehicle, singular
+  in the Bay at 2, 2
+  movement: open
+  carries: in
+  drive: player
+  commands: naval
+  stride: 1 unit
+  sight: 3
+  seen from afar: a yawl
+  sailing
+    0 to 45 degrees: stopped
+    46 to 180 degrees: 1 turn
+    calm: stopped
+  end sailing
+
+  A yawl.
+
+== passage — `passage to`
+production: passage-block
+ends: passage
+@yard
+  passage to the Cellar
+    grammar
+      squeeze through
+  end passage
+
+== room-group — `rooms`
+production: room-group
+ends: none
+word: rooms
+head: rooms
+@top
+create the Maze
+  a region
+  rooms Bend 1 to 3
+    dark
+
+    Every bend looks the same.
+
+== exit-table — `exits`
+production: exit-table
+ends: none
+word: exits
+@region
+  exits
+    the Barn: west to the Yard
+
+== influence — `influence`
+production: influence-block
+ends: influence
+@after rook
+  influence gloom, passive, room
+    phrase opened on witnessed
+  end influence
+
+== goal — `goal`
+production: goal-block
+ends: goal
+@after rook
+  goal stroll, low
+    move to the Barn
+  end goal
+
+== say-list — `say:` in a goal
+production: goal-line
+ends: none
+word: say
+head: say
+@after rook
+  goal chatter, low
+    say to the player:
+      phrase opened when the coin is dull
+      phrase said
+  end goal
+
+== interrupts — `interrupts`
+production: interrupts-line
+ends: none
+word: interrupts
+@after rook
+  interrupts Nell:
+    phrase opened
+
+== start-block — `before the game starts`
+production: start-block
+ends: before
+@whole start
+before the game starts
+  change the player to Ives
+end before
+
+== opening-block — `when the game starts`
+production: opening-block
+ends: when
+@top
+when the game starts
+  do-first-look
+end when
+
+== define-phrase — `define phrase`
+production: define-phrase
+ends: phrase
+@top
+define phrase murmur
+  A murmur.
+end phrase
+
+== define-phrases — `define phrases`
+production: define-phrases
+ends: none
+word: phrases
+@top
+define phrases en-US
+  murmur:
+    A murmur.
+
+== override-message — `override message`
+production: override-message
+ends: override
+@top
+override message taking-taken
+  Yours.
+end override
+
+== override-messages — `override messages`
+production: override-messages
+ends: none
+word: override
+@top
+override messages en-US
+  taking-taken:
+    Yours.
+
+== phrasebook — `define phrasebook`
+production: define-phrasebook
+ends: phrasebook
+@top
+define phrasebook gruff while the coin is bright
+  opened:
+    Open, is it.
+end phrasebook
+
+== inline-prose — text under a `phrase` statement
+production: inline-prose
+ends: none
+word: phrase
+head: phrase
+@lever
+  after the player pulling
+    phrase groan
+      The lever groans.
+  end after
+
+== trait — `define trait`
+production: define-trait
+ends: trait
+@top
+define trait mossy
+  data
+    depth: number
+end trait
+
+== trait-data — a trait's `data`
+production: trait-line
+ends: none
+word: data
+head: data
+@top
+define trait mossy
+  data
+    depth: number
+  states: green, brown
+end trait
+
+== action — `define action`
+production: define-action
+ends: none
+word: action
+@top
+define action humming
+  grammar
+    hum
+  phrase opened
+
+== action-grammar — an action's `grammar`
+production: action-line
+ends: none
+word: grammar
+head: grammar
+@top
+define action humming
+  grammar
+    hum
+  phrase opened
+
+== extend-action — `extend action`
+production: extend-action
+ends: none
+word: action
+@top
+extend action taking
+  grammar
+    pocket the item
+
+== remove-from-action — `remove from action`
+production: remove-from-action
+ends: none
+word: action
+@top
+remove from action attacking
+  hit the target
+
+== pronouns — `define pronouns`
+production: define-pronouns
+ends: pronouns
+@top
+define pronouns thon
+  subject thon
+  object thon
+  possessive thons
+  possessive-pronoun thons
+  reflexive thonself
+end pronouns
+
+== sequence — `define sequence`
+production: define-sequence
+ends: sequence
+@top
+define sequence evening-bell
+  at turn 2
+    phrase opened
+end sequence
+
+== sequence-step — a sequence's step
+production: sequence-step
+ends: none
+word: turn
+head: at turn
+@top
+define sequence evening-bell
+  at turn 2
+    phrase opened
+  2 turns later
+    phrase said
+end sequence
+
+== timer — `define timer`
+production: define-timer
+ends: timer
+@top
+define timer kettle
+  warming
+  boiling
+end timer
+
+== timer-meanwhile — a timer's `meanwhile`
+production: timer-line
+ends: none
+word: meanwhile
+head: meanwhile
+@top
+define timer kettle
+  warming
+  meanwhile
+    raise tally by 1
+end timer
+
+== machine — `define machine`
+production: define-machine
+ends: machine
+@top
+define machine latch
+  starts shut
+  state shut
+    when pulling the lever: free
+  state free
+end machine
+
+== machine-state — a machine's `state`
+production: machine-state
+ends: none
+word: state
+head: state shut
+@top
+define machine latch
+  starts shut
+  state shut
+    when pulling the lever: free
+  state free
+end machine
+
+== machine-on — a machine's `on enter`
+production: machine-on
+ends: on
+head: on enter
+@top
+define machine latch
+  starts shut
+  state shut
+    when pulling the lever: free
+  state free
+    on enter
+      phrase opened
+    end on
+end machine
+
+== chapters — `define chapters`
+production: define-chapters
+ends: chapters
+@story
+  use chapters
+@top
+define chapters
+  dawn - Dawn
+    begins when the game starts
+end chapters
+
+== browser-classes — `define browser classes`
+production: define-browser-classes
+ends: classes
+@top
+define browser classes
+  parchment
+end classes
+
+== sound — `define sound`
+production: define-asset
+ends: sound
+@top
+define sound creaking
+  heard: A creak.
+end sound
+
+== channel — `define channel`
+production: define-channel
+ends: channel
+@top
+define channel tidings
+  mode event
+  return news from bell-rung
+end channel
+
+== channel-record — a channel's `return record`
+production: channel-record-body
+ends: record
+head: return record
+@top
+define channel tidings
+  mode event
+  return record from bell-rung
+    headline news
+  end record
+end channel
+
+== topics — `define topics`
+production: define-topics
+ends: topics
+@top
+define topics for Nell
+  about "fences":
+    phrase opened
+end topics
+
+== topic-row — a topic row
+production: topic-row
+ends: none
+word: about
+head: about
+@top
+define topics for Nell
+  about "fences":
+    phrase opened
+  about "gates":
+    phrase said
+end topics
+
+== manner — `define manner`
+production: define-manner
+ends: manner
+@top
+define manner for Nell
+  when the coin is dull:
+    beat "She sniffs."
+end manner
+
+== manner-row — a manner's `when`
+production: manner-row
+ends: none
+word: when
+head: when the coin
+@top
+define manner for Nell
+  when the coin is dull:
+    beat "She sniffs."
+  when the coin is bright:
+    beat "She smiles."
+end manner
+
+== greetings — `define greetings`
+production: define-greetings
+ends: greetings
+@top
+define greetings for Nell
+  first time:
+    phrase opened
+end greetings
+
+== exchange — `define exchange`
+production: define-exchange
+ends: exchange
+@top
+define exchange riddle for Nell
+  answer "yes":
+    phrase opened
+end exchange
+
+== initiative — `define initiative`
+production: define-initiative
+ends: initiative
+@top
+define initiative for Nell
+  on silence:
+    phrase opened
+end initiative
+
+== conversation — `define conversation`
+production: define-conversation
+ends: conversation
+@top
+define conversation fences for Nell
+  about "fences"
+  beat:
+    phrase opened
+  conclusion:
+    phrase said
+end conversation
+
+== conversation-beat — a conversation's `beat`
+production: conversation-row
+ends: none
+word: beat
+head: beat
+@top
+define conversation fences for Nell
+  about "fences"
+  beat:
+    phrase opened
+  conclusion:
+    phrase said
+end conversation
+
+== fact — `define fact`
+production: define-fact
+ends: fact
+@top
+define fact weather-tomorrow
+  rain, sun
+end fact
+
+== profile — `define profile`
+production: define-profile
+ends: profile
+@top
+define profile dreamy
+  coherence drifting
+end profile
+
+== temperament — `define temperament`
+production: define-temperament
+ends: temperament
+@top
+define temperament timid
+  fear over duty
+end temperament
+
+== code — `define code`
+production: define-code
+ends: code
+@top
+define code farmers-code
+  never lies
+end code
+
+== honor — `define honor`
+production: define-honor
+ends: honor
+@top
+define honor stiff-neck
+  pleads
+end honor
+
+== select-on — `select on`
+production: select-on
+ends: select
+head: select
+@lever
+  after the player pulling
+    select on the coin's state
+      when dull
+        phrase opened
+      when bright
+        phrase said
+    end select
+  end after
+
+== select-arm — an arm of `select on`
+production: select-on
+ends: none
+word: when
+head: when dull
+@lever
+  after the player pulling
+    select on the coin's state
+      when dull
+        phrase opened
+      when bright
+        phrase said
+    end select
+  end after
+
+== select-strategy — `select cycling`
+production: select-strategy
+ends: select
+head: select
+@lever
+  after the player pulling
+    select cycling
+      phrase opened
+    or
+      phrase said
+    end select
+  end after
+
+== each — `each`
+production: each-block
+ends: each
+head: each
+@lever
+  after the player pulling
+    each aglow
+      phrase opened
+    end each
+  end after
+
+== ordinal — `first time` in a clause
+production: ordinal-block
+ends: none
+word: time
+head: first time
+@lever
+  after the player pulling
+    first time
+      phrase opened
+  end after
+
+== story-header — `story`
+production: story-header
+ends: none
+word: story
+@whole header
+story
+  title: Matrix
+  id: matrix
+  authors:
+    Test Story
+  description: One story that holds everything a statement can touch.
+  use scoring
+  states: morning, evening
+  score story-point worth 77
+
+== name-list — `authors:`
+production: name-list-field
+ends: none
+word: authors
+@story
+  testers:
+    Someone Else
+
+== prologue — `prologue:`
+production: prose-field
+ends: none
+word: prologue
+@story
+  prologue:
+    Long ago there was a yard.
+
+== scoring — `use scoring`
+production: use-scoring-line
+ends: none
+word: scoring
+@whole scoring
+  use scoring
+    rank "Novice" at 0
+    rank "Master" at 50
+
+== hunger — `use hunger`
+production: use-hunger-line
+ends: none
+word: hunger
+@story
+  use hunger
+    grows 1 each turn
+    peckish at 10
+    fatal at 90
+
+== phrasebook-entry — an entry in a phrasebook
+production: phrasebook-entry
+ends: none
+word: opened
+head: opened
+@top
+define phrasebook gruff while the coin is bright
+  opened:
+    Open, is it.
+  said:
+    So you say.
+end phrasebook
+
+== chapter-row — a chapter's row
+production: chapter-row
+ends: none
+word: dawn
+head: dawn
+@story
+  use chapters
+@top
+define chapters
+  dawn - Dawn
+    The day begins.
+
+    begins when the game starts
+  dusk - Dusk
+    begins when the coin becomes bright
+end chapters
+
+== greeting-row — a greeting's row
+production: greeting-row
+ends: none
+word: time
+head: first time
+@top
+define greetings for Nell
+  first time:
+    phrase opened
+  on return:
+    phrase said
+end greetings
+
+== exchange-row — an exchange's `answer`
+production: exchange-row
+ends: none
+word: answer
+head: answer
+@top
+define exchange riddle for Nell
+  answer "yes":
+    phrase opened
+  answer "no":
+    phrase said
+end exchange
+
+== initiative-row — an initiative's row
+production: initiative-row
+ends: none
+word: silence
+head: on silence
+@top
+define initiative for Nell
+  on silence:
+    phrase opened
+  on an open floor:
+    phrase said
+end initiative
+
+== kill-text — text under `kill the player`
+production: statement
+ends: none
+word: kill
+head: kill
+@lever
+  after the player pulling
+    kill the player
+      The lever was a mistake.
+  end after
+
+== group-line — `first time` in a `rooms` block
+production: group-line
+ends: none
+word: time
+head: first time
+@top
+create the Maze
+  a region
+  rooms Bend 1 to 3
+    dark
+
+    first time
+      The first bend of many.

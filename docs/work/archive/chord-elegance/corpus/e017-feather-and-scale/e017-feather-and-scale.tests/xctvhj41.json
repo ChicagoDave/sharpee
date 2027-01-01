@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Reed Shore"
+        ]
+      },
+      "command": "north",
+      "id": "3zmsxabj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A man cannot cross here"
+        ]
+      },
+      "command": "north",
+      "id": "z82820e1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like an anchor"
+        ],
+        "states": [
+          "ankhu.location = Reed Shore"
+        ]
+      },
+      "command": "be heron",
+      "id": "2ntj6jg7",
+      "type": "turn"
+    }
+  ],
+  "id": "xctvhj41",
+  "ordinal": 2,
+  "parent": "298l66pk"
+}

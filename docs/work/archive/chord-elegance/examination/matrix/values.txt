@@ -1,0 +1,333 @@
+# One entry for each way a value is passed. `%given%` is the value as it is
+# tried, with its key before it where the way has one: `first = 7`, `amount 7`.
+#   play     what is typed to have the value arrive
+#   keys     the names two values are passed under; `value` alone when it has none
+#   sign     what stands between a key and its value, if not a space
+#   takes    the values this way is made for: number, word, text, thing, proper,
+#            counter. Any other may be refused; accepted, it has to arrive as it was
+#   typed    `yes` where the way says what type it holds, so that another is wrong
+#   added    a number added to what is given, before it is shown
+# What arrives is printed as ARRIVED <value>, or seen on a channel where
+# `channel` names one. `marker` is how it is printed: `plain` is `{first}`.
+# A line that ends in `%pair%` is there only when two values are passed. `%below%` is where the body goes on to raise the counter.
+
+== phrase-with — `phrase … with`, printed by `{first}`
+form: params
+marker: plain
+keys: first second
+sign: =
+takes: number word text thing proper counter
+play: pull lever
+@lever
+  after the player pulling
+    phrase shown with %given%
+    %below%
+  end after
+
+== phrase-article — `phrase … with`, printed by `{the first}`
+form: markers
+keys: first second
+sign: =
+marker: the
+takes: thing proper
+play: pull lever
+@lever
+  after the player pulling
+    phrase shown with %given%
+    %below%
+  end after
+
+== phrase-number — `phrase … with`, printed by `{number:first}`
+form: markers
+keys: first second
+sign: =
+marker: number
+takes: number counter
+play: pull lever
+@lever
+  after the player pulling
+    phrase shown with %given%
+    %below%
+  end after
+
+== phrase-bare — `phrase … with`, printed by `{bare first}`
+form: markers
+keys: first second
+sign: =
+marker: bare
+takes: thing proper
+play: pull lever
+@lever
+  after the player pulling
+    phrase shown with %given%
+    %below%
+  end after
+
+== phrase-verbatim — `phrase … with`, printed by `{verbatim:first}`
+form: markers
+keys: first second
+sign: =
+marker: verbatim
+takes: text
+play: pull lever
+@lever
+  after the player pulling
+    phrase shown with %given%
+    %below%
+  end after
+
+== refuse-with — `refuse … with`
+form: refuse
+keys: first second
+sign: =
+marker: verbatim
+takes: text
+play: pull lever
+@lever
+  on the player pulling
+    refuse shown with %given%
+  end on
+
+== emit-with — `emit … with`, read by a channel
+form: emit
+keys: first second
+marker: verbatim
+takes: number text thing proper counter
+channel: probe
+play: pull lever
+@lever
+  after the player pulling
+    emit bell-rung with %given%
+    %below%
+  end after
+@top
+define channel probe
+  mode event
+  return first from bell-rung
+end channel
+
+define channel probe-two%pair%
+  mode event%pair%
+  return second from bell-rung%pair%
+end channel%pair%
+
+== field-number — a trait's `number` field
+form: trait-data
+keys: amount extra
+marker: number
+typed: yes
+takes: number
+play: pull lever
+@lever words
+, touchy with %given%
+@top
+define trait touchy
+  data
+    amount: number
+    extra: optional number
+  after the player pulling
+    phrase shown with first = its amount with second = its extra
+  end after
+end trait
+
+== field-name — a trait's `name` field
+form: trait-data
+keys: amount extra
+marker: verbatim
+typed: yes
+takes: word text
+play: pull lever
+@lever words
+, touchy with %given%
+@top
+define trait touchy
+  data
+    amount: name
+    extra: optional name
+  after the player pulling
+    phrase shown with first = its amount with second = its extra
+  end after
+end trait
+
+== field-entity — a trait's `entity` field
+form: trait-data
+keys: amount extra
+marker: the
+typed: yes
+takes: thing proper
+play: pull lever
+@lever words
+, touchy with %given%
+@top
+define trait touchy
+  data
+    amount: entity
+    extra: optional entity
+  after the player pulling
+    phrase shown with first = its amount with second = its extra
+  end after
+end trait
+
+== field-one-of — a trait's `one of` field
+form: trait-data
+keys: amount extra
+marker: verbatim
+typed: yes
+takes: word
+play: pull lever
+@lever words
+, touchy with %given%
+@top
+define trait touchy
+  data
+    amount: one of bright, plain
+    extra: optional one of bright, plain
+  after the player pulling
+    phrase shown with first = its amount with second = its extra
+  end after
+end trait
+
+== field-starts — a `number` field's `starts`
+form: trait-data
+keys: value
+marker: number
+typed: yes
+takes: number
+play: pull lever
+@lever words
+, touchy
+@top
+define trait touchy
+  data
+    amount: number, starts %given%
+  after the player pulling
+    phrase shown with first = its amount
+  end after
+end trait
+
+== set-number — `set <thing>'s <field> to`, a number field
+form: set
+keys: value
+marker: number
+typed: yes
+takes: number counter
+play: pull lever
+@lever words
+, touchy with amount 1
+@lever
+  after the player pulling
+    set the lever's amount to %given%
+    phrase shown with first = the lever's amount
+  end after
+@top
+define trait touchy
+  data
+    amount: number
+end trait
+
+== set-name — `set <thing>'s <field> to`, a name field
+form: set
+keys: value
+marker: verbatim
+typed: yes
+takes: text word
+play: pull lever
+@lever words
+, touchy with amount old
+@lever
+  after the player pulling
+    set the lever's amount to %given%
+    phrase shown with first = the lever's amount
+  end after
+@top
+define trait touchy
+  data
+    amount: name
+end trait
+
+== set-entity — `set <thing>'s <field> to`, an entity field
+form: set
+keys: value
+marker: the
+typed: yes
+takes: thing proper
+play: pull lever
+@lever words
+, touchy with amount the purse
+@lever
+  after the player pulling
+    set the lever's amount to %given%
+    phrase shown with first = the lever's amount
+  end after
+@top
+define trait touchy
+  data
+    amount: entity
+end trait
+
+== set-counter — `set <counter> to`
+form: set
+keys: value
+marker: number
+takes: number counter
+play: pull lever
+@lever
+  after the player pulling
+    set total to %given%
+    phrase shown with first = total
+  end after
+@top
+define counter total starts 1
+
+== raise — `raise <counter> by`
+form: counters
+keys: value
+marker: number
+takes: number counter
+added: 1
+play: pull lever
+@lever
+  after the player pulling
+    raise total by %given%
+    phrase shown with first = total
+  end after
+@top
+define counter total starts 1
+
+== counter-starts — a counter's `starts`
+form: counters
+keys: value
+marker: number
+takes: number
+play: pull lever
+@lever
+  after the player pulling
+    phrase shown with first = total
+  end after
+@top
+define counter total starts %given%
+
+== change-to — `change <thing> to`
+form: change-state
+keys: value
+marker: verbatim
+takes: word
+play: pull lever
+@lever
+  after the player pulling
+    change the coin to %given%
+    phrase shown with first = the coin's state
+  end after
+
+== refuse-action — `refuse … with`, in a story action
+form: refuse
+keys: first second
+sign: =
+marker: verbatim
+takes: text
+play: hum
+@top
+define action humming
+  grammar
+    hum
+  refuse shown with %given%

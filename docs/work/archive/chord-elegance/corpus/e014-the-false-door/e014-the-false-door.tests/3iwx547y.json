@@ -1,0 +1,563 @@
+{
+  "cards": [
+    {
+      "command": "go on",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "and?",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask hor about tia",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask hor about the man",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take charcoal",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Six small names"
+        ]
+      },
+      "command": "read names",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "command": "read ring",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You copy it onto the flake"
+        ],
+        "states": [
+          "the limestone flake is drawn"
+        ]
+      },
+      "command": "draw ring",
+      "id": "5x7k58ff",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is a different king"
+        ]
+      },
+      "command": "compare flake with pillar",
+      "id": "322cialp",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "says Hotepib"
+        ],
+        "states": [
+          "the strange ring is known"
+        ]
+      },
+      "command": "compare flake with stela",
+      "id": "8onu7ezt",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine tia",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take band",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tia for band",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "much too fast"
+        ],
+        "states": [
+          "Tia is fretting"
+        ]
+      },
+      "command": "ask tia about bread",
+      "id": "48aaqduv",
+      "type": "turn"
+    },
+    {
+      "command": "ask tia about bread",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There are nine"
+        ],
+        "states": [
+          "Tia is unburdened"
+        ]
+      },
+      "command": "tell tia about names",
+      "id": "elupty02",
+      "type": "turn"
+    },
+    {
+      "command": "read band",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tia about iru",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take bread",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take beer",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nine quarrymen"
+        ]
+      },
+      "command": "tell ankhu about hotepib",
+      "id": "49nt1msp",
+      "type": "turn"
+    },
+    {
+      "command": "ask ankhu about his eyes",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show band to ankhu",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lamp",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take censer",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "light lamp",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine chest",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open chest",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take skin",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wear skin",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dirty hands"
+        ]
+      },
+      "command": "light incense",
+      "id": "57c2pr0o",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wash hands",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bread that comes before incense"
+        ]
+      },
+      "command": "put bread on table",
+      "id": "3o8zxhpu",
+      "type": "turn"
+    },
+    {
+      "command": "light incense",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pour beer",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put bread on table",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put beer on table",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pour beer",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the offering table is accepted"
+        ]
+      },
+      "command": "recite the words",
+      "id": "4uigly8q",
+      "type": "turn"
+    }
+  ],
+  "id": "3iwx547y",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

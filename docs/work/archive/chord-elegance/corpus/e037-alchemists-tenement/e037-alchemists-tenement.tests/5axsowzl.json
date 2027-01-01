@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The return valve must be open"
+        ],
+        "states": [
+          "the bath is brewing"
+        ]
+      },
+      "command": "pull plug",
+      "id": "5f9ss2ob",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2emzo9ed",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask mrs dragomir about cordial",
+      "id": "crv6v4xu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine mrs dragomir",
+      "id": "5g8sprj0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "thank mrs dragomir",
+      "id": "bf5wxgkr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine mrs dragomir",
+      "id": "66q8ogzy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3fdjq6xc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2t6q77id",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "46tm82jq",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5axsowzl",
+  "ordinal": 1,
+  "parent": "uaij8krs"
+}

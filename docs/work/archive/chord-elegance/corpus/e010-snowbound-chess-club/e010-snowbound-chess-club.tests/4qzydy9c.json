@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "command": "show agreement to ilse",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lays down her king"
+        ]
+      },
+      "command": "accuse ilse",
+      "ending": "mate",
+      "id": "31bp2ogi",
+      "type": "turn"
+    }
+  ],
+  "id": "4qzydy9c",
+  "ordinal": 0,
+  "parent": "5s1x8y1j"
+}

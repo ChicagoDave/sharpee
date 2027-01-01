@@ -1,0 +1,139 @@
+## Tomasi, who mends things at ground level.
+
+create Tomasi
+  a person, proper, honest, somewhat cowardly, remorseful
+  pronouns he
+  in the Battery Shed
+  mood anxious
+  temperament duty over desire
+  knows canoe-signature, witnessed, certain
+  burdened by canoe-signature
+  states: ashamed, eased, confessed
+
+  A thin man of thirty with burnt fingertips and a pocket full of screws.
+
+  phrase detail while Tomasi has the brass clamp:
+    The brass clamp makes a square bulge in his pocket.
+  phrase detail while Tomasi is ashamed:
+    He jumps whenever the wind gusts.
+  phrase detail while Tomasi is cheerful:
+    He is whistling through his teeth.
+
+  on every turn while not silent and not Tomasi is confessed
+    change mood to cheerful
+  end on
+
+  on the player asking_for the brass clamp
+    move the brass clamp to the player when Tomasi has the brass clamp
+    phrase tomasi-hands-clamp
+  end on
+
+  on the player showing the Canoe Beach paper
+    phrase tomasi-confesses
+    change Tomasi to confessed
+    change mood to sad
+  end on
+
+  on the player showing the Breadfruit Beach paper
+    phrase tomasi-sees-forgery when not Tomasi is confessed
+    phrase tomasi-sees-it-again when Tomasi is confessed
+    change Tomasi to confessed
+    change mood to sad
+  end on
+
+define condition tomasi-comes-along: the hiss is explained and not the player is in the Masthead and not heard
+
+define phrase tomasi-catches-up, cycling
+  Tomasi comes too.
+or
+  nothing
+or
+  Tomasi is a step behind you, thinking.
+or
+  nothing
+or
+  nothing
+end phrase
+
+define greetings for Tomasi
+  first time:
+    phrase tomasi-hello
+  on return:
+    phrase tomasi-again
+end greetings
+
+define exchange think-less-of-me for Tomasi, passive
+  answer "no", "of course not", "never":
+    change Tomasi to eased
+    change mood to calm
+    phrase tomasi-eased
+  answer "yes", "a little":
+    phrase tomasi-stung
+  on silence:
+    phrase tomasi-looks-down
+end exchange
+
+define topics for Tomasi
+  about "the clamp", "the brass clamp", "the loose clamp":
+    phrase tomasi-already when the hiss is explained
+    move the brass clamp to the player when the hiss is explained and Tomasi has the brass clamp
+    phrase tomasi-takes-clamp when not the hiss is explained
+    move the brass clamp to Tomasi when not the hiss is explained
+    change the hiss to explained
+  about "the valve", "the spare valve", "the dead valve":
+    phrase tomasi-not-valve
+  about "the fuse", "the spare fuse", "the blown fuse":
+    phrase tomasi-not-fuse
+  about "the hiss", "the noise", "the fault", "the transmitter":
+    phrase tomasi-on-hiss when silent
+    phrase tomasi-on-air when not silent
+  about "the mast", "heights", "climbing", "the masthead":
+    phrase tomasi-wont-climb
+    then asks think-less-of-me
+  about "canoe beach", "the outboard motor", "the motor", "the signature", "the beaches":
+    phrase tomasi-confesses when tomasi-ready-to-tell
+    phrase tomasi-dodges when not tomasi-ready-to-tell
+    change Tomasi to confessed when tomasi-ready-to-tell
+  about "mr sterling", "sterling":
+    phrase tomasi-on-sterling
+end topics
+
+define condition tomasi-ready-to-tell: Tomasi is eased or Tomasi is confessed or Tomasi is breaking
+
+define phrases en-US
+  tomasi-hello:
+    "I have checked everything I can check from here," says Tomasi. "On the ground, I mean. What does it sound like? Tell me what has gone and I will bring the part."
+  tomasi-again:
+    "Hm?" says Tomasi, from behind a screwdriver.
+  tomasi-already:
+    "I have brought it," says Tomasi. "It only wants somebody to put it on." He holds the clamp out until you take it.
+  tomasi-hands-clamp:
+    Tomasi puts the clamp in your hand and closes your fingers on it.
+  tomasi-takes-clamp:
+    "The clamp," says Tomasi. He goes a little grey. "At the masthead. Yes. If it swells with the wind, it is the clamp." He puts the brass one in his pocket. "I will come to Toa with you. I will hold the rope."
+  tomasi-not-valve:
+    "A dead valve hisses flat," says Tomasi. "Is it flat? Go and listen again. Listen when the wind blows."
+  tomasi-not-fuse:
+    "A fuse would buzz like a wasp," says Tomasi. "I did not hear a wasp. Go and listen again. Listen when the wind blows."
+  tomasi-on-hiss:
+    "There are three noises it makes," says Tomasi. "I wrote them down in my notebook, in the Record Room. Tell me which part it is: the valve, the fuse or the clamp."
+  tomasi-on-air:
+    "She is on the air," says Tomasi. "Did you hear her? I could hear her in my teeth."
+  tomasi-wont-climb:
+    "I cannot climb it," says Tomasi. He is looking at his shoes. "I am the engineer, and I have never been up that mast. I pay my cousin. He is away." Then, quietly: "Do you think less of me?"
+  tomasi-eased:
+    "No?" says Tomasi. He lets out a long breath. "I will hold that rope as if my mother was on it."
+  tomasi-stung:
+    "Well," says Tomasi. "So do I."
+  tomasi-looks-down:
+    Tomasi turns a screw over and over in his fingers.
+  tomasi-dodges:
+    "I don't know anything about beaches," says Tomasi, much too quickly.
+  tomasi-confesses:
+    "I signed for Canoe Beach," says Tomasi. "He gave me an outboard motor. It was only my name, he said. I have not started the motor once. I cannot stand to hear it."
+  tomasi-sees-forgery:
+    Tomasi reads it twice. "She never wrote that. She cannot have. And if he would do that to her..." He shuts his eyes. "I signed for Canoe Beach. For an outboard motor. I am sorry."
+  tomasi-sees-it-again:
+    Tomasi reads it twice. "She never wrote that," he says. "Mine I wrote myself. Read them both out. Say my name."
+  tomasi-on-sterling:
+    "He is generous," says Tomasi, unhappily.

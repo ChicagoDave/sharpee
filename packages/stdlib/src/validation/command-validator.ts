@@ -57,6 +57,11 @@ export interface ActionMetadata {
    */
   preferredScope?: ScopeLevel;
   /**
+   * The action's own message for a direct object that names nothing it can
+   * take, in place of the standing "You can't see any such thing."
+   */
+  notFoundMessage?: string;
+  /**
    * The entities this action's topic may name beyond what the actor sees
    * (alignment finding F5): setting-course's destinations and landmarks,
    * which are never in scope. The validator resolves the topic among them
@@ -207,7 +212,7 @@ export class CommandValidator implements CommandValidator {
           const resolved = this.resolveEntity(item, 'direct', scope, command);
           if (!resolved.success) {
             if (resolved.error.code === 'ENTITY_NOT_FOUND') {
-              resolved.error.details = { ...resolved.error.details, listItem: true };
+              resolved.error.details = { ...resolved.error.details, listItem: true, ...this.notFoundLine(actionHandler) };
             }
             return resolved;
           }
@@ -219,6 +224,9 @@ export class CommandValidator implements CommandValidator {
         const scope = metadata.directObjectScope || ScopeLevel.VISIBLE;
         const resolved = this.resolveEntity(nounPhrase, 'direct', scope, command);
         if (!resolved.success) {
+          if (resolved.error.code === 'ENTITY_NOT_FOUND') {
+            resolved.error.details = { ...resolved.error.details, ...this.notFoundLine(actionHandler) };
+          }
           return resolved;
         }
         directObject = resolved.value;
@@ -278,7 +286,8 @@ export class CommandValidator implements CommandValidator {
             details: { 
               entity: directObject.entity.id,
               entityName: directObject.parsed.text,
-              scopeCode: scopeCheck.code
+              scopeCode: scopeCheck.code,
+              ...this.notFoundLine(actionHandler)
             }
           }
         };
@@ -443,6 +452,8 @@ export class CommandValidator implements CommandValidator {
         e.id !== this.world.playerCharacter.id &&
         this.nameMatch(e, ref) !== null
       );
+    } else if (requiredScope === ScopeLevel.REMEMBERED) {
+      candidates = this.findRemembered(ref);
     } else {
       candidates = this.findCandidates(ref);
     }
@@ -743,6 +754,16 @@ export class CommandValidator implements CommandValidator {
     });
   }
 
+  /**
+   * Find candidates for a slot that asks only to be remembered (ADR-418 D3).
+   * Nothing outside what the player remembers or senses is a candidate, so
+   * the exact-name rule below can never pick one: an action that asks for so
+   * little has no closer level to refuse it by.
+   */
+  private findRemembered(ref: INounPhrase): IFEntity[] {
+    return this.world.getRemembered(this.world.playerCharacter.id).filter((entity) => this.nameMatch(entity, ref) !== null);
+  }
+
   /** A landmark room of an expanse the player is positioned in, seen from outside it (ADR-376 D6). */
   private isLandmarkInSight(room: IFEntity): boolean {
     const player = this.world.playerCharacter;
@@ -824,6 +845,8 @@ export class CommandValidator implements CommandValidator {
           const canHear = this.scopeResolver.canHear && this.scopeResolver.canHear(player, entity);
           const canSmell = this.scopeResolver.canSmell && this.scopeResolver.canSmell(player, entity);
           return canHear || canSmell || entityScope >= ScopeLevel.AWARE;
+        case ScopeLevel.REMEMBERED:
+          return entityScope >= ScopeLevel.REMEMBERED;
         default:
           // Use numeric comparison for other scope levels
           return entityScope >= scope;
@@ -1150,7 +1173,8 @@ export class CommandValidator implements CommandValidator {
         break;
 
       case ScopeLevel.AWARE:
-        if (entityScope === ScopeLevel.UNAWARE) {
+      case ScopeLevel.REMEMBERED:
+        if (entityScope < requiredScope) {
           return {
             success: false,
             code: 'NOT_AWARE'
@@ -1214,6 +1238,12 @@ export class CommandValidator implements CommandValidator {
   }
 
 
+
+  /** The action's own message for a noun that names nothing it can take, as a detail of the error. */
+  private notFoundLine(action: any): { messageId?: string } {
+    const message = this.getActionMetadata(action).notFoundMessage;
+    return message === undefined ? {} : { messageId: `${action.id}.${message}` };
+  }
 
   /**
    * Get action metadata

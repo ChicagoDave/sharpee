@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "three ounces"
+        ]
+      },
+      "command": "weigh long envelope",
+      "id": "5t2g8bre",
+      "type": "turn"
+    }
+  ],
+  "id": "uaij8krs",
+  "ordinal": 0,
+  "parent": "1n1zj0ey"
+}

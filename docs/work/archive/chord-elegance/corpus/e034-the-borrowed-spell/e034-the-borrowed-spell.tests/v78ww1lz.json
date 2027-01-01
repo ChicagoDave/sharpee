@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "command": "talk to pim",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pim about goose",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pim about paste",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "v78ww1lz",
+  "ordinal": 0,
+  "parent": "3au8k2dy"
+}

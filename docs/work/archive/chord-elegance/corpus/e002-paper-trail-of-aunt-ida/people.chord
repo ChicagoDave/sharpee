@@ -1,0 +1,399 @@
+## Nobody in this house will take a thing off your hands. They were brought up
+## not to, and the hunt is yours to finish.
+
+define trait well-brought-up
+  on the player giving
+    refuse not-for-me
+  end on
+end trait
+
+## Waking somebody up.
+
+define trait rousable
+  on the player rousing
+    phrase you-touch-a-sleeve
+  end on
+end trait
+
+define action rousing
+  grammar
+    wake or rouse the sleeper
+    wake up the sleeper
+    wake the sleeper up
+  the sleeper must be reachable
+  otherwise refuse not-asleep
+
+## Thon is a real pronoun, coined in the 1850s and in the dictionary by 1934.
+
+define pronouns thon
+  subject thon
+  object thon
+  possessive thons
+  possessive-pronoun thons
+  reflexive thonself
+end pronouns
+
+create Mr Tansley aka Tansley, solicitor
+  a person, proper, well-brought-up
+  pronouns he
+  in the Library
+  mood calm
+  answers honestly
+  carries the envelope
+
+  A long, careful man in a wing collar, with Ida's will squared up in front of
+  him. He looks as though she made him rehearse.
+
+create Cousin Bertram aka Bertram, cousin
+  a person, proper, vain, cunning, somewhat remorseful, well-brought-up
+  pronouns he
+  in the Parlour
+  mood cheerful
+  knows the-theft, witnessed, certain
+  burdened by the-theft
+  states, reversible: boasting, digging, returning
+  counter spadework
+
+  Fifty, blazered, and gleaming slightly. He stands so as to be between you and
+  the medal board.
+
+  phrase detail while Cousin Bertram is digging:
+    He has taken off the blazer, and he is not going to say why.
+
+  goal dig-for-it, high
+    active when Cousin Bertram is digging
+    move to the Boathouse
+    act bertram-digs
+  end goal
+
+  goal come-home, high
+    active when Cousin Bertram is returning
+    move to the Parlour
+    act bertram-back
+  end goal
+
+  on every turn while Cousin Bertram is digging
+    raise Cousin Bertram's spadework by 1
+    change Cousin Bertram to returning when Cousin Bertram's spadework is at least 14
+  end on
+
+  on every turn while Cousin Bertram is returning and Cousin Bertram is in the Parlour
+    change Cousin Bertram to boasting
+    set Cousin Bertram's spadework to 0
+  end on
+
+  on the player showing the red card
+    phrase bertram-caught
+  end on
+
+  on the player showing the receipts
+    change the receipts to admitted
+    phrase bertram-owns-up
+  end on
+
+create Great-Uncle Silas aka Silas, uncle, great uncle
+  a person, proper, rousable
+  pronouns he
+  in the Conservatory
+  mood content
+  remembers for 25 turns
+  states, reversible: awake, napping
+  counter dinnerless starts 4 between 0 and 9
+  carries the green card
+
+  Eighty-odd, in two cardigans, with a rug over his knees and hands like
+  driftwood.
+
+  phrase detail while Great-Uncle Silas is napping:
+    He is fast asleep.
+
+  phrase detail while Great-Uncle Silas is awake:
+    He is awake, more or less.
+
+  on the player asking, telling, talking while Great-Uncle Silas is napping
+    refuse silas-snores
+  end on
+
+  on the player showing
+    refuse when Great-Uncle Silas is napping: silas-snores
+    phrase silas-very-nice
+  end on
+
+  after the player rousing
+    phrase silas-wakes when Great-Uncle Silas is napping
+    phrase silas-was-awake when Great-Uncle Silas is awake
+    change Great-Uncle Silas to awake
+    restart drowse
+  end after
+
+  on every turn
+    raise Great-Uncle Silas's dinnerless by 1
+  end on
+
+  when drowse expires
+    select on Great-Uncle Silas's state
+      when awake
+        change Great-Uncle Silas to napping
+        phrase silas-nods-off
+      when napping
+        change Great-Uncle Silas to awake
+        phrase silas-stirs
+    end select
+    restart drowse
+  end when
+
+define timer drowse for Great-Uncle Silas
+  settling
+  drifting
+  humming
+  sinking
+  sagging
+  snuffling
+end timer
+
+create Lottie
+  a person, proper, curious, honest, well-brought-up
+  pronouns she
+  in the Nursery
+  mood nervous
+  states, reversible: guarded, trusting
+  score came-to-look worth 10
+
+  Ten years old, all elbows, with cobwebs in her hair and her stockings round
+  her ankles.
+
+  on every turn while Lottie is not here and one chance in 8
+    select cycling
+      move Lottie to the Linen Room
+    or
+      move Lottie to the Attic
+    or
+      move Lottie to the Nursery
+    end select
+    phrase lottie-appears when Lottie is here
+  end on
+
+  on the player showing the white card
+    phrase lottie-reads-card
+  end on
+
+create Mrs Pell aka Pell, cook
+  a person, proper, loyal, stubborn, well-brought-up
+  pronouns she
+  in the Kitchen
+  mood calm
+  temperament duty over love
+  never breaks a promise
+  score heard-out worth 10
+  carries the yellow card
+  carries the house key
+
+  Small, square and starched, with a spoon in her apron pocket like a sidearm.
+
+  goal back-to-work, medium
+    active when the bronze gong is answered
+    move to the Kitchen
+  end goal
+
+create Perry Quill aka Perry, Quill, lodger
+  a person, proper, curious, well-brought-up
+  pronouns thon
+  in the Perry's Room
+  mood content
+
+  A thin person of no particular age in a velvet jacket, with a pencil behind
+  each ear. Thon sets the crossword for a London newspaper.
+
+  on the player showing
+    phrase perry-is-shown with who = Perry Quill
+  end on
+
+define greetings for Mr Tansley
+  first time: phrase tansley-greets
+  on return: phrase tansley-again
+end greetings
+
+define topics for Mr Tansley
+  about "rules", "game", "hunt", "envelope", "treasure", "rhymes", "cards": phrase tansley-rules
+  about "will", "fortune", "money", "house", "inheritance": phrase tansley-will
+  about "ida", "aunt ida": phrase tansley-ida
+  about "bertram", "cousin bertram": phrase tansley-bertram
+  about "silas", "great-uncle silas": phrase tansley-silas
+  about "mrs pell", "pell": phrase tansley-pell
+  about "lottie": phrase tansley-lottie
+  about "perry", "perry quill": phrase tansley-perry
+  about "gong", "abroad": phrase tansley-gong
+end topics
+
+define greetings for Cousin Bertram
+  first time: phrase bertram-greets
+  on return: phrase bertram-again
+  asked many times: phrase bertram-pestered
+end greetings
+
+define topics for Cousin Bertram
+  about "boathouse", "lookout", "attic", "cellar", "clue", "hiding place", "treasure":
+    refuse when Cousin Bertram is digging: bertram-busy
+    refuse when Cousin Bertram is returning: bertram-busy
+    change Cousin Bertram to digging
+    phrase bertram-hurries-off
+    Cousin Bertram goes east
+  about "medals", "medal", "rowing", "medal board", "cups", "regatta": phrase bertram-boasts
+  about "hardest medal", "little medal", "key": phrase bertram-hardest
+  about "trunk", "cabin trunk": phrase bertram-trunk
+  about "red card", "card", "cheating", "theft":
+    phrase bertram-cracks when the receipts is admitted
+    phrase bertram-red when not the receipts is admitted
+  about "receipts", "doctor", "dr hallam", "bills":
+    change the receipts to admitted when the receipts is read
+    phrase bertram-owns-up when the receipts is admitted
+    phrase bertram-what-doctor when not the receipts is admitted
+  about "ida", "aunt ida": phrase bertram-ida
+  about "silas", "great-uncle silas": phrase bertram-silas
+  about "lottie": phrase bertram-lottie
+  about "mrs pell", "pell": phrase bertram-pell
+  about "me", "win", "croquet": phrase bertram-win
+end topics
+
+define greetings for Great-Uncle Silas
+  first time:
+    phrase silas-greets
+    then asks your-name
+  on return: phrase silas-again
+  on return, after a while:
+    phrase silas-who-are-you
+    then asks your-name
+  on return, after days:
+    phrase silas-who-are-you
+    then asks your-name
+end greetings
+
+define exchange your-name for Great-Uncle Silas
+  answer "win", "winifred", "winifred ashby", "win ashby", "i am win":
+    phrase silas-oh-win
+  answer "bertram", "lottie", "ida":
+    phrase silas-not-you
+    then asks your-name
+  on leaving:
+    phrase silas-name-later
+end exchange
+
+define topics for Great-Uncle Silas
+  about "dinner", "tea", "lunch":
+    phrase silas-you-just-asked when Great-Uncle Silas's dinnerless is less than 4
+    phrase silas-dinner when not Great-Uncle Silas's dinnerless is less than 4
+    set Great-Uncle Silas's dinnerless to 0
+  about "light", "lighthouse", "marram light", "ships":
+    phrase silas-light-after when the yellow card is not puzzling
+    phrase silas-light-before when the yellow card is puzzling
+  about "abroad", "valparaiso", "gong", "scrapbook", "ida abroad":
+    phrase silas-abroad-after when the yellow card is not puzzling
+    phrase silas-abroad-before when the yellow card is puzzling
+  about "ida", "aunt ida": phrase silas-ida
+  about "bertram": phrase silas-bertram
+  about "lottie": phrase silas-lottie
+  about "mrs pell", "pell": phrase silas-pell
+  about "thomas": phrase silas-thomas
+  about "me", "win", "croquet": phrase silas-win
+  about "memory", "forgetting", "remembering": phrase silas-memory
+  about "doctor": phrase silas-doctor
+end topics
+
+define greetings for Lottie
+  first time: phrase lottie-first
+  on return: phrase lottie-again
+end greetings
+
+define topics for Lottie
+  about "hiding places", "hiding place", "hiding places in the house", "secret", "secrets", "lookout":
+    phrase lottie-told when Lottie is trusting
+    phrase lottie-asks-secret when Lottie is guarded
+    then asks can-you-keep-a-secret
+  about "hiding", "why you hide", "hide and seek", "why she hides", "herself", "white card":
+    change the white card to understood when the white card is puzzling
+    phrase lottie-why
+    then asks will-you-look
+  about "bertram", "cousin bertram": phrase lottie-bertram
+  about "medals": phrase lottie-medals
+  about "silas", "great-uncle silas": phrase lottie-silas
+  about "mrs pell", "pell": phrase lottie-pell
+  about "perry": phrase lottie-perry
+  about "ida", "aunt ida": phrase lottie-ida
+end topics
+
+define exchange can-you-keep-a-secret for Lottie
+  answer "yes", "aye", "i can", "i promise":
+    change Lottie to trusting
+    change the loose board to pointed-out when the loose board is ordinary
+    phrase lottie-tells
+  answer "no", "not really":
+    phrase lottie-sulks
+  on leaving:
+    phrase lottie-calls-after
+end exchange
+
+define exchange will-you-look for Lottie
+  answer "yes", "aye", "always", "i would", "i promise":
+    award came-to-look
+    phrase lottie-believes
+  answer "no", "not really":
+    phrase lottie-shrugs
+end exchange
+
+define greetings for Mrs Pell
+  first time: phrase pell-first
+  on return: phrase pell-again
+end greetings
+
+define topics for Mrs Pell
+  about "white door", "ida's door", "miss ida's door", "her door", "ida's room", "key", "house key":
+    the bronze gong must be answered: pell-keeps-the-rule
+    phrase pell-door-open
+  about "answers", "rhymes", "hunt", "cards", "game":
+    the bronze gong must be answered: pell-keeps-the-rule
+    phrase pell-answers
+  about "gong", "abroad": phrase pell-gong
+  about "ida", "aunt ida": phrase pell-ida
+  about "bertram", "cousin bertram": phrase pell-bertram
+  about "silas", "great-uncle silas": phrase pell-silas
+  about "lottie": phrase pell-lottie
+  about "perry": phrase pell-perry
+  about "supper", "seven", "places", "table", "thomas", "napkin", "extra place", "boat":
+    phrase pell-seven-for-dinner
+  about "me", "win", "croquet":
+    change the grey card to understood when the grey card is puzzling
+    phrase pell-croquet
+end topics
+
+define conversation a-place-for-thomas for Mrs Pell, passive
+  about "the table", "table", "the extra place", "extra place", "place", "seventh place", "the napkin", "napkin", "thomas", "the boat"
+  beat:
+    phrase pell-thomas-one
+  beat:
+    phrase pell-thomas-two
+  on parting:
+    phrase pell-thomas-parting
+  on resuming:
+    phrase pell-thomas-resuming
+  conclusion:
+    phrase pell-thomas-end
+    change the green card to understood when the green card is puzzling
+    award heard-out
+end conversation
+
+define greetings for Perry Quill
+  first time: phrase perry-greets
+  on return: phrase perry-again
+end greetings
+
+define topics for Perry Quill
+  about "thon", "pronoun", "dictionary", "word": phrase perry-thon
+  about "ida", "aunt ida": phrase perry-ida
+  about "puzzles", "crossword", "crosswords", "rhymes", "hunt": phrase perry-puzzles
+  about "gong", "abroad": phrase perry-gong
+  about "hatbox", "snapshots", "photographs", "happiest": phrase perry-hatbox
+  about "bertram", "cousin bertram": phrase perry-bertram
+  about "lottie": phrase perry-lottie
+  about "silas", "great-uncle silas": phrase perry-silas
+  about "mrs pell", "pell": phrase perry-pell
+end topics

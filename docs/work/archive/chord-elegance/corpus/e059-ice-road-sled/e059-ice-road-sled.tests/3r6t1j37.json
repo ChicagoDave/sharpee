@@ -1,0 +1,60 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Those are for old women"
+        ]
+      },
+      "command": "give goggles to sessa",
+      "id": "2nlvf13s",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Sessa says nothing for a time"
+        ]
+      },
+      "command": "tell sessa about her eyes",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Where the ice sings, don't go"
+        ],
+        "states": [
+          "Sessa is trusting"
+        ]
+      },
+      "command": "give goggles to sessa",
+      "id": "3iltcjo4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The pan throws a light sled"
+        ]
+      },
+      "command": "ask sessa about the pan",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You put the oil cask on the sled"
+        ]
+      },
+      "command": "put cask on sled",
+      "id": "47669kbt",
+      "type": "turn"
+    }
+  ],
+  "id": "3r6t1j37",
+  "ordinal": 0,
+  "parent": "bm0jg9xp"
+}

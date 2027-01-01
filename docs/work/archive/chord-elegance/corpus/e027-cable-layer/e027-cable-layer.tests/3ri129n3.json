@@ -1,0 +1,21 @@
+{
+  "cards": [
+    {
+      "id": "12t0p6p2",
+      "skip": true,
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It stands at EASY",
+          "You have the brake"
+        ]
+      },
+      "command": "x brake",
+      "id": "43hrapll",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

@@ -16,7 +16,7 @@ const { WorldModel, EntityType, StandardScopeResolver } = sharpee;
 
 // ---- helpers ----
 function label(scopeLevel) {
-  const names = ['UNAWARE', 'AWARE', 'VISIBLE', 'REACHABLE', 'CARRIED'];
+  const names = ['UNAWARE', 'REMEMBERED', 'AWARE', 'VISIBLE', 'REACHABLE', 'CARRIED'];
   return names[scopeLevel] || `UNKNOWN(${scopeLevel})`;
 }
 

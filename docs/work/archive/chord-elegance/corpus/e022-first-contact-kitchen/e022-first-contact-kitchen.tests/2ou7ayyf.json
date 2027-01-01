@@ -1,0 +1,36 @@
+{
+  "cards": [
+    {
+      "command": "u",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ask me what a flavour says"
+        ]
+      },
+      "command": "talk to amber",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is we."
+        ],
+        "states": [
+          "the salt cellar is understood"
+        ]
+      },
+      "command": "ask amber about salt",
+      "id": "2345tnmf",
+      "type": "turn"
+    }
+  ],
+  "id": "2ou7ayyf",
+  "ordinal": 0,
+  "parent": "216phe2y"
+}

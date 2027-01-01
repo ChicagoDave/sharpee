@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Bring a bun",
+          "Lane End"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "very good boots"
+        ]
+      },
+      "command": "examine beggar",
+      "id": "43hrapll",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

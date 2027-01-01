@@ -1,0 +1,94 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "my apron over my head"
+        ]
+      },
+      "command": "call wind nag",
+      "id": "361id8dt",
+      "type": "turn"
+    },
+    {
+      "command": "call wind nag",
+      "id": "xi7j50vj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "call wind dorcas",
+      "id": "kuz3wy3v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3spgpc0d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3f16ra20",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "hizgr44f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5gvroxct",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read notice",
+      "id": "230r6nbs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read notice",
+      "id": "4yty4jcx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read notice",
+      "id": "1js2fkqr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take paper",
+      "id": "4gdv39yi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2wri2g55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One blot"
+        ]
+      },
+      "command": "give paper to thwaite",
+      "ending": "passed-with-a-blot",
+      "id": "14xmivfr",
+      "type": "turn"
+    }
+  ],
+  "id": "30x6w7qj",
+  "ordinal": 1,
+  "parent": "4nh5uxgx"
+}

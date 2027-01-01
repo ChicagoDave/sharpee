@@ -1,0 +1,104 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cutter away"
+        ],
+        "states": [
+          "the story is launched"
+        ]
+      },
+      "command": "show chart to reeve",
+      "id": "5seaoptj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have done your sum"
+        ]
+      },
+      "command": "talk to reeve",
+      "id": "3uew2h4h",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turned his back on the compass"
+        ]
+      },
+      "command": "ask reeve about halloran",
+      "id": "2j5jjkyk",
+      "type": "turn"
+    },
+    {
+      "command": "ask reeve about longitude",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ship's Side"
+        ]
+      },
+      "command": "over the side",
+      "id": "15qchj52",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tama drops into the bow"
+        ]
+      },
+      "command": "enter cutter",
+      "id": "3glo9ign",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the ship will follow it here"
+        ]
+      },
+      "command": "light blue light",
+      "id": "3ejlkdfv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The short one comes out of the south"
+        ]
+      },
+      "command": "northeast",
+      "id": "5u3bhev6",
+      "type": "turn"
+    }
+  ],
+  "id": "3lukissu",
+  "ordinal": 0,
+  "parent": "2gkssw4r"
+}

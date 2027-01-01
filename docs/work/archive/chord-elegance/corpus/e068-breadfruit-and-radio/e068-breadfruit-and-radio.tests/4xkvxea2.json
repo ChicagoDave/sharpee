@@ -1,0 +1,71 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "4590tq4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "16jh31g7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5qm43xxt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3g66ecjw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5315f5r1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3jvql6ll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Private papers"
+        ]
+      },
+      "command": "east",
+      "id": "46lod5db",
+      "type": "turn"
+    },
+    {
+      "command": "southwest",
+      "id": "1glpg2ev",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4m199g3v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask sterling about the stakes",
+      "id": "43njb1ro",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4xkvxea2",
+  "ordinal": 1,
+  "parent": "3qf6m887"
+}

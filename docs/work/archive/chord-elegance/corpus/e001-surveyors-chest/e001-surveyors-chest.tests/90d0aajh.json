@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "How kind"
+        ]
+      },
+      "command": "show map to pike",
+      "ending": "pike-gets-there-first",
+      "id": "2avfbtqm",
+      "type": "turn"
+    }
+  ],
+  "id": "90d0aajh",
+  "ordinal": 1,
+  "parent": "kut080jl"
+}

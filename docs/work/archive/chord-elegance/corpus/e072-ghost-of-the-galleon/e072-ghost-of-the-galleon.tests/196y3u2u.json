@@ -1,0 +1,399 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "All the colour goes out of him"
+        ],
+        "states": [
+          "Old Tregear is shaken"
+        ]
+      },
+      "command": "show lantern to old tregear",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I put out the beacon and locked it"
+        ],
+        "states": [
+          "Old Tregear is confessed"
+        ]
+      },
+      "command": "ask old tregear about the light",
+      "id": "5jcd1bf8",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take list",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "TOMAS SALAZAR"
+        ]
+      },
+      "command": "read list",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Let the glass be turned"
+        ]
+      },
+      "command": "read board",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock door with beacon key",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open door",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The wick is dry"
+        ]
+      },
+      "command": "light great lamp",
+      "id": "2yp6qhk4",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take oil",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fill great lamp",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "for the first time in six years"
+        ],
+        "states": [
+          "the great lamp is lit"
+        ]
+      },
+      "command": "light great lamp",
+      "id": "148knzek",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop oil",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop lantern",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine wat",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cold, and wet"
+        ]
+      },
+      "command": "touch wat",
+      "id": "4xrif027",
+      "type": "turn"
+    },
+    {
+      "command": "talk to wat",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "he's forgot you were ever there"
+        ]
+      },
+      "command": "ask wat about creed",
+      "id": "2ztcb8bc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You take the half-hour glass from Wat Penrose.",
+          "Wat's fingers open one at a time"
+        ]
+      },
+      "command": "take glass from wat",
+      "id": "i3ka2zv7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in front of the man who has the watch"
+        ]
+      },
+      "command": "turn glass",
+      "id": "2twkgnnf",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take cutlass",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to salazar",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as though you had asked him that"
+        ]
+      },
+      "command": "ask salazar about the lights",
+      "id": "4uim2cmb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are guessing"
+        ]
+      },
+      "command": "ask salazar about the false light",
+      "id": "5u4obe5s",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are the first who has said it"
+        ]
+      },
+      "command": "ask salazar about the truth",
+      "id": "6dceogh0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I am wanted in the galley",
+          "He turns his back on you."
+        ],
+        "states": [
+          "salazar.location = Galley"
+        ]
+      },
+      "command": "ask salazar about the captain",
+      "id": "djh80w1i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Salazar"
+        ]
+      },
+      "command": "look",
+      "id": "421q0jr3",
+      "type": "turn"
+    }
+  ],
+  "id": "196y3u2u",
+  "ordinal": 0,
+  "parent": "5ofu9tsw"
+}

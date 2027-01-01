@@ -1,0 +1,84 @@
+## Marguerite kept the watch before this one. What is left of it is her voice, in the grille.
+
+create Marguerite aka recording, recordings, voice
+  a person, proper, scenery
+  pronouns she
+  in the Log Room
+  mood calm
+  states: unasked, asked-for-the-key
+
+  A voice in a brass grille, dry and unhurried, with a chair creaking behind it.
+
+  on the player asking
+    phrase tape-hiss
+  end on
+
+define greetings for Marguerite
+  first time:
+    phrase marguerite-greets
+    then asks the-question
+  on return: phrase marguerite-again
+end greetings
+
+define exchange the-question for Marguerite, passive
+  answer "yes", "aye", "I did": phrase marguerite-yes
+  answer "no", "I did not": phrase marguerite-no
+  on leaving: phrase marguerite-leaving
+end exchange
+
+define topics for Marguerite
+  about "the list", "the passenger list", "names":
+    refuse when the list is fresh: marguerite-just-played
+    refuse when the list is recent: marguerite-list-second
+    refuse when the list is stale: marguerite-list-second
+    make Marguerite know list, told
+    phrase marguerite-list
+  about "the key", "the archive key", "the archive", "halves":
+    refuse when the key is fresh: marguerite-just-played
+    make Marguerite know key, told
+    change Marguerite to asked-for-the-key
+    phrase marguerite-key
+  about "lio", "lio marchetti", "the dark pod":
+    phrase marguerite-lio
+  about "the hum", "the noise", "pods":
+    phrase marguerite-hum
+  about "the stranger", "somebody", "the tea", "osei", "the old man":
+    phrase marguerite-stranger
+  about "marguerite", "herself", "sleep":
+    phrase marguerite-herself
+end topics
+
+define phrases en-US
+  marguerite-greets:
+    You push the fourth switch. A chair creaks, eight years ago.{br}
+    "Marguerite Dufour, fourth watch," says the grille. "Ask me about anything I ought to have told you. The machine will find the place. One question first, and I should like you to answer it out loud, though I shall not hear. When you woke, did you look at the list before you looked at the people?"
+  marguerite-again:
+    You push the fourth switch. "Dufour, fourth watch," says the grille, and waits.
+  marguerite-yes:
+    "Then you are as bad as I was," says the grille, as if it had only been leaving a gap for you. "Go down and look at them."
+  marguerite-no:
+    "Good," says the grille, after a gap exactly long enough. "I did it the other way about, and it took me a year to notice what was wrong with it."
+  marguerite-leaving:
+    The recording runs on into an empty room for a moment, and clicks off.
+  marguerite-just-played:
+    The reel clicks. She has just told you that, and in just those words.
+  marguerite-list:
+    "The list is not in order of the alphabet," says Marguerite. "It took me a year to see it. It is in the order they would be put out, if there were not enough power to go round. The last name goes first. And it changes. I wrote it out by hand each month, and each month it was different, and the ship says nobody has touched it."
+  marguerite-list-second:
+    "I ought to add," says Marguerite, further along the same reel, "that whoever does it is kind. Nobody is ever at the bottom two months running. I put that in the log, and then I took it out again."
+  marguerite-key:
+    "The archive key was cut in two, down the middle, so that nobody should go in there alone," says Marguerite. "Hana Virtanen has half of it, in Gallery One. Dov Castellan has the other, in Gallery Three. It will be in the drawer under the pod. They were asked, and they said yes. You have my leave as well, for what it is worth."
+  marguerite-lio:
+    "Marchetti, L., Gallery Two," says Marguerite. She takes a while over it. "The pod was dark before I woke. A year dark. He was at the bottom of the list. The wife is in the pod beside it. I have not known what to write."
+  marguerite-hum:
+    "If you hear a hum," says Marguerite, "stop where you are and listen, and go on, and listen again. It will be louder one way than the other. Bay Nine was built late, and built badly."
+  marguerite-stranger:
+    "I leave a cup of tea out," says Marguerite. "In the morning it has been washed. I have decided that this is the ship. Nobody can make me decide otherwise."
+  marguerite-herself:
+    "I am in Gallery One, high up, on the left," says Marguerite. "I drew the short pod. Do not wake me to ask me things. That is what this is for."
+
+define phrase tape-hiss, cycling
+  The reel spins, finds nothing, and hisses.
+or
+  "I did not think to say anything about that," says Marguerite, some way off, about something else.
+end phrase

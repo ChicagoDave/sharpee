@@ -1,0 +1,281 @@
+opening
+  + Nobody has told the captain
+> look
+  + Gunroom
+> south
+  + Instrument Room
+> examine chronometer
+  + ten minutes past four
+> wind chronometer #wound-broken
+  + turns without biting
+> open chronometer #no-turnscrew
+  + wants a proper turnscrew
+> strip sextant
+  + one good sextant in the ship
+> strip barometer
+  + quicksilver
+> take sextant and octant
+  + Taken
+> north
+> west
+  + Assistant's Cabin
+> take almanac and pencil case
+> examine pencil case
+  + Deptford
+> east
+> north
+> up
+  + Waist
+branch unlearned
+  > take sight #sight-unlearned
+    + never been taught what to do with it
+end branch
+> north
+  + Forecastle
+> talk to tama
+  + You walk like someone in a hurry
+> ask tama about reef
+  + I say a thing twice to people who listen
+> ask tama about swell
+  + Put your hand on the deck
+> touch deck
+  + one long slow heave
+> ask tama about swell #rules-learned
+  + flat water is coral
+  = the deck planks is felt
+> ask tama about reef
+  + We are close
+> south
+> down
+> south
+> read almanac
+  + 41 degrees 30: eleven
+  = the assistant is taught
+> east
+  + Astronomer's Cabin
+> take pedometer
+  + That is mine
+> talk to halloran
+> ask halloran about clock
+  + Clocks stop
+branch dropped-subject
+  > ask halloran about clock
+  > ask halloran about clock
+    + puts his hand over his eyes
+  > wait
+    + I dropped it
+  > ask halloran about captain
+    + Reeve wants a number
+  > wait
+  > wait
+  > wait
+end branch
+> ask halloran about clock
+  + sooner you did not ask me again
+> ask halloran about clock
+  + puts his hand over his eyes
+> wait
+  + I dropped it
+> go on
+  + A spring, and then a screw
+> go on #halloran-told
+  + For that you ask the moon
+  = Halloran is told
+branch no-watch
+  > west
+  > north
+  > up
+  > take sight #sight-stale
+    + the sight would be stale
+end branch
+> examine halloran
+  + put down something heavy
+> take pedometer
+  + Taken
+> west
+> north
+> north
+> north
+  + Galley
+> take key and lantern
+> light lantern
+> south
+> east
+> south
+  + Surgeon's Cabin
+> ask bligh-cole about watch
+  + Ask me when this room is level
+> give pencil case to bligh-cole #too-sick
+  + Whatever it is, no
+> ask bligh-cole about ginger
+  + There may be some in the bread room
+> north
+> west
+> down
+> open door
+> unlock door with key
+> open door
+> south
+  + Bread Room
+branch in-the-dark
+  > put out lantern
+  > take ginger #dark-shelf
+    - Taken
+  > look
+end branch
+> take ginger
+> north
+> east
+> talk to tansy
+> ask tansy for turnscrew
+  + iron and damp
+> strip octant
+  + the brass screw
+  = the octant is robbed
+> strip pedometer
+  + the small spring
+> west
+> up
+> east
+> south
+> give ginger to bligh-cole
+  + never happened
+  = Bligh-Cole is settled
+> ask bligh-cole about watch
+  + What will you leave with me
+> say almanac #wrong-pledge
+  + You cannot pledge what is not yours
+> give pencil case to bligh-cole #watch-lent
+  + You will come back for that
+  = silver-watch.location = assistant
+> examine watch
+> north
+> west
+> south
+> south
+> south
+branch clock-wrongs
+  > open clock
+    + the back lifts away
+  > put screw in clock #screw-first
+    + there is no spring there yet
+  > put spring in clock
+    + as if it had been made for it
+  > wind clock #sprung-out
+    + hits you on the chin
+    = the chronometer is bared
+  > fit spring in clock
+  > fit screw in clock
+  > set clock to eight
+    + only be wrong there
+  > wind clock
+    = the chronometer is running
+end branch
+> open clock
+> fit spring in clock
+> put screw in clock
+> wind clock #clock-going
+  + The chronometer is ticking
+  = the chronometer is running
+> north
+> north
+> up
+> take sight #angle-taken
+  + 40 degrees exactly
+  = the notebook is low
+> south
+> wait
+> examine slate
+  + Monday, 16 degrees 12 south, C.R.
+> ask reeve about reef
+  + for a feeling
+> ask reeve about halloran
+> open door
+> south
+  + Great Cabin
+> examine desk
+  + with my own hand
+> open desk #desk-shut
+  + wants four figures
+> set lock to 1640 #wrong-noon
+  + click
+> set lock to 1612 #desk-open
+  + One, six, one, two
+  = the brass lock is freed
+> open desk
+> take chart
+> examine chart
+  + 149 degrees west
+> north
+branch unset
+  > show chart to reeve #clock-unset
+    + It goes, but it is not right
+end branch
+> north
+> down
+> south
+> south
+branch guess
+  > set clock to eleven #wrong-hour
+    + A clock will believe anything
+    = the chronometer is running
+  > examine clock
+end branch
+> set clock to eight #hour-found
+  + The chronometer is right
+  = the chronometer is right
+> north
+> north
+> up
+branch too-early
+  > over the side
+    + only the captain can order her down
+end branch
+> south
+> show chart to reeve #cutter-ordered
+  + Cutter away
+  = the story is launched
+> talk to reeve
+  + You have done your sum
+> ask reeve about halloran
+  + turned his back on the compass
+> ask reeve about longitude
+> north
+> over the side
+  + Ship's Side
+> enter cutter
+  + Tama drops into the bow
+> look
+> light blue light
+  + the ship will follow it here
+> northeast
+  + The short one comes out of the south
+branch flat
+  > east #scraped
+    + She will not do that twice
+    = the cutter is scraped
+  > look
+    + The short one comes out of the south
+  > north
+    + bent itself round the reef
+  > south
+  > east #drowned
+    + the coral does not let go
+end branch
+> north
+  + bent itself round the reef
+> northwest
+  + It comes from the southwest
+> exit
+  + nothing out there
+> northeast
+  + tired
+> east #lagoon-reached
+  + This is the other kind
+  = cutter.location = Lagoon
+> west
+  + only still water
+> light blue light
+  + She comes in at first light
+  + Mr Halloran: 3
+  ! ship-is-safe

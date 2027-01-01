@@ -1,0 +1,133 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You have seen the sign over the lintel before"
+        ]
+      },
+      "command": "examine sign",
+      "id": "5lf1gerw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the doors swing back"
+        ],
+        "states": [
+          "the black gate is open"
+        ]
+      },
+      "command": "say long of knives",
+      "id": "3chubws7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Passage of Knives"
+        ]
+      },
+      "command": "north",
+      "id": "65fxsutn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You stop."
+        ]
+      },
+      "command": "touch knives",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Second Gate"
+        ]
+      },
+      "command": "north",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The ferryman told you that one"
+        ]
+      },
+      "command": "read sign",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not the name of anything here"
+        ]
+      },
+      "command": "say long of knives",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the doors swing back"
+        ],
+        "states": [
+          "the green gate is open"
+        ]
+      },
+      "command": "say she who counts",
+      "id": "2pd2garr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Hall of Waiting"
+        ]
+      },
+      "command": "north",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like a bucket down a well"
+        ]
+      },
+      "command": "put heart on trial balance",
+      "id": "311rrfbr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You take the heart"
+        ]
+      },
+      "command": "take heart",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Hepu looks at the rod of office"
+        ]
+      },
+      "command": "talk to hepu",
+      "id": "4do43i4t",
+      "type": "turn"
+    }
+  ],
+  "id": "298l66pk",
+  "ordinal": 0,
+  "parent": "38nsib9l"
+}

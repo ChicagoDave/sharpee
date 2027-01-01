@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "command": "score",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not a blot on it",
+          "The hat fits"
+        ]
+      },
+      "command": "give paper to thwaite",
+      "ending": "passed-clean",
+      "id": "105sbqtc",
+      "type": "turn"
+    }
+  ],
+  "id": "69iixcxu",
+  "ordinal": 0,
+  "parent": "67hq95on"
+}

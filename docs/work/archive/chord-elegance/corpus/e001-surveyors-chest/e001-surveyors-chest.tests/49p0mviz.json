@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Desmond Pike"
+        ]
+      },
+      "command": "south",
+      "id": "1y79amhr",
+      "type": "turn"
+    }
+  ],
+  "id": "49p0mviz",
+  "ordinal": 0,
+  "parent": "52u3upyo"
+}

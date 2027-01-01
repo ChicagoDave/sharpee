@@ -286,8 +286,8 @@ export declare class EnglishLanguageProvider implements ParserLanguageProvider {
     getDirections(): DirectionVocabulary[];
     getSpecialVocabulary(): SpecialVocabulary;
     /**
-     * The words the world needs from English (ADR-387 D2): the self words and
-     * the name stopwords, from the one word table.
+     * The words the world needs from English (ADR-387 D2): the self words,
+     * the name stopwords and what REMEMBER can list, from the one word table.
      *
      * @returns the language words the engine assigns to the world at install
      */
@@ -365,6 +365,7 @@ export declare const IFActions: {
     readonly CLIMBING: 'if.action.climbing';
     readonly LOOKING: 'if.action.looking';
     readonly EXAMINING: 'if.action.examining';
+    readonly REMEMBERING: 'if.action.remembering';
     readonly READING: 'if.action.reading';
     readonly SEARCHING: 'if.action.searching';
     readonly LISTENING: 'if.action.listening';
@@ -672,6 +673,7 @@ export * from './undoing.js';
 export * from './again.js';
 export * from './jumping.js';
 export * from './kissing.js';
+export * from './remembering.js';
 export * from './waving.js';
 export * from './saying-yes.js';
 export * from './saying-no.js';
@@ -1237,6 +1239,16 @@ export declare const englishWords: {
      * PIN 2): "the bag of holding" answers to "bag" and "holding".
      */
     nameStopwords: string[];
+    /**
+     * What REMEMBER can list, as the player types it and as its question names
+     * it, which is by the first word (ADR-418 D8). The grammar's remembering
+     * lines take the same words.
+     */
+    memoryKinds: {
+        places: string[];
+        things: string[];
+        people: string[];
+    };
     /**
      * The words that separate list items in typed input (ADR-386 D6): "and"
      * and the comma, which the tokenizer gives its own token.

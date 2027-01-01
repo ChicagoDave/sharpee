@@ -1,0 +1,97 @@
+{
+  "cards": [
+    {
+      "command": "talk to stranger",
+      "id": "qb7mplwe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the stranger is met"
+        ]
+      },
+      "command": "ask stranger about himself",
+      "id": "2m0io8un",
+      "type": "turn"
+    },
+    {
+      "command": "khenu",
+      "id": "kdsq4ehf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask stranger about the bread",
+      "id": "1eq5eag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask stranger about names",
+      "id": "56w92e0g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He is fed"
+        ]
+      },
+      "command": "ask stranger about khui",
+      "id": "40c4voaw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the stranger is called"
+        ]
+      },
+      "command": "say iru",
+      "id": "3i4gslm4",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1xxhftvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "68x1nkx2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "569howm0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "i3xns21i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "h0o8rk2e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3722en5a",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "kn8p6102",
+  "ordinal": 0,
+  "parent": "517i7mxp"
+}

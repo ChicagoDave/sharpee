@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "aft",
+      "id": "28e3ttue",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The highest deck"
+        ]
+      },
+      "command": "up",
+      "id": "413uvby8",
+      "type": "turn"
+    }
+  ],
+  "id": "5dqe18yo",
+  "ordinal": 3,
+  "parent": "216phe2y"
+}

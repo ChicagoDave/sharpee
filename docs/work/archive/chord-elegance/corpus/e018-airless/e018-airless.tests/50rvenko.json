@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Ito"
+        ]
+      },
+      "command": "port",
+      "id": "1pxckhmk",
+      "type": "turn"
+    }
+  ],
+  "id": "50rvenko",
+  "ordinal": 1,
+  "parent": "44h71ro4"
+}

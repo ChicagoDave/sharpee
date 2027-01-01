@@ -685,6 +685,10 @@ class RuleExtractor {
           reads: [],
         };
       }
+      case 'remember':
+      case 'forget':
+      case 'set-remembering':
+        return { writes: resolveValue(stmt.person, binding).map((id) => ({ fact: `flag:${id}`, value: null })), reads: [] };
       case 'know':
         return { writes: resolveValue(stmt.character, binding).map((id) => ({ fact: `flag:${id}`, value: null })), reads: [] };
       case 'act':

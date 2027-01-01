@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You are the most junior engineer"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bulkhead door, aft"
+        ]
+      },
+      "command": "look",
+      "id": "43hrapll",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

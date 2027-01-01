@@ -1,0 +1,10 @@
+{
+  "ending": "nine-answered",
+  "puzzles": [
+    { "id": "p1", "title": "Read the hour from the flowers", "mechanism": "learned-then-used", "solve": "sheet-read", "wrong": ["sheet-unread", "guessing"] },
+    { "id": "p2", "title": "Bring back Sunday's conditions", "mechanism": "machine-with-states", "solve": "needle-flat", "wrong": ["dips", "too-dry", "sulphured"] },
+    { "id": "p3", "title": "Find the plant that was moved", "mechanism": "evidence", "solve": "queen-turned", "wrong": ["wrong-pot"] },
+    { "id": "p4", "title": "Work out the log password", "mechanism": "combination", "solve": "log-open", "wrong": ["wrong-order", "false-trail"] },
+    { "id": "p5", "title": "Show the pollen on the sleeve", "mechanism": "light-and-dark", "solve": "pollen", "wrong": ["washed-out"] }
+  ]
+}

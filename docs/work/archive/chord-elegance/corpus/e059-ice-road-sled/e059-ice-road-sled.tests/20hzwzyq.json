@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The coal goes on glowing in there"
+        ]
+      },
+      "command": "close pot",
+      "id": "5y4n29zi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then it is only a pot"
+        ]
+      },
+      "command": "ask uluk about the fire",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Quay Street"
+        ]
+      },
+      "command": "south",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    }
+  ],
+  "id": "20hzwzyq",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

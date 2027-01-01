@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "40ailxps",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3iex02jn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "4sgfoift",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2q1wx7k2",
+  "ordinal": 2,
+  "parent": "4okbzdey"
+}

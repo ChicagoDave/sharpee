@@ -1,0 +1,129 @@
+{
+  "cards": [
+    {
+      "command": "n",
+      "id": "i3xns21i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "h0o8rk2e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3722en5a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "18mll3c7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "dy0aso4x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "20cwd29f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "qicwdj3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3ocr55o5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "3jpjhhwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "6a1r6cst",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "17m084px",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3vjj1ejd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the story is branch-clear"
+        ]
+      },
+      "command": "ring 2-1",
+      "id": "1u7pfy9j",
+      "type": "turn"
+    },
+    {
+      "command": "pull 1",
+      "id": "5poh1ovh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push 3",
+      "id": "1lqtw1pt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push 6",
+      "id": "1pv6d29i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull 1",
+      "id": "2rufrvo8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x card",
+      "id": "sv5vdkiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the story is express-taken"
+        ]
+      },
+      "command": "ring 4",
+      "id": "6dzsyby3",
+      "type": "turn"
+    }
+  ],
+  "id": "4cq9ny4f",
+  "ordinal": 0,
+  "parent": "5ni7dfcv"
+}

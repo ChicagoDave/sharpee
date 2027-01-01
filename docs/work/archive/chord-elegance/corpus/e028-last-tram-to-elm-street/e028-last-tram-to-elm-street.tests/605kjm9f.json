@@ -1,0 +1,334 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "forty feet down"
+        ]
+      },
+      "command": "east",
+      "id": "4hq13bq0",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "dalgivej",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5hhnzxt8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "10v801p5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5e3q7d5m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "its gates are chained"
+        ]
+      },
+      "command": "board twelve",
+      "id": "1gzxi26i",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "19r1w02d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6gs9ixw2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1exwergf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "use telephone",
+      "id": "43nbbyjf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4anpk8va",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3htmtxtm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2cnjc1fz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't hold cars for passengers"
+        ]
+      },
+      "command": "ask dispatcher about the twelve",
+      "id": "3a8rytl9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "forty in this room"
+        ]
+      },
+      "command": "ask dispatcher about the clock",
+      "id": "4eq2ltvw",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4fdfolmd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "hang up",
+      "id": "4yt9uauy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1kgbcz2c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3rg8srwd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "59nb4ag1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1719zkco",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1ibq5s5c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4x7822h5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "k4yzsera",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2l9r0pxi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2jlflms2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "gx2n9zai",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2t5qe7vl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "49w8t9z5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "577g9il0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "59yttisp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5vefa2qi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1m2cgn6g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1l9611ac",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1tnnmkn2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1tvgqupk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "10keqhhb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "47l5h5lu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "358csjld",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "jkvib9lg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "32dno803",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4nzkxvb9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4jsrjili",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4wd1p993",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1yqwukj0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "edr89oht",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "30ldfbg8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4ocychwk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5hnszysu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1aw1u4d4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with the milk"
+        ]
+      },
+      "command": "z",
+      "ending": "twelve-went-through",
+      "id": "59c08z0d",
+      "type": "turn"
+    }
+  ],
+  "id": "605kjm9f",
+  "ordinal": 1,
+  "parent": "isejck49"
+}

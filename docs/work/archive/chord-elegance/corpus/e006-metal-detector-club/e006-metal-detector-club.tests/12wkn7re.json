@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Shall I put the urn on"
+        ]
+      },
+      "command": "east",
+      "id": "16h2jxda",
+      "type": "turn"
+    }
+  ],
+  "id": "12wkn7re",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

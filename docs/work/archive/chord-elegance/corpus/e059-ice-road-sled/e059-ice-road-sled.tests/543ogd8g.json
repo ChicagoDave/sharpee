@@ -1,0 +1,78 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "he opens his fingers"
+        ],
+        "states": [
+          "Uluk is unburdened"
+        ]
+      },
+      "command": "ask uluk about the fire",
+      "id": "3bgrrocx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'll light nothing"
+        ]
+      },
+      "command": "ask uluk about the fire",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get on sled",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is no more driving to be done"
+        ]
+      },
+      "command": "south",
+      "id": "3xhnj6l4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is no road that way"
+        ]
+      },
+      "command": "north",
+      "id": "t2tiq5bw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is a road in one direction"
+        ]
+      },
+      "command": "climb slope",
+      "id": "2xae20ph",
+      "type": "turn"
+    },
+    {
+      "command": "eat fish",
+      "id": "tiv6k9ei",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "543ogd8g",
+  "ordinal": 0,
+  "parent": "ys0tl5j1"
+}

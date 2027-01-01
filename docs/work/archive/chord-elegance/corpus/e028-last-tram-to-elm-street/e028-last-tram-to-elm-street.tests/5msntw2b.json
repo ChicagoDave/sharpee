@@ -1,0 +1,244 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "5bbzmper",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "back doors fold open"
+        ]
+      },
+      "command": "z",
+      "id": "5wbr4er9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Iron gates"
+        ]
+      },
+      "command": "out",
+      "id": "14l7e8dq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a week's rust"
+        ]
+      },
+      "command": "x second rails",
+      "id": "674ety85",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the first arch"
+        ]
+      },
+      "command": "east",
+      "id": "1wp9suub",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "25l4tb1m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5qiuft6m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3que5dzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1fwbljyu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "or9e7bku",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3v74g2g5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4s4mxjfh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4hiin4vf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5iufgxou",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4czpa4w1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1u004lxf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "61wp6c0l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5b4p8j6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4kd6ph1a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1pcrr2o2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "fqcyyg3x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4qu0x4q7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "63rc0sv7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3qup9tfx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "cupxvuhd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6dc8sg0t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "61gmwae1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5pijaxzs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2ymof5wg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "397hhyxk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1vqddc20",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4pn3w39j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2mjdkchq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3ik627a2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1upsv8st",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with the milk"
+        ]
+      },
+      "command": "z",
+      "ending": "left-in-the-city",
+      "id": "4ujcmjsn",
+      "type": "turn"
+    }
+  ],
+  "id": "5msntw2b",
+  "ordinal": 1,
+  "parent": "32858hoy"
+}

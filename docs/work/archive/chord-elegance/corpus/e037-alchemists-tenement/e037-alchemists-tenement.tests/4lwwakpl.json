@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "command": "close red valve",
+      "id": "5q6cg4pd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set lever to east",
+      "id": "3ie03lf8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1zw8i0um",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4isf0xwh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1a8mfh7u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3fz1ro9l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2y564nkh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I've got plenty"
+        ]
+      },
+      "command": "pull plug",
+      "id": "9fs3ola7",
+      "type": "turn"
+    }
+  ],
+  "id": "4lwwakpl",
+  "ordinal": 2,
+  "parent": "wvwj7ia6"
+}

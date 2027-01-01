@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "command": "say nothing",
+      "id": "1z8yar4w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3w0vcq7o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5fvuswqc",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1jtf2yp3",
+  "ordinal": 1,
+  "parent": "j0xmm3iz"
+}

@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "pale as you are"
+        ]
+      },
+      "command": "draw cobs",
+      "id": "5a9xiwhq",
+      "type": "turn"
+    }
+  ],
+  "id": "1fjhwgid",
+  "ordinal": 1,
+  "parent": "3mnbhhk0"
+}

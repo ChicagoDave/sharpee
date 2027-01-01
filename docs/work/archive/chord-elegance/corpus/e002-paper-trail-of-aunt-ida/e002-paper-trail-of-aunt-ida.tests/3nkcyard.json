@@ -1,0 +1,30 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Was it mine"
+        ],
+        "states": [
+          "the yellow card is puzzling"
+        ]
+      },
+      "command": "show envelope to silas",
+      "id": "fmvqbkef",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It's your hunt"
+        ]
+      },
+      "command": "give envelope to silas",
+      "id": "380sota5",
+      "type": "turn"
+    }
+  ],
+  "id": "3nkcyard",
+  "ordinal": 2,
+  "parent": "1uv3n0ez"
+}

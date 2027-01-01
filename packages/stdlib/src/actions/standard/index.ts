@@ -160,6 +160,7 @@ import { revealingAction } from './hiding/index.js';
 // ADR-370: stock verbs without an object side
 import { jumpingAction } from './jumping/index.js';
 import { kissingAction } from './kissing/index.js';
+import { rememberingAction } from './remembering/index.js';
 import { wavingAction } from './waving/index.js';
 import { sayingYesAction } from './saying_yes/index.js';
 import { sayingNoAction } from './saying_no/index.js';
@@ -190,6 +191,7 @@ import { steeringAction } from './steering/index.js';
 import { settingCourseAction } from './setting_course/index.js';
 export * from './jumping/index.js';
 export * from './kissing/index.js';
+export * from './remembering/index.js';
 export * from './waving/index.js';
 export * from './saying_yes/index.js';
 export * from './saying_no/index.js';
@@ -286,6 +288,8 @@ export const standardActions = [
   sayingSorryAction,
   lookingUnderAction,
   emptyingAction,
+  // ADR-418: what a character remembers
+  rememberingAction,
   // ADR-371: object-side adjectives
   burningAction,
   settingAction,

@@ -1,0 +1,220 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A red ring stands"
+        ]
+      },
+      "command": "x tracing",
+      "id": "3dq9oy5p",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "polished by guests"
+        ]
+      },
+      "command": "east",
+      "id": "oejj9kht",
+      "type": "turn"
+    },
+    {
+      "command": "talk to mahmoud",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "rather not be asked"
+        ]
+      },
+      "command": "ask mahmoud about the night",
+      "id": "2kw15q1z",
+      "type": "turn"
+    },
+    {
+      "command": "ask mahmoud about the stone",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ask your own paper"
+        ]
+      },
+      "command": "ask mahmoud about the night",
+      "id": "6dceogh0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I am not paid for speaking"
+        ]
+      },
+      "command": "give purse to mahmoud",
+      "id": "421q0jr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Show me the reason"
+        ]
+      },
+      "command": "ask mahmoud for key",
+      "id": "fboloztp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with a small light"
+        ],
+        "states": [
+          "Reis Mahmoud is unburdened"
+        ]
+      },
+      "command": "show tracing to mahmoud",
+      "id": "sj3620ty",
+      "type": "turn"
+    },
+    {
+      "command": "ask mahmoud about dunmore",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "COPY in three languages"
+        ]
+      },
+      "command": "west",
+      "id": "3j0o23m1",
+      "type": "turn"
+    },
+    {
+      "command": "talk to yusra",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no loaf"
+        ]
+      },
+      "command": "x chip",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is not for sale"
+        ]
+      },
+      "command": "buy chip",
+      "id": "2c5yi75v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "do not know anything"
+        ]
+      },
+      "command": "ask yusra about queen",
+      "id": "49nt1msp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the money goes first"
+        ]
+      },
+      "command": "take chip",
+      "id": "vo0dfdr4",
+      "type": "turn"
+    }
+  ],
+  "id": "8wz6fw38",
+  "ordinal": 0,
+  "parent": "26uv1y8h"
+}

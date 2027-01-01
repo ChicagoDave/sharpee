@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "command": "ask rook about the evening",
+      "id": "5oe8xcus",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Told you"
+        ]
+      },
+      "command": "ask rook about the evening",
+      "id": "4im2j3xi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "plumb line"
+        ]
+      },
+      "command": "ask rook about edmund",
+      "id": "4w4up1g1",
+      "type": "turn"
+    }
+  ],
+  "id": "1iu0yv28",
+  "ordinal": 1,
+  "parent": "32858hoy"
+}

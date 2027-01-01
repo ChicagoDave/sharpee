@@ -1,0 +1,86 @@
+{
+  "ending": "tank-opened",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Move air into the aft section",
+      "mechanism": "machine-with-states",
+      "solve": "air-moved",
+      "wrong": [
+        "held",
+        "roar-1",
+        "let-out-1"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Patch the hull before the section empties",
+      "mechanism": "timed",
+      "solve": "patched",
+      "wrong": [
+        "foam-alone-1",
+        "empties-9"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Shift the stores until the ship stops tumbling",
+      "mechanism": "weight-and-balance",
+      "solve": "steady",
+      "wrong": [
+        "one-only",
+        "wrong-balance-8"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Work out the captain's code from his habits",
+      "mechanism": "combination",
+      "solve": "code-in",
+      "wrong": [
+        "old-code"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Dress as the captain, in the right order",
+      "mechanism": "disguise",
+      "solve": "dressed",
+      "wrong": [
+        "bare-wrists",
+        "helmet-first-2"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Open the main tank",
+      "mechanism": "tool",
+      "solve": "opened",
+      "wrong": [
+        "bare-stub"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "hole · after putting",
+      "entry": "F13"
+    },
+    {
+      "label": "tank valve · after putting",
+      "entry": "F13"
+    },
+    {
+      "label": "helmet · after taking_off",
+      "entry": "F32"
+    },
+    {
+      "label": "heated gloves · on taking_off · refused not-out-here",
+      "entry": "F32"
+    },
+    {
+      "label": "heated gloves · after taking_off",
+      "entry": "F32"
+    }
+  ]
+}

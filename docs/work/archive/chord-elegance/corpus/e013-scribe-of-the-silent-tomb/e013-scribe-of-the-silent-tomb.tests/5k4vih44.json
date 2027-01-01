@@ -1,0 +1,63 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Look at the mark again"
+        ]
+      },
+      "command": "accuse qen",
+      "id": "2gfeysi4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He is no carver"
+        ]
+      },
+      "command": "accuse merneb",
+      "id": "3ad3qi2d",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "accuse him"
+        ]
+      },
+      "command": "tell khaemwaset about huy",
+      "id": "2oc1c1aq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "signs stay on it"
+        ]
+      },
+      "command": "empty potsherd",
+      "id": "1c9d8egn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I still have a use"
+        ]
+      },
+      "command": "give nicked chisel to khaemwaset",
+      "id": "2ajemf6a",
+      "type": "turn"
+    },
+    {
+      "command": "give lamp to khaemwaset",
+      "id": "4jswfani",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5k4vih44",
+  "ordinal": 1,
+  "parent": "1sl83yo3"
+}

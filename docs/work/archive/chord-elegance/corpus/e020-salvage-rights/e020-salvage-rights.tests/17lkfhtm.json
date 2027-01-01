@@ -1,0 +1,121 @@
+{
+  "cards": [
+    {
+      "command": "look",
+      "id": "4u0ej8ub",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2tzymsoc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "37ec01e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask thorne about papers",
+      "id": "20j58kud",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask thorne about claim",
+      "id": "3xh85g09",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask thorne about kesh",
+      "id": "3y9pzp46",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask thorne about robot",
+      "id": "53cu3g0e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask thorne about law",
+      "id": "4gjrer2z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask thorne about lettuce",
+      "id": "40csydhb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "waits for you to finish"
+        ]
+      },
+      "command": "salute thorne",
+      "id": "50ya5gi2",
+      "type": "turn"
+    },
+    {
+      "command": "take folders",
+      "id": "5ydw9r3y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3wy6h9gp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4fqwx7s1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "36ii8cpi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Captain Thorne is yielding"
+        ]
+      },
+      "command": "show code to thorne",
+      "id": "285xfun0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "make me listen"
+        ]
+      },
+      "command": "show code to thorne",
+      "id": "z5z8ngno",
+      "type": "turn"
+    },
+    {
+      "command": "ask thorne about claim",
+      "id": "udmkki5w",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "17lkfhtm",
+  "ordinal": 3,
+  "parent": "4okbzdey"
+}

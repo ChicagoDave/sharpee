@@ -1,0 +1,2367 @@
+intent ece5488271004839
+
+=== compile 1 — exit 1
+--- changed
+@@ -0,0 +1,566 @@
++:::: e019-the-long-sleepers.story
++story
++  title: The Long Sleepers
++  id: e019-the-long-sleepers
++  story-version: 0.1.0
++  authors:
++    The Elegance Corpus
++  description: One caretaker wakes each decade. This one has woken early, and is not alone.
++  prologue:
++    You were promised ten years of nothing. You have had eight.
++
++    The ship [em:Perennial] is forty-one years out and a hundred and sixty from anywhere. Nineteen hundred people are asleep in her. Each decade she wakes one caretaker to walk the decks, write a page in the log, and sleep again. You are the fifth.
++
++    She has woken you two years too soon, and she has not said why.
++
++import "traits"
++import "decks/watch"
++import "decks/sleepers"
++import "decks/garden"
++import "decks/empty"
++import "decks/aft"
++
++import "people/osei"
++import "words"
++
++create the caretaker
++  a person
++  playable
++  starts in the Waking Room
++
++  Thin, cold, and older than you were by less than you were promised.
++
++before the game starts
++  change the player to the caretaker
++end before
++
++:::: decks/aft.chord
++## The after end: power, papers, and the brake.
++
++create the Power Room
++  a room
++
++  A grey board fills one wall, with three breakers and one long lever. The spine is east.
++
++create the power board aka board
++  a thing, singular, scenery
++  in the Power Room
++
++  A brass plate says: [strong:BAY NINE COUPLING. TWO LOADS.] Below it are a garden breaker, a heat breaker and a gallery breaker, and beside them a coupling lever.
++
++create the Archive Lobby
++  a room
++  east to the Archive through the archive door
++
++  A bare lobby with a steel door in its east wall. The spine is west.
++
++create the archive door aka steel door
++  a door, singular, openable, lockable with the archive key, starts closed, starts locked
++
++  Steel, with a keyhole and a line of small print: [em:TWO SHALL KEEP IT, AND NEITHER ALONE.]
++
++create the Archive
++  a room
++
++  Shelves of flat boxes, one to a passenger, each holding whatever that person could not bear to leave and was not allowed to take. The lobby is west.
++
++create the flat boxes aka boxes, shelves
++  a thing, plural, scenery
++  in the Archive
++
++  Nineteen hundred boxes. One, near the end of the last shelf, stands a little out from the rest.
++
++create the Helm
++  a room
++
++  A round room with one chair, no wheel, and a red handle as long as your arm. The spine is north.
++
++:::: decks/empty.chord
++## The empty decks: a small town for people who are not born yet.
++
++create the Empty Decks
++  a region
++
++create the Stairhead
++  a room
++  in the Empty Decks
++  down to Lantern Street
++
++  A landing with a roll of carpet still in its wrapping. The stair goes down to the empty decks and up to the spine.
++
++create the carpet roll aka carpet, roll, wrapping
++  a thing, singular, scenery
++  in the Stairhead
++
++  The wrapping has been slit at one end and a piece the size of a bed cut off.
++
++create Lantern Street
++  a room
++  in the Empty Decks
++  west to the Unlived House
++  south to the Dry Fountain
++  east to the Schoolroom through the schoolroom door
++
++  A street with a ceiling. The house fronts are painted and the lamp posts are dark, all but one, which somebody has left burning outside the schoolroom door, east. There is a house to the west and a fountain south. The stair goes up.
++
++create the lamp posts aka posts, lamp post
++  a thing, plural, scenery
++  in Lantern Street
++
++  Twelve of them. The one that burns has a bulb that belongs in the Cabin.
++
++create the house fronts aka fronts
++  a thing, plural, scenery
++  in Lantern Street
++
++  Painted green and yellow, to be cheerful in.
++
++create the schoolroom door
++  a door, singular, openable, starts closed, knockable
++
++  A yellow door with a brass plate that says SCHOOL. There is a line of light under it.
++
++create the Unlived House
++  a room, dark
++  in the Empty Decks
++
++  Two rooms and a stove, and nobody's name on the door. In the corner is a bed made of carpet. The street is east.
++
++create the carpet bed aka bed
++  a supporter, singular, scenery, enterable
++  in the Unlived House
++
++  Carpet, folded four thick, with the hollow of one body worn in it.
++
++create the stove
++  a thing, singular, scenery
++  in the Unlived House
++
++  It has never been lit.
++
++create the mended glasses aka glasses, spectacles
++  a thing, plural of mended glass, trace
++  on the carpet bed
++
++  A pair of reading glasses.
++
++  phrase tells-you:
++    They have been mended at the hinge with fuse wire, more than once, and the lenses are strong. Whoever wears these is not young.
++
++create the Dry Fountain
++  a room, dark
++  in the Empty Decks
++
++  A small square with a fountain that has never held water. Paper boats are lined up on the rim of it, dozens of them. The street is north.
++
++create the fountain
++  a thing, singular, scenery
++  in the Dry Fountain
++
++  White tile, and perfectly dry.
++
++create the paper boats aka boats, boat
++  a thing, plural, scenery
++  in the Dry Fountain
++
++  Each has a name on the bow. You know some of the names. They are on the pods.
++
++create the Schoolroom
++  a room
++  in the Empty Decks
++
++  Thirty small desks in rows, and one person's whole life along the back wall: a cot, a hot plate, a shelf of books. The street is west.
++
++create the small desks aka desks
++  a thing, plural, scenery
++  in the Schoolroom
++
++  Nobody has carved anything on any of them.
++
++create the shelf of books aka books
++  a thing, plural of one of the books, scenery
++  in the Schoolroom
++
++  Every book in the ship's school, from the alphabet up, with the corners soft.
++
++create the hot plate aka cot
++  a thing, singular, scenery
++  in the Schoolroom
++
++  Neat, and scoured, and very old.
++
++:::: decks/garden.chord
++## The garden and the two rooms that feed it.
++
++create the Garden
++  a room
++  north to the Potting Room
++  east to the Seed Store
++
++  Rows of beans and tomatoes and one pear tree in a tub, under lamps that never go down. The Potting Room is north, the Seed Store is east, and the spine is west.
++
++  first time
++    You smell it before you see it: wet earth, a hundred and sixty years from the nearest field. Rows of beans and tomatoes and one pear tree in a tub stand under lamps that never go down. The Potting Room is north, the Seed Store is east, and the spine is west.
++
++create the pear tree aka tree, pear
++  a thing, singular, scenery
++  in the Garden
++
++  It is forty years old and has never dropped its leaves. The edges of them are brown.
++
++create the garden lamps
++  a thing, plural, scenery
++  in the Garden
++
++  Bars of violet light, burning at noon.
++
++create the bean rows aka beans, tomatoes, rows, plants
++  a thing, plural, scenery
++  in the Garden
++
++  They are tall and pale and have not been let alone.
++
++create the Potting Room
++  a room
++
++  A bench, a tap, and a stack of clay pots. The Garden is south.
++
++create the potting bench aka bench
++  a supporter, singular of potting benches, scenery
++  in the Potting Room
++
++  Scrubbed wood, the only wood on board.
++
++create the clay pots
++  a thing, plural, scenery
++  in the Potting Room
++
++  Stacked by size. The machine stacks by size.
++
++create the tap
++  a thing, singular, scenery
++  in the Potting Room
++
++  It drips once every nine seconds.
++
++create the cut tomato aka tomato
++  a thing, singular of cut tomatoes, edible, trace
++  on the potting bench
++
++  Half a tomato, with salt on it.
++
++  phrase tells-you:
++    It has been cut with a knife, and a machine that lives on light has no use for salt.
++
++create the Seed Store
++  a room
++
++  Drawers of seed from floor to ceiling, each with a drawn label, for a place nobody has seen. The Garden is west.
++
++create the seed drawers aka drawers, labels
++  a thing, plural, scenery
++  in the Seed Store
++
++  Barley. Flax. Apple, six kinds. Somebody has written on one label, in pencil, [em:sorry, I took two].
++
++create the paper packet aka packet, seeds
++  a thing, singular
++  in the Seed Store
++
++  Pear pips, folded in a page from a child's exercise book.
++
++:::: decks/sleepers.chord
++## The spine, the three galleries, and the overflow bay at the end of the cold.
++
++create the Fore Spine
++  a room
++  west to Gallery One
++  east to Gallery Two
++  south to the Mid Spine
++
++  The spine is a long tube with a handrail, running aft. Gallery One is west and Gallery Two is east. A ladder goes up to the watch deck, and the spine goes on to the south.
++
++create Gallery One
++  a room, sleeping-place
++
++  Racks of pods go up out of sight on both sides, six hundred of them, each with a small blue light. A ladder on rails lets you reach any one. The spine is east.
++
++  first time
++    Nobody told you about the sound of it: six hundred people not quite breathing. Racks of pods go up out of sight on both sides, each with a small blue light, and a ladder on rails to reach them. The spine is east.
++
++create Gallery Two
++  a room, sleeping-place
++
++  Racks of pods, and small blue lights, and one gap in the lights at the height of your shoulder. The spine is west.
++
++create the Mid Spine
++  a room
++  west to Gallery Three
++  east to the Garden
++  south to the Aft Spine
++  down to the Stairhead
++
++  The middle of the ship. Gallery Three is west, and a green light comes from the Garden, east. The spine runs north and south. A stair that was never meant to be used yet goes down.
++
++create Gallery Three
++  a room, sleeping-place
++  west to the Cold Passage
++
++  A small gallery of forty pods, for the old and the ill, kept a little warmer than the others. The spine is east. A low passage goes west behind the racks.
++
++create the Cold Passage
++  a room
++  west to Bay Nine
++
++  A crawlway behind the racks, furred with frost. It goes west to Bay Nine and east to Gallery Three.
++
++create the frost
++  a thing, singular, scenery
++  in the Cold Passage
++
++  Somebody's sleeve has wiped a clean line along it, at the height of a man who stoops.
++
++create Bay Nine
++  a room, sleeping-place
++
++  A bay made late, when the lists were already full. There are three pods in it: a left pod, a middle pod and a right pod. The passage is east.
++
++create the Aft Spine
++  a room
++  west to the Power Room
++  east to the Archive Lobby
++  south to the Helm
++
++  The spine ends in three doors. The Power Room is west, the Archive Lobby east and the Helm south. The rest of the ship is north.
++
++:::: decks/watch.chord
++## The watch deck: where a caretaker wakes, eats, reads and writes.
++
++create the Waking Room
++  a room
++  north to the Watch Corridor
++
++  A white room the size of a pantry, with one open pod in it and one hook for one coat. The corridor is north.
++
++  first time
++    The lid lifts and the cold runs out of it over your feet. You sit up in a white room the size of a pantry. There is one open pod, which is yours, and one hook, for one coat. The corridor is north.
++
++create the coat hook aka hook
++  a supporter, singular, scenery
++  in the Waking Room
++  holds 1
++
++  A hook with your name on a strip of tape. Under it are the edges of four older strips.
++
++create the Watch Corridor
++  a room
++  west to the Cabin
++  east to the Galley
++  northwest to the Log Room
++  north to the Long Window
++  down to the Fore Spine
++
++  A short bright corridor with a rubber floor. The Cabin is west, the Galley east, the Log Room northwest and the Long Window north. A ladder goes down to the spine, and the Waking Room is south.
++
++create the rubber floor aka floor
++  a thing, singular, scenery
++  in the Watch Corridor
++
++  Four caretakers have worn a pale track down the middle of it. The track is wider than it ought to be.
++
++create the ladder
++  a thing, singular, scenery
++  in the Watch Corridor
++
++  Aluminium rungs, going down into the spine.
++
++create the Cabin
++  a room
++
++  The caretaker's cabin: a bunk, a shelf, and a blanket somebody folded eight years ago. The corridor is back to the east.
++
++create the bunk
++  a supporter, singular, scenery, enterable
++  in the Cabin
++
++  Narrow, and made up tight. Nobody has slept in it since Marguerite.
++
++create the shelf
++  a supporter, singular of shelves, scenery
++  in the Cabin
++
++  Bolted to the wall, with a rail to stop things sliding off if the ship should ever turn.
++
++create the hand lamp aka lamp, torch
++  a thing, singular, light-source, switchable, starts off
++  on the shelf
++
++  A square lamp with a loop for the wrist.
++
++create the grey blanket aka blanket
++  a thing, singular
++  on the bunk
++
++  Wool, and grey, and folded in three.
++
++create the Galley
++  a room
++
++  A table for one, a kettle, and a wall of drawers with the decades stencilled on them. The corridor is west.
++
++create the kettle
++  a thing, singular, scenery
++  in the Galley
++
++  The base of it is warm.
++
++create the galley table aka table
++  a supporter, singular, scenery
++  in the Galley
++
++  A table for one, with one chair. There is a second chair beside it that does not match.
++
++create the second chair aka chair
++  a supporter, singular, scenery, enterable
++  in the Galley
++
++  It has been carried up from somewhere else, and its feet are padded with rag so that it makes no noise.
++
++create the ration drawers aka drawers, wall
++  a thing, plural, scenery
++  in the Galley
++
++  Ten years of meals to a drawer. The one for the decade after yours has been opened and very neatly closed.
++
++create the brown loaf aka loaf, bread
++  a thing, singular of loaves, edible
++  on the galley table
++
++  A caretaker's loaf, baked by the ship on the morning you were woken.
++
++create the tin cup aka cup
++  a thing, singular, trace
++  on the galley table
++
++  A tin cup with a finger of tea in the bottom.
++
++  phrase tells-you:
++    It is warm. You have been awake for less than an hour, and you have not made tea.
++
++create the Long Window
++  a room
++
++  The one window in the ship. It takes up the whole of the bow, and there is a bench in front of it with room for two. The corridor is south.
++
++  first time
++    You had forgotten this. The whole of the bow is one window, and beyond it are more stars than there is dark to put them in. None of them moves. There is a bench with room for two. The corridor is south.
++
++create the stars aka star
++  a thing, plural, scenery
++  in the Long Window
++
++  One of them is where you are going. It is not one of the bright ones.
++
++create the bench
++  a supporter, singular, scenery, enterable
++  in the Long Window
++
++  The cushion is worn at one end only.
++
++create the Log Room
++  a room
++
++  A desk, a lamp that never goes out, and a brass grille in the wall that plays the voices of the caretakers. The passenger list lies open on the desk. The corridor is southeast.
++
++create the desk
++  a supporter, singular, scenery
++  in the Log Room
++
++  Steel, with a worn place where wrists go.
++
++create the brass grille aka grille
++  a thing, singular, scenery
++  in the Log Room
++
++  There are four switches under it, one for each caretaker before you. Three have been left off so long that the dust has set. The fourth is Marguerite's.
++
++:::: people/osei.chord
++## Osei came aboard with no pod to sleep in, and has grown old by the light of one lamp.
++
++create Osei aka old man, stowaway
++  a person, proper, remorseful
++  pronouns he
++  in the Schoolroom
++  mood nervous
++  states: hiding, found, trusting, confessed
++
++  An old man, very clean, in a coat made of carpet lining.
++
++:::: traits.chord
++## Traits shared by things all over the ship.
++
++define trait trace
++  states: overlooked, noticed
++
++  after the player examining
++    change it to noticed
++    phrase tells-you
++    phrase pieces-fit when stranger-known
++  end after
++end trait
++
++define trait knockable
++  on the player knocking
++    it must be closed: nobody-to-knock-for
++    refuse when not stranger-known: held-breath
++    change it to open
++    change Osei to found
++    phrase osei-opens
++  end on
++end trait
++
++define action knocking
++  grammar
++    knock on or at the target
++    knock on [the] door
++  the target must be reachable
++  otherwise refuse knock-dull
++
++define condition stranger-known: the tin cup is noticed and the cut tomato is noticed and the mended glasses are noticed
++
++## Every gallery is the same sort of place: cold, blue, and full of people.
++
++define trait sleeping-place
++  on the player shouting
++    refuse not-in-here
++  end on
++
++  on the player singing
++    phrase sung-to
++  end on
++end trait
++
++:::: words.chord
++## Lines the ship says for itself.
++
++define phrases en-US
++  held-breath:
++    You knock. On the other side of the door somebody stops breathing. You wait, and they wait, and they are better at it than you are.
++  nobody-to-knock-for:
++    The door is open.
++  knock-dull:
++    You knock on it. It is not that sort of ship.
++  osei-opens:
++    You knock, and then you talk to the door. You say: you are not young. You need glasses to read, and you have mended them. You come up at night and drink tea, and you like salt on a tomato, and you are always careful to put things back.{br}
++
++    There is a long silence. Then the door opens, and an old man looks at you as if you were weather.
++  not-in-here:
++    You find that you cannot raise your voice in here.
++  sung-to:
++    You sing a line of something, very low. Nobody wakes. You did not expect them to.
++
++define phrase pieces-fit, stopping
++  Tea at night, salt on a tomato, glasses mended with fuse wire. You put the three together and get a person: somebody old, who reads, who comes up when nobody is awake to hear. And the one light on the empty decks is outside the schoolroom door.
++or
++  nothing
++end phrase
+--- compiler
+traits.chord:30:110 error [parse.predicate] [traits.chord] Unknown predicate `are` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.
+traits.chord:30:110 error [analysis.import-fragment-content] [traits.chord] This import's fragment did not parse into complete declarations.
+traits.chord:8:12 error [analysis.missing-phrase] Phrase `tells-you` is not declared in en-US.
+traits.chord:16:5 error [analysis.negated-requirement] State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.
+traits.chord:30:110 error [analysis.unknown-condition] `are` is not a declared condition or story state.
+decks/aft.chord:31:12 error [analysis.singular-plural-unsafe-ending] `flat boxes`: write `plural of <its singular>` — the rule cannot tell the other form of `boxes`.
+decks/empty.chord:30:3 error [analysis.trait-not-declared] Trait `in lantern street` is not declared (`define trait in lantern street`) and is not a v1 adjective.
+decks/empty.chord:36:3 error [analysis.trait-not-declared] Trait `in lantern street` is not declared (`define trait in lantern street`) and is not a v1 adjective.
+decks/aft.chord:21:31 error [analysis.setting-names-no-entity] `archive key` (config `key`) names no entity.
+compose: e019-the-long-sleepers.story failed the load-time gates (9 error(s))
+
+=== compile 2 — exit 1
+--- changed
+@@ -67,3 +67,3 @@
+ create the flat boxes aka boxes, shelves
+-  a thing, plural, scenery
++  a thing, plural of flat box, scenery
+   in the Archive
+@@ -77,2 +77,13 @@
+ 
++create the toothed half
++  a thing, singular of toothed halves
++  in the Archive Lobby
++
++  x
++
++create the archive key aka whole key
++  a thing, singular
++
++  Both halves pressed together. The join is so fine you have to feel for it.
++
+ :::: decks/empty.chord
+@@ -107,3 +118,3 @@
+   a thing, plural, scenery
+-  in Lantern Street
++  in the Lantern Street
+ 
+@@ -113,3 +124,3 @@
+   a thing, plural, scenery
+-  in Lantern Street
++  in the Lantern Street
+ 
+@@ -514,3 +525,3 @@
+     it must be closed: nobody-to-knock-for
+-    refuse when not stranger-known: held-breath
++    stranger-known must be true: held-breath
+     change it to open
+@@ -528,3 +539,3 @@
+ 
+-define condition stranger-known: the tin cup is noticed and the cut tomato is noticed and the mended glasses are noticed
++define condition stranger-known: the tin cup is noticed and the cut tomato is noticed and the mended glasses is noticed
+ 
+@@ -546,2 +557,4 @@
+ define phrases en-US
++  tells-you:
++    It tells you nothing.
+   held-breath:
+--- compiler
+traits.chord:16:5 error [parse.unknown-statement] [traits.chord] Unknown statement `stranger-known` in `on` block.
+traits.chord:16:5 error [analysis.import-fragment-content] [traits.chord] This import's fragment did not parse into complete declarations.
+compose: e019-the-long-sleepers.story failed the load-time gates (2 error(s))
+
+=== compile 3 — exit 0
+--- changed
+@@ -525,3 +525,3 @@
+     it must be closed: nobody-to-knock-for
+-    stranger-known must be true: held-breath
++    refuse when stranger-unknown: held-breath
+     change it to open
+@@ -540,2 +540,3 @@
+ define condition stranger-known: the tin cup is noticed and the cut tomato is noticed and the mended glasses is noticed
++define condition stranger-unknown: not stranger-known
+ 
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 4 — exit 0
+--- changed
+@@ -542,2 +542,7 @@
+ 
++define action shouting
++  grammar
++    shout or yell or call
++  otherwise refuse nobody-hears
++
+ ## Every gallery is the same sort of place: cold, blue, and full of people.
+@@ -570,2 +575,4 @@
+     There is a long silence. Then the door opens, and an old man looks at you as if you were weather.
++  nobody-hears:
++    Your voice goes away down the ship and does not come back.
+   not-in-here:
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 5 — exit 0
+--- changed
+@@ -547,2 +547,7 @@
+ 
++define action singing
++  grammar
++    sing or hum
++  otherwise refuse nobody-hears
++
+ ## Every gallery is the same sort of place: cold, blue, and full of people.
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 6 — exit 1
+--- changed
+@@ -22,3 +22,6 @@
+ 
++import "people/marguerite"
++import "people/gardener"
+ import "people/osei"
++import "people/wen"
+ import "words"
+@@ -29,2 +32,3 @@
+   starts in the Waking Room
++  counter last-level
+ 
+@@ -39,8 +43,16 @@
+ 
++create the Aft Spine
++  a room, humming with level 1
++  west to the Power Room
++  east to the Archive Lobby
++  south to the Helm
++
++  The spine ends in three doors. The Power Room is west, the Archive Lobby east and the Helm south. The rest of the ship is north.
++
+ create the Power Room
+-  a room
++  a room, humming with level 1
+ 
+-  A grey board fills one wall, with three breakers and one long lever. The spine is east.
++  A grey board fills one wall, with three breakers on it and one long lever. The spine is east.
+ 
+-create the power board aka board
++create the power board aka board, plate
+   a thing, singular, scenery
+@@ -48,4 +60,63 @@
+ 
+-  A brass plate says: [strong:BAY NINE COUPLING. TWO LOADS.] Below it are a garden breaker, a heat breaker and a gallery breaker, and beside them a coupling lever.
++  A brass plate says: [strong:BAY NINE COUPLING. TWO LOADS.] Below it are a garden breaker, a heat breaker and a gallery breaker. Beside them is a coupling lever.
+ 
++define condition garden-only: the garden breaker is off and the heat breaker is on
++define condition heat-only: the garden breaker is on and the heat breaker is off
++define condition nothing-freed: the garden breaker is on and the heat breaker is on
++
++create the garden breaker
++  a thing, singular, scenery, switchable, starts on
++  in the Power Room
++
++  GARDEN LAMPS. ONE LOAD.
++
++  on the player switching_off
++    the-night must be concluded: lamps-are-guarded
++  end on
++
++  after the player switching_off
++    phrase garden-freed
++  end after
++
++create the heat breaker
++  a thing, singular, scenery, switchable, starts on
++  in the Power Room
++
++  HEAT, LOWER DECKS (UNOCCUPIED). ONE LOAD. Somebody has crossed out the word UNOCCUPIED in pencil, and then rubbed the line away.
++
++  on the player switching_off
++    refuse when Osei is in the Empty Decks: somebody-lives-there
++  end on
++
++  after the player switching_off
++    phrase heat-freed
++  end after
++
++create the gallery breaker
++  a thing, singular, scenery, switchable, starts on
++  in the Power Room
++
++  GALLERY THREE. FORTY PODS. TWO LOADS.
++
++  on the player switching_off
++    refuse not-forty-for-one
++  end on
++
++create the coupling lever aka lever
++  a thing, singular, scenery
++  in the Power Room
++
++  As long as your forearm, with a spring behind it.
++
++  on the player pulling
++    refuse when the middle pod is humming-badly: which-pod
++    refuse when the middle pod is steadying: lever-down-already
++    refuse when the middle pod is steady: lever-down-already
++    refuse when nothing-freed: nothing-to-send
++    refuse when garden-only: lever-trips
++    refuse when heat-only: lever-trips
++    change the middle pod to steadying
++    phrase lever-holds
++  end on
++
+ create the Archive Lobby
+@@ -61,2 +132,7 @@
+ 
++create the archive key aka whole key
++  a thing, singular
++
++  Two halves pressed into one. The join is so fine you have to feel for it.
++
+ create the Archive
+@@ -64,3 +140,3 @@
+ 
+-  Shelves of flat boxes, one to a passenger, each holding whatever that person could not bear to leave and was not allowed to take. The lobby is west.
++  Shelves of flat boxes, one to a passenger, each holding what that person could not bear to leave. The lobby is west.
+ 
+@@ -70,4 +146,36 @@
+ 
+-  Nineteen hundred boxes. One, near the end of the last shelf, stands a little out from the rest.
++  Nineteen hundred boxes. One stands a little out from the rest, with MARCHETTI, L. on the end of it.
+ 
++create the Marchetti box
++  a container, singular of Marchetti boxes, scenery, openable, starts closed
++  in the Archive
++
++  A flat grey box. The lid has been lifted before now, by somebody who dusted it afterwards.
++
++create the sealed letter aka letter, envelope
++  a thing, singular
++  in the Marchetti box
++
++  An envelope addressed in green ink: [em:Wen, when we get there. Or before, if you must.] It has not been opened.
++
++  on the player opening, reading
++    refuse not-yours-to-open
++  end on
++
++  on the player giving to Wen
++    refuse when Wen is beside-lio: wen-wont-look
++    refuse when Wen is holding-on: wen-wont-look
++  end on
++
++  after the player giving to Wen
++    change Wen to has-read
++    phrase wen-reads
++  end after
++
++create the pear cutting aka cutting
++  a thing, singular
++  in the Marchetti box
++
++  A twig in wax, labelled with a village and a year.
++
+ create the Helm
+@@ -77,13 +185,24 @@
+ 
+-create the toothed half
+-  a thing, singular of toothed halves
+-  in the Archive Lobby
++define condition wen-at-the-brake: Wen is in the Helm and Wen is not let-go
+ 
+-  x
+-
+-create the archive key aka whole key
+-  a thing, singular
++create the red handle aka handle, brake, long brake
++  a thing, singular, scenery
++  in the Helm
+ 
+-  Both halves pressed together. The join is so fine you have to feel for it.
++  [strong:LONG BRAKE. STOPS THE SHIP. WAKES ALL. CANNOT BE UNDONE.]
+ 
++  on the player pulling
++    refuse when wen-at-the-brake: wen-hand-on-it
++    first time
++      phrase brake-warning
++    second time
++      lose voyage-ended
++  end on
++
++create the helm chair aka chair
++  a supporter, singular, scenery, enterable
++  in the Helm
++
++  A chair for somebody to sit in and be sure.
++
+ :::: decks/empty.chord
+@@ -133,2 +252,6 @@
+ 
++  on the player opening
++    refuse when Osei is hiding: door-is-held
++  end on
++
+ create the Unlived House
+@@ -285,4 +408,19 @@
+ 
++create the Galleries
++  a region
++
++create the pod racks aka racks, pods
++  a thing, plural, scenery
++  in the Galleries
++
++  Glass lids, and under each a face with the colour of candle wax. They look like people deciding something.
++
++create the blue lights aka lights
++  a thing, plural, scenery
++  in the Galleries
++
++  One small blue light to a sleeper. Blue means yes.
++
+ create the Fore Spine
+-  a room
++  a room, humming with level 1
+   west to Gallery One
+@@ -293,17 +431,55 @@
+ 
++create the handrail aka rail
++  a thing, singular, scenery
++  in the Fore Spine
++
++  Cold steel. If you rest your hand on it you can feel the ship, and today you can feel something in the ship.
++
+ create Gallery One
+-  a room, sleeping-place
++  a room, humming with level 1
++  in the Galleries
+ 
+-  Racks of pods go up out of sight on both sides, six hundred of them, each with a small blue light. A ladder on rails lets you reach any one. The spine is east.
++  Racks of pods go up out of sight on both sides, a thousand of them, each with a small blue light. The nearest has a nameplate that says HANA VIRTANEN, and a drawer under it. The spine is east.
+ 
+   first time
+-    Nobody told you about the sound of it: six hundred people not quite breathing. Racks of pods go up out of sight on both sides, each with a small blue light, and a ladder on rails to reach them. The spine is east.
++    Nobody told you about the sound of it: a thousand people not quite breathing. Racks of pods go up out of sight on both sides, each with a small blue light. The nearest has a nameplate that says HANA VIRTANEN, and a drawer under it. The spine is east.
+ 
+-create Gallery Two
+-  a room, sleeping-place
++create the Virtanen pod aka hana, nameplate
++  a thing, singular, scenery, sleeper-pod
++  in the Gallery One
+ 
++  Hana Virtanen, shipwright. She has a scar through one eyebrow, and she looks as if she had just been told a joke.
++
++create the Virtanen drawer
++  a container, singular, scenery, openable, starts closed, belongings
++  in the Gallery One
++
++  A flat steel drawer with room for the things a person keeps in a pocket.
++
++create the toothed half aka key half
++  a thing, singular of toothed halves, key-half
++  in the Virtanen drawer
++
++  Half a key, split down its length. This half has the teeth.
++
++create Gallery Two
++  a room, humming with level 1
++  in the Galleries
++
+   Racks of pods, and small blue lights, and one gap in the lights at the height of your shoulder. The spine is west.
+ 
++create the dark pod aka gap, lio's pod
++  a thing, singular, scenery, sleeper-pod
++  in the Gallery Two
++
++  The nameplate says LIO MARCHETTI, PEAR GROWER. There is no light and there is nobody in it. Whoever took him away has polished the glass.
++
++create the empty pod
++  a thing, singular, scenery, sleeper-pod
++  in the Gallery Two
++
++  WEN MARCHETTI, SURVEYOR. The lid is up and the bedding is thrown back.
++
+ create the Mid Spine
+-  a room
++  a room, humming with level 2
+   west to Gallery Three
+@@ -313,12 +489,31 @@
+ 
+-  The middle of the ship. Gallery Three is west, and a green light comes from the Garden, east. The spine runs north and south. A stair that was never meant to be used yet goes down.
++  The middle of the ship. Gallery Three is west, and a violet light comes from the Garden, east. The spine runs north and south. A stair that was not meant to be used yet goes down.
+ 
+ create Gallery Three
+-  a room, sleeping-place
++  a room, humming with level 3
++  in the Galleries
+   west to the Cold Passage
+ 
+-  A small gallery of forty pods, for the old and the ill, kept a little warmer than the others. The spine is east. A low passage goes west behind the racks.
++  A small gallery of forty pods, for the old and the ill, kept a little warmer than the others. The pod by the door has a nameplate that says DOV CASTELLAN, and a drawer under it. The spine is east. A low passage goes west behind the racks.
+ 
++create the Castellan pod aka dov, nameplate
++  a thing, singular, scenery, sleeper-pod
++  in the Gallery Three
++
++  Dov Castellan, notary. He is eighty-one, and was eighty-one when they put him in.
++
++create the Castellan drawer
++  a container, singular, scenery, openable, starts closed, belongings
++  in the Gallery Three
++
++  A flat steel drawer, very tidy.
++
++create the looped half aka key half
++  a thing, singular of looped halves, key-half
++  in the Castellan drawer
++
++  Half a key, split down its length. This half has the loop for a string.
++
+ create the Cold Passage
+-  a room
++  a room, humming with level 4
+   west to Bay Nine
+@@ -331,17 +526,58 @@
+ 
+-  Somebody's sleeve has wiped a clean line along it, at the height of a man who stoops.
++  A sleeve has wiped a clean line along it, at the height of a man who stoops.
+ 
+ create Bay Nine
+-  a room, sleeping-place
++  a room, humming with level 5
++  in the Galleries
+ 
+-  A bay made late, when the lists were already full. There are three pods in it: a left pod, a middle pod and a right pod. The passage is east.
++  A bay made late, when the lists were already full. There are three pods in it, a left pod, a middle pod and a right pod, all with their blue lights on. The passage is east.
+ 
+-create the Aft Spine
+-  a room
+-  west to the Power Room
+-  east to the Archive Lobby
+-  south to the Helm
++create the left pod aka left panel
++  a thing, singular, scenery, openable, starts closed, sound-pod
++  in the Bay Nine
+ 
+-  The spine ends in three doors. The Power Room is west, the Archive Lobby east and the Helm south. The rest of the ship is north.
++  RUTH OYELARAN, WELL DIGGER. A blue light, and a service panel in the side.
+ 
++create the right pod aka right panel
++  a thing, singular, scenery, openable, starts closed, sound-pod
++  in the Bay Nine
++
++  TOMAS BREY, NO TRADE GIVEN. A blue light, and a service panel in the side.
++
++create the middle pod aka middle panel, nell
++  a thing, singular, scenery, openable, starts closed
++  in the Bay Nine
++  states: humming-badly, located, steadying, steady
++
++  NELL ACHTERBERG, AGED NINE. A blue light, and a service panel in the side. She has a paper boat in her hand.
++
++  on the player listening
++    phrase middle-hums when the middle pod is not steady
++    phrase pod-quiet when the middle pod is steady
++  end on
++
++  on the player opening
++    refuse when any leaking-pod: close-that-first
++  end on
++
++  after the player opening
++    change the middle pod to located when the middle pod is humming-badly
++    phrase nell-found
++  end after
++
++## When the lever goes over, the ship takes a few breaths to answer.
++
++define sequence the ship answers
++  when the middle pod becomes steadying
++    phrase lamps-sink
++      Somewhere behind you the garden lamps go down, one bar at a time. It is the first night there has been in this ship for forty-one years.
++  1 turn later
++    phrase hum-drops
++      The hum in the walls drops, and wavers, and finds a lower note.
++  1 turn later
++    change the middle pod to steady
++    phrase hum-ends
++      The hum stops. You had not known how loud it was. In Bay Nine a girl of nine goes on sleeping.
++end sequence
++
+ :::: decks/watch.chord
+@@ -358,2 +594,17 @@
+ 
++create the open pod aka pod
++  a thing, singular, scenery, enterable
++  in the Waking Room
++
++  Your pod, with the lid up and the shape of you still in the bedding.
++
++  on the player entering
++    refuse when nell-in-danger: cannot-sleep-hum
++    refuse when wen-undecided: cannot-sleep-wen
++    win the-watch-kept
++  end on
++
++define condition nell-in-danger: the middle pod is not steady
++define condition wen-undecided: Wen is not let-go
++
+ create the coat hook aka hook
+@@ -485,2 +736,21 @@
+ 
++create the passenger list aka list, names
++  a thing, singular, scenery, readable
++  in the Log Room
++
++  Nineteen hundred names, in no order you can see. The last few have been written over many times.
++
++  on the player reading
++    phrase list-as-found when not Osei is confessed
++    phrase list-with-osei when Osei is confessed
++  end on
++
++define topics for the passenger list
++  about "hana", "hana virtanen", "virtanen": phrase list-hana
++  about "dov", "dov castellan", "castellan": phrase list-dov
++  about "lio", "lio marchetti", "marchetti", "wen": phrase list-marchetti
++  about "nell", "nell achterberg": phrase list-nell
++  about "osei": phrase list-osei
++end topics
++
+ create the desk
+@@ -496,3 +766,175 @@
+   There are four switches under it, one for each caretaker before you. Three have been left off so long that the dust has set. The fourth is Marguerite's.
++
++:::: people/gardener.chord
++## The gardener machine knows plants, and nothing that is not a plant.
++
++create the gardener machine aka gardener, machine
++  a person, singular
++  pronouns it
++  in the Garden
++  mood calm
++
++  A squat machine on soft wheels, with four arms and a watering can. Its paint has been touched up by hand, in three slightly different greens.
++
++  on the player asking
++    phrase only-plants
++  end on
++
++  on every turn while the gardener machine is not here and one chance in 2
++    select cycling
++      the gardener machine goes north
++    or
++      the gardener machine goes south
++    or
++      the gardener machine goes east
++    or
++      the gardener machine goes west
++    end select
++  end on
++
++define manner for the gardener machine
++  when the gardener machine is calm:
++    beat "It turns a pot a quarter turn."
++    beat "It takes one brown leaf off, and puts it in a drawer in its own side."
++    beat "It waters something that does not look dry."
++    voice flat
++end manner
++
++define greetings for the gardener machine
++  first time: phrase gardener-greets
++  on return: phrase gardener-greets-again
++end greetings
++
++define topics for the gardener machine
++  about "beans", "tomatoes", "tomato", "salt": phrase gardener-beans
++  about "pear", "pears", "the pear tree", "lio": phrase gardener-pear
++  about "the old man", "osei", "the stranger", "who lives here", "somebody": phrase gardener-osei
++  about "wen": phrase gardener-wen
++  about "nell", "the hum", "the pod", "the pods", "the sleepers": phrase gardener-sleepers
++end topics
++
++define conversation the-night for the gardener machine, passive
++  about "night", "the lamps", "the garden lamps", "power", "the breaker", "the garden breaker", "light", "brown leaves", "leaves"
++  beat: phrase night-one
++  beat: phrase night-two
++  beat: phrase night-three
++  on resuming: phrase night-resumed
++  conclusion: phrase night-done
++end conversation
++
++define phrase only-plants, cycling
++  "I do not know that plant," says the machine.
++or
++  "That does not grow here," says the machine.
++or
++  "If it is dry, water it. If it is wet, wait," says the machine.
++end phrase
++
++define phrases en-US
++  gardener-greets:
++    "Good growing," says the machine. "Mind the beans."
++  gardener-greets-again:
++    "Good growing," says the machine.
++  gardener-beans:
++    "The beans climb. The tomatoes are taken, one in nine, by night," says the machine. "I have entered it as birds."
++  gardener-pear:
++    "The pear was planted by the grower Marchetti before he was stored," says the machine. "It has not dropped a leaf. This is not health."
++  gardener-osei:
++    "There is a tall one that comes when the others are dormant," says the machine. "It waters well. It speaks to the tomatoes. I have entered it as weather."
++  gardener-wen:
++    "Transplanted out of season," says the machine. "Root shock. Do not move it again. Sit by it."
++  gardener-sleepers:
++    "Bulbs," says the machine. "In a cold cellar. One of them is sprouting. That is bad, in a cellar."
++  night-one:
++    "A plant must have night," says the machine. It appears to have finished.
++  night-two:
++    "In the dark it does its sums. It counts what it has made and puts it away. These have not had a night in forty-one years. They make, and make, and put nothing away."
++  night-three:
++    "I asked for night. The tall one said no. The tall one said: leave the lamps, please, they are the only thing that is on." It thinks about this. "I had no instruction. I left the lamps."
++  night-resumed:
++    "The night," says the machine, as if you had never stopped talking about it.
++  night-done:
++    "If you have come to put out the lamps," says the machine, "I would call it good husbandry. I would thank you. The breaker is aft."
++
++:::: people/marguerite.chord
++## Marguerite kept the watch before this one. What is left of it is her voice, in the grille.
++
++create Marguerite aka recording, recordings, voice
++  a person, proper, unlisted
++  pronouns she
++  in the Log Room
++  mood calm
++
++  A voice in a brass grille, dry and unhurried, with a chair creaking behind it.
++
++  on the player asking
++    phrase tape-hiss
++  end on
++
++define greetings for Marguerite
++  first time:
++    phrase marguerite-greets
++    then asks the-question
++  on return: phrase marguerite-again
++end greetings
++
++define exchange the-question for Marguerite, passive
++  answer "yes", "aye", "I did": phrase marguerite-yes
++  answer "no", "I did not": phrase marguerite-no
++  on leaving: phrase marguerite-leaving
++end exchange
++
++define topics for Marguerite
++  about "the list", "the passenger list", "names":
++    refuse when the list is fresh: marguerite-just-played
++    phrase marguerite-list-second when the list is recent
++    phrase marguerite-list when the list is not recent
++  about "the key", "the archive key", "the archive", "halves":
++    refuse when the key is fresh: marguerite-just-played
++    phrase marguerite-key
++  about "lio", "lio marchetti", "the dark pod":
++    phrase marguerite-lio
++  about "the hum", "the noise", "pods":
++    phrase marguerite-hum
++  about "the stranger", "somebody", "the tea", "osei", "the old man":
++    phrase marguerite-stranger
++  about "marguerite", "herself", "sleep":
++    phrase marguerite-herself
++end topics
++
++define phrases en-US
++  marguerite-greets:
++    You push the fourth switch. A chair creaks, eight years ago.{br}
++    "Marguerite Dufour, fourth watch," says the grille. "Ask me about anything I ought to have told you. The machine will find the place. One question first, and I should like you to answer it out loud, though I shall not hear. When you woke, did you look at the list before you looked at the people?"
++  marguerite-again:
++    You push the fourth switch. "Dufour, fourth watch," says the grille, and waits.
++  marguerite-yes:
++    "Then you are as bad as I was," says the grille, as if it had only been leaving a gap for you. "Go down and look at them."
++  marguerite-no:
++    "Good," says the grille, after a gap exactly long enough. "I did it the other way about, and it took me a year to notice what was wrong with it."
++  marguerite-leaving:
++    The recording runs on into an empty room for a moment, and clicks off.
++  marguerite-just-played:
++    The reel clicks. She has just told you that, and in just those words.
++  marguerite-list:
++    "The list is not in order of the alphabet," says Marguerite. "It took me a year to see it. It is in the order they would be put out, if there were not enough power to go round. The last name goes first. And it changes. I wrote it out by hand each month, and each month it was different, and the ship says nobody has touched it."
++  marguerite-list-second:
++    "I ought to add," says Marguerite, further along the same reel, "that whoever does it is kind. Nobody is ever at the bottom two months running. I put that in the log, and then I took it out again."
++  marguerite-key:
++    "The archive key was cut in two, down the middle, so that nobody should go in there alone," says Marguerite. "Hana Virtanen has half of it, in Gallery One. Dov Castellan has the other, in Gallery Three. It will be in the drawer under the pod. They were asked, and they said yes. You have my leave as well, for what it is worth."
++  marguerite-lio:
++    "Marchetti, L., Gallery Two," says Marguerite. She takes a while over it. "The pod was dark before I woke. A year dark. He was at the bottom of the list. The wife is in the pod beside it. I have not known what to write."
++  marguerite-hum:
++    "If you hear a hum," says Marguerite, "stop where you are and listen, and go on, and listen again. It will be louder one way than the other. Bay Nine was built late, and built badly."
++  marguerite-stranger:
++    "I leave a cup of tea out," says Marguerite. "In the morning it has been washed. I have decided that this is the ship. Nobody can make me decide otherwise."
++  marguerite-herself:
++    "I am in Gallery One, high up, on the left," says Marguerite. "I drew the short pod. Do not wake me to ask me things. That is what this is for."
+ 
++define phrase tape-hiss, cycling
++  The reel spins, finds nothing, and hisses.
++or
++  "I did not think to say anything about that," says Marguerite, some way off, about something else.
++end phrase
++
+ :::: people/osei.chord
+@@ -501,3 +943,3 @@
+ create Osei aka old man, stowaway
+-  a person, proper, remorseful
++  a person, proper, remorseful, slightly honest
+   pronouns he
+@@ -505,8 +947,229 @@
+   mood nervous
++  feels wary of the caretaker
++  knows lio-marchetti, witnessed, certain
++  burdened by lio-marchetti
+   states: hiding, found, trusting, confessed
++  counter weight
+ 
+-  An old man, very clean, in a coat made of carpet lining.
++  An old man, very clean, in a coat made of carpet lining. He keeps his hands where you can see them.
++
++  goal up-to-the-lights, medium
++    active when Osei is trusting
++    say osei-sets-off to the player
++    move to the Galley
++  end goal
++
++define greetings for Osei
++  first time:
++    phrase osei-first
++    then asks the-log
++  on return: phrase osei-again
++end greetings
++
++define exchange the-log for Osei, assertive
++  answer "no", "never", "I will not":
++    change Osei to trusting
++    phrase osei-believes
++  answer "yes", "I will":
++    phrase osei-nods
++  on leaving:
++    phrase osei-calls-after
++end exchange
++
++define topics for Osei
++  about "the log", "the report", "reporting", "reporting him", "trust":
++    phrase osei-asks-again when Osei is found
++    then asks the-log when Osei is found
++    phrase osei-log-settled when not Osei is found
++  about "the list", "the passenger list", "names", "the order":
++    raise Osei's weight by 1
++    phrase osei-list-dodge when Osei is found
++    phrase osei-list-truth when not Osei is found
++  about "lio", "lio marchetti", "the dark pod", "nine years ago":
++    raise Osei's weight by 1
++    phrase osei-lio-dodge
++  about "wen": phrase osei-wen
++  about "the heat", "the heat breaker", "heat", "power":
++    phrase osei-heat-found when Osei is found
++    phrase osei-heat-yes when not Osei is found
++  about "the lamps", "the garden", "the gardener", "the gardener machine", "tomatoes": phrase osei-lamps
++  about "marguerite", "tea", "the cup": phrase osei-tea
++  about "nell", "the hum", "bay nine": phrase osei-nell
++  about "the boats", "paper boats", "boats": phrase osei-boats
++  about "himself", "osei", "stowing away": phrase osei-himself
++end topics
++
++define conversation the-weight for Osei, passive, high
++  opens when Osei's weight is at least 2 and Osei is trusting
++  beat: phrase osei-begins
++  beat: phrase osei-goes-on
++  conclusion:
++    change Osei to confessed
++    phrase osei-confesses
++end conversation
++
++define manner for Osei
++  when Osei is nervous:
++    beat "He squares the corner of a book against the edge of the shelf."
++    beat "He looks at the door, and then at the floor."
++end manner
++
++define phrases en-US
++  osei-first:
++    "Osei," says the old man. "Forty-one years. I did not take anybody's place. There was no place, so I could not have taken it." He looks at your hands. "Will you write me in the log?"
++  osei-again:
++    "Caretaker," says Osei.
++  osei-believes:
++    He sits down on one of the small chairs, all at once. "Nobody has said a word to me since I was thirty," he says. "I had got ready for a different one."
++  osei-nods:
++    "Yes," says Osei. "That is the rule. I have read the rule." He moves a little further away from you.
++  osei-calls-after:
++    "You did not say," says Osei to your back.
++  osei-asks-again:
++    "The log," says Osei. "Yes. I would sooner know. Will you write me in it?"
++  osei-log-settled:
++    "You said, and I believed you," says Osei. "Do not let us say it twice."
++  osei-list-dodge:
++    "Lists are kept forward," says Osei. "I live down here."
++  osei-list-truth:
++    "When there is not enough power the ship puts them out from the bottom of the list," says Osei. "And who is at the bottom? The well diggers. The no trade givens. The children who came late. So I move them. Every month, somebody else has a turn at the bottom. So that it is nobody's place."
++  osei-lio-dodge:
++    Osei opens his mouth and shuts it. He knows the name. He would like you to have asked him something else.
++  osei-wen:
++    "I moved a name on the wrong line," says Osei, "and a lid went up. I heard her calling. I should have gone to her. I went and hid."
++  osei-heat-found:
++    "I am quite warm, thank you," says Osei, in case it was a threat.
++  osei-heat-yes:
++    "Turn it off," says Osei. "For the girl? Turn it off. I have a coat. I shall sit in the Galley like a person."
++  osei-lamps:
++    "I asked the machine to leave them on," says Osei. "It was selfish. I wanted there to be a day."
++  osei-tea:
++    "She left a cup out for me," says Osei. "Every night for the whole of her watch. We never met. I washed it."
++  osei-nell:
++    "Nell Achterberg. She likes boats," says Osei. "The hum began in the spring. I listened at every pod, but I am deaf on the one side. I moved her to the top of the list, and it made no difference to the pod."
++  osei-boats:
++    "One for each of them that has been at the bottom," says Osei. "So that there is something with their name on that floats."
++  osei-himself:
++    "I was a cook," says Osei. "I was carrying soup on board, and I put down the soup."
++  osei-sets-off:
++    "I should like to sit in a chair," says Osei. "In the Galley, with the light on. Would that be all right?" He does not wait to be told, in case it is not.
++  osei-begins:
++    Osei says, without your having asked: "It was nine years ago. It was a bad month. The ship was short."
++  osei-goes-on:
++    "I had moved them that week. I moved a man called Lio Marchetti down to the bottom, because he had never had a turn. I thought: it is only a month."
++  osei-confesses:
++    "And it put him out," says Osei. "One pod. I sat with him. He grew pears. If I had left the list alone it would have been somebody else, and I have never been able to make that help." He wipes his face with his sleeve. "There. I have put my own name at the bottom now. I have no pod to put out, so it is quite safe there."
++
++:::: people/wen.chord
++## Wen woke by mistake, and found the pod beside hers dark.
++
++define mood raw like grieving, but darker
++
++create Wen
++  a person, proper, stubborn
++  pronouns she
++  in the Gallery Two
++  mood raw
++  feels devoted to the dark pod
++  states: beside-lio, holding-on, softened, has-read, let-go
++
++  A small woman in a sleeper's white shift with a caretaker's blanket round her. She has not brushed the frost out of her hair.
++
++  goal to-the-brake, high
++    active when Wen is holding-on
++    move to the Helm
++  end goal
++
++define greetings for Wen
++  first time:
++    change Wen to holding-on when Wen is beside-lio
++    phrase wen-first
++  on return: phrase wen-again
++end greetings
++
++define conversation lio for Wen, assertive
++  about "lio", "her husband", "husband", "the dark pod", "pears", "the pear tree"
++  opens when Wen is in the Helm
++  beat: phrase wen-lio-one
++  beat: phrase wen-lio-two
++  on parting: phrase wen-lio-parked
++  on resuming: phrase wen-lio-resumed
++  conclusion:
++    change Wen to softened
++    phrase wen-lio-done
++end conversation
++
++define conversation the-brake for Wen, assertive
++  about "the brake", "the long brake", "the handle", "the voyage", "the ship", "stopping"
++  opens when Wen is has-read
++  beat: phrase wen-brake-one
++  beat: phrase wen-brake-two
++  conclusion:
++    change Wen to let-go
++    phrase wen-lets-go
++end conversation
++
++define topics for Wen
++  about "duty", "the others", "orders", "the rules", "letting go", "stop":
++    phrase wen-orders when not Wen is let-go
++    phrase wen-orders-after when Wen is let-go
++  about "osei", "the old man", "the stranger", "the list":
++    refuse when duty is fresh: wen-go-away
++    phrase wen-osei-not-yet when not Osei is confessed
++    phrase wen-osei when Osei is confessed
++  about "nell", "the hum": phrase wen-nell
++  about "wen", "herself", "surveying": phrase wen-herself
++end topics
++
++define manner for Wen
++  when Wen is raw:
++    beat "She does not look round."
++    beat "Her hand is white on the edge of the blanket."
++end manner
++
++define phrases en-US
++  wen-first:
++    "It's dark," says the woman. "Mine was lit and his is dark. I put my hand on the glass and there isn't anybody." She looks at you for the first time. "You're the caretaker. Then you can tell me where the brake is. No. I remember where it is."
++  wen-again:
++    "Still here," says Wen.
++  wen-orders:
++    "Don't tell me what I owe them," says Wen. "Nineteen hundred of them, and he was one, and look what they did with one." Her hand closes harder.
++  wen-orders-after:
++    "I know," says Wen. "I know what I owe them. I'm sitting down."
++  wen-go-away:
++    "Go away," says Wen. "Go and tell somebody else what to do."
++  wen-osei-not-yet:
++    "Somebody did it," says Wen. "Lists don't write themselves."
++  wen-osei:
++    You tell her. She is quiet for so long that the stars seem to have moved. "He sat with him?" says Wen. "All right. He sat with him. I'll want to hear that from him. Not today."
++  wen-nell:
++    "Nine years old," says Wen, and looks at the red handle, and does not say anything else.
++  wen-herself:
++    "I measure land," says Wen. "They had some they wanted measured."
++  wen-lio-one:
++    "He grew pears," says Wen. "On a hill with no soil. Everyone told him. He used to say that a pear doesn't know what everyone told it."
++  wen-lio-two:
++    "I didn't want to come," says Wen. "He did. I said, if we're going to be asleep we may as well be asleep next to each other. It was a joke. It was our whole reason."
++  wen-lio-parked:
++    "That's right," says Wen. "Talk about something else."
++  wen-lio-resumed:
++    "Lio," says Wen. She had not stopped.
++  wen-lio-done:
++    "Nobody's said his name to me but you," says Wen. She turns round. "He'd have left something. He couldn't go to the shops without leaving a note."
++  wen-wont-look:
++    "I don't want paper," says Wen.
++  wen-reads:
++    She knows the ink before she knows what it is. She reads it standing up, and then she reads it sitting down.{br}
++    "He says to look after the tree if he's late," says Wen.
++  wen-grips:
++    "Don't," says Wen. Both her hands are on the handle now.
++  wen-brake-one:
++    "If I pull it, everybody wakes up," says Wen. "I wanted that. I wanted everybody to have to look at it."
++  wen-brake-two:
++    "And then they'd be awake, and nowhere, and there'd be nineteen hundred people standing where I'm standing." She looks at the envelope. "There's a tree?"
++  wen-lets-go:
++    Wen takes her hand off the brake. It takes some time, one finger after another, as if each had to be told. "I'll sit here a bit," she says. "Then you can show me the tree."
+ 
+ :::: traits.chord
+-## Traits shared by things all over the ship.
++## A trace is something left behind by whoever is awake. Each tells you one thing about them.
+ 
+@@ -522,2 +1185,13 @@
+ 
++define condition stranger-known: the tin cup is noticed and the cut tomato is noticed and the mended glasses is noticed
++define condition stranger-unknown: not stranger-known
++
++## Knocking matters only at a door with somebody behind it.
++
++define action knocking
++  grammar
++    knock on or at the target
++  the target must be reachable
++  otherwise refuse knock-dull
++
+ define trait knockable
+@@ -532,31 +1206,44 @@
+ 
+-define action knocking
+-  grammar
+-    knock on or at the target
+-    knock on [the] door
+-  the target must be reachable
+-  otherwise refuse knock-dull
++## The hum. A room's level says how near it is to the failing pod; the caretaker remembers the last level heard.
+ 
+-define condition stranger-known: the tin cup is noticed and the cut tomato is noticed and the mended glasses is noticed
+-define condition stranger-unknown: not stranger-known
++define trait humming
++  data
++    level: number
+ 
+-define action shouting
+-  grammar
+-    shout or yell or call
+-  otherwise refuse nobody-hears
++  on the player listening
++    phrase hum-gone when hum-over
++    phrase hum-1 when hum-lives and its level is 1
++    phrase hum-2 when hum-lives and its level is 2
++    phrase hum-3 when hum-lives and its level is 3
++    phrase hum-4 when hum-lives and its level is 4
++    phrase hum-5 when hum-lives and its level is 5
++    phrase hum-louder when hum-lives and its level is 2 and the caretaker's last-level is 1
++    phrase hum-louder when hum-lives and its level is 3 and the caretaker's last-level is 1
++    phrase hum-louder when hum-lives and its level is 3 and the caretaker's last-level is 2
++    phrase hum-louder when hum-lives and its level is 4 and the caretaker's last-level is at least 1 and the caretaker's last-level is less than 4
++    phrase hum-louder when hum-lives and its level is 5 and the caretaker's last-level is at least 1 and the caretaker's last-level is less than 5
++    phrase hum-fainter when hum-lives and its level is 1 and the caretaker's last-level is more than 1
++    phrase hum-fainter when hum-lives and its level is 2 and the caretaker's last-level is more than 2
++    phrase hum-fainter when hum-lives and its level is 3 and the caretaker's last-level is more than 3
++    phrase hum-fainter when hum-lives and its level is 4 and the caretaker's last-level is more than 4
++    set the caretaker's last-level to 1 when its level is 1
++    set the caretaker's last-level to 2 when its level is 2
++    set the caretaker's last-level to 3 when its level is 3
++    set the caretaker's last-level to 4 when its level is 4
++    set the caretaker's last-level to 5 when its level is 5
++  end on
++end trait
+ 
+-define action singing
+-  grammar
+-    sing or hum
+-  otherwise refuse nobody-hears
++define condition hum-over: the middle pod is steady
++define condition hum-lives: not hum-over
+ 
+-## Every gallery is the same sort of place: cold, blue, and full of people.
++## A pod's lid is the ship's to open, never a caretaker's.
+ 
+-define trait sleeping-place
+-  on the player shouting
+-    refuse not-in-here
++define trait sleeper-pod
++  on the player opening
++    refuse lids-stay-shut
+   end on
+ 
+-  on the player singing
+-    phrase sung-to
++  on the player touching
++    phrase cold-to-touch
+   end on
+@@ -564,2 +1251,69 @@
+ 
++## A drawer of belongings under a pod. You go into one only when you know why.
++
++define trait belongings
++  on the player opening
++    refuse when no-reason-to-pry: not-without-reason
++  end on
++end trait
++
++define condition no-reason-to-pry: not the archive key was discussed
++
++## The two sound pods in Bay Nine. Opening one lets its warmth out.
++
++define trait sound-pod
++  on the player listening
++    phrase pod-quiet
++  end on
++
++  on the player opening
++    refuse when any leaking-pod: close-that-first
++  end on
++
++  after the player opening
++    phrase warmth-lost
++  end after
++
++  after the player closing
++    phrase warmth-kept
++  end after
++end trait
++
++define condition leaking-pod: it is a sound-pod and it is open
++
++## Joining the halves of the key.
++
++define action joining
++  grammar
++    join or fit the item
++    join or fit the item to or with the other
++    put the item together
++  the item must be held
++  otherwise refuse nothing-to-join
++
++define trait key-half
++  on the player joining
++    the player must have the toothed half: other-half-wanted
++    the player must have the looped half: other-half-wanted
++    remove the toothed half
++    remove the looped half
++    move the archive key to the player
++    phrase halves-meet
++  end on
++end trait
++
++## Nobody raises their voice in a gallery.
++
++define action shouting
++  grammar
++    shout or yell
++  phrase hush when the player is in the Galleries
++  phrase nobody-hears when not the player is in the Galleries
++
++define action singing
++  grammar
++    sing
++  phrase sung-to when the player is in the Galleries
++  phrase nobody-hears when not the player is in the Galleries
++
+ :::: words.chord
+@@ -574,2 +1328,96 @@
+     The door is open.
++  door-is-held:
++    You try the handle. It turns a little way, and then somebody on the other side turns it gently back.
++  hum-gone:
++    Nothing, and then more nothing. It is a very good sound.
++  hum-1:
++    There is a hum in the walls, thin as a thread.
++  hum-2:
++    There is a hum in the walls, like a wet finger on a glass.
++  hum-3:
++    There is a hum behind the racks, low enough to feel in your teeth.
++  hum-4:
++    The hum fills the crawlway. The frost shivers with it.
++  hum-5:
++    The hum is here. It comes from one of the three pods, but the bay throws it about so that you cannot say which. You would have to listen to each.
++  hum-louder:
++    It is louder here than where you last stopped to listen.
++  hum-fainter:
++    It is fainter here than where you last stopped to listen.
++  pod-quiet:
++    You put your ear to the panel. There is a slow tick, like a clock with all the time in the world.
++  middle-hums:
++    You put your ear to the panel, and take it away again. It is this one.
++  close-that-first:
++    There is a panel open already, and the warmth is going out of it. Close that first.
++  warmth-lost:
++    Inside, everything is as it should be, and warm air is pouring out of it over your hands. This is not the one, and you are spending somebody's winter. You had better close it.
++  warmth-kept:
++    The panel seals. The blue light blinks, and thinks about it, and stays blue.
++  nell-found:
++    Inside, one coil is blackened and singing. It is getting half the power it needs and it has been making up the rest by burning. Nell Achterberg, aged nine, has a week or so. The label on the coil says: [strong:TWO LOADS, FROM THE POWER ROOM.]
++  lids-stay-shut:
++    The lids are the ship's to open. There is no handle on your side.
++  cold-to-touch:
++    It is cold enough to hurt. You leave the print of your hand on the glass.
++  not-without-reason:
++    It is somebody's drawer. You do not go through a sleeper's things without knowing why.
++  nothing-to-join:
++    There is nothing for that to join to.
++  other-half-wanted:
++    One half of a key is a piece of metal. You need the other half.
++  halves-meet:
++    The two halves slide together and will not come apart again. You are holding a key.
++  hush:
++    You find that you cannot raise your voice in here.
++  lamps-are-guarded:
++    The breaker has a green wire seal on it, and a tag in square letters: [em:GARDEN LAMPS. DO NOT PUT OUT. ASK ME ABOUT THE LAMPS. GARDENER.]
++  garden-freed:
++    The breaker drops. One load, free. In the Garden the lamps stay up on what they have stored, waiting to see if you mean it.
++  somebody-lives-there:
++    You have your hand on it, and then you think of the empty decks, and of whoever is keeping a light on down there. It would be freezing by midnight.
++  heat-freed:
++    The breaker drops. One load, free. Far below you the pipes begin to tick as they cool.
++  not-forty-for-one:
++    Two loads, just like that. Forty people, old and ill, for one girl. Your hand will not do it. You find that you are glad.
++  which-pod:
++    A coupling to Bay Nine, which has three pods in it. You would want to know which one before you sent it anything.
++  nothing-to-send:
++    The lever moves like a spoon in soup. No breaker is off, so there is nothing to send.
++  lever-trips:
++    You lean on the lever. It goes halfway, shudders, and throws your arm back. One load is not enough. It wants two.
++  lever-down-already:
++    The lever is down, and it is holding.
++  lever-holds:
++    You lean on the lever. It goes halfway, shudders, and then goes all the way over and locks.
++  not-yours-to-open:
++    It is not addressed to you.
++  wen-hand-on-it:
++    Wen's hand is on it. She does not move over.
++  brake-warning:
++    You put your hand on the long brake. It would be easy. That is what frightens you, and you take your hand away again. If you did it a second time you would mean it.
++  voyage-ended:
++    You pull the brake. The ship stops for good, and it takes nine days to do it. All down the spine the lids go up. Nineteen hundred people wake in the dark between two stars, and one after another they come and ask you where they are.
++  cannot-sleep-hum:
++    You lie down and look at the lid. There is a hum in the ship. You get up again.
++  cannot-sleep-wen:
++    You lie down and look at the lid. At the other end of the ship a woman has her hand on the brake. You get up again.
++  the-watch-kept:
++    You write one page in the log. You write that the garden has a night now, and that Bay Nine is sound. You write that Wen Marchetti is awake, and has asked to stay so for a while, and is looking after a tree. You leave a line empty at the bottom, and somebody who has waited forty-one years for it signs his name there.{br}
++
++    Then you lie down, and the lid closes. The last thing you see is Osei, in your coat, putting out the light.
++  list-as-found:
++    You read up from the bottom. OYELARAN. BREY. ACHTERBERG. The last twenty lines have been rubbed out and written in again so often that the paper has gone soft. The hand is small and careful, and it is not the ship's.
++  list-with-osei:
++    You read up from the bottom. The last line says [strong:OSEI], with no pod number, in a small and careful hand. Nobody is below him.
++  list-hana:
++    VIRTANEN, HANA. Gallery One, by the door.
++  list-dov:
++    CASTELLAN, DOV. Gallery Three, by the door.
++  list-marchetti:
++    MARCHETTI, LIO, and a line through it nine years old. MARCHETTI, WEN, and beside it in pencil, crossed out: [em:no, no, wrong line].
++  list-nell:
++    ACHTERBERG, NELL. Bay Nine. She has been moved to the top, and then back, and then to the top.
++  list-osei:
++    There is no such name on it.
+   knock-dull:
+@@ -582,4 +1430,2 @@
+     Your voice goes away down the ship and does not come back.
+-  not-in-here:
+-    You find that you cannot raise your voice in here.
+   sung-to:
+--- compiler
+decks/sleepers.chord:168:3 error [parse.sequence-step] [decks/sleepers.chord] Expected `at turn <n>`, `<n> turns later`, or `when <owner> becomes <state>` to open a sequence step.
+decks/sleepers.chord:169:5 error [parse.sequence-step] [decks/sleepers.chord] Expected `at turn <n>`, `<n> turns later`, or `when <owner> becomes <state>` to open a sequence step.
+decks/sleepers.chord:170:7 error [parse.sequence-step] [decks/sleepers.chord] Expected `at turn <n>`, `<n> turns later`, or `when <owner> becomes <state>` to open a sequence step.
+decks/sleepers.chord:171:3 error [parse.sequence-step] [decks/sleepers.chord] Expected `at turn <n>`, `<n> turns later`, or `when <owner> becomes <state>` to open a sequence step.
+decks/sleepers.chord:172:5 error [parse.sequence-step] [decks/sleepers.chord] Expected `at turn <n>`, `<n> turns later`, or `when <owner> becomes <state>` to open a sequence step.
+decks/sleepers.chord:173:5 error [parse.sequence-step] [decks/sleepers.chord] Expected `at turn <n>`, `<n> turns later`, or `when <owner> becomes <state>` to open a sequence step.
+decks/sleepers.chord:174:7 error [parse.sequence-step] [decks/sleepers.chord] Expected `at turn <n>`, `<n> turns later`, or `when <owner> becomes <state>` to open a sequence step.
+decks/sleepers.chord:168:3 error [analysis.import-fragment-content] [decks/sleepers.chord] This import's fragment did not parse into complete declarations.
+decks/aft.chord:33:5 error [parse.unknown-statement] [decks/aft.chord] Unknown statement `the-night` in `on` block.
+decks/aft.chord:33:5 error [analysis.import-fragment-content] [decks/aft.chord] This import's fragment did not parse into complete declarations.
+people/osei.chord:42:23 error [parse.then-exchange] [people/osei.chord] Expected an exchange key after `then asks` — a single kebab-case word naming a `define exchange` of the same owner.
+people/osei.chord:42:23 error [analysis.import-fragment-content] [people/osei.chord] This import's fragment did not parse into complete declarations.
+traits.chord:87:56 error [analysis.dialogue-only] `was discussed` holds only inside dialogue — a row of `define topics`, `define greetings`, `define exchange`, `define initiative`, or `define conversation`, where a partner is in the frame. Outside it, record the fact where the row can see it (`change` a state or `raise` a counter in the row — a thread's `conclusion:` for `is concluded`) and test that.
+traits.chord:116:37 warning [analysis.slot-unused] `the other` is a slot of `joining` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] other`.
+people/osei.chord:52:9 error [analysis.duplicate-topic] "heat" is already declared in this table (line 52) — aliases included, a topic answers in one place.
+people/osei.chord:58:9 error [analysis.duplicate-topic] "boats" is already declared in this table (line 58) — aliases included, a topic answers in one place.
+compose: e019-the-long-sleepers.story failed the load-time gates (15 error(s))
+
+=== compile 7 — exit 0
+--- changed
+@@ -73,3 +73,3 @@
+   on the player switching_off
+-    the-night must be concluded: lamps-are-guarded
++    the gardener machine must be ready-for-night: lamps-are-guarded
+   end on
+@@ -573,6 +573,6 @@
+       Somewhere behind you the garden lamps go down, one bar at a time. It is the first night there has been in this ship for forty-one years.
+-  1 turn later
++  1 turns later
+     phrase hum-drops
+       The hum in the walls drops, and wavers, and finds a lower note.
+-  1 turn later
++  1 turns later
+     change the middle pod to steady
+@@ -775,2 +775,3 @@
+   mood calm
++  states: guarding-the-lamps, ready-for-night
+ 
+@@ -821,3 +822,5 @@
+   on resuming: phrase night-resumed
+-  conclusion: phrase night-done
++  conclusion:
++    change the gardener machine to ready-for-night
++    phrase night-done
+ end conversation
+@@ -866,2 +869,3 @@
+   mood calm
++  states: unasked, asked-for-the-key
+ 
+@@ -893,2 +897,3 @@
+     refuse when the key is fresh: marguerite-just-played
++    change Marguerite to asked-for-the-key
+     phrase marguerite-key
+@@ -980,5 +985,6 @@
+   about "the log", "the report", "reporting", "reporting him", "trust":
+-    phrase osei-asks-again when Osei is found
+-    then asks the-log when Osei is found
+-    phrase osei-log-settled when not Osei is found
++    refuse when Osei is trusting: osei-log-settled
++    refuse when Osei is confessed: osei-log-settled
++    phrase osei-asks-again
++    then asks the-log
+   about "the list", "the passenger list", "names", "the order":
+@@ -991,3 +997,3 @@
+   about "wen": phrase osei-wen
+-  about "the heat", "the heat breaker", "heat", "power":
++  about "the heat", "the heat breaker", "power":
+     phrase osei-heat-found when Osei is found
+@@ -997,3 +1003,3 @@
+   about "nell", "the hum", "bay nine": phrase osei-nell
+-  about "the boats", "paper boats", "boats": phrase osei-boats
++  about "the boats", "paper boats": phrase osei-boats
+   about "himself", "osei", "stowing away": phrase osei-himself
+@@ -1259,3 +1265,3 @@
+ 
+-define condition no-reason-to-pry: not the archive key was discussed
++define condition no-reason-to-pry: Marguerite is not asked-for-the-key
+ 
+@@ -1288,3 +1294,3 @@
+     join or fit the item
+-    join or fit the item to or with the other
++    join or fit the item to or with the partner
+     put the item together
+--- compiler
+traits.chord:116:37 warning [analysis.slot-unused] `the partner` is a slot of `joining` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] partner`.
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 8 — exit 0
+--- changed
+@@ -1297,2 +1297,3 @@
+   the item must be held
++  the partner must be held
+   otherwise refuse nothing-to-join
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 9 — exit 0
+--- changed
+@@ -590,2 +590,8 @@
+   A white room the size of a pantry, with one open pod in it and one hook for one coat. The corridor is north.
++
++  on the player sleeping
++    refuse when nell-in-danger: cannot-sleep-hum
++    refuse when wen-undecided: cannot-sleep-wen
++    win the-watch-kept
++  end on
+ 
+@@ -865,3 +871,3 @@
+ create Marguerite aka recording, recordings, voice
+-  a person, proper, unlisted
++  a person, proper, scenery
+   pronouns she
+@@ -869,2 +875,4 @@
+   mood calm
++  knows list, witnessed, certain
++  knows key, witnessed, certain
+   states: unasked, asked-for-the-key
+@@ -892,7 +900,7 @@
+   about "the list", "the passenger list", "names":
+-    refuse when the list is fresh: marguerite-just-played
+-    phrase marguerite-list-second when the list is recent
+-    phrase marguerite-list when the list is not recent
++    refuse when the list is recent: marguerite-just-played
++    phrase marguerite-list-second when the list is stale
++    phrase marguerite-list when the list is not stale
+   about "the key", "the archive key", "the archive", "halves":
+-    refuse when the key is fresh: marguerite-just-played
++    refuse when the key is recent: marguerite-just-played
+     change Marguerite to asked-for-the-key
+@@ -1079,2 +1087,3 @@
+   feels devoted to the dark pod
++  knows duty, assumed
+   states: beside-lio, holding-on, softened, has-read, let-go
+@@ -1085,2 +1094,3 @@
+     active when Wen is holding-on
++    act wen-sets-off
+     move to the Helm
+@@ -1122,3 +1132,3 @@
+   about "osei", "the old man", "the stranger", "the list":
+-    refuse when duty is fresh: wen-go-away
++    refuse when duty is recent: wen-go-away
+     phrase wen-osei-not-yet when not Osei is confessed
+@@ -1138,2 +1148,4 @@
+     "It's dark," says the woman. "Mine was lit and his is dark. I put my hand on the glass and there isn't anybody." She looks at you for the first time. "You're the caretaker. Then you can tell me where the brake is. No. I remember where it is."
++  wen-sets-off:
++    Wen gets up, with the blanket round her, and goes past you toward the after end of the ship.
+   wen-again:
+@@ -1293,18 +1305,16 @@
+   grammar
++    join or fit [the] halves
+     join or fit the item
+     join or fit the item to or with the partner
+-    put the item together
+-  the item must be held
+-  the partner must be held
+-  otherwise refuse nothing-to-join
++    put [the] halves together
++  refuse when the item is not a key-half: nothing-to-join
++  refuse when the partner is not a key-half: nothing-to-join
++  the player must have the toothed half: other-half-wanted
++  the player must have the looped half: other-half-wanted
++  remove the toothed half
++  remove the looped half
++  move the archive key to the player
++  phrase halves-meet
+ 
+ define trait key-half
+-  on the player joining
+-    the player must have the toothed half: other-half-wanted
+-    the player must have the looped half: other-half-wanted
+-    remove the toothed half
+-    remove the looped half
+-    move the archive key to the player
+-    phrase halves-meet
+-  end on
+ end trait
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 10 — exit 1
+--- changed
+@@ -167,2 +167,3 @@
+     refuse when Wen is holding-on: wen-wont-look
++    refuse when Wen is speaking-of-lio: wen-wont-look
+   end on
+@@ -180,2 +181,10 @@
+ 
++  after the player giving to the gardener machine
++    phrase gardener-takes-cutting
++  end after
++
++  after the player giving to Wen
++    phrase wen-takes-cutting
++  end after
++
+ create the Helm
+@@ -214,3 +223,3 @@
+ create the Stairhead
+-  a room
++  a room, humming with level 1
+   in the Empty Decks
+@@ -329,3 +338,3 @@
+ create the Garden
+-  a room
++  a room, humming with level 1
+   north to the Potting Room
+@@ -708,2 +717,8 @@
+ 
++  after the player giving to Osei
++    change Osei to trusting when Osei is found
++    phrase osei-takes-bread
++    remove the brown loaf
++  end after
++
+ create the tin cup aka cup
+@@ -856,2 +871,4 @@
+     "Bulbs," says the machine. "In a cold cellar. One of them is sprouting. That is bad, in a cellar."
++  gardener-takes-cutting:
++    The machine holds the twig up to each of its lamps in turn. "Forty-one years dormant," it says. "Alive." It does not go on with what it was doing for some time.
+   night-one:
+@@ -875,4 +892,2 @@
+   mood calm
+-  knows list, witnessed, certain
+-  knows key, witnessed, certain
+   states: unasked, asked-for-the-key
+@@ -900,7 +915,10 @@
+   about "the list", "the passenger list", "names":
+-    refuse when the list is recent: marguerite-just-played
+-    phrase marguerite-list-second when the list is stale
+-    phrase marguerite-list when the list is not stale
++    refuse when the list is fresh: marguerite-just-played
++    refuse when the list is recent: marguerite-list-second
++    refuse when the list is stale: marguerite-list-second
++    make Marguerite know list, told
++    phrase marguerite-list
+   about "the key", "the archive key", "the archive", "halves":
+-    refuse when the key is recent: marguerite-just-played
++    refuse when the key is fresh: marguerite-just-played
++    make Marguerite know key, told
+     change Marguerite to asked-for-the-key
+@@ -961,4 +979,2 @@
+   feels wary of the caretaker
+-  knows lio-marchetti, witnessed, certain
+-  burdened by lio-marchetti
+   states: hiding, found, trusting, confessed
+@@ -984,2 +1000,3 @@
+     change Osei to trusting
++    make Osei feel trusts toward the caretaker
+     phrase osei-believes
+@@ -1041,2 +1058,4 @@
+     "You did not say," says Osei to your back.
++  osei-takes-bread:
++    Osei takes the loaf in both hands. "This is yours," he says. "They count them." He breaks it, and holds out half to you, and for a while two people eat bread in a school. When it is gone he is no longer standing with his back to the wall.
+   osei-asks-again:
+@@ -1082,3 +1101,3 @@
+ create Wen
+-  a person, proper, stubborn
++  a person, proper, stubborn, hates-orders
+   pronouns she
+@@ -1087,4 +1106,3 @@
+   feels devoted to the dark pod
+-  knows duty, assumed
+-  states: beside-lio, holding-on, softened, has-read, let-go
++  states: beside-lio, holding-on, speaking-of-lio, softened, has-read, weighing, let-go
+ 
+@@ -1092,2 +1110,5 @@
+ 
++  phrase detail while Wen is let-go:
++    Her hands are in her lap, open.
++
+   goal to-the-brake, high
+@@ -1106,5 +1127,3 @@
+ define conversation lio for Wen, assertive
+-  about "lio", "her husband", "husband", "the dark pod", "pears", "the pear tree"
+-  opens when Wen is in the Helm
+-  beat: phrase wen-lio-one
++  opens when Wen is speaking-of-lio
+   beat: phrase wen-lio-two
+@@ -1118,5 +1137,3 @@
+ define conversation the-brake for Wen, assertive
+-  about "the brake", "the long brake", "the handle", "the voyage", "the ship", "stopping"
+-  opens when Wen is has-read
+-  beat: phrase wen-brake-one
++  opens when Wen is weighing
+   beat: phrase wen-brake-two
+@@ -1128,7 +1145,20 @@
+ define topics for Wen
+-  about "duty", "the others", "orders", "the rules", "letting go", "stop":
++  about "lio", "her husband", "husband", "the dark pod", "pears", "the pear tree":
++    refuse when the-scolding is fresh: wen-go-away
++    phrase wen-lio-one when Wen is holding-on
++    phrase wen-lio-after when not Wen is holding-on
++    change Wen to speaking-of-lio when Wen is holding-on
++  about "the brake", "the long brake", "the handle", "the voyage", "the ship", "stopping":
++    refuse when the-scolding is fresh: wen-go-away
++    refuse when Wen is weighing: wen-still-weighing
++    refuse when Wen is let-go: wen-brake-after
++    phrase wen-brake-one when Wen is has-read
++    phrase wen-grips when not Wen is has-read
++    change Wen to weighing when Wen is has-read
++  about "duty", "the others", "orders", "the rules", "the sleepers":
+     phrase wen-orders when not Wen is let-go
+     phrase wen-orders-after when Wen is let-go
++    make Wen know the-scolding, told
+   about "osei", "the old man", "the stranger", "the list":
+-    refuse when duty is recent: wen-go-away
++    refuse when the-scolding is fresh: wen-go-away
+     phrase wen-osei-not-yet when not Osei is confessed
+@@ -1139,2 +1169,19 @@
+ 
++## Giving somebody an order. Most of the ship is asleep and will not mind.
++
++define action ordering
++  grammar
++    tell or order or ask the listener to stop
++    tell or order or ask the listener to let go
++    tell or order or ask the listener to let go of [the] brake
++  the listener must be visible
++  otherwise refuse nobody-to-order
++
++define trait hates-orders
++  on the player ordering
++    make it know the-scolding, told
++    phrase wen-orders
++  end on
++end trait
++
+ define manner for Wen
+@@ -1170,2 +1217,10 @@
+     "I didn't want to come," says Wen. "He did. I said, if we're going to be asleep we may as well be asleep next to each other. It was a joke. It was our whole reason."
++  wen-lio-after:
++    "Lio," says Wen, trying it. "It's a short name. You'd think it would be easy."
++  wen-still-weighing:
++    "I'm thinking," says Wen. "Let me think."
++  wen-brake-after:
++    "It's only a handle," says Wen.
++  nobody-to-order:
++    Nobody here takes orders from a caretaker. Most of them are asleep.
+   wen-lio-parked:
+@@ -1187,2 +1242,4 @@
+     "And then they'd be awake, and nowhere, and there'd be nineteen hundred people standing where I'm standing." She looks at the envelope. "There's a tree?"
++  wen-takes-cutting:
++    "He never," says Wen. "They searched us." She laughs, and it surprises her.
+   wen-lets-go:
+--- compiler
+people/osei.chord:30:5 error [parse.make-verb] [people/osei.chord] Expected `wear`, `take off`, `know`, `remember`, `forget`, `stop remembering` or `start remembering` after the actor in the `make` statement.
+people/osei.chord:30:5 error [analysis.import-fragment-content] [people/osei.chord] This import's fragment did not parse into complete declarations.
+people/wen.chord:86:5 error [analysis.know-not-character] `make … know` names who learns — a character declared in this story, or `the player`.
+compose: e019-the-long-sleepers.story failed the load-time gates (3 error(s))
+
+=== compile 11 — exit 1
+--- changed
+(nothing)
+--- compiler
+people/osei.chord:30:5 error [parse.make-verb] [people/osei.chord] Expected `wear`, `take off`, `know`, `remember`, `forget`, `stop remembering` or `start remembering` after the actor in the `make` statement.
+people/osei.chord:30:5 error [analysis.import-fragment-content] [people/osei.chord] This import's fragment did not parse into complete declarations.
+people/wen.chord:86:5 error [analysis.know-not-character] `make … know` names who learns — a character declared in this story, or `the player`.
+compose: e019-the-long-sleepers.story failed the load-time gates (3 error(s))
+
+=== compile 12 — exit 0
+--- changed
+@@ -978,3 +978,2 @@
+   mood nervous
+-  feels wary of the caretaker
+   states: hiding, found, trusting, confessed
+@@ -1000,3 +999,2 @@
+     change Osei to trusting
+-    make Osei feel trusts toward the caretaker
+     phrase osei-believes
+@@ -1181,3 +1179,3 @@
+   on the player ordering
+-    make it know the-scolding, told
++    make Wen know the-scolding, told
+     phrase wen-orders
+@@ -1512 +1510,5 @@
+ end phrase
++
++override message going-too-dark
++  It is dark down there, and you do not know the floor. Your own breathing comes back to you from the walls.
++end override
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 13 — exit 0
+--- changed
+@@ -45,5 +45,5 @@
+   a room, humming with level 1
+-  west to the Power Room
++  west to the Power Room, audible
+   east to the Archive Lobby
+-  south to the Helm
++  south to the Helm, audible
+ 
+@@ -103,2 +103,6 @@
+   end on
++
++define sound lever-locks
++  heard from afar: Something heavy locks into place, a room or two away.
++end sound
+ 
+@@ -119,2 +123,3 @@
+     phrase lever-holds
++    play sound lever-locks
+   end on
+@@ -342,3 +347,3 @@
+ 
+-  Rows of beans and tomatoes and one pear tree in a tub, under lamps that never go down. The Potting Room is north, the Seed Store is east, and the spine is west.
++  Rows of beans and tomatoes and one pear tree in a tub. {garden-by-day}{garden-by-night} The Potting Room is north, the Seed Store is east, and the spine is west.
+ 
+@@ -357,4 +362,22 @@
+ 
+-  Bars of violet light, burning at noon.
++  Long bars, violet, bolted to the ceiling. {lamps-by-day}{lamps-by-night}
++
++define condition garden-dark: the middle pod is steadying or the middle pod is steady
++
++define phrase garden-by-day while not garden-dark
++  They stand under lamps that never go down.
++end phrase
++
++define phrase garden-by-night while garden-dark
++  The lamps are down, and in the light from the doorway the leaves have begun to droop, like people who have finally been allowed to sit.
++end phrase
++
++define phrase lamps-by-day while not garden-dark
++  It is noon under them. It has been noon for forty-one years.
++end phrase
+ 
++define phrase lamps-by-night while garden-dark
++  They tick as they cool.
++end phrase
++
+ create the bean rows aka beans, tomatoes, rows, plants
+@@ -498,3 +521,3 @@
+ 
+-  The middle of the ship. Gallery Three is west, and a violet light comes from the Garden, east. The spine runs north and south. A stair that was not meant to be used yet goes down.
++  The middle of the ship. Gallery Three is west and the Garden is east. The spine runs north and south. A stair that was not meant to be used yet goes down.
+ 
+@@ -562,2 +585,5 @@
+ 
++  phrase detail while the middle pod is steady:
++    The coil inside is grey again, and quiet.
++
+   on the player listening
+@@ -1099,3 +1125,3 @@
+ create Wen
+-  a person, proper, stubborn, hates-orders
++  a person, proper, stubborn, listener, hates-orders
+   pronouns she
+@@ -1111,2 +1137,6 @@
+ 
++  after hearing the lever-locks
++    make Wen know the-lever, witnessed
++  end after
++
+   goal to-the-brake, high
+@@ -1163,3 +1193,5 @@
+     phrase wen-osei when Osei is confessed
+-  about "nell", "the hum": phrase wen-nell
++  about "nell", "the hum":
++    phrase wen-heard-the-lever when Wen knows the-lever
++    phrase wen-nell when not Wen knows the-lever
+   about "wen", "herself", "surveying": phrase wen-herself
+@@ -1185,3 +1217,3 @@
+ define manner for Wen
+-  when Wen is raw:
++  when Wen is not let-go:
+     beat "She does not look round."
+@@ -1209,2 +1241,4 @@
+     "Nine years old," says Wen, and looks at the red handle, and does not say anything else.
++  wen-heard-the-lever:
++    "I heard a lever go over," says Wen. "And then the noise stopped. Was that her?" You say that it was. "Good," says Wen, very low.
+   wen-herself:
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 14 — exit 0
+--- changed
+@@ -1066,3 +1066,3 @@
+ define manner for Osei
+-  when Osei is nervous:
++  when Osei is found:
+     beat "He squares the corner of a book against the edge of the shelf."
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 15 — exit 0
+--- changed
+@@ -462,3 +462,15 @@
+   The spine is a long tube with a handrail, running aft. Gallery One is west and Gallery Two is east. A ladder goes up to the watch deck, and the spine goes on to the south.
++
++create the spine aka tube
++  a thing, singular, scenery
++  in the Fore Spine and the Mid Spine and the Aft Spine
+ 
++  A tube as wide as a street and as long as a village, with the ship hung round it.
++
++create the stair aka stairs
++  a thing, singular, scenery
++  in the Mid Spine and the Stairhead and the Lantern Street
++
++  The treads still have their paper on.
++
+ create the handrail aka rail
+@@ -1152,2 +1164,3 @@
+   on return: phrase wen-again
++  asked again: phrase wen-again
+ end greetings
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 16 — exit 0
+--- changed
+@@ -1033,3 +1033,11 @@
+ end greetings
++
++## If you will not raise the matter, he will.
+ 
++define initiative for Osei
++  on silence, when Osei is found:
++    phrase osei-asks-again
++    then asks the-log
++end initiative
++
+ define exchange the-log for Osei, assertive
+@@ -1148,2 +1156,7 @@
+     Her hands are in her lap, open.
++
++  on every turn while Wen is beside-lio and Wen is here
++    change Wen to holding-on
++    phrase wen-first
++  end on
+ 
+@@ -1160,7 +1173,4 @@
+ define greetings for Wen
+-  first time:
+-    change Wen to holding-on when Wen is beside-lio
+-    phrase wen-first
++  first time: phrase wen-again
+   on return: phrase wen-again
+-  asked again: phrase wen-again
+ end greetings
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)
+
+=== compile 17 — exit 0
+--- changed
+@@ -491,3 +491,3 @@
+ create the Virtanen pod aka hana, nameplate
+-  a thing, singular, scenery, sleeper-pod
++  a thing, singular, scenery, cold-glass, shut-lid
+   in the Gallery One
+@@ -515,3 +515,3 @@
+ create the dark pod aka gap, lio's pod
+-  a thing, singular, scenery, sleeper-pod
++  a thing, singular, scenery, cold-glass, shut-lid
+   in the Gallery Two
+@@ -521,3 +521,3 @@
+ create the empty pod
+-  a thing, singular, scenery, sleeper-pod
++  a thing, singular, scenery, cold-glass, shut-lid
+   in the Gallery Two
+@@ -543,3 +543,3 @@
+ create the Castellan pod aka dov, nameplate
+-  a thing, singular, scenery, sleeper-pod
++  a thing, singular, scenery, cold-glass, shut-lid
+   in the Gallery Three
+@@ -579,3 +579,3 @@
+ create the left pod aka left panel
+-  a thing, singular, scenery, openable, starts closed, sound-pod
++  a thing, singular, scenery, openable, starts closed, cold-glass, sound-pod
+   in the Bay Nine
+@@ -585,3 +585,3 @@
+ create the right pod aka right panel
+-  a thing, singular, scenery, openable, starts closed, sound-pod
++  a thing, singular, scenery, openable, starts closed, cold-glass, sound-pod
+   in the Bay Nine
+@@ -591,3 +591,3 @@
+ create the middle pod aka middle panel, nell
+-  a thing, singular, scenery, openable, starts closed
++  a thing, singular, scenery, openable, starts closed, cold-glass
+   in the Bay Nine
+@@ -1369,9 +1369,5 @@
+ 
+-## A pod's lid is the ship's to open, never a caretaker's.
++## Every pod is cold to the touch. Outside Bay Nine a pod's lid is the ship's to open, never a caretaker's.
+ 
+-define trait sleeper-pod
+-  on the player opening
+-    refuse lids-stay-shut
+-  end on
+-
++define trait cold-glass
+   on the player touching
+@@ -1381,2 +1377,8 @@
+ 
++define trait shut-lid
++  on the player opening
++    refuse lids-stay-shut
++  end on
++end trait
++
+ ## A drawer of belongings under a pod. You go into one only when you know why.
+--- compiler
+compose: Chord 4.5.0 — e019-the-long-sleepers.story is gate-clean (--check: IR not emitted)

@@ -1,0 +1,723 @@
+opening
+  + Half the town has put its savings into the Quarles mine
+  + Laboratory
+branch the coach goes
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #first-bell
+    + strikes the quarter
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #second-bell
+    + strikes the half
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #third-bell
+    + strikes the three-quarters
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #too-late
+    + goes out to the coach
+    ! coach-gone
+end branch
+branch forbidden things
+  > taste square bottle #tasted
+    + under a very nice stone
+  > smell tall bottle
+    + We do not taste reagents
+  > take square bottle
+    + until they have names
+  > ask roth about unlabelled bottles
+    + Nothing without a label
+  > ask roth about bottles
+    + Five bottles, five labels
+  > ask roth about bottles
+    + You have had my rule
+  > ask roth about tests
+    + Never the tongue
+  > ask roth about quarles
+    + arrived with help
+  > north
+    + Not yet
+end branch
+> take litmus
+> dip litmus in square bottle
+  + turns red
+> dip litmus in tall bottle
+  + turns red
+> dip litmus in ribbed bottle
+  + turns red
+> dip litmus in round bottle
+  + stays violet
+> dip litmus in squat bottle
+  + turns blue
+> put water label on round bottle
+> put ammonia label on squat bottle
+> take dropper
+> test ribbed bottle with dropper
+  + thick white cloud
+> put salt label on ribbed bottle
+> take wire
+> test square bottle with wire
+  + as bright as it went in
+> test tall bottle with wire
+  + curl of brown fume
+branch wrong labels
+  > put vitriol label on tall bottle
+  > put nitre label on square bottle #mislabelled
+    + Wrong, in 2 places
+  > examine tall bottle
+    + vitriol label
+  > take vitriol label
+  > take nitre label
+  > put nitre label on tall bottle
+  > put vitriol label on square bottle
+    + Correct, all five
+end branch
+> put nitre label on tall bottle
+> take splint
+> test square bottle with splint
+  + blackens
+> put vitriol label on square bottle #labelled
+  + Which acid goes into the flask first?
+  = Dr Roth is satisfied
+branch the question left standing
+  > say nothing
+  > wait
+  > say nitre
+    + Then it spits
+  > east
+  > west
+    + My question still stands
+  > ask roth about question
+    + Which acid goes into the flask first?
+  > say salt
+    + You may use the Fume Room
+end branch
+> say salt #examined
+  + You may use the Fume Room
+> drop litmus
+> drop dropper
+> drop wire
+> drop splint
+> east
+> south
+  + ready cut from the bar
+> examine clock
+  + some hours in hand
+branch no answer for him
+  > say nothing
+  > wait
+  > wait
+end branch
+branch a look round the house
+  > no
+  > south
+  > examine shops
+  > north
+  > up
+  > north
+  > examine notebooks
+    + SALT BEFORE NITRE
+  > south
+  > west
+  > look up acids in primer
+    + Litmus reddens
+  > look up gold in primer
+    + aqua regia
+  > look up copperas in primer
+    + brown powder
+  > east
+  > east
+  > take bun
+  > west
+  > down
+  > east
+  > examine finch
+  > ask finch about tea
+    + Is that the proof
+  > ask finch about coach
+    + It goes at five
+  > west
+  > north
+  > north
+  > north
+  > east
+  > examine coach
+  > west
+  > south
+  > west
+  > ask bertie about labels
+    + She never said not the labels
+  > ask bertie about flask
+  > ask bertie about washing
+    + It comes out how it comes out
+  > give bun to bertie
+    + a flask you can't see
+    = Bertie is bright
+end branch
+branch the easy way
+  > yes
+    + the packet is in your hand
+  > north
+  > east
+  > put packet on left pan
+  > put fifty on right pan
+  > put twenty on right pan
+  > put five on right pan
+    + dead level
+  > take packet
+  > west
+  > north
+  > down
+  > south
+  > turn on gas
+  > north
+  > up
+  > west
+  > thank bertie
+  > thank bertie
+  > west
+  > take flask
+  > east
+  > give flask to bertie
+  > wait
+  > wait
+  > wait
+    + It shines
+  > take flask
+  > east
+  > south
+  > west
+  > take ribbed bottle
+  > take tall bottle
+  > west
+  > take copperas
+  > east
+  > north
+  > pour ribbed bottle into flask
+  > pour tall bottle into flask
+  > pour packet into flask
+  > put flask on burner
+  > turn up burner
+  > turn up burner
+  > wait
+  > turn down burner
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > pour copperas into flask
+    + there is a heap of it
+  > south
+  > east
+  > east
+  > put heap on left pan
+    + dead level
+  > west
+  > south
+  > up
+  > east
+  > take cup
+  > fill cup
+  > west
+  > down
+  > east
+  > north
+  > give cup to finch
+  > tell finch about tea
+  > wait
+  > yes
+  > wait
+  > yes
+  > wait
+  > wait #fooled
+    + Mr Quarles is an honest man
+    ! finch-fooled
+end branch
+> no
+  + tries to be of use
+> ask quarles for key
+  + it is full of dust
+> ask quarles about widow pell
+  + One of many
+> flatter quarles
+  + gives you nothing
+> west
+> north
+> take certificate
+> read certificate
+  + HANNAH PELL
+> south
+> east
+branch a threat first
+  > threaten quarles #threatened
+    + his face shuts like a door
+  > ask quarles about widow pell
+    + You threatened me a moment ago
+  > ask quarles about widow pell
+    + biscuit tin
+  > ask quarles about bar
+    + Mr Quarles nods
+end branch
+> show certificate to quarles #key-given
+  + biscuit tin
+  = Mr Quarles is ashamed
+> drop certificate
+> north
+> north
+> west
+  + The labels. I know.
+branch a careless wash
+  > scold bertie
+    + He says it for some time
+  > west
+  > take flask
+  > east
+  > give flask to bertie
+  > wait
+  > wait
+  > wait #still-filmed
+    + There is still a film in it
+  > take flask
+  > east
+  > south
+  > west
+  > take ribbed bottle
+  > north
+  > pour ribbed bottle into flask #film-spoiled
+    + goes cloudy the moment it meets the film
+end branch
+> thank bertie
+> thank bertie
+> examine bertie
+  + whistling
+> west
+> take flask
+> east
+> give flask to bertie
+> wait
+> wait
+> wait
+  + It shines
+> take flask
+> east
+> east
+> take file
+> west
+> down
+> unlock door with key
+> open door
+> north
+> file bar
+  + small bright heap
+> drop file
+> drop key
+> south
+> south
+> turn on gas
+  + pipes tick
+> north
+> up
+> south
+> east
+> put filings on left pan
+> put fifty on right pan
+  + low on the left
+> put twenty on right pan
+branch too heavy
+  > put ten on right pan #overweight
+    + low on the right
+  > take ten
+    + low on the left
+end branch
+> put five on right pan #weighed
+  + dead level
+  = the brass filings is weighed
+> take filings
+> take fifty
+> take twenty
+> take five
+> drop fifty
+> drop twenty
+> drop five
+> west
+> west
+> take ribbed bottle
+> take tall bottle
+> west
+> take copperas
+> east
+> north
+branch the wrong order
+  > pour tall bottle into flask #spat
+    + Wrong way about
+  > examine flask
+  > empty flask
+    + There is a sink in the Scullery
+end branch
+> pour ribbed bottle into flask
+> pour tall bottle into flask #acid-made
+  + Aqua regia
+  = the flask is regia
+> pour filings into flask
+> pour copperas into flask
+  + not before
+> put flask on burner
+> turn up burner
+> turn up burner
+  + steady blue
+branch a roaring flame
+  > turn up burner
+    + roaring
+  > wait
+  > wait #boiled-over
+    + The flask boils over
+  > turn down burner
+  > turn down burner
+  > turn down burner
+    + The flame goes out
+  > take flask
+  > drop copperas
+  > drop ribbed bottle
+  > south
+  > east
+  > north
+  > west
+  > empty flask
+    + tap running
+  > east
+  > down
+  > north
+  > take file
+  > file bar #filed-again
+    + small bright heap
+    = the brass filings is loose
+end branch
+branch a wandering flame
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+end branch
+> wait
+> wait
+> wait
+> wait #dissolved
+  + The last bright speck goes
+  = the flask is dissolved
+> pour copperas into flask
+  + sit on a fingernail
+> south
+> east
+> east
+> put powder on left pan
+> put two on right pan
+> put one on right pan #three-grains
+  + dead level
+> examine notebook
+  + Five bottles tested and named
+  + three grains
+> west
+> south
+> up
+> east
+> take cup
+> fill cup
+> west
+> down
+> east
+> north
+  + I'm not quick
+> tell finch about aqua regia #muddled
+  + think better with some tea
+> tell finch about tea
+  + I can't seem to take anything in
+> give cup to finch
+> examine finch
+  + whoever brought the tea
+> tell finch about tea
+  + a pot of tea
+> wait
+  + I have that
+branch the mind wanders
+  > ask finch about coach
+  > south
+  > north
+    + only the hot water
+end branch
+> say nothing
+> yes
+> wait
+  + The leaves
+> go on
+> go on #convinced
+  = Magistrate Finch is convinced
+  + He puts one finger on seventy-five and one on three
+  ! finch-judges

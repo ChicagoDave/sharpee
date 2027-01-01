@@ -1,0 +1,10 @@
+{
+  "ending": "wind-and-water",
+  "puzzles": [
+    { "id": "p1", "title": "Stop the crew putting the boy over the side", "mechanism": "persuasion", "solve": "boy-safe", "wrong": ["threatened", "boy-lost"] },
+    { "id": "p2", "title": "Prove from the casks that water is being stolen", "mechanism": "counting", "solve": "five-hollow", "wrong": ["guessed", "three-hollow"] },
+    { "id": "p3", "title": "Steer for the rain by the set of the sails", "mechanism": "finding-the-way", "solve": "rain-reached", "wrong": ["in-irons"] },
+    { "id": "p4", "title": "Rig the awning and fill the breaker before the squall passes", "mechanism": "timed", "solve": "filled", "wrong": ["salted", "dry-again"] },
+    { "id": "p5", "title": "Find who has been at the casks", "mechanism": "evidence", "solve": "confession", "wrong": ["accuse-pratt", "accused-aloud"] }
+  ]
+}

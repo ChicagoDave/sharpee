@@ -1,0 +1,107 @@
+{
+  "cards": [
+    {
+      "command": "out",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns red"
+        ],
+        "states": [
+          "the signal handle is danger"
+        ]
+      },
+      "command": "turn handle",
+      "id": "579ax53k",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Two on the bell,\""
+        ]
+      },
+      "command": "enter train",
+      "id": "5lf1gerw",
+      "type": "turn"
+    },
+    {
+      "command": "push bell",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stops at Signal Fifty-One"
+        ]
+      },
+      "command": "wait",
+      "id": "4u487hum",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shining red"
+        ],
+        "states": [
+          "ines-tollary.location = signal-fifty-one"
+        ]
+      },
+      "command": "out",
+      "id": "5cgppn64",
+      "type": "turn"
+    }
+  ],
+  "id": "3x5bgh0i",
+  "ordinal": 0,
+  "parent": "1epo29rv"
+}

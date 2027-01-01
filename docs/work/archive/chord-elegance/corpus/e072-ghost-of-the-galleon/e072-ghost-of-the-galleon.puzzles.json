@@ -1,0 +1,75 @@
+{
+  "ending": "watch-relieved",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Get Old Tregear to say what he did",
+      "mechanism": "persuasion",
+      "solve": "confessed",
+      "wrong": [
+        "denied",
+        "threatened"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Relight the true beacon",
+      "mechanism": "light-and-dark",
+      "solve": "beacon-lit",
+      "wrong": [
+        "scorched"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Move the diving bell to the after hatch",
+      "mechanism": "vehicle",
+      "solve": "bell-moved",
+      "wrong": [
+        "drowned",
+        "unanswered"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Win past Sergeant Vane",
+      "mechanism": "combat",
+      "solve": "vane-beaten",
+      "wrong": [
+        "fell-to-vane"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Speak only of what the dead remember",
+      "mechanism": "a-persons-memory",
+      "solve": "word-given",
+      "wrong": [
+        "madman",
+        "deaf-to-the-word"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Relieve the watch in the old form",
+      "mechanism": "custom-and-manners",
+      "solve": "relieved",
+      "wrong": [
+        "no-word",
+        "no-glass",
+        "before-the-glass",
+        "no-bell"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "great lamp · after lighting",
+      "entry": "F20"
+    },
+    {
+      "label": "Boatswain Creed · topic the wreck",
+      "entry": "F21"
+    }
+  ]
+}

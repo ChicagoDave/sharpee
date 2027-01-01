@@ -1,0 +1,60 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "sooner you did not ask me again"
+        ]
+      },
+      "command": "ask halloran about clock",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "puts his hand over his eyes"
+        ]
+      },
+      "command": "ask halloran about clock",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I dropped it"
+        ]
+      },
+      "command": "wait",
+      "id": "46a16odo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A spring, and then a screw"
+        ]
+      },
+      "command": "go on",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "For that you ask the moon"
+        ],
+        "states": [
+          "Halloran is told"
+        ]
+      },
+      "command": "go on",
+      "id": "5gnhocv1",
+      "type": "turn"
+    }
+  ],
+  "id": "13poufvn",
+  "ordinal": 0,
+  "parent": "12wkn7re"
+}

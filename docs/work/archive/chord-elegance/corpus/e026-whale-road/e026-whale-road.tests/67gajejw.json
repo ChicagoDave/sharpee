@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "command": "look",
+      "id": "51qokhcr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5c9dpdig",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell ketil about geese",
+      "id": "15e0uzmv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "16fe9ctw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "67gajejw",
+  "ordinal": 2,
+  "parent": "4ovlhb1h"
+}

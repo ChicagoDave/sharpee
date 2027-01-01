@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "command": "x pot",
+      "id": "26jvc8ka",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "cast returning on pot",
+      "id": "60ayzcg7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pim about goose",
+      "id": "2zjm9az5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "cast returning",
+      "id": "38g9pn23",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "cast returning on pim",
+      "id": "3irken8c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1rhbe8fx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3f8itl6k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "142r8xbl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x pot",
+      "id": "yz95d5e3",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3xcf15sc",
+  "ordinal": 1,
+  "parent": "wvwj7ia6"
+}

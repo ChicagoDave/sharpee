@@ -1,0 +1,61 @@
+{
+  "ending": "house-kept",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Get a key that remembers its owner",
+      "mechanism": "key-and-lock",
+      "solve": "book-signed-card",
+      "wrong": [
+        "key-went-home",
+        "signed-without"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Send the cordial to one flat",
+      "mechanism": "machine-with-states",
+      "solve": "cordial-delivered",
+      "wrong": [
+        "wrong-flat",
+        "sent-to-achterberg",
+        "sent-to-ola"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Coax Felix back",
+      "mechanism": "transformation",
+      "solve": "felix-is-back",
+      "wrong": [
+        "grabbed"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Neutralise the Dregs",
+      "mechanism": "mixing",
+      "solve": "dregs-cured",
+      "wrong": [
+        "short-measure",
+        "poured-bleach"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Turn the tenants' meeting",
+      "mechanism": "persuasion",
+      "solve": "achterberg-withdraws",
+      "wrong": [
+        "walked-out",
+        "vote-lost-card"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "handbell · on ringing · refused meeting-already",
+      "entry": "F20"
+    }
+  ]
+}

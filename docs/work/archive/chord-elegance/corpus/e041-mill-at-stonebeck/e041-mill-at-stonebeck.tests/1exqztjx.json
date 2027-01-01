@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Be sure"
+        ]
+      },
+      "command": "tell royd about hannah",
+      "id": "27s05lrx",
+      "type": "turn"
+    },
+    {
+      "command": "no",
+      "id": "1kf31tgp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell royd about hannah",
+      "id": "1ol9wvdc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "ending": "hannah-named",
+      "id": "22owv5g3",
+      "type": "turn"
+    }
+  ],
+  "id": "1exqztjx",
+  "ordinal": 2,
+  "parent": "2koigwwb"
+}

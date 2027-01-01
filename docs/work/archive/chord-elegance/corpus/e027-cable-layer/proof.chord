@@ -1,0 +1,213 @@
+## Things the ship cannot do without. They are not to be thrown in the sea or
+## given away.
+
+define trait needed
+  on the player throwing
+    refuse when afloat: not-overboard
+  end on
+
+  on the player giving
+    refuse hold-on-to-it
+  end on
+end trait
+
+## The faulty length, and the things that point to the man who made it.
+
+create the faulty length aka length, fault, faulty cable, cable
+  a thing, singular, scenery
+
+  A yard of cable, cut out and laid on the bench. The iron wire has been parted with great care and closed again.
+
+  on the player examining
+    move the iron nail to the Joint Shop when the iron nail is hidden
+    phrase nail-found when the iron nail is hidden
+    change the iron nail to found
+  end on
+
+create the iron nail
+  a thing, singular, needed
+  states: hidden, found, laid
+
+  A cut nail three inches long, square in the shank, with a carpenter's mark under the head. No cable works ever used it. Somebody drove it.
+
+  on the player showing to Captain Orde
+    refuse when the iron nail is laid: seen-that
+    change the iron nail to laid
+    phrase orde-sees-nail
+  end on
+
+  on the player showing to Chief Whitlock
+    refuse when Chief Whitlock is convinced: whitlock-seen-it
+    change Chief Whitlock to stung when any onlooker
+    change Chief Whitlock to convinced when no onlooker
+    phrase whitlock-scorns when Chief Whitlock is stung
+    phrase whitlock-looks when Chief Whitlock is convinced
+  end on
+
+  on the player showing to Splicer Doyle
+    raise Splicer Doyle's weight by 2
+    phrase doyle-sees-nail
+  end on
+
+define condition onlooker: it is a person and it is not the junior electrician and it is not Chief Whitlock and it can see Chief Whitlock
+
+create the carpenter's book aka book, stores book
+  a thing, singular, readable, needed
+  in the Carpenter's Shop
+  states: unshown, laid
+
+  The carpenter writes down everything that leaves his shop. The last page is the one to read.
+
+  on the player reading
+    phrase book-text
+  end on
+
+  phrase book-text:
+    NAILS, THREE-INCH CUT: ONE POUND TO TOLLEY, CABLE HAND, FOR A MESS SHELF. Nobody else has drawn a nail since the ship sailed.
+
+  on the player showing to Captain Orde
+    refuse when the carpenter's book is laid: seen-that
+    raise Captain Orde's case by 1
+    change the carpenter's book to laid
+    phrase orde-sees-book
+  end on
+
+create the keg aka nail keg, keg of nails
+  a thing, singular, scenery
+  in the Carpenter's Shop
+
+  Three-inch cut nails, square in the shank, each with the carpenter's mark under the head. The keg has been opened. The carpenter's book will say for whom.
+
+create the watch bill aka bill, list
+  a thing, singular, readable, needed
+  in the Tank Head
+  states: unshown, laid
+
+  A sheet of names, ruled in ink: who was in the tank, and when.
+
+  on the player reading
+    phrase bill-text
+  end on
+
+  phrase bill-text:
+    MONDAY, MIDDLE WATCH: TOLLEY, MERROW.{br}WEDNESDAY, FORENOON WATCH: TOLLEY, HALE.{br}TODAY, MORNING WATCH: TOLLEY, STRICK.
+
+  on the player showing to Captain Orde
+    refuse when the watch bill is laid: seen-that
+    raise Captain Orde's case by 1
+    change the watch bill to laid
+    phrase orde-sees-bill
+  end on
+
+create the canvas rolls aka canvas, rolls, sails
+  a thing, plural, scenery
+  in the Sail Locker
+
+  One roll at the back does not lie flat with the rest.
+
+  on the player searching
+    refuse when the muffled mallet is found: canvas-empty
+    move the muffled mallet to the Sail Locker
+    change the muffled mallet to found
+    phrase mallet-found
+  end on
+
+create the muffled mallet aka mallet, hammer
+  a thing, singular, needed
+  states: hidden, found, laid
+
+  A wooden mallet with its head bound up in sailcloth, so that a blow makes no more noise than a cough. The cloth is dented with small square marks.
+
+  on the player showing to Captain Orde
+    refuse when the muffled mallet is laid: seen-that
+    raise Captain Orde's case by 1
+    change the muffled mallet to laid
+    phrase orde-sees-mallet
+  end on
+
+create the twist of rag aka twist, rag, doyle's nails
+  a thing, singular of twists of rag, needed
+  states: unshown, laid
+
+  Two square nails in a bit of rag, each with the day scratched on it: Monday, Wednesday.
+
+  on the player showing to Captain Orde
+    refuse when the twist of rag is laid: seen-that
+    raise Captain Orde's case by 1
+    change the twist of rag to laid
+    phrase orde-sees-twist
+  end on
+
+define trait blameless
+  on the player accusing
+    raise Captain Orde's doubts by 1
+    phrase orde-asks-proof
+  end on
+end trait
+
+define trait to-blame
+  on the player accusing
+    refuse when settled: already-named
+    the iron nail must be laid: orde-wants-nail
+    refuse when thin-case: orde-wants-more
+    change the story to named
+    change Tolley to owned-up
+    phrase tolley-owns-up
+  end on
+end trait
+
+define condition settled: named or spliced
+define condition thin-case: Captain Orde's case is less than 2
+
+define action accusing
+  grammar
+    accuse or name or blame the suspect
+  the suspect must be remembered
+  the player must see Captain Orde: nobody-to-tell
+  otherwise refuse accuse-a-thing
+
+define phrases en-US
+  not-overboard:
+    The sea has had enough from this ship already. You keep hold of it.
+  hold-on-to-it:
+    That is yours to look after for now. You could show it instead.
+  nail-found:
+    You bend back the iron wire, strand by strand. Under it, through the gum and hard against the copper, is the head of an iron nail. You work it loose, and it rolls on the bench.
+  seen-that:
+    "I have seen that," says the captain.
+  orde-sees-nail:
+    Captain Orde turns the nail over twice. "This was driven," he says. "In my ship." It is a moment before he goes on. "Bring me two things more that point to the same man, and then give me his name. I'll not have a man condemned on one nail."
+  orde-sees-book:
+    He reads the carpenter's line and puts his finger under it. "A pound of nails for a shelf," he says.
+  orde-sees-bill:
+    He reads the three watches down, and then he reads them again. "One man in all three," he says.
+  orde-sees-mallet:
+    He hits the rail with the mallet. It makes hardly any sound. He gives it back to you as though it were dirty.
+  orde-sees-twist:
+    He unwraps the rag. "Three nails, then. And Doyle knew." He folds it up again. "I'll speak to Doyle myself. He has done right in the end."
+  whitlock-scorns:
+    You hold out the nail. The Chief does not look at it. He looks at who else is looking. "Bad workmanship," he says loudly, "is what comes of buying cable by the ton. Take your rubbish away." His ears are red. "I shall be in the cabin," he says, "writing to the makers."
+  whitlock-looks:
+    There is nobody here but the two of you. The Chief takes the nail and carries it to the light. He is quiet for a long time. "I have written those people six letters," he says at last. "They made a good cable. Go and find who did this. And, junior, that was well seen."
+  whitlock-seen-it:
+    "I know what it is," says the Chief. "Show the captain."
+  doyle-sees-nail:
+    Doyle looks at the nail and then at the bench, and wipes his hands, which are clean. "That's a nail," he says. He does not ask where you found it.
+  canvas-empty:
+    There is only canvas in there now.
+  mallet-found:
+    You put your arm down behind the last roll and touch wood. It is a mallet, and somebody has muffled the head of it.
+  orde-asks-proof:
+    "On what proof?" says the captain. You have none, and he lets you stand there and know it. "A man's name is not a thing to throw about," he says.
+  orde-wants-nail:
+    "For what?" says the captain. "I have seen no harm done yet. If you have found something in that cable, show it to me."
+  orde-wants-more:
+    "It may be so," says the captain. "Put two things in front of me beside that nail, and I'll hear his name. Not before."
+  already-named:
+    "That's done," says the captain.
+  nobody-to-tell:
+    That is a thing to say to the captain, and he is not here.
+  accuse-a-thing:
+    "I can put a man in irons," says the captain. "I cannot do much with that."
+  tolley-owns-up:
+    You say the name. The captain sends for him, and nobody speaks until he comes.{br}{br}Tolley looks at what you have brought. "Yes," he says. "That's me." He does not raise his voice. "I was in the Harrier Bay when she stayed out to finish. October. We finished, too. Eleven men went over the side in one night, and there was a dinner for the directors. I thought, if this one kept failing, she'd have to turn for home while the weather held."{br}{br}The captain takes his time. "You might have come to me," he says. "We turn for home on the last day of September, cable or no cable. It is in my orders, because I wrote it there." Tolley sits down on the deck. "Go to your berth," says the captain, not unkindly.{br}{br}Then he turns to you. "Now mend my cable. Take the gig and bring in the messenger line from the buoy. Melt your compound. When you have both, ask me about stopping, and I will hold her for you as long as I dare."

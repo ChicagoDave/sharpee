@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "By midsummer the ditches have cracked"
+        ]
+      },
+      "command": "south",
+      "ending": "went-home",
+      "id": "zo3igojg",
+      "type": "turn"
+    }
+  ],
+  "id": "13ev399h",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "They can leave me that"
+        ]
+      },
+      "command": "take spade",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "enough to sweep round"
+        ]
+      },
+      "command": "give compass to mabel",
+      "id": "3a0g8hca",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open dresser",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take dog",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "53oxx7o0",
+  "ordinal": 0,
+  "parent": "5485uy07"
+}

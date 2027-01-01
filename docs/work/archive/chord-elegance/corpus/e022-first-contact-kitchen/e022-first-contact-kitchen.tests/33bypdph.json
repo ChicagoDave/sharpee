@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "forty thousand residents"
+        ]
+      },
+      "command": "e",
+      "id": "68gqptqw",
+      "type": "turn"
+    },
+    {
+      "command": "take honey",
+      "id": "67lp6k9c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no idea what it says"
+        ]
+      },
+      "command": "taste honey",
+      "id": "2qghtab1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "having a meeting"
+        ]
+      },
+      "command": "x bees",
+      "id": "1svblybt",
+      "type": "turn"
+    }
+  ],
+  "id": "33bypdph",
+  "ordinal": 1,
+  "parent": "1qb4frgc"
+}

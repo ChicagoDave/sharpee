@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a crimped edge"
+        ]
+      },
+      "command": "examine print",
+      "id": "1zphbu3t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "locked"
+        ]
+      },
+      "command": "open bottom gate",
+      "id": "13c84da9",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open middle gate",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "close middle gate",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open yard gate",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1ljwqsmj",
+  "ordinal": 0,
+  "parent": "2ebo8y42"
+}

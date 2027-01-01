@@ -1,0 +1,30 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "raises one finger"
+        ]
+      },
+      "command": "warn vas",
+      "id": "56qr8s6t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Now we can talk"
+        ],
+        "states": [
+          "Teodor Vas is free"
+        ]
+      },
+      "command": "start clock",
+      "id": "1qd23xuk",
+      "type": "turn"
+    }
+  ],
+  "id": "4fz9dz1m",
+  "ordinal": 0,
+  "parent": "bhmn6z4f"
+}

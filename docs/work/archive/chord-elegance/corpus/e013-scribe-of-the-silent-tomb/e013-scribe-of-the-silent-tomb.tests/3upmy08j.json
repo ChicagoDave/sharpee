@@ -1,0 +1,108 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "his face is shut"
+        ],
+        "states": [
+          "Merneb is insulted"
+        ]
+      },
+      "command": "ask merneb about the grain",
+      "id": "3u4xsot3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "he is listening"
+        ],
+        "states": [
+          "Merneb is guarding"
+        ]
+      },
+      "command": "praise merneb",
+      "id": "58f5r5f1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "draws in his legs"
+        ],
+        "states": [
+          "Merneb is softened"
+        ]
+      },
+      "command": "praise merneb",
+      "id": "c76bodru",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tell them who gave it to you"
+        ]
+      },
+      "command": "ask merneb about salt",
+      "id": "31wa1xlr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Too many children"
+        ]
+      },
+      "command": "ask merneb about huy",
+      "id": "6rqe36n2",
+      "type": "turn"
+    },
+    {
+      "command": "give firepot to merneb",
+      "id": "5yvzy2v1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5rukl11t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "9bkm6x21",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5zmp8jqp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3qsxaykn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "355l52iq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5lcwj5zv",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3upmy08j",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

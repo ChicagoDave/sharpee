@@ -1,0 +1,13 @@
+{
+  "cards": [
+    {
+      "command": "touch edge",
+      "id": "14j9upde",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "47lkbfqt",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "a bench worn"
+        ]
+      },
+      "command": "east",
+      "id": "3nd3f9uf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You did not see the stone"
+        ]
+      },
+      "command": "north",
+      "id": "1y9j86k5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "SURVEYOR"
+        ]
+      },
+      "command": "x stone",
+      "id": "66ars2l3",
+      "type": "turn"
+    }
+  ],
+  "id": "1hcib608",
+  "ordinal": 1,
+  "parent": "d4r5vyxl"
+}

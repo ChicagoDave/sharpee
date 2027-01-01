@@ -1,0 +1,285 @@
+opening
+  + the queen's oath
+> look
+> listen #gate-listen
+  + Tell them we are not at home
+> south #outside
+  + Another
+branch went home
+  > south #went-home
+    + By midsummer the ditches have cracked
+    ! went-home
+end branch
+> north
+> north
+> listen
+> east
+> open trunk
+branch never reads the orders
+  > west
+  > north
+  > east
+  > take sentence
+  > west
+  > north
+  > say sentence
+    + small bronze ear
+  > north
+  > west
+  > north
+  > ask vesper about promises
+  > say secret #no-secret
+    + You don't know one
+end branch
+> read instructions #know-secret
+  + There is no army
+  = the sealed instructions is known
+> take casket
+> west
+> west
+> take honey cake
+> east
+> north
+> talk to ninian
+> ask ninian about vesper #wary
+  + Not to strangers
+> ask ninian about door
+> ask ninian about echoes
+> give honey cake to ninian #ninian-won
+  + brought up properly
+> talk to ninian
+> ask ninian about vesper
+> ask ninian about secrets
+> ask ninian about nursery
+> ask ninian about ice
+> ask ninian about himself
+> ask ninian about cheese
+> listen
+  + your own voice
+> north
+> open door #door-shut
+  + All its ears are cocked
+> north
+> south
+> east
+> examine robes
+> listen
+> take sentence #hold-sentence
+  + You had better
+branch speaks too soon
+  > west
+  > ask ninian about queen #sentence-slips
+    + flies
+  > east
+  > look
+    + a passing sentence
+end branch
+branch lets it go in the hall
+  > west
+  > drop sentence #sentence-home
+    + flies back where it came from
+end branch
+branch gives it away
+  > west
+  > give sentence to ninian
+    + only a voice
+end branch
+> examine sentence
+> west
+> north
+> let go of sentence #door-opens
+  + Every small bronze ear
+  = the listening door is open
+> north #mirror-court
+  + three hundred years
+> listen
+> north
+> look
+> bow to queen
+> talk to queen
+> listen #voice-stays
+  + your own voice
+> ask queen about oath
+> ask queen about promises
+> ask queen about silence
+> listen
+> queen, follow me
+> ask queen to follow me
+> order queen #affront
+  + hand's breadth
+  = the queen is offended
+> invite queen
+> bow to queen #mended
+  + The matter is closed
+> invite queen #elsewhere
+  + looks through you
+> east
+> up
+> take top
+> listen
+> take promise
+> down
+> west
+> give top to queen #queen-warm
+  + her thumb goes to the worn place
+  = the queen is warmed
+> invite queen
+> look
+> south
+> south
+> south
+> south
+> west
+> down
+branch shutter shut
+  > drop promise #not-cold
+    + not bitter enough
+end branch
+> open shutter
+> examine shutter
+> drop promise #bead-made
+  + drop into your palm
+  = small-bead.location = ambassador
+> up
+> east
+> north
+> north
+> north
+> west
+> north
+> listen
+> listen to jars
+> talk to vesper
+> give casket to vesper #no-things
+  + I don't collect things
+> ask vesper about promises #price
+  + never once been said aloud
+branch walks away
+  > south
+  > north
+  > say secret
+  > ask vesper about promises
+  > say secret
+  > tell vesper about secret
+end branch
+> say secret #traded
+  + a green glass bead
+  = Lord Vesper is paid
+> ask vesper about promises
+> ask vesper about queen
+> up
+> down
+> south
+> west
+> listen
+> east
+> south
+> listen
+> north
+> down
+> listen
+> up
+> east
+> east
+> listen
+> search moth #no-seam
+  + it is not one for the eyes
+> search heron
+> north
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z #keeper-comes
+  + begins to sweep
+> ask keeper for bell #bell-lent
+  + It's not a word
+  = handbell.location = ambassador
+branch keeper hears
+  > ring bell
+  > throw small bead at keeper
+  > break small bead
+  > listen
+end branch
+> ask keeper about words #keeper-refuses
+  + A word belongs to whoever said it
+> ask keeper about rooms
+> ring bell #bell-answer
+  + does not come back at all
+> look behind moth #still-found
+  + painted wool
+  = the moth hanging is drawn
+> east
+> ring bell #bell-elsewhere
+  + comes back from every wall
+> listen
+> up
+> listen
+> down
+> west
+> north
+> ring bell
+> listen
+> take grey bead
+> south
+> south
+> listen
+> examine frame
+> put grey bead in frame #grey-first
+  + What is?
+> put green bead on frame #green-first
+  + not the start of anything
+  = the oath frame is bare
+> put small bead in frame #first-bead
+  + and waits
+> take small bead
+> put green bead in frame
+> put grey bead in frame #oath-made
+  + It is an oath, whole
+  = the oath frame is entire
+> examine oath
+branch sold
+  > north
+  > west
+  > west
+  > north
+  > up
+  > give oath to vesper
+  > ask vesper about oath
+    + your embassy is over
+  > say yes #sold
+    + from under a stopper
+    ! oath-sold
+end branch
+> north
+> west
+> north
+> listen #voice-swept
+  - your own voice
+> give oath to queen #throne-refusal
+  + looks up at the grille
+> look
+> invite queen #she-comes
+  + takes your arm
+  = the queen is coming
+> south
+> look
+> give oath to queen
+> east
+> north
+> look
+> give oath to queen #sworn
+  + There I am
+  ! oath-spoken

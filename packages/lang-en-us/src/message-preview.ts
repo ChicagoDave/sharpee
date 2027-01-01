@@ -90,6 +90,7 @@ const SAMPLES: { readonly [K in MessageVariableKind]: Readonly<Record<string, st
   },
   list: {
     devices: listOf('and', thing('radio')), items: listOf('and', LAMP, KEY), options: listOf('or', thing('brass lamp', { articleType: 'definite' }), thing('iron lamp', { articleType: 'definite' })),
+    kinds: listOf('or', words('places'), words('things'), words('people')),
     sources: listOf('and', thing('brook', { articleType: 'definite' }), thing('garden tap', { articleType: 'definite' })),
     values: listOf('or', words('low'), words('medium'), words('high')),
   },

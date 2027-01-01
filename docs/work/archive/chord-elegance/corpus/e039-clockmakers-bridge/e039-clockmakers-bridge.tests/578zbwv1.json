@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Or it may be the damp"
+        ]
+      },
+      "command": "talk to sallow",
+      "id": "2tmt9kx2",
+      "type": "turn"
+    }
+  ],
+  "id": "578zbwv1",
+  "ordinal": 3,
+  "parent": "3ri129n3"
+}

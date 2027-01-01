@@ -42,6 +42,7 @@ import { CombatantTrait } from './combatant/combatantTrait.js';
 import { EquippedTrait } from './equipped/equippedTrait.js';
 import { EnterableTrait } from './enterable/enterableTrait.js';
 import { CharacterModelTrait } from './character-model/characterModelTrait.js';
+import { MemoryTrait } from './memory/memoryTrait.js';
 
 // Export as namespace for easy access
 export const Traits = {
@@ -77,6 +78,7 @@ export const Traits = {
   EquippedTrait,
   EnterableTrait,
   CharacterModelTrait,
+  MemoryTrait,
 } as const;
 
 // Also export types for convenience
@@ -113,6 +115,7 @@ export type {
   EquippedTrait,
   EnterableTrait,
   CharacterModelTrait,
+  MemoryTrait,
 };
 
 // Export a union type of all traits
@@ -148,7 +151,8 @@ export type AnyTrait =
   | CombatantTrait
   | EquippedTrait
   | EnterableTrait
-  | CharacterModelTrait;
+  | CharacterModelTrait
+  | MemoryTrait;
 
 // Type guards for each trait
 export function isActorTrait(trait: any): trait is ActorTrait {

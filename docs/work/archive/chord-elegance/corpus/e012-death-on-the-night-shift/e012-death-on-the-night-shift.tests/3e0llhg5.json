@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "command": "turn on mixer",
+      "id": "7luhvysq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull lever",
+      "id": "s2s4zhms",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push red button",
+      "id": "2gl0ps4f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set lever to middle",
+      "id": "1fwclxot",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in the middle"
+        ]
+      },
+      "command": "x lever",
+      "id": "5bqw1d9m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "motor hums"
+        ]
+      },
+      "command": "push green button",
+      "id": "2edf0bsk",
+      "type": "turn"
+    },
+    {
+      "command": "x lever",
+      "id": "o9xoqk75",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "accuse mixer",
+      "id": "3wjotj56",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "compare mixer with lever",
+      "id": "6b6p5ine",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3e0llhg5",
+  "ordinal": 1,
+  "parent": "13poufvn"
+}

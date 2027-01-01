@@ -1,0 +1,131 @@
+{
+  "ending": "no-more-fares",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Twice round the bank before the hotel",
+      "mechanism": "vehicle",
+      "solve": "hotel",
+      "wrong": [
+        "too-soon"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Find the professor's street from what he remembers",
+      "mechanism": "a-persons-memory",
+      "solve": "home",
+      "wrong": [
+        "wrong-house"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Get the truth out of a hungry boy",
+      "mechanism": "conscience",
+      "solve": "told",
+      "wrong": [
+        "just-a-cello"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Lay the three things out on the table",
+      "mechanism": "evidence",
+      "solve": "evidence",
+      "wrong": [
+        "one-thing"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Pass one cello case off as another",
+      "mechanism": "disguise",
+      "solve": "swapped",
+      "wrong": [
+        "no-label",
+        "heavy"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Be outside the bank at the right minute",
+      "mechanism": "timed",
+      "solve": "half-past-one",
+      "wrong": [
+        "too-early",
+        "never-there"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "Sal \u00b7 on asking",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic the woman in green",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic professor lindqvist",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic wilf",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic constable pugh",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic dot",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic the centre",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic the hill",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic the docks",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic the front",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic the trams",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic the weather",
+      "entry": "F22"
+    },
+    {
+      "label": "Sal \u00b7 topic herself",
+      "entry": "F22"
+    },
+    {
+      "label": "woman in green \u00b7 topic the hotel",
+      "entry": "F22"
+    },
+    {
+      "label": "woman in green \u00b7 topic the bank",
+      "entry": "F22"
+    },
+    {
+      "label": "woman in green \u00b7 topic her name",
+      "entry": "F22"
+    },
+    {
+      "label": "woman in green \u00b7 topic the weather",
+      "entry": "F22"
+    }
+  ]
+}

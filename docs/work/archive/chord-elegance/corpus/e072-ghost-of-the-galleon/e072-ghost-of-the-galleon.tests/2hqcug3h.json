@@ -1,0 +1,172 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Nobody goes in there, boarder"
+        ]
+      },
+      "command": "east",
+      "id": "5rlw5s3u",
+      "type": "turn"
+    },
+    {
+      "command": "ask vane about his orders",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You land a solid blow on Sergeant Vane"
+        ]
+      },
+      "command": "attack vane",
+      "id": "s9lfvv3g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Fairly beaten"
+        ],
+        "states": [
+          "Sergeant Vane is stood-down"
+        ]
+      },
+      "command": "attack vane",
+      "id": "qc2jktf4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "beaten once, and fairly"
+        ]
+      },
+      "command": "attack vane",
+      "id": "4ktg8wkq",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask vane about his orders",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "attack vane",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine chests",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take clapper",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock cabin door with cabin key",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open cabin door",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "CANDLEMAS"
+        ]
+      },
+      "command": "read log",
+      "id": "31utsarn",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the Pencarrow light is burning"
+        ]
+      },
+      "command": "up",
+      "id": "3uew2h4h",
+      "type": "turn"
+    },
+    {
+      "command": "examine creed",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2hqcug3h",
+  "ordinal": 0,
+  "parent": "4yntdjgq"
+}

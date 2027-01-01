@@ -1,0 +1,81 @@
+{
+  "ending": "five-seats-filled",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Buy Brite's piece politely",
+      "mechanism": "exchange",
+      "solve": "green-bought",
+      "wrong": [
+        "crown-refused"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Bring Ansgar and Brite to the same table",
+      "mechanism": "persuasion",
+      "solve": "same-table",
+      "wrong": [
+        "ansgar-wont",
+        "brite-wont"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Find the piece Colm hid from himself",
+      "mechanism": "hidden-thing",
+      "solve": "blue-found",
+      "wrong": [
+        "case-refused",
+        "bed-searched"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Bring Dagny true news",
+      "mechanism": "persuasion",
+      "solve": "dagny-gives",
+      "wrong": [
+        "dagny-lie"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Lay the pieces in the order of birth",
+      "mechanism": "ordering",
+      "solve": "five-are-one",
+      "wrong": [
+        "lines-cross"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Walk the stair the finished map draws",
+      "mechanism": "finding-the-way",
+      "solve": "stair-walked",
+      "wrong": [
+        "stair-turns-round",
+        "wrong-turn"
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "Open the gate with the split key",
+      "mechanism": "key-and-lock",
+      "solve": "gate-unlocked",
+      "wrong": [
+        "gate-locked"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "parapet · after putting",
+      "entry": "F25"
+    },
+    {
+      "label": "tracing lamp · after putting",
+      "entry": "F25"
+    }
+  ]
+}

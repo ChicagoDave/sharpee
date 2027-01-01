@@ -1,0 +1,14 @@
+{
+  "ending": "supper-shared",
+  "puzzles": [
+    { "id": "p1", "title": "Learn what each flavour says", "mechanism": "learned-then-used", "solve": "salt-read", "wrong": ["cannot-read"] },
+    { "id": "p2", "title": "Cook the dish that says We were afraid", "mechanism": "mixing", "solve": "cooked-broth", "wrong": ["cooked-wrong"] },
+    { "id": "p3", "title": "Get Hobart to taste it first", "mechanism": "persuasion", "solve": "hobart-tastes", "wrong": ["barred", "hobart-no", "ordered"] },
+    { "id": "p4", "title": "Serve the courses in the order of a peace offer", "mechanism": "ordering", "solve": "supper", "wrong": ["too-soon"] },
+    { "id": "p5", "title": "Trade for the lume", "mechanism": "trade", "solve": "traded", "wrong": ["rust-refuses"] },
+    { "id": "p6", "title": "Settle the ambassador and get his pass", "mechanism": "mood", "solve": "lund-calm", "wrong": ["lund-worse", "no-pass"] }
+  ],
+  "derivedFailures": [
+    { "label": "lume jar · on adding · refused word-not-known", "entry": "F30" }
+  ]
+}

@@ -1,0 +1,325 @@
+## The basement: boiler, cages, valves, and the cistern under them all.
+
+create the Basement
+  a region
+
+  after the player entering
+    phrase basement-smell
+  end after
+
+create the Basement Passage
+  a room
+  in the Basement
+  west to the Boiler Room
+  east to the Storage Cages
+  north to the Valve Room through the valve room door
+
+  A brick passage under a ceiling of pipes. The boiler room is west and the storage cages are east. North is a steel door marked VALVES. The stairs go up to the hall.
+
+create the pipes aka pipe
+  a thing, plural, scenery
+  in the Basement
+
+  Lead, brass and something greenish. They run from every flat to every other flat, which explains a good deal.
+
+create the valve room door aka steel door
+  a door, singular, lockable with the master key, starts locked
+
+  Grey steel, with a keyhole that looks at you.
+
+create the Boiler Room
+  a room
+  in the Basement
+
+  The boiler fills most of the room and mutters. A brass drain cock sticks out of the main pipe at waist height. The passage is east.
+
+create the boiler
+  a thing, singular, scenery
+  in the Boiler Room
+
+  Cast iron, about the size of a hippopotamus, and with the same expression.
+
+create the drain cock aka cock, brass handle, handle
+  a thing, singular, scenery
+  in the Boiler Room
+
+  A brass handle on the main pipe, for letting the pressure down. It is worn bright: Mr Pell must have pulled it often.
+
+  on the player pulling, turning, opening
+    phrase cock-settled when the Dregs is settled
+    phrase cock-lowest when the Dregs is climbing and the Dregs's level is 0
+    phrase cock-drops when the Dregs is climbing and the Dregs's level is at least 1
+    lower the Dregs's level by 1 when the Dregs is climbing
+    set the Dregs's pressure to 0
+  end on
+
+create the bucket aka zinc bucket, pail, mixture
+  a container, singular, pourable, tools-of-the-trade
+  in the Boiler Room
+
+  A zinc bucket with a good handle and no holes.
+
+  phrase detail while mixture-is-right:
+    The mixture turns slowly by itself, and smells of a clean kitchen.
+
+## What the soda, the honey and the bleach turn into. The jar and the boxes stay full.
+
+define trait dissolved
+  on the player taking
+    refuse too-wet-to-take
+  end on
+end trait
+
+create the white froth aka froth
+  a thing, singular, dissolved
+
+  Washing soda, scouring away at nothing in particular.
+
+create the golden swirl aka swirl
+  a thing, singular, dissolved
+
+  Honey, going round and round.
+
+create the yellow smoke aka smoke
+  a thing, singular, dissolved
+
+  Bleach, looking for something to quarrel with.
+
+define condition mixture-is-right: the white froth is in the bucket and the golden swirl is in the bucket and the white feather is in the bucket and the yellow smoke is not in the bucket
+
+define condition poured-bleach: the player is in the Old Cistern and the yellow smoke is in the bucket and the Dregs is climbing
+
+define condition poured-right: the player is in the Old Cistern and mixture-is-right and the Dregs is climbing
+
+define condition poured-short: the player is in the Old Cistern and not mixture-is-right and the yellow smoke is not in the bucket and the Dregs is climbing
+
+## Pouring belongs to the bucket. Nothing else in the building needs emptying.
+
+remove from action emptying
+  empty the target
+
+define action pouring
+  grammar
+    pour the target
+    empty the target
+    pour or tip out the target
+    pour or tip the target out
+    pour or empty the target in or into or down [the] dregs or cistern or water or drain or sink
+  the target must be reachable
+  otherwise refuse nothing-to-pour
+
+define trait pourable
+  on the player pouring
+    refuse when bucket-is-empty: bucket-empty
+    phrase poured-away when not the player is in the Old Cistern
+    phrase dregs-settle when poured-right
+    phrase dregs-fed when poured-short
+    phrase poured-into-clean when the player is in the Old Cistern and the Dregs is settled
+    raise the Dregs's level by 1 when poured-short
+    kill the player bleach-death when poured-bleach
+    change the Dregs to settled when poured-right
+    move the white froth offstage
+    move the golden swirl offstage
+    move the yellow smoke offstage
+    move the white feather to Felix when the white feather is in the bucket
+  end on
+end trait
+
+define condition bucket-is-empty: the white froth is not in the bucket and the golden swirl is not in the bucket and the yellow smoke is not in the bucket and the white feather is not in the bucket
+
+create the Storage Cages
+  a room
+  in the Basement
+
+  Five wire cages, one for each flat, and a sixth marked CARETAKER that has no lock and very little in it. The passage is west.
+
+create the cages aka cage, wire
+  a thing, plural, scenery
+  in the Storage Cages
+
+  Flat 2's cage is swept. Flat 5's has eleven padlocks and nothing inside.
+
+create the peg
+  a supporter, singular, scenery
+  in the Storage Cages
+
+  A wooden peg in the caretaker's cage.
+
+create the brown coat aka coat, pocket, old coat
+  a container, singular, wearable, tools-of-the-trade
+  on the peg
+
+  A brown warehouse coat with A. PELL stitched over the pocket. It smells of pipe tobacco and brass polish.
+
+create the twist of corn aka corn, twist, birdseed, maize
+  a thing, singular of twists of corn
+  in the brown coat
+
+  A paper twist of cracked corn. Mr Pell seems to have been on good terms with pigeons.
+
+  on the player giving
+    refuse when Felix is not here: corn-is-for-birds
+    refuse when meeting: corn-is-for-birds
+  end on
+
+create the Valve Room
+  a room
+  in the Basement
+  down to the Old Cistern
+
+  Every pipe in the building comes to this room to be told where to go. On a board are a lever, a wheel and a small red valve, with a painted diagram above them. Rungs go down through a hatch. The door is south.
+
+create the diagram aka board, painted diagram
+  a thing, singular, scenery, readable with text "WEST, LOWER: Flat 1. EAST, LOWER: Flat 2. WEST, UPPER: Flat 3. EAST, UPPER: Flat 4. RETURN OPEN: straight down, whatever the rest say."
+  in the Valve Room
+
+  FROM THE BATH, FLAT 1, it says at the bottom, and then the paint divides. The lever chooses the side of the house, west or east. The wheel chooses the storey, lower or upper. West and lower is Flat 1 itself; east and lower is Flat 2; west and upper is Flat 3; east and upper is Flat 4. The little red valve is marked RETURN: open, it takes everything straight down to the cistern, whatever the others say.
+
+create the lever
+  a thing, singular, scenery, settable
+  in the Valve Room
+  states, reversible: east, west
+
+  A long iron lever, for west or east.
+
+  phrase detail while the lever is east:
+    It points east.
+
+  phrase detail while the lever is west:
+    It points west.
+
+  on the player setting to west
+    change the lever to west
+    phrase lever-goes-west
+  end on
+
+  on the player setting to east
+    change the lever to east
+    phrase lever-goes-east
+  end on
+
+  on the player pulling, pushing, turning
+    phrase lever-wants-telling
+  end on
+
+create the wheel
+  a thing, singular, scenery, settable
+  in the Valve Room
+  states, reversible: lower, upper
+
+  An iron wheel, for the lower storey or the upper.
+
+  phrase detail while the wheel is lower:
+    It is set to lower.
+
+  phrase detail while the wheel is upper:
+    It is set to upper.
+
+  on the player setting to lower
+    change the wheel to lower
+    phrase wheel-goes-lower
+  end on
+
+  on the player setting to upper
+    change the wheel to upper
+    phrase wheel-goes-upper
+  end on
+
+  on the player pulling, pushing, turning
+    phrase wheel-wants-telling
+  end on
+
+create the red valve aka valve, return, return valve, little red valve
+  a thing, singular, scenery, openable, starts open
+  in the Valve Room
+
+  Small, red, and marked RETURN.
+
+  phrase detail while the red valve is open:
+    It is open.
+
+  phrase detail while the red valve is closed:
+    It is shut.
+
+create the rungs aka hatch
+  a thing, plural, scenery
+  in the Valve Room
+
+  Iron rungs, going down into the dark and the smell.
+
+create the Old Cistern
+  a room
+  in the Basement
+
+  A vaulted brick tank as old as the house, with a ledge round it wide enough to stand on. Rungs lead back up to the valves.
+
+## The climb. The pressure builds for sixty turns, and then the Dregs take a floor.
+
+define condition dregs-surge: the Dregs is climbing and the Dregs's pressure is at least 60
+
+create the Dregs aka dreg, thing, grey thing, water, sludge
+  a thing, plural of dreg, scenery
+  in the Old Cistern
+  states: climbing, settled
+  counter pressure
+  counter level between 0 and 4
+
+  Eighty years of spells that did not quite work.
+
+  phrase detail while the Dregs is climbing:
+    They have gone grey and thick and grown opinions.
+
+  phrase detail while the Dregs is settled:
+    Now they are only water, very clear, with the whole vault upside down in it.
+
+  on the player touching
+    refuse when the Dregs is settled: dregs-only-water
+    first time
+      phrase dregs-warn
+    second time
+      kill the player damp-patch
+  end on
+
+define phrases en-US
+  cock-settled:
+    The drain cock lets out a cupful of perfectly clean water.
+  cock-lowest:
+    You pull the handle. A gurgle, a sulk, and nothing more: the Dregs are as low as they go. It should be a while before they try the stairs again.
+  cock-drops:
+    You pull the handle. Overhead, something loses its grip on the inside of a pipe and slides down a whole floor, complaining.
+  nothing-to-pour:
+    There is nothing in that to pour out.
+  bucket-empty:
+    There is nothing in the bucket to pour.
+  corn-is-for-birds:
+    You think better of it. It is for somebody with a beak.
+  too-wet-to-take:
+    It runs through your fingers. If you want it out of the bucket, you will have to empty the bucket.
+  poured-into-clean:
+    You rinse the bucket out in the clean water. Nothing objects.
+  poured-away:
+    You tip the bucket out down the nearest drain, and rinse it. You can start again.
+  dregs-settle:
+    You pour. The mixture goes into the grey without a splash. For a moment, nothing happens. Then eighty years of unfinished spells let out one long breath, like somebody putting down shopping, and the grey goes out of the water from the edges in. You can see the bottom. All the way up the building, the pipes begin to tick like ordinary pipes.
+  dregs-fed:
+    You pour. The Dregs swallow it, and you hear it go down. It was not the right mixture, but it was a meal. They heave up a floor's worth in the pipes, looking for more. The bucket is empty again, at least.
+  bleach-death:
+    You pour. The Dregs were a little sad and a little lonely, and now they are furious as well. A yellow cloud comes up out of the cistern with a great many voices in it. The last thing you read is the label. NOT WITH ANYTHING, it says. EVER.
+  dregs-only-water:
+    It is cold, clean water, and it does nothing at all.
+  dregs-warn:
+    You put a finger out. The grey leans up to meet it, and for a moment you cannot remember which of you is the caretaker. You snatch your hand back. Doing that twice would be a great mistake.
+  damp-patch:
+    You put your hand in, and the Dregs, who have been lonely for eighty years, take it. The next caretaker will notice a damp patch on the cistern wall, about your height, that no paint will cover.
+  lever-wants-telling:
+    It wobbles, and waits to be told which way. You could set the lever to west, or set it to east.
+  wheel-wants-telling:
+    It turns under your hand and will not stop anywhere by itself. You could set the wheel to lower, or set it to upper.
+  wheel-goes-lower:
+    The wheel comes round to lower.
+  wheel-goes-upper:
+    The wheel comes round to upper.
+  lever-goes-west:
+    The lever goes over to the west with a clank.
+  lever-goes-east:
+    The lever goes over to the east with a clank.

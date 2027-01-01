@@ -1,0 +1,15 @@
+{
+  "ending": "house-is-yours",
+  "puzzles": [
+    { "id": "p1", "title": "Work out who each rhyme describes, and pin it under the right frame", "mechanism": "learned-then-used", "solve": "red-pinned", "wrong": ["guessed", "wrong-frame", "wrong-face"] },
+    { "id": "p2", "title": "Open Bertram's trunk with the key among his medals", "mechanism": "key-and-lock", "solve": "trunk-open", "wrong": ["trunk-locked"] },
+    { "id": "p3", "title": "Send Bertram away from his medal board", "mechanism": "distraction", "solve": "bertram-sent", "wrong": ["wrist"] },
+    { "id": "p4", "title": "Find the loose board Lottie knows about", "mechanism": "learned-then-used", "solve": "board-open", "wrong": ["no-secret-board"] },
+    { "id": "p5", "title": "Jog Silas's memory with the wick trimmer", "mechanism": "a-persons-memory", "solve": "silas-told", "wrong": ["wrong-object"] },
+    { "id": "p6", "title": "Ring the gong once for each country Ida lived in", "mechanism": "counting", "solve": "gong-rung", "wrong": ["rang-three"] },
+    { "id": "p7", "title": "Set the hatbox to the summer Ida was happiest", "mechanism": "combination", "solve": "right-year", "wrong": ["wrong-year"] }
+  ],
+  "derivedFailures": [
+    { "label": "Cousin Bertram · topic boathouse · refused bertram-busy", "entry": "F25" }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Then you may stay"
+        ],
+        "states": [
+          "Clemence Hart is friendly"
+        ]
+      },
+      "command": "no",
+      "id": "dhv3besw",
+      "type": "turn"
+    },
+    {
+      "command": "ask clemence about soda",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one small light, very low"
+        ]
+      },
+      "command": "ask clemence about stone",
+      "id": "5153rjmr",
+      "type": "turn"
+    },
+    {
+      "command": "ask clemence about dunmore",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The soda LAST"
+        ]
+      },
+      "command": "x recipe card",
+      "id": "27bm8twh",
+      "type": "turn"
+    },
+    {
+      "command": "develop plate",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take plate",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You could pour it"
+        ]
+      },
+      "command": "put soda in dish",
+      "id": "59egrqes",
+      "type": "turn"
+    },
+    {
+      "command": "pour water into dish",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pour sulphite into dish",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pour pyro into dish",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "colour of weak tea"
+        ],
+        "states": [
+          "the dish is ready"
+        ]
+      },
+      "command": "pour soda into dish",
+      "id": "4fzf3cbs",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "64yw3t8d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the swallow's tail"
+        ]
+      },
+      "command": "x print",
+      "id": "2cmzlph8",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "camp bed"
+        ]
+      },
+      "command": "south",
+      "id": "3glo9ign",
+      "type": "turn"
+    },
+    {
+      "command": "x photographs",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "oibuxak1",
+  "ordinal": 0,
+  "parent": "4p0no7x3"
+}

@@ -1,0 +1,15 @@
+(* A small grammar with two faults: `placement` is used and never defined,
+   and `orphan` is defined and nothing uses it. *)
+story-file  = { declaration } ;
+declaration = create | define-phrase ;
+create      = "create" name NL >>> { statement | placement } ;  (* a ; in a comment *)
+define-phrase = "define" "phrase" WORD NL ;
+statement   = "phrase" WORD NL
+            | "win" [ predicate ] NL
+            | media ;
+media       = "play" ( "sound" | "music" ) WORD NL
+            | "clear" NL ;
+predicate   = "is" name | "can" ( "see" | "reach" | "hear" ) name ;
+orphan      = WORD predicate ;
+name        = [ "the" ] WORD ;
+WORD        = letter { letter | "'" | "-" } ;

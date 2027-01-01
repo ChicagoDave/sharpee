@@ -1,0 +1,28 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You had forgotten the noise of the water",
+          "Tilde"
+        ]
+      },
+      "command": "north",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Say good morning to her"
+        ]
+      },
+      "command": "ask tilde about brite",
+      "id": "2nia6cez",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

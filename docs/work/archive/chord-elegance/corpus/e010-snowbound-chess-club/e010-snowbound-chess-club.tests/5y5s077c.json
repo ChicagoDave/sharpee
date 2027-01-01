@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "1ktvyiu2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the round begins on time"
+        ]
+      },
+      "command": "accuse okafor",
+      "ending": "wrong-mate",
+      "id": "401swrx6",
+      "type": "turn"
+    }
+  ],
+  "id": "5y5s077c",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

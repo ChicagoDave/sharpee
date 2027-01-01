@@ -1,0 +1,70 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "and I shall come back round it early."
+        ],
+        "states": [
+          "Constable Pugh is convinced"
+        ]
+      },
+      "command": "ask pugh about robbery",
+      "id": "66ovdiws",
+      "type": "turn"
+    },
+    {
+      "command": "x sign",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "fresh oil"
+        ]
+      },
+      "command": "x grating",
+      "id": "1py64r4a",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter cab",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Booking for you by name"
+        ]
+      },
+      "command": "sleep",
+      "id": "1061ncvl",
+      "type": "turn"
+    }
+  ],
+  "id": "4ovlhb1h",
+  "ordinal": 0,
+  "parent": "3ta7m7sc"
+}

@@ -1,0 +1,42 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nothing turns"
+        ],
+        "notContains": [
+          "screaming, which is worse"
+        ],
+        "states": [
+          "the story is stopped"
+        ]
+      },
+      "command": "pull lever",
+      "ending": "joss-saved",
+      "id": "mdd58xi1",
+      "type": "turn"
+    }
+  ],
+  "id": "2ge23czn",
+  "ordinal": 0,
+  "parent": "cykvpcqb"
+}

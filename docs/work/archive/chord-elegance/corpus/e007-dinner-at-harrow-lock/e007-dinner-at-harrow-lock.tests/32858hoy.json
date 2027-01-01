@@ -1,0 +1,79 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northwest",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x board",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "LINEN"
+        ]
+      },
+      "command": "read book",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "command": "southeast",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there was nobody there to take it to"
+        ],
+        "states": [
+          "Nan Tockett is heard"
+        ]
+      },
+      "command": "ask nan about the evening",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What of it"
+        ],
+        "states": [
+          "the yellow oilskin is presumed"
+        ]
+      },
+      "command": "show photograph to rook",
+      "id": "1s8c3l0o",
+      "type": "turn"
+    }
+  ],
+  "id": "32858hoy",
+  "ordinal": 0,
+  "parent": "2tps4x3c"
+}

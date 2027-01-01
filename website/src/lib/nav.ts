@@ -128,6 +128,7 @@ export const NAV: NavSection[] = [
           { title: 'Principles', href: '/chord/guide/characters-and-conversation/principles' },
           { title: 'Mood', href: '/chord/guide/characters-and-conversation/mood' },
           { title: 'Feelings & knowledge', href: '/chord/guide/characters-and-conversation/feelings-and-knowledge' },
+          { title: 'Memory', href: '/chord/guide/characters-and-conversation/memory' },
           { title: 'Goals', href: '/chord/guide/characters-and-conversation/goals' },
           { title: 'Influence & face-acts', href: '/chord/guide/characters-and-conversation/influence-and-face-acts' },
           { title: 'Conscience', href: '/chord/guide/characters-and-conversation/conscience' },

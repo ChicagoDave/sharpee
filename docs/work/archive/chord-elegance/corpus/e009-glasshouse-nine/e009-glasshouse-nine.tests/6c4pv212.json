@@ -1,0 +1,133 @@
+{
+  "cards": [
+    {
+      "command": "turn off torch",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "smells of ponds"
+        ]
+      },
+      "command": "examine cardigan",
+      "id": "4793dhbb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the right cuff burns yellow"
+        ],
+        "states": [
+          "the dinner jacket is glowing"
+        ]
+      },
+      "command": "examine dinner jacket",
+      "id": "oyf692zb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "100"
+        ]
+      },
+      "command": "score",
+      "id": "15qchj52",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1kdaumts",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lionel comes"
+        ]
+      },
+      "command": "wait",
+      "id": "66mm10fw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "they are never late"
+        ]
+      },
+      "command": "accuse lionel",
+      "ending": "nine-answered",
+      "id": "4s0j59or",
+      "type": "turn"
+    }
+  ],
+  "id": "6c4pv212",
+  "ordinal": 0,
+  "parent": "3qf6m887"
+}

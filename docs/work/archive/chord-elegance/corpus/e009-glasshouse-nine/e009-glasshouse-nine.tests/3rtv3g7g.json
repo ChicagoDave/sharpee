@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "5975nrcj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "begins to hiss"
+        ]
+      },
+      "command": "set misters to sulphur",
+      "id": "1v789dji",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody goes in there and comes out"
+        ]
+      },
+      "command": "east",
+      "id": "671dwb20",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "24daaelq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set misters to full",
+      "id": "2pagsmte",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set misters to sulphur",
+      "id": "15vunekf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "57am5xbo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not a house that lets you hold your breath"
+        ]
+      },
+      "command": "north",
+      "ending": "sulphur-death",
+      "id": "1bxy2ej0",
+      "type": "turn"
+    }
+  ],
+  "id": "3rtv3g7g",
+  "ordinal": 1,
+  "parent": "d4r5vyxl"
+}

@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "keep it lit until all five"
+        ]
+      },
+      "command": "ask dagny about lamp",
+      "id": "5kec70f9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He meant for the week"
+        ]
+      },
+      "command": "go on",
+      "id": "4mobok46",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5jtdxm3d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask dagny about map",
+      "id": "4rsty0tt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "31481jbj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "o1teprob",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4wh35ku6",
+  "ordinal": 1,
+  "parent": "1sds09es"
+}

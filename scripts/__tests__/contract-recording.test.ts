@@ -62,7 +62,7 @@ describe('the contract, held to what the engine gives', () => {
       run([join(REPO_ROOT, 'node_modules/vitest/vitest.mjs'), 'run', '--config', join(SUPPORT, 'suite-config.mts')], join(REPO_ROOT, 'packages', name), { CONTRACT_RECORDING: folder, ...env });
     [runs.chain, runs.stdlib, runs['story-loader']] = await Promise.all([
       run(['-r', join(SUPPORT, 'preload.cjs'), join(REPO_ROOT, 'dist/cli/sharpee.js'), '--test', '--chain', ...chain], REPO_ROOT, { CONTRACT_RECORDING: folder }),
-      suite('stdlib', { CONTRACT_WATCH: 'events', CONTRACT_SKIP: '**/witness-system.test.ts' }),
+      suite('stdlib', { CONTRACT_WATCH: 'events' }),
       suite('story-loader', { CONTRACT_WATCH: 'prints' }),
     ]);
     for (const file of readdirSync(folder)) mergeRecording(recording, JSON.parse(readFileSync(join(folder, file), 'utf8')) as Recording);

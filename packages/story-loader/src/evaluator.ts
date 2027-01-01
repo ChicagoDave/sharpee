@@ -32,6 +32,7 @@ import {
   LightSourceBehavior,
   LockableBehavior,
   PresenceBehavior,
+  RecallBehavior,
   RoomBehavior,
   type DirectionType,
   MOOD_AXES,
@@ -507,6 +508,15 @@ export class Evaluator {
         const subject = ctx.world.getEntity(this.entityValue(cond.subject, ctx));
         const object = ctx.world.getEntity(this.entityValue(cond.object, ctx));
         return raw(subject !== undefined && object !== undefined && HearingBehavior.canHear(subject, object, ctx.world));
+      }
+      case 'remembers':
+      case 'has-seen':
+      case 'has-examined': {
+        // ADR-418 A2: held now, and for the last two, how it came about.
+        const person = ctx.world.getEntity(this.entityValue(cond.subject, ctx))!;
+        const subjectId = this.entityValue(cond.object, ctx);
+        if (cond.pred === 'remembers') return raw(RecallBehavior.recall(person, subjectId, ctx.world) === 'held');
+        return raw(RecallBehavior.hasMark(person, subjectId, cond.pred === 'has-seen' ? 'seen' : 'examined', ctx.world));
       }
     }
   }

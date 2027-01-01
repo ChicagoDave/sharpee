@@ -1,0 +1,53 @@
+{
+  "ending": "the-watch-kept",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Find who is living in the empty decks",
+      "mechanism": "evidence",
+      "solve": "osei-found",
+      "wrong": [
+        "held-breath"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Open the archive with the key two sleepers hold",
+      "mechanism": "key-and-lock",
+      "solve": "archive-unlocked",
+      "wrong": [
+        "one-half",
+        "prying"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Talk Wen out of ending the voyage",
+      "mechanism": "persuasion",
+      "solve": "wen-lets-go",
+      "wrong": [
+        "too-soon",
+        "ordered"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Follow the hum to the failing pod",
+      "mechanism": "sound",
+      "solve": "nell-found",
+      "wrong": [
+        "wrong-pod"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Free two loads so that one pod is not lost",
+      "mechanism": "machine-with-states",
+      "solve": "nell-safe",
+      "wrong": [
+        "trips",
+        "not-forty"
+      ]
+    }
+  ]
+}

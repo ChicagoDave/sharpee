@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "nothing to"
+        ],
+        "states": [
+          "the hole is whistling"
+        ]
+      },
+      "command": "seal hole",
+      "id": "3cj9t5dk",
+      "type": "turn"
+    }
+  ],
+  "id": "4bn4e3zz",
+  "ordinal": 2,
+  "parent": "i1gv2oke"
+}

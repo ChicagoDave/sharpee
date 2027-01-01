@@ -1,0 +1,101 @@
+{
+  "cards": [
+    {
+      "command": "examine board",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take peel",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask magda about the loft",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "when you've got all of it"
+        ]
+      },
+      "command": "accuse magda",
+      "id": "4ga339lz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bring it out on to your arm"
+        ],
+        "states": [
+          "the tray of tins is baked"
+        ]
+      },
+      "command": "draw tins",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine len",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You take Len's apron"
+        ]
+      },
+      "command": "take len's apron",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "command": "take cobs",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put cobs in oven",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wind the bell"
+        ],
+        "states": [
+          "the oven is baking"
+        ]
+      },
+      "command": "put cobs in oven",
+      "id": "65fxsutn",
+      "type": "turn"
+    }
+  ],
+  "id": "3mnbhhk0",
+  "ordinal": 0,
+  "parent": "1s4tu2kp"
+}

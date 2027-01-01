@@ -1,0 +1,32 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "qozoteeo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5f4d89vh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You could make a guess"
+        ],
+        "states": [
+          "the red card is puzzling"
+        ]
+      },
+      "command": "pin red card under oak frame",
+      "id": "1bf1t0jr",
+      "type": "turn"
+    }
+  ],
+  "id": "3wyetvgk",
+  "ordinal": 1,
+  "parent": "3jescwx7"
+}

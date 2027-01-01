@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "On what proof?"
+        ]
+      },
+      "command": "accuse doyle",
+      "id": "27xqv0uc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have seen no harm done yet"
+        ]
+      },
+      "command": "accuse tolley",
+      "id": "19r0isbn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tell me what is wrong with it first"
+        ]
+      },
+      "command": "ask captain about stopping",
+      "id": "5hcwb98s",
+      "type": "turn"
+    },
+    {
+      "command": "talk to captain",
+      "id": "4bfi1xwk",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3v8ho4ia",
+  "ordinal": 1,
+  "parent": "ys0tl5j1"
+}

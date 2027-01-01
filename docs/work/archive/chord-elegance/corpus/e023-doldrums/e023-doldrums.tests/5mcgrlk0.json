@@ -1,0 +1,64 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You have not helped him"
+        ]
+      },
+      "command": "threaten pratt",
+      "id": "1evc5mvl",
+      "type": "turn"
+    },
+    {
+      "command": "show log to pratt",
+      "id": "6stfwqwj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "upxa24jw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3cq5ynr9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4ojgw7um",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "78wnsr03",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "wosmmook",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is a small splash"
+        ]
+      },
+      "command": "z",
+      "ending": "boy-overboard",
+      "id": "35o090lr",
+      "type": "turn"
+    }
+  ],
+  "id": "5mcgrlk0",
+  "ordinal": 1,
+  "parent": "137pkmc0"
+}

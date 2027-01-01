@@ -1,0 +1,310 @@
+opening
+  + one flat line
+> look
+  + Gatehouse
+branch the gate
+  > south
+    + stays locked until six
+  > read shift log
+    + all quiet
+end branch
+branch dozing through the night
+  > sleep
+    + past three
+    = the flower bed is small-hours
+  > north
+  > north
+  > examine flower bed
+    + pale as a struck match
+  > south
+  > south
+  > sleep
+    + past five
+  > sleep
+    + a boat at the gate
+    ! taken-at-six
+end branch
+> take torch
+> north
+> west
+  + Founder's Lodge
+  + Lionel Carrow
+> talk to lionel
+  + Still at your post
+> ask lionel about key
+  + Keys are your department
+> thank lionel
+  + One does what one can
+> ask lionel about key
+  + Opens every door in the garden
+branch insulting lionel
+  > insult lionel
+    + another word to you
+  > ask lionel about key
+    + nothing to say to me
+  > praise lionel
+  > ask lionel about key
+    + Even hers
+end branch
+> accuse lionel #too-soon
+  + On what grounds
+branch once more too soon
+  > accuse lionel
+    + Still short of something
+end branch
+> east
+> east
+> east
+> talk to tamsin
+  + Is it unlocked yet
+> ask tamsin about tea
+  + sweet, for shock
+  = flask.location = harker
+> ask tamsin about tea
+  + no more where that came from
+> west
+> west
+> north
+> north
+> north
+> north
+> unlock glass door with guard keys
+> open glass door
+> north
+  + Warm Aisle
+> examine vanda
+  + leaning hard towards the glass
+> examine queen
+  + with its back to the glass
+> push vanda #wrong-pot
+  + clean pale ring
+branch lifting the queen
+  > take queen
+    + too heavy
+end branch
+> turn queen #queen-turned
+  + brown with dried blood
+  = the queen of the night is shifted
+> north
+  + I say good evening to her
+> examine coat
+  + soaked through
+> read notebook
+  + dining pavilion
+> take small key
+> take press
+> open press
+> examine sheet #sheet-unread
+  + somebody who knows when flowers open
+  = the pressed sheet is puzzling
+> south
+> south
+> unlock steel door with small key
+> open steel door
+> west
+> set clock to ten #guessing
+  + I would be guessing
+> push button #dips
+  + drops like a stone
+  = the chart is damning
+> east
+> south
+> west
+> ask sato about light
+  + I do not discuss the house
+> show press to sato
+  + reads the flowers as I would read a clock
+> ask sato about light
+  + from the warm end to the cool end
+> ask sato about voss
+  + better botanist
+> wait
+> wait
+> ask sato about lionel
+  + a kind of furniture
+branch accusing sato
+  > accuse sato
+    + believed
+    ! wrong-name
+end branch
+> east
+> south
+> south
+> examine brass plate
+  + QUEEN OF THE NIGHT, ten
+> examine sheet #sheet-read
+  + ten o'clock
+  = the pressed sheet is timed
+> north
+> north
+> north
+> west
+> set clock to ten
+  + ten
+> close vents
+> set misters to gentle
+> push button #too-dry
+  + drops like a stone
+> set misters to full
+> push button #needle-flat
+  + It does not move
+  = the chart is worthless
+> examine chart
+  + with the door wide open
+> east
+  + I can hear the misters running
+branch into the sulphur
+  > west
+  > set misters to sulphur
+    + begins to hiss
+  > east
+    + Nobody goes in there and comes out
+  > west
+  > set misters to full
+  > set misters to sulphur
+  > east
+  > north #sulphured
+    + not a house that lets you hold your breath
+    ! sulphur-death
+end branch
+> south
+> south
+> south
+> east
+  + Palm House
+> read palm
+  + 1887
+> up
+> down
+> north
+> read fern
+  + 1921
+> south
+branch the long way round
+  > east
+    + things with spines
+  > north
+    + bays of compost
+  > west
+    + Clay pots in towers
+  > west
+    + Night Garden
+end branch
+> talk to bea
+> ask bea about sunday #bea-frightened
+  + so sorry
+> give flask to bea
+  = Bea Nolan is soothed
+> ask bea about sunday
+  + right up to full
+> ask bea about voss
+  + with a cloth
+> west
+> west
+  + Science Corridor
+> look at notices
+  + BULB REPORTED
+> south
+  + pressed plants
+> north
+> north
+  + Priya
+> talk to priya
+> ask priya about log
+  + Do you think I did it
+branch saying yes
+  > yes
+    + nothing to say
+  > ask priya about log
+    + Do you think I did it
+  > no
+    + Oldest in the garden first
+  > ask priya about log
+    + Only say it again first
+end branch
+> no
+  + Oldest in the garden first
+  = priya is trusting
+> ask priya about promise
+  + I don't break promises
+> ask priya about promise
+  + delete a line from the log
+> take ultraviolet lamp
+branch lionel leans on priya
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+    + Lionel comes
+  > ask priya about log
+    + Priya looks at Lionel
+  > no
+    + Priya looks at Lionel
+  > ask priya about promise
+    + Priya looks at Lionel
+end branch
+> south
+> west
+> type queen of the night #wrong-order
+  + NOT IN THAT ORDER
+> type fan palm
+  = the terminal is one-name
+> type blue vanda #false-trail
+  + NOT IN THAT ORDER
+  = the terminal is locked-out
+> type banana
+  + NO SUCH PLANT
+> type fan palm
+  + draws a line under the name
+> examine terminal
+  + One name has been taken
+> type staghorn fern
+  = the terminal is two-names
+> type queen of the night #log-open
+  + KEY: FOUNDER
+  = the terminal is unlocked
+> type fan palm
+  + do not want to be the one who closes it
+> east
+> down
+  + pitch dark
+> turn on torch
+> turn on ultraviolet lamp
+> examine dinner jacket #washed-out
+  + L. CARROW
+  = the dinner jacket is plain-cloth
+branch the jacket in a lit room
+  > take dinner jacket
+  > turn off torch
+  > up
+  > examine dinner jacket
+    + L. CARROW
+    - burns yellow
+end branch
+> turn off torch
+> examine cardigan
+  + smells of ponds
+> examine dinner jacket #pollen
+  + the right cuff burns yellow
+  = the dinner jacket is glowing
+> score
+  + 100
+> up
+> east
+> south
+> west
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+  + Lionel comes
+> accuse lionel
+  + they are never late
+  ! nine-answered

@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine silas",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only listening"
+        ]
+      },
+      "command": "wake silas",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Things go out of my head"
+        ]
+      },
+      "command": "talk to silas",
+      "id": "2ztcb8bc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The one with the opinions"
+        ]
+      },
+      "command": "win",
+      "id": "2twkgnnf",
+      "type": "turn"
+    }
+  ],
+  "id": "1uv3n0ez",
+  "ordinal": 0,
+  "parent": "543ogd8g"
+}

@@ -25,7 +25,7 @@ ADR-210 (Chord), ADR-222 (Chord as elegance oracle), ADR-239 (topic tables)
 **Prior art review**: `docs/work/archive/adr-310/prior-art.md` — Short's IF Theory Reader
 chapter, Ryan & Mateas on *Talk of the Town*, McCoy et al. on Comme il Faut,
 Eve on TADS 3 conversation, and Versu via Short's own account. D14–D16 below are
-its findings folded in.
+its findings folded in. **Replaced in part by ADR-423** (accepted 2026-12-31, session 7a10ea; not built yet, so Chord 4.5.0 still works as this record says): D3, for `feels` and for a mood or a feeling changed with nobody named (changes 30 and 31); D4, for its Chord forms, while the platform code stays (change 36); and D8, for the steps of a goal and what stops it (change 32).
 
 ---
 

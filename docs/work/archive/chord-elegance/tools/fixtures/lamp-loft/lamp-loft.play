@@ -1,0 +1,14 @@
+opening
+  + A cobbled yard
+> take lamp
+  + Taken
+branch lit in the yard
+  > light lamp #windy
+    + The wind takes the flame
+end branch
+> go up
+> drop lamp
+> light lamp #lit
+  + yellow light
+  = the lamp is lit
+  ! loft-lit

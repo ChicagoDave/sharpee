@@ -1,0 +1,95 @@
+## The house has a voice of its own, and it changes when the pipes are cured.
+
+define phrasebook quiet-house while the Dregs is settled
+  pipes-on-the-ground-floor, cycling:
+    The pipes tick, cooling. It is only water.
+  or
+    Somewhere a tap runs, and stops when it is asked to.
+
+  pipes-in-the-basement:
+    Water goes by overhead, minding its own business.
+
+  pipes-on-the-first-floor:
+    The first-floor pipes hum a tune with hardly any menace in it.
+
+  pipes-on-the-second-floor:
+    The second-floor pipes gurgle politely.
+
+  pipes-on-the-top-floor:
+    The top-floor pipes are perfectly silent, and seem proud of it.
+
+  basement-smell:
+    The basement smells of brick.
+end phrasebook
+
+define phrasebook troubled-house
+  pipes-on-the-ground-floor, cycling:
+    The letterboxes rattle as something goes past inside the wall.
+  or
+    A pipe behind the plaster says a word it should not know.
+
+  pipes-in-the-basement, cycling:
+    The pipes overhead swallow.
+  or
+    Something under the floor turns over, like a sleeper.
+
+  pipes-on-the-first-floor:
+    A cough comes out of the first-floor pipes, and then a second one, answering it.
+
+  pipes-on-the-second-floor:
+    The second-floor radiator taps out half a tune, and waits.
+
+  pipes-on-the-top-floor:
+    High in the wall, the pipes hold their breath.
+
+  basement-smell:
+    The basement smells of cold soup and old promises.
+end phrasebook
+
+## What people call you, before and after the book is signed.
+
+define phrasebook proper-caretaker while the master key is yours
+  dragomir-hello, stopping:
+    "So, the caretaker!" says Mrs Dragomir, and shakes your hand with a wet one. "You are thin. Never mind. I brew: tonics, cordials. If you want something, you ask me, and I ask you why."
+  or
+    "You again. Good. Mind the steam."
+
+  achterberg-hello:
+    "Ah, the caretaker," says Mr Achterberg, as if reading it off a label. "I should not unpack. The building is to be sold."
+
+  felix-talks:
+    "Hello," says Felix. "Is it going all right? Being the caretaker? Sorry. You can ask me things. I might answer."
+
+  ola-hello, stopping:
+    "Hello," says Ola, and holds out an inky hand. "I'm Ola, I'm nine, and you're the caretaker. There. Now we can talk about things. I expect it's the Dregs."
+  or
+    "Hello again," says Ola. "You don't have to do the whole thing every time."
+
+  hasp-hello, stopping:
+    "Come in, come in. The door said you were the caretaker," says Miss Hasp. "It likes your hands."
+  or
+    "One moment," says Miss Hasp to a padlock. "Yes, dear?"
+end phrasebook
+
+define phrasebook new-caretaker
+  dragomir-hello, stopping:
+    "So, the new caretaker!" says Mrs Dragomir, and shakes your hand with a wet one. "You are thin. Never mind. I brew: tonics, cordials. If you want something, you ask me, and I ask you why."
+  or
+    "You again. Good. Mind the steam."
+
+  achterberg-hello:
+    "Ah, the new caretaker," says Mr Achterberg, as if reading it off a label. "I should not unpack. The building is to be sold."
+
+  felix-talks:
+    "Hello," says Felix. "Is it going all right? Being the new caretaker? Sorry. You can ask me things. I might answer."
+
+  ola-hello, stopping:
+    "Hello," says Ola, and holds out an inky hand. "I'm Ola, I'm nine, and you're the new caretaker. There. Now we can talk about things. I expect it's the Dregs."
+  or
+    "Hello again," says Ola. "You don't have to do the whole thing every time."
+
+  hasp-hello, stopping:
+    "Come in, come in. The door said you were the new caretaker," says Miss Hasp. "It likes your hands."
+  or
+    "One moment," says Miss Hasp to a padlock. "Yes, dear?"
+end phrasebook

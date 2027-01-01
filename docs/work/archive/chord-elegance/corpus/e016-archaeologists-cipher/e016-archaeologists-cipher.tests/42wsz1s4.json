@@ -1,0 +1,76 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You draw, sir. I read."
+        ],
+        "states": [
+          "Professor Aldous Wick is offended"
+        ]
+      },
+      "command": "tell wick about forgery",
+      "id": "1qxvpqlo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "near the telegram"
+        ]
+      },
+      "command": "x wick",
+      "id": "3gcbukgp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "moustache settles"
+        ],
+        "states": [
+          "Professor Aldous Wick is courteous"
+        ]
+      },
+      "command": "praise wick",
+      "id": "1taf1mef",
+      "type": "turn"
+    },
+    {
+      "command": "tell wick about forgery",
+      "id": "2dwna2k0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "moustache settles"
+        ]
+      },
+      "command": "sorry",
+      "id": "1i7m8ujs",
+      "type": "turn"
+    },
+    {
+      "command": "tell wick about forgery",
+      "id": "37qsrvgw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "very funny letter"
+        ]
+      },
+      "command": "tell wick about swallow",
+      "ending": "telegram-sent",
+      "id": "32cj2x4t",
+      "type": "turn"
+    }
+  ],
+  "id": "42wsz1s4",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

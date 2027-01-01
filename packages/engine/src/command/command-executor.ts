@@ -142,7 +142,7 @@ function syntheticParsed(request: ActorCommand): IParsedCommand {
  * read back when the failure is rendered (ADR-385 D5).
  */
 interface ValidationFailure extends Error {
-  validation?: { listItem?: boolean; searchText?: string };
+  validation?: { listItem?: boolean; searchText?: string; messageId?: string };
   /** The story loader's LoadError flag: a rule's own diagnostic (GH #345) */
   storyRule?: boolean;
 }
@@ -804,7 +804,7 @@ export class CommandExecutor {
         type: 'command.failed',
         timestamp: Date.now(),
         entities: {},
-        data: { reason: error.message, input, ...(storyRule ? { storyRule: true } : {}), ...(phrase ? { phrase } : {}) }
+        data: { reason: error.message, input, ...(storyRule ? { storyRule: true } : {}), ...(phrase ? { phrase } : {}), ...(validation?.messageId ? { messageId: validation.messageId, params: {} } : {}) }
       }],
       error: error.message
     };

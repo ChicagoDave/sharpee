@@ -708,6 +708,14 @@ export const ENGLISH_MESSAGE_CONTRACT: Readonly<Record<string, MessageContractEn
   // if.action.jumping
   'if.action.jumping.jumped': {},
 
+  // if.action.remembering
+  'if.action.remembering.what': { kinds: 'list required' },
+  'if.action.remembering.nothing': {},
+  'if.action.remembering.listed': { items: 'list required' },
+  'if.action.remembering.none_of_those': {},
+  'if.action.remembering.remembered': { target: 'required' },
+  'if.action.remembering.no_memory': {},
+
   // if.action.kissing
   'if.action.kissing.no_target': {},
   'if.action.kissing.kissed_person': { target: 'optional' },

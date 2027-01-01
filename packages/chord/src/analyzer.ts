@@ -86,6 +86,8 @@ import {
   Statement,
   WearStmt,
   KnowStmt,
+  RememberStmt,
+  SetRememberingStmt,
   StoryFile,
   TextMarker,
   TextValue,
@@ -102,6 +104,7 @@ import { STDLIB_MANIFEST } from './stdlib-manifest.js';
 import { expandReadings, lowerParts, renderPattern, samePatternShape, seatTable, type LowerableAction, type SeatProblem, type SeatTable } from './patterns.js';
 import type { PatternElement } from '@sharpee/if-domain';
 import { CHARACTER_MANIFEST } from './character-manifest.js';
+import { memoryNotPersonMessage, memorySubjectMessage } from './memory-words.js';
 import { HELD_LINE_WORDS } from './who-speaks-words.js';
 import { nearest } from './edit-distance.js';
 import { removedFormMessage } from './removed-forms.js';
@@ -395,6 +398,10 @@ function conditionFingerprint(cond: ConditionNode): string {
           return `feels(${value(cond.subject)},${p.disposition},${p.target.words.join(' ').toLowerCase()})`;
         case 'knows':
           return `knows(${value(cond.subject)},${p.topic.words.join(' ').toLowerCase()})`;
+        case 'remembers':
+        case 'has-seen':
+        case 'has-examined':
+          return `${p.kind}(${value(cond.subject)},${p.thing.words.join(' ').toLowerCase()})`;
         case 'is-any':
           return `is-any(${value(cond.subject)},${p.condition})`;
         case 'under-way':
@@ -512,6 +519,11 @@ function isActorSymbol(sym: EntitySymbol): boolean {
   return isPersonDecl(sym.decl);
 }
 
+/** A name as the author wrote it, article first. */
+function writtenName(ref: NameRef): string {
+  return [ref.article, ...ref.words].filter((w): w is string => !!w).join(' ');
+}
+
 /** The entity's name as the author wrote it (`the Grocery Stall`), for fix-its. */
 function entityDisplayName(sym: EntitySymbol): string {
   const n = sym.decl.name;
@@ -627,6 +639,9 @@ function conditionReferencesIt(cond: ConditionNode): boolean {
         case 'holds':
         case 'wears':
         case 'can':
+        case 'remembers':
+        case 'has-seen':
+        case 'has-examined':
           return nameIsIt(p.thing);
         case 'feels':
           // D13: the target can be `it` (`the Colonel feels wary of it`).
@@ -876,6 +891,7 @@ function matchShapeWords(words: string[], parts: readonly PatternElement[]): Arr
 }
 
 function statementWord(stmt: Statement): string {
+  if (stmt.kind === 'remember' || stmt.kind === 'forget' || stmt.kind === 'set-remembering') return 'make';
   return stmt.kind === 'media' ? stmt.form : stmt.kind === 'timer-verb' ? stmt.verb : stmt.kind;
 }
 
@@ -2932,6 +2948,9 @@ export class Analyzer {
             case 'wear':
             case 'take-off':
             case 'know':
+            case 'remember':
+            case 'forget':
+            case 'set-remembering':
             case 'act':
             case 'remove':
             case 'award':
@@ -4348,6 +4367,9 @@ export class Analyzer {
         case 'wear':
         case 'take-off':
         case 'know':
+        case 'remember':
+        case 'forget':
+        case 'set-remembering':
         case 'act':
         case 'remove':
         case 'award':
@@ -6169,6 +6191,9 @@ export class Analyzer {
         case 'wear':
         case 'take-off':
         case 'know':
+        case 'remember':
+        case 'forget':
+        case 'set-remembering':
         case 'act':
         case 'remove':
         case 'award':
@@ -6487,6 +6512,42 @@ export class Analyzer {
       stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope),
       span: stmt.span,
     };
+  }
+
+  /**
+   * ADR-418 A2: the five memory statements. A person is named, and a
+   * subject that someone can have perceived.
+   */
+  private resolveMemoryStatement(stmt: RememberStmt | SetRememberingStmt, scope: Scope): IRStatement {
+    const person = this.resolveRefValue(stmt.person, scope);
+    this.checkRememberer(person, writtenName(stmt.person), stmt.person.span);
+    const tail = { stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope), span: stmt.span };
+    if (stmt.kind === 'set-remembering') return { kind: stmt.kind, person, to: stmt.to, ...tail };
+    return { kind: stmt.kind, person, subject: stmt.subject && this.resolveMemorySubject(stmt.subject, scope), ...tail };
+  }
+
+  /**
+   * ADR-418 D20: whoever remembers is a person. Reports
+   * `analysis.memory-not-person` when the value can be told to be anything
+   * else; a name that did not resolve was reported already.
+   */
+  private checkRememberer(value: IRValue, name: string, span: Span): void {
+    if (value.kind === 'entity') {
+      const sym = this.byId.get(value.id);
+      if (sym && isActorSymbol(sym)) return;
+    } else if (['player', 'it', 'match', 'slot', 'field', 'symbol', 'unresolved'].includes(value.kind)) return;
+    this.diagnostics.error('analysis.memory-not-person', memoryNotPersonMessage(name), span);
+  }
+
+  /** The thing, person or room a memory form names. Reports `analysis.memory-subject` for a region, the story or a number. */
+  private resolveMemorySubject(ref: NameRef, scope: Scope): IRValue {
+    if (ref.words.length === 0) return { kind: 'unresolved' }; // the parser reported it
+    const value = this.resolveRefValue(ref, scope);
+    const region = value.kind === 'entity' && isKindDecl(this.byId.get(value.id)!.decl, 'region');
+    if (region || ['story', 'counter', 'timer', 'literal'].includes(value.kind)) {
+      this.diagnostics.error('analysis.memory-subject', memorySubjectMessage(writtenName(ref)), ref.span);
+    }
+    return value;
   }
 
   private resolveStatement(stmt: Statement, scope: Scope, path: string): IRStatement {
@@ -6882,6 +6943,10 @@ export class Analyzer {
         return this.resolveWearStatement(stmt, scope);
       case 'know':
         return this.resolveKnowStatement(stmt, scope);
+      case 'remember':
+      case 'forget':
+      case 'set-remembering':
+        return this.resolveMemoryStatement(stmt, scope);
       case 'act':
         return this.resolveActStatement(stmt, scope);
       case 'award': {
@@ -8766,6 +8831,13 @@ export class Analyzer {
               subject,
               object: this.resolveEntityValue(cond.predicate.thing, scope),
             };
+          case 'remembers':
+          case 'has-seen':
+          case 'has-examined': {
+            const name = cond.subject.kind === 'ref' ? writtenName(cond.subject.ref) : cond.subject.kind === 'bare' ? cond.subject.words.join(' ') : cond.subject.kind === 'literal' ? cond.subject.value : 'this';
+            this.checkRememberer(subject, name, cond.subject.span);
+            return { kind: 'predicate', pred: cond.predicate.kind, negated: false, subject, object: this.resolveMemorySubject(cond.predicate.thing, scope) };
+          }
           case 'feels': {
             // ADR-310 D13: interior-state predicate — the word gate is the
             // same vocabulary the `feels` declaration line uses.

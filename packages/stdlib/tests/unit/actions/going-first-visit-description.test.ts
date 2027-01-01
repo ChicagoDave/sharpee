@@ -6,12 +6,12 @@
  * for a first `look`. The second arrival shows the standing description,
  * and a room without an initial description is unchanged. Assertions read
  * the emitted room-description event's snapshot and top-level field, and
- * the room's visited flag.
+ * whether the player remembers having been in the room.
  */
 import { describe, test, expect } from 'vitest';
 import { goingAction } from '../../../src/actions/standard/going';
 import { IFActions } from '../../../src/actions/constants';
-import { TraitType, Direction, RoomTrait, IdentityTrait, RoomBehavior, type IFEntity } from '@sharpee/world-model';
+import { TraitType, Direction, RoomTrait, IdentityTrait, RecallBehavior, type IFEntity } from '@sharpee/world-model';
 import { createRealTestContext, setupBasicWorld, executeWithValidation, createCommand } from '../../test-utils';
 
 const STANDING = 'Commerce Street, the way out.';
@@ -43,14 +43,14 @@ function roomDescriptionOf(events: ReturnType<typeof go>) {
 
 describe('GH #326: first arrival by going shows the initial description', () => {
   test('the first arrival renders the initial description on both the snapshot and the top-level field', () => {
-    const { world, street } = worldWithFirstTimeRoom();
-    expect(RoomBehavior.hasBeenVisited(street)).toBe(false);
+    const { world, player, street } = worldWithFirstTimeRoom();
+    expect(RecallBehavior.hasMark(player, street.id, 'been-in', world)).toBe(false);
 
     const { top, snapshot } = roomDescriptionOf(go(world, Direction.EAST));
 
     expect(top).toBe(FIRST);
     expect(snapshot).toBe(FIRST);
-    expect(RoomBehavior.hasBeenVisited(street)).toBe(true);
+    expect(RecallBehavior.hasMark(player, street.id, 'been-in', world)).toBe(true);
   });
 
   test('the second arrival renders the standing description', () => {

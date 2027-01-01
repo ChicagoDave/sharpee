@@ -1,0 +1,11 @@
+{
+  "ending": "cable-speaks",
+  "puzzles": [
+    { "id": "p1", "title": "Work the drum brake as the sea changes", "mechanism": "machine-with-states", "solve": "trick-done", "wrong": ["brake-snatched"] },
+    { "id": "p2", "title": "Tell a break from a leak by the clicks", "mechanism": "sound", "solve": "leak-read", "wrong": ["said-break"] },
+    { "id": "p3", "title": "Name the man who drives the nails", "mechanism": "evidence", "solve": "named", "wrong": ["blamed-doyle", "too-thin"] },
+    { "id": "p4", "title": "Sail the gig to the buoy for the messenger line", "mechanism": "sailing", "solve": "line-taken", "wrong": ["in-irons"] },
+    { "id": "p5", "title": "Melt gum and tar in the right proportion", "mechanism": "mixing", "solve": "compound-made", "wrong": ["treacle", "cracked"] },
+    { "id": "p6", "title": "Make the splice before the ship must go ahead", "mechanism": "timed", "solve": "spliced", "wrong": ["time-gone", "bound-first"] }
+  ]
+}

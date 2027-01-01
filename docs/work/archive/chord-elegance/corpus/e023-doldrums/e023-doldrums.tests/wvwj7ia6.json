@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "How many ring hollow"
+        ]
+      },
+      "command": "ask dace about the casks",
+      "id": "39606u5z",
+      "type": "turn"
+    }
+  ],
+  "id": "wvwj7ia6",
+  "ordinal": 0,
+  "parent": "2tjtw9vr"
+}

@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "you like your hands"
+        ]
+      },
+      "command": "draw tins",
+      "id": "68m01h8d",
+      "type": "turn"
+    }
+  ],
+  "id": "13jw4ead",
+  "ordinal": 3,
+  "parent": "1s4tu2kp"
+}

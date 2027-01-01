@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Far Landing"
+        ]
+      },
+      "command": "out",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "First Gate"
+        ]
+      },
+      "command": "north",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "waiting for you to say what it is called"
+        ]
+      },
+      "command": "north",
+      "id": "2kyn0u3h",
+      "type": "turn"
+    }
+  ],
+  "id": "38nsib9l",
+  "ordinal": 0,
+  "parent": "216phe2y"
+}

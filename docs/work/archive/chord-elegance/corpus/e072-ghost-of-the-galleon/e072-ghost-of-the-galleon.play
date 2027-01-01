@@ -1,0 +1,347 @@
+opening
+  + somebody down there call the hour
+> look
+> examine nell
+branch the after hatch without the bell
+  > east
+  > east
+  > down
+  > south
+  > down #no-air
+    + the air is not for you
+  > look
+    + Your lungs pull
+  > look
+    + You must go back up now
+  > look #drowned
+    + shows you to a hammock
+    ! drowned-below
+end branch
+branch out of the foul air in time
+  > east
+  > east
+  > down
+  > south
+  > down
+    + the air is not for you
+  > up #breathing-again
+    - You must go back up now
+  > look
+    - shows you to a hammock
+end branch
+branch nobody above
+  > east
+  > east
+  > down
+  > enter bell
+  > pull cord #unanswered
+    + there is nobody up there to hear it
+    = the winch is forward
+  > examine bell
+  > out
+end branch
+> talk to nell #nell-asks
+  + will you see him hanged for it?
+branch hang him
+  > yes #nell-refuses
+    + Then you can haul your own bell
+    = Nell Tregear is cold
+  > east
+  > east
+  > set winch to aft #winch-by-hand
+    + it grinds aft
+    = the winch is aft
+  > examine winch
+    + It is set aft
+  > down
+    - a diving bell here
+  > south
+    + a diving bell here
+  > down
+    - the air is not for you
+  > look
+    - You must go back up now
+end branch
+> ask nell about the light
+  + Put it in front of him
+> no #nell-agrees
+  + Then I'll mind your winch
+  = Nell Tregear is willing
+> wait
+> east
+> east
+> look
+> take lamp
+> take tinderbox
+> examine winch
+  + It is set forward
+> light lamp
+> west
+> west
+> west
+> talk to old tregear
+  + there's nothing to say
+> ask old tregear about the light #denied
+  + I know nothing of any light
+  = Old Tregear is silent
+branch threats
+  > threaten old tregear #threatened
+    + He has thought of worse
+    = Old Tregear is sullen
+  > ask old tregear about the light
+    + says nothing
+  > wait
+  > wait
+  > wait
+  > ask old tregear about the light
+    + I know nothing of any light
+end branch
+> east
+> north
+> north
+> take lantern
+> south
+> south
+branch the lantern to nell
+  > east
+  > east
+  > show lantern to nell #nell-knows-it
+    + That hung in our shed
+  > wait
+  > wait
+  > wait
+  > west
+  > west
+  > west #both-tregears
+    + Nell Tregear
+  > ask nell about the light
+    + Not in front of him
+  > show lantern to old tregear
+  > ask old tregear about the light
+  > wait
+  > wait
+  > wait
+  > look
+    - Nell Tregear
+  > east
+  > east
+  > east #nell-at-the-winch
+    + Nell Tregear
+end branch
+> west
+> show lantern to old tregear
+  + All the colour goes out of him
+  = Old Tregear is shaken
+> ask old tregear about the light #confessed
+  + I put out the beacon and locked it
+  = Old Tregear is confessed
+> up
+> take list
+> read list
+  + TOMAS SALAZAR
+> down
+> east
+> up
+> west
+> west
+> read board
+  + Let the glass be turned
+> east
+> east
+> up
+> unlock door with beacon key
+> open door
+> north
+> up
+> light great lamp #scorched
+  + The wick is dry
+> down
+> down
+> take oil
+> up
+> up
+> fill great lamp
+> light great lamp #beacon-lit
+  + for the first time in six years
+  = the great lamp is lit
+> down
+> south
+> down
+> down
+> east
+> east
+> drop oil
+> drop lantern
+> down
+> down
+> examine wat
+> touch wat
+  + Cold, and wet
+> talk to wat
+> ask wat about creed
+  + he's forgot you were ever there
+> take glass from wat #glass-from-wat
+  + You take the half-hour glass from Wat Penrose.
+  + Wat's fingers open one at a time
+> turn glass
+  + in front of the man who has the watch
+> down
+> take cutlass
+> up
+> south
+> talk to salazar
+> ask salazar about the lights #turned-aside
+  + as though you had asked him that
+> ask salazar about the false light #guessing
+  + You are guessing
+> ask salazar about the truth
+  + You are the first who has said it
+> ask salazar about the captain #walks-off
+  + I am wanted in the galley
+  + He turns his back on you.
+  = salazar.location = Galley
+> look
+  - Salazar
+branch follow him
+  > north
+  > east #in-the-galley
+    + Salazar
+  > ask salazar about the captain
+    + so as not to be asked that
+    + He turns his back on you.
+  > ask salazar about the weather
+  > wait
+  > wait
+  > wait
+  > wait
+  > look
+    - Salazar here
+end branch
+> wait
+> wait
+> wait
+> wait
+> look
+> ask salazar about the false light #salazar-tells
+  + There were two lights
+  = Salazar is unburdened
+> ask salazar about the false light
+  + lighter than it was
+> north
+> up
+> enter bell
+> pull cord #bell-moved
+  + The diving bell arrives at the After Hatch.
+  = the winch is aft
+> exit
+> down
+branch back by the wrong hatch
+  > up
+  > north
+    - a diving bell here
+  > down
+    + the air is not for you
+end branch
+> down #vane-met
+  + swings at the diver
+branch bare hands
+  > drop cutlass
+  > attack vane #fists
+  > attack vane
+  > attack vane
+  > attack vane
+  > attack vane
+  > attack vane #fell-to-vane
+    + has beaten the diver to the deck
+end branch
+> east
+  + Nobody goes in there, boarder
+> ask vane about his orders
+> attack vane #first-blow
+  + You land a solid blow on Sergeant Vane
+> attack vane #vane-beaten
+  + Fairly beaten
+  = Sergeant Vane is stood-down
+> attack vane
+  + beaten once, and fairly
+> look
+> ask vane about his orders
+> attack vane
+> down
+> examine chests
+> up
+> east
+> take clapper
+> west
+> up
+> south
+> unlock cabin door with cabin key
+> open cabin door
+> south
+> read log #log-read
+  + CANDLEMAS
+> north
+> up
+  + the Pencarrow light is burning
+> examine creed
+branch tell him she is lost
+  > ask creed about the wreck #madman
+    + I'll not listen to that on my deck
+    = Boatswain Creed is shutting-out
+  > ask creed about the watch
+    + until he has forgotten what you said
+  > ask creed about the word
+  > candlemas #deaf-to-the-word
+    + He is not going to hear a word from you
+  > down
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > up #forgotten
+    = Boatswain Creed is wary
+  > ask creed about the watch
+    + in the proper form or not at all
+  > ask creed about the word
+    + What's the word?
+  > candlemas
+    + Candlemas it is
+end branch
+> relieve creed #no-word
+  + You've not given me the word
+> talk to creed
+  + What's the word?
+> candlemas #word-given
+  + Candlemas it is
+  = Boatswain Creed is heeding
+> relieve creed #no-glass
+  + Turn the glass
+> ring bell #dumb-bell
+  + says nothing
+> hang clapper in bell
+> ring bell #before-the-glass
+  + Not till the glass is turned
+> turn glass
+  + The sand begins to run
+branch let the sand run out
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > relieve creed #sand-gone
+    + Turn the glass
+end branch
+> relieve creed #no-bell
+  + I've heard no bell
+> strike eight bells
+  + Eight bells
+  = the ship's bell is struck
+> relieve creed #relieved
+  + I stand relieved
+  = the story is watch-ended
+  ! watch-relieved

@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You had better keep hold of that"
+        ]
+      },
+      "command": "give screwdriver to tibbet",
+      "id": "1iqycvoy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "unhooks an iron key"
+        ]
+      },
+      "command": "give letter to tibbet",
+      "id": "4uueid2d",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "letter"
+        ]
+      },
+      "command": "i",
+      "id": "2kwk7fdf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"I've read it,\" says Mr Tibbet"
+        ]
+      },
+      "command": "give letter to tibbet",
+      "id": "1ytrrnlv",
+      "type": "turn"
+    }
+  ],
+  "id": "11bvhfee",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

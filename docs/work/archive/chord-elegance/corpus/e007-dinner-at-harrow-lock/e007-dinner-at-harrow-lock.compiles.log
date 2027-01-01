@@ -1,0 +1,1613 @@
+intent 40e6181accb0fa5c
+
+=== compile 1 — exit 1
+--- changed
+@@ -0,0 +1,164 @@
++story
++  title: Dinner at Harrow Lock
++  id: e007-dinner-at-harrow-lock
++  story-version: 0.1.0
++  ifid: 47551BBA-203C-4381-8CC8-7B735A9CEE2D
++  states: searching, gathered
++  authors:
++    The Elegance Corpus
++  description: A drowned lock keeper, a locked door, and what everybody remembers.
++  prologue:
++    November 1926. Fog has shut the canal, and you have been tied up below
++    Harrow Lock since half past six with your hatch closed. At a quarter
++    past nine they found Edmund Vane, the keeper, drowned in his own wash
++    house. The door was locked, and the key was in his waistcoat pocket.
++
++    You are the only soul here who was not at the house, so you are the one
++    his widow has asked. "Find out what they remember, pilot. All of them.
++    When you know, ring the gong." The launch comes at first light.
++
++import "canal"
++import "house"
++import "yard"
++
++## ---- What is being worked out ----
++
++define condition jory-calm: Jory is calm
++
++define condition case-complete: Captain Rook is corrected and the coal shed key is proven and Jory is calm and the passage board is settled
++
++define condition unheard-witness: it is a witness and it is unheard
++define condition heard-witness: it is a witness and it is heard
++
++define trait witness
++  states: unheard, heard
++end trait
++
++## ---- The passage cards ----
++
++define trait passage-card
++end trait
++
++define condition first-peg-bare: not (the supper card is in the first peg or the pump card is in the first peg or the tray card is in the first peg or the yard card is in the first peg or the chair card is in the first peg)
++
++create the first peg
++  a supporter, singular, scenery
++  in the Office
++  holds 1
++
++  The top one.
++
++## ---- Hester ----
++
++create Hester Vane aka hester, mrs vane, widow
++  a person, proper, witness, very honest
++  pronouns she
++  in the Dining Room
++  carries the wash house key
++  mood calm
++
++  A tall, straight woman in grey silk. She has not taken off her rings or
++  raised her voice.
++
++  after the player showing the wedding photograph
++    change mood to grieving
++    phrase hester-grieves
++  end after
++
++define topics for Hester Vane
++  about "the evening", "tonight", "dinner":
++    change Hester Vane to heard
++    move the supper card to the player
++    move the pump card to the player
++    phrase hester-evening
++  about the wash house key: phrase hester-key
++end topics
++
++create the wash house key
++  a thing, singular
++
++  A plain iron key stamped with the Company's number.
++
++create the supper card
++  a thing, singular, passage-card
++
++  In your own hand: EDMUND LEAVES THE TABLE.
++
++create the pump card
++  a thing, singular, passage-card
++
++  In your own hand: THE WASH HOUSE PUMP IS HEARD.
++
++create the tray card
++  a thing, singular, passage-card
++
++  In your own hand: COFFEE LEFT IN THE PARLOUR. NOBODY THERE.
++
++create the yard card
++  a thing, singular, passage-card
++
++  In your own hand: THE OILSKIN CROSSES THE YARD.
++
++create the chair card
++  a thing, singular, passage-card
++
++  In your own hand: THE DOCTOR IN HIS CHAIR. COFFEE COLD.
++
++create Captain Rook
++  a person, proper, witness, very stubborn
++  pronouns he
++  in the Kitchen
++  mood calm
++  states: mistaken, corrected
++
++  A coasting captain, retired.
++
++create Jory
++  a person, proper, very cowardly
++  pronouns he
++  in the Stable
++  mood anxious
++  states: frightened, warmed, heartened, calm
++
++  The lock boy.
++
++define trait soundable
++  on the player sounding
++    change the story to gathered
++    phrase gong-sounds
++  end on
++end trait
++
++define action sounding
++  grammar
++    ring or sound or strike the target
++  the target must be reachable
++  otherwise refuse no-sound
++
++create the pilot
++  a person
++  playable
++  pronouns they
++  starts in the Barge Cabin
++
++  Coal dust to the elbows, and a clean collar.
++
++before the game starts
++  change the player to the pilot
++end before
++
++define phrases en-US
++  canal-fog:
++    Somewhere out on the river a bell is being rung for somebody else.
++  yard-fog:
++    The yard lamp dims as a thicker drift goes over, and comes back.
++  hester-grieves:
++    She takes it from you.
++  hester-evening:
++    "Edmund left the table at ten past eight."
++  hester-key:
++    "No."
++  gong-sounds:
++    Bong.
++  no-sound:
++    That makes no noise worth hearing.
+--- compiler
+e007-dinner-at-harrow-lock.story:34:11 error [analysis.negated-state] `unheard` names the absence of `heard`, not a condition of trait `witness`. Name what it IS when not heard — feedable's answer was `hungry`/`content`. A state names what the thing IS, never the absence of another state.
+canal.chord:164:12 error [analysis.singular-plural-unsafe-ending] `skiff`: write `singular of <its plural>` — the rule cannot tell the other form of `skiff`.
+canal.chord:56:3 error [analysis.duplicate-exit] `Mooring`'s `west` exit leads to `West Towpath`, but `Barge Deck`'s `east to the Mooring` (line 41 of canal.chord) also makes `west` from `Mooring` lead back to `Barge Deck`. If that line should not lead back, write it `east to the Mooring, one-way`.
+e007-dinner-at-harrow-lock.story:132:1 error [analysis.repeats-standard-grammar] `strike :target` is already the standard `attacking` grammar, so this action would take that command from it. To give a thing its own response, write `on the player attacking` in that thing's block or its trait's. To add new wording, use `extend action attacking`. To replace the standard action, first remove its shape with `remove from action attacking`.
+compose: e007-dinner-at-harrow-lock.story failed the load-time gates (4 error(s))
+
+=== compile 2 — exit 1
+--- changed
+@@ -19,2 +19,10 @@
+ 
++define pronouns vessel
++  subject she
++  object her
++  possessive her
++  possessive-pronoun hers
++  reflexive herself
++end pronouns
++
+ import "canal"
+@@ -29,3 +37,3 @@
+ 
+-define condition unheard-witness: it is a witness and it is unheard
++define condition waiting-witness: it is a witness and it is waiting
+ define condition heard-witness: it is a witness and it is heard
+@@ -33,3 +41,3 @@
+ define trait witness
+-  states: unheard, heard
++  states: waiting, heard
+ end trait
+@@ -133,3 +141,3 @@
+   grammar
+-    ring or sound or strike the target
++    ring or sound or bang the target
+   the target must be reachable
+--- compiler
+canal.chord:79:31 error [parse.exit-trailing] [canal.chord] Unexpected words at the end of this exit line: `: fog-turns-you`. An exit line is `<direction> to <room>`, optionally followed by `through <door>`, `, one-way`, `, audible`, `admits <list>` and `while <condition>`.
+canal.chord:79:31 error [analysis.import-fragment-content] [canal.chord] This import's fragment did not parse into complete declarations.
+canal.chord:64:3 error [analysis.pronouns-person-only] `pronouns` is a person line — `Patient Annie` is not a person.
+yard.chord:30:31 error [analysis.setting-names-no-entity] `wash house key or the coal shed key` (config `key`) names no entity.
+compose: e007-dinner-at-harrow-lock.story failed the load-time gates (4 error(s))
+
+=== compile 3 — exit 1
+--- changed
+@@ -5,3 +5,3 @@
+   ifid: 47551BBA-203C-4381-8CC8-7B735A9CEE2D
+-  states: searching, gathered
++  states, reversible: searching, gathered
+   authors:
+@@ -19,10 +19,2 @@
+ 
+-define pronouns vessel
+-  subject she
+-  object her
+-  possessive her
+-  possessive-pronoun hers
+-  reflexive herself
+-end pronouns
+-
+ import "canal"
+@@ -33,4 +25,2 @@
+ 
+-define condition jory-calm: Jory is calm
+-
+ define condition case-complete: Captain Rook is corrected and the coal shed key is proven and Jory is calm and the passage board is settled
+@@ -39,2 +29,3 @@
+ define condition heard-witness: it is a witness and it is heard
++define condition all-heard: no waiting-witness
+ 
+@@ -44,16 +35,151 @@
+ 
+-## ---- The passage cards ----
++define action reviewing
++  grammar
++    review [my] notes
++    notes
++  phrase notes-head
++  each heard-witness
++    phrase notes-heard with person = the match
++  end each
++  each waiting-witness
++    phrase notes-waiting with person = the match
++  end each
++  phrase notes-coat when Captain Rook is corrected
++  phrase notes-door when the coal shed key is proven
++  phrase notes-boy when Jory is calm
++  phrase notes-board when the passage board is settled
+ 
++## ---- The passage board ----
++
++## Each card tells one thing that happened. The board is right when the cards
++## hang from the first peg to the fifth in the order things happened.
++
++define condition on-first: it is a passage-card and it is in the first peg
++define condition on-second: it is a passage-card and it is in the second peg
++define condition on-third: it is a passage-card and it is in the third peg
++define condition on-fourth: it is a passage-card and it is in the fourth peg
++define condition on-fifth: it is a passage-card and it is in the fifth peg
++
++define condition board-full: any on-first and any on-second and any on-third and any on-fourth and any on-fifth
++define condition board-right: the supper card is in the first peg and the pump card is in the second peg and the tray card is in the third peg and the yard card is in the fourth peg and the chair card is in the fifth peg
++define condition board-wrong: board-full and not board-right
++define condition board-gap: not board-full
++
+ define trait passage-card
++  on the player hanging
++    the player must be in the Office: no-board-here
++    the player must hold it: card-not-held
++    move it to the fifth peg when any on-first and any on-second and any on-third and any on-fourth
++    move it to the fourth peg when any on-first and any on-second and any on-third and no on-fourth
++    move it to the third peg when any on-first and any on-second and no on-third
++    move it to the second peg when any on-first and no on-second
++    move it to the first peg when no on-first
++    phrase card-hung with card = it
++  end on
+ end trait
+ 
+-define condition first-peg-bare: not (the supper card is in the first peg or the pump card is in the first peg or the tray card is in the first peg or the yard card is in the first peg or the chair card is in the first peg)
++define action hanging
++  grammar
++    hang the item
++    hang the item on the place
++    hang the item up
++  the item must be reachable
++  otherwise refuse not-for-hanging
+ 
+-create the first peg
+-  a supporter, singular, scenery
+-  in the Office
+-  holds 1
++define machine the-verdict
++  starts reading
+ 
+-  The top one.
++  state reading
++    when board-right: settled
++    when board-wrong: muddled
+ 
++  state muddled
++    on enter
++      phrase muddle-supper when the supper card is not in the first peg
++      phrase muddle-pump when the supper card is in the first peg and the pump card is not in the second peg
++      phrase muddle-tray when the supper card is in the first peg and the pump card is in the second peg and the tray card is not in the third peg
++      phrase muddle-yard when the supper card is in the first peg and the pump card is in the second peg and the tray card is in the third peg
++    end on
++    when board-gap: reading
++
++  state settled, terminal
++    on enter
++      change the passage board to settled
++      phrase alibi-broken
++    end on
++end machine
++
++create the supper card
++  a thing, singular, passage-card
++
++  In your own hand: EDMUND LEAVES THE TABLE.
++
++create the pump card
++  a thing, singular, passage-card
++
++  In your own hand: THE WASH HOUSE PUMP RUNS.
++
++create the tray card
++  a thing, singular, passage-card
++
++  In your own hand: NAN LEAVES THE COFFEE. NOBODY IN THE PARLOUR.
++
++create the yard card
++  a thing, singular, passage-card
++
++  In your own hand: THE OILSKIN CROSSES THE YARD.
++
++create the chair card
++  a thing, singular, passage-card
++
++  In your own hand: THE DOCTOR IN HIS CHAIR. COFFEE COLD.
++
++## ---- The gong, and naming a name ----
++
++define condition absent-guest: it is a witness and it is not in the Dining Room
++
++define trait soundable
++  on the player sounding
++    change the story to gathered
++    each absent-guest
++      move the match to the Dining Room
++    end each
++    move Jory to the Dining Room when Jory is calm
++    phrase gong-sounds
++    phrase gong-jory when Jory is calm
++    phrase gong-no-jory when Jory is not calm
++  end on
++end trait
++
++define action sounding
++  grammar
++    ring or sound or bang the target
++  the target must be reachable
++  otherwise refuse no-sound
++
++define action accusing
++  grammar
++    accuse the suspect
++  the suspect must be visible
++  otherwise refuse not-a-suspect
++
++define trait blameless
++  on the player accusing
++    the story must be gathered: not-gathered
++    lose wrong-launch
++  end on
++end trait
++
++define trait culprit
++  on the player accusing
++    the story must be gathered: not-gathered
++    win the-fog-lifts when case-complete
++    phrase amory-unpicks
++    change the story to searching
++    move Captain Rook to the Kitchen
++    move Dr Amory to the Parlour
++    move Jory to the Stable when Jory is calm
++  end on
++end trait
++
+ ## ---- Hester ----
+@@ -61,3 +187,3 @@
+ create Hester Vane aka hester, mrs vane, widow
+-  a person, proper, witness, very honest
++  a person, proper, witness, blameless, very honest
+   pronouns she
+@@ -70,14 +196,29 @@
+ 
+-  after the player showing the wedding photograph
++  on the player showing the wedding photograph
+     change mood to grieving
+     phrase hester-grieves
+-  end after
++  end on
+ 
++  on the player asking
++    phrase hester-did-not-see
++  end on
++
++define greetings for Hester Vane
++  first time: phrase hester-greets
++  on return: phrase hester-nods
++end greetings
++
+ define topics for Hester Vane
+-  about "the evening", "tonight", "dinner":
++  about "the evening", "tonight", "dinner", "supper":
++    move the supper card to the player when Hester Vane is waiting
++    move the pump card to the player when Hester Vane is waiting
++    phrase hester-evening when Hester Vane is waiting
++    phrase hester-evening-again when Hester Vane is heard and Hester Vane is not grieving
++    phrase hester-evening-soft when Hester Vane is heard and Hester Vane is grieving
+     change Hester Vane to heard
+-    move the supper card to the player
+-    move the pump card to the player
+-    phrase hester-evening
+   about the wash house key: phrase hester-key
++  about "edmund", "her husband", "mr vane":
++    phrase hester-edmund when Hester Vane is not grieving
++    phrase hester-edmund-soft when Hester Vane is grieving
++  about Dr Amory: phrase hester-doctor
+ end topics
+@@ -89,29 +230,73 @@
+ 
+-create the supper card
+-  a thing, singular, passage-card
++## ---- The doctor ----
+ 
+-  In your own hand: EDMUND LEAVES THE TABLE.
++create Dr Amory aka amory, doctor, lyle, lyle amory
++  a person, proper, witness, culprit, very vain, cunning
++  pronouns he
++  in the Parlour
++  mood calm
++  knows edmunds-end, witnessed, certain
++  burdened by edmunds-end
+ 
+-create the pump card
+-  a thing, singular, passage-card
++  A tall man with beautiful hands and a good opinion of them. His cuffs are
++  damp, and he has turned them back as if it were a fashion.
+ 
+-  In your own hand: THE WASH HOUSE PUMP IS HEARD.
++  goal make-conversation, low
++    active when Dr Amory is here
++    wait for amory-knows-you
++    say amory-on-himself to the player
++    say amory-on-patients to the player
++  end goal
+ 
+-create the tray card
+-  a thing, singular, passage-card
++  on the player asking
++    phrase amory-changes-subject
++  end on
+ 
+-  In your own hand: COFFEE LEFT IN THE PARLOUR. NOBODY THERE.
++define condition amory-knows-you: Dr Amory is here
+ 
+-create the yard card
+-  a thing, singular, passage-card
++define topics for Dr Amory
++  about "the evening", "tonight", "dinner", "supper":
++    phrase amory-evening
++    change Dr Amory to heard
++  about "coffee", "the coffee": phrase amory-coffee
++  about "edmund", "mr vane", "the keeper":
++    phrase amory-edmund-smooth when Dr Amory is not breaking
++    phrase amory-edmund-slips when Dr Amory is breaking
++end topics
+ 
+-  In your own hand: THE OILSKIN CROSSES THE YARD.
++## ---- Nan ----
+ 
+-create the chair card
+-  a thing, singular, passage-card
++create Nan Tockett aka nan, maid
++  a person, proper, witness, blameless, patrol with route [the Kitchen, the Dining Room, the Parlour, the Landing] while searching
++  pronouns she
++  in the Kitchen
++  mood nervous
++  remembers for 40 turns
+ 
+-  In your own hand: THE DOCTOR IN HIS CHAIR. COFFEE COLD.
++  Twenty, quick, and never without something in her hands.
+ 
+-create Captain Rook
+-  a person, proper, witness, very stubborn
++  on the player asking
++    phrase nan-did-not-see
++  end on
++
++  on every turn while Nan Tockett can see Jory
++    set Jory's seen-in to Jory's location
++  end on
++
++define topics for Nan Tockett
++  about "the evening", "tonight", "dinner", "supper":
++    move the tray card to the player when Nan Tockett is waiting
++    move the chair card to the player when Nan Tockett is waiting
++    phrase nan-evening when Nan Tockett is waiting
++    phrase nan-evening-again when Nan Tockett is heard
++    change Nan Tockett to heard
++  about Jory:
++    phrase nan-saw-jory with place = Jory's seen-in when Nan Tockett has seen Jory
++    phrase nan-no-jory when not Nan Tockett has seen Jory
++end topics
++
++## ---- Captain Rook ----
++
++create Captain Rook aka rook, captain
++  a person, proper, witness, blameless, very stubborn
+   pronouns he
+@@ -119,8 +304,64 @@
+   mood calm
++  feels devoted to Hester Vane
++  feels dislikes toward Dr Amory
+   states: mistaken, corrected
+ 
+-  A coasting captain, retired.
++  A coasting captain, retired, planted at the window with a cold pipe.
+ 
+-create Jory
+-  a person, proper, very cowardly
++  on the player asking
++    phrase rook-did-not-see
++  end on
++
++  on the player showing the yellow oilskin
++    phrase rook-coat when Captain Rook is mistaken
++    phrase rook-coat-now when Captain Rook is corrected
++  end on
++
++  on the player showing the wedding photograph
++    phrase rook-photo-alone when not Captain Rook has seen the yellow oilskin
++    phrase rook-corrected when Captain Rook has seen the yellow oilskin
++    change Captain Rook to corrected when Captain Rook has seen the yellow oilskin
++    change feeling toward the pilot to trusts when Captain Rook is corrected
++  end on
++
++define topics for Captain Rook
++  about "the evening", "tonight", "dinner", "supper":
++    move the yard card to the player when Captain Rook is waiting
++    phrase rook-evening
++    change Captain Rook to heard
++  about the yellow oilskin: phrase rook-coat
++  about Hester Vane: phrase rook-hester
++  about Dr Amory:
++    phrase rook-doctor when Captain Rook is mistaken
++    phrase rook-doctor-free when Captain Rook is corrected
++end topics
++
++## ---- Jory ----
++
++define trait sighted
++  data
++    seen-in: optional entity
++end trait
++
++define trait skittish
++  states: frightened, warmed, heartened, calm
++
++  on the player reassuring
++    refuse when it is calm: jory-is-calm
++    refuse when it is heartened: jory-needs-warmth
++    phrase jory-heartened when it is frightened
++    phrase jory-calms when it is warmed
++    change it to calm when it is warmed
++    change it to heartened when it is frightened
++  end on
++end trait
++
++define action reassuring
++  grammar
++    reassure or comfort or calm the target
++  the target must be reachable
++  otherwise refuse needs-no-comfort
++
++create Jory aka boy, lad, lock boy
++  a person, proper, blameless, skittish, sighted, very cowardly
+   pronouns he
+@@ -128,19 +369,53 @@
+   mood anxious
+-  states: frightened, warmed, heartened, calm
++  temperament fear over duty
+ 
+-  The lock boy.
++  About fourteen, all wrists, in a man's cut-down jacket.
+ 
+-define trait soundable
+-  on the player sounding
+-    change the story to gathered
+-    phrase gong-sounds
++  on the player asking
++    phrase jory-bolts when Jory is not calm
++    select cycling
++      move Jory to the Hayloft when Jory is not calm
++    or
++      move Jory to the Boathouse when Jory is not calm
++    or
++      move Jory to the Stable when Jory is not calm
++    end select
++    phrase jory-said-it when Jory is calm
+   end on
++
++  on the player giving the tin mug
++    the tin mug must be filled: jory-empty-mug
++    refuse when the tin mug's heat is 0: jory-cold-mug
++    phrase jory-warmed when Jory is frightened
++    phrase jory-calms when Jory is heartened
++    change Jory to calm when Jory is heartened
++    change Jory to warmed when Jory is frightened
++  end on
++
++  goal tell-it, critical
++    active when Jory is calm
++    say jory-tells to the player
++  end goal
++
++## ---- Cocoa ----
++
++define trait fillable
++  on the player filling
++    the player must be in the Kitchen: no-cocoa-here
++    the player must hold the tin mug: mug-not-held
++    change it to filled
++    set the tin mug's heat to 16
++    phrase mug-filled
++  end on
+ end trait
+ 
+-define action sounding
++define action filling
+   grammar
+-    ring or sound or bang the target
++    fill the target
++    fill the target with or from or at the source
+   the target must be reachable
+-  otherwise refuse no-sound
++  otherwise refuse not-fillable
+ 
++## ---- The player ----
++
+ create the pilot
+@@ -158,15 +433,217 @@
+ define phrases en-US
++  fog-turns-you:
++    You walk west until there is no west. You put out a hand for the bank
++    and find an iron ring, and the ring is your own.
+   canal-fog:
+-    Somewhere out on the river a bell is being rung for somebody else.
++    Somewhere out on the river a bell rings twice and is swallowed.
+   yard-fog:
+     The yard lamp dims as a thicker drift goes over, and comes back.
+-  hester-grieves:
+-    She takes it from you.
+-  hester-evening:
+-    "Edmund left the table at ten past eight."
+-  hester-key:
+-    "No."
++  already-turned:
++    It is unlocked already.
++  two-doors-one-key:
++    You try the coal shed key in the wash house door, not expecting much. It
++    turns as if it had been cut for it. Two doors, one pattern: anyone who
++    knew that could lock this door from out here and leave the other key in
++    a dead man's pocket.
++  windlass-no-key:
++    The windlass winds paddles. It is no use to a lock.
++  tin-found:
++    In the pocket is a flat tin of violet cachous.
++  notes-head:
++    You go over what you have.
++  notes-heard:
++    {capitalize the person}: heard.
++  notes-waiting:
++    {capitalize the person}: not yet asked about the evening.
++  notes-coat:
++    The coat: worn by somebody taller than Edmund Vane.
++  notes-door:
++    The door: locked from outside with the coal shed key.
++  notes-boy:
++    The boy: heard.
++  notes-board:
++    The order of things: settled, and the doctor's story does not fit it.
++  no-board-here:
++    The passage board is in the keeper's office.
++  card-not-held:
++    You are not holding that card.
++  card-hung:
++    You hang {the card} on the highest empty peg.
++  not-for-hanging:
++    That is not a thing you would hang on the board.
++  muddle-supper:
++    You read it down and it falls over at once. Nothing on this board could
++    happen until Edmund had left the table.
++  muddle-pump:
++    You read it down. Edmund leaves the table, and then, by what Hester
++    heard, the pump ought to come next. It does not.
++  muddle-tray:
++    You read it down. The pump runs and stops, and Nan said she took the
++    tray in the moment it stopped. She is not next.
++  muddle-yard:
++    You read it down. It is good as far as the coffee. But the Captain had
++    the oilskin past his window before the clock struck, and Nan found the
++    doctor as it was striking.
++  alibi-broken:
++    You read it down. Edmund goes out. The pump runs. Nan sets the coffee
++    down in an empty room. The oilskin crosses the yard. And only then is
++    the doctor in his chair, beside a cup gone cold. He never left it, he
++    said. He was not in it when it mattered.
+   gong-sounds:
+-    Bong.
++    The gong goes through the house like a wave. Doors open. One after
++    another they come into the dining room and find the places they had at
++    dinner.
++  gong-jory:
++    Jory comes last, and stands by the door, but he comes.
++  gong-no-jory:
++    The boy does not come.
+   no-sound:
+     That makes no noise worth hearing.
++  not-a-suspect:
++    You may as well accuse the furniture.
++  not-gathered:
++    Not like this, one to one in a corner. If you are going to say it, say it
++    at the table with everyone there. There is a gong in the hall.
++  wrong-launch:
++    Nobody shouts. The Captain writes it down, because somebody must. When
++    the launch comes at first light it takes away a person who did nothing,
++    and Dr Amory lends them his rug for the journey.
++  the-fog-lifts:
++    You lay it out in order. The empty chair. The coat on a man too tall for
++    it. The key that fits two doors. Then Jory, from beside the door, says
++    what he saw, and his voice does not shake. The doctor looks round the
++    table for somebody who still admires him. "He was going to write to the
++    Company," he says at last. "Over a few crates. I did ask him not to."
++    Nobody answers. Hester gets up and draws back the curtain. The lock is
++    there, and the gates, and the far bank with a tree on it.
++  amory-unpicks:
++    "May I?" says the doctor, and takes your case apart as gently as a
++    dressing. There is a piece missing, and he puts his finger through the
++    hole. "You are tired, pilot. We all are." They drift away to where they
++    were. You had better look at your notes.
++  hester-greets:
++    "Sit, if you like. Ask me about the evening. I shall not faint."
++  hester-nods:
++    "Yes, pilot?"
++  hester-grieves:
++    She takes it from you, looks, and gives it back. "He would stand on that
++    step," she says. "I told him it made no difference." It is a while
++    before she lifts her head.
++  hester-evening:
++    "Edmund left the table at ten minutes past eight. He said he had a word
++    to say to someone. At twenty past I heard the wash house pump begin, and
++    it ran for ten minutes. We found him at a quarter past nine. I looked at
++    the clock each time. I always do." You make out two passage cards, one
++    for the table and one for the pump.
++  hester-evening-again:
++    "Ten past, the table. Twenty past, the pump. It has not changed."
++  hester-evening-soft:
++    "Ten past," she says quietly. "Twenty past. I keep hearing it."
++  hester-key:
++    "The wash house key stays with me until the constable comes. I am sorry.
++    There is only the one."
++  hester-edmund:
++    "A just man. It made him enemies, but polite ones."
++  hester-edmund-soft:
++    "He put things back where they belonged," she says. "Thirty years. I
++    shall never find anything again."
++  hester-doctor:
++    "Dr Amory has been most attentive. I did not ask him to be."
++  hester-did-not-see:
++    "I did not see, so I shall not say."
++  edmunds-end:
++    How Edmund Vane died.
++  amory-on-himself:
++    "They tell me I have a calming presence," the doctor remarks to the fire.
++  amory-on-patients:
++    "I have never lost a patient who took my advice," the doctor says.
++  amory-changes-subject:
++    "I really couldn't say. Did I tell you I once treated a bishop?"
++  amory-evening:
++    "I was in this chair from the cheese until they cried out. Never stirred.
++    The girl brought me my coffee, and I thanked her. I believe she blushed.
++    And Rook saw poor Vane alive at a quarter to nine, so there we are."
++  amory-coffee:
++    "Excellent coffee. I said so at the time."
++  amory-edmund-smooth:
++    "Poor fellow. A faint, I expect, and the trough so near. I would have
++    saved him if I had been called."
++  amory-edmund-slips:
++    "He went down so easily," says the doctor, and stops. "So I imagine. A
++    man of that size."
++  nan-evening:
++    "I took the doctor's tray in the minute that pump left off, and there
++    was nobody there to take it to. So I set it down. And when the clock was
++    striking nine I went back for the cup and there he was, sat, and it
++    stone cold beside him." You make out two passage cards, one for the tray
++    and one for the chair.
++  nan-evening-again:
++    "Pump stops, I take the tray in, nobody there. Clock strikes, there he
++    is. I'd not forget that. It's only little things go out of my head."
++  nan-saw-jory:
++    "Jory? Last I saw he was in {the place}."
++  nan-no-jory:
++    "I've not seen him, not since the washing up. Not that I'd remember. I
++    see that many people."
++  nan-did-not-see:
++    "I didn't see, and that's the truth. I'm in and out."
++  rook-evening:
++    "Saw Vane with my own eyes. Yellow oilskin, straight across the yard,
++    after the girl had gone by with her tray and before the clock struck
++    nine. Hat hit the lamp and set it swinging. So he was alive then." You
++    make out a passage card for the yard.
++  rook-coat:
++    "That's it. That's Vane's coat. So that was Vane in it. Hat clipped the
++    lamp as he went under."
++  rook-coat-now:
++    "Vane's coat," says the Captain, "and never Vane."
++  rook-photo-alone:
++    "Handsome woman," says the Captain. "What of it?"
++  rook-corrected:
++    He looks from the little man on the step to the coat, and then out at
++    the lamp, seven feet up. "Vane couldn't have hit that with a broom," he
++    says slowly. "I saw a coat. God forgive me, I saw a coat and I said a
++    man."
++  rook-hester:
++    "Finest woman on this water," says the Captain, to the window.
++  rook-doctor:
++    "I don't care for scent on a man. That's not evidence."
++  rook-doctor-free:
++    "Ask yourself who here is tall enough, pilot. I have. There's Mrs Vane,
++    who I'd swear for, and there's one other."
++  jory-bolts:
++    "I never," says Jory, and he is past you and gone.
++  jory-said-it:
++    "I told you all of it," says Jory.
++  jory-is-calm:
++    He is steady enough now.
++  jory-needs-warmth:
++    He is listening to you, but his teeth are chattering. He wants something
++    hot inside him.
++  jory-heartened:
++    You tell him nobody thinks he did it. He looks at you properly for the
++    first time. He is shaking with cold.
++  jory-calms:
++    His shoulders come down. He stops looking at the door.
++  jory-empty-mug:
++    He looks into the empty mug, and then at you.
++  jory-cold-mug:
++    He touches the mug and takes his hand away. It is stone cold.
++  jory-warmed:
++    He takes the mug in both hands and gets his face down into the steam. He
++    still will not look at you.
++  jory-tells:
++    "I saw him come out," says Jory. "Out of the wash house, backwards. He
++    locked it, and he put the mister's coat on, and he walked across slow,
++    under the lamp, like he wanted looking at. He'd town shoes on. I should
++    have shouted."
++  needs-no-comfort:
++    That does not need comforting.
++  no-cocoa-here:
++    The cocoa is on the range in the kitchen.
++  mug-not-held:
++    You would want the mug in your hand.
++  mug-filled:
++    You fill the mug from the pan. It steams.
++  not-fillable:
++    There is nothing to fill that with.
+--- compiler
+house.chord:162:71 error [analysis.unknown-value] `between` is not a state or a known trait.
+yard.chord:34:27 error [analysis.head-counterpart-one-noun] `unlocking` acts on one thing, so this head cannot name `the coal shed key` as a second. A head's other noun is read from its end: the last `the`, `a` or `an` opens it (with `at`, `for`, `from`, `about` or `in` before it). If `the coal shed key` is part of a name, refer to that thing by an alias without the article.
+yard.chord:41:27 error [analysis.head-counterpart-one-noun] `unlocking` acts on one thing, so this head cannot name `the windlass` as a second. A head's other noun is read from its end: the last `the`, `a` or `an` opens it (with `at`, `for`, `from`, `about` or `in` before it). If `the windlass` is part of a name, refer to that thing by an alias without the article.
+yard.chord:94:62 error [analysis.unknown-value] `offstage` is not a state of cachou tin or a known trait.
+e007-dinner-at-harrow-lock.story:84:22 warning [analysis.slot-unused] `the place` is a slot of `hanging` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] place`.
+e007-dinner-at-harrow-lock.story:312:12 error [analysis.missing-phrase] Phrase `rook-did-not-see` is not declared in en-US — did you mean `nan-did-not-see`?.
+e007-dinner-at-harrow-lock.story:415:40 warning [analysis.slot-unused] `the source` is a slot of `filling` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] source`.
+e007-dinner-at-harrow-lock.story:261:9 error [analysis.duplicate-topic] "the coffee" is already declared in this table (line 261) — aliases included, a topic answers in one place.
+e007-dinner-at-harrow-lock.story:81:1 error [analysis.repeats-standard-grammar] `hang :item on :place` is already the standard `putting` grammar, so this action would take that command from it. To give a thing its own response, write `on the player putting` in that thing's block or its trait's. To add new wording, use `extend action putting`. To replace the standard action, first remove its shape with `remove from action putting`.
+e007-dinner-at-harrow-lock.story:270:41 error [analysis.conditional-composition-unsupported] Conditional composition isn't supported for `patrol` — move the condition inside the trait (`on the player <action>` clauses can test it) or split the behavior.
+compose: e007-dinner-at-harrow-lock.story failed the load-time gates (8 error(s))
+
+=== compile 4 — exit 1
+--- changed
+@@ -5,3 +5,3 @@
+   ifid: 47551BBA-203C-4381-8CC8-7B735A9CEE2D
+-  states, reversible: searching, gathered
++  states: searching, gathered
+   authors:
+@@ -68,5 +68,3 @@
+ define trait passage-card
+-  on the player hanging
+-    the player must be in the Office: no-board-here
+-    the player must hold it: card-not-held
++  after the player putting the passage board
+     move it to the fifth peg when any on-first and any on-second and any on-third and any on-fourth
+@@ -77,13 +75,5 @@
+     phrase card-hung with card = it
+-  end on
++  end after
+ end trait
+ 
+-define action hanging
+-  grammar
+-    hang the item
+-    hang the item on the place
+-    hang the item up
+-  the item must be reachable
+-  otherwise refuse not-for-hanging
+-
+ define machine the-verdict
+@@ -177,6 +167,2 @@
+     phrase amory-unpicks
+-    change the story to searching
+-    move Captain Rook to the Kitchen
+-    move Dr Amory to the Parlour
+-    move Jory to the Stable when Jory is calm
+   end on
+@@ -260,3 +246,3 @@
+     change Dr Amory to heard
+-  about "coffee", "the coffee": phrase amory-coffee
++  about "coffee", "the tray": phrase amory-coffee
+   about "edmund", "mr vane", "the keeper":
+@@ -269,3 +255,3 @@
+ create Nan Tockett aka nan, maid
+-  a person, proper, witness, blameless, patrol with route [the Kitchen, the Dining Room, the Parlour, the Landing] while searching
++  a person, proper, witness, blameless
+   pronouns she
+@@ -281,2 +267,40 @@
+ 
++  on every turn while searching
++    select cycling
++      phrase nan-works
++    or
++      Nan Tockett goes south
++    or
++      Nan Tockett goes east
++    or
++      phrase nan-works
++    or
++      Nan Tockett goes west
++    or
++      Nan Tockett goes west
++    or
++      phrase nan-works
++    or
++      Nan Tockett goes east
++    or
++      Nan Tockett goes up
++    or
++      phrase nan-works
++    or
++      Nan Tockett goes down
++    or
++      Nan Tockett goes north
++    or
++      Nan Tockett goes north
++    or
++      Nan Tockett goes east
++    or
++      phrase nan-works
++    or
++      Nan Tockett goes west
++    or
++      Nan Tockett goes south
++    end select
++  end on
++
+   on every turn while Nan Tockett can see Jory
+@@ -414,3 +438,4 @@
+     fill the target
+-    fill the target with or from or at the source
++    fill the target from or at [the] pan
++    fill the target with cocoa
+   the target must be reachable
+@@ -465,10 +490,4 @@
+     The order of things: settled, and the doctor's story does not fit it.
+-  no-board-here:
+-    The passage board is in the keeper's office.
+-  card-not-held:
+-    You are not holding that card.
+   card-hung:
+     You hang {the card} on the highest empty peg.
+-  not-for-hanging:
+-    That is not a thing you would hang on the board.
+   muddle-supper:
+@@ -521,4 +540,4 @@
+     dressing. There is a piece missing, and he puts his finger through the
+-    hole. "You are tired, pilot. We all are." They drift away to where they
+-    were. You had better look at your notes.
++    hole. "You are tired, pilot. We all are." Nobody
++    gets up. You had better look at your notes.
+   hester-greets:
+@@ -589,2 +608,6 @@
+     "I didn't see, and that's the truth. I'm in and out."
++  rook-did-not-see:
++    "Didn't see it. Won't say I did."
++  nan-works:
++    Nan straightens something that was straight already.
+   rook-evening:
+--- compiler
+house.chord:208:3 error [parse.on-head] [house.chord] A role head names who acts — write `on the player unlocking anything as the <role>` (or the actor's name).
+house.chord:208:3 error [analysis.import-fragment-content] [house.chord] This import's fragment did not parse into complete declarations.
+house.chord:208:6 error [analysis.unknown-role] `key` is not a role of `unlocking` — roles: (none).
+compose: e007-dinner-at-harrow-lock.story failed the load-time gates (3 error(s))
+
+=== compile 5 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 6 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 7 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 8 — exit 0
+--- changed
+@@ -35,2 +35,6 @@
+ 
++define trait eyewitness
++  states: mistaken, corrected
++end trait
++
+ define action reviewing
+@@ -183,3 +187,3 @@
+   on the player showing the wedding photograph
+-    change mood to grieving
++    change mood to sad
+     phrase hester-grieves
+@@ -201,4 +205,4 @@
+     phrase hester-evening when Hester Vane is waiting
+-    phrase hester-evening-again when Hester Vane is heard and Hester Vane is not grieving
+-    phrase hester-evening-soft when Hester Vane is heard and Hester Vane is grieving
++    phrase hester-evening-again when Hester Vane is heard and Hester Vane is not sad
++    phrase hester-evening-soft when Hester Vane is heard and Hester Vane is sad
+     change Hester Vane to heard
+@@ -206,4 +210,4 @@
+   about "edmund", "her husband", "mr vane":
+-    phrase hester-edmund when Hester Vane is not grieving
+-    phrase hester-edmund-soft when Hester Vane is grieving
++    phrase hester-edmund when Hester Vane is not sad
++    phrase hester-edmund-soft when Hester Vane is sad
+   about Dr Amory: phrase hester-doctor
+@@ -324,3 +328,3 @@
+ create Captain Rook aka rook, captain
+-  a person, proper, witness, blameless, very stubborn
++  a person, proper, witness, eyewitness, blameless, very stubborn
+   pronouns he
+@@ -330,3 +334,2 @@
+   feels dislikes toward Dr Amory
+-  states: mistaken, corrected
+ 
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 9 — exit 1
+--- changed
+@@ -25,3 +25,3 @@
+ 
+-define condition case-complete: Captain Rook is corrected and the coal shed key is proven and Jory is calm and the passage board is settled
++define condition case-complete: the yellow oilskin is disowned and the coal shed key is proven and Jory is calm and the passage board is settled
+ 
+@@ -35,6 +35,2 @@
+ 
+-define trait eyewitness
+-  states: mistaken, corrected
+-end trait
+-
+ define action reviewing
+@@ -50,3 +46,3 @@
+   end each
+-  phrase notes-coat when Captain Rook is corrected
++  phrase notes-coat when the yellow oilskin is disowned
+   phrase notes-door when the coal shed key is proven
+@@ -187,3 +183,4 @@
+   on the player showing the wedding photograph
+-    change mood to sad
++    change mood to grieving
++    change the wedding photograph to shared
+     phrase hester-grieves
+@@ -205,4 +202,4 @@
+     phrase hester-evening when Hester Vane is waiting
+-    phrase hester-evening-again when Hester Vane is heard and Hester Vane is not sad
+-    phrase hester-evening-soft when Hester Vane is heard and Hester Vane is sad
++    phrase hester-evening-again when Hester Vane is heard and the wedding photograph is kept
++    phrase hester-evening-soft when Hester Vane is heard and the wedding photograph is shared
+     change Hester Vane to heard
+@@ -210,5 +207,5 @@
+   about "edmund", "her husband", "mr vane":
+-    phrase hester-edmund when Hester Vane is not sad
+-    phrase hester-edmund-soft when Hester Vane is sad
+-  about Dr Amory: phrase hester-doctor
++    phrase hester-edmund when the wedding photograph is kept
++    phrase hester-edmund-soft when the wedding photograph is shared
++  about "dr amory", "amory", "the doctor", "lyle amory": phrase hester-doctor
+ end topics
+@@ -223,3 +220,4 @@
+ create Dr Amory aka amory, doctor, lyle, lyle amory
+-  a person, proper, witness, culprit, very vain, cunning
++  a person, proper, witness, culprit, very vain, cunning, slightly remorseful
++  temperament desire over fear
+   pronouns he
+@@ -271,2 +269,6 @@
+ 
++  when Nan Tockett moves
++    phrase nan-passes
++  end when
++
+   on every turn while searching
+@@ -320,3 +322,3 @@
+     change Nan Tockett to heard
+-  about Jory:
++  about "jory", "the boy", "the lad", "the lock boy":
+     phrase nan-saw-jory with place = Jory's seen-in when Nan Tockett has seen Jory
+@@ -328,3 +330,3 @@
+ create Captain Rook aka rook, captain
+-  a person, proper, witness, eyewitness, blameless, very stubborn
++  a person, proper, witness, blameless, very stubborn
+   pronouns he
+@@ -342,4 +344,4 @@
+   on the player showing the yellow oilskin
+-    phrase rook-coat when Captain Rook is mistaken
+-    phrase rook-coat-now when Captain Rook is corrected
++    phrase rook-coat when the yellow oilskin is presumed
++    phrase rook-coat-now when the yellow oilskin is disowned
+   end on
+@@ -349,4 +351,4 @@
+     phrase rook-corrected when Captain Rook has seen the yellow oilskin
+-    change Captain Rook to corrected when Captain Rook has seen the yellow oilskin
+-    change feeling toward the pilot to trusts when Captain Rook is corrected
++    change the yellow oilskin to disowned when Captain Rook has seen the yellow oilskin
++    change feeling toward the pilot to trusts when the yellow oilskin is disowned
+   end on
+@@ -358,7 +360,9 @@
+     change Captain Rook to heard
+-  about the yellow oilskin: phrase rook-coat
+-  about Hester Vane: phrase rook-hester
+-  about Dr Amory:
+-    phrase rook-doctor when Captain Rook is mistaken
+-    phrase rook-doctor-free when Captain Rook is corrected
++  about "the coat", "the oilskin", "the yellow oilskin":
++    phrase rook-coat when the yellow oilskin is presumed
++    phrase rook-coat-now when the yellow oilskin is disowned
++  about "hester", "hester vane", "mrs vane", "the widow": phrase rook-hester
++  about "dr amory", "amory", "the doctor", "lyle amory":
++    phrase rook-doctor when the yellow oilskin is presumed
++    phrase rook-doctor-free when the yellow oilskin is disowned
+ end topics
+@@ -460,2 +464,7 @@
+ 
++override message going-too-dark
++  It is black in there, and full of things to fall over. {You} {need} a
++  light.
++end override
++
+ define phrases en-US
+@@ -613,2 +622,4 @@
+     "Didn't see it. Won't say I did."
++  nan-passes:
++    Nan comes in with something in her hands.
+   nan-works:
+--- compiler
+e007-dinner-at-harrow-lock.story:204:5 error [analysis.phrase-overlap] `hester-evening-again` (line 203) and `hester-evening-soft` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+e007-dinner-at-harrow-lock.story:209:5 error [analysis.phrase-overlap] `hester-edmund` (line 208) and `hester-edmund-soft` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+e007-dinner-at-harrow-lock.story:363:5 error [analysis.phrase-overlap] `rook-coat` (line 362) and `rook-coat-now` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+e007-dinner-at-harrow-lock.story:367:5 error [analysis.phrase-overlap] `rook-doctor` (line 366) and `rook-doctor-free` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+compose: e007-dinner-at-harrow-lock.story failed the load-time gates (4 error(s))
+
+=== compile 10 — exit 0
+--- changed
+@@ -202,3 +202,3 @@
+     phrase hester-evening when Hester Vane is waiting
+-    phrase hester-evening-again when Hester Vane is heard and the wedding photograph is kept
++    phrase hester-evening-again when Hester Vane is heard and the wedding photograph is not shared
+     phrase hester-evening-soft when Hester Vane is heard and the wedding photograph is shared
+@@ -207,3 +207,3 @@
+   about "edmund", "her husband", "mr vane":
+-    phrase hester-edmund when the wedding photograph is kept
++    phrase hester-edmund when the wedding photograph is not shared
+     phrase hester-edmund-soft when the wedding photograph is shared
+@@ -344,3 +344,3 @@
+   on the player showing the yellow oilskin
+-    phrase rook-coat when the yellow oilskin is presumed
++    phrase rook-coat when the yellow oilskin is not disowned
+     phrase rook-coat-now when the yellow oilskin is disowned
+@@ -361,3 +361,3 @@
+   about "the coat", "the oilskin", "the yellow oilskin":
+-    phrase rook-coat when the yellow oilskin is presumed
++    phrase rook-coat when the yellow oilskin is not disowned
+     phrase rook-coat-now when the yellow oilskin is disowned
+@@ -365,3 +365,3 @@
+   about "dr amory", "amory", "the doctor", "lyle amory":
+-    phrase rook-doctor when the yellow oilskin is presumed
++    phrase rook-doctor when the yellow oilskin is not disowned
+     phrase rook-doctor-free when the yellow oilskin is disowned
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 11 — exit 0
+--- changed
+@@ -227,2 +227,4 @@
+   burdened by edmunds-end
++  never lies
++  answers honestly
+ 
+@@ -249,3 +251,3 @@
+   about "coffee", "the tray": phrase amory-coffee
+-  about "edmund", "mr vane", "the keeper":
++  about "edmunds-end", "edmunds end", "edmund", "mr vane", "the keeper":
+     phrase amory-edmund-smooth when Dr Amory is not breaking
+@@ -269,3 +271,3 @@
+ 
+-  when Nan Tockett moves
++  when Nan Tockett moves while Nan Tockett is here
+     phrase nan-passes
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 12 — exit 0
+--- changed
+@@ -227,4 +227,2 @@
+   burdened by edmunds-end
+-  never lies
+-  answers honestly
+ 
+@@ -251,5 +249,9 @@
+   about "coffee", "the tray": phrase amory-coffee
+-  about "edmunds-end", "edmunds end", "edmund", "mr vane", "the keeper":
+-    phrase amory-edmund-smooth when Dr Amory is not breaking
+-    phrase amory-edmund-slips when Dr Amory is breaking
++  about "edmund", "mr vane", "the keeper":
++    first time
++      phrase amory-edmund-smooth
++    second time
++      phrase amory-edmund-slips
++    third time
++      phrase amory-changes-subject
+ end topics
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 13 — exit 0
+--- changed
+@@ -636,4 +636,4 @@
+   rook-coat:
+-    "That's it. That's Vane's coat. So that was Vane in it. Hat clipped the
+-    lamp as he went under."
++    "Yellow oilskin. That's Vane's coat, so that was Vane in it. Hat clipped
++    the lamp as he went under."
+   rook-coat-now:
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 14 — exit 1
+--- changed
+@@ -74,3 +74,3 @@
+     move it to the first peg when no on-first
+-    phrase card-hung with card = it
++    phrase card-hung
+   end after
+@@ -257,2 +257,7 @@
+ end topics
++
++define initiative for Dr Amory
++  on silence:
++    phrase amory-fills-silence
++end initiative
+ 
+@@ -369,4 +374,4 @@
+   about "dr amory", "amory", "the doctor", "lyle amory":
+-    phrase rook-doctor when the yellow oilskin is not disowned
+-    phrase rook-doctor-free when the yellow oilskin is disowned
++    phrase rook-doctor when not Captain Rook feels trusts toward the pilot
++    phrase rook-doctor-free when Captain Rook feels trusts toward the pilot
+ end topics
+@@ -459,2 +464,3 @@
+   playable
++  holds 30
+   pronouns they
+@@ -507,3 +513,3 @@
+   card-hung:
+-    You hang {the card} on the highest empty peg.
++    It takes the highest empty peg.
+   muddle-supper:
+@@ -594,2 +600,5 @@
+     "I have never lost a patient who took my advice," the doctor says.
++  amory-fills-silence:
++    "One should never let a silence settle," says the doctor. "It is bad for
++    the circulation."
+   amory-changes-subject:
+--- compiler
+e007-dinner-at-harrow-lock.story:465:3 error [analysis.holds-owner] `holds` bounds what a container, a supporter or a vehicle can hold — `pilot` is a person.
+compose: e007-dinner-at-harrow-lock.story failed the load-time gates (1 error(s))
+
+=== compile 15 — exit 0
+--- changed
+@@ -464,3 +464,2 @@
+   playable
+-  holds 30
+   pronouns they
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 16 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 17 — exit 0
+--- changed
+@@ -166,3 +166,3 @@
+     win the-fog-lifts when case-complete
+-    phrase amory-unpicks
++    phrase amory-unpicks when not case-complete
+   end on
+@@ -232,4 +232,3 @@
+   goal make-conversation, low
+-    active when Dr Amory is here
+-    wait for amory-knows-you
++    active when searching and Dr Amory is here
+     say amory-on-himself to the player
+@@ -242,4 +241,2 @@
+ 
+-define condition amory-knows-you: Dr Amory is here
+-
+ define topics for Dr Amory
+@@ -320,6 +317,2 @@
+ 
+-  on every turn while Nan Tockett can see Jory
+-    set Jory's seen-in to Jory's location
+-  end on
+-
+ define topics for Nan Tockett
+@@ -383,2 +376,6 @@
+     seen-in: optional entity
++
++  on every turn while Nan Tockett can see Jory
++    set its seen-in to its location
++  end on
+ end trait
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 18 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 19 — exit 0
+--- changed
+@@ -273,2 +273,6 @@
+     phrase nan-did-not-see
++  end on
++
++  on every turn while Nan Tockett can see Jory
++    move the last sighting to Jory's location
+   end on
+@@ -325,3 +329,3 @@
+   about "jory", "the boy", "the lad", "the lock boy":
+-    phrase nan-saw-jory with place = Jory's seen-in when Nan Tockett has seen Jory
++    phrase nan-saw-jory with place = the last sighting's location when Nan Tockett has seen Jory
+     phrase nan-no-jory when not Nan Tockett has seen Jory
+@@ -373,10 +377,6 @@
+ 
+-define trait sighted
+-  data
+-    seen-in: optional entity
++## Where Nan last saw the boy. It stays behind when he runs.
+ 
+-  on every turn while Nan Tockett can see Jory
+-    set its seen-in to its location
+-  end on
+-end trait
++create the last sighting
++  a thing, singular, scenery, concealed
+ 
+@@ -402,3 +402,3 @@
+ create Jory aka boy, lad, lock boy
+-  a person, proper, blameless, skittish, sighted, very cowardly
++  a person, proper, blameless, skittish, very cowardly
+   pronouns he
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 20 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 21 — exit 1
+--- changed
+(nothing)
+--- compiler
+canal.chord:12:3 error [analysis.backdrop-not-room] `Canal` is not a room — a backdrop's list names the rooms it is present in.
+compose: e007-dinner-at-harrow-lock.story failed the load-time gates (1 error(s))
+
+=== compile 22 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 23 — exit 0
+--- changed
+@@ -19,2 +19,9 @@
+ 
++create the Canal
++  a region
++
++  on every turn
++    phrase canal-fog
++  end on
++
+ import "canal"
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 24 — exit 0
+--- changed
+@@ -21,2 +21,3 @@
+   a region
++  landing the Mooring
+ 
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 25 — exit 0
+--- changed
+@@ -21,5 +21,5 @@
+   a region
+-  landing the Mooring
+ 
+   on every turn
++    move the windlass to the Mooring
+     phrase canal-fog
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 26 — exit 0
+--- changed
+@@ -18,10 +18,2 @@
+     When you know, ring the gong." The launch comes at first light.
+-
+-create the Canal
+-  a region
+-
+-  on every turn
+-    move the windlass to the Mooring
+-    phrase canal-fog
+-  end on
+ 
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 27 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 28 — exit 0
+--- changed
+@@ -29,3 +29,2 @@
+ define condition heard-witness: it is a witness and it is heard
+-define condition all-heard: no waiting-witness
+ 
+@@ -241,2 +240,6 @@
+ 
++  on the player showing the cachou tin
++    phrase amory-tin
++  end on
++
+ define topics for Dr Amory
+@@ -273,2 +276,6 @@
+     phrase nan-did-not-see
++  end on
++
++  on the player showing the cachou tin
++    phrase nan-tin
+   end on
+@@ -328,2 +335,3 @@
+     change Nan Tockett to heard
++  about "coffee", "the tray", "dr amory", "amory", "the doctor": phrase nan-coffee
+   about "jory", "the boy", "the lad", "the lock boy":
+@@ -370,2 +378,3 @@
+   about "hester", "hester vane", "mrs vane", "the widow": phrase rook-hester
++  about "edmund", "mr vane", "vane": phrase rook-edmund
+   about "dr amory", "amory", "the doctor", "lyle amory":
+@@ -483,4 +492,2 @@
+     The yard lamp dims as a thicker drift goes over, and comes back.
+-  already-turned:
+-    It is unlocked already.
+   two-doors-one-key:
+@@ -490,4 +497,2 @@
+     a dead man's pocket.
+-  windlass-no-key:
+-    The windlass winds paddles. It is no use to a lock.
+   tin-found:
+@@ -590,4 +595,2 @@
+     "I did not see, so I shall not say."
+-  edmunds-end:
+-    How Edmund Vane died.
+   amory-on-himself:
+@@ -601,2 +604,13 @@
+     "I really couldn't say. Did I tell you I once treated a bishop?"
++  amory-tin:
++    "Is that where it got to?" says the doctor, and then, a moment too late,
++    "I must have dropped it at dinner."
++  nan-tin:
++    "Them's the doctor's. He's never without. You can smell him on the
++    stairs."
++  nan-coffee:
++    "Full as when I poured it. He says he thanked me? There was only the
++    chairs to thank me."
++  rook-edmund:
++    "Small man. Straight as a plumb line."
+   amory-evening:
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 29 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 30 — exit 0
+--- changed
+@@ -6,2 +6,8 @@
+   states: searching, gathered
++  on every turn while the player is in the Canal and one chance in 9
++    phrase canal-fog
++  end on
++  on every turn while the player is in the Yard Side and one chance in 9
++    phrase yard-fog
++  end on
+   authors:
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 31 — exit 0
+--- changed
+@@ -252,3 +252,4 @@
+   about "the evening", "tonight", "dinner", "supper":
+-    phrase amory-evening
++    phrase amory-evening when Dr Amory is waiting
++    phrase amory-evening-again when Dr Amory is heard
+     change Dr Amory to heard
+@@ -378,3 +379,4 @@
+     move the yard card to the player when Captain Rook is waiting
+-    phrase rook-evening
++    phrase rook-evening when Captain Rook is waiting
++    phrase rook-evening-again when Captain Rook is heard
+     change Captain Rook to heard
+@@ -497,3 +499,3 @@
+   yard-fog:
+-    The yard lamp dims as a thicker drift goes over, and comes back.
++    The fog shifts. Somewhere close by, water drips twice and stops.
+   two-doors-one-key:
+@@ -625,2 +627,5 @@
+     And Rook saw poor Vane alive at a quarter to nine, so there we are."
++  amory-evening-again:
++    "In this chair. The whole time. I do wish people would write things
++    down."
+   amory-coffee:
+@@ -660,2 +665,4 @@
+     make out a passage card for the yard.
++  rook-evening-again:
++    "After the tray. Before the clock. A yellow oilskin. Told you."
+   rook-coat:
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 32 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)
+
+=== compile 33 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e007-dinner-at-harrow-lock.story is gate-clean (--check: IR not emitted)

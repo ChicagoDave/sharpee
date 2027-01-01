@@ -1,0 +1,30 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "5k1qc7ie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5lmijpzd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You had two warnings"
+        ]
+      },
+      "command": "wait",
+      "ending": "struck",
+      "id": "5bcbgcfj",
+      "type": "turn"
+    }
+  ],
+  "id": "365idl1w",
+  "ordinal": 1,
+  "parent": "26po4v2n"
+}

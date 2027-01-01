@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "open cabin door",
+      "id": "45ngss8t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "on his knees with his back to you"
+        ]
+      },
+      "command": "aft",
+      "id": "3ifac97j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is weather"
+        ]
+      },
+      "command": "ask captain about the calm",
+      "id": "6cd2hf0b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody has asked you for a name"
+        ]
+      },
+      "command": "accuse captain",
+      "id": "33uwrhkp",
+      "type": "turn"
+    }
+  ],
+  "id": "5e32euc7",
+  "ordinal": 1,
+  "parent": "5kx6hjru"
+}

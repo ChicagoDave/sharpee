@@ -39,6 +39,7 @@ export const IFActions = {
   LOOKING_UNDER: 'if.action.looking_under',
   LISTENING: 'if.action.listening',
   SMELLING: 'if.action.smelling',
+  REMEMBERING: 'if.action.remembering',
   TOUCHING: 'if.action.touching',
   TASTING: 'if.action.tasting',
   

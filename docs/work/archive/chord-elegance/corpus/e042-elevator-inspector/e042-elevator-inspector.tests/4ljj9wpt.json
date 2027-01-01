@@ -1,0 +1,102 @@
+{
+  "cards": [
+    {
+      "command": "press call button",
+      "id": "5juks0wv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "659c62gn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 4",
+      "id": "5ai9eqjc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "4hskksea",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "3r0zlbn8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 28",
+      "id": "2tmdc3oa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "am8adpzc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2w8jo6ee",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x landing doors",
+      "id": "460mclhz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "1b5om7be",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 4",
+      "id": "1diee4sb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 27",
+      "id": "aglxvfco",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 28",
+      "id": "1jh92ifl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "1uexoowp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a car that is not there"
+        ]
+      },
+      "command": "enter shaft",
+      "ending": "you-fall",
+      "id": "2ntj6jg7",
+      "type": "turn"
+    }
+  ],
+  "id": "4ljj9wpt",
+  "ordinal": 1,
+  "parent": "5kx6hjru"
+}

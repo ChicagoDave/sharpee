@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "fore",
+      "id": "1vps277r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the foot of the pump"
+        ]
+      },
+      "command": "fore",
+      "id": "1xe7ij8t",
+      "type": "turn"
+    }
+  ],
+  "id": "39l9hct8",
+  "ordinal": 1,
+  "parent": "2tjtw9vr"
+}

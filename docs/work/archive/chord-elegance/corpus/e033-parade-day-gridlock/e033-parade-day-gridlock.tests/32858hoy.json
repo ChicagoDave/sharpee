@@ -1,0 +1,38 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "white glove sweeps"
+        ]
+      },
+      "command": "enter bus",
+      "id": "2o8c95wk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bakery"
+        ]
+      },
+      "command": "x tin",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "teapot",
+          "arrives at the Barrier Lane"
+        ]
+      },
+      "command": "take tin",
+      "id": "3ltxnbie",
+      "type": "turn"
+    }
+  ],
+  "id": "32858hoy",
+  "ordinal": 0,
+  "parent": "3mnbhhk0"
+}

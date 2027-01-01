@@ -50,6 +50,9 @@ export * from './equipped/index.js';
 
 // Health / life-state (ADR-226, ADR-223 child A)
 export * from './health/index.js';
+
+// What an actor remembers (ADR-418)
+export * from './memory/index.js';
 export * from './deadly-room/index.js';
 
 // Transport traits

@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "His finger stays where it is"
+        ],
+        "states": [
+          "Professor Aldous Wick is doubting"
+        ]
+      },
+      "command": "ask wick about endings",
+      "id": "4pdoljta",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I know about the loaf"
+        ]
+      },
+      "command": "ask wick about endings",
+      "id": "4a8etlwf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something more than one slip"
+        ]
+      },
+      "command": "tell wick about forgery",
+      "id": "46fdzqvj",
+      "type": "turn"
+    }
+  ],
+  "id": "3s8chna0",
+  "ordinal": 0,
+  "parent": "k6w6z3g3"
+}

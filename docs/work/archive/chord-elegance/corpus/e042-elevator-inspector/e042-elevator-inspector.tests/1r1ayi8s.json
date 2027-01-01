@@ -1,0 +1,153 @@
+{
+  "cards": [
+    {
+      "command": "out",
+      "id": "uqhjoxl5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "s00kh77e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "26ui7bcz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "without you"
+        ]
+      },
+      "command": "z",
+      "id": "66lvq7e8",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4fmepccu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "2o4mp7b9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1aung826",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He looks at his shoes"
+        ]
+      },
+      "command": "ask lindgren about the way out",
+      "id": "4puzkgrp",
+      "type": "turn"
+    },
+    {
+      "command": "ask lindgren about the lift",
+      "id": "5b95elrk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4jdctjj9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "3rggnqri",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push trolley out",
+      "id": "1j0lfakv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "2a8lqrdg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push trunk in",
+      "id": "2lazrbev",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "200 kilos"
+        ]
+      },
+      "command": "x gauge",
+      "id": "1fjc77bk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "without you"
+        ]
+      },
+      "command": "out",
+      "id": "1kczqp8z",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "66nfjhbc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lindgren about the lift",
+      "id": "5a54qwfa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4cdm2l5a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push trolley in",
+      "id": "64jlbm0i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "600 kilos"
+        ]
+      },
+      "command": "x gauge",
+      "id": "5va685d0",
+      "type": "turn"
+    }
+  ],
+  "id": "1r1ayi8s",
+  "ordinal": 1,
+  "parent": "69bckuz5"
+}

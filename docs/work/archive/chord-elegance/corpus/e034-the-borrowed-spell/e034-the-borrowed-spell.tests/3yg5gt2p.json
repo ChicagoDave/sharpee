@@ -1,0 +1,84 @@
+{
+  "cards": [
+    {
+      "command": "say find",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "In the Amber Room"
+        ]
+      },
+      "command": "ask index about moths",
+      "id": "16h2jxda",
+      "type": "turn"
+    },
+    {
+      "command": "ask index about rede",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "scratch index",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "black key"
+        ],
+        "states": [
+          "the coat is turned-out"
+        ]
+      },
+      "command": "search coat",
+      "id": "13vi5xy4",
+      "type": "turn"
+    }
+  ],
+  "id": "3yg5gt2p",
+  "ordinal": 0,
+  "parent": "5kx6hjru"
+}

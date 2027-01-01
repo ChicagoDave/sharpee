@@ -1,0 +1,385 @@
+opening
+  + The Weather Guild
+  + LONG HALLOW
+> take lantern
+  + Taken
+> north
+> x motto
+  + WHATEVER YOU ORDERED
+> north
+> west
+> north
+> read docket #docket-read
+  + parish TWO
+> south
+> east
+> east
+> north
+> take form #form-found
+  = the recall form is blank
+> south
+branch no bell
+  > give form to umber #umber-blind
+    + He does not see it
+    = the recall form is blank
+  > ring bell
+    + raises his eyes
+  > ring bell #rang-twice
+    + "Once," says Umber
+  > give form to umber #umber-unsigned
+    + "Unsigned,"
+    = the recall form is blank
+  > ask umber about the bell
+    + One rings. Once.
+  > ask umber about mistake
+  > ask umber about hale
+  > ask umber about key
+  > ask umber about weather
+  > praise umber
+  > give docket to umber
+    + You keep hold of it
+end branch
+> west
+> north
+> east
+> take jar
+> consult handbook about snow
+  + among linen
+branch handbook
+  > read handbook
+  > consult handbook about knots
+  > consult handbook about dials
+  > consult handbook about forms
+  > consult handbook about beacon
+  > consult handbook about soup
+  > fill jar
+    + nothing here to fill it with
+  > down
+  > fill jar with rain
+    + The frog looks at you
+  > x frog
+end branch
+> west
+> west
+> west
+> talk to bessamy
+  + mind the range
+branch bessamy
+  > ask bessamy about snow
+  > ask bessamy about hale
+  > ask bessamy about umber
+  > ask bessamy about tansy
+  > ask bessamy about storm
+  > ask bessamy about beacon
+  > give jar to bessamy
+  > warm jar
+    + nothing in the jar to warm
+  > give form to bessamy #form-to-cook
+    + no free hand
+end branch
+> down
+branch by hand
+  > take snow
+    + water before you reached the stairs
+  > put snow in jar
+    + pack the jar
+    = the rain jar is snowy
+  > warm jar
+    + hug the jar
+    = the rain jar is snowy
+end branch
+> fill jar with snow #jar-packed
+  = the rain jar is snowy
+> up
+branch the range
+  > put jar on range #jar-boiled
+    + up the chimney
+    = the rain jar is empty
+  > take jar
+  > down
+  > put snow in jar #jar-packed-again
+    = the rain jar is snowy
+  > up
+  > warm jar
+    + up the chimney
+end branch
+> north
+> put jar on rack #jar-raining
+  + raining in there
+  = the rain jar is rainy
+> take jar
+> warm jar
+  + Any warmer
+> south
+> east
+> east
+> north
+  + cold up here
+> up
+> west
+  + inkwell a little tighter
+> give form to hale #hale-guarded
+  + Can you?
+  = the recall form is blank
+branch true things
+  > talk to hale
+  > ask hale about dials #hale-hurt
+    + There was no mistake
+    = Hale is offended
+  > give form to hale #hale-will-not
+    + not believe I am at leisure
+    = the recall form is blank
+  > tell hale about wind
+    + not discussing the wind
+  > sorry
+    + handsomely said
+    = Hale is guarded
+  > scold hale
+    = Hale is offended
+  > praise hale
+    + facing you again
+    = Hale is guarded
+  > praise hale
+  > show form to hale
+  > ask hale about form
+  > talk to osk
+  > ask osk about hale
+  > ask osk about ink
+  > give form to osk
+    + no free hand
+  > x spectacles
+  > x desk
+  > x letters
+  > throw jar at hale
+  > take jar
+    + Taken
+end branch
+> ask osk about wind
+  + signed for that straight off
+> tell hale about wind
+  + put your finger on it
+  = Hale is excused
+> give form to hale #form-signed
+  + Shocking wind
+  = the recall form is signed
+> east
+> east
+> read verse
+  + STEADY next
+> east
+> talk to tansy
+  + Do you think they mind it
+branch unkind
+  > no #tansy-no
+    + in front of the cords
+    = Tansy is doubtful
+  > ask tansy about hale
+    + wouldn't like to say
+  > ask tansy about cord
+  > yes
+    + softest first
+    = Tansy is trusting
+end branch
+branch walk away
+  > west
+  > east
+  > talk to tansy
+  > ask tansy about cord
+  > yes
+    = Tansy is trusting
+end branch
+> yes #cord-lent
+  + softest first
+  = Tansy is trusting
+> ask tansy about hale
+  + set the last dial himself
+> ask tansy about cord
+> x cord
+> x white knot
+> untie white knot #indoors
+  + windows
+  = the knotted cord is bound
+> west
+> north
+branch wrong order
+  > untie black knot #black-first
+    + yelp of air
+    = the knotted cord is bound
+  > untie white knot
+    = the knotted cord is softened
+  > untie white knot
+    + already gone
+  > untie black knot #black-second
+    + tighter than before
+    = the knotted cord is bound
+  > untie grey knot
+    + tighter than before
+end branch
+> untie white knot
+  = the knotted cord is softened
+> untie grey knot
+  = the knotted cord is steadied
+> x cord
+> untie black knot #road-open
+  + road through the cloud
+  = the knotted cord is spent
+> x black knot
+> i
+> south
+> west
+> north
+> up #barked
+  + both shins
+  = player.location = Sending Room
+> x needle
+> open case
+> west
+> talk to storm
+  + LITTLE ONES
+> ask storm about home
+branch scold it
+  > scold storm #storm-hurt
+    + NOT TALKING TO YOU
+    = the storm is sulky
+  > tell storm about long fallow #storm-deaf
+    + NOT LISTENING
+    = the storm is sulky
+  > ask storm about party
+    + IT WENT BLOOP
+    = the storm is gleeful
+  > tell me more
+  > z
+  > z
+  > z
+  > z
+  > ask storm about party
+  > ask storm about the mess
+    = the storm is sulky
+  > praise storm
+    = the storm is gleeful
+end branch
+> tell storm about long fallow #storm-willing
+  + WAITING FOR ME
+  = the storm is homesick
+> ask storm about home
+> east
+> light lantern #lantern-lit
+  = the lantern is lit
+> up
+> up
+branch jar first
+  > light beacon #beacon-was-dry
+    + bowl is empty
+  > drop lantern
+  > down
+    + need a light in your hand
+  > take lantern
+  > down
+    + Lamp Stair
+end branch
+> pour rain into beacon #beacon-filled
+  + silver wick turns dark
+  = the beacon is filled
+branch light it last
+  > down
+  > down
+  > south
+  > down
+  > south
+  > south
+  > east
+  > ring bell
+  > give form to umber
+  > west
+  > north
+  > north
+  > up
+  > north
+  > unlock case with key
+  > open case
+  > set parish dial to two #dials-first
+    = the parish dial is two
+  > west
+  > scold storm
+    = the storm is sulky
+  > east
+  > up
+  > up
+  > light beacon #lit-too-soon
+    + does not want to come
+    = the beacon is lit
+  > down
+  > down
+  > west
+  > ask storm about party
+  > scold storm
+  > ask storm about party
+  > tell storm about long fallow
+    ! storm-delivered-below
+end branch
+branch light it at the last
+  > down
+  > down
+  > south
+  > down
+  > south
+  > south
+  > east
+  > ring bell
+  > give form to umber
+  > west
+  > north
+  > north
+  > up
+  > north
+  > unlock case with key
+  > open case
+  > set parish dial to two
+  > up
+  > up
+  > light beacon #storm-in-person
+    + two tiny sugar people into your hand
+    ! storm-delivered
+end branch
+> light beacon #beacon-lit
+  + blue-white glare
+  + dials still need setting right
+  - no road through yet
+  = the beacon is lit
+> put out beacon
+> x beacon
+> down
+> down
+> south
+> down
+> south
+> south
+> east
+> ring bell
+> give form to umber #form-stamped
+  + "In order,"
+  = the recall form is stamped
+> x form
+> i
+> west
+> north
+> north
+> up
+> north
+> unlock case with key
+> open case
+> x parish dial
+branch wrong address
+  > set parish dial to 2
+  > turn parish dial to nine #sent-astray
+    + did not order a storm
+    = the parish dial is nine
+  > x needle
+  > undo
+  > set parish dial to two #after-undo
+    = the parish dial is two
+end branch
+> set parish dial to two #home
+  + comes up the valley at a run
+  = the parish dial is two
+  ! storm-delivered-below

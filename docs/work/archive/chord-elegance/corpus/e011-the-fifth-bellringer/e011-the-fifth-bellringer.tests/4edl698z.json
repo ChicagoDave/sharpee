@@ -1,0 +1,32 @@
+{
+  "cards": [
+    {
+      "command": "put out lantern",
+      "id": "5nmfywyo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "more care than the rest"
+        ],
+        "notContains": [
+          "scuffed raw"
+        ]
+      },
+      "command": "examine fifth rope",
+      "id": "29bjnrpb",
+      "type": "turn"
+    },
+    {
+      "command": "take fibres",
+      "id": "3h1nn3ik",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4edl698z",
+  "ordinal": 2,
+  "parent": "196y3u2u"
+}

@@ -1,0 +1,38 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I shall write down that you offered"
+        ]
+      },
+      "command": "give book to thwaite",
+      "id": "3rox9iud",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I shall write down that you offered"
+        ]
+      },
+      "command": "give spoon to thwaite",
+      "id": "2h0vj58m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Blots"
+        ]
+      },
+      "command": "give paper to thwaite",
+      "ending": "passed-by-a-whisker",
+      "id": "5mmf9b3k",
+      "type": "turn"
+    }
+  ],
+  "id": "28n8qxog",
+  "ordinal": 1,
+  "parent": "67hq95on"
+}

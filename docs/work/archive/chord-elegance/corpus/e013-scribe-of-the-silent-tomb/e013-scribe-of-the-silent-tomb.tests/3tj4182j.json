@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "cannot find the second step"
+        ]
+      },
+      "command": "down",
+      "id": "28mz2viv",
+      "type": "turn"
+    }
+  ],
+  "id": "3tj4182j",
+  "ordinal": 1,
+  "parent": "4tyis6tm"
+}

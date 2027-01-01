@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The fine is eight years"
+        ],
+        "states": [
+          "Steady is home"
+        ]
+      },
+      "command": "give steady to threlkeld",
+      "id": "1yjut0cc",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "writes PAID"
+        ],
+        "states": [
+          "the daybook is received"
+        ]
+      },
+      "command": "give daybook to threlkeld",
+      "ending": "fine-paid",
+      "id": "ykyzg04d",
+      "type": "turn"
+    }
+  ],
+  "id": "2opqv9sh",
+  "ordinal": 0,
+  "parent": "4v5fdynn"
+}

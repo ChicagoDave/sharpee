@@ -1,0 +1,125 @@
+{
+  "cards": [
+    {
+      "command": "ask cat about steady",
+      "id": "52kmf37k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask index about corvin",
+      "id": "2ci4kqt8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask index about madam threlkeld",
+      "id": "4ddbopg3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask cat about goose",
+      "id": "386bxr92",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "In the Catalogue Room"
+        ]
+      },
+      "command": "ask cat about fire",
+      "id": "50spz5ga",
+      "type": "turn"
+    },
+    {
+      "command": "ask cat about rain",
+      "id": "40xjcqfl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask cat about sleep",
+      "id": "6aex7vj4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask cat about spells",
+      "id": "1z98wh5m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask cat about pim",
+      "id": "69qf8w1u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask cat about daybook",
+      "id": "2uq0e6nv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask cat about itself",
+      "id": "habwauin",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask cat about fines",
+      "id": "25vv12c0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x cat",
+      "id": "6b1cukvt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "26nxcmy3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask cat about key",
+      "id": "1v2etfuc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4adxvfqy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1dsbs2jx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask cat about key",
+      "id": "3e0h6o1r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say find",
+      "id": "uyijads6",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2ot4dunu",
+  "ordinal": 1,
+  "parent": "5kx6hjru"
+}

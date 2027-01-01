@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "would only blur it"
+        ]
+      },
+      "command": "mark swallow with pen",
+      "id": "d8fbr79c",
+      "type": "turn"
+    },
+    {
+      "command": "mark column",
+      "id": "6acjbusc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "mark wife column",
+      "id": "6bbcf5gz",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "67ea1jhb",
+  "ordinal": 1,
+  "parent": "26uv1y8h"
+}

@@ -1,0 +1,854 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Then you are as bad as I was"
+        ]
+      },
+      "command": "yes",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The list is not in order of the alphabet"
+        ]
+      },
+      "command": "ask marguerite about the list",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She has just told you that"
+        ]
+      },
+      "command": "ask marguerite about the list",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "further along the same reel"
+        ]
+      },
+      "command": "ask marguerite about the list",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have not known what to write."
+        ]
+      },
+      "command": "ask marguerite about lio",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "command": "southeast",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a thousand people not quite breathing"
+        ]
+      },
+      "command": "west",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You do not go through a sleeper's things without knowing why."
+        ],
+        "states": [
+          "the Virtanen drawer is closed"
+        ]
+      },
+      "command": "open virtanen drawer",
+      "id": "3h4epss6",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northwest",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The archive key was cut in two"
+        ],
+        "states": [
+          "Marguerite is asked-for-the-key"
+        ]
+      },
+      "command": "ask marguerite about the key",
+      "id": "4cluibdy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She has just told you that"
+        ]
+      },
+      "command": "ask marguerite about the key",
+      "id": "26ga8rwx",
+      "type": "turn"
+    },
+    {
+      "command": "southeast",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x kettle",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x table",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x second chair",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x drawers",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you have not made tea"
+        ],
+        "states": [
+          "the tin cup is noticed"
+        ]
+      },
+      "command": "x cup",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "command": "take loaf",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "more stars than there is dark to put them in"
+        ]
+      },
+      "command": "north",
+      "id": "2loegx55",
+      "type": "turn"
+    },
+    {
+      "command": "x stars",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x bench",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The one window in the ship."
+        ]
+      },
+      "command": "look",
+      "id": "3yqcnfbe",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x handrail",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "thin as a thread"
+        ]
+      },
+      "command": "listen",
+      "id": "1aauxu4y",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you see a toothed half"
+        ]
+      },
+      "command": "open virtanen drawer",
+      "id": "5t76r1ff",
+      "type": "turn"
+    },
+    {
+      "command": "take toothed half",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x toothed half",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You need the other half."
+        ]
+      },
+      "command": "join halves",
+      "id": "3pe9addp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You find that you cannot raise your voice in here."
+        ]
+      },
+      "command": "shout",
+      "id": "2ztcb8bc",
+      "type": "turn"
+    },
+    {
+      "command": "sing",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x racks",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x lights",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x hana",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You leave the print of your hand on the glass."
+        ]
+      },
+      "command": "touch hana",
+      "id": "2kw15q1z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is no handle on your side."
+        ]
+      },
+      "command": "open virtanen pod",
+      "id": "3yfpo4rm",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Your voice goes away down the ship"
+        ]
+      },
+      "command": "shout",
+      "id": "421q0jr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mine was lit and his is dark"
+        ],
+        "states": [
+          "Wen is holding-on"
+        ]
+      },
+      "command": "east",
+      "id": "fboloztp",
+      "type": "turn"
+    },
+    {
+      "command": "x wen",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x gap",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x empty pod",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like a wet finger on a glass",
+          "It is louder here"
+        ]
+      },
+      "command": "listen",
+      "id": "4igqjft2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You smell it before you see it"
+        ]
+      },
+      "command": "east",
+      "id": "5vblyqiv",
+      "type": "turn"
+    },
+    {
+      "command": "x pear tree",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x garden lamps",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x beans",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x gardener",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mind the beans."
+        ]
+      },
+      "command": "talk to gardener",
+      "id": "1py64r4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have entered it as weather."
+        ]
+      },
+      "command": "ask gardener about osei",
+      "id": "21a1j7t5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I do not know that plant"
+        ]
+      },
+      "command": "ask gardener about god",
+      "id": "2phu0qae",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A plant must have night"
+        ]
+      },
+      "command": "ask gardener about the lamps",
+      "id": "5153rjmr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "In the dark it does its sums."
+        ]
+      },
+      "command": "go on",
+      "id": "1061ncvl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The tall one said no."
+        ]
+      },
+      "command": "tell me more",
+      "id": "27bm8twh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I would call it good husbandry."
+        ],
+        "states": [
+          "the gardener machine is ready-for-night"
+        ]
+      },
+      "command": "go on",
+      "id": "2aj2xur8",
+      "type": "turn"
+    },
+    {
+      "command": "ask gardener about beans",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask gardener about pear",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask gardener about wen",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask gardener about nell",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "for a place nobody has seen"
+        ]
+      },
+      "command": "east",
+      "id": "f2p2xxjl",
+      "type": "turn"
+    },
+    {
+      "command": "x seed drawers",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take packet",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x packet",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x bench",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x pots",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x tap",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "has no use for salt"
+        ]
+      },
+      "command": "x tomato",
+      "id": "5bdw37ik",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x carpet",
+      "id": "1kdaumts",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x posts",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x fronts",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x schoolroom door",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns it gently back"
+        ]
+      },
+      "command": "open schoolroom door",
+      "id": "30v4om99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "somebody stops breathing"
+        ],
+        "states": [
+          "Osei is hiding"
+        ]
+      },
+      "command": "knock on door",
+      "id": "6a9ly6qu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you do not know the floor"
+        ]
+      },
+      "command": "west",
+      "id": "66mm10fw",
+      "type": "turn"
+    },
+    {
+      "command": "turn on lamp",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x bed",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x stove",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "mended at the hinge with fuse wire",
+          "You put the three together and get a person"
+        ]
+      },
+      "command": "x glasses",
+      "id": "1enoj7m0",
+      "type": "turn"
+    },
+    {
+      "command": "take glasses",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "You put the three together"
+        ]
+      },
+      "command": "x glasses",
+      "id": "1sky2u6x",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "z3uvbbsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x fountain",
+      "id": "4a8etlwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x boats",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3ggqnnx6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "an old man looks at you as if you were weather"
+        ],
+        "states": [
+          "Osei is found"
+        ]
+      },
+      "command": "knock on door",
+      "id": "492brgjx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The door is open."
+        ]
+      },
+      "command": "knock on door",
+      "id": "4xdzbeno",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x osei",
+      "id": "5dhm15gd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x desks",
+      "id": "2y2xbgke",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x books",
+      "id": "wk33i1m9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x cot",
+      "id": "2r469uk4",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "44h71ro4",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

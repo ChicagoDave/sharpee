@@ -1,0 +1,62 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "4xiyc0ra",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "20282b7l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "68fo67fo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4jhu1t29",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask dora about promise",
+      "id": "2kxmj96o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask dora about promise",
+      "id": "3mg9668z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask dora about promise",
+      "id": "1n6bmyuf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have not slept since"
+        ],
+        "states": [
+          "Dora Kemp is confessed"
+        ]
+      },
+      "command": "ask dora about promise",
+      "id": "4bqal23j",
+      "type": "turn"
+    }
+  ],
+  "id": "5akk8zz7",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

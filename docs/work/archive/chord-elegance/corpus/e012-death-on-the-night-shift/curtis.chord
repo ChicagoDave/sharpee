@@ -1,0 +1,111 @@
+## Curtis made a promise to Shireen, and only she can let him off it.
+
+create Curtis
+  a person, proper, accusable, loyal
+  pronouns he
+  in the Table Room
+  mood nervous
+  temperament honor over fear
+  knows the-back-door, witnessed, certain
+  burdened by the-back-door
+  never breaks a promise
+  states: promised, spoken
+  counter wariness
+  counter weight
+
+  Nineteen, long in the arm, shaping loaves two at a time.
+
+  phrase detail while Curtis is promised and Curtis's weight is less than 40:
+    He is keeping his eyes on the table.
+  phrase detail while Curtis is promised and Curtis's weight is at least 40 and Curtis's weight is less than 90:
+    He has shaped the same loaf three times. He looks as if he might be sick.
+  phrase detail while Curtis is promised and Curtis's weight is at least 90:
+    He has stopped shaping anything. He is just holding on to the table.
+  phrase detail while Curtis is spoken:
+    He is working fast now, and well.
+  phrase detail while Curtis feels likes toward the driver:
+    He nods when he sees you.
+
+  on every turn
+    raise Curtis's weight by 1 when Curtis is promised
+    lower Curtis's wariness by 1 when Curtis's wariness is at least 1
+  end on
+
+  on the player pushing
+    set Curtis's wariness to 8
+    phrase curtis-shuts
+  end on
+
+  after the player accusing
+    set Curtis's wariness to 8
+    change feeling toward the driver to dislikes
+    phrase curtis-accused
+  end after
+
+  on the player talking
+    select stopping
+      phrase curtis-hello
+    or
+      phrase curtis-again
+    end select
+  end on
+
+  on the player asking
+    phrase curtis-shrugs
+  end on
+
+define topics for Curtis
+  about "len", "len garside", "the foreman", "the murder", "the body":
+    refuse when Curtis's wariness is at least 1: curtis-silent
+    phrase curtis-on-len when not Curtis is spoken
+    phrase curtis-has-told when Curtis is spoken
+  about "shireen", "the promise", "his promise", "the back door", "the secret":
+    refuse when Curtis's wariness is at least 1: curtis-silent
+    phrase curtis-wont when not Shireen is releasing
+    phrase curtis-tells when Shireen is releasing and not Curtis is spoken
+    phrase curtis-has-told when Shireen is releasing and Curtis is spoken
+    change Curtis to spoken when Shireen is releasing
+  about "magda":
+    refuse when Curtis's wariness is at least 1: curtis-silent
+    phrase curtis-on-magda when not Curtis is spoken
+    phrase curtis-has-told when Curtis is spoken
+  about "football", "the match", "goalkeeper", "work", "bread":
+    refuse when Curtis's wariness is at least 1: curtis-silent
+    change feeling toward the driver to likes
+    phrase curtis-on-football
+  about "benny", "old benny":
+    refuse when Curtis's wariness is at least 1: curtis-silent
+    phrase curtis-on-benny
+end topics
+
+define phrases en-US
+  curtis-hello:
+    "All right," says Curtis, to the dough.
+  curtis-again:
+    Curtis looks up and down again.
+  curtis-shrugs:
+    "Dunno," says Curtis.
+  curtis-silent:
+    Curtis shakes his head and will not look at you. Better to leave him be for a few minutes.
+  curtis-shuts:
+    You put your knuckles on the table and tell him he had better say. The colour goes out of him. "I've nowt to say," he says, and his mouth shuts like a till.
+  curtis-accused:
+    "Me?" His voice goes up like a boy's. "I never touched him. I never." He turns his back to you, and it is some time before his shoulders come down.
+  curtis-on-len:
+    "I didn't do owt to him," says Curtis. "I know what it looks like. I know I look like I'm hiding summat." He cuts a piece of dough and weighs it. "It's not mine to say, that's all. It's somebody else's."
+  curtis-wont:
+    "I promised," says Curtis. "It doesn't matter if you know. It doesn't matter if you've guessed. I said I wouldn't say, and they'd have to be the one to let me off."
+  curtis-tells:
+    "Shireen's let you off," you say.
+
+    He breathes out for what might be the first time since one o'clock.
+
+    "I let her in. By the yard, at one. She said not to tell. And when I'd got the door I looked back down through the mixing room and Magda were coming out of the proving room. She'd nothing in her hands. She was grey, all up her arms and over her shoulder, like she'd been carrying rye. Only we'd no rye down." He looks at the loaf in front of him. "I thought, she'll say. She'll say in a minute. And she just asked me if I'd done the cobs."
+  curtis-has-told:
+    "I've told you what I saw," says Curtis. "Proving room, one o'clock, grey to the shoulders. Don't be hard on her."
+  curtis-on-magda:
+    "She taught me this," says Curtis, and shapes a loaf to show you what he means. He starts to say something else, and doesn't.
+  curtis-on-football:
+    It turns out he keeps goal for the Sunday league, and let in six last week. You tell him about the time you drove to Hull and forgot the bread. He nearly laughs.
+  curtis-on-benny:
+    "He taught Magda," says Curtis. "He's all right if you don't rush him."

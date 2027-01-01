@@ -540,5 +540,16 @@
  * surface. One story-visible rule can stop a story compiling (ADR-421's, on
  * phrases that can both apply); the owner set a minor. Ships with Sharpee
  * 5.8.4.
+ *
+ * **Pending publish — ADR-418 Amendment 1, 2026-12-29 (session 85b560): what
+ * a person remembers.** Additive forms: the lines `remembers for <n> turns`
+ * and `remembers <subject>`; `make <person>` with `remember`, `forget`, `stop
+ * remembering`, `remember for <n> turns` and `start remembering`; the
+ * conditions `remembers`, `has seen` and `has examined`; and the requirement
+ * word `remembered`. `has seen` and `has examined` are tried before `has
+ * <name>`, so a story with a thing whose name starts with one of those words
+ * reads differently; none in the repository has one. `IR_FORMAT` does not
+ * move, because IR without the forms reads as before. The owner sets the
+ * number when the next version is cut, not here. The EBNF hash is re-recorded.
  */
 export const CHORD_LANGUAGE_VERSION = '4.5.0';

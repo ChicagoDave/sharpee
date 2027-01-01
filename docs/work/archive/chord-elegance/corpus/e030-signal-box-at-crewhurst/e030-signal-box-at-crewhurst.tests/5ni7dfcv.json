@@ -1,0 +1,207 @@
+{
+  "cards": [
+    {
+      "command": "give label to trask",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open door",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no footway"
+        ]
+      },
+      "command": "e",
+      "id": "3l9fljss",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "1enoj7m0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter trolley",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get off trolley",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "z3uvbbsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get off trolley",
+      "id": "4a8etlwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the code card is completed"
+        ]
+      },
+      "command": "x register",
+      "id": "4oeggaa4",
+      "type": "turn"
+    },
+    {
+      "command": "take register",
+      "id": "3ggqnnx6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "remember register",
+      "id": "4xdzbeno",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter trolley",
+      "id": "5dhm15gd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "2y2xbgke",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "wk33i1m9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get off trolley",
+      "id": "2r469uk4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "xz3lc6sf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "qb7mplwe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "kdsq4ehf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "1eq5eag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "56w92e0g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "1xxhftvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "68x1nkx2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give label to jessop",
+      "id": "569howm0",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5ni7dfcv",
+  "ordinal": 0,
+  "parent": "3kfpa0r0"
+}

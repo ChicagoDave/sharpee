@@ -1,0 +1,332 @@
+opening
+  + rope with nobody to pull it
+> look
+  + Constable Hobday here
+branch the quiet way out
+  > south
+  > catch train
+    + You would have to mean it
+  > go to station
+    + five of them, with a gap
+    ! left-alone
+end branch
+> talk to constable
+  + nobody thought to count
+branch wrong names
+  > accuse percy
+    + You can't see any percy here
+end branch
+> ask constable about misadventure
+  + swears the fifth never stopped
+> ask constable about amos
+  + tear this page out
+> north
+  + Yellow gravel
+branch round the back
+  > east
+    + families still come
+  > north
+    + pegs and string
+  > examine new grave
+    + in string
+  > east
+    + Two iron hooks
+end branch
+> north
+> north
+  + box pews
+branch the curate begins
+  > wait
+    + You will be the visiting ringer
+  > wait
+  > ask curate about josiah
+    + Everybody heard the fifth
+  > wait
+  > wait
+    + a train at ten past six
+  > wait
+end branch
+> talk to curate
+> ask curate about silver
+  + The plate is at Harwich
+> wait
+branch the lady chapel
+  > north
+    + asters
+  > read card
+  > examine card
+    + his friends in the tower
+end branch
+> east
+> examine rings
+  + a cup's foot
+> north
+> take lantern
+> light lantern
+> south
+> west
+> west
+  + Amos Fell here
+> talk to amos
+  + what your ears are like
+branch hands off
+  > up
+  > up
+    + Ned Tull here
+  > pull fifth rope #strangers-hands
+    + You are a stranger in another captain's tower
+end branch
+> read board
+  + broad and calm as a cow
+> ask amos about ear
+  + broad and calm, like a cow
+branch a poor ear
+  > third #wrong-bell
+    + From the first again
+    + broad and calm, like a cow
+  > fourth
+  > fifth
+    + From the first again
+  > east
+  > west
+  > fourth
+  > ask amos about ear
+    + like a cow
+end branch
+> fourth
+  + a wren in a hedge
+> treble
+  + honey off a spoon
+> fifth #an-ear
+  + You've an ear
+  = Amos Fell is satisfied
+> up
+> up
+  + six pegs and one coat
+branch arguing
+  > ask amos about two bells #empty-handed
+    + You should know better than to call another one a liar
+  > tell amos about dead stroke
+    + The fifth never missed a stroke
+end branch
+branch by daylight
+  > put out lantern
+  > examine fifth rope #by-daylight
+    + more care than the rest
+    - scuffed raw
+  > take fibres
+end branch
+branch a silent bell
+  > up
+  > up
+  > up
+  > examine fifth bell #unheard-bell
+    + down into the dark
+    - glove
+  > take glove
+end branch
+branch a clash
+  > pull treble rope
+  > pull fifth rope #clash
+    + begin again from the treble
+  > pull third rope
+  > pull treble rope
+  > pull third rope
+  > pull fifth rope
+  > pull second rope
+  > pull fourth rope
+  > pull tenor rope
+    + Her second stroke is dead
+end branch
+> read tower book
+  + treble, third, fifth, second, fourth, tenor
+> search coat
+> read notebook
+  + Feet overhead again
+> examine fifth rope
+  + scuffed raw
+> take fibres #fibres-taken
+  + Taken
+  = chalky-fibres.location = player
+> show fibres to amos
+  + never used chalk
+> pull treble rope
+> pull third rope
+> pull fifth rope
+> pull second rope
+> pull fourth rope
+> pull tenor rope #queens-rung
+  + Her second stroke is dead
+  = the fifth bell is dead-stroked
+> tell amos about dead stroke
+  + clapper with a rag
+> examine amos
+  + ringing Thursday through again
+> up
+> up
+> up
+  + scrubbed
+> examine fifth bell
+  + a glove
+> take glove #glove-taken
+  + Taken
+  = kid-glove.location = player
+> take tenor bell
+  + The tenor has not moved
+> up
+  + well out of reach
+> up #no-ladder
+  + ten feet above the frame
+> down
+> down
+> down
+> down
+> down
+> down
+> east
+> south
+> south
+> south
+> south
+> east
+> examine violet
+> talk to violet
+> ask violet about josiah
+  + She says it to the blackboard
+> ask violet about josiah
+> ask violet about josiah
+  + something I cannot say it to
+> ask violet about glove
+> show glove to violet
+  + in his pocket the whole morning
+> show fibres to violet
+  + I had both
+  = Violet Marsh is confessed
+> west
+> west
+> talk to lettie
+> ask lettie about violet
+  + chalk to the elbows
+> ask lettie about bells
+  + bar went quiet
+> east
+> south
+> west
+> talk to percy
+> ask percy about josiah
+  + I nodded
+branch unkindness
+  > mock percy #mocked
+    + shuts like a furnace door
+  > ask percy about ear
+    + heard you well enough
+  > apologise to percy
+    + Say what you came to say
+  > ask percy about ear
+    + dead two winters
+end branch
+> ask percy about ear #percys-ear
+  + dead two winters
+  = Percy Gant is trusting
+> ask percy about thursday
+  + like a man hearing mice
+> go on
+  + light behind the louvres
+> go on
+  + like a man posting a letter
+> go on
+> east
+> east
+> examine ivy
+> search ivy
+  + long ladder
+> take ladder
+> east
+  + Harwich
+> west
+> west
+> south
+  + cartwheel
+> north
+> north
+> north
+> north
+> north
+> north
+> west
+> up
+> up
+branch the parapet
+  > up
+  > east
+    + spread below
+  > examine view
+    + a long straight bulge
+end branch
+branch silver first
+  > up
+  > up
+  > up
+  > up
+  > lean ladder
+  > up
+  > open sack
+  > take chalice
+  > down
+  > wait
+  > wait
+  > down
+  > down
+  > down
+  > down
+  > down
+  > down
+  > east
+  > south
+  > south
+  > south
+  > show chalice to constable #too-soon
+    + It isn't a killing
+  > show chalice to constable
+  > wait
+  > accuse curate
+    + hold it in my hand
+  > accuse percy
+    + sighs
+  > accuse violet
+  > accuse amos
+    + That's three
+    ! evening-train
+end branch
+> tell amos about violet #amos-doubts
+  + I heard her go
+  = Amos Fell is doubting
+> up
+> up
+> up
+> up
+> lean ladder against frame #ladder-up
+  + They fit the two marks
+  = the long ladder is raised
+> up
+  + a swept track
+> open sack
+> take chalice
+> look
+> wait
+> wait
+> down
+> down
+> down
+> down
+> down
+> down
+> down
+> east
+> south
+> south
+> south
+> show chalice to constable #the-fifth-rings
+  + One rope each
+  = Amos Fell is doubting
+  ! fifth-rings

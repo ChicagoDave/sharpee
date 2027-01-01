@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I cannot feel my feet"
+        ]
+      },
+      "command": "ask abara about emmanuel",
+      "id": "1j2v7tzq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "her hands under her arms"
+        ]
+      },
+      "command": "look at abara",
+      "id": "2gzdjkvn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The switch is by you"
+        ]
+      },
+      "command": "ask abara about heater",
+      "id": "1mj7dzjo",
+      "type": "turn"
+    }
+  ],
+  "id": "2d0fygys",
+  "ordinal": 1,
+  "parent": "1qb4frgc"
+}

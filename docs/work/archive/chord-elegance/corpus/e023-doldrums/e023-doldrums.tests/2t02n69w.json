@@ -1,0 +1,46 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "becomes a wall"
+        ],
+        "states": [
+          "the story is raining"
+        ]
+      },
+      "command": "z",
+      "id": "267k5vp2",
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1kdaumts",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "his grace out loud"
+        ],
+        "states": [
+          "the awning is rinsed"
+        ]
+      },
+      "command": "put hose in breaker",
+      "ending": "wind-and-water",
+      "id": "3fzlcd90",
+      "type": "turn"
+    }
+  ],
+  "id": "2t02n69w",
+  "ordinal": 0,
+  "parent": "3lukissu"
+}

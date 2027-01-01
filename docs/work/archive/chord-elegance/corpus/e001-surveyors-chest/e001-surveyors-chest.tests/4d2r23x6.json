@@ -1,0 +1,109 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "correct you as we go"
+        ]
+      },
+      "command": "talk to pike",
+      "id": "15gjhdmi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "rub out the lot"
+        ]
+      },
+      "command": "ask pike about fray",
+      "id": "178h34t0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stuffed otter"
+        ]
+      },
+      "command": "ask pike about chest",
+      "id": "560cmybe",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "No children"
+        ]
+      },
+      "command": "ask pike about museum",
+      "id": "2fvnefzm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Unreasonable about the doorframe"
+        ]
+      },
+      "command": "ask pike about mabel",
+      "id": "5b1worh2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One does"
+        ]
+      },
+      "command": "ask pike about orrin",
+      "id": "4hq6p75c",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I do not go on mud"
+        ]
+      },
+      "command": "ask pike about wren",
+      "id": "y60j4fmc",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2u468gyq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "wjd5vm4b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I only collect good things"
+        ]
+      },
+      "command": "give map to pike",
+      "id": "1521gn7u",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "closes the red notebook"
+        ]
+      },
+      "command": "take notebook",
+      "id": "4m2ppc0b",
+      "type": "turn"
+    }
+  ],
+  "id": "4d2r23x6",
+  "ordinal": 1,
+  "parent": "49p0mviz"
+}

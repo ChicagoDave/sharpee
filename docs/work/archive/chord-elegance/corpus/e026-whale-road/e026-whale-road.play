@@ -1,0 +1,395 @@
+opening
+  + you saw geese going west
+  + Ketil said that you had dreamed it
+> look
+> examine sea
+  + a tall one, a white one and a low one
+> listen
+  + one word over and over
+> talk to ketil
+> ask ketil about geese
+  + You were cold and it was dark
+> ask ketil about clouds
+> touch birds
+  + a long way off
+> point at low bank #low-guess
+  + How do you know?
+  = the story is seeking
+> examine birds #birds-unread
+  + Skorri watches them all day
+branch tall cloud
+  > point at the tall bank #cloud-called
+    + comes apart in the middle
+    = Ketil is sunk
+  > examine ketil
+    + He will not look at you
+  > ask ketil about geese
+    + He does not turn his head
+  > examine tall bank
+    + There is only sky
+  > point at the white bank
+    + comes apart in the middle
+end branch
+> aft
+> ask asa about ravens #asa-ungreeted
+  + Go back and begin again
+> talk to asa
+  + Good day to you
+  = Asa is greeted
+> ask asa about ravens
+  + Old Mother, Hop and Glede
+> examine cage
+> release hop
+  + Nobody lets the ladies out for fun
+> touch planks
+  + nobody has taught it to you
+> south
+> look
+> north
+> aft
+  + Nobody hurries when Ragnfrid is near
+> talk to ragnfrid
+> ask ragnfrid about geese
+  + I did not see them
+> ask ragnfrid about her rules
+  + Nobody goes further than their food
+> forward
+> forward
+> forward
+  + You can see Skorri here
+> ask skorri about land
+  + He seems to think that this is an answer
+> ask skorri about birds
+  + Look at the beak
+> ask skorri about the swell
+  + small and quick
+> ask skorri about geese
+  + Nobody asked me
+> examine birds #birds-read
+  + flying toward the low bank
+  = the birds is read
+> aft
+> aft
+> touch planks #swell-felt
+  + the side where the low bank lies
+  = the second swell is felt
+> point at low bank #land-called
+  + The child is right
+  = the story is sighted
+  = Ketil is steady
+> wait
+  + arrives at the Shingle Landing
+> wait
+  + The keel grinds on stones
+  = the story is ashore
+> forward
+> listen
+  + She ticks as she dries
+> out
+> north
+  + The ladies are going to be so pleased to see you
+> south
+> listen
+  + all complaining
+> take hammer stone
+  + Taken
+> north
+> take limpets #limpets-clamped
+  + clamps down
+  = the limpets is clamped
+> knock off limpets #limpets-off
+  + looking surprised
+  = the limpets is loose
+> north
+> take dulse
+> take bladderwrack
+> west
+> examine seals
+> take branch
+  + There are no trees on this isle
+> examine branch
+  + fat and green and just opening
+> take driftwood
+> east
+> south
+> south
+> show branch to ragnfrid
+  + Blow the horn at the council stone
+> give branch to ragnfrid
+  + You are going to want that yourself
+> south
+> put ember in hearth
+  + It wants dry wood
+> put driftwood in hearth
+  = the hearth is laid
+> put ember in hearth
+  + catches at once
+  = the hearth is burning
+branch wrong mix
+  > put limpets in pot
+  > put bladderwrack in pot
+  > cook pot #slime-cooked
+    + turns the whole pot to slime
+    = the soapstone pot is spoiled
+  > cook pot
+    + until it has been tipped out
+  > empty pot
+    + There is more where all of that came from
+    = the soapstone pot is clean
+  > north
+  > north
+    + You can see limpets here
+end branch
+branch supper
+  > put limpets in pot
+  > cook limpets
+    + It wants to go into the pot first
+  > cook pot #supper-cooked
+    + by tomorrow it would stink
+    = the hard cakes is wanted
+  > take limpets
+  > cook pot
+    + nothing in it to cook
+  > tip out pot
+  > light hearth
+    + burning well
+end branch
+> put limpets in pot
+> put dulse in pot
+> take tallow
+> put tallow in pot
+> cook pot #cakes-cooked
+  + dries into flat dark cakes
+  = the hard cakes is made
+branch no friends
+  > north
+  > up
+  > blow horn
+    + heads turn
+  > wait
+  > wait
+  > wait
+  > wait
+  > look
+  > ask ragnfrid about going west #nobody-stood
+    + Nobody moves
+    = the story is ashore
+  > give cakes to ketil
+    = Ketil is merry
+  > ask ragnfrid about going west
+    + It must be two
+  > show branch to skorri
+  > ask ragnfrid about going west
+    + What have you got to show me?
+  > say trust me
+    + a great many sure people
+  > ask ragnfrid about going west
+  > say coward #ragnfrid-shamed
+    + shuts like a door
+    = Ragnfrid is hard
+  > ask ragnfrid about going west
+    + I do not hear anybody
+  > sorry
+    + Now you have spoken well
+    = Ragnfrid is open
+  > ask ragnfrid about going west
+  > say please
+    + Do not beg
+  > ask ragnfrid about going west
+  > say go home #home-warned
+    + Think first
+  > ask ragnfrid about going west
+  > say go home #gone-home
+    + You row east for eleven days
+    ! the-way-home
+end branch
+> inventory
+> east
+  + You can see Ketil here
+> give cakes to ketil #ketil-fed
+  + It is horrible
+  = Ketil is merry
+> inventory
+  + hard cakes
+> west
+> north
+> up
+> up
+  + You can see an auk feather and Skorri here
+> talk to skorri
+> show branch to skorri #skorri-shown
+  + I will stand there too
+> ask skorri about land
+  + People look at the shape
+> take feather
+> up
+> examine green light
+> down
+> down
+> take horn
+> blow horn
+  + The horn makes one long flat note
+  = the crew is gathered
+> wait
+> wait
+> wait
+> wait
+> ask ragnfrid about going west
+  + What have you got to show me?
+branch say it
+  > say the green branch
+    + Who still wants to go home?
+    = the story is westering
+end branch
+> show branch to ragnfrid #council-won
+  + Who still wants to go home?
+  = the story is westering
+> look
+  + You can see Ketil and crew here
+> examine ship
+> out
+  + it is cold
+> examine sea
+  + The isle lies behind you
+> row
+  + I will not row until somebody shows me
+> aft
+> ask asa about old mother
+  + the last land that she stood on
+> ask asa about hop
+> ask asa about glede
+> release glede #glede-too-soon
+  + just now that is me
+  = Glede is caged
+> release old mother #old-mother-loosed
+  + So the other way is on
+  = Old Mother is flown
+> release hop #hop-too-soon
+  + It has to be empty sea
+> forward
+> row
+  + After that there is nothing at all
+> wait
+branch would not turn
+  > no
+    + I see that
+  > wait
+    + I was like you
+end branch
+branch would not say
+  > look
+  > wait
+  > tell ketil about geese
+  > wait
+end branch
+> yes
+  + it was only me
+> wait
+  + It is easier to go on
+> row
+  + from higher up than I can climb
+> aft
+> release glede
+> release hop #hop-loosed
+  + lands on Asa's head
+  = Hop is flown
+> forward
+> row
+  + A second swell is crossing the first
+> wait
+> row
+  + But close on which side?
+> aft
+> loose glede #glede-loosed
+  + She does not come back
+  = Glede is flown
+> forward
+> row
+  + go forward and call me the strokes
+> call ahead
+  + called from the stem
+> forward
+  + Dead ahead there is one gap
+> ask skorri about verse
+  + Dark is deep, and green is shoal
+branch wrong strokes
+  > larboard #scraped
+    + the keel finds something
+    + Dead ahead there is one gap
+    = the story is skerried
+  > call ahead
+    + A black rock like a tooth
+  > call larboard #scraped-at-the-tooth
+    + the keel finds something
+    + arrives at the Gap Mouth
+  > call back
+    + Water is coming in between two planks
+  > call ahead
+    + A black rock like a tooth
+end branch
+> call ahead
+  + A black rock like a tooth
+> steerboard
+  + like hair
+> examine sea
+  + combed over in one direction
+> call larboard
+  + five seals lie asleep
+> starboard
+  + a long white beach
+> ahead #threaded
+  + answer all together
+> wait
+> wait #landed
+  + The keel runs up on sand
+  = the story is landed
+> aft
+> out
+  + White sand runs away on both sides
+> listen
+  + You had forgotten leaves
+> ask ketil about home
+  + We both wanted to go home
+> north
+> examine path
+> west
+> examine stakes
+  + A river does not do that
+> east
+> south
+> south
+> north
+> west
+> examine stump
+> west
+  + You can see Ragnfrid here
+> tell ragnfrid about people
+  + I have seen nobody
+> north
+> touch hearthstones
+  + They are warm
+> take fish
+  + It was not you
+> take basket
+> south
+> tell ragnfrid about people #basket-brought
+  + when it is back where you found it
+  = the hearthstones is found
+> north
+> put basket on rack
+> south
+> tell ragnfrid about hearth #hosts-told
+  + Then it is their meadow
+  = the hearthstones is told
+> goodbye
+> north
+> examine rack
+> examine hearthstones
+> listen
+> wait
+  + holds her hand over the hearthstones
+> score
+  + 70
+> put comb on flat stone
+  + a salmon, cooked, and still warm
+  ! guests-of-the-land

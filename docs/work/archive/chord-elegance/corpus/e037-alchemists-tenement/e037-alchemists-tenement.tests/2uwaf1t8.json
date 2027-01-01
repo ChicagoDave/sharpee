@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "command": "i",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put honey in bucket",
+      "id": "1enoj7m0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look in bucket",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "z3uvbbsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4a8etlwf",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2uwaf1t8",
+  "ordinal": 0,
+  "parent": "3x6r9zxu"
+}

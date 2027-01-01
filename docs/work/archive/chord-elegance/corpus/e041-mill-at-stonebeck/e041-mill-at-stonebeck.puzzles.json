@@ -1,0 +1,15 @@
+{
+  "ending": "joss-saved",
+  "puzzles": [
+    { "id": "p1", "title": "Stop the spinning floor and keep the looms running", "mechanism": "machine-with-states", "solve": "spinning-stopped", "wrong": ["shaft-ran-away", "looms-stopped", "no-pole"] },
+    { "id": "p2", "title": "Work out why the belts slip only on some days", "mechanism": "evidence", "solve": "reason-understood", "wrong": ["meetings-blamed"] },
+    { "id": "p3", "title": "Win a guard rail from Mr Royd", "mechanism": "persuasion", "solve": "rail-won", "wrong": ["royd-goes-stiff", "drawing-too-soon", "rail-asked-early"] },
+    { "id": "p4", "title": "Set the sluice to nine turns", "mechanism": "weight-and-balance", "solve": "wheel-right", "wrong": ["too-high", "weight-refused"] },
+    { "id": "p5", "title": "Stop the wheel in time", "mechanism": "timed", "solve": "wheel-stopped", "wrong": ["joss-pulled", "belt-jammed"] }
+  ],
+  "derivedFailures": [
+    { "label": "Hannah Sykes · topic the paper", "entry": "F19" },
+    { "label": "spinning belt · on shifting · when driving", "entry": "F10" },
+    { "label": "weaving belt · on shifting · when driving", "entry": "F10" }
+  ]
+}

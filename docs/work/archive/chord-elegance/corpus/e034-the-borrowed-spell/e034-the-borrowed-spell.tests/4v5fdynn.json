@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "look",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1enoj7m0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4v5fdynn",
+  "ordinal": 0,
+  "parent": "3hl4nfej"
+}

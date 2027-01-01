@@ -11,6 +11,7 @@ import {
   IFEntity,
   IdentityTrait,
   RoomTrait,
+  ScopeLevel,
   EntityType,
   Direction,
   type DirectionType,
@@ -518,7 +519,7 @@ function createBalloonObjects(world: WorldModel, roomIds: VolcanoRoomIds): Volca
     article: 'a'
   }));
   hook1.attributes.hookId = 'hook1';
-  hook1.setMinimumScope(3, [roomIds.volcanoNearSmallLedge]);
+  hook1.setMinimumScope(ScopeLevel.REACHABLE, [roomIds.volcanoNearSmallLedge]);
   world.moveEntity(hook1.id, roomIds.narrowLedge);
 
   // Zorkmid coin - on Narrow Ledge floor (MDL: COIN in LEDG2)
@@ -550,7 +551,7 @@ function createBalloonObjects(world: WorldModel, roomIds: VolcanoRoomIds): Volca
     article: 'a'
   }));
   hook2.attributes.hookId = 'hook2';
-  hook2.setMinimumScope(3, [roomIds.volcanoNearWideLedge]);
+  hook2.setMinimumScope(ScopeLevel.REACHABLE, [roomIds.volcanoNearWideLedge]);
   world.moveEntity(hook2.id, roomIds.wideLedge);
 
   // Braided wire - for tethering balloon

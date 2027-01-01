@@ -1,0 +1,106 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "stone horse trough"
+        ]
+      },
+      "command": "west",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It does not look wide enough for a bus"
+        ]
+      },
+      "command": "north",
+      "id": "164iwuj5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You would not swear"
+        ]
+      },
+      "command": "look at gap",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Eight foot nine"
+        ]
+      },
+      "command": "ask ollerton about the way round",
+      "id": "35m6780m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Barrels stacked three high"
+        ],
+        "states": [
+          "the Cooperage Cut is trusted"
+        ]
+      },
+      "command": "north",
+      "id": "32h3sdoq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A square of wet grass"
+        ]
+      },
+      "command": "north",
+      "id": "3pick602",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Colin gets out of the bus"
+        ]
+      },
+      "command": "open doors",
+      "id": "26ga8rwx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The church door swallows him"
+        ]
+      },
+      "command": "wait",
+      "id": "3z4dc2ex",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Colin"
+        ]
+      },
+      "command": "look",
+      "id": "em4aa0sw",
+      "type": "turn"
+    }
+  ],
+  "id": "3ce8rpzn",
+  "ordinal": 0,
+  "parent": "1d4iyrf5"
+}

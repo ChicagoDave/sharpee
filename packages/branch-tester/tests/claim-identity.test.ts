@@ -18,6 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { compile, type StoryIR } from '@sharpee/chord';
 import { CHORD_OCCURRENCE_PREFIX, CHORD_RNG_KEY, counterKey, createStory } from '@sharpee/story-loader';
 import { assembleGame } from '@sharpee/bootstrap';
+import { MEMORY_TURN_KEY, MemoryTrait } from '@sharpee/world-model';
 import { IDENTITY_IGNORES, necessaryIdentity } from '../src/claims/claim-identity.js';
 import { normalizeClaimSet, type NecessarySet } from '../src/claims/claim-set.js';
 import { runClaims, type ClaimsRunOptions } from '../src/claims/claims-runner.js';
@@ -46,7 +47,7 @@ function world(): TestWorld {
   return {
     playerId: 'a01',
     entities: [
-      { id: 'r01', entity: { type: 'room', attributes: { chordIrId: 'hall' }, traits: [{ type: 'room', visited: true }] } },
+      { id: 'r01', entity: { type: 'room', attributes: { chordIrId: 'hall' }, traits: [{ type: 'room', requiresLight: true }] } },
       { id: 'a01', entity: { type: 'actor', attributes: { chordIrId: 'nobody' }, traits: [{ type: 'actor' }] } },
       { id: 'i01', entity: { type: 'item', attributes: { chordIrId: 'lamp' }, traits: [{ type: 'readable', hasBeenRead: false }] } },
       { id: 'i02', entity: { type: 'item', attributes: { chordIrId: 'vase' }, traits: [{ type: 'openable', isOpen: false }] } },
@@ -86,8 +87,8 @@ describe('the identity counts every part of the snapshot nobody listed', () => {
     expect(identityAfter((snapshot) => { snapshot.entities[2].entity.traits[0].hasBeenRead = true; })).not.toBe(BASE);
   });
 
-  it('so does a room of the set being visited, and a thing of the set changing state', () => {
-    expect(identityAfter((snapshot) => { snapshot.entities[0].entity.traits[0].visited = false; })).not.toBe(BASE);
+  it('so does a room of the set being lit, and a thing of the set changing state', () => {
+    expect(identityAfter((snapshot) => { snapshot.entities[0].entity.traits[0].requiresLight = false; })).not.toBe(BASE);
     expect(identityAfter((snapshot) => { snapshot.state['chord.state.lamp'] = 'lit'; })).not.toBe(BASE);
   });
 
@@ -130,7 +131,15 @@ describe('the identity leaves out exactly what the ignore list names', () => {
     expect(identityAfter((snapshot) => { snapshot.state[`${CHORD_OCCURRENCE_PREFIX}clause.story.on-every-turn`] = 40; })).toBe(BASE);
   });
 
-  it('every entry of the list says why, and the list is the eight parts above', () => {
+  it('what an entity of the set remembers, and the turn memory was formed in', () => {
+    expect(identityAfter((snapshot) => {
+      snapshot.entities.forEach((row) => row.entity.traits.push({ type: MemoryTrait.type, memories: { i01: { marks: ['seen'], place: 'r01', turn: 40 } } }));
+      snapshot.state[MEMORY_TURN_KEY] = 40;
+    })).toBe(BASE);
+    expect(identityAfter((snapshot) => { snapshot.entities[0].entity.traits.push({ type: 'another', turn: 40 }); })).not.toBe(BASE);
+  });
+
+  it('every entry of the list says why, and the list is the ten parts above', () => {
     expect(IDENTITY_IGNORES.map((entry) => `${entry.part}:${entry.name}`)).toEqual([
       'entity:outside the set',
       'snapshot:idCounters',
@@ -140,6 +149,8 @@ describe('the identity leaves out exactly what the ignore list names', () => {
       'capability-field:schema',
       `state-key:${CHORD_RNG_KEY}`,
       `state-prefix:${CHORD_OCCURRENCE_PREFIX}`,
+      `trait:${MemoryTrait.type}`,
+      `state-key:${MEMORY_TURN_KEY}`,
     ]);
     for (const entry of IDENTITY_IGNORES) expect(entry.why.length).toBeGreaterThan(40);
   });

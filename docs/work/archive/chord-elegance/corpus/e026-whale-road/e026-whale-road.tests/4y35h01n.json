@@ -1,0 +1,60 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "comes apart in the middle"
+        ],
+        "states": [
+          "Ketil is sunk"
+        ]
+      },
+      "command": "point at the tall bank",
+      "id": "163dxlj7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He will not look at you"
+        ]
+      },
+      "command": "examine ketil",
+      "id": "lgfq6x5m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He does not turn his head"
+        ]
+      },
+      "command": "ask ketil about geese",
+      "id": "10iv4kaf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is only sky"
+        ]
+      },
+      "command": "examine tall bank",
+      "id": "4dk2pgcj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "comes apart in the middle"
+        ]
+      },
+      "command": "point at the white bank",
+      "id": "52vfiww0",
+      "type": "turn"
+    }
+  ],
+  "id": "4y35h01n",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

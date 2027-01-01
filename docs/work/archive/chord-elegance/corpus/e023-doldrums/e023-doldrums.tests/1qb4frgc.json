@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "a number I have not checked"
+        ]
+      },
+      "command": "ask dace about signing",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mother Okoro"
+        ]
+      },
+      "command": "fore",
+      "id": "4taxig9t",
+      "type": "turn"
+    }
+  ],
+  "id": "1qb4frgc",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

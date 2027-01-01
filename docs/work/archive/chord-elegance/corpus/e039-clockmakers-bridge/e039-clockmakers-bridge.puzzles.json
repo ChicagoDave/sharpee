@@ -1,0 +1,11 @@
+{
+  "ending": "bridge-honest",
+  "puzzles": [
+    { "id": "p1", "title": "Raise steam", "mechanism": "mixing", "solve": "steam-up", "wrong": ["foamed", "smothered"] },
+    { "id": "p2", "title": "Find and mend the failing bearing", "mechanism": "sound", "solve": "bearing-fixed", "wrong": ["bare-ears", "wrong-bearing"] },
+    { "id": "p3", "title": "Find the part Sallow took out", "mechanism": "hidden-thing", "solve": "wheel-found", "wrong": ["asked-about-wheel"] },
+    { "id": "p4", "title": "Put the gear train together", "mechanism": "machine-with-states", "solve": "train-built", "wrong": ["crank-backward", "crank-short"] },
+    { "id": "p5", "title": "Balance the span", "mechanism": "weight-and-balance", "solve": "balanced", "wrong": ["lever-light", "lever-heavy"] },
+    { "id": "p6", "title": "Clear the way for both", "mechanism": "machine-with-states", "solve": "ship-first", "wrong": ["no-train", "wrong-way", "knocking"] }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "cards": [
+    {
+      "command": "cross river",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "arrives at the Far Bank"
+        ]
+      },
+      "command": "wait",
+      "id": "1aauxu4y",
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to nebet",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I've got the seed"
+        ]
+      },
+      "command": "ask nebet about the seed",
+      "id": "5x7oixon",
+      "type": "turn"
+    }
+  ],
+  "id": "5tf4n7an",
+  "ordinal": 0,
+  "parent": "13poufvn"
+}

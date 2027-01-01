@@ -1,0 +1,99 @@
+{
+  "cards": [
+    {
+      "command": "get on sled",
+      "id": "23d508lx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5o3rwxb3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "hn0zsnlf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Shore Ice"
+        ]
+      },
+      "command": "south",
+      "id": "2mmukdzd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stretch 1"
+        ]
+      },
+      "command": "south",
+      "id": "4mc4cqw4",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "22f8dkup",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3wphyew3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "55lb0n90",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stretch 4"
+        ]
+      },
+      "command": "east",
+      "id": "1sc3k3rd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It skates"
+        ],
+        "states": [
+          "sled.location = stretch-1"
+        ]
+      },
+      "command": "south",
+      "id": "1hytx0tg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stretch 1"
+        ],
+        "notContains": [
+          "Stretch 5"
+        ]
+      },
+      "command": "look",
+      "id": "64qgh45y",
+      "type": "turn"
+    }
+  ],
+  "id": "3la5mbmp",
+  "ordinal": 1,
+  "parent": "3r6t1j37"
+}

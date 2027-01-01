@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "5tk7bu35",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "flies"
+        ]
+      },
+      "command": "ask ninian about queen",
+      "id": "2tn0x2il",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1om92ds6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a passing sentence"
+        ]
+      },
+      "command": "look",
+      "id": "1tel0g7x",
+      "type": "turn"
+    }
+  ],
+  "id": "64hgh06c",
+  "ordinal": 1,
+  "parent": "5kx6hjru"
+}

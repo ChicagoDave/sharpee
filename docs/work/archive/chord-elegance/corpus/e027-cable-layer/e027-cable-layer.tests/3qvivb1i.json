@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "command": "add gum",
+      "id": "1qov0w72",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "add gum",
+      "id": "66e4me1l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never melt less than four"
+        ]
+      },
+      "command": "heat pot",
+      "id": "4zoscof3",
+      "type": "turn"
+    },
+    {
+      "command": "add gum",
+      "id": "4ly4820v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "add gum",
+      "id": "hgoqstcd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cracks across"
+        ]
+      },
+      "command": "heat pot",
+      "id": "2fcqjbzw",
+      "type": "turn"
+    }
+  ],
+  "id": "3qvivb1i",
+  "ordinal": 2,
+  "parent": "6rm819dc"
+}

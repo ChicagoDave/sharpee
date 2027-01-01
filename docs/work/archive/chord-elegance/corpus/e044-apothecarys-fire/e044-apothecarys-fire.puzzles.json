@@ -1,0 +1,11 @@
+{
+  "ending": "finch-judges",
+  "puzzles": [
+    { "id": "p1", "title": "Name the five bottles by safe tests", "mechanism": "evidence", "solve": "labelled", "wrong": ["tasted", "mislabelled"] },
+    { "id": "p2", "title": "Make the aqua regia in the right order", "mechanism": "mixing", "solve": "acid-made", "wrong": ["spat", "film-spoiled"] },
+    { "id": "p3", "title": "Weigh the filings before they dissolve", "mechanism": "counting", "solve": "weighed", "wrong": ["overweight"] },
+    { "id": "p4", "title": "Keep the burner at a blue flame", "mechanism": "machine-with-states", "solve": "dissolved", "wrong": ["boiled-over"] },
+    { "id": "p5", "title": "Explain it as a pot of tea", "mechanism": "persuasion", "solve": "convinced", "wrong": ["muddled"] },
+    { "id": "p6", "title": "Reach Mr Quarles's conscience", "mechanism": "persuasion", "solve": "key-given", "wrong": ["threatened"] }
+  ]
+}

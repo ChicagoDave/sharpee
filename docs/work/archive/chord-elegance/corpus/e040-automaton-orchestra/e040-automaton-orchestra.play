@@ -1,0 +1,303 @@
+opening
+  + You have never mended an orchestra
+> read letter
+  + Admit the bearer everywhere, Tibbet
+> n
+> talk to tibbet
+  + till I'd seen it in writing
+> ask tibbet for iron key #no-writing
+  + Have you anything in writing you could show me?
+branch give the letter
+  > give screwdriver to tibbet
+    + You had better keep hold of that
+  > give letter to tibbet
+    + unhooks an iron key
+  > i
+    + letter
+  > give letter to tibbet
+    + "I've read it," says Mr Tibbet
+end branch
+> show letter to tibbet
+  + unhooks an iron key
+> ask tibbet about jem
+  + never been given a toy in his life
+> n
+> w
+> wait
+> wait
+> wait
+> talk to jem
+  + Something clinks
+> ask jem about the cogs #jem-denies
+  + "What cogs?" says Jem, much too quickly
+branch his conscience
+  > ask jem about the harpist
+    + The harpist's my favourite
+  > ask jem about the cogs
+    + Jem looks at his boots
+    + I took them. Tell him I'm sorry
+    = Jem is honest
+  > i
+    + large cog
+  > ask jem about the players
+    + Tell the harpist I'm sorry
+end branch
+branch threaten him
+  > threaten jem #jem-threatened
+    + I never took nothing!
+    = Jem is sulking
+  > ask jem about the cogs
+    + Better leave him for a little while
+  > wait
+  > wait
+  > wait
+  > wait
+  > ask jem about the cogs
+    = Jem is hiding
+    - Better leave him
+  > threaten jem
+  > apologise to jem
+    + S'all right
+    = Jem is hiding
+end branch
+> ask jem about a swap
+  + What'll you give me?
+> money
+  + Something that spins
+> w
+> open hamper
+> take top
+> e
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> give top to jem #cogs-back
+  + three brass cogs drop into your palm
+  = Jem is honest
+> e
+> e
+> talk to orsini
+  + If you have come about the pipes, you may stay
+> ask orsini about singing
+  + It is not a temper, whatever they tell you. It is a rule.
+> ask orsini about the fork
+  + And what would you want it for?
+> the pipes
+  + Then take my fork
+> ask orsini for the song sheet
+  + When they are true
+> w
+> n
+> x prompt book
+  + REWIND IN APPLAUSE
+> n
+> n
+> u
+> e
+> sound treble pipe #pipe-alone
+  + With no fork ringing beside it, you cannot judge
+> strike fork
+  + The tuning fork sings one thin, steady note
+> sound treble pipe
+  + It is flat
+> sound tenor pipe
+  + It is sharp
+> sound bass pipe
+  + It is flat
+> wait
+> sound bass pipe
+  + you cannot judge
+> raise treble pipe
+> lower tenor pipe
+> raise bass pipe
+> strike fork
+> sound bass pipe #bass-still-flat
+  + It is flat
+> sound tenor pipe
+  + It is true
+> raise bass pipe #pipes-true
+  = the treble pipe is in-tune
+  = the tenor pipe is in-tune
+  = the bass pipe is in-tune
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> read song sheet
+  + SOH, ME, DOH, HIGH DOH
+> w
+> d
+> w
+> unlock narrow door with iron key
+> open narrow door
+> s
+> read card
+  + STEEL pin sounds SOH
+> take all from tray
+> put brass pin in drum
+  + Doh
+> turn drum
+  + It takes four pins
+> put copper pin in drum
+> put steel pin in drum
+> put silver pin in drum
+> turn drum #wrong-tune
+  + it is not the song
+  = the tune drum is blank
+> put steel pin in drum
+  + Soh
+> put copper pin in drum
+> put brass pin in drum
+> put silver pin in drum
+> turn drum #drum-pinned
+  + Herr Zoller's tune is pinned
+  = the tune drum is pinned
+> n
+> e
+> s
+> d
+> talk to zoller
+  + "They do not go," says Herr Zoller
+> x thon
+  + seated at a gilt harp
+> ask harpist about the harp
+  + Thon was built to play and not to talk
+> ask zoller about the harpist
+  + thon plays, I oil thons wrist
+> turn crank #first-crank
+  + as far as the trombonist. There it stops
+  = the test crank is stalled
+> fit small cog to trombonist #wrong-cog
+  + It will not mesh
+> fit large cog to trombonist
+  + meshes with a small, satisfied click
+> give middle cog to harpist
+  + You had better keep hold of that
+> fit middle cog to harpist
+> fit small cog to violinist
+> x zoller
+  + walking along the row with an oil can
+> turn crank
+  + as far as the flautist
+> couple flautist
+> couple harpist
+  + is sound already
+> couple cellist
+> turn crank
+  + as far as the conductor
+> ask zoller about the arm
+  + an empty case sells no tickets
+> ask zoller about the conductor
+  + my sister Lotte
+> tell me more
+  + Lotte would sit at the piano
+> tell me more
+  + The waltz is hers
+> tell me more
+  + So I made her twenty-four hands
+> ask zoller about the conductor
+  + It did me good
+> u
+> e
+> e
+> wait
+> wait
+> wait
+> talk to lark
+> demand arm #demanded
+  + One does not demand, in my foyer
+  = Miss Lark is offended
+> ask lark about the arm
+  + to be spoken to pleasantly
+> flatter lark
+  + "You have an eye," she says
+  = Miss Lark is softened
+> ask lark about the arm
+  + Bring me something else to stare at
+> open case
+  + It is locked
+> u
+> u
+> s
+> take nightingale
+> n
+> u
+> d
+> d
+> d
+> wait
+> wait
+> wait
+> show nightingale to lark
+  + Is it a gift?
+> give nightingale to lark
+  + Take the poor man his arm
+> ask lark about the arm
+  + They are three deep round it
+> w
+> w
+> d
+> drop screwdriver
+> fit arm to conductor #no-screwdriver
+  + you have no screwdriver in your hands
+> take screwdriver
+> fit arm to conductor #arm-fitted
+  + settles with the baton at the ready
+  = the conductor is coupled
+> turn crank #line-turns
+  + All twelve are going
+  = the test crank is running
+> wait
+  + He puts a long steel key into your hands
+> u
+> s
+> s
+> d
+> d
+> w
+> e
+> n
+> wind spring
+  + It is after the first number that it will want you
+> pull lever #lever
+  + the curtain rises to a hush
+> wind spring #ratchet
+  + One tooth of the ratchet goes over
+> wait
+> wait
+> wait
+  + the applause breaks over the house
+branch too slow
+  > wind spring
+  > wait
+  > wait
+  > wait #ran-down
+    + they are only human
+    = the story is preparing
+  > pull lever
+    + the curtain rises to a hush
+  > s
+  > wait
+  > wait
+  > wait
+    + Down in the spring room the mainspring has gone slack
+  > n
+  > wind spring
+    + One turn
+  > wind spring
+  > wind spring
+    ! the-larkspur-plays
+end branch
+> wind spring
+  + One turn
+> wind spring
+  + Two turns
+> wind spring #encore
+  + Madame Orsini takes the top note
+  = the story is encore
+  ! the-larkspur-plays

@@ -1854,7 +1854,8 @@ export interface EngineSharedData {
  *
  * Both lists open with the same routing stages through `parse`, where
  * they part: the regular list executes the command, enriches and emits
- * its events, ticks the plugins, dispatches sound, advances the turn,
+ * its events, ticks the plugins, dispatches sound, has everyone remember
+ * the turn, advances the turn,
  * lands a player switch, drains platform requests, renders, detects a
  * death, clears the turn's events, announces completion, and ends the
  * story if the turn did. The meta list runs the command outside the
@@ -1886,7 +1887,8 @@ export declare const META_STAGES: readonly TurnStage[];
  * `command-history` (nothing for AGAIN to repeat). The routing stages are
  * absent because there is no typed input to route, `undo-snapshot` among
  * them, so no snapshot is taken. `turn-complete` is absent because no turn
- * completed: a listener counting turns must not count this.
+ * completed: a listener counting turns must not count this. Memory is
+ * formed once at the end of the whole opening, not by this list.
  *
  * Kept, each checked against its module: the plugins' `onOpening` hook
  * and the look replace the routing and the typed execution; the events

@@ -1,0 +1,276 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Twelve cubits, you write"
+        ]
+      },
+      "command": "write twelve",
+      "id": "5sxd5v7m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "your office's name stands up"
+        ],
+        "states": [
+          "the papyrus is sealed"
+        ]
+      },
+      "command": "seal papyrus",
+      "id": "512ttvwm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The report is sealed"
+        ]
+      },
+      "command": "write sixteen",
+      "id": "1txjibkm",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The priests' mark still stands"
+        ]
+      },
+      "command": "give papyrus to khety",
+      "id": "3eld2ff9",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The river god made it"
+        ]
+      },
+      "command": "ask ipi about the mark",
+      "id": "2gomv73g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stops hearing you"
+        ]
+      },
+      "command": "threaten ipi",
+      "id": "q2h2jzf0",
+      "type": "turn"
+    },
+    {
+      "command": "ask ipi about the mark",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ipi breathes"
+        ]
+      },
+      "command": "comfort ipi",
+      "id": "5e9btiat",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "too fast"
+        ]
+      },
+      "command": "ask ipi about the seed",
+      "id": "5ur7xn74",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Ipi is shaken"
+        ]
+      },
+      "command": "confront ipi with chisel",
+      "id": "25b4hwuu",
+      "type": "turn"
+    },
+    {
+      "command": "ask ipi about the mark",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in front of everyone"
+        ],
+        "states": [
+          "Ipi is willing"
+        ]
+      },
+      "command": "ask ipi about the seed",
+      "id": "4psfd3pp",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ipi comes in close behind you"
+        ]
+      },
+      "command": "north",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I cut the mark on the gauge",
+          "The mark is withdrawn"
+        ],
+        "states": [
+          "the story is withdrawn"
+        ]
+      },
+      "command": "wait",
+      "id": "4ciqmvxx",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I heard what the boy said"
+        ]
+      },
+      "command": "ask khety about the number",
+      "id": "4793dhbb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Send it"
+        ]
+      },
+      "command": "ask sehetep about the number",
+      "id": "15qchj52",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sows her own seed"
+        ]
+      },
+      "command": "give papyrus to khety",
+      "ending": "twelve-sent",
+      "id": "4hdlrkps",
+      "type": "turn"
+    }
+  ],
+  "id": "42t6qc9l",
+  "ordinal": 0,
+  "parent": "3963ki3f"
+}

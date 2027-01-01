@@ -1,0 +1,71 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "1j7bc393",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2vv10m30",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "wuzfje1b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "54pzer3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "mjyiqw38",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1sdwcd6m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to wen",
+      "id": "31i0f2sf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "46mqs8na",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Wen is softened"
+        ]
+      },
+      "command": "wait",
+      "id": "42bkuuvf",
+      "type": "turn"
+    },
+    {
+      "command": "ask wen about lio",
+      "id": "wr1ai22a",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5nsir3i3",
+  "ordinal": 2,
+  "parent": "kn8p6102"
+}

@@ -7,7 +7,8 @@
  *
  * Both lists open with the same routing stages through `parse`, where
  * they part: the regular list executes the command, enriches and emits
- * its events, ticks the plugins, dispatches sound, advances the turn,
+ * its events, ticks the plugins, dispatches sound, has everyone remember
+ * the turn, advances the turn,
  * lands a player switch, drains platform requests, renders, detects a
  * death, clears the turn's events, announces completion, and ends the
  * story if the turn did. The meta list runs the command outside the
@@ -38,6 +39,7 @@ import { commandHistoryStage } from './command-history.js';
 import { emitEventsStage } from './emit-events.js';
 import { pluginTickStage } from './plugin-tick.js';
 import { soundDispatchStage } from './sound-dispatch.js';
+import { formMemoriesStage } from './form-memories.js';
 import { advanceTurnStage } from './advance-turn.js';
 import { playerSwitchStage } from './player-switch.js';
 import { platformOperationsStage } from './platform-operations.js';
@@ -74,6 +76,8 @@ export const TURN_STAGES: readonly TurnStage[] = Object.freeze([
   emitEventsStage,
   pluginTickStage,
   soundDispatchStage,
+  // ADR-418 D19: everything an actor could perceive this turn has happened.
+  formMemoriesStage,
   advanceTurnStage,
   playerSwitchStage,
   platformOperationsStage,
@@ -117,7 +121,8 @@ function inOpening(stage: TurnStage, requires: readonly string[]): TurnStage {
  * `command-history` (nothing for AGAIN to repeat). The routing stages are
  * absent because there is no typed input to route, `undo-snapshot` among
  * them, so no snapshot is taken. `turn-complete` is absent because no turn
- * completed: a listener counting turns must not count this.
+ * completed: a listener counting turns must not count this. Memory is
+ * formed once at the end of the whole opening, not by this list.
  *
  * Kept, each checked against its module: the plugins' `onOpening` hook
  * and the look replace the routing and the typed execution; the events

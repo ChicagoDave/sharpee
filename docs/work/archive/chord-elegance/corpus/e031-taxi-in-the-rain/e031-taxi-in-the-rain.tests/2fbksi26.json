@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "anyone can see"
+        ]
+      },
+      "command": "put taped case on trolley",
+      "id": "1jj3him8",
+      "type": "turn"
+    }
+  ],
+  "id": "2fbksi26",
+  "ordinal": 1,
+  "parent": "6rm819dc"
+}

@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The blackboard is slate"
+        ]
+      },
+      "command": "s",
+      "id": "2wnd1cp1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hooray"
+        ]
+      },
+      "command": "x blackboard",
+      "id": "3j2ux6uy",
+      "type": "turn"
+    }
+  ],
+  "id": "2eqlij3b",
+  "ordinal": 1,
+  "parent": "3mnbhhk0"
+}

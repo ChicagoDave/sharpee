@@ -28,9 +28,10 @@ describe('wired-action registry (ADR-228 D5)', () => {
     // + lowering, raising, burning, setting (ADR-371, 2026-10-14)
     // + asking_for, consulting, buying (ADR-372, 2026-10-14)
     // + steering, setting_course (ADR-366 D5i, 2026-10-18)
-    expect(actionLifecycleDescriptors).toHaveLength(64);
+    // + remembering (ADR-418 D8, 2026-12-29)
+    expect(actionLifecycleDescriptors).toHaveLength(65);
     const primaryIds = actionLifecycleDescriptors.map((d) => d.actionId);
-    expect(new Set(primaryIds).size).toBe(64);
+    expect(new Set(primaryIds).size).toBe(65);
     for (const descriptor of actionLifecycleDescriptors) {
       expect(descriptor.slots.length).toBeGreaterThan(0);
       for (const slot of descriptor.slots) {

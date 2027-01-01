@@ -1,0 +1,104 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Captain"
+        ]
+      },
+      "command": "ask ship about air",
+      "id": "41u9ac0c",
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "4q0ovwoz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "l4pdi0gk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "2pix9gsr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "begun to turn over again"
+        ]
+      },
+      "command": "take core box",
+      "id": "8usid0wh",
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "4mcehzsw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "24xypcck",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "63hpmot5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop core box",
+      "id": "2t85sk8a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open inner door",
+      "id": "w9bwvoph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "4b20c62j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "close inner door",
+      "id": "49pc7iw8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open outer door",
+      "id": "olblno6g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "get smaller"
+        ]
+      },
+      "command": "out",
+      "ending": "thrown-off",
+      "id": "46pz9e0e",
+      "type": "turn"
+    }
+  ],
+  "id": "zw692ki6",
+  "ordinal": 2,
+  "parent": "1sh9xli2"
+}

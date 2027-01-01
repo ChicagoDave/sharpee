@@ -1,0 +1,215 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "There is not a scar on it"
+        ]
+      },
+      "command": "examine left hand",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing in your hand to say otherwise"
+        ],
+        "states": [
+          "Amos Dunn is hidden"
+        ]
+      },
+      "command": "accuse dunn",
+      "id": "3s903lwb",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one whole"
+        ]
+      },
+      "command": "read slate",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "morphia packet"
+        ]
+      },
+      "command": "take packet",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Don't ask me that again"
+        ]
+      },
+      "command": "ask pell about sides",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "forgotten you were there"
+        ]
+      },
+      "command": "ask pell about himself",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody tells me anything"
+        ]
+      },
+      "command": "ask pell about army",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take penknife",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lint",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take writing case",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dunn, Amos, Pvt. Thigh"
+        ]
+      },
+      "command": "read register",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Sister Agathe gives a small shake of the head"
+        ],
+        "notContains": [
+          "took the coat"
+        ]
+      },
+      "command": "ask agathe about dunn's secret",
+      "id": "1yoinnzb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the rule of my order"
+        ]
+      },
+      "command": "ask agathe about rule",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "count the doses"
+        ]
+      },
+      "command": "ask agathe about count",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You halve a powder"
+        ]
+      },
+      "command": "give half to hale",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a whole powder"
+        ]
+      },
+      "command": "give whole to maddox",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give half to dunn",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1as8lwh5",
+  "ordinal": 0,
+  "parent": "4h740cty"
+}

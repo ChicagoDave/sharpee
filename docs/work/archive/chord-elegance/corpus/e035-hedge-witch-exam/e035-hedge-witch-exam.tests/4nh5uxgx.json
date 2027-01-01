@@ -1,0 +1,181 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "waits to be made a fuss of"
+        ]
+      },
+      "command": "put vainglory in pot",
+      "id": "4ktg8wkq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "what lovely petals"
+        ]
+      },
+      "command": "stir pot",
+      "id": "4qgi8psm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goes down like a brick"
+        ]
+      },
+      "command": "put grudgeroot in pot",
+      "id": "1fpum2e0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a soup with opinions"
+        ]
+      },
+      "command": "fill bottle",
+      "id": "1py64r4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something in common at last"
+        ],
+        "states": [
+          "the pot is settled"
+        ]
+      },
+      "command": "stir pot with spoon",
+      "id": "5c6wo8zq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "humming"
+        ]
+      },
+      "command": "fill bottle",
+      "id": "21a1j7t5",
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is nobody here"
+        ]
+      },
+      "command": "give cure to beggar",
+      "id": "27bm8twh",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'll shift that cart"
+        ],
+        "states": [
+          "Nobbin is cured"
+        ]
+      },
+      "command": "give cure to nobbin",
+      "id": "3t4ocn81",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "stuck fast"
+        ]
+      },
+      "command": "north",
+      "id": "f2p2xxjl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is nothing to hear"
+        ]
+      },
+      "command": "greet nobbin",
+      "id": "3thy09lw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "backed on to the verge"
+        ]
+      },
+      "command": "examine cart",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The wind is all there is up here"
+        ]
+      },
+      "command": "up",
+      "id": "2j5jjkyk",
+      "type": "turn"
+    }
+  ],
+  "id": "4nh5uxgx",
+  "ordinal": 0,
+  "parent": "327u312c"
+}

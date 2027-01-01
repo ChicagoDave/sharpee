@@ -705,6 +705,22 @@ const sentry: NpcBehavior = {
 
 In Chord, `after hearing <phrase-key>` asks the service whether the clause's owner perceived a line, by seeing the speaker or by hearing the words, and `make <character> know <topic>` gives a character knowledge. A bystander who perceives a line learns nothing from it unless the story says so.
 
+### Memory (ADR-418)
+
+Every actor remembers the things, people and rooms it perceives, the player's character included. Nothing registers for it.
+
+- **The record.** `MemoryTrait` on the actor holds one memory for each subject: how it came about (`seen`, `examined`, `been-in`, `given`), where the subject was last perceived, and the turn. An actor gets the trait with its first memory. It is saved with the world and undone with it.
+- **When it forms.** The engine's memory step runs once at the end of each turn, and once after the opening. It asks what each actor can see, hear and smell then. A thing touched, or a sound heard clearly, is remembered as it happens. A dead or unconscious actor forms none, and neither does one who has stopped remembering.
+- **Asking.** `RecallBehavior` (`/packages/world-model/src/world/RecallBehavior.ts`) is the only place that says whether a memory is held: `recall`, `hasMark`, `lastPlace`, `heldBy`. It compares the memory's age with the actor's length. A memory the author gave never fades.
+- **Changing.** `MemoryBehavior` (`/packages/world-model/src/traits/memory/memoryBehavior.ts`) makes every change: `remember`, `forget`, `stopRemembering`, `rememberFor`, `startRemembering`, `setUsualLength`. Each of the first five returns an event with no message, or none when nothing changed.
+- **One home.** `memory-readers.test.ts` in world-model fails when another file reads the raw record.
+
+A first visit is the actor's own `been-in` mark. There is no shared "visited" flag on a room.
+
+Memory is not knowledge. The character model's knowledge holds topics (`knows`), and a story event is never remembered.
+
+In Chord: the `remembers` lines, `make <person> remember` and its four companions, the conditions `remembers`, `has seen` and `has examined`, and the requirement word `remembered`. The player's command is REMEMBER.
+
 ### Story Integration Example
 
 ```typescript
@@ -874,12 +890,16 @@ Don't use when:
 Determines what entities are perceivable to the player.
 
 ### Scope Levels
-- `VISIBLE`: Can be seen
+`ScopeLevel` (`/packages/world-model/src/entities/scope-level.ts`, re-exported by stdlib) has six levels. Each one includes the levels below it, so an action asks for the least it needs.
+
+- `CARRIED`: Held or worn by the actor
 - `REACHABLE`: Can be physically touched
-- `AUDIBLE`: Can be heard
-- `CARRIED`: In player's inventory
-- `WORN`: Being worn by player
-- `IN_ROOM`: In current room
+- `VISIBLE`: Can be seen
+- `AWARE`: Can be heard or smelled now
+- `REMEMBERED`: Out of perception, but the actor remembers it
+- `UNAWARE`: None of these
+
+`VISIBLE` is what a slot gets when its action names no level. A slot that asks for `REMEMBERED` can name a thing in another room, or a room. In Chord that is `the <slot> must be remembered`. Write the level's name and never its number.
 
 ### Parser Scope vs Action Validation
 ```typescript

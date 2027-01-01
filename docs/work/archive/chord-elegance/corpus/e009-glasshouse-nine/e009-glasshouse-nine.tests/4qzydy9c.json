@@ -1,0 +1,121 @@
+{
+  "cards": [
+    {
+      "command": "talk to bea",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "so sorry"
+        ]
+      },
+      "command": "ask bea about sunday",
+      "id": "2jnpp2r8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Bea Nolan is soothed"
+        ]
+      },
+      "command": "give flask to bea",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "right up to full"
+        ]
+      },
+      "command": "ask bea about sunday",
+      "id": "49nt1msp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with a cloth"
+        ]
+      },
+      "command": "ask bea about voss",
+      "id": "ehqdj3oi",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Science Corridor"
+        ]
+      },
+      "command": "west",
+      "id": "4igqjft2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "BULB REPORTED"
+        ]
+      },
+      "command": "look at notices",
+      "id": "5vblyqiv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pressed plants"
+        ]
+      },
+      "command": "south",
+      "id": "3rglqcdr",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Priya"
+        ]
+      },
+      "command": "north",
+      "id": "4ryevgj3",
+      "type": "turn"
+    },
+    {
+      "command": "talk to priya",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do you think I did it"
+        ]
+      },
+      "command": "ask priya about log",
+      "id": "4qgi8psm",
+      "type": "turn"
+    }
+  ],
+  "id": "4qzydy9c",
+  "ordinal": 0,
+  "parent": "58e5j2de"
+}

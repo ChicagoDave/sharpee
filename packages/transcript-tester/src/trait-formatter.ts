@@ -25,7 +25,7 @@ export function formatEntityTraitLines(snapshots: EntityTraitSnapshot[]): string
 
     for (const [traitType, props] of Object.entries(snapshot.traits)) {
       if (traitType === 'identity') continue; // already in header
-      const prose = formatTraitProse(traitType, props);
+      const prose = formatTraitProse(traitType, props, snapshot.unvisited);
       lines.push(`│ ${prose}`);
     }
 
@@ -62,11 +62,16 @@ function buildHeader(entityId: string, identity?: Record<string, any>): string {
 
 /**
  * Format a single trait's properties as a prose string.
+ *
+ * @param traitType the trait's type
+ * @param props its fields
+ * @param unvisited for a room, whether the player has yet to be in it
+ * @returns one line
  */
-export function formatTraitProse(traitType: string, props: Record<string, any>): string {
+export function formatTraitProse(traitType: string, props: Record<string, any>, unvisited = false): string {
   switch (traitType) {
     case 'room':
-      return formatRoom(props);
+      return formatRoom(props, unvisited);
     case 'actor':
       return formatActor(props);
     case 'container':
@@ -100,7 +105,7 @@ export function formatTraitProse(traitType: string, props: Record<string, any>):
   }
 }
 
-function formatRoom(p: Record<string, any>): string {
+function formatRoom(p: Record<string, any>, unvisited: boolean): string {
   const parts: string[] = [];
 
   // Exits
@@ -120,7 +125,7 @@ function formatRoom(p: Record<string, any>): string {
   if (p.requiresLight) flags.push('dark');
   if (p.isOutdoors) flags.push('outdoors');
   if (p.isUnderground) flags.push('underground');
-  if (p.visited === false) flags.push('unvisited');
+  if (unvisited) flags.push('unvisited');
   if (flags.length) parts.push(flags.join(', '));
 
   return `room: ${parts.join('; ')}`;

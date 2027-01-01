@@ -1,0 +1,73 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "86giwfl3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5j28evq7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "40o92o6f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine chair",
+      "id": "2l413cgc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5rk7o4c3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine tyre marks",
+      "id": "2qwr0o4t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6cpj4s5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine river",
+      "id": "4ljmpf6h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "v6ta9k5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine counter",
+      "id": "qblz5rm4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4l2q981x",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "337m97kw",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

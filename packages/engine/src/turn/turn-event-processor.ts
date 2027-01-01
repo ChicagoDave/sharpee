@@ -90,6 +90,8 @@ export interface TurnEnrichment {
     /** Takes what one of the others perceived; never told of an actor's own act. */
     onPercept: (actorId: string, percept: Percept) => void;
   };
+  /** Takes each event as its producer made it, before the player and their location are filled in. */
+  onFact?: (event: ISemanticEvent) => void;
   /** The acts that make a sound, and who is asked whether they perceived one (ADR-401 D4). */
   acts?: {
     hasSound: (eventId: string) => boolean;
@@ -265,6 +267,7 @@ export function enrichTurnEvents(
   const { service, player, others, world, onPercept } = enrichment.perception;
   return events.flatMap((event) => {
     const fact = stampEvent(event, context);
+    enrichment.onFact?.(fact);
     for (const actor of others) {
       if (fact.entities.actor === actor.id) continue;
       const percept = service.perceive(fact, actor, world);

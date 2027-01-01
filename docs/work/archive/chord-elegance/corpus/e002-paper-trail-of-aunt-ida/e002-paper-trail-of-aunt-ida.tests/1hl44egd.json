@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Trim at dusk, trim at two"
+        ],
+        "states": [
+          "the yellow card is understood"
+        ]
+      },
+      "command": "show trimmer to silas",
+      "id": "59gsjjfb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She keeps a place"
+        ]
+      },
+      "command": "read green card",
+      "id": "fboloztp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Valparaiso"
+        ]
+      },
+      "command": "ask silas about abroad",
+      "id": "2xjv65ph",
+      "type": "turn"
+    }
+  ],
+  "id": "1hl44egd",
+  "ordinal": 0,
+  "parent": "58e5j2de"
+}

@@ -16,6 +16,7 @@
  * it. Invariant: pure data — JSON.parse(JSON.stringify(ir)) is identity.
  */
 import type { ScopeRequirementWord } from './catalog.js';
+import type { Remembering } from './memory-words.js';
 import type { Span } from './span.js';
 
 /**
@@ -490,6 +491,14 @@ export interface IREntityForms {
   readonly aka: readonly { readonly word: string; readonly form: string }[];
 }
 
+/** What a person's `remembers` lines say (ADR-418 A2). It needs no character model. */
+export interface IRMemory {
+  /** `remembers for <n> turns`: how long a memory lasts. Absent, memory is lasting. */
+  turns?: number;
+  /** `remembers <subject>`: entity ids, or `player`, remembered from before the story. */
+  subjects: string[];
+}
+
 export interface IREntity {
   /** Canonical slug (lowercased name words joined with `-`). Unique. */
   id: string;
@@ -570,6 +579,8 @@ export interface IREntity {
    * `change` target's declaring set for the forward-march check.
    */
   statesReversible: boolean;
+  /** The person's `remembers` lines (ADR-418 A2). Present only when one is written. */
+  memory?: IRMemory;
   /** Per-entity numeric counters (ADR-264 D1) — one value per instance. */
   counters: IRCounterDecl[];
   /**
@@ -2115,6 +2126,13 @@ export type IRStatement =
    */
   | { kind: 'know'; character: IRValue; topic: string; source: string; confidence: string; stmtWhen?: IRCondition | null; span: Span }
   /**
+   * `make <person> remember|forget <subject>` (ADR-418 A2): one memory given
+   * or set aside; a null subject is `everything`. Narrates nothing.
+   */
+  | { kind: 'remember' | 'forget'; person: IRValue; subject: IRValue | null; stmtWhen?: IRCondition | null; span: Span }
+  /** `make <person> stop remembering`, `start remembering`, `remember for <n> turns` (ADR-418 A3). Narrates nothing. */
+  | { kind: 'set-remembering'; person: IRValue; to: Remembering; stmtWhen?: IRCondition | null; span: Span }
+  /**
    * `<actor> <verb> …` (ADR-329 D1): one standard or story action performed
    * NOW as `actor` through the engine's execution entry. `action` is the bare
    * name as clause heads carry it (`taking` — story-first at load, else
@@ -2319,8 +2337,8 @@ export type IRCondition =
   | { kind: 'client-has'; capability: string }
   | {
       kind: 'predicate';
-      /** 'can-see'/'can-reach' land with Phase B (design.md §2.7); 'can-hear' is ADR-401 D5. */
-      pred: 'is' | 'is-a' | 'is-in' | 'is-here' | 'has' | 'holds' | 'wears' | 'can-see' | 'can-reach' | 'can-hear';
+      /** 'can-see'/'can-reach' land with Phase B (design.md §2.7); 'can-hear' is ADR-401 D5; 'remembers', 'has-seen' and 'has-examined' are ADR-418 A2. */
+      pred: 'is' | 'is-a' | 'is-in' | 'is-here' | 'has' | 'holds' | 'wears' | 'can-see' | 'can-reach' | 'can-hear' | 'remembers' | 'has-seen' | 'has-examined';
       negated: boolean;
       subject: IRValue;
       object: IRValue;

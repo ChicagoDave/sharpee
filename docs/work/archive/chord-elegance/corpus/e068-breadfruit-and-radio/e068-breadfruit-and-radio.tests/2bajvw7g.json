@@ -1,0 +1,87 @@
+{
+  "cards": [
+    {
+      "command": "examine fetu",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to fetu",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "your programme is hissing"
+        ]
+      },
+      "command": "ask fetu about the news",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The lagoon has lost its markers"
+        ]
+      },
+      "command": "ask fetu about the news",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "command": "ask fetu about the hiss",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I told you that a minute ago"
+        ]
+      },
+      "command": "ask fetu about the hiss",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bacon frying"
+        ]
+      },
+      "command": "record fetu",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the telephone is quiet"
+        ]
+      },
+      "command": "hang up",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to tomasi",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2bajvw7g",
+  "ordinal": 0,
+  "parent": "5kx6hjru"
+}

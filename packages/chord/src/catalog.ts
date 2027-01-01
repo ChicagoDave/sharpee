@@ -221,6 +221,7 @@ export const SCOPE_REQUIREMENT_PREDICATES = {
   reachable: 'touchable',
   visible: 'visible',
   held: 'carried',
+  remembered: 'remembered',
 } as const;
 
 /** A supported scope-constraint requirement word (ADR-271 D1). */

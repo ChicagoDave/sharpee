@@ -1,0 +1,89 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "takes up the whole gap"
+        ]
+      },
+      "command": "put small wheel on frame",
+      "id": "30v4om99",
+      "type": "turn"
+    },
+    {
+      "command": "take big wheel",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not there"
+        ]
+      },
+      "command": "put small wheel on frame",
+      "id": "4s0j59or",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does not reach"
+        ]
+      },
+      "command": "turn crank",
+      "id": "mlzq2sdo",
+      "type": "turn"
+    },
+    {
+      "command": "drop big wheel",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1enoj7m0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "too quickly"
+        ]
+      },
+      "command": "ask sallow about pit",
+      "id": "z3uvbbsk",
+      "type": "turn"
+    }
+  ],
+  "id": "kxkitmtc",
+  "ordinal": 0,
+  "parent": "fmopbfgl"
+}

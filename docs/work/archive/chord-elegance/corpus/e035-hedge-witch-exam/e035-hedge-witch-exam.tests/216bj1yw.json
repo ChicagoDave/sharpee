@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It'll keep"
+        ]
+      },
+      "command": "east",
+      "id": "1hzya7yc",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4cy4uyow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "greet bram",
+      "id": "4d4zelic",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "blew a hat off a bishop"
+        ]
+      },
+      "command": "ask bram about wind",
+      "id": "277dty8w",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4jmqplvq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4xn2e72t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "56wg7jbz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the true name of the wind"
+        ]
+      },
+      "command": "ask bram about nag",
+      "id": "1ibwq1m6",
+      "type": "turn"
+    }
+  ],
+  "id": "216bj1yw",
+  "ordinal": 1,
+  "parent": "1d4iyrf5"
+}

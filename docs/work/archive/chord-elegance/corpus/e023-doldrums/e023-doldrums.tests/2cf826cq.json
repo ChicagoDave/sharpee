@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A black iron stove"
+        ]
+      },
+      "command": "starboard",
+      "id": "2izb1m4n",
+      "type": "turn"
+    }
+  ],
+  "id": "2cf826cq",
+  "ordinal": 2,
+  "parent": "216phe2y"
+}

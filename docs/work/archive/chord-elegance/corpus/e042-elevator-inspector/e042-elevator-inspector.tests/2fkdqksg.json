@@ -1,0 +1,13 @@
+{
+  "cards": [
+    {
+      "command": "up",
+      "id": "2lcueinc",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2fkdqksg",
+  "ordinal": 2,
+  "parent": "geh5yfxz"
+}

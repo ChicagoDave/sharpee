@@ -214,6 +214,8 @@ function createdRoom(region: CreateDecl, group: RoomGroupDecl, n: number): Creat
     goals: [],
     influences: [],
     resists: [],
+    remembersFor: [],
+    remembers: [],
     interrupts: [],
     temperaments: [],
     nevers: [],

@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I should like that to be so"
+        ],
+        "states": [
+          "Mr Sallow is softened"
+        ]
+      },
+      "command": "that you helped",
+      "id": "46n40ou3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "still say that I helped you"
+        ]
+      },
+      "command": "ask sallow about pit",
+      "id": "3q1qyneu",
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "461a0p6i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is in my clock"
+        ],
+        "states": [
+          "Mr Sallow is confessed"
+        ]
+      },
+      "command": "ask sallow about wheel",
+      "id": "5i6b9tvj",
+      "type": "turn"
+    }
+  ],
+  "id": "43dvjw5m",
+  "ordinal": 1,
+  "parent": "kxkitmtc"
+}

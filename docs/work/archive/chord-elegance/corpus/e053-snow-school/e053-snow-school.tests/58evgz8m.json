@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It comes straight back"
+        ]
+      },
+      "command": "give bowl to esther",
+      "id": "401wr2p0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "your hands stop shaking"
+        ]
+      },
+      "command": "eat soup",
+      "id": "4rqkd3gz",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "565qufjh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give key to pruitt",
+      "id": "1avsqh54",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give matches to amos",
+      "id": "19wxlmji",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "58evgz8m",
+  "ordinal": 4,
+  "parent": "xz112d3e"
+}

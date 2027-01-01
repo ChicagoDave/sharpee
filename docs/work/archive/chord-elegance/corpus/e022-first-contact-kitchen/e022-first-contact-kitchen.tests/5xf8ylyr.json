@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "take it up to Amber"
+        ]
+      },
+      "command": "ask pim about next",
+      "id": "4pku1ioy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a cup of something"
+        ]
+      },
+      "command": "ask pim about lund",
+      "id": "36s7si6j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pink to the ears"
+        ]
+      },
+      "command": "thank pim",
+      "id": "4fnkup5o",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never been offended"
+        ]
+      },
+      "command": "insult pim",
+      "id": "5lfuw7i4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is not a dish"
+        ]
+      },
+      "command": "ask pim to taste loaf",
+      "id": "688kub9l",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing in the pot but hot stock"
+        ]
+      },
+      "command": "cook",
+      "id": "5lcjulz3",
+      "type": "turn"
+    }
+  ],
+  "id": "5xf8ylyr",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

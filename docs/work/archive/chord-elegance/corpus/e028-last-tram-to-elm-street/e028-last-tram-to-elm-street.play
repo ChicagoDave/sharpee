@@ -1,0 +1,429 @@
+opening
+  + It is a quarter to eleven
+branch without the clock
+  > east
+  > north
+  > board tram #no-clock
+    + The clock is not under his arm
+end branch
+> x case
+> take clock
+  + You take the mantel clock
+branch tip the clock
+  > tip clock #tipped
+    + sooner tip himself
+  > drop clock
+    + The clock stays level
+  > throw clock
+end branch
+> put clock in case
+> take case
+> take tool roll
+> east
+branch net loft
+  > south
+    + black water
+end branch
+> north
+  + end of the number four line
+branch walk the track
+  > east #walked
+    + the first arch
+end branch
+branch without the tools
+  > drop tool roll
+  > board tram #no-tools
+    + tool roll since he was an apprentice
+end branch
+> take handbill
+branch missed the four
+  > z
+  > z
+  > z
+  > z
+    + It is about to go
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+    + It is about to go
+  > z
+  > z #harbour-lost
+    + with the milk
+    ! left-at-the-harbour
+end branch
+> board tram #aboard
+  + everybody has a ticket
+> talk to moss
+  + Mind the step
+> ask moss about his last shift
+  + finish on it
+> ask moss about the trams
+  + goose
+branch moss again
+  > say goodbye to moss
+  > z
+  > z
+  > talk to moss
+end branch
+> look
+> z
+> z
+> z
+> z
+> out #four-ridden
+  + Every line in the city
+  = player.location = guildhall-square
+branch keeps asking
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > say goodbye to crabbe
+end branch
+> read board
+> ask rosalind about the twelve
+  + Which do you want
+branch wrong answer
+  > say the last car
+    + watch it go
+end branch
+branch silent
+  > z
+  > z
+end branch
+> say the last car that gets there
+  + Don't believe the board
+> show ticket to crabbe
+  + here it stops
+branch barred
+  > board nine #barred-from-nine
+    + comes down across the step
+  > give coin to crabbe #bribe
+    + I have never taken a gift
+end branch
+> show clock to crabbe
+  + Four minutes
+> z
+> ask crabbe about the watch
+  + Can you put it right
+> say yes
+  + in Harrow's palm
+branch still slow
+  > give watch to crabbe
+    + still four minutes wrong
+end branch
+> mend watch
+  + width of a hair
+> give watch to crabbe #stamped
+  + stamps it for zone three
+  = the transfer is zone-three
+> put clock in case
+branch no tools for the nine
+  > drop tool roll
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > board nine
+end branch
+> south
+> put coin in honesty box
+  + fills a mug
+> take mug
+> north
+> give handbill to rosalind
+  + The black border
+> up
+> down
+> west
+> east
+> north
+> east
+> take iron
+> west
+> south
+> board nine
+  + plush seats
+> talk to wilf
+  + Wilf snores
+> pull cord
+  + Not the terminus
+> talk to wilf
+  + I live here
+> give coffee to wilf
+  + inside the steam
+branch university
+  > z
+  > z
+    + back doors fold open
+  > out #wrong-stop
+    + Iron gates
+  > x second rails
+    + a week's rust
+  > east
+    + the first arch
+  > up
+  > down
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z #city-lost
+    + with the milk
+    ! left-in-the-city
+end branch
+branch wilf again
+  > z
+  > z
+  > say goodbye to wilf
+  > talk to wilf
+  > z
+  > z
+  > z
+  > z
+  > z
+  > talk to wilf
+end branch
+> go on
+  + Forty thousand bricks
+> go on
+> go on
+> z
+> z
+> z
+> z
+> out #mill-road
+  + under a railway arch
+  = player.location = mill-road
+branch never telephoned
+  > east
+    + forty feet down
+  > east
+  > west
+  > north
+  > north
+  > board twelve
+    + its gates are chained
+  > east
+  > south
+  > south
+  > use telephone
+  > z
+  > z
+  > z
+  > ask dispatcher about the twelve #refused
+    + I don't hold cars for passengers
+  > ask dispatcher about the clock #clock-refused
+    + forty in this room
+  > look
+  > hang up
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z #twelve-lost
+    + with the milk
+    ! twelve-went-through
+end branch
+> use telephone
+  + This is a staff line
+> talk to dispatcher
+> z
+> ask dispatcher about moss #held
+  + It will stand at Mill Road
+  = Dispatcher Oyelaran is persuaded
+> hang up
+> north
+> east
+> west
+> west
+> take sand
+> x sand
+> east
+> south
+> board twelve
+  + brass pole
+> look
+> talk to moss
+> east
+> east #jolted
+  + A trombone comes round
+branch too long
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z #bridge-lost
+    + the bridge swings away
+    ! bridge-swung
+end branch
+> hang case on rail
+branch crooked
+  > east #crooked-light
+    + It hangs crooked
+  > x level
+    + runs to the right
+  > put iron in case
+  > x level
+    + runs to the left
+  > east #crooked-heavy
+    + It hangs crooked
+end branch
+> put sand in case #level-case
+  + hanging true
+  = the number twelve is crossing
+> x level
+  + dead in the middle
+> east
+  + Mind the clock
+> west
+  + Not through that again
+> east
+  + street lamps are gas
+> z
+> z
+> look
+> east
+  + brick houses
+> in
+> look
+> x ilse
+> put clock on mantelpiece
+  + and it fits
+> z
+> z
+  + The last tram goes by
+> z
+  + strikes twelve
+  = the story is home
+  ! midnight-on-elm-street

@@ -1,0 +1,199 @@
+{
+  "cards": [
+    {
+      "command": "give label to eames",
+      "id": "41ub7xzn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "5o4r8e0d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "4si3jvul",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "454dmnhq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "1av11ikr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "2gp3c8pu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "25renl7s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give newspaper to jessop",
+      "id": "44ie3qsr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give label to jessop",
+      "id": "22g49i64",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask jessop about key",
+      "id": "3afqqoei",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4t0413z4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1vcaku74",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "45k6wz3b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2oj3tdl9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4wwek8tn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3zflaslv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "48m0h00r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1t43ypwe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "1gksj4eq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "2dcz3y8e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "1ql854df",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "5o58np8g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2fn32dvb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "six quick beats"
+        ]
+      },
+      "command": "ring 4",
+      "id": "3n1mux8o",
+      "type": "turn"
+    },
+    {
+      "command": "ring 2-1",
+      "id": "65vntkb0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "still a gap in the card"
+        ]
+      },
+      "command": "ring 4",
+      "id": "1susqoi4",
+      "type": "turn"
+    },
+    {
+      "command": "remember register",
+      "id": "32dux7og",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "four back"
+        ]
+      },
+      "command": "ring 4",
+      "id": "jhvpnecd",
+      "type": "turn"
+    },
+    {
+      "command": "ring 3-5-5",
+      "id": "234q1x0a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring 4-5-5",
+      "id": "2uriopg6",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2irqj0h5",
+  "ordinal": 1,
+  "parent": "3kfpa0r0"
+}

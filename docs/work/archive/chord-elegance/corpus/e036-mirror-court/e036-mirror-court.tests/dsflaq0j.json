@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "command": "ring bell",
+      "id": "yxugy8ya",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "throw small bead at keeper",
+      "id": "18g8885u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "break small bead",
+      "id": "6xpk0tj2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "3cxf15nz",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "dsflaq0j",
+  "ordinal": 1,
+  "parent": "5qshjztk"
+}

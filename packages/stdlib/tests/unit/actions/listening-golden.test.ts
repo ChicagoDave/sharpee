@@ -12,7 +12,7 @@
 import { describe, test, expect, beforeEach } from 'vitest';
 import { listeningAction } from '../../../src/actions/standard/listening';
 import { IFActions } from '../../../src/actions/constants';
-import { Direction, TraitType, ContainerTrait, SwitchableTrait, EdibleTrait, SoundingTrait, OpenableTrait, RoomTrait, DoorTrait, type IFEntity, type WorldModel } from '@sharpee/world-model';
+import { Direction, TraitType, ContainerTrait, SwitchableTrait, EdibleTrait, SoundingTrait, OpenableTrait, RoomTrait, ScopeLevel, DoorTrait, type IFEntity, type WorldModel } from '@sharpee/world-model';
 import {
   createRealTestContext,
   setupBasicWorld,
@@ -593,7 +593,7 @@ describe('listeningAction (Golden Pattern)', () => {
       tower.add(new RoomTrait());
       const bell = world.createEntity('tower bell', 'object');
       bell.add(new SoundingTrait({ tier: 'raised' }));
-      bell.setMinimumScope(1);
+      bell.setMinimumScope(ScopeLevel.AWARE);
       world.moveEntity(bell.id, tower.id);
 
       const context = createRealTestContext(listeningAction, world, createCommand(IFActions.LISTENING, {}));

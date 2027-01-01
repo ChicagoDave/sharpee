@@ -1,0 +1,14 @@
+{
+  "areas": [
+    { "id": "things", "name": "Things", "pages": ["world/lamps"] },
+    { "id": "sounds", "name": "Sounds", "pages": ["world/bells"] }
+  ],
+  "split": ["statement"],
+  "plumbing": { "WORD": "token", "story-file": "the file" },
+  "forms": [
+    { "id": "create", "name": "Creating a thing", "area": "things", "covers": ["create"], "find": [{ "match": "^create " }], "named": "creat", "guide": ["world/lamps"], "words": ["lamp"] },
+    { "id": "bell", "name": "A bell", "area": "sounds", "covers": ["bell-line", "statement \"ring\""], "find": [{ "match": "^ring " }], "guide": [] },
+    { "id": "level", "name": "Raising and lowering", "area": "sounds", "covers": ["statement \"raise\"", "statement \"lower\""], "find": [{ "match": "^(raise|lower) " }], "guide": ["world/bells"] }
+  ],
+  "placed": [{ "entry": "e001-F2", "area": "sounds", "why": "about the bell, not the lamp" }]
+}

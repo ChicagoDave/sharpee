@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "put call card on last peg",
+      "id": "o68d2qwp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the breadfruit paper is not in it"
+        ]
+      },
+      "command": "broadcast",
+      "id": "2qnjwrn8",
+      "type": "turn"
+    }
+  ],
+  "id": "4pm5dpuf",
+  "ordinal": 1,
+  "parent": "3drmkz5z"
+}

@@ -1,0 +1,95 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Then you can haul your own bell"
+        ],
+        "states": [
+          "Nell Tregear is cold"
+        ]
+      },
+      "command": "yes",
+      "id": "bwst73t7",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3lxr9lbr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3ljmnqv0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it grinds aft"
+        ],
+        "states": [
+          "the winch is aft"
+        ]
+      },
+      "command": "set winch to aft",
+      "id": "4yob4bud",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is set aft"
+        ]
+      },
+      "command": "examine winch",
+      "id": "l2bsp5yf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "a diving bell here"
+        ]
+      },
+      "command": "down",
+      "id": "2rvjq8i8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a diving bell here"
+        ]
+      },
+      "command": "south",
+      "id": "43msbn6v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "the air is not for you"
+        ]
+      },
+      "command": "down",
+      "id": "28uzf0w9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "You must go back up now"
+        ]
+      },
+      "command": "look",
+      "id": "5h0yvw9b",
+      "type": "turn"
+    }
+  ],
+  "id": "3tmfahpq",
+  "ordinal": 1,
+  "parent": "1qb4frgc"
+}

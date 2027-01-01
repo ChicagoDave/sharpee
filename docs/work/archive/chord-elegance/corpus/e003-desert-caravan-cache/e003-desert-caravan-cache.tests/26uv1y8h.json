@@ -1,0 +1,200 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Salt crust"
+        ]
+      },
+      "command": "look",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "steer west",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "arrives at the Old Woman Tree"
+        ],
+        "states": [
+          "player.location = riding camel"
+        ]
+      },
+      "command": "wait",
+      "id": "u6dysh60",
+      "type": "turn"
+    },
+    {
+      "command": "dismount",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask yusuf about the song",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "follow the still star"
+        ]
+      },
+      "command": "go on",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "command": "ask zaynab for water",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drink bowl",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open saddlebag",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take compass box",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The rings are not set right"
+        ]
+      },
+      "command": "open box",
+      "id": "518b1ysb",
+      "type": "turn"
+    },
+    {
+      "command": "turn outer ring to morning",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn middle ring to star",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn inner ring to evening",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the lid comes up"
+        ],
+        "states": [
+          "the compass box is open"
+        ]
+      },
+      "command": "open box",
+      "id": "3hgapf1g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dig where it points"
+        ]
+      },
+      "command": "read slip",
+      "id": "3yqcnfbe",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "road of clean sand"
+        ],
+        "states": [
+          "player.location = River Mouth"
+        ]
+      },
+      "command": "west",
+      "id": "3pnjr7c3",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "26uv1y8h",
+  "ordinal": 0,
+  "parent": "3iwx547y"
+}

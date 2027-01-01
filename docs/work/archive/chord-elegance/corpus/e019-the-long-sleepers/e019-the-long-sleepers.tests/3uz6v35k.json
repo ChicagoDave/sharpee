@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "15dw4c3y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "5qfi4wmw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask wen about nell",
+      "id": "3x0wjin5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "54drrhe0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5zy2h1io",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3uz6v35k",
+  "ordinal": 1,
+  "parent": "kn8p6102"
+}

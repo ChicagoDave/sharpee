@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "there's no rail"
+        ],
+        "states": [
+          "Magda is confessed"
+        ]
+      },
+      "command": "accuse magda",
+      "id": "sj3620ty",
+      "type": "turn"
+    }
+  ],
+  "id": "znm27ga6",
+  "ordinal": 0,
+  "parent": "vtx9p81b"
+}

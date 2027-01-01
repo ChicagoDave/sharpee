@@ -1,0 +1,266 @@
+{
+  "cards": [
+    {
+      "command": "examine sentence",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Every small bronze ear"
+        ],
+        "states": [
+          "the listening door is open"
+        ]
+      },
+      "command": "let go of sentence",
+      "id": "37z54rl3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "three hundred years"
+        ]
+      },
+      "command": "north",
+      "id": "4hp6lcuf",
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "bow to queen",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to queen",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "your own voice"
+        ]
+      },
+      "command": "listen",
+      "id": "50q5qdq4",
+      "type": "turn"
+    },
+    {
+      "command": "ask queen about oath",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask queen about promises",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask queen about silence",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "queen, follow me",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask queen to follow me",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hand's breadth"
+        ],
+        "states": [
+          "the queen is offended"
+        ]
+      },
+      "command": "order queen",
+      "id": "5l1mh3o8",
+      "type": "turn"
+    },
+    {
+      "command": "invite queen",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The matter is closed"
+        ]
+      },
+      "command": "bow to queen",
+      "id": "wr8t0p16",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "looks through you"
+        ]
+      },
+      "command": "invite queen",
+      "id": "32gjct3v",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take top",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take promise",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "her thumb goes to the worn place"
+        ],
+        "states": [
+          "the queen is warmed"
+        ]
+      },
+      "command": "give top to queen",
+      "id": "4davf7pe",
+      "type": "turn"
+    },
+    {
+      "command": "invite queen",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5ealezel",
+  "ordinal": 0,
+  "parent": "5kx6hjru"
+}

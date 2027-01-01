@@ -1,0 +1,262 @@
+## The open decks, from the bow aft to the stern. The ship heads west, so
+## west is always forward and east is always aft.
+
+## Sailors say forward and aft, and so may the player.
+
+extend action going
+  grammar
+    go the direction
+    the direction
+  directions
+    west or forward or fore
+    east or aft
+
+define trait open-to-the-sea
+  on the player listening
+    phrase sea-heard when the Constant Anne is steaming
+    phrase sea-heard-stopped when the Constant Anne is holding
+  end on
+end trait
+
+create the Weather Decks
+  a region
+
+create the Bow
+  a room, open-to-the-sea
+  in the Weather Decks
+  east to the Foredeck
+
+  The ship narrows to a point here, and beyond it there is nothing but the grey ocean to the west. The picking-up sheave stands out over the stem, ready for the days when the cable has to come home again. The Foredeck is aft, to the east.
+
+create the picking-up sheave aka wheel
+  a thing, singular, scenery
+  in the Bow
+
+  An iron wheel as tall as you are, grooved to take the cable and bright where the cable has run.
+
+create the Foredeck
+  a room, open-to-the-sea
+  in the Weather Decks
+  east to the Main Deck
+  down to the Berth Deck
+
+  Anchors, coiled hawsers, and a smell of paint. A ladder goes down to the Berth Deck, where the cable hands sleep. The Bow is west, and the Main Deck is aft, to the east.
+
+create the hawsers aka ropes, coils
+  a thing, plural, scenery
+  in the Foredeck
+
+  Rope as thick as your arm, coiled down flat and dry.
+
+create the anchors
+  a thing, plural, scenery
+  in the Foredeck
+
+  Two of them, lashed hard. There are two miles of water under the ship, so they are not much use here.
+
+create the Main Deck
+  a room, open-to-the-sea
+  in the Weather Decks
+  up to the Bridge
+  down to the Lower Passage
+  east to the Drum Platform
+  north to the Boat Station
+
+  The widest part of the ship, with the funnel standing up through the middle of it. The cable runs aft in an iron trough at the height of your knee, up from the tank and away to the drum. The Bridge is up a ladder, the Lower Passage is down one, the Drum Platform is aft to the east, the Foredeck is west, and the boats hang on the north side.
+
+create the funnel
+  a thing, singular, scenery
+  in the Main Deck
+
+  Black, and warm on the side away from the wind.
+
+create the iron trough aka trough
+  a thing, singular, scenery
+  in the Main Deck
+
+  It carries the cable from the hatch to the drum. The iron is worn silver along the bottom.
+
+create the Drum Platform
+  a room, open-to-the-sea
+  in the Weather Decks
+  east to the Stern Sheaves
+
+  The paying-out drum turns here all day and all night, with four turns of cable round it. The drum brake is a long iron lever with three notches, and the dynamometer beside it shows the strain. The Stern Sheaves are aft, to the east, and the Main Deck is west.
+
+create the running cable aka cable
+  a thing, singular, scenery
+  in the Main Deck, the Drum Platform, the Stern Sheaves and the Tank Head
+
+  As thick as your thumb, and wet from the tank. It has been going past without a stop for three weeks.
+
+create the paying-out drum aka drum
+  a thing, singular, scenery
+  in the Drum Platform
+
+  Six feet of iron, turning slowly. The whole weight of the cable hangs from it, down to the bottom of the sea.
+
+create the dynamometer aka strain gauge, dial
+  a thing, singular, scenery
+  in the Drum Platform
+
+  A weighted wheel rides on the cable and lifts a pointer as the strain grows. The brakesmen watch it the way a cook watches milk.
+
+create the brakesmen aka hands, brakesman
+  a thing, plural of brakesman, scenery
+  in the Drum Platform
+
+  Three men in oilskins who have been doing this since before you could spell "ohm".
+
+create the Stern Sheaves
+  a room, open-to-the-sea
+  in the Weather Decks
+
+  The end of the ship. Three grooved wheels carry the cable out over the rail, and from there it goes down in a long shallow curve and is gone. The only way is back to the Drum Platform, west.
+
+create the stern wheels aka wheels, sheaves
+  a thing, plural of stern wheel, scenery
+  in the Stern Sheaves
+
+  They turn without a sound. The hands grease them every hour.
+
+create the Boat Station
+  a room, open-to-the-sea
+  in the Weather Decks
+  down to Alongside
+
+  The ship's boats hang here in their davits. The gig is down already, made fast at the foot of the side ladder. The Main Deck is south.
+
+  down is blocked while no-call-for-boats: no-boat-yet
+
+create the davits aka boats
+  a thing, plural, scenery
+  in the Boat Station
+
+  Curved iron arms, with a boat slung between each pair.
+
+create the Bridge
+  a room, open-to-the-sea
+  in the Weather Decks
+  east to the Chart Room
+
+  A plank walk from one side of the ship to the other, with a canvas screen to keep the worst of the weather off. The helmsman has the wheel and the telegraph to the engine room. The Chart Room is aft, to the east, and the Main Deck is down the ladder.
+
+create the engine telegraph aka telegraph, ship's wheel, helm
+  a thing, singular, scenery
+  in the Bridge
+
+  A brass dial with a handle. It is not for you to touch.
+
+create the helmsman
+  a thing, singular of helmsmen, scenery
+  in the Bridge
+
+  He looks at the compass, and then at the sea, and then at the compass.
+
+  phrase detail while Captain Orde is at-the-charts:
+    "Captain's at his charts," he says, and tips his head aft.
+  phrase detail while Captain Orde is by-the-drum:
+    "Captain's at the drum," he says.
+
+create the Chart Room
+  a room
+  south to the Captain's Cabin
+
+  A table, a lamp on gimbals, and the chart of the whole ocean under glass weights. The Bridge is west, and the Captain's Cabin is south.
+
+create the ocean chart aka chart, map
+  a thing, singular, scenery
+  in the Chart Room
+
+  A pencil line runs out from the shore station, day by day. There are three small crosses on it, one for each time the signal died.
+
+create the Captain's Cabin
+  a room
+
+  A cot, a desk, and a shelf of books held in with a bar. Nothing in the room is out of its place. The Chart Room is north.
+
+create the framed list aka list, names, frame
+  a thing, singular, scenery
+  in the Captain's Cabin
+
+  A list of the ship's company, all sixty-two of them, in the captain's own hand. The cooks and stokers are on it, and so are you.
+
+create the sea aka ocean, water, waves
+  a thing, singular, scenery
+  in the Weather Decks
+  states, reversible: calm, swelling, heavy
+
+  on the player listening
+    phrase sea-heard when the Constant Anne is steaming
+    phrase sea-heard-stopped when the Constant Anne is holding
+  end on
+
+  on the player examining
+    select on the sea's state
+      when calm
+        phrase sea-calm
+      when swelling
+        phrase sea-swelling
+      when heavy
+        phrase sea-heavy
+    end select
+  end on
+
+create the Constant Anne aka ship
+  a thing, singular, scenery, proper
+  in the Weather Decks
+  states, reversible: steaming, holding
+
+  She was built to carry one thing, and she carries it well. Everyone aboard calls her "she", and complains of her, and will hear nothing said against her.
+
+create the ship's ladder aka ladder
+  a thing, singular of ship's ladders, scenery
+  in the Main Deck, the Foredeck, the Bridge, the Lower Passage, the Berth Deck, the Tank Head and the Tank Floor
+
+  Iron rungs, worn hollow in the middle.
+
+create the slung boats aka boats, boat
+  a thing, plural of slung boat, scenery
+  in the Main Deck
+
+  They hang in a row by the Boat Station, on the north side.
+
+create the canvas screen aka screen, canvas
+  a thing, singular, scenery
+  in the Bridge
+
+  It is grey with salt, and hums when the wind is up.
+
+create the chart table aka table, lamp, weights, pencil
+  a thing, singular, scenery
+  in the Chart Room
+
+  The pencil lies in its own groove, and it is sharp.
+
+create the captain's desk aka desk, cot, books, shelf
+  a thing, singular, scenery
+  in the Captain's Cabin
+
+  Tide tables, a Bible, and a book about bees. The cot is made as if nobody ever slept in it.
+
+create the cable sample aka sample, paperweight
+  a thing, singular
+  in the Captain's Cabin
+
+  Two inches of the cable, sawn through and polished for a paperweight. You can see it all at once: copper, gum, iron. There is not a bubble in the gum.
+
+define condition no-call-for-boats: laying or silent
+
+define phrases en-US
+  sea-heard:
+    The sea goes by, and under it is the slow beat of the engines.
+  sea-heard-stopped:
+    Only the sea. The engines have stopped, and the quiet makes everyone walk softly.
+  sea-calm:
+    The sea is calm. The stern hardly moves, and the cable runs out as fast as the drum will let it. It wants a hard brake.
+  sea-swelling:
+    A long swell is running. The stern lifts and drops, slowly. It wants an easy brake.
+  sea-heavy:
+    The sea is heavy. The stern goes up like a lift and the cable goes tight as a string each time. It wants a slack brake, or something will part.
+  no-boat-yet:
+    The boatswain puts an arm across. "Nobody wants a boat while the cable's running," he says.

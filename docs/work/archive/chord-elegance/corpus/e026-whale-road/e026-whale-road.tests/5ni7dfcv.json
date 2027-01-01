@@ -1,0 +1,349 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A black rock like a tooth"
+        ]
+      },
+      "command": "call ahead",
+      "id": "17glvrwu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like hair"
+        ]
+      },
+      "command": "steerboard",
+      "id": "649tdffj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "combed over in one direction"
+        ]
+      },
+      "command": "examine sea",
+      "id": "376a4kow",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "five seals lie asleep"
+        ]
+      },
+      "command": "call larboard",
+      "id": "30v4om99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a long white beach"
+        ]
+      },
+      "command": "starboard",
+      "id": "66mm10fw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "answer all together"
+        ]
+      },
+      "command": "ahead",
+      "id": "2b0cve9p",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The keel runs up on sand"
+        ],
+        "states": [
+          "the story is landed"
+        ]
+      },
+      "command": "wait",
+      "id": "30i7hd9x",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "White sand runs away on both sides"
+        ]
+      },
+      "command": "out",
+      "id": "fzzavjuj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You had forgotten leaves"
+        ]
+      },
+      "command": "listen",
+      "id": "1enoj7m0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "We both wanted to go home"
+        ]
+      },
+      "command": "ask ketil about home",
+      "id": "bazuj1zr",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine path",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "z3uvbbsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A river does not do that"
+        ]
+      },
+      "command": "examine stakes",
+      "id": "4a8etlwf",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3ggqnnx6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4xdzbeno",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5dhm15gd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine stump",
+      "id": "2y2xbgke",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see Ragnfrid here"
+        ]
+      },
+      "command": "west",
+      "id": "wk33i1m9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have seen nobody"
+        ]
+      },
+      "command": "tell ragnfrid about people",
+      "id": "2r469uk4",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "xz3lc6sf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They are warm"
+        ]
+      },
+      "command": "touch hearthstones",
+      "id": "qb7mplwe",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It was not you"
+        ]
+      },
+      "command": "take fish",
+      "id": "kdsq4ehf",
+      "type": "turn"
+    },
+    {
+      "command": "take basket",
+      "id": "1eq5eag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "56w92e0g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "when it is back where you found it"
+        ],
+        "states": [
+          "the hearthstones is found"
+        ]
+      },
+      "command": "tell ragnfrid about people",
+      "id": "5xv61cqa",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1xxhftvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put basket on rack",
+      "id": "68x1nkx2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "569howm0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then it is their meadow"
+        ],
+        "states": [
+          "the hearthstones is told"
+        ]
+      },
+      "command": "tell ragnfrid about hearth",
+      "id": "3a6r0l7f",
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "i3xns21i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "h0o8rk2e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine rack",
+      "id": "3722en5a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine hearthstones",
+      "id": "18mll3c7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "dy0aso4x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "holds her hand over the hearthstones"
+        ]
+      },
+      "command": "wait",
+      "id": "20cwd29f",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "70"
+        ]
+      },
+      "command": "score",
+      "id": "qicwdj3t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a salmon, cooked, and still warm"
+        ]
+      },
+      "command": "put comb on flat stone",
+      "ending": "guests-of-the-land",
+      "id": "3ocr55o5",
+      "type": "turn"
+    }
+  ],
+  "id": "5ni7dfcv",
+  "ordinal": 0,
+  "parent": "1xhos7lf"
+}

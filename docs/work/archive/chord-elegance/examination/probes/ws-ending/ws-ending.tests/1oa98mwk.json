@@ -1,0 +1,19 @@
+{
+  "cards": [
+    {
+      "command": "touch button",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push button",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

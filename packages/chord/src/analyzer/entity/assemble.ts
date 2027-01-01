@@ -83,6 +83,7 @@ export function assembleEntity(draft: EntityDraft): IREntity {
     deadly: draft.deadly,
     states: draft.states,
     statesReversible: draft.statesReversible,
+    ...(draft.memory !== undefined ? { memory: draft.memory } : {}),
     counters: draft.counters,
     ...(draft.holds !== undefined ? { holds: draft.holds } : {}),
     ...(draft.servings !== undefined ? { servings: draft.servings } : {}),

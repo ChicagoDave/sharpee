@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take mug",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "6rm819dc",
+  "ordinal": 0,
+  "parent": "1hl44egd"
+}

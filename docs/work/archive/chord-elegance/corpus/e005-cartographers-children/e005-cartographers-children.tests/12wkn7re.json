@@ -1,0 +1,81 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "stone dust to the elbows"
+        ]
+      },
+      "command": "x ansgar",
+      "id": "16h2jxda",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see Colm here"
+        ]
+      },
+      "command": "west",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It's safe"
+        ]
+      },
+      "command": "ask colm about map",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "somewhere very safe"
+        ]
+      },
+      "command": "ask colm about map",
+      "id": "5lf1gerw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see a fiddle case here"
+        ]
+      },
+      "command": "up",
+      "id": "65fxsutn",
+      "type": "turn"
+    }
+  ],
+  "id": "12wkn7re",
+  "ordinal": 0,
+  "parent": "oef2vupt"
+}

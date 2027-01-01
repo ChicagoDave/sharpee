@@ -12,7 +12,7 @@
 import { describe, test, expect, beforeEach } from 'vitest';
 import { goingAction } from '../../../src/actions/standard/going'; // Now from folder
 import { IFActions } from '../../../src/actions/constants';
-import { TraitType, WorldModel, Direction, DirectionType, RoomTrait, IFEntity, ActorTrait, ContainerTrait, SceneryTrait, OpenableTrait, LockableTrait, LightSourceTrait, passageKey } from '@sharpee/world-model';
+import { TraitType, WorldModel, Direction, DirectionType, RoomTrait, IFEntity, ActorTrait, ContainerTrait, SceneryTrait, OpenableTrait, LockableTrait, LightSourceTrait, RecallBehavior, passageKey } from '@sharpee/world-model';
 import {
   createRealTestContext,
   setupBasicWorld,
@@ -384,7 +384,7 @@ describe('goingAction (Golden Pattern)', () => {
       
       room1.add(new RoomTrait({ exits: { [Direction.NORTH]: { destination: room2.id } } }));
       
-      room2.add(new RoomTrait({ exits: { [Direction.SOUTH]: { destination: room1.id } }, visited: true })); // Mark as already visited so we get 'moved_to' not 'first_visit'
+      room2.add(new RoomTrait({ exits: { [Direction.SOUTH]: { destination: room1.id } } }));
       
       world.moveEntity(player.id, room1.id);
       
@@ -435,7 +435,7 @@ describe('goingAction (Golden Pattern)', () => {
       const room2 = world.createEntity('Library', 'object');
 
       room1.add(new RoomTrait({ exits: { [Direction.NORTH]: { destination: room2.id } } }));
-      room2.add(new RoomTrait({ exits: { [Direction.SOUTH]: { destination: room1.id } }, visited: true }));
+      room2.add(new RoomTrait({ exits: { [Direction.SOUTH]: { destination: room1.id } } }));
 
       // A portable book and a scenery statue in the destination.
       const book = world.createEntity('dusty book', 'object');
@@ -499,9 +499,9 @@ describe('goingAction (Golden Pattern)', () => {
       const room1 = world.createEntity('Entrance', 'object');
       const room2 = world.createEntity('Attic', 'object');
       
-      room1.add(new RoomTrait({ visited: true, exits: { [Direction.UP]: { destination: room2.id } } }));
+      room1.add(new RoomTrait({ exits: { [Direction.UP]: { destination: room2.id } } }));
       
-      room2.add(new RoomTrait({ visited: false })); // Never visited
+      room2.add(new RoomTrait()); // Never visited
       
       world.moveEntity(player.id, room1.id);
       
@@ -820,7 +820,7 @@ describe('World State Mutations', () => {
     expect(world.getLocation(player.id)).toBe(room1.id);
   });
 
-  test('should mark room as visited after first visit', () => {
+  test('should remember having been in the room, for the actor who arrived', () => {
     const world = new WorldModel();
     world.setLanguageWords(ENGLISH_WORDS);
     const player = world.createEntity('yourself', 'object');
@@ -830,15 +830,13 @@ describe('World State Mutations', () => {
     const room1 = world.createEntity('Start', 'object');
     const room2 = world.createEntity('New Room', 'object');
 
-    room1.add(new RoomTrait({ visited: true, exits: { [Direction.EAST]: { destination: room2.id } } }));
+    room1.add(new RoomTrait({ exits: { [Direction.EAST]: { destination: room2.id } } }));
 
-    room2.add(new RoomTrait({ visited: false })); // Never visited
+    room2.add(new RoomTrait()); // Never visited
 
     world.moveEntity(player.id, room1.id);
 
-    // VERIFY PRECONDITION: room2 is not visited
-    const room2TraitBefore = room2.getTrait(RoomTrait)!;
-    expect(room2TraitBefore.visited).toBe(false);
+    expect(RecallBehavior.hasMark(player, room2.id, 'been-in', world)).toBe(false);
 
     const command = createCommand(IFActions.GOING);
     command.parsed.extras = { direction: Direction.EAST };
@@ -849,9 +847,7 @@ describe('World State Mutations', () => {
     expect(validation.valid).toBe(true);
     runExecutePhase(goingAction, context);
 
-    // VERIFY POSTCONDITION: room2 is now marked as visited
-    const room2TraitAfter = room2.getTrait(RoomTrait)!;
-    expect(room2TraitAfter.visited).toBe(true);
+    expect(RecallBehavior.hasMark(player, room2.id, 'been-in', world)).toBe(true);
   });
 });
 

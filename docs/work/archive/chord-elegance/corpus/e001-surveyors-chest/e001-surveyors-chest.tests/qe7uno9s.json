@@ -1,0 +1,111 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I don't know you"
+        ]
+      },
+      "command": "ask mabel about fray",
+      "id": "5pmuh46r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He never stole anything"
+        ]
+      },
+      "command": "ask mabel about chest",
+      "id": "2f5a2j8v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "anything to smoke"
+        ]
+      },
+      "command": "ask mabel about orrin",
+      "id": "1t8ocu3n",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "With me in it"
+        ]
+      },
+      "command": "ask mabel about pike",
+      "id": "193y6ul0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Polite boy"
+        ]
+      },
+      "command": "ask mabel about wren",
+      "id": "ltwz7tzi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Don't"
+        ]
+      },
+      "command": "ask mabel about board",
+      "id": "2axqhoz6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They can leave me that"
+        ]
+      },
+      "command": "ask mabel about spade",
+      "id": "juzbslup",
+      "type": "turn"
+    },
+    {
+      "command": "ask mabel about sheep",
+      "id": "5s80pyjj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to mabel",
+      "id": "g55r0mwn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "5atingxp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "1r1ju0n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You again"
+        ]
+      },
+      "command": "talk to mabel",
+      "id": "4v3fxwit",
+      "type": "turn"
+    }
+  ],
+  "id": "qe7uno9s",
+  "ordinal": 1,
+  "parent": "5485uy07"
+}

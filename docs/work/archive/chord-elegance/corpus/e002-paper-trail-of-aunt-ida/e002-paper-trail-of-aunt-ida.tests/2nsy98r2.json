@@ -1,0 +1,108 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "ONE"
+        ]
+      },
+      "command": "ring gong",
+      "id": "tmg8zj8a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "TWO"
+        ]
+      },
+      "command": "ring gong",
+      "id": "2m960o83",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "THREE"
+        ]
+      },
+      "command": "ring gong",
+      "id": "3qzw4xbi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's not it"
+        ],
+        "states": [
+          "the bronze gong is waiting"
+        ]
+      },
+      "command": "wait",
+      "id": "5r7hskve",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ONE"
+        ]
+      },
+      "command": "ring gong",
+      "id": "663nmiub",
+      "type": "turn"
+    },
+    {
+      "command": "ring gong",
+      "id": "64f2rk9s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring gong",
+      "id": "2c6dmazb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring gong",
+      "id": "1wosy6r1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not altogether kindly"
+        ]
+      },
+      "command": "ring gong",
+      "id": "60qd4bzq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's not it"
+        ]
+      },
+      "command": "wait",
+      "id": "4ndfrp46",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "poor sort of noise"
+        ]
+      },
+      "command": "ring umbrellas",
+      "id": "4wwnm53n",
+      "type": "turn"
+    }
+  ],
+  "id": "2nsy98r2",
+  "ordinal": 1,
+  "parent": "1s4tu2kp"
+}

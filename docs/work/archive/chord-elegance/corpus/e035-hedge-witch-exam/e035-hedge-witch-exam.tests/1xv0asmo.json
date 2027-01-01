@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Liar"
+        ]
+      },
+      "command": "no",
+      "id": "311miftt",
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "3q4uob83",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I asked you a civil question"
+        ]
+      },
+      "command": "greet sukey",
+      "id": "3lw8eiow",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1nbx0zzt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3d962jkn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "4ujnb65n",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1xv0asmo",
+  "ordinal": 1,
+  "parent": "44h71ro4"
+}

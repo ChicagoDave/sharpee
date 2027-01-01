@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "a cello case with no cello in it"
+        ]
+      },
+      "command": "sleep",
+      "id": "2q11c9ut",
+      "type": "turn"
+    }
+  ],
+  "id": "3e69fqys",
+  "ordinal": 1,
+  "parent": "4f4fxenk"
+}

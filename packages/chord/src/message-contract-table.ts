@@ -282,6 +282,12 @@ export const MESSAGE_CONTRACTS: Readonly<Record<string, MessageContractEntry>> =
   'inventory-wearing': { wearingCount: 'number optional' },
   'inventory-worn-list': { items: 'list required' },
   'jumping-jumped': {},
+  'remembering-listed': { items: 'list required' },
+  'remembering-no-memory': {},
+  'remembering-none-of-those': {},
+  'remembering-nothing': {},
+  'remembering-remembered': { target: 'noun required' },
+  'remembering-what': { kinds: 'list required' },
   'kissing-kissed-person': { target: 'noun optional' },
   'kissing-kissed-thing': { target: 'noun optional' },
   'kissing-no-target': {},
@@ -809,7 +815,7 @@ export const MESSAGE_CONTRACTS: Readonly<Record<string, MessageContractEntry>> =
 };
 
 /** The verbs the package's own texts put in braces. */
-export const PACKAGE_VERBS: ReadonlySet<string> = new Set(['answer', 'are', "aren't", 'attack', 'be', 'board', 'break', 'bring', 'buy', "can't", 'catch', 'climb', 'close', 'come', 'crawl', 'crouch', 'cut', 'destroy', 'detect', 'devour', 'dig', 'discover', "don't", 'drink', 'eat', 'empty', 'enjoy', 'enter', 'examine', 'feel', 'find', 'furl', 'get', 'give', 'graze', 'greet', 'gulp', 'haul', 'have', 'hear', 'heave', 'hit', 'insert', 'introduce', 'jump', 'kiss', 'land', 'leave', 'light', 'listen', 'lock', 'look', 'lower', 'make', 'munch', 'need', 'nibble', 'open', 'pat', 'poke', 'press', 'prod', 'pull', 'push', 'put', 'quaff', 'raise', 'say', 'search', 'see', 'set', 'shorten', 'show', 'slip', 'smell', 'stay', 'steer', 'stroke', 'swing', 'switch', 'take', 'throw', 'tie', 'toss', 'touch', 'turn', 'unlock', 'untie', 'wave']);
+export const PACKAGE_VERBS: ReadonlySet<string> = new Set(['answer', 'are', "aren't", 'attack', 'be', 'board', 'break', 'bring', 'buy', "can't", 'catch', 'climb', 'close', 'come', 'crawl', 'crouch', 'cut', 'destroy', 'detect', 'devour', 'dig', 'discover', "don't", 'drink', 'eat', 'empty', 'enjoy', 'enter', 'examine', 'feel', 'find', 'furl', 'get', 'give', 'graze', 'greet', 'gulp', 'haul', 'have', 'hear', 'heave', 'hit', 'insert', 'introduce', 'jump', 'kiss', 'land', 'leave', 'light', 'listen', 'lock', 'look', 'lower', 'make', 'munch', 'need', 'nibble', 'open', 'pat', 'poke', 'press', 'prod', 'pull', 'push', 'put', 'quaff', 'raise', 'remember', 'say', 'search', 'see', 'set', 'shorten', 'show', 'slip', 'smell', 'stay', 'steer', 'stroke', 'swing', 'switch', 'take', 'throw', 'tie', 'toss', 'touch', 'turn', 'unlock', 'untie', 'wave']);
 
 /** The words the package never reads as a verb. */
 export const NEVER_VERBS: ReadonlySet<string> = new Set(['a', 'actor', 'an', 'container', 'count', 'description', 'destination', 'direction', 'door', 'item', 'key', 'message', 'name', 'object', 'reason', 'recipient', 'room', 'score', 'surface', 'target', 'text', 'the', 'turns']);

@@ -37,7 +37,7 @@ description: Dungeo raises maxScore from 616 to 650 when the thief dies
 # which is what proves stdlib invented nothing (ADR-260 acceptance #3).
 > score
 [OK: contains "493 out of 616"]
-[OK: contains "rank of an Adventurer"]
+[OK: contains "rank of Adventurer"]
 
 # Kill the thief. ADR-078: this raises maxScore to 650 and awards NO points
 # ("No bonus points for killing the thief" — melee-interceptor.ts), so the
@@ -56,7 +56,7 @@ description: Dungeo raises maxScore from 616 to 650 when the thief dies
 # "Adventurer" whether the ceiling reads 616 or 650.
 > score
 [OK: contains "493 out of 650"]
-[OK: contains "rank of an Adventurer"]
+[OK: contains "rank of Adventurer"]
 [OK: not contains "Novice"]
 [OK: not contains "Proficient"]
 [OK: not contains "Expert"]
@@ -68,6 +68,6 @@ description: Dungeo raises maxScore from 616 to 650 when the thief dies
 # stored, so two consecutive reads of an unchanged score agree exactly.
 > score
 [OK: contains "493 out of 650"]
-[OK: contains "rank of an Adventurer"]
+[OK: contains "rank of Adventurer"]
 
 [END GOAL]

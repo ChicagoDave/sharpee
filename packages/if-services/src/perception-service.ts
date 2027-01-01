@@ -94,6 +94,12 @@ export interface Percept {
   readonly blocked?: PerceptionBlockReason;
 }
 
+/** One thing, person or place an actor senses now, with the senses it comes by. */
+export interface Sensed {
+  readonly entity: IFEntity;
+  readonly senses: readonly Sense[];
+}
+
 /**
  * Service interface for perception: the one home of the question "what does
  * this actor perceive of this event?". Every reader asks it here, and a
@@ -113,6 +119,20 @@ export interface IPerceptionService {
    * @returns The actor's percept of the event
    */
   perceive(event: ISemanticEvent, actor: IFEntity, world: IWorldModel): Percept;
+
+  /**
+   * What one actor senses where it stands, with nothing happening: what it
+   * would remember of this turn (ADR-418 D2). Touch is what it carries or
+   * wears. Only a thing with a sound or a scent of its own counts as heard or
+   * smelled, and a sound only when it arrives fully. In the dark a room is not
+   * seen. A hidden thing counts by the senses that find it.
+   * The actor does not sense itself. Changes nothing.
+   *
+   * @param actor - The one sensing, the player or anyone else
+   * @param world - The world as it stands
+   * @returns Each thing once, the actor's room among them, with every sense it comes by
+   */
+  sensedBy(actor: IFEntity, world: IWorldModel): readonly Sensed[];
 
   /**
    * The player's reader of `perceive`: picks the line an event is told

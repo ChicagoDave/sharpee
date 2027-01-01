@@ -1,0 +1,182 @@
+{
+  "cards": [
+    {
+      "command": "unlock iron door with magazine key",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open iron door",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is no window"
+        ]
+      },
+      "command": "east",
+      "id": "66vwuipk",
+      "type": "turn"
+    },
+    {
+      "command": "light lantern",
+      "id": "1kdaumts",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put lantern on ledge",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "smooth as cream"
+        ]
+      },
+      "command": "x stela",
+      "id": "1jet6ey4",
+      "type": "turn"
+    },
+    {
+      "command": "close iron door",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is a steel chisel"
+        ],
+        "states": [
+          "the stela is raked"
+        ]
+      },
+      "command": "x stela",
+      "id": "212nc8gl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "eight men and a sledge"
+        ]
+      },
+      "command": "take stela",
+      "id": "649tdffj",
+      "type": "turn"
+    },
+    {
+      "command": "push stela",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "40 out of 50"
+        ]
+      },
+      "command": "score",
+      "id": "30v4om99",
+      "type": "turn"
+    },
+    {
+      "command": "open door",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "57yntykd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have a paperweight"
+        ]
+      },
+      "command": "give chip to wick",
+      "id": "1enoj7m0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He is not ready to hear it"
+        ]
+      },
+      "command": "tell wick about tool marks",
+      "id": "bazuj1zr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "On the desk"
+        ]
+      },
+      "command": "give print to wick",
+      "id": "1sky2u6x",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "page forty"
+        ]
+      },
+      "command": "ask wick about endings",
+      "id": "1oky7opc",
+      "type": "turn"
+    },
+    {
+      "command": "put print on desk",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in the middle of it now"
+        ]
+      },
+      "command": "x desk",
+      "id": "z3uvbbsk",
+      "type": "turn"
+    }
+  ],
+  "id": "k6w6z3g3",
+  "ordinal": 0,
+  "parent": "oibuxak1"
+}

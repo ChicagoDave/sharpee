@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "somebody down there call the hour"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "command": "look",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine nell",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

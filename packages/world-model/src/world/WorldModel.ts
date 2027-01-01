@@ -22,9 +22,14 @@ import { WearableBehavior } from '../traits/wearable/wearableBehavior.js';
 import type { WearableTrait } from '../traits/wearable/wearableTrait.js';
 import { DirectionType, ExitKey, getOppositeDirection, isDirection } from '../constants/directions.js';
 import { type ISemanticEvent, type ISemanticEventSource } from '@sharpee/core';
+import { MemoryBehavior } from '../traits/memory/memoryBehavior.js';
 import { SpatialIndex } from './SpatialIndex.js';
 import { VisibilityBehavior } from './VisibilityBehavior.js';
 import { ReachabilityBehavior } from './ReachabilityBehavior.js';
+import { RecallBehavior } from './RecallBehavior.js';
+import { HearingBehavior } from './HearingBehavior.js';
+import { SmellBehavior } from './SmellBehavior.js';
+import { ScopeLevel } from '../entities/scope-level.js';
 import { WorldSerializer } from './WorldSerializer.js';
 import { IDataStore } from './AuthorModel.js';
 import { canContain } from '../traits/container/container-utils.js';
@@ -471,6 +476,8 @@ export interface IWorldModel {
   canReach(observerId: string, targetId: string): boolean;
   /** ADR-273 D4: all physically reachable entities — subset of getVisible(). */
   getReachable(observerId: string): IFEntity[];
+  /** ADR-418 D3: everything someone remembers or can sense now, places among them, and nothing hidden. */
+  getRemembered(actorId: string): IFEntity[];
 
   // Relationship Queries
   getRelated(entityId: string, relationshipType: string): string[];
@@ -745,6 +752,9 @@ export class WorldModel implements IWorldModel {
 
     // Register default scope rules
     this.registerDefaultScopeRules();
+
+    // A deleted entity is forgotten by everyone (ADR-418 D20)
+    this.onEntityRemoved((entity) => MemoryBehavior.forgetEntity(entity.id, this));
   }
 
   /**
@@ -2117,6 +2127,29 @@ export class WorldModel implements IWorldModel {
     const observer = this.getEntity(observerId);
     if (!observer) return [];
     return ReachabilityBehavior.getReachable(observer, this);
+  }
+
+  /**
+   * Everything someone remembers, or can sense at all now: what can be named
+   * where being remembered is enough (ADR-418 D3). A thing the author has put
+   * in scope counts as well. The places are those remembered and the one they
+   * are in. A thing that is hidden now is left out, though its memory stands.
+   * The parser's `.where()` remembered scope base and the command validator
+   * both read this.
+   *
+   * @param actorId - The one remembering
+   * @returns each entity once, themselves among them; empty for an unknown id
+   */
+  getRemembered(actorId: string): IFEntity[] {
+    const actor = this.getEntity(actorId);
+    if (!actor) return [];
+    const here = this.getContainingRoom(actorId)?.id ?? null;
+    const held = new Set(RecallBehavior.heldBy(actor, this).map(({ subject }) => subject));
+    return this.getAllEntities().filter((entity) => {
+      if (VisibilityBehavior.isConcealed(entity)) return false;
+      if (held.has(entity.id) || this.canSee(actorId, entity.id) || entity.getMinimumScope(here) >= ScopeLevel.REMEMBERED) return true;
+      return entity.type !== 'room' && (HearingBehavior.canHear(actor, entity, this) || SmellBehavior.canSmell(actor, entity, this));
+    });
   }
 
   // ========== Convenience Creators ==========

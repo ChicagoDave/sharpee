@@ -1,0 +1,113 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "3g7a3y14",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1a28wmit",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The lamps are down"
+        ]
+      },
+      "command": "east",
+      "id": "4pz0l16l",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They tick as they cool."
+        ]
+      },
+      "command": "x garden lamps",
+      "id": "4qgkwkas",
+      "type": "turn"
+    },
+    {
+      "command": "x tomatoes",
+      "id": "1fl08c63",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "19w9nkoj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3uxk2wl0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "yp6vl5jc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2zi2w4tw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Caretaker"
+        ]
+      },
+      "command": "talk to osei",
+      "id": "40hq3lbl",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "25dyw7mc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northwest",
+      "id": "2k8aare5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The last line says OSEI"
+        ]
+      },
+      "command": "read list",
+      "id": "4w39xvdi",
+      "type": "turn"
+    },
+    {
+      "command": "southeast",
+      "id": "2b6lbdtt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5onc43yf",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "19u7ue1n",
+  "ordinal": 0,
+  "parent": "1kqtko55"
+}

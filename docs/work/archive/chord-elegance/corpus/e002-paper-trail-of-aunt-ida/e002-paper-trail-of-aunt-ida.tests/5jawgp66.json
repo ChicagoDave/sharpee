@@ -1,0 +1,71 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Shut kiosks"
+        ]
+      },
+      "command": "south",
+      "id": "1kny515o",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ribbed sand"
+        ]
+      },
+      "command": "south",
+      "id": "19i79bf4",
+      "type": "turn"
+    },
+    {
+      "command": "examine sand",
+      "id": "2i5tbqjn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "keel-up on trestles"
+        ]
+      },
+      "command": "east",
+      "id": "xf171fgu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "SECOND HELPING"
+        ]
+      },
+      "command": "examine skiff",
+      "id": "1vndzq1y",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2qw5kcig",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3xmdaenz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1ihmugde",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5jawgp66",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

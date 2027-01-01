@@ -1,0 +1,99 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Somebody has kept it swept"
+        ]
+      },
+      "command": "north",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ANSGAR 1849"
+        ]
+      },
+      "command": "x door frame",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "receipt"
+        ]
+      },
+      "command": "open desk",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "command": "take receipt",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "forty-one visits"
+        ]
+      },
+      "command": "read receipt",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Brite sits at the long table"
+        ]
+      },
+      "command": "west",
+      "id": "5x7k58ff",
+      "type": "turn"
+    }
+  ],
+  "id": "3vu9685n",
+  "ordinal": 0,
+  "parent": "1sds09es"
+}

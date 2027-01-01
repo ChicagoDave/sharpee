@@ -1,0 +1,137 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NOBODY RIDES WITHOUT A COSTUME"
+        ]
+      },
+      "command": "x programme",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "command": "x box",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pack in clean ice"
+        ],
+        "states": [
+          "Yvette is unworried"
+        ]
+      },
+      "command": "take ice",
+      "id": "5cl3idml",
+      "type": "turn"
+    },
+    {
+      "command": "give lobster to yvette",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "arrives at the Grand Parade"
+        ]
+      },
+      "command": "enter float",
+      "id": "1zi5c1ut",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody leaves the square"
+        ],
+        "states": [
+          "the Grand Parade is cleared"
+        ]
+      },
+      "command": "wait",
+      "id": "1vvabv6m",
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A guest of honour"
+        ]
+      },
+      "command": "talk to mayor",
+      "id": "4xrif027",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hooks it up again"
+        ]
+      },
+      "command": "south",
+      "id": "579gbukt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is it a hat"
+        ]
+      },
+      "command": "ask mayor about box",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x duchess",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "wth73opi",
+  "ordinal": 0,
+  "parent": "220nn2y9"
+}

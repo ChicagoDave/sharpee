@@ -1,0 +1,170 @@
+## Felix, Flat 3. A person, and for much of the day a pigeon.
+
+define trait shy-of-hands
+  on the player grabbing
+    phrase felix-out-of-reach when Felix is aloft or Felix is startled
+    phrase felix-grabbed when Felix is perched or Felix is at-hand
+    phrase felix-grabbed-human when Felix is human
+    change Felix to startled when Felix is not aloft
+  end on
+
+  on the player feeding
+    refuse when Felix is human: felix-corn-human
+    refuse when Felix is aloft: felix-corn-aloft
+    refuse when Felix is at-hand: felix-corn-at-hand
+    phrase felix-comes-to-hand
+    change Felix to at-hand
+  end on
+end trait
+
+create Felix aka pigeon, bird
+  a person, proper, very cowardly, honest, shy-of-hands
+  pronouns he
+  in the Felix's Room
+  mood nervous
+  temperament fear over duty
+  states, reversible: aloft, startled, perched, at-hand, human
+  carries the white feather
+
+  on the player examining
+    select on Felix's state
+      when aloft
+        phrase felix-seen-aloft
+      when startled
+        phrase felix-seen-startled
+      when perched
+        phrase felix-seen-perched
+      when at-hand
+        phrase felix-seen-at-hand
+      when human
+        phrase felix-seen-human
+    end select
+  end on
+
+  on the player talking
+    phrase felix-turns when Felix is at-hand
+    phrase felix-coos when Felix is not at-hand and Felix is not human
+    phrase felix-talks when Felix is human
+    change Felix to human when Felix is at-hand
+  end on
+
+  on the player giving the twist of corn
+    refuse when Felix is human: felix-corn-human
+    refuse when Felix is aloft: felix-corn-aloft
+    refuse when Felix is at-hand: felix-corn-at-hand
+    phrase felix-comes-to-hand
+    change Felix to at-hand
+  end on
+
+  after the player giving the twist of corn
+    move the twist of corn to the player
+  end after
+
+  after the player praising
+    phrase felix-praised when Felix is human
+    phrase felix-coos when Felix is not human
+  end after
+
+  after the player threatening
+    phrase felix-frightened when Felix is human
+    phrase felix-coos when Felix is not human
+    change Felix to startled when Felix is human
+  end after
+
+  after the player begging
+    phrase felix-begged when Felix is human
+    phrase felix-coos when Felix is not human
+  end after
+
+  after the player apologising
+    phrase felix-apologised when Felix is human
+    phrase felix-coos when Felix is not human
+  end after
+
+  goal go-home, high
+    active when ordinary and Felix is not in Felix's Room
+    move to Felix's Room
+  end goal
+
+define topics for Felix
+  about "feather", "white feather", "feathers":
+    phrase felix-coos when Felix is not human
+    phrase felix-gives-feather when Felix is human and Felix has the white feather
+    phrase felix-gave-feather when Felix is human and not Felix has the white feather
+    move the white feather to the player when Felix is human and Felix has the white feather
+  about "pigeon", "pigeons", "felix", "being a pigeon":
+    phrase felix-coos when Felix is not human
+    phrase felix-on-pigeons when Felix is human
+  about "meeting", "sale", "vote", "mr achterberg", "achterberg":
+    phrase felix-coos when Felix is not human
+    phrase felix-on-meeting when Felix is human
+  about "dregs", "pipes":
+    phrase felix-coos when Felix is not human
+    phrase felix-on-dregs when Felix is human
+end topics
+
+define initiative for Felix
+  on silence, when Felix is human:
+    phrase felix-speaks-up
+end initiative
+
+create the white feather aka feather
+  a thing, singular, tools-of-the-trade
+
+  A white pigeon's feather, warm, as if somebody were still using it.
+
+define phrase felix-speaks-up, stopping
+  "I like it here," Felix says suddenly, to the floor. "I don't think I've said that before."
+or
+  "I heard Mr Achterberg hum once," Felix offers. "Through the wall. He was walking past his pictures, and they were all going straight. He looked so happy. Then he saw me."
+or
+  Felix nearly says something, and smiles instead.
+end phrase
+
+define phrases en-US
+  felix-seen-aloft:
+    A grey pigeon, pressed as flat as it will go against the ceiling, on top of the wardrobe. It is wearing a very small tie. This is Felix, and he is not up to it today.
+  felix-seen-startled:
+    Felix is a pigeon again, on the highest perch in the room with his feathers all on end. But he keeps looking down at your hands.
+  felix-seen-perched:
+    Felix the pigeon stands on the windowsill, chest out, a drop of golden cordial on his beak. He looks braver, and hungry.
+  felix-seen-at-hand:
+    Felix the pigeon stands on your wrist, warm and nearly weightless. He looks at you sideways, as if he were waiting to be spoken to like anybody else.
+  felix-seen-human:
+    A thin young man in a grey cardigan and a tie, with a bit of fluff in his hair. He meets your eye for nearly a second.
+  felix-out-of-reach:
+    You reach up. The pigeon shuffles back until there is nothing of him but two orange feet.
+  felix-grabbed:
+    You make a grab. There is a clap of wings, and Felix is on top of the wardrobe again, breathing hard. One does not grab a neighbour.
+  felix-grabbed-human:
+    You take hold of his sleeve. There is a soft pop, the sleeve is empty, and a pigeon is on top of the nearest high thing.
+  felix-turns:
+    "Hello, Felix," you say, as you might to anybody on the stairs.{br}{br}The pigeon looks at you. Then there is a good deal more of him than there was, and a thin young man in a cardigan is sitting on the bed. "Hello," he says. "Sorry. Hello. Nobody usually gets that far."
+  felix-coos:
+    Felix says "Croo," and moves one foot.
+  felix-corn-human:
+    "I'd better not," says Felix. "It's a slippery slope, corn."
+  felix-corn-aloft:
+    You hold up the corn. The pigeon looks at it, and at you, and at the great drop to the floor, and stays where he is. It is not corn he is short of. It is courage.
+  felix-corn-at-hand:
+    He is already on your wrist, eating as politely as a pigeon can.
+  felix-comes-to-hand:
+    You hold out a palmful of corn and look at something else. After a while there is a small weight on your wrist, and a tickle.
+  felix-praised:
+    Felix goes red to the ears, but he stays a person. "Thank you," he manages.
+  felix-frightened:
+    Felix opens his mouth. Nothing comes out but a feather. The next moment, there is a pigeon on the highest thing in sight, and an empty cardigan falling.
+  felix-begged:
+    "Please don't," says Felix. "I'd do it anyway. I only need asking quietly."
+  felix-apologised:
+    "Oh, no, my fault," says Felix, who has done nothing.
+  felix-gives-feather:
+    "One of mine? What, freely? Of course, freely." Felix feels behind his ear and gives you a white feather. "I always have another."
+  felix-gave-feather:
+    "Didn't I give you one? I think it is still about somewhere."
+  felix-on-pigeons:
+    "It's not that I want to be one. It's that somebody looks at me, and then I am. The corn helps. And people saying hello as if I were there."
+  felix-on-meeting:
+    "I can't make a speech. Sorry. But I can put a hand up, if I've got one. Ring the bell, and I'll come."
+  felix-on-dregs:
+    "It knocks on my radiator at night. I think it's lonely. That doesn't mean I want it in the bath."

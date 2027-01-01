@@ -1,0 +1,110 @@
+<p>Everyone in a story remembers the things, people and rooms they come across. You write nothing for this: at the end of each turn, each person who is alive and awake remembers what they can see, hear or smell, and what they have touched. A memory lasts for good unless you say otherwise.</p>
+<p>This page covers what you can do with those memories: ask about them in a condition, give them, take them away, and make someone forgetful.</p>
+<h2 id="asking-what-someone-remembers">Asking what someone remembers</h2>
+<pre><code class="language-chord">create the gate
+  a thing, singular, scenery
+  in the Yard
+
+  An iron gate.
+
+  on the player examining
+    phrase gate-plain when not the player has seen the brass key
+    phrase gate-keyhole when the player has seen the brass key
+    phrase hobb-winks when Hobb remembers the brass key
+  end on</code></pre>
+<ul><li><strong><code>&lt;person&gt; remembers &lt;subject&gt;</code></strong> is true while the person has the memory, however they came by it.</li><li><strong><code>&lt;person&gt; has seen &lt;subject&gt;</code></strong> is true when they remember it and have seen it. A thing they only heard, or only know because you gave them the memory, does not count.</li><li><strong><code>&lt;person&gt; has examined &lt;subject&gt;</code></strong> is true when they remember it and have examined it.</li></ul>
+<p>The subject is a thing, a person or a room. To ask the opposite, put <code>not</code> in front of the whole condition, as the first line of the clause does. <code>the player has not seen the brass key</code> is an error (<code>parse.has-not-seen</code>).</p>
+<p>A memory forms at the end of the turn. So in the turn the player first walks into a room, <code>has seen</code> is still false for the things in it.</p>
+<p><code>has seen</code> asks about the past. For what someone can see at this moment, use <a href="/chord/guide/behavior/conditions"><code>can see</code></a>.</p>
+<h2 id="a-memory-from-before-the-story">A memory from before the story</h2>
+<p>A <code>remembers</code> line in a person's block gives them a memory they already have when the story begins:</p>
+<pre><code class="language-chord">create Ann
+  a person, proper
+  playable
+  pronouns she
+  starts in the Yard
+  remembers the brass key
+
+  You.</code></pre>
+<p>Ann remembers the key, and she has not seen it. Write one line for each thing, person or room. Any person can have these lines. They need no <code>mood</code>, <code>knows</code> or other character line.</p>
+<h2 id="making-someone-forgetful">Making someone forgetful</h2>
+<p><code>remembers for &lt;n&gt; turns</code> says how long a person's memories last, counted from the last turn they perceived the thing:</p>
+<pre><code class="language-chord">create Hobb
+  a person, proper
+  pronouns he
+  in the Yard
+  remembers for 12 turns
+
+  The cooper.</code></pre>
+<p>Once more than twelve turns have passed since Hobb last saw the key, he no longer remembers it. Seeing it again starts a new memory. A memory you gave him, by a <code>remembers</code> line or a statement, never fades.</p>
+<p>There is no setting for the whole story. If everyone is forgetful, each person has the line.</p>
+<p>When the forgetful person is the player's character, tell the player. The platform prints nothing when a memory fades, so say it in the character's description or in an <code>on every turn</code> clause. And take care that a memory the player needs does not fade. Sharpee's author puts it this way: &quot;we'd strongly recommend no fading memory blocks game completion, but that's the author's call&quot;.</p>
+<h3 id="when-someone-has-forgotten-the-player">When someone has forgotten the player</h3>
+<p>To have a person fail to recognise the player, ask at the moment the player walks in. Put the clause on the room where Hobb is:</p>
+<pre><code class="language-chord">create the Yard
+  a room
+
+  A cobbled yard behind the cooperage.
+
+  after the player entering
+    phrase hobb-stranger when the player has seen Hobb and not Hobb remembers the player
+  end after</code></pre>
+<p>Do not ask in Hobb's <a href="/chord/guide/characters-and-conversation/greetings">greetings</a>. Hobb sees the player at the end of the turn in which they walk in, and remembers them again. By the time the player can speak to him, <code>Hobb remembers the player</code> is always true.</p>
+<h2 id="changing-a-memory-during-play">Changing a memory during play</h2>
+<p>Five statements change what a person remembers. None of them prints anything.</p>
+<ul><li><strong><code>make &lt;person&gt; remember &lt;subject&gt;</code></strong> gives them a memory. If they had forgotten the thing, it brings the old memory back with everything in it, so <code>has seen</code> is true again.</li><li><strong><code>make &lt;person&gt; forget &lt;subject&gt;</code></strong> takes a memory away.</li><li><strong><code>make &lt;person&gt; stop remembering</code></strong> lets nothing new in. They keep what they have. While it lasts, they also learn nothing from what they witness.</li><li><strong><code>make &lt;person&gt; remember for &lt;n&gt; turns</code></strong> makes each of their memories last that long. It also starts them again if they had stopped.</li><li><strong><code>make &lt;person&gt; start remembering</code></strong> puts them back to normal: the length on their own <code>remembers for</code> line, or for good without one.</li></ul>
+<p><code>remember</code> and <code>forget</code> also take <code>everything</code>. <code>make Ann remember everything</code> brings back all she has forgotten and all that has faded.</p>
+<p>A knock on the head uses two of them:</p>
+<pre><code class="language-chord">create the loose slate
+  a thing, singular
+  in the Yard
+
+  A slate that has slipped from the roof.
+
+  after the player taking
+    make Ann stop remembering
+    start Ann's recovering
+    phrase struck
+  end after
+
+define timer recovering for Ann
+  ache
+    Your head is clearing.
+end timer</code></pre>
+<p>Ann's block then ends it:</p>
+<pre><code class="language-chord">  when recovering expires
+    make Ann start remembering
+    phrase cleared
+  end when</code></pre>
+<p>What Ann saw in between was never remembered, so nothing brings it back.</p>
+<p>Someone who forgets a thing that is still in front of them remembers it again at the end of the turn. To make it stay forgotten, move it out of sight or have them stop remembering first.</p>
+<p>A statement does what it says, and Chord does not check whether the player can still finish. That is for you to test.</p>
+<h2 id="a-command-that-takes-something-out-of-sight">A command that takes something out of sight</h2>
+<p>In a <a href="/chord/guide/vocabulary/define-action"><code>define action</code></a>, <code>must be remembered</code> lets the player name a thing their character remembers, wherever it is now:</p>
+<pre><code class="language-chord">define action fetching
+  grammar
+    fetch the subject
+  the subject must be remembered
+  phrase sent-for</code></pre>
+<p><code>fetch key</code> works in the Yard while the key is in the Cellar. For something the character does not remember, the player gets the usual refusal, such as &quot;You can't see any bucket here.&quot;</p>
+<h2 id="the-remember-command">The REMEMBER command</h2>
+<p>Players have a <code>remember</code> command. It reads the memory of the character they are playing, and it takes a turn.</p>
+<table><thead><tr><th>The player types</th><th>The reply</th></tr></thead><tbody><tr><td><code>remember</code></td><td>&quot;What do you want to remember: places, things, or people?&quot; It names only the lists that have something in them. With none, &quot;Nothing comes to mind.&quot;</td></tr><tr><td><code>remember places</code>, <code>remember things</code>, <code>remember people</code></td><td>A list, such as &quot;You remember a brass key and a loose slate.&quot; With nothing to list, &quot;Nothing like that comes to mind.&quot;</td></tr><tr><td><code>remember the brass key</code></td><td>&quot;You remember the brass key.&quot;</td></tr><tr><td><code>remember</code> and something the character does not remember</td><td>&quot;You don't remember any such thing.&quot;</td></tr></tbody></table>
+<p>Scenery is left out of <code>remember things</code> until the character has examined it.</p>
+<p>To give a thing its own text, write a clause on it. The clause's text takes the place of &quot;You remember the brass key.&quot;</p>
+<pre><code class="language-chord">create the brass key
+  a thing, singular
+  in the Cellar
+
+  A brass key with a worn bow.
+
+  on the player remembering
+    phrase key-unseen when not the player has seen the brass key
+    phrase key-seen when the player has seen the brass key
+  end on</code></pre>
+<p><code>on Ann remembering</code> gives text for one character only. A person or a room can have the clause as well. Every line in the table can be reworded with <code>override message</code>; their names are in the <a href="/chord/stdlib/reference">standard library reference</a>.</p>
+<h2 id="memory-and-knowledge">Memory and knowledge</h2>
+<p>Memory is of things, people and rooms. That something <em>happened</em> is <a href="/chord/guide/characters-and-conversation/feelings-and-knowledge">knowledge</a>, which is about topics. An event you raise with <code>emit</code> is not remembered by anyone. If Hobb should be able to talk about the accident, write <code>make Hobb know the accident</code>.</p>
+<p>Forgetting does not touch knowledge. After <code>make Hobb forget everything</code>, Hobb still knows about the accident, and <code>remembers for</code> does not make knowledge fade. No statement takes knowledge away.</p>
+<h2 id="first-visits">First visits</h2>
+<p>A room's <a href="/chord/guide/world/the-first-visit-description">first-visit description</a> goes by the memory of whoever is playing. When the player changes to a character who has not been in a room, they see its <code>first time</code> text, and so does a character who has forgotten the room.</p>

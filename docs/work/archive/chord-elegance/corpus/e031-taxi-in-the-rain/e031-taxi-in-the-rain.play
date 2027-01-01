@@ -1,0 +1,357 @@
+opening
+  + a woman in a green coat
+> look
+  + Station Rank
+branch on foot
+  > north
+    + You drive.
+  > south
+  > x clock
+  > take paper
+  > read paper
+    + BANK TO HOLD DOCK WAGES OVERNIGHT
+  > north
+  > sleep
+    + sitting up in the cab
+  > ask sal about dot
+    + Not through the glass.
+end branch
+> enter cab
+  + "The Hotel Miramar,"
+branch straight to the hotel
+  > east
+  > east
+  > north #too-soon
+    + "I said twice,"
+end branch
+> north
+  + stop talking and listen
+> go on
+  + "Do you always work nights?"
+branch nosy
+  > why
+    + "I shall stop."
+  > west
+  > wait
+  > wait
+  > wait
+  > yes
+  > ask woman about hotel
+  > ask woman about bank
+end branch
+> yes
+  + A man should be where people expect him.
+  + Round to the rank with you.
+> north
+  + Past the bank for the second time.
+> wait
+> no
+  + very nearly smiles
+> south
+> south
+> east
+> east
+> north #hotel
+  + "You have never seen me,"
+  = the story is professor-fare
+branch round the front
+  > exit
+  > east
+    + a path worn in it
+  > read book
+    + Nobody signed in tonight.
+  > west
+  > enter cab
+  > north
+    + no trams come within a mile
+  > south
+  > south
+  > exit
+  > south
+  > x gauge
+    + Low water at half past one
+  > north
+  > enter cab
+  > take torch
+  > west
+  > south
+  > exit
+  > east
+    - Brick vaults
+  > turn on torch
+    + Brick vaults
+  > x culvert
+    + gumboots
+end branch
+> take stopwatch
+> x stopwatch
+  + four minutes exactly
+> ask sal about professor
+  + "Rocks,"
+> south
+> west
+> west
+> north
+> north
+> east
+> exit
+> east #lodge
+  + I should like to go home
+> west
+> enter cab
+  + There is a light
+> go on
+  + across the ceiling
+> wait
+> continue
+> wait
+> yes
+> north
+branch the wrong hill
+  > let professor out #wrong-house
+    + It does not fit.
+  > let professor out
+    + A dog explains the position.
+end branch
+> ask sal about chandler's row
+  + Close enough to shave in
+> south
+> west
+> south
+> south
+> east
+> south
+> south
+  + That is my pump
+> let professor out #home
+  + The key turns.
+  = Professor Lindqvist is home
+branch call on him
+  > exit
+  > east
+  > x photograph
+    + UNDER THE BANK
+  > talk to professor
+    + "Do I know you?"
+  > ask professor about survey
+end branch
+> take survey
+> north
+> north
+> east
+> exit
+> east #pier
+> west
+> enter cab
+> ask wilf about case #just-a-cello
+  + "It's a cello,"
+> give survey to wilf
+  + hang on to things
+> take light case
+  + Wilf hangs on to it
+> west
+> west
+> exit
+> west
+> take bun
+> eat bun
+  + Somebody in this town didn't.
+> ask dot about boy
+  + "Is he eating?"
+> east
+> enter cab
+> give bun to wilf #told
+  + It's for carrying something out of the bank
+  = Wilf is confessed
+> ask wilf about case
+  + "I told you, mister.
+> north
+> north
+> let wilf out #dropped
+  + There is a book of matches
+  = the story is quiet
+> take matchbook
+> x matchbook
+> west
+> exit
+> west
+> put stopwatch on table #one-thing
+  + "But that's not a story yet,"
+> put survey on table
+> put matchbook on table #evidence
+  + "You do, dear.
+  = Dot is certain
+> east
+> enter cab
+branch cannot sleep
+  > sleep
+    + a cello case with no cello in it
+end branch
+> north
+> north
+> exit
+> north
+> talk to wilf
+  + "I've only got to wait."
+> north
+branch watch him collect it
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+    + Wilf comes in, sees you, and goes pink.
+  > south
+  > south
+  > enter cab
+  > z
+  > z
+  > z
+  > south
+  > z
+  > z
+  > z
+    + You are a driver. You drive.
+    ! getaway-driver
+end branch
+> take light case
+branch no label
+  > put taped case on trolley #no-label
+    + anyone can see
+end branch
+branch too heavy
+  > put heavy case on trolley #heavy
+    + nobody who did would be fooled
+end branch
+> take label
+> put label on taped case
+> put taped case on trolley #swapped
+  + You would not know it from the other one
+  = taped case.location = trolley
+> south
+> south
+> enter cab
+branch tell nobody
+  > west
+  > sleep
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > north
+  > z
+  > z
+    + The money goes up like pigeons.
+    ! wet-money
+end branch
+> south
+> exit
+branch a story
+  > ask pugh about rain
+    + "Damp,"
+  > west
+  > x telephone
+    + very neatly, and today
+end branch
+> ask pugh about robbery #pugh-told
+  + and I shall come back round it early.
+  = Constable Pugh is convinced
+> x sign
+> east
+> x grating
+  + fresh oil
+> west
+> enter cab
+> south
+> sleep
+  + Booking for you by name
+branch too early
+  > north
+  > wait
+    + looks at the sign
+  > wait #too-early
+    + Round to the rank with you.
+end branch
+branch never there
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #never-there
+    + They've taken number nine.
+    ! another-cab
+end branch
+> x clock
+> z
+> z
+> z
+> z
+> z
+> z
+> north #slide-in
+> z
+> z #half-past-one
+  + the tape lets go
+  = the story is foiled
+  ! no-more-fares

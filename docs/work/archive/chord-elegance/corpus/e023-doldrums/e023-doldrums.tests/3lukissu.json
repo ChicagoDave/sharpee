@@ -1,0 +1,83 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "270 degrees"
+        ]
+      },
+      "command": "hard to port",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "gathers way"
+        ]
+      },
+      "command": "ahead",
+      "id": "3uew2h4h",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The Rain"
+        ]
+      },
+      "command": "look",
+      "id": "15qchj52",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "180 degrees"
+        ]
+      },
+      "command": "hard to port",
+      "id": "3glo9ign",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3lukissu",
+  "ordinal": 0,
+  "parent": "oyqd4tgj"
+}

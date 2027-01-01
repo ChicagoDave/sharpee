@@ -11,6 +11,7 @@ import { IdentityTrait } from '../traits/identity/identityTrait.js';
 import { LightSourceTrait } from '../traits/light-source/lightSourceTrait.js';
 import { SwitchableTrait } from '../traits/switchable/switchableTrait.js';
 import { Annotation, AnnotationCondition } from '../annotations/types.js';
+import { ScopeLevel } from './scope-level.js';
 
 /**
  * How many times any entity's set of traits has changed, in this process.
@@ -77,14 +78,14 @@ export class IFEntity implements IEntity {
    * Author-controlled minimum scope levels
    * Allows entities to be "in scope" regardless of spatial location.
    * Key is room ID (or '*' for all rooms)
-   * Value is minimum scope level (0=UNAWARE, 1=AWARE, 2=VISIBLE, 3=REACHABLE, 4=CARRIED)
+   * Value is a ScopeLevel
    *
    * Example uses:
-   * - sky.setMinimumScope(2) - always visible everywhere
-   * - mountain.setMinimumScope(2, ['overlook']) - visible from specific room
-   * - butterfly.setMinimumScope(3, ['garden']) - reachable in garden
+   * - sky.setMinimumScope(ScopeLevel.VISIBLE) - always visible everywhere
+   * - mountain.setMinimumScope(ScopeLevel.VISIBLE, ['overlook']) - visible from specific room
+   * - butterfly.setMinimumScope(ScopeLevel.REACHABLE, ['garden']) - reachable in garden
    */
-  private minimumScopes: Map<string, number> = new Map();
+  private minimumScopes: Map<string, ScopeLevel> = new Map();
 
   /**
    * Presentation metadata annotations (ADR-124).
@@ -244,30 +245,26 @@ export class IFEntity implements IEntity {
    * The scope resolver will return the maximum of the physical scope
    * and the minimum scope (additive only - can raise scope, not lower it).
    *
-   * Scope levels (numeric values match ScopeLevel enum in stdlib):
-   * - 0: UNAWARE - not in scope
-   * - 1: AWARE - can hear/smell but not see
-   * - 2: VISIBLE - can see but not reach
-   * - 3: REACHABLE - can physically interact
-   * - 4: CARRIED - in inventory (rarely used for minimum)
+   * Of the levels, AWARE is heard or smelled and not seen, VISIBLE is seen and
+   * not reached, and REACHABLE can be touched.
    *
-   * @param level The minimum scope level (0-4)
+   * @param level The minimum scope level, by name
    * @param rooms Optional array of room IDs where this applies. If omitted, applies everywhere.
    *
    * @example
    * // Sky is always visible everywhere
-   * sky.setMinimumScope(2);
+   * sky.setMinimumScope(ScopeLevel.VISIBLE);
    *
    * // Mountain visible only from overlook and trail
-   * mountain.setMinimumScope(2, ['overlook', 'mountain_trail']);
+   * mountain.setMinimumScope(ScopeLevel.VISIBLE, ['overlook', 'mountain_trail']);
    *
    * // Butterfly reachable (but may escape) in garden areas
-   * butterfly.setMinimumScope(3, ['garden', 'meadow', 'pond']);
+   * butterfly.setMinimumScope(ScopeLevel.REACHABLE, ['garden', 'meadow', 'pond']);
    *
    * // Ticking clock audible from adjacent rooms
-   * clock.setMinimumScope(1, ['hallway', 'study']);
+   * clock.setMinimumScope(ScopeLevel.AWARE, ['hallway', 'study']);
    */
-  setMinimumScope(level: number, rooms?: string[]): this {
+  setMinimumScope(level: ScopeLevel, rooms?: string[]): this {
     if (rooms && rooms.length > 0) {
       // Set for specific rooms
       for (const roomId of rooms) {
@@ -284,9 +281,9 @@ export class IFEntity implements IEntity {
    * Get the minimum scope level for this entity in a specific room.
    *
    * @param roomId The room to check (or null to get global minimum)
-   * @returns The minimum scope level, or 0 (UNAWARE) if not set
+   * @returns The minimum scope level, or UNAWARE if not set
    */
-  getMinimumScope(roomId: string | null): number {
+  getMinimumScope(roomId: string | null): ScopeLevel {
     // Check specific room first
     if (roomId && this.minimumScopes.has(roomId)) {
       return this.minimumScopes.get(roomId)!;
@@ -296,7 +293,7 @@ export class IFEntity implements IEntity {
       return this.minimumScopes.get('*')!;
     }
     // No minimum set
-    return 0;
+    return ScopeLevel.UNAWARE;
   }
 
   /**
@@ -317,7 +314,7 @@ export class IFEntity implements IEntity {
   /**
    * Get all minimum scopes for serialization
    */
-  getMinimumScopes(): Record<string, number> {
+  getMinimumScopes(): Record<string, ScopeLevel> {
     return Object.fromEntries(this.minimumScopes);
   }
 
@@ -553,7 +550,7 @@ export class IFEntity implements IEntity {
     // Restore minimum scopes (version 3+)
     if (json.minimumScopes && typeof json.minimumScopes === 'object') {
       for (const [roomId, level] of Object.entries(json.minimumScopes)) {
-        entity.minimumScopes.set(roomId, level as number);
+        entity.minimumScopes.set(roomId, level as ScopeLevel);
       }
     }
 

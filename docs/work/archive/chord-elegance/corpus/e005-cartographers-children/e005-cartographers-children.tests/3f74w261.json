@@ -1,0 +1,19 @@
+{
+  "cards": [
+    {
+      "command": "remember",
+      "id": "5hz7rfsn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "remember people",
+      "id": "2kul0bca",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3f74w261",
+  "ordinal": 1,
+  "parent": "66e1twtw"
+}

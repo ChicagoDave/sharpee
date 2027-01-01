@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "he will not know that he began"
+        ]
+      },
+      "command": "no",
+      "id": "3lfrawwd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ninety-five"
+        ]
+      },
+      "command": "ask tull about the flood",
+      "id": "8t18gqxe",
+      "type": "turn"
+    },
+    {
+      "command": "tell me more",
+      "id": "2ewsgjqx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It won't"
+        ]
+      },
+      "command": "ask tull for tally stick",
+      "id": "4cuaudov",
+      "type": "turn"
+    }
+  ],
+  "id": "46bta6cn",
+  "ordinal": 1,
+  "parent": "26uv1y8h"
+}

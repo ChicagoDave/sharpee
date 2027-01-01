@@ -1,0 +1,109 @@
+{
+  "cards": [
+    {
+      "command": "ask bertram about medals",
+      "id": "4c22t829",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bertram about medals",
+      "id": "a6odqbz5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "for once does not go on"
+        ]
+      },
+      "command": "ask bertram about medals",
+      "id": "2rdzjakx",
+      "type": "turn"
+    },
+    {
+      "command": "ask bertram about little medal",
+      "id": "5o1wne9q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Only shirts"
+        ]
+      },
+      "command": "ask bertram about trunk",
+      "id": "218v6i4q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Never saw a red card"
+        ]
+      },
+      "command": "ask bertram about red card",
+      "id": "13vrntdd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Never been ill"
+        ]
+      },
+      "command": "ask bertram about doctor",
+      "id": "338d9fef",
+      "type": "turn"
+    },
+    {
+      "command": "ask bertram about ida",
+      "id": "38txg5gk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bertram about silas",
+      "id": "e7w5l4bk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bertram about lottie",
+      "id": "gpuicr0h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bertram about pell",
+      "id": "sn0b5mj1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "croquet"
+        ]
+      },
+      "command": "ask bertram about me",
+      "id": "o1mvsgia",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "slaps your wrist"
+        ]
+      },
+      "command": "touch board",
+      "id": "436zoh33",
+      "type": "turn"
+    }
+  ],
+  "id": "3yee04a4",
+  "ordinal": 1,
+  "parent": "49p0mviz"
+}

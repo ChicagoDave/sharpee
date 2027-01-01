@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "two people eat bread in a school"
+        ],
+        "states": [
+          "Osei is trusting"
+        ]
+      },
+      "command": "give loaf to osei",
+      "id": "17ssmm64",
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "qaj498td",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2ozuqs5k",
+  "ordinal": 2,
+  "parent": "32juvzkg"
+}

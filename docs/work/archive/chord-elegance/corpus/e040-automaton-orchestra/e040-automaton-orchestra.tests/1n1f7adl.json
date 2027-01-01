@@ -1,0 +1,1127 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "What'll you give me?"
+        ]
+      },
+      "command": "ask jem about a swap",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Something that spins"
+        ]
+      },
+      "command": "money",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open hamper",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take top",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "three brass cogs drop into your palm"
+        ],
+        "states": [
+          "Jem is honest"
+        ]
+      },
+      "command": "give top to jem",
+      "id": "3u2e8e0x",
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "If you have come about the pipes, you may stay"
+        ]
+      },
+      "command": "talk to orsini",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is not a temper, whatever they tell you. It is a rule."
+        ]
+      },
+      "command": "ask orsini about singing",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "And what would you want it for?"
+        ]
+      },
+      "command": "ask orsini about the fork",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then take my fork"
+        ]
+      },
+      "command": "the pipes",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "When they are true"
+        ]
+      },
+      "command": "ask orsini for the song sheet",
+      "id": "46a16odo",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "REWIND IN APPLAUSE"
+        ]
+      },
+      "command": "x prompt book",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "With no fork ringing beside it, you cannot judge"
+        ]
+      },
+      "command": "sound treble pipe",
+      "id": "2x15q4y2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The tuning fork sings one thin, steady note"
+        ]
+      },
+      "command": "strike fork",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is flat"
+        ]
+      },
+      "command": "sound treble pipe",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is sharp"
+        ]
+      },
+      "command": "sound tenor pipe",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is flat"
+        ]
+      },
+      "command": "sound bass pipe",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you cannot judge"
+        ]
+      },
+      "command": "sound bass pipe",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "command": "raise treble pipe",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "lower tenor pipe",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "raise bass pipe",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "strike fork",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is flat"
+        ]
+      },
+      "command": "sound bass pipe",
+      "id": "4q9lr1jt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is true"
+        ]
+      },
+      "command": "sound tenor pipe",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the treble pipe is in-tune",
+          "the tenor pipe is in-tune",
+          "the bass pipe is in-tune"
+        ]
+      },
+      "command": "raise bass pipe",
+      "id": "2tz8jvsj",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "SOH, ME, DOH, HIGH DOH"
+        ]
+      },
+      "command": "read song sheet",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock narrow door with iron key",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open narrow door",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "STEEL pin sounds SOH"
+        ]
+      },
+      "command": "read card",
+      "id": "56qr8s6t",
+      "type": "turn"
+    },
+    {
+      "command": "take all from tray",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Doh"
+        ]
+      },
+      "command": "put brass pin in drum",
+      "id": "2kw15q1z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It takes four pins"
+        ]
+      },
+      "command": "turn drum",
+      "id": "3yfpo4rm",
+      "type": "turn"
+    },
+    {
+      "command": "put copper pin in drum",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put steel pin in drum",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put silver pin in drum",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is not the song"
+        ],
+        "states": [
+          "the tune drum is blank"
+        ]
+      },
+      "command": "turn drum",
+      "id": "59gs65a3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Soh"
+        ]
+      },
+      "command": "put steel pin in drum",
+      "id": "2xjv65ph",
+      "type": "turn"
+    },
+    {
+      "command": "put copper pin in drum",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put brass pin in drum",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put silver pin in drum",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Herr Zoller's tune is pinned"
+        ],
+        "states": [
+          "the tune drum is pinned"
+        ]
+      },
+      "command": "turn drum",
+      "id": "2pmhmm9e",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"They do not go,\" says Herr Zoller"
+        ]
+      },
+      "command": "talk to zoller",
+      "id": "5vblyqiv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "seated at a gilt harp"
+        ]
+      },
+      "command": "x thon",
+      "id": "3rglqcdr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Thon was built to play and not to talk"
+        ]
+      },
+      "command": "ask harpist about the harp",
+      "id": "5rlw5s3u",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "thon plays, I oil thons wrist"
+        ]
+      },
+      "command": "ask zoller about the harpist",
+      "id": "4ryevgj3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as far as the trombonist. There it stops"
+        ],
+        "states": [
+          "the test crank is stalled"
+        ]
+      },
+      "command": "turn crank",
+      "id": "4553f2wg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It will not mesh"
+        ]
+      },
+      "command": "fit small cog to trombonist",
+      "id": "5rax3d4n",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "meshes with a small, satisfied click"
+        ]
+      },
+      "command": "fit large cog to trombonist",
+      "id": "4ktg8wkq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You had better keep hold of that"
+        ]
+      },
+      "command": "give middle cog to harpist",
+      "id": "4qgi8psm",
+      "type": "turn"
+    },
+    {
+      "command": "fit middle cog to harpist",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fit small cog to violinist",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "walking along the row with an oil can"
+        ]
+      },
+      "command": "x zoller",
+      "id": "21a1j7t5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as far as the flautist"
+        ]
+      },
+      "command": "turn crank",
+      "id": "2phu0qae",
+      "type": "turn"
+    },
+    {
+      "command": "couple flautist",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "is sound already"
+        ]
+      },
+      "command": "couple harpist",
+      "id": "1061ncvl",
+      "type": "turn"
+    },
+    {
+      "command": "couple cellist",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as far as the conductor"
+        ]
+      },
+      "command": "turn crank",
+      "id": "2ai63v3g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "an empty case sells no tickets"
+        ]
+      },
+      "command": "ask zoller about the arm",
+      "id": "1xbscz5y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "my sister Lotte"
+        ]
+      },
+      "command": "ask zoller about the conductor",
+      "id": "59egrqes",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lotte would sit at the piano"
+        ]
+      },
+      "command": "tell me more",
+      "id": "4wjwsf32",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The waltz is hers"
+        ]
+      },
+      "command": "tell me more",
+      "id": "f2p2xxjl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "So I made her twenty-four hands"
+        ]
+      },
+      "command": "tell me more",
+      "id": "3thy09lw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It did me good"
+        ]
+      },
+      "command": "ask zoller about the conductor",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to lark",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One does not demand, in my foyer"
+        ],
+        "states": [
+          "Miss Lark is offended"
+        ]
+      },
+      "command": "demand arm",
+      "id": "b2h0d6t4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "to be spoken to pleasantly"
+        ]
+      },
+      "command": "ask lark about the arm",
+      "id": "3ejlkdfv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"You have an eye,\" she says"
+        ],
+        "states": [
+          "Miss Lark is softened"
+        ]
+      },
+      "command": "flatter lark",
+      "id": "5u3bhev6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bring me something else to stare at"
+        ]
+      },
+      "command": "ask lark about the arm",
+      "id": "1g2twkuq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is locked"
+        ]
+      },
+      "command": "open case",
+      "id": "1kdaumts",
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take nightingale",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1enoj7m0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is it a gift?"
+        ]
+      },
+      "command": "show nightingale to lark",
+      "id": "2vuro8pj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Take the poor man his arm"
+        ]
+      },
+      "command": "give nightingale to lark",
+      "id": "z3uvbbsk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They are three deep round it"
+        ]
+      },
+      "command": "ask lark about the arm",
+      "id": "4a8etlwf",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "3ggqnnx6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "4xdzbeno",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop screwdriver",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you have no screwdriver in your hands"
+        ]
+      },
+      "command": "fit arm to conductor",
+      "id": "1hg837qg",
+      "type": "turn"
+    },
+    {
+      "command": "take screwdriver",
+      "id": "5dhm15gd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "settles with the baton at the ready"
+        ],
+        "states": [
+          "the conductor is coupled"
+        ]
+      },
+      "command": "fit arm to conductor",
+      "id": "d4gjgfar",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "All twelve are going"
+        ],
+        "states": [
+          "the test crank is running"
+        ]
+      },
+      "command": "turn crank",
+      "id": "48cmcrpe",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He puts a long steel key into your hands"
+        ]
+      },
+      "command": "wait",
+      "id": "2y2xbgke",
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "wk33i1m9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "2r469uk4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "xz3lc6sf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "qb7mplwe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "kdsq4ehf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "1eq5eag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "56w92e0g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "1xxhftvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is after the first number that it will want you"
+        ]
+      },
+      "command": "wind spring",
+      "id": "68x1nkx2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the curtain rises to a hush"
+        ]
+      },
+      "command": "pull lever",
+      "id": "ugl8mfko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One tooth of the ratchet goes over"
+        ]
+      },
+      "command": "wind spring",
+      "id": "35an8szm",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "569howm0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "i3xns21i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the applause breaks over the house"
+        ]
+      },
+      "command": "wait",
+      "id": "h0o8rk2e",
+      "type": "turn"
+    }
+  ],
+  "id": "1n1f7adl",
+  "ordinal": 0,
+  "parent": "3fh8roe3"
+}

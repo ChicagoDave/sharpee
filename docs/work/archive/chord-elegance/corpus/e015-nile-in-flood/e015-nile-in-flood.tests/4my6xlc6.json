@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "One sack stands"
+        ]
+      },
+      "command": "south",
+      "id": "20p5mgmi",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "519ck3xv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3b6x61mf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "two villages meet"
+        ]
+      },
+      "command": "south",
+      "id": "3g0oedqx",
+      "type": "turn"
+    }
+  ],
+  "id": "4my6xlc6",
+  "ordinal": 1,
+  "parent": "5tf4n7an"
+}

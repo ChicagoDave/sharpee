@@ -10,9 +10,7 @@
  * actor) or none at all; that fallback is the scope layer's, not this
  * trait's.
  *
- * The scale is the one the witness events already used for scent
- * (`WitnessScentEvent.intensity`), exported from here so both read one
- * type. `descriptionId` is reserved for the per-sense prose line the
+ * `descriptionId` is reserved for the per-sense prose line the
  * senses round adds (what the thing smells of); nothing reads it yet.
  *
  * Pure data (ADR-346 D1): a default, no policing.

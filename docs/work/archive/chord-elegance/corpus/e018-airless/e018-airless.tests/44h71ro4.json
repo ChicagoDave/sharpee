@@ -1,0 +1,261 @@
+{
+  "cards": [
+    {
+      "command": "starboard",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take core box",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The drag in your stomach eases"
+        ],
+        "states": [
+          "the story is steady"
+        ]
+      },
+      "command": "drop core box",
+      "id": "26uqam2d",
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "straight up"
+        ]
+      },
+      "command": "examine gauge",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "heated gloves"
+        ]
+      },
+      "command": "examine ito",
+      "id": "35m6780m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in the order he loved them"
+        ]
+      },
+      "command": "ask ito about code",
+      "id": "3pick602",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "peels the"
+        ],
+        "states": [
+          "gloves.location = Nessa"
+        ]
+      },
+      "command": "ask ito for gloves",
+      "id": "26ga8rwx",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "good morning"
+        ]
+      },
+      "command": "read log",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a 2 on her hull"
+        ]
+      },
+      "command": "examine halcyon",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a 9 on her hull"
+        ]
+      },
+      "command": "examine fulmar",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a 6 on her hull"
+        ]
+      },
+      "command": "examine petrel",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "command": "take helmet",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mind his feet"
+        ]
+      },
+      "command": "port",
+      "id": "2loegx55",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Four, one, seven"
+        ]
+      },
+      "command": "ask captain about code",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take liner",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wear liner",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "44h71ro4",
+  "ordinal": 0,
+  "parent": "1z9e71y6"
+}

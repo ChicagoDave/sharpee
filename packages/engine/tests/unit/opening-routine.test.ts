@@ -19,7 +19,7 @@ import { describe, it, expect } from 'vitest';
 import { createEvent, type ISemanticEvent } from '@sharpee/core';
 import type { TurnPacket } from '@sharpee/channel-service';
 import type { TurnPlugin } from '@sharpee/plugins';
-import { RoomTrait, TraitType } from '@sharpee/world-model';
+import { RecallBehavior } from '@sharpee/world-model';
 import type { GameEngine } from '../../src/game-engine';
 import type { OpeningRoutine, StoryConfig } from '../../src/install/story';
 import { MinimalTestStory } from '../stories';
@@ -80,6 +80,12 @@ function boot(opening?: readonly OpeningRoutine[], prologue: string | null = PRO
   });
   engine.start();
   return { engine, story, packets, stamps, plugin };
+}
+
+/** Whether the player remembers having been in the story's room. */
+function beenInFirstRoom(engine: GameEngine, story: OpeningStory): boolean {
+  const world = engine.getWorld();
+  return RecallBehavior.hasMark(world.playerCharacter, story.getRoom()!.id, 'been-in', world);
 }
 
 /** Which routine a packet belongs to, read from the channels it carries. */
@@ -150,7 +156,7 @@ describe('runOpening() sends one packet per routine, in the story\'s order', () 
     expect(result.events).toEqual([]);
     expect(result.blocks).toBeUndefined();
     expect(result.success).toBe(true);
-    expect(story.getRoom()!.get<RoomTrait>(TraitType.ROOM)!.visited).toBeFalsy();
+    expect(beenInFirstRoom(engine, story)).toBe(false);
     expect(plugin.openings).toBe(0);
   });
 
@@ -216,14 +222,13 @@ describe('runOpening() sends one packet per routine, in the story\'s order', () 
 });
 
 describe('the opening is not a turn', () => {
-  it('marks the starting room visited, where it was not before', async () => {
+  it('has the player remember having been in the starting room, which they did not before', async () => {
     const { engine, story } = boot();
-    const room = story.getRoom()!.get<RoomTrait>(TraitType.ROOM)!;
-    expect(room.visited).toBeFalsy();
+    expect(beenInFirstRoom(engine, story)).toBe(false);
 
     await engine.runOpening();
 
-    expect(room.visited).toBe(true);
+    expect(beenInFirstRoom(engine, story)).toBe(true);
   });
 
   it('leaves the counter at 1, the history empty and no undo snapshot, and ticks no plugin', async () => {

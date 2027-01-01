@@ -1,0 +1,377 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "3jyl2r95",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2mqivs7e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "105d784l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1uv3yol2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to quill",
+      "id": "3q6lnsiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "78rqyb8g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take dress and cap",
+      "id": "1qnckhas",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wear dress",
+      "id": "22svdnr0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wear cap",
+      "id": "22yc5nli",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3fiad5wi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2x3ti2g4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1kcphfdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "45asj3r5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3t3pky1m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "14nxb8de",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "24piifnq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "xiu2iltv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take glass",
+      "id": "2sfn9obj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give glass to roland",
+      "id": "4sair2wp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "lw2eapjm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open green door",
+      "id": "28r2db9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Roland Thane here"
+        ]
+      },
+      "command": "south",
+      "id": "2ulw8ich",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You find me prostrate"
+        ]
+      },
+      "command": "talk to roland",
+      "id": "2106o4th",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does not touch another man's paint"
+        ]
+      },
+      "command": "take brick stick",
+      "id": "fxkq4nlb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I never went near it"
+        ]
+      },
+      "command": "ask roland about the glass",
+      "id": "g05oanpq",
+      "type": "turn"
+    },
+    {
+      "command": "ask roland about the letter",
+      "id": "f1zri0g1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shirt front"
+        ]
+      },
+      "command": "threaten roland",
+      "id": "5bf7pzq2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no comfort"
+        ]
+      },
+      "command": "comfort roland",
+      "id": "33cu48fd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Roland Thane is flattered"
+        ]
+      },
+      "command": "flatter roland",
+      "id": "208s6qc0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no bottom to it"
+        ]
+      },
+      "command": "flatter roland",
+      "id": "23opn9cg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "With nobody watching"
+        ]
+      },
+      "command": "give glass to roland",
+      "id": "4hownaql",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One leading lady tonight is enough"
+        ]
+      },
+      "command": "drink glass",
+      "id": "2wuffvc6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no tap here"
+        ]
+      },
+      "command": "wash glass",
+      "id": "4a5aqdx2",
+      "type": "turn"
+    },
+    {
+      "command": "fill glass",
+      "id": "1nspv9mf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3sfj9sk3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4xb1yabl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2063ms4i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2rw3mv2c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "10zwowug",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1rdqtq7n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3b508jie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "s683ce6k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4p21pjg0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "50uh88pi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open starred door",
+      "id": "42n621xe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "368mowge",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x helena",
+      "id": "4dugjj69",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take off dress",
+      "id": "49fkrk48",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4m38fuun",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "lklygv4d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "plucking at an invisible apron"
+        ]
+      },
+      "command": "west",
+      "id": "5i0i2sd3",
+      "type": "turn"
+    },
+    {
+      "command": "wear dress",
+      "id": "38kca5k6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It's her again"
+        ]
+      },
+      "command": "west",
+      "id": "1f406j3d",
+      "type": "turn"
+    }
+  ],
+  "id": "3cejhpw7",
+  "ordinal": 3,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "command": "score",
+      "id": "wk33i1m9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "three rising notes"
+        ]
+      },
+      "command": "push switch",
+      "ending": "beacon-lit",
+      "id": "2ad9edm6",
+      "type": "turn"
+    }
+  ],
+  "id": "2lf7l94s",
+  "ordinal": 0,
+  "parent": "4jedyvvc"
+}

@@ -1,0 +1,143 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"A dead valve hisses flat,\""
+        ]
+      },
+      "command": "tell tomasi about the valve",
+      "id": "2lix4fzx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like a wasp"
+        ]
+      },
+      "command": "tell tomasi about the fuse",
+      "id": "o2xab3vh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "much too quickly"
+        ]
+      },
+      "command": "ask tomasi about canoe beach",
+      "id": "2apjcpsj",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "49rkapl0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2p3uxnj7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3zenddg1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2d1t691u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4jfgovf2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take paddle",
+      "id": "68gned3i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2aa89aob",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5pmpblwl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4i37la7e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "29lf3uyl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "hbr3exwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "g5uoijl3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "iwvuyd11",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northeast",
+      "id": "5moc5sy4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5gc40olj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5v5s9kzr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nobody is holding the other end"
+        ]
+      },
+      "command": "up",
+      "id": "5izpqz9q",
+      "type": "turn"
+    }
+  ],
+  "id": "4o71o4hz",
+  "ordinal": 1,
+  "parent": "2bajvw7g"
+}

@@ -1,0 +1,89 @@
+{
+  "cards": [
+    {
+      "command": "put bleach in bucket",
+      "id": "2q0w10pd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine bucket",
+      "id": "2ld2xuxu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take smoke",
+      "id": "5s98grhn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pour bucket",
+      "id": "1ih8nc7t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look in bucket",
+      "id": "14t389wc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put bleach in bucket",
+      "id": "khww8b28",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look in bucket",
+      "id": "3uie9fp1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "yt96sabz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "28nbq7ve",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "40nvt9de",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1ywm2rj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look in bucket",
+      "id": "jtjm1cba",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NOT WITH ANYTHING"
+        ]
+      },
+      "command": "pour bucket",
+      "id": "14l2h2te",
+      "type": "turn"
+    }
+  ],
+  "id": "2yy94o14",
+  "ordinal": 1,
+  "parent": "3x6r9zxu"
+}

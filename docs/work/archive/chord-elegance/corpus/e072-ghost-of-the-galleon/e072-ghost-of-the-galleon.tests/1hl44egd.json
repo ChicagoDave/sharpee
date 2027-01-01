@@ -1,0 +1,103 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There were two lights"
+        ],
+        "states": [
+          "Salazar is unburdened"
+        ]
+      },
+      "command": "ask salazar about the false light",
+      "id": "551gmqn8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lighter than it was"
+        ]
+      },
+      "command": "ask salazar about the false light",
+      "id": "49nt1msp",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter bell",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The diving bell arrives at the After Hatch."
+        ],
+        "states": [
+          "the winch is aft"
+        ]
+      },
+      "command": "pull cord",
+      "id": "4uw7kbvw",
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1hl44egd",
+  "ordinal": 0,
+  "parent": "196y3u2u"
+}

@@ -46,10 +46,12 @@ export class TimersSection {
    * statement (ADR-329 D4) or a `move` statement — an authorial move of the
    * player describes the destination through the same queue (GH #331).
    * Which entity a `move` moves is a runtime fact, so any `move` counts.
+   * A memory statement's event (ADR-418) waits in the same queue.
    */
   hasDeferredNarration(): boolean {
     return this.hasActingStatements()
-      || this.irCarries((rec) => rec.kind === 'move' && 'entity' in rec && 'place' in rec);
+      || this.irCarries((rec) => rec.kind === 'move' && 'entity' in rec && 'place' in rec)
+      || this.irCarries((rec) => (rec.kind === 'remember' || rec.kind === 'forget' || rec.kind === 'set-remembering') && 'person' in rec);
   }
 
   /** Walk the IR for any object node the predicate accepts. */

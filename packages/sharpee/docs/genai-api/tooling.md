@@ -814,6 +814,8 @@ export interface Transcript {
 export interface EntityTraitSnapshot {
     entityId: string;
     traits: Record<string, Record<string, any>>;
+    /** Set for a room the player does not remember having been in. The formatter has no world to ask. */
+    unvisited?: true;
 }
 /**
  * Simplified event info for test results
@@ -2767,8 +2769,13 @@ import { EntityTraitSnapshot } from './types.js';
 export declare function formatEntityTraitLines(snapshots: EntityTraitSnapshot[]): string[];
 /**
  * Format a single trait's properties as a prose string.
+ *
+ * @param traitType the trait's type
+ * @param props its fields
+ * @param unvisited for a room, whether the player has yet to be in it
+ * @returns one line
  */
-export declare function formatTraitProse(traitType: string, props: Record<string, any>): string;
+export declare function formatTraitProse(traitType: string, props: Record<string, any>, unvisited?: boolean): string;
 ```
 
 ### story-loader

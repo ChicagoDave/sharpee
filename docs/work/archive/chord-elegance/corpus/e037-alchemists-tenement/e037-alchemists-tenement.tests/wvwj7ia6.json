@@ -1,0 +1,85 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock valve room door with key",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open valve room door",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine diagram",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine lever",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "set the lever to west"
+        ]
+      },
+      "command": "pull lever",
+      "id": "4xrif027",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the lever is west"
+        ]
+      },
+      "command": "set lever to west",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the wheel is upper"
+        ]
+      },
+      "command": "set wheel to upper",
+      "id": "2ztcb8bc",
+      "type": "turn"
+    }
+  ],
+  "id": "wvwj7ia6",
+  "ordinal": 0,
+  "parent": "5n683zkh"
+}

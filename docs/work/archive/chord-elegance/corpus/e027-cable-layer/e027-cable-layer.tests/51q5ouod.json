@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Don't guess"
+        ]
+      },
+      "command": "ask farrow about signal",
+      "id": "t53uw8qp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the current runs away into the sea"
+        ]
+      },
+      "command": "press key",
+      "id": "4xphux1n",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "that is the sounder"
+        ]
+      },
+      "command": "listen",
+      "id": "23ijznee",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You cannot trust a thing you did not see made"
+        ]
+      },
+      "command": "ask whitlock about makers",
+      "id": "5ofuhwso",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mr Whitlock is quite certain"
+        ]
+      },
+      "command": "ask farrow about makers",
+      "id": "3xptelu8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "MONDAY, MIDDLE WATCH"
+        ]
+      },
+      "command": "read slate",
+      "id": "2maquagi",
+      "type": "turn"
+    }
+  ],
+  "id": "51q5ouod",
+  "ordinal": 1,
+  "parent": "2n8kg0c6"
+}

@@ -1,0 +1,46 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "that's honest"
+        ]
+      },
+      "command": "guessing",
+      "id": "43x3sghs",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "must turn AGAINST the engine"
+        ]
+      },
+      "command": "read plate",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the long shaft begins to turn"
+        ],
+        "states": [
+          "the steam valve is open"
+        ]
+      },
+      "command": "open valve",
+      "id": "5t76r1ff",
+      "type": "turn"
+    }
+  ],
+  "id": "1uv3n0ez",
+  "ordinal": 0,
+  "parent": "uie6ob4s"
+}

@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Stone troughs"
+        ]
+      },
+      "command": "north",
+      "id": "6c98do10",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "very cold"
+        ]
+      },
+      "command": "x troughs",
+      "id": "3h6nqfzj",
+      "type": "turn"
+    }
+  ],
+  "id": "3l7cvc7l",
+  "ordinal": 2,
+  "parent": "1oa98mwk"
+}

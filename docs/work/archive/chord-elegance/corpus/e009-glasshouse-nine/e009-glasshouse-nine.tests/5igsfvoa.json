@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "nothing to say"
+        ]
+      },
+      "command": "yes",
+      "id": "60kz1fmq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do you think I did it"
+        ]
+      },
+      "command": "ask priya about log",
+      "id": "1l19mlya",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Oldest in the garden first"
+        ]
+      },
+      "command": "no",
+      "id": "4l6725av",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Only say it again first"
+        ]
+      },
+      "command": "ask priya about log",
+      "id": "5je5rviy",
+      "type": "turn"
+    }
+  ],
+  "id": "5igsfvoa",
+  "ordinal": 1,
+  "parent": "4qzydy9c"
+}

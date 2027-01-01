@@ -1,0 +1,116 @@
+## The empty decks: a small town for people who are not born yet.
+
+create the Empty Decks
+  a region
+
+create the Stairhead
+  a room, humming with level 1
+  in the Empty Decks
+  down to Lantern Street
+
+  A landing with a roll of carpet still in its wrapping. The stair goes down to the empty decks and up to the spine.
+
+create the carpet roll aka carpet, roll, wrapping
+  a thing, singular, scenery
+  in the Stairhead
+
+  The wrapping has been slit at one end and a piece the size of a bed cut off.
+
+create Lantern Street
+  a room
+  in the Empty Decks
+  west to the Unlived House
+  south to the Dry Fountain
+  east to the Schoolroom through the schoolroom door
+
+  A street with a ceiling. The house fronts are painted and the lamp posts are dark, all but one, which somebody has left burning outside the schoolroom door, east. There is a house to the west and a fountain south. The stair goes up.
+
+create the lamp posts aka posts, lamp post
+  a thing, plural, scenery
+  in the Lantern Street
+
+  Twelve of them. The one that burns has a bulb that belongs in the Cabin.
+
+create the house fronts aka fronts
+  a thing, plural, scenery
+  in the Lantern Street
+
+  Painted green and yellow, to be cheerful in.
+
+create the schoolroom door
+  a door, singular, openable, starts closed, knockable
+
+  A yellow door with a brass plate that says SCHOOL. There is a line of light under it.
+
+  on the player opening
+    refuse when Osei is hiding: door-is-held
+  end on
+
+create the Unlived House
+  a room, dark
+  in the Empty Decks
+
+  Two rooms and a stove, and nobody's name on the door. In the corner is a bed made of carpet. The street is east.
+
+create the carpet bed aka bed
+  a supporter, singular, scenery, enterable
+  in the Unlived House
+
+  Carpet, folded four thick, with the hollow of one body worn in it.
+
+create the stove
+  a thing, singular, scenery
+  in the Unlived House
+
+  It has never been lit.
+
+create the mended glasses aka glasses, spectacles
+  a thing, plural of mended glass, trace
+  on the carpet bed
+
+  A pair of reading glasses.
+
+  phrase tells-you:
+    They have been mended at the hinge with fuse wire, more than once, and the lenses are strong. Whoever wears these is not young.
+
+create the Dry Fountain
+  a room, dark
+  in the Empty Decks
+
+  A small square with a fountain that has never held water. Paper boats are lined up on the rim of it, dozens of them. The street is north.
+
+create the fountain
+  a thing, singular, scenery
+  in the Dry Fountain
+
+  White tile, and perfectly dry.
+
+create the paper boats aka boats, boat
+  a thing, plural, scenery
+  in the Dry Fountain
+
+  Each has a name on the bow. You know some of the names. They are on the pods.
+
+create the Schoolroom
+  a room
+  in the Empty Decks
+
+  Thirty small desks in rows, and one person's whole life along the back wall: a cot, a hot plate, a shelf of books. The street is west.
+
+create the small desks aka desks
+  a thing, plural, scenery
+  in the Schoolroom
+
+  Nobody has carved anything on any of them.
+
+create the shelf of books aka books
+  a thing, plural of one of the books, scenery
+  in the Schoolroom
+
+  Every book in the ship's school, from the alphabet up, with the corners soft.
+
+create the hot plate aka cot
+  a thing, singular, scenery
+  in the Schoolroom
+
+  Neat, and scoured, and very old.

@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "command": "take off coat",
+      "id": "ao6petz6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "my mother's blacklead"
+        ]
+      },
+      "command": "ask mabel about house",
+      "id": "2f7j0hjo",
+      "type": "turn"
+    },
+    {
+      "command": "talk to pike",
+      "id": "1fbapqfy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "good for hard"
+        ]
+      },
+      "command": "ask mabel about spade",
+      "id": "6217oyu1",
+      "type": "turn"
+    }
+  ],
+  "id": "3qdybgg3",
+  "ordinal": 1,
+  "parent": "t06clhrw"
+}

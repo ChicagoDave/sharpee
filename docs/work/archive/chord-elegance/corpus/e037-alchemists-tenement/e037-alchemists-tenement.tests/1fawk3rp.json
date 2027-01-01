@@ -1,0 +1,50 @@
+{
+  "cards": [
+    {
+      "command": "take felix",
+      "id": "5lacp130",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One does not grab a neighbour"
+        ],
+        "states": [
+          "Felix is startled"
+        ]
+      },
+      "command": "grab felix",
+      "id": "4w48bu4m",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2l5hbu5l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine felix",
+      "id": "g7c8op4j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "feed felix",
+      "id": "2dok5g7t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine felix",
+      "id": "3u409ibh",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1fawk3rp",
+  "ordinal": 1,
+  "parent": "nak5zpyk"
+}

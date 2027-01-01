@@ -100,6 +100,8 @@ export * from './traits/destructible/destructibleTrait.js';
 export * from './traits/combatant/combatantTrait.js';
 // Health trait (ADR-226) — trait file direct; HealthBehavior comes via `./behaviors`
 export * from './traits/health/healthTrait.js';
+// What an actor remembers (ADR-418): leaf barrel (trait + behavior)
+export * from './traits/memory/index.js';
 // Deadly-room trigger shape (ADR-224) — leaf barrel (trait + behavior + verdict type)
 export * from './traits/deadly-room/index.js';
 

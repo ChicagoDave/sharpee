@@ -1,0 +1,63 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "yelp of air"
+        ],
+        "states": [
+          "the knotted cord is bound"
+        ]
+      },
+      "command": "untie black knot",
+      "id": "4rnjcqm4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the knotted cord is softened"
+        ]
+      },
+      "command": "untie white knot",
+      "id": "pyrjtsd4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "already gone"
+        ]
+      },
+      "command": "untie white knot",
+      "id": "qvypyp0z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tighter than before"
+        ],
+        "states": [
+          "the knotted cord is bound"
+        ]
+      },
+      "command": "untie black knot",
+      "id": "iao9d9zc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tighter than before"
+        ]
+      },
+      "command": "untie grey knot",
+      "id": "4xnhr5bz",
+      "type": "turn"
+    }
+  ],
+  "id": "2680h6w5",
+  "ordinal": 1,
+  "parent": "54rctspp"
+}

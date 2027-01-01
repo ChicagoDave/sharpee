@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You cannot drive with the doors open"
+        ]
+      },
+      "command": "north",
+      "id": "3kmly62w",
+      "type": "turn"
+    }
+  ],
+  "id": "4yknto87",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

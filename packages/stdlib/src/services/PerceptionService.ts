@@ -14,7 +14,7 @@
  */
 
 import { type ISemanticEvent, type Presence } from '@sharpee/core';
-import { IFEntity, type IWorldModel, TraitType, HearingBehavior, VisibilityBehavior, WorldModel } from '@sharpee/world-model';
+import { IFEntity, type IWorldModel, TraitType, HearingBehavior, LightSourceBehavior, SmellBehavior, VisibilityBehavior, WorldModel } from '@sharpee/world-model';
 import { SOUND_EVENT_TYPES } from '@sharpee/if-domain';
 import { SENSE_PRECEDENCE } from '@sharpee/if-services';
 
@@ -28,6 +28,7 @@ export type {
   IPerceptionService,
   Percept,
   Presence,
+  Sensed,
 } from '@sharpee/if-services';
 
 import type {
@@ -37,6 +38,7 @@ import type {
   PerceptionBlockedData,
   IPerceptionService,
   Percept,
+  Sensed,
 } from '@sharpee/if-services';
 
 /** The senses an event declares it can be perceived through, if it does. */
@@ -98,6 +100,28 @@ export class PerceptionService implements IPerceptionService {
     }
 
     return this.perceiveBySight(event, presence, actor, room, world);
+  }
+
+  /** What one actor senses where it stands (ADR-418 D2). Each sense is asked of its own system. */
+  sensedBy(actor: IFEntity, world: IWorldModel): readonly Sensed[] {
+    const live = world as WorldModel;
+    const sensed = new Map<IFEntity, Set<Sense>>();
+    const by = (sense: Sense, entities: readonly IFEntity[]): void => {
+      for (const entity of entities) {
+        if (entity.id === actor.id) continue;
+        const senses = sensed.get(entity);
+        if (senses) senses.add(sense);
+        else sensed.set(entity, new Set([sense]));
+      }
+    };
+    // In the dark only a light is seen: the room is known, and what is carried is felt.
+    const room = this.getActorRoom(actor, world);
+    const dark = room !== null && !this.canSeeVisually(actor, room, world);
+    by('sight', live.getVisible(actor.id).filter((thing) => !dark || (thing.has(TraitType.LIGHT_SOURCE) && LightSourceBehavior.givesLight(thing, live))));
+    by('hearing', live.findByTrait(TraitType.SOUNDING).filter((thing) => HearingBehavior.hearsFully(actor, thing, live)));
+    by('smell', live.findByTrait(TraitType.SCENT).filter((thing) => SmellBehavior.canSmell(actor, thing, live)));
+    by('touch', live.getContents(actor.id));
+    return [...sensed].map(([entity, senses]) => ({ entity, senses: [...senses] }));
   }
 
   /**

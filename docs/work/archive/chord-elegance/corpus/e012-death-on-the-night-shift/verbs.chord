@@ -1,0 +1,58 @@
+## The commands this night needs beyond the ordinary ones.
+
+define trait accusable
+  on the player accusing
+    phrase you-say-it
+  end on
+end trait
+
+define action accusing
+  grammar
+    accuse the suspect
+    accuse the suspect of murder
+    blame the suspect
+  the suspect must be visible
+  otherwise refuse cannot-accuse
+
+define action comparing
+  grammar
+    compare the item with or to the other
+  the item must be reachable
+  the other must be reachable
+  the item must be a floured: only-aprons
+  the other must be a floured: only-aprons
+  refuse when the item is a loft-rye-on-his and the other is a loft-rye-on-his: same-apron
+  refuse when the item is a loft-rye-on-hers and the other is a loft-rye-on-hers: same-apron
+  phrase aprons-match when (the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his)
+  phrase aprons-differ when not ((the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his))
+  change Magda's apron to matched when (the item is a loft-rye-on-his and the other is a loft-rye-on-hers) or (the item is a loft-rye-on-hers and the other is a loft-rye-on-his)
+
+define action driving
+  grammar
+    drive
+    drive [the] van
+    start [the] van
+    start [the] engine
+    drive away or off
+  the player must be in the Cab: get-in-first
+  refuse when any still-to-load: not-without-bread
+  win last-stop when Magda is confessed
+  lose wrong-man when not Magda is confessed
+
+extend action taking
+  grammar
+    draw the item
+    lift the item
+
+extend action inserting
+  grammar
+    load the item into or in the container
+
+extend action switching_on
+  grammar
+    reset the device
+
+extend action pushing
+  grammar
+    pressure the target
+    lean on the target

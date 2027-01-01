@@ -1,0 +1,2889 @@
+intent 0697df57979fcc7a
+
+=== compile 1 — exit 1
+--- changed
+@@ -0,0 +1,461 @@
++:::: e002-paper-trail-of-aunt-ida.story
++story
++  title: Aunt Ida's Last Game
++  authors:
++    The Chord Corpus
++  id: e002-paper-trail-of-aunt-ida
++  ifid: 7C2E9A41-53B8-4D0F-8E61-2B9F04D7A3C5
++  story-version: 1.0.0
++  description: Five rhymes, five frames, and a family to be found out.
++  states: gathered, hunting, nearly-there, settled
++  use chapters
++  use scoring
++    rank "Distant Relation" at 0
++    rank "Tolerable Niece" at 40 says rank-tolerable
++    rank "Niece After All" at 100 says rank-after-all
++  prologue:
++    Marram Bay, October 1934.
++
++    Aunt Ida ran Spindrift House for thirty years, and for thirty years nobody
++    who stayed there was safe from a riddle at breakfast. She has died as she
++    lived, with something up her sleeve. The solicitor's telegram said only:
++    COME AT ONCE STOP BRING NOTHING STOP SHE HAS LEFT A GAME.
++
++    You are Winifred Ashby, called Win. You had the fewest birthday cards of
++    any of the nieces, and you have come on the slow train.
++
++define chapters
++  arriving - Chapter One: The Reading
++    begins when the game starts
++  searching - Chapter Two: The Hunt
++    Everybody in the house is looking for the same thing.
++    begins when the story becomes hunting
++  finishing - Chapter Three: The Last Rhyme
++    One card left, and it does not sound like anyone you have met.
++    begins when the story becomes nearly-there
++end chapters
++
++import "house"
++
++create Win aka Winifred, Win Ashby, myself
++  a person, proper
++  playable
++  pronouns she
++  starts in the Front Garden
++
++  Your good coat, your second-best shoes, and the family chin.
++
++before the game starts
++  change the player to Win
++end before
++
++:::: house.chord
++## The ground floor.
++
++create the Front Garden
++  a room
++  north to the Hall through the front door
++  south to the Promenade
++
++  Tamarisk and sea-lavender, blown flat, on either side of a tiled path.
++  Spindrift House stands over you to the north, all gables and gutters, with
++  a glass turret on top like the stopper of a decanter. The promenade is
++  south.
++
++create the front door
++  a door, singular, starts open
++
++  Sea-green, with a brass knocker in the shape of a question mark.
++
++create the tamarisk aka sea-lavender, lavender, shrubs
++  a thing, singular, scenery
++  in the Front Garden
++
++  Everything in this garden leans the same way, which is inland.
++
++create the glass turret aka turret, gables, gutters, house
++  a thing, singular, scenery
++  in the Front Garden
++
++  The Lookout. Aunt Ida took her tea up there in all weathers and shouted
++  the names of the ships.
++
++create the Hall
++  a room
++  west to the Parlour
++  east to the Library
++  north to the Dining Room
++  up to the First Landing
++
++  A dim, tall hall that smells of beeswax and wet umbrellas. A great bronze
++  gong hangs in a frame at the foot of the stairs, with a notice beside it.
++  The parlour is west, the library east, the dining room north, the front
++  garden south, and the stairs go up.
++
++create the umbrellas aka umbrella, umbrella stand, stand
++  a thing, plural, scenery
++  in the Hall
++
++  Eleven umbrellas and a shrimping net. Lodgers leave them behind, and Ida
++  never threw away a thing that might be asked for.
++
++create the Parlour
++  a room
++
++  Plush chairs, a coal fire, and a bay window full of grey sea. Over the
++  mantelpiece hangs a green baize board of rowing medals. The hall is east.
++
++create the bay window aka window, sea, grey sea
++  a thing, singular, scenery
++  in the Parlour
++
++  The tide is a long way out and does not look sorry.
++
++create the coal fire aka fire, mantelpiece, chairs, plush chairs
++  a thing, singular, scenery
++  in the Parlour
++
++  A small fire, banked by someone who knows the price of coal.
++
++create the Library
++  a room
++  north to the Conservatory
++
++  Books to the ceiling, most of them swollen with salt air, and a long table
++  cleared for business. The hall is west and a glass door stands open to the
++  conservatory, north.
++
++create the books aka shelves, long table
++  a thing, plural, scenery
++  in the Library
++
++  Timetables, detective novels and tide tables. Ida wrote the murderer's
++  name on the first page of every detective novel, and was wrong on purpose
++  in about a third of them.
++
++create the Conservatory
++  a room
++  east to the Croquet Lawn
++
++  Warm glass, geraniums, and a basket chair drawn up where the sun will be.
++  The library is south, and a garden door leads east to the croquet lawn.
++
++create the geraniums aka geranium, glass
++  a thing, plural, scenery
++  in the Conservatory
++
++  Scarlet, leggy and extremely well looked after.
++
++create the basket chair aka chair
++  a supporter, singular, scenery
++  in the Conservatory
++
++  It has taken the shape of one particular old man.
++
++create the Dining Room
++  a room
++  north to the Kitchen
++
++  One long table under a white cloth, laid for dinner by somebody who
++  measures. The hall is south and the kitchen north.
++
++create the dining table aka table, place, places, extra place, cloth, chairs
++  a thing, singular, scenery
++  in the Dining Room
++
++  Seven places. You count the household on your fingers, twice, and get six.
++  The seventh is nearest the kitchen door, with a napkin folded like a boat.
++
++create the napkin aka folded napkin, boat
++  a thing, singular, scenery
++  in the Dining Room
++
++  A herring drifter, down to the little mizzen sail. The folds are soft with
++  years of being made again.
++
++create the Kitchen
++  a room
++  west to the Pantry
++  down to the Cellar
++  east to the Kitchen Yard
++
++  The range ticks, the copper pans shine, and a list of rules in Ida's hand is
++  pinned over the sink. The pantry is west, the yard east, the dining room
++  south, and the cellar steps go down.
++
++create the list of rules aka rules, list, rule list
++  a thing, singular of lists of rules, scenery, readable with text "1. Breakfast at eight. 2. No sand above the first floor. 3. Riddles are to be answered or conceded, never ignored. 4. Nobody is to be asked when they are leaving."
++  in the Kitchen
++
++  Four rules, and a grease spot where a fifth was once.
++
++create the range aka pans, copper pans, sink
++  a thing, singular, scenery
++  in the Kitchen
++
++  Black-leaded that morning, like every morning.
++
++create the Pantry
++  a room
++
++  Cold slate shelves, a bowl of eggs, and jars labelled in Mrs Pell's square
++  capitals. The kitchen is east.
++
++create the jars aka jar, eggs, bowl, slate shelves, labels
++  a thing, plural, scenery
++  in the Pantry
++
++  DAMSON 1933. DAMSON 1932. PICKLED THING, IDA'S IDEA, 1929.
++
++create the Cellar
++  a room
++
++  A low brick cellar with a dry floor. Coal on one side, empty bottles on the
++  other, and in the middle a set of neat square holes where somebody has
++  already been digging. The steps go up to the kitchen.
++
++create the square holes aka holes, hole, coal, bottles, bricks
++  a thing, plural, scenery
++  in the Cellar
++
++  Fresh ones. Whoever dug them was in a hurry and wore expensive shoes.
++
++create the Kitchen Yard
++  a room
++  south to the Croquet Lawn
++
++  Washing on a line, a mangle, and a wall with the sea on the other side of
++  it. The kitchen is west and the croquet lawn south.
++
++create the washing aka line, mangle, sheets
++  a thing, singular of washings, scenery
++  in the Kitchen Yard
++
++  Sheets, snapping like signals. Somebody has pegged them in order of size.
++
++create the Croquet Lawn
++  a room
++
++  A small lawn with a pronounced slope toward the sea, which Ida always
++  declared was regulation. One hoop still stands. The yard is north and the
++  conservatory west.
++
++create the croquet hoop aka hoop, slope, croquet
++  a thing, singular, scenery
++  in the Croquet Lawn
++
++  The third hoop, a little crooked.
++
++## The first floor.
++
++create the First Landing
++  a room
++  north to the Portrait Passage
++  west to Bertram's Room through the blue door
++  east to the Linen Room
++  up to the Upper Landing
++
++  A square landing with a worn red runner. A passage hung with frames leads
++  north, a blue door is west, the linen room is east, and stairs go up and
++  down.
++
++create the red runner aka runner, carpet
++  a thing, singular, scenery
++  in the First Landing
++
++  Worn through on the left, where thirty years of lodgers kept away from the
++  creaking stair.
++
++create the blue door
++  a door, singular
++
++  A visiting card is tucked in the panel: BERTRAM ASHBY, ESQ., SPORTSMAN.
++
++create the Portrait Passage
++  a room
++  north to Ida's Bedroom through the white door
++
++  A narrow passage with one lamp. Five frames hang in a row at the height of
++  your eyes: oak, black, shell, brass, and last a little looking-glass. Each
++  has a brass clip under it, just wide enough for a card. A white door is
++  north and the landing south.
++
++create the white door aka Ida's door
++  a door, singular, lockable with the house key, starts locked
++
++  Aunt Ida's door. The china knob is painted with forget-me-nots.
++
++create Bertram's Room
++  a room
++
++  Silk ties over the chair, hair oil on the washstand, and a cabin trunk at the
++  foot of the bed. The landing is east.
++
++create the silk ties aka ties, tie, washstand, hair oil, bed
++  a thing, plural, scenery
++  in Bertram's Room
++
++  Good silk, and the good side turned out. The other side has been darned.
++
++create the Linen Room
++  a room
++
++  Slatted shelves of sheets up to the roof and a smell of lavender. The
++  bottom shelf has a hollow in it about the size of a ten-year-old. The
++  landing is west.
++
++create the linen shelves aka shelves, shelf, sheets, hollow
++  a thing, plural of linen shelf, scenery
++  in the Linen Room
++
++  Crumbs, a pencil stub, and a tally of Tuesdays.
++
++create Ida's Bedroom
++  a room
++  east to the Dressing Room
++
++  A narrow iron bed, a wide window, and nothing out of place. She slept like a
++  soldier and dressed like a parrot. The dressing room is east and the passage
++  south.
++
++create the iron bed aka bed, wide window, window
++  a thing, singular, scenery
++  in Ida's Bedroom
++
++  Somebody has turned the sheet down, all the same.
++
++create the Dressing Room
++  a room
++
++  Gowns on a rail, shawls on hooks, and a dressing table under a lamp with
++  scarves over it. Three snapshots are stuck round the edge of the glass. The
++  bedroom is west.
++
++create the gowns aka shawls, scarves, rail, lamp
++  a thing, plural, scenery
++  in the Dressing Room
++
++  Every country she lived in, and one or two she only liked the sound of.
++
++create the dressing table aka table
++  a supporter, singular, scenery
++  in the Dressing Room
++
++  Powder, hatpins, and a pack of cards with five aces.
++
++## The top of the house.
++
++create the Upper Landing
++  a room
++  west to the Nursery
++  east to the Box Room
++  north to Perry's Room
++  up to the Attic
++
++  The stairs grow narrower and the ceiling comes down to meet you. The nursery
++  is west, your own box room east, a lodger's room north, and a ladder-stair
++  goes up to the attic.
++
++create the Nursery
++  a room
++
++  A rocking horse with no tail, a doll's house with its front off, and a low
++  window with a cushion. The landing is east.
++
++create the rocking horse aka horse, doll's house, cushion
++  a thing, singular, scenery
++  in the Nursery
++
++  Every room of the doll's house has a small paper person hidden in it.
++
++create the Box Room
++  a room
++
++  Your room: a camp bed among other people's luggage. The least favourite niece
++  has always had the box room. The landing is west.
++
++create the camp bed aka bed, luggage
++  a supporter, singular, scenery
++  in the Box Room
++
++  There is a hot-water bottle in it already. That will be Mrs Pell.
++
++create Perry's Room
++  a room
++
++  Squared paper on every flat surface, a dictionary the size of a paving stone,
++  and a kettle on a gas ring. The landing is south.
++
++create the great dictionary aka dictionary, squared paper, kettle
++  a thing, singular, scenery
++  in Perry's Room
++
++  Webster's New International, second edition, so new that it creaks. It is
++  open at TH, and "thon" is ringed in green ink.
++
++create the Attic
++  a room
++  up to the Lookout
++
++  Rafters, a water tank, and a dressmaker's dummy wearing a fez. An iron
++  stair spirals up into daylight. The landing is down.
++
++create the dressmaker's dummy aka dummy, fez, tank, rafters
++  a thing, singular of dressmaker's dummies, scenery
++  in the Attic
++
++  Someone small has written SPY on its chest.
++
++create the Lookout
++  a room
++
++  A turret of salt-hazed glass with the whole bay laid out under it: the
++  promenade, the boathouse, and the white stub of the Marram Light on its rock.
++  The floor is narrow boards. The iron stair goes down.
++
++create the Marram Light aka lighthouse, bay, rock
++  a thing, singular, scenery
++  in the Lookout
++
++  It went over to clockwork in 1911. Before that a man lived in it and wound it
++  by hand.
++
++## The shore.
++
++create the Promenade
++  a room
++  south to the Beach
++
++  Shut kiosks, a bandstand under canvas, and a wind that has come straight from
++  Denmark. Spindrift House is north, and steps go down south to the beach.
++
++create the bandstand aka kiosks, kiosk, canvas
++  a thing, singular, scenery
++  in the Promenade
++
++  CLOSED UNTIL WHITSUN, and somebody has added OR LATER.
++
++create the Beach
++  a room
++  east to the Boathouse
++
++  Ribbed sand, a mile of it, and a line of weed where the tide gave up. A
++  tarred boathouse is east, and the promenade north.
++
++create the ribbed sand aka sand, weed, tide
++  a thing, singular, scenery
++  in the Beach
++
++  You knew this sand when you were small enough to be photographed on it.
++
++create the Boathouse
++  a room
++
++  Tar, rope and cold. A skiff lies keel-up on trestles, and the earth floor has
++  been a good deal disturbed. The beach is west.
++
++create the skiff aka trestles, rope, floor, tar
++  a thing, singular, scenery
++  in the Boathouse
++
++  Her name is painted on the stern: SECOND HELPING.
+--- compiler
+e002-paper-trail-of-aunt-ida.story:13:39 error [analysis.missing-phrase] Phrase `rank-tolerable` is not declared in en-US.
+e002-paper-trail-of-aunt-ida.story:14:40 error [analysis.missing-phrase] Phrase `rank-after-all` is not declared in en-US.
+house.chord:14:21 error [analysis.starts-state-pairing] `starts open` requires `openable` composed on this entity.
+house.chord:243:12 error [analysis.singular-plural-unsafe-ending] `silk ties`: write `plural of <its singular>` — the rule cannot tell the other form of `ties`.
+house.chord:406:12 error [analysis.singular-plural-unsafe-ending] `skiff`: write `singular of <its plural>` — the rule cannot tell the other form of `skiff`.
+house.chord:232:21 error [analysis.setting-names-no-entity] `house key` (config `key`) names no entity.
+house.chord:244:3 error [analysis.trait-not-declared] Trait `in bertram's room` is not declared (`define trait in bertram's room`) and is not a v1 adjective.
+house.chord:271:3 error [analysis.trait-not-declared] Trait `in ida's bedroom` is not declared (`define trait in ida's bedroom`) and is not a v1 adjective.
+house.chord:339:3 error [analysis.trait-not-declared] Trait `in perry's room` is not declared (`define trait in perry's room`) and is not a v1 adjective.
+compose: e002-paper-trail-of-aunt-ida.story failed the load-time gates (9 error(s))
+
+=== compile 2 — exit 1
+--- changed
+@@ -39,2 +39,8 @@
+ 
++import "people"
++
++import "hunt"
++
++import "words"
++
+ create Win aka Winifred, Win Ashby, myself
+@@ -65,3 +71,3 @@
+ create the front door
+-  a door, singular, starts open
++  a door, singular, openable, starts open
+ 
+@@ -293,5 +299,5 @@
+ 
+-create the silk ties aka ties, tie, washstand, hair oil, bed
+-  a thing, plural, scenery
+-  in Bertram's Room
++create the silk ties aka tie, washstand, hair oil, bed
++  a thing, plural of silk tie, scenery
++  in the Bertram's Room
+ 
+@@ -322,3 +328,3 @@
+   a thing, singular, scenery
+-  in Ida's Bedroom
++  in the Ida's Bedroom
+ 
+@@ -390,3 +396,3 @@
+   a thing, singular, scenery
+-  in Perry's Room
++  in the Perry's Room
+ 
+@@ -457,3 +463,3 @@
+ create the skiff aka trestles, rope, floor, tar
+-  a thing, singular, scenery
++  a thing, singular of skiffs, scenery
+   in the Boathouse
+@@ -461 +467,1037 @@
+   Her name is painted on the stern: SECOND HELPING.
++
++:::: hunt.chord
++## The rhyme cards. A card may be pinned only when its reader has learned
++## what it is talking about, and only under the frame it belongs to.
++
++define trait rhyme
++  data
++    portrait: entity
++  states: puzzling, understood, pinned
++  score found worth 5
++  score placed worth 10
++
++  on every turn while the player has it
++    award found
++  end on
++
++  on the player taking
++    refuse when it is pinned: card-stays-pinned
++  end on
++
++  on the player pinning
++    refuse when it is pinned: card-stays-pinned
++    it must be understood: only-a-guess
++    the frame must be its portrait: clip-gapes
++    change it to pinned
++    move it to the Portrait Passage
++    award placed
++    phrase clip-closes with card = it
++    change the story to settled when no loose-rhyme
++    win house-is-yours when no loose-rhyme
++  end on
++end trait
++
++define condition loose-rhyme: it is a rhyme and it is not pinned
++
++define action pinning
++  grammar
++    pin the card under the frame
++    pin the card to the frame
++    pin the card on the frame
++    clip the card under the frame
++    clip the card to the frame
++    put the card under the frame
++  the card must be held
++  the frame must be reachable
++  otherwise refuse only-rhymes-pin
++
++create the white card aka card, white rhyme
++  a thing, singular, readable, rhyme with portrait the shell frame
++  in the envelope
++
++  White, in Ida's upright hand:{br}
++  "I know the dark behind each door.{br}
++  I hide because, one day before,{br}
++  I hid, and no one came to look.{br}
++  Say who I am, and shut the book."
++
++create the red card aka card, red rhyme
++  a thing, singular, readable, rhyme with portrait the oak frame
++  in the cabin trunk
++
++  Red, with a thumbprint of hair oil on it:{br}
++  "He'll tell you of the cups he won.{br}
++  He'll never tell the good he's done.{br}
++  If you should catch him being kind,{br}
++  Say nothing much, and he won't mind."
++
++create the green card aka card, green rhyme
++  a thing, singular, readable, rhyme with portrait the black frame
++  in Silas
++
++  Green, soft from a waistcoat pocket:{br}
++  "She keeps the rules, she keeps the keys,{br}
++  She keeps a place, if you count, please,{br}
++  For one who's late, and will be late,{br}
++  And folds a boat beside his plate."
++
++create the yellow card aka card, yellow rhyme
++  a thing, singular, readable, rhyme with portrait the brass frame
++  in Mrs Pell
++
++  Yellow, and smelling faintly of nutmeg:{br}
++  "He sleeps all day. Well, let him sleep.{br}
++  He had a watch or two to keep.{br}
++  A thousand ships came safely in{br}
++  And never knew it was for him."
++
++create the grey card aka card, gray card, grey rhyme
++  a thing, singular, readable, rhyme with portrait the looking-glass
++  in the hatbox
++
++  Grey, and the ink is shaky:{br}
++  "She told me to my face I'd cheated.{br}
++  I had. I sulked. She was not seated{br}
++  Near me again for fifteen years.{br}
++  The fault was mine. I hope she hears."
++
++## The frames.
++
++create the oak frame aka Bertram photograph, oak
++  a thing, singular, scenery
++  in the Portrait Passage
++
++  Bertram at some regatta, holding a cup up to the light. If you look closely,
++  the name on the cup is somebody else's.
++
++create the black frame aka Pell photograph, black
++  a thing, singular, scenery
++  in the Portrait Passage
++
++  Mrs Pell at the kitchen door in a clean apron, not smiling, because nobody had
++  told her to.
++
++create the shell frame aka Lottie photograph, shell
++  a thing, singular, scenery
++  in the Portrait Passage
++
++  Cockles and limpets round a photograph of an empty room. It takes you a
++  moment to find the boot sticking out from under the sofa. That is Lottie.
++
++create the brass frame aka Silas photograph, brass
++  a thing, singular, scenery
++  in the Portrait Passage
++
++  Great-Uncle Silas asleep in a deckchair with a newspaper over his face.
++
++create the looking-glass aka mirror, little mirror, looking glass, fifth frame
++  a thing, singular of looking-glasses, scenery
++  in the Portrait Passage
++
++  A small square mirror in a plain frame, hung in the row like all the others.
++  You look tired, and rather like her.
++
++create the brass clips aka clips, clip, frames
++  a thing, plural, scenery
++  in the Portrait Passage
++
++  One under each frame. PIN a card UNDER a frame, Ida's rules said, and only
++  when you know.
++
++## The envelope.
++
++create the envelope
++  a container, singular, openable, starts closed
++  in Mr Tansley
++
++  Heavy cream paper, addressed to MISS W. ASHBY, WHO WILL BE LATE.
++
++  after the player opening
++    phrase envelope-opens
++    change the story to hunting when gathered
++  end after
++
++create the letter aka rules of the game, Ida's letter
++  a thing, singular, readable
++  in the envelope
++
++  "Win. Five cards, five frames, upstairs. Each card is one of us. PIN it
++  UNDER the right frame. I will not have guessing: my clips do not close for
++  guessers. Go and find out who these people ARE. One card is with you. The
++  others are with whoever is least likely to mention it. If you are stuck, ring
++  the gong. I."
++
++## The gong.
++
++create the bronze gong aka gong
++  a thing, singular, scenery, ringable
++  in the Hall
++  states: waiting, answered
++  counter strokes
++
++  A dinner gong from somewhere hot, wider than a cartwheel, with a padded
++  stick on a hook.
++
++  when hush expires
++    phrase gong-right when the gong's strokes is 4 and the bronze gong is waiting
++    phrase gong-wrong when the gong's strokes is not 4 and the bronze gong is waiting
++    set the gong's strokes to 0
++  end when
++
++define timer hush for the bronze gong
++end timer
++
++define trait ringable
++  on the player ringing
++    raise the gong's strokes by 1
++    restart the gong's hush
++    phrase stroke-one when the gong's strokes is 1
++    phrase stroke-two when the gong's strokes is 2
++    phrase stroke-three when the gong's strokes is 3
++    phrase stroke-four when the gong's strokes is 4
++    phrase stroke-more when the gong's strokes is more than 4
++  end on
++end trait
++
++define action ringing
++  grammar
++    ring or sound or strike or beat or hit the target
++    ring or sound or strike or beat or hit the target once
++  the target must be reachable
++  otherwise refuse does-not-ring
++
++create the notice aka gong notice
++  a thing, singular, scenery, readable
++  in the Hall
++
++  "TO BE RUNG once for each country I LIVED in. Lived, mind. One ring at a
++  time, then stop and let the poor woman count. I.A."
++
++create the scrapbook
++  a thing, singular, readable
++  in the Library
++
++  Ida's scrapbook, fat with tickets. LISBON, 1888: a tram ticket and a pressed
++  fig leaf, "two years, and I never once wore a hat". BERGEN, 1893: "one winter,
++  mostly indoors". SMYRNA, 1896: "till the money went". DIEPPE, 1899: a hotel
++  bill for a fortnight. After Dieppe a page has been cut out, very neatly, and
++  the stub says only ASK MY BROTHER.
++
++## Bertram's medals, his trunk, and what is in it.
++
++create the medal board aka board, medals, baize, baize board
++  a supporter, singular, scenery
++  in the Parlour
++
++  Ten medals on ribbons: MARRAM REGATTA, 1909; MARRAM REGATTA, 1910; and so on,
++  in rows. The smallest hangs in the bottom corner on the best ribbon of all.
++
++  on the player touching, pushing, pulling
++    refuse when Bertram is in the Parlour: wrist-slapped
++  end on
++
++create the smallest medal aka medal, key, small key, brass key, ribbon
++  a thing, singular
++  on the medal board
++
++  It is not a medal. It is a small brass key on a blue ribbon, hung among the
++  rest where anybody could see it and nobody would look.
++
++  on the player taking
++    refuse when Bertram is in the Parlour: wrist-slapped
++  end on
++
++create the cabin trunk aka trunk
++  a container, singular, scenery, openable, lockable with the smallest medal, starts locked
++  in the Bertram's Room
++
++  A brass-bound cabin trunk with a small brass lock. Someone has stuck a label on
++  it: NOTHING IN HERE.
++
++create the receipts aka receipt, bundle, doctor's receipts
++  a thing, plural, readable
++  in the cabin trunk
++  states: folded, read, admitted
++
++  A bundle of receipts from Dr Hallam in the High Street. "To attendance upon Mr
++  S. Ashby, one quarter. Paid, B. Ashby." There are twenty-four of them. That is
++  six years, and nobody has ever said a word about it.
++
++  after the player examining
++    change the receipts to read when the receipts are folded
++    change the red card to understood when the red card is puzzling
++  end after
++
++## The Lookout board and the trimmer.
++
++create the loose board aka board, boards, floorboard, floor
++  a container, singular, scenery, openable, starts closed
++  in the Lookout
++  states: ordinary, pointed-out
++
++  Narrow boards, forty or so, all painted grey.
++
++  on the player opening
++    the loose board must be pointed-out: forty-boards
++  end on
++
++  phrase detail while the loose board is pointed-out:
++    The third from the window has no nails in it.
++
++create the wick trimmer aka trimmer, scissors, brass scissors
++  a thing, singular
++  in the loose board
++
++  Brass scissors with a little box on one blade, to catch the burnt wick. The
++  finger-holes are worn thin.
++
++## The snapshots and the hatbox.
++
++create the Lisbon snapshot aka snapshot, Lisbon photograph
++  a thing, singular, readable with text "In pencil: LISBON, 1888."
++  in the Dressing Room
++
++  Ida, bareheaded, on the step of a tram. She is posing. There is pencil writing
++  on the back.
++
++create the pier snapshot aka snapshot, pier photograph
++  a thing, singular, readable with text "In pencil: MARRAM PIER, 1904. MY OWN FRONT DOOR AT LAST."
++  in the Dressing Room
++
++  Ida on the pier with a bunch of keys held up like a fish she has caught. She is
++  posing. There is pencil writing on the back.
++
++create the camel snapshot aka snapshot, camel photograph
++  a thing, singular, readable with text "In pencil: SMYRNA, 1896. THE CAMEL DID NOT CARE FOR ME."
++  in the Dressing Room
++
++  Ida beside a camel. Both are posing. There is pencil writing on the back.
++
++create the beach snapshot aka snapshot, beach photograph
++  a thing, singular, readable with text "In pencil: W., HER FIRST SWIM, 1919. HELD THE CAMERA MYSELF."
++  in the Box Room
++
++  A small girl on the sand in a wet bathing dress, laughing at whoever has the
++  camera. Across the sand at her feet lies the long shadow of a woman in an
++  enormous hat. There is pencil writing on the back.
++
++create the hatbox aka box, label
++  a container, singular of hatboxes, openable, starts closed
++  on the dressing table
++
++  Striped pasteboard over steel, which is very like her. The lid is held by a
++  four-figure brass dial. The label says: THE SUMMER I WAS HAPPIEST.
++
++  on the player opening
++    the brass dial must be 1919: hatbox-holds
++  end on
++
++  after the player opening
++    phrase hatbox-opens
++    change the story to nearly-there when hunting
++  end after
++
++create the brass dial aka dial, figures
++  a thing, singular, scenery, settable
++  in the Dressing Room
++  states, reversible: 1900, 1888, 1896, 1904, 1919
++
++  Four brass wheels, stiff with salt.
++
++  after the player setting
++    phrase dial-clicks when the brass dial is not 1919
++    phrase dial-falls when the brass dial is 1919
++  end after
++
++:::: people.chord
++## Thon is a real pronoun, coined in the 1850s and in the dictionary by 1934.
++
++define pronouns thon
++  subject thon
++  object thon
++  possessive thons
++  possessive-pronoun thons
++  reflexive thonself
++end pronouns
++
++create Mr Tansley aka Tansley, solicitor
++  a person, proper
++  pronouns he
++  in the Library
++  mood calm
++  answers honestly
++
++  A long, careful man in a wing collar, with Ida's will squared up in front of
++  him. He looks as though she made him rehearse.
++
++  phrase present:
++    Mr Tansley the solicitor sits at the long table.
++
++create Cousin Bertram aka Bertram, cousin
++  a person, proper, vain, cunning, somewhat remorseful
++  pronouns he
++  in the Parlour
++  mood cheerful
++  knows the-theft, witnessed, certain
++  burdened by the-theft
++  states, reversible: boasting, digging, returning
++  counter spadework
++
++  Fifty, blazered, and gleaming slightly. He stands so as to be between you and
++  the medal board.
++
++  phrase present while Cousin Bertram is boasting:
++    Cousin Bertram is standing guard over his own medals.
++
++  goal dig-for-it, high
++    active when Cousin Bertram is digging
++    move to the Boathouse
++    act bertram-digs
++  end goal
++
++  goal come-home, high
++    active when Cousin Bertram is returning
++    move to the Parlour
++    act bertram-back
++  end goal
++
++  on every turn while Cousin Bertram is digging
++    raise Cousin Bertram's spadework by 1
++    change Cousin Bertram to returning when Cousin Bertram's spadework is at least 14
++  end on
++
++  on every turn while Cousin Bertram is returning and Cousin Bertram is in the Parlour
++    change Cousin Bertram to boasting
++    set Cousin Bertram's spadework to 0
++  end on
++
++  on the player showing the red card
++    phrase bertram-caught
++  end on
++
++  on the player showing the receipts
++    change the receipts to admitted
++    phrase bertram-owns-up
++  end on
++
++create Great-Uncle Silas aka Silas, uncle, great uncle
++  a person, proper
++  pronouns he
++  in the Conservatory
++  mood content
++  remembers for 25 turns
++  states, reversible: awake, napping
++  score light-kept worth 5
++
++  Eighty-odd, in two cardigans, with a rug over his knees and hands like
++  driftwood.
++
++  phrase present while Great-Uncle Silas is awake:
++    Great-Uncle Silas is in the basket chair, awake, more or less.
++
++  phrase present while Great-Uncle Silas is napping:
++    Great-Uncle Silas is asleep in the basket chair.
++
++  on the player asking, telling, talking while Great-Uncle Silas is napping
++    refuse silas-snores
++  end on
++
++  on the player showing, giving the wick trimmer
++    Great-Uncle Silas must be awake: silas-snores
++    the yellow card must be puzzling: silas-already-told
++    change the yellow card to understood
++    award light-kept
++    move the green card to the player
++    phrase silas-remembers
++  end on
++
++  on the player showing, giving
++    Great-Uncle Silas must be awake: silas-snores
++    refuse silas-very-nice
++  end on
++
++  on the player waking
++    phrase silas-wakes when Great-Uncle Silas is napping
++    phrase silas-was-awake when Great-Uncle Silas is awake
++    change Great-Uncle Silas to awake
++    restart drowse
++  end on
++
++  when drowse expires
++    select on Great-Uncle Silas's state
++      when awake
++        change Great-Uncle Silas to napping
++        phrase silas-nods-off
++      when napping
++        change Great-Uncle Silas to awake
++        phrase silas-stirs
++    end select
++    restart drowse
++  end when
++
++define timer drowse for Great-Uncle Silas
++  settling
++  drifting
++  humming
++  sinking
++  sagging
++  snuffling
++end timer
++
++create Lottie
++  a person, proper, curious, honest
++  pronouns she
++  in the Nursery
++  mood nervous
++  states, reversible: wary, trusting
++  score came-to-look worth 10
++
++  Ten years old, all elbows, with cobwebs in her hair and her stockings round
++  her ankles.
++
++  on every turn while Lottie is not here and one chance in 8
++    select cycling
++      move Lottie to the Linen Room
++    or
++      move Lottie to the Attic
++    or
++      move Lottie to the Nursery
++    end select
++    phrase lottie-appears when Lottie is here
++  end on
++
++  on the player showing the white card
++    phrase lottie-reads-card
++    then asks will-you-look
++  end on
++
++create Mrs Pell aka Pell, cook
++  a person, proper, loyal, stubborn
++  pronouns she
++  in the Kitchen
++  mood calm
++  temperament duty over love
++  never breaks a promise
++  score heard-out worth 10
++
++  Small, square and starched, with a spoon in her apron pocket like a sidearm.
++
++  goal back-to-work, medium
++    active when the bronze gong is answered
++    move to the Kitchen
++  end goal
++
++create Perry Quill aka Perry, Quill, lodger
++  a person, proper, curious
++  pronouns thon
++  in the Perry's Room
++  mood content
++
++  A thin person of no particular age in a velvet jacket, with a pencil behind
++  each ear. {capitalize pronoun:subject Perry} sets the crossword for a London newspaper.
++
++define greetings for Mr Tansley
++  first time: phrase tansley-greets
++  on return: phrase tansley-again
++end greetings
++
++define topics for Mr Tansley
++  about "the rules", "rules", "the game", "the hunt", "envelope", "treasure", "rhymes", "cards": phrase tansley-rules
++  about "the will", "fortune", "the money", "the house", "inheritance": phrase tansley-will
++  about "ida", "aunt ida": phrase tansley-ida
++  about "bertram", "cousin bertram": phrase tansley-bertram
++  about "silas", "great-uncle silas": phrase tansley-silas
++  about "mrs pell", "pell": phrase tansley-pell
++  about "lottie": phrase tansley-lottie
++  about "perry", "perry quill": phrase tansley-perry
++  about "the gong", "gong", "abroad": phrase tansley-gong
++end topics
++
++define greetings for Cousin Bertram
++  first time: phrase bertram-greets
++  on return: phrase bertram-again
++  asked many times: phrase bertram-pestered
++end greetings
++
++define topics for Cousin Bertram
++  about "the boathouse", "boathouse", "the lookout", "lookout", "the attic", "attic", "the cellar", "cellar", "a clue", "clue", "hiding place", "the hiding place", "treasure":
++    refuse when Cousin Bertram is digging: bertram-busy
++    refuse when Cousin Bertram is returning: bertram-busy
++    change Cousin Bertram to digging
++    phrase bertram-hurries-off
++  about "medals", "the medals", "medal", "rowing", "the medal board", "cups", "regatta": phrase bertram-boasts
++  about "the hardest medal", "smallest medal", "the smallest medal", "key", "the key": phrase bertram-hardest
++  about "the trunk", "trunk", "cabin trunk": phrase bertram-trunk
++  about "the red card", "red card", "the card", "cheating", "theft":
++    phrase bertram-cracks when Cousin Bertram is breaking
++    phrase bertram-red when Cousin Bertram is not breaking
++  about "the receipts", "receipts", "doctor", "the doctor", "dr hallam", "bills":
++    change the receipts to admitted when the receipts are read
++    phrase bertram-owns-up when the receipts are admitted
++    phrase bertram-what-doctor when the receipts are folded
++  about "ida", "aunt ida": phrase bertram-ida
++  about "silas", "great-uncle silas": phrase bertram-silas
++  about "lottie": phrase bertram-lottie
++  about "mrs pell", "pell": phrase bertram-pell
++  about "me", "win", "croquet": phrase bertram-win
++end topics
++
++define greetings for Great-Uncle Silas
++  first time:
++    phrase silas-greets
++    then asks your-name
++  on return: phrase silas-again
++  on return, after a while:
++    phrase silas-who-are-you
++    then asks your-name
++end greetings
++
++define exchange your-name for Great-Uncle Silas
++  answer "win", "winifred", "winifred ashby", "win ashby", "i am win":
++    phrase silas-oh-win
++  answer "bertram", "lottie", "ida":
++    phrase silas-not-you
++  on leaving:
++    phrase silas-name-later
++end exchange
++
++define topics for Great-Uncle Silas
++  about "dinner", "tea", "lunch":
++    phrase silas-you-just-asked when dinner is fresh
++    phrase silas-dinner when dinner is not fresh
++  about "the light", "light", "lighthouse", "the lighthouse", "marram light", "ships":
++    phrase silas-light-after when the yellow card is not puzzling
++    phrase silas-light-before when the yellow card is puzzling
++  about "abroad", "valparaiso", "gong", "the gong", "scrapbook", "ida abroad":
++    phrase silas-abroad-after when the yellow card is not puzzling
++    phrase silas-abroad-before when the yellow card is puzzling
++  about "ida", "aunt ida": phrase silas-ida
++  about "bertram": phrase silas-bertram
++  about "lottie": phrase silas-lottie
++  about "mrs pell", "pell": phrase silas-pell
++  about "thomas": phrase silas-thomas
++  about "me", "win", "croquet": phrase silas-win
++  about "memory", "forgetting", "remembering": phrase silas-memory
++  about "the doctor", "doctor": phrase silas-doctor
++end topics
++
++define greetings for Lottie
++  first time: phrase lottie-first
++  on return: phrase lottie-again
++end greetings
++
++define topics for Lottie
++  about "hiding places", "hiding place", "hiding places in the house", "secret", "secrets", "the lookout", "lookout", "the secret":
++    phrase lottie-told when Lottie is trusting
++    phrase lottie-asks-secret when Lottie is wary
++    then asks can-you-keep-a-secret
++  about "hiding", "why you hide", "hide and seek", "why she hides", "herself", "white card", "the white card":
++    change the white card to understood when the white card is puzzling
++    phrase lottie-why
++    then asks will-you-look
++  about "bertram", "cousin bertram": phrase lottie-bertram
++  about "medals", "the medals": phrase lottie-medals
++  about "silas", "great-uncle silas": phrase lottie-silas
++  about "mrs pell", "pell": phrase lottie-pell
++  about "perry": phrase lottie-perry
++  about "ida", "aunt ida": phrase lottie-ida
++end topics
++
++define exchange can-you-keep-a-secret for Lottie
++  answer "yes", "aye", "i can", "i promise":
++    change Lottie to trusting
++    change the loose board to pointed-out when the loose board is ordinary
++    phrase lottie-tells
++  answer "no", "not really":
++    phrase lottie-sulks
++  on leaving:
++    phrase lottie-calls-after
++end exchange
++
++define exchange will-you-look for Lottie
++  answer "yes", "aye", "always", "i would", "i promise":
++    award came-to-look
++    phrase lottie-believes
++  answer "no", "not really":
++    phrase lottie-shrugs
++end exchange
++
++define greetings for Mrs Pell
++  first time: phrase pell-first
++  on return: phrase pell-again
++end greetings
++
++define condition gong-answered: the bronze gong is answered
++
++define topics for Mrs Pell
++  about "the white door", "ida's door", "miss ida's door", "her door", "ida's room", "the key", "key", "house key":
++    refuse when not gong-answered: pell-keeps-the-rule
++    phrase pell-door-open
++  about "answers", "the answers", "rhymes", "the hunt", "cards", "the game":
++    refuse when not gong-answered: pell-keeps-the-rule
++    phrase pell-answers
++  about "the gong", "gong", "abroad": phrase pell-gong
++  about "ida", "aunt ida": phrase pell-ida
++  about "bertram", "cousin bertram": phrase pell-bertram
++  about "silas", "great-uncle silas": phrase pell-silas
++  about "lottie": phrase pell-lottie
++  about "perry": phrase pell-perry
++  about "me", "win", "croquet":
++    change the grey card to understood when the grey card is puzzling
++    phrase pell-croquet
++end topics
++
++define conversation a-place-for-thomas for Mrs Pell, passive
++  about "the table", "table", "the extra place", "extra place", "place", "seventh place", "the napkin", "napkin", "thomas", "the boat"
++  beat:
++    phrase pell-thomas-one
++  beat:
++    phrase pell-thomas-two
++  on parting:
++    phrase pell-thomas-parting
++  on resuming:
++    phrase pell-thomas-resuming
++  conclusion:
++    phrase pell-thomas-end
++    change the green card to understood when the green card is puzzling
++    award heard-out
++end conversation
++
++define greetings for Perry Quill
++  first time: phrase perry-greets
++  on return: phrase perry-again
++end greetings
++
++define topics for Perry Quill
++  about "thon", "pronoun", "dictionary", "the dictionary", "word": phrase perry-thon
++  about "ida", "aunt ida": phrase perry-ida
++  about "puzzles", "crossword", "crosswords", "rhymes", "the hunt": phrase perry-puzzles
++  about "the gong", "gong", "abroad": phrase perry-gong
++  about "the hatbox", "hatbox", "snapshots", "photographs", "happiest": phrase perry-hatbox
++  about "bertram", "cousin bertram": phrase perry-bertram
++  about "lottie": phrase perry-lottie
++  about "silas", "great-uncle silas": phrase perry-silas
++  about "mrs pell", "pell": phrase perry-pell
++end topics
++
++:::: words.chord
++define phrases en-US
++  rank-tolerable:
++    Somewhere overhead a picture settles straighter on its nail.
++  rank-after-all:
++    The whole house seems to let its breath out.
++
++  card-stays-pinned:
++    The clip has closed on it, and it will stay where it belongs.
++  only-a-guess:
++    You could make a guess. But Ida despised a guess, and her clips do not close
++    for guessers. You had better know who this is about, and why.
++  clip-gapes:
++    You know what the rhyme means, and this is not the face for it. The clip will
++    not close, and the card slides back into your hand.
++  clip-closes:
++    The clip closes on {the card} with a small, satisfied click.
++  only-rhymes-pin:
++    The clips were made for Ida's rhymes, and for nothing else.
++  house-is-yours:
++    The last clip closes. Behind the row of frames something heavy lets go, and the
++    whole panel swings out like a page.
++
++    There is no gold. There is a deed, and a letter. "To whoever took the trouble,"
++    it says. "The house, the pier shares, and the good umbrella. I leave it all to
++    the one who knows them, because it comes with them, and they are to stay as long as
++    they like. Nobody is to be asked when they are leaving. That includes you, Win."
++
++    When you turn round they are all there on the landing: Bertram pretending he
++    was passing, Silas awake, Lottie not hiding at all. Mrs Pell wipes her hands. "Well,
++    miss," she says. "That's seven for dinner."
++
++  envelope-opens:
++    The seal cracks like a biscuit. Inside are a letter and a white card. All over
++    the house, you can hear other envelopes being opened.
++
++  gong-right:
++    The last stroke dies away. Mrs Pell comes through from the kitchen, wiping her hands
++    and counting under her breath. "Four," she says. "Lisbon, Bergen, Smyrna,
++    Valparaiso. She said nobody would find the fourth without being kind to
++    somebody." She takes a yellow card from her apron and puts it in your hand. "And her
++    door's open now. I'm to say you may."
++  gong-wrong:
++    The hum dies away. Mrs Pell's voice comes from the kitchen, patient as a clock.
++    "That's not it, miss. You start again when you're ready."
++  stroke-one:
++    You swing the padded stick. ONE. The umbrellas shiver in their stand.
++  stroke-two:
++    TWO. The sound goes up the stairs and looks into the bedrooms.
++  stroke-three:
++    THREE. Somewhere overhead a small person giggles.
++  stroke-four:
++    FOUR. You feel it in your back teeth.
++  stroke-more:
++    Again. The whole house is humming now, and not altogether kindly.
++  does-not-ring:
++    That would make a poor sort of noise.
++
++  wrist-slapped:
++    "Ah-ah." Bertram slaps your wrist, quite lightly. "Look with the eyes, Win. Those are
++    irreplaceable."
++  forty-boards:
++    There are forty boards and they all look nailed down. You would need to be told which.
++  hatbox-holds:
++    The lid will not shift. The brass wheels do not agree with it.
++  hatbox-opens:
++    The lid comes up on a breath of violets. In a nest of tissue lies one grey card.
++  dial-clicks:
++    The wheels click round, and nothing else happens.
++  dial-falls:
++    The wheels click round, and under the pasteboard something falls softly into place.
++
++  tansley-greets:
++    "Miss Ashby. You are the last, and she said you would be." He squares his papers. "Do ask me
++    about the rules."
++  tansley-again:
++    "Miss Ashby." He makes a small tick on a list.
++  tansley-rules:
++    "Five rhymes, each on a coloured card, and each a portrait of one of the family. You PIN each
++    card UNDER its frame, upstairs. She was very firm that one must know, and not guess."
++  tansley-will:
++    "Everything goes to whoever completes the hunt. The house, chiefly. She did not tell me what I
++    should do if nobody did. I believe she thought that unlikely."
++  tansley-ida:
++    "She paid my fee in five-shilling pieces and one of them was chocolate."
++  tansley-bertram:
++    "Mr Bertram was first through the door this morning. He was also, I think, in my papers." He
++    moves his papers an inch.
++  tansley-silas:
++    "Your great-uncle was in Government service, I understand. Something at night."
++  tansley-pell:
++    "Mrs Pell has instructions. I should not try to get round her. I tried."
++  tansley-lottie:
++    "The child has been under this table for an hour today. One pretends not to notice."
++  tansley-perry:
++    "A lodger. Thon has asked me to say 'thon', and I find one gets used to it by the second day."
++  tansley-gong:
++    "Once for each country she lived in. I believe there is a scrapbook. I also believe it is not
++    complete."
++
++  bertram-greets:
++    "Win! They let you out." He shows you all his teeth. "Come to watch? I've practically won. If you hear
++    of any good hiding places, you'll tell your old cousin, won't you?"
++  bertram-again:
++    "Still at it, old thing?"
++  bertram-pestered:
++    "Win, I am trying to think, and you know what that costs me."
++  bertram-busy:
++    "Can't stop. Private business."
++  bertram-hurries-off:
++    You watch it go in at one ear. "Is that so," says Bertram, very carelessly. "The boathouse, eh? It's always the
++    boathouse." You had not said it was. He strolls to the door, and then you hear him run.
++  bertram-digs:
++    Bertram takes a spade to the boathouse floor, whistling.
++  bertram-back:
++    Bertram stamps in, sandy to the knees. "Nothing there," he says. "Not that I looked."
++  bertram-hardest:
++    "The little one in the corner? Hardest of the lot to come by. Wouldn't part with it." He shifts so that you
++    cannot see it.
++  bertram-trunk:
++    "My trunk? Shirts. Only shirts. Why, who's been asking?"
++  bertram-red:
++    "Red card? Never saw a red card." He goes about that colour himself.
++  bertram-cracks:
++    "Oh, all right. I took it. It was in the solicitor's papers, and it had my name all over it."
++  bertram-caught:
++    He looks at the red card and then at the carpet. "I took it out of Tansley's papers," he says at last. "It was
++    about me. I didn't want everyone reading it. The cups are one thing, Win, but not the other."
++  bertram-what-doctor:
++    "Doctor? Never been ill in my life." He has gone a little pink.
++  bertram-owns-up:
++    "You've seen those." He looks properly caught, for once. "Silas thinks the doctor just likes him. You won't tell
++    him, will you? A chap has a reputation." After a moment he adds, "I never won the 1909. I held the coats."
++  bertram-ida:
++    "Adored me," says Bertram. "Hid it well."
++  bertram-silas:
++    "Asleep, mostly. Wouldn't bother him about anything. Specially not about money."
++  bertram-lottie:
++    "Small. Sticky. Always behind something."
++  bertram-pell:
++    "Makes a very fair kipper. Can't count, though. Always lays one too many."
++  bertram-win:
++    "You? She couldn't stand you, old thing. Something about croquet. Ask the cook."
++
++  silas-snores:
++    Great-Uncle Silas answers with a long, comfortable snore. You could WAKE him.
++  silas-already-told:
++    "My trimmer," he says, and pats it, and pats your hand. "Every night at two."
++  silas-remembers:
++    He takes the trimmer, and his fingers go straight to the holes. He sits up. It is like seeing a lamp lit
++    in an empty house.
++
++    "Trim at dusk, trim at two," says Silas. "Thirty-one years I had the Marram Light. Slept all day and
++    sat up all night so that other people needn't. The winter of ninety-nine I had it alone, because Ida had gone to live
++    in Valparaiso, and I wrote to her every week. She cut that page out of her book. She'd been unhappy
++    there, and she said that was nobody's business but her brother's."
++
++    He pats his waistcoat and finds a green card. "She gave me this to mind. I said I'd forget, and she said
++    that was why."
++  silas-very-nice:
++    "Very nice," says Silas kindly, holding it the wrong way up. "Was it mine?"
++  silas-wakes:
++    You touch his sleeve. He opens one eye, then the other. "I was only listening," he says.
++  silas-was-awake:
++    "I am awake," says Silas. "This is what it looks like."
++  silas-nods-off:
++    Silas's chin sinks into his cardigan. He is asleep.
++  silas-stirs:
++    Silas wakes with a snort and looks round to see who did it.
++  silas-greets:
++    "Hello, my dear. I'm to be civil to everybody today. Things go out of my head, you know, if they're not kept in
++    front of it. Who are you?"
++  silas-again:
++    "Ah, Win. Come and sit in the warm."
++  silas-who-are-you:
++    He gives you a sweet, blank smile. "It's gone, my dear. It does, when people are away a while. Who are you?"
++  silas-oh-win:
++    "Win! Of course you are. The one with the opinions."
++  silas-not-you:
++    He considers you. "No," he says. "I don't think you are."
++  silas-name-later:
++    "Never mind," he calls. "Tell me next time."
++  silas-you-just-asked:
++    "You asked me that just now," says Silas. "Even I know that."
++  silas-dinner:
++    "Is it dinner? I hope it's kippers. There's always a chair for everyone, and one over."
++  silas-light-before:
++    He frowns at the sea. "There was a light. I used to have something in my hand." He looks at his hand. "No. It's gone."
++  silas-light-after:
++    "Trim at dusk, trim at two. A thousand ships, and not one of them ever knew my name. That's how you know
++    you've done it right."
++  silas-abroad-before:
++    "Ida? Oh, she was always off. I used to write to her. Now where was it I wrote to?" It will not come.
++  silas-abroad-after:
++    "Valparaiso," says Silas at once. "That's the one she cut out."
++  silas-ida:
++    "My little sister," he says. "She cheats, you know. At everything. You have to say so or she's no fun."
++  silas-bertram:
++    "Good boy. Shy." You are fairly sure he means somebody else.
++  silas-lottie:
++    "Is she lost? She isn't lost. She's behind the geraniums, or she was on Tuesday."
++  silas-pell:
++    "She lost her boy. You never want to ask why there's a chair too many. Or perhaps you do. Nobody has."
++  silas-thomas:
++    "I had the light lit," says Silas. "It wasn't the light. I'd like her to know it was lit."
++  silas-win:
++    "Win told her she'd moved the ball. In front of the vicar!" He wheezes with joy. "And so she had."
++  silas-memory:
++    "Oh, it's a sieve. The big stones stay in. If I'm shown a big stone, I know it."
++  silas-doctor:
++    "Charming man. Comes every week and never sends a bill. I think he likes the company."
++
++  lottie-appears:
++    Lottie comes out of somewhere you would have sworn was empty.
++  lottie-first:
++    She looks you over from behind her own knees. "You're the one Aunt Ida didn't like. I'm not supposed to tell anyone
++    the hiding places."
++  lottie-again:
++    "It's you!" says Lottie. "I knew it was. I know everybody's feet."
++  lottie-asks-secret:
++    Lottie looks at the door, and then under it. "Can you keep a secret?"
++  lottie-told:
++    "The third board from the window, in the Lookout," Lottie whispers. "I told you."
++  lottie-tells:
++    She puts her mouth right against your ear. "In the Lookout, third board from the window, there's no nails. Aunt Ida put
++    Uncle Silas's scissors in it. She said they were what he was made of."
++  lottie-sulks:
++    "Then I shan't tell you," says Lottie, and folds up like a deckchair. "Ask me again when you can."
++  lottie-calls-after:
++    "I didn't say it yet!" Lottie calls after you.
++  lottie-why:
++    Lottie picks at her stocking. "I was hiding at the station, and Mother got on the train. She thought I was with Nurse. I was
++    very good at it. I was there till it got dark." She shrugs. "So now I practise. In case somebody comes to look.
++    If I was hiding, would you come?"
++  lottie-reads-card:
++    Lottie reads the white card twice. "That's rude," she says, "it's about someone's private business." Then, very low: "If I
++    was hiding, would you come?"
++  lottie-believes:
++    Lottie gives this some thought. Then she leans on you, all at once, like a dropped coat.
++  lottie-shrugs:
++    "That's all right," says Lottie. "People don't, mostly."
++  lottie-bertram:
++    "He goes wherever he thinks there's a clue. I told him the cellar and he dug it ALL up. You could tell him anything."
++  lottie-medals:
++    "There's ten medals and one of them isn't," says Lottie. "I'm not saying which. It's the littlest."
++  lottie-silas:
++    "He's nice. He forgets who I am, but he always asks, and most people don't."
++  lottie-pell:
++    "She lets me fold the napkins. Not the boat one. She does the boat one."
++  lottie-perry:
++    "Thon let me put a rude word in a crossword and it went in the newspaper."
++  lottie-ida:
++    "She could always find me," says Lottie. "Always."
++
++  pell-first:
++    "Miss Winifred. You'll be wanting tea, and you'll be wanting it to be answers." She gives you a look. "It's tea."
++  pell-again:
++    "Mind the floor, miss, it's wet."
++  pell-keeps-the-rule:
++    "I gave Miss Ida my word," says Mrs Pell. "Nothing about that until the gong's been rung as it should be. You may ask me ever so
++    nicely, and it'll still be my word."
++  pell-door-open:
++    "It's open, miss. I aired it on Tuesday. She'd have hated it stuffy."
++  pell-answers:
++    "You don't want the answers off me," she says. "But if there's one you can't place, look in the last glass."
++  pell-gong:
++    "One for each place she lived. Then stop, and I'll count it. She made me learn the number and not the reason."
++  pell-ida:
++    "Thirty years, and she never once said please, and never once forgot my birthday."
++  pell-bertram:
++    "Mr Bertram's all front, like a shop. There's someone in the back, mind. You'd have to go in."
++  pell-silas:
++    "He minds his manners and forgets his dinner. He was somebody, miss. He was somebody every night for thirty years."
++  pell-lottie:
++    "I leave a bun on the linen shelf of an evening. In the morning there's no bun. We don't discuss it."
++  pell-perry:
++    "Pays on the nail and washes thons own cup. I'll call thon the King of Siam for that."
++  pell-croquet:
++    Mrs Pell puts down her spoon. "You were six, and you told her to her face she'd moved the ball. Well, she had. She couldn't look at you for
++    years after. It wasn't that she didn't like you, miss. You'd caught her, and she minded that you were right."
++  pell-thomas-one:
++    "There's seven laid," says Mrs Pell, "because there's seven." She wipes a clean plate. "You can count,
++    then. Most don't."
++  pell-thomas-two:
++    "My Thomas went out on the Provider for the herring in 1911, and she never came in. He was nineteen. He'd said he'd be back
++    for his dinner."
++  pell-thomas-parting:
++    "Another time, then," says Mrs Pell, to the plate.
++  pell-thomas-resuming:
++    "I was telling you," says Mrs Pell.
++  pell-thomas-end:
++    "So I lay it. Miss Ida never said a word. She only counted seven chairs, the first night, and sent for another fork." She
++    puts the plate away. "The boat's for him to laugh at. He always said I folded like a landsman."
++
++  perry-greets:
++    "Do come in, mind the acrosses. Perry Quill. If you need a word for me it's 'thon'. It's in the dictionary, so
++    there's no use being brave about it."
++  perry-again:
++    "Ah. Seven letters, a welcome interruption."
++  perry-thon:
++    "That one and the other, run together. Some lawyer made it up for people one didn't care to guess about.
++    I find I don't care to be guessed about."
++  perry-ida:
++    "The best mind in Marram Bay, and she used it to lose me at rummy. She liked a word that people read too quickly."
++  perry-puzzles:
++    "Ida never lied in a clue. She let you do it. If it says 'know', she meant know. If there are five frames, count five
++    faces."
++  perry-gong:
++    "'Lived', it says, not 'went'. A fortnight isn't living. And a book with a page cut out is a clue with its hat on."
++  perry-hatbox:
++    "People pose when they are being looked at. If you wanted the summer she was happiest, I should look for the picture she
++    isn't in."
++  perry-bertram:
++    "He asked me to do his rhyme for him. I said, which rhyme? He said, no rhyme."
++  perry-lottie:
++    "Lives in my wardrobe on Thursdays. I put a cushion in."
++  perry-silas:
++    "He told me a whole night's weather once, hour by hour, from 1897. Then he asked if I was the piano tuner."
++  perry-pell:
++    "Count the plates," says Perry. "I did, my first night, and I've never known how to ask."
+--- compiler
+people.chord:93:26 error [parse.head-gerund] [people.chord] Expected one action word after the comma, not `giving the wick trimmer`. List the actions with commas: `showing, giving, the, wick, trimmer`.
+people.chord:94:5 error [parse.unknown-statement] [people.chord] Unknown statement `Great-Uncle` in `on` block.
+people.chord:103:5 error [parse.unknown-statement] [people.chord] Unknown statement `Great-Uncle` in `on` block.
+people.chord:159:5 error [parse.then-context] [people.chord] `then asks`/`then invites` belongs to conversation rows — topic, greetings, exchange, and initiative bodies only.
+people.chord:223:55 error [parse.predicate] [people.chord] Unknown predicate `are` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.
+people.chord:224:46 error [parse.predicate] [people.chord] Unknown predicate `are` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.
+people.chord:225:50 error [parse.predicate] [people.chord] Unknown predicate `are` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.
+people.chord:93:26 error [analysis.import-fragment-content] [people.chord] This import's fragment did not parse into complete declarations.
+hunt.chord:259:51 error [parse.predicate] [hunt.chord] Unknown predicate `are` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.
+hunt.chord:335:23 error [parse.states] [hunt.chord] Expected a comma-separated list of state names.
+hunt.chord:335:29 error [parse.states] [hunt.chord] Expected a comma-separated list of state names.
+hunt.chord:335:35 error [parse.states] [hunt.chord] Expected a comma-separated list of state names.
+hunt.chord:335:41 error [parse.states] [hunt.chord] Expected a comma-separated list of state names.
+hunt.chord:335:47 error [parse.states] [hunt.chord] Expected a comma-separated list of state names.
+hunt.chord:259:51 error [analysis.import-fragment-content] [hunt.chord] This import's fragment did not parse into complete declarations.
+people.chord:86:3 error [analysis.duplicate-phrase] Phrase `great-uncle-silas.present` is declared twice in en-US.
+e002-paper-trail-of-aunt-ida.story:14:5 error [analysis.rank-above-max] Rank "Niece After All" sits at 100, above the 40 points this story declares — no player could reach it.
+people.chord:102:17 error [analysis.duplicate-clause] A `on showing` clause is already declared on great-uncle silas at line 93 — a second one would silently mask it. Merge the bodies (or split intercept/react across `on`/`after`).
+hunt.chord:259:51 error [analysis.unknown-condition] `are` is not a declared condition or story state.
+people.chord:193:9 error [analysis.duplicate-topic] "rules" is already declared in this table (line 193) — aliases included, a topic answers in one place.
+people.chord:201:9 error [analysis.duplicate-topic] "gong" is already declared in this table (line 201) — aliases included, a topic answers in one place.
+people.chord:211:9 error [analysis.duplicate-topic] "boathouse" is already declared in this table (line 211) — aliases included, a topic answers in one place.
+people.chord:211:9 error [analysis.duplicate-topic] "lookout" is already declared in this table (line 211) — aliases included, a topic answers in one place.
+people.chord:211:9 error [analysis.duplicate-topic] "attic" is already declared in this table (line 211) — aliases included, a topic answers in one place.
+people.chord:211:9 error [analysis.duplicate-topic] "cellar" is already declared in this table (line 211) — aliases included, a topic answers in one place.
+people.chord:211:9 error [analysis.duplicate-topic] "clue" is already declared in this table (line 211) — aliases included, a topic answers in one place.
+people.chord:211:9 error [analysis.duplicate-topic] "the hiding place" is already declared in this table (line 211) — aliases included, a topic answers in one place.
+people.chord:216:9 error [analysis.duplicate-topic] "the medals" is already declared in this table (line 216) — aliases included, a topic answers in one place.
+people.chord:217:9 error [analysis.duplicate-topic] "the smallest medal" is already declared in this table (line 217) — aliases included, a topic answers in one place.
+people.chord:217:9 error [analysis.duplicate-topic] "the key" is already declared in this table (line 217) — aliases included, a topic answers in one place.
+people.chord:218:9 error [analysis.duplicate-topic] "trunk" is already declared in this table (line 218) — aliases included, a topic answers in one place.
+people.chord:219:9 error [analysis.duplicate-topic] "red card" is already declared in this table (line 219) — aliases included, a topic answers in one place.
+people.chord:222:9 error [analysis.duplicate-topic] "receipts" is already declared in this table (line 222) — aliases included, a topic answers in one place.
+people.chord:222:9 error [analysis.duplicate-topic] "the doctor" is already declared in this table (line 222) — aliases included, a topic answers in one place.
+people.chord:256:9 error [analysis.duplicate-topic] "light" is already declared in this table (line 256) — aliases included, a topic answers in one place.
+people.chord:256:9 error [analysis.duplicate-topic] "the lighthouse" is already declared in this table (line 256) — aliases included, a topic answers in one place.
+people.chord:259:9 error [analysis.duplicate-topic] "the gong" is already declared in this table (line 259) — aliases included, a topic answers in one place.
+people.chord:269:9 error [analysis.duplicate-topic] "doctor" is already declared in this table (line 269) — aliases included, a topic answers in one place.
+people.chord:278:9 error [analysis.duplicate-topic] "lookout" is already declared in this table (line 278) — aliases included, a topic answers in one place.
+people.chord:278:9 error [analysis.duplicate-topic] "the secret" is already declared in this table (line 278) — aliases included, a topic answers in one place.
+people.chord:282:9 error [analysis.duplicate-topic] "the white card" is already declared in this table (line 282) — aliases included, a topic answers in one place.
+people.chord:287:9 error [analysis.duplicate-topic] "the medals" is already declared in this table (line 287) — aliases included, a topic answers in one place.
+people.chord:321:9 error [analysis.duplicate-topic] "key" is already declared in this table (line 321) — aliases included, a topic answers in one place.
+people.chord:324:9 error [analysis.duplicate-topic] "the answers" is already declared in this table (line 324) — aliases included, a topic answers in one place.
+people.chord:327:9 error [analysis.duplicate-topic] "gong" is already declared in this table (line 327) — aliases included, a topic answers in one place.
+people.chord:360:9 error [analysis.duplicate-topic] "the dictionary" is already declared in this table (line 360) — aliases included, a topic answers in one place.
+people.chord:363:9 error [analysis.duplicate-topic] "gong" is already declared in this table (line 363) — aliases included, a topic answers in one place.
+people.chord:364:9 error [analysis.duplicate-topic] "hatbox" is already declared in this table (line 364) — aliases included, a topic answers in one place.
+hunt.chord:194:1 error [analysis.repeats-standard-grammar] `hit :target` is already the standard `attacking` grammar, so this action would take that command from it. To give a thing its own response, write `on the player attacking` in that thing's block or its trait's. To add new wording, use `extend action attacking`. To replace the standard action, first remove its shape with `remove from action attacking`.
+house.chord:232:21 error [analysis.setting-names-no-entity] `house key` (config `key`) names no entity.
+hunt.chord:68:3 error [analysis.trait-not-declared] Trait `in silas` is not declared (`define trait in silas`) and is not a v1 adjective.
+hunt.chord:78:3 error [analysis.trait-not-declared] Trait `in mrs pell` is not declared (`define trait in mrs pell`) and is not a v1 adjective.
+hunt.chord:143:3 error [analysis.trait-not-declared] Trait `in mr tansley` is not declared (`define trait in mr tansley`) and is not a v1 adjective.
+hunt.chord:333:31 error [analysis.settable-states] `settable` needs the values to set `brass dial` to — add a `states, reversible: <first>, <second>, …` line to its block.
+compose: e002-paper-trail-of-aunt-ida.story failed the load-time gates (54 error(s))
+
+=== compile 3 — exit 1
+--- changed
+@@ -536,3 +536,2 @@
+   a thing, singular, readable, rhyme with portrait the black frame
+-  in Silas
+ 
+@@ -546,3 +545,2 @@
+   a thing, singular, readable, rhyme with portrait the brass frame
+-  in Mrs Pell
+ 
+@@ -611,3 +609,2 @@
+   a container, singular, openable, starts closed
+-  in Mr Tansley
+ 
+@@ -651,3 +648,3 @@
+ define trait ringable
+-  on the player ringing
++  on the player ringing, attacking
+     raise the gong's strokes by 1
+@@ -664,4 +661,4 @@
+   grammar
+-    ring or sound or strike or beat or hit the target
+-    ring or sound or strike or beat or hit the target once
++    ring or sound or beat the target
++    ring or sound or beat the target once
+   the target must be reachable
+@@ -688,2 +685,7 @@
+ 
++create the house key
++  a thing, singular
++
++  A plain steel key on a loop of kitchen string.
++
+ create the medal board aka board, medals, baize, baize board
+@@ -727,3 +729,3 @@
+   after the player examining
+-    change the receipts to read when the receipts are folded
++    change the receipts to read when the receipts is folded
+     change the red card to understood when the red card is puzzling
+@@ -792,3 +794,3 @@
+   on the player opening
+-    the brass dial must be 1919: hatbox-holds
++    the brass dial must be aligned: hatbox-holds
+   end on
+@@ -801,5 +803,5 @@
+ create the brass dial aka dial, figures
+-  a thing, singular, scenery, settable
++  a thing, singular, scenery
+   in the Dressing Room
+-  states, reversible: 1900, 1888, 1896, 1904, 1919
++  states, reversible: astray, aligned
+ 
+@@ -807,7 +809,19 @@
+ 
+-  after the player setting
+-    phrase dial-clicks when the brass dial is not 1919
+-    phrase dial-falls when the brass dial is 1919
+-  end after
++define action dialling-right while the player is in the Dressing Room
++  grammar
++    set [the] dial to 1919
++    turn [the] dial to 1919
++    dial 1919
++  change the brass dial to aligned
++  phrase dial-falls
+ 
++define action dialling-wrong while the player is in the Dressing Room
++  grammar
++    set [the] dial to the figures
++    turn [the] dial to the figures
++    dial the figures
++  the figures takes the rest of the line
++  change the brass dial to astray
++  phrase dial-clicks
++
+ :::: people.chord
+@@ -829,2 +843,3 @@
+   answers honestly
++  carries the envelope
+ 
+@@ -891,2 +906,3 @@
+   score light-kept worth 5
++  carries the green card
+ 
+@@ -895,5 +911,2 @@
+ 
+-  phrase present while Great-Uncle Silas is awake:
+-    Great-Uncle Silas is in the basket chair, awake, more or less.
+-
+   phrase present while Great-Uncle Silas is napping:
+@@ -905,4 +918,4 @@
+ 
+-  on the player showing, giving the wick trimmer
+-    Great-Uncle Silas must be awake: silas-snores
++  on the player showing the wick trimmer
++    refuse when Great-Uncle Silas is napping: silas-snores
+     the yellow card must be puzzling: silas-already-told
+@@ -914,4 +927,4 @@
+ 
+-  on the player showing, giving
+-    Great-Uncle Silas must be awake: silas-snores
++  on the player giving
++    refuse when Great-Uncle Silas is napping: silas-snores
+     refuse silas-very-nice
+@@ -971,3 +984,2 @@
+     phrase lottie-reads-card
+-    then asks will-you-look
+   end on
+@@ -982,2 +994,4 @@
+   score heard-out worth 10
++  carries the yellow card
++  carries the house key
+ 
+@@ -1005,4 +1019,4 @@
+ define topics for Mr Tansley
+-  about "the rules", "rules", "the game", "the hunt", "envelope", "treasure", "rhymes", "cards": phrase tansley-rules
+-  about "the will", "fortune", "the money", "the house", "inheritance": phrase tansley-will
++  about "rules", "game", "hunt", "envelope", "treasure", "rhymes", "cards": phrase tansley-rules
++  about "will", "fortune", "money", "house", "inheritance": phrase tansley-will
+   about "ida", "aunt ida": phrase tansley-ida
+@@ -1013,3 +1027,3 @@
+   about "perry", "perry quill": phrase tansley-perry
+-  about "the gong", "gong", "abroad": phrase tansley-gong
++  about "gong", "abroad": phrase tansley-gong
+ end topics
+@@ -1023,3 +1037,3 @@
+ define topics for Cousin Bertram
+-  about "the boathouse", "boathouse", "the lookout", "lookout", "the attic", "attic", "the cellar", "cellar", "a clue", "clue", "hiding place", "the hiding place", "treasure":
++  about "boathouse", "lookout", "attic", "cellar", "a clue", "clue", "hiding place", "treasure":
+     refuse when Cousin Bertram is digging: bertram-busy
+@@ -1028,12 +1042,12 @@
+     phrase bertram-hurries-off
+-  about "medals", "the medals", "medal", "rowing", "the medal board", "cups", "regatta": phrase bertram-boasts
+-  about "the hardest medal", "smallest medal", "the smallest medal", "key", "the key": phrase bertram-hardest
+-  about "the trunk", "trunk", "cabin trunk": phrase bertram-trunk
+-  about "the red card", "red card", "the card", "cheating", "theft":
++  about "medals", "medal", "rowing", "medal board", "cups", "regatta": phrase bertram-boasts
++  about "hardest medal", "smallest medal", "key": phrase bertram-hardest
++  about "trunk", "cabin trunk": phrase bertram-trunk
++  about "red card", "card", "cheating", "theft":
+     phrase bertram-cracks when Cousin Bertram is breaking
+     phrase bertram-red when Cousin Bertram is not breaking
+-  about "the receipts", "receipts", "doctor", "the doctor", "dr hallam", "bills":
+-    change the receipts to admitted when the receipts are read
+-    phrase bertram-owns-up when the receipts are admitted
+-    phrase bertram-what-doctor when the receipts are folded
++  about "receipts", "doctor", "dr hallam", "bills":
++    change the receipts to admitted when the receipts is read
++    phrase bertram-owns-up when the receipts is admitted
++    phrase bertram-what-doctor when the receipts is folded
+   about "ida", "aunt ida": phrase bertram-ida
+@@ -1068,6 +1082,6 @@
+     phrase silas-dinner when dinner is not fresh
+-  about "the light", "light", "lighthouse", "the lighthouse", "marram light", "ships":
++  about "light", "lighthouse", "marram light", "ships":
+     phrase silas-light-after when the yellow card is not puzzling
+     phrase silas-light-before when the yellow card is puzzling
+-  about "abroad", "valparaiso", "gong", "the gong", "scrapbook", "ida abroad":
++  about "abroad", "valparaiso", "gong", "scrapbook", "ida abroad":
+     phrase silas-abroad-after when the yellow card is not puzzling
+@@ -1081,3 +1095,3 @@
+   about "memory", "forgetting", "remembering": phrase silas-memory
+-  about "the doctor", "doctor": phrase silas-doctor
++  about "doctor": phrase silas-doctor
+ end topics
+@@ -1090,3 +1104,3 @@
+ define topics for Lottie
+-  about "hiding places", "hiding place", "hiding places in the house", "secret", "secrets", "the lookout", "lookout", "the secret":
++  about "hiding places", "hiding place", "hiding places in the house", "secret", "secrets", "lookout":
+     phrase lottie-told when Lottie is trusting
+@@ -1094,3 +1108,3 @@
+     then asks can-you-keep-a-secret
+-  about "hiding", "why you hide", "hide and seek", "why she hides", "herself", "white card", "the white card":
++  about "hiding", "why you hide", "hide and seek", "why she hides", "herself", "white card":
+     change the white card to understood when the white card is puzzling
+@@ -1099,3 +1113,3 @@
+   about "bertram", "cousin bertram": phrase lottie-bertram
+-  about "medals", "the medals": phrase lottie-medals
++  about "medals": phrase lottie-medals
+   about "silas", "great-uncle silas": phrase lottie-silas
+@@ -1133,9 +1147,9 @@
+ define topics for Mrs Pell
+-  about "the white door", "ida's door", "miss ida's door", "her door", "ida's room", "the key", "key", "house key":
++  about "white door", "ida's door", "miss ida's door", "her door", "ida's room", "key", "house key":
+     refuse when not gong-answered: pell-keeps-the-rule
+     phrase pell-door-open
+-  about "answers", "the answers", "rhymes", "the hunt", "cards", "the game":
++  about "answers", "rhymes", "hunt", "cards", "game":
+     refuse when not gong-answered: pell-keeps-the-rule
+     phrase pell-answers
+-  about "the gong", "gong", "abroad": phrase pell-gong
++  about "gong", "abroad": phrase pell-gong
+   about "ida", "aunt ida": phrase pell-ida
+@@ -1172,7 +1186,7 @@
+ define topics for Perry Quill
+-  about "thon", "pronoun", "dictionary", "the dictionary", "word": phrase perry-thon
++  about "thon", "pronoun", "dictionary", "word": phrase perry-thon
+   about "ida", "aunt ida": phrase perry-ida
+-  about "puzzles", "crossword", "crosswords", "rhymes", "the hunt": phrase perry-puzzles
+-  about "the gong", "gong", "abroad": phrase perry-gong
+-  about "the hatbox", "hatbox", "snapshots", "photographs", "happiest": phrase perry-hatbox
++  about "puzzles", "crossword", "crosswords", "rhymes", "hunt": phrase perry-puzzles
++  about "gong", "abroad": phrase perry-gong
++  about "hatbox", "snapshots", "photographs", "happiest": phrase perry-hatbox
+   about "bertram", "cousin bertram": phrase perry-bertram
+--- compiler
+hunt.chord:343:23 error [parse.action-pattern] [hunt.chord] Unexpected `1919` in a grammar pattern.
+hunt.chord:344:24 error [parse.action-pattern] [hunt.chord] Unexpected `1919` in a grammar pattern.
+hunt.chord:345:10 error [parse.action-pattern] [hunt.chord] Unexpected `1919` in a grammar pattern.
+hunt.chord:343:23 error [analysis.import-fragment-content] [hunt.chord] This import's fragment did not parse into complete declarations.
+e002-paper-trail-of-aunt-ida.story:14:5 error [analysis.rank-above-max] Rank "Niece After All" sits at 100, above the 40 points this story declares — no player could reach it.
+people.chord:211:9 error [analysis.duplicate-topic] "clue" is already declared in this table (line 211) — aliases included, a topic answers in one place.
+people.chord:216:79 error [analysis.missing-phrase] Phrase `bertram-boasts` is not declared in en-US — did you mean `bertram-greets`?.
+people.chord:225:5 error [analysis.phrase-overlap] `bertram-owns-up` (line 224) and `bertram-what-doctor` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+people.chord:280:5 error [analysis.phrase-overlap] `lottie-told` (line 279) and `lottie-asks-secret` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+people.chord:322:5 error [analysis.negated-requirement] State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.
+people.chord:325:5 error [analysis.negated-requirement] State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.
+compose: e002-paper-trail-of-aunt-ida.story failed the load-time gates (11 error(s))
+
+=== compile 4 — exit 1
+--- changed
+@@ -809,11 +809,3 @@
+ 
+-define action dialling-right while the player is in the Dressing Room
+-  grammar
+-    set [the] dial to 1919
+-    turn [the] dial to 1919
+-    dial 1919
+-  change the brass dial to aligned
+-  phrase dial-falls
+-
+-define action dialling-wrong while the player is in the Dressing Room
++define action dialling while the player is in the Dressing Room
+   grammar
+@@ -824,3 +816,5 @@
+   change the brass dial to astray
+-  phrase dial-clicks
++  change the brass dial to aligned when the figures is "1919"
++  phrase dial-clicks when the brass dial is astray
++  phrase dial-falls when the brass dial is aligned
+ 
+@@ -1037,3 +1031,3 @@
+ define topics for Cousin Bertram
+-  about "boathouse", "lookout", "attic", "cellar", "a clue", "clue", "hiding place", "treasure":
++  about "boathouse", "lookout", "attic", "cellar", "clue", "hiding place", "treasure":
+     refuse when Cousin Bertram is digging: bertram-busy
+@@ -1051,3 +1045,3 @@
+     phrase bertram-owns-up when the receipts is admitted
+-    phrase bertram-what-doctor when the receipts is folded
++    phrase bertram-what-doctor when not the receipts is admitted
+   about "ida", "aunt ida": phrase bertram-ida
+@@ -1106,3 +1100,3 @@
+     phrase lottie-told when Lottie is trusting
+-    phrase lottie-asks-secret when Lottie is wary
++    phrase lottie-asks-secret when not Lottie is trusting
+     then asks can-you-keep-a-secret
+@@ -1144,10 +1138,8 @@
+ 
+-define condition gong-answered: the bronze gong is answered
+-
+ define topics for Mrs Pell
+   about "white door", "ida's door", "miss ida's door", "her door", "ida's room", "key", "house key":
+-    refuse when not gong-answered: pell-keeps-the-rule
++    the bronze gong must be answered: pell-keeps-the-rule
+     phrase pell-door-open
+   about "answers", "rhymes", "hunt", "cards", "game":
+-    refuse when not gong-answered: pell-keeps-the-rule
++    the bronze gong must be answered: pell-keeps-the-rule
+     phrase pell-answers
+@@ -1517 +1509,11 @@
+     "Count the plates," says Perry. "I did, my first night, and I've never known how to ask."
++
++define phrase bertram-boasts, cycling
++  "Marram Regatta, 1910, and 1912, and all the rest. I was a sort of legend, you know. Ask anybody who's
++  dead."
++or
++  "People say it's all in the shoulders," says Bertram, turning sideways so that you can see his. "That little one
++  in the corner was the hardest of the lot."
++or
++  "The 1909," says Bertram, and for once does not go on.
++end phrase
+--- compiler
+e002-paper-trail-of-aunt-ida.story:14:5 error [analysis.rank-above-max] Rank "Niece After All" sits at 100, above the 40 points this story declares — no player could reach it.
+hunt.chord:348:41 warning [analysis.slot-shadows-entity] `figures` is a grammar slot here and also names the entity `brass dial` — the slot wins. Rename the slot, or refer to the entity by its full name.
+compose: e002-paper-trail-of-aunt-ida.story failed the load-time gates (1 error(s))
+
+=== compile 5 — exit 0
+--- changed
+@@ -13,4 +13,4 @@
+     rank "Distant Relation" at 0
+-    rank "Tolerable Niece" at 40 says rank-tolerable
+-    rank "Niece After All" at 100 says rank-after-all
++    rank "Tolerable Niece" at 20 says rank-tolerable
++    rank "Niece After All" at 40 says rank-after-all
+   prologue:
+@@ -811,8 +811,8 @@
+   grammar
+-    set [the] dial to the figures
+-    turn [the] dial to the figures
+-    dial the figures
+-  the figures takes the rest of the line
++    set [the] dial to the number
++    turn [the] dial to the number
++    dial the number
++  the number takes the rest of the line
+   change the brass dial to astray
+-  change the brass dial to aligned when the figures is "1919"
++  change the brass dial to aligned when the number is "1919"
+   phrase dial-clicks when the brass dial is astray
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)
+
+=== compile 6 — exit 1
+--- changed
+@@ -133,2 +133,7 @@
+ 
++  after the player entering, once
++    Mr Tansley gives the envelope to the player
++    phrase tansley-hands-over
++  end after
++
+ create the books aka shelves, long table
+@@ -515,3 +520,3 @@
+ create the white card aka card, white rhyme
+-  a thing, singular, readable, rhyme with portrait the shell frame
++  a thing, singular, rhyme with portrait the shell frame
+   in the envelope
+@@ -525,3 +530,3 @@
+ create the red card aka card, red rhyme
+-  a thing, singular, readable, rhyme with portrait the oak frame
++  a thing, singular, rhyme with portrait the oak frame
+   in the cabin trunk
+@@ -535,3 +540,3 @@
+ create the green card aka card, green rhyme
+-  a thing, singular, readable, rhyme with portrait the black frame
++  a thing, singular, rhyme with portrait the black frame
+ 
+@@ -544,3 +549,3 @@
+ create the yellow card aka card, yellow rhyme
+-  a thing, singular, readable, rhyme with portrait the brass frame
++  a thing, singular, rhyme with portrait the brass frame
+ 
+@@ -553,3 +558,3 @@
+ create the grey card aka card, gray card, grey rhyme
+-  a thing, singular, readable, rhyme with portrait the looking-glass
++  a thing, singular, rhyme with portrait the looking-glass
+   in the hatbox
+@@ -618,3 +623,3 @@
+ create the letter aka rules of the game, Ida's letter
+-  a thing, singular, readable
++  a thing, singular
+   in the envelope
+@@ -667,3 +672,3 @@
+ create the notice aka gong notice
+-  a thing, singular, scenery, readable
++  a thing, singular, scenery
+   in the Hall
+@@ -674,3 +679,3 @@
+ create the scrapbook
+-  a thing, singular, readable
++  a thing, singular
+   in the Library
+@@ -701,3 +706,3 @@
+ 
+-create the smallest medal aka medal, key, small key, brass key, ribbon
++create the little medal aka medal, key, small key, brass key, ribbon
+   a thing, singular
+@@ -713,3 +718,3 @@
+ create the cabin trunk aka trunk
+-  a container, singular, scenery, openable, lockable with the smallest medal, starts locked
++  a container, singular, scenery, openable, lockable with the little medal, starts locked
+   in the Bertram's Room
+@@ -720,3 +725,3 @@
+ create the receipts aka receipt, bundle, doctor's receipts
+-  a thing, plural, readable
++  a thing, plural
+   in the cabin trunk
+@@ -756,2 +761,15 @@
+ 
++## Everything written in this house can be read by looking at it, and a
++## snapshot is turned over to see the back.
++
++extend action examining
++  grammar
++    read the target
++
++extend action turning
++  grammar
++    turn over the target
++    turn the target over
++    flip the target
++
+ ## The snapshots and the hatbox.
+@@ -759,3 +777,3 @@
+ create the Lisbon snapshot aka snapshot, Lisbon photograph
+-  a thing, singular, readable with text "In pencil: LISBON, 1888."
++  a thing, singular
+   in the Dressing Room
+@@ -765,4 +783,8 @@
+ 
++  on the player turning
++    phrase lisbon-back
++  end on
++
+ create the pier snapshot aka snapshot, pier photograph
+-  a thing, singular, readable with text "In pencil: MARRAM PIER, 1904. MY OWN FRONT DOOR AT LAST."
++  a thing, singular
+   in the Dressing Room
+@@ -772,4 +794,8 @@
+ 
++  on the player turning
++    phrase pier-back
++  end on
++
+ create the camel snapshot aka snapshot, camel photograph
+-  a thing, singular, readable with text "In pencil: SMYRNA, 1896. THE CAMEL DID NOT CARE FOR ME."
++  a thing, singular
+   in the Dressing Room
+@@ -778,4 +804,8 @@
+ 
++  on the player turning
++    phrase camel-back
++  end on
++
+ create the beach snapshot aka snapshot, beach photograph
+-  a thing, singular, readable with text "In pencil: W., HER FIRST SWIM, 1919. HELD THE CAMERA MYSELF."
++  a thing, singular
+   in the Box Room
+@@ -785,2 +815,6 @@
+   enormous hat. There is pencil writing on the back.
++
++  on the player turning
++    phrase beach-back
++  end on
+ 
+@@ -832,3 +866,3 @@
+ create Mr Tansley aka Tansley, solicitor
+-  a person, proper
++  a person, proper, unlisted
+   pronouns he
+@@ -846,3 +880,3 @@
+ create Cousin Bertram aka Bertram, cousin
+-  a person, proper, vain, cunning, somewhat remorseful
++  a person, proper, vain, cunning, somewhat remorseful, unlisted while Cousin Bertram is boasting
+   pronouns he
+@@ -893,3 +927,3 @@
+ create Great-Uncle Silas aka Silas, uncle, great uncle
+-  a person, proper
++  a person, proper, unlisted while Great-Uncle Silas is napping
+   pronouns he
+@@ -1036,4 +1070,5 @@
+     phrase bertram-hurries-off
++    leave
+   about "medals", "medal", "rowing", "medal board", "cups", "regatta": phrase bertram-boasts
+-  about "hardest medal", "smallest medal", "key": phrase bertram-hardest
++  about "hardest medal", "little medal", "key": phrase bertram-hardest
+   about "trunk", "cabin trunk": phrase bertram-trunk
+@@ -1264,2 +1299,13 @@
+     about the rules."
++  tansley-hands-over:
++    The solicitor rises, and puts a cream envelope into your hand. "Miss Ashby. One for each of you, and yours was
++    to be given last." He sits again. "I may explain the rules, if you ask me about them."
++  lisbon-back:
++    In pencil: LISBON, 1888.
++  pier-back:
++    In pencil: MARRAM PIER, 1904. MY OWN FRONT DOOR AT LAST.
++  camel-back:
++    In pencil: SMYRNA, 1896. THE CAMEL DID NOT CARE FOR ME.
++  beach-back:
++    In pencil: W., HER FIRST SWIM, 1919. HELD THE CAMERA MYSELF.
+   tansley-again:
+--- compiler
+people.chord:26:57 error [analysis.conditional-composition-unsupported] Conditional composition isn't supported for `unlisted` — move the condition inside the trait (`on the player <action>` clauses can test it) or split the behavior.
+people.chord:73:21 error [analysis.conditional-composition-unsupported] Conditional composition isn't supported for `unlisted` — move the condition inside the trait (`on the player <action>` clauses can test it) or split the behavior.
+compose: e002-paper-trail-of-aunt-ida.story failed the load-time gates (2 error(s))
+
+=== compile 7 — exit 1
+--- changed
+@@ -197,6 +197,9 @@
+ create the list of rules aka rules, list, rule list
+-  a thing, singular of lists of rules, scenery, readable with text "1. Breakfast at eight. 2. No sand above the first floor. 3. Riddles are to be answered or conceded, never ignored. 4. Nobody is to be asked when they are leaving."
++  a thing, singular of lists of rules, scenery
+   in the Kitchen
+ 
+-  Four rules, and a grease spot where a fifth was once.
++  1. Breakfast at eight.{br}
++  2. No sand above the first floor.{br}
++  3. Riddles are to be answered or conceded, never ignored.{br}
++  4. Nobody is to be asked when they are leaving.
+ 
+@@ -880,3 +883,3 @@
+ create Cousin Bertram aka Bertram, cousin
+-  a person, proper, vain, cunning, somewhat remorseful, unlisted while Cousin Bertram is boasting
++  a person, proper, vain, cunning, somewhat remorseful, unlisted
+   pronouns he
+@@ -892,4 +895,4 @@
+ 
+-  phrase present while Cousin Bertram is boasting:
+-    Cousin Bertram is standing guard over his own medals.
++  phrase present:
++    Cousin Bertram is here{bertram-guarding}.
+ 
+@@ -927,3 +930,3 @@
+ create Great-Uncle Silas aka Silas, uncle, great uncle
+-  a person, proper, unlisted while Great-Uncle Silas is napping
++  a person, proper, unlisted
+   pronouns he
+@@ -939,4 +942,4 @@
+ 
+-  phrase present while Great-Uncle Silas is napping:
+-    Great-Uncle Silas is asleep in the basket chair.
++  phrase present:
++    Great-Uncle Silas is in the basket chair{silas-asleep}.
+ 
+@@ -1565 +1568,9 @@
+ end phrase
++
++define phrase bertram-guarding while Cousin Bertram is boasting
++  standing guard over his own medals
++end phrase
++
++define phrase silas-asleep while Great-Uncle Silas is napping
++  fast asleep
++end phrase
+--- compiler
+people.chord:39:28 error [analysis.phrase-in-phrase] `{bertram-guarding}` in phrase `cousin-bertram.present` names another phrase, but a phrase body cannot invoke a phrase — the marker would print literally. Carry the text inline, or emit `phrase bertram-guarding` beside this one at the call site.
+people.chord:86:46 error [analysis.phrase-in-phrase] `{silas-asleep}` in phrase `great-uncle-silas.present` names another phrase, but a phrase body cannot invoke a phrase — the marker would print literally. Carry the text inline, or emit `phrase silas-asleep` beside this one at the call site.
+compose: e002-paper-trail-of-aunt-ida.story failed the load-time gates (2 error(s))
+
+=== compile 8 — exit 0
+--- changed
+@@ -896,3 +896,3 @@
+   phrase present:
+-    Cousin Bertram is here{bertram-guarding}.
++    Cousin Bertram is here, looking as if he owned the place.
+ 
+@@ -943,3 +943,9 @@
+   phrase present:
+-    Great-Uncle Silas is in the basket chair{silas-asleep}.
++    Great-Uncle Silas is in the basket chair, under a rug.
++
++  phrase detail while Great-Uncle Silas is napping:
++    He is fast asleep.
++
++  phrase detail while Great-Uncle Silas is awake:
++    He is awake, more or less.
+ 
+@@ -1567,10 +1573,2 @@
+   "The 1909," says Bertram, and for once does not go on.
+-end phrase
+-
+-define phrase bertram-guarding while Cousin Bertram is boasting
+-  standing guard over his own medals
+-end phrase
+-
+-define phrase silas-asleep while Great-Uncle Silas is napping
+-  fast asleep
+ end phrase
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)
+
+=== compile 9 — exit 0
+--- changed
+@@ -134,3 +134,3 @@
+   after the player entering, once
+-    Mr Tansley gives the envelope to the player
++    move the envelope to the player
+     phrase tansley-hands-over
+@@ -709,3 +709,3 @@
+ 
+-create the little medal aka medal, key, small key, brass key, ribbon
++create the little medal aka medal, smallest medal, key, small key, brass key, ribbon
+   a thing, singular
+@@ -869,3 +869,3 @@
+ create Mr Tansley aka Tansley, solicitor
+-  a person, proper, unlisted
++  a person, proper
+   pronouns he
+@@ -879,7 +879,4 @@
+ 
+-  phrase present:
+-    Mr Tansley the solicitor sits at the long table.
+-
+ create Cousin Bertram aka Bertram, cousin
+-  a person, proper, vain, cunning, somewhat remorseful, unlisted
++  a person, proper, vain, cunning, somewhat remorseful
+   pronouns he
+@@ -895,5 +892,2 @@
+ 
+-  phrase present:
+-    Cousin Bertram is here, looking as if he owned the place.
+-
+   goal dig-for-it, high
+@@ -930,3 +924,3 @@
+ create Great-Uncle Silas aka Silas, uncle, great uncle
+-  a person, proper, unlisted
++  a person, proper
+   pronouns he
+@@ -942,5 +936,2 @@
+ 
+-  phrase present:
+-    Great-Uncle Silas is in the basket chair, under a rug.
+-
+   phrase detail while Great-Uncle Silas is napping:
+@@ -1079,3 +1070,3 @@
+     phrase bertram-hurries-off
+-    leave
++    Cousin Bertram goes east
+   about "medals", "medal", "rowing", "medal board", "cups", "regatta": phrase bertram-boasts
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)
+
+=== compile 10 — exit 0
+--- changed
+@@ -13,4 +13,4 @@
+     rank "Distant Relation" at 0
+-    rank "Tolerable Niece" at 20 says rank-tolerable
+-    rank "Niece After All" at 40 says rank-after-all
++    rank "Tolerable Niece" at 40 says rank-tolerable
++    rank "Niece After All" at 100 says rank-after-all
+   prologue:
+@@ -55,2 +55,3 @@
+   change the player to Win
++  start Great-Uncle Silas's drowse
+ end before
+@@ -295,2 +296,7 @@
+   north and the landing south.
++
++  on every turn while no loose-rhyme, once
++    change the story to settled
++    win house-is-yours
++  end on
+ 
+@@ -484,9 +490,3 @@
+   states: puzzling, understood, pinned
+-  score found worth 5
+-  score placed worth 10
+ 
+-  on every turn while the player has it
+-    award found
+-  end on
+-
+   on the player taking
+@@ -501,6 +501,3 @@
+     move it to the Portrait Passage
+-    award placed
+     phrase clip-closes with card = it
+-    change the story to settled when no loose-rhyme
+-    win house-is-yours when no loose-rhyme
+   end on
+@@ -525,2 +522,4 @@
+   in the envelope
++  score found worth 5
++  score placed worth 10
+ 
+@@ -532,2 +531,10 @@
+ 
++  on every turn while the player has the white card
++    award found
++  end on
++
++  after the player pinning
++    award placed
++  end after
++
+ create the red card aka card, red rhyme
+@@ -535,2 +542,4 @@
+   in the cabin trunk
++  score found worth 5
++  score placed worth 10
+ 
+@@ -542,4 +551,14 @@
+ 
++  on every turn while the player has the red card
++    award found
++  end on
++
++  after the player pinning
++    award placed
++  end after
++
+ create the green card aka card, green rhyme
+   a thing, singular, rhyme with portrait the black frame
++  score found worth 5
++  score placed worth 10
+ 
+@@ -551,4 +570,14 @@
+ 
++  on every turn while the player has the green card
++    award found
++  end on
++
++  after the player pinning
++    award placed
++  end after
++
+ create the yellow card aka card, yellow rhyme
+   a thing, singular, rhyme with portrait the brass frame
++  score found worth 5
++  score placed worth 10
+ 
+@@ -560,2 +589,10 @@
+ 
++  on every turn while the player has the yellow card
++    award found
++  end on
++
++  after the player pinning
++    award placed
++  end after
++
+ create the grey card aka card, gray card, grey rhyme
+@@ -563,2 +600,4 @@
+   in the hatbox
++  score found worth 5
++  score placed worth 10
+ 
+@@ -570,2 +609,10 @@
+ 
++  on every turn while the player has the grey card
++    award found
++  end on
++
++  after the player pinning
++    award placed
++  end after
++
+ ## The frames.
+@@ -647,4 +694,8 @@
+   when hush expires
+-    phrase gong-right when the gong's strokes is 4 and the bronze gong is waiting
+-    phrase gong-wrong when the gong's strokes is not 4 and the bronze gong is waiting
++    phrase gong-wrong when the bronze gong is waiting and not rung-truly
++    phrase gong-right when rung-truly
++    move Mrs Pell here when rung-truly
++    move the yellow card to the player when rung-truly
++    change the white door to unlocked when rung-truly
++    change the bronze gong to answered when rung-truly
+     set the gong's strokes to 0
+@@ -652,2 +703,4 @@
+ 
++define condition rung-truly: the gong's strokes is 4 and the bronze gong is waiting
++
+ define timer hush for the bronze gong
+@@ -760,2 +813,3 @@
+   in the loose board
++  score light-kept worth 5
+ 
+@@ -764,2 +818,20 @@
+ 
++  on the player showing to Great-Uncle Silas
++    refuse when Great-Uncle Silas is napping: silas-snores
++    the yellow card must be puzzling: silas-already-told
++    change the yellow card to understood
++    award light-kept
++    move the green card to the player
++    phrase silas-remembers
++  end on
++
++  on the player giving to Great-Uncle Silas
++    refuse when Great-Uncle Silas is napping: silas-snores
++    the yellow card must be puzzling: silas-already-told
++    change the yellow card to understood
++    award light-kept
++    move the green card to the player
++    phrase silas-remembers
++  end on
++
+ ## Everything written in this house can be read by looking at it, and a
+@@ -858,2 +930,18 @@
+ :::: people.chord
++## Waking somebody up.
++
++define trait rousable
++  on the player rousing
++    phrase you-touch-a-sleeve
++  end on
++end trait
++
++define action rousing
++  grammar
++    wake or rouse the sleeper
++    wake up the sleeper
++    wake the sleeper up
++  the sleeper must be reachable
++  otherwise refuse not-asleep
++
+ ## Thon is a real pronoun, coined in the 1850s and in the dictionary by 1934.
+@@ -924,3 +1012,3 @@
+ create Great-Uncle Silas aka Silas, uncle, great uncle
+-  a person, proper
++  a person, proper, rousable
+   pronouns he
+@@ -930,3 +1018,3 @@
+   states, reversible: awake, napping
+-  score light-kept worth 5
++  counter dinnerless starts 9 between 0 and 9
+   carries the green card
+@@ -946,9 +1034,5 @@
+ 
+-  on the player showing the wick trimmer
++  on the player showing
+     refuse when Great-Uncle Silas is napping: silas-snores
+-    the yellow card must be puzzling: silas-already-told
+-    change the yellow card to understood
+-    award light-kept
+-    move the green card to the player
+-    phrase silas-remembers
++    phrase silas-very-nice
+   end on
+@@ -960,3 +1044,3 @@
+ 
+-  on the player waking
++  after the player rousing
+     phrase silas-wakes when Great-Uncle Silas is napping
+@@ -965,2 +1049,6 @@
+     restart drowse
++  end after
++
++  on every turn
++    raise Great-Uncle Silas's dinnerless by 1
+   end on
+@@ -993,3 +1081,3 @@
+   mood nervous
+-  states, reversible: wary, trusting
++  states, reversible: guarded, trusting
+   score came-to-look worth 10
+@@ -1075,4 +1163,4 @@
+   about "red card", "card", "cheating", "theft":
+-    phrase bertram-cracks when Cousin Bertram is breaking
+-    phrase bertram-red when Cousin Bertram is not breaking
++    phrase bertram-cracks when the receipts is admitted
++    phrase bertram-red when not the receipts is admitted
+   about "receipts", "doctor", "dr hallam", "bills":
+@@ -1109,4 +1197,5 @@
+   about "dinner", "tea", "lunch":
+-    phrase silas-you-just-asked when dinner is fresh
+-    phrase silas-dinner when dinner is not fresh
++    phrase silas-you-just-asked when Great-Uncle Silas's dinnerless is less than 4
++    phrase silas-dinner when not Great-Uncle Silas's dinnerless is less than 4
++    set Great-Uncle Silas's dinnerless to 0
+   about "light", "lighthouse", "marram light", "ships":
+@@ -1135,3 +1224,3 @@
+     phrase lottie-told when Lottie is trusting
+-    phrase lottie-asks-secret when not Lottie is trusting
++    phrase lottie-asks-secret when Lottie is guarded
+     then asks can-you-keep-a-secret
+@@ -1396,4 +1485,8 @@
+     "Very nice," says Silas kindly, holding it the wrong way up. "Was it mine?"
++  you-touch-a-sleeve:
++    You touch his sleeve.
++  not-asleep:
++    There is nobody asleep there.
+   silas-wakes:
+-    You touch his sleeve. He opens one eye, then the other. "I was only listening," he says.
++    He opens one eye, then the other. "I was only listening," he says.
+   silas-was-awake:
+@@ -1457,3 +1550,4 @@
+   lottie-told:
+-    "The third board from the window, in the Lookout," Lottie whispers. "I told you."
++    "The third board from the window, in the Lookout," Lottie whispers. "I told you. You can
++    still keep it, can't you?"
+   lottie-tells:
+@@ -1470,4 +1564,4 @@
+   lottie-reads-card:
+-    Lottie reads the white card twice. "That's rude," she says, "it's about someone's private business." Then, very low: "If I
+-    was hiding, would you come?"
++    Lottie reads the white card twice. "That's rude," she says, "it's about someone's private business. You could
++    ask her about hiding, if you wanted. You'd have to ask nicely."
+   lottie-believes:
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)
+
+=== compile 11 — exit 0
+--- changed
+@@ -1018,3 +1018,3 @@
+   states, reversible: awake, napping
+-  counter dinnerless starts 9 between 0 and 9
++  counter dinnerless starts 4 between 0 and 9
+   carries the green card
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)
+
+=== compile 12 — exit 0
+--- changed
+@@ -980,2 +980,5 @@
+ 
++  phrase detail while Cousin Bertram is digging:
++    He has taken off the blazer, and he is not going to say why.
++
+   goal dig-for-it, high
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)
+
+=== compile 13 — exit 1
+--- changed
+@@ -930,2 +930,11 @@
+ :::: people.chord
++## Nobody in this house will take a thing off your hands. They were brought up
++## not to, and the hunt is yours to finish.
++
++define trait well-brought-up
++  on the player giving
++    refuse not-for-me
++  end on
++end trait
++
+ ## Waking somebody up.
+@@ -957,3 +966,3 @@
+ create Mr Tansley aka Tansley, solicitor
+-  a person, proper
++  a person, proper, well-brought-up
+   pronouns he
+@@ -968,3 +977,3 @@
+ create Cousin Bertram aka Bertram, cousin
+-  a person, proper, vain, cunning, somewhat remorseful
++  a person, proper, vain, cunning, somewhat remorseful, well-brought-up
+   pronouns he
+@@ -1080,3 +1089,3 @@
+ create Lottie
+-  a person, proper, curious, honest
++  a person, proper, curious, honest, well-brought-up
+   pronouns she
+@@ -1106,3 +1115,3 @@
+ create Mrs Pell aka Pell, cook
+-  a person, proper, loyal, stubborn
++  a person, proper, loyal, stubborn, well-brought-up
+   pronouns she
+@@ -1124,3 +1133,3 @@
+ create Perry Quill aka Perry, Quill, lodger
+-  a person, proper, curious
++  a person, proper, curious, well-brought-up
+   pronouns thon
+@@ -1130,4 +1139,8 @@
+   A thin person of no particular age in a velvet jacket, with a pencil behind
+-  each ear. {capitalize pronoun:subject Perry} sets the crossword for a London newspaper.
++  each ear. Thon sets the crossword for a London newspaper.
+ 
++  on the player showing
++    phrase perry-is-shown with who = Perry Quill
++  end on
++
+ define greetings for Mr Tansley
+@@ -1187,2 +1200,5 @@
+     then asks your-name
++  on return, after days:
++    phrase silas-who-are-you
++    then asks your-name
+ end greetings
+@@ -1278,2 +1294,4 @@
+   about "perry": phrase pell-perry
++  about "supper", "seven", "places":
++    phrase pell-seven-for-dinner
+   about "me", "win", "croquet":
+--- compiler
+people.chord:6:12 error [analysis.missing-phrase] Phrase `not-for-me` is not declared in en-US.
+people.chord:213:12 error [analysis.missing-phrase] Phrase `perry-is-shown` is not declared in en-US.
+people.chord:366:12 error [analysis.missing-phrase] Phrase `pell-seven-for-dinner` is not declared in en-US.
+compose: e002-paper-trail-of-aunt-ida.story failed the load-time gates (3 error(s))
+
+=== compile 14 — exit 0
+--- changed
+@@ -153,2 +153,7 @@
+   The library is south, and a garden door leads east to the croquet lawn.
++
++  after the player entering
++    phrase silas-looks-up when Great-Uncle Silas is awake and not Great-Uncle Silas remembers Win
++    phrase silas-nods-to-you when Great-Uncle Silas is awake and Great-Uncle Silas remembers Win
++  end after
+ 
+@@ -261,3 +266,4 @@
+ 
+-  The third hoop, a little crooked.
++  The third hoop, a little crooked. You were six, and you said, quite loudly, "You
++  moved it." You had forgotten the vicar.
+ 
+@@ -1392,2 +1398,4 @@
+ 
++  not-for-me:
++    "Oh, I couldn't," is the general effect. "You hang on to that. It's your hunt."
+   wrist-slapped:
+@@ -1521,2 +1529,6 @@
+     front of it. Who are you?"
++  silas-looks-up:
++    Silas gives you the polite smile he keeps for people he has never met.
++  silas-nods-to-you:
++    Silas lifts one finger from the rug, which is hello.
+   silas-again:
+@@ -1627,2 +1639,4 @@
+     "Pays on the nail and washes thons own cup. I'll call thon the King of Siam for that."
++  pell-seven-for-dinner:
++    "Seven, miss. It's always seven."
+   pell-croquet:
+@@ -1647,2 +1661,5 @@
+     there's no use being brave about it."
++  perry-is-shown:
++    {who} holds it up to the light. Then {pronoun:subject} hands it back with {pronoun:possessive} best
++    manners. "No hidden message," says Perry. "How disappointing."
+   perry-again:
+@@ -1680 +1697,21 @@
+ end phrase
++
++## The house has its own way of putting things.
++
++override messages en-US
++  going-no-exit-that-way:
++    There is only wall that way, and it looks offended.
++  going-no-exit:
++    There is only wall that way, and it looks offended.
++  parser-unknown-verb:
++    The house has heard a good many things, but never anybody "{verbatim:verb}".
++  parser-command-not-understood:
++    That is either a riddle or a mistake. Try putting it plainly.
++  parser-command-failed:
++    That is either a riddle or a mistake. Try putting it plainly.
++  parser-entity-not-found:
++    There is nothing of that sort here, or nothing anyone will admit to.
++  parser-entity-not-found-named:
++    There is no {verbatim:phrase} here, or none that anyone will admit to.
++  asking-unknown-topic:
++    {capitalize the target} would rather not say, or doesn't know.
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)
+
+=== compile 15 — exit 1
+--- changed
+@@ -817,5 +817,4 @@
+ create the wick trimmer aka trimmer, scissors, brass scissors
+-  a thing, singular
++  a thing, singular, keepsake
+   in the loose board
+-  score light-kept worth 5
+ 
+@@ -824,19 +823,6 @@
+ 
+-  on the player showing to Great-Uncle Silas
+-    refuse when Great-Uncle Silas is napping: silas-snores
+-    the yellow card must be puzzling: silas-already-told
+-    change the yellow card to understood
+-    award light-kept
+-    move the green card to the player
+-    phrase silas-remembers
+-  end on
++## The one sort of thing Silas knows by its feel.
+ 
+-  on the player giving to Great-Uncle Silas
+-    refuse when Great-Uncle Silas is napping: silas-snores
+-    the yellow card must be puzzling: silas-already-told
+-    change the yellow card to understood
+-    award light-kept
+-    move the green card to the player
+-    phrase silas-remembers
+-  end on
++define trait keepsake
++end trait
+ 
+@@ -1036,2 +1022,3 @@
+   states, reversible: awake, napping
++  score light-kept worth 5
+   counter dinnerless starts 4 between 0 and 9
+@@ -1052,10 +1039,10 @@
+ 
+-  on the player showing
++  on the player showing, giving
+     refuse when Great-Uncle Silas is napping: silas-snores
+-    phrase silas-very-nice
+-  end on
+-
+-  on the player giving
+-    refuse when Great-Uncle Silas is napping: silas-snores
+-    refuse silas-very-nice
++    the item must be a keepsake: silas-very-nice
++    the yellow card must be puzzling: silas-already-told
++    change the yellow card to understood
++    award light-kept
++    move the green card to the player
++    phrase silas-remembers
+   end on
+@@ -1216,2 +1203,3 @@
+     phrase silas-not-you
++    then asks your-name
+   on leaving:
+--- compiler
+people.chord:120:5 error [analysis.unknown-entity] No entity named `item`.
+people.chord:120:5 error [analysis.unknown-entity] No entity named `item`.
+compose: e002-paper-trail-of-aunt-ida.story failed the load-time gates (2 error(s))
+
+=== compile 16 — exit 0
+--- changed
+@@ -489,2 +489,11 @@
+ :::: hunt.chord
++## What belongs to the hunt stays with the hunter. Silas would take anything
++## that was put into his hands, and then forget that he had it.
++
++define trait hunters-own
++  on the player giving
++    refuse not-for-me
++  end on
++end trait
++
+ ## The rhyme cards. A card may be pinned only when its reader has learned
+@@ -526,3 +535,3 @@
+ create the white card aka card, white rhyme
+-  a thing, singular, rhyme with portrait the shell frame
++  a thing, singular, hunters-own, rhyme with portrait the shell frame
+   in the envelope
+@@ -546,3 +555,3 @@
+ create the red card aka card, red rhyme
+-  a thing, singular, rhyme with portrait the oak frame
++  a thing, singular, hunters-own, rhyme with portrait the oak frame
+   in the cabin trunk
+@@ -566,3 +575,3 @@
+ create the green card aka card, green rhyme
+-  a thing, singular, rhyme with portrait the black frame
++  a thing, singular, hunters-own, rhyme with portrait the black frame
+   score found worth 5
+@@ -585,3 +594,3 @@
+ create the yellow card aka card, yellow rhyme
+-  a thing, singular, rhyme with portrait the brass frame
++  a thing, singular, hunters-own, rhyme with portrait the brass frame
+   score found worth 5
+@@ -604,3 +613,3 @@
+ create the grey card aka card, gray card, grey rhyme
+-  a thing, singular, rhyme with portrait the looking-glass
++  a thing, singular, hunters-own, rhyme with portrait the looking-glass
+   in the hatbox
+@@ -669,3 +678,3 @@
+ create the envelope
+-  a container, singular, openable, starts closed
++  a container, singular, hunters-own, openable, starts closed
+ 
+@@ -679,3 +688,3 @@
+ create the letter aka rules of the game, Ida's letter
+-  a thing, singular
++  a thing, singular, hunters-own
+   in the envelope
+@@ -741,3 +750,3 @@
+ create the scrapbook
+-  a thing, singular
++  a thing, singular, hunters-own
+   in the Library
+@@ -769,3 +778,3 @@
+ create the little medal aka medal, smallest medal, key, small key, brass key, ribbon
+-  a thing, singular
++  a thing, singular, hunters-own
+   on the medal board
+@@ -787,3 +796,3 @@
+ create the receipts aka receipt, bundle, doctor's receipts
+-  a thing, plural
++  a thing, plural, hunters-own
+   in the cabin trunk
+@@ -817,4 +826,5 @@
+ create the wick trimmer aka trimmer, scissors, brass scissors
+-  a thing, singular, keepsake
++  a thing, singular
+   in the loose board
++  score light-kept worth 5
+ 
+@@ -823,6 +833,19 @@
+ 
+-## The one sort of thing Silas knows by its feel.
++  on the player showing to Great-Uncle Silas
++    refuse when Great-Uncle Silas is napping: silas-snores
++    the yellow card must be puzzling: silas-already-told
++    change the yellow card to understood
++    award light-kept
++    move the green card to the player
++    phrase silas-remembers
++  end on
+ 
+-define trait keepsake
+-end trait
++  on the player giving to Great-Uncle Silas
++    refuse when Great-Uncle Silas is napping: silas-snores
++    the yellow card must be puzzling: silas-already-told
++    change the yellow card to understood
++    award light-kept
++    move the green card to the player
++    phrase silas-remembers
++  end on
+ 
+@@ -844,3 +867,3 @@
+ create the Lisbon snapshot aka snapshot, Lisbon photograph
+-  a thing, singular
++  a thing, singular, hunters-own
+   in the Dressing Room
+@@ -855,3 +878,3 @@
+ create the pier snapshot aka snapshot, pier photograph
+-  a thing, singular
++  a thing, singular, hunters-own
+   in the Dressing Room
+@@ -866,3 +889,3 @@
+ create the camel snapshot aka snapshot, camel photograph
+-  a thing, singular
++  a thing, singular, hunters-own
+   in the Dressing Room
+@@ -876,3 +899,3 @@
+ create the beach snapshot aka snapshot, beach photograph
+-  a thing, singular
++  a thing, singular, hunters-own
+   in the Box Room
+@@ -1022,3 +1045,2 @@
+   states, reversible: awake, napping
+-  score light-kept worth 5
+   counter dinnerless starts 4 between 0 and 9
+@@ -1039,10 +1061,5 @@
+ 
+-  on the player showing, giving
++  on the player showing
+     refuse when Great-Uncle Silas is napping: silas-snores
+-    the item must be a keepsake: silas-very-nice
+-    the yellow card must be puzzling: silas-already-told
+-    change the yellow card to understood
+-    award light-kept
+-    move the green card to the player
+-    phrase silas-remembers
++    phrase silas-very-nice
+   end on
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)
+
+=== compile 17 — exit 0
+--- changed
+@@ -668,2 +668,12 @@
+ 
++  phrase detail during finishing:
++    There is a clip under this one too, and nothing in it.
++
++  after the player examining
++    second time
++      phrase glass-second
++    third time
++      phrase glass-third
++  end after
++
+ create the brass clips aka clips, clip, frames
+@@ -1377,2 +1387,7 @@
+ 
++  glass-second:
++    You have the family chin. You have been told so all your life as though it were a complaint.
++  glass-third:
++    You stop looking for what is wrong with it. It is a perfectly good face.
++
+   envelope-opens:
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)
+
+=== compile 18 — exit 0
+--- changed
+@@ -71,3 +71,3 @@
+ 
+-create the front door
++create the front door aka brass knocker, knocker
+   a door, singular, openable, starts open
+@@ -107,3 +107,9 @@
+   never threw away a thing that might be asked for.
++
++create the stairs aka stair, staircase, steps
++  a thing, plural of stair, scenery
++  in the Hall, the First Landing and the Upper Landing
+ 
++  Every tread has its own opinion of you.
++
+ create the Parlour
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)
+
+=== compile 19 — exit 0
+--- changed
+@@ -1321,3 +1321,3 @@
+   about "perry": phrase pell-perry
+-  about "supper", "seven", "places":
++  about "supper", "seven", "places", "table", "thomas", "napkin", "extra place", "boat":
+     phrase pell-seven-for-dinner
+--- compiler
+compose: Chord 4.5.0 — e002-paper-trail-of-aunt-ida.story is gate-clean (--check: IR not emitted)

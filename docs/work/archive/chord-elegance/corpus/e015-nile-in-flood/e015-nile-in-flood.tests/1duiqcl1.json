@@ -1,0 +1,62 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Nothing you have measured agrees with it"
+        ]
+      },
+      "command": "write sixteen",
+      "id": "3itzl4r7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the papyrus is sealed"
+        ]
+      },
+      "command": "seal papyrus",
+      "id": "68b23auz",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "12drcoab",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "7d7jui6q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2cgx8907",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "23veum8j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "take the seed grain last"
+        ]
+      },
+      "command": "give papyrus to khety",
+      "ending": "sixteen-sent",
+      "id": "47rm9tse",
+      "type": "turn"
+    }
+  ],
+  "id": "1duiqcl1",
+  "ordinal": 1,
+  "parent": "3963ki3f"
+}

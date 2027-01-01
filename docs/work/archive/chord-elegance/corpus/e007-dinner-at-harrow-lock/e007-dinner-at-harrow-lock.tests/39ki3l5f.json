@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "past you and gone"
+        ]
+      },
+      "command": "ask jory about the evening",
+      "id": "x2wzljfv",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1f6vbbo2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Jory"
+        ]
+      },
+      "command": "up",
+      "id": "32qhn6tm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "past you and gone"
+        ]
+      },
+      "command": "ask jory about the evening",
+      "id": "3lm95vsh",
+      "type": "turn"
+    },
+    {
+      "command": "give mug to jory",
+      "id": "56q188de",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "39ki3l5f",
+  "ordinal": 1,
+  "parent": "4n3ste3z"
+}

@@ -1,7 +1,7 @@
 /**
  * @file Scope Builder Implementation
  * @description Concrete implementation of the scope builder interface. A
- *   constraint is a base (visible, touchable, carried, nearby, all), property
+ *   constraint is a base (visible, touchable, carried, nearby, remembered, all), property
  *   or function filters, required traits, and explicit entity ids — exactly
  *   what the scope resolver reads, and nothing it does not.
  *
@@ -47,6 +47,11 @@ export class ScopeBuilderImpl implements ScopeBuilder {
 
   nearby(): ScopeBuilder {
     this.constraint.base = 'nearby';
+    return this;
+  }
+
+  remembered(): ScopeBuilder {
+    this.constraint.base = 'remembered';
     return this;
   }
 

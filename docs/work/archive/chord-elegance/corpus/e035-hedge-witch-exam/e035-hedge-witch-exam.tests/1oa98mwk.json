@@ -1,0 +1,234 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It speaks",
+          "a pen scratches"
+        ],
+        "states": [
+          "the beggar is greeted"
+        ]
+      },
+      "command": "greet beggar",
+      "id": "178k26vv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "say goodbye and begin again"
+        ]
+      },
+      "command": "curtsey to beggar",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wooden spoon, black with use"
+        ]
+      },
+      "command": "give bun to beggar",
+      "id": "5hjlmyqu",
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "moves one shawl along"
+        ]
+      },
+      "command": "greet beggar",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is one notice on the board"
+        ]
+      },
+      "command": "north",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the wind snatches the rest of it"
+        ]
+      },
+      "command": "read notice",
+      "id": "2gj0ru5c",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no wish to own a notice about drains"
+        ]
+      },
+      "command": "take notice",
+      "id": "323243an",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only the one notice"
+        ]
+      },
+      "command": "read board",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Goat and Bucket"
+        ]
+      },
+      "command": "east",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "HIC.",
+          "Nine days"
+        ]
+      },
+      "command": "greet nobbin",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "them three can't abide each other"
+        ]
+      },
+      "command": "ask nobbin about herbs",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Beggar, bird and bush"
+        ]
+      },
+      "command": "ask nobbin about manners",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northwest",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take horseshoe",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "command": "southeast",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are not late"
+        ]
+      },
+      "command": "greet thwaite",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a question a candidate might ask"
+        ]
+      },
+      "command": "ask thwaite about exam",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in the exact middle of the village"
+        ]
+      },
+      "command": "ask thwaite about paper",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it seems to lean in"
+        ]
+      },
+      "command": "east",
+      "id": "5lf1gerw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the face looks shy"
+        ]
+      },
+      "command": "examine bram",
+      "id": "65fxsutn",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "walk straight to where the matches lie, in the pitch dark"
+        ],
+        "states": [
+          "matches.location = lydia"
+        ]
+      },
+      "command": "call amos",
+      "id": "4eapechg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the darkness draws back"
+        ],
+        "states": [
+          "the lamp is lit"
+        ]
+      },
+      "command": "light lamp",
+      "id": "6dk1creu",
+      "type": "turn"
+    },
+    {
+      "command": "put lamp on desk",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "xz112d3e",
+  "ordinal": 0,
+  "parent": "3iwx547y"
+}

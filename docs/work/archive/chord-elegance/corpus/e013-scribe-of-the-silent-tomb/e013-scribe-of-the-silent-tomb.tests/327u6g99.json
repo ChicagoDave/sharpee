@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Do boats open and shut"
+        ]
+      },
+      "command": "say boats",
+      "id": "5hqj461e",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "47shqvkn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say nothing",
+      "id": "4kvsxt7d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is"
+        ]
+      },
+      "command": "say gates",
+      "id": "3gwic6qj",
+      "type": "turn"
+    }
+  ],
+  "id": "327u6g99",
+  "ordinal": 1,
+  "parent": "53oxx7o0"
+}

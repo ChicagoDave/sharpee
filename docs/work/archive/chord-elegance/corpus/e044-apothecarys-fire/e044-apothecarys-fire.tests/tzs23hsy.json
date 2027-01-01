@@ -1,0 +1,464 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the packet is in your hand"
+        ]
+      },
+      "command": "yes",
+      "id": "487lt1mx",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3fgk5x7f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "28yuyutw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put packet on left pan",
+      "id": "15bg9ni0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put fifty on right pan",
+      "id": "3p6kv4xx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put twenty on right pan",
+      "id": "30hkjs6v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dead level"
+        ]
+      },
+      "command": "put five on right pan",
+      "id": "ekd82pdq",
+      "type": "turn"
+    },
+    {
+      "command": "take packet",
+      "id": "27afiv55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "wf94wpj5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "24jba32u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "45fvvz11",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5gl73hz3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn on gas",
+      "id": "tovsay4q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "19bvlusr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "53eg83e6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3pkw0xt0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "thank bertie",
+      "id": "1bgfdnew",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "thank bertie",
+      "id": "sdrpuzbp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "51qpyk36",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take flask",
+      "id": "3moy4j4t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1bbbfue1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give flask to bertie",
+      "id": "2cgn5npz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3cmxd6sz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2xozawx4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It shines"
+        ]
+      },
+      "command": "wait",
+      "id": "114cnj84",
+      "type": "turn"
+    },
+    {
+      "command": "take flask",
+      "id": "26aj1hao",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3vvoud3k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3aqxolm4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2cjs4bw5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take ribbed bottle",
+      "id": "1d8alvct",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tall bottle",
+      "id": "11ew8n3h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2seupz8z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take copperas",
+      "id": "3gy3yl3r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5l8yi588",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "9rm89wqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pour ribbed bottle into flask",
+      "id": "540fugjk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pour tall bottle into flask",
+      "id": "4rhkywz0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pour packet into flask",
+      "id": "4qdjyp0h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put flask on burner",
+      "id": "32ppf6w2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn up burner",
+      "id": "3ldxk8gk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn up burner",
+      "id": "5dpyr4r3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1qj4go09",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn down burner",
+      "id": "20woy5b6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "35qsqfq8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "40qun3nb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6a7zh5mp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4yvmoggh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6ax3i8y9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3zf6fgmc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is a heap of it"
+        ]
+      },
+      "command": "pour copperas into flask",
+      "id": "2dp2n4np",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "mhd51d0s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4y6qrowx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "25q440bq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dead level"
+        ]
+      },
+      "command": "put heap on left pan",
+      "id": "449e0f78",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "508pvpn1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "43m84o40",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2egx2amm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1v7m2dqy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take cup",
+      "id": "ih9xack1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fill cup",
+      "id": "1e3sf0j1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "rb5bn6dc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "sb991shx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "56jr99xe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3agtzfc1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give cup to finch",
+      "id": "7a0wgo98",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell finch about tea",
+      "id": "2mds9h7v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2ac1lqen",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "2n13cknd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5daj5i40",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "42lulii3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "698pr4p5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mr Quarles is an honest man"
+        ]
+      },
+      "command": "wait",
+      "ending": "finch-fooled",
+      "id": "3jlkcylf",
+      "type": "turn"
+    }
+  ],
+  "id": "tzs23hsy",
+  "ordinal": 3,
+  "parent": "j0xmm3iz"
+}

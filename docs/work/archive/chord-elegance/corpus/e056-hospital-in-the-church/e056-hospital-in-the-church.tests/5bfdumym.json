@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "chokes on the splinters"
+        ],
+        "states": [
+          "Corporal Rudd is feverish"
+        ]
+      },
+      "command": "give draught to rudd",
+      "id": "54rj1ejc",
+      "type": "turn"
+    }
+  ],
+  "id": "5bfdumym",
+  "ordinal": 1,
+  "parent": "hada1ll3"
+}

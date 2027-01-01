@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lantern",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5ofu9tsw",
+  "ordinal": 0,
+  "parent": "1rbooigl"
+}

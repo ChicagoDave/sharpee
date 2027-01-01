@@ -1,0 +1,366 @@
+opening
+  + filled with their wounded
+> look
+  + there is a man in nearly every one
+branch sightseeing
+  > south
+    + Two benches and a stair
+  > up
+    + made to sit up here
+  > examine rail
+    + Dinah
+  > up
+    + both picket lines
+  > down
+  > down
+  > south
+  > west
+    + two diggers
+  > ask diggers about names
+    + We pencil them again
+  > west
+    + buried here
+  > examine fieldstones
+    + a blue glass bead
+  > east
+  > south
+    + eleven men
+  > north
+  > east
+  > south
+    + Corporal Strake
+  > ask strake about passes
+    + I only enjoy it
+end branch
+> examine hale
+  + will mend
+> examine maddox
+  + wrapped to the wrist
+> ask hale about maddox #accused
+  + set that brush afire
+branch grab the blade
+  > take scalpel #grabbed
+    + pulls the blade in close
+    = Corporal Hale is bitter
+  > order hale to stop #ordered
+    + It does nothing
+    = Corporal Hale is bitter
+  > tell hale about hands #unheard
+    + I know what they did
+    = Corporal Hale is bitter
+  > ask maddox about fire
+    + Nothing to tell
+end branch
+> examine hands
+  + He reached into one
+> ask maddox about fire
+  + I got out five
+> tell hale about hands #peace-kept
+  + handle first
+  = Corporal Hale is persuaded
+> examine hale
+  + on top of the blanket
+> west
+> examine dunn
+  + will mend
+> examine rudd
+  + as if the rafters were moving
+> talk to rudd
+  + You oughtn't to be aboard
+> ask rudd about ship #ship
+  + She's rolling, Ellen
+> wait
+> wait
+> ask rudd about dunn #raves
+  + down in the water with his face up
+> ask dunn about name #first-lie
+  + pat, like a boy
+> ask dunn about name #second-lie
+  + He cannot look at you
+branch let him go on lying
+  > ask dunn about name
+    + He cannot look at you
+  > ask dunn about name #breaks-alone
+    + It's Laird. Jesse Laird
+    = Amos Dunn is confessed
+end branch
+> examine left hand
+  + There is not a scar on it
+> accuse dunn #accused-dunn
+  + nothing in your hand to say otherwise
+  = Amos Dunn is hidden
+> east
+> north
+> read slate
+  + one whole
+> take packet
+  + morphia packet
+> ask pell about sides
+  + Don't ask me that again
+> ask pell about himself
+  + forgotten you were there
+> ask pell about army
+  + Nobody tells me anything
+> west
+> take penknife
+> take lint
+> take writing case
+> read register
+  + Dunn, Amos, Pvt. Thigh
+> wait
+> wait
+> ask agathe about dunn's secret #agathe-keeps
+  + Sister Agathe gives a small shake of the head
+  - took the coat
+> ask agathe about rule
+  + the rule of my order
+> ask agathe about count
+  + count the doses
+> east
+> south
+> give half to hale
+  + You halve a powder
+> give whole to maddox
+  + a whole powder
+> west
+> give half to dunn
+branch a dose for the fever
+  > give half to rudd
+  > east
+  > east
+  > give whole to elam
+    + not enough left in the paper
+  > west
+  > north
+  > west
+  > count doses #miscounted
+    + It is not right
+    + This one is wrong: the gourd.
+    + This one is wrong: the china cup.
+    - This one is wrong: the tin cup.
+    = the morphia packet is undivided
+    = the gourd is undosed
+end branch
+> east
+> east
+> examine elam
+  + He is dying and he knows it
+> give whole to elam
+  + a whole powder
+> talk to elam
+  + I'd have a message for him
+> write message
+  + a drop from the candle
+> west
+> north
+> west
+> count doses #shared
+  + Nobody was forgotten
+  = the morphia packet is shared
+> east
+> wait
+> ask pell about army
+  + Daybreak
+> ask pell about himself
+  + Ten minutes
+> ask pell about fever
+  + strain it well
+> ask pell about hester
+  + If the provost can read
+> north
+> take cloth
+  + has not lent it
+> take kettle
+> south
+> south
+  + It is quiet
+> south
+> south
+> ask poole about secret #poole-tells
+  + He took his coat from a corpse
+> ask poole about cloth
+  + Lend?
+> ask poole about army #poole-fears
+  + They will burn it when they go
+> ask poole about pews
+  + made in 1811
+> go on
+  + Then it can wait
+> go on
+  + angry at furniture
+> go on
+  + Thank you for hearing it
+> ask poole about sunday
+  + clear the pews by Sunday
+> no
+  + Not while there is a man in them
+> east
+branch the pass goes straight to her
+  > north
+    + Josiah by the arm
+  > give pass to hester
+    + Show it to him
+  > give kettle to hester
+    + You will want that before morning
+end branch
+branch no water
+  > boil kettle
+    + no stove here
+end branch
+> fill kettle
+  + let the bucket down
+> east
+> ask josiah about news
+  + told it to a horse
+> west
+> north
+  + Josiah by the arm
+> ask hester about secret #hester-keeps
+  + Hester Cole gives a small shake of the head
+> wait
+> wait
+> wait
+> wait
+> ask hester about secret #hester-tells
+  + He took that coat off a dead boy
+> ask hester about telling
+  + It still weighs
+> read pass
+  + Not to be moved nor hindered
+> give pass to strake
+  + lets go of the arm
+  = Josiah is passed
+> search coat
+  + between the wool and the lining
+> read letter
+  + the left one, in the cold
+> north
+> north
+> cut willow
+  + three long strips
+> put bark in kettle
+  + does nothing
+branch cold bark
+  > pour kettle #cold
+    + nothing out of the bark
+    = Corporal Rudd is feverish
+end branch
+> south
+> south
+> south
+> west
+> north
+> north
+> north
+> north
+> boil kettle
+  + brown as a boot
+> pour kettle
+  + full of splinters
+> south
+> south
+> west
+branch straight from the kettle
+  > give draught to rudd #choked
+    + chokes on the splinters
+    = Corporal Rudd is feverish
+end branch
+> strain draught
+  + clear and brown
+> give draught to rudd #cooled
+  + You're not Ellen
+  = Corporal Rudd is cooled
+> ask rudd about dunn
+  + my messmate
+> show letter to dunn #confessed
+  + My name's Jesse Laird
+  = Amos Dunn is confessed
+> ask dunn about name
+  + queer thing to hear it out loud
+> east
+> south
+> wait
+> south
+> ask poole about army #poole-heard
+  + Your orderly tells me
+> ask poole about secret #poole-keeps
+  + Reverend Poole gives a small shake of the head
+> insult poole
+  + He goes white
+> ask poole about cloth
+  + spoken to in that way
+> apologize to poole
+  + lets it go
+> ask poole about cloth
+  + My mother worked the hem
+> north
+> north
+> north
+> north
+> take cloth
+> south
+> south
+> south
+> south
+> south
+> south
+> ask lund about flag
+  + There's manners to it
+> ask lund about note
+  + good as a pistol
+branch no flag
+  > south #fired-over
+    + something hums over your head
+    = Elam Tate is waiting
+end branch
+> raise cloth
+  + over your head
+> south
+  + looked at from both ends
+> south
+  + Who comes there
+branch go on regardless
+  > south
+    + jumps and splinters
+end branch
+> answer
+  + Come on, then
+> south
+branch sealed
+  > give note to sergeant tate #sealed
+    + I can't take that shut
+    = Elam Tate is waiting
+end branch
+> open note
+  + break the wax
+> read note
+  + I was not by myself
+> give note to sergeant tate
+  + He'll know it
+> north
+> north
+> north
+> north
+> north
+> north
+> north
+> east
+> give twist to elam #answered
+  + He got it
+  = Elam Tate is answered
+> west
+branch the book is wrong
+  > south
+    + still says that Amos Dunn will recover
+end branch
+> north
+> west
+> write name in register
+  + Somebody will have to tell Mrs Dunn
+> read register
+  + Laird, Jesse, of Virginia
+> east
+> south
+> south
+  + Jesse Laird gives his own
+  ! dawn-at-bethel

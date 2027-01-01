@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "command": "say nothing",
+      "id": "1enoj7m0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The leaves"
+        ]
+      },
+      "command": "wait",
+      "id": "1sky2u6x",
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He puts one finger on seventy-five and one on three"
+        ],
+        "states": [
+          "Magistrate Finch is convinced"
+        ]
+      },
+      "command": "go on",
+      "ending": "finch-judges",
+      "id": "1mxdis4f",
+      "type": "turn"
+    }
+  ],
+  "id": "44fxnchu",
+  "ordinal": 0,
+  "parent": "3i86qv1b"
+}

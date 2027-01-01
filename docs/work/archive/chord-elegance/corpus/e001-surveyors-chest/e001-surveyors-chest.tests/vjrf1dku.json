@@ -1,0 +1,145 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I know which I'd rather be"
+        ]
+      },
+      "command": "nothing",
+      "id": "2t2hnlhb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What have you got?"
+        ]
+      },
+      "command": "ask orrin about bearing",
+      "id": "l1xra6dp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Can't smoke a shilling"
+        ]
+      },
+      "command": "money",
+      "id": "2qf65tsw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Walter Crane smoked it"
+        ]
+      },
+      "command": "ask orrin about tobacco",
+      "id": "27p7s9e0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "can't abide a mistake"
+        ]
+      },
+      "command": "ask orrin about pike",
+      "id": "67512ev5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "china dog of hers"
+        ]
+      },
+      "command": "ask orrin about mabel",
+      "id": "1fx5b16n",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stop his own mother"
+        ]
+      },
+      "command": "ask orrin about wren",
+      "id": "1th4fqnb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Her name's Hope"
+        ]
+      },
+      "command": "ask orrin about boat",
+      "id": "4s95yrxq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with the lights on"
+        ]
+      },
+      "command": "ask orrin about diving",
+      "id": "4py3932q",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "10mxj636",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it has a point"
+        ]
+      },
+      "command": "take boot",
+      "id": "1dvbpifv",
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "135njtr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Still here"
+        ]
+      },
+      "command": "talk to orrin",
+      "id": "4su3ql10",
+      "type": "turn"
+    },
+    {
+      "command": "ask orrin about bearing",
+      "id": "3u9d0ukf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Give it here"
+        ]
+      },
+      "command": "tobacco",
+      "id": "55txpjud",
+      "type": "turn"
+    }
+  ],
+  "id": "vjrf1dku",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

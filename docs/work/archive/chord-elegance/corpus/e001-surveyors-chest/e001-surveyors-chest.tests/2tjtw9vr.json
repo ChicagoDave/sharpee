@@ -1,0 +1,241 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Where did you get him?"
+        ]
+      },
+      "command": "show dog to mabel",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "he lodged with Mrs. Dimmock"
+        ],
+        "states": [
+          "Mabel Crane is kindly"
+        ]
+      },
+      "command": "give dog to mabel",
+      "id": "1r46jtah",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something with an edge"
+        ]
+      },
+      "command": "ask mabel about fray",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He's called Admiral"
+        ]
+      },
+      "command": "ask mabel about dog",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "to be rid of it"
+        ]
+      },
+      "command": "give tobacco to mabel",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "command": "take spade",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take hurdle",
+      "id": "3pick602",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you are only looking"
+        ]
+      },
+      "command": "take bearing",
+      "id": "5a9xiwhq",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "FROM CH. TOWER, S. 14 W"
+        ],
+        "states": [
+          "the doorstep is scraped"
+        ]
+      },
+      "command": "scrape doorstep with scraper",
+      "id": "5uayzq7t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "HIS MARK"
+        ]
+      },
+      "command": "x doorstep",
+      "id": "5k45b8jh",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "chimney first"
+        ],
+        "states": [
+          "Desmond Pike is corrected"
+        ]
+      },
+      "command": "show map to pike",
+      "id": "1m2a4ggj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "already corrected it once"
+        ]
+      },
+      "command": "show map to pike",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Constable Wren here"
+        ]
+      },
+      "command": "s",
+      "id": "3yqcnfbe",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as far as this line"
+        ]
+      },
+      "command": "talk to wren",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'm always on duty"
+        ]
+      },
+      "command": "give compass to wren",
+      "id": "3dq9oy5p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "holds up a white glove"
+        ],
+        "notContains": [
+          "Near Flat"
+        ]
+      },
+      "command": "s",
+      "id": "gwlkm7hc",
+      "type": "turn"
+    }
+  ],
+  "id": "2tjtw9vr",
+  "ordinal": 0,
+  "parent": "53oxx7o0"
+}

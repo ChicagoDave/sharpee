@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "a smell of menthol"
+        ]
+      },
+      "command": "e",
+      "id": "as1foa1o",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "HAND THEM SOMETHING TO TASTE"
+        ]
+      },
+      "command": "x chart",
+      "id": "3l2mp28a",
+      "type": "turn"
+    }
+  ],
+  "id": "658qj40s",
+  "ordinal": 1,
+  "parent": "2ou7ayyf"
+}

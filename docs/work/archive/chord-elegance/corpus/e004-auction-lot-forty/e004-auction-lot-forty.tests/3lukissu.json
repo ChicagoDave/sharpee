@@ -1,0 +1,255 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Four, the Major"
+        ]
+      },
+      "command": "bid",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "command": "examine purse",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lusk about sale",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The Major shakes his head"
+        ],
+        "states": [
+          "the gavel is with-you"
+        ]
+      },
+      "command": "bid",
+      "id": "1tw1inn1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Save your money"
+        ]
+      },
+      "command": "bid",
+      "id": "2e6tp8md",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Sold, five coins"
+        ],
+        "states": [
+          "the story is settled"
+        ]
+      },
+      "command": "wait",
+      "id": "1sw3b49x",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "purse: 1"
+        ]
+      },
+      "command": "examine purse",
+      "id": "15qchj52",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1kdaumts",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine drawer",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The drawer is shut"
+        ]
+      },
+      "command": "pull drawer",
+      "id": "376a4kow",
+      "type": "turn"
+    },
+    {
+      "command": "unlock drawer with key",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open drawer",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a hand shorter"
+        ]
+      },
+      "command": "examine drawer",
+      "id": "4s0j59or",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is the back of an empty drawer"
+        ]
+      },
+      "command": "search drawer",
+      "id": "5ong1rgn",
+      "type": "turn"
+    },
+    {
+      "command": "pull drawer",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a small drawer comes forward"
+        ],
+        "states": [
+          "the back panel is sprung"
+        ]
+      },
+      "command": "push panel",
+      "id": "16znvk1s",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1enoj7m0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take deed",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read deed",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine small drawer",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "z3uvbbsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4a8etlwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "score",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "thank God"
+        ]
+      },
+      "command": "show deed to dora",
+      "ending": "freehold",
+      "id": "3wcitl67",
+      "type": "turn"
+    }
+  ],
+  "id": "3lukissu",
+  "ordinal": 0,
+  "parent": "3qf6m887"
+}

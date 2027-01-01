@@ -1,0 +1,14 @@
+claims
+  needs rooms: the Carriers' Gate, the Fountain Square, the Chandlers' Row, the Brite's Shop
+  needs things: Brite, the silver crown, the green piece
+  needs verbs: talk, give
+
+  claim the green piece is bought
+    the player has the green piece
+
+  claim the parapet is charted
+    the parapet is charted
+
+  claim the story can be won
+    the story ends in victory
+end claims

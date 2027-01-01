@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "not bitter enough"
+        ]
+      },
+      "command": "drop promise",
+      "id": "4p80idj4",
+      "type": "turn"
+    }
+  ],
+  "id": "32nj21oe",
+  "ordinal": 1,
+  "parent": "5ealezel"
+}

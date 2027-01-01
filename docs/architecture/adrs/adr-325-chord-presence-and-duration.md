@@ -5,7 +5,7 @@
 **Status**: **ACCEPTED** (David, 2026-08-23, session 48e73d — "accept the ADR and file
 the issues"). Proposed earlier the same day; revised twice after `adr-review` (final pass
 19/19) and a long syntax conversation. No Open Questions. Implementation is authorized
-and ordered in Acceptance; Claude is the implementer.
+and ordered in Acceptance; Claude is the implementer. **Replaced in part by ADR-423** (accepted 2026-12-31, session 7a10ea; not built yet, so Chord 4.5.0 still works as this record says): D3, that a story never gives a number for a timer (change 15).
 
 **Language + platform change.** Expected surfaces: `packages/chord/src/parser.ts` (a
 possessive `location` as a place; `offstage` as a place; the `landing` region line; the

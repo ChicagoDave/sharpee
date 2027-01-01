@@ -1,0 +1,353 @@
+opening
+  + Eight years overdue
+> look
+> south #kept-in
+  + Five spells are loose
+  + Five spells are loose
+> talk to threlkeld
+> ask threlkeld about steady
+> ask threlkeld about fine
+> west
+> examine trolley
+branch chatter
+  > east
+  > ask threlkeld about corvin
+  > ask threlkeld about spells
+  > ask threlkeld about pim
+  > ask threlkeld about goose
+  > ask threlkeld about cat
+  > ask threlkeld about charter
+  > ask threlkeld about rede
+  > ask threlkeld about bonesetter
+  > ask threlkeld about soup
+  > talk to threlkeld
+  > pay fine
+  > x threlkeld
+  > thank threlkeld
+end branch
+branch strays-three
+  > take fire
+  > east
+  > give fire to threlkeld #stray-three
+  + comes back across the desk
+  > i
+end branch
+> take all from trolley
+> examine rain
+> east
+> north
+> west
+> talk to index
+> ask index about key #riddle
+  + do you want to find it
+branch cat-chatter
+  > ask cat about steady
+  > ask index about corvin
+  > ask index about madam threlkeld
+  > ask cat about goose
+  > ask cat about fire
+    + In the Catalogue Room
+  > ask cat about rain
+  > ask cat about sleep
+  > ask cat about spells
+  > ask cat about pim
+  > ask cat about daybook
+  > ask cat about itself
+  > ask cat about fines
+  > x cat
+  > north
+  > ask cat about key
+  > east
+  > west
+  > ask cat about key
+  > say find
+end branch
+branch looking
+  > say looking #paw
+  + washes a paw
+  > ask index about key
+  > say find
+end branch
+> say find
+> ask index about moths
+  + In the Amber Room
+> ask index about rede
+> scratch index
+> down
+> east
+> up
+> up
+> north
+> up
+> search coat #key
+  + black key
+  = the coat is turned-out
+branch cast-early
+  > down
+  > cast returning on ladder
+end branch
+> down
+> south
+> west
+> read charter
+> look up fines in charter
+> east
+> down
+> down
+> west
+> unlock gate with key
+> open gate
+> down
+> east
+> read rede #blank
+  + nothing on any of it
+> examine rede
+> west
+> up
+> east
+> north
+> read rede #soup
+  + lentil soup
+> take moths
+> north #bindery
+  + I sneezed
+branch untaught
+  > cast returning on goose #word
+  + only a word
+end branch
+> talk to pim
+> ask pim about goose
+> wait
+> wait
+> wait
+> wait
+> ask pim about paste
+branch pim-chatter
+  > x paste pot
+  > x goose
+  > take goose
+  > ask pim about returning
+  > ask pim about madam threlkeld
+  > ask pim about steady
+  > ask pim about sneezing
+  > ask pim about cat
+  > thank pim
+  > x pot
+  > give moths to pim
+end branch
+> south
+> south
+> up
+> up
+> north
+> read rede #learned
+  + You have learned Returning
+  = the Rede of Returning is legible
+> read rede
+  + You know them already
+> south
+> down
+> down
+> north
+> north
+> cast returning on goose #ungoosed
+  + is A Loud Noise
+  = Pim is settled
+> look
+> examine pim
+branch pot
+  > x pot
+  > cast returning on pot
+  > ask pim about goose
+  > cast returning
+  > cast returning on pim
+  > wait
+  > wait
+  > wait
+  > x pot
+end branch
+> thank pim
+> take loud noise
+> examine loud noise
+> south
+> south
+> east
+branch misshelved
+  > put rain on shelf #thrown
+  + bucks like a pony
+  > look
+end branch
+branch wrong-third
+  > put fire on shelf
+  > put rain on shelf
+  > put moths on shelf #thrown-three
+  + Moths takes one look
+  > look
+end branch
+> read card
+> put fire on shelf
+> put rain on shelf
+> put sleep on shelf
+> put moths on shelf
+> put loud noise on shelf #calm
+  + hear it
+  = the story is quiet
+> look
+> take moths
+> west
+> south
+> wait
+> wait
+> inventory
+> south #out
+  + stone owl
+> south
+branch garden
+  > west
+  > x bench
+end branch
+> east
+> east
+> north
+> talk to berrin
+> ask berrin about hand
+> ask berrin about steady #slip
+  + gives the waiting slip
+  = Berrin Oake is candid
+> ask berrin about hand
+> read slip
+> thank berrin
+branch berrin-chatter
+  > ask berrin about steady
+  > ask berrin about corvin
+  > ask berrin about library
+end branch
+> south
+> open green door
+> south #shop
+  + as if nobody had drawn them
+> talk to corvin
+> say yes
+branch chart-first
+  > give slip to corvin #given
+  + handed back
+  + somebody waiting
+  > i
+  > east
+  > pour kettle into basin
+  > fill basin with kettle
+  > west
+  > up
+  > take chart
+  > down
+  > give chart to corvin
+  > wait
+  > wait
+  > wait
+  > east
+  > wait
+  > wait
+  > wait
+  > wait
+  > ask corvin about steady
+end branch
+branch chart-before-slip
+  > up
+  > take chart
+  > down
+  > show chart to corvin
+  > ask corvin about steady
+  > show slip to corvin
+end branch
+branch no
+  > take daybook
+  > thank corvin
+  > ask corvin about berrin
+  > ask corvin about maps
+  > talk to corvin
+end branch
+branch demand
+  > ask corvin about steady #refused
+  + "I can't," says Corvin
+  > take glove
+  > show notice to corvin
+end branch
+> cast returning on glove #bitten
+  + Not while I'm
+  = the grey glove is guarded
+> cast returning on glove
+> show slip to corvin #half
+  + somebody waiting
+  = the waiting slip is shown
+> ask corvin about steady
+> wait
+> up
+> take chart
+> examine chart
+> down
+> show chart to corvin #yes
+  + She's to have it
+  = the old chart is remembered
+> ask corvin about steady
+> east
+> examine basin
+> pour kettle into basin #warm
+  + Steam climbs
+  + chair scrapes
+  = the basin is steaming
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+branch hands-off
+  > wear glove
+  > give glove to corvin
+  > i
+end branch
+> inventory
+> cast returning on glove #steady
+  + is Steady
+  = Steady is rebound
+> examine steady
+branch strays
+  > give steady to corvin #stray
+  + handed back
+  > i
+end branch
+> ask corvin about steady
+> ask corvin about fine #daybook
+  + Every day of them
+> inventory
+> west
+branch strays-two
+  > north
+  > north
+  > give daybook to berrin #stray-two
+  + handed back
+  > i
+end branch
+> look
+> north
+> west
+> west
+> north
+> north
+branch too-soon
+  > give daybook to threlkeld #not-due
+  + First the spell
+end branch
+branch years
+  > give steady to threlkeld
+  > pay fine #no-years
+  + not got eight to spare
+end branch
+> give steady to threlkeld #home
+  + The fine is eight years
+  = Steady is home
+> wait
+> give daybook to threlkeld #paid
+  + writes PAID
+  = the daybook is received
+  ! fine-paid

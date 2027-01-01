@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I will not have it long"
+        ]
+      },
+      "command": "tell tariq about the first verse",
+      "id": "65fxsutn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Morning in your face"
+        ]
+      },
+      "command": "ask tariq about the way",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That verse begins in another place"
+        ]
+      },
+      "command": "ask yusuf about the second verse",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The song has begun to be true"
+        ]
+      },
+      "command": "east",
+      "id": "5yxh8ngq",
+      "type": "turn"
+    }
+  ],
+  "id": "3mtdwsal",
+  "ordinal": 0,
+  "parent": "216phe2y"
+}

@@ -1,0 +1,286 @@
+{
+  "cards": [
+    {
+      "command": "take anchor",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You put the net anchor on the sled"
+        ]
+      },
+      "command": "put anchor on sled",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "command": "take fish",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sits over the back runners"
+        ]
+      },
+      "command": "examine sled",
+      "id": "5lf1gerw",
+      "type": "turn"
+    },
+    {
+      "command": "get on sled",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The iron anchor sits over the back runners"
+        ]
+      },
+      "command": "west",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Shore Ice",
+          "Sessa"
+        ]
+      },
+      "command": "south",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stretch 1",
+          "Nothing here is different"
+        ]
+      },
+      "command": "south",
+      "id": "11di4yg8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stretch 2",
+          "Nothing here is different"
+        ]
+      },
+      "command": "south",
+      "id": "1p1ea48l",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stretch 3",
+          "Nothing here is different"
+        ]
+      },
+      "command": "south",
+      "id": "1bbbi7nc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tallow sits down"
+        ]
+      },
+      "command": "south",
+      "id": "5gb49vv3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "East is thick"
+        ],
+        "states": [
+          "the Long Pan is understood"
+        ]
+      },
+      "command": "listen",
+      "id": "4a1qykit",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stretch 4"
+        ]
+      },
+      "command": "east",
+      "id": "53uoa1b7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stretch 5"
+        ],
+        "notContains": [
+          "It skates"
+        ],
+        "states": [
+          "sled.location = stretch-5"
+        ]
+      },
+      "command": "south",
+      "id": "4u487hum",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stretch 6"
+        ]
+      },
+      "command": "south",
+      "id": "5v0z4tbd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ridge Foot"
+        ]
+      },
+      "command": "south",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the sled goes up its own length"
+        ]
+      },
+      "command": "up",
+      "id": "1vttnwlv",
+      "type": "turn"
+    },
+    {
+      "command": "get off sled",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take anchor",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop anchor",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get on sled",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You come over the top"
+        ],
+        "states": [
+          "sled.location = ridge-top"
+        ]
+      },
+      "command": "up",
+      "id": "zgtlwcwz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The only way is south",
+          "Uluk looks once at the slope"
+        ]
+      },
+      "command": "climb slope",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the fire is still in the hut"
+        ]
+      },
+      "command": "south",
+      "id": "2os8hrhz",
+      "type": "turn"
+    },
+    {
+      "command": "get off sled",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ridge Hut"
+        ]
+      },
+      "command": "east",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "command": "take tally",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "three days ago"
+        ]
+      },
+      "command": "examine tally",
+      "id": "35m6780m",
+      "type": "turn"
+    },
+    {
+      "command": "take fat",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take peat",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "ys0tl5j1",
+  "ordinal": 0,
+  "parent": "3r6t1j37"
+}

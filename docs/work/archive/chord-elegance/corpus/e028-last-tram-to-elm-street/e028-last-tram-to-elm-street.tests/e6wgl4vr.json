@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the first arch"
+        ]
+      },
+      "command": "east",
+      "id": "13jz6jgj",
+      "type": "turn"
+    }
+  ],
+  "id": "e6wgl4vr",
+  "ordinal": 1,
+  "parent": "5kx6hjru"
+}

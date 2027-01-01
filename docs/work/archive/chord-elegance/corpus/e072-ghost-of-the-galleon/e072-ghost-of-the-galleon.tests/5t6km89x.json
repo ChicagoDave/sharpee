@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "command": "up",
+      "id": "4474prsj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "a diving bell here"
+        ]
+      },
+      "command": "north",
+      "id": "zaasvc4i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the air is not for you"
+        ]
+      },
+      "command": "down",
+      "id": "5lgg5gou",
+      "type": "turn"
+    }
+  ],
+  "id": "5t6km89x",
+  "ordinal": 1,
+  "parent": "1hl44egd"
+}

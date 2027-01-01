@@ -1,0 +1,79 @@
+{
+  "cards": [
+    {
+      "command": "me",
+      "id": "7h29rjzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask mrs dragomir about cordial",
+      "id": "59yf981w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4s6t2yyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "tv7wvy82",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask mrs dragomir about cordial",
+      "id": "5q1b7axl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ola",
+      "id": "5ho3ke7l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3rmwwexv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull plug",
+      "id": "4cm6uig2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "39dwun52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell mrs dragomir about felix",
+      "id": "2bwg97cg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give bucket to mrs dragomir",
+      "id": "5rejh3og",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give corn to mrs dragomir",
+      "id": "3t42q5tz",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1hdd1fle",
+  "ordinal": 1,
+  "parent": "1sds09es"
+}

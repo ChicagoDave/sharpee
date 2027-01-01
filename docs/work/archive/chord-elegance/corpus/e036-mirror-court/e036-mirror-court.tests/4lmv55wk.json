@@ -1,0 +1,204 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A word belongs to whoever said it"
+        ]
+      },
+      "command": "ask keeper about words",
+      "id": "ruv0gbbz",
+      "type": "turn"
+    },
+    {
+      "command": "ask keeper about rooms",
+      "id": "1kdaumts",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does not come back at all"
+        ]
+      },
+      "command": "ring bell",
+      "id": "1e4qhtr7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "painted wool"
+        ],
+        "states": [
+          "the moth hanging is drawn"
+        ]
+      },
+      "command": "look behind moth",
+      "id": "61occ6je",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "comes back from every wall"
+        ]
+      },
+      "command": "ring bell",
+      "id": "m1l2kfnw",
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring bell",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take grey bead",
+      "id": "1enoj7m0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine frame",
+      "id": "z3uvbbsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What is?"
+        ]
+      },
+      "command": "put grey bead in frame",
+      "id": "29hq0ph8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not the start of anything"
+        ],
+        "states": [
+          "the oath frame is bare"
+        ]
+      },
+      "command": "put green bead on frame",
+      "id": "699til4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "and waits"
+        ]
+      },
+      "command": "put small bead in frame",
+      "id": "i8ui2qjn",
+      "type": "turn"
+    },
+    {
+      "command": "take small bead",
+      "id": "4a8etlwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put green bead in frame",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is an oath, whole"
+        ],
+        "states": [
+          "the oath frame is entire"
+        ]
+      },
+      "command": "put grey bead in frame",
+      "id": "25e0y5hi",
+      "type": "turn"
+    },
+    {
+      "command": "examine oath",
+      "id": "3ggqnnx6",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4lmv55wk",
+  "ordinal": 0,
+  "parent": "5qshjztk"
+}

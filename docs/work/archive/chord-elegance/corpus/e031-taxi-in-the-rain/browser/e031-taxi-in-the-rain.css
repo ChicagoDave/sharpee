@@ -1,0 +1,13 @@
+.radio {
+  font-family: monospace;
+  opacity: 0.85;
+}
+
+.dashboard {
+  color: #7fd6a0;
+}
+
+.pencil {
+  color: #3c7a4b;
+  letter-spacing: 0.06em;
+}

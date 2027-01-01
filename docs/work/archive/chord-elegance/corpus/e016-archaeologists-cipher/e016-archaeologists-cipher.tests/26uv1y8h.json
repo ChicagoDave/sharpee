@@ -1,0 +1,186 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "have to say which"
+        ]
+      },
+      "command": "fill jug",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It comes up clear"
+        ]
+      },
+      "command": "fill jug from filter jar",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "command": "take lantern",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "except for one corner"
+        ]
+      },
+      "command": "down",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "command": "x corner",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the king column, the bird column and the wife column"
+        ]
+      },
+      "command": "east",
+      "id": "32ioua3d",
+      "type": "turn"
+    },
+    {
+      "command": "x king column",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x bird column",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Every wife, daughter and goddess"
+        ]
+      },
+      "command": "x wife column",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The king goes first"
+        ]
+      },
+      "command": "mark sedge",
+      "id": "1764vmtq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "face the beginning of the line"
+        ]
+      },
+      "command": "mark vulture",
+      "id": "2t2z8zeu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "neat red ring"
+        ],
+        "states": [
+          "the tracing is marked"
+        ]
+      },
+      "command": "mark swallow",
+      "id": "5fbzmbwz",
+      "type": "turn"
+    }
+  ],
+  "id": "26uv1y8h",
+  "ordinal": 0,
+  "parent": "53oxx7o0"
+}

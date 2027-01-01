@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "will mend"
+        ]
+      },
+      "command": "examine hale",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wrapped to the wrist"
+        ]
+      },
+      "command": "examine maddox",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "set that brush afire"
+        ]
+      },
+      "command": "ask hale about maddox",
+      "id": "31bp2ogi",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

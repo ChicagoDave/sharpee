@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "talk to pruitt",
+      "id": "2zzgvpk0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "snow on his hat"
+        ]
+      },
+      "command": "say porch",
+      "id": "3bf53z6r",
+      "type": "turn"
+    }
+  ],
+  "id": "3f9xdtjf",
+  "ordinal": 2,
+  "parent": "xz112d3e"
+}

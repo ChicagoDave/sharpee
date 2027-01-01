@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Bao shrugs"
+        ]
+      },
+      "command": "no",
+      "id": "huo4530e",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "yes or no"
+        ]
+      },
+      "command": "ask bao about ride",
+      "id": "3lfrawwd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "swinging himself up"
+        ]
+      },
+      "command": "yes",
+      "id": "8t18gqxe",
+      "type": "turn"
+    }
+  ],
+  "id": "46bta6cn",
+  "ordinal": 1,
+  "parent": "5n683zkh"
+}

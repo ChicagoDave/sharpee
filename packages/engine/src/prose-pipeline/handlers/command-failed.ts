@@ -43,7 +43,7 @@ interface CommandFailedData {
   storyRule?: boolean;
   /** The content words of a phrase that named nothing (ADR-385 D5, D8). */
   phrase?: string;
-  /** A language message to render with `params` (a parse-time scope violation, ADR-385 D8, or an unknown verb). */
+  /** A language message to render with `params` (a parse-time scope violation, ADR-385 D8, an unknown verb, or an action's own line for a name that fits nothing). */
   messageId?: string;
   params?: Record<string, NounPhrase | string>;
 }

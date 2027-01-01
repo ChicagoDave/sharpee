@@ -1,0 +1,135 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "there is only air"
+        ],
+        "states": [
+          "the story is becalmed"
+        ]
+      },
+      "command": "call wind dorcas",
+      "id": "361zvtd5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "somebody sawing at a fiddle"
+        ]
+      },
+      "command": "look",
+      "id": "2e6tp8md",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the parish drain is a drain"
+        ]
+      },
+      "command": "read notice",
+      "id": "3ejlkdfv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the opinions of the grating"
+        ]
+      },
+      "command": "read notice",
+      "id": "5u3bhev6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "this is the examination paper"
+        ],
+        "states": [
+          "examination paper.location = Green"
+        ]
+      },
+      "command": "read notice",
+      "id": "4xqt42s2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take paper",
+      "id": "1g2twkuq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Four pinholes"
+        ]
+      },
+      "command": "read board",
+      "id": "1kdaumts",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Share what you have"
+        ]
+      },
+      "command": "read paper",
+      "id": "6aq8yxmh",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "67hq95on",
+  "ordinal": 0,
+  "parent": "4nh5uxgx"
+}

@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It was Father's boat"
+        ]
+      },
+      "command": "ask agnes about ruth",
+      "id": "2gbdz6t9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "our cousin Peter"
+        ]
+      },
+      "command": "go on",
+      "id": "19aw52gf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It'll keep"
+        ]
+      },
+      "command": "fore",
+      "id": "4mi8i0sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Saloon"
+        ]
+      },
+      "command": "aft",
+      "id": "4us6wbw3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I was telling you about Ruth"
+        ]
+      },
+      "command": "ask agnes about ruth",
+      "id": "1iif1fxx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there was still a bed"
+        ]
+      },
+      "command": "go on",
+      "id": "3vcev8ke",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ask if there's still a bed"
+        ]
+      },
+      "command": "go on",
+      "id": "2ggno19r",
+      "type": "turn"
+    }
+  ],
+  "id": "51wvltkf",
+  "ordinal": 1,
+  "parent": "216phe2y"
+}

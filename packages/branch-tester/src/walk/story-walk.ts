@@ -7,8 +7,8 @@
  * candidate generator offers, cut to a necessary set when there is one
  * (ADR-365 D2) or uncut when there is none (ADR-408 D3). Two states are one
  * state when their identities are equal: the world's snapshot (cut to the
- * set, when there is one) minus `IDENTITY_IGNORES`, plus whatever tag the
- * client adds. The walk stops when the client says it is done, or the
+ * set, when there is one) minus `IDENTITY_IGNORES`, plus what the story asks
+ * about its people's memories, plus whatever tag the client adds. The walk stops when the client says it is done, or the
  * frontier or a budget runs out.
  *
  * Two clients walk it: the claims runner (`claims-walk.ts`), which tags each
@@ -36,7 +36,7 @@
  */
 
 import { captureSave, restoreSave } from '@sharpee/transcript-tester';
-import type { StoryIR } from '@sharpee/chord';
+import { memoryQuestions, type StoryIR } from '@sharpee/chord';
 import type { NecessarySet } from '../claims/claim-set.js';
 import { candidateCommands, deriveCommandVocabulary } from '../claims/claim-candidates.js';
 import type { CandidateBreadth, WalkStopReason } from '../claims/claim-results.js';
@@ -189,9 +189,10 @@ export async function walkStory(
     return room;
   };
 
+  const questions = memoryQuestions(ir);
   const tagOf = (turn: StoryWalkTurn): string => (client.tagState ? client.tagState(turn) : '');
   const identityOf = (tag: string, snapshot: WorldSnapshot): string =>
-    `${necessaryIdentity(snapshot, set)}${client.tagState ? `|${tag}` : ''}`;
+    `${necessaryIdentity(snapshot, set, questions)}${client.tagState ? `|${tag}` : ''}`;
   const isDone = (): boolean => (client.stopWhen ? client.stopWhen.done(roomsSeen) : false);
 
   let commandsExecuted = 0;

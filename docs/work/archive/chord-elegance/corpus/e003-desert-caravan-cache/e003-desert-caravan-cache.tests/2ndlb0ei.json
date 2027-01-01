@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The grey camel bellows"
+        ]
+      },
+      "command": "put waterskins on grey camel",
+      "id": "6165wnyv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one of the camels stays down"
+        ]
+      },
+      "command": "south",
+      "id": "1vttnwlv",
+      "type": "turn"
+    }
+  ],
+  "id": "2ndlb0ei",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

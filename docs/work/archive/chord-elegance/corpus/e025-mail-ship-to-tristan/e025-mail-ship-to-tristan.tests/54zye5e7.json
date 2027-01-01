@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "long envelope"
+        ]
+      },
+      "command": "take long envelope",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Saloon"
+        ]
+      },
+      "command": "port",
+      "id": "35m6780m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They do keep a record"
+        ],
+        "states": [
+          "Mr Penhallow is shaken"
+        ]
+      },
+      "command": "show long envelope to penhallow",
+      "id": "5comuayq",
+      "type": "turn"
+    }
+  ],
+  "id": "54zye5e7",
+  "ordinal": 0,
+  "parent": "t3l17gm2"
+}

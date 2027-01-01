@@ -1,0 +1,72 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "5hoawhwn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "22vuokcc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "qyn97zc3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2qhw5nu5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the air is not for you"
+        ]
+      },
+      "command": "down",
+      "id": "2bhjtv62",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Your lungs pull"
+        ]
+      },
+      "command": "look",
+      "id": "3wupbb31",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You must go back up now"
+        ]
+      },
+      "command": "look",
+      "id": "603713je",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shows you to a hammock"
+        ]
+      },
+      "command": "look",
+      "ending": "drowned-below",
+      "id": "muczypp8",
+      "type": "turn"
+    }
+  ],
+  "id": "30apf19f",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

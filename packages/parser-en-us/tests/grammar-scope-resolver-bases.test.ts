@@ -14,6 +14,8 @@ import {
   ContainerTrait,
   OpenableTrait,
   WearableTrait,
+  IdentityTrait,
+  MemoryBehavior,
 } from '@sharpee/world-model';
 import type { GrammarContext, ScopeConstraint } from '@sharpee/if-domain';
 import { GrammarScopeResolver } from '../src/grammar-scope-resolver';
@@ -86,6 +88,24 @@ describe('GrammarScopeResolver scope bases against a real WorldModel (ADR-273)',
     expect(ids.has(jar.id)).toBe(true);
     expect(ids.has(firefly.id)).toBe(true); // transparent: visible
     expect(ids.has(key.id)).toBe(true); // carried is visible
+  });
+
+  it("base 'remembered' → world.getRemembered: a thing and a place out of sight, and not one never perceived, erased or hidden since (ADR-418 D3)", () => {
+    const cellar = world.createEntity('Cellar', 'room');
+    cellar.add(new RoomTrait());
+    const [rope, lamp, coin, ring] = ['Rope', 'Lamp', 'Coin', 'Ring'].map((name) => {
+      const thing = world.createEntity(name, 'item');
+      world.moveEntity(thing.id, cellar.id);
+      return thing;
+    });
+    for (const seen of [cellar, rope, coin, ring]) MemoryBehavior.perceive(player, seen.id, true, cellar.id, world);
+    MemoryBehavior.forget(player, coin.id);
+    ring.add(new IdentityTrait({ name: 'Ring', concealed: true }));
+    const ids = idsInScope('remembered');
+    for (const [entity, admitted] of [[rope, true], [cellar, true], [rock, true], [key, true], [player, true], [room, true], [lamp, false], [coin, false], [ring, false]] as const) {
+      expect(ids.has(entity.id), entity.name).toBe(admitted);
+    }
+    expect(idsInScope('visible').has(rope.id)).toBe(false);
   });
 
   it("base 'touchable' → world.getReachable: cannot reach through the closed glass jar", () => {

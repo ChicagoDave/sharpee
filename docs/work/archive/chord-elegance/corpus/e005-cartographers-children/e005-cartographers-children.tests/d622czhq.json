@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "command": "put blue piece on lamp",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a family"
+        ],
+        "states": [
+          "Dagny is persuaded"
+        ]
+      },
+      "command": "ask dagny about the table",
+      "id": "kdhjeqy1",
+      "type": "turn"
+    }
+  ],
+  "id": "d622czhq",
+  "ordinal": 0,
+  "parent": "wvwj7ia6"
+}

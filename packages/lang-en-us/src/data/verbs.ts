@@ -17,6 +17,7 @@ export const IFActions = {
   // Observation actions
   LOOKING: 'if.action.looking',
   EXAMINING: 'if.action.examining',
+  REMEMBERING: 'if.action.remembering',
   READING: 'if.action.reading',
   SEARCHING: 'if.action.searching',
   LISTENING: 'if.action.listening',
@@ -161,6 +162,11 @@ export const englishVerbs: VerbDefinition[] = [
     action: IFActions.EXAMINING,
     verbs: ['examine', 'x', 'inspect', 'check', 'view', 'observe', 'look at'],
     requiresObject: true
+  },
+  {
+    action: IFActions.REMEMBERING,
+    verbs: ['remember'],
+    requiresObject: false
   },
   {
     action: IFActions.READING,

@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "This is the one the Cape was asked to stop"
+        ],
+        "states": [
+          "the long envelope is singled-out"
+        ]
+      },
+      "command": "put long envelope in rack",
+      "id": "3q8pklrs",
+      "type": "turn"
+    }
+  ],
+  "id": "t3l17gm2",
+  "ordinal": 0,
+  "parent": "uaij8krs"
+}

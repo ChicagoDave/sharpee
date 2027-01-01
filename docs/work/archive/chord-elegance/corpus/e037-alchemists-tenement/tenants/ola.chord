@@ -1,0 +1,104 @@
+## Ola, Flat 4. Nine, and better at it than the rest of them.
+
+create Ola
+  a person, proper, very honest, cunning, remorseful
+  pronouns she
+  in the Ola's Bedroom
+  mood calm
+  temperament honor over fear
+  knows the-packet, witnessed, certain
+  burdened by the-packet
+  states: waiting, met
+  counter qualms
+
+  A small girl in a large jumper, with ink on her nose. A planet has stopped to look over her shoulder.
+
+  on the player talking
+    change Ola to met
+    phrase ola-hello
+  end on
+
+  on the player showing the torn packet
+    phrase ola-packet-again when the torn packet is explained
+    phrase ola-confesses when the torn packet is anonymous
+    change the torn packet to explained
+    change Ola to met
+  end on
+
+  after the player praising
+    phrase ola-praised
+  end after
+
+  after the player threatening
+    phrase ola-threatened
+  end after
+
+  after the player begging
+    phrase ola-begged
+  end after
+
+  after the player apologising
+    phrase ola-apologised
+  end after
+
+  goal go-home, high
+    active when ordinary and Ola is not in Ola's Bedroom
+    move to Ola's Bedroom
+  end goal
+
+## Asked about it twice, she can hardly hold it. The third time, it comes out.
+
+define condition ola-is-bursting: Ola's qualms is at least 2
+
+define topics for Ola
+  about "dregs", "pipes", "recipe", "cistern":
+    phrase ola-wants-hello when Ola is waiting
+    phrase ola-recipe when Ola is met
+  about "packet", "torn packet", "powder", "toffee", "sweets", "who woke it":
+    phrase ola-wants-hello when Ola is waiting
+    phrase ola-uneasy when Ola is met and not the torn packet is explained and not ola-is-bursting
+    phrase ola-confesses when Ola is met and not the torn packet is explained and ola-is-bursting
+    phrase ola-packet-again when Ola is met and the torn packet is explained
+    change the torn packet to explained when Ola is met and ola-is-bursting
+    raise Ola's qualms by 1 when Ola is met
+  about "felix", "pigeon":
+    phrase ola-wants-hello when Ola is waiting
+    phrase ola-on-felix when Ola is met
+  about "mr achterberg", "achterberg", "pictures":
+    phrase ola-wants-hello when Ola is waiting
+    phrase ola-on-achterberg when Ola is met
+  about "meeting", "vote", "mum", "mother":
+    phrase ola-wants-hello when Ola is waiting
+    phrase ola-on-vote when Ola is met
+  about "mrs dragomir", "miss hasp", "magic", "planets":
+    phrase ola-wants-hello when Ola is waiting
+    phrase ola-on-magic when Ola is met
+end topics
+
+define phrases en-US
+  ola-wants-hello:
+    Ola looks at you patiently. "You have to say hello first," she says. "That's how it works. With people, and with most other things."
+  ola-recipe:
+    "It's only old spells that nobody finished. It wants finishing," says Ola. "You need something to scour, something to sweeten, and something freely given. Washing soda does for the first, and Mrs Dragomir's honey does for the second. The third has to be a bit of somebody. Mix them in a bucket, any order, and pour it in the cistern. Don't put bleach in. Honestly, don't."
+  ola-uneasy:
+    Ola goes very still, and so do the planets. "What packet?" she says. It is not quite a lie, because it is a question. She looks as though it is sitting on her chest.
+  ola-confesses:
+    Ola looks at the floor for a long time. "I did it," she says. "Mr Achterberg gave me a toffee to drop it down our sink. He said it was for the drains. I read the packet after. It says GROWING powder. It was asleep before that." She wipes her nose, and spreads the ink. "I don't tell lies. I just hadn't told anybody."
+  ola-packet-again:
+    "I've said it now," says Ola. "It's a lot lighter, said. I still think he's sorry, too. He just hasn't got anybody to tell."
+  ola-praised:
+    "Thank you," says Ola. "It's mostly reading."
+  ola-threatened:
+    Ola considers you. "I could turn you into something," she says, quite kindly. "I'm not going to."
+  ola-begged:
+    "You don't need to do that. You only need to say hello and ask."
+  ola-apologised:
+    "That's all right," says Ola. "Grown-ups are always learning."
+  ola-on-felix:
+    "He's nice. He needs to be brave enough to come down, then he needs feeding, and then he needs somebody to say hello as if he was a person. Which he is."
+  ola-on-achterberg:
+    "Pictures go straight when he walks past. It's proper magic. Nobody's ever told him they've seen, so he thinks he's the only one here who can't do anything."
+  ola-on-vote:
+    "Mum's got a vote and I've got Mum's. She's asleep. I have to be sensible with it."
+  ola-on-magic:
+    "Everybody here can do one thing. I can do some of the others too, but it's rude to go on about it."

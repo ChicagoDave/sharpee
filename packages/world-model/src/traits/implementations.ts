@@ -53,6 +53,9 @@ import { EquippedTrait } from './equipped/equippedTrait.js';
 
 // Health / life-state (ADR-226, ADR-223 child A)
 import { HealthTrait } from './health/healthTrait.js';
+
+// What an actor remembers (ADR-418)
+import { MemoryTrait } from './memory/memoryTrait.js';
 import { DeadlyRoomTrait } from './deadly-room/deadlyRoomTrait.js';
 
 // NPC traits (ADR-070)
@@ -145,6 +148,9 @@ export const TRAIT_IMPLEMENTATIONS: Record<TraitType, ITraitConstructor> = {
 
   // Health / life-state (ADR-226, ADR-223 child A)
   [TraitType.HEALTH]: HealthTrait,
+
+  // What an actor remembers (ADR-418)
+  [TraitType.MEMORY]: MemoryTrait,
   [TraitType.DEADLY_ROOM]: DeadlyRoomTrait,
 
   // NPC traits (ADR-070)
@@ -288,6 +294,9 @@ export {
 
   // Health / life-state (ADR-226, ADR-223 child A)
   HealthTrait,
+
+  // What an actor remembers (ADR-418)
+  MemoryTrait,
 
   // Deadly-room trigger shape (ADR-224)
   DeadlyRoomTrait,

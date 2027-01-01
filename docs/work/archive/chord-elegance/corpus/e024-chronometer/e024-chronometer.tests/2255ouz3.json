@@ -1,0 +1,82 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the back lifts away"
+        ]
+      },
+      "command": "open clock",
+      "id": "3w1kjqbf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is no spring there yet"
+        ]
+      },
+      "command": "put screw in clock",
+      "id": "4uul7drq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as if it had been made for it"
+        ]
+      },
+      "command": "put spring in clock",
+      "id": "1mpy6rks",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hits you on the chin"
+        ],
+        "states": [
+          "the chronometer is bared"
+        ]
+      },
+      "command": "wind clock",
+      "id": "32g90yrz",
+      "type": "turn"
+    },
+    {
+      "command": "fit spring in clock",
+      "id": "54s6wo2b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fit screw in clock",
+      "id": "33qeq3zt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only be wrong there"
+        ]
+      },
+      "command": "set clock to eight",
+      "id": "3zjc4lg0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the chronometer is running"
+        ]
+      },
+      "command": "wind clock",
+      "id": "2umj54op",
+      "type": "turn"
+    }
+  ],
+  "id": "2255ouz3",
+  "ordinal": 1,
+  "parent": "137pkmc0"
+}

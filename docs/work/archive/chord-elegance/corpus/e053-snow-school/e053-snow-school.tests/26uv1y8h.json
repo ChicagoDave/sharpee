@@ -1,0 +1,344 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You don't know a thing about me"
+        ],
+        "states": [
+          "Walter Pruitt is fed"
+        ]
+      },
+      "command": "give bowl to pruitt",
+      "id": "3xva6bmt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I should not carry tales"
+        ]
+      },
+      "command": "ask rebecca about kitten",
+      "id": "237i4fll",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "he tied the wash line to the door"
+        ]
+      },
+      "command": "ask rebecca about grandmother",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the lamp in the window"
+        ]
+      },
+      "command": "wait",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They rang the dinner bell",
+          "Benuel is up and running"
+        ]
+      },
+      "command": "wait",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Small boots hammer out through the south doorway"
+        ]
+      },
+      "command": "wait",
+      "id": "1m4wgu9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "scrambling up the ladder to the bell",
+          "climb in the dinner hamper"
+        ]
+      },
+      "command": "ask rebecca about kitten",
+      "id": "6c2ewqgy",
+      "type": "turn"
+    },
+    {
+      "command": "inventory",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a ginger cake and a kitten"
+        ]
+      },
+      "command": "open hamper",
+      "id": "5cpaoxwk",
+      "type": "turn"
+    },
+    {
+      "command": "eat cake",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take kitten",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only puts his hand over her ears"
+        ],
+        "states": [
+          "Little Benuel is comforted"
+        ]
+      },
+      "command": "give kitten to benuel",
+      "id": "270krjvu",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take wash line",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only its ears show"
+        ]
+      },
+      "command": "examine benuel",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "command": "put lamp on window sill",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "oil enough in it to burn until morning"
+        ]
+      },
+      "command": "keep watch",
+      "id": "15yeslqe",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open front door",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock trunk with trunk key",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open trunk",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take oil can",
+      "id": "1obx6d99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a whole night's light"
+        ],
+        "states": [
+          "the lamp is brimming"
+        ]
+      },
+      "command": "fill lamp",
+      "id": "488w25pp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "coal and good oak both"
+        ]
+      },
+      "command": "keep watch",
+      "id": "5c0dbbk0",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northeast",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "from the post to the east"
+        ]
+      },
+      "command": "touch rail",
+      "id": "2zqjlbdm",
+      "type": "turn"
+    }
+  ],
+  "id": "26uv1y8h",
+  "ordinal": 0,
+  "parent": "xz112d3e"
+}

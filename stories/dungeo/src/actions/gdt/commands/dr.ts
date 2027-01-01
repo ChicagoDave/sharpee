@@ -6,7 +6,7 @@
  */
 
 import { GDTCommandHandler, GDTContext, GDTCommandResult } from '../types';
-import { RoomTrait, type DirectionType } from '@sharpee/world-model';
+import { RecallBehavior, RoomTrait, type DirectionType } from '@sharpee/world-model';
 
 export const drHandler: GDTCommandHandler = {
   code: 'DR',
@@ -51,7 +51,7 @@ export const drHandler: GDTCommandHandler = {
     if (roomTrait) {
       output.push('');
       output.push('Properties:');
-      output.push(`  Visited: ${roomTrait.visited ? 'yes' : 'no'}`);
+      output.push(`  Visited: ${RecallBehavior.hasMark(context.player, room.id, 'been-in', context.world) ? 'yes' : 'no'}`);
       output.push(`  Dark: ${roomTrait.requiresLight ? 'YES' : 'no'}`);
       output.push(`  Outdoors: ${roomTrait.isOutdoors ? 'yes' : 'no'}`);
       output.push(`  Underground: ${roomTrait.isUnderground ? 'yes' : 'no'}`);

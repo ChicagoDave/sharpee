@@ -1,0 +1,81 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "waiting to be asked"
+        ]
+      },
+      "command": "n",
+      "id": "43x3sghs",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is exactly my job"
+        ],
+        "states": [
+          "Hobart is satisfied"
+        ]
+      },
+      "command": "ask hobart to taste broth",
+      "id": "5abofo21",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "For safety"
+        ]
+      },
+      "command": "ask hobart to taste broth",
+      "id": "1aauxu4y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the silence has been ironed.",
+          "You find that you are standing up straight"
+        ]
+      },
+      "command": "n",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The order matters"
+        ]
+      },
+      "command": "talk to slate",
+      "id": "5t76r1ff",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I do not follow why you said them"
+        ]
+      },
+      "command": "serve odd plate",
+      "id": "4xrif027",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "In the Banquet Hall you serve it"
+        ]
+      },
+      "command": "give broth to slate",
+      "id": "r9bbolqo",
+      "type": "turn"
+    }
+  ],
+  "id": "1uv3n0ez",
+  "ordinal": 0,
+  "parent": "1d4iyrf5"
+}

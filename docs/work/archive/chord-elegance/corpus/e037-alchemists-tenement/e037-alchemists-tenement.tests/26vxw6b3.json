@@ -1,0 +1,56 @@
+{
+  "cards": [
+    {
+      "command": "look",
+      "id": "1xxhftvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to ola",
+      "id": "68x1nkx2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "praise mr achterberg",
+      "id": "569howm0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell mr achterberg about pictures",
+      "id": "i3xns21i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "h0o8rk2e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3722en5a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mr Achterberg gave me a toffee"
+        ],
+        "states": [
+          "the torn packet is explained"
+        ]
+      },
+      "command": "show packet to ola",
+      "id": "2666zujz",
+      "type": "turn"
+    }
+  ],
+  "id": "26vxw6b3",
+  "ordinal": 0,
+  "parent": "2ew3labp"
+}

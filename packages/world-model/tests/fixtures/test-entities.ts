@@ -55,7 +55,6 @@ export function createTestRoom(
   
   // Set room attributes
   room.attributes.description = description || `You are in the ${displayName}.`;
-  room.attributes.visited = false;
   room.attributes.lit = true; // Rooms are lit by default
   
   return room;

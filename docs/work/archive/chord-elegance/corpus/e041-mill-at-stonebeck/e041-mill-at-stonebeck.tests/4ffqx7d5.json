@@ -1,0 +1,50 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Are you charging me with it"
+        ],
+        "states": [
+          "Mr Royd is stiff"
+        ]
+      },
+      "command": "accuse royd",
+      "id": "1fxx8qxw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have nothing to say to you"
+        ]
+      },
+      "command": "show drawing to royd",
+      "id": "5ppvpd8l",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Mr Royd is guarded"
+        ]
+      },
+      "command": "ask royd about his father",
+      "id": "29r6a8qx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You shall have your rail"
+        ]
+      },
+      "command": "show drawing to royd",
+      "id": "19wp0g1k",
+      "type": "turn"
+    }
+  ],
+  "id": "4ffqx7d5",
+  "ordinal": 1,
+  "parent": "2koigwwb"
+}

@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You should know better than to call another one a liar"
+        ]
+      },
+      "command": "ask amos about two bells",
+      "id": "isavrq6e",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The fifth never missed a stroke"
+        ]
+      },
+      "command": "tell amos about dead stroke",
+      "id": "2eihmwvh",
+      "type": "turn"
+    }
+  ],
+  "id": "1u20wvva",
+  "ordinal": 1,
+  "parent": "196y3u2u"
+}

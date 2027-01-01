@@ -1,0 +1,109 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "He says it for some time"
+        ]
+      },
+      "command": "scold bertie",
+      "id": "5e02l1xm",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1mc5acuy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take flask",
+      "id": "4ch8dfwq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1jfbrzqk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give flask to bertie",
+      "id": "127i6s1k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3f66kinc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4t2qggz1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is still a film in it"
+        ]
+      },
+      "command": "wait",
+      "id": "4ryjn32s",
+      "type": "turn"
+    },
+    {
+      "command": "take flask",
+      "id": "4mf9sqra",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1g41ys0y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4bdznbew",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "42zl719r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take ribbed bottle",
+      "id": "519bgj73",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "649us8pu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goes cloudy the moment it meets the film"
+        ]
+      },
+      "command": "pour ribbed bottle into flask",
+      "id": "pcx5kohr",
+      "type": "turn"
+    }
+  ],
+  "id": "13btkuxc",
+  "ordinal": 1,
+  "parent": "3cj0pimw"
+}

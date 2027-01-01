@@ -613,6 +613,12 @@ function predicateConditionReads(condition: Extract<IRCondition, { kind: 'predic
     case 'can-reach':
     case 'can-hear':
       return [...objects.map((id) => `place:${id}`), ...subjects.map((id) => `place:${id}`)];
+    case 'remembers':
+    case 'has-seen':
+    case 'has-examined':
+      // What someone saw earlier rests on where everyone was and what was
+      // open or lit at the time, which the cone does not track.
+      return [...WILDCARD_READS];
   }
 }
 

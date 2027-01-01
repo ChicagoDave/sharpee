@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine ink",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take folder",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open folder",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine folder",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1x3r5ium",
+  "ordinal": 0,
+  "parent": "3qf6m887"
+}

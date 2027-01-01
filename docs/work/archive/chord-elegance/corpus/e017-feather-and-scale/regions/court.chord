@@ -1,0 +1,428 @@
+## The court: the last gate, the Devourer, the recorder, the four denials
+## and the great scale.
+
+create the Court
+  a region
+
+create the Third Gate
+  a room
+  in the Court
+  north to the Threshold through the white gate
+  north is blocked while the white gate is closed: gate-wants-its-name
+
+  The last wall is limestone, and so white that it is hard to say how near it is. The gate is ivory. The shore is south.
+
+create the white gate aka gate, third gate, sign, lintel, leaves
+  a door, singular, openable, gateway
+
+  Two leaves of ivory. Over the lintel is a sign.
+
+  on the player examining
+    phrase third-unread when not the heron has examined the standing stone
+    phrase third-read when the heron has examined the standing stone
+    make Ankhu remember Lady of the Last Word when the heron has examined the standing stone
+  end on
+
+create the Threshold
+  a room
+  in the Court
+  north to the Hall of Two Truths
+  north is blocked while not the Devourer is fed: she-shows-her-teeth
+
+  passage to the Hall of Two Truths
+    grammar
+      step or climb or jump or go over devourer
+      step or climb or jump or go over the devourer
+      step or climb or jump or go over her
+    blocked while not the Devourer is fed: she-shows-her-teeth
+  end passage
+
+  A porch with a floor of black stone, and the floor is scored all over in sets of four. The white gate is south. North is a doorway, and a light in it like the light in a schoolroom.
+
+create the doorway aka light
+  a thing, singular, scenery
+  in the Threshold
+
+  You can see a long bright room, and the arm of an enormous scale.
+
+create the claw marks aka marks, scores, floor
+  a thing, plural of claw mark, scenery
+  in the Threshold
+
+  Somebody has been sharpening something, out of boredom, for about as long as there has been anybody.
+
+define mood peckish like resigned, but darker
+
+create the Devourer aka beast, monster, crocodile
+  a person
+  pronouns she
+  in the Threshold
+  mood peckish
+  states: bored, amused, fed
+
+  She has the head of a crocodile, the front of a lion and the back of a hippopotamus, and she is lying in the doorway like a dog on a hot day.
+
+  phrase detail while the Devourer is bored:
+    One yellow eye is open. She looks as if she has read you already.
+
+  phrase detail while the Devourer is amused:
+    Both eyes are open, and her tail is moving a little.
+
+  phrase detail while the Devourer is fed:
+    She has moved over to the wall, and there are crumbs on her chin.
+
+  influence dread, passive, room
+    phrase dread-felt on witnessed
+  end influence
+
+  on the player giving the loaf
+    remove the loaf
+    change the Devourer to fed
+    phrase she-eats
+  end on
+
+  on the player talking while not the Devourer is bored
+    phrase she-nods when the Devourer is amused
+    phrase she-digests when the Devourer is fed
+  end on
+
+  on the player asking, telling
+    phrase she-yawns when the Devourer is bored
+    phrase she-chats when the Devourer is amused
+    phrase she-digests when the Devourer is fed
+  end on
+
+define greetings for the Devourer
+  first time:
+    phrase she-is-greeted
+    change the Devourer to amused when the Devourer is bored
+  on return:
+    phrase she-nods when not the Devourer is fed
+    phrase she-digests when the Devourer is fed
+end greetings
+
+define topics for the Devourer
+  about "hunger", "food", "eating", "hearts", "heart":
+    phrase she-on-food-bored when the Devourer is bored
+    phrase she-on-food-amused when the Devourer is amused
+    phrase she-digests when the Devourer is fed
+end topics
+
+define manner for the Devourer
+  when the Devourer is peckish:
+    beat "Her tail hits the floor, once."
+    beat "She drags one claw along the stone, slowly, to hear the noise."
+end manner
+
+extend action talking
+  grammar
+    greet the target
+    say hello to the target
+    hello to the target
+
+## Whatever is not food is refused in her doorway. The loaf is the one
+## thing here that was ever meant to be eaten.
+
+define trait not-for-eating
+  on the player giving
+    refuse when the Devourer is here: not-food
+  end on
+end trait
+
+create the Hall of Two Truths
+  a room
+  in the Court
+  east to the Recorder's Alcove
+  north to the Field of Reeds
+  north is blocked while the great scale is waiting: scale-first
+
+  The hall is long and bare and very well lit. The great scale stands in the middle of it, taller than two men, with the feather in one pan. Along the west wall four judges sit in a row, wrapped to the chin, and over their heads the four denials are carved. A door to the north is made of nothing but daylight. The alcove is east and the porch is south.
+
+create the four judges aka judges, judge
+  a thing, plural of judge, scenery
+  in the Hall of Two Truths
+
+  They have the faces of people who have heard it before. They are listening to every word, in order.
+
+create the carved denials aka denials, carving, carvings, inscription, wall
+  a thing, plural of carved denial, scenery, readable
+  in the Hall of Two Truths
+
+  Each soul must DENY four things, one at a time, and each must be true when it is said and stay true afterward.{br}
+  SPEAKING: "I have not spoken before this court."{br}
+  SILENCE: "I have not kept silent. I have said two things at least."{br}
+  UNFINISHED BUSINESS: "I have not left a thing half said, and I will say no more."{br}
+  MANY WORDS: "I have not multiplied words. I have said no more than two things, and this is one."
+
+create the feather of truth aka white feather, ostrich feather, truth
+  a thing, singular of feathers of truth, scenery
+  in the Hall of Two Truths
+
+  A white ostrich feather. It weighs what it has always weighed.
+
+create the door of daylight aka daylight, light
+  a thing, singular of doors of daylight, scenery
+  in the Hall of Two Truths
+
+  You can smell barley.
+
+create the great scale aka scale, balance, pan
+  a supporter, singular, scenery
+  in the Hall of Two Truths
+  holds 2
+  states, reversible: waiting, level, hushed
+
+  The beam is cedar and the pans are gold. In one pan is the feather. The other is empty, and at the height of a man's hands.
+
+  on the player putting
+    the court sheet must be finished: denials-first
+  end on
+
+create the court sheet aka sheet
+  a thing, singular, scenery
+  in the Hall of Two Truths
+  states, reversible: clean, torn, finished
+  counter next starts 1 between 1 and 5
+
+  A sheet of clean papyrus on the recorder's knee.
+
+create speaking aka i have not spoken before this court, i have not spoken
+  a thing, singular of speakings, scenery, denial with place 1
+  in the Hall of Two Truths
+
+  It is carved over the judges.
+
+  phrase contradiction:
+    "I have not spoken before this court," you say. The recorder reads back to you what you have already said before this court.
+
+create many words aka i have not multiplied words, multiplying words
+  a thing, plural of many word, scenery, denial with place 2
+  in the Hall of Two Truths
+
+  It is carved over the judges.
+
+  phrase contradiction:
+    "I have not multiplied words," you say. The recorder counts what is on the sheet. Either there is nothing yet for this to be one of two, or there is too much.
+
+create silence aka i have not kept silent, keeping silent
+  a thing, singular of silences, scenery, denial with place 3
+  in the Hall of Two Truths
+
+  It is carved over the judges.
+
+  phrase contradiction:
+    "I have not kept silent," you say. The recorder looks at a sheet with hardly anything on it.
+
+create unfinished business aka i have not left a thing half said, leaving a thing half said
+  a thing, singular of unfinished businesses, scenery, denial with place 4
+  in the Hall of Two Truths
+
+  It is carved over the judges.
+
+  phrase contradiction:
+    "I have not left a thing half said," you say, "and I will say no more." The recorder looks at the denials you have not made yet, and then at you.
+
+define trait denial
+  data
+    place: number
+
+  on the player denying, naming
+    set the court sheet's next to 1 when the court sheet is torn
+    change the court sheet to clean when the court sheet is torn
+    phrase contradiction when not the court sheet's next is its place
+    phrase sheet-torn when not the court sheet's next is its place
+    change the court sheet to torn when not the court sheet's next is its place
+    phrase written-down when the court sheet's next is its place
+    raise the court sheet's next by 1 when the court sheet's next is its place
+    change the court sheet to finished when the court sheet's next is 5 and the court sheet is clean
+    phrase court-content when the court sheet is finished
+  end on
+end trait
+
+define action denying
+  grammar
+    deny the charge
+  the charge must be visible
+  otherwise refuse denies-nothing
+
+define pronouns scribe-they
+  subject they
+  object them
+  possessive their
+  possessive-pronoun theirs
+  reflexive themself
+end pronouns
+
+create the recorder aka ibis, scribe, clerk
+  a person, honest
+  pronouns scribe-they
+  in the Hall of Two Truths
+  mood calm
+  states: explaining, explained
+  never lies
+  answers honestly
+  feels neutral Ankhu
+  knows the-open-wrongs, witnessed, certain
+
+  A tall person in a plain kilt, with the head of an ibis, sitting cross-legged with a sheet on one knee. The pen does not stop.
+
+  on the player asking, telling
+    phrase recorder-writes
+  end on
+
+  on the player giving
+    refuse no-bribes
+  end on
+
+  on the player talking while the recorder is explained
+    phrase recorder-waits
+  end on
+
+define conversation court-rules for the recorder, passive
+  opens when the player is in the Hall of Two Truths
+  about "denials", "rules", "court", "order"
+  beat:
+    phrase rules-one
+  beat:
+    phrase rules-two
+  conclusion:
+    phrase rules-three
+    change the recorder to explained
+end conversation
+
+define phrasebook stiff-recorder while the recorder feels dislikes toward Ankhu
+  recorder-writes:
+    The recorder writes it down. They do not look up. "Also noted," they say.
+  recorder-heart:
+    "You asked me to write what is not so," says the recorder. "Read the roll in the alcove. I do not have to be the one to tell you."
+end phrasebook
+
+define phrasebook civil-recorder
+  recorder-writes:
+    The recorder writes down what you said, and then writes down that you said it. "Whether it is true is not my end of things," they say.
+  recorder-heart:
+    "The roll in the alcove has every wrong that is still open," says the recorder. "I keep it up to date. People like to know."
+end phrasebook
+
+define topics for the recorder
+  about "wrongs", "heart", "my heart", "roll":
+    phrase recorder-heart
+  about "changing the record", "lying", "changing roll", "a lie", "mercy":
+    change feeling toward Ankhu to dislikes
+    phrase recorder-will-not
+end topics
+
+create the Recorder's Alcove
+  a room
+  in the Court
+
+  Shelves to the ceiling, and on the shelves everyone. One roll lies open on a desk, and your name is at the top of it. The hall is west.
+
+create the shelves aka shelf, rolls
+  a thing, plural of shelf, scenery
+  in the Recorder's Alcove
+
+  You look for the king. He is there, at the same height as everybody else, and his roll is rather long.
+
+create the open roll aka roll, desk, record
+  a thing, singular, scenery, readable
+  in the Recorder's Alcove
+
+  ANKHU, COLLECTOR. Wrongs still open:
+
+  phrase detail while the boundary stone is misplaced:
+    A field made smaller by ten paces.
+
+  phrase detail while the grain balance is crooked:
+    A false weight on the threshing floor.
+
+  phrase detail while the storage jar is swept-out:
+    A widow's seed corn.
+
+  phrase detail while not Hepu is forgiving:
+    A baker.
+
+  phrase detail while the heart's burden is 0:
+    None. (A second hand has added: "Well, well.")
+
+create the Field of Reeds
+  a room
+  in the Court
+
+  Barley, taller than you are, and black water running beside it, as far as you can see.
+
+  first time
+    Barley, taller than you are, and black water running beside it, as far as you can see.
+
+  after the player entering
+    win true-of-voice when the great scale is level
+    win nobody-answers when the great scale is hushed
+  end after
+
+define phrases en-US
+  third-unread:
+    Two leaves of ivory. The sign over the lintel is a closed mouth with a line drawn under it. You have never seen it. Only the birds come this way, and you suppose that they know what it means.
+  third-read:
+    Two leaves of ivory. The sign over the lintel is a closed mouth with a line drawn under it. You read that on a stone, when you were a bird. The gate is called LADY OF THE LAST WORD.
+  she-shows-her-teeth:
+    You lift one foot to step over her. She opens her mouth, not very far. You put the foot back where it was.
+  dread-felt:
+    Something in you that is a good deal older than the grain tax gets ready to run.
+  she-is-greeted:
+    "Good day," you say. The yellow eye comes round to you. "They mostly scream," she says. "Good day." She thinks about it. "Good day. I had forgotten that one."
+  she-nods:
+    "Good day," says the Devourer. "I have been practising."
+  she-yawns:
+    She yawns. You can see a long way in.
+  she-chats:
+    "Is that so?" says the Devourer. "Go on. No, do not go on. Bring me something to eat, and then go on."
+  she-digests:
+    "Mm," says the Devourer, with her eyes shut. "Go in. Go in. Mind the feather."
+  she-on-food-bored:
+    "Hearts," says the Devourer. "It is always hearts. They bring me a bad one, and it tastes of whatever they did." She shuts the eye. "Nobody asks what I like."
+  she-on-food-amused:
+    "Since you ask," says the Devourer, "I have often smelled bread. It comes in on people's clothes. Nobody has ever brought me anything that was made to be eaten."
+  she-eats:
+    You hold out the loaf, a good way in front of you. She takes it out of your hand with her lips, like a horse. She eats it slowly. She eats the crumbs. Then she gets up, one end at a time, and goes and lies down by the wall. The doorway is clear.
+  not-food:
+    She smells it. "Somebody made that to be looked at," says the Devourer, "or weighed, or waved about. Did nobody ever make anything to be eaten?"
+  no-bribes:
+    The recorder writes down what it is and what you hoped to get for it, and hands it back to you.
+  hepu-wants-nothing:
+    "I do not want your things," says Hepu. "Some of them were mine."
+  scale-first:
+    The daylight is quite solid. It will let you through when the scale has had its say.
+  denials-first:
+    The recorder's pen goes up. "The four denials first," they say, "in an order that does not make a liar of you. They are on the wall."
+  contradiction:
+    The recorder reads that back to you, and it does not hold.
+  denies-nothing:
+    Nobody has accused you of that.
+  written-down:
+    You say it, and the four judges move their heads a very little. The recorder writes it down.
+  sheet-torn:
+    The recorder tears the sheet across, takes a clean one, and waits for you to begin again.
+  court-content:
+    That is the fourth. The recorder reads the sheet through from the top, and there is not a lie in it. "Your heart, please," they say. "On the scale."
+  recorder-waits:
+    "The rules are as I said," says the recorder. "The words are on the wall."
+  rules-one:
+    "Four denials," says the recorder. "The words are on the wall. You may say DENY and then the thing you deny."
+  rules-two:
+    "I write whatever is said. But they must hold together. If one of them makes a liar of another, I tear up the sheet. I have torn up a great many sheets."
+  rules-three:
+    "Ask yourself of each one, when would this be true? People never do. They start with the one they are proudest of."
+  recorder-will-not:
+    "I will write down that you asked," says the recorder. "I will not write the other thing. I have never written it for anyone, and some of them had armies." The pen goes on, a little harder than before.
+  true-of-voice:
+    You walk through the daylight. Somebody a long way off is singing, badly, and does not mind who hears.{br}
+    Near the path a woman is on her knees at a quern. She looks up, and she knows you. She thinks about it. Then she moves over, to show you where there is room to work.
+  nobody-answers:
+    You walk through the daylight. It is all yours, to the horizon. There are people in the next field. You call out to them, and they look up, and they look at the place where your heart is keeping quiet, and they go on with their work.{br}
+    The harvest is excellent. It always will be. Nobody ever comes to collect it.
+  heart-eaten:
+    You lay your heart in the pan. It goes down slowly, with great dignity, and it does not stop. "Ah," says a voice from the porch. The Devourer comes in, one end at a time. She is quite kind about it. "You were very nearly good," she says, afterward, to nobody.
+  heart-level:
+    You lay your heart in the pan. The beam dips, and rises, and dips, and nobody in the hall breathes, because nobody in the hall has breathed for a very long time. It stops. It is level. "True of voice," says the recorder, and writes it down, and for the first time puts down the pen. The daylight in the north door grows soft.
+  heart-hushed:
+    You lay your heart in the pan beside the scarab. The heart starts to say something. The green beetle says something quieter. The beam comes level, and stays there. The recorder looks at it for a long time. "The scale is level," they write, because it is. They do not say anything else. The daylight in the north door grows soft.

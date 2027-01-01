@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The same slip by the same hand"
+        ]
+      },
+      "command": "give chip to wick",
+      "id": "1ymuxccl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tears it across"
+        ],
+        "states": [
+          "the stela is reported"
+        ]
+      },
+      "command": "tell wick about tool marks",
+      "ending": "telegram-torn",
+      "id": "pqy05pmo",
+      "type": "turn"
+    }
+  ],
+  "id": "5zz76ejn",
+  "ordinal": 0,
+  "parent": "3s8chna0"
+}

@@ -1,0 +1,46 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Oldest in the garden first"
+        ],
+        "states": [
+          "priya is trusting"
+        ]
+      },
+      "command": "no",
+      "id": "1fpum2e0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't break promises"
+        ]
+      },
+      "command": "ask priya about promise",
+      "id": "1py64r4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "delete a line from the log"
+        ]
+      },
+      "command": "ask priya about promise",
+      "id": "21a1j7t5",
+      "type": "turn"
+    },
+    {
+      "command": "take ultraviolet lamp",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "62mf81u7",
+  "ordinal": 0,
+  "parent": "4qzydy9c"
+}

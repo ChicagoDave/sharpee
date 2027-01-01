@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "talk to pruitt",
+      "id": "202ikuah",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "eighteen interested faces"
+        ]
+      },
+      "command": "yes",
+      "id": "33td3gmb",
+      "type": "turn"
+    }
+  ],
+  "id": "591asuyg",
+  "ordinal": 1,
+  "parent": "xz112d3e"
+}

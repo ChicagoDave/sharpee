@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "something else from his hand"
+        ],
+        "states": [
+          "the stela is reported"
+        ]
+      },
+      "command": "tell wick about tool marks",
+      "id": "28mttl75",
+      "type": "turn"
+    },
+    {
+      "command": "give chip to wick",
+      "ending": "telegram-torn",
+      "id": "rjat2cvj",
+      "type": "turn"
+    }
+  ],
+  "id": "36ufj7tt",
+  "ordinal": 1,
+  "parent": "3s8chna0"
+}

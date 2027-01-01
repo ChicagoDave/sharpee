@@ -1,0 +1,28 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "hand-lettered card"
+        ]
+      },
+      "command": "east",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Brite is behind the counter",
+          "in a frame on the wall, a piece of a map"
+        ]
+      },
+      "command": "north",
+      "id": "4taxig9t",
+      "type": "turn"
+    }
+  ],
+  "id": "62f7z874",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

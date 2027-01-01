@@ -1,0 +1,235 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "3 o'clock yesterday"
+        ]
+      },
+      "command": "read breadfruit paper",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "command": "read turtle paper",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to ioane",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ioane about the parcels",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read receipts",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1kdaumts",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to deacon",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "No one name is enough"
+        ]
+      },
+      "command": "read family book",
+      "id": "649tdffj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Neither has anything to say about the other"
+        ]
+      },
+      "command": "compare turtle paper with breadfruit paper",
+      "id": "2umhtac7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the family book is telling"
+        ]
+      },
+      "command": "compare turtle paper with family book",
+      "id": "582f1ksh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It lives here"
+        ]
+      },
+      "command": "take family book",
+      "id": "376a4kow",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Granny Fetu is roused"
+        ]
+      },
+      "command": "show breadfruit paper to fetu",
+      "id": "fzzavjuj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Granny Fetu is recorded"
+        ]
+      },
+      "command": "record fetu",
+      "id": "1enoj7m0",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show breadfruit paper to tomasi",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "z3uvbbsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4a8etlwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "compare turtle paper with log sheet",
+      "id": "3ggqnnx6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Somebody wrote her name for her"
+        ],
+        "states": [
+          "the log sheet is telling",
+          "the family book is telling"
+        ]
+      },
+      "command": "compare breadfruit paper with log sheet",
+      "id": "61r8h1uw",
+      "type": "turn"
+    }
+  ],
+  "id": "3lukissu",
+  "ordinal": 0,
+  "parent": "1x3r5ium"
+}

@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "ask lottie about secrets",
+      "id": "4hvt7k1y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "50z29mwd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1kbmw3tq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "601jkg9u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lottie about secrets",
+      "id": "38ibm4rv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "5oxy1m9u",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "c0y9dbbi",
+  "ordinal": 2,
+  "parent": "196y3u2u"
+}

@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a row of green buses"
+        ]
+      },
+      "command": "south",
+      "id": "5t76r1ff",
+      "type": "turn"
+    }
+  ],
+  "id": "3s7kynps",
+  "ordinal": 0,
+  "parent": "5n683zkh"
+}

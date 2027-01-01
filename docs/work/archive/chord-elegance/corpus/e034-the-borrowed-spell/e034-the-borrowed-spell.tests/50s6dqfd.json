@@ -1,0 +1,73 @@
+{
+  "cards": [
+    {
+      "command": "x paste pot",
+      "id": "530r2t4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x goose",
+      "id": "3n470kgt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take goose",
+      "id": "5153yjz3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pim about returning",
+      "id": "1844c17d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pim about madam threlkeld",
+      "id": "3sgxbifv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pim about steady",
+      "id": "4da9b4zk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pim about sneezing",
+      "id": "2brvyorv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pim about cat",
+      "id": "32re2yu6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "thank pim",
+      "id": "4ltk4lei",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x pot",
+      "id": "56wocfmw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give moths to pim",
+      "id": "40w5hw7o",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "50s6dqfd",
+  "ordinal": 1,
+  "parent": "v78ww1lz"
+}

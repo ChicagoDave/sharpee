@@ -1,0 +1,193 @@
+## The train, Harbour Cross, and the ground between.
+
+create the train
+  a vehicle, singular, scenery
+  in the Cordwain Road Platform
+  movement: flight
+  drive: control
+  destinations: the Cordwain Road Platform, Signal Fifty-One, the Harbour Cross Platform
+  pace: 2 turns
+  aboard: the Front Carriage
+  boarded through: the Front Carriage
+
+  A works train, two carriages of ballast and one of seats.
+
+create the Front Carriage
+  a room
+  out to outside
+
+  Rows of empty seats, swaying a little even when the train stands still. The door of the
+  driver's cab has been hooked back, and a brass bell push is set in the frame.
+  The way off is out, by the open doors.
+
+create the seats aka seat, empty seats
+  a thing, plural, scenery
+  in the Front Carriage
+
+  Brown moquette, worn to the thread by people who were going somewhere.
+
+create the bell push aka bell, push
+  a thing, singular, scenery, pushable
+  in the Front Carriage
+
+  A bell push for telling the driver that the train may go.
+
+  on the player pushing
+    refuse when the train is under way: already-moving
+    phrase two-on-the-bell
+    send the train to Signal Fifty-One when the train is at the Cordwain Road Platform and the signal handle is danger
+    send the train to the Harbour Cross Platform when the train is at the Cordwain Road Platform and the signal handle is clear
+    start the Front Carriage's slowdown when the train is at the Cordwain Road Platform and the signal handle is clear
+    send the train to the Harbour Cross Platform when the train is at Signal Fifty-One
+    send the train to the Cordwain Road Platform when the train is at the Harbour Cross Platform
+  end on
+
+define timer slowdown for the Front Carriage
+  slowing
+    The train slows. Ferhat lifts one hand to the black window, as you might to a neighbour, and
+    for the length of a breath there are tiles going by, not tunnel. Then the train picks up again.
+end timer
+
+create the Harbour Cross Platform
+  a room
+  north to the Tea Stall
+
+  The far end of the line, smelling of salt. A light shows in the Tea Stall to the north.
+
+create the Tea Stall
+  a room
+
+  A plywood stall that the night crews keep going between them. An urn steams at the back.
+  The platform is south.
+
+  after the player entering while Colette is not warm and not the player has the cup of tea
+    move the cup of tea to the Tea Stall
+  end after
+
+create the urn aka tea urn
+  a thing, singular, scenery
+  in the Tea Stall
+
+  It is never off. Nobody knows who fills it, but there is always a cup poured.
+
+create the cup of tea aka tea, cup
+  a thing, singular of cups of tea
+  in the Tea Stall
+
+  Strong, sweet, and too hot to drink, with a lid on.
+
+  on the player drinking
+    refuse not-your-tea
+  end on
+
+define condition lamp-in-hand: (the player has the handlamp and the handlamp is lit) or (the player has the red lantern and the red lantern is lit)
+define condition no-light: not lamp-in-hand
+define condition wall-train: the eastbound rail's traffic is rumbling or the eastbound rail's traffic is fading
+define condition rail-train: the eastbound rail's traffic is singing or the eastbound rail's traffic is shaking
+define condition train-near: rail-train or the eastbound rail's traffic is roaring
+define condition rail-quiet: not wall-train and not train-near
+define condition beside-the-line: the player is in the Refuge or the player is in the Vesper Street Platform or the player is in the Platform End
+
+## Whoever listens beside the line hears the same four things, whichever side of it they stand.
+
+define trait trackside
+  on the player listening
+    phrase rail-is-still when rail-quiet
+    phrase wall-rumbles when wall-train
+    phrase rail-sings when rail-train
+    phrase rail-roars when the eastbound rail's traffic is roaring
+  end on
+end trait
+
+create the Tunnels
+  a region
+
+create Signal Fifty-One
+  a room, proper
+  in the Tunnels
+  west to the Running Tunnel
+  west is blocked while no-light: barked-shins
+
+  The train's lit windows make a yellow path along the sleepers. A signal stands over you on an
+  iron post, shining red. The tunnel goes on to the west, and there the light gives out. The
+  train waits behind you.
+
+create the red signal aka signal, iron post, post
+  a thing, singular, scenery
+  in the Signal Fifty-One
+
+  A plain round lamp, shining red. Its plate says 51.
+
+create the Running Tunnel
+  a room, dark
+  in the Tunnels
+  west to the Refuge
+  west is blocked while no-light: barked-shins
+
+  The lamp finds ribs of iron, one after another, with black dust in every flange. The signal
+  is east. To the west the wall opens into a niche.
+
+create the iron ribs aka ribs, dust, flange
+  a thing, plural, scenery
+  in the Running Tunnel
+
+  Each has a year cast in it: 1906, 1906, 1906.
+
+create the traction lamps aka lamps, tunnel lamps
+  a thing, plural, scenery
+  in the Running Tunnel
+
+  They hang from the roof every ten paces, and not one of them is lit.
+
+create the Refuge
+  a room, dark, trackside
+  in the Tunnels
+  north to the Eastbound Track
+  north is blocked while no-light: barked-shins
+  north is blocked while train-near: thrown-back
+
+  A niche in the wall, just deep enough for one person to stand clear of a train.
+  The eastbound track is a step down to the north, with a rail that carries six hundred volts on
+  either side of it. Beyond it something pale runs along the dark: tiles, and the edge of a
+  platform. The tunnel is east.
+
+create the Eastbound Track
+  a room, dark, trackside
+  in the Tunnels
+  north to the Vesper Street Platform
+
+  You stand between the live rails with your elbows in. The platform edge is one step up to the
+  north, and the refuge is one step back to the south. This is no place to wait.
+
+  on every turn while the eastbound rail's traffic is singing
+    phrase rail-warns-you
+  end on
+
+  on every turn while the eastbound rail's traffic is shaking
+    phrase rail-warns-you-twice
+  end on
+
+  on every turn while the eastbound rail's traffic is roaring and the player is in the Eastbound Track
+    lose struck
+  end on
+
+create the eastbound rail aka rail, rails, live rail, track
+  a thing, singular, scenery, trackside
+  in the Refuge and the Eastbound Track and the Vesper Street Platform and the Platform End
+
+  Bright on top, where the wheels run, and brown everywhere else.
+
+  when traffic expires
+    restart traffic
+  end when
+
+define timer traffic for the eastbound rail
+  quiet
+  still
+  rumbling
+  fading
+  settling
+  singing
+  shaking
+  roaring
+end timer

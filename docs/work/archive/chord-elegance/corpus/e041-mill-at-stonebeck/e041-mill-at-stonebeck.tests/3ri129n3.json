@@ -1,0 +1,248 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "running too fast"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "command": "examine stone walls",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A good many of the stones are small"
+        ]
+      },
+      "command": "east",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "command": "examine small stones",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't get up for people"
+        ]
+      },
+      "command": "talk to ellen",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Fourteenth of January"
+        ]
+      },
+      "command": "ask ellen about her hand",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it's loud today"
+        ]
+      },
+      "command": "ask ellen about the water",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take meeting list",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open chest",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take drawing",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NINE TURNS, NO MORE"
+        ]
+      },
+      "command": "read drawing",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "command": "take pole",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lantern",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the looms are not to stop"
+        ]
+      },
+      "command": "talk to royd",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "command": "ask royd about the belts",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A rail costs money"
+        ]
+      },
+      "command": "ask royd about the rail",
+      "id": "4zijwwbj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Come back when you know why they slip"
+        ]
+      },
+      "command": "show drawing to royd",
+      "id": "5bre9w55",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I mind the sluice"
+        ]
+      },
+      "command": "talk to tull",
+      "id": "2zttxvcp",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

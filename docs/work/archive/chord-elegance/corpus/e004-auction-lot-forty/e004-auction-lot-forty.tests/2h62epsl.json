@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "4vxf1zsv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4qb9ck0q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "wzcs8lq0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2g5q5aaa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4nhyzlmb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "38mx6y1j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4vqo46l4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4u9af8jz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goes out of her head"
+        ],
+        "states": [
+          "the walnut bureau is overlooked"
+        ]
+      },
+      "command": "examine desk",
+      "id": "1i2lg40s",
+      "type": "turn"
+    }
+  ],
+  "id": "2h62epsl",
+  "ordinal": 1,
+  "parent": "62mf81u7"
+}

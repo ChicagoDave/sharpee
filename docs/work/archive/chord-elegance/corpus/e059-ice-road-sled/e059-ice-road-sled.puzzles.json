@@ -1,0 +1,18 @@
+{
+  "ending": "ostrey-lit",
+  "puzzles": [
+    { "id": "p1", "title": "Get the team hitched", "mechanism": "conversation", "solve": "team-hitched", "wrong": ["keeper-asked", "no-dogs"] },
+    { "id": "p2", "title": "Weight for the pan, lightness for the ridge", "mechanism": "vehicle", "solve": "over-ridge", "wrong": ["thrown", "too-heavy"] },
+    { "id": "p3", "title": "Hear the thin ice", "mechanism": "sound", "solve": "ice-heard", "wrong": ["only-wind", "drowned"] },
+    { "id": "p4", "title": "Sessa's eyes", "mechanism": "feelings-and-knowledge", "solve": "staff-given", "wrong": ["sessa-pretends"] },
+    { "id": "p5", "title": "Uluk lets go of the fire", "mechanism": "mood", "solve": "pot-given", "wrong": ["uluk-grips"] },
+    { "id": "p6", "title": "Turn Marrow", "mechanism": "persuasion", "solve": "marrow-turned", "wrong": ["marrow-hardens", "will-not-look", "robbed"] },
+    { "id": "p7", "title": "Cross the crack", "mechanism": "weight-and-balance", "solve": "oil-across", "wrong": ["too-wide", "edge-drops", "floe-death"] },
+    { "id": "p8", "title": "Carry the ember through the wind", "mechanism": "light-and-dark", "solve": "through-the-gap", "wrong": ["dogs-in-dark", "wind-low", "wind-out"] },
+    { "id": "p9", "title": "Light the dark lamp", "mechanism": "assembly", "solve": "lamp-lit", "wrong": ["no-wick", "no-oil", "dry-lamp"] }
+  ],
+  "derivedFailures": [
+    { "label": "oil cask · on pouring · refused nowhere-to-pour", "entry": "F17" },
+    { "label": "fire pot · on taking · refused uluk-holds-on", "entry": "F17" }
+  ]
+}

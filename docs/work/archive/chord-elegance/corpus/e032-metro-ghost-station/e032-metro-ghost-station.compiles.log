@@ -1,0 +1,2286 @@
+intent 2f8cbbf50f354b48
+
+=== compile 1 — exit 1
+--- changed
+@@ -0,0 +1,347 @@
++:::: e032-metro-ghost-station.story
++story
++  title: The Closed Station
++  id: e032-metro-ghost-station
++  story-version: 1.0.0
++  ifid: 6E1D6B0A-3C52-4F0B-9A77-E0325C1932AA
++  authors:
++    The Corpus Writers
++  description: A station that closed in 1932 is on nobody's map, and the trains slow down as they pass it.
++  prologue:
++    It is ten past one in the morning, and the last trains are carrying ballast instead of people.
++    Somewhere between Cordwain Road and Harbour Cross every driver on the line takes his hand
++    off the controller. The trains slow, for no reason anyone will write down, and then they go on.
++
++    You are the track inspector. You have been sent to find the reason.
++
++import "places/cordwain"
++import "places/tunnels"
++import "people/railway"
++import "words/phrases"
++
++create Ines Valk aka Ines, Valk
++  a person, proper
++  playable
++  pronouns she
++  starts in the Concourse
++  carries the handlamp
++
++  Orange coat, steel toecaps, and a card that says you may go anywhere on the line.
++
++before the game starts
++  change the player to Ines Valk
++end before
++
++:::: people/railway.chord
++## The people of the working railway.
++
++create Ferhat aka driver
++  a person, proper
++  pronouns he
++  in the Front Carriage
++  mood nervous
++  knows the-lantern, witnessed, certain
++  burdened by the-lantern
++
++  A broad man in a cardigan, watching the dark ahead instead of you.
++
++define initiative for Ferhat
++  on arrival:
++    phrase ferhat-hello
++end initiative
++
++define topics for Ferhat
++  about "stopping", "stop", "stopping the train":
++    phrase ferhat-will-not-stop
++end topics
++
++:::: places/cordwain.chord
++## Cordwain Road: the working station, its offices and its archive.
++
++create the Working Station
++  a region
++
++create the Concourse
++  a room
++  in the Working Station
++  south to the Cordwain Road Platform
++  east to the Staff Passage
++
++  The ticket gates of Cordwain Road stand open for the night, and the floor is still wet from
++  the mop. Steps go south to the platform. A door marked STAFF leads east.
++
++create the ticket gates aka gates
++  a thing, plural, scenery
++  in the Concourse
++
++  Eight of them, all showing a green arrow to nobody.
++
++create the line diagram aka diagram, map
++  a thing, singular, scenery, readable
++  in the Concourse
++
++  The whole line in one brown stripe. Cordwain Road, then Harbour Cross, with a finger's width
++  of nothing between them. Everywhere else on the map the stations are a thumbnail apart.
++
++  phrase present:
++    A line diagram fills most of the north wall.
++
++create the Cordwain Road Platform
++  a room
++  in the Working Station
++
++  A bright, tiled platform with its advertisements half peeled. The Concourse is up the steps to
++  the north. The westbound track runs along the south side.
++
++create the advertisements aka posters, adverts
++  a thing, plural, scenery
++  in the Cordwain Road Platform
++
++  A holiday, a bank, and a play that closed last month.
++
++create the Staff Passage
++  a room
++  in the Working Station
++  west to the Concourse
++  north to the Control Room
++  east to the Relay Room
++  south to the Lamp Room
++  down to the Archive Stair
++
++  A passage painted two shades of green. The Control Room is north, the Relay Room east and the
++  Lamp Room south. An iron stair goes down to the archive, and the Concourse is back to the west.
++
++create the Control Room
++  a room
++  in the Working Station
++
++  A low room with a long desk, and above it a panel of lights showing every train on the line.
++  The door is to the south.
++
++create the panel aka lights, line panel
++  a thing, singular, scenery
++  in the Control Room
++
++  Small lights creep from left to right. Between Cordwain Road and Harbour Cross there is a gap
++  in the panel, neatly covered with a strip of brown tape.
++
++create the brown tape aka tape, strip
++  a thing, singular, scenery
++  in the Control Room
++
++  Someone has pressed it down again quite recently.
++
++create the desk aka control desk
++  a supporter, singular, scenery
++  in the Control Room
++
++  Two telephones, one logbook, and nothing out of line with anything else.
++
++create the logbook aka log, log book
++  a thing, singular, readable, scenery
++  in the Control Room
++
++  Tonight's page says: TRAINS LOSING TIME, MILE FOUR. CAUSE NONE. INSPECTOR SENT.
++
++create the Relay Room
++  a room
++  in the Working Station
++
++  Grey cabinets tick to themselves from floor to ceiling. An old lever frame has been left in the
++  corner, and one brass handle on it is still wired up. The passage is west.
++
++create the relay cabinets aka cabinets, relays
++  a thing, plural, scenery
++  in the Relay Room
++
++  Glass-fronted, and full of small decisions.
++
++create the signal handle aka handle, brass handle, handle fifty-one, handle 51, lever, frame, lever frame
++  a thing, singular, scenery, settable
++  in the Relay Room
++  states, reversible: clear, danger
++
++  The plate under the handle says SIGNAL 51, WESTBOUND, and has two positions, CLEAR and DANGER.
++  No other signal on the line is still worked by hand.
++
++  phrase detail while the signal handle is clear:
++    It is set to clear.
++  phrase detail while the signal handle is danger:
++    It is set to danger.
++
++  on the player pulling, turning, pushing
++    select on the signal handle's state
++      when clear
++        change the signal handle to danger
++        phrase handle-to-danger
++      when danger
++        change the signal handle to clear
++        phrase handle-to-clear
++    end select
++  end on
++
++  after the player setting to danger
++    phrase handle-to-danger
++  end after
++
++  after the player setting to clear
++    phrase handle-to-clear
++  end after
++
++create the Lamp Room
++  a room
++  in the Working Station
++
++  A store with a counter and a rack of charging batteries. The passage is north.
++
++create the charging rack aka rack
++  a supporter, singular, scenery
++  in the Lamp Room
++  holds 4
++
++  Forty hooks and one battery. It is the night shift; everyone else got here first.
++
++create the charged battery
++  a thing, singular
++  on the charging rack
++
++  A square battery with a green light on it.
++
++create the lamp counter aka counter
++  a supporter, singular, scenery
++  in the Lamp Room
++
++  A zinc counter, scratched by forty years of lamps.
++
++create the fault book aka faults
++  a thing, singular, readable
++  on the lamp counter
++
++  Nineteen reports in the same square hand, one for each of the last nineteen years.
++  RAIL CRACKING, EASTBOUND, VESPER STREET. Across every one a rubber stamp says NO SUCH PLACE.
++
++create the handlamp aka lamp, torch, hand lamp
++  a container, singular, light-source, switchable, powered by the charged battery, starts off
++  holds 1
++
++  A track inspector's handlamp, with a square socket in the back for its battery.
++
++  on the player dropping, throwing
++    refuse keep-your-lamp
++  end on
++
++create the flat battery aka dead battery
++  a thing, singular
++  in the handlamp
++
++  A square battery with a red light on it, and the red light is very faint.
++
++:::: places/tunnels.chord
++## The train, Harbour Cross, and the ground between.
++
++create the train
++  a vehicle, singular
++  in the Cordwain Road Platform
++  movement: line
++  drive: control
++  stops: the Cordwain Road Platform, Signal Fifty-One while the signal handle is danger, the Harbour Cross Platform
++  direction: both
++  pace: 2 turns
++  aboard: the Front Carriage
++  boarded through: the Front Carriage
++
++  A works train, two carriages of ballast and one of seats.
++
++create the Front Carriage
++  a room
++  out to outside
++
++  Rows of empty seats, swaying a little even when the train stands still. The door of the
++  driver's cab has been hooked back, and a brass bell push is set in the frame.
++  The way off is out, by the open doors.
++
++create the bell push aka bell, push
++  a thing, singular, scenery, pushable
++  in the Front Carriage
++
++  A bell push for telling the driver that the train may go.
++
++  on the player pushing
++    start the train
++    phrase two-on-the-bell
++  end on
++
++create the Harbour Cross Platform
++  a room
++  north to the Tea Stall
++
++  The far end of the line, smelling of salt. A light shows in the Tea Stall to the north.
++
++create the Tea Stall
++  a room
++
++  A plywood stall that the night crews keep going between them. An urn steams at the back.
++  The platform is south.
++
++create the urn aka tea urn
++  a thing, singular, scenery
++  in the Tea Stall
++
++  It is never off. Nobody knows who fills it.
++
++create the cup of tea aka tea, cup
++  a thing, singular of cups of tea
++  in the Tea Stall
++
++  Strong, sweet, and too hot to drink, with a lid on.
++
++create the Tunnels
++  a region
++
++  on the player entering while the handlamp is not lit
++    refuse barked-shins
++  end on
++
++create Signal Fifty-One
++  a room
++  in the Tunnels
++  west to the Running Tunnel
++
++  The train's lit windows make a yellow path along the sleepers. A signal stands over you on an
++  iron post. The tunnel goes on to the west, and there the light gives out.
++
++create the Running Tunnel
++  a room, dark
++  in the Tunnels
++  west to the Refuge
++
++  The lamp finds ribs of iron, one after another, with black dust in every flange. The signal
++  is east. To the west the wall opens into a niche.
++
++create the Refuge
++  a room, dark
++  in the Tunnels
++
++  A niche in the wall, just deep enough for one person to stand clear of a train.
++  The eastbound track is a step down to the north. The tunnel is east.
++
++:::: words/phrases.chord
++## Lines that belong to no one speaker.
++
++define phrases en-US
++  handle-to-danger:
++    The handle goes over with a clunk. Somewhere down the line signal fifty-one turns red.
++  handle-to-clear:
++    You put the handle back. Signal fifty-one goes to green.
++  keep-your-lamp:
++    You are a track inspector. You do not put down your lamp.
++  two-on-the-bell:
++    You give two on the bell. The doors rumble shut.
++  barked-shins:
++    You go six steps into the black and bark both shins on a sleeper end. You feel your way back
++    to the light.
++  ferhat-hello:
++    "Inspector," says Ferhat, before you have found a seat. "Two on the bell when you want to go.
++    And no, I don't know why they slow down."
++  ferhat-will-not-stop:
++    "In the tunnel? Not without a red signal in front of me. That's the rule, and it's a good one."
+--- compiler
+places/cordwain.chord:51:11 error [analysis.unknown-entity] No entity named `Archive Stair`.
+places/tunnels.chord:8:38 error [analysis.unknown-entity] No entity named `Signal Fifty-One while the signal handle is danger`.
+compose: e032-metro-ghost-station.story failed the load-time gates (2 error(s))
+
+=== compile 2 — exit 0
+--- changed
+@@ -238,2 +238,32 @@
+ 
++create the Archive Stair
++  a room
++  in the Working Station
++  down to the Reading Room
++
++  An iron spiral, warm from the pipes. Somebody below is humming.
++  The passage is up, and the archive is down.
++
++create the Reading Room
++  a room
++  in the Working Station
++  east to the Plan Stacks
++
++  A long table under green lamps, and shelves on every side. The stair goes up. The plan stacks
++  are through an arch to the east.
++
++create the Plan Stacks
++  a room
++  in the Working Station
++  north to the Key Cage
++
++  Drawers of plans, shallow and very wide, rising out of reach. The Reading Room is west. A wire
++  cage stands open to the north.
++
++create the Key Cage
++  a room
++  in the Working Station
++
++  Hooks, and on the hooks every key the railway has ever stopped using. The stacks are south.
++
+ :::: places/tunnels.chord
+@@ -244,6 +274,5 @@
+   in the Cordwain Road Platform
+-  movement: line
++  movement: flight
+   drive: control
+-  stops: the Cordwain Road Platform, Signal Fifty-One while the signal handle is danger, the Harbour Cross Platform
+-  direction: both
++  destinations: the Cordwain Road Platform, Signal Fifty-One, the Harbour Cross Platform
+   pace: 2 turns
+@@ -269,4 +298,8 @@
+   on the player pushing
+-    start the train
++    refuse when the train is under way: already-moving
+     phrase two-on-the-bell
++    send the train to Signal Fifty-One when the train is at the Cordwain Road Platform and the signal handle is danger
++    send the train to the Harbour Cross Platform when the train is at the Cordwain Road Platform and the signal handle is clear
++    send the train to the Harbour Cross Platform when the train is at Signal Fifty-One
++    send the train to the Cordwain Road Platform when the train is at the Harbour Cross Platform
+   end on
+@@ -347 +380,3 @@
+     "In the tunnel? Not without a red signal in front of me. That's the rule, and it's a good one."
++  already-moving:
++    The train is already on its way.
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 3 — exit 1
+--- changed
+@@ -9,2 +9,3 @@
+   description: A station that closed in 1932 is on nobody's map, and the trains slow down as they pass it.
++  states: running, halted
+   prologue:
+@@ -18,3 +19,7 @@
+ import "places/tunnels"
++import "places/vesper"
++import "places/archive"
+ import "people/railway"
++import "people/colette"
++import "words/colette-voices"
+ import "words/phrases"
+@@ -32,4 +37,75 @@
+   change the player to Ines Valk
++  start the eastbound traffic
+ end before
+ 
++:::: people/colette.chord
++## Colette, who lives at Vesper Street, and her lantern.
++
++create Colette
++  a person, proper
++  pronouns she
++  in the Waiting Room
++  mood suspicious
++  feels wary of Ines Valk
++  knows the-crack, witnessed, certain
++  states, reversible: guarded, cold, warm
++
++  A woman of sixty in a ganger's jacket, buttoned to the neck.
++
++  phrase detail while Colette is guarded:
++    She has put the bench between herself and you.
++  phrase detail while Colette is cold:
++    She is looking at the door until you use it.
++  phrase detail while Colette is warm:
++    She has both hands round the tea.
++
++  after the player giving the cup of tea
++    change Colette to warm
++    move the red lantern to the player
++    phrase colette-takes-tea
++  end after
++
++define topics for Colette
++  about "the crack", "the rail", "the pencil lines", "the lines":
++    phrase colette-on-crack
++  about "the trains", "slowing", "the lantern", "ferhat", "waving":
++    phrase colette-on-trains
++  about "vesper street", "the station", "living here":
++    phrase colette-on-station
++  about "the gate", "the office", "the key", "the lock":
++    phrase colette-on-gate
++  about "the report", "reporting", "the police", "the controller":
++    change Colette to cold when Colette is guarded
++    phrase colette-on-report
++end topics
++
++create the red lantern aka lantern
++  a thing, singular, light-source
++  in the Waiting Room
++
++  An oil lantern with a red glass, and a handle worn bright.
++
++  on the player taking
++    refuse when Colette is guarded: lantern-is-hers
++    refuse when Colette is cold: lantern-is-hers
++  end on
++
++  on the player waving
++    refuse when the story is halted: swung-already
++    phrase swung-elsewhere when the player is not in the Platform End
++    phrase swung-at-nothing when the player is in the Platform End and the eastbound traffic is quiet
++    phrase swung-at-wall when the player is in the Platform End and wall-train
++    phrase swung-too-late when the player is in the Platform End and the eastbound traffic is roaring
++    phrase swung-in-time when the player is in the Platform End and rail-train
++    reset the eastbound traffic when the player is in the Platform End and rail-train
++    change the story to halted when the player is in the Platform End and rail-train
++  end on
++
++define condition wall-train: the eastbound traffic is rumbling or the eastbound traffic is fading
++define condition rail-train: the eastbound traffic is singing or the eastbound traffic is shaking
++
++extend action waving
++  grammar
++    swing the item
++
+ :::: people/railway.chord
+@@ -44,2 +120,3 @@
+   burdened by the-lantern
++  states: hiding-it, owned-up
+ 
+@@ -47,12 +124,230 @@
+ 
+-define initiative for Ferhat
+-  on arrival:
+-    phrase ferhat-hello
+-end initiative
++  goal say-hello, medium
++    active when the player is in the Front Carriage
++    say ferhat-hello to the player
++  end goal
+ 
+ define topics for Ferhat
+-  about "stopping", "stop", "stopping the train":
++  about "stopping", "stop", "stopping the train", "stopping here":
+     phrase ferhat-will-not-stop
++  about "the wave", "waving", "slowing", "slowing down", "the slowdown", "why trains slow":
++    phrase ferhat-knows-you-know when Ferhat is owned-up
++    phrase ferhat-confesses when Ferhat is hiding-it and the player has seen the enamel sign
++    phrase ferhat-excuse when Ferhat is hiding-it and not the player has seen the enamel sign
++    change Ferhat to owned-up when the player has seen the enamel sign
++  about "vesper street", "the station", "the lantern", "colette", "the closed station":
++    phrase ferhat-knows-you-know when Ferhat is owned-up
++    phrase ferhat-confesses when Ferhat is hiding-it and the player has seen the enamel sign
++    phrase ferhat-excuse when Ferhat is hiding-it and not the player has seen the enamel sign
++    change Ferhat to owned-up when the player has seen the enamel sign
+ end topics
+ 
++create the controller
++  a person
++  pronouns he
++  in the Control Room
++  mood calm
++  never lies
++  never breaks a promise
++  answers honestly
++  states: unaware, told
++  interrupts Nils:
++    phrase controller-cuts-nils
++
++  A thin man with a very clean collar. He has not looked up.
++
++  goal ask-for-it-in-writing, high
++    active when the player is in the Control Room
++    say controller-greets to the player
++  end goal
++
++  on the player showing the closure order
++    phrase controller-reads-order when the story is running
++    phrase controller-gives-way when the story is halted
++    win back-on-the-map when the story is halted and the controller is unaware
++    win back-on-the-map-without-her when the story is halted and the controller is told
++  end on
++
++define topics for the controller
++  about "vesper street", "the station", "the closed station", "the tape", "mile four":
++    phrase controller-on-station
++  about "the trains", "slowing", "the delay":
++    phrase controller-on-trains
++  about "the crack", "the rail", "the cracked rail":
++    phrase controller-on-rail
++  about "colette", "the woman":
++    change the controller to told
++    phrase controller-on-colette
++end topics
++
++create Nils Aas aka Nils
++  a person, proper
++  pronouns he
++  in the Control Room
++  mood nervous
++
++  A junior signaller, on his second week, with a biro behind each ear.
++
++  phrase detail while Nils Aas is interrupted:
++    He has his mouth open to say something, and has thought better of it.
++
++  goal tell-about-the-handle, medium
++    active when the player is in the Control Room
++    say nils-on-handle to the player
++  end goal
++
++:::: places/archive.chord
++## The archive under Cordwain Road, and its keys.
++
++define trait tagged-key
++  data
++    old-number: number
++
++  on the player examining
++    phrase tag-reads with number = its old-number
++  end on
++
++  on the player taking
++    refuse when it is in the Key Cage: ask-dot-first
++  end on
++end trait
++
++create the Archive Stair
++  a room
++  in the Working Station
++  down to the Reading Room
++
++  An iron spiral, warm from the pipes. The passage is up, and the archive is down.
++
++create the pipes
++  a thing, plural, scenery
++  in the Archive Stair
++
++  Lagged with something you are glad to see painted over.
++
++create the Reading Room
++  a room
++  in the Working Station
++  east to the Plan Stacks
++
++  A long table under green lamps, and shelves on every side. The stair goes up. The plan stacks
++  are through an arch to the east.
++
++create the long table aka table
++  a supporter, singular, scenery
++  in the Reading Room
++
++  Polished by a hundred years of elbows.
++
++create the shelves aka shelf, green lamps
++  a thing, plural, scenery
++  in the Reading Room
++
++  Every volume has a white number on its spine. One shelf has a gap in it, and a card in the gap
++  that says WHERE?
++
++create the Plan Stacks
++  a room
++  in the Working Station
++  north to the Key Cage
++
++  Drawers of plans, shallow and very wide, rising out of reach. The Reading Room is west. A wire
++  cage stands open to the north.
++
++create the plan drawers aka drawers, plans
++  a thing, plural, scenery
++  in the Plan Stacks
++
++  Four hundred drawers, and only one person who knows what is in them.
++
++create the ledger aka renumbering ledger
++  a thing, singular, readable
++  in the Plan Stacks
++
++  LOCKS RENUMBERED, 1951. Under Vesper Street there are three lines:
++  VS 3 is now C 208. VS 7 is now C 212. VS 12 is now C 221.
++
++  on the player taking
++    refuse when Dot is humming: ledger-lost
++    refuse when Dot is searching: ledger-lost
++  end on
++
++create the Key Cage
++  a room
++  in the Working Station
++
++  Hooks, and on the hooks every key the railway has ever stopped using. The stacks are south.
++
++create the hooks aka hook
++  a thing, plural, scenery
++  in the Key Cage
++
++  Hundreds of them. VS has three to itself.
++
++create the three key aka key three, key 3
++  a thing, singular, tagged-key with old-number 3
++  in the Key Cage
++
++create the seven key aka key seven, key 7
++  a thing, singular, tagged-key with old-number 7
++  in the Key Cage
++
++create the twelve key aka key twelve, key 12
++  a thing, singular, tagged-key with old-number 12
++  in the Key Cage
++
++create Dot
++  a person, proper, honest
++  pronouns she
++  in the Reading Room
++  mood content
++  states: humming, searching, delighted
++
++  A small woman in two cardigans, with a pencil in her hair and another one in her hand.
++
++  phrase detail while Dot is humming:
++    She is humming, and not to you.
++
++  after the player showing the old ticket
++    change Dot to searching when Dot is humming
++    phrase dot-sees-ticket
++  end after
++
++  goal find-the-ledger, high
++    active when Dot is searching
++    move to the Plan Stacks
++    act dot-opens-drawers
++    take the ledger
++    move to the Reading Room
++    put the ledger on the long table
++    say dot-found-it to the player
++  end goal
++
++define topics for Dot
++  about "vesper street", "the station", "the missing record", "the gap", "the closed station":
++    phrase dot-on-station
++  about "the ledger":
++    phrase dot-on-ledger
++  about "the keys", "the key", "keys to vesper street", "a key", "the lock":
++    phrase dot-no-keys when Dot is not delighted
++    then asks which-key when Dot is delighted
++  about "the controller":
++    phrase dot-on-controller
++end topics
++
++define exchange which-key for Dot, blocking
++  answer "three", "3", "vs 3", "number three":
++    refuse when the player has a tagged-key: dot-one-at-a-time
++    move the three key to the player
++    phrase dot-lends
++  answer "seven", "7", "vs 7", "number seven":
++    refuse when the player has a tagged-key: dot-one-at-a-time
++    move the seven key to the player
++    phrase dot-lends
++  answer "twelve", "12", "vs 12", "number twelve":
++    refuse when the player has a tagged-key: dot-one-at-a-time
++    move the twelve key to the player
++    phrase dot-lends
++end exchange
++
+ :::: places/cordwain.chord
+@@ -237,33 +532,3 @@
+   A square battery with a red light on it, and the red light is very faint.
+-
+-create the Archive Stair
+-  a room
+-  in the Working Station
+-  down to the Reading Room
+-
+-  An iron spiral, warm from the pipes. Somebody below is humming.
+-  The passage is up, and the archive is down.
+-
+-create the Reading Room
+-  a room
+-  in the Working Station
+-  east to the Plan Stacks
+-
+-  A long table under green lamps, and shelves on every side. The stair goes up. The plan stacks
+-  are through an arch to the east.
+-
+-create the Plan Stacks
+-  a room
+-  in the Working Station
+-  north to the Key Cage
+-
+-  Drawers of plans, shallow and very wide, rising out of reach. The Reading Room is west. A wire
+-  cage stands open to the north.
+ 
+-create the Key Cage
+-  a room
+-  in the Working Station
+-
+-  Hooks, and on the hooks every key the railway has ever stopped using. The stacks are south.
+-
+ :::: places/tunnels.chord
+@@ -291,2 +556,8 @@
+ 
++create the seats aka seat, empty seats
++  a thing, plural, scenery
++  in the Front Carriage
++
++  Brown moquette, worn to the thread by people who were going somewhere.
++
+ create the bell push aka bell, push
+@@ -302,2 +573,3 @@
+     send the train to the Harbour Cross Platform when the train is at the Cordwain Road Platform and the signal handle is clear
++    start the slow place when the train is at the Cordwain Road Platform and the signal handle is clear
+     send the train to the Harbour Cross Platform when the train is at Signal Fifty-One
+@@ -306,2 +578,8 @@
+ 
++define timer the slow place for the Front Carriage
++  slowing
++    The train slows. Ferhat lifts one hand to the black window, as you might to a neighbour, and
++    for the length of a breath there are tiles going by, not tunnel. Then the train picks up again.
++end timer
++
+ create the Harbour Cross Platform
+@@ -330,2 +608,6 @@
+ 
++define condition lamp-in-hand: (the player has the handlamp and the handlamp is lit) or the player has the red lantern
++define condition no-light: not lamp-in-hand
++define condition train-near: the eastbound traffic is singing or the eastbound traffic is shaking or the eastbound traffic is roaring
++
+ create the Tunnels
+@@ -333,14 +615,18 @@
+ 
+-  on the player entering while the handlamp is not lit
+-    refuse barked-shins
+-  end on
+-
+ create Signal Fifty-One
+-  a room
++  a room, proper
+   in the Tunnels
+   west to the Running Tunnel
++  west is blocked while no-light: barked-shins
+ 
+   The train's lit windows make a yellow path along the sleepers. A signal stands over you on an
+-  iron post. The tunnel goes on to the west, and there the light gives out.
++  iron post, shining red. The tunnel goes on to the west, and there the light gives out. The
++  train waits behind you.
+ 
++create the red signal aka signal, iron post, post
++  a thing, singular, scenery
++  in Signal Fifty-One
++
++  A plain round lamp, shining red. Its plate says 51.
++
+ create the Running Tunnel
+@@ -349,2 +635,3 @@
+   west to the Refuge
++  west is blocked while no-light: barked-shins
+ 
+@@ -353,2 +640,14 @@
+ 
++create the iron ribs aka ribs, dust, flange
++  a thing, plural, scenery
++  in the Running Tunnel
++
++  Each has a year cast in it: 1906, 1906, 1906.
++
++create the traction lamps aka lamps, tunnel lamps
++  a thing, plural, scenery
++  in the Running Tunnel
++
++  They hang from the roof every ten paces, and not one of them is lit.
++
+ create the Refuge
+@@ -356,6 +655,292 @@
+   in the Tunnels
++  north to the Eastbound Track
++  north is blocked while no-light: barked-shins
++  north is blocked while train-near: thrown-back
+ 
+   A niche in the wall, just deep enough for one person to stand clear of a train.
+-  The eastbound track is a step down to the north. The tunnel is east.
++  The eastbound track is a step down to the north, with a rail that carries six hundred volts on
++  either side of it. Beyond it something pale runs along the dark: tiles, and the edge of a
++  platform. The tunnel is east.
+ 
++create the Eastbound Track
++  a room, dark
++  in the Tunnels
++  north to the Vesper Street Platform
++
++  You stand between the live rails with your elbows in. The platform edge is one step up to the
++  north, and the refuge is one step back to the south. This is no place to wait.
++
++  on every turn while the eastbound traffic is singing
++    phrase rail-warns-you
++  end on
++
++  on every turn while the eastbound traffic is shaking
++    phrase rail-warns-you-twice
++  end on
++
++  on every turn while the eastbound traffic is roaring and the player is in the Eastbound Track
++    lose struck
++  end on
++
++create the eastbound rail aka rail, rails, live rail, track
++  a thing, singular, scenery
++  in the Refuge and the Eastbound Track and the Vesper Street Platform and the Platform End
++
++  Bright on top, where the wheels run, and brown everywhere else.
++
++  on the player listening
++    select on the eastbound traffic's state
++      when rumbling
++        phrase wall-rumbles
++      when fading
++        phrase wall-rumbles
++      when singing
++        phrase rail-sings
++      when shaking
++        phrase rail-sings
++      when roaring
++        phrase rail-roars
++    end select
++  end on
++
++define timer eastbound traffic for the eastbound rail, repeating
++  quiet
++  quiet
++  rumbling
++    phrase a-train-somewhere
++  fading
++  quiet
++  singing
++    phrase a-train-somewhere
++  shaking
++  roaring
++    phrase a-train-goes-through
++end timer
++
++:::: places/vesper.chord
++## Vesper Street, closed in 1932.
++
++create Vesper Street
++  a region
++
++create the Vesper Street Platform
++  a room
++  in Vesper Street
++  west to the Waiting Room
++  east to the Platform End
++  north to the Cross Passage
++  south is blocked while no-light: barked-shins
++  south is blocked while train-near: thrown-back-up
++
++  Cream tiles, green at the edges, and a name in letters a foot high: VESPER STREET. A few of
++  the old lamps still burn. The platform runs east into the damp. A door with a curtain behind
++  it is west, and an arch leads north. The track is a step down to the south.
++
++  phrase detail while Colette is warm:
++    Someone has wiped the dust from every lamp on the platform.
++
++create the enamel sign aka sign, name, letters, tiles
++  a thing, singular, scenery, readable
++  in the Vesper Street Platform
++
++  VESPER STREET. The tiles round it have been washed, and not in 1932.
++
++create the old lamps aka lamps, lamp glass
++  a thing, plural, scenery
++  in the Vesper Street Platform
++
++  Six bulbs, each a different age. Somebody replaces them.
++
++create the old ticket aka ticket
++  a thing, singular, readable
++  in the Vesper Street Platform
++
++  A third-class single from VESPER STREET, dated the last day of March 1932. It has never been
++  clipped.
++
++create the Platform End
++  a room
++  in Vesper Street
++
++  The tiles stop, and water runs down the bare iron and in under the track. From the edge you
++  can lean out over the eastbound rail and see a long way into the tunnel. The platform goes back
++  to the west.
++
++create the crack aka cracked rail, break
++  a thing, singular, scenery
++  in the Platform End
++
++  It starts at a bolt hole and runs up through the web of the rail to within a thumb's width of
++  the top. The edges are bright. It is still growing, and tonight's trains are all loaded.
++
++create the water aka damp, bare iron
++  a thing, singular, scenery
++  in the Platform End
++
++  It has been washing the bed out from under the rail for years.
++
++create the Waiting Room
++  a room
++  in Vesper Street
++
++  A waiting room with a bed in it, made up square. Books stand along the benches in order of
++  size, and nineteen pencil lines are ruled on the wall. The platform is through the curtain, east.
++
++create the bed aka benches, books, book
++  a thing, singular, scenery
++  in the Waiting Room
++
++  Everything here is mended, and everything is in its place.
++
++create the pencil lines aka lines, wall
++  a thing, plural, scenery
++  in the Waiting Room
++
++  Each has a date and a length in millimetres. The lengths get longer.
++
++create the Cross Passage
++  a room
++  in Vesper Street
++  north to the Old Booking Hall through the lattice gate
++
++  A short tiled passage, with a draught in it. A lattice gate closes the north end. The platform
++  is south.
++
++create the lattice gate aka gate, lock
++  a door, singular, lockable with the seven key, starts locked
++
++  An iron lattice, older than the lock on it. The lock is steel, and stamped C 212.
++
++create the Old Booking Hall
++  a room
++  in Vesper Street
++  east to the Ticket Office
++  west to the Stationmaster's Office
++  up to the Bricked Stair
++
++  A round hall under a dome of dirty glass. Leaves of paper have drifted against the walls. The
++  ticket office is east and the stationmaster's office west. A broad stair goes up, and the gate
++  is south.
++
++create the stopped clock aka clock
++  a thing, singular, scenery
++  in the Old Booking Hall
++
++  Five minutes to midnight. It was wound for the last time on the last day.
++
++  phrase present:
++    A clock hangs over the stair, stopped.
++
++create the drifted paper aka paper, leaves
++  a thing, plural, scenery
++  in the Old Booking Hall
++
++  Handbills: THIS STATION WILL CLOSE. PASSENGERS ARE THANKED.
++
++create the Ticket Office
++  a room
++  in Vesper Street
++
++  A brass window, a drawer of small change, and a rack of tickets that were never sold. The hall
++  is west.
++
++create the ticket rack aka tickets, brass window, window
++  a thing, singular, scenery
++  in the Ticket Office
++
++  Harbour Cross, threepence. Cordwain Road, twopence. Vesper Street was a place you could come
++  from.
++
++create the old penny aka penny, change, small change
++  a thing, singular of pennies
++  in the Ticket Office
++
++  A big copper penny with a king on it.
++
++create the Stationmaster's Office
++  a room
++  in Vesper Street
++
++  A high desk, a hat stand, and a square on the wallpaper where a map used to hang. The hall is
++  east.
++
++create the high desk aka desk, drawer
++  a container, singular, scenery, openable, starts closed
++  in the Stationmaster's Office
++
++  A sloping desk with a lid.
++
++create the hat stand aka stand, wallpaper, square
++  a thing, singular, scenery
++  in the Stationmaster's Office
++
++  There is no hat. He took that with him.
++
++create the closure order aka order
++  a thing, singular, readable
++  in the high desk
++
++  VESPER STREET STATION, MILE FOUR, CHAIN ELEVEN, to be closed to passengers from midnight on
++  31 March 1932. THE LINE THROUGH IT REMAINS IN THE CARE OF THE RAILWAY. It is signed and sealed,
++  and somebody should have filed it.
++
++create the Bricked Stair
++  a room
++  in Vesper Street
++
++  Twenty steps up, and then a wall. Through the bricks you can hear a night bus go by. The hall
++  is down.
++
++create the bricks aka brick wall
++  a thing, plural, scenery
++  in the Bricked Stair
++
++  Neat work. On the other side it is probably a shop.
++
++:::: words/colette-voices.chord
++## What Colette says, by how she feels about the inspector.
++
++define phrasebook colette-cold while Colette is cold
++  colette-on-crack:
++    "Put it in your report," says Colette.
++  colette-on-trains:
++    "Put it in your report," says Colette.
++  colette-on-station:
++    "You know the way out," says Colette.
++  colette-on-gate:
++    "You know the way out," says Colette.
++  colette-on-report:
++    "Then go and write it," says Colette. "There'll be no such place on it by morning. I've had
++    nineteen of those."
++end phrasebook
++
++define phrasebook colette-guarded while Colette is guarded
++  colette-on-crack:
++    "I'm not telling an orange coat about it," says Colette. "I've told nineteen."
++  colette-on-trains:
++    "They slow down," says Colette. "That's all you need to know. It's a cold place to stand and
++    talk. I've had nothing hot since the stove went."
++  colette-on-station:
++    "It's a station," says Colette. "I live in it. Are we done?"
++  colette-on-gate:
++    "Locked," says Colette. "It was locked when I came."
++end phrasebook
++
++define phrasebook colette-warm
++  colette-on-crack:
++    "Nineteen years I was a ganger," says Colette, "and nineteen reports I've sent since, and every
++    one came back 'no such place'. So I measure it, and I write it on the wall. Go to the east end
++    and look."
++  colette-on-trains:
++    "I stand at the east end with the lantern, and the good ones slow down. But it won't hold a
++    loaded one much longer. Wait till the rail sings. If it's only the wall that rumbles, that's
++    the next tunnel, and you're waving at nobody."
++  colette-on-station:
++    "Somebody has to live next to it," says Colette, "or nobody would know."
++  colette-on-gate:
++    "I've never been through," says Colette. "There's an office. If there's paper, that's where."
++  colette-on-report:
++    "Write it, then," says Colette, quite kindly. "But get them to write the name first."
++end phrasebook
++
+ :::: words/phrases.chord
+@@ -382 +967,131 @@
+     The train is already on its way.
++  thrown-back:
++    You get one boot over the edge. The rail is singing. The wind arrives before the train does,
++    and it puts you back in the refuge with your shoulders against the wall.
++  thrown-back-up:
++    You sit down on the platform edge and the rail is singing under your boots. You pull them up.
++  rail-warns-you:
++    The rail beside your boot begins to sing. Something is coming, on this track.
++  rail-warns-you-twice:
++    The sleepers are shaking and there is a light on the tunnel wall. Get off the track, now.
++  struck:
++    You had two warnings from the rail, and you stood still for both of them. The train did not see
++    you. In the morning the report says MILE FOUR, CAUSE NONE.
++  wall-rumbles:
++    You put your palm to the rail and it is dead still. The noise is in the wall: a train in the
++    next tunnel, going past.
++  rail-sings:
++    You put your palm near the rail and take it away again. The rail is singing, high and thin.
++    The wall is silent. This one is on your track, and it is coming here.
++  rail-roars:
++    You could hear this one with your hands over your ears.
++  a-train-somewhere:
++    Air stirs in the tunnel. There is a train about, somewhere.
++  a-train-goes-through:
++    A train goes through on the eastbound track, one long roar and a row of ballast wagons.
++  tag-reads:
++    An old steel key. The brass tag says VS {number}.
++  ask-dot-first:
++    The hooks are wired. A card says ASK DOT.
++  ledger-lost:
++    There are four hundred drawers. You would need to be Dot.
++  dot-sees-ticket:
++    Dot stops humming. "Vesper Street," she reads, and turns it over, and turns it back. "I have a
++    gap on the shelf with that name on it. Wait there. No, sit down. No, wait there."
++  dot-opens-drawers:
++    Dot pulls out a drawer, says "no" to it, and pulls out the one below.
++  dot-found-it:
++    "Filed under Lost Umbrellas," says Dot, pink with joy, and squares the ledger on the table.
++    "Every lock at Vesper Street, and what they renumbered it to. If you want one of the keys, ask."
++  dot-on-station:
++    "There's a gap on my shelf and nothing to put in it," says Dot. "Bring me one scrap of paper
++    with the name on, and I'll turn this place over."
++  dot-on-ledger:
++    "The renumbering ledger? If it exists, it's in the stacks. If it's in the stacks, I can find
++    it. I only need a reason."
++  dot-no-keys:
++    "Keys to where?" says Dot. "I can't lend a key to a place I've no evidence of."
++  dot-which-key:
++    "Which one?" says Dot. "They have the old numbers on. Three, seven or twelve."
++  dot-one-at-a-time:
++    "One out, one in," says Dot. "Give me back the one you have."
++  dot-lends:
++    Dot goes to the cage and comes back with it. "Sign here. I'm joking. Sign there."
++  dot-on-controller:
++    "He's a fair man," says Dot. "Put a piece of paper in front of him and he'll do what it says.
++    He's just never been shown the right one."
++  controller-on-station:
++    "At Vesper Street," you begin, "there is a—"
++
++    "There is no such place," says the controller, before you get to the verb. "If it is not in the
++    book it is not on the railway."
++  controller-on-trains:
++    "Trains lose forty seconds at mile four. There is nothing at mile four. Find out what it is."
++  controller-on-colette:
++    "A person living on the line," says the controller, and writes it down. "Thank you, Inspector."
++  controller-on-rail:
++    "A rail cracks at a place," says the controller. "Tell me the place. In the book, Inspector."
++  controller-reads-order:
++    The controller reads the closure order twice. "Mile four, chain eleven," he says. "Then it is a
++    place. But a place is not a fault. I have a line full of trains, and nothing on this panel has
++    stopped."
++  controller-gives-way:
++    The controller reads the closure order. He looks at the panel, where one light has stopped
++    dead in the gap. Then he peels off the brown tape.
++
++    "Remains in the care of the railway," he reads out. "Then we have not been taking care of it."
++  nils-on-handle:
++    "Inspector," says Nils, all in one breath, "the only thing that stops a train down there is
++    signal fifty-one, and it's still on the old handle in the Relay Room."
++  controller-cuts-nils:
++    "Mr Aas," says the controller to Nils, not turning round, "we do not discuss mile four."
++  controller-greets:
++    "Inspector. Trains are losing time at mile four. There is nothing at mile four. I should like
++    that in writing."
++  ferhat-excuse:
++    "The wave? Cramp," says Ferhat. "I get it in that arm. Just there, every night."
++  ferhat-confesses:
++    "So you've seen it," says Ferhat. He looks at his hands. "There's a lantern. Nine years there's
++    been a lantern, and I slow down for it, and I wave, and I never wrote it up. I thought they'd
++    take my licence. I should have written it up."
++  ferhat-knows-you-know:
++    "I'll sign whatever you write," says Ferhat. "I mean it."
++  swung-elsewhere:
++    You swing the lantern. From here there is nobody to see it but the wall.
++  swung-at-wall:
++    You swing the lantern at the dark. The rumble runs along inside the wall and dies away. That
++    train was never on this track, and nobody saw you.
++  swung-at-nothing:
++    You swing the lantern at an empty tunnel. The rail is quite still.
++  swung-too-late:
++    You swing the lantern at the side of a train that is already here. It goes over the crack with a
++    bang you feel in your teeth, and it is gone.
++  swung-in-time:
++    The rail sings. You lean out and swing the red lantern, low and wide, the way you were taught.
++    There is a scream of brakes. The headlamp grows, and slows, and stops, a carriage length short
++    of the crack.
++
++    In the quiet you can hear the driver swearing, and then, when he has looked down, not swearing.
++  swung-already:
++    It has done its work.
++  back-on-the-map:
++    The controller writes for some time. VESPER STREET, MILE FOUR, CHAIN ELEVEN. RAIL CRACKED. LINE
++    CLOSED. He blots it, and the lights on the panel go out one by one from left to right.
++
++    Ferhat signs a statement and keeps his licence. Dot fills her gap. In the spring there is a new
++    rail, and a new ganger to look after it, who knows the ground well. Nobody asks where she lived
++    before.
++  back-on-the-map-without-her:
++    The controller writes for some time. VESPER STREET, MILE FOUR, CHAIN ELEVEN. RAIL CRACKED. LINE
++    CLOSED. ONE PERSON TO BE REMOVED.
++
++    Ferhat signs a statement and keeps his licence. Dot fills her gap. The railway finds Colette a
++    room with a window, a long way from any trains, and she is polite about it.
++  colette-takes-tea:
++    Colette takes the lid off and breathes in the steam. For a while she does not say anything.
++
++    "There's a crack in that rail," she says at last. "East end. I've been slowing them down by hand
++    since before you had that coat. My arm's not what it was." She takes the red lantern off its
++    nail and gives it to you. "When the rail sings. Not the wall. The rail."
++  lantern-is-hers:
++    Colette puts her hand on it. "No," she says.
+--- compiler
+places/tunnels.chord:45:18 error [parse.timer-head] [places/tunnels.chord] Expected `define timer <name> [for <owner>]` and nothing more on the line.
+places/tunnels.chord:172:24 error [parse.timer-head] [places/tunnels.chord] Expected `define timer <name> [for <owner>]` and nothing more on the line.
+places/tunnels.chord:45:18 error [analysis.import-fragment-content] [places/tunnels.chord] This import's fragment did not parse into complete declarations.
+places/archive.chord:134:25 error [parse.then-exchange] [places/archive.chord] Expected an exchange key after `then asks` — a single kebab-case word naming a `define exchange` of the same owner.
+places/archive.chord:134:25 error [analysis.import-fragment-content] [places/archive.chord] This import's fragment did not parse into complete declarations.
+places/tunnels.chord:174:3 error [analysis.duplicate-timer-state] The timer `eastbound` already has a turn named `quiet`.
+places/tunnels.chord:178:3 error [analysis.duplicate-timer-state] The timer `eastbound` already has a turn named `quiet`.
+places/tunnels.chord:40:5 error [analysis.unknown-timer] `slow place` is not a declared timer of `bell-push` or the story.
+places/tunnels.chord:77:30 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+places/tunnels.chord:77:55 error [analysis.unknown-value] `singing` is not a state or a known trait.
+places/tunnels.chord:77:66 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+places/tunnels.chord:77:91 error [analysis.unknown-value] `shaking` is not a state or a known trait.
+places/tunnels.chord:77:102 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+places/tunnels.chord:77:127 error [analysis.unknown-value] `roaring` is not a state or a known trait.
+places/tunnels.chord:139:23 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+places/tunnels.chord:139:48 error [analysis.unknown-value] `singing` is not a state or a known trait.
+places/tunnels.chord:143:23 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+places/tunnels.chord:143:48 error [analysis.unknown-value] `shaking` is not a state or a known trait.
+places/tunnels.chord:147:23 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+places/tunnels.chord:147:48 error [analysis.unknown-value] `roaring` is not a state or a known trait.
+places/tunnels.chord:158:15 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+places/tunnels.chord:158:15 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+places/vesper.chord:115:12 error [analysis.singular-plural-unsafe-ending] `drifted paper`: write `plural of <its singular>` — the rule cannot tell the other form of `paper`.
+places/archive.chord:44:12 error [analysis.singular-plural-unsafe-ending] `shelves`: write `plural of <its singular>` — the rule cannot tell the other form of `shelves`.
+people/colette.chord:55:72 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+people/colette.chord:55:97 error [analysis.unknown-value] `quiet` is not a state or a known trait.
+people/colette.chord:57:70 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+people/colette.chord:57:95 error [analysis.unknown-value] `roaring` is not a state or a known trait.
+people/colette.chord:59:5 error [analysis.unknown-timer] `eastbound traffic` is not a declared timer of `red-lantern` or the story.
+people/colette.chord:63:30 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+people/colette.chord:63:55 error [analysis.unknown-value] `rumbling` is not a state or a known trait.
+people/colette.chord:63:67 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+people/colette.chord:63:92 error [analysis.unknown-value] `fading` is not a state or a known trait.
+people/colette.chord:64:30 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+people/colette.chord:64:55 error [analysis.unknown-value] `singing` is not a state or a known trait.
+people/colette.chord:64:66 error [analysis.unknown-entity] No entity named `eastbound traffic` — did you mean `eastbound track`?.
+people/colette.chord:64:91 error [analysis.unknown-value] `shaking` is not a state or a known trait.
+e032-metro-ghost-station.story:37:3 error [analysis.unknown-timer] `eastbound traffic` is not a declared timer.
+places/archive.chord:132:9 error [analysis.duplicate-topic] "a key" is already declared in this table (line 132) — aliases included, a topic answers in one place.
+places/archive.chord:141:32 error [analysis.unknown-entity] No entity named `tagged-key`.
+places/archive.chord:145:32 error [analysis.unknown-entity] No entity named `tagged-key`.
+places/archive.chord:149:32 error [analysis.unknown-entity] No entity named `tagged-key`.
+places/vesper.chord:3:1 error [analysis.region-memberless] Region `Vesper Street` has no rooms — an empty region is unanswerable (its daemons and crossings could never fire). Give it a `rooms` group, or put `in the Vesper Street` in a room's block.
+words/phrases.chord:47:46 error [analysis.unbound-marker] `{number}` in phrase `tag-reads` is not a declared phrase.
+places/tunnels.chord:94:3 error [analysis.trait-not-declared] Trait `in signal fifty-one` is not declared (`define trait in signal fifty-one`) and is not a v1 adjective.
+places/vesper.chord:8:3 error [analysis.trait-not-declared] Trait `in vesper street` is not declared (`define trait in vesper street`) and is not a v1 adjective.
+places/vesper.chord:43:3 error [analysis.trait-not-declared] Trait `in vesper street` is not declared (`define trait in vesper street`) and is not a v1 adjective.
+places/vesper.chord:64:3 error [analysis.trait-not-declared] Trait `in vesper street` is not declared (`define trait in vesper street`) and is not a v1 adjective.
+places/vesper.chord:83:3 error [analysis.trait-not-declared] Trait `in vesper street` is not declared (`define trait in vesper street`) and is not a v1 adjective.
+places/vesper.chord:96:3 error [analysis.trait-not-declared] Trait `in vesper street` is not declared (`define trait in vesper street`) and is not a v1 adjective.
+places/vesper.chord:122:3 error [analysis.trait-not-declared] Trait `in vesper street` is not declared (`define trait in vesper street`) and is not a v1 adjective.
+places/vesper.chord:142:3 error [analysis.trait-not-declared] Trait `in vesper street` is not declared (`define trait in vesper street`) and is not a v1 adjective.
+places/vesper.chord:169:3 error [analysis.trait-not-declared] Trait `in vesper street` is not declared (`define trait in vesper street`) and is not a v1 adjective.
+compose: e032-metro-ghost-station.story failed the load-time gates (53 error(s))
+
+=== compile 4 — exit 1
+--- changed
+@@ -37,3 +37,3 @@
+   change the player to Ines Valk
+-  start the eastbound traffic
++  start the eastbound rail's traffic
+ end before
+@@ -95,7 +95,7 @@
+     phrase swung-elsewhere when the player is not in the Platform End
+-    phrase swung-at-nothing when the player is in the Platform End and the eastbound traffic is quiet
++    phrase swung-at-nothing when the player is in the Platform End and rail-quiet
+     phrase swung-at-wall when the player is in the Platform End and wall-train
+-    phrase swung-too-late when the player is in the Platform End and the eastbound traffic is roaring
++    phrase swung-too-late when the player is in the Platform End and the eastbound rail's traffic is roaring
+     phrase swung-in-time when the player is in the Platform End and rail-train
+-    reset the eastbound traffic when the player is in the Platform End and rail-train
++    reset the eastbound rail's traffic when the player is in the Platform End and rail-train
+     change the story to halted when the player is in the Platform End and rail-train
+@@ -103,4 +103,5 @@
+ 
+-define condition wall-train: the eastbound traffic is rumbling or the eastbound traffic is fading
+-define condition rail-train: the eastbound traffic is singing or the eastbound traffic is shaking
++define condition rail-quiet: the eastbound rail's traffic is quiet or the eastbound rail's traffic is still or the eastbound rail's traffic is settling
++define condition wall-train: the eastbound rail's traffic is rumbling or the eastbound rail's traffic is fading
++define condition rail-train: the eastbound rail's traffic is singing or the eastbound rail's traffic is shaking
+ 
+@@ -206,3 +207,3 @@
+   on the player examining
+-    phrase tag-reads with number = its old-number
++    phrase tag-reads with figure = its old-number
+   end on
+@@ -214,2 +215,4 @@
+ 
++define condition key-out: it is a tagged-key and it is not in the Key Cage
++
+ create the Archive Stair
+@@ -241,4 +244,4 @@
+ 
+-create the shelves aka shelf, green lamps
+-  a thing, plural, scenery
++create the shelves aka green lamps
++  a thing, plural of shelf, scenery
+   in the Reading Room
+@@ -330,5 +333,6 @@
+     phrase dot-on-ledger
+-  about "the keys", "the key", "keys to vesper street", "a key", "the lock":
+-    phrase dot-no-keys when Dot is not delighted
+-    then asks which-key when Dot is delighted
++  about "the keys", "the key", "keys to vesper street", "the lock":
++    Dot must be delighted: dot-no-keys
++    phrase dot-which-key
++    then asks which-key
+   about "the controller":
+@@ -339,3 +343,3 @@
+   answer "three", "3", "vs 3", "number three":
+-    refuse when the player has a tagged-key: dot-one-at-a-time
++    refuse when any key-out: dot-one-at-a-time
+     move the three key to the player
+@@ -343,3 +347,3 @@
+   answer "seven", "7", "vs 7", "number seven":
+-    refuse when the player has a tagged-key: dot-one-at-a-time
++    refuse when any key-out: dot-one-at-a-time
+     move the seven key to the player
+@@ -347,3 +351,3 @@
+   answer "twelve", "12", "vs 12", "number twelve":
+-    refuse when the player has a tagged-key: dot-one-at-a-time
++    refuse when any key-out: dot-one-at-a-time
+     move the twelve key to the player
+@@ -573,3 +577,3 @@
+     send the train to the Harbour Cross Platform when the train is at the Cordwain Road Platform and the signal handle is clear
+-    start the slow place when the train is at the Cordwain Road Platform and the signal handle is clear
++    start the Front Carriage's slowdown when the train is at the Cordwain Road Platform and the signal handle is clear
+     send the train to the Harbour Cross Platform when the train is at Signal Fifty-One
+@@ -578,3 +582,3 @@
+ 
+-define timer the slow place for the Front Carriage
++define timer slowdown for the Front Carriage
+   slowing
+@@ -610,3 +614,3 @@
+ define condition no-light: not lamp-in-hand
+-define condition train-near: the eastbound traffic is singing or the eastbound traffic is shaking or the eastbound traffic is roaring
++define condition train-near: the eastbound rail's traffic is singing or the eastbound rail's traffic is shaking or the eastbound rail's traffic is roaring
+ 
+@@ -627,3 +631,3 @@
+   a thing, singular, scenery
+-  in Signal Fifty-One
++  in the Signal Fifty-One
+ 
+@@ -672,3 +676,3 @@
+ 
+-  on every turn while the eastbound traffic is singing
++  on every turn while the eastbound rail's traffic is singing
+     phrase rail-warns-you
+@@ -676,3 +680,3 @@
+ 
+-  on every turn while the eastbound traffic is shaking
++  on every turn while the eastbound rail's traffic is shaking
+     phrase rail-warns-you-twice
+@@ -680,3 +684,3 @@
+ 
+-  on every turn while the eastbound traffic is roaring and the player is in the Eastbound Track
++  on every turn while the eastbound rail's traffic is roaring and the player is in the Eastbound Track
+     lose struck
+@@ -691,3 +695,3 @@
+   on the player listening
+-    select on the eastbound traffic's state
++    select on the eastbound rail's traffic's state
+       when rumbling
+@@ -705,5 +709,9 @@
+ 
+-define timer eastbound traffic for the eastbound rail, repeating
++  when traffic expires
++    restart traffic
++  end when
++
++define timer traffic for the eastbound rail
+   quiet
+-  quiet
++  still
+   rumbling
+@@ -711,3 +719,3 @@
+   fading
+-  quiet
++  settling
+   singing
+@@ -722,3 +730,3 @@
+ 
+-create Vesper Street
++create the Closed Station
+   a region
+@@ -727,3 +735,3 @@
+   a room
+-  in Vesper Street
++  in the Closed Station
+   west to the Waiting Room
+@@ -762,3 +770,3 @@
+   a room
+-  in Vesper Street
++  in the Closed Station
+ 
+@@ -783,3 +791,3 @@
+   a room
+-  in Vesper Street
++  in the Closed Station
+ 
+@@ -802,3 +810,3 @@
+   a room
+-  in Vesper Street
++  in the Closed Station
+   north to the Old Booking Hall through the lattice gate
+@@ -815,3 +823,3 @@
+   a room
+-  in Vesper Street
++  in the Closed Station
+   east to the Ticket Office
+@@ -833,3 +841,3 @@
+ 
+-create the drifted paper aka paper, leaves
++create the handbills aka paper, leaves, drifted paper
+   a thing, plural, scenery
+@@ -841,3 +849,3 @@
+   a room
+-  in Vesper Street
++  in the Closed Station
+ 
+@@ -861,3 +869,3 @@
+   a room
+-  in Vesper Street
++  in the Closed Station
+ 
+@@ -888,3 +896,3 @@
+   a room
+-  in Vesper Street
++  in the Closed Station
+ 
+@@ -992,3 +1000,3 @@
+   tag-reads:
+-    An old steel key. The brass tag says VS {number}.
++    An old steel key. The brass tag says VS {figure}.
+   ask-dot-first:
+--- compiler
+places/archive.chord:135:5 error [parse.unknown-statement] [places/archive.chord] Unknown statement `Dot` in `topics` block.
+places/archive.chord:135:5 error [analysis.import-fragment-content] [places/archive.chord] This import's fragment did not parse into complete declarations.
+words/phrases.chord:47:46 error [analysis.unbound-marker] `{figure}` in phrase `tag-reads` is not a declared phrase.
+compose: e032-metro-ghost-station.story failed the load-time gates (3 error(s))
+
+=== compile 5 — exit 1
+--- changed
+@@ -205,2 +205,6 @@
+     old-number: number
++
++  phrases en-US
++    tag-reads:
++      An old steel key. The brass tag says VS {figure}.
+ 
+@@ -334,3 +338,4 @@
+   about "the keys", "the key", "keys to vesper street", "the lock":
+-    Dot must be delighted: dot-no-keys
++    refuse when Dot is humming: dot-no-keys
++    refuse when Dot is searching: dot-no-keys
+     phrase dot-which-key
+@@ -999,4 +1004,2 @@
+     A train goes through on the eastbound track, one long roar and a row of ballast wagons.
+-  tag-reads:
+-    An old steel key. The brass tag says VS {figure}.
+   ask-dot-first:
+--- compiler
+places/archive.chord:9:48 error [analysis.unbound-marker] `{figure}` in phrase `tag-reads` is not a declared phrase.
+compose: e032-metro-ghost-station.story failed the load-time gates (1 error(s))
+
+=== compile 6 — exit 0
+--- changed
+@@ -208,3 +208,3 @@
+     tag-reads:
+-      An old steel key. The brass tag says VS {figure}.
++      An old steel key. The brass tag says VS {number:figure}.
+ 
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 7 — exit 0
+--- changed
+@@ -10,2 +10,11 @@
+   states: running, halted
++  on every turn while beside-the-line and the eastbound rail's traffic is rumbling
++    phrase a-train-somewhere
++  end on
++  on every turn while beside-the-line and the eastbound rail's traffic is singing
++    phrase a-train-somewhere
++  end on
++  on every turn while beside-the-line and the eastbound rail's traffic is roaring
++    phrase a-train-goes-through
++  end on
+   prologue:
+@@ -103,6 +112,2 @@
+ 
+-define condition rail-quiet: the eastbound rail's traffic is quiet or the eastbound rail's traffic is still or the eastbound rail's traffic is settling
+-define condition wall-train: the eastbound rail's traffic is rumbling or the eastbound rail's traffic is fading
+-define condition rail-train: the eastbound rail's traffic is singing or the eastbound rail's traffic is shaking
+-
+ extend action waving
+@@ -523,5 +528,10 @@
+ 
+-  Nineteen reports in the same square hand, one for each of the last nineteen years.
+-  RAIL CRACKING, EASTBOUND, VESPER STREET. Across every one a rubber stamp says NO SUCH PLACE.
++  A thick book with a string for the pencil. The same square hand comes round again and again.
+ 
++  on the player reading
++    phrase fault-book-says
++      Nineteen reports in the same square hand, one for each of the last nineteen years.
++      RAIL CRACKING, EASTBOUND, VESPER STREET. Across every one a rubber stamp says NO SUCH PLACE.
++  end on
++
+ create the handlamp aka lamp, torch, hand lamp
+@@ -546,3 +556,3 @@
+ create the train
+-  a vehicle, singular
++  a vehicle, singular, scenery
+   in the Cordwain Road Platform
+@@ -619,3 +629,7 @@
+ define condition no-light: not lamp-in-hand
+-define condition train-near: the eastbound rail's traffic is singing or the eastbound rail's traffic is shaking or the eastbound rail's traffic is roaring
++define condition rail-quiet: the story is halted or the eastbound rail's traffic is quiet or the eastbound rail's traffic is still or the eastbound rail's traffic is settling
++define condition wall-train: the eastbound rail's traffic is rumbling or the eastbound rail's traffic is fading
++define condition rail-train: the eastbound rail's traffic is singing or the eastbound rail's traffic is shaking
++define condition train-near: rail-train or the eastbound rail's traffic is roaring
++define condition beside-the-line: the player is in the Refuge or the player is in the Eastbound Track or the player is in the Vesper Street Platform or the player is in the Platform End
+ 
+@@ -699,15 +713,7 @@
+ 
+-  on the player listening
+-    select on the eastbound rail's traffic's state
+-      when rumbling
+-        phrase wall-rumbles
+-      when fading
+-        phrase wall-rumbles
+-      when singing
+-        phrase rail-sings
+-      when shaking
+-        phrase rail-sings
+-      when roaring
+-        phrase rail-roars
+-    end select
++  on the player listening, touching
++    phrase rail-is-still when rail-quiet
++    phrase wall-rumbles when wall-train
++    phrase rail-sings when rail-train
++    phrase rail-roars when the eastbound rail's traffic is roaring
+   end on
+@@ -722,3 +728,2 @@
+   rumbling
+-    phrase a-train-somewhere
+   fading
+@@ -726,6 +731,4 @@
+   singing
+-    phrase a-train-somewhere
+   shaking
+   roaring
+-    phrase a-train-goes-through
+ end timer
+@@ -973,5 +976,2 @@
+     to the light.
+-  ferhat-hello:
+-    "Inspector," says Ferhat, before you have found a seat. "Two on the bell when you want to go.
+-    And no, I don't know why they slow down."
+   ferhat-will-not-stop:
+@@ -992,2 +992,4 @@
+     you. In the morning the report says MILE FOUR, CAUSE NONE.
++  rail-is-still:
++    You put your palm to the rail. Nothing: cold iron, and water dripping somewhere.
+   wall-rumbles:
+@@ -1108 +1110,16 @@
+     Colette puts her hand on it. "No," she says.
++
++define phrase ferhat-hello, stopping
++  "Inspector," says Ferhat, before you have found a seat. "Two on the bell when you want to go. And
++  no, I don't know why they slow down."
++or
++  "Two on the bell," says Ferhat.
++end phrase
++
++override message going-too-dark
++  You step out of the light, and the dark closes over you.
++end override
++
++override message going-vehicle-arrived
++  {capitalize the vehicle} slows, and stops at {bare stop}.
++end override
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 8 — exit 0
+--- changed
+@@ -275,3 +275,3 @@
+ create the ledger aka renumbering ledger
+-  a thing, singular, readable
++  a thing, singular, readable, concealed
+   in the Plan Stacks
+@@ -635,2 +635,13 @@
+ 
++## Whoever listens beside the line hears the same four things, whichever side of it they stand.
++
++define trait trackside
++  on the player listening
++    phrase rail-is-still when rail-quiet
++    phrase wall-rumbles when wall-train
++    phrase rail-sings when rail-train
++    phrase rail-roars when the eastbound rail's traffic is roaring
++  end on
++end trait
++
+ create the Tunnels
+@@ -676,3 +687,3 @@
+ create the Refuge
+-  a room, dark
++  a room, dark, trackside
+   in the Tunnels
+@@ -688,3 +699,3 @@
+ create the Eastbound Track
+-  a room, dark
++  a room, dark, trackside
+   in the Tunnels
+@@ -708,3 +719,3 @@
+ create the eastbound rail aka rail, rails, live rail, track
+-  a thing, singular, scenery
++  a thing, singular, scenery, trackside
+   in the Refuge and the Eastbound Track and the Vesper Street Platform and the Platform End
+@@ -713,9 +724,2 @@
+ 
+-  on the player listening, touching
+-    phrase rail-is-still when rail-quiet
+-    phrase wall-rumbles when wall-train
+-    phrase rail-sings when rail-train
+-    phrase rail-roars when the eastbound rail's traffic is roaring
+-  end on
+-
+   when traffic expires
+@@ -742,3 +746,3 @@
+ create the Vesper Street Platform
+-  a room
++  a room, trackside
+   in the Closed Station
+@@ -777,3 +781,3 @@
+ create the Platform End
+-  a room
++  a room, trackside
+   in the Closed Station
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 9 — exit 0
+--- changed
+@@ -91,3 +91,3 @@
+ create the red lantern aka lantern
+-  a thing, singular, light-source
++  a thing, singular, needed, light-source
+   in the Waiting Room
+@@ -176,2 +176,9 @@
+ 
++  after the player giving the closure order
++    phrase controller-reads-order when the story is running
++    phrase controller-gives-way when the story is halted
++    win back-on-the-map when the story is halted and the controller is unaware
++    win back-on-the-map-without-her when the story is halted and the controller is told
++  end after
++
+ define topics for the controller
+@@ -299,3 +306,3 @@
+ create the three key aka key three, key 3
+-  a thing, singular, tagged-key with old-number 3
++  a thing, singular, needed, tagged-key with old-number 3
+   in the Key Cage
+@@ -303,3 +310,3 @@
+ create the seven key aka key seven, key 7
+-  a thing, singular, tagged-key with old-number 7
++  a thing, singular, needed, tagged-key with old-number 7
+   in the Key Cage
+@@ -307,3 +314,3 @@
+ create the twelve key aka key twelve, key 12
+-  a thing, singular, tagged-key with old-number 12
++  a thing, singular, needed, tagged-key with old-number 12
+   in the Key Cage
+@@ -322,5 +329,11 @@
+ 
+-  after the player showing the old ticket
++  on the player showing the old ticket
++    phrase dot-sees-ticket when Dot is humming
++    phrase dot-has-seen-ticket when Dot is not humming
+     change Dot to searching when Dot is humming
+-    phrase dot-sees-ticket
++  end on
++
++  after the player giving the old ticket
++    phrase dot-sees-ticket when Dot is humming
++    change Dot to searching when Dot is humming
+   end after
+@@ -369,2 +382,11 @@
+ 
++## Nobody keeps a thing the inspector needs. Whoever is given one looks at it and hands it back.
++
++define trait needed
++  after the player giving
++    move it to the player
++    phrase handed-back
++  end after
++end trait
++
+ create the Working Station
+@@ -513,3 +535,3 @@
+ create the charged battery
+-  a thing, singular
++  a thing, singular, needed
+   on the charging rack
+@@ -537,3 +559,3 @@
+ create the handlamp aka lamp, torch, hand lamp
+-  a container, singular, light-source, switchable, powered by the charged battery, starts off
++  a container, singular, needed, light-source, switchable, powered by the charged battery, starts off
+   holds 1
+@@ -774,3 +796,3 @@
+ create the old ticket aka ticket
+-  a thing, singular, readable
++  a thing, singular, needed, readable
+   in the Vesper Street Platform
+@@ -899,3 +921,3 @@
+ create the closure order aka order
+-  a thing, singular, readable
++  a thing, singular, needed, readable
+   in the high desk
+@@ -1017,2 +1039,6 @@
+     gap on the shelf with that name on it. Wait there. No, sit down. No, wait there."
++  dot-has-seen-ticket:
++    "I know," says Dot. "Isn't it lovely?"
++  handed-back:
++    It is looked at, politely, and handed back to you.
+   dot-opens-drawers:
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 10 — exit 1
+--- changed
+@@ -281,5 +281,12 @@
+ 
++  on the player searching, opening
++    refuse ledger-lost
++  end on
++
++  after Dot searching
++    move the ledger to Dot
++  end after
++
+ create the ledger aka renumbering ledger
+-  a thing, singular, readable, concealed
+-  in the Plan Stacks
++  a thing, singular, readable
+ 
+@@ -288,7 +295,2 @@
+ 
+-  on the player taking
+-    refuse when Dot is humming: ledger-lost
+-    refuse when Dot is searching: ledger-lost
+-  end on
+-
+ create the Key Cage
+@@ -344,5 +346,6 @@
+     act dot-opens-drawers
+-    take the ledger
++    search the plan drawers
+     move to the Reading Room
+     put the ledger on the long table
++    change Dot to delighted
+     say dot-found-it to the player
+@@ -655,3 +658,3 @@
+ define condition train-near: rail-train or the eastbound rail's traffic is roaring
+-define condition beside-the-line: the player is in the Refuge or the player is in the Eastbound Track or the player is in the Vesper Street Platform or the player is in the Platform End
++define condition beside-the-line: the player is in the Refuge or the player is in the Vesper Street Platform or the player is in the Platform End
+ 
+--- compiler
+places/archive.chord:138:5 error [parse.goal-step] [places/archive.chord] Unrecognized goal line: `change Dot to delighted` — expected `active when`, seek, acquire, wait for, move to, act, say, give, drop, or an action's own words (`open the door`, `go east`).
+places/archive.chord:138:5 error [analysis.import-fragment-content] [places/archive.chord] This import's fragment did not parse into complete declarations.
+compose: e032-metro-ghost-station.story failed the load-time gates (2 error(s))
+
+=== compile 11 — exit 0
+--- changed
+@@ -287,2 +287,3 @@
+     move the ledger to Dot
++    change Dot to delighted
+   end after
+@@ -349,3 +350,2 @@
+     put the ledger on the long table
+-    change Dot to delighted
+     say dot-found-it to the player
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 12 — exit 1
+--- changed
+@@ -231,3 +231,3 @@
+ 
+-define condition key-out: it is a tagged-key and it is not in the Key Cage
++define condition key-in-hand: it is a tagged-key and the player has it
+ 
+@@ -291,6 +291,5 @@
+ create the ledger aka renumbering ledger
+-  a thing, singular, readable
++  a thing, singular, readable with text "LOCKS RENUMBERED, 1951. Under Vesper Street there are three lines. VS 3 is now C 208. VS 7 is now C 212. VS 12 is now C 221."
+ 
+-  LOCKS RENUMBERED, 1951. Under Vesper Street there are three lines:
+-  VS 3 is now C 208. VS 7 is now C 212. VS 12 is now C 221.
++  A tall thin book with a strap, and an umbrella ticket for a bookmark. It is there to be read.
+ 
+@@ -309,13 +308,28 @@
+ create the three key aka key three, key 3
+-  a thing, singular, needed, tagged-key with old-number 3
++  a thing, singular, tagged-key with old-number 3
+   in the Key Cage
+ 
++  after the player giving to Dot
++    move the three key to the Key Cage
++    phrase dot-takes-key-back
++  end after
++
+ create the seven key aka key seven, key 7
+-  a thing, singular, needed, tagged-key with old-number 7
++  a thing, singular, tagged-key with old-number 7
+   in the Key Cage
+ 
+-create the twelve key aka key twelve, key 12
+-  a thing, singular, needed, tagged-key with old-number 12
++  after the player giving to Dot
++    move the seven key to the Key Cage
++    phrase dot-takes-key-back
++  end after
++
++create the twelve key aka key twelve, key 12
++  a thing, singular, tagged-key with old-number 12
+   in the Key Cage
+ 
++  after the player giving to Dot
++    move the twelve key to the Key Cage
++    phrase dot-takes-key-back
++  end after
++
+ create Dot
+@@ -369,13 +383,13 @@
+   answer "three", "3", "vs 3", "number three":
+-    refuse when any key-out: dot-one-at-a-time
+-    move the three key to the player
+-    phrase dot-lends
++    phrase dot-one-at-a-time when any key-in-hand
++    phrase dot-lends when no key-in-hand
++    move the three key to the player when no key-in-hand
+   answer "seven", "7", "vs 7", "number seven":
+-    refuse when any key-out: dot-one-at-a-time
+-    move the seven key to the player
+-    phrase dot-lends
++    phrase dot-one-at-a-time when any key-in-hand
++    phrase dot-lends when no key-in-hand
++    move the seven key to the player when no key-in-hand
+   answer "twelve", "12", "vs 12", "number twelve":
+-    refuse when any key-out: dot-one-at-a-time
+-    move the twelve key to the player
+-    phrase dot-lends
++    phrase dot-one-at-a-time when any key-in-hand
++    phrase dot-lends when no key-in-hand
++    move the twelve key to the player when no key-in-hand
+ end exchange
+@@ -413,3 +427,3 @@
+ create the line diagram aka diagram, map
+-  a thing, singular, scenery, readable
++  a thing, singular, scenery, readable with text "CORDWAIN ROAD, and then HARBOUR CROSS, and nothing between."
+   in the Concourse
+@@ -474,6 +488,6 @@
+ create the logbook aka log, log book
+-  a thing, singular, readable, scenery
++  a thing, singular, scenery, readable with text "TRAINS LOSING TIME, MILE FOUR. CAUSE NONE. INSPECTOR SENT."
+   in the Control Room
+ 
+-  Tonight's page says: TRAINS LOSING TIME, MILE FOUR. CAUSE NONE. INSPECTOR SENT.
++  Open at tonight's page, and ruled in red.
+ 
+@@ -550,3 +564,3 @@
+ create the fault book aka faults
+-  a thing, singular, readable
++  a thing, singular, readable with text "RAIL CRACKING, EASTBOUND, VESPER STREET. Nineteen reports, one for each of the last nineteen years, and across every one a rubber stamp: NO SUCH PLACE."
+   on the lamp counter
+@@ -554,8 +568,2 @@
+   A thick book with a string for the pencil. The same square hand comes round again and again.
+-
+-  on the player reading
+-    phrase fault-book-says
+-      Nineteen reports in the same square hand, one for each of the last nineteen years.
+-      RAIL CRACKING, EASTBOUND, VESPER STREET. Across every one a rubber stamp says NO SUCH PLACE.
+-  end on
+ 
+@@ -787,3 +795,3 @@
+ create the enamel sign aka sign, name, letters, tiles
+-  a thing, singular, scenery, readable
++  a thing, singular, scenery, readable with text "VESPER STREET"
+   in the Vesper Street Platform
+@@ -799,3 +807,3 @@
+ create the old ticket aka ticket
+-  a thing, singular, needed, readable
++  a thing, singular, needed, readable with text "VESPER STREET, THIRD CLASS, SINGLE. 31 MARCH 1932."
+   in the Vesper Street Platform
+@@ -924,8 +932,6 @@
+ create the closure order aka order
+-  a thing, singular, needed, readable
++  a thing, singular, needed, readable with text "VESPER STREET STATION, MILE FOUR, CHAIN ELEVEN, to be closed to passengers from midnight on 31 March 1932. THE LINE THROUGH IT REMAINS IN THE CARE OF THE RAILWAY."
+   in the high desk
+ 
+-  VESPER STREET STATION, MILE FOUR, CHAIN ELEVEN, to be closed to passengers from midnight on
+-  31 March 1932. THE LINE THROUGH IT REMAINS IN THE CARE OF THE RAILWAY. It is signed and sealed,
+-  and somebody should have filed it.
++  A sheet of heavy paper headed CLOSURE ORDER, signed and sealed. Somebody should have filed it.
+ 
+@@ -1042,2 +1048,3 @@
+     gap on the shelf with that name on it. Wait there. No, sit down. No, wait there."
++    She goes off through the arch, still talking.
+   dot-has-seen-ticket:
+@@ -1063,2 +1070,4 @@
+     "One out, one in," says Dot. "Give me back the one you have."
++  dot-takes-key-back:
++    Dot hangs it back on its own hook. She does not need to look for the hook.
+   dot-lends:
+--- compiler
+places/archive.chord:173:5 error [analysis.phrase-overlap] `dot-one-at-a-time` (line 172) and `dot-lends` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+places/archive.chord:177:5 error [analysis.phrase-overlap] `dot-one-at-a-time` (line 176) and `dot-lends` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+places/archive.chord:181:5 error [analysis.phrase-overlap] `dot-one-at-a-time` (line 180) and `dot-lends` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+compose: e032-metro-ghost-station.story failed the load-time gates (3 error(s))
+
+=== compile 13 — exit 0
+--- changed
+@@ -384,12 +384,12 @@
+     phrase dot-one-at-a-time when any key-in-hand
+-    phrase dot-lends when no key-in-hand
+-    move the three key to the player when no key-in-hand
++    phrase dot-lends when not any key-in-hand
++    move the three key to the player when not any key-in-hand
+   answer "seven", "7", "vs 7", "number seven":
+     phrase dot-one-at-a-time when any key-in-hand
+-    phrase dot-lends when no key-in-hand
+-    move the seven key to the player when no key-in-hand
++    phrase dot-lends when not any key-in-hand
++    move the seven key to the player when not any key-in-hand
+   answer "twelve", "12", "vs 12", "number twelve":
+     phrase dot-one-at-a-time when any key-in-hand
+-    phrase dot-lends when no key-in-hand
+-    move the twelve key to the player when no key-in-hand
++    phrase dot-lends when not any key-in-hand
++    move the twelve key to the player when not any key-in-hand
+ end exchange
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 14 — exit 0
+--- changed
+@@ -662,3 +662,2 @@
+ define condition no-light: not lamp-in-hand
+-define condition rail-quiet: the story is halted or the eastbound rail's traffic is quiet or the eastbound rail's traffic is still or the eastbound rail's traffic is settling
+ define condition wall-train: the eastbound rail's traffic is rumbling or the eastbound rail's traffic is fading
+@@ -666,2 +665,3 @@
+ define condition train-near: rail-train or the eastbound rail's traffic is roaring
++define condition rail-quiet: not wall-train and not train-near
+ define condition beside-the-line: the player is in the Refuge or the player is in the Vesper Street Platform or the player is in the Platform End
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 15 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 16 — exit 0
+--- changed
+@@ -659,2 +659,6 @@
+   Strong, sweet, and too hot to drink, with a lid on.
++
++  on the player drinking
++    refuse not-your-tea
++  end on
+ 
+@@ -1008,2 +1012,4 @@
+     You give two on the bell. The doors rumble shut.
++  not-your-tea:
++    You had yours at midnight. Someone down the line may not have.
+   barked-shins:
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 17 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 18 — exit 0
+--- changed
+@@ -108,4 +108,5 @@
+     phrase swung-in-time when the player is in the Platform End and rail-train
+-    reset the eastbound rail's traffic when the player is in the Platform End and rail-train
++    move the ballast train to the Platform End when the player is in the Platform End and rail-train
+     change the story to halted when the player is in the Platform End and rail-train
++    reset the eastbound rail's traffic when the story is halted
+   end on
+@@ -831,3 +832,12 @@
+   the top. The edges are bright. It is still growing, and tonight's trains are all loaded.
++
++create the ballast train aka headlamp, driver of the ballast train
++  a thing, singular, scenery
++
++  Twelve wagons of stone, standing a carriage length short of the crack. The driver is sitting on
++  his step with his head in his hands.
+ 
++  phrase present:
++    A ballast train stands in the tunnel mouth with its headlamp full on you.
++
+ create the water aka damp, bare iron
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 19 — exit 0
+--- changed
+@@ -136,2 +136,7 @@
+ 
++define initiative for Ferhat
++  on silence, when Ferhat is hiding-it:
++    phrase ferhat-fills-silence
++end initiative
++
+ define topics for Ferhat
+@@ -476,2 +481,5 @@
+ 
++  phrase detail while the story is halted:
++    One light has stopped dead, and it is shining through the tape.
++
+ create the brown tape aka tape, strip
+@@ -557,2 +565,6 @@
+   A square battery with a green light on it.
++
++  on the player taking
++    refuse when the charged battery is in the handlamp: battery-stays
++  end on
+ 
+@@ -580,2 +592,6 @@
+ 
++  on the player emptying
++    refuse when the charged battery is in the handlamp: battery-stays
++  end on
++
+ create the flat battery aka dead battery
+@@ -648,2 +664,6 @@
+   The platform is south.
++
++  after the player entering while Colette is not warm and not the player has the cup of tea
++    move the cup of tea to the Tea Stall
++  end after
+ 
+@@ -653,3 +673,3 @@
+ 
+-  It is never off. Nobody knows who fills it.
++  It is never off. Nobody knows who fills it, but there is always a cup poured.
+ 
+@@ -665,3 +685,3 @@
+ 
+-define condition lamp-in-hand: (the player has the handlamp and the handlamp is lit) or the player has the red lantern
++define condition lamp-in-hand: (the player has the handlamp and the handlamp is lit) or (the player has the red lantern and the red lantern is lit)
+ define condition no-light: not lamp-in-hand
+@@ -967,2 +987,9 @@
+ 
++define phrasebook colette-relieved while the story is halted
++  colette-on-crack:
++    "Three millimetres from the top," says Colette. "I'd have been ruling the last line tonight."
++  colette-on-trains:
++    "That's one stopped," says Colette. "Now get somebody to stop the rest."
++end phrasebook
++
+ define phrasebook colette-cold while Colette is cold
+@@ -1121,2 +1148,7 @@
+     that in writing."
++  ferhat-fills-silence:
++    "It's a straight bit of track," says Ferhat, though you have not asked. "People think there's a
++    curve. There's no curve."
++  battery-stays:
++    The battery stays where it is. It is the only light you have been issued.
+   ferhat-excuse:
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 20 — exit 0
+--- changed
+@@ -228,3 +228,3 @@
+ 
+-  on the player examining
++  on the player examining, reading
+     phrase tag-reads with figure = its old-number
+@@ -352,2 +352,6 @@
+ 
++  on every turn while Dot is humming and one chance in 3
++    phrase dot-hums
++  end on
++
+   on the player showing the old ticket
+@@ -588,2 +592,7 @@
+ 
++  phrase detail while the handlamp is lit:
++    It is lit.
++  phrase detail while the handlamp is not lit:
++    It is not lit.
++
+   on the player dropping, throwing
+@@ -1088,2 +1097,4 @@
+     There are four hundred drawers. You would need to be Dot.
++  dot-hums:
++    Dot hums a few bars of something and turns a page.
+   dot-sees-ticket:
+@@ -1095,3 +1106,3 @@
+   handed-back:
+-    It is looked at, politely, and handed back to you.
++    You get it back after a look.
+   dot-opens-drawers:
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 21 — exit 0
+--- changed
+@@ -314,3 +314,3 @@
+ create the three key aka key three, key 3
+-  a thing, singular, tagged-key with old-number 3
++  a thing, singular, readable, tagged-key with old-number 3
+   in the Key Cage
+@@ -323,3 +323,3 @@
+ create the seven key aka key seven, key 7
+-  a thing, singular, tagged-key with old-number 7
++  a thing, singular, readable, tagged-key with old-number 7
+   in the Key Cage
+@@ -332,3 +332,3 @@
+ create the twelve key aka key twelve, key 12
+-  a thing, singular, tagged-key with old-number 12
++  a thing, singular, readable, tagged-key with old-number 12
+   in the Key Cage
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 22 — exit 0
+--- changed
+@@ -171,3 +171,3 @@
+   goal ask-for-it-in-writing, high
+-    active when the player is in the Control Room
++    active when the player is in the Control Room and not the player has seen the enamel sign
+     say controller-greets to the player
+@@ -213,3 +213,3 @@
+   goal tell-about-the-handle, medium
+-    active when the player is in the Control Room
++    active when the player is in the Control Room and the signal handle is clear
+     say nils-on-handle to the player
+@@ -1159,5 +1159,2 @@
+     that in writing."
+-  ferhat-fills-silence:
+-    "It's a straight bit of track," says Ferhat, though you have not asked. "People think there's a
+-    curve. There's no curve."
+   battery-stays:
+@@ -1219,2 +1216,9 @@
+ 
++define phrase ferhat-fills-silence, stopping
++  "It's a straight bit of track," says Ferhat, though you have not asked. "People think there's a
++  curve. There's no curve."
++or
++  nothing
++end phrase
++
+ override message going-too-dark
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)
+
+=== compile 23 — exit 0
+--- changed
+@@ -35,3 +35,3 @@
+ 
+-create Ines Valk aka Ines, Valk
++create Ines Tollary aka Ines, Tollary
+   a person, proper
+@@ -45,3 +45,3 @@
+ before the game starts
+-  change the player to Ines Valk
++  change the player to Ines Tollary
+   start the eastbound rail's traffic
+@@ -57,3 +57,3 @@
+   mood suspicious
+-  feels wary of Ines Valk
++  feels wary of Ines Tollary
+   knows the-crack, witnessed, certain
+@@ -201,3 +201,3 @@
+ 
+-create Nils Aas aka Nils
++create Nils Torrick aka Nils
+   a person, proper
+@@ -209,3 +209,3 @@
+ 
+-  phrase detail while Nils Aas is interrupted:
++  phrase detail while Nils Torrick is interrupted:
+     He has his mouth open to say something, and has thought better of it.
+@@ -1155,3 +1155,3 @@
+   controller-cuts-nils:
+-    "Mr Aas," says the controller to Nils, not turning round, "we do not discuss mile four."
++    "Mr Torrick," says the controller to Nils, not turning round, "we do not discuss mile four."
+   controller-greets:
+--- compiler
+compose: Chord 4.5.0 — e032-metro-ghost-station.story is gate-clean (--check: IR not emitted)

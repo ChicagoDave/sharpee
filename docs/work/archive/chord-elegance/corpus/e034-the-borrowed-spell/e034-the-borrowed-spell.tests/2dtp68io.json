@@ -1,0 +1,19 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "645mzs3h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x bench",
+      "id": "5d56ipt8",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2dtp68io",
+  "ordinal": 1,
+  "parent": "1hl44egd"
+}

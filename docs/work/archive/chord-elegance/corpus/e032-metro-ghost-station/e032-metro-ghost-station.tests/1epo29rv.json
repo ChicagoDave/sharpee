@@ -1,0 +1,109 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take flat battery",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not lit"
+        ]
+      },
+      "command": "x handlamp",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "command": "put charged battery in handlamp",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the handlamp is lit"
+        ]
+      },
+      "command": "turn on handlamp",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NO SUCH PLACE"
+        ]
+      },
+      "command": "read fault book",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "before you have found a seat"
+        ]
+      },
+      "command": "enter train",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cramp"
+        ]
+      },
+      "command": "ask ferhat about the wave",
+      "id": "12m56zpk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not without a red signal"
+        ]
+      },
+      "command": "ask ferhat about stopping",
+      "id": "y6i2ybdk",
+      "type": "turn"
+    }
+  ],
+  "id": "1epo29rv",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

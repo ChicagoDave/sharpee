@@ -5,6 +5,8 @@
 
 ## Status: ACCEPTED (2026-07-19, David, session b381db — both open questions ruled via interview: Q-1 block-with-named-rows definition spelling; Q-2 no injected default — by-number fallback stands, pronouns are declared. adr-review 13/13 post-interview; extendLanguage seam + second-table fixes folded.)
 
+**Replaced in part by ADR-423** (accepted 2026-12-31, session 7a10ea; not built yet, so Chord 4.5.0 still works as this record says): `proper`, and the ruling that the article on a `create` line means nothing (change 1). `pronouns` stays.
+
 ## Date: 2026-07-18
 
 ## Parent: ADR-237 (loader helpers boundary — whose D6 parity gate pinned the article quirk this ADR resolves); ADR-197 (phrase-algebra pronoun authority — whose named-set hook this ADR connects). Prior art: Inform 7, *Writing with Inform* §3.18 "Articles and proper names".

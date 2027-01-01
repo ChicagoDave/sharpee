@@ -31,6 +31,11 @@ export function defineGrammar(grammar: GrammarBuilder): void {
   grammar.rule({ action: "if.action.examining", pattern: "observe :target", parts: [{"kind":"word","word":"observe"},{"kind":"slot","name":"target"}], slots: { "target": { seat: "direct" } } });
   grammar.rule({ action: "if.action.examining", pattern: "look at :target", parts: [{"kind":"word","word":"look"},{"kind":"word","word":"at"},{"kind":"slot","name":"target"}], slots: { "target": { seat: "direct" } } });
   grammar.rule({ action: "if.action.examining", pattern: "look [carefully] at :target", parts: [{"kind":"word","word":"look"},{"kind":"word","word":"carefully","optional":true},{"kind":"word","word":"at"},{"kind":"slot","name":"target"}], slots: { "target": { seat: "direct" } } });
+  grammar.rule({ action: "if.action.remembering", pattern: "remember", parts: [{"kind":"word","word":"remember"}] });
+  grammar.rule({ action: "if.action.remembering", pattern: "remember places|locations", parts: [{"kind":"word","word":"remember"},{"kind":"alt","words":["places","locations"]}] });
+  grammar.rule({ action: "if.action.remembering", pattern: "remember things|objects", parts: [{"kind":"word","word":"remember"},{"kind":"alt","words":["things","objects"]}] });
+  grammar.rule({ action: "if.action.remembering", pattern: "remember people", parts: [{"kind":"word","word":"remember"},{"kind":"word","word":"people"}] });
+  grammar.rule({ action: "if.action.remembering", pattern: "remember :subject", parts: [{"kind":"word","word":"remember"},{"kind":"slot","name":"subject"}], slots: { "subject": { seat: "direct" } } });
   grammar.rule({ action: "if.action.searching", pattern: "search [carefully]", parts: [{"kind":"word","word":"search"},{"kind":"word","word":"carefully","optional":true}] });
   grammar.rule({ action: "if.action.searching", pattern: "search :target", parts: [{"kind":"word","word":"search"},{"kind":"slot","name":"target"}], slots: { "target": { seat: "direct" } } });
   grammar.rule({ action: "if.action.searching", pattern: "look in|inside :target", parts: [{"kind":"word","word":"look"},{"kind":"alt","words":["in","inside"]},{"kind":"slot","name":"target"}], slots: { "target": { seat: "direct" } } });

@@ -1,0 +1,376 @@
+opening
+  + eight fifty-pence pieces
+> look
+> examine purse
+  + purse: 8
+branch the cold way
+  > north
+  > north
+  > up
+  > east
+  > ask dora about promise
+  > west
+  > down
+  > east
+  > buy paddle
+  > west
+  > north
+  > west
+  > north
+  > buy sandwich
+  > south
+  > east
+  > north
+  > north
+  > give sandwich to alf
+  > examine desk
+  > south
+  > wait
+  > wait
+  > look
+  > wait
+  > look
+  > wait
+  > look
+  > wait
+  > look
+  > wait
+  > look
+  > wait
+  > look
+  > examine roll-top desk
+  > no
+  > south
+  > sit
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > bid
+  > bid
+  > wait
+  > wait
+  > wait
+  > north
+  > north
+  > north
+  > west
+  > unlock drawer with key
+  > open drawer
+  > pull drawer
+  > push panel
+  > take deed
+  > wait
+  > give deed to dora #cold-ending
+    + without a word
+    ! freehold
+end branch
+branch three denials
+  > north
+  > north
+  > up
+  > east
+  > ask dora about promise
+  > ask dora about promise
+  > ask dora about promise
+  > ask dora about promise #broke
+    + I have not slept since
+    = Dora Kemp is confessed
+end branch
+> read letter
+  + THE DRAWER BEHIND THE DRAWER
+> north
+> west
+> open van
+> take torch
+> east
+> east
+  + cobbled yard
+> north
+  + tea chests
+> south
+> west
+> north
+> search settle
+  + a fifty-pence piece
+  = the oak settle is emptied
+> examine purse
+  + purse: 9
+> west
+> open bag
+> take spectacles
+> east
+> up
+> east
+> talk to dora
+  + I am only here to answer questions
+> ask dora about promise #dora-denies
+  + I really could not say
+> give spectacles to dora
+  + It is a different voice
+> ask dora about promise #dora-tells
+  + He gave it to you
+  = Dora Kemp is confessed
+> west
+> north
+> south
+> west
+> east
+> down
+> north
+  + save it for the interval
+> sit #no-paddle
+  + Paddles only
+> south
+> east
+> talk to pruett
+> take paddle
+  + It costs one coin
+> buy paddle
+  + One-one-four
+> buy catalogue
+> read catalogue
+  + BEHIND THE WARDROBE
+> west
+> north
+> west
+> north
+> buy sandwich
+> examine purse
+  + purse: 6
+> south
+> east
+> east
+> look under washstand
+  + a wren
+  = the washstand is copied
+> west
+> west
+> show notebook to pym #one-wren
+  + One bird doesn't make a joiner
+  - Josiah
+> east
+> north
+> look under card table
+  + it is a thistle
+> west
+> look under chest
+> east
+> east
+> look behind clock
+> west
+> north
+> talk to alf
+  + Mind your shins
+> talk to alf #alf-twice
+> ask alf about wardrobe
+  + You haven't a bacon sandwich about you?
+branch pull it yourself
+  > pull wardrobe #crushed
+    + getting rapidly larger
+    ! wardrobe-falls
+end branch
+> yes
+  + Give it here
+branch no supper
+  > south
+  > south
+  > sit
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #forty-passed
+    + passed over
+    ! passed-over
+end branch
+> give sandwich to alf #wardrobe-moved
+  + walks it six feet sideways
+  = the wardrobe is shifted
+> look under desk #a-scratch
+  + It could be anything
+> north
+> up
+> look under chair
+> read notebook
+  + under the ladder-back chair
+> down
+> turn on torch
+> down
+> read pattern book
+  + A HAND SHORT
+> up
+> south
+> south
+> south
+> west
+> show notebook to pym #maker-named
+  + That's Josiah Wren
+  = Mr Pym is satisfied
+> east
+> north
+> north
+> look under desk #desk-proven
+  + Josiah Wren made this desk
+  = the plain desk is proven
+> south
+> wait
+> wait
+> look
+branch bluntly
+  > ask fenella about bureau #told-her
+    + People who want a thing never say so
+    = the walnut bureau is overlooked
+  > examine bureau
+    + Something caught your eye
+  > look
+  > yes #said-yes
+    + Nobody who wants a thing ever says so
+    = the walnut bureau is overlooked
+end branch
+branch no bluff
+  > south
+  > sit
+  > wait
+  > wait
+  > wait
+  > wait
+  > look
+  > wait
+  > wait
+  > wait
+  > wait
+  > bid
+    + Four, the Major
+  > bid
+    + Six
+  > bid #empty-purse
+    + You have not got it
+  > wait
+  > wait #fenella-wins
+    + you wanted it so much
+    ! outbid-by-fenella
+end branch
+> examine bureau
+  + Something caught your eye
+> wait
+> no #bluffed
+  + writes a number on her glove
+  = the walnut bureau is coveted
+branch outbluffed
+  > north
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > examine desk #wants-forty
+    + goes out of her head
+    = the walnut bureau is overlooked
+end branch
+> south
+> sit
+  + Lot thirty-seven
+branch a friend for the pike
+  > bid
+    + The pike has a friend
+  > wait
+  > wait
+  > wait
+    + you are given a pike
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > bid
+    + Four, the Major
+  > bid #spent-up
+    + You have not got it
+  > wait
+  > wait #too-poor
+    + Sold to the Major
+    ! outbid-by-major
+end branch
+> north
+  + mistaken for a bid
+> wait
+> wait
+  + he goes back on the wall
+> bid
+  + sit down, dear
+> wait
+> look
+  + closes an empty purse
+> wait
+> wait
+> wait
+  + who'll give me three
+branch asleep
+  > wait
+    + going once
+  > wait
+    + going twice
+  > wait #slept
+    + Sold to the Major
+    ! outbid-by-major
+end branch
+> bid
+  + Four, the Major
+> examine purse
+> ask lusk about sale
+> bid #bid-five
+  + The Major shakes his head
+  = the gavel is with-you
+> bid
+  + Save your money
+> wait
+> wait #hammer-down
+  + Sold, five coins
+  = the story is settled
+> examine purse
+  + purse: 1
+> north
+> north
+> west
+> east
+> north
+> west
+> look
+> wait
+> examine drawer
+> pull drawer
+  + The drawer is shut
+> unlock drawer with key
+> open drawer
+> examine drawer
+  + a hand shorter
+> search drawer #nothing-but-a-drawer
+  + There is the back of an empty drawer
+> pull drawer
+> look
+> push panel #panel-sprung
+  + a small drawer comes forward
+  = the back panel is sprung
+> look
+> take deed
+> read deed
+> examine small drawer
+> wait
+> wait
+> score
+> show deed to dora #the-end
+  + thank God
+  ! freehold

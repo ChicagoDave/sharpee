@@ -30,6 +30,7 @@ import {
   WorldModel,
   TraitType,
   CharacterModelTrait,
+  MemoryBehavior,
   type IFEntity,
   type ActCategory,
   type FaceAct,
@@ -204,11 +205,13 @@ export function witnessStatement(
     const trait = hearer.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
     if (!trait) continue;
 
-    if (!trait.knows(topic)) {
+    // One who has stopped remembering keeps none of it (ADR-418 A3); the speaker said it all the same.
+    const learns = MemoryBehavior.takesIn(hearer);
+    if (learns && !trait.knows(topic)) {
       trait.addFact(topic, 'told', 'believes', turn);
       (learned[hearer.id] ??= []).push(topic);
     }
-    if (claimValue !== undefined && !trait.hasFactBelief(claimFactId)) {
+    if (learns && claimValue !== undefined && !trait.hasFactBelief(claimFactId)) {
       trait.setFactBelief(claimFactId, {
         value: claimValue,
         confidence: 'believes',
@@ -246,7 +249,7 @@ export function witnessActs(
   const learned: Record<string, string[]> = {};
   for (const act of acts) {
     for (const observer of observers) {
-      if (observer.id === act.actorId) continue;
+      if (observer.id === act.actorId || !MemoryBehavior.takesIn(observer)) continue;
       const trait = observer.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
       if (!trait || trait.knows(act.derivedTopic)) continue;
       trait.addFact(act.derivedTopic, 'witnessed', 'certain', turn);

@@ -1,0 +1,42 @@
+{
+  "cards": [
+    {
+      "command": "put nitre label on tall bottle",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take splint",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "blackens"
+        ]
+      },
+      "command": "test square bottle with splint",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Which acid goes into the flask first?"
+        ],
+        "states": [
+          "Dr Roth is satisfied"
+        ]
+      },
+      "command": "put vitriol label on square bottle",
+      "id": "2plw2hoq",
+      "type": "turn"
+    }
+  ],
+  "id": "3r6t1j37",
+  "ordinal": 0,
+  "parent": "33asl2mn"
+}

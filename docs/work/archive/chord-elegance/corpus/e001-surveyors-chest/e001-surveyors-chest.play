@@ -1,0 +1,398 @@
+opening
+  + the driest anybody can remember
+> look
+  + A parapet, a bus stop
+branch the dam
+  > north
+    + A siren stands on a pole
+  > x siren
+    + SIX MINUTES FROM SIREN
+  > north
+    + the humming inside it does not stop
+  > open valve house
+    + is locked
+end branch
+> down
+  + white line of dried weed
+> west
+  + Orrin Tull here
+> talk to orrin
+  + I swap
+> ask orrin about bearing
+  + What have you got?
+branch the swap
+  > nothing
+    + I know which I'd rather be
+  > ask orrin about bearing
+    + What have you got?
+  > money
+    + Can't smoke a shilling
+  > ask orrin about tobacco
+    + Walter Crane smoked it
+  > ask orrin about pike
+    + can't abide a mistake
+  > ask orrin about mabel
+    + china dog of hers
+  > ask orrin about wren
+    + stop his own mother
+  > ask orrin about boat
+    + Her name's Hope
+  > ask orrin about diving
+    + with the lights on
+  > n
+  > take boot
+    + it has a point
+  > s
+  > talk to orrin
+    + Still here
+  > ask orrin about bearing
+  > tobacco
+    + Give it here
+end branch
+> ask orrin about chest
+  + it's not in the village
+> x orrin
+  + He is caulking the seams
+> give compass to orrin #wrong-trade
+  + What would I do with that?
+> enter boat
+  + She's not a bench
+> e
+> down
+  + the birdsong stops
+branch post office
+  > e
+    + letter rack
+  > read postcard
+    + SMITHY LANE
+end branch
+> south
+  + Desmond Pike
+branch pike talks about himself
+  > talk to pike
+    + correct you as we go
+  > ask pike about fray
+    + rub out the lot
+  > ask pike about chest
+    + stuffed otter
+  > ask pike about museum
+    + No children
+  > ask pike about mabel
+    + Unreasonable about the doorframe
+  > ask pike about orrin
+    + One does
+  > ask pike about wren
+    + I do not go on mud
+  > z
+  > z
+  > give map to pike
+    + I only collect good things
+  > take notebook
+    + closes the red notebook
+end branch
+> ask pike about order #pike-refuses
+  + No, I shan't
+> ask pike about map
+  + I should hate to see it
+> east
+> east
+  + The doorstep is the widest thing
+> x doorstep
+  + as if something were cut
+> scrape doorstep #fingers
+  + The crust takes a nice polish
+> scrape doorstep with map
+  + only move the silt about
+> west
+> north
+  + a hoof scraper
+> take scraper
+> s
+branch school
+  > s
+    + The blackboard is slate
+  > x blackboard
+    + hooray
+end branch
+> w
+> s
+> e
+  + Mabel Crane
+> talk to mabel
+  + I'd like it swept
+> ask mabel about dog
+  + It doesn't matter
+branch mabel guarded
+  > ask mabel about fray
+    + I don't know you
+  > ask mabel about chest
+    + He never stole anything
+  > ask mabel about orrin
+    + anything to smoke
+  > ask mabel about pike
+    + With me in it
+  > ask mabel about wren
+    + Polite boy
+  > ask mabel about board
+    + Don't
+  > ask mabel about spade
+    + They can leave me that
+  > ask mabel about sheep
+  > talk to mabel
+  > w
+  > e
+  > talk to mabel
+    + You again
+end branch
+> take spade
+  + They can leave me that
+> give compass to mabel #wrong-gift
+  + enough to sweep round
+> n
+> open dresser
+> take dog
+> s
+branch dog to orrin
+  > w
+  > n
+  > n
+  > up
+  > w
+  > give dog to orrin
+    + I'm not taking that
+end branch
+> show dog to mabel
+  + Where did you get him?
+> give dog to mabel #dog-home
+  + he lodged with Mrs. Dimmock
+  = Mabel Crane is kindly
+> ask mabel about fray
+  + something with an edge
+> ask mabel about dog
+  + He's called Admiral
+> give tobacco to mabel
+  + to be rid of it
+> take spade
+> take hurdle
+  + Taken
+> w
+> w
+> up
+> take bearing #too-soon
+  + you are only looking
+> down
+> e
+> n
+> e
+> e
+> scrape doorstep with scraper #step-clean
+  + FROM CH. TOWER, S. 14 W
+  = the doorstep is scraped
+> x doorstep
+  + HIS MARK
+> w
+> w
+> show map to pike #pike-talks
+  + chimney first
+  = Desmond Pike is corrected
+> show map to pike
+  + already corrected it once
+> s
+> s
+  + Constable Wren here
+> talk to wren
+  + as far as this line
+> give compass to wren
+  + I'm always on duty
+> s #turned-back
+  + holds up a white glove
+  - Near Flat
+branch wren talks
+  > ask wren about mud
+    + put a stick in the middle
+  > ask wren about chest
+    + a museum would count
+  > ask wren about fray
+    + still a warrant
+  > ask wren about siren
+    + It's in the regulations
+  > ask wren about mabel
+    + every day this week
+  > ask wren about orrin
+    + put it in writing
+  > ask wren about pike
+    + a card
+  > enter chair
+    + Do you feel faint
+  > attack wren
+  > z
+end branch
+> n
+> n
+> n
+> up
+> up
+> e
+  + a Water Board coat
+> take coat
+  + Nobody asks
+> wear coat
+> w
+> down
+> w
+> give tobacco to orrin #traded
+  + That's your second bearing
+  = Orrin Tull is smoking
+> ask orrin about bearing
+  + It's not going to change
+> x orrin
+  + in a blue cloud
+> e
+> take bearing
+  + tall things, or strong ones
+> down
+> s
+branch wrong order
+  > s
+  > take bearing #out-of-turn
+    + sails off the edge of the map
+    = the borrowed map is blank
+  > w
+  > up
+  > take bearing
+    + That is the first
+  > take bearing
+    + sails off the edge of the map
+    = the borrowed map is blank
+end branch
+> s
+> w
+> up
+> take bearing
+  + That is the first
+  = the borrowed map is one-line
+> down
+> e
+> n
+> w
+> w
+> up
+  + stays where he is
+> listen
+  + A jackdaw says something short
+> take bearing
+  + The second line goes across
+> down
+> e
+> e
+> s
+> take bearing #spot-fixed
+  + All three meet on Heron Knoll
+  = the borrowed map is crossed
+branch show pike too much
+  > show map to pike #pike-wins
+    + How kind
+    ! pike-gets-there-first
+end branch
+> e
+> talk to mabel
+  + looks at the yellow letters
+> ask mabel about house
+  + looks at the yellow letters
+branch out of the coat
+  > take off coat
+  > ask mabel about house
+    + my mother's blacklead
+  > talk to pike
+  > ask mabel about spade
+    + good for hard
+end branch
+> give compass to mabel
+  + looks at the yellow letters
+> w
+> s
+> ask wren about siren
+  + six minutes after that
+> s #past-wren
+  + slightly longer than is comfortable
+  + the siren on the dam goes off
+  = player.location = near-flat
+> s #sunk
+  + go in to the knee
+branch too slow
+  > z
+  > z
+  > z
+  > z
+  > z #drowned
+    + like a carpet
+    ! washed-away
+end branch
+branch back to the edge
+  > n
+  > z
+  > z
+  > z
+  > z
+    + there is a lake again
+  > s
+    + a yard of brown water
+  > look
+    + sliding past
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > s
+    + the siren on the dam goes off
+end branch
+branch no spade
+  > drop spade
+  > drop hurdle
+  > s
+  > s
+  > s
+  > dig turf
+    - spade says clang
+  > z
+  > z
+  > z
+  > look
+  > enter boat
+    + You have one foot over the side
+  > take spade
+  > dig turf
+    + thirty-two years late
+end branch
+branch hurdle on the mud
+  > put hurdle on mud
+  > s
+    + like porridge
+end branch
+> lay hurdle
+> s
+  + like porridge
+> s
+> s #knoll
+  + Heron Knoll
+  = player.location = heron-knoll
+> dig turf with spade
+  + thirty-two years late
+  = the turf is dug
+> z
+> open chest
+> x packets
+  + each still sealed
+> read pay book
+  + He never lost it at all
+> take chest
+> enter boat
+  + NOT LOST. HELD UNTIL SATURDAY
+  ! chest-goes-home

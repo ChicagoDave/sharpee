@@ -1,0 +1,11 @@
+{
+  "ending": "fine-paid",
+  "puzzles": [
+    { "id": "p1", "title": "Learn Returning in the light that falls through water", "mechanism": "learned-then-used", "solve": "learned", "wrong": ["blank", "soup"] },
+    { "id": "p2", "title": "Turn the goose back into A Loud Noise", "mechanism": "learned-then-used", "solve": "ungoosed", "wrong": ["word"] },
+    { "id": "p3", "title": "Shelve five spells so that they stay calm", "mechanism": "ordering", "solve": "calm", "wrong": ["thrown", "thrown-three"] },
+    { "id": "p4", "title": "Get Corvin to give Steady up", "mechanism": "persuasion", "solve": "yes", "wrong": ["refused"] },
+    { "id": "p5", "title": "Turn the glove back without harming its wearer", "mechanism": "transformation", "solve": "steady", "wrong": ["bitten"] },
+    { "id": "p6", "title": "Pay the fine in something other than years", "mechanism": "trade", "solve": "paid", "wrong": ["no-years", "not-due"] }
+  ]
+}

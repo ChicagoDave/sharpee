@@ -1135,6 +1135,7 @@ export declare const IFActions: {
     readonly LOOKING_UNDER: 'if.action.looking_under';
     readonly LISTENING: 'if.action.listening';
     readonly SMELLING: 'if.action.smelling';
+    readonly REMEMBERING: 'if.action.remembering';
     readonly TOUCHING: 'if.action.touching';
     readonly TASTING: 'if.action.tasting';
     readonly TAKING: 'if.action.taking';
@@ -2063,6 +2064,7 @@ export * from './hiding/index.js';
 export { createImplementationDispatchingAction, hasInterceptorImplementation, type ImplementationDispatchSpec } from './dispatch-shared.js';
 export * from './jumping/index.js';
 export * from './kissing/index.js';
+export * from './remembering/index.js';
 export * from './waving/index.js';
 export * from './saying_yes/index.js';
 export * from './saying_no/index.js';
@@ -2472,6 +2474,11 @@ export interface ActionMetadata {
      */
     preferredScope?: ScopeLevel;
     /**
+     * The action's own message for a direct object that names nothing it can
+     * take, in place of the standing "You can't see any such thing."
+     */
+    notFoundMessage?: string;
+    /**
      * The entities this action's topic may name beyond what the actor sees
      * (alignment finding F5): setting-course's destinations and landmarks,
      * which are never in scope. The validator resolves the topic among them
@@ -2543,6 +2550,13 @@ export declare class CommandValidator implements CommandValidator {
      * "examine me", "x yourself", etc. (ISSUE #154).
      */
     private findCandidates;
+    /**
+     * Find candidates for a slot that asks only to be remembered (ADR-418 D3).
+     * Nothing outside what the player remembers or senses is a candidate, so
+     * the exact-name rule below can never pick one: an action that asks for so
+     * little has no closer level to refuse it by.
+     */
+    private findRemembered;
     /** A landmark room of an expanse the player is positioned in, seen from outside it (ADR-376 D6). */
     private isLandmarkInSight;
     /**
@@ -2619,6 +2633,8 @@ export declare class CommandValidator implements CommandValidator {
      * Get entity description
      */
     private getEntityDescription;
+    /** The action's own message for a noun that names nothing it can take, as a detail of the error. */
+    private notFoundLine;
     /**
      * Get action metadata
      */
@@ -2806,41 +2822,9 @@ export declare function createRestartQueryHandler(): RestartQueryHandler;
 /**
  * Core types for the scope system
  */
-import { IFEntity, type ScentStrength } from '@sharpee/world-model';
-import type { VolumeTier } from '@sharpee/if-domain';
-/**
- * The three-tier loudness a witness report carries (ADR-392 D5): a
- * projection of ADR-172's five-tier `VolumeTier`, never a second scale.
- */
-export type WitnessSoundIntensity = 'faint' | 'moderate' | 'loud';
-/**
- * Project a sound's volume tier onto the witness report's three tiers.
- * @param tier ADR-172's volume tier
- * @returns `faint` for whisper and subdued, `moderate` for normal, `loud` for raised and shouting
- */
-export declare function witnessSoundIntensityOf(tier: VolumeTier): WitnessSoundIntensity;
-/**
- * Levels of scope indicating how an entity can be perceived.
- *
- * Ordered from least accessible (UNAWARE=0) to most accessible (CARRIED=4).
- * Higher values imply all lower levels are also satisfied.
- * Use numeric comparisons: if (entityScope >= requiredScope) { ... }
- *
- * For actions that check scope, use ActionContext.requireScope() which
- * returns appropriate error messages for scope failures.
- */
-export declare enum ScopeLevel {
-    /** Entity not known to player at all */
-    UNAWARE = 0,
-    /** Player knows entity exists (can think about, ask about, remember) */
-    AWARE = 1,
-    /** Can see with eyes (examine, look at, read) */
-    VISIBLE = 2,
-    /** Can physically touch/manipulate (take, push, open, touch) */
-    REACHABLE = 3,
-    /** In actor's inventory - always accessible (drop, eat, wear, insert) */
-    CARRIED = 4
-}
+import { IFEntity, ScopeLevel } from '@sharpee/world-model';
+/** How close something is to an actor. It lives with the entity that keeps a minimum of it (ADR-418 D3). */
+export { ScopeLevel };
 /**
  * Types of sensory perception
  */
@@ -2897,158 +2881,6 @@ export interface ScopeResolver {
      */
     getSmellable(actor: IFEntity): IFEntity[];
 }
-/**
- * Tracks what actors know about based on what they've witnessed
- */
-export interface WitnessSystem {
-    /**
-     * Record who can witness a state change
-     */
-    recordWitnesses(change: StateChange): WitnessRecord;
-    /**
-     * Update actor knowledge based on what was witnessed
-     */
-    updateKnowledge(record: WitnessRecord): void;
-    /**
-     * Get what an actor knows about
-     */
-    getKnownEntities(actorId: string): EntityKnowledge[];
-    /**
-     * Check if an actor has discovered an entity
-     */
-    hasDiscovered(actorId: string, entityId: string): boolean;
-    /**
-     * Get what an actor knows about a specific entity
-     */
-    getKnowledge(actorId: string, entityId: string): EntityKnowledge | undefined;
-}
-/**
- * Represents a change in world state that can be witnessed
- */
-export interface StateChange {
-    type: 'move' | 'create' | 'destroy' | 'modify' | 'action';
-    entityId: string;
-    actorId?: string;
-    timestamp: number;
-    from?: string;
-    to?: string;
-    property?: string;
-    oldValue?: any;
-    newValue?: any;
-    action?: string;
-    target?: string;
-}
-/**
- * Record of who witnessed what and how
- */
-export interface WitnessRecord {
-    change: StateChange;
-    witnesses: Map<string, WitnessDetail>;
-}
-/**
- * Details about how an actor witnessed something
- */
-export interface WitnessDetail {
-    actorId: string;
-    sense: SenseType;
-    level: WitnessLevel;
-    confidence: 'certain' | 'likely' | 'unsure';
-}
-/**
- * Level of detail in witnessing
- */
-export declare enum WitnessLevel {
-    /** Saw/heard/sensed everything clearly */
-    FULL = "full",
-    /** Saw/heard/sensed some but not all details */
-    PARTIAL = "partial",
-    /** Caught a glimpse or hint */
-    PERIPHERAL = "peripheral",
-    /** Deduced from evidence rather than direct perception */
-    INFERRED = "inferred"
-}
-/**
- * What an actor knows about an entity
- */
-export interface EntityKnowledge {
-    entityId: string;
-    exists: boolean;
-    lastSeen?: number;
-    lastKnownLocation?: string;
-    visualProperties?: Map<string, any>;
-    lastHeard?: number;
-    heardFrom?: string;
-    lastSmelled?: number;
-    scentStrength?: 'faint' | 'moderate' | 'strong';
-    discoveredAt: number;
-    discoveredBy: SenseType;
-    movementHistory?: MovementRecord[];
-}
-/**
- * Record of witnessed movement
- */
-export interface MovementRecord {
-    from: string;
-    to: string;
-    witnessedAt: number;
-    witnessedBy: SenseType;
-    confidence: 'certain' | 'likely' | 'unsure';
-}
-/**
- * Witness event types - all data, no narrative text
- */
-export interface WitnessActionEvent {
-    type: 'if.witness.action';
-    data: {
-        witnessId: string;
-        sense: SenseType;
-        level: WitnessLevel;
-        action: string;
-        actorId: string;
-        targetId?: string;
-        fromLocation?: string;
-        toLocation?: string;
-        timestamp: number;
-    };
-}
-export interface WitnessMovementEvent {
-    type: 'if.witness.movement';
-    data: {
-        witnessId: string;
-        sense: SenseType;
-        level: WitnessLevel;
-        entityId: string | 'unknown';
-        fromLocation: string;
-        toLocation: string;
-        direction?: string;
-        timestamp: number;
-    };
-}
-export interface WitnessSoundEvent {
-    type: 'if.witness.sound';
-    data: {
-        witnessId: string;
-        sense: SenseType;
-        soundType: string;
-        intensity: WitnessSoundIntensity;
-        fromDirection?: string;
-        estimatedLocation?: string;
-        timestamp: number;
-    };
-}
-export interface WitnessScentEvent {
-    type: 'if.witness.scent';
-    data: {
-        witnessId: string;
-        sense: SenseType;
-        scentType: string;
-        intensity: ScentStrength;
-        fromDirection?: string;
-        characteristics?: string[];
-        timestamp: number;
-    };
-}
-export type WitnessEvent = WitnessActionEvent | WitnessMovementEvent | WitnessSoundEvent | WitnessScentEvent;
 ```
 
 ### scope/scope-resolver
@@ -3080,7 +2912,7 @@ export declare class StandardScopeResolver implements ScopeResolver {
      * Get the highest level of scope for a target entity.
      *
      * Returns numeric ScopeLevel values for easy comparison:
-     * - CARRIED (4) > REACHABLE (3) > VISIBLE (2) > AWARE (1) > UNAWARE (0)
+     * - CARRIED > REACHABLE > VISIBLE > AWARE > REMEMBERED > UNAWARE
      *
      * Note: AUDIBLE and DETECTABLE (smell) map to AWARE for the numeric hierarchy,
      * since being able to hear or smell something means you're aware of it but
@@ -3159,93 +2991,6 @@ export declare class StandardScopeResolver implements ScopeResolver {
 export declare function createScopeResolver(world: WorldModel): ScopeResolver;
 ```
 
-### scope/witness-system
-
-```typescript
-/**
- * Witness system implementation
- *
- * Tracks what actors know about based on what they've witnessed.
- * Works with the scope system to determine who can perceive changes
- * and updates their knowledge accordingly.
- */
-import { WorldModel } from '@sharpee/world-model';
-import { WitnessSystem, StateChange, WitnessRecord, EntityKnowledge, ScopeResolver } from './types.js';
-/**
- * Standard implementation of the witness system
- */
-export declare class StandardWitnessSystem implements WitnessSystem {
-    private world;
-    private scopeResolver;
-    private knowledge;
-    constructor(world: WorldModel, scopeResolver: ScopeResolver);
-    /**
-     * Record who can witness a state change
-     */
-    recordWitnesses(change: StateChange): WitnessRecord;
-    /**
-     * Update actor knowledge based on what was witnessed
-     */
-    updateKnowledge(record: WitnessRecord): void;
-    /**
-     * Get what an actor knows about
-     */
-    getKnownEntities(actorId: string): EntityKnowledge[];
-    /**
-     * Check if an actor has discovered an entity
-     */
-    hasDiscovered(actorId: string, entityId: string): boolean;
-    /**
-     * Get what an actor knows about a specific entity
-     */
-    getKnowledge(actorId: string, entityId: string): EntityKnowledge | undefined;
-    /**
-     * Determine if and how an actor can witness a change
-     */
-    private canWitnessChange;
-    /**
-     * Determine the level of detail in witnessing
-     */
-    private determineWitnessLevel;
-    /**
-     * Update knowledge from witnessed movement
-     */
-    private updateMovementKnowledge;
-    /**
-     * Update knowledge from witnessed creation/discovery
-     */
-    private updateDiscoveryKnowledge;
-    /**
-     * Update knowledge from witnessed destruction
-     */
-    private updateDestructionKnowledge;
-    /**
-     * Update knowledge from witnessed modification
-     */
-    private updateModificationKnowledge;
-    /**
-     * Update knowledge from witnessed action
-     */
-    private updateActionKnowledge;
-    /**
-     * Create initial knowledge entry for an entity
-     */
-    private createInitialKnowledge;
-    /**
-     * Update sense-specific timestamps
-     */
-    private updateSenseTimestamps;
-    /**
-     * Emit appropriate witness event based on change type
-     */
-    private emitWitnessEvent;
-    /**
-     * Calculate direction of movement
-     */
-    private getDirection;
-}
-```
-
 ### services/PerceptionService
 
 ```typescript
@@ -3265,8 +3010,8 @@ export declare class StandardWitnessSystem implements WitnessSystem {
  */
 import { type ISemanticEvent, type Presence } from '@sharpee/core';
 import { IFEntity, type IWorldModel } from '@sharpee/world-model';
-export type { Sense, Rendering, PerSenseRenderings, PerceptionBlockReason, PerceptionBlockedData, IPerceptionService, Percept, Presence, } from '@sharpee/if-services';
-import type { Sense, IPerceptionService, Percept } from '@sharpee/if-services';
+export type { Sense, Rendering, PerSenseRenderings, PerceptionBlockReason, PerceptionBlockedData, IPerceptionService, Percept, Presence, Sensed, } from '@sharpee/if-services';
+import type { Sense, IPerceptionService, Percept, Sensed } from '@sharpee/if-services';
 /**
  * Default implementation of IPerceptionService
  *
@@ -3284,6 +3029,8 @@ export declare class PerceptionService implements IPerceptionService {
      * a description still needs sight: LOOK in the dark is the looker's own.
      */
     perceive(event: ISemanticEvent, actor: IFEntity, world: IWorldModel): Percept;
+    /** What one actor senses where it stands (ADR-418 D2). Each sense is asked of its own system. */
+    sensedBy(actor: IFEntity, world: IWorldModel): readonly Sensed[];
     /**
      * Turn what the player perceived into the events the player is told.
      *

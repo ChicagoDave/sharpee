@@ -1,0 +1,73 @@
+{
+  "cards": [
+    {
+      "command": "unlock iron door with key",
+      "id": "3830xq7z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open iron door",
+      "id": "5xs0lu6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2x440jna",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "smooth as cream"
+        ],
+        "states": [
+          "the stela is smooth"
+        ]
+      },
+      "command": "x stela",
+      "id": "5063rql6",
+      "type": "turn"
+    },
+    {
+      "command": "close iron door",
+      "id": "69hm7zvh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dark"
+        ]
+      },
+      "command": "look",
+      "id": "1px44bpg",
+      "type": "turn"
+    },
+    {
+      "command": "light lantern",
+      "id": "1vs0j53n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "smooth and blank"
+        ],
+        "states": [
+          "the stela is smooth"
+        ]
+      },
+      "command": "x stela",
+      "id": "2c4ki2nh",
+      "type": "turn"
+    }
+  ],
+  "id": "2sy1970m",
+  "ordinal": 1,
+  "parent": "oibuxak1"
+}

@@ -1,0 +1,30 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It comes straight back to you"
+        ],
+        "states": [
+          "soapstone.location = lydia"
+        ]
+      },
+      "command": "give stone to rebecca",
+      "id": "3jxyniqo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It comes straight back to you"
+        ]
+      },
+      "command": "give stone to esther",
+      "id": "4rqqoebj",
+      "type": "turn"
+    }
+  ],
+  "id": "1rtwumpe",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

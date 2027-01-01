@@ -1,0 +1,65 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Wet slack!"
+        ],
+        "states": [
+          "the boiler is smothered"
+        ]
+      },
+      "command": "light fire with match",
+      "id": "5gc842i8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stuck at ten"
+        ]
+      },
+      "command": "x gauge",
+      "id": "3885hdl6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "rakes out the fire"
+        ],
+        "states": [
+          "the boiler is idle"
+        ]
+      },
+      "command": "wait",
+      "id": "1iztbtux",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4zk5nu47",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5wuhgj36",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shovelful of slack"
+        ]
+      },
+      "command": "look",
+      "id": "3l69smqk",
+      "type": "turn"
+    }
+  ],
+  "id": "11y7bo1s",
+  "ordinal": 1,
+  "parent": "2g3sowa3"
+}

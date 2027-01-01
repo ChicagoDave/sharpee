@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "three hands between them"
+        ]
+      },
+      "command": "touch spinning belt",
+      "id": "5ff53ujo",
+      "type": "turn"
+    },
+    {
+      "command": "drop pole",
+      "id": "2p2b9e9z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you would lose the hand"
+        ]
+      },
+      "command": "shift spinning belt",
+      "id": "5ugf9osb",
+      "type": "turn"
+    }
+  ],
+  "id": "1fcqtye7",
+  "ordinal": 1,
+  "parent": "uaij8krs"
+}

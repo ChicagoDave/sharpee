@@ -1,0 +1,104 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wants its key"
+        ]
+      },
+      "command": "turn valve",
+      "id": "1061ncvl",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine reactor",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put key in panel",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NO COOLANT"
+        ]
+      },
+      "command": "push button",
+      "id": "328n49y7",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hot varnish"
+        ],
+        "states": [
+          "the reactor is shut-down"
+        ]
+      },
+      "command": "pull breaker",
+      "id": "49atu7zu",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the reactor is cooled"
+        ]
+      },
+      "command": "turn valve",
+      "id": "3uew2h4h",
+      "type": "turn"
+    }
+  ],
+  "id": "m64iltbk",
+  "ordinal": 0,
+  "parent": "5hqswxyk"
+}

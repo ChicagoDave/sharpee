@@ -1,0 +1,350 @@
+opening
+  + November 1926
+> take lamp
+  + Taken
+> up
+  + Forty tons of coal
+> east
+branch fog walk
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > southwest
+    + Westward there is only fog
+  > west
+    + the ring is your own
+end branch
+branch gates
+  > north
+  > west
+    + tarred hut
+  > take windlass
+  > east
+  > east
+  > up
+    + lit windows
+  > down
+  > east
+    + skiff
+end branch
+> north
+> north
+  + tall clock
+branch early name
+  > sound gong
+    + The boy does not come
+  > east
+  > accuse doctor #half-a-case
+    + There is a piece missing
+  > accuse hester #hester-blamed
+    + a person who did nothing
+    ! wrong-launch
+end branch
+> east
+> talk to hester
+  + I shall not faint
+> ask hester about the captain #hester-unseen
+  + I did not see, so I shall not say
+> accuse hester
+  + at the table with everyone there
+> ask hester about the evening
+  + ten minutes past eight
+  = Hester Vane is heard
+> ask hester about the evening
+  + It has not changed
+> ask hester about the key
+  + stays with me
+> west
+> west
+> ask amory about the evening
+  + Never stirred
+> ask amory about edmund
+  + Poor fellow
+> ask amory about edmund
+  + He went down so easily
+> wait #silence
+branch doctor again
+  > wait
+    + bad for the circulation
+  > ask amory about the evening
+    + The whole time
+end branch
+> east
+> up
+> up
+> down
+> east
+> x bag
+> west
+> west
+> take photograph
+> x photograph
+  + shoulder
+branch grieving
+  > east
+  > down
+  > east
+  > show photograph to hester
+    + He would stand on that step
+    = the wedding photograph is shared
+  > ask hester about the evening
+    + I keep hearing it
+  > ask hester about edmund
+    + never find anything again
+end branch
+> east
+> down
+> northwest
+> x board
+> read book
+  + LINEN
+> southeast
+> north
+> ask nan about the evening
+  + there was nobody there to take it to
+  = Nan Tockett is heard
+> show photograph to rook #photo-alone
+  + What of it
+  = the yellow oilskin is presumed
+branch other questions
+  > ask rook about the evening
+  > ask rook about the evening
+    + Told you
+  > ask rook about edmund
+    + plumb line
+end branch
+> ask rook about the evening #all-heard
+  + Saw Vane with my own eyes
+  = Captain Rook is heard
+  = Hester Vane is heard
+  = Nan Tockett is heard
+  = Dr Amory is heard
+> notes
+  + Dr Amory: heard
+  - not yet asked
+> take mug
+> east
+> x hooks
+> take key
+> x key
+  + coal dust
+> west
+> north
+> x yard lamp
+> unlock wash house door with mug #wrong-key
+  + doesn't fit
+> unlock wash house door with coal shed key #door-solved
+  + Two doors, one pattern
+  = the coal shed key is proven
+> open wash house door
+> north
+> x body
+> x trough
+> south
+> unlock coal shed door with coal shed key
+> open coal shed door
+> west
+  + rafters
+> x coal
+> take oilskin
+  + Taken
+> x oilskin
+> search oilskin
+  + violet cachous
+> east
+> east
+branch frightened boy
+  > ask jory about the evening #jory-bolted
+    + past you and gone
+  > look
+  > up
+    + Jory
+  > ask jory about the evening
+    + past you and gone
+  > give mug to jory
+end branch
+branch other order
+  > comfort jory #comfort-first
+    + shaking with cold
+    = Jory is heartened
+  > comfort jory
+    + something
+  > give mug to jory
+    + empty mug
+  > west
+  > south
+  > fill mug
+  > north
+  > east
+  > give mug to jory
+    + shoulders come down
+    = Jory is calm
+  > wait
+end branch
+branch cold cocoa
+  > west
+  > south
+  > fill mug
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > x mug
+    + just warm
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > x mug
+    + gone cold
+  > ask nan about jory
+  > north
+  > east
+  > give mug to jory #cold-mug
+    + stone cold
+    = Jory is frightened
+end branch
+branch nan forgets
+  > ask jory about the evening
+  > up
+  > ask jory about the evening
+  > down
+  > west
+  > south
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > ask nan about jory
+end branch
+branch where is jory
+  > ask jory about the evening
+  > west
+  > south
+  > wait
+  > wait
+  > wait
+  > ask nan about jory #nan-jory
+    + Last I saw
+end branch
+> west
+> northeast
+> north
+> south
+> southwest
+> south
+> show oilskin to rook #coat-alone
+  + That's Vane's coat
+  = the yellow oilskin is presumed
+> show photograph to rook #coat-solved
+  + couldn't have hit that with a broom
+  = the yellow oilskin is disowned
+> ask rook about amory
+  + tall enough
+> fill mug
+> north
+> east
+> give mug to jory
+  + both hands
+  = Jory is warmed
+> comfort jory #jory-solved
+  + I saw him come out
+  = Jory is calm
+> west
+> south
+> south
+> northwest
+branch wrong order
+  > hang chair card on board
+  > hang yard card on board
+  > hang tray card on board
+  > hang pump card on board
+  > hang supper card on board #board-wrong
+    + falls over at once
+    = the passage board is jumbled
+  > look
+  > take supper card
+  > take chair card
+  > hang supper card on board
+  > look
+  > take yard card
+  > take tray card
+  > take pump card
+  > put pump card on second peg
+    + second peg
+  > hang tray card on board
+  > hang yard card on board
+  > hang chair card on board
+    + He was not in it when it mattered
+    = the passage board is settled
+end branch
+> hang supper card on board
+> put pump card on board
+> hang tray card on board
+> hang yard card on board
+> hang chair card on board #board-solved
+  + He was not in it when it mattered
+  = the passage board is settled
+> notes
+> southeast
+> sound gong
+  + Jory comes last
+> east
+> show tin to nan
+  + never without
+> show tin to doctor
+  + a moment too late
+> accuse doctor
+  + a tree on it
+  ! the-fog-lifts

@@ -1,0 +1,103 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "turns her shoulder to you"
+        ],
+        "states": [
+          "Agnes Rook is offended"
+        ]
+      },
+      "command": "ask agnes about ruth",
+      "id": "p70q14wj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'd rather not talk"
+        ]
+      },
+      "command": "ask agnes about the island",
+      "id": "18bclvgm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "salt off her cuff"
+        ]
+      },
+      "command": "wait",
+      "id": "687hs6pj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "anything but you"
+        ]
+      },
+      "command": "wait",
+      "id": "45n9h37e",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lets out a breath"
+        ]
+      },
+      "command": "wait",
+      "id": "5nboq1a3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I spoke sharply"
+        ],
+        "states": [
+          "Agnes Rook is guarded"
+        ]
+      },
+      "command": "wait",
+      "id": "iomy1w2g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Could you?"
+        ]
+      },
+      "command": "ask penhallow about the beach",
+      "id": "1mmj9eps",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Inhabitants, 61"
+        ]
+      },
+      "command": "x pilot",
+      "id": "4apo5e8i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I did not ask"
+        ]
+      },
+      "command": "ask penhallow about the beach",
+      "id": "57gjl5d7",
+      "type": "turn"
+    }
+  ],
+  "id": "zw75d26s",
+  "ordinal": 1,
+  "parent": "3mnbhhk0"
+}

@@ -11,7 +11,7 @@ only; D1's own-block bare head stays); the role rule (D1) and `change the player
 ADR-327 as D10")**: `before the game starts` block, `create the player` removed (D10).
 Direction is David's, ruled across the 2026-08-24/25 design
 conversation that began as ADR-326's enterer question: *"an IF language should be explicit
-about that kind of thing"*; *"I hate 'it' with a passion… it reads wrong."*
+about that kind of thing"*; *"I hate 'it' with a passion… it reads wrong."* **Replaced in part by ADR-423** (accepted 2026-12-31, session 7a10ea; not built yet, so Chord 4.5.0 still works as this record says): `is` as the only word for a plural thing (change 11).
 
 **Language + platform change (MAJOR).** Expected surfaces: `packages/chord/src/parser.ts`
 (clause-head grammar: actor before gerund; `it`/`its` removed from statement, condition,

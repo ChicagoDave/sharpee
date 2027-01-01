@@ -1,0 +1,562 @@
+opening
+  + ended against a wall
+> look #start
+branch early
+  > jump #nobelt
+    + Put on a belt
+  > talk to coach
+  > ask coach about jump
+    + goes where the wind has a house
+  > tell me more
+    + a proverb about ballast
+  > go on
+  > and?
+    + explained the explanation
+  > ask coach about lio
+  > ask coach for card #hen
+  > ask coach about cheese
+end branch
+branch no protest
+  > south
+  > east
+  > east
+  > east
+  > listen
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z #fell-at-sixth
+    + travels with you
+    ! fell-at-sixth
+end branch
+branch sightseeing
+  > south
+  > x flags
+  > push wall
+  > east
+  > x lockers
+  > south
+  > x skeleton
+  > take liniment
+  > north
+  > west
+  > south
+  > x mural
+  > take soup
+  > drink soup
+  > east
+  > x turnstile
+  > ask tansy about tower
+  > ask tansy about lio
+  > give liniment to tansy #tansy-gift
+  > i
+  > south
+  > x posters
+  > take moon
+  > squeeze moon
+  > take flag
+  > drop flag
+  > north
+  > up
+  > x fountain
+  > jump
+  > jump up
+  > x vent
+  > down
+  > jump to the gantry
+  > jump east
+  > look
+end branch
+> ask coach for pocket tool #tool
+  + does not stay lent
+> east #bay
+> read chart #chart
+  + fourteen kilos
+> put lead slug on scales #weigh-lead
+  + settles at two
+> put belt on scales
+> take belt
+> take iron
+> take lead slug
+> put lead slug in belt
+> put iron in belt
+> wear belt
+  + carrying 8 kilos
+> west
+> jump #too-light
+  + You have time to read the maker's name
+> east
+> take tungsten
+> put tungsten in belt
+> west
+> jump #too-heavy
+  + a good two metres short
+> remove tungsten from belt
+> remove lead slug from belt
+> drop tungsten
+  + in its own good time
+> drop lead
+> east
+> take steel
+> put steel in belt
+> take brass
+> put brass in belt
+> west
+> jump #ballast-right
+  + both heels on the white mark
+  = Coach Adeyemi is satisfied
+> ask coach for card
+> south #passage
+> read notice #notice
+  + signed by a witness
+> take form #form
+> x form
+> west
+> take sash
+> wear sash
+> east
+> look
+> east #lockers
+> z
+  + hard feelings
+branch third time of asking
+  > yes #stung
+    = Lio is stung
+  > ask lio about last night
+    + In bed by nine
+  > ask lio for key
+    + least I can do
+  > ask lio about last night
+  > ask lio about last night #cracked
+    + it is the third time he has said it
+    = Lio is confessed
+  > ask lio about last night
+    + Only the sixth
+end branch
+branch walking off
+  > west
+  > east
+  > ask lio about hard feelings #asked-again
+  > no
+    = Lio is forgiven
+end branch
+> no #answered
+  = Lio is forgiven
+> north #cage
+> talk to mags
+> ask mags about last night
+> ask mags about washer
+> give form to mags #mags-refuses
+  + don't keep secrets
+> take wrench
+> south
+> east
+> east
+> east #hurdle
+> x hurdle
+> push hurdle
+> take bolt
+> try wrench on bolt #wrench
+  + Six sides into five will not go
+> try pocket tool on bolt #square
+  + will not even start on it
+> east
+> x scoreboard
+> down
+> take washer
+> up
+> west
+> west
+> west
+> west
+> north
+> give washer to mags #washer-back
+> give form to mags #witnessed
+  = the form nine is witnessed
+> ask mags about lio
+> south
+> look
+> show bolt to lio #nervous
+  + never seen one before
+> ask lio for key #key
+  + hears himself
+> try key on bolt #key-fits
+  = the loose bolt is matched
+> show bolt to lio #confessed
+  = Lio is confessed
+> ask lio about hurdles
+> west
+> south
+> east #concourse
+> give key to tansy #handed-back
+  + handed back to you
+  = champion's key.location = Robin Vale
+> ask tansy about tram
+> east
+> up #terrace
+> east
+> jump #sank
+  + settle on the Concourse
+> up
+> take off belt
+> drop belt
+> jump #tram
+  = Robin Vale.location = Tram Roof
+> up
+> jump #gantry
+branch on the wind
+  > jump #blown
+    + lets you down among the beans
+    = Robin Vale.location = Garden Terrace
+end branch
+> z
+> z
+> z
+> jump #palm
+  = Robin Vale.location = Statue's Palm
+> east
+> in #chamber
+> ask judge about protest
+> ask judge about mercy
+> give wrench to judge #gift
+  + No gifts to the bench
+branch no sash
+  > take off sash
+  > give form to judge #rule-19
+    + I see a visitor
+end branch
+> give form to judge #rule-20
+  + standing on the carpet
+> stand on line
+> give form to judge #rule-21
+  + two words that come first
+branch no bolt
+  > with respect
+  > drop bolt
+  > give form to judge #rule-30
+    + Where is the thing
+end branch
+branch no witness no tool
+  > with respect
+  > drop key
+  > give form to judge #rule-30-tool
+    + the tool that loosened it
+  > ask judge about the gun
+    + From the carpet one asks
+  > talk to judge
+  > ask judge about cheese
+  > give bolt to judge
+end branch
+> with respect
+  + You may go on
+> give form to judge #upheld
+  = the story is upheld
+> get off line
+branch no belt at the line
+  > down
+  > down
+  > west
+  > west
+  > north
+  > east
+  > east
+  > east
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z #no-belt
+    + It is not fourteen
+    ! left-the-track
+end branch
+branch elsewhere
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z #elsewhere
+    + They have run it without you
+    ! ran-without-you
+end branch
+> south #library
+> look up respect in book
+  + Rule 21
+> read book
+> north
+> down
+> up #blister
+> x earth
+> down
+> down #foyer
+> west
+> up
+> take belt
+> wear belt
+  + 14 kilos
+> down
+> west
+> north
+> east
+> east
+> east #at-line
+branch no card
+  > drop card #no-card
+    + You have no card
+    ! no-card
+end branch
+> z #race
+  + You break the tape
+  = Robin Vale.location = Start Line
+  ! level-race

@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "command": "drop box",
+      "id": "86t7c3w8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You'll want to go back for that"
+        ]
+      },
+      "command": "enter bus",
+      "id": "3vmf94aw",
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "5t8sh04x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take box",
+      "id": "5fgwrjah",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "white glove sweeps"
+        ]
+      },
+      "command": "enter bus",
+      "id": "zx3ux1or",
+      "type": "turn"
+    }
+  ],
+  "id": "4l0xnmcy",
+  "ordinal": 1,
+  "parent": "3mnbhhk0"
+}

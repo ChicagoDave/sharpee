@@ -1,0 +1,58 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Car Top"
+        ]
+      },
+      "command": "enter shaft",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The box is dead"
+        ]
+      },
+      "command": "press up",
+      "id": "5ycw96ze",
+      "type": "turn"
+    },
+    {
+      "command": "set switch to inspection",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press up",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x doors",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It comes out all at once"
+        ],
+        "states": [
+          "the wedge is pulled"
+        ]
+      },
+      "command": "take wedge",
+      "id": "2mtzd88u",
+      "type": "turn"
+    }
+  ],
+  "id": "3iwx547y",
+  "ordinal": 0,
+  "parent": "5kx6hjru"
+}

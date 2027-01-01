@@ -1,0 +1,84 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "1b0mv4xn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "sleep",
+      "id": "4h45celo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "40the5m5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "p2j8f5uv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2pszcyog",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "69n6psub",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2rjkx4r6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5i8jyxkp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2e1agel2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "64izvetp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "54a7y172",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The money goes up like pigeons."
+        ]
+      },
+      "command": "z",
+      "ending": "wet-money",
+      "id": "3utohx95",
+      "type": "turn"
+    }
+  ],
+  "id": "cuooacxd",
+  "ordinal": 1,
+  "parent": "3963ki3f"
+}

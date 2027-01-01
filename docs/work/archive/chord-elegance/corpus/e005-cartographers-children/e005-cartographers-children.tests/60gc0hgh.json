@@ -1,0 +1,122 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "That has a price"
+        ]
+      },
+      "command": "take green piece",
+      "id": "9cwt39dj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I am not a slot"
+        ],
+        "states": [
+          "Brite is cool"
+        ]
+      },
+      "command": "give crown to brite",
+      "id": "5srb045m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The door is where you left it"
+        ]
+      },
+      "command": "insult brite",
+      "id": "5qr5kpsv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not for that tone"
+        ]
+      },
+      "command": "invite brite",
+      "id": "1ppzfowg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "And what do we say?"
+        ]
+      },
+      "command": "ask brite about map",
+      "id": "vm0vlkqh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing to discuss"
+        ]
+      },
+      "command": "nothing",
+      "id": "51cc7259",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Granted"
+        ]
+      },
+      "command": "sorry",
+      "id": "4i67dxv5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It was my affair"
+        ]
+      },
+      "command": "ask brite about theodolite",
+      "id": "3rkr5ki6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "But I shall not speak"
+        ]
+      },
+      "command": "invite brite",
+      "id": "1j9rqim5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You give"
+        ]
+      },
+      "command": "give crown to brite",
+      "id": "37rsctqr",
+      "type": "turn"
+    },
+    {
+      "command": "x green piece",
+      "id": "278f8ea8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5qo9gaz1",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "60gc0hgh",
+  "ordinal": 1,
+  "parent": "62f7z874"
+}

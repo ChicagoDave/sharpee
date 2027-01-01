@@ -1,0 +1,214 @@
+{
+  "cards": [
+    {
+      "command": "d",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "back to its proper size"
+        ]
+      },
+      "command": "eat loaf",
+      "id": "2ai63v3g",
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "add butter",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "add lume",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A home, shared"
+        ]
+      },
+      "command": "cook",
+      "id": "3thy09lw",
+      "type": "turn"
+    },
+    {
+      "command": "add salt",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "add lemon",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "We are sorry"
+        ]
+      },
+      "command": "cook",
+      "id": "2j5jjkyk",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one empty bowl stands on the cloth"
+        ]
+      },
+      "command": "n",
+      "id": "3glo9ign",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "before the rest is said?"
+        ],
+        "states": [
+          "Slate is stiff"
+        ]
+      },
+      "command": "serve parcels",
+      "id": "5a9xiwhq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bring me the word"
+        ]
+      },
+      "command": "sorry",
+      "id": "5bdw37ik",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hand over the word itself"
+        ]
+      },
+      "command": "apologise to slate",
+      "id": "3ejlkdfv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The insult is put away"
+        ],
+        "states": [
+          "Slate is composed"
+        ]
+      },
+      "command": "give lemon to slate",
+      "id": "5u3bhev6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "and it was still hot"
+        ],
+        "states": [
+          "the story is apologised"
+        ]
+      },
+      "command": "serve soup",
+      "id": "62d1acol",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "two empty bowls"
+        ]
+      },
+      "command": "look",
+      "id": "1g2twkuq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "How much butter, exactly?"
+        ],
+        "states": [
+          "the story is agreed"
+        ]
+      },
+      "command": "serve parcels",
+      "ending": "supper-shared",
+      "id": "2htdftkj",
+      "type": "turn"
+    }
+  ],
+  "id": "3emal21a",
+  "ordinal": 0,
+  "parent": "2hopzti2"
+}

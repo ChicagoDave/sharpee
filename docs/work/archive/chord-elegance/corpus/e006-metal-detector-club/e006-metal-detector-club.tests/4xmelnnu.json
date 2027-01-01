@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Suit yourself"
+        ]
+      },
+      "command": "no",
+      "id": "4hu4kr4f",
+      "type": "turn"
+    },
+    {
+      "command": "talk to nesta",
+      "id": "1n5lb1gs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask nesta about tea",
+      "id": "4l8gauxw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "25pb7lxp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask nesta about boots",
+      "id": "1d90qxq1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wish I had the energy"
+        ]
+      },
+      "command": "accuse nesta",
+      "id": "1x4gpy3d",
+      "type": "turn"
+    },
+    {
+      "command": "ask nesta about key",
+      "id": "4frvj38s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask nesta about gwyn",
+      "id": "19d2hbe3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask nesta about cup",
+      "id": "5ck9r3x2",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4xmelnnu",
+  "ordinal": 1,
+  "parent": "12wkn7re"
+}

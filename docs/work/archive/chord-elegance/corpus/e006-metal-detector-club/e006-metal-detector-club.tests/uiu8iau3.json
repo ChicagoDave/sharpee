@@ -1,0 +1,19 @@
+{
+  "cards": [
+    {
+      "command": "open yard gate",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "uiu8iau3",
+  "ordinal": 0,
+  "parent": "3kfpa0r0"
+}

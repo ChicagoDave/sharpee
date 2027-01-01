@@ -1,0 +1,99 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "put a stick in the middle"
+        ]
+      },
+      "command": "ask wren about mud",
+      "id": "1cjr966v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a museum would count"
+        ]
+      },
+      "command": "ask wren about chest",
+      "id": "ri0lomr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "still a warrant"
+        ]
+      },
+      "command": "ask wren about fray",
+      "id": "3vi9mqn1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It's in the regulations"
+        ]
+      },
+      "command": "ask wren about siren",
+      "id": "5a4nbzx4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "every day this week"
+        ]
+      },
+      "command": "ask wren about mabel",
+      "id": "3pxxhscl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "put it in writing"
+        ]
+      },
+      "command": "ask wren about orrin",
+      "id": "2al2zger",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a card"
+        ]
+      },
+      "command": "ask wren about pike",
+      "id": "3gt8eluq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do you feel faint"
+        ]
+      },
+      "command": "enter chair",
+      "id": "2wshf6o6",
+      "type": "turn"
+    },
+    {
+      "command": "attack wren",
+      "id": "77icjj55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3d5vfx21",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3w7a0aaw",
+  "ordinal": 1,
+  "parent": "2tjtw9vr"
+}

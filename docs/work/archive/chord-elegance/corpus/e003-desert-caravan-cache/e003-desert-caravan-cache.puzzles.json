@@ -1,0 +1,65 @@
+{
+  "ending": "salt-counted",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Load the camels",
+      "mechanism": "weight-and-balance",
+      "solve": "out-of-camp",
+      "wrong": [
+        "too-heavy",
+        "no-grain"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Follow the song from marker to marker",
+      "mechanism": "finding-the-way",
+      "solve": "dry-river",
+      "wrong": [
+        "lost-in-stones",
+        "into-the-dune",
+        "in-the-crust",
+        "in-the-canyon"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Set the rings of the compass box",
+      "mechanism": "combination",
+      "solve": "box-open",
+      "wrong": [
+        "rings-wrong"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Win over the factor",
+      "mechanism": "persuasion",
+      "solve": "factor-thanked",
+      "wrong": [
+        "factor-is-shamed",
+        "turned-round"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Dig where the shadow falls at noon",
+      "mechanism": "hidden-thing",
+      "solve": "planks",
+      "wrong": [
+        "wrong-hole",
+        "too-early"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Reach the well before the water runs out",
+      "mechanism": "timed",
+      "solve": "at-the-water",
+      "wrong": [
+        "water-is-gone"
+      ]
+    }
+  ]
+}

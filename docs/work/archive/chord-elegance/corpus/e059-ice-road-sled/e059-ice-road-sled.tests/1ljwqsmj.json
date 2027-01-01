@@ -1,0 +1,205 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "blue as a vein"
+        ]
+      },
+      "command": "look",
+      "id": "2xjv65ph",
+      "type": "turn"
+    },
+    {
+      "command": "close pot",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Wind Gap"
+        ],
+        "states": [
+          "the fire pot is bright"
+        ]
+      },
+      "command": "south",
+      "id": "46z0vv9d",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no smoke and no light"
+        ]
+      },
+      "command": "south",
+      "id": "13c84da9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ostrey Square"
+        ]
+      },
+      "command": "south",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "command": "get off sled",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open pot",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It stays in the pot"
+        ]
+      },
+      "command": "show coal to ansa",
+      "id": "5vblyqiv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I kept it dry"
+        ]
+      },
+      "command": "show pot to ansa",
+      "id": "61a6javd",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the same iron cage"
+        ]
+      },
+      "command": "west",
+      "id": "5rlw5s3u",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A lamp wants a wick"
+        ]
+      },
+      "command": "light lamp",
+      "id": "2gukqiim",
+      "type": "turn"
+    },
+    {
+      "command": "put wick in lamp",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Fetch the oil first"
+        ]
+      },
+      "command": "light lamp",
+      "id": "42g7kiwq",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take cask",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "slowly, like honey"
+        ]
+      },
+      "command": "pour oil into lamp",
+      "id": "1py64r4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as tall as a child"
+        ],
+        "states": [
+          "the Ostrey lamp is lit"
+        ]
+      },
+      "command": "light lamp with pot",
+      "id": "6dk1creu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "people are coming up out of it"
+        ]
+      },
+      "command": "east",
+      "id": "21a1j7t5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The boats have shadows now",
+          "They have seen you"
+        ]
+      },
+      "command": "north",
+      "ending": "ostrey-lit",
+      "id": "1yjut0cc",
+      "type": "turn"
+    }
+  ],
+  "id": "1ljwqsmj",
+  "ordinal": 0,
+  "parent": "137pkmc0"
+}

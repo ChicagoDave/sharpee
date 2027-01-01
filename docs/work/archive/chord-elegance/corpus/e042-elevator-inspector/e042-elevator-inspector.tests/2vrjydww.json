@@ -1,0 +1,228 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "2y8imn6e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "5sh27ucv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x lift voice",
+      "id": "6ciwarn3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Which floor?"
+        ]
+      },
+      "command": "talk to voice",
+      "id": "25go048z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Floor thirty-one"
+        ],
+        "states": [
+          "lift four.location = Thirty-First Floor"
+        ]
+      },
+      "command": "thirty-one",
+      "id": "4x1km10z",
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "182id95s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x hatch",
+      "id": "20g9ql1s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6daskjdx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x window",
+      "id": "2vq2yjus",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3e6yz1n3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "31k49ybv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Floor four"
+        ]
+      },
+      "command": "ask voice about the tenant",
+      "id": "2qoh1gl2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Floor thirty-one"
+        ]
+      },
+      "command": "go on",
+      "id": "5u4rhtxe",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Floor nineteen"
+        ]
+      },
+      "command": "tell me more",
+      "id": "42shjzl0",
+      "type": "turn"
+    },
+    {
+      "command": "continue",
+      "id": "381ouodi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask voice about the brake",
+      "id": "45ye02fz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "says the voice"
+        ]
+      },
+      "command": "ask voice about cheese",
+      "id": "4j1i8wpl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dark, and it stays dark"
+        ]
+      },
+      "command": "press 12",
+      "id": "1jd6cj4d",
+      "type": "turn"
+    },
+    {
+      "command": "x panel",
+      "id": "5pf3g5y7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "condemn lift",
+      "id": "5j0ge69b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to voice",
+      "id": "4e2nc6al",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "28",
+      "id": "13ck84ho",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "1jlu31gj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open landing doors",
+      "id": "3e6qks2h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2bnpvp1r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x cabinet",
+      "id": "4vgozjl4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The hinges have been oiled"
+        ]
+      },
+      "command": "open cabinet",
+      "id": "2k7deu4t",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "qpkqrfuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "time",
+      "id": "4l5m927a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x watch",
+      "id": "4gufd9v1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 40",
+      "id": "3p4ovcrn",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2vrjydww",
+  "ordinal": 4,
+  "parent": "3ri129n3"
+}

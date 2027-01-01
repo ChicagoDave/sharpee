@@ -1,0 +1,254 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You did say honestly"
+        ],
+        "states": [
+          "Gwyn is hurt"
+        ]
+      },
+      "command": "yes",
+      "id": "e9rrl4un",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I only find rubbish"
+        ]
+      },
+      "command": "ask gwyn about noises",
+      "id": "1mz12dec",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "42z5et0c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4aen9ldq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5smwf21t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open yard gate",
+      "id": "5dm8oic9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3nq6l23w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "close yard gate",
+      "id": "374mbof8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2pdgcpp1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "means nothing to you"
+        ]
+      },
+      "command": "sweep left furrow",
+      "id": "26oo5qi8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "half a horseshoe"
+        ]
+      },
+      "command": "dig left furrow",
+      "id": "9qejca1r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turn up a bottle top"
+        ]
+      },
+      "command": "dig middle furrow",
+      "id": "c5hlai08",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dug that one"
+        ]
+      },
+      "command": "dig middle furrow",
+      "id": "8y9e1cjs",
+      "type": "turn"
+    },
+    {
+      "command": "sweep middle furrow",
+      "id": "2m38knrs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pick a furrow"
+        ]
+      },
+      "command": "dig",
+      "id": "1zp7ijyb",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3vegmax9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1eemq8c3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine duck",
+      "id": "kbb3geg9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "9x15j5lp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open yard gate",
+      "id": "4cmw6jl5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5uxbv9ul",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "close yard gate",
+      "id": "ws9idwny",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "11l98573",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2b3e4929",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2b0shxms",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nor do I"
+        ],
+        "states": [
+          "Gwyn is cheered"
+        ]
+      },
+      "command": "ask gwyn about his collection",
+      "id": "1r4txyok",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Clear ring, silver"
+        ]
+      },
+      "command": "ask gwyn about noises",
+      "id": "23tq97ra",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "ehjlupnh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "31cfhcqa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "64n17llt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "We have a skip"
+        ],
+        "states": [
+          "Pauline is brisk"
+        ]
+      },
+      "command": "show horseshoe to pauline",
+      "id": "2tevveci",
+      "type": "turn"
+    },
+    {
+      "command": "show bottle top to pauline",
+      "id": "69w36bpl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give bottle top to pauline",
+      "id": "1xqoyhxv",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5iq6iouh",
+  "ordinal": 1,
+  "parent": "3r6t1j37"
+}

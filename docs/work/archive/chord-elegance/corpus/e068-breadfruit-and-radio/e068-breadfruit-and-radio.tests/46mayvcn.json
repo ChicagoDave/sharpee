@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "command": "take papers",
+      "id": "4uxm6v2t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tape",
+      "id": "5m1l2x57",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put papers on second peg",
+      "id": "3qzsh9kj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put tape on third peg",
+      "id": "5lypjv04",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Says who?\""
+        ]
+      },
+      "command": "broadcast",
+      "id": "2q7r2iej",
+      "type": "turn"
+    }
+  ],
+  "id": "46mayvcn",
+  "ordinal": 3,
+  "parent": "4kemg1oa"
+}

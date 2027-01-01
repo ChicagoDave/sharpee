@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You lift every piece"
+        ]
+      },
+      "command": "put black piece on lamp",
+      "id": "32a8awsn",
+      "type": "turn"
+    },
+    {
+      "command": "inventory",
+      "id": "3kh6e9yy",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5pktle5c",
+  "ordinal": 1,
+  "parent": "wvwj7ia6"
+}

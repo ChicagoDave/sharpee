@@ -1,0 +1,123 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Put it in front of him"
+        ]
+      },
+      "command": "ask nell about the light",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then I'll mind your winch"
+        ],
+        "states": [
+          "Nell Tregear is willing"
+        ]
+      },
+      "command": "no",
+      "id": "3i8k7g3t",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lamp",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tinderbox",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is set forward"
+        ]
+      },
+      "command": "examine winch",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "command": "light lamp",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there's nothing to say"
+        ]
+      },
+      "command": "talk to old tregear",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I know nothing of any light"
+        ],
+        "states": [
+          "Old Tregear is silent"
+        ]
+      },
+      "command": "ask old tregear about the light",
+      "id": "2gomv73g",
+      "type": "turn"
+    }
+  ],
+  "id": "1rbooigl",
+  "ordinal": 0,
+  "parent": "1qb4frgc"
+}

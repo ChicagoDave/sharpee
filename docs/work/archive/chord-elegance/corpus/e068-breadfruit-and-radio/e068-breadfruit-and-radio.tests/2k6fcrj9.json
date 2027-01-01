@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "58b7dix2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "People sign things"
+        ]
+      },
+      "command": "show breadfruit paper to sterling",
+      "id": "3qzbbyo2",
+      "type": "turn"
+    }
+  ],
+  "id": "2k6fcrj9",
+  "ordinal": 1,
+  "parent": "1x3r5ium"
+}

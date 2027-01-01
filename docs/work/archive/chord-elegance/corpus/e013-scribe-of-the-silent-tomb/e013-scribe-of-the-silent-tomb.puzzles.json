@@ -1,0 +1,11 @@
+{
+  "ending": "tomb-finished",
+  "puzzles": [
+    { "id": "p1", "title": "Learn the signs, and read the walls with them", "mechanism": "learned-then-used", "solve": "arms-learned", "wrong": ["jar-empty", "leaf-wrong", "offering-unread"] },
+    { "id": "p2", "title": "Carry light below without smoke", "mechanism": "light-and-dark", "solve": "lamp-clear", "wrong": ["stair-dark", "soot"] },
+    { "id": "p3", "title": "Name the guardians in order", "mechanism": "ordering", "solve": "gate-open", "wrong": ["wrong-order"] },
+    { "id": "p4", "title": "Find which carver made the false signs", "mechanism": "evidence", "solve": "huy-named", "wrong": ["accuse-early", "wrong-man"] },
+    { "id": "p5", "title": "Lower the slab on its two beds of sand", "mechanism": "weight-and-balance", "solve": "slab-lowered", "wrong": ["slab-bound"] },
+    { "id": "p6", "title": "Get past the foreman to the salt", "mechanism": "persuasion", "solve": "merneb-softened", "wrong": ["p-grain", "p-legs"] }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"I've only got to wait.\""
+        ]
+      },
+      "command": "talk to wilf",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1hl44egd",
+  "ordinal": 0,
+  "parent": "4f4fxenk"
+}

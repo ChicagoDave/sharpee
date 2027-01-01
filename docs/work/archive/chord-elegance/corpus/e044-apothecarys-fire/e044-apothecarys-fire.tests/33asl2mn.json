@@ -1,0 +1,123 @@
+{
+  "cards": [
+    {
+      "command": "take litmus",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns red"
+        ]
+      },
+      "command": "dip litmus in square bottle",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns red"
+        ]
+      },
+      "command": "dip litmus in tall bottle",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns red"
+        ]
+      },
+      "command": "dip litmus in ribbed bottle",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stays violet"
+        ]
+      },
+      "command": "dip litmus in round bottle",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns blue"
+        ]
+      },
+      "command": "dip litmus in squat bottle",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "command": "put water label on round bottle",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put ammonia label on squat bottle",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take dropper",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "thick white cloud"
+        ]
+      },
+      "command": "test ribbed bottle with dropper",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "command": "put salt label on ribbed bottle",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take wire",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as bright as it went in"
+        ]
+      },
+      "command": "test square bottle with wire",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "curl of brown fume"
+        ]
+      },
+      "command": "test tall bottle with wire",
+      "id": "16h2jxda",
+      "type": "turn"
+    }
+  ],
+  "id": "33asl2mn",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

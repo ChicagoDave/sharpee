@@ -1,0 +1,127 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You chose the best one"
+        ],
+        "states": [
+          "Yusra is at-ease"
+        ]
+      },
+      "command": "buy scarab",
+      "id": "ehqdj3oi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He laughed when he paid me"
+        ]
+      },
+      "command": "ask yusra about queen",
+      "id": "2qko8p6j",
+      "type": "turn"
+    },
+    {
+      "command": "ask yusra about chip",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It was only practice"
+        ],
+        "states": [
+          "limestone chip.location = player"
+        ]
+      },
+      "command": "buy chip",
+      "id": "1fxa03aq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "2 piastres"
+        ]
+      },
+      "command": "x purse",
+      "id": "5vblyqiv",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "porcelain dish"
+        ]
+      },
+      "command": "north",
+      "id": "5r0ykvfh",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Did the Professor send you to hurry me"
+        ]
+      },
+      "command": "talk to clemence",
+      "id": "64q60qfb",
+      "type": "turn"
+    }
+  ],
+  "id": "4p0no7x3",
+  "ordinal": 0,
+  "parent": "8wz6fw38"
+}

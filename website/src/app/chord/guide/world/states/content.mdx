@@ -18,6 +18,11 @@ create the fountain
   end on
 ```
 
+You do not need a state to record that someone has seen or examined a
+thing. Everyone in the story [remembers that
+already](/chord/guide/characters-and-conversation/memory), so a condition
+can ask `the player has examined the fountain`.
+
 State order is a promise. Without `, reversible`, a `change` back to an
 earlier state is a load error (`analysis.irreversible-state`): a marrow
 declared `states: entire, sliced` can never be un-sliced, and the

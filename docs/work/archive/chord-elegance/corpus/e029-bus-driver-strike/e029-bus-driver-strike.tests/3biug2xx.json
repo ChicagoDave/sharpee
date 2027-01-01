@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "command": "ask kit about fare",
+      "id": "46f8blxm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "aswnl7cr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open doors",
+      "id": "5h39ucm7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask kit about fare",
+      "id": "334pwhwk",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3biug2xx",
+  "ordinal": 1,
+  "parent": "3s7kynps"
+}

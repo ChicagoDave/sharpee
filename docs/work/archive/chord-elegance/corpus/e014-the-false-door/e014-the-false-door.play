@@ -1,0 +1,281 @@
+opening
+  + there are six
+> look
+> up
+> down
+> north
+> touch bust
+> touch bust
+> west
+> open chest #sealed
+  + father's seal
+> east
+> south
+> examine ankhu
+> ask ankhu about the offering
+  + Wash
+> ask ankhu about the skin
+> ask ankhu about his eyes
+> ask ankhu about names
+  + There have always been five
+> yes
+  + On Khenu's door
+> ask ankhu about names
+> ask ankhu about ring
+> west
+> west
+> take flake
+> west
+> examine pillar
+> west
+> north
+> examine hor
+> ask hor about names
+> wake hor
+> ask hor about the watch
+  + Shall I go on?
+branch enough
+  > no
+    + asleep before he has finished
+    = Hor is asleep
+  > ask hor about names
+end branch
+> go on
+> yes
+> wait
+> wait
+> and?
+> ask hor about tia
+> ask hor about the man
+> wait
+> south
+> south
+> take charcoal
+> north
+> west
+> west
+> west
+> read names
+  + Six small names
+> read ring
+> draw ring
+  + You copy it onto the flake
+  = the limestone flake is drawn
+> east
+> east
+> east
+> east
+> compare flake with pillar #wrong-king
+  + This is a different king
+> east
+> east
+> east
+> east
+> east
+> compare flake with stela #ring-read
+  + says Hotepib
+  = the strange ring is known
+> west
+> north
+> north
+> examine tia
+> take band
+> ask tia for band
+> ask tia about bread #tia-lies
+  + much too fast
+  = Tia is fretting
+> ask tia about bread
+> wait
+> tell tia about names #tia-tells
+  + There are nine
+  = Tia is unburdened
+> read band
+> ask tia about iru
+> south
+> south
+> south
+> take bread
+> take beer
+> north
+> west
+> tell ankhu about hotepib
+  + nine quarrymen
+> ask ankhu about his eyes
+> show band to ankhu
+> north
+> west
+> take lamp
+> take censer
+> light lamp
+> examine chest
+> open chest
+> take skin
+> wear skin
+> east
+> south
+> west
+> west
+> west
+> west
+> west
+> west
+> west
+> light incense #dirty
+  + dirty hands
+> east
+> east
+> north
+> wash hands
+> south
+> west
+> west
+> put bread on table #bread-first
+  + Bread that comes before incense
+> light incense
+> pour beer
+> put bread on table
+> put beer on table
+> pour beer
+> recite the words #offering-made
+  = the offering table is accepted
+branch caught
+  > wait
+  > wait
+  > wait
+  > wait #sent-home
+    + Go home, girl
+  > look
+  > look
+  > look
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > examine sky
+  > west
+  > south
+  > hide behind statue
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+end branch
+> read names
+> east
+> south
+branch in-the-open
+  > wait
+  > wait
+  > wait #not-hidden
+    + Go home, girl
+end branch
+> hide behind statue #hidden
+branch walks-out
+  > north
+  > west
+  > look #found-walking
+    + Go home, girl
+end branch
+> wait
+> wait
+  + Good evening, lady
+> wait
+> wait
+> wait
+> wait
+> wait #night
+  + It is night
+  = the story is night
+> wait
+> wait
+> wait
+  + Stone moves on stone
+> wait
+> come out
+> north
+> west
+> look
+> read names
+> examine wall #plain-wall
+  + it is a wall
+branch push-door
+  > push false door #stone
+    + one piece of stone
+  > open false door
+  > west #no-way
+    + can't go that way
+end branch
+> light censer
+> examine wall #slot-found
+  = the west wall is cracked
+> examine slot
+> push block
+> west
+> west
+> west
+> look
+> examine stranger
+branch bare
+  > take off skin
+  > ask stranger about names #as-a-girl
+    + turns his face to the wall
+  > talk to stranger
+  > ask stranger about himself
+  > khenu
+  > say iru
+  > north
+  > examine bowls
+  > up
+  > look
+  > down
+  > north
+  > north
+  > wake hor
+  > tell hor about the man #told-hor
+    ! door-is-mortared
+end branch
+> talk to stranger
+> ask stranger about himself #answered
+  = the stranger is met
+> khenu
+> ask stranger about the bread
+> ask stranger about names
+> ask stranger about khui #wrong-name
+  + He is fed
+> say iru #called
+  = the stranger is called
+> look
+> east
+> look
+> east
+> east
+> look
+branch too-early
+  > take off skin
+  > speak the names
+    + feel your own bare shoulders
+end branch
+> score
+> speak the names #spoken
+  + "Here," says Iru
+  ! names-spoken

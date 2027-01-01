@@ -1,0 +1,223 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "hke33zsq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x flags",
+      "id": "lrzil8na",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push wall",
+      "id": "4sozw1o8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5l0v9ccm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x lockers",
+      "id": "5xiyx7qh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3uufom31",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x skeleton",
+      "id": "64o2fas2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take liniment",
+      "id": "29dh0966",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1n28ud7b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1j1ojwxz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4ryl3ni3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x mural",
+      "id": "1uuiz3iu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take soup",
+      "id": "nq11o7nt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drink soup",
+      "id": "3kg11w08",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "29nhuigs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x turnstile",
+      "id": "vi0prujv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tansy about tower",
+      "id": "174n7ujz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tansy about lio",
+      "id": "5ovdx8up",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give liniment to tansy",
+      "id": "3e3pn726",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "3681a6ug",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "63280t5d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x posters",
+      "id": "3wab22fp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take moon",
+      "id": "x6bavwog",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "squeeze moon",
+      "id": "100a8trn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take flag",
+      "id": "5ryh8rs8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop flag",
+      "id": "1ab7tp7g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1rct96cn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2oh6a5ap",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x fountain",
+      "id": "2ufjcgrx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "jump",
+      "id": "1d5gondc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "jump up",
+      "id": "1tjhppio",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x vent",
+      "id": "2xn1dvnm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "142jmqhy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "jump to the gantry",
+      "id": "1bxq43pc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "jump east",
+      "id": "5i3s52da",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1h77tlql",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "294d13hi",
+  "ordinal": 3,
+  "parent": "3ri129n3"
+}

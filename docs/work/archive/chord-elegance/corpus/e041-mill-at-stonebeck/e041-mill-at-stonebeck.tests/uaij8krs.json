@@ -1,0 +1,271 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "At first light"
+        ]
+      },
+      "command": "yes",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Here, you hold it"
+        ]
+      },
+      "command": "yes",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Jan. 14"
+        ]
+      },
+      "command": "examine tally stick",
+      "id": "35m6780m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one stool"
+        ]
+      },
+      "command": "west",
+      "id": "3pick602",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "millpond"
+        ]
+      },
+      "command": "north",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "above the red mark"
+        ]
+      },
+      "command": "examine painted board",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Now who might you be?"
+        ]
+      },
+      "command": "south",
+      "id": "1ef8b2rs",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I tie a knot"
+        ]
+      },
+      "command": "ask tull about his memory",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in a temper"
+        ]
+      },
+      "command": "east",
+      "id": "5x7k58ff",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northeast",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Fifteen turns"
+        ]
+      },
+      "command": "examine wheel",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the wheel stops dead"
+        ]
+      },
+      "command": "examine lever",
+      "id": "3dq9oy5p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the lantern takes it"
+        ]
+      },
+      "command": "use lantern",
+      "id": "43x3sghs",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read plate",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shows you the watch"
+        ]
+      },
+      "command": "talk to crale",
+      "id": "2ztcb8bc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I've not checked"
+        ]
+      },
+      "command": "ask crale about belt book",
+      "id": "2twkgnnf",
+      "type": "turn"
+    },
+    {
+      "command": "examine belt book",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "brown blur"
+        ]
+      },
+      "command": "examine spinning belt",
+      "id": "3yfpo4rm",
+      "type": "turn"
+    }
+  ],
+  "id": "uaij8krs",
+  "ordinal": 0,
+  "parent": "26uv1y8h"
+}

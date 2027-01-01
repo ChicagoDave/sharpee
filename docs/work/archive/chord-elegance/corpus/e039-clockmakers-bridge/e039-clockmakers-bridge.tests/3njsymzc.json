@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You never did"
+        ]
+      },
+      "command": "i heard it",
+      "id": "5nol4okx",
+      "type": "turn"
+    }
+  ],
+  "id": "3njsymzc",
+  "ordinal": 1,
+  "parent": "uie6ob4s"
+}
