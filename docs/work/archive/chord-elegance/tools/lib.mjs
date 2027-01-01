@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 /** The repository root. */
-export const REPO = path.resolve(HERE, '../../../..');
+export const REPO = path.resolve(HERE, '../../../../..');
 /** The directory holding one directory per story. */
 export const CORPUS = path.resolve(HERE, '../corpus');
 /** Every kind a friction entry may carry. `read-well` is praise, not friction. */

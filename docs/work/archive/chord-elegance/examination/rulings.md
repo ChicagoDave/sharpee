@@ -840,6 +840,161 @@ create the dispenser button
 - **Answer**: 2026-12-31, "yes, let does not work with feelings too".
 - **Read as**: A, for `despise`, `hate`, `dislike`, `like` and `trust`, and `do not` for a plural thing. `not Priya trusts Lionel Carrow` still works. Since `trusts` holds at any strength (R39), `does not trust` holds when there is none. `is not wary of` was in the draft already. Nothing is built.
 
+## R85 — Changes 1 to 4 of the reduced syntax: names
+
+- **Asked**: 2026-12-31, session 7a10ea, in Phase 28. The four changes were put to him together: the article is printed as written, `singular` and `plural` only where the article does not tell, a name with or without its article on any line, and a section for a long list of rooms.
+- **The choices**: for each change, approve it for building, hold it or reject it.
+- **Recommended**: approve all four.
+- **On the way**: the first asking listed what each change costs existing stories. His reply: "I am not at all concerned about existing code". The question was put again without it.
+- **Answer**: 2026-12-31, "yes, approve all four for building".
+- **Read as**: changes 1, 2, 3 and 4 are approved for building, in a plan of their own. For the changes still to be asked, the cost of converting stories is left out. Nothing is built.
+
+## R86 — Changes 5 to 10 of the reduced syntax: how things answer what the player does
+
+- **Asked**: 2026-12-31, session 7a10ea, in Phase 28, after R85. The six were put to him together: a clause with two things, acts with no underscore, a thing answering the story's own verb, each reason as a clause of its own, an action's default responses, and a trait that answers for the person who acts.
+- **Recommended**: approve all six. He was told what change 8 costs: the last clause states its own situation too, and a situation that no clause covers gets no reply from the story.
+- **Said with it, and not asked**: that Chord Ava should warn about a situation no clause covers.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: changes 5, 6, 7, 8, 9 and 10 are approved for building, in a plan of their own. Nothing is built.
+
+## R87 — Changes 11 to 16 of the reduced syntax: conditions, states and time
+
+- **Asked**: 2026-12-31, session 7a10ea, in Phase 28, after R86. The six were put to him together: `are` for a plural thing, `not` where English puts it, each `states` line a fact of its own, state names of the author's choice, a timer's stage with its length, and a machine that can be asked its state.
+- **Recommended**: approve all six. He was told that change 14 reverses his ruling of 2026-07-11 and that change 15 reverses ADR-325 D3.
+- **Answer**: 2026-12-31, "yes, approve all six".
+- **Read as**: changes 11, 12, 13, 14, 15 and 16 are approved for building, in a plan of their own. Nothing is built.
+
+## R88 — Changes 17 to 22 of the reduced syntax: words and places
+
+- **Asked**: 2026-12-31, session 7a10ea, in Phase 28, after R87. The six were put to him together: a text that names a value where it stands, a thing's own words by situation, a vehicle's position with no `otherwise` row, one direction with two places, scenery in several regions, and a vehicle's arrival.
+- **Asked with it**: that a vehicle stays where it is when no row of its position holds. R30 had proposed that, and his answer then did not speak of it.
+- **Recommended**: approve all six, with that point.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: changes 17, 18, 19, 20, 21 and 22 are approved for building, in a plan of their own. A vehicle stays where it is when no row holds, which settles what R30 left open. Nothing is built.
+
+## R89 — Changes 23 to 29 of the reduced syntax: talking
+
+- **Asked**: 2026-12-31, session 7a10ea, in Phase 28, after R88. The seven were put to him together: a question asked only when it matters, a piece of a tale that waits, being told as against being asked, a `while` on a topic row, a person's own default response, a `while` on answers and greetings, and one clause for all of a person's topics.
+- **Asked with it**: that `then invites` becomes `<person> invites <question>`. R34 had told him so, and his answer then did not speak of it.
+- **Recommended**: approve all seven, with that point. He was told that changes 26 and 28 have the same quoted words on several rows, which can drift apart.
+- **Said with it, and not asked**: that Chord Ava should point out such rows.
+- **Answer**: 2026-12-31, "yes, approve all seven, including invites".
+- **Read as**: changes 23, 24, 25, 26, 27, 28 and 29 are approved for building, in a plan of their own, and `<person> invites <question>` with them, which settles what R34 left open. Nothing is built.
+
+## R90 — Changes 30 to 34, 36 and 37 of the reduced syntax: a person's inner life
+
+- **Asked**: 2026-12-31, session 7a10ea, in Phase 28, after R89. The seven were put to him together: whose mood it is, what a feeling can say, goals that change something, repeat or stop, an influence with a `while`, losing face as a line, no profile, `protects` or `honor`, and a burden from before the story.
+- **Asked with it**: two wordings. `is neutral toward Hale`, which R63 records that he was not shown. And that `change mood to angry`, with nobody named, is no longer allowed even in the person's own block, which R38 left unasked.
+- **Recommended**: approve all seven. He was told that change 31 is the largest job of the set, because the platform's feelings have to be rebuilt, and that change 36 is the one that removes features (R58 to R60).
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: changes 30, 31, 32, 33, 34, 36 and 37 are approved for building, in a plan of their own, with both wordings. That settles what R63 and R38 left open. Nothing is built.
+
+## R91 — Changes 35, 38 and 39 of the reduced syntax: scores, block endings, and surfaces
+
+- **Asked**: 2026-12-31, session 7a10ea, in Phase 28, after R90. The last three were put to him together: the plain name of a score, no `end` line on any block, and a thing asked about with the word it was placed with.
+- **Asked with it**: two readings. A line with only `or`, at the indent of the line that opened the block, carries that block on (R66). A vehicle is asked about with the word of its own `carries:` line, `the player is on the bicycle` (R83).
+- **Recommended**: approve all three, with both readings. He was told that under change 38 a long clause no longer shows where it closes, and that a wrong indent changes the meaning.
+- **Said with it, and not asked**: that Chord Ava could draw indent guides.
+- **Answer**: 2026-12-31, "yes, approve all three, including those two readings".
+- **Read as**: changes 35, 38 and 39 are approved for building, in a plan of their own, with both readings. That settles what R66 and R83 left open. With R85 to R90, all 39 changes are approved. Nothing is built.
+
+## R92 — Whether the reduced syntax deserves an ADR
+
+- **Asked**: 2026-12-31, session 7a10ea, in Phase 28, after R91: one draft for all 39 changes.
+- **Recommended**: yes, one draft.
+- **Answer**: 2026-12-31, "yes, write it as one draft ADR".
+- **Read as**: ADR-423, a DRAFT. The decisions it replaces stand until it is accepted.
+- **Found while writing it, and open there as Q-1**: the clock (R47), a person who takes requests (R46 to R48) and a thing that carries voices (R50) are in the draft grammar and not among the 39 changes, so R85 to R91 do not approve them for building.
+
+## R93 — Where the clock, requests and voices are recorded
+
+- **Asked**: 2026-12-31, session 7a10ea, in Phase 28, after R92, as Q-1 of ADR-423: with the 39 changes, in a record of their own, or later.
+- **Recommended**: a record of their own.
+- **Answer**: 2026-12-31, "yes, give them a separate ADR".
+- **Read as**: ADR-424, one DRAFT for all three. ADR-423 has no open question left. Whether to build the three is still open, as Q-1 of ADR-424.
+
+## R94 — Who changes a person's feelings
+
+- **Asked**: 2026-12-31, session 7a10ea, in the interview on ADR-423, as Q-1. Today the platform adds 10 to a feeling when a person sees something given, and takes 5 away when they see something taken. Change 31 leaves no single number to move.
+- **A**: only the author changes feelings. **B**: the platform goes on nudging them.
+- **Recommended**: A.
+- **Answer**: 2026-12-31, "A for sure, but we should enable mechanisms for feelings to be influenced by the world model and its actors".
+- **Read as**: A, and ways for an author to write that the world and its people change a feeling, which is R95. Mood and threat are not affected. Nothing is built.
+
+## R95 — How the world and its people change a feeling
+
+- **Asked**: 2026-12-31, session 7a10ea, after R94, with one story of Bram, Tansy and Hale.
+- **The forms shown**: `is wary of Hale while the kitchen lamp is not lit`; `after seeing anyone taking the silver spoon`, with `the one who acts` in its body; and `makes them dislike Hale` in an influence.
+- **Recommended**: all three.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: all three, as shown. They are D12 of ADR-423. The draft grammar does not have them yet. Nothing is built.
+
+## R96 — The code behind the forms that change 36 removes
+
+- **Asked**: 2026-12-31, session 7a10ea, after R95: whether the platform code for `protects`, `honor` and the cognitive profile goes as well.
+- **Recommended**: delete all of it, because no live story uses it.
+- **On the way**: "just because we never used something doesn't mean it doesn't hold value. The goal is alignment and elegance, not reduction at all cost". He was then asked whether change 36 itself still stands, with the recommendation to withdraw it.
+- **Answer**: 2026-12-31, "if the intent of the code is not complete, it's okay to pull it from Chord and wrap it in a future set of work".
+- **Read as**: change 36 stands and R58 to R60 with it. The code stays. Finishing the three features is a later set of work.
+
+## R97 — A clause on asking that does not say what it is about
+
+- **Asked**: 2026-12-31, session 7a10ea, in the second review of ADR-423: what `on the player asking`, with no `while`, does for a person who has topics. R37 left it behind the topics, R80 took it from there, and by R77 a clause that stands alone means every time.
+- **Recommended**: the compiler refuses it for a person who has topics.
+- **On the way**: "this reads without explicit intent". Three forms were shown: `on the player asking Ozzie about anything` for every question, `default responses` with `no answer:` for those no topic covers, and the first with a `while` for as long as something is so.
+- **Answer**: 2026-12-31, "yes, record all three and refuse the bare form".
+- **Read as**: the three forms, for asking and for telling. The bare form is refused for everybody, with topics or without, and with a `while` or without. A clause on talking names no subject and stays as it is. Nothing is built.
+
+## R98 — ADR-423 accepted
+
+- **Asked**: 2026-12-31, session 7a10ea, after two reviews and R94 to R97: whether he accepts ADR-423 as it stands, with two small rules of Claude's in D12. `make … stop` ends a feeling that a plain line or a `make` gave, and a feeling with a `while` or from an influence lasts as long as its cause. The stronger of two like feelings counts.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: ACCEPTED, with both rules. Seventeen older ADRs have a note naming the part replaced. Nothing is built.
+
+## R99 — Taking what another person holds (fault 218)
+
+- **Asked**: 2026-12-31, session 7a10ea, with the first group of faults. Fault 139, that a person with nothing written about giving keeps what they are given, had been put to him as a fault. "where did we state anything is a gift and has its own logic?" It was answered that nobody had, and that GIVE does what it says.
+- **His point**: "however, theft is another issue - the author should be able to enable an actor or the PC to take things from other actors or allow the holder to refuse properly".
+- **Shown to him**: what 4.5.0 does, played, and one story of Rook and the silver spoon: `open-inventory while Rook is asleep`; `on the player taking anything from Rook while Rook is awake`, in the holder's block; `after anyone taking anything from Rook`; the default "Rook is holding the silver spoon."; and TAKE SPOON FROM ROOK understood when it is refused.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: all of it, filed as #1064. `after anyone <act>` is new wording that ADR-423 does not have. ADR-423 is unchanged. Nothing is built.
+
+## R100 — The faults, group 1: the game says something false, or withholds what the player needs
+
+- **Asked**: 2026-12-31, session 7a10ea, after R99: new issues for faults 18, 38 and 47, comments on #778 for fault 2 and on #781 for fault 98, and fault 139 dropped.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: all of it. Filed as #1065, #1066 and #1067.
+
+## R101 — The faults, groups 2 and 3: UNDO, and what compiles and then fails in play
+
+- **Asked**: 2026-12-31, session 7a10ea, after R100: new issues for fault 49, for faults 48, 92, 135 and 142 together, and for 138; comments on #771 for fault 46 and on #647 for fault 97; and faults 21, 37, 65 and 95 marked as covered by ADR-423.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: all of it. Filed as #1068, #1069 and #1070. ADR-423 covers `then asks` in fault 21 and not `deflect to`, which stays with #1041.
+
+## R102 — The faults, groups 4 to 6: lost words, refusals that do not refuse, and forms that never worked
+
+- **Asked**: 2026-12-31, session 7a10ea, after R101: ten new issues, for faults 8, 17, 19 with 68, 31, 53, 30, 71, 163 with 261, 106 with 117, and 264; comments on #564, #777, #778 and #1065 for faults 44, 24, 28, 39, 45, 165 and 166; and faults 1, 25 and 149 marked as covered by ADR-423.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: all of it. Filed as #1071 to #1080. What rule decides between an author's `on` clause and the platform's own refusal (fault 17) is not decided, and #1072 says so.
+
+## R103 — The faults that a ruling or an open issue already has
+
+- **Asked**: 2026-12-31, session 7a10ea, after R102, of 68 faults: 35 marked as covered by ADR-423; 41 and 61 as working as meant, with #675 closed; new issues for 16, 122 and 283; 244 left to #749 and #783; and 27 marked as already filed, with the number of stories added to #777, #594, #761, #242 and #760.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: all of it. Filed as #1081, #1082 and #1083.
+
+## R104 — The faults, group 7: those left that five stories or more met
+
+- **Asked**: 2026-12-31, session 7a10ea, after R103: new issues for faults 4, 9, 11, 14, 20, 23, 26 and 29; comments on #592, #741 and #1059 for faults 6, 33 and 36; and fault 42 held until it was played again.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: all of it. Filed as #1084 to #1091. The wording of the line for the dark (#1086) and the place of a gesture (#1090) are not decided. Fault 42 was played again that day and is still there.
+
+## R105 — The faults, group 8: the last 163
+
+- **Asked**: 2026-12-31, session 7a10ea, after R104: 155 faults filed by subject, in 11 issues with a checklist each; fault 247 added to #781; and seven closed out, 73, 94, 141, 193, 194, 201 and 213.
+- **Answer**: 2026-12-31, "yes".
+- **Read as**: all of it. Filed as #1092 to #1102. Every fault now has a ruling.
+
 ## Waiting
 
 - The memory plan stays paused while the examination goes on (D20). Asked and answered 2026-12-29, session 75dd95: "yes, start Phase 18 and keep the memory plan paused".

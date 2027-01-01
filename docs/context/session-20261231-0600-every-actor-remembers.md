@@ -153,3 +153,21 @@ All in `docs/work/chord-elegance/`.
 
 **Progressive update**: checkpoint 2026-12-31 07:10 — Phase 27 closed: the report written and accepted, the faults grouped, and Phase 28 made current
 **Progressive update**: session completed 2026-12-31 07:14 — the checks were run again with the same results, the ADR count was confirmed, and the status was set. No work was done after the checkpoint
+
+## Activity Log (auto-captured)
+```
+[12:02:04] BUILD: Build passed — sed -n 852,875p docs/work/chord-elegance/plan.md; ls tsconfig.json; npx tsc --no
+[12:08:17] EDIT: File changed via Bash — docs/work/chord-elegance/synthesis/fault-grouping.md
+[12:08:17] EDIT: File changed via Bash — docs/work/chord-elegance/tools/faults.mjs
+[12:08:17] EDIT: File changed via Bash — docs/work/chord-elegance/tools/faults.test.mjs
+[12:09:11] EDIT: File changed via Bash — docs/work/chord-elegance/synthesis/known-gaps.md
+[12:10:37] EDIT: File changed via Bash — docs/work/chord-elegance/findings.md
+[12:11:26] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/fd-worst/fd-worst.play
+[12:11:26] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/fd-worst/fd-worst.story
+[12:11:26] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/fd-worst/fd-worst.tests/3ri129n3.json
+[12:11:26] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/fd-worst/fd-worst.tests/manifest.json
+[12:12:08] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[13:08:06] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[13:10:35] EDIT: File changed via Bash — docs/context/session-20261231-0600-every-actor-remembers.md
+[13:15:54] GIT: Git operation — bash $HOME/.claude/scripts/git-commit.sh --push
+```

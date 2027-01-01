@@ -145,47 +145,49 @@ The draft is `examination/reduced/reduced-chord.ebnf`, and `examination/reduced/
 
 ### The changes, and the rulings that made them
 
-| Change | What | Rulings |
-|---|---|---|
-| 1 | The article is printed as written | R4 |
-| 2 | `singular` and `plural` only where the article does not tell | R5 |
-| 3 | A name with or without its article, on any line | R12 |
-| 4 | A long list of rooms has a section | R14 |
-| 5 | A clause with two things is written as the player types it | R15, R25, R27 |
-| 6 | An act is written as the player types it, with no underscore | R75 |
-| 7 | A thing answers the story's own verb in its own block | R16, R25 |
-| 8 | Each reason is a clause of its own | R17, R18, R69 |
-| 9 | What a story's own action needs, and what it says by default | R19, R71 |
-| 10 | A trait may answer for the person who acts | R57 |
-| 11 | A plural thing takes `are` | R20 |
-| 12 | `not` stands where English puts it | R72, R84 |
-| 13 | Each `states` line is a fact of its own | R21, R26 |
-| 14 | What a state is called is the author's choice | R24 |
-| 15 | A stage of a timer says how long it lasts | R22 |
-| 16 | A machine can be asked its state | R23 |
-| 17 | A text names a value where it stands | R28 |
-| 18 | A thing's own words may depend on its situation | R29 |
-| 19 | A vehicle placed by the state of things | R30 |
-| 20 | One direction, two places | R31 |
-| 21 | Scenery in several regions | R32 |
-| 22 | When a vehicle arrives | R33 |
-| 23 | A question asked only when it matters | R34 |
-| 24 | A piece of a tale that waits to be asked for | R35 |
-| 25 | Being told, as against being asked | R36 |
-| 26 | A topic refused only some of the time | R70 |
-| 27 | What a person says when no topic covers it | R80, R81 |
-| 28 | An answer or a greeting that depends on the situation | R78 |
-| 29 | One situation for all of a person's topics | R37 |
-| 30 | Whose mood it is | R38 |
-| 31 | What a feeling can say | R39, R63 |
-| 32 | Goals that change something, come round again, or stop | R40, R41, R49 |
-| 33 | An influence that holds only while something is so | R42 |
-| 34 | Losing face is a line | R43 |
-| 35 | The plain name of a score | R51, R52 |
-| 36 | No profile, no `protects`, no `honor` | R58, R59, R60 |
-| 37 | A burden from before the story | R61 |
-| 38 | No block has an `end` line | R66 |
-| 39 | A thing is asked about where it was put | R83 |
+David approved all 39 for building in Phase 28, 2026-12-31 (R85 to R91). Building them is a plan of its own, and nothing is built. ADR-423, accepted the same day, records them and lists the earlier decisions they replace.
+
+| Change | What | Rulings | Phase 28 |
+|---|---|---|---|
+| 1 | The article is printed as written | R4 | approved for building (R85) |
+| 2 | `singular` and `plural` only where the article does not tell | R5 | approved for building (R85) |
+| 3 | A name with or without its article, on any line | R12 | approved for building (R85) |
+| 4 | A long list of rooms has a section | R14 | approved for building (R85) |
+| 5 | A clause with two things is written as the player types it | R15, R25, R27 | approved for building (R86) |
+| 6 | An act is written as the player types it, with no underscore | R75 | approved for building (R86) |
+| 7 | A thing answers the story's own verb in its own block | R16, R25 | approved for building (R86) |
+| 8 | Each reason is a clause of its own | R17, R18, R69 | approved for building (R86) |
+| 9 | What a story's own action needs, and what it says by default | R19, R71 | approved for building (R86) |
+| 10 | A trait may answer for the person who acts | R57 | approved for building (R86) |
+| 11 | A plural thing takes `are` | R20 | approved for building (R87) |
+| 12 | `not` stands where English puts it | R72, R84 | approved for building (R87) |
+| 13 | Each `states` line is a fact of its own | R21, R26 | approved for building (R87) |
+| 14 | What a state is called is the author's choice | R24 | approved for building (R87) |
+| 15 | A stage of a timer says how long it lasts | R22 | approved for building (R87) |
+| 16 | A machine can be asked its state | R23 | approved for building (R87) |
+| 17 | A text names a value where it stands | R28 | approved for building (R88) |
+| 18 | A thing's own words may depend on its situation | R29 | approved for building (R88) |
+| 19 | A vehicle placed by the state of things | R30 | approved for building (R88) |
+| 20 | One direction, two places | R31 | approved for building (R88) |
+| 21 | Scenery in several regions | R32 | approved for building (R88) |
+| 22 | When a vehicle arrives | R33 | approved for building (R88) |
+| 23 | A question asked only when it matters | R34 | approved for building (R89) |
+| 24 | A piece of a tale that waits to be asked for | R35 | approved for building (R89) |
+| 25 | Being told, as against being asked | R36 | approved for building (R89) |
+| 26 | A topic refused only some of the time | R70 | approved for building (R89) |
+| 27 | What a person says when no topic covers it | R80, R81 | approved for building (R89) |
+| 28 | An answer or a greeting that depends on the situation | R78 | approved for building (R89) |
+| 29 | One situation for all of a person's topics | R37 | approved for building (R89) |
+| 30 | Whose mood it is | R38 | approved for building (R90) |
+| 31 | What a feeling can say | R39, R63 | approved for building (R90) |
+| 32 | Goals that change something, come round again, or stop | R40, R41, R49 | approved for building (R90) |
+| 33 | An influence that holds only while something is so | R42 | approved for building (R90) |
+| 34 | Losing face is a line | R43 | approved for building (R90) |
+| 35 | The plain name of a score | R51, R52 | approved for building (R91) |
+| 36 | No profile, no `protects`, no `honor` | R58, R59, R60 | approved for building (R90) |
+| 37 | A burden from before the story | R61 | approved for building (R90) |
+| 38 | No block has an `end` line | R66 | approved for building (R91) |
+| 39 | A thing is asked about where it was put | R83 | approved for building (R91) |
 
 ### The rulings that shaped the rest
 
@@ -344,6 +346,89 @@ You can't reach the letter.
 > ask rook for letter
 Rook doesn't seem inclined to hand over the letter.
 ```
+
+## Phase 28: the ruling on each fault
+
+Every fault is here, ruled on by David on 2026-12-31 (R99 to R105). "Covered by ADR-423" means that the plan that builds the new syntax has to show the fault gone.
+
+| Fault | Ruling | Where |
+|---|---|---|
+| 2 | Added to an existing issue | #778 |
+| 18 | Filed | #1065 |
+| 38 | Filed | #1066 |
+| 47 | Filed | #1067 |
+| 98 | Added to an existing issue, with the cause | #781 |
+| 21 | `then asks` is covered by ADR-423, change 23. `deflect to` and `leave` stay with the open issue | #1041 |
+| 37 | Covered by ADR-423, changes 30 and 31 | |
+| 46 | Added to an existing issue | #771 |
+| 48, 92, 135, 142 | Filed as one | #1069 |
+| 49 | Filed | #1068 |
+| 65 | Covered by ADR-423, change 3 | |
+| 95 | Covered by ADR-423, change 35 | |
+| 97 | Added to an existing issue | #647 |
+| 138 | Filed | #1070 |
+| 1 | Covered by ADR-423, change 37 | |
+| 8 | Filed | #1071 |
+| 17 | Filed | #1072 |
+| 19, 68 | Filed as one | #1073 |
+| 24 | Added to an existing issue | #777 |
+| 25 | Covered by ADR-423, change 17 | |
+| 28, 39, 45, 165 | Added to an existing issue | #778 |
+| 30 | Filed | #1076 |
+| 31 | Filed | #1074 |
+| 44 | Added to an existing issue | #564 |
+| 53 | Filed | #1075 |
+| 71 | Filed | #1077 |
+| 106, 117 | Filed as one | #1079 |
+| 149 | Covered by ADR-423, change 10 | |
+| 163, 261 | Filed as one | #1078 |
+| 166 | Added to the issue on lost questions | #1065 |
+| 264 | Filed | #1080 |
+| 3, 7, 43 | Already filed. The number of stories was added | #777 |
+| 5 | Already filed. The number of stories was added | #594 |
+| 10 | Already filed. The number of stories was added | #761 |
+| 12 | Already filed. The number of stories was added | #242 |
+| 15 | Already filed. The number of stories was added | #760 |
+| 51, 74, 88, 100, 102, 104, 111, 113, 127, 130, 131, 143, 152, 154, 161, 196, 210, 227, 232, 277 | Already filed | The number in the table below |
+| 16 | Filed | #1081 |
+| 122 | Filed | #1082 |
+| 283 | Filed | #1083 |
+| 244 | Already filed | #749, #783 |
+| 41 | Works as meant. Each `when` is asked when its line runs | |
+| 61 | Works as meant (R53) | #675, closed |
+| 13, 22, 27, 32, 34, 35, 40, 57, 62, 69, 75, 80, 83, 89, 90, 119, 123, 147, 151, 157, 167, 168, 183, 184, 192, 207, 209, 219, 240, 262, 265, 267, 273, 275, 278 | Covered by ADR-423 | |
+| 4 | Filed | #1084 |
+| 6 | Added to an existing issue | #592 |
+| 9 | Filed | #1085 |
+| 11 | Filed | #1086 |
+| 14 | Filed | #1087 |
+| 20 | Filed | #1088 |
+| 23 | Filed | #1089 |
+| 26 | Filed | #1090 |
+| 29 | Filed | #1091 |
+| 33 | Added to an existing issue | #741 |
+| 36 | Added to an existing issue | #1059 |
+| 54, 59, 93, 108, 114, 120, 128, 136, 156, 158, 159, 160, 162, 164, 208, 211, 216, 217, 220, 221, 222, 224, 231, 235, 246, 266, 272 | Filed by subject | #1092 |
+| 42, 66, 101, 181, 182, 212, 214, 228, 229, 230, 238, 239 | Filed by subject | #1093 |
+| 60, 87, 118, 129 | Filed by subject | #1094 |
+| 77, 78, 79, 107, 125, 137, 145, 155, 172, 176, 178, 190, 200, 257, 270, 284 | Filed by subject | #1095 |
+| 50, 72, 91, 112, 132, 144, 146, 150, 170, 171, 177, 189, 197, 206, 225, 233, 242, 248, 250, 258 | Filed by subject | #1096 |
+| 67, 70, 76, 84, 121, 124, 180, 187, 188, 191, 236, 256 | Filed by subject | #1097 |
+| 63, 64, 82, 105, 173, 174, 179, 203, 205, 215, 226, 237, 241, 254, 255 | Filed by subject | #1098 |
+| 55, 81, 133, 134, 169, 195, 249, 251, 252, 253, 259, 260 | Filed by subject | #1099 |
+| 52, 58, 86, 99, 103, 115, 199, 234, 263, 271 | Filed by subject | #1100 |
+| 56, 85, 96, 116, 126, 140, 148, 153, 175, 185, 198, 202, 204, 223, 243, 268, 269, 274, 276, 279, 280, 281, 282 | Filed by subject | #1101 |
+| 109, 110, 186, 245 | Filed by subject | #1102 |
+| 247 | Added to an existing issue | #781 |
+| 73 | Works as meant. A `when` is asked when its line runs (ADR-423) | |
+| 94 | Dropped. A phrase in `on giving` replaces the line, and does not refuse | |
+| 141 | Covered by ADR-423, change 27 | |
+| 193 | Dropped. What a goal does out of sight prints nothing | |
+| 194 | Dropped. A clause that answers EXAMINE replaces the description | |
+| 201 | Dropped. `costs` is about BUY | |
+| 213 | Dropped. Showing a thing is not examining it | |
+| 139 | Dropped. GIVE does what it says, and a dead end is the author's concern | |
+| 218 | Filed, widened to taking from another person in general | #1064 |
 
 ## Every fault, in order
 
@@ -672,7 +757,7 @@ Issue 1062 (`must be remembered` added to a standard action) and issue 1061 (thr
 - **Many first attempts were written down after compiling.** The intent files are the firmer evidence.
 - **The counts of stories are not comparable across the batches.** The five stories of the pilot had no list of confirmed failures to mark a repeat against, and Batch A had only K1 to K18.
 - **The grouping of faults is one reader's judgement.** For the pilot, Batch A and the five later stories, each entry was sorted by its form and the opening of what happened. 57 of the less certain ones were then read further, and one was moved. `tools/faults.mjs` checks that each entry is in one row and that the counts are right. It cannot tell whether two entries are one fault, or whether one row holds two.
-- **"New" means not found.** The titles of all 407 open issues were read, and their texts searched for about fifty words. Closed issues were not looked at, so a fault here may be one that was closed and has come back.
+- **"New" means not found.** The titles of all 407 open issues were read, and their texts searched for about fifty words. The 534 closed issues were searched in Phase 28. Three of the faults are old ones that are there again, and 14 were mended in one place and are still in another (`synthesis/known-gaps.md`, "Closed issues").
 - **Most faults met in one story only were not reproduced by the main session.** Some may be as the guide says, or a mistake of the story's.
 - **A paper test is not a compiler.** The draft has never been compiled or played. `tools/draft-parse.mjs` reads it, and does not check the depth of an indent, whether a name names anything, or whether `in` or `on` is right for the thing.
 - **Six genres rest on one story each**, and the thirty other premises were judged by reading them.

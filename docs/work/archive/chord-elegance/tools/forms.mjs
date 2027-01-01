@@ -27,7 +27,7 @@ import { CHORD_GRAMMAR, partsOf, readGrammar } from './ebnf.mjs';
 import { CORPUS, KINDS, REPO, readFriction, storyFiles, storySource } from './lib.mjs';
 import { declaredNames, matches, readLines } from './story-lines.mjs';
 
-const EXAMINATION = path.join(REPO, 'docs/work/chord-elegance/examination');
+const EXAMINATION = path.join(REPO, 'docs/work/archive/chord-elegance/examination');
 /** The map of forms. */
 export const MAP = path.join(EXAMINATION, 'forms.json');
 const CENSUS = path.join(EXAMINATION, 'census.md');

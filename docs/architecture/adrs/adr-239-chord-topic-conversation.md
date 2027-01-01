@@ -5,6 +5,8 @@
 
 ## Status: ACCEPTED (2026-07-18 — all three open questions ruled by David, session d02586; adr-review 13/14 post-flip, AC enumeration + stale-ref fixes applied; D3 AMENDED same day by David — `define topics for <entity>` table block supersedes the clause-header spelling)
 
+**Replaced in part by ADR-423** (accepted 2026-12-31, session 7a10ea; not built yet, so Chord 4.5.0 still works as this record says): D5. A clause on asking or telling says what it is about and is read before the topics, and what no topic covers is a default response (changes 27 and 29).
+
 ## Date: 2026-07-18
 
 ## Parent: ADR-233 (go-live gate — closes the parity audit's last two ⚠️ rows, asking/telling, ruled in-gate by David 2026-07-18, session d02586); builds on ADR-231 D4 (first-class validated topic)

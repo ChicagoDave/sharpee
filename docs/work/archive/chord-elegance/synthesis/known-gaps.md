@@ -167,3 +167,34 @@ Found by reading the titles of all 407 open issues against the faults in [`fault
 - ADR-381: Attachment is to be removed: `AttachedTrait`, the stock tying and untying actions, and the Chord words `attached to` and `detachable`. A fixed thing is scenery and a hanging thing sits on a supporter. In its place comes a `use connections` extension: a connector with ends, connection points with sockets, the connection held as state on the connector, and `ConnectorBehavior` owning every change. What a connection does, and any tether, is the story's to write.
 - ADR-406: Proposes one new line in a Chord room group, `each has the <stem>`, which stamps a copy of a thing into every room of the group, named after the rooms and printed to the player by its stem. Nothing is built, and the printed name of a thing is unsettled.
 - ADR-419: `use portals` is a seventh platform-bundled extension. A portal is a thing with the `portal` trait word, of one of three kinds: `linkable`, the only kind a portal user can link (a mirror), and only to one they have seen and whose place they have visited; `gate`, which the story connects to another gate; and neither word, a hole, which leads to a place; a link is its own record joining a portal to another portal or to a place, with an owner and a direction; one owner's links end to end make a chain, and travel through a portal arrives wherever the far end of its chain is now. A link is actor-owned or system-owned: the story makes system-owned links, in its source or with a `connect` statement during play, and a person the story marks as a portal user makes their own. The story declares its own words for a portal user and for a place's address. The author chooses whether a portal shows its far side, which is unseen unless stated. A thing put, dropped, thrown or pushed into a portal goes where a traveller would; reaching through one is left out. A portal is never a door, a container, a supporter or a vehicle, and is never closed or locked. A vehicle passes through a portal only where the author marks the portal, names the vehicles with a story trait and writes the command. A portal is connected for an actor when it is at either end of a link they may use, and disconnected otherwise. Doors and portals are separate concepts. The extension carries nothing of any one story. A shown far side is looked at with `look through <portal>`; a thing there can be named and nothing more, and the player is told to go there. It needs a seam by which a noun finds a thing in a place shown through a portal (D11) and `remembered` from ADR-418. Accepted 2026-12-24 and not built; it waits for ADR-400 and ADR-418.
+
+## Closed issues
+
+Searched in Phase 28, 2026-12-31, session 7a10ea. All 534 closed issues were compared by title with the 213 faults marked new, 31 that looked close were read from the start of their text, and the text of all of them was searched for the distinctive words of about 30 faults. A match that uses other words in both places could have been missed.
+
+**An old fault that is there again, or was closed without covering this case.** Each is said in the new issue, with the old number.
+
+| Fault | Closed issue | What is the same |
+|---|---|---|
+| 4 | #159, closed 2026-06-23 | Nobody is told that a person came into the room or left it |
+| 76 | #569, closed 2026-10-10 | An inferred way back beside a written exit compiles with no message. Case 2 of that issue |
+| 122 | #362, closed 2026-09-07 | `on the player waking`. It was refused at load then. Now it compiles, and never runs for another person |
+
+**The fault was mended in one place and is still in another.** These are worth naming in the new issue, because the old mending shows where to look.
+
+| Fault | Closed issue | Mended there | Still here |
+|---|---|---|---|
+| 19, 68 | #329 | Words lost when a clause moves its owner offstage | The same when the owner or the player goes to another room |
+| 31 | #364, #943 | Markers in a thing's description, and in a phrase with variants | A phrasebook's key as a marker |
+| 47 | #107 | Blank turns when a thing taken first is fixed in place | The same when the hands are full |
+| 48 | #613 | A counter read through `the player's` in an action | A counter read through `its` in a trait |
+| 50, 206 | #331 | The room is described after `move the player` | Arriving by vehicle, or moved by a machine |
+| 58 | #370 | `select on` a thing's state | An arm that names a room |
+| 80 | #572 | `nothing` as a variant of a phrase | `nothing` under a timer's turn |
+| 84 | #341 | `on the player entering` on a thing | A trait's clause about entering a room |
+| 87 | #1031 | "variantses" from a goal's `say` | "variantses" from an influence |
+| 106 | #373 | `when <thing> moves` for a move offstage | The same for a vehicle |
+| 118 | #710 | Gestures were never printed | They stop when another person is in the room |
+| 185 | #371 | `stopping` kept a count for each clause | It keeps one for each phrasebook |
+
+**Near, and not the same**: 8 and #365, 103 and #712, 121 and #339, 211 and #374 (closed as not planned), 218 and #313, 252 and #343, 257 and #711.

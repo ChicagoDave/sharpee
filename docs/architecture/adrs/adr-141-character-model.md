@@ -5,6 +5,8 @@
 
 ## Status: DRAFT
 
+**Replaced in part by ADR-423** (accepted 2026-12-31, session 7a10ea; not built yet, so Chord 4.5.0 still works as this record says): one feeling for each target on one scale, and the default rules by which a gift or a theft changes a feeling (change 31). The rules for mood and threat stay.
+
 ## Date: 2026-04-03
 
 ## Context

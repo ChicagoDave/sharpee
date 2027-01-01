@@ -17,7 +17,7 @@ by itself — the work is planned separately.)
 ADR-141 (character model), ADR-145 (goals), ADR-146 (influence), ADR-239
 (topic tables), ADR-163 (channels), ADR-293/294 (testing intelligence)
 **Evidence**: `docs/work/archive/adr-310/experiments/method.md` and exp-01 through
-exp-05 — each decision below names the experiment and finding it rests on.
+exp-05 — each decision below names the experiment and finding it rests on. **Replaced in part by ADR-423** (accepted 2026-12-31, session 7a10ea; not built yet, so Chord 4.5.0 still works as this record says): D4 and D5, for `protects` and `except to protect`, and D7, for the Chord forms of honor and for the platform detecting the six acts, which an author now writes as lines (changes 34 and 36). The platform code stays.
 
 ---
 

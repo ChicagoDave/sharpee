@@ -40,7 +40,7 @@ import { SHAPES, runNames } from './matrix-names.mjs';
 import { VALUES, runValues } from './matrix-values.mjs';
 import { looseCells, summaryOf as sheetSummary, writeSheet } from './matrix-sheet.mjs';
 
-const EXAMINATION = path.join(REPO, 'docs/work/chord-elegance/examination');
+const EXAMINATION = path.join(REPO, 'docs/work/archive/chord-elegance/examination');
 const TEMPLATES = path.join(EXAMINATION, 'matrix');
 const TABLE = path.join(EXAMINATION, 'rules/statements-by-body.md');
 const ENDINGS = path.join(EXAMINATION, 'rules/block-endings.md');

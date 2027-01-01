@@ -1,7 +1,7 @@
 # Session Plan: The Chord elegance test — invented stories played to a win, then a full examination of Chord's syntax and a reduced syntax that keeps every feature
 
 **Created**: 2026-12-29
-**Plan Status**: ACTIVE
+**Plan Status**: DONE
 **Approved**: 2026-12-29, session f393d2: David, "yes, approved, start on Phases 1 to 3", to the plan with the fourteen genres of D14. Work stops at the Phase 3 pilot review.
 **Reviewed**: 2026-12-29, session f393d2, against the references below: no contradiction.
 **Revised**: 2026-12-29, session 185942, after D19 and David's "we're not in a hurry - I want a full examination" (D20). Phases 1 to 5 are unchanged. Phases 6 to 28 are new or moved. David was asked what he meant by "variant stories", with the note that the first reading also approves this revision and starts Phase 6. He answered, session 1a5054: "I actually clarified that several ways, so we covered it". That is read as the first reading and as approval to start Phase 6 (D20). D27 is still his to rule on.
@@ -886,5 +886,5 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/findings.md`, `docs/work/chord-elegance/examination/rulings.md`, `docs/work/chord-elegance/for-every-actor-remembers.md` (new), `docs/work/every-actor-remembers/plan.md`, `docs/context/.current-plan`
 - **Exit state**: Every change of the reduced syntax and every fault in `docs/work/chord-elegance/findings.md` has David's ruling, and every filed issue is listed there with its number. The note for the paused plan is written. After the flip, the closing steps have run, and the next session starts on the memory plan's Phase 11.
 - **Demonstration**: The report shows a ruling beside every change and every fault. Each filed issue number opens with `gh issue view`.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-31)
+- **Demonstrated**: 2026-12-31, session 7a10ea. `findings.md` has "approved for building" beside all 39 changes (R85 to R91) and a ruling for each of the 284 faults, none missing and none twice (R99 to R105), counted by a script that day. Each of the 56 issue numbers in the ruling table was found in the list from `gh issue list --state all`. 39 issues were filed, #1064 to #1102, and #675 was closed. `faults.mjs --report` gives 0 problems, `evidence.mjs` on the report 0 problems, and the plan's tools 140 pass, 0 fail. ADR-423 is written and accepted, with a note on 17 older ADRs, and ADR-424 is a draft with five open questions. `for-every-actor-remembers.md` is written and named under the memory plan's header. [verified: summary writer, 2026-12-31 20:21 CST: a count of the report gives 39 changes marked "approved for building" and 284 faults with one ruling each; all 56 issue numbers in the table exist; #1064 to #1102 are open, 39 of 39; #675 is closed; `faults.mjs` 0 problems, `evidence.mjs` 0 problems, `node --test` 140 pass, 0 fail]
+- **Status**: DONE

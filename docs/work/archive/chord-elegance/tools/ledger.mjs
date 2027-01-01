@@ -22,7 +22,7 @@ import { CHORD_GRAMMAR, readGrammar } from './ebnf.mjs';
 import { REPO } from './lib.mjs';
 
 /** The feature ledger. */
-export const LEDGER = path.join(REPO, 'docs/work/chord-elegance/examination/feature-ledger.md');
+export const LEDGER = path.join(REPO, 'docs/work/archive/chord-elegance/examination/feature-ledger.md');
 /** Chord's grammar log. */
 export const LOG = path.join(REPO, 'docs/architecture/chord-grammar-changes.md');
 const GUIDE = path.join(REPO, 'website/src/app/chord/guide');
