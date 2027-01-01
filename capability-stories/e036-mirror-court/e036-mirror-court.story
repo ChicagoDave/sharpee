@@ -131,7 +131,9 @@ define action ringing
   grammar
     ring the target
   the target must be held
-  otherwise refuse does-not-ring
+  default responses
+    no answer:
+      phrase does-not-ring
 
 define action bowing
   grammar
@@ -139,7 +141,9 @@ define action bowing
     bow before the target
     curtsey to the target
   the target must be visible
-  otherwise refuse bow-wasted
+  default responses
+    no answer:
+      phrase bow-wasted
 
 define action ordering
   grammar
@@ -147,7 +151,9 @@ define action ordering
     order or command the target to follow me
     order or command the target to come with me
   the target must be visible
-  otherwise refuse not-yours-to-order
+  default responses
+    no answer:
+      phrase not-yours-to-order
 
 define action inviting
   grammar
@@ -157,7 +163,9 @@ define action inviting
     beckon to the target
     beckon the target
   the target must be visible
-  otherwise refuse invitation-wasted
+  default responses
+    no answer:
+      phrase invitation-wasted
 
 extend action dropping
   grammar

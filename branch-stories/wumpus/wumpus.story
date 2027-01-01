@@ -194,7 +194,9 @@ define action shooting
     shoot [the] arrow at the target
     fire at the target
   the target must be visible
-  refuse without target: shoot-what
+  default responses
+    nothing named:
+      phrase shoot-what
   phrases en-US
     shoot-what:
       Shoot what? The dark does not count.

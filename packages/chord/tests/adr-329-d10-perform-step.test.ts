@@ -27,14 +27,18 @@ define action conjuring
   grammar
     conjure the item into the place
   the item must be reachable
-  otherwise refuse conjure-what
+  default responses
+    no answer:
+      phrase conjure-what
 
 define action waving
   grammar
     wave the wand at the target
   the wand is an instrument
   the target must be visible
-  otherwise refuse conjure-what
+  default responses
+    no answer:
+      phrase conjure-what
 
 ${slots.top ?? ''}
 create the Tower
@@ -173,7 +177,7 @@ describe('the standard verbs keep their planning half — the fold (ADR-329 D10)
   // first; the story action of the same name is then performed as itself.
   it('a story action of a standard name replaces it and is performed as itself, not folded', () => {
     const ir = ok(story({
-      top: 'remove from action taking\n  take the thing\n\ndefine action taking\n  grammar\n    take the thing\n  the thing must be reachable\n  otherwise refuse conjure-what\n\n',
+      top: 'remove from action taking\n  take the thing\n\ndefine action taking\n  grammar\n    take the thing\n  the thing must be reachable\n  default responses\n    no answer:\n      phrase conjure-what\n\n',
       steps: '    take the key',
     }));
     const wizard = ir.entities.find((e) => e.id === 'wizard')!;

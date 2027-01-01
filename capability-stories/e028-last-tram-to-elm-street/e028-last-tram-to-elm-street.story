@@ -49,7 +49,9 @@ define action tipping
     tip or tilt or shake or upend the target
     turn the target over
   the target must be reachable
-  otherwise refuse nothing-gained
+  default responses
+    no answer:
+      phrase nothing-gained
 
 define trait delicate
   on the player tipping
@@ -636,7 +638,9 @@ define action mending
   grammar
     mend or repair or fix or regulate the target
   the target must be visible
-  otherwise refuse not-broken
+  default responses
+    no answer:
+      phrase not-broken
 
   on the player mending while not the player has the tool roll
     refuse no-tools

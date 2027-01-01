@@ -410,7 +410,7 @@ public sealed class PhraseSourceEditTests : IDisposable
             + "define phrase random-note, randomly\n  One at random.\n\n"
             + "define phrase once-note, first-time\n  The first time.\n\n"
             + "define phrase wrapped-note\n  Short words in\n  two lines here.\n\n"
-            + "define action shaking\n  grammar\n    shake the target\n  the target must be reachable\n  otherwise refuse cannot-shake\n\n"
+            + "define action shaking\n  grammar\n    shake the target\n  the target must be reachable\n  default responses\n    no answer:\n      phrase cannot-shake\n\n"
             + "  phrases en-US\n    cannot-shake:\n      Shaking that gets you nowhere.\n\n"
             + "create the Room\n  a room\n\n  A room.\n\ncreate Alex\n  a person\n  playable\n  starts in the Room\n\n  You.\n\n"
             + "before the game starts\n  change the player to Alex\n");

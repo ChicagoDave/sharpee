@@ -215,7 +215,9 @@ define action tolling
     refuse not-in-hand
   on the player tolling while the bell is cracked
     refuse bell-cracked
-  otherwise refuse no-toll
+  default responses
+    no answer:
+      phrase no-toll
 
 `, ['not-in-hand', 'bell-cracked', 'no-toll']);
     const { play } = await boot(source);

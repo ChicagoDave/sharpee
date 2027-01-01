@@ -7,8 +7,7 @@
  * for identity with a named thing, or a `select on` over an entity slot),
  * and names the thing and the clause to write on it instead. The refusal
  * placement gate refuses a refusal line written below the action's first
- * body statement: a bare `refuse` there never fires, and a `refuse without`
- * there runs before the body anyway.
+ * body statement: a bare `refuse` there never fires.
  *
  * References:
  * - ADR-394 D4 — an action does not dispatch on which thing was named.
@@ -93,26 +92,17 @@ describe('an action that tests which thing was named is refused (analysis.slot-i
 describe('refusals lead the action block (analysis.refusal-misplaced)', () => {
   const { ok, errors } = sortedErrors('action-refusal-misplaced.story');
 
-  it('reports the `refuse without` and the bare refusal below the first statement, and nothing else', () => {
+  it('reports the bare refusal below the first statement, and nothing else', () => {
     expect(ok).toBe(false);
-    expect(errors.map((d) => `${d.span.line} ${d.code}`)).toEqual([
-      '13 analysis.refusal-misplaced',
-      '15 analysis.refusal-misplaced',
-    ]);
-  });
-
-  it('says a hoisted line runs before the body wherever it is written', () => {
-    expect(errors[0].message).toBe(
-      'Refusal below `phrase` — it runs before the action\'s body whatever line it is written on, so it must lead the block. Move `refuse without …: here` above the first `phrase`.',
-    );
+    expect(errors.map((d) => `${d.span.line} ${d.code}`)).toEqual(['15 analysis.refusal-misplaced']);
   });
 
   it('keeps the dead bare refusal on the existing clause-body wording', () => {
-    expect(errors[1].message).toBe('Refusal after `phrase` — refusals must lead the clause. Move `refuse nope` above the first `phrase`.');
+    expect(errors[0].message).toBe('Refusal after `phrase` — refusals must lead the clause. Move `refuse nope` above the first `phrase`.');
   });
 
-  it('leaves refusal lines above the first statement and `otherwise refuse` below it alone (lines 11 and 14)', () => {
-    for (const line of [11, 14]) {
+  it('leaves `default responses` below the first statement alone (lines 12 to 14)', () => {
+    for (const line of [12, 13, 14]) {
       expect(errors.some((d) => d.span.line === line)).toBe(false);
     }
   });

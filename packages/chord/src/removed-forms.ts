@@ -317,6 +317,22 @@ const FORMS = {
     message: () =>
       '`must be any <condition>` was removed — write a clause of its own, and write the condition out in its `while`: `on the player showing while not (it is gold or it is silver)`, with `refuse <phrase>` under it.',
   }),
+  // ADR-423 change 9.
+  'parse.removed-refuse-without': spec({
+    form: '`refuse without <slot>: <phrase>`, in an action',
+    replacement: '`default responses`, with `nothing named:` and the phrase under it',
+    example: 'define action mending\n  grammar\n    mend the target\n  refuse without target: mend-what\n',
+    message: () =>
+      '`refuse without … : <phrase>` was removed — write `default responses`, with `nothing named:` under it and `phrase <phrase>` under that. It is said when the command names nothing.',
+  }),
+  // ADR-423 change 9.
+  'parse.removed-otherwise-refuse': spec({
+    form: '`otherwise refuse <phrase>`, in an action',
+    replacement: '`default responses`, with `no answer:` and the phrase under it',
+    example: 'define action mending\n  grammar\n    mend the target\n  otherwise refuse nothing-to-mend\n',
+    message: () =>
+      '`otherwise refuse <phrase>` was removed — write `default responses`, with `no answer:` under it and `phrase <phrase>` under that. It is said when nothing in the story answers.',
+  }),
   // Given 4, amended: no `if`.
   'parse.removed-if': spec({
     form: '`if` blocks',

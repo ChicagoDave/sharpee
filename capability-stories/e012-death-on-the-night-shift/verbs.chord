@@ -10,7 +10,9 @@ define action accusing
     accuse the suspect of murder
     blame the suspect
   the suspect must be visible
-  otherwise refuse cannot-accuse
+  default responses
+    no answer:
+      phrase cannot-accuse
 
 define action comparing
   grammar

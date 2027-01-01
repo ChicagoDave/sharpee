@@ -23,7 +23,7 @@ function rulesFrom(source: string) {
 }
 
 const action = (lines: string) =>
-  `${HEADER}define action testing\n${lines}  otherwise refuse cant\n\n  phrases en-US\n    cant:\n      No.\n\n${WORLD}`;
+  `${HEADER}define action testing\n${lines}  default responses\n    no answer:\n      phrase cant\n\n  phrases en-US\n    cant:\n      No.\n\n${WORLD}`;
 
 describe('landing group 2 emission (ADR-267 D3 bar)', () => {
   it('alternation: one registered rule carrying `|`, never N split rules', () => {

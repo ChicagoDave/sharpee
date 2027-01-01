@@ -10,7 +10,8 @@
  * D3): the parser carries the id and its bindings and builds no sentence.
  *
  * Public interface: PartialMatchFailure, SlotFailure, MatchFailureReason,
- * RequiredScope, bestFailure, failureOutranking, analyzeBestFailure.
+ * RequiredScope, FailureAnalysis, bestFailure, failureOutranking,
+ * analyzeBestFailure.
  * Owner context: parser-en-us error reporting (the English parser is the caller).
  */
 
@@ -169,6 +170,17 @@ function firstWord(input: string): string {
   return word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 }
 
+/** What a parse failure becomes: its code, the language template that words it, and its bindings. */
+export interface FailureAnalysis {
+  code: ParseErrorCode;
+  messageId?: string;
+  context: Record<string, any>;
+  /** The action whose rule came closest, when its verb was recognised */
+  action?: string;
+  /** The input named nothing that action asks for */
+  nothingNamed?: boolean;
+}
+
 /**
  * Analyze partial match failures to determine the best error to report
  */
@@ -176,8 +188,22 @@ export function analyzeBestFailure(
   failures: PartialMatchFailure[],
   input: string,
   hasVerb: boolean
-): { code: ParseErrorCode; messageId?: string; context: Record<string, any> } {
+): FailureAnalysis {
   const best = bestFailure(failures);
+  const analysis = wordFailure(best, input, hasVerb);
+  // The action that came closest, and whether the input named nothing it asks
+  // for: an action may have its own line for either.
+  if (!best?.matchedVerb) return analysis;
+  const nothingNamed = (analysis.code === 'MISSING_OBJECT' || analysis.code === 'MISSING_INDIRECT') && !best.slots?.size;
+  return { ...analysis, action: best.action, ...(nothingNamed ? { nothingNamed } : {}) };
+}
+
+/** The code, the language template and the bindings of one failure. */
+function wordFailure(
+  best: PartialMatchFailure | undefined,
+  input: string,
+  hasVerb: boolean
+): FailureAnalysis {
   if (!best) {
     // No patterns even tried
     if (!input.trim()) {

@@ -141,7 +141,9 @@ define action ringing
     phrase no-such-train
   about "bell", "block bell", "tapper", "code":
     phrase how-to-ring
-  otherwise refuse code-silent
+  default responses
+    no answer:
+      phrase code-silent
 
   on the player ringing while the player is not in the Operating Floor
     refuse no-tapper
@@ -230,7 +232,9 @@ define action oiling
     oil or grease or lubricate the target with the tool
   the tool is an instrument
   the target must be reachable
-  otherwise refuse needs-no-oil
+  default responses
+    no answer:
+      phrase needs-no-oil
 
   on the player oiling while not the player has the oil can
     refuse nothing-to-oil-with
@@ -253,7 +257,9 @@ define action coupling
   grammar
     couple or attach or hitch the wagon
   the wagon must be reachable
-  otherwise refuse not-to-be-coupled
+  default responses
+    no answer:
+      phrase not-to-be-coupled
 
 define trait horse-wagon
   on Jessop coupling
@@ -269,7 +275,9 @@ define action apologising
     apologise or apologize to the hearer
     say sorry to the hearer
   the hearer must be reachable
-  otherwise refuse no-offence
+  default responses
+    no answer:
+      phrase no-offence
 
 define trait touchy
   on the player apologising while it is not offended

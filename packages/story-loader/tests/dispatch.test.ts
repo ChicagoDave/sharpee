@@ -139,7 +139,7 @@ describe('zoo-actions dispatch (petting/feeding)', () => {
     expect(validation).toEqual({ valid: false, error: 'cant-pet' });
   });
 
-  it('pet nothing: refuse without animal', () => {
+  it('pet nothing: the line under `nothing named`', () => {
     const petting = actions.get('chord.action.petting')!;
     const { validation } = run(petting, undefined);
     expect(validation).toEqual({ valid: false, error: 'pet-what' });

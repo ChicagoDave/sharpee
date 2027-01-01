@@ -58,7 +58,9 @@ define action snoozing
     snooze
     nap
   score napped worth 1
-  otherwise refuse no-napping
+  default responses
+    no answer:
+      phrase no-napping
 
   phrases en-US
     no-napping:

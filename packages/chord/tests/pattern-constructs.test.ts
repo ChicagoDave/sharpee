@@ -13,7 +13,7 @@ const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 
 const WORLD = 'create the Barn\n  a room\n\n  A barn.\n\ncreate Alex\n  a person\n  playable\n  starts in the Barn\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n';
 
 const action = (lines: string) =>
-  `${HEADER}define action testing\n${lines}  otherwise refuse cant\n\n  phrases en-US\n    cant:\n      No.\n\n${WORLD}`;
+  `${HEADER}define action testing\n${lines}  default responses\n    no answer:\n      phrase cant\n\n  phrases en-US\n    cant:\n      No.\n\n${WORLD}`;
 
 const errorsOf = (source: string) =>
   compile(source).diagnostics.filter((d) => d.severity === 'error');

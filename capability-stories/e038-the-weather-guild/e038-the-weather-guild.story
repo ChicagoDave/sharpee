@@ -741,7 +741,9 @@ define action pouring
     pour the source in the target
   the target must be reachable
   the source must be held
-  otherwise refuse cannot-pour
+  default responses
+    no answer:
+      phrase cannot-pour
 
 define action filling
   grammar
@@ -752,20 +754,26 @@ define action filling
     put [the] snow into the target
     scoop [the] snow into the target
   the target must be reachable
-  otherwise refuse cannot-fill
+  default responses
+    no answer:
+      phrase cannot-fill
 
 define action warming
   grammar
     warm or heat or melt the target
   the target must be reachable
-  otherwise refuse cannot-warm
+  default responses
+    no answer:
+      phrase cannot-warm
 
 define action praising
   grammar
     praise or flatter or compliment or admire the target
     apologise or apologize to the target
   the target must be visible
-  otherwise refuse cannot-praise
+  default responses
+    no answer:
+      phrase cannot-praise
 
 define action scolding
   grammar
@@ -773,7 +781,9 @@ define action scolding
     tell the target off
     tell off the target
   the target must be visible
-  otherwise refuse cannot-scold
+  default responses
+    no answer:
+      phrase cannot-scold
 
 extend action pushing
   grammar
@@ -998,7 +1008,9 @@ define action loosening
   grammar
     untie or undo or unknot or loosen the target
   the target must be reachable
-  otherwise refuse cannot-untie
+  default responses
+    no answer:
+      phrase cannot-untie
 
 define trait wind-knot
   on the player loosening while the player is not in the Gale Gallery

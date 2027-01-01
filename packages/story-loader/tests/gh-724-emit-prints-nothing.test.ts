@@ -50,8 +50,11 @@ define action petting
   grammar
     pet the animal
   the animal must be reachable
-  refuse without animal: cant-pet
-  otherwise refuse cant-pet
+  default responses
+    nothing named:
+      phrase cant-pet
+    no answer:
+      phrase cant-pet
 
   phrases en-US
     cant-pet:

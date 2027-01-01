@@ -17,7 +17,9 @@ define sound lapping from "audio/lapping.mp3"
 define action hushing
   grammar
     hush the target
-  otherwise refuse nothing-to-hush
+  default responses
+    no answer:
+      phrase nothing-to-hush
 
   on the player hushing while the hush page is not learned
     refuse no-such-word

@@ -229,7 +229,9 @@ define action denying
   grammar
     deny the charge
   the charge must be visible
-  otherwise refuse denies-nothing
+  default responses
+    no answer:
+      phrase denies-nothing
 
 define pronouns scribe-they
   subject they

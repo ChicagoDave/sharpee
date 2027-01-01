@@ -313,7 +313,8 @@ export declare class EnglishPatternCompiler implements PatternCompiler {
  * D3): the parser carries the id and its bindings and builds no sentence.
  *
  * Public interface: PartialMatchFailure, SlotFailure, MatchFailureReason,
- * RequiredScope, bestFailure, failureOutranking, analyzeBestFailure.
+ * RequiredScope, FailureAnalysis, bestFailure, failureOutranking,
+ * analyzeBestFailure.
  * Owner context: parser-en-us error reporting (the English parser is the caller).
  */
 import type { ParseErrorCode } from '@sharpee/world-model';
@@ -417,14 +418,20 @@ export declare function bestFailure(failures: readonly PartialMatchFailure[]): P
  * @returns The failure that outranks the reading, or undefined when the reading stands
  */
 export declare function failureOutranking(failures: readonly PartialMatchFailure[], reading: NounRank): PartialMatchFailure | undefined;
-/**
- * Analyze partial match failures to determine the best error to report
- */
-export declare function analyzeBestFailure(failures: PartialMatchFailure[], input: string, hasVerb: boolean): {
+/** What a parse failure becomes: its code, the language template that words it, and its bindings. */
+export interface FailureAnalysis {
     code: ParseErrorCode;
     messageId?: string;
     context: Record<string, any>;
-};
+    /** The action whose rule came closest, when its verb was recognised */
+    action?: string;
+    /** The input named nothing that action asks for */
+    nothingNamed?: boolean;
+}
+/**
+ * Analyze partial match failures to determine the best error to report
+ */
+export declare function analyzeBestFailure(failures: PartialMatchFailure[], input: string, hasVerb: boolean): FailureAnalysis;
 ```
 
 ### reading-names

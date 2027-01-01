@@ -40,7 +40,7 @@ describe('the Coverage strip', () => {
     expect(endings).toEqual({
       declared: 3,
       reached: 2,
-      unreached: [{ id: 'bellyache', statement: 'lose', line: 189, file: null }],
+      unreached: [{ id: 'bellyache', statement: 'lose', line: 193, file: null }],
       unnamed: [],
     });
   });
@@ -54,7 +54,7 @@ describe('the Coverage strip', () => {
     expect(run.stderr).toContain(`Rule paths exercised: ${branches.exercised} / ${branches.declared}`);
     expect(run.stderr).toContain(`Not exercised (${branches.gaps.length}):`);
     expect(run.stderr).toContain(`Endings reached: ${endings.reached} / ${endings.declared}`);
-    expect(run.stderr).toContain('  orchard.story:189 · bellyache (lose)');
+    expect(run.stderr).toContain('  orchard.story:193 · bellyache (lose)');
     expect(run.stderr).toContain(`Rooms entered: ${rooms.entered} / ${rooms.declared}`);
   });
 });

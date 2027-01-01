@@ -28,8 +28,11 @@ function loadStory(source: string): { story: ChordStory; world: WorldModel } {
 const PRODDING_ACTION = `define action prodding
   grammar
     jab the thing
-  refuse without thing: prod-what
-  otherwise refuse cant-prod
+  default responses
+    nothing named:
+      phrase prod-what
+    no answer:
+      phrase cant-prod
 
   phrases en-US
     prod-what:

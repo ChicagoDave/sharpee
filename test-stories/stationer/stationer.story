@@ -128,8 +128,11 @@ define phrasebook counter-voice
 define action stamping
   grammar
     stamp the item
-  refuse without item: stamp-what
-  otherwise refuse only-paper
+  default responses
+    nothing named:
+      phrase stamp-what
+    no answer:
+      phrase only-paper
 
   on the player stamping while the lamp is off
     refuse too-dark

@@ -124,7 +124,9 @@ define action setting-down
     drop off the passenger
     drop the passenger off
   the passenger must be reachable
-  otherwise refuse not-getting-out
+  default responses
+    no answer:
+      phrase not-getting-out
 
 extend action putting
   grammar

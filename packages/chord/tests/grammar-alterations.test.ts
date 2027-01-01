@@ -52,8 +52,7 @@ describe('extend action (ADR-270 D2/D6)', () => {
 
   it.each([
     ['a clause', '  on the player taking while the item is not open\n    refuse not-open\n'],
-    ['a refusal line', '  refuse without item: take-what\n'],
-    ['otherwise refuse', '  otherwise refuse cant\n'],
+    ['a `default responses` block', '  default responses\n    no answer:\n      phrase cant\n'],
     ['a score line', '  score grabbed worth 5\n'],
     ['a phrases block', '  phrases en-US\n    cant:\n      No.\n'],
     ['a body statement', '  phrase taken-msg\n'],
@@ -120,7 +119,7 @@ describe('remove from action (ADR-270 D3/D6)', () => {
 
   it('`→` cardinality on a define-action pattern is analysis.cardinality-unsupported, and a plain line is not', () => {
     const action = (line: string) =>
-      `${STORY}define action hoovering\n  grammar\n    ${line}\n  otherwise refuse no\n\n  phrases en-US\n    no:\n      No.\n`;
+      `${STORY}define action hoovering\n  grammar\n    ${line}\n  default responses\n    no answer:\n      phrase no\n\n  phrases en-US\n    no:\n      No.\n`;
     expect(codesOf(action('hoover the room → banana split sundae'))).toEqual(['analysis.cardinality-unsupported']);
     expect(codesOf(action('hoover the room'))).toEqual([]);
   });

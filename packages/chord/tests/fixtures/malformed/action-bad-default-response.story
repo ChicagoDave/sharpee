@@ -8,7 +8,9 @@ story
 define action waving
   grammar
     wave the thing
-  refuse without thing no-thing
+  default responses
+    nothing name:
+      phrase no-thing
 
   phrases en-US
     no-thing:

@@ -8,17 +8,13 @@ story
 define action valuing
   grammar
     value the item
-  refuse without item: what
   phrase valued
-  refuse without item: here
-  otherwise refuse cant
+  default responses
+    no answer:
+      phrase cant
   refuse nope
 
   phrases en-US
-    what:
-      What?
-    here:
-      Not here.
     cant:
       You can't.
     nope:

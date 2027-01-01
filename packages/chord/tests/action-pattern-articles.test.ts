@@ -15,7 +15,7 @@ const WORLD = 'create the Barn\n  a room\n\n  A barn.\n\ncreate Alex\n  a person
 
 /** A `define action shooting` with the given lines, a dispatch-miss phrase and a world. */
 const action = (lines: string) =>
-  `${HEADER}define action shooting\n${lines}  otherwise refuse cant\n\n  phrases en-US\n    cant:\n      No.\n\n${WORLD}`;
+  `${HEADER}define action shooting\n${lines}  default responses\n    no answer:\n      phrase cant\n\n  phrases en-US\n    cant:\n      No.\n\n${WORLD}`;
 
 const diagnostics = (source: string) => compile(source).diagnostics;
 const unused = (source: string) =>
@@ -70,8 +70,9 @@ describe('analysis.slot-unused', () => {
     expect(unused(action('  grammar\n    shoot the target with the arrow\n  the arrow must be held\n'))).toEqual([]);
   });
 
-  it('does not fire on a slot a refusal names', () => {
-    const source = action('  grammar\n    shoot the target with the arrow\n  refuse without arrow: cant\n');
+  it('does not fire on a slot only a default response reads', () => {
+    const source =
+      `${HEADER}define action hanging\n  grammar\n    hang the item on the hook\n  default responses\n    no answer:\n      The {hook} will not hold that.\n\n${WORLD}`;
     expect(unused(source)).toEqual([]);
   });
 

@@ -84,7 +84,9 @@ define action kindling
   grammar
     kindle the target
   the target must be reachable
-  otherwise refuse nothing-to-kindle
+  default responses
+    no answer:
+      phrase nothing-to-kindle
 
 create the Gallery
   a room

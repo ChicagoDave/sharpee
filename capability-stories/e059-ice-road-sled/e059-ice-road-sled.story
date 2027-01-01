@@ -605,7 +605,9 @@ define action bridging
     put the target across [the] crack
     bridge [the] crack with the target
   the target must be reachable
-  otherwise refuse not-a-bridge
+  default responses
+    no answer:
+      phrase not-a-bridge
 
 create the Near Lip
   a room
@@ -775,7 +777,9 @@ define action pouring
     pour the target in the vessel
     fill the vessel with the target
   the target must be held
-  otherwise refuse cannot-pour
+  default responses
+    no answer:
+      phrase cannot-pour
 
 create Uluk aka fire carrier
   a person, open-inventory

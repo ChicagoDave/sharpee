@@ -1131,7 +1131,9 @@ define action seating
     seat the rider in or on the place
   the rider must be reachable
   the place must be reachable
-  otherwise refuse nobody-moves
+  default responses
+    no answer:
+      phrase nobody-moves
 
   on the player seating while the rider is not a newcomer
     refuse nobody-moves

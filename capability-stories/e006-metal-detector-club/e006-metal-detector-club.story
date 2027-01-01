@@ -187,7 +187,9 @@ define action sweeping-over
     sweep [over] the target
     scan the target
   the target must be reachable
-  otherwise refuse sweep-nothing-there
+  default responses
+    no answer:
+      phrase sweep-nothing-there
 
   on the player sweeping-over while not the player has the detector
     refuse need-detector
@@ -224,7 +226,9 @@ define action accusing
     accuse the person
     accuse the person of theft
   the person must be reachable
-  otherwise refuse cannot-accuse
+  default responses
+    no answer:
+      phrase cannot-accuse
 
 define action fitting
   grammar
@@ -232,7 +236,9 @@ define action fitting
     fit or screw the item on [to] [the] detector
     fit or screw the item to [the] detector
   the item must be held
-  otherwise refuse will-not-fit
+  default responses
+    no answer:
+      phrase will-not-fit
 
 define trait screw-on
   on the player fitting, tying while not the player has the detector

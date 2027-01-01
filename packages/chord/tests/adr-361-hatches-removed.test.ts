@@ -87,7 +87,9 @@ describe('what stays', () => {
     const result = compile(`${HEADER}define action juggling
   grammar
     juggle
-  otherwise refuse no-juggling
+  default responses
+    no answer:
+      phrase no-juggling
 
   phrases en-US
     no-juggling:

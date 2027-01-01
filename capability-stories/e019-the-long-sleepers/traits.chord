@@ -17,7 +17,9 @@ define action knocking
   grammar
     knock on or at the target
   the target must be reachable
-  otherwise refuse knock-dull
+  default responses
+    no answer:
+      phrase knock-dull
 
 define trait knockable
   on the player knocking while it is not closed

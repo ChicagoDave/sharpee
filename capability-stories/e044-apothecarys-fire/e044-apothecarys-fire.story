@@ -115,13 +115,17 @@ define action testing
     dip the tool in or into the target
   the target must be reachable
   the tool must be held
-  otherwise refuse cannot-test
+  default responses
+    no answer:
+      phrase cannot-test
 
 define action tasting
   grammar
     taste the target
   the target must be reachable
-  otherwise refuse not-lunch
+  default responses
+    no answer:
+      phrase not-lunch
 
 ## A printed label, and the one bottle it belongs on.
 
@@ -250,7 +254,9 @@ define action draining
     drain the target
     pour away the target
   the target must be reachable
-  otherwise refuse nothing-to-drain
+  default responses
+    no answer:
+      phrase nothing-to-drain
 
 define action pouring
   grammar
@@ -258,7 +264,9 @@ define action pouring
     add the item to [the] flask
     put the item in or into [the] flask
   the item must be reachable
-  otherwise refuse not-in-flask
+  default responses
+    no answer:
+      phrase not-in-flask
 
   on the player pouring while not the player can reach the flask
     refuse no-flask-here
@@ -282,7 +290,9 @@ define action filing
     file the target
     file the target with [the] file
   the target must be reachable
-  otherwise refuse nothing-to-file
+  default responses
+    no answer:
+      phrase nothing-to-file
 
   on the player filing while not the player has the steel file
     refuse need-file
@@ -320,14 +330,18 @@ define action brightening
     turn up the target
     turn the target up
   the target must be reachable
-  otherwise refuse no-cock
+  default responses
+    no answer:
+      phrase no-cock
 
 define action dimming
   grammar
     turn down the target
     turn the target down
   the target must be reachable
-  otherwise refuse no-cock
+  default responses
+    no answer:
+      phrase no-cock
 
 define condition gas-shut: the gas meter is off
 define condition pressure-climbs: the gas pipe is climbing
@@ -373,25 +387,33 @@ define action thanking
   grammar
     thank or praise the target
   the target must be reachable
-  otherwise refuse manners-wasted
+  default responses
+    no answer:
+      phrase manners-wasted
 
 define action scolding
   grammar
     scold or blame the target
   the target must be reachable
-  otherwise refuse manners-wasted
+  default responses
+    no answer:
+      phrase manners-wasted
 
 define action threatening
   grammar
     threaten the target
   the target must be reachable
-  otherwise refuse manners-wasted
+  default responses
+    no answer:
+      phrase manners-wasted
 
 define action flattering
   grammar
     flatter the target
   the target must be reachable
-  otherwise refuse manners-wasted
+  default responses
+    no answer:
+      phrase manners-wasted
 
 define trait bottle-washer
   on the player thanking
@@ -439,7 +461,9 @@ define action filling
   grammar
     fill the target
   the target must be reachable
-  otherwise refuse cannot-fill
+  default responses
+    no answer:
+      phrase cannot-fill
 
 create a slate bench aka bench
   a supporter, singular, scenery

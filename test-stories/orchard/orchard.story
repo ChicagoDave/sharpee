@@ -41,7 +41,9 @@ define action shaking
   grammar
     shake the target
   the target must be reachable
-  otherwise refuse cannot-shake
+  default responses
+    no answer:
+      phrase cannot-shake
 
   phrases en-US
     cannot-shake:
@@ -51,7 +53,9 @@ define action cranking
   grammar
     crank the target
   the target must be reachable
-  otherwise refuse cannot-crank
+  default responses
+    no answer:
+      phrase cannot-crank
 
   phrases en-US
     cannot-crank:

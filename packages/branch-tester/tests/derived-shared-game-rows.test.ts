@@ -200,7 +200,9 @@ define action stowing
   grammar
     save the target
   the target must be reachable
-  otherwise refuse cannot-stow
+  default responses
+    no answer:
+      phrase cannot-stow
 
   phrases en-US
     cannot-stow:
@@ -210,7 +212,9 @@ define action fetching
   grammar
     restore the target
   the target must be reachable
-  otherwise refuse cannot-fetch
+  default responses
+    no answer:
+      phrase cannot-fetch
 
   phrases en-US
     cannot-fetch:

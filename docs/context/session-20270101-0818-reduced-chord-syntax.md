@@ -172,3 +172,44 @@ All times are 2027-01-01, CST. The results were read from the saved logs, which 
 ---
 
 **Progressive update**: session completed 2027-01-01 09:42 — first and only write; Phase 5 finished
+
+## Activity Log (auto-captured)
+```
+[14:20:32] BUILD: Build passed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/805604528083/scra
+[14:20:32] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/derived/beside-named.story
+[14:31:51] EDIT: File changed via Bash — test-stories/fish-market/fish-market.story
+[14:31:51] EDIT: File changed via Bash — test-stories/fish-market/fish-market.test-set.md
+[14:32:47] EDIT: File changed via Bash — docs/work/reduced-chord-syntax/capabilities.md
+[14:32:47] EDIT: File changed via Bash — test-stories/README.md
+[14:32:47] EDIT: File changed via Bash — test-stories/fish-market/fish-market.tests/fshmain1.json
+[14:32:47] EDIT: File changed via Bash — test-stories/fish-market/fish-market.tests/manifest.json
+[14:33:25] BUILD: Build failed — cd /Users/david/repos/sharpee; python3 - <<'EOF'
+def edit(p,pairs):
+    s=open(p (exit 2)
+[14:33:32] EDIT: File changed via Bash — packages/chord/chord.ebnf
+[14:33:33] EDIT: File changed via Bash — packages/chord/src/claims-cone.ts
+[14:33:33] EDIT: File changed via Bash — packages/story-loader/src/evaluator.ts
+[14:34:42] EDIT: File changed via Bash — packages/chord/tests/language-version.test.ts
+[14:35:48] EDIT: File changed via Bash — packages/story-loader/tests/adr-423-first-clause-that-holds.test.ts
+[14:48:14] TEST: Tests failed — 1 failed 1 passed 1 failed 14 passed
+[14:48:14] EDIT: File changed via Bash — packages/story-loader/tests/adr-423-answers-are-counted.test.ts
+[14:48:46] TEST: Tests passed — 4 passed 57 passed 1 passed 39 passed
+[14:48:46] EDIT: File changed via Bash — packages/story-loader/tests/gh-1039-deflect-in-a-row.test.ts
+[14:48:46] EDIT: File changed via Bash — scripts/__tests__/reduce-chord.test.ts
+[14:49:52] EDIT: File changed via Bash — docs/architecture/chord-grammar-changes.md
+[14:49:52] EDIT: File changed via Bash — docs/work/reduced-chord-syntax/by-hand.md
+[14:49:52] EDIT: File changed via Bash — docs/work/reduced-chord-syntax/release-note-entries.md
+[14:49:58] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Generated/SharpeeProtocol.swift
+[14:50:37] BUILD: Build passed — cd /Users/david/repos/sharpee; L=/private/tmp/claude-501/s/805604528083/scratchp
+[14:50:57] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee; L=/private/tmp/claude-501/s/805604528083/scratchp
+[15:11:39] EDIT: File changed via Bash — scripts/__tests__/narrative-coverage-numbers.test.ts
+[15:11:39] EDIT: File changed via Bash — scripts/__tests__/narrative-endings.test.ts
+[15:11:39] EDIT: File changed via Bash — scripts/generate-chord-appendices.cjs
+[15:40:54] EDIT: File changed via Bash — docs/work/reduced-chord-syntax/census.md
+[15:42:28] EDIT: File changed via Bash — docs/context/session-20270101-0818-reduced-chord-syntax.md
+[15:42:54] TEST: Tests failed — 89 failing
+[15:43:12] TEST: Tests passed — 14 passed 166 passed
+[15:43:39] GIT: Git operation — cat > /Users/david/repos/sharpee/.commit-files <<'EOF'
+branch-stories
+capability
+```

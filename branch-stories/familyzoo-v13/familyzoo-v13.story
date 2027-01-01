@@ -452,8 +452,11 @@ define action petting
     pet the animal
     stroke the animal
   the animal must be reachable
-  refuse without animal: cant-pet
-  otherwise refuse cant-pet
+  default responses
+    nothing named:
+      phrase cant-pet
+    no answer:
+      phrase cant-pet
 
   phrases en-US
     cant-pet:
@@ -463,8 +466,11 @@ define action feeding
   grammar
     feed the animal
   the animal must be reachable
-  refuse without animal: not-an-animal
-  otherwise refuse not-an-animal
+  default responses
+    nothing named:
+      phrase not-an-animal
+    no answer:
+      phrase not-an-animal
 
   phrases en-US
     not-an-animal:

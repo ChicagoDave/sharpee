@@ -42,7 +42,9 @@ define action pinning
     put the card under the frame
   the card must be held
   the frame must be reachable
-  otherwise refuse only-rhymes-pin
+  default responses
+    no answer:
+      phrase only-rhymes-pin
 
 create a white card aka card, white rhyme
   a thing, singular, hunters-own, rhyme with portrait the shell frame
@@ -244,7 +246,9 @@ define action ringing
     ring or sound or beat the target
     ring or sound or beat the target once
   the target must be reachable
-  otherwise refuse does-not-ring
+  default responses
+    no answer:
+      phrase does-not-ring
 
 create a notice aka gong notice
   a thing, singular, scenery

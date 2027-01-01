@@ -14,6 +14,16 @@ Choices of content in Fernhill, the Family Zoo mirrors and Wumpus, which the ADR
 
 **A plural thing** was created with `the` and printed with no article. It is now created with `some`, and prints "some garden shears". Fernhill has seven (garden shears, lime trees, staging benches, iron pipes, long curtains, copper pans, preserve shelves), and the full Family Zoo has twelve.
 
+## Phase 6: default responses
+
+**A verb typed alone now gets the story's line.** The stories had a line for it (`refuse without`) that was never reached, because the parser asked its own question first. It is reached now, and in the Family Zoo it does not read as a question. To have the platform's question back, take out the `nothing named` heading.
+
+| Story | Command | It printed | It prints |
+|---|---|---|---|
+| Family Zoo, v13 to v16 and the full story; `stories/friendly-zoo` | PET | What do you want to pet? | You can't pet that. |
+| the same | FEED | What do you want to feed? | That's not something you can feed. |
+| Wumpus | SHOOT | What do you want to shoot? | Shoot what? The dark does not count. |
+
 # Rewritten by hand
 
 What the script could not turn into clauses by rule. Nothing here waits for David.
@@ -38,3 +48,13 @@ Found by running the script on the committed files and comparing the result with
 **A planted mistake kept as it was meant.** `branch-stories/upps/seeded/room-04/TEST-004-L.story` has the refusal with no condition on it, which is its mistake.
 
 **Fixtures**: `ac5-random`, `each-compile`, `gates/action-refusal-misplaced`, `gates/slot-identity-test` and `zoo-phase-c` in `packages/chord/tests/fixtures/`; `action-guards` and `must-order` in `packages/branch-tester/tests/fixtures/derived/`.
+
+## Phase 6: default responses
+
+**Tests whose source stands in one-line strings**: 41 places in `packages/chord/tests`, `packages/story-loader/tests` and `tools/ide/PaneHost.Tests`. Three are more than a change of words.
+
+| File | What changed |
+|---|---|
+| `packages/story-loader/tests/dispatch-slot-names.test.ts` | `refuse without hook`, about the second thing, has no new form. HANG COAT now gets the platform's "Hang it where?" |
+| `packages/chord/tests/fixtures/gates/slot-identity-test.story`, `packages/story-loader/tests/entityless-dispatch.test.ts` | bare lines beside clauses, moved into a clause |
+| `packages/chord/tests/fixtures/malformed/action-bad-default-response.story` | was `action-bad-refusal.story`; its mistake is now a wrong heading |

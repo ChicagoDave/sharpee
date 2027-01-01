@@ -357,7 +357,10 @@ const PINNED = {
   // `must` and `refuse when` lines leave, a `define action` holds clauses, a
   // topic row takes a `while`, and a condition reads `holding` and `wearing`.
   // Breaking; the 4.5.0 pin re-recorded, as above.
-  ebnfSha256: '543a261244df0f5edfee6d887c0b87ca248ac773601a82c1641521821dd82e45',
+  // Re-pinned 2027-01-01 (ADR-423 change 9): an action's `default responses`
+  // take the place of `refuse without` and `otherwise refuse`. Breaking; the
+  // 4.5.0 pin re-recorded, as above.
+  ebnfSha256: '84a0cd33f87ee60dd299706fdc2f64b9edf00d26534df4cd59c0438fa7de7a32',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

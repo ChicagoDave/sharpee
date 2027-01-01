@@ -698,7 +698,9 @@ define action typing
   about "blue vanda", "vanda", "moth orchid", "vanilla vine", "vanilla":
     change the terminal to locked-out
     phrase name-refused
-  otherwise refuse name-unknown
+  default responses
+    no answer:
+      phrase name-unknown
 
   on the player typing while the player is not in the Records Office
     refuse no-keyboard
@@ -796,7 +798,9 @@ define action accusing
   grammar
     accuse the suspect
   the suspect must be visible
-  otherwise refuse not-a-suspect
+  default responses
+    no answer:
+      phrase not-a-suspect
 
 define trait blameless
   on the player accusing
@@ -816,13 +820,17 @@ define action praising
   grammar
     praise or flatter or compliment or thank the person
   the person must be visible
-  otherwise refuse praise-wasted
+  default responses
+    no answer:
+      phrase praise-wasted
 
 define action insulting
   grammar
     insult the person
   the person must be visible
-  otherwise refuse insult-wasted
+  default responses
+    no answer:
+      phrase insult-wasted
 
 define trait proud
   on the player praising

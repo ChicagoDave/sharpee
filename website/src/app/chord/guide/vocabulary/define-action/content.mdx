@@ -12,8 +12,11 @@ define action petting
     cuddle the animal
   the animal must be reachable
   score gentle-hands worth 5
-  refuse without animal: pet-what
-  otherwise refuse cant-pet
+  default responses
+    nothing named:
+      phrase pet-what
+    no answer:
+      phrase cant-pet
   phrases en-US
     pet-what:
       Pet what?

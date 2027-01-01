@@ -14,8 +14,16 @@ Each phase adds what an author will see. The language phase of the plan checks t
   - In a topic row, write a row for each reason: `about "the lift" while the porter is asleep:`.
   - `the target must be reachable`, and the other lines that say how near a thing must be, stay as they are.
 - **`must be any`** (Phase 5). Write the condition out in the clause's `while`. The compiler reports it as `parse.removed-must-be-any`.
+- **`refuse without` and `otherwise refuse`** (Phase 6). An action has `default responses` instead, with up to three headings. Under each stands `phrase` and a name, or the text itself.
+  - `nothing named:` takes the place of `refuse without`, and `no answer:` the place of `otherwise refuse`. `out of reach:` is new.
+  - `refuse without` could ask for a second thing by name. `nothing named` cannot: the platform asks for a second thing that is left out.
+  - The compiler reports the old lines as `parse.removed-refuse-without` and `parse.removed-otherwise-refuse`.
 
 ## Changed
+
+- **A story's verb typed alone gets the story's own line** (Phase 6). `refuse without` was printed only where the grammar also accepted the bare verb; anywhere else the player read "What do you want to pet?". The line under `nothing named` is always printed, so read yours as an answer to the verb alone.
+- **`out of reach` replaces "You can't reach ..." for one action** (Phase 6), for a thing the player can see. The action needs `the target must be reachable`. A thing that is somewhere else still gets "You can't see any ... here."
+- **An action with clauses holds no bare lines** (Phase 6). What it does stands in its clauses. The compiler reports one as `analysis.action-bare-lines`.
 
 - **A block may answer one act with several clauses** (Phase 5). They are read from the top, and the first whose `while` holds answers. When none holds, the platform's own line is printed.
   - Each of them needs its `while`, the last one too. So do a general clause and one that names a thing, such as `giving` beside `giving to the warden`. The compiler reports one that is missing as `analysis.clause-needs-while`.

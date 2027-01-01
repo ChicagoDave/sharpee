@@ -14,8 +14,11 @@ define action turning
     rotate the target
     twist the target
   the target must be reachable
-  refuse without target: turn-what
-  otherwise refuse cant-turn
+  default responses
+    nothing named:
+      phrase turn-what
+    no answer:
+      phrase cant-turn
 
   phrases en-US
     turn-what:

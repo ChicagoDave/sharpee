@@ -59,7 +59,9 @@ define action measuring
     count the target
     gauge the target
   the target must be reachable
-  otherwise refuse no-gauge
+  default responses
+    no answer:
+      phrase no-gauge
 
 ## A mark cut in the gauge wall. Water shows its age, and a chisel shows its maker.
 
@@ -101,7 +103,9 @@ define action comparing
     match the tool with or to the target
   the target must be reachable
   the tool must be held
-  otherwise refuse nothing-to-compare
+  default responses
+    no answer:
+      phrase nothing-to-compare
 
   on the player comparing while the tool is not a blade
     refuse wrong-tool
@@ -112,7 +116,9 @@ define action washing
     wash the target with water
     pour or throw or splash water on or over or at the target
   the target must be reachable
-  otherwise refuse nothing-to-wash
+  default responses
+    no answer:
+      phrase nothing-to-wash
 
   on the player washing while not the player has the water jar
     refuse no-jar
@@ -136,7 +142,9 @@ define action filling
     fill the target
     fill the target from or in [the] river or water
   the target must be held
-  otherwise refuse nothing-to-fill
+  default responses
+    no answer:
+      phrase nothing-to-fill
 
 ## The report
 
@@ -169,7 +177,9 @@ define action writing
     phrase wrote-sixteen
   about "eighty-four", "84", "84 palms", "eighty-four palms", "336", "336 fingers":
     phrase wrong-unit
-  otherwise refuse wrong-number
+  default responses
+    no answer:
+      phrase wrong-number
 
   on the player writing while not the player has the papyrus
     refuse no-papyrus
@@ -188,7 +198,9 @@ define action sealing
     seal the target
     seal the target with [the] seal or beetle or scarab
   the target must be held
-  otherwise refuse nothing-to-seal
+  default responses
+    no answer:
+      phrase nothing-to-seal
 
 ## The old keeper's seal can be broken. The new report's seal is not for breaking.
 
@@ -217,7 +229,9 @@ define action unsealing
     unseal the target
     break [the] seal on or of the target
   the target must be held
-  otherwise refuse nothing-to-unseal
+  default responses
+    no answer:
+      phrase nothing-to-unseal
 
 ## Hard words and soft ones
 
@@ -249,25 +263,33 @@ define action threatening
   grammar
     threaten or frighten or accuse the target
   the target must be visible
-  otherwise refuse threat-is-empty
+  default responses
+    no answer:
+      phrase threat-is-empty
 
 define action comforting
   grammar
     comfort or calm or reassure or soothe the target
   the target must be visible
-  otherwise refuse no-comfort-needed
+  default responses
+    no answer:
+      phrase no-comfort-needed
 
 define action insulting
   grammar
     insult or mock the target
   the target must be visible
-  otherwise refuse keep-your-tongue
+  default responses
+    no answer:
+      phrase keep-your-tongue
 
 define action making-amends
   grammar
     apologize or apologise to the target
   the target must be visible
-  otherwise refuse no-offence-taken
+  default responses
+    no answer:
+      phrase no-offence-taken
 
 define action crossing
   grammar

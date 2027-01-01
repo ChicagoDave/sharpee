@@ -28,7 +28,9 @@ define action kicking
   grammar
     kick the target
   the target must be reachable
-  otherwise refuse nope
+  default responses
+    no answer:
+      phrase nope
 
 ${slots.top ?? ''}
 create the Yard

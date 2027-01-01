@@ -18,12 +18,12 @@ define action valuing
 
   on the player valuing while the item is a treasure and the player holds the item
     refuse nope
-
-  phrase valued when the item is not the sword
-  phrase valued when the item is a treasure
-  select on the item
-    when sword
-      phrase valued
+  on the player valuing while the player is in the Hall
+    phrase valued when the item is not the sword
+    phrase valued when the item is a treasure
+    select on the item
+      when sword
+        phrase valued
 
   phrases en-US
     nope:

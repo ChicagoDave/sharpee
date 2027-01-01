@@ -157,7 +157,9 @@ define action adding
     put the item in [the] stockpot
     season [the] pot with the item
   the item must be reachable
-  otherwise refuse not-a-seasoning
+  default responses
+    no answer:
+      phrase not-a-seasoning
 
 define action scraping
   grammar
@@ -235,46 +237,60 @@ define action tasting
   grammar
     taste the item
   the item must be reachable
-  otherwise refuse not-tasty
+  default responses
+    no answer:
+      phrase not-tasty
 
 define action serving
   grammar
     serve the dish
     serve the dish to the person
   the dish must be held
-  otherwise refuse not-a-course
+  default responses
+    no answer:
+      phrase not-a-course
 
 define action thanking
   grammar
     thank or praise or compliment the person
   the person must be visible
-  otherwise refuse nothing-to-thank
+  default responses
+    no answer:
+      phrase nothing-to-thank
 
 define action insulting
   grammar
     insult or mock the person
   the person must be visible
-  otherwise refuse nothing-to-insult
+  default responses
+    no answer:
+      phrase nothing-to-insult
 
 define action hurrying
   grammar
     hurry the person
     tell the person to hurry
   the person must be visible
-  otherwise refuse nothing-to-insult
+  default responses
+    no answer:
+      phrase nothing-to-insult
 
 define action apologising
   grammar
     apologise or apologize to the person
   the person must be visible
-  otherwise refuse nothing-to-insult
+  default responses
+    no answer:
+      phrase nothing-to-insult
 
 define action coaxing
   grammar
     ask the person to eat or taste or try the dish
     offer the person the dish
   the dish must be reachable
-  otherwise refuse nobody-tastes
+  default responses
+    no answer:
+      phrase nobody-tastes
 
   on the player coaxing while the dish is not a course
     refuse not-a-course
@@ -283,7 +299,9 @@ define action commanding
   grammar
     tell or order the person to eat or taste or try the dish
   the dish must be reachable
-  otherwise refuse nobody-tastes
+  default responses
+    no answer:
+      phrase nobody-tastes
 
   on the player commanding while the dish is not a course
     refuse not-a-course

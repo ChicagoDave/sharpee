@@ -46,7 +46,9 @@ define action conjuring
     conjure the item into the place
   the item must be reachable
 ${s.must ?? ''}
-  otherwise refuse conjure-what
+  default responses
+    no answer:
+      phrase conjure-what
 
 define trait conjurable
   on the wizard conjuring

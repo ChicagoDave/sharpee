@@ -6,6 +6,7 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
     {
       "body": [],
       "constraints": [],
+      "defaultResponses": [],
       "name": "tallying",
       "onClauses": [
         {
@@ -144,7 +145,6 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
           },
         },
       ],
-      "otherwise": null,
       "patterns": [
         {
           "cardinality": null,
@@ -156,7 +156,6 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
           ],
         },
       ],
-      "refusals": [],
       "scores": [],
       "span": {
         "column": 1,

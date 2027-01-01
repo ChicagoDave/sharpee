@@ -86,7 +86,9 @@ define action ordering
     tell or order or ask the listener to let go
     tell or order or ask the listener to let go of [the] brake
   the listener must be visible
-  otherwise refuse nobody-to-order
+  default responses
+    no answer:
+      phrase nobody-to-order
 
 define trait hates-orders
   on the player ordering

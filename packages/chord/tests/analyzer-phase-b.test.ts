@@ -35,12 +35,11 @@ describe('zoo-actions IR (§3.4 + ownership package)', () => {
     expect(feedable.onClauses[0].routing).toBe('capability');
   });
 
-  it('builds action defs with patterns, constraints, refusals, otherwise', () => {
+  it('builds action defs with patterns, constraints and default responses', () => {
     const petting = ir.actions.find((a) => a.name === 'petting')!;
     expect(petting.patterns).toHaveLength(2);
     expect(petting.constraints).toEqual([{ slot: 'animal', requirement: 'reachable' }]);
-    expect(petting.refusals).toMatchObject([{ kind: 'without', slot: 'animal', phraseKey: 'pet-what' }]);
-    expect(petting.otherwise).toBe('cant-pet');
+    expect(petting.defaultResponses).toMatchObject([{ case: 'nothing-named', phraseKey: 'pet-what' }, { case: 'no-answer', phraseKey: 'cant-pet' }]);
   });
 
   it('registers owner-qualified scores and resolves awards to the owner (D12)', () => {
@@ -209,7 +208,7 @@ describe('traits-basic IR (§2.2/§3.2 + ownership package)', () => {
 describe('ownership-package additions — inline sources', () => {
   it('compiles an action\'s own clause, with `holding` read of whoever acts', () => {
     const result = compile(
-      `${HEADER}define action bowing\n  grammar\n    bow the noble\n  the noble must be reachable\n  otherwise refuse cant-bow\n\n  on the player bowing while not holding the hat\n    refuse no-hat\n\n  phrases en-US\n    no-hat:\n      You need your hat.\n    cant-bow:\n      No.\n\ncreate the Hall\n  a room\n\n  A hall.\n\ncreate a hat
+      `${HEADER}define action bowing\n  grammar\n    bow the noble\n  the noble must be reachable\n  default responses\n    no answer:\n      phrase cant-bow\n\n  on the player bowing while not holding the hat\n    refuse no-hat\n\n  phrases en-US\n    no-hat:\n      You need your hat.\n    cant-bow:\n      No.\n\ncreate the Hall\n  a room\n\n  A hall.\n\ncreate a hat
   a thing, singular\n  in the Hall\n\n  A hat.\n\ncreate Alex\n  a person\n  playable\n  starts in the Hall\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -241,7 +240,7 @@ describe('Phase B gate classes', () => {
 
   it('unknown slot in a constraint', () => {
     const errors = errorsOf(
-      `${HEADER}define action waving\n  grammar\n    wave the thing\n  the target must be reachable\n  otherwise refuse no-wave\n\n  phrases en-US\n    no-wave:\n      Nope.\n`,
+      `${HEADER}define action waving\n  grammar\n    wave the thing\n  the target must be reachable\n  default responses\n    no answer:\n      phrase no-wave\n\n  phrases en-US\n    no-wave:\n      Nope.\n`,
     );
     expect(errors.some((e) => e.code === 'analysis.unknown-slot' && e.message.includes('thing'))).toBe(true);
   });
@@ -267,7 +266,7 @@ describe('Phase B gate classes', () => {
 
   it('open condition as a bare truth test without `it` in scope', () => {
     const errors = errorsOf(
-      `${HEADER}define condition shiny-thing: it is a room\n\ndefine action waving\n  grammar\n    wave\n  otherwise refuse no-wave\n\n  on the player waving while shiny-thing\n    refuse no-wave\n\n  phrases en-US\n    no-wave:\n      Nope.\n`,
+      `${HEADER}define condition shiny-thing: it is a room\n\ndefine action waving\n  grammar\n    wave\n  default responses\n    no answer:\n      phrase no-wave\n\n  on the player waving while shiny-thing\n    refuse no-wave\n\n  phrases en-US\n    no-wave:\n      Nope.\n`,
     );
     expect(errors.some((e) => e.code === 'analysis.open-condition-truth')).toBe(true);
   });

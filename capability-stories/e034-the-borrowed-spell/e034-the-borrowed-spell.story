@@ -176,7 +176,9 @@ define action returning
     cast returning on or at or over the target
     say returning to or over the target
   the target must be visible
-  otherwise refuse nothing-to-return
+  default responses
+    no answer:
+      phrase nothing-to-return
 
 define action murmuring
   grammar
@@ -193,7 +195,9 @@ define action thanking
   grammar
     thank the target
   the target must be visible
-  otherwise refuse not-thanked
+  default responses
+    no answer:
+      phrase not-thanked
 
 define action pouring
   grammar
@@ -201,7 +205,9 @@ define action pouring
     fill the vessel with or from the source
   the source must be reachable
   the vessel must be reachable
-  otherwise refuse nothing-to-pour
+  default responses
+    no answer:
+      phrase nothing-to-pour
 
   on the player pouring while the vessel is not a washbowl
     refuse pour-elsewhere

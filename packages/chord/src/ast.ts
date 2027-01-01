@@ -1985,7 +1985,7 @@ export interface TraitField {
   span: Span;
 }
 
-/** `define action <name> … ` — grammar, scope constraints, refusals, body. */
+/** `define action <name> … ` — grammar, scope constraints, clauses, default responses, body. */
 export interface DefineAction {
   kind: 'define-action';
   /** The action name as written (gerund), e.g. `petting`. */
@@ -2007,12 +2007,10 @@ export interface DefineAction {
   slotTypes: SlotTypeDecl[];
   /** `directions` block entries — bound to the `direction` slot (ADR-267 D12). */
   directions: DirectionEntry[];
-  /** `refuse without <slot>: <key>` lines. */
-  refusals: ActionRefusal[];
+  /** The `default responses` block: the action's stock lines, none of them a clause (ADR-423 change 9). */
+  defaultResponses: DefaultResponse[];
   /** The action's own `on`/`after` clauses, asked before its rows and the thing's traits (ADR-423 D2). */
   onClauses: OnClause[];
-  /** `otherwise refuse <key>` — the dispatch-miss phrase. */
-  otherwise: { phraseKey: string; nameSpan: Span; span: Span } | null;
   /**
    * `about …:` rows answering the action's topic slot (ADR-383 D9) — the
    * row form `define topics` uses; empty when none are written.
@@ -2093,9 +2091,8 @@ export interface ExtendAction {
   slotTypes: SlotTypeDecl[];
   directions: DirectionEntry[];
   /** Behavior sections — parsed but analyzer-rejected (ADR-270 D2). */
-  refusals: ActionRefusal[];
+  defaultResponses: DefaultResponse[];
   onClauses: OnClause[];
-  otherwise: { phraseKey: string; nameSpan: Span; span: Span } | null;
   topics: TopicRow[];
   scores: ScoreDecl[];
   phrases: DefinePhrases | null;
@@ -2118,14 +2115,16 @@ export interface RemoveFromAction {
   span: Span;
 }
 
-/** `refuse without <slot>: <key>`. */
-export interface ActionRefusal {
-  kind: 'without';
-  /** The slot the command left empty. */
-  slot: string;
-  phraseKey: string;
-  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
-  nameSpan: Span;
+/** The case a default response answers: its heading, hyphenated. */
+export type DefaultResponseCase = 'nothing-named' | 'out-of-reach' | 'no-answer';
+
+/** One heading of a `default responses` block, with the phrase named or the text written under it. */
+export interface DefaultResponse {
+  case: DefaultResponseCase;
+  /** `phrase <key>` under the heading, and where the name is written; null when text stands there. */
+  phrase: { key: string; nameSpan: Span } | null;
+  /** Plain text under the heading; null when a phrase is named. */
+  inlineText: TextValue | null;
   span: Span;
 }
 

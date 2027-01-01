@@ -651,6 +651,7 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
     {
       "body": [],
       "constraints": [],
+      "defaultResponses": [],
       "directions": [],
       "greedy": [],
       "kind": "define-action",
@@ -870,7 +871,6 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           },
         },
       ],
-      "otherwise": null,
       "patterns": [
         {
           "cardinality": null,
@@ -961,7 +961,6 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "line": 34,
         },
       },
-      "refusals": [],
       "scores": [],
       "slotTypes": [],
       "span": {

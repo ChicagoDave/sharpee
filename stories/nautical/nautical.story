@@ -20,7 +20,9 @@ define action sailing
     starboard or sb
     fore
     aft
-  refuse without direction: sail-where
+  default responses
+    nothing named:
+      phrase sail-where
   phrases en-US
     sail-where:
       Sail which way?

@@ -60,7 +60,9 @@ define action pinning
   grammar
     pin the target
   the target must be reachable
-  otherwise refuse nothing-to-pin
+  default responses
+    no answer:
+      phrase nothing-to-pin
 
 define trait postable
   on Mr Achterberg pinning

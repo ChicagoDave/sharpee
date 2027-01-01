@@ -102,7 +102,9 @@ define action pouring
     pour or tip the target out
     pour or empty the target in or into or down [the] dregs or cistern or water or drain or sink
   the target must be reachable
-  otherwise refuse nothing-to-pour
+  default responses
+    no answer:
+      phrase nothing-to-pour
 
 define trait pourable
   on the player pouring while bucket-is-empty

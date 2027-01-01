@@ -60,8 +60,11 @@ define phrase taken-wild
 define action prodding
   grammar
     jab the thing
-  refuse without thing: prod-what
-  otherwise refuse cant-prod
+  default responses
+    nothing named:
+      phrase prod-what
+    no answer:
+      phrase cant-prod
 
   phrases en-US
     prod-what:
@@ -103,8 +106,11 @@ define trait prickly
 define action waving
   grammar
     twirl the thing
-  refuse without thing: wave-what
-  otherwise refuse cant-wave
+  default responses
+    nothing named:
+      phrase wave-what
+    no answer:
+      phrase cant-wave
   phrase waved
 
   phrases en-US

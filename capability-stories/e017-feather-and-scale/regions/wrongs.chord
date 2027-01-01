@@ -237,7 +237,9 @@ define action rousing
     rouse the sleeper
     call the sleeper
   the sleeper must be reachable
-  otherwise refuse not-asleep
+  default responses
+    no answer:
+      phrase not-asleep
 
 define trait liftable-by-servants
   on the player ordering while not the player can see the clay servant
@@ -262,7 +264,9 @@ define action ordering
     tell or order or ask [the] servant or answerer or shabti to put or set or move the load back
     servant or answerer or shabti move or lift or set or return or restore or replace or take or carry or push the load
     servant or answerer or shabti put or set back the load
-  otherwise refuse servant-cannot
+  default responses
+    no answer:
+      phrase servant-cannot
 
 define phrases en-US
   seal-holds:

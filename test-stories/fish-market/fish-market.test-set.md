@@ -2,7 +2,7 @@
 
 What `fish-market.story` must let the tests prove. Obligations are numbered on from the last test set.
 
-**Rooms**: 1. **Read by**: `./sharpee test test-stories/fish-market/fish-market.story`, and row C8 of `docs/work/reduced-chord-syntax/capabilities.md`.
+**Rooms**: 1. **Read by**: `./sharpee test test-stories/fish-market/fish-market.story`, and rows C8 and C9 of `docs/work/reduced-chord-syntax/capabilities.md`.
 
 ## Each reason is a clause of its own
 
@@ -13,3 +13,10 @@ What `fish-market.story` must let the tests prove. Obligations are numbered on f
 - **OB-144.** With the gull fed and the tray empty, neither holds. TOUCH GULL prints the platform's own line, and neither counter changes.
 - **OB-145.** While the crate is tied, a trait's clause refuses PUSH CRATE. The crate's own clause for the same act would raise a counter, and does not. Once it is untied, the crate's clause raises it.
 - **OB-146.** A condition written out in a clause's `while`, with `not` and `or`: the scales refuse the medal while it is neither silver nor gold, and take it once it is silver.
+
+## What a story's own action says by default
+
+- **OB-147.** MEND names nothing. The game asks in the story's words, "Mend what?", and not in the platform's. Typing CRATE next mends the crate, as it does after the platform's own question.
+- **OB-148.** The far net is in a shut glass case, in sight and out of reach. MEND FAR NET prints the story's line with the net's name. TAKE FAR NET prints the platform's line.
+- **OB-149.** Nothing in the story answers MEND THE CRATE, so the phrase under `no answer` is printed, with the crate's name.
+- **OB-150.** What the headings are not about keeps the platform's words: a thing that is not there (MEND SAIL), a second thing left out (MEND CRATE WITH), and a story verb with no such heading (WEIGH).

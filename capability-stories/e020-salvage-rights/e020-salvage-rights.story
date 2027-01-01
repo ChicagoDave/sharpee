@@ -137,29 +137,38 @@ define action commanding
     tell or order or ask the servant to open the door
   the servant must be visible
   the door must be visible
-  otherwise refuse nobody-obeys
+  default responses
+    no answer:
+      phrase nobody-obeys
 
 define action summoning
   grammar
     tell or order or ask the servant to follow me
     tell or order or ask the servant to come
   the servant must be visible
-  otherwise refuse nobody-obeys
+  default responses
+    no answer:
+      phrase nobody-obeys
 
 define action dismissing
   grammar
     tell or order or ask the servant to wait
     tell or order or ask the servant to stay here
   the servant must be visible
-  otherwise refuse nobody-obeys
+  default responses
+    no answer:
+      phrase nobody-obeys
 
 define action saluting
   grammar
     salute
     salute the officer
   the officer must be visible
-  refuse without officer: salute-nobody
-  otherwise refuse salute-odd
+  default responses
+    nothing named:
+      phrase salute-nobody
+    no answer:
+      phrase salute-odd
 
 define action persuading
   grammar
@@ -167,7 +176,9 @@ define action persuading
     ask the person to stay
     persuade or convince the person to stay
   the person must be visible
-  otherwise refuse cannot-persuade
+  default responses
+    no answer:
+      phrase cannot-persuade
 
 define action offering-a-share
   grammar
@@ -175,7 +186,9 @@ define action offering-a-share
     offer [a] share to the person
     hire the person
   the person must be visible
-  otherwise refuse cannot-hire
+  default responses
+    no answer:
+      phrase cannot-hire
 
 extend action pulling
   grammar

@@ -1955,6 +1955,10 @@ export interface IParseError {
     failedWord?: string;
     /** Which slot failed (directObject, indirectObject) */
     slot?: string;
+    /** The action whose grammar came closest to the input, when one did */
+    action?: string;
+    /** For MISSING_OBJECT and MISSING_INDIRECT: the input named nothing the action asks for */
+    nothingNamed?: boolean;
     /** For SCOPE_VIOLATION: the entity the matcher found in view but the slot's base did not admit (ADR-385 D8) */
     entityId?: string;
     /** For SCOPE_VIOLATION: the base the slot required, which words the message */

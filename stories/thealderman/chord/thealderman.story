@@ -514,8 +514,11 @@ define action accusing
   grammar
     accuse the suspect
   the suspect must be reachable
-  refuse without suspect: accuse-whom
-  otherwise refuse accuse-not-suspect
+  default responses
+    nothing named:
+      phrase accuse-whom
+    no answer:
+      phrase accuse-not-suspect
 
   phrases en-US
     accuse-whom:

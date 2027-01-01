@@ -114,7 +114,8 @@ define action valuing
     const OPENING = `define action prying
   grammar
     pry the item
-  phrase pried
+  on the player prying
+    phrase pried
 
   phrases en-US
     pried:
@@ -125,8 +126,10 @@ define action valuing
     const ir = compileClean(BASE + OPENING);
     expect(() => createStory(ir)).not.toThrow();
     const rogue = structuredClone(ir);
-    rogue.actions.find((a) => a.name === 'prying')!.refusals.push({
-      kind: 'when',
+    const prying = rogue.actions.find((a) => a.name === 'prying')!;
+    prying.onClauses.push({
+      ...prying.onClauses[0],
+      id: `${prying.onClauses[0].id}#2`,
       condition: {
         kind: 'predicate',
         pred: 'is',
@@ -134,7 +137,6 @@ define action valuing
         subject: { kind: 'slot', name: 'item' },
         object: { kind: 'entity', id: 'crate' },
       },
-      phraseKey: 'not-that',
       span: { line: 50, column: 3, endLine: 50, endColumn: 40 },
     });
     expect(() => createStory(rogue)).toThrow(LoadError);

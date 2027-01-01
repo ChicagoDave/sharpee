@@ -231,6 +231,92 @@
       "command": "weigh medal",
       "id": "fshweig2",
       "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mend what?"
+        ],
+        "notContains": [
+          "What do you want to mend?"
+        ]
+      },
+      "command": "mend",
+      "id": "fshmend1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is no mending in the crate."
+        ]
+      },
+      "command": "crate",
+      "id": "fshmend2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can't quite reach the far net."
+        ]
+      },
+      "command": "mend far net",
+      "id": "fshmend3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can't reach the far net."
+        ]
+      },
+      "command": "take far net",
+      "id": "fshmend4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is no mending in the crate."
+        ]
+      },
+      "command": "mend the crate",
+      "id": "fshmend5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can't see any sail here."
+        ]
+      },
+      "command": "mend sail",
+      "id": "fshmend6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mend it where?"
+        ],
+        "notContains": [
+          "Mend what?"
+        ]
+      },
+      "command": "mend crate with",
+      "id": "fshmend7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What do you want to weigh?"
+        ]
+      },
+      "command": "weigh",
+      "id": "fshmend8",
+      "type": "turn"
     }
   ],
   "id": "fshmain1"

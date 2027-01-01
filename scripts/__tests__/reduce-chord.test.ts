@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteRequirements, withoutPositions } from '../reduce-chord.mjs';
+import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteDefaultResponses, rewriteRequirements, withoutPositions } from '../reduce-chord.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
@@ -149,6 +149,40 @@ describe('the rewrite for requirements', () => {
   it('reports a list written in a one-line string inside a test', () => {
     const source = "const line = '    refuse when calm: seized';";
     expect(REWRITES.requirements.inline!(source)).toEqual({ text: source, changed: 0, left: [{ line: 1, text: source }] });
+  });
+});
+
+describe('the rewrite for default responses', () => {
+  const action = (lines: string) => `define action tolling\n  grammar\n    toll\n    toll the target with the hammer\n${lines}  phrase tolls\n`;
+
+  it('makes one block of both lines, where the first of them stood', () => {
+    expect(rewriteDefaultResponses(action('  refuse without target: toll-what\n  the target must be reachable\n  otherwise refuse no-toll\n'))).toEqual({
+      text: action('  default responses\n    nothing named:\n      phrase toll-what\n    no answer:\n      phrase no-toll\n  the target must be reachable\n'),
+      changed: 2,
+      left: [],
+    });
+  });
+
+  it('leaves an action that asks for its second thing by name to a person', () => {
+    const text = action('  refuse without hammer: with-what\n  otherwise refuse no-toll\n');
+    expect(rewriteDefaultResponses(text)).toEqual({ text, changed: 0, left: [{ line: 1, text: 'define action tolling' }] });
+  });
+
+  it('leaves an action with two lines of one kind to a person', () => {
+    const text = action('  refuse without target: one\n  refuse without target: two\n');
+    expect(rewriteDefaultResponses(text)).toEqual({ text, changed: 0, left: [{ line: 1, text: 'define action tolling' }] });
+  });
+
+  it('changes nothing the second time, and nothing outside an action', () => {
+    const once = rewriteDefaultResponses(action('  otherwise refuse no-toll\n')).text;
+    expect(rewriteDefaultResponses(once)).toEqual({ text: once, changed: 0, left: [] });
+    const prose = 'create the bell\n  a thing\n\n  otherwise refuse no-toll\n';
+    expect(rewriteDefaultResponses(prose)).toEqual({ text: prose, changed: 0, left: [] });
+  });
+
+  it('reports a line written in a one-line string inside a test', () => {
+    const source = "const line = '  otherwise refuse no-toll\\n';";
+    expect(REWRITES['default-responses'].inline!(source)).toEqual({ text: source, changed: 0, left: [{ line: 1, text: source }] });
   });
 });
 

@@ -8,7 +8,7 @@
  * ordinal block, a `select cycling`, a `, once` clause with a `while`
  * guard, a `when <timer> expires` clause, a `when <entity> moves` clause, a
  * topic row, a greetings row (the `surface` fallback), a `define action`
- * with a `must`, a `refuse without` and a `refuse when`, a machine with two
+ * with a line for `nothing named` and two clauses, a machine with two
  * transitions, a sequence with an `at turn` and a `becomes` step, a timer
  * with a `meanwhile`, a story-level every-turn clause, and the start block
  * — and a trait composed by two entities. The branch total is asserted
@@ -75,8 +75,11 @@ define action pruning
   grammar
     prune the target
   the target must be reachable
-  refuse without target: nope
-  otherwise refuse nope
+  default responses
+    nothing named:
+      phrase nope
+    no answer:
+      phrase nope
 
   on the player pruning while not the player holds the shears
     refuse need-shears
@@ -201,7 +204,7 @@ before the game starts
  *   story `on every turn`                                   1
  *   trait `prunable` on the vine: refused + 3 arms           4
  *   trait `prunable` on the rose: refused + 3 arms           4
- *   action `pruning`: without + two refused        3
+ *   action `pruning`: nothing named + two refused        3
  *   timer `bell` meanwhile                                  1
  *   machine: shut→open, open→shut                           2
  *   sequence: at turn 14, becomes                           2
@@ -387,10 +390,10 @@ describe('clause kinds beyond `on`', () => {
     expect(clause.effects.map((e) => e.kind)).toEqual(['change']);
   });
 
-  it('a `define action` yields a `without` leaf per missing slot, then its clauses in source order, each with the ones above it not holding', () => {
+  it('a `define action` yields a leaf for `nothing named`, then its clauses in source order, each with the ones above it not holding', () => {
     const action = of('action');
     expect(action.map((b) => b.leaf)).toEqual([
-      { kind: 'refused', guard: 'without', phraseKey: 'nope', slot: 'target' },
+      { kind: 'refused', guard: 'nothing-named', phraseKey: 'nope' },
       { kind: 'refused', guard: 'while', phraseKey: 'need-shears' },
       { kind: 'refused', guard: 'while', phraseKey: 'clank' },
     ]);

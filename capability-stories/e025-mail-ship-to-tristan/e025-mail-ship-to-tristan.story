@@ -140,7 +140,9 @@ define action ordering
     send or order the crewman to [the] jib sheet
     tell the crewman to go forward or fore
   the crewman must be visible
-  otherwise refuse not-crew
+  default responses
+    no answer:
+      phrase not-crew
 
 define trait deckhand
   on the player ordering while it is in the Foredeck
@@ -654,7 +656,9 @@ define action weighing
     weigh the target on [the] scale
     put the target on [the] scale or scales
   the target must be reachable
-  otherwise refuse too-big-for-the-scale
+  default responses
+    no answer:
+      phrase too-big-for-the-scale
 
 create a registered pouch aka pouch
   a container, singular, openable, starts closed
@@ -762,7 +766,9 @@ define action jettisoning
     throw or toss or drop the item overboard
     throw or toss or drop the item in or into [the] sea
   the item must be held
-  otherwise refuse keep-that
+  default responses
+    no answer:
+      phrase keep-that
 
   on the player jettisoning while the player is not in the Deck
     refuse not-on-deck

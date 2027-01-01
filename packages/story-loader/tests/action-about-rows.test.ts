@@ -32,7 +32,9 @@ define action praying
     phrase prayed-harvest
   about "the dead":
     refuse silent-dead
-  otherwise refuse unheard
+  default responses
+    no answer:
+      phrase unheard
 
   phrases en-US
     prayed-altar:

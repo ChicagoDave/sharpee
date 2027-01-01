@@ -17,7 +17,9 @@ define action rousing
     wake up the sleeper
     wake the sleeper up
   the sleeper must be reachable
-  otherwise refuse not-asleep
+  default responses
+    no answer:
+      phrase not-asleep
 
 ## Thon is a real pronoun, coined in the 1850s and in the dictionary by 1934.
 

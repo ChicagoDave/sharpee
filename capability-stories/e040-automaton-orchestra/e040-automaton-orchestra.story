@@ -92,7 +92,9 @@ define action coupling
     couple or recouple or engage the target
     couple up the target
   the target must be reachable
-  otherwise refuse cannot-couple
+  default responses
+    no answer:
+      phrase cannot-couple
 
 remove from action tying
   attach the item to the target
@@ -103,7 +105,9 @@ define action fitting
     fit or fix or attach the part to or on or in or into the machine
   the machine must be reachable
   the part must be held
-  otherwise refuse does-not-fit
+  default responses
+    no answer:
+      phrase does-not-fit
 
 create the Orchestra Pit aka pit
   a room
@@ -508,7 +512,9 @@ define action sounding
   grammar
     sound or blow or play or test the target
   the target must be reachable
-  otherwise refuse makes-no-note
+  default responses
+    no answer:
+      phrase makes-no-note
 
 create a pipe chest aka chest, collars, collar, buttons, button, pipes, organ
   a thing, singular, scenery
@@ -895,7 +901,9 @@ define action winding
     wind or rewind the target
   the tool is an instrument
   the target must be reachable
-  otherwise refuse cannot-wind
+  default responses
+    no answer:
+      phrase cannot-wind
 
 create a mainspring aka spring, coil, peg, hub, cage, ratchet
   a thing, singular, scenery, windable
@@ -1164,28 +1172,36 @@ define action flattering
     appeal to the person
     plead with the person
   the person must be reachable
-  otherwise refuse nobody-to-flatter
+  default responses
+    no answer:
+      phrase nobody-to-flatter
 
 define action demanding
   grammar
     demand the item from the person
     demand the item
   the person must be reachable
-  otherwise refuse demand-nothing
+  default responses
+    no answer:
+      phrase demand-nothing
 
 define action apologising
   grammar
     apologise or apologize to the person
     say sorry to the person
   the person must be reachable
-  otherwise refuse nobody-to-flatter
+  default responses
+    no answer:
+      phrase nobody-to-flatter
 
 define action threatening
   grammar
     threaten or scold or shout at the person
     threaten or scold the person
   the person must be reachable
-  otherwise refuse nobody-to-threaten
+  default responses
+    no answer:
+      phrase nobody-to-threaten
 
 define trait vain-about-the-hall
   on the player flattering

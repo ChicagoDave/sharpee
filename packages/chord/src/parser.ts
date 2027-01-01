@@ -27,7 +27,8 @@ import { expandCommands, lowerParts } from './patterns.js';
 import {
   ActStmt,
   ActionPattern,
-  ActionRefusal,
+  DefaultResponse,
+  DefaultResponseCase,
   AwardStmt,
   BlockedExitDecl,
   DeadlyExitDecl,
@@ -213,6 +214,10 @@ import { levenshtein } from './edit-distance.js';
 import { lex, Line, Token } from './lexer.js';
 import { proseLine, recordProseRuns, type ProseLine, type ProseRun } from './prose-brackets.js';
 import { mergeSpans, Span, spanOf } from './span.js';
+
+/** The headings of `default responses`, as the cases they become. */
+const DEFAULT_RESPONSE_CASES: readonly DefaultResponseCase[] = ['nothing-named', 'out-of-reach', 'no-answer'];
+const DEFAULT_RESPONSE_HEADINGS = DEFAULT_RESPONSE_CASES.map((one) => `\`${one.replace(/-/g, ' ')}:\``).join(', ');
 
 const ARTICLES = new Set(['the', 'a', 'an', 'some']);
 /** ADR-423 change 4: the lines that open a section naming one room to a line. */
@@ -6553,8 +6558,7 @@ class Parser {
     const slotTypes: SlotTypeDecl[] = [];
     const directions: DirectionEntry[] = [];
     const onClauses: OnClause[] = [];
-    const refusals: ActionRefusal[] = [];
-    let otherwise: DefineAction['otherwise'] = null;
+    const defaultResponses: DefaultResponse[] = [];
     const topics: TopicRow[] = [];
     const scores: ScoreDecl[] = [];
     let phrases: DefinePhrases | null = null;
@@ -6618,19 +6622,25 @@ class Parser {
         continue;
       } else if (word === 'refuse' && line.tokens[1]?.text === 'without') {
         this.pos++;
-        const r = this.parseActionRefusal(line);
-        if (r) refusals.push(r);
+        this.diagnostics.error('parse.removed-refuse-without', removedFormMessage('parse.removed-refuse-without'), lineSpan(line));
       } else if (word === 'otherwise') {
         this.pos++;
-        const oc = new Cursor(line.tokens, line);
-        oc.next();
-        if (!oc.matchWord('refuse')) {
-          this.diagnostics.error('parse.action-otherwise', 'Expected `otherwise refuse <phrase-key>`.', lineSpan(line));
-        } else {
-          const name = this.readLabelName(oc); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-          if (name) otherwise = { phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
-          else this.diagnostics.error('parse.action-otherwise', 'Expected a phrase key after `otherwise refuse`.', oc.restSpan());
+        this.diagnostics.error('parse.removed-otherwise-refuse', removedFormMessage('parse.removed-otherwise-refuse'), lineSpan(line));
+      } else if (word === 'default' && line.tokens[1]?.text === 'responses') {
+        this.pos++;
+        for (const response of this.parseDefaultResponses(line)) {
+          if (defaultResponses.some((one) => one.case === response.case)) {
+            this.diagnostics.error(
+              'parse.default-response-twice',
+              `\`${response.case.replace(/-/g, ' ')}:\` is written twice. An action says one line for each case.`,
+              response.span,
+            );
+            continue;
+          }
+          defaultResponses.push(response);
+          span = mergeSpans(span, response.span);
         }
+        continue;
       } else if (word === 'phrases') {
         this.pos++;
         phrases = this.parsePhrasesBlock(line, 1);
@@ -6650,7 +6660,7 @@ class Parser {
       span = mergeSpans(span, lineSpan(line));
     }
 
-    return { patterns, constraints, greedy, slotTypes, directions, refusals, onClauses, otherwise, topics, scores, phrases, body, span };
+    return { patterns, constraints, greedy, slotTypes, directions, defaultResponses, onClauses, topics, scores, phrases, body, span };
   }
 
   /**
@@ -6977,19 +6987,72 @@ class Parser {
     return { slot: slot.text, requirement: req.text, span: lineSpan(line) };
   }
 
-  /** `refuse without <slot>: <key>` */
-  private parseActionRefusal(line: Line): ActionRefusal | null {
-    const c = new Cursor(line.tokens, line);
-    c.next(); // refuse
-    c.next(); // without
-    const slot = c.next();
-    const colon = c.next();
-    const name = slot?.kind === 'word' && colon?.kind === 'colon' ? this.readLabelName(c) : null; // label-key = single WORD (ADR-254)
-    if (!slot || !name) {
-      this.diagnostics.error('parse.action-refusal', 'Expected `refuse without <slot>: <phrase-key>`.', lineSpan(line));
+  /**
+   * A `default responses` block (ADR-423 change 9): the headings `nothing
+   * named:`, `out of reach:` and `no answer:`, each with `phrase <name>` or
+   * plain text under it. The caller has consumed the head line.
+   */
+  private parseDefaultResponses(headLine: Line): DefaultResponse[] {
+    const responses: DefaultResponse[] = [];
+    let headings = 0;
+    if (headLine.tokens.length > 2) {
+      this.diagnostics.error('parse.default-responses', 'Nothing follows `default responses` on its line.', lineSpan(headLine));
+    }
+    while (this.pos < this.lines.length && this.lines[this.pos].indent > headLine.indent) {
+      const line = this.lines[this.pos];
+      if (looksLikeComment(line)) {
+        this.skipCommentInsideBlock(line);
+        continue;
+      }
+      this.pos++;
+      headings++;
+      const response = this.parseDefaultResponse(line);
+      if (response) responses.push(response);
+      // What the heading did not take is reported on its first line, once.
+      const extra = this.lines[this.pos];
+      if (extra && extra.indent > line.indent) {
+        if (response) {
+          this.diagnostics.error('parse.default-response-text', 'One phrase or one text stands under a heading of `default responses`.', lineSpan(extra));
+        }
+        while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent) this.pos++;
+      }
+    }
+    // A heading that was wrong has been reported already.
+    if (headings === 0) {
+      this.diagnostics.error('parse.default-responses', `\`default responses\` holds the headings ${DEFAULT_RESPONSE_HEADINGS}, each with a phrase or a text under it.`, lineSpan(headLine));
+    }
+    return responses;
+  }
+
+  /** One heading and what stands under it. Null after reporting. */
+  private parseDefaultResponse(line: Line): DefaultResponse | null {
+    const words = line.tokens.filter((t) => t.kind === 'word').map((t) => t.text).join('-');
+    const heading = DEFAULT_RESPONSE_CASES.find((one) => one === words);
+    const colonLast = line.tokens.at(-1)?.kind === 'colon' && line.tokens.length === line.tokens.filter((t) => t.kind === 'word').length + 1;
+    if (!heading || !colonLast) {
+      this.diagnostics.error('parse.default-response-heading', `Expected one of the headings ${DEFAULT_RESPONSE_HEADINGS}, alone on its line.`, lineSpan(line));
       return null;
     }
-    return { kind: 'without', slot: slot.text, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
+    const under = this.lines[this.pos];
+    if (!under || under.indent <= line.indent) {
+      this.diagnostics.error('parse.default-response-text', `Nothing stands under \`${heading.replace(/-/g, ' ')}:\`. Write \`phrase <name>\` or the text itself.`, lineSpan(line));
+      return null;
+    }
+    // A line that opens with `phrase` names one, as it does in a clause;
+    // anything else is the text itself.
+    if (firstWord(under) === 'phrase') {
+      this.pos++;
+      const c = new Cursor(under.tokens, under);
+      c.next(); // phrase
+      const name = this.readLabelName(c);
+      if (name && c.atEnd()) {
+        return { case: heading, phrase: { key: name.key, nameSpan: name.span }, inlineText: null, span: mergeSpans(lineSpan(line), lineSpan(under)) };
+      }
+      this.diagnostics.error('parse.default-response-text', 'A default response is a phrase by its name alone. A reply that holds only sometimes is a clause with a `while`.', lineSpan(under));
+      return null;
+    }
+    const inlineText = this.parseProseParagraph(line.indent + 1, line.indent);
+    return { case: heading, phrase: null, inlineText, span: mergeSpans(lineSpan(line), inlineText.span) };
   }
 
   /** `define sequence <name>` … steps — timeline (§2.5/§3.3). */

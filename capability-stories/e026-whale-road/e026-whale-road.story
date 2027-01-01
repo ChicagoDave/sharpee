@@ -516,7 +516,9 @@ define action cooking
   grammar
     cook or boil or simmer the target
   the target must be reachable
-  otherwise refuse not-for-cooking
+  default responses
+    no answer:
+      phrase not-for-cooking
 
 define trait ingredient
   on the player cooking
@@ -604,7 +606,9 @@ define action loosing
     let the target go
     let go of the target
   the target must be reachable
-  otherwise refuse not-to-loose
+  default responses
+    no answer:
+      phrase not-to-loose
 
 create a wicker cage aka cage
   a container, singular, scenery, transparent
@@ -863,7 +867,9 @@ define action blowing
     blow the target
     sound the target
   the target must be reachable
-  otherwise refuse cannot-blow
+  default responses
+    no answer:
+      phrase cannot-blow
 
 define trait blowable
   on the player blowing while the player is not in the Council Stone
@@ -1045,7 +1051,9 @@ define action pointing
     point out the target
     point the target out
   the target must be visible
-  otherwise refuse nothing-to-point-at
+  default responses
+    no answer:
+      phrase nothing-to-point-at
 
 define trait cloudbank
   states: looming, parted

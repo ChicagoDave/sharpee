@@ -30,7 +30,7 @@ describe('zoo-actions.story (design.md §3.4 + ownership package)', () => {
   const ast = parsedClean('zoo-actions.story');
   const decls = ast.declarations;
 
-  it('parses define action with grammar, constraint, refusals, otherwise, phrases', () => {
+  it('parses define action with grammar, constraint, default responses, phrases', () => {
     const petting = decls.find((d): d is DefineAction => d.kind === 'define-action' && d.name === 'petting')!;
     expect(petting.patterns).toHaveLength(2);
     expect(petting.patterns[0].parts).toMatchObject([
@@ -38,8 +38,10 @@ describe('zoo-actions.story (design.md §3.4 + ownership package)', () => {
       { kind: 'slot', word: 'animal' },
     ]);
     expect(petting.constraints).toMatchObject([{ slot: 'animal', requirement: 'reachable' }]);
-    expect(petting.refusals).toMatchObject([{ kind: 'without', slot: 'animal', phraseKey: 'pet-what' }]);
-    expect(petting.otherwise).toMatchObject({ phraseKey: 'cant-pet' });
+    expect(petting.defaultResponses).toMatchObject([
+      { case: 'nothing-named', phrase: { key: 'pet-what' }, inlineText: null },
+      { case: 'no-answer', phrase: { key: 'cant-pet' }, inlineText: null },
+    ]);
     expect(petting.phrases?.entries.map((e) => e.key)).toEqual(['pet-what', 'cant-pet']);
   });
 
@@ -238,10 +240,10 @@ describe('malformed Phase B fixtures — one mistake, one diagnostic', () => {
     expect(errors.some((e) => e.message.includes('define sequence'))).toBe(true);
   });
 
-  it('action refusal missing its colon', () => {
-    const result = parse(fixture('malformed/action-bad-refusal.story'));
+  it('a heading of `default responses` that is none of the three', () => {
+    const result = parse(fixture('malformed/action-bad-default-response.story'));
     const errors = result.diagnostics.filter((d) => d.severity === 'error');
-    expect(errors.some((e) => e.code === 'parse.action-refusal' && e.span.line === 11)).toBe(true);
+    expect(errors.some((e) => e.code === 'parse.default-response-heading' && e.span.line === 12)).toBe(true);
   });
 });
 

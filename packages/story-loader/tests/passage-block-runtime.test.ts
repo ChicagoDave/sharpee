@@ -125,7 +125,9 @@ define action shooting
     shoot the target
     shoot [the] arrow at the target
   the target must be visible
-  refuse without target: shoot-what
+  default responses
+    nothing named:
+      phrase shoot-what
   phrase loosed
 
   phrases en-US

@@ -506,6 +506,66 @@ export function rewriteRequirements(text) {
   return { text: out.join('\n'), changed, left };
 }
 
+// ---- default responses (change 9)
+
+const WITHOUT = /^\s+refuse without ([\w-]+): *([\w-]+)\s*$/;
+const OTHERWISE = /^\s+otherwise refuse ([\w-]+)\s*$/;
+
+/**
+ * Turn the `refuse without` and `otherwise refuse` lines of each action into
+ * one `default responses` block, which stands where the first of them stood.
+ * An action that is asked for two things by name is left for a person, since
+ * `nothing named` is about the first thing only.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteDefaultResponses(text) {
+  const lines = text.split('\n');
+  const left = [];
+  const out = [];
+  let changed = 0;
+  const indentOf = (line) => line.match(/^[ \t]*/)[0].length;
+  for (let at = 0; at < lines.length; at++) {
+    const head = lines[at].match(/^(\s*)define action ([\w-]+)/);
+    if (!head) { out.push(lines[at]); continue; }
+    let end = at + 1;
+    while (end < lines.length && (lines[end].trim() === '' || indentOf(lines[end]) > head[1].length)) end++;
+    const block = lines.slice(at, end);
+    const without = block.filter((line) => WITHOUT.test(line));
+    const otherwise = block.filter((line) => OTHERWISE.test(line));
+    at = end - 1;
+    if (!without.length && !otherwise.length) { out.push(...block); continue; }
+    // The first thing asked for: the first slot of the first pattern that has one.
+    const first = block.slice(block.findIndex((line) => /^\s+grammar\s*$/.test(line)) + 1).join('\n').match(/(?<!\[)\bthe ([\w-]+)/)?.[1];
+    if (without.length > 1 || otherwise.length > 1 || (without.length && without[0].match(WITHOUT)[1] !== first)) {
+      left.push({ line: at + 1 - block.length + 1, text: block[0].trim() });
+      out.push(...block);
+      continue;
+    }
+    const pad = ' '.repeat(indentOf([...without, ...otherwise][0]));
+    const made = [`${pad}default responses`];
+    if (without.length) made.push(`${pad}  nothing named:`, `${pad}    phrase ${without[0].match(WITHOUT)[2]}`);
+    if (otherwise.length) made.push(`${pad}  no answer:`, `${pad}    phrase ${otherwise[0].match(OTHERWISE)[1]}`);
+    let placed = false;
+    for (const line of block) {
+      if (!WITHOUT.test(line) && !OTHERWISE.test(line)) { out.push(line); continue; }
+      changed++;
+      if (!placed) out.push(...made);
+      placed = true;
+    }
+  }
+  return { text: out.join('\n'), changed, left };
+}
+
+/** The same for a test's source, where a line that was not read as part of a block is left for a person. */
+function rewriteInlineDefaultResponses(text) {
+  const done = rewriteDefaultResponses(text);
+  done.text.split('\n').forEach((line, index) => {
+    if (/\brefuse without [\w-]+:|\botherwise refuse [\w-]/.test(line)) done.left.push({ line: index + 1, text: line.trim().slice(0, 140) });
+  });
+  return done;
+}
+
 /** The same for a test's source, where a list written inside one-line strings is left for a person. */
 function rewriteInlineRequirements(text) {
   const done = rewriteRequirements(text);
@@ -535,6 +595,11 @@ export const REWRITES = {
     chord: rewriteRequirements,
     guide: (text) => rewriteFences(text, rewriteRequirements),
     inline: rewriteInlineRequirements,
+  },
+  'default-responses': {
+    chord: rewriteDefaultResponses,
+    guide: (text) => rewriteFences(text, rewriteDefaultResponses),
+    inline: rewriteInlineDefaultResponses,
   },
 };
 

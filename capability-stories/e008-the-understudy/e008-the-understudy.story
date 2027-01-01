@@ -198,7 +198,9 @@ define action comparing
     hold the item against the target
   the item must be reachable
   the target must be reachable
-  otherwise refuse nothing-alike
+  default responses
+    no answer:
+      phrase nothing-alike
 
 define action rinsing
   grammar
@@ -207,7 +209,9 @@ define action rinsing
     rinse the target in or under [the] sink or tap
     wash the target in or under [the] sink or tap
   the target must be reachable
-  otherwise refuse not-washday
+  default responses
+    no answer:
+      phrase not-washday
 
 define action filling
   grammar
@@ -216,25 +220,33 @@ define action filling
     pour the source into or in the target
   the target must be reachable
   the source must be reachable
-  otherwise refuse wont-hold-drink
+  default responses
+    no answer:
+      phrase wont-hold-drink
 
 define action flattering
   grammar
     flatter or praise or compliment or admire the target
   the target must be visible
-  otherwise refuse flattery-wasted
+  default responses
+    no answer:
+      phrase flattery-wasted
 
 define action comforting
   grammar
     comfort or reassure or console or calm the target
   the target must be visible
-  otherwise refuse comfort-wasted
+  default responses
+    no answer:
+      phrase comfort-wasted
 
 define action threatening
   grammar
     threaten or bully or browbeat the target
   the target must be visible
-  otherwise refuse threat-wasted
+  default responses
+    no answer:
+      phrase threat-wasted
 
 define action toasting
   grammar
@@ -242,13 +254,17 @@ define action toasting
     propose [a] toast to the honoree
     drink to the honoree
   the honoree must be remembered
-  otherwise refuse wrong-toast
+  default responses
+    no answer:
+      phrase wrong-toast
 
 define action rattling
   grammar
     shake or rattle or ring the target
   the target must be reachable
-  otherwise refuse makes-no-noise
+  default responses
+    no answer:
+      phrase makes-no-noise
 
 ## Naming somebody is done to Mr Pomfret, and he answers from the cue board.
 

@@ -2451,10 +2451,19 @@ export {};
  * Resolves entities and checks preconditions
  */
 import type { ISystemEvent, IGenericEventSource, Result } from '@sharpee/core';
+import type { Phrase } from '@sharpee/if-domain';
 import type { IParsedCommand, INounPhrase, IValidatedObjectReference, IValidationError, WorldModel } from '@sharpee/world-model';
 import type { ValidatedCommand } from './types.js';
 import { ActionRegistry } from '../actions/registry.js';
 import { ScopeResolver, ScopeLevel } from '../scope/types.js';
+/**
+ * One line an action says in place of a standing one: the full message id, and
+ * the values its text reads.
+ */
+export interface ActionLine {
+    messageId: string;
+    params: Record<string, Phrase | string | number | boolean>;
+}
 /**
  * Action metadata interface for declaring requirements
  */
@@ -2478,6 +2487,21 @@ export interface ActionMetadata {
      * take, in place of the standing "You can't see any such thing."
      */
     notFoundMessage?: string;
+    /**
+     * The action's own line for a command that names nothing the action asks
+     * for, in place of the parser's question. The command is held
+     * for an answer as it is with the parser's own.
+     */
+    nothingNamed?: (world: WorldModel) => ActionLine;
+    /**
+     * The action's own line for a thing the actor sees and cannot reach, in
+     * place of the standing "You can't reach …". Returns undefined for a slot
+     * the action has no line for.
+     * @param world the world the command was typed in
+     * @param slot the grammar slot that refused the thing
+     * @param entityId the thing
+     */
+    outOfReach?: (world: WorldModel, slot: string, entityId: string) => ActionLine | undefined;
     /**
      * The entities this action's topic may name beyond what the actor sees
      * (alignment finding F5): setting-course's destinations and landmarks,

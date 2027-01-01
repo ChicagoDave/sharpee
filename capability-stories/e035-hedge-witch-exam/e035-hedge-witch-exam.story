@@ -725,7 +725,9 @@ define action stirring
     stir the target
     stir the target with [the] spoon
   the target must be reachable
-  otherwise refuse cannot-stir
+  default responses
+    no answer:
+      phrase cannot-stir
 
   on the player stirring while not the player has the wooden spoon
     refuse need-a-spoon
@@ -829,7 +831,9 @@ define action filling
     fill the target from [the] pot
     fill the target with [the] cure
   the target must be reachable
-  otherwise refuse cannot-fill
+  default responses
+    no answer:
+      phrase cannot-fill
 
 define trait fillable
   on the player filling while the pot is not here

@@ -199,7 +199,9 @@ define action shifting
     use [the] [belt] pole on the target
     shift the target with [the] [belt] pole
   the target must be reachable
-  otherwise refuse cannot-shift
+  default responses
+    no answer:
+      phrase cannot-shift
 
 define action comparing
   grammar
@@ -228,19 +230,25 @@ define action accusing
   grammar
     accuse or blame the target
   the target must be reachable
-  otherwise refuse accuse-nobody
+  default responses
+    no answer:
+      phrase accuse-nobody
 
 define action using
   grammar
     use the target
   the target must be reachable
-  otherwise refuse use-how
+  default responses
+    no answer:
+      phrase use-how
 
 define action rescuing
   grammar
     rescue or save or help or free the target
   the target must be reachable
-  otherwise refuse needs-no-help
+  default responses
+    no answer:
+      phrase needs-no-help
 
 ## ---- The village ----
 

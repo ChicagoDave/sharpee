@@ -118,7 +118,9 @@ define action halving
     give [a] half [powder] to the target
     measure [a] half [powder] for the target
   the target must be reachable
-  otherwise refuse not-a-patient
+  default responses
+    no answer:
+      phrase not-a-patient
 
   on the player halving while not the player has the morphia packet
     refuse no-morphia
@@ -137,7 +139,9 @@ define action wholing
     give [a] whole [powder] to the target
     measure [a] whole [powder] for the target
   the target must be reachable
-  otherwise refuse not-a-patient
+  default responses
+    no answer:
+      phrase not-a-patient
 
   on the player wholing while not the player has the morphia packet
     refuse no-morphia
@@ -1123,7 +1127,9 @@ define action accusing
     accuse the target
     call the target [a] liar
   the target must be reachable
-  otherwise refuse no-accusing
+  default responses
+    no answer:
+      phrase no-accusing
 
 define action filling
   grammar
@@ -1131,7 +1137,9 @@ define action filling
     fill the target from [the] well
     fill the target with water
   the target must be held
-  otherwise refuse no-filling
+  default responses
+    no answer:
+      phrase no-filling
 
   on the player filling while the player is not in the Wagon Yard
     refuse no-water-here
@@ -1152,7 +1160,9 @@ define action boiling
     boil the target
     boil the target on [the] stove
   the target must be reachable
-  otherwise refuse no-boiling
+  default responses
+    no answer:
+      phrase no-boiling
 
   on the player boiling while the player is not in the Vestry
     refuse no-stove-here
@@ -1177,7 +1187,9 @@ define action pouring
     pour the target
     pour the target into [the] mug
   the target must be reachable
-  otherwise refuse no-pouring
+  default responses
+    no answer:
+      phrase no-pouring
 
 define trait pourable
   on the player pouring while the kettle is dry
@@ -1203,7 +1215,9 @@ define action straining
     strain the target through [the] lint
     strain the target into [the] mug
   the target must be reachable
-  otherwise refuse no-straining
+  default responses
+    no answer:
+      phrase no-straining
 
   on the player straining while not the player has the square of lint
     refuse no-lint
@@ -1296,21 +1310,27 @@ define action flattering
     praise the target
     compliment the target
   the target must be reachable
-  otherwise refuse no-flattery
+  default responses
+    no answer:
+      phrase no-flattery
 
 define action insulting
   grammar
     insult the target
     scold the target
   the target must be reachable
-  otherwise refuse no-insults
+  default responses
+    no answer:
+      phrase no-insults
 
 define action apologizing
   grammar
     apologize to the target
     apologise to the target
   the target must be reachable
-  otherwise refuse no-apology
+  default responses
+    no answer:
+      phrase no-apology
 
 define trait face-keeping
   on the player flattering

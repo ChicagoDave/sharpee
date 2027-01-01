@@ -502,7 +502,9 @@ define action feeding
   grammar
     feed the creature
   the creature must be reachable
-  otherwise refuse not-feedable
+  default responses
+    no answer:
+      phrase not-feedable
 
   phrases en-US
     not-feedable:
@@ -539,7 +541,9 @@ define action pruning
     prune the target
     trim the target
   the target must be reachable
-  otherwise refuse cannot-prune
+  default responses
+    no answer:
+      phrase cannot-prune
 
   phrases en-US
     cannot-prune:
@@ -550,7 +554,9 @@ define action winding
     wind the target
     wind up the target
   the target must be reachable
-  otherwise refuse cannot-wind
+  default responses
+    no answer:
+      phrase cannot-wind
 
   phrases en-US
     cannot-wind:

@@ -20,7 +20,7 @@ const warningsOf = (source: string) =>
 
 describe('one slot production: `the <name>` (ADR-267 D1/D15)', () => {
   it('define action: `the <name>` in a grammar line is a slot in the IR', () => {
-    const source = `${HEADER}define action petting\n  grammar\n    pet the animal\n  otherwise refuse cant-pet\n\n  phrases en-US\n    cant-pet:\n      No.\n\n${WORLD}`;
+    const source = `${HEADER}define action petting\n  grammar\n    pet the animal\n  default responses\n    no answer:\n      phrase cant-pet\n\n  phrases en-US\n    cant-pet:\n      No.\n\n${WORLD}`;
     const result = compile(source);
     expect(errorsOf(source)).toEqual([]);
     const action = result.ir!.actions.find((a) => a.name === 'petting')!;
@@ -47,7 +47,7 @@ describe('one slot production: `the <name>` (ADR-267 D1/D15)', () => {
 
   it('rejects the removed `:word` grammar-line spelling with the `the <name>` fix-it', () => {
     const errors = errorsOf(
-      `${HEADER}define action petting\n  grammar\n    pet :animal\n  otherwise refuse cant-pet\n\n  phrases en-US\n    cant-pet:\n      No.\n\n${WORLD}`,
+      `${HEADER}define action petting\n  grammar\n    pet :animal\n  default responses\n    no answer:\n      phrase cant-pet\n\n  phrases en-US\n    cant-pet:\n      No.\n\n${WORLD}`,
     );
     const err = errors.find((e) => e.code === 'parse.removed-slot-spelling');
     expect(err, errors.map((e) => `${e.code} ${e.message}`).join(' | ')).toBeDefined();
@@ -57,7 +57,7 @@ describe('one slot production: `the <name>` (ADR-267 D1/D15)', () => {
 
   it('rejects a dangling `the` at the end of a grammar line, by name', () => {
     const errors = errorsOf(
-      `${HEADER}define action petting\n  grammar\n    pet the\n  otherwise refuse cant-pet\n\n  phrases en-US\n    cant-pet:\n      No.\n\n${WORLD}`,
+      `${HEADER}define action petting\n  grammar\n    pet the\n  default responses\n    no answer:\n      phrase cant-pet\n\n  phrases en-US\n    cant-pet:\n      No.\n\n${WORLD}`,
     );
     expect(errors.some((e) => e.code === 'parse.action-slot')).toBe(true);
   });
@@ -67,7 +67,7 @@ describe('analysis.slot-shadows-entity (ADR-267 D2)', () => {
   // A body statement referencing `the animal` where `animal` is both the
   // action's slot and an entity's name: the slot wins (unchanged), and the
   // collision now warns instead of staying silent.
-  const shadowStory = `${HEADER}define action petting\n  grammar\n    pet the animal\n  move the animal to the Barn\n  otherwise refuse cant-pet\n\n  phrases en-US\n    cant-pet:\n      No.\n\ncreate an animal
+  const shadowStory = `${HEADER}define action petting\n  grammar\n    pet the animal\n  move the animal to the Barn\n  default responses\n    no answer:\n      phrase cant-pet\n\n  phrases en-US\n    cant-pet:\n      No.\n\ncreate an animal
   a thing, singular\n  in the Barn\n\n  An animal.\n\n${WORLD}`;
 
   it('warns on the collision, naming both the slot and the shadowed entity', () => {
@@ -88,7 +88,7 @@ describe('analysis.slot-shadows-entity (ADR-267 D2)', () => {
   });
 
   it('stays silent when no entity shares the slot name', () => {
-    const clean = `${HEADER}define action petting\n  grammar\n    pet the animal\n  move the animal to the Barn\n  otherwise refuse cant-pet\n\n  phrases en-US\n    cant-pet:\n      No.\n\n${WORLD}`;
+    const clean = `${HEADER}define action petting\n  grammar\n    pet the animal\n  move the animal to the Barn\n  default responses\n    no answer:\n      phrase cant-pet\n\n  phrases en-US\n    cant-pet:\n      No.\n\n${WORLD}`;
     expect(warningsOf(clean).filter((w) => w.code === 'analysis.slot-shadows-entity')).toEqual([]);
   });
 });

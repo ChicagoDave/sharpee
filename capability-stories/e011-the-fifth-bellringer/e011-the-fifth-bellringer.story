@@ -526,7 +526,9 @@ define action leaning
     put the item against [the] frame
     set up the item
   the item must be reachable
-  otherwise refuse leans-badly
+  default responses
+    no answer:
+      phrase leans-badly
 
 define trait leanable
   on the player leaning while the player is not in the Bell Frame
@@ -1019,14 +1021,18 @@ define action mocking
     mock or tease or taunt the target
     laugh at the target
   the target must be reachable
-  otherwise refuse mock-nobody
+  default responses
+    no answer:
+      phrase mock-nobody
 
 define action apologising
   grammar
     apologise or apologize to the target
     say sorry to the target
   the target must be reachable
-  otherwise refuse nothing-to-mend
+  default responses
+    no answer:
+      phrase nothing-to-mend
 
 define trait thin-skinned
   on the player mocking
@@ -1143,7 +1149,9 @@ define action accusing
   grammar
     accuse the suspect
   the suspect must be remembered
-  otherwise refuse accuse-nobody
+  default responses
+    no answer:
+      phrase accuse-nobody
 
   on the player accusing while the player is not in the Lychgate
     refuse nobody-to-tell

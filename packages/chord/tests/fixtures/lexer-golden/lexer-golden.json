@@ -25308,56 +25308,26 @@
     {
       "lineNo": 226,
       "indent": 2,
-      "raw": "  refuse without animal: pet-what",
+      "raw": "  default responses",
       "tokens": [
         {
           "kind": "word",
-          "text": "refuse",
+          "text": "default",
           "span": {
             "line": 226,
             "column": 3,
             "endLine": 226,
-            "endColumn": 9
+            "endColumn": 10
           }
         },
         {
           "kind": "word",
-          "text": "without",
+          "text": "responses",
           "span": {
             "line": 226,
-            "column": 10,
+            "column": 11,
             "endLine": 226,
-            "endColumn": 17
-          }
-        },
-        {
-          "kind": "word",
-          "text": "animal",
-          "span": {
-            "line": 226,
-            "column": 18,
-            "endLine": 226,
-            "endColumn": 24
-          }
-        },
-        {
-          "kind": "colon",
-          "text": ":",
-          "span": {
-            "line": 226,
-            "column": 24,
-            "endLine": 226,
-            "endColumn": 25
-          }
-        },
-        {
-          "kind": "word",
-          "text": "pet-what",
-          "span": {
-            "line": 226,
-            "column": 26,
-            "endLine": 226,
-            "endColumn": 34
+            "endColumn": 20
           }
         }
       ],
@@ -25366,37 +25336,37 @@
     },
     {
       "lineNo": 227,
-      "indent": 2,
-      "raw": "  otherwise refuse cant-pet",
+      "indent": 4,
+      "raw": "    nothing named:",
       "tokens": [
         {
           "kind": "word",
-          "text": "otherwise",
+          "text": "nothing",
           "span": {
             "line": 227,
-            "column": 3,
+            "column": 5,
             "endLine": 227,
             "endColumn": 12
           }
         },
         {
           "kind": "word",
-          "text": "refuse",
+          "text": "named",
           "span": {
             "line": 227,
             "column": 13,
             "endLine": 227,
-            "endColumn": 19
+            "endColumn": 18
           }
         },
         {
-          "kind": "word",
-          "text": "cant-pet",
+          "kind": "colon",
+          "text": ":",
           "span": {
             "line": 227,
-            "column": 20,
+            "column": 18,
             "endLine": 227,
-            "endColumn": 28
+            "endColumn": 19
           }
         }
       ],
@@ -25405,27 +25375,27 @@
     },
     {
       "lineNo": 228,
-      "indent": 2,
-      "raw": "  phrases en-US",
+      "indent": 6,
+      "raw": "      phrase pet-what",
       "tokens": [
         {
           "kind": "word",
-          "text": "phrases",
+          "text": "phrase",
           "span": {
             "line": 228,
-            "column": 3,
+            "column": 7,
             "endLine": 228,
-            "endColumn": 10
+            "endColumn": 13
           }
         },
         {
           "kind": "word",
-          "text": "en-US",
+          "text": "pet-what",
           "span": {
             "line": 228,
-            "column": 11,
+            "column": 14,
             "endLine": 228,
-            "endColumn": 16
+            "endColumn": 22
           }
         }
       ],
@@ -25435,16 +25405,26 @@
     {
       "lineNo": 229,
       "indent": 4,
-      "raw": "    pet-what:",
+      "raw": "    no answer:",
       "tokens": [
         {
           "kind": "word",
-          "text": "pet-what",
+          "text": "no",
           "span": {
             "line": 229,
             "column": 5,
             "endLine": 229,
-            "endColumn": 13
+            "endColumn": 7
+          }
+        },
+        {
+          "kind": "word",
+          "text": "answer",
+          "span": {
+            "line": 229,
+            "column": 8,
+            "endLine": 229,
+            "endColumn": 14
           }
         },
         {
@@ -25452,9 +25432,9 @@
           "text": ":",
           "span": {
             "line": 229,
-            "column": 13,
+            "column": 14,
             "endLine": 229,
-            "endColumn": 14
+            "endColumn": 15
           }
         }
       ],
@@ -25464,36 +25444,26 @@
     {
       "lineNo": 230,
       "indent": 6,
-      "raw": "      Pet what?",
+      "raw": "      phrase cant-pet",
       "tokens": [
         {
           "kind": "word",
-          "text": "Pet",
+          "text": "phrase",
           "span": {
             "line": 230,
             "column": 7,
             "endLine": 230,
-            "endColumn": 10
+            "endColumn": 13
           }
         },
         {
           "kind": "word",
-          "text": "what",
+          "text": "cant-pet",
           "span": {
             "line": 230,
-            "column": 11,
+            "column": 14,
             "endLine": 230,
-            "endColumn": 15
-          }
-        },
-        {
-          "kind": "punct",
-          "text": "?",
-          "span": {
-            "line": 230,
-            "column": 15,
-            "endLine": 230,
-            "endColumn": 16
+            "endColumn": 22
           }
         }
       ],
@@ -25502,27 +25472,27 @@
     },
     {
       "lineNo": 231,
-      "indent": 4,
-      "raw": "    glass-way:",
+      "indent": 2,
+      "raw": "  phrases en-US",
       "tokens": [
         {
           "kind": "word",
-          "text": "glass-way",
+          "text": "phrases",
           "span": {
             "line": 231,
-            "column": 5,
+            "column": 3,
             "endLine": 231,
-            "endColumn": 14
+            "endColumn": 10
           }
         },
         {
-          "kind": "colon",
-          "text": ":",
+          "kind": "word",
+          "text": "en-US",
           "span": {
             "line": 231,
-            "column": 14,
+            "column": 11,
             "endLine": 231,
-            "endColumn": 15
+            "endColumn": 16
           }
         }
       ],
@@ -25531,135 +25501,16 @@
     },
     {
       "lineNo": 232,
-      "indent": 6,
-      "raw": "      You settle for pressing a hand to the cool glass.",
-      "tokens": [
-        {
-          "kind": "word",
-          "text": "You",
-          "span": {
-            "line": 232,
-            "column": 7,
-            "endLine": 232,
-            "endColumn": 10
-          }
-        },
-        {
-          "kind": "word",
-          "text": "settle",
-          "span": {
-            "line": 232,
-            "column": 11,
-            "endLine": 232,
-            "endColumn": 17
-          }
-        },
-        {
-          "kind": "word",
-          "text": "for",
-          "span": {
-            "line": 232,
-            "column": 18,
-            "endLine": 232,
-            "endColumn": 21
-          }
-        },
-        {
-          "kind": "word",
-          "text": "pressing",
-          "span": {
-            "line": 232,
-            "column": 22,
-            "endLine": 232,
-            "endColumn": 30
-          }
-        },
-        {
-          "kind": "word",
-          "text": "a",
-          "span": {
-            "line": 232,
-            "column": 31,
-            "endLine": 232,
-            "endColumn": 32
-          }
-        },
-        {
-          "kind": "word",
-          "text": "hand",
-          "span": {
-            "line": 232,
-            "column": 33,
-            "endLine": 232,
-            "endColumn": 37
-          }
-        },
-        {
-          "kind": "word",
-          "text": "to",
-          "span": {
-            "line": 232,
-            "column": 38,
-            "endLine": 232,
-            "endColumn": 40
-          }
-        },
-        {
-          "kind": "word",
-          "text": "the",
-          "span": {
-            "line": 232,
-            "column": 41,
-            "endLine": 232,
-            "endColumn": 44
-          }
-        },
-        {
-          "kind": "word",
-          "text": "cool",
-          "span": {
-            "line": 232,
-            "column": 45,
-            "endLine": 232,
-            "endColumn": 49
-          }
-        },
-        {
-          "kind": "word",
-          "text": "glass",
-          "span": {
-            "line": 232,
-            "column": 50,
-            "endLine": 232,
-            "endColumn": 55
-          }
-        },
-        {
-          "kind": "punct",
-          "text": ".",
-          "span": {
-            "line": 232,
-            "column": 55,
-            "endLine": 232,
-            "endColumn": 56
-          }
-        }
-      ],
-      "afterBlank": false,
-      "comment": false
-    },
-    {
-      "lineNo": 233,
       "indent": 4,
-      "raw": "    cant-pet:",
+      "raw": "    pet-what:",
       "tokens": [
         {
           "kind": "word",
-          "text": "cant-pet",
+          "text": "pet-what",
           "span": {
-            "line": 233,
+            "line": 232,
             "column": 5,
-            "endLine": 233,
+            "endLine": 232,
             "endColumn": 13
           }
         },
@@ -25667,9 +25518,9 @@
           "kind": "colon",
           "text": ":",
           "span": {
-            "line": 233,
+            "line": 232,
             "column": 13,
-            "endLine": 233,
+            "endLine": 232,
             "endColumn": 14
           }
         }
@@ -25678,168 +25529,67 @@
       "comment": false
     },
     {
-      "lineNo": 234,
+      "lineNo": 233,
       "indent": 6,
-      "raw": "      {capitalize the animal} really is not the sort of thing you can pet.",
+      "raw": "      Pet what?",
       "tokens": [
         {
-          "kind": "lbrace",
-          "text": "{",
+          "kind": "word",
+          "text": "Pet",
           "span": {
-            "line": 234,
+            "line": 233,
             "column": 7,
-            "endLine": 234,
-            "endColumn": 8
+            "endLine": 233,
+            "endColumn": 10
           }
         },
         {
           "kind": "word",
-          "text": "capitalize",
+          "text": "what",
           "span": {
-            "line": 234,
-            "column": 8,
-            "endLine": 234,
-            "endColumn": 18
-          }
-        },
-        {
-          "kind": "word",
-          "text": "the",
-          "span": {
-            "line": 234,
-            "column": 19,
-            "endLine": 234,
-            "endColumn": 22
-          }
-        },
-        {
-          "kind": "word",
-          "text": "animal",
-          "span": {
-            "line": 234,
-            "column": 23,
-            "endLine": 234,
-            "endColumn": 29
-          }
-        },
-        {
-          "kind": "rbrace",
-          "text": "}",
-          "span": {
-            "line": 234,
-            "column": 29,
-            "endLine": 234,
-            "endColumn": 30
-          }
-        },
-        {
-          "kind": "word",
-          "text": "really",
-          "span": {
-            "line": 234,
-            "column": 31,
-            "endLine": 234,
-            "endColumn": 37
-          }
-        },
-        {
-          "kind": "word",
-          "text": "is",
-          "span": {
-            "line": 234,
-            "column": 38,
-            "endLine": 234,
-            "endColumn": 40
-          }
-        },
-        {
-          "kind": "word",
-          "text": "not",
-          "span": {
-            "line": 234,
-            "column": 41,
-            "endLine": 234,
-            "endColumn": 44
-          }
-        },
-        {
-          "kind": "word",
-          "text": "the",
-          "span": {
-            "line": 234,
-            "column": 45,
-            "endLine": 234,
-            "endColumn": 48
-          }
-        },
-        {
-          "kind": "word",
-          "text": "sort",
-          "span": {
-            "line": 234,
-            "column": 49,
-            "endLine": 234,
-            "endColumn": 53
-          }
-        },
-        {
-          "kind": "word",
-          "text": "of",
-          "span": {
-            "line": 234,
-            "column": 54,
-            "endLine": 234,
-            "endColumn": 56
-          }
-        },
-        {
-          "kind": "word",
-          "text": "thing",
-          "span": {
-            "line": 234,
-            "column": 57,
-            "endLine": 234,
-            "endColumn": 62
-          }
-        },
-        {
-          "kind": "word",
-          "text": "you",
-          "span": {
-            "line": 234,
-            "column": 63,
-            "endLine": 234,
-            "endColumn": 66
-          }
-        },
-        {
-          "kind": "word",
-          "text": "can",
-          "span": {
-            "line": 234,
-            "column": 67,
-            "endLine": 234,
-            "endColumn": 70
-          }
-        },
-        {
-          "kind": "word",
-          "text": "pet",
-          "span": {
-            "line": 234,
-            "column": 71,
-            "endLine": 234,
-            "endColumn": 74
+            "line": 233,
+            "column": 11,
+            "endLine": 233,
+            "endColumn": 15
           }
         },
         {
           "kind": "punct",
-          "text": ".",
+          "text": "?",
+          "span": {
+            "line": 233,
+            "column": 15,
+            "endLine": 233,
+            "endColumn": 16
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 234,
+      "indent": 4,
+      "raw": "    glass-way:",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "glass-way",
           "span": {
             "line": 234,
-            "column": 74,
+            "column": 5,
             "endLine": 234,
-            "endColumn": 75
+            "endColumn": 14
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 234,
+            "column": 14,
+            "endLine": 234,
+            "endColumn": 15
           }
         }
       ],
@@ -25848,27 +25598,117 @@
     },
     {
       "lineNo": 235,
-      "indent": 4,
-      "raw": "    petted:",
+      "indent": 6,
+      "raw": "      You settle for pressing a hand to the cool glass.",
       "tokens": [
         {
           "kind": "word",
-          "text": "petted",
+          "text": "You",
           "span": {
             "line": 235,
-            "column": 5,
+            "column": 7,
             "endLine": 235,
-            "endColumn": 11
+            "endColumn": 10
           }
         },
         {
-          "kind": "colon",
-          "text": ":",
+          "kind": "word",
+          "text": "settle",
           "span": {
             "line": 235,
             "column": 11,
             "endLine": 235,
-            "endColumn": 12
+            "endColumn": 17
+          }
+        },
+        {
+          "kind": "word",
+          "text": "for",
+          "span": {
+            "line": 235,
+            "column": 18,
+            "endLine": 235,
+            "endColumn": 21
+          }
+        },
+        {
+          "kind": "word",
+          "text": "pressing",
+          "span": {
+            "line": 235,
+            "column": 22,
+            "endLine": 235,
+            "endColumn": 30
+          }
+        },
+        {
+          "kind": "word",
+          "text": "a",
+          "span": {
+            "line": 235,
+            "column": 31,
+            "endLine": 235,
+            "endColumn": 32
+          }
+        },
+        {
+          "kind": "word",
+          "text": "hand",
+          "span": {
+            "line": 235,
+            "column": 33,
+            "endLine": 235,
+            "endColumn": 37
+          }
+        },
+        {
+          "kind": "word",
+          "text": "to",
+          "span": {
+            "line": 235,
+            "column": 38,
+            "endLine": 235,
+            "endColumn": 40
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 235,
+            "column": 41,
+            "endLine": 235,
+            "endColumn": 44
+          }
+        },
+        {
+          "kind": "word",
+          "text": "cool",
+          "span": {
+            "line": 235,
+            "column": 45,
+            "endLine": 235,
+            "endColumn": 49
+          }
+        },
+        {
+          "kind": "word",
+          "text": "glass",
+          "span": {
+            "line": 235,
+            "column": 50,
+            "endLine": 235,
+            "endColumn": 55
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 235,
+            "column": 55,
+            "endLine": 235,
+            "endColumn": 56
           }
         }
       ],
@@ -25877,77 +25717,196 @@
     },
     {
       "lineNo": 236,
-      "indent": 6,
-      "raw": "      You give a good long scritch.",
+      "indent": 4,
+      "raw": "    cant-pet:",
       "tokens": [
         {
           "kind": "word",
-          "text": "You",
+          "text": "cant-pet",
           "span": {
             "line": 236,
+            "column": 5,
+            "endLine": 236,
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 236,
+            "column": 13,
+            "endLine": 236,
+            "endColumn": 14
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 237,
+      "indent": 6,
+      "raw": "      {capitalize the animal} really is not the sort of thing you can pet.",
+      "tokens": [
+        {
+          "kind": "lbrace",
+          "text": "{",
+          "span": {
+            "line": 237,
             "column": 7,
-            "endLine": 236,
-            "endColumn": 10
+            "endLine": 237,
+            "endColumn": 8
           }
         },
         {
           "kind": "word",
-          "text": "give",
+          "text": "capitalize",
           "span": {
-            "line": 236,
-            "column": 11,
-            "endLine": 236,
-            "endColumn": 15
+            "line": 237,
+            "column": 8,
+            "endLine": 237,
+            "endColumn": 18
           }
         },
         {
           "kind": "word",
-          "text": "a",
+          "text": "the",
           "span": {
-            "line": 236,
-            "column": 16,
-            "endLine": 236,
-            "endColumn": 17
-          }
-        },
-        {
-          "kind": "word",
-          "text": "good",
-          "span": {
-            "line": 236,
-            "column": 18,
-            "endLine": 236,
+            "line": 237,
+            "column": 19,
+            "endLine": 237,
             "endColumn": 22
           }
         },
         {
           "kind": "word",
-          "text": "long",
+          "text": "animal",
           "span": {
-            "line": 236,
+            "line": 237,
             "column": 23,
-            "endLine": 236,
-            "endColumn": 27
+            "endLine": 237,
+            "endColumn": 29
+          }
+        },
+        {
+          "kind": "rbrace",
+          "text": "}",
+          "span": {
+            "line": 237,
+            "column": 29,
+            "endLine": 237,
+            "endColumn": 30
           }
         },
         {
           "kind": "word",
-          "text": "scritch",
+          "text": "really",
           "span": {
-            "line": 236,
-            "column": 28,
-            "endLine": 236,
-            "endColumn": 35
+            "line": 237,
+            "column": 31,
+            "endLine": 237,
+            "endColumn": 37
+          }
+        },
+        {
+          "kind": "word",
+          "text": "is",
+          "span": {
+            "line": 237,
+            "column": 38,
+            "endLine": 237,
+            "endColumn": 40
+          }
+        },
+        {
+          "kind": "word",
+          "text": "not",
+          "span": {
+            "line": 237,
+            "column": 41,
+            "endLine": 237,
+            "endColumn": 44
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 237,
+            "column": 45,
+            "endLine": 237,
+            "endColumn": 48
+          }
+        },
+        {
+          "kind": "word",
+          "text": "sort",
+          "span": {
+            "line": 237,
+            "column": 49,
+            "endLine": 237,
+            "endColumn": 53
+          }
+        },
+        {
+          "kind": "word",
+          "text": "of",
+          "span": {
+            "line": 237,
+            "column": 54,
+            "endLine": 237,
+            "endColumn": 56
+          }
+        },
+        {
+          "kind": "word",
+          "text": "thing",
+          "span": {
+            "line": 237,
+            "column": 57,
+            "endLine": 237,
+            "endColumn": 62
+          }
+        },
+        {
+          "kind": "word",
+          "text": "you",
+          "span": {
+            "line": 237,
+            "column": 63,
+            "endLine": 237,
+            "endColumn": 66
+          }
+        },
+        {
+          "kind": "word",
+          "text": "can",
+          "span": {
+            "line": 237,
+            "column": 67,
+            "endLine": 237,
+            "endColumn": 70
+          }
+        },
+        {
+          "kind": "word",
+          "text": "pet",
+          "span": {
+            "line": 237,
+            "column": 71,
+            "endLine": 237,
+            "endColumn": 74
           }
         },
         {
           "kind": "punct",
           "text": ".",
           "span": {
-            "line": 236,
-            "column": 35,
-            "endLine": 236,
-            "endColumn": 36
+            "line": 237,
+            "column": 74,
+            "endLine": 237,
+            "endColumn": 75
           }
         }
       ],
@@ -25956,136 +25915,106 @@
     },
     {
       "lineNo": 238,
-      "indent": 2,
-      "raw": "  on the player petting while the animal is a snake",
+      "indent": 4,
+      "raw": "    petted:",
       "tokens": [
         {
           "kind": "word",
-          "text": "on",
+          "text": "petted",
           "span": {
             "line": 238,
-            "column": 3,
+            "column": 5,
             "endLine": 238,
-            "endColumn": 5
+            "endColumn": 11
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 238,
+            "column": 11,
+            "endLine": 238,
+            "endColumn": 12
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 239,
+      "indent": 6,
+      "raw": "      You give a good long scritch.",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "You",
+          "span": {
+            "line": 239,
+            "column": 7,
+            "endLine": 239,
+            "endColumn": 10
           }
         },
         {
           "kind": "word",
-          "text": "the",
+          "text": "give",
           "span": {
-            "line": 238,
-            "column": 6,
-            "endLine": 238,
-            "endColumn": 9
-          }
-        },
-        {
-          "kind": "word",
-          "text": "player",
-          "span": {
-            "line": 238,
-            "column": 10,
-            "endLine": 238,
-            "endColumn": 16
-          }
-        },
-        {
-          "kind": "word",
-          "text": "petting",
-          "span": {
-            "line": 238,
-            "column": 17,
-            "endLine": 238,
-            "endColumn": 24
-          }
-        },
-        {
-          "kind": "word",
-          "text": "while",
-          "span": {
-            "line": 238,
-            "column": 25,
-            "endLine": 238,
-            "endColumn": 30
-          }
-        },
-        {
-          "kind": "word",
-          "text": "the",
-          "span": {
-            "line": 238,
-            "column": 31,
-            "endLine": 238,
-            "endColumn": 34
-          }
-        },
-        {
-          "kind": "word",
-          "text": "animal",
-          "span": {
-            "line": 238,
-            "column": 35,
-            "endLine": 238,
-            "endColumn": 41
-          }
-        },
-        {
-          "kind": "word",
-          "text": "is",
-          "span": {
-            "line": 238,
-            "column": 42,
-            "endLine": 238,
-            "endColumn": 44
+            "line": 239,
+            "column": 11,
+            "endLine": 239,
+            "endColumn": 15
           }
         },
         {
           "kind": "word",
           "text": "a",
           "span": {
-            "line": 238,
-            "column": 45,
-            "endLine": 238,
-            "endColumn": 46
+            "line": 239,
+            "column": 16,
+            "endLine": 239,
+            "endColumn": 17
           }
         },
         {
           "kind": "word",
-          "text": "snake",
-          "span": {
-            "line": 238,
-            "column": 47,
-            "endLine": 238,
-            "endColumn": 52
-          }
-        }
-      ],
-      "afterBlank": true,
-      "comment": false
-    },
-    {
-      "lineNo": 239,
-      "indent": 4,
-      "raw": "    refuse glass-way",
-      "tokens": [
-        {
-          "kind": "word",
-          "text": "refuse",
+          "text": "good",
           "span": {
             "line": 239,
-            "column": 5,
+            "column": 18,
             "endLine": 239,
-            "endColumn": 11
+            "endColumn": 22
           }
         },
         {
           "kind": "word",
-          "text": "glass-way",
+          "text": "long",
           "span": {
             "line": 239,
-            "column": 12,
+            "column": 23,
             "endLine": 239,
-            "endColumn": 21
+            "endColumn": 27
+          }
+        },
+        {
+          "kind": "word",
+          "text": "scritch",
+          "span": {
+            "line": 239,
+            "column": 28,
+            "endLine": 239,
+            "endColumn": 35
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 239,
+            "column": 35,
+            "endLine": 239,
+            "endColumn": 36
           }
         }
       ],
@@ -26095,7 +26024,7 @@
     {
       "lineNo": 241,
       "indent": 2,
-      "raw": "  on the player petting while the animal is not a snake",
+      "raw": "  on the player petting while the animal is a snake",
       "tokens": [
         {
           "kind": "word",
@@ -26179,22 +26108,12 @@
         },
         {
           "kind": "word",
-          "text": "not",
+          "text": "a",
           "span": {
             "line": 241,
             "column": 45,
             "endLine": 241,
-            "endColumn": 48
-          }
-        },
-        {
-          "kind": "word",
-          "text": "a",
-          "span": {
-            "line": 241,
-            "column": 49,
-            "endLine": 241,
-            "endColumn": 50
+            "endColumn": 46
           }
         },
         {
@@ -26202,9 +26121,9 @@
           "text": "snake",
           "span": {
             "line": 241,
-            "column": 51,
+            "column": 47,
             "endLine": 241,
-            "endColumn": 56
+            "endColumn": 52
           }
         }
       ],
@@ -26214,15 +26133,163 @@
     {
       "lineNo": 242,
       "indent": 4,
+      "raw": "    refuse glass-way",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "refuse",
+          "span": {
+            "line": 242,
+            "column": 5,
+            "endLine": 242,
+            "endColumn": 11
+          }
+        },
+        {
+          "kind": "word",
+          "text": "glass-way",
+          "span": {
+            "line": 242,
+            "column": 12,
+            "endLine": 242,
+            "endColumn": 21
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 244,
+      "indent": 2,
+      "raw": "  on the player petting while the animal is not a snake",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "on",
+          "span": {
+            "line": 244,
+            "column": 3,
+            "endLine": 244,
+            "endColumn": 5
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 244,
+            "column": 6,
+            "endLine": 244,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "player",
+          "span": {
+            "line": 244,
+            "column": 10,
+            "endLine": 244,
+            "endColumn": 16
+          }
+        },
+        {
+          "kind": "word",
+          "text": "petting",
+          "span": {
+            "line": 244,
+            "column": 17,
+            "endLine": 244,
+            "endColumn": 24
+          }
+        },
+        {
+          "kind": "word",
+          "text": "while",
+          "span": {
+            "line": 244,
+            "column": 25,
+            "endLine": 244,
+            "endColumn": 30
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 244,
+            "column": 31,
+            "endLine": 244,
+            "endColumn": 34
+          }
+        },
+        {
+          "kind": "word",
+          "text": "animal",
+          "span": {
+            "line": 244,
+            "column": 35,
+            "endLine": 244,
+            "endColumn": 41
+          }
+        },
+        {
+          "kind": "word",
+          "text": "is",
+          "span": {
+            "line": 244,
+            "column": 42,
+            "endLine": 244,
+            "endColumn": 44
+          }
+        },
+        {
+          "kind": "word",
+          "text": "not",
+          "span": {
+            "line": 244,
+            "column": 45,
+            "endLine": 244,
+            "endColumn": 48
+          }
+        },
+        {
+          "kind": "word",
+          "text": "a",
+          "span": {
+            "line": 244,
+            "column": 49,
+            "endLine": 244,
+            "endColumn": 50
+          }
+        },
+        {
+          "kind": "word",
+          "text": "snake",
+          "span": {
+            "line": 244,
+            "column": 51,
+            "endLine": 244,
+            "endColumn": 56
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 245,
+      "indent": 4,
       "raw": "    award gentle-hands",
       "tokens": [
         {
           "kind": "word",
           "text": "award",
           "span": {
-            "line": 242,
+            "line": 245,
             "column": 5,
-            "endLine": 242,
+            "endLine": 245,
             "endColumn": 10
           }
         },
@@ -26230,9 +26297,9 @@
           "kind": "word",
           "text": "gentle-hands",
           "span": {
-            "line": 242,
+            "line": 245,
             "column": 11,
-            "endLine": 242,
+            "endLine": 245,
             "endColumn": 23
           }
         }
@@ -26241,7 +26308,7 @@
       "comment": false
     },
     {
-      "lineNo": 243,
+      "lineNo": 246,
       "indent": 4,
       "raw": "    phrase petted",
       "tokens": [
@@ -26249,9 +26316,9 @@
           "kind": "word",
           "text": "phrase",
           "span": {
-            "line": 243,
+            "line": 246,
             "column": 5,
-            "endLine": 243,
+            "endLine": 246,
             "endColumn": 11
           }
         },
@@ -26259,9 +26326,9 @@
           "kind": "word",
           "text": "petted",
           "span": {
-            "line": 243,
+            "line": 246,
             "column": 12,
-            "endLine": 243,
+            "endLine": 246,
             "endColumn": 18
           }
         }
@@ -26270,7 +26337,7 @@
       "comment": false
     },
     {
-      "lineNo": 245,
+      "lineNo": 248,
       "indent": 0,
       "raw": "define phrase ice-fields",
       "tokens": [
@@ -26278,9 +26345,9 @@
           "kind": "word",
           "text": "define",
           "span": {
-            "line": 245,
+            "line": 248,
             "column": 1,
-            "endLine": 245,
+            "endLine": 248,
             "endColumn": 7
           }
         },
@@ -26288,9 +26355,9 @@
           "kind": "word",
           "text": "phrase",
           "span": {
-            "line": 245,
+            "line": 248,
             "column": 8,
-            "endLine": 245,
+            "endLine": 248,
             "endColumn": 14
           }
         },
@@ -26298,9 +26365,9 @@
           "kind": "word",
           "text": "ice-fields",
           "span": {
-            "line": 245,
+            "line": 248,
             "column": 15,
-            "endLine": 245,
+            "endLine": 248,
             "endColumn": 25
           }
         }
@@ -26309,7 +26376,7 @@
       "comment": false
     },
     {
-      "lineNo": 246,
+      "lineNo": 249,
       "indent": 2,
       "raw": "  Ice closes the way north.",
       "tokens": [
@@ -26317,9 +26384,9 @@
           "kind": "word",
           "text": "Ice",
           "span": {
-            "line": 246,
+            "line": 249,
             "column": 3,
-            "endLine": 246,
+            "endLine": 249,
             "endColumn": 6
           }
         },
@@ -26327,9 +26394,9 @@
           "kind": "word",
           "text": "closes",
           "span": {
-            "line": 246,
+            "line": 249,
             "column": 7,
-            "endLine": 246,
+            "endLine": 249,
             "endColumn": 13
           }
         },
@@ -26337,9 +26404,9 @@
           "kind": "word",
           "text": "the",
           "span": {
-            "line": 246,
+            "line": 249,
             "column": 14,
-            "endLine": 246,
+            "endLine": 249,
             "endColumn": 17
           }
         },
@@ -26347,9 +26414,9 @@
           "kind": "word",
           "text": "way",
           "span": {
-            "line": 246,
+            "line": 249,
             "column": 18,
-            "endLine": 246,
+            "endLine": 249,
             "endColumn": 21
           }
         },
@@ -26357,9 +26424,9 @@
           "kind": "word",
           "text": "north",
           "span": {
-            "line": 246,
+            "line": 249,
             "column": 22,
-            "endLine": 246,
+            "endLine": 249,
             "endColumn": 27
           }
         },
@@ -26367,9 +26434,9 @@
           "kind": "punct",
           "text": ".",
           "span": {
-            "line": 246,
+            "line": 249,
             "column": 27,
-            "endLine": 246,
+            "endLine": 249,
             "endColumn": 28
           }
         }

@@ -137,13 +137,17 @@ define action sounding
   grammar
     ring or sound or bang the target
   the target must be reachable
-  otherwise refuse no-sound
+  default responses
+    no answer:
+      phrase no-sound
 
 define action accusing
   grammar
     accuse the suspect
   the suspect must be visible
-  otherwise refuse not-a-suspect
+  default responses
+    no answer:
+      phrase not-a-suspect
 
 define trait blameless
   on the player accusing while the story is not gathered
@@ -383,7 +387,9 @@ define action reassuring
   grammar
     reassure or comfort or calm the target
   the target must be reachable
-  otherwise refuse needs-no-comfort
+  default responses
+    no answer:
+      phrase needs-no-comfort
 
 create Jory aka boy, lad, lock boy
   a person, blameless, skittish, very cowardly
@@ -440,7 +446,9 @@ define action filling
     fill the target from or at [the] pan
     fill the target with cocoa
   the target must be reachable
-  otherwise refuse not-fillable
+  default responses
+    no answer:
+      phrase not-fillable
 
 ## ---- The player ----
 

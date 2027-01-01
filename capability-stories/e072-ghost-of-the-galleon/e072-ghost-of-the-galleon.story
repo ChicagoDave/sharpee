@@ -109,14 +109,18 @@ define action relieving
     relieve the target
     relieve the target of duty
   the target must be reachable
-  otherwise refuse relieve-not-him
+  default responses
+    no answer:
+      phrase relieve-not-him
 
 define action ringing
   grammar
     ring the target
     sound the target
   the target must be reachable
-  otherwise refuse cannot-ring
+  default responses
+    no answer:
+      phrase cannot-ring
 
 define action filling
   grammar
@@ -124,13 +128,17 @@ define action filling
     fill the target with oil
     pour oil in or into the target
   the target must be reachable
-  otherwise refuse cannot-fill
+  default responses
+    no answer:
+      phrase cannot-fill
 
 define action threatening
   grammar
     threaten or menace the target
   the target must be visible
-  otherwise refuse threat-useless
+  default responses
+    no answer:
+      phrase threat-useless
 
 extend action exiting
   grammar

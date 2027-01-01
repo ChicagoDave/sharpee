@@ -161,7 +161,9 @@ define action sealing
     spray the target with the tool
   the tool is an instrument
   the target must be reachable
-  otherwise refuse nothing-to-seal
+  default responses
+    no answer:
+      phrase nothing-to-seal
 
 define trait leaky
   on the player sealing while not the player has the sealant gun

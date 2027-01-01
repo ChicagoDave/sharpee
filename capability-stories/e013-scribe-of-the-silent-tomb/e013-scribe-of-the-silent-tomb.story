@@ -57,7 +57,9 @@ define action mending
     mend the target
     correct the target
   the target must be reachable
-  otherwise refuse not-my-hand
+  default responses
+    no answer:
+      phrase not-my-hand
 
 ## Merneb is moved by praise and by insult, and by nothing else.
 
@@ -80,13 +82,17 @@ define action praising
   grammar
     praise or flatter or compliment the target
   the target must be reachable
-  otherwise refuse praise-wasted
+  default responses
+    no answer:
+      phrase praise-wasted
 
 define action insulting
   grammar
     insult or threaten the target
   the target must be reachable
-  otherwise refuse no-insult
+  default responses
+    no answer:
+      phrase no-insult
 
 ## The gate opens to the three names in the order the wall gives them.
 
@@ -108,7 +114,9 @@ define action naming
     name the guardian
     call the guardian
   the guardian must be visible
-  otherwise refuse no-guardian
+  default responses
+    no answer:
+      phrase no-guardian
 
 define machine the naming
   starts unnamed
@@ -190,7 +198,9 @@ define action tapping
     tap or knock the target with the tool
   the tool is an instrument
   the target must be reachable
-  otherwise refuse nothing-to-tap
+  default responses
+    no answer:
+      phrase nothing-to-tap
 
 define action shovelling
   grammar
@@ -198,7 +208,9 @@ define action shovelling
     put sand into or in the target
     fill the target with sand
   the target must be reachable
-  otherwise refuse no-sand-there
+  default responses
+    no answer:
+      phrase no-sand-there
 
 ## The master hears one name, and only with the proof behind it.
 
@@ -214,7 +226,9 @@ define action accusing
     move the mallet to the player
   about "ipy", "qen":
     phrase wrong-man
-  otherwise refuse not-a-carver
+  default responses
+    no answer:
+      phrase not-a-carver
 
   on the player accusing while the player is not in the Draughtsmen's Room
     refuse nobody-to-judge
@@ -574,7 +588,9 @@ define action filling
     fill the target from or at [the] cistern
     dip the target in [the] cistern
   the target must be reachable
-  otherwise refuse holds-no-water
+  default responses
+    no answer:
+      phrase holds-no-water
 
 create a cistern
   a thing, singular, scenery
@@ -1185,7 +1201,9 @@ define action salting
     rub the item into or on the target
   the item must be held
   the target must be reachable
-  otherwise refuse salt-wasted
+  default responses
+    no answer:
+      phrase salt-wasted
 
   on the player salting while the item is not a mineral
     refuse only-salt

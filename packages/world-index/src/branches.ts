@@ -150,8 +150,8 @@ export type BranchClause =
 /** Which leaf path through the clause's body a branch is. */
 export type BranchLeaf =
   | { kind: 'through' }
-  /** A clause or row that refuses (`while`), or a story action's `refuse without`. */
-  | { kind: 'refused'; guard: 'while' | 'without'; phraseKey: string; slot?: string }
+  /** A clause or row that refuses (`while`), or a story action's default response for a command that names nothing. */
+  | { kind: 'refused'; guard: 'while' | 'nothing-named'; phraseKey: string }
   | { kind: 'arm'; value: string }
   | { kind: 'ordinal'; ordinal: number }
   | { kind: 'alternative'; id: string; index: number }
@@ -523,7 +523,7 @@ const isTimerClause = (n: IRNode): boolean => typeof n.timer === 'string' && Arr
 const isMoveClause = (n: IRNode): boolean => isWalkable(n.mover) && Array.isArray(n.body);
 const isTopicRow = (n: IRNode): boolean => isWalkable(n.filter) && Array.isArray(n.body) && !('kind' in n);
 const isActionDef = (n: IRNode): boolean =>
-  Array.isArray(n.patterns) && Array.isArray(n.onClauses) && Array.isArray(n.refusals) && Array.isArray(n.body);
+  Array.isArray(n.patterns) && Array.isArray(n.onClauses) && Array.isArray(n.defaultResponses) && Array.isArray(n.body);
 const isMachineDef = (n: IRNode): boolean =>
   Array.isArray(n.roles) && Array.isArray(n.states) && typeof n.initialState === 'string';
 const isSequenceDef = (n: IRNode): boolean => Array.isArray(n.steps) && typeof n.name === 'string';
@@ -531,22 +531,22 @@ const isTimerDef = (n: IRNode): boolean => typeof n.qualified === 'string' && 'm
 
 /**
  * Every branch of a `define action`: each of its clauses with the ones above
- * it not holding, its bare lines, and its `about` rows. Each `refuse without`
- * line is a leaf of its own, since it fires on the command's shape rather
- * than on state.
+ * it not holding, its bare lines, and its `about` rows. Its default
+ * response for `nothing named` is a leaf of its own, since it fires on the
+ * command's shape rather than on state.
  */
 function emitActionDef(node: IRNode, owner: WriterOwner, into: ClauseBranch[]): void {
   const action = String(node.name);
   const clause: BranchClause = { kind: 'action', action };
   const command: BranchCommand = { kind: 'action', actor: 'player', action, object: null, role: null };
   const span = spanOf(node);
-  for (const refusal of node.refusals as IRNode[]) {
+  for (const refusal of (node.defaultResponses as IRNode[]).filter((response) => response.case === 'nothing-named')) {
       const phraseKey = String(refusal.phraseKey);
       const refuse: IRStatement = { kind: 'refuse', phraseKey, params: [], span: refusal.span as Span };
       const leafSpan = spanOf(refusal);
       into.push({
         clause,
-        leaf: { kind: 'refused', guard: 'without', phraseKey, slot: String(refusal.slot) },
+        leaf: { kind: 'refused', guard: 'nothing-named', phraseKey },
         owner,
         subject: null,
         precondition: [],

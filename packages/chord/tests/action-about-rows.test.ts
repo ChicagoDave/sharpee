@@ -16,7 +16,7 @@ const WORLD =
 const PHRASES = '\n  phrases en-US\n    knelt:\n      You kneel.\n    prayed:\n      You pray.\n    unheard:\n      Nothing.\n\n';
 
 const praying = (lines: string) =>
-  `${HEADER}define action praying\n  grammar\n    pray about the subject\n${lines}  otherwise refuse unheard\n${PHRASES}${WORLD}`;
+  `${HEADER}define action praying\n  grammar\n    pray about the subject\n${lines}  default responses\n    no answer:\n      phrase unheard\n${PHRASES}${WORLD}`;
 
 const errorsOf = (source: string) => compile(source).diagnostics.filter((d) => d.severity === 'error');
 const codesOf = (source: string) => errorsOf(source).map((d) => d.code);
@@ -33,7 +33,7 @@ describe('about rows on a define action (ADR-383 D9)', () => {
       { kind: 'text', primary: 'rain', aliases: ['the harvest'] },
     ]);
     expect(action.topics?.every((row) => row.body.length === 1)).toBe(true);
-    expect(action.otherwise).toBe('unheard');
+    expect(action.defaultResponses).toMatchObject([{ case: 'no-answer', phraseKey: 'unheard' }]);
   });
 
   it("a row body's select keys its occurrence counter under the action, by IR row index", () => {

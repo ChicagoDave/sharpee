@@ -182,7 +182,7 @@ define machine drawbridge
 });
 
 describe('misordered refuse (#15c, parse.refuse-order)', () => {
-  const withAction = (refusalLine: string) => `story
+  const withAction = (refusalLine: string, body = 'phrase petted') => `story
   title: Pets
   authors:
     T
@@ -215,7 +215,7 @@ define action pet
   grammar
     pet the animal
   ${refusalLine}
-  phrase petted
+  ${body}
 
 define phrase petted
   You pet it.
@@ -233,7 +233,7 @@ define phrase no-petting
   });
 
   it('accepts the form the fix-it names', () => {
-    expect(errorCodes(withAction('on the player pet while raining\n    refuse no-petting\n'))).toEqual([]);
+    expect(errorCodes(withAction('on the player pet while raining\n    refuse no-petting\n', 'on the player pet while not raining\n    phrase petted\n'))).toEqual([]);
   });
 });
 

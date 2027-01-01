@@ -80,7 +80,9 @@ define action pruning
     prune the target
     trim the target
   the target must be reachable
-  otherwise refuse cannot-prune
+  default responses
+    no answer:
+      phrase cannot-prune
 
   phrases en-US
     cannot-prune:

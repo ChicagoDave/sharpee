@@ -62,7 +62,9 @@ define action marking
     mark or circle or ink or correct the sign
     mark or circle or ink the sign with [the] pen
   the sign must be reachable
-  otherwise refuse nothing-to-mark
+  default responses
+    no answer:
+      phrase nothing-to-mark
 
 ## Each chemical knows its turn in the recipe. Out of turn, it ruins the bath.
 
@@ -112,7 +114,9 @@ define action adding
     add the stuff to [the] dish
     pour or tip or mix the stuff in or into [the] dish
   the stuff must be reachable
-  otherwise refuse not-in-the-dish
+  default responses
+    no answer:
+      phrase not-in-the-dish
 
   on the player adding while the player is not in the Darkroom
     refuse nowhere-to-pour
@@ -151,8 +155,11 @@ define action drawing
     draw water from the source
     fill [the] jug
   the source must be reachable
-  refuse without source: fill-from-what
-  otherwise refuse no-water-there
+  default responses
+    nothing named:
+      phrase fill-from-what
+    no answer:
+      phrase no-water-there
 
 define trait praiseable
   on the player praising
@@ -162,7 +169,9 @@ define action praising
   grammar
     praise or compliment or flatter or admire the person
   the person must be reachable
-  otherwise refuse praise-wasted
+  default responses
+    no answer:
+      phrase praise-wasted
 
 ## The drawing office and the bedroom
 
@@ -521,7 +530,9 @@ define action developing
   grammar
     develop the exposure
   the exposure must be reachable
-  otherwise refuse leave-it-to-her
+  default responses
+    no answer:
+      phrase leave-it-to-her
 
 create the Photographer's Room
   a room

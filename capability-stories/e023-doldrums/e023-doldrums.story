@@ -465,7 +465,9 @@ define action sounding
   grammar
     sound or tap or rap the target
     the target must be reachable
-  otherwise refuse nothing-to-sound
+  default responses
+    no answer:
+      phrase nothing-to-sound
 
 create an anchor cask
   a thing, singular, scenery, water-cask
@@ -525,7 +527,9 @@ define action signing
   grammar
     sign the target
   the target must be held
-  otherwise refuse not-yours-to-sign
+  default responses
+    no answer:
+      phrase not-yours-to-sign
 
 create a tally book aka tally
   a thing, singular, readable with text "Eight casks shipped at Freetown. Two drawn and struck off. Six should be full.", signable
@@ -655,7 +659,9 @@ define action knocking
     knock [on] the target
     knock at the target
   the target must be reachable
-  otherwise refuse nobody-answers
+  default responses
+    no answer:
+      phrase nobody-answers
 
 define trait door-of-the-captain
   states, reversible: quiet, knocked-upon
@@ -685,7 +691,9 @@ define action accusing
     accuse the target
     blame the target
   the target must be reachable
-  otherwise refuse cannot-accuse
+  default responses
+    no answer:
+      phrase cannot-accuse
 
 define trait accusable
   on the player accusing while nobody-to-accuse
@@ -698,14 +706,18 @@ define action threatening
   grammar
     threaten the target
   the target must be reachable
-  otherwise refuse no-use-threatening
+  default responses
+    no answer:
+      phrase no-use-threatening
 
 define action pleading
   grammar
     plead or reason with the target
     beg the target
   the target must be reachable
-  otherwise refuse no-use-pleading
+  default responses
+    no answer:
+      phrase no-use-pleading
 
 define action asking-to-whistle
   grammar
@@ -713,7 +725,9 @@ define action asking-to-whistle
     tell the target to whistle
     ask the target to whistle for a wind
   the target must be reachable
-  otherwise refuse no-whistler
+  default responses
+    no answer:
+      phrase no-whistler
 
 define trait ringleader
   on the player threatening while not-at-the-rail
@@ -1001,7 +1015,9 @@ define action rigging
     spread or rig or hang the target
     put up the target
   the target must be reachable
-  otherwise refuse nothing-to-rig
+  default responses
+    no answer:
+      phrase nothing-to-rig
 
 define trait riggable
   states: salty, spread, rinsed
@@ -1057,7 +1073,9 @@ define action tipping-out
     tip [out] the target
     pour out the target
   the target must be reachable
-  otherwise refuse nothing-to-tip-out
+  default responses
+    no answer:
+      phrase nothing-to-tip-out
 
 define trait tippable
   states, reversible: dry, brackish

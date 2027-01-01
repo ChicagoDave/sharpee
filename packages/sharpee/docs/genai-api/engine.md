@@ -1764,14 +1764,14 @@ export declare class CommandExecutor {
      * player except through `actor`.
      */
     private runPhases;
-    /**
-     * Build the failure result both entries return instead of throwing.
-     */
+    /** What an action declares about itself, for the action a parse failure names. */
+    private metadataOf;
     /**
      * The turn result for a parse failure that names what failed: at a
      * constrained slot (ADR-385 D8), or at the verb.
      *
-     * A SCOPE_VIOLATION carries the language's message id for the base the slot
+     * A thing out of reach gets the action's own line when it has one (ADR-423
+     * change 9). Any other SCOPE_VIOLATION carries the language's message id for the base the slot
      * required and the found entity as `params.entity`, a noun phrase the
      * formatter chain names ("You aren't holding the brass lantern."). An
      * ENTITY_NOT_FOUND carries the phrase's content words, named back as a
@@ -1780,6 +1780,9 @@ export declare class CommandExecutor {
      * know the verb "xyzzy"."); empty input has neither.
      */
     private parseRefusalResult;
+    /**
+     * Build the failure result both entries return instead of throwing.
+     */
     private failedResult;
 }
 export declare function createCommandExecutor(world: WorldModel, actionRegistry: ActionRegistry, eventProcessor: EventProcessor, parser: IParser, systemEvents?: IGenericEventSource<ISystemEvent>, randomService?: RandomService): CommandExecutor;

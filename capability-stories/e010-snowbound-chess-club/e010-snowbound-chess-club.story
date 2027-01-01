@@ -41,7 +41,9 @@ define action comparing
     compare the first with or to or and the second
   the first must be held
   the second must be held
-  otherwise refuse nothing-to-compare
+  default responses
+    no answer:
+      phrase nothing-to-compare
 
 ## Every sheet that Ilse Brandt wrote, whatever name it carries.
 
@@ -64,7 +66,9 @@ define action following
   grammar
     follow the sheet
   the sheet must be held
-  otherwise refuse follow-what
+  default responses
+    no answer:
+      phrase follow-what
 
 define trait square-list
   on the player following while the cellar plan is not studied
@@ -115,7 +119,9 @@ define action comforting
     comfort or console the mourner
     condole with the mourner
   the mourner must be reachable
-  otherwise refuse no-comfort-wanted
+  default responses
+    no answer:
+      phrase no-comfort-wanted
 
 define trait bereaved
   on the player comforting
@@ -126,7 +132,9 @@ define action warning
   grammar
     warn the target
   the target must be reachable
-  otherwise refuse warn-whom
+  default responses
+    no answer:
+      phrase warn-whom
 
 define trait unthreatened
   on the player warning
@@ -147,7 +155,9 @@ define action accusing
   grammar
     accuse the suspect
   the suspect must be reachable
-  otherwise refuse accuse-whom
+  default responses
+    no answer:
+      phrase accuse-whom
 
 define trait guiltless
   on the player accusing

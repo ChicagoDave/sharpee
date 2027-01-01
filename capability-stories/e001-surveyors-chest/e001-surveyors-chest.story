@@ -806,14 +806,18 @@ define action scraping
     scrape or scour or clean or scrub the target
     scrape or scour or clean [the] mud or silt or crust off or from the target
   the target must be reachable
-  otherwise refuse nothing-to-scrape
+  default responses
+    no answer:
+      phrase nothing-to-scrape
 
 define action scraping-with
   grammar
     scrape or scour or clean or scrub the target with the tool
   the tool is an instrument
   the target must be reachable
-  otherwise refuse nothing-to-scrape
+  default responses
+    no answer:
+      phrase nothing-to-scrape
 
   on the player scraping-with while the tool is not a blade
     refuse wrong-tool

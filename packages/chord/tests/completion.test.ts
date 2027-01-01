@@ -141,8 +141,8 @@ describe('where a phrase name may stand', () => {
     ['  prologue: shop-prologue', 'shop-prologue'],
     ['    rank "Clerk" at 1 says rank-clerk', 'rank-clerk'],
     ['    peckish at 50 says getting-hungry', 'getting-hungry'],
-    ['  refuse without item: stamp-what', 'stamp-what'],
-    ['  otherwise refuse only-paper', 'only-paper'],
+    ['      phrase stamp-what', 'stamp-what'],
+    ['      phrase only-paper', 'only-paper'],
     ['  phrase stamped-line', 'stamped-line'],
     ['  return phrase opening-hours from shop-bell-rung', 'opening-hours'],
     ['    note phrase till-note', 'till-note'],
@@ -457,7 +457,6 @@ describe('what follows from asking the compiler', () => {
   // answers yes on a word that is not a name's place. These rows record what
   // happens today; when the parser refuses the dropped words they turn quiet.
   it.each([
-    ['the `without` of `refuse without`', '  refuse without item: stamp-what', '  refuse with|out item: stamp-what'],
     ['the empty spot between a colon and the name after it', '  deadly: yard-fall', '  deadly:| yard-fall'],
   ])('answers yes at %s, because the parser drops the words after a name (issue 964)', (_what, find, replacement) => {
     expect(ask(inStory(find, replacement)).quiet).toBe(false);

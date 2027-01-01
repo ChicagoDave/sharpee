@@ -631,7 +631,7 @@ function answeredActionGuards(branch: ClauseBranch, branches: ClauseBranch[]): B
   const guards: BranchPrecondition[] = [];
   for (const candidate of branches) {
     if (candidate.clause.kind !== 'action' || candidate.clause.action !== action) continue;
-    if (candidate.leaf.kind !== 'refused' || candidate.leaf.guard === 'without') continue;
+    if (candidate.leaf.kind !== 'refused' || candidate.leaf.guard === 'nothing-named') continue;
     const own = candidate.precondition[candidate.precondition.length - 1];
     if (own?.kind === 'condition') guards.push({ kind: 'condition', condition: own.condition, holds: !own.holds });
   }

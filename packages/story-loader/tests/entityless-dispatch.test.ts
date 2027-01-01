@@ -5,7 +5,7 @@
  * carrying the matched rule's defaultSemantics, as the parser merges them
  * (ADR-148):
  *   D1 — an entity-less command runs the body; a bare verb (no binding)
- *        still refuses via the `refuse without` arm; an action with NO
+ *        still is answered by `nothing named`; an action with NO
  *        entity-less pattern keeps the old miss.
  *   D2 — `{the direction}` renders the WORD verbatim in the report phrase.
  *   D4 — `refuse when the direction is aft` refuses by word equality.
@@ -31,7 +31,9 @@ const SAILING = `${HEADER}define action sailing
     starboard or sb
     fore
     aft
-  refuse without direction: sail-where
+  default responses
+    nothing named:
+      phrase sail-where
 
   on the player sailing while the direction is aft
     refuse no-aft
@@ -112,7 +114,7 @@ describe('entity-less dispatch (ADR-275)', () => {
     expect(text).toContain('port');
   });
 
-  it('D1: a bare verb (no binding at all) refuses via the without arm', () => {
+  it('D1: a bare verb (no binding at all) is answered by `nothing named`', () => {
     const ctx = ctxOf(world, player);
     expect(sailing.validate(ctx)).toEqual({ valid: false, error: 'sail-where' });
   });
@@ -149,10 +151,12 @@ describe('entity-less dispatch (ADR-275)', () => {
   directions
     port or p
     starboard or sb
-  phrase sailed
 
   on the player sailing while ${condition}
     refuse boat-fouled
+
+  on the player sailing while the player is in the Cockpit
+    phrase sailed
 
   phrases en-US
     boat-fouled:
@@ -168,7 +172,7 @@ ${WORLD}`;
   });
 
   it('D1: an action with no entity-less pattern keeps the dispatch miss', () => {
-    const source = `${HEADER}define action polishing\n  grammar\n    polish the target\n  otherwise refuse cant-polish\n\n  phrases en-US\n    cant-polish:\n      No.\n\n${WORLD}`;
+    const source = `${HEADER}define action polishing\n  grammar\n    polish the target\n  default responses\n    no answer:\n      phrase cant-polish\n\n  phrases en-US\n    cant-polish:\n      No.\n\n${WORLD}`;
     const loaded = load(source);
     const action = loaded.actions.get('chord.action.polishing')!;
     const ctx = ctxOf(loaded.world, loaded.player);

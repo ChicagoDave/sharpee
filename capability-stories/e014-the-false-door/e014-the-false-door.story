@@ -1020,7 +1020,9 @@ define action waking
   grammar
     wake [up] the target
   the target must be reachable
-  otherwise refuse not-asleep
+  default responses
+    no answer:
+      phrase not-asleep
 
 define action calling-iru
   grammar
@@ -1139,7 +1141,9 @@ define action drawing
     draw or copy the target
     draw or copy the target on or onto the surface
   the target must be reachable
-  otherwise refuse not-worth-drawing
+  default responses
+    no answer:
+      phrase not-worth-drawing
 
   on the player drawing while the surface is not a sketch
     refuse nothing-to-draw-on
@@ -1156,7 +1160,9 @@ define action comparing
     compare or match the item with or to the target
     hold the item against the target
   the target must be reachable
-  otherwise refuse no-ring-there
+  default responses
+    no answer:
+      phrase no-ring-there
 
   on the player comparing while not the player has the limestone flake
     refuse compare-what
@@ -1169,7 +1175,9 @@ define action censing
     cense the target
     hold [the] censer near or to the target
   the target must be reachable
-  otherwise refuse smoke-goes-up
+  default responses
+    no answer:
+      phrase smoke-goes-up
 
   on the player censing while the censer is not lit
     refuse no-smoke
@@ -1179,7 +1187,9 @@ define action pouring
     pour [out] the item
     pour the item on or onto or into [the] offering table
   the item must be held
-  otherwise refuse cannot-pour
+  default responses
+    no answer:
+      phrase cannot-pour
 
 define action washing
   grammar

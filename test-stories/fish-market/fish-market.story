@@ -1,6 +1,7 @@
 ## A test story: several clauses for one act, read from the top. A jar that
 ## will not be poured for three reasons, a gull with two clauses that can both
-## hold, a crate whose trait refuses, and a medal the scales take only in silver or gold.
+## hold, a crate whose trait refuses, a medal the scales take only in silver or gold,
+## and a verb of the story's own, MEND, with its three default responses.
 ## One room. Written to be tested and nothing else; `fish-market.test-set.md`
 ## lists what it must let the tests prove.
 
@@ -115,6 +116,18 @@ create a medal
     change the medal to silver
     phrase medal-silvered
 
+create a glass case
+  a container, singular, openable, transparent, scenery
+  in the Fish Market
+
+  A glass case, shut tight.
+
+create a far net
+  a thing, singular
+  in the glass case
+
+  A net with a hole in it.
+
 create the porter
   a person, playable
   in the Fish Market
@@ -156,15 +169,36 @@ define action pouring
     pour the source into the target
   the source must be reachable
   the target must be reachable
-  otherwise refuse cannot-pour
+  default responses
+    no answer:
+      phrase cannot-pour
 
 define action weighing
   grammar
     weigh the target
   the target must be reachable
-  otherwise refuse cannot-weigh
+  default responses
+    no answer:
+      phrase cannot-weigh
+
+define action mending
+  grammar
+    mend or fix the target
+    mend the target with the tool
+  the target must be reachable
+  the tool must be held
+
+  default responses
+    nothing named:
+      Mend what?
+    out of reach:
+      You can't quite reach {the target}.
+    no answer:
+      phrase nothing-to-mend
 
 define phrases en-US
+  nothing-to-mend:
+    There is no mending in {the target}.
   nothing-to-pour:
     You have nothing in your hands to pour.
   jar-dry:

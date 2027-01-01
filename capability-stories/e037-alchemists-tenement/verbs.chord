@@ -50,7 +50,9 @@ define action feeding
   grammar
     feed the listener
   the listener must be reachable
-  otherwise refuse not-hungry
+  default responses
+    no answer:
+      phrase not-hungry
 
   on the player feeding while not the player has the twist of corn
     refuse nothing-to-feed-with
@@ -62,13 +64,17 @@ define action grabbing
   grammar
     grab or catch or seize the target
   the target must be reachable
-  otherwise refuse no-need-to-grab
+  default responses
+    no answer:
+      phrase no-need-to-grab
 
 define action signing
   grammar
     sign the page
   the page must be reachable
-  otherwise refuse nothing-to-sign
+  default responses
+    no answer:
+      phrase nothing-to-sign
 
 define trait signable
   on the player signing while not the player has the master key
@@ -91,7 +97,9 @@ define action ringing
   grammar
     ring the target
   the target must be reachable
-  otherwise refuse does-not-ring
+  default responses
+    no answer:
+      phrase does-not-ring
 
 define trait summoning
   on the player ringing while meeting

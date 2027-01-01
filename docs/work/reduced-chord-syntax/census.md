@@ -676,3 +676,49 @@ Made 2027-01-01, sessions 708678 and de647a, on top of `7288614ca`.
 | The test stories with a tree | 9 pass | 10 pass |
 | The finish line | 205 rows | 206 |
 | Derived rule tests that fail in the capability stories | 89 | 89 |
+
+## 12. What Phase 6 changed
+
+Made 2027-01-01, session 609358, on top of `fa9d81468`.
+
+**What the script changed**: 280 lines in 80 Chord files, 27 in 16 test files and 8 in 5 pages of the website. It left 41 places for a person, all of them in tests.
+
+**Section 3 was wrong on change 9.** It says `refuse without` already reached the player. It did only where the grammar also accepts the bare verb. For any other action the parser asked first, and the story's line was never printed.
+
+**How it is built.** A parse error names the action that came closest and says whether the input named nothing. The engine looks for that action's own line in its metadata, beside `notFoundMessage`, before it uses the platform's. `packages/lang-en-us` and its message contract did not change.
+
+**The IR.** An action's `refusals` and `otherwise` are replaced by `defaultResponses`. 398 files were compiled before and after. Outside those fields, three differ, all fixtures written to test the old forms.
+
+**The lines that move in play.** Each verb of 52 stories was typed alone and with ME, in the old build and the new one, at seed 42. 17 replies differ. Each is a verb typed alone that now gets the story's own line in place of the platform's question.
+
+| Story | Commands |
+|---|---|
+| Family Zoo, v13 to v16 and the full story; `stories/friendly-zoo` | PET, FEED |
+| Wumpus | SHOOT |
+| The Alderman | ACCUSE |
+| `stories/nautical` | SAIL |
+| `capability-stories/e016-archaeologists-cipher` | FILL |
+| `test-stories/stationer` | STAMP |
+
+David was told that some story lines would change because of this before he gave his go.
+
+**Readings taken**
+
+- `nothing named` is asked before the action's own clauses, so a verb typed alone gets the same line whether or not the grammar accepts it bare.
+- `out of reach` is about the first thing. A second thing out of reach keeps the platform's line, which names it.
+- A bare verb that the grammar accepts is a whole command. Its `nothing named` line is printed, and the next input is not taken as the answer. `refuse without` was the same.
+- `out of reach` is said only where the action has `the <slot> must be reachable`. Without that line nothing is out of reach, and the compiler does not warn.
+
+**The results**, beside Phase 5's:
+
+| Floor | Phase 5 | Phase 6 |
+|---|---|---|
+| `test:ci` | 73 of 74 tasks, and the other alone | 74 of 74 |
+| `test:scripts` | 248 tests | 253 |
+| The testing surface | not run | 391 |
+| PaneHost.Tests | 1,446, in five parts | 1,446, in five parts |
+| The Dungeo chain | 949 passed | 949 passed |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same, and the same tests |
+| The test stories with a tree | 10 pass | 10 pass |
+| The finish line | 206 rows, 13,175 cards | 207 rows, 13,183 cards |
+| Derived rule tests that fail in the capability stories | 89 | 89 |

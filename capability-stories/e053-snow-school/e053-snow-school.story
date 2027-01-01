@@ -96,7 +96,9 @@ define action warming
     warm or thaw or melt the target
   the target must be reachable
   the tool must be held
-  otherwise refuse no-need-to-warm
+  default responses
+    no answer:
+      phrase no-need-to-warm
 
   on the player warming while the tool is not a hearthstone
     refuse warm-with-what
@@ -127,7 +129,9 @@ define action filling
     fill the target
     fill the target from [the] coal
   the target must be reachable
-  otherwise refuse cannot-fill
+  default responses
+    no answer:
+      phrase cannot-fill
 
 define trait coal-bucket
   on the player filling while it is full
@@ -151,7 +155,9 @@ define action toasting
     heat the target
     heat or warm the target on [the] stove
   the target must be reachable
-  otherwise refuse not-for-the-stove
+  default responses
+    no answer:
+      phrase not-for-the-stove
 
 define trait hearthstone
   on the player toasting
@@ -197,7 +203,9 @@ define action dressing
   grammar
     dress or bundle or button the target
   the target must be reachable
-  otherwise refuse dress-what
+  default responses
+    no answer:
+      phrase dress-what
 
 define trait shivering
   on the player dressing while it is warm
@@ -213,7 +221,9 @@ define action stoking
     stoke or feed or fuel the target
     put [some] coal in or on the target
   the target must be reachable
-  otherwise refuse stoke-what
+  default responses
+    no answer:
+      phrase stoke-what
 
 define trait coal-burner
   on the player stoking while it is coaled
@@ -239,7 +249,9 @@ define action chipping
     knock or chip [the] ice off the target with the tool
   the tool must be held
   the target must be reachable
-  otherwise refuse chip-what
+  default responses
+    no answer:
+      phrase chip-what
 
 define trait iced-over
   on the player chipping while it is free
@@ -256,9 +268,12 @@ define action ringing
   grammar
     ring the target
     ring
-  refuse without target: ring-what
+  default responses
+    nothing named:
+      phrase ring-what
+    no answer:
+      phrase ring-what
   the target must be reachable
-  otherwise refuse ring-what
 
 define trait bell-pull
   on the player ringing
@@ -276,7 +291,9 @@ define action calling
     call the helper for [the] matches
     call to the helper for [the] matches
   the helper must be remembered
-  otherwise refuse nobody-answers
+  default responses
+    no answer:
+      phrase nobody-answers
 
 define trait barn-eyed
   on the player calling while the lamp is lit
@@ -307,7 +324,9 @@ define action pouring
     pour the liquid on or over the target
   the liquid must be held
   the target must be reachable
-  otherwise refuse pour-what
+  default responses
+    no answer:
+      phrase pour-what
 
 define trait lamp-font
   on the player filling while it is brimming

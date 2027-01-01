@@ -99,7 +99,9 @@ define action tolling
   after the player tolling while the rope is taut, once
     change the rope to worn-out
     phrase rope-frays
-  otherwise refuse no-toll
+  default responses
+    no answer:
+      phrase no-toll
 
 `;
   const KEYS = ['bell-cracked', 'bell-settles', 'rope-slack', 'rope-pulls', 'rope-frays', 'no-toll'];
@@ -158,7 +160,9 @@ define action tolling
 define action tapping
   grammar
     tap the target
-  otherwise refuse no-tap
+  default responses
+    no answer:
+      phrase no-tap
 
 `, ['drum-hums', 'no-tap']);
     const said = await play('tap drum');
@@ -259,7 +263,9 @@ define action calling
   about "rain" while the telegraph is playing:
     change the telegraph to silent
     phrase rain-told
-  otherwise refuse no-call
+  default responses
+    no answer:
+      phrase no-call
 
 `, ['rain-told', 'no-call']);
     expect(await play('call about rain')).toContain('no-call');

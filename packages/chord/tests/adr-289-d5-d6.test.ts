@@ -47,7 +47,9 @@ describe('D5 — one duplicate-name gate, citing the first span (Acceptance 14)'
     const action = `define action petting
   grammar
     pet the animal
-  otherwise refuse cant-pet
+  default responses
+    no answer:
+      phrase cant-pet
 
 `;
     const errors = errorsOf(
@@ -95,7 +97,9 @@ describe('D5 — one duplicate-name gate, citing the first span (Acceptance 14)'
 define action petting
   grammar
     pet the animal
-  otherwise refuse cant-pet
+  default responses
+    no answer:
+      phrase cant-pet
 
   phrases en-US
     cant-pet:

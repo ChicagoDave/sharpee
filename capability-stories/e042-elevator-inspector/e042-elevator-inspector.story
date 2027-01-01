@@ -190,7 +190,9 @@ define action signing
   grammar
     sign the paper
   the paper must be reachable
-  otherwise refuse cannot-sign
+  default responses
+    no answer:
+      phrase cannot-sign
 
 define trait condemnable
   on the player condemning
@@ -204,7 +206,9 @@ define action condemning
     refuse the paper
     reject the paper
   the paper must be reachable
-  otherwise refuse cannot-condemn
+  default responses
+    no answer:
+      phrase cannot-condemn
 
 define action checking-time
   grammar

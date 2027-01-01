@@ -92,7 +92,9 @@ define action shaking
   grammar
     shake the target
   the target must be reachable
-  otherwise refuse cannot-shake
+  default responses
+    no answer:
+      phrase cannot-shake
 
   phrases en-US
     cannot-shake:

@@ -61,7 +61,9 @@ public sealed class StoryBuildReportTests
       grammar
         polish the target
       the target must be reachable
-      otherwise refuse cannot-polish
+      default responses
+        no answer:
+          phrase cannot-polish
 
       phrases en-US
         cannot-polish:
@@ -82,7 +84,9 @@ public sealed class StoryBuildReportTests
       grammar
         polish the target
       the target must be reachable
-      otherwise refuse cannot-polish
+      default responses
+        no answer:
+          phrase cannot-polish
 
       phrases en-US
         cannot-polish:

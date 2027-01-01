@@ -165,7 +165,9 @@ define action accusing
   grammar
     accuse or name or blame the suspect
   the suspect must be remembered
-  otherwise refuse accuse-a-thing
+  default responses
+    no answer:
+      phrase accuse-a-thing
 
   on the player accusing while not the player can see Captain Orde
     refuse nobody-to-tell

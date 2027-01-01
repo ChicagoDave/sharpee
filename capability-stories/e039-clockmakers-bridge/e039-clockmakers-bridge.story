@@ -171,7 +171,9 @@ define action filling
     fill the vessel from or with or at the source
     draw the vessel
   the vessel must be reachable
-  otherwise refuse cannot-fill
+  default responses
+    no answer:
+      phrase cannot-fill
 
   on the player filling while the source is not a water-source
     refuse fill-from-what
@@ -187,7 +189,9 @@ define action tipping
     empty or pour out the vessel
     empty or pour the vessel into or in the place
   the vessel must be held
-  otherwise refuse cannot-empty
+  default responses
+    no answer:
+      phrase cannot-empty
 
   on the player tipping while the place is not a tank-like
     refuse pour-where
@@ -196,7 +200,9 @@ define action accusing
   grammar
     accuse or blame or shame the person
   the person must be reachable
-  otherwise refuse cannot-accuse
+  default responses
+    no answer:
+      phrase cannot-accuse
 
 define trait accusable
   on the player accusing while Mr Sallow is confessed

@@ -19,7 +19,7 @@
 
 import { type ISemanticEvent, type ISystemEvent, type IGenericEventSource, QuerySource, QueryType, Result, type RandomService } from '@sharpee/core';
 import { type IParser, type IValidatedCommand, type IParsedCommand, type IValidationError, type IParseError as CoreParseError, type IFEntity, type DirectionType, PartOfSpeech } from '@sharpee/world-model';
-import { type ISound, type NounPhrase } from '@sharpee/if-domain';
+import { type ISound } from '@sharpee/if-domain';
 import { adaptParser, type EngineParser } from '../ports/parser-interface.js';
 import { SharedDataKeys, EngineSharedData } from './shared-data-keys.js';
 import { WorldModel } from '@sharpee/world-model';
@@ -29,6 +29,8 @@ import {
   CommandValidator,
   type ActionRegistry,
   type Action,
+  type ActionLine,
+  type ActionMetadata,
   type ScopeResolver,
   type ValidatedCommand,
   createScopeResolver,
@@ -153,9 +155,9 @@ interface CommandFailedEventData {
   input: string;
   /** The content words of a phrase that named nothing, named back */
   phrase?: string;
-  /** A language message to render: a scope violation with the found entity, or an unknown verb with the word typed */
+  /** A message to render: the action's own line for a thing out of reach, a scope violation with the found entity, or an unknown verb with the word typed */
   messageId?: string;
-  params?: { entity: NounPhrase } | { verb: string };
+  params?: ActionLine['params'];
 }
 
 /** Wrap an already-resolved entity as a validated slot reference. */
@@ -331,8 +333,10 @@ export class CommandExecutor {
         // language's seat question reaches the player (its id and bindings
         // ride the query, ADR-387 D3), and the engine holds the input for
         // one more input to complete it. Every other parse failure keeps the
-        // standing path.
+        // standing path. An action with a line of its own for a command that
+        // names nothing asks with that instead (ADR-423 change 9).
         if (parseError?.code === 'MISSING_OBJECT' || parseError?.code === 'MISSING_INDIRECT') {
+          const own = parseError.nothingNamed ? this.metadataOf(parseError.action)?.nothingNamed?.(world) : undefined;
           const queryEvent: ISemanticEvent = {
             id: `query_clarify_${turn}_${Date.now()}`,
             type: 'client.query',
@@ -341,8 +345,8 @@ export class CommandExecutor {
             data: {
               source: QuerySource.CLARIFICATION,
               type: QueryType.CLARIFICATION,
-              messageId: parseError.messageId,
-              params: parseError.params,
+              messageId: own?.messageId ?? parseError.messageId,
+              params: own?.params ?? parseError.params,
               code: parseError.code,
               verb: parseError.verb,
               slot: parseError.slot,
@@ -724,14 +728,18 @@ export class CommandExecutor {
     return result;
   }
 
-  /**
-   * Build the failure result both entries return instead of throwing.
-   */
+  /** What an action declares about itself, for the action a parse failure names. */
+  private metadataOf(actionId: string | undefined): ActionMetadata | undefined {
+    const action: (Action & { metadata?: ActionMetadata }) | undefined = actionId ? this.actionRegistry.get(actionId) : undefined;
+    return action?.metadata;
+  }
+
   /**
    * The turn result for a parse failure that names what failed: at a
    * constrained slot (ADR-385 D8), or at the verb.
    *
-   * A SCOPE_VIOLATION carries the language's message id for the base the slot
+   * A thing out of reach gets the action's own line when it has one (ADR-423
+   * change 9). Any other SCOPE_VIOLATION carries the language's message id for the base the slot
    * required and the found entity as `params.entity`, a noun phrase the
    * formatter chain names ("You aren't holding the brass lantern."). An
    * ENTITY_NOT_FOUND carries the phrase's content words, named back as a
@@ -750,7 +758,13 @@ export class CommandExecutor {
     const reason = `Parse failed: ${parseError.code}`;
     const entity = parseError.entityId ? world.getEntity(parseError.entityId) : undefined;
     const data: CommandFailedEventData = { reason, input };
-    if (parseError.code === 'SCOPE_VIOLATION' && entity) {
+    const own = entity && parseError.requiredScope === 'touchable' && parseError.slot
+      ? this.metadataOf(parseError.action)?.outOfReach?.(world, parseError.slot, entity.id)
+      : undefined;
+    if (own) {
+      data.messageId = own.messageId;
+      data.params = own.params;
+    } else if (parseError.code === 'SCOPE_VIOLATION' && entity) {
       data.messageId = parseError.messageId;
       data.params = { entity: nounPhraseFor(entity) };
     } else if (parseError.code === 'ENTITY_NOT_FOUND' && parseError.failedWord) {
@@ -778,6 +792,9 @@ export class CommandExecutor {
     return result;
   }
 
+  /**
+   * Build the failure result both entries return instead of throwing.
+   */
   private failedResult(
     turn: number,
     input: string,

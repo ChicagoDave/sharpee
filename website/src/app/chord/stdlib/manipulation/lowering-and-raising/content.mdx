@@ -17,8 +17,11 @@ define action lowering
   grammar
     lower the target
   the target must be reachable
-  refuse without target: lower-what
-  otherwise refuse cant-lower
+  default responses
+    nothing named:
+      phrase lower-what
+    no answer:
+      phrase cant-lower
 
   phrases en-US
     lower-what:

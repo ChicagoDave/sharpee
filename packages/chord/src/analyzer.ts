@@ -38,6 +38,7 @@ import {
   OpeningBlockDecl,
   CounterDecl,
   DefineCounter,
+  DefaultResponseCase,
   DefineAction,
   DefineChannel,
   ChannelReturn,
@@ -264,6 +265,11 @@ const OPPOSITE_DIRECTION: Record<string, string> = {
   northwest: 'southeast', southeast: 'northwest',
   up: 'down', down: 'up',
 };
+/** The phrase key of text written under a heading of an action's `default responses`. An author cannot write a dot in a name, so it never meets one of theirs. */
+function defaultResponseKey(action: string, responseCase: DefaultResponseCase): string {
+  return `action.${action}.${responseCase}`;
+}
+
 /**
  * The phrase key an inline `kill the player` body registers under (ADR-325
  * D3i): source-position keyed, so two inline deaths never collide and the
@@ -3362,8 +3368,7 @@ export class Analyzer {
         span,
       );
     if (decl.onClauses.length > 0) offend('a clause', decl.onClauses[0].span);
-    if (decl.refusals.length > 0) offend('a refusal line', decl.refusals[0].span);
-    if (decl.otherwise) offend('`otherwise refuse`', decl.otherwise.span);
+    if (decl.defaultResponses.length > 0) offend('a `default responses` block', decl.defaultResponses[0].span);
     if (decl.topics.length > 0) offend('an `about` row', decl.topics[0].span);
     if (decl.scores.length > 0) offend('a `score` line', decl.scores[0].span);
     if (decl.phrases) offend('a `phrases` block', decl.phrases.span);
@@ -3476,19 +3481,10 @@ export class Analyzer {
 
     this.checkGrammarSurfaceLines(decl.name, decl, slots);
 
-    const refusals = decl.refusals.map((r) => {
-      this.requirePhrase(r.phraseKey, r.nameSpan, { firedBy: scope.firedBy });
-      if (!slots.has(r.slot)) {
-        this.diagnostics.error(
-          'analysis.unknown-slot',
-          `\`${r.slot}\` is not a grammar slot of \`${decl.name}\` — slots: ${[...slots].join(', ') || '(none)'}${this.suggestText(r.slot, [...slots])}.`,
-          r.span,
-        );
-      }
-      return { kind: 'without' as const, slot: r.slot, phraseKey: r.phraseKey, span: r.span };
+    const defaultResponses = decl.defaultResponses.map((response) => {
+      if (response.phrase) this.requirePhrase(response.phrase.key, response.phrase.nameSpan, { firedBy: scope.firedBy });
+      return { case: response.case, phraseKey: response.phrase?.key ?? defaultResponseKey(decl.name, response.case), span: response.span };
     });
-
-    if (decl.otherwise) this.requirePhrase(decl.otherwise.phraseKey, decl.otherwise.nameSpan, { firedBy: scope.firedBy });
 
     const onClauses = assignClauseIds(
       this.checkClausesBeside(this.ownActionClauses(decl).map((c) => this.buildOnClause(c, scope, `action.${decl.name}`))),
@@ -3502,11 +3498,16 @@ export class Analyzer {
 
     const body = decl.body.map((s, i) => this.resolveStatement(s, scope, `action.${decl.name}.body.${i}`));
     // ADR-394 D5 (ADR-289 D3 reaching the action block): a bare refusal
-    // below a statement never fires, and a `refuse when` / `refuse without`
-    // / requirement written below one runs before it anyway — either way the
-    // source misstates the order, so refusals lead the block.
+    // below a statement never fires, so refusals lead the block.
     this.checkPhaseOrder(decl.body, { ended: null });
-    this.checkActionRefusalPlacement(decl);
+    // ADR-423 change 9: what an action does stands in one place.
+    if (decl.onClauses.length > 0 && decl.body.length > 0) {
+      this.diagnostics.error(
+        'analysis.action-bare-lines',
+        `\`${decl.name}\` has clauses, so what it does stands in them. Move this line into a clause, \`on the player ${decl.name} while …\`.`,
+        decl.body[0].span,
+      );
+    }
     // ADR-383 D9: `about` rows answer the action's topic slot, resolved and
     // checked as a topic table's rows are.
     const topics = this.resolveTopicRows(decl.topics, scope, `action.${decl.name}.topic`);
@@ -3522,7 +3523,7 @@ export class Analyzer {
     // A grammar file (ADR-269) is grammar surfaces for stdlib actions whose
     // TypeScript reads the seats, so nothing here can show a slot used:
     // the check would only report false warnings (parser review G2).
-    if (!this.ast.grammarHeader) this.checkSlotsUsed(decl, entitySlots, [onClauses, refusals, body, topics]);
+    if (!this.ast.grammarHeader) this.checkSlotsUsed(decl, entitySlots, [onClauses, defaultResponses, body, topics]);
 
     return {
       name: decl.name,
@@ -3542,9 +3543,8 @@ export class Analyzer {
       // The cast is sound: the gate above errors on any word outside the
       // catalog set, and the IR is meaningful only when `ok` (atomic load).
       constraints: decl.constraints.map((sc) => ({ slot: sc.slot, requirement: sc.requirement as ScopeRequirementWord })),
-      refusals,
+      defaultResponses,
       onClauses,
-      otherwise: decl.otherwise?.phraseKey ?? null,
       ...(topics.length > 0 ? { topics } : {}),
       scores: decl.scores.map((s) => ({ name: `action.${decl.name}.${s.name}`, worth: s.worth, span: s.span })),
       body,
@@ -3572,19 +3572,18 @@ export class Analyzer {
    * ADR-380 D2a: a `define action` slot no line uses is a warning naming
    * it, because `the <word>` written for a fixed noun silently becomes a
    * slot that binds anything. A slot is used when a line of its block
-   * constrains it (a scope constraint), refuses without it, types it
+   * constrains it (a scope constraint), types it
    * (`is an instrument`, `takes the rest of the line`), when the action's
    * seat table seats it direct (its entity's clauses are what the action
    * consults, ADR-383 D6), or when a clause or the body reads it — read from the resolved IR, where every slot read is
    * a `slot` value.
    * @param decl the action
    * @param slots its entity slots (a directions block's `direction` excluded)
-   * @param resolved the resolved clauses, refusals, body and rows
+   * @param resolved the resolved clauses, default responses, body and rows
    */
   private checkSlotsUsed(decl: DefineAction, slots: ReadonlySet<string>, resolved: readonly unknown[]): void {
     const used = new Set<string>([
       ...decl.constraints.map((c) => c.slot),
-      ...decl.refusals.map((r) => r.slot),
       ...decl.slotTypes.map((t) => t.slot),
       ...decl.greedy.map((g) => g.slot),
     ]);
@@ -3636,8 +3635,7 @@ export class Analyzer {
    * ADR-269 D8/D4 gates: in a grammar file every declaration must be a
    * `define action` carrying grammar surfaces only (patterns, scope
    * constraints, greedy/typed-slot lines, `directions`, `means`). Anything
-   * that defines behavior — `must` requirements, refusal lines, `otherwise
-   * refuse`, scores, `phrases` blocks, body statements — and any other
+   * that defines behavior — clauses, default responses, scores, `phrases` blocks, body statements — and any other
    * declaration kind is a compile error, one per offending category.
    * (Imports are legal: the compile host splices them before analysis;
    * an unresolved survivor already errors in collect().)
@@ -3655,8 +3653,7 @@ export class Analyzer {
         // grammar registers none.
         if (decl.condition) offend('a `while` condition on the head', decl.span);
         if (decl.onClauses.length > 0) offend('a clause', decl.onClauses[0].span);
-        if (decl.refusals.length > 0) offend('a refusal line', decl.refusals[0].span);
-        if (decl.otherwise) offend('`otherwise refuse`', decl.otherwise.span);
+        if (decl.defaultResponses.length > 0) offend('a `default responses` block', decl.defaultResponses[0].span);
         if (decl.topics.length > 0) offend('an `about` row', decl.topics[0].span);
         if (decl.scores.length > 0) offend('a `score` line', decl.scores[0].span);
         if (decl.phrases) offend('a `phrases` block', decl.phrases.span);
@@ -3915,6 +3912,14 @@ export class Analyzer {
         if (decl.phrases) this.collectPhrasesBlock(decl.phrases);
         this.collectInlineTexts(decl.body);
         for (const clause of decl.onClauses) this.collectInlineTexts(clause.body);
+        for (const response of decl.defaultResponses) {
+          if (!response.inlineText) continue;
+          this.registerPhrase(DEFAULT_LOCALE, defaultResponseKey(decl.name, response.case), {
+            strategy: null,
+            variants: [this.variantOf(response.inlineText, true)],
+            span: response.inlineText.span,
+          });
+        }
       }
       else if (decl.kind === 'define-sequence') {
         for (const step of decl.steps) this.collectInlineTexts(step.body);
@@ -6172,35 +6177,6 @@ export class Analyzer {
           throw new Error(`Unhandled statement kind: ${(unhandled as { kind: string }).kind}`);
         }
       }
-    }
-  }
-
-  /**
-   * The action block's hoisted refusal lines must be written above its body.
-   *
-   * The parser lifts every `refuse when`, `refuse without` and requirement
-   * line of a `define action` out of the body, so each runs before the body
-   * whatever line it is written on. One written below the first body
-   * statement therefore misstates the order it runs in, and is
-   * `analysis.refusal-misplaced` (ADR-394 D5). `otherwise refuse` is the
-   * dispatch miss and may stand anywhere.
-   *
-   * @param decl the parsed `define action` block
-   */
-  private checkActionRefusalPlacement(decl: DefineAction): void {
-    const first = decl.body[0];
-    if (first === undefined) return;
-    const word = statementWord(first);
-    const lines: Array<{ label: string; span: Span }> = [
-      ...decl.refusals.map((r) => ({ label: `refuse without …: ${r.phraseKey}`, span: r.span })),
-    ];
-    for (const line of lines) {
-      if (line.span.line <= first.span.line) continue;
-      this.diagnostics.error(
-        'analysis.refusal-misplaced',
-        `Refusal below \`${word}\` — it runs before the action's body whatever line it is written on, so it must lead the block. Move \`${line.label}\` above the first \`${word}\`.`,
-        line.span,
-      );
     }
   }
 

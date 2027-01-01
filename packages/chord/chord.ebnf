@@ -87,8 +87,8 @@ grammar-file   = [ comment-run ] grammar-header
                  { define-action | "import" STRING NL | comment-run } ;
                                                   (* ADR-269 D8: a grammar file carries
                                                      define-action GRAMMAR surfaces only —
-                                                     behavior lines (clauses / refuse /
-                                                     otherwise / score / phrases / body)
+                                                     behavior lines (clauses / default
+                                                     responses / score / phrases / body)
                                                      and every other declaration kind are
                                                      analyzer errors
                                                      (analysis.grammar-file-behavior /
@@ -1878,12 +1878,13 @@ define-action  = "define" "action" WORD [ "while" condition ] NL action-line* ;
                                                               on that thing, as `on the
                                                               player <gerund>` (analysis.
                                                               slot-identity-test). Every
-                                                              `refuse` and `refuse
-                                                              without` line stands above the
+                                                              `refuse` line stands above the
                                                               block's first statement
                                                               (analysis.refusal-
-                                                              misplaced); `otherwise
-                                                              refuse` may stand anywhere.
+                                                              misplaced). A block with
+                                                              clauses holds no bare
+                                                              statement (analysis.action-
+                                                              bare-lines).
                                                               No reading of a story
                                                               pattern (alternations and
                                                               optionals spelled out) may
@@ -1912,14 +1913,16 @@ action-line    = "grammar" NL >>> { pattern-line }
                                                               asked before the rows and
                                                               before any thing's clause *)
                | score-line
-               | "refuse" "without" WORD ":" phrase-key NL
-               | "otherwise" "refuse" phrase-key NL        (* dispatch miss *)
+               | default-responses                         (* ADR-423 change 9; one block's
+                                                              headings are said once each
+                                                              (parse.default-response-
+                                                              twice) *)
                | topic-row                                 (* ADR-383 D9: answers the
                                                               action's topic slot, matched
                                                               as a topic table's rows are;
                                                               the body runs, then the
                                                               matched row; no row matching
-                                                              is the otherwise miss. No
+                                                              is the `no answer` miss. No
                                                               topic slot is analysis.about-
                                                               without-topic; the topic
                                                               table's duplicate and
@@ -1929,6 +1932,19 @@ action-line    = "grammar" NL >>> { pattern-line }
                                                               are refused *)
                | "phrases" LOCALE NL >>> { phrase-entry }
                | statement ;
+default-responses = "default" "responses" NL
+                 >>> { response-case ":" NL
+                       >>> ( prose-paragraph | "phrase" phrase-key NL ) } ;
+                                                           (* ADR-423 change 9: the lines an
+                                                              action says where the platform
+                                                              has one of its own. None is a
+                                                              clause. *)
+response-case  = "nothing" "named"                         (* the command names nothing *)
+               | "out" "of" "reach"                        (* the first thing named is seen and
+                                                              cannot be reached *)
+               | "no" "answer" ;                           (* nothing in the story answers,
+                                                              a typed word no `about` row
+                                                              lists included *)
 pattern-line   = pattern [ "→" token { token } ] NL
                  { "means" WORD WORD NL } ;                 (* ADR-267 D1: one slot production
                                                               (pattern-elem); → = cardinality;
@@ -1939,8 +1955,8 @@ pattern-line   = pattern [ "→" token { token } ] NL
 
 extend-action  = "extend" "action" WORD NL action-line* ;  (* dedent-terminated. Grammar
                                                               surfaces only: behavior lines
-                                                              (on-clause, score-line, refuse,
-                                                              otherwise, topic-row, phrases,
+                                                              (on-clause, score-line, default-
+                                                              responses, topic-row, phrases,
                                                               statements)
                                                               parse but are analyzer errors
                                                               (analysis.alteration-behavior).

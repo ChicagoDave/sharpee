@@ -51,7 +51,9 @@ define action naming
     say the name
     speak the name
   the name must be remembered
-  otherwise refuse not-a-name
+  default responses
+    no answer:
+      phrase not-a-name
 
 define action misnaming
   grammar

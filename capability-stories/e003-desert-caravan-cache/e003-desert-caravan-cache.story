@@ -154,26 +154,34 @@ define action watering
     give water to the animal
     give bowl to the animal
   the animal must be reachable
-  otherwise refuse cannot-water
+  default responses
+    no answer:
+      phrase cannot-water
 
 define action thanking
   grammar
     thank the target
     thank the target for cloth
   the target must be reachable
-  otherwise refuse thanks-taken
+  default responses
+    no answer:
+      phrase thanks-taken
 
 define action shaming
   grammar
     shame or mock or threaten or insult the target
   the target must be reachable
-  otherwise refuse no-cause-to-shame
+  default responses
+    no answer:
+      phrase no-cause-to-shame
 
 define action counting
   grammar
     count the target
   the target must be reachable
-  otherwise refuse nothing-to-count
+  default responses
+    no answer:
+      phrase nothing-to-count
 
 define trait tallied
   on the player counting

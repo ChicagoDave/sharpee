@@ -121,7 +121,7 @@ describe('D1 — actor-explicit heads carry the actor in the IR', () => {
     // Written in a trait the sword composes: a story action runs a trait's
     // `on` clauses, never a thing's own (analysis.story-action-on-clause).
     const top =
-      'define action petting\n  grammar\n    pet the animal\n  the animal must be reachable\n  refuse without animal: nope\n  otherwise refuse nope\n\n' +
+      'define action petting\n  grammar\n    pet the animal\n  the animal must be reachable\n  default responses\n    nothing named:\n      phrase nope\n    no answer:\n      phrase nope\n\n' +
       'define trait pettable\n  on the player petting\n    phrase note\n';
     const ir = ok({ top, sword: '  pettable\n' });
     const c = ir.traits.find((t) => t.name === 'pettable')!.onClauses[0];

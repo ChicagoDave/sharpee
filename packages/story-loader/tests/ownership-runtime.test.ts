@@ -373,8 +373,11 @@ const MUSTS_STORY = `story
 define action poking
   grammar
     boop the thing
-  refuse without thing: poke-what
-  otherwise refuse cant-poke
+  default responses
+    nothing named:
+      phrase poke-what
+    no answer:
+      phrase cant-poke
 
   phrases en-US
     poke-what:

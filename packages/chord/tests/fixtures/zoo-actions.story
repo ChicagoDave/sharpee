@@ -24,8 +24,11 @@ define action petting
     pet the animal
     scratch the animal
   the animal must be reachable
-  refuse without animal: pet-what
-  otherwise refuse cant-pet
+  default responses
+    nothing named:
+      phrase pet-what
+    no answer:
+      phrase cant-pet
 
   phrases en-US
     pet-what:
@@ -37,8 +40,11 @@ define action feeding
   grammar
     feed the animal
   the animal must be reachable
-  refuse without animal: feed-what
-  otherwise refuse not-hungry
+  default responses
+    nothing named:
+      phrase feed-what
+    no answer:
+      phrase not-hungry
 
   phrases en-US
     feed-what:

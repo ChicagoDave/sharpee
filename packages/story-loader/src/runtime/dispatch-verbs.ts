@@ -13,9 +13,9 @@
  * References:
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
-import { type IRActionDef, type IROnClause, type IRTopicRow, type IRTraitDef, type Span } from '@sharpee/chord';
+import { type IRActionDef, type IRDefaultResponse, type IROnClause, type IRTopicRow, type IRTraitDef, type Span } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { Action } from '@sharpee/stdlib';
+import type { Action, ActionLine, ActionMetadata } from '@sharpee/stdlib';
 import type { Choice } from '@sharpee/if-domain';
 import { type ActionInterceptor, type CapabilityBehavior, type CapabilityEffect, type CapabilitySharedData, type CapabilityValidationResult, Direction, IFEntity, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, ScopeLevel, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
@@ -26,19 +26,15 @@ import { CHORD_TRAIT_PREFIX } from '../state-keys.js';
 import { type ChosenClause, chooseClause, type ClauseSite, clausesOfKind, recordAnswer } from './clause-choice.js';
 import { ExecContext, toEffect, type RuntimeCore } from './core.js';
 
-/** What the command validator reads off an action's metadata. */
-interface ActionSlotScopes {
-  requiresDirectObject: boolean;
-  requiresIndirectObject: boolean;
-  directObjectScope: ScopeLevel;
-  indirectObjectScope: ScopeLevel;
-}
-
 /** One trait's clause answering a story action on a thing: the behavior, and the data its own phases share. */
 interface ClaimingBehavior {
   behavior: CapabilityBehavior;
   shared: CapabilitySharedData;
 }
+
+/** The phrase of an action's default response for one case, when it has one. */
+const defaultResponseOf = (def: IRActionDef, wanted: IRDefaultResponse['case']): string | undefined =>
+  def.defaultResponses.find((response) => response.case === wanted)?.phraseKey;
 
 /** The clauses a trait's behavior chose for this command, as its validate kept them. */
 const chosenOf = (data: CapabilitySharedData): readonly ChosenClause[] => (data.chordChosen as ChosenClause[] | undefined) ?? [];
@@ -199,7 +195,7 @@ export class DispatchVerbsSection {
    * `Story.getCustomActions()` is untyped by design): the refusal ladder
    * runs in validate, every trait behavior that answers on the target
    * carries the phases in the order the thing composes them,
-   * `otherwise refuse` is the dispatch-miss, and `when <player> <verbs>`
+   * `no answer` is the dispatch-miss, and `when <player> <verbs>`
    * rules fire in report.
    */
   buildDispatchActions(): Action[] {
@@ -231,19 +227,43 @@ export class DispatchVerbsSection {
    * validator's own default for the other. The parser's gate holds each
    * slot to its own requirement word.
    *
-   * @returns undefined for an action with no such slot, which keeps the default for both
+   * @returns the scope of each seat
    */
-  private rememberedSlotScopes(def: IRActionDef): ActionSlotScopes | undefined {
+  private slotScopes(def: IRActionDef): Pick<ActionMetadata, 'directObjectScope' | 'indirectObjectScope'> {
     const { seats } = this.core.actionRoles(def.name);
     const extensions = (this.core.ir.grammarExtensions ?? []).filter((extension) => extension.action === def.name);
     const remembered = new Set(
       [def, ...extensions].flatMap((from) => from.constraints).filter((constraint) => constraint.requirement === 'remembered').map((constraint) => seats[constraint.slot]),
     );
-    if (remembered.size === 0) return undefined;
     const scopeOf = (seat: 'direct' | 'indirect') => (remembered.has(seat) ? ScopeLevel.REMEMBERED : ScopeLevel.VISIBLE);
-    return { requiresDirectObject: false, requiresIndirectObject: false, directObjectScope: scopeOf('direct'), indirectObjectScope: scopeOf('indirect') };
+    return { directObjectScope: scopeOf('direct'), indirectObjectScope: scopeOf('indirect') };
   }
 
+  /**
+   * What the validator and the engine read off the action: its slots' scopes,
+   * and its own lines for a command that names nothing and for a thing out of
+   * reach (ADR-423 change 9), which stand in for the parser's.
+   */
+  private metadataFor(def: IRActionDef): ActionMetadata {
+    const { seats } = this.core.actionRoles(def.name);
+    const nothingNamed = defaultResponseOf(def, 'nothing-named');
+    const outOfReach = defaultResponseOf(def, 'out-of-reach');
+    const line = (key: string, world: WorldModel, slots: Record<string, string>): ActionLine => {
+      const event = this.core.phrases.phraseEvent(key, { world, slots: { actor: world.playerCharacter.id, ...slots } });
+      return event.data as ActionLine;
+    };
+    return {
+      requiresDirectObject: false,
+      requiresIndirectObject: false,
+      ...this.slotScopes(def),
+      ...(nothingNamed ? { nothingNamed: (world) => line(nothingNamed, world, {}) } : {}),
+      // The first thing only: a second one out of reach keeps the platform's
+      // line, which names it.
+      ...(outOfReach
+        ? { outOfReach: (world, slot, entityId) => (seats[slot] === 'direct' ? line(outOfReach, world, { [slot]: entityId }) : undefined) }
+        : {}),
+    };
+  }
   private buildDispatchAction(def: IRActionDef) {
     const runtime = this;
     const actionId = `chord.action.${def.name}`;
@@ -283,7 +303,10 @@ export class DispatchVerbsSection {
     // arbitrary parser extras never leak into body scope.
     const semanticKeys = new Set<string>();
     if (hasDirections) semanticKeys.add('direction');
-    for (const p of def.patterns) for (const m of p.means ?? []) semanticKeys.add(m.key);
+    const meansKeys = new Set(def.patterns.flatMap((p) => (p.means ?? []).map((m) => m.key)));
+    for (const key of meansKeys) semanticKeys.add(key);
+    const nothingNamed = defaultResponseOf(def, 'nothing-named');
+    const noAnswer = defaultResponseOf(def, 'no-answer') ?? 'cant';
     // The entity slots this action's patterns declare: a parsed object binds
     // under its slot name only when the name is one of these.
     const entitySlotNames = new Set<string>();
@@ -387,25 +410,21 @@ export class DispatchVerbsSection {
         runtime.conditionBindable(clause.condition, slots),
     });
 
-    const slotScopes = this.rememberedSlotScopes(def);
     return {
       id: actionId,
       group: 'interaction',
-      ...(slotScopes ? { metadata: slotScopes } : {}),
+      metadata: this.metadataFor(def),
       validate(context: DispatchContext): { valid: boolean; error?: string } {
         const entity = context.command.directObject?.entity;
         const slots = bindings(entity, context);
         // Carried before any refusal, so a refusal's phrase renders the
-        // command's bindings too (`{the subject}` in `otherwise refuse`).
+        // command's bindings too (`{the subject}` under `no answer`).
         context.sharedData.chordSlotMap = slots;
-        for (const refusal of def.refusals) {
-          // ADR-275 D1: the line fires when the named binding is absent on
-          // THIS command — an entity slot needs its entity, read by name
-          // so a second noun's absence is seen, and a semantic key needs
-          // its word.
-          const named = semanticKeys.has(refusal.slot) || entitySlotNames.has(refusal.slot);
-          const bound = named ? slots[refusal.slot] !== undefined : !!entity;
-          if (!bound) return { valid: false, error: refusal.phraseKey };
+        // A command that names nothing, where the grammar has a line for it,
+        // gets the line the parser's question would have been replaced with.
+        // `means` words are the grammar's own and name nothing.
+        if (nothingNamed && !Object.keys(slots).some((name) => name !== 'actor' && !meansKeys.has(name))) {
+          return { valid: false, error: nothingNamed };
         }
         // The action's own clauses are asked first, before its topic rows
         // and the thing's traits (ADR-423 D2).
@@ -419,12 +438,12 @@ export class DispatchVerbsSection {
         // declare an entity-less shape AND answer it themselves, in bare
         // lines, rows or a clause — no behavior host without an entity.
         if (!entity && !(hasEntityLessPattern && (hasOwnSemantics || own))) {
-          return { valid: false, error: def.otherwise ?? 'cant' };
+          return { valid: false, error: noAnswer };
         }
 
         // ADR-383 D9: `about` rows answer the topic with the topic tables'
         // own matcher — the entity the validator resolved quietly first,
-        // then the typed text. No row matching is the `otherwise` miss.
+        // then the typed text. No row matching is the `no answer` miss.
         let topicRow: IRTopicRow | undefined;
         if (topicRows.length > 0) {
           const topic = context.command.topic;
@@ -437,7 +456,7 @@ export class DispatchVerbsSection {
               return !condition || (runtime.conditionBindable(condition, slots) && runtime.core.evaluator.evalCondition(condition, { world: context.world, slots }));
             },
           );
-          if (index < 0) return { valid: false, error: def.otherwise ?? 'cant' };
+          if (index < 0) return { valid: false, error: noAnswer };
           topicRow = topicRows[index];
         }
 
@@ -458,7 +477,7 @@ export class DispatchVerbsSection {
         // (false `while` gate, or consumed `, once` — both side-effect-free
         // probes) is treated as if its clause were never declared: it
         // answers nothing, and if no trait answers the command falls to the
-        // action body or the `otherwise refuse` miss. A real refusal
+        // action body or the `no answer` miss. A real refusal
         // (valid: false) refuses at once.
         const claims: ClaimingBehavior[] = [];
         if (entity) {
@@ -480,7 +499,7 @@ export class DispatchVerbsSection {
         // clauses may only say why the act fails.
         const actorId = (context.actor ?? context.player).id;
         const reacts = () => entity !== undefined && runtime.core.timers.reactionTo(def.name, entity, context.world, actorId) !== undefined;
-        if (claims.length === 0 && !hasOwnSemantics && !own && !reacts()) return { valid: false, error: def.otherwise ?? 'cant' };
+        if (claims.length === 0 && !hasOwnSemantics && !own && !reacts()) return { valid: false, error: noAnswer };
         // The body's own validate partition (its leading refusals), then
         // the matched row's: the body runs first, then the row, in every
         // phase. Routing is decided by the mutations pass, not here
@@ -568,12 +587,12 @@ export class DispatchVerbsSection {
       blocked(context: DispatchContext, result: { error?: string }): ISemanticEvent[] {
         // Known gap (D9 verification, 2026-08-16): this dispatcher never
         // calls behavior.blocked() — a trait capability behavior bound to
-        // a custom Chord action gets only the authored otherwise/refusal
+        // a custom Chord action gets only the authored default response or refusal
         // rendering below. Pre-existing; wire behavior.blocked() here if
         // a story ever needs its effects on this path.
-        const key = result.error ?? def.otherwise ?? 'cant';
+        const key = result.error ?? noAnswer;
         // Platform default (Phase 8 #13): `'cant'` is the built-in fallback
-        // key for an action with no authored `otherwise`/refusal — no story
+        // key for an action with no authored `no answer` — no story
         // phrase exists for it, and phraseEvent would throw a LoadError at
         // emit time. Render the platform's generic refusal instead
         // (lang-en-us `scope.out_of_scope`: "You can't do that.").

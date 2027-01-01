@@ -21,6 +21,7 @@ import { BLOCK_KEYS } from '@sharpee/text-blocks';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { PhraseList } from '@sharpee/if-domain';
 import type { ParseErrorParams } from '@sharpee/world-model';
+import type { ActionLine } from '@sharpee/stdlib';
 import type { HandlerContext } from './types.js';
 import { renderLine } from '../phrase-render.js';
 
@@ -29,8 +30,8 @@ interface ClientQueryData {
   type?: string;
   messageId?: string;
   candidates?: Array<{ id: string; name: string; description?: string }>;
-  /** A clarification query's template bindings (the verb, the slot), rendered with `messageId`. */
-  params?: ParseErrorParams;
+  /** A clarification query's template bindings, rendered with `messageId`: the parser's (the verb, the slot), or those of the action's own line. */
+  params?: ParseErrorParams | ActionLine['params'];
 }
 
 export function handleClientQuery(

@@ -653,7 +653,9 @@ define action fitting
     fit or join the piece
   the piece must be reachable
   the other must be reachable
-  otherwise refuse nothing-to-fit
+  default responses
+    no answer:
+      phrase nothing-to-fit
 
 define trait half-key
   on the player fitting while not the player has the brass handle
@@ -674,19 +676,25 @@ define action praising
   grammar
     praise or compliment or flatter the person
   the person must be reachable
-  otherwise refuse not-a-person
+  default responses
+    no answer:
+      phrase not-a-person
 
 define action scolding
   grammar
     scold or shame or insult or blame the person
   the person must be reachable
-  otherwise refuse not-a-person
+  default responses
+    no answer:
+      phrase not-a-person
 
 define action thanking
   grammar
     thank the person
   the person must be reachable
-  otherwise refuse not-a-person
+  default responses
+    no answer:
+      phrase not-a-person
 
 define action inviting
   grammar
@@ -695,7 +703,9 @@ define action inviting
     ask the person to come home
     ask the person to come to [the] table
   the person must be reachable
-  otherwise refuse not-a-person
+  default responses
+    no answer:
+      phrase not-a-person
 
 define trait townsfolk
   on the player praising

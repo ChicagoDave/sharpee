@@ -104,7 +104,9 @@ define action ringing
   grammar
     ring the target
   the target must be reachable
-  otherwise refuse cannot-ring
+  default responses
+    no answer:
+      phrase cannot-ring
 
   phrases en-US
     cannot-ring:

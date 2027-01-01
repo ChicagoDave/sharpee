@@ -796,7 +796,9 @@ define action fitting
     compare the tool with or to the workpiece
   the tool must be held
   the workpiece must be reachable
-  otherwise refuse not-a-tool
+  default responses
+    no answer:
+      phrase not-a-tool
 
   on the player fitting while the workpiece is not a five-sided-head
     refuse nothing-to-fit

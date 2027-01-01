@@ -3,7 +3,7 @@
  * the name it filled in the matched rule (parser review C1), through the
  * REAL engine. The parser names each noun phrase's slot (`INounPhrase.slot`)
  * and dispatch binds the direct and the indirect object by it, so a phrase
- * reading both nouns renders both, and `refuse without <slot>` sees a second
+ * reading both nouns renders both, and a command that leaves out the second
  * noun missing. The noun the action consults is the one its seat table
  * seats direct (ADR-383 D6), so a two-pattern action naming its nouns in
  * opposite orders consults the same one on both lines (parser review C2).
@@ -84,13 +84,12 @@ remove from action waving
 define action hanging
   grammar
     hang the item on the hook
-    hang the item
-  refuse without hook: hang-on-what
+  default responses
+    nothing named:
+      Hang up what?
   phrase hung
 
   phrases en-US
-    hang-on-what:
-      Hang it on what?
     hung:
       You hang {the item} on {the hook}.
 
@@ -135,10 +134,11 @@ describe('every entity slot binds by its name at dispatch', () => {
     expect(turn.text).not.toContain('not bound');
   });
 
-  it('`refuse without hook` fires when the second noun is missing', async () => {
+  it('`nothing named` is about the first noun: a missing second keeps the platform`s question', async () => {
     const b = await bootTurns(STORY);
     const turn = await b.turnText('hang coat');
-    expect(turn.text).toContain('Hang it on what?');
+    expect(turn.text).toContain('Hang it where?');
+    expect(turn.text).not.toContain('Hang up what?');
     expect(turn.text).not.toContain('You hang');
   });
 

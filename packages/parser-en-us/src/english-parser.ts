@@ -49,7 +49,7 @@ import { defineGrammar } from './grammar.js';
 import { definePlatformGrammar } from './platform-grammar.js';
 import { scope, type GrammarBuilder, type NounRank } from '@sharpee/if-domain';
 import { directionTableOf, type DirectionTable } from './slot-consumers/index.js';
-import { analyzeBestFailure, failureOutranking } from './parse-failure.js';
+import { analyzeBestFailure, failureOutranking, type FailureAnalysis } from './parse-failure.js';
 import { PronounContextManager } from './pronoun-context.js';
 
 // Type alias for clarity
@@ -1328,9 +1328,9 @@ export class EnglishParser implements Parser {
    */
   private buildParseError(
     input: string,
-    analysis: { code: ParseErrorCode; messageId?: string; context: Record<string, any> }
+    analysis: FailureAnalysis
   ): CoreParseError {
-    const { code, messageId, context } = analysis;
+    const { code, messageId, context, action, nothingNamed } = analysis;
     const params: ParseErrorParams = {
       ...(context.verb ? { verb: context.verb } : {}),
       ...(context.noun ? { noun: context.noun } : {}),
@@ -1346,6 +1346,8 @@ export class EnglishParser implements Parser {
       verb: context.verb,
       failedWord: context.noun || context.verb,
       slot: context.slot,
+      ...(action ? { action } : {}),
+      ...(nothingNamed ? { nothingNamed } : {}),
       // ADR-385 D8: what the gate found and the base it required
       ...(context.entityId ? { entityId: context.entityId } : {}),
       ...(context.requiredScope ? { requiredScope: context.requiredScope } : {})

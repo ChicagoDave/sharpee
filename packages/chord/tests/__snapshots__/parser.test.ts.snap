@@ -2381,12 +2381,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
     {
       "body": [],
       "constraints": [],
+      "defaultResponses": [],
       "directions": [],
       "greedy": [],
       "kind": "extend-action",
       "name": "putting",
       "onClauses": [],
-      "otherwise": null,
       "patterns": [
         {
           "cardinality": null,
@@ -2442,7 +2442,6 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         },
       ],
       "phrases": null,
-      "refusals": [],
       "scores": [],
       "slotTypes": [],
       "span": {

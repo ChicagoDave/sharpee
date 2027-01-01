@@ -40,7 +40,9 @@ define action thanking
   grammar
     thank or praise or compliment the target
   the target must be visible
-  otherwise refuse nobody-to-thank
+  default responses
+    no answer:
+      phrase nobody-to-thank
 
 define action scolding
   grammar
@@ -48,14 +50,18 @@ define action scolding
     order the target to the request
   the request takes the rest of the line
   the target must be visible
-  otherwise refuse nobody-to-scold
+  default responses
+    no answer:
+      phrase nobody-to-scold
 
 define action icing
   grammar
     ice or pack or fill or cool the target
     pack or fill or cool the target with [the] ice
   the target must be reachable
-  otherwise refuse not-worth-icing
+  default responses
+    no answer:
+      phrase not-worth-icing
 
 define condition near-ice: the player is in the Fish Market or the player is in the Tea Urn
 
@@ -74,13 +80,17 @@ define action mending
   grammar
     mend or fix or repair the target
   the target must be reachable
-  otherwise refuse nothing-to-mend
+  default responses
+    no answer:
+      phrase nothing-to-mend
 
 define action telephoning
   grammar
     call or phone or telephone or ring the target
   the target must be visible
-  otherwise refuse not-in-the-phone
+  default responses
+    no answer:
+      phrase not-in-the-phone
 
 ## Everyone in Tellingford can be thanked or shouted at. What each makes of it is their own affair.
 
@@ -514,7 +524,9 @@ define action keying
     change the road barrier to raised
     award opened-the-barrier
     phrase barrier-rises
-  otherwise refuse wrong-code
+  default responses
+    no answer:
+      phrase wrong-code
 
   on the player keying while not the player can see the keypad
     refuse no-keypad

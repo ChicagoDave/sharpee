@@ -83,8 +83,7 @@ describe('grammar-file mode gates (ADR-269 D4/D8)', () => {
   });
 
   it.each([
-    ['a refusal line', '  refuse without item: take-what\n'],
-    ['otherwise refuse', '  otherwise refuse cant\n'],
+    ['a `default responses` block', '  default responses\n    no answer:\n      phrase cant\n'],
     ['a clause', '  on the player taking while the item is not open\n    refuse not-open\n'],
     ['a score line', '  score grabbed worth 5\n'],
     ['a phrases block', '  phrases en-US\n    cant:\n      No.\n'],

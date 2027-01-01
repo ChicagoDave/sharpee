@@ -85,7 +85,9 @@ define action adding while the player is in the Galley
     add the stuff to [the] pot or compound or mixture
     put the stuff in or into [the] pot or compound or mixture
   the stuff must be reachable
-  otherwise refuse not-in-the-pot
+  default responses
+    no answer:
+      phrase not-in-the-pot
 
   on the player adding while not the player can reach the compound pot
     refuse pot-not-here
@@ -141,7 +143,9 @@ define action heating
     heat or melt or warm or boil the target
     put the target on [the] stove
   the target must be reachable
-  otherwise refuse not-for-the-stove
+  default responses
+    no answer:
+      phrase not-for-the-stove
 
 define action tipping
   grammar
@@ -242,7 +246,9 @@ define action stripping
   grammar
     strip or bare or clean the target
   the target must be reachable
-  otherwise refuse no-use-here
+  default responses
+    no answer:
+      phrase no-use-here
 
 extend action turning
   grammar
@@ -254,14 +260,18 @@ define action pouring
     pour the stuff
     pour the stuff on or over or onto [the] ends or joint or splice or copper
   the stuff must be reachable
-  otherwise refuse no-use-here
+  default responses
+    no answer:
+      phrase no-use-here
 
 define action binding
   grammar
     bind or wrap the target
     bind or wrap the target with [the] yarn
   the target must be reachable
-  otherwise refuse no-use-here
+  default responses
+    no answer:
+      phrase no-use-here
 
 create a splicing bench aka bench, clamps
   a thing, singular, scenery

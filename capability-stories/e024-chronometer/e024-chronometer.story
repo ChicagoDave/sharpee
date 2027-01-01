@@ -111,7 +111,9 @@ define action stripping
     take apart the target
     take the target apart
   the target must be reachable
-  otherwise refuse nothing-to-strip
+  default responses
+    no answer:
+      phrase nothing-to-strip
 
 ## The chronometer.
 
@@ -154,7 +156,9 @@ define action winding
   grammar
     wind [up] the target
   the target must be reachable
-  otherwise refuse nothing-to-wind
+  default responses
+    no answer:
+      phrase nothing-to-wind
 
 extend action inserting
   grammar

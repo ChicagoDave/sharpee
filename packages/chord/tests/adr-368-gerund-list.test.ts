@@ -152,8 +152,8 @@ describe('AC-2 — the list rides every head form', () => {
     // Written in a trait the sword composes: a story action runs a trait's
     // `on` clauses, never a thing's own (analysis.story-action-on-clause).
     const top =
-      'define action petting\n  grammar\n    pet the animal\n  otherwise refuse nope\n\n' +
-      'define action grooming\n  grammar\n    groom the animal\n  otherwise refuse nope\n\n' +
+      'define action petting\n  grammar\n    pet the animal\n  default responses\n    no answer:\n      phrase nope\n\n' +
+      'define action grooming\n  grammar\n    groom the animal\n  default responses\n    no answer:\n      phrase nope\n\n' +
       `define trait handled\n  on the player petting, grooming anything as the animal\n${REFUSE}`;
     const list = traitClausesOf(ok({ top, sword: '  handled\n' }), 'handled');
     expect(list.map((c) => c.action)).toEqual(['petting', 'grooming']);
@@ -249,7 +249,7 @@ describe('AC-6 — a diagnostic about one listed action lands on that word', () 
 describe('AC-7 — a list may mix a standard action and a dispatch verb', () => {
   // The lists are written in a trait the sword composes: a story action runs
   // a trait's `on` clauses, never a thing's own (analysis.story-action-on-clause).
-  const top = 'define action petting\n  grammar\n    pet the animal\n  the animal must be reachable\n  refuse without animal: nope\n  otherwise refuse nope\n\n';
+  const top = 'define action petting\n  grammar\n    pet the animal\n  the animal must be reachable\n  default responses\n    nothing named:\n      phrase nope\n    no answer:\n      phrase nope\n\n';
   const handled = (clause: string) => ({ top: `${top}define trait handled\n${clause}`, sword: '  handled\n' });
 
   it('routes each expanded clause by its own action', () => {

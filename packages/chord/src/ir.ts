@@ -43,7 +43,8 @@ import type { Span } from './span.js';
  * `story language 10` (ADR-423, 2027-01-01): one clause answers for each act
  * in a block, an action holds clauses of its own, a topic row has a
  * `condition`, and the `must` and `refuse when` statements are gone; a
- * loader reading the older form would run every clause.
+ * loader reading the older form would run every clause. An action's
+ * `refusals` and `otherwise` are its `defaultResponses`.
  */
 export const IR_FORMAT = 'story language 10';
 
@@ -1689,15 +1690,14 @@ export interface IRActionDef {
    * vocabulary, never compass-hardcoded. Present only when declared.
    */
   directions?: Array<{ canonical: string; aliases: string[] }>;
-  refusals: IRActionRefusal[];
+  /** The action's stock lines, in the order written; at most one for each case (ADR-423 change 9). */
+  defaultResponses: IRDefaultResponse[];
   /** The action's own clauses: one `on` and one `after` answer, the first of each that holds (ADR-423 D2). */
   onClauses: IROnClause[];
-  /** Dispatch-miss phrase key (`otherwise refuse …`), or null. */
-  otherwise: string | null;
   /**
    * `about …:` rows answering the action's topic slot (ADR-383 D9), matched
    * as a topic table's rows are; a command whose topic no row matches
-   * refuses with `otherwise`. Present only when written.
+   * is answered by the `no-answer` default response. Present only when written.
    */
   topics?: IRTopicRow[];
   /** Action-owned scores (D12); names owner-qualified (`action.<name>.<score>`). */
@@ -1718,10 +1718,12 @@ export interface IRActionPattern {
   means?: Array<{ key: string; value: string }>;
 }
 
-/** `refuse without <slot>: <key>`: said when the command left the slot empty. */
-export interface IRActionRefusal {
-  kind: 'without';
-  slot: string;
+/**
+ * One default response: `nothing-named` is said when the command names nothing,
+ * `out-of-reach` when the first thing it names is seen and not reached, and `no-answer` when nothing in the story answers.
+ */
+export interface IRDefaultResponse {
+  case: 'nothing-named' | 'out-of-reach' | 'no-answer';
   phraseKey: string;
   span: Span;
 }

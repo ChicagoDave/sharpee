@@ -1085,26 +1085,32 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
     {
       "body": [],
       "constraints": [],
+      "defaultResponses": [
+        {
+          "case": "no-answer",
+          "inlineText": null,
+          "phrase": {
+            "key": "no-napping",
+            "nameSpan": {
+              "column": 14,
+              "endColumn": 24,
+              "endLine": 63,
+              "line": 63,
+            },
+          },
+          "span": {
+            "column": 5,
+            "endColumn": 24,
+            "endLine": 63,
+            "line": 62,
+          },
+        },
+      ],
       "directions": [],
       "greedy": [],
       "kind": "define-action",
       "name": "snoozing",
       "onClauses": [],
-      "otherwise": {
-        "nameSpan": {
-          "column": 20,
-          "endColumn": 30,
-          "endLine": 61,
-          "line": 61,
-        },
-        "phraseKey": "no-napping",
-        "span": {
-          "column": 3,
-          "endColumn": 30,
-          "endLine": 61,
-          "line": 61,
-        },
-      },
       "patterns": [
         {
           "cardinality": null,
@@ -1158,14 +1164,14 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
             "nameSpan": {
               "column": 5,
               "endColumn": 15,
-              "endLine": 64,
-              "line": 64,
+              "endLine": 66,
+              "line": 66,
             },
             "span": {
               "column": 5,
               "endColumn": 35,
-              "endLine": 65,
-              "line": 64,
+              "endLine": 67,
+              "line": 66,
             },
             "value": {
               "form": "prose",
@@ -1174,8 +1180,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
               "span": {
                 "column": 7,
                 "endColumn": 35,
-                "endLine": 65,
-                "line": 65,
+                "endLine": 67,
+                "line": 67,
               },
               "text": "There is no napping on duty.",
             },
@@ -1186,11 +1192,10 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "span": {
           "column": 3,
           "endColumn": 35,
-          "endLine": 65,
-          "line": 63,
+          "endLine": 67,
+          "line": 65,
         },
       },
-      "refusals": [],
       "scores": [
         {
           "kind": "score",
@@ -1208,7 +1213,7 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
       "span": {
         "column": 1,
         "endColumn": 16,
-        "endLine": 63,
+        "endLine": 65,
         "line": 56,
       },
       "topics": [],
@@ -1223,8 +1228,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
             "span": {
               "column": 26,
               "endColumn": 37,
-              "endLine": 69,
-              "line": 69,
+              "endLine": 71,
+              "line": 71,
             },
           },
           "direction": "north",
@@ -1232,15 +1237,15 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "nameSpan": {
             "column": 39,
             "endColumn": 48,
-            "endLine": 69,
-            "line": 69,
+            "endLine": 71,
+            "line": 71,
           },
           "phraseKey": "closed-up",
           "span": {
             "column": 3,
             "endColumn": 48,
-            "endLine": 69,
-            "line": 69,
+            "endLine": 71,
+            "line": 71,
           },
         },
       ],
@@ -1256,8 +1261,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 68,
-            "line": 68,
+            "endLine": 70,
+            "line": 70,
           },
           "words": [
             "room",
@@ -1274,8 +1279,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "span": {
           "column": 3,
           "endColumn": 40,
-          "endLine": 71,
-          "line": 71,
+          "endLine": 73,
+          "line": 73,
         },
         "text": "Lockers, a kettle, one sagging couch.",
       },
@@ -1300,8 +1305,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "span": {
           "column": 8,
           "endColumn": 22,
-          "endLine": 67,
-          "line": 67,
+          "endLine": 69,
+          "line": 69,
         },
         "words": [
           "Break",
@@ -1329,8 +1334,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
       "span": {
         "column": 1,
         "endColumn": 40,
-        "endLine": 71,
-        "line": 67,
+        "endLine": 73,
+        "line": 69,
       },
       "spreads": [],
       "startsStates": [],
@@ -1359,8 +1364,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 74,
-            "line": 74,
+            "endLine": 76,
+            "line": 76,
           },
           "words": [
             "thing",
@@ -1374,8 +1379,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 74,
-            "line": 74,
+            "endLine": 76,
+            "line": 76,
           },
           "words": [
             "singular",
@@ -1392,8 +1397,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "span": {
           "column": 3,
           "endColumn": 41,
-          "endLine": 77,
-          "line": 77,
+          "endLine": 79,
+          "line": 79,
         },
         "text": "Woven this morning, regretted by noon.",
       },
@@ -1418,8 +1423,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "span": {
           "column": 8,
           "endColumn": 23,
-          "endLine": 73,
-          "line": 73,
+          "endLine": 75,
+          "line": 75,
         },
         "words": [
           "flimsy",
@@ -1439,8 +1444,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "span": {
             "column": 6,
             "endColumn": 20,
-            "endLine": 75,
-            "line": 75,
+            "endLine": 77,
+            "line": 77,
           },
           "words": [
             "Break",
@@ -1451,8 +1456,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "span": {
           "column": 3,
           "endColumn": 20,
-          "endLine": 75,
-          "line": 75,
+          "endLine": 77,
+          "line": 77,
         },
       },
       "placementLines": [
@@ -1464,8 +1469,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
             "span": {
               "column": 6,
               "endColumn": 20,
-              "endLine": 75,
-              "line": 75,
+              "endLine": 77,
+              "line": 77,
             },
             "words": [
               "Break",
@@ -1476,8 +1481,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "span": {
             "column": 3,
             "endColumn": 20,
-            "endLine": 75,
-            "line": 75,
+            "endLine": 77,
+            "line": 77,
           },
         },
       ],
@@ -1495,8 +1500,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
       "span": {
         "column": 1,
         "endColumn": 41,
-        "endLine": 77,
-        "line": 73,
+        "endLine": 79,
+        "line": 75,
       },
       "spreads": [],
       "startsStates": [],
@@ -1515,14 +1520,14 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "nameSpan": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 80,
-            "line": 80,
+            "endLine": 82,
+            "line": 82,
           },
           "span": {
             "column": 3,
             "endColumn": 42,
-            "endLine": 81,
-            "line": 80,
+            "endLine": 83,
+            "line": 82,
           },
           "value": {
             "form": "prose",
@@ -1531,8 +1536,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
             "span": {
               "column": 5,
               "endColumn": 42,
-              "endLine": 81,
-              "line": 81,
+              "endLine": 83,
+              "line": 83,
             },
             "text": "The north door is bolted after hours.",
           },
@@ -1543,8 +1548,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
       "span": {
         "column": 1,
         "endColumn": 42,
-        "endLine": 81,
-        "line": 79,
+        "endLine": 83,
+        "line": 81,
       },
     },
     {
@@ -1562,8 +1567,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 84,
-            "line": 84,
+            "endLine": 86,
+            "line": 86,
           },
           "words": [
             "person",
@@ -1577,8 +1582,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 85,
-            "line": 85,
+            "endLine": 87,
+            "line": 87,
           },
           "words": [
             "playable",
@@ -1610,8 +1615,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "span": {
           "column": 8,
           "endColumn": 12,
-          "endLine": 83,
-          "line": 83,
+          "endLine": 85,
+          "line": 85,
         },
         "words": [
           "Alex",
@@ -1638,8 +1643,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
       "span": {
         "column": 1,
         "endColumn": 11,
-        "endLine": 85,
-        "line": 83,
+        "endLine": 87,
+        "line": 85,
       },
       "spreads": [],
       "startsStates": [],
@@ -1658,8 +1663,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "span": {
             "column": 3,
             "endColumn": 28,
-            "endLine": 88,
-            "line": 88,
+            "endLine": 90,
+            "line": 90,
           },
           "stmtWhen": null,
           "target": {
@@ -1668,8 +1673,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
             "span": {
               "column": 24,
               "endColumn": 28,
-              "endLine": 88,
-              "line": 88,
+              "endLine": 90,
+              "line": 90,
             },
             "words": [
               "Alex",
@@ -1681,8 +1686,8 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
       "span": {
         "column": 1,
         "endColumn": 28,
-        "endLine": 88,
-        "line": 87,
+        "endLine": 90,
+        "line": 89,
       },
     },
   ],
@@ -1757,7 +1762,7 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
   "span": {
     "column": 1,
     "endColumn": 28,
-    "endLine": 88,
+    "endLine": 90,
     "line": 1,
   },
 }
@@ -2044,26 +2049,51 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           },
         },
       ],
+      "defaultResponses": [
+        {
+          "case": "nothing-named",
+          "inlineText": null,
+          "phrase": {
+            "key": "pet-what",
+            "nameSpan": {
+              "column": 14,
+              "endColumn": 22,
+              "endLine": 29,
+              "line": 29,
+            },
+          },
+          "span": {
+            "column": 5,
+            "endColumn": 22,
+            "endLine": 29,
+            "line": 28,
+          },
+        },
+        {
+          "case": "no-answer",
+          "inlineText": null,
+          "phrase": {
+            "key": "cant-pet",
+            "nameSpan": {
+              "column": 14,
+              "endColumn": 22,
+              "endLine": 31,
+              "line": 31,
+            },
+          },
+          "span": {
+            "column": 5,
+            "endColumn": 22,
+            "endLine": 31,
+            "line": 30,
+          },
+        },
+      ],
       "directions": [],
       "greedy": [],
       "kind": "define-action",
       "name": "petting",
       "onClauses": [],
-      "otherwise": {
-        "nameSpan": {
-          "column": 20,
-          "endColumn": 28,
-          "endLine": 28,
-          "line": 28,
-        },
-        "phraseKey": "cant-pet",
-        "span": {
-          "column": 3,
-          "endColumn": 28,
-          "endLine": 28,
-          "line": 28,
-        },
-      },
       "patterns": [
         {
           "cardinality": null,
@@ -2137,14 +2167,14 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "nameSpan": {
               "column": 5,
               "endColumn": 13,
-              "endLine": 31,
-              "line": 31,
+              "endLine": 34,
+              "line": 34,
             },
             "span": {
               "column": 5,
               "endColumn": 16,
-              "endLine": 32,
-              "line": 31,
+              "endLine": 35,
+              "line": 34,
             },
             "value": {
               "form": "prose",
@@ -2153,8 +2183,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 7,
                 "endColumn": 16,
-                "endLine": 32,
-                "line": 32,
+                "endLine": 35,
+                "line": 35,
               },
               "text": "Pet what?",
             },
@@ -2164,14 +2194,14 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "nameSpan": {
               "column": 5,
               "endColumn": 13,
-              "endLine": 33,
-              "line": 33,
+              "endLine": 36,
+              "line": 36,
             },
             "span": {
               "column": 5,
               "endColumn": 81,
-              "endLine": 34,
-              "line": 33,
+              "endLine": 37,
+              "line": 36,
             },
             "value": {
               "form": "prose",
@@ -2182,8 +2212,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 7,
                     "endColumn": 30,
-                    "endLine": 34,
-                    "line": 34,
+                    "endLine": 37,
+                    "line": 37,
                   },
                 },
                 {
@@ -2191,16 +2221,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 31,
                     "endColumn": 50,
-                    "endLine": 34,
-                    "line": 34,
+                    "endLine": 37,
+                    "line": 37,
                   },
                 },
               ],
               "span": {
                 "column": 7,
                 "endColumn": 81,
-                "endLine": 34,
-                "line": 34,
+                "endLine": 37,
+                "line": 37,
               },
               "text": "{capitalize the animal} {verb:isn't animal} the sort of thing you can pet.",
             },
@@ -2211,35 +2241,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 3,
           "endColumn": 81,
-          "endLine": 34,
-          "line": 30,
+          "endLine": 37,
+          "line": 33,
         },
       },
-      "refusals": [
-        {
-          "kind": "without",
-          "nameSpan": {
-            "column": 26,
-            "endColumn": 34,
-            "endLine": 27,
-            "line": 27,
-          },
-          "phraseKey": "pet-what",
-          "slot": "animal",
-          "span": {
-            "column": 3,
-            "endColumn": 34,
-            "endLine": 27,
-            "line": 27,
-          },
-        },
-      ],
       "scores": [],
       "slotTypes": [],
       "span": {
         "column": 1,
         "endColumn": 16,
-        "endLine": 30,
+        "endLine": 33,
         "line": 22,
       },
       "topics": [],
@@ -2253,8 +2264,48 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 31,
-            "endLine": 39,
-            "line": 39,
+            "endLine": 42,
+            "line": 42,
+          },
+        },
+      ],
+      "defaultResponses": [
+        {
+          "case": "nothing-named",
+          "inlineText": null,
+          "phrase": {
+            "key": "feed-what",
+            "nameSpan": {
+              "column": 14,
+              "endColumn": 23,
+              "endLine": 45,
+              "line": 45,
+            },
+          },
+          "span": {
+            "column": 5,
+            "endColumn": 23,
+            "endLine": 45,
+            "line": 44,
+          },
+        },
+        {
+          "case": "no-answer",
+          "inlineText": null,
+          "phrase": {
+            "key": "not-hungry",
+            "nameSpan": {
+              "column": 14,
+              "endColumn": 24,
+              "endLine": 47,
+              "line": 47,
+            },
+          },
+          "span": {
+            "column": 5,
+            "endColumn": 24,
+            "endLine": 47,
+            "line": 46,
           },
         },
       ],
@@ -2263,21 +2314,6 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
       "kind": "define-action",
       "name": "feeding",
       "onClauses": [],
-      "otherwise": {
-        "nameSpan": {
-          "column": 20,
-          "endColumn": 30,
-          "endLine": 41,
-          "line": 41,
-        },
-        "phraseKey": "not-hungry",
-        "span": {
-          "column": 3,
-          "endColumn": 30,
-          "endLine": 41,
-          "line": 41,
-        },
-      },
       "patterns": [
         {
           "cardinality": null,
@@ -2288,8 +2324,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 5,
                 "endColumn": 9,
-                "endLine": 38,
-                "line": 38,
+                "endLine": 41,
+                "line": 41,
               },
               "word": "feed",
             },
@@ -2298,8 +2334,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 10,
                 "endColumn": 20,
-                "endLine": 38,
-                "line": 38,
+                "endLine": 41,
+                "line": 41,
               },
               "word": "animal",
             },
@@ -2307,8 +2343,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 5,
             "endColumn": 20,
-            "endLine": 38,
-            "line": 38,
+            "endLine": 41,
+            "line": 41,
           },
         },
       ],
@@ -2319,14 +2355,14 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "nameSpan": {
               "column": 5,
               "endColumn": 14,
-              "endLine": 44,
-              "line": 44,
+              "endLine": 50,
+              "line": 50,
             },
             "span": {
               "column": 5,
               "endColumn": 17,
-              "endLine": 45,
-              "line": 44,
+              "endLine": 51,
+              "line": 50,
             },
             "value": {
               "form": "prose",
@@ -2335,8 +2371,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 7,
                 "endColumn": 17,
-                "endLine": 45,
-                "line": 45,
+                "endLine": 51,
+                "line": 51,
               },
               "text": "Feed what?",
             },
@@ -2346,14 +2382,14 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "nameSpan": {
               "column": 5,
               "endColumn": 15,
-              "endLine": 46,
-              "line": 46,
+              "endLine": 52,
+              "line": 52,
             },
             "span": {
               "column": 5,
               "endColumn": 66,
-              "endLine": 47,
-              "line": 46,
+              "endLine": 53,
+              "line": 52,
             },
             "value": {
               "form": "prose",
@@ -2364,8 +2400,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 7,
                     "endColumn": 30,
-                    "endLine": 47,
-                    "line": 47,
+                    "endLine": 53,
+                    "line": 53,
                   },
                 },
                 {
@@ -2373,16 +2409,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 31,
                     "endColumn": 52,
-                    "endLine": 47,
-                    "line": 47,
+                    "endLine": 53,
+                    "line": 53,
                   },
                 },
               ],
               "span": {
                 "column": 7,
                 "endColumn": 66,
-                "endLine": 47,
-                "line": 47,
+                "endLine": 53,
+                "line": 53,
               },
               "text": "{capitalize the animal} {verb:doesn't animal} want feeding.",
             },
@@ -2393,36 +2429,17 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 3,
           "endColumn": 66,
-          "endLine": 47,
-          "line": 43,
+          "endLine": 53,
+          "line": 49,
         },
       },
-      "refusals": [
-        {
-          "kind": "without",
-          "nameSpan": {
-            "column": 26,
-            "endColumn": 35,
-            "endLine": 40,
-            "line": 40,
-          },
-          "phraseKey": "feed-what",
-          "slot": "animal",
-          "span": {
-            "column": 3,
-            "endColumn": 35,
-            "endLine": 40,
-            "line": 40,
-          },
-        },
-      ],
       "scores": [],
       "slotTypes": [],
       "span": {
         "column": 1,
         "endColumn": 16,
-        "endLine": 43,
-        "line": 36,
+        "endLine": 49,
+        "line": 39,
       },
       "topics": [],
     },
@@ -2443,8 +2460,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 5,
             "endColumn": 47,
-            "endLine": 51,
-            "line": 51,
+            "endLine": 57,
+            "line": 57,
           },
           "type": "one-of",
         },
@@ -2457,8 +2474,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "actionSpan": {
             "column": 17,
             "endColumn": 24,
-            "endLine": 64,
-            "line": 64,
+            "endLine": 70,
+            "line": 70,
           },
           "actor": {
             "kind": "ref",
@@ -2468,8 +2485,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 6,
                 "endColumn": 16,
-                "endLine": 64,
-                "line": 64,
+                "endLine": 70,
+                "line": 70,
               },
               "words": [
                 "player",
@@ -2478,8 +2495,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "span": {
               "column": 6,
               "endColumn": 16,
-              "endLine": 64,
-              "line": 64,
+              "endLine": 70,
+              "line": 70,
             },
           },
           "binding": "object",
@@ -2489,16 +2506,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "nameSpan": {
                 "column": 12,
                 "endColumn": 21,
-                "endLine": 65,
-                "line": 65,
+                "endLine": 71,
+                "line": 71,
               },
               "params": [],
               "phraseKey": "glass-way",
               "span": {
                 "column": 5,
                 "endColumn": 21,
-                "endLine": 65,
-                "line": 65,
+                "endLine": 71,
+                "line": 71,
               },
             },
           ],
@@ -2511,8 +2528,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 39,
                 "endColumn": 44,
-                "endLine": 64,
-                "line": 64,
+                "endLine": 70,
+                "line": 70,
               },
               "value": {
                 "kind": "ref",
@@ -2522,8 +2539,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 39,
                     "endColumn": 44,
-                    "endLine": 64,
-                    "line": 64,
+                    "endLine": 70,
+                    "line": 70,
                   },
                   "words": [
                     "snake",
@@ -2532,16 +2549,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                 "span": {
                   "column": 39,
                   "endColumn": 44,
-                  "endLine": 64,
-                  "line": 64,
+                  "endLine": 70,
+                  "line": 70,
                 },
               },
             },
             "span": {
               "column": 31,
               "endColumn": 44,
-              "endLine": 64,
-              "line": 64,
+              "endLine": 70,
+              "line": 70,
             },
             "subject": {
               "kind": "ref",
@@ -2551,8 +2568,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                 "span": {
                   "column": 31,
                   "endColumn": 35,
-                  "endLine": 64,
-                  "line": 64,
+                  "endLine": 70,
+                  "line": 70,
                 },
                 "words": [
                   "kind",
@@ -2561,8 +2578,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 31,
                 "endColumn": 35,
-                "endLine": 64,
-                "line": 64,
+                "endLine": 70,
+                "line": 70,
               },
             },
           },
@@ -2573,8 +2590,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 21,
-            "endLine": 65,
-            "line": 64,
+            "endLine": 71,
+            "line": 70,
           },
         },
         {
@@ -2582,8 +2599,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "actionSpan": {
             "column": 17,
             "endColumn": 24,
-            "endLine": 67,
-            "line": 67,
+            "endLine": 73,
+            "line": 73,
           },
           "actor": {
             "kind": "ref",
@@ -2593,8 +2610,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 6,
                 "endColumn": 16,
-                "endLine": 67,
-                "line": 67,
+                "endLine": 73,
+                "line": 73,
               },
               "words": [
                 "player",
@@ -2603,8 +2620,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "span": {
               "column": 6,
               "endColumn": 16,
-              "endLine": 67,
-              "line": 67,
+              "endLine": 73,
+              "line": 73,
             },
           },
           "binding": "object",
@@ -2618,8 +2635,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 5,
                 "endColumn": 16,
-                "endLine": 68,
-                "line": 68,
+                "endLine": 74,
+                "line": 74,
               },
               "stmtWhen": null,
             },
@@ -2632,8 +2649,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 5,
                 "endColumn": 17,
-                "endLine": 69,
-                "line": 69,
+                "endLine": 75,
+                "line": 75,
               },
               "stmtWhen": null,
             },
@@ -2647,16 +2664,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                       "nameSpan": {
                         "column": 16,
                         "endColumn": 25,
-                        "endLine": 72,
-                        "line": 72,
+                        "endLine": 78,
+                        "line": 78,
                       },
                       "params": [],
                       "phraseKey": "pet-goats",
                       "span": {
                         "column": 9,
                         "endColumn": 25,
-                        "endLine": 72,
-                        "line": 72,
+                        "endLine": 78,
+                        "line": 78,
                       },
                       "stmtWhen": null,
                     },
@@ -2664,8 +2681,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 7,
                     "endColumn": 17,
-                    "endLine": 71,
-                    "line": 71,
+                    "endLine": 77,
+                    "line": 77,
                   },
                   "value": "goats",
                 },
@@ -2677,16 +2694,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                       "nameSpan": {
                         "column": 16,
                         "endColumn": 27,
-                        "endLine": 74,
-                        "line": 74,
+                        "endLine": 80,
+                        "line": 80,
                       },
                       "params": [],
                       "phraseKey": "pet-rabbits",
                       "span": {
                         "column": 9,
                         "endColumn": 27,
-                        "endLine": 74,
-                        "line": 74,
+                        "endLine": 80,
+                        "line": 80,
                       },
                       "stmtWhen": null,
                     },
@@ -2694,8 +2711,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 7,
                     "endColumn": 19,
-                    "endLine": 73,
-                    "line": 73,
+                    "endLine": 79,
+                    "line": 79,
                   },
                   "value": "rabbits",
                 },
@@ -2707,16 +2724,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                       "nameSpan": {
                         "column": 16,
                         "endColumn": 26,
-                        "endLine": 76,
-                        "line": 76,
+                        "endLine": 82,
+                        "line": 82,
                       },
                       "params": [],
                       "phraseKey": "pet-parrot",
                       "span": {
                         "column": 9,
                         "endColumn": 26,
-                        "endLine": 76,
-                        "line": 76,
+                        "endLine": 82,
+                        "line": 82,
                       },
                       "stmtWhen": null,
                     },
@@ -2724,8 +2741,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 7,
                     "endColumn": 18,
-                    "endLine": 75,
-                    "line": 75,
+                    "endLine": 81,
+                    "line": 81,
                   },
                   "value": "parrot",
                 },
@@ -2734,8 +2751,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 5,
                 "endColumn": 26,
-                "endLine": 76,
-                "line": 70,
+                "endLine": 82,
+                "line": 76,
               },
               "subject": {
                 "kind": "ref",
@@ -2745,8 +2762,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 15,
                     "endColumn": 19,
-                    "endLine": 70,
-                    "line": 70,
+                    "endLine": 76,
+                    "line": 76,
                   },
                   "words": [
                     "kind",
@@ -2755,8 +2772,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                 "span": {
                   "column": 15,
                   "endColumn": 19,
-                  "endLine": 70,
-                  "line": 70,
+                  "endLine": 76,
+                  "line": 76,
                 },
               },
             },
@@ -2770,8 +2787,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 43,
                 "endColumn": 48,
-                "endLine": 67,
-                "line": 67,
+                "endLine": 73,
+                "line": 73,
               },
               "value": {
                 "kind": "ref",
@@ -2781,8 +2798,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 43,
                     "endColumn": 48,
-                    "endLine": 67,
-                    "line": 67,
+                    "endLine": 73,
+                    "line": 73,
                   },
                   "words": [
                     "snake",
@@ -2791,16 +2808,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                 "span": {
                   "column": 43,
                   "endColumn": 48,
-                  "endLine": 67,
-                  "line": 67,
+                  "endLine": 73,
+                  "line": 73,
                 },
               },
             },
             "span": {
               "column": 31,
               "endColumn": 48,
-              "endLine": 67,
-              "line": 67,
+              "endLine": 73,
+              "line": 73,
             },
             "subject": {
               "kind": "ref",
@@ -2810,8 +2827,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                 "span": {
                   "column": 31,
                   "endColumn": 35,
-                  "endLine": 67,
-                  "line": 67,
+                  "endLine": 73,
+                  "line": 73,
                 },
                 "words": [
                   "kind",
@@ -2820,8 +2837,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 31,
                 "endColumn": 35,
-                "endLine": 67,
-                "line": 67,
+                "endLine": 73,
+                "line": 73,
               },
             },
           },
@@ -2832,8 +2849,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 26,
-            "endLine": 76,
-            "line": 67,
+            "endLine": 82,
+            "line": 73,
           },
         },
       ],
@@ -2844,93 +2861,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "nameSpan": {
               "column": 5,
               "endColumn": 14,
-              "endLine": 55,
-              "line": 55,
-            },
-            "span": {
-              "column": 5,
-              "endColumn": 87,
-              "endLine": 56,
-              "line": 55,
-            },
-            "value": {
-              "form": "prose",
-              "kind": "text",
-              "markers": [],
-              "span": {
-                "column": 7,
-                "endColumn": 87,
-                "endLine": 56,
-                "line": 56,
-              },
-              "text": "The pygmy goats crowd around, bleating happily as you scratch behind their ears.",
-            },
-          },
-          {
-            "key": "pet-rabbits",
-            "nameSpan": {
-              "column": 5,
-              "endColumn": 16,
-              "endLine": 57,
-              "line": 57,
-            },
-            "span": {
-              "column": 5,
-              "endColumn": 78,
-              "endLine": 58,
-              "line": 57,
-            },
-            "value": {
-              "form": "prose",
-              "kind": "text",
-              "markers": [],
-              "span": {
-                "column": 7,
-                "endColumn": 78,
-                "endLine": 58,
-                "line": 58,
-              },
-              "text": "Biscuit and Marmalade twitch their noses and lean into your hand. Soft!",
-            },
-          },
-          {
-            "key": "pet-parrot",
-            "nameSpan": {
-              "column": 5,
-              "endColumn": 15,
-              "endLine": 59,
-              "line": 59,
-            },
-            "span": {
-              "column": 5,
-              "endColumn": 89,
-              "endLine": 60,
-              "line": 59,
-            },
-            "value": {
-              "form": "prose",
-              "kind": "text",
-              "markers": [],
-              "span": {
-                "column": 7,
-                "endColumn": 89,
-                "endLine": 60,
-                "line": 60,
-              },
-              "text": "The parrot tilts its head and lets you smooth its feathers, watching you sideways.",
-            },
-          },
-          {
-            "key": "glass-way",
-            "nameSpan": {
-              "column": 5,
-              "endColumn": 14,
               "endLine": 61,
               "line": 61,
             },
             "span": {
               "column": 5,
-              "endColumn": 90,
+              "endColumn": 87,
               "endLine": 62,
               "line": 61,
             },
@@ -2940,9 +2876,90 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "markers": [],
               "span": {
                 "column": 7,
-                "endColumn": 90,
+                "endColumn": 87,
                 "endLine": 62,
                 "line": 62,
+              },
+              "text": "The pygmy goats crowd around, bleating happily as you scratch behind their ears.",
+            },
+          },
+          {
+            "key": "pet-rabbits",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 16,
+              "endLine": 63,
+              "line": 63,
+            },
+            "span": {
+              "column": 5,
+              "endColumn": 78,
+              "endLine": 64,
+              "line": 63,
+            },
+            "value": {
+              "form": "prose",
+              "kind": "text",
+              "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 78,
+                "endLine": 64,
+                "line": 64,
+              },
+              "text": "Biscuit and Marmalade twitch their noses and lean into your hand. Soft!",
+            },
+          },
+          {
+            "key": "pet-parrot",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 15,
+              "endLine": 65,
+              "line": 65,
+            },
+            "span": {
+              "column": 5,
+              "endColumn": 89,
+              "endLine": 66,
+              "line": 65,
+            },
+            "value": {
+              "form": "prose",
+              "kind": "text",
+              "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 89,
+                "endLine": 66,
+                "line": 66,
+              },
+              "text": "The parrot tilts its head and lets you smooth its feathers, watching you sideways.",
+            },
+          },
+          {
+            "key": "glass-way",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 14,
+              "endLine": 67,
+              "line": 67,
+            },
+            "span": {
+              "column": 5,
+              "endColumn": 90,
+              "endLine": 68,
+              "line": 67,
+            },
+            "value": {
+              "form": "prose",
+              "kind": "text",
+              "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 90,
+                "endLine": 68,
+                "line": 68,
               },
               "text": "You press your hand to the glass. The snake regards you coolly from the other side.",
             },
@@ -2953,8 +2970,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 3,
           "endColumn": 90,
-          "endLine": 62,
-          "line": 54,
+          "endLine": 68,
+          "line": 60,
         },
       },
       "scores": [
@@ -2964,8 +2981,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 23,
-            "endLine": 52,
-            "line": 52,
+            "endLine": 58,
+            "line": 58,
           },
           "worth": 5,
         },
@@ -2973,8 +2990,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
       "span": {
         "column": 1,
         "endColumn": 26,
-        "endLine": 76,
-        "line": 49,
+        "endLine": 82,
+        "line": 55,
       },
       "states": [],
       "statesReversible": false,
@@ -2991,8 +3008,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 5,
             "endColumn": 17,
-            "endLine": 80,
-            "line": 80,
+            "endLine": 86,
+            "line": 86,
           },
           "type": "entity",
         },
@@ -3000,256 +3017,6 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
       "kind": "define-trait",
       "name": "feedable",
       "onClauses": [
-        {
-          "action": "feeding",
-          "actionSpan": {
-            "column": 17,
-            "endColumn": 24,
-            "endLine": 91,
-            "line": 91,
-          },
-          "actor": {
-            "kind": "ref",
-            "ref": {
-              "article": "the",
-              "kind": "name",
-              "span": {
-                "column": 6,
-                "endColumn": 16,
-                "endLine": 91,
-                "line": 91,
-              },
-              "words": [
-                "player",
-              ],
-            },
-            "span": {
-              "column": 6,
-              "endColumn": 16,
-              "endLine": 91,
-              "line": 91,
-            },
-          },
-          "binding": "object",
-          "body": [
-            {
-              "kind": "refuse",
-              "nameSpan": {
-                "column": 12,
-                "endColumn": 19,
-                "endLine": 92,
-                "line": 92,
-              },
-              "params": [],
-              "phraseKey": "no-food",
-              "span": {
-                "column": 5,
-                "endColumn": 19,
-                "endLine": 92,
-                "line": 92,
-              },
-            },
-          ],
-          "clauseKind": "on",
-          "condition": {
-            "kind": "not",
-            "operand": {
-              "kind": "predicate",
-              "predicate": {
-                "kind": "has",
-                "span": {
-                  "column": 49,
-                  "endColumn": 57,
-                  "endLine": 91,
-                  "line": 91,
-                },
-                "thing": {
-                  "article": null,
-                  "kind": "name",
-                  "span": {
-                    "column": 49,
-                    "endColumn": 57,
-                    "endLine": 91,
-                    "line": 91,
-                  },
-                  "words": [
-                    "its",
-                    "food",
-                  ],
-                },
-              },
-              "span": {
-                "column": 35,
-                "endColumn": 57,
-                "endLine": 91,
-                "line": 91,
-              },
-              "subject": {
-                "kind": "ref",
-                "ref": {
-                  "article": "the",
-                  "kind": "name",
-                  "span": {
-                    "column": 35,
-                    "endColumn": 44,
-                    "endLine": 91,
-                    "line": 91,
-                  },
-                  "words": [
-                    "actor",
-                  ],
-                },
-                "span": {
-                  "column": 35,
-                  "endColumn": 44,
-                  "endLine": 91,
-                  "line": 91,
-                },
-              },
-            },
-            "span": {
-              "column": 31,
-              "endColumn": 57,
-              "endLine": 91,
-              "line": 91,
-            },
-          },
-          "kind": "on-clause",
-          "once": false,
-          "ordering": null,
-          "role": null,
-          "span": {
-            "column": 3,
-            "endColumn": 19,
-            "endLine": 92,
-            "line": 91,
-          },
-        },
-        {
-          "action": "feeding",
-          "actionSpan": {
-            "column": 17,
-            "endColumn": 24,
-            "endLine": 94,
-            "line": 94,
-          },
-          "actor": {
-            "kind": "ref",
-            "ref": {
-              "article": "the",
-              "kind": "name",
-              "span": {
-                "column": 6,
-                "endColumn": 16,
-                "endLine": 94,
-                "line": 94,
-              },
-              "words": [
-                "player",
-              ],
-            },
-            "span": {
-              "column": 6,
-              "endColumn": 16,
-              "endLine": 94,
-              "line": 94,
-            },
-          },
-          "binding": "object",
-          "body": [
-            {
-              "kind": "refuse",
-              "nameSpan": {
-                "column": 12,
-                "endColumn": 23,
-                "endLine": 95,
-                "line": 95,
-              },
-              "params": [],
-              "phraseKey": "already-fed",
-              "span": {
-                "column": 5,
-                "endColumn": 23,
-                "endLine": 95,
-                "line": 95,
-              },
-            },
-          ],
-          "clauseKind": "on",
-          "condition": {
-            "kind": "predicate",
-            "predicate": {
-              "kind": "is",
-              "negated": true,
-              "span": {
-                "column": 41,
-                "endColumn": 47,
-                "endLine": 94,
-                "line": 94,
-              },
-              "value": {
-                "kind": "ref",
-                "ref": {
-                  "article": null,
-                  "kind": "name",
-                  "span": {
-                    "column": 41,
-                    "endColumn": 47,
-                    "endLine": 94,
-                    "line": 94,
-                  },
-                  "words": [
-                    "hungry",
-                  ],
-                },
-                "span": {
-                  "column": 41,
-                  "endColumn": 47,
-                  "endLine": 94,
-                  "line": 94,
-                },
-              },
-            },
-            "span": {
-              "column": 31,
-              "endColumn": 47,
-              "endLine": 94,
-              "line": 94,
-            },
-            "subject": {
-              "kind": "ref",
-              "ref": {
-                "article": null,
-                "kind": "name",
-                "span": {
-                  "column": 31,
-                  "endColumn": 33,
-                  "endLine": 94,
-                  "line": 94,
-                },
-                "words": [
-                  "it",
-                ],
-              },
-              "span": {
-                "column": 31,
-                "endColumn": 33,
-                "endLine": 94,
-                "line": 94,
-              },
-            },
-          },
-          "kind": "on-clause",
-          "once": false,
-          "ordering": null,
-          "role": null,
-          "span": {
-            "column": 3,
-            "endColumn": 23,
-            "endLine": 95,
-            "line": 94,
-          },
-        },
         {
           "action": "feeding",
           "actionSpan": {
@@ -3283,14 +3050,264 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "binding": "object",
           "body": [
             {
+              "kind": "refuse",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 19,
+                "endLine": 98,
+                "line": 98,
+              },
+              "params": [],
+              "phraseKey": "no-food",
+              "span": {
+                "column": 5,
+                "endColumn": 19,
+                "endLine": 98,
+                "line": 98,
+              },
+            },
+          ],
+          "clauseKind": "on",
+          "condition": {
+            "kind": "not",
+            "operand": {
+              "kind": "predicate",
+              "predicate": {
+                "kind": "has",
+                "span": {
+                  "column": 49,
+                  "endColumn": 57,
+                  "endLine": 97,
+                  "line": 97,
+                },
+                "thing": {
+                  "article": null,
+                  "kind": "name",
+                  "span": {
+                    "column": 49,
+                    "endColumn": 57,
+                    "endLine": 97,
+                    "line": 97,
+                  },
+                  "words": [
+                    "its",
+                    "food",
+                  ],
+                },
+              },
+              "span": {
+                "column": 35,
+                "endColumn": 57,
+                "endLine": 97,
+                "line": 97,
+              },
+              "subject": {
+                "kind": "ref",
+                "ref": {
+                  "article": "the",
+                  "kind": "name",
+                  "span": {
+                    "column": 35,
+                    "endColumn": 44,
+                    "endLine": 97,
+                    "line": 97,
+                  },
+                  "words": [
+                    "actor",
+                  ],
+                },
+                "span": {
+                  "column": 35,
+                  "endColumn": 44,
+                  "endLine": 97,
+                  "line": 97,
+                },
+              },
+            },
+            "span": {
+              "column": 31,
+              "endColumn": 57,
+              "endLine": 97,
+              "line": 97,
+            },
+          },
+          "kind": "on-clause",
+          "once": false,
+          "ordering": null,
+          "role": null,
+          "span": {
+            "column": 3,
+            "endColumn": 19,
+            "endLine": 98,
+            "line": 97,
+          },
+        },
+        {
+          "action": "feeding",
+          "actionSpan": {
+            "column": 17,
+            "endColumn": 24,
+            "endLine": 100,
+            "line": 100,
+          },
+          "actor": {
+            "kind": "ref",
+            "ref": {
+              "article": "the",
+              "kind": "name",
+              "span": {
+                "column": 6,
+                "endColumn": 16,
+                "endLine": 100,
+                "line": 100,
+              },
+              "words": [
+                "player",
+              ],
+            },
+            "span": {
+              "column": 6,
+              "endColumn": 16,
+              "endLine": 100,
+              "line": 100,
+            },
+          },
+          "binding": "object",
+          "body": [
+            {
+              "kind": "refuse",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 23,
+                "endLine": 101,
+                "line": 101,
+              },
+              "params": [],
+              "phraseKey": "already-fed",
+              "span": {
+                "column": 5,
+                "endColumn": 23,
+                "endLine": 101,
+                "line": 101,
+              },
+            },
+          ],
+          "clauseKind": "on",
+          "condition": {
+            "kind": "predicate",
+            "predicate": {
+              "kind": "is",
+              "negated": true,
+              "span": {
+                "column": 41,
+                "endColumn": 47,
+                "endLine": 100,
+                "line": 100,
+              },
+              "value": {
+                "kind": "ref",
+                "ref": {
+                  "article": null,
+                  "kind": "name",
+                  "span": {
+                    "column": 41,
+                    "endColumn": 47,
+                    "endLine": 100,
+                    "line": 100,
+                  },
+                  "words": [
+                    "hungry",
+                  ],
+                },
+                "span": {
+                  "column": 41,
+                  "endColumn": 47,
+                  "endLine": 100,
+                  "line": 100,
+                },
+              },
+            },
+            "span": {
+              "column": 31,
+              "endColumn": 47,
+              "endLine": 100,
+              "line": 100,
+            },
+            "subject": {
+              "kind": "ref",
+              "ref": {
+                "article": null,
+                "kind": "name",
+                "span": {
+                  "column": 31,
+                  "endColumn": 33,
+                  "endLine": 100,
+                  "line": 100,
+                },
+                "words": [
+                  "it",
+                ],
+              },
+              "span": {
+                "column": 31,
+                "endColumn": 33,
+                "endLine": 100,
+                "line": 100,
+              },
+            },
+          },
+          "kind": "on-clause",
+          "once": false,
+          "ordering": null,
+          "role": null,
+          "span": {
+            "column": 3,
+            "endColumn": 23,
+            "endLine": 101,
+            "line": 100,
+          },
+        },
+        {
+          "action": "feeding",
+          "actionSpan": {
+            "column": 17,
+            "endColumn": 24,
+            "endLine": 103,
+            "line": 103,
+          },
+          "actor": {
+            "kind": "ref",
+            "ref": {
+              "article": "the",
+              "kind": "name",
+              "span": {
+                "column": 6,
+                "endColumn": 16,
+                "endLine": 103,
+                "line": 103,
+              },
+              "words": [
+                "player",
+              ],
+            },
+            "span": {
+              "column": 6,
+              "endColumn": 16,
+              "endLine": 103,
+              "line": 103,
+            },
+          },
+          "binding": "object",
+          "body": [
+            {
               "entity": {
                 "article": null,
                 "kind": "name",
                 "span": {
                   "column": 12,
                   "endColumn": 14,
-                  "endLine": 98,
-                  "line": 98,
+                  "endLine": 104,
+                  "line": 104,
                 },
                 "words": [
                   "it",
@@ -3300,8 +3317,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 5,
                 "endColumn": 25,
-                "endLine": 98,
-                "line": 98,
+                "endLine": 104,
+                "line": 104,
               },
               "state": "content",
               "stmtWhen": null,
@@ -3315,8 +3332,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 5,
                 "endColumn": 13,
-                "endLine": 99,
-                "line": 99,
+                "endLine": 105,
+                "line": 105,
               },
               "stmtWhen": null,
             },
@@ -3326,16 +3343,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "nameSpan": {
                 "column": 12,
                 "endColumn": 15,
-                "endLine": 100,
-                "line": 100,
+                "endLine": 106,
+                "line": 106,
               },
               "params": [],
               "phraseKey": "fed",
               "span": {
                 "column": 5,
                 "endColumn": 15,
-                "endLine": 100,
-                "line": 100,
+                "endLine": 106,
+                "line": 106,
               },
               "stmtWhen": null,
             },
@@ -3349,8 +3366,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 37,
                 "endColumn": 43,
-                "endLine": 97,
-                "line": 97,
+                "endLine": 103,
+                "line": 103,
               },
               "value": {
                 "kind": "ref",
@@ -3360,8 +3377,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 37,
                     "endColumn": 43,
-                    "endLine": 97,
-                    "line": 97,
+                    "endLine": 103,
+                    "line": 103,
                   },
                   "words": [
                     "hungry",
@@ -3370,16 +3387,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                 "span": {
                   "column": 37,
                   "endColumn": 43,
-                  "endLine": 97,
-                  "line": 97,
+                  "endLine": 103,
+                  "line": 103,
                 },
               },
             },
             "span": {
               "column": 31,
               "endColumn": 43,
-              "endLine": 97,
-              "line": 97,
+              "endLine": 103,
+              "line": 103,
             },
             "subject": {
               "kind": "ref",
@@ -3389,8 +3406,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                 "span": {
                   "column": 31,
                   "endColumn": 33,
-                  "endLine": 97,
-                  "line": 97,
+                  "endLine": 103,
+                  "line": 103,
                 },
                 "words": [
                   "it",
@@ -3399,8 +3416,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 31,
                 "endColumn": 33,
-                "endLine": 97,
-                "line": 97,
+                "endLine": 103,
+                "line": 103,
               },
             },
           },
@@ -3411,8 +3428,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 15,
-            "endLine": 100,
-            "line": 97,
+            "endLine": 106,
+            "line": 103,
           },
         },
       ],
@@ -3423,14 +3440,14 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "nameSpan": {
               "column": 5,
               "endColumn": 12,
-              "endLine": 84,
-              "line": 84,
+              "endLine": 90,
+              "line": 90,
             },
             "span": {
               "column": 5,
               "endColumn": 55,
-              "endLine": 85,
-              "line": 84,
+              "endLine": 91,
+              "line": 90,
             },
             "value": {
               "form": "prose",
@@ -3441,16 +3458,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 24,
                     "endColumn": 36,
-                    "endLine": 85,
-                    "line": 85,
+                    "endLine": 91,
+                    "line": 91,
                   },
                 },
               ],
               "span": {
                 "column": 7,
                 "endColumn": 55,
-                "endLine": 85,
-                "line": 85,
+                "endLine": 91,
+                "line": 91,
               },
               "text": "You have nothing {the animal} would want to eat.",
             },
@@ -3460,14 +3477,14 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "nameSpan": {
               "column": 5,
               "endColumn": 16,
-              "endLine": 86,
-              "line": 86,
+              "endLine": 92,
+              "line": 92,
             },
             "span": {
               "column": 5,
               "endColumn": 74,
-              "endLine": 87,
-              "line": 86,
+              "endLine": 93,
+              "line": 92,
             },
             "value": {
               "form": "prose",
@@ -3478,8 +3495,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 7,
                     "endColumn": 30,
-                    "endLine": 87,
-                    "line": 87,
+                    "endLine": 93,
+                    "line": 93,
                   },
                 },
                 {
@@ -3487,16 +3504,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 31,
                     "endColumn": 48,
-                    "endLine": 87,
-                    "line": 87,
+                    "endLine": 93,
+                    "line": 93,
                   },
                 },
               ],
               "span": {
                 "column": 7,
                 "endColumn": 74,
-                "endLine": 87,
-                "line": 87,
+                "endLine": 93,
+                "line": 93,
               },
               "text": "{capitalize the animal} {verb:has animal} had quite enough already.",
             },
@@ -3506,14 +3523,14 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "nameSpan": {
               "column": 5,
               "endColumn": 8,
-              "endLine": 88,
-              "line": 88,
+              "endLine": 94,
+              "line": 94,
             },
             "span": {
               "column": 5,
               "endColumn": 59,
-              "endLine": 89,
-              "line": 88,
+              "endLine": 95,
+              "line": 94,
             },
             "value": {
               "form": "prose",
@@ -3524,16 +3541,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                   "span": {
                     "column": 7,
                     "endColumn": 30,
-                    "endLine": 89,
-                    "line": 89,
+                    "endLine": 95,
+                    "line": 95,
                   },
                 },
               ],
               "span": {
                 "column": 7,
                 "endColumn": 59,
-                "endLine": 89,
-                "line": 89,
+                "endLine": 95,
+                "line": 95,
               },
               "text": "{capitalize the animal} eagerly gobbles up the feed.",
             },
@@ -3544,16 +3561,16 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 3,
           "endColumn": 59,
-          "endLine": 89,
-          "line": 83,
+          "endLine": 95,
+          "line": 89,
         },
       },
       "scores": [],
       "span": {
         "column": 1,
         "endColumn": 15,
-        "endLine": 100,
-        "line": 78,
+        "endLine": 106,
+        "line": 84,
       },
       "states": [
         {
@@ -3561,8 +3578,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 23,
             "endColumn": 29,
-            "endLine": 81,
-            "line": 81,
+            "endLine": 87,
+            "line": 87,
           },
         },
         {
@@ -3570,8 +3587,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 31,
             "endColumn": 38,
-            "endLine": 81,
-            "line": 81,
+            "endLine": 87,
+            "line": 87,
           },
         },
       ],
@@ -3594,8 +3611,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 103,
-            "line": 103,
+            "endLine": 109,
+            "line": 109,
           },
           "words": [
             "thing",
@@ -3609,8 +3626,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 12,
             "endColumn": 18,
-            "endLine": 103,
-            "line": 103,
+            "endLine": 109,
+            "line": 109,
           },
           "words": [
             "plural",
@@ -3627,8 +3644,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 17,
                 "endColumn": 27,
-                "endLine": 105,
-                "line": 105,
+                "endLine": 111,
+                "line": 111,
               },
               "value": "goats",
               "valueKind": "word",
@@ -3638,8 +3655,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 27,
-            "endLine": 105,
-            "line": 105,
+            "endLine": 111,
+            "line": 111,
           },
           "words": [
             "pettable",
@@ -3656,8 +3673,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 17,
                 "endColumn": 41,
-                "endLine": 106,
-                "line": 106,
+                "endLine": 112,
+                "line": 112,
               },
               "value": "handful of feed",
               "valueKind": "name",
@@ -3667,8 +3684,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 41,
-            "endLine": 106,
-            "line": 106,
+            "endLine": 112,
+            "line": 112,
           },
           "words": [
             "feedable",
@@ -3700,8 +3717,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 8,
           "endColumn": 24,
-          "endLine": 102,
-          "line": 102,
+          "endLine": 108,
+          "line": 108,
         },
         "words": [
           "pygmy",
@@ -3716,8 +3733,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "actionSpan": {
             "column": 20,
             "endColumn": 27,
-            "endLine": 111,
-            "line": 111,
+            "endLine": 117,
+            "line": 117,
           },
           "actor": {
             "kind": "ref",
@@ -3727,8 +3744,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 9,
                 "endColumn": 19,
-                "endLine": 111,
-                "line": 111,
+                "endLine": 117,
+                "line": 117,
               },
               "words": [
                 "player",
@@ -3737,8 +3754,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "span": {
               "column": 9,
               "endColumn": 19,
-              "endLine": 111,
-              "line": 111,
+              "endLine": 117,
+              "line": 117,
             },
           },
           "binding": "object",
@@ -3752,8 +3769,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 5,
                 "endColumn": 14,
-                "endLine": 112,
-                "line": 112,
+                "endLine": 118,
+                "line": 118,
               },
               "stmtWhen": null,
             },
@@ -3767,8 +3784,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 112,
-            "line": 111,
+            "endLine": 118,
+            "line": 117,
           },
         },
       ],
@@ -3781,14 +3798,14 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "nameSpan": {
             "column": 10,
             "endColumn": 13,
-            "endLine": 108,
-            "line": 108,
+            "endLine": 114,
+            "line": 114,
           },
           "span": {
             "column": 3,
             "endColumn": 78,
-            "endLine": 109,
-            "line": 108,
+            "endLine": 115,
+            "line": 114,
           },
           "strategy": null,
           "variants": [
@@ -3799,8 +3816,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 5,
                 "endColumn": 78,
-                "endLine": 109,
-                "line": 109,
+                "endLine": 115,
+                "line": 115,
               },
               "text": "The goats butt each other out of the way to get at the feed. Happy chaos.",
             },
@@ -3815,8 +3832,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 6,
             "endColumn": 21,
-            "endLine": 104,
-            "line": 104,
+            "endLine": 110,
+            "line": 110,
           },
           "words": [
             "Petting",
@@ -3827,8 +3844,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 104,
-          "line": 104,
+          "endLine": 110,
+          "line": 110,
         },
       },
       "placementLines": [
@@ -3840,8 +3857,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "span": {
               "column": 6,
               "endColumn": 21,
-              "endLine": 104,
-              "line": 104,
+              "endLine": 110,
+              "line": 110,
             },
             "words": [
               "Petting",
@@ -3852,8 +3869,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 21,
-            "endLine": 104,
-            "line": 104,
+            "endLine": 110,
+            "line": 110,
           },
         },
       ],
@@ -3873,8 +3890,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 21,
-            "endLine": 107,
-            "line": 107,
+            "endLine": 113,
+            "line": 113,
           },
           "worth": 10,
         },
@@ -3883,8 +3900,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
       "span": {
         "column": 1,
         "endColumn": 27,
-        "endLine": 111,
-        "line": 102,
+        "endLine": 117,
+        "line": 108,
       },
       "spreads": [],
       "startsStates": [],
@@ -3913,8 +3930,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 115,
-            "line": 115,
+            "endLine": 121,
+            "line": 121,
           },
           "words": [
             "thing",
@@ -3931,8 +3948,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 24,
                 "endColumn": 40,
-                "endLine": 115,
-                "line": 115,
+                "endLine": 121,
+                "line": 121,
               },
               "value": "handfuls of feed",
               "valueKind": "word",
@@ -3942,8 +3959,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 12,
             "endColumn": 40,
-            "endLine": 115,
-            "line": 115,
+            "endLine": 121,
+            "line": 121,
           },
           "words": [
             "singular",
@@ -3960,8 +3977,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 3,
           "endColumn": 32,
-          "endLine": 118,
-          "line": 118,
+          "endLine": 124,
+          "line": 124,
         },
         "text": "A waxy paper cone of pellets.",
       },
@@ -3986,8 +4003,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 8,
           "endColumn": 25,
-          "endLine": 114,
-          "line": 114,
+          "endLine": 120,
+          "line": 120,
         },
         "words": [
           "handful",
@@ -4008,8 +4025,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 6,
             "endColumn": 21,
-            "endLine": 116,
-            "line": 116,
+            "endLine": 122,
+            "line": 122,
           },
           "words": [
             "Petting",
@@ -4020,8 +4037,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 116,
-          "line": 116,
+          "endLine": 122,
+          "line": 122,
         },
       },
       "placementLines": [
@@ -4033,8 +4050,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "span": {
               "column": 6,
               "endColumn": 21,
-              "endLine": 116,
-              "line": 116,
+              "endLine": 122,
+              "line": 122,
             },
             "words": [
               "Petting",
@@ -4045,8 +4062,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 21,
-            "endLine": 116,
-            "line": 116,
+            "endLine": 122,
+            "line": 122,
           },
         },
       ],
@@ -4064,8 +4081,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
       "span": {
         "column": 1,
         "endColumn": 32,
-        "endLine": 118,
-        "line": 114,
+        "endLine": 124,
+        "line": 120,
       },
       "spreads": [],
       "startsStates": [],
@@ -4094,8 +4111,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 122,
-            "line": 122,
+            "endLine": 128,
+            "line": 128,
           },
           "words": [
             "thing",
@@ -4109,8 +4126,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 122,
-            "line": 122,
+            "endLine": 128,
+            "line": 128,
           },
           "words": [
             "singular",
@@ -4127,8 +4144,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
               "span": {
                 "column": 36,
                 "endColumn": 46,
-                "endLine": 122,
-                "line": 122,
+                "endLine": 128,
+                "line": 128,
               },
               "value": "snake",
               "valueKind": "word",
@@ -4138,8 +4155,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 22,
             "endColumn": 46,
-            "endLine": 122,
-            "line": 122,
+            "endLine": 128,
+            "line": 128,
           },
           "words": [
             "pettable",
@@ -4156,8 +4173,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 3,
           "endColumn": 42,
-          "endLine": 124,
-          "line": 124,
+          "endLine": 130,
+          "line": 130,
         },
         "text": "Coiled behind glass, radiating disdain.",
       },
@@ -4182,8 +4199,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 8,
           "endColumn": 22,
-          "endLine": 120,
-          "line": 120,
+          "endLine": 126,
+          "line": 126,
         },
         "words": [
           "garden",
@@ -4203,8 +4220,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 6,
             "endColumn": 21,
-            "endLine": 121,
-            "line": 121,
+            "endLine": 127,
+            "line": 127,
           },
           "words": [
             "Petting",
@@ -4215,8 +4232,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 121,
-          "line": 121,
+          "endLine": 127,
+          "line": 127,
         },
       },
       "placementLines": [
@@ -4228,8 +4245,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "span": {
               "column": 6,
               "endColumn": 21,
-              "endLine": 121,
-              "line": 121,
+              "endLine": 127,
+              "line": 127,
             },
             "words": [
               "Petting",
@@ -4240,8 +4257,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 21,
-            "endLine": 121,
-            "line": 121,
+            "endLine": 127,
+            "line": 127,
           },
         },
       ],
@@ -4259,8 +4276,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
       "span": {
         "column": 1,
         "endColumn": 42,
-        "endLine": 124,
-        "line": 120,
+        "endLine": 130,
+        "line": 126,
       },
       "spreads": [],
       "startsStates": [],
@@ -4279,8 +4296,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "span": {
             "column": 3,
             "endColumn": 28,
-            "endLine": 127,
-            "line": 127,
+            "endLine": 133,
+            "line": 133,
           },
           "stmtWhen": null,
           "target": {
@@ -4289,8 +4306,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             "span": {
               "column": 24,
               "endColumn": 28,
-              "endLine": 127,
-              "line": 127,
+              "endLine": 133,
+              "line": 133,
             },
             "words": [
               "Alex",
@@ -4302,8 +4319,8 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
       "span": {
         "column": 1,
         "endColumn": 28,
-        "endLine": 127,
-        "line": 126,
+        "endLine": 133,
+        "line": 132,
       },
     },
   ],
@@ -4359,7 +4376,7 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
   "span": {
     "column": 1,
     "endColumn": 28,
-    "endLine": 127,
+    "endLine": 133,
     "line": 1,
   },
 }

@@ -37,13 +37,17 @@ define action comparing
     check the item against the other
   the item must be reachable
   the other must be reachable
-  otherwise refuse compare-nothing
+  default responses
+    no answer:
+      phrase compare-nothing
 
 define action signing
   grammar
     sign the item
   the item must be reachable
-  otherwise refuse nothing-to-sign
+  default responses
+    no answer:
+      phrase nothing-to-sign
 
 define action answering-the-telephone
   grammar
@@ -103,7 +107,9 @@ define action recording
     record the speaker
     tape the speaker
   the speaker must be reachable
-  otherwise refuse nothing-to-record
+  default responses
+    no answer:
+      phrase nothing-to-record
 
   on the player recording while not the player has the tape recorder
     refuse no-recorder
