@@ -47,7 +47,6 @@ const storyWith = (body: string) => `story
 
 define phrase nope
   Not a chance.
-end phrase
 
 ${body}
 
@@ -60,7 +59,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -78,8 +76,7 @@ create the biscuit
   A biscuit.
 
   on the player tasting
-    phrase nope
-  end on`);
+    phrase nope`);
     expect(() => loadStory(source)).toThrowError(LoadError);
     expect(() => loadStory(source)).toThrowError(/no standard action consults `if\.action\.tasting`/);
   });
@@ -97,8 +94,7 @@ create the basket
   A basket.
 
   on the player lowering
-    phrase nope
-  end on`);
+    phrase nope`);
     expect(() => loadStory(source)).not.toThrow();
   });
 
@@ -106,8 +102,6 @@ create the basket
     const source = storyWith(`define trait lickable
   on the player tasting
     phrase nope
-  end on
-end trait
 
 create the Shed
   a room
@@ -136,8 +130,7 @@ create the badger
   A badger.
 
   on the player prodding
-    phrase nope
-  end on`);
+    phrase nope`);
     // The compile's rule (validate-ir, ADR-394 D9) now refuses it first, with the same remedies.
     expect(() => loadStory(source)).toThrowError(/is this story's own action/);
     expect(() => loadStory(source)).toThrowError(/move the clause into a trait/);
@@ -158,8 +151,7 @@ create the badger
   A badger.
 
   after the player prodding
-    phrase nope
-  end after`);
+    phrase nope`);
     const { story, world } = loadStory(source);
     // The reaction fires via fireAfterClauses, so no interceptor target is
     // prepared: the badger must NOT carry the chord.behavior marker trait.
@@ -175,7 +167,6 @@ create the badger
 
   after the player entering
     phrase nope
-  end after
 
 create the note
   a thing, singular
@@ -185,11 +176,9 @@ create the note
 
   on the player reading
     phrase nope
-  end on
 
   after the player taking
-    phrase nope
-  end after`);
+    phrase nope`);
     const { story, world } = loadStory(source);
     // Consulted gerunds bind as interceptors: the target is prepared with
     // the chord.behavior marker trait.

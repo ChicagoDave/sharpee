@@ -17,21 +17,16 @@ story
     phrase beat-hard when the sluice gate is high
     phrase beat-true when the sluice gate is level
     phrase beat-slow when the sluice gate is low
-  end on
   on every turn while the player is in the Waterside and not gathered and one chance in 12
     phrase water-sound
-  end on
   on every turn while the player is in the Village and one chance in 12
     phrase village-sound
-  end on
   when the-catch expires
     lose hannah-hurt
-  end when
 
 define browser classes
   ledger
   chalk
-end classes
 
 define sound mill-beat from "audio/mill-beat.wav"
 
@@ -58,14 +53,11 @@ define machine inquiry
     on enter
       change the story to understood
       phrase the-reason
-    end on
     when ready-for-the-rail: fitting
 
   state fitting, terminal
     on enter
       phrase royd-goes-up
-    end on
-end machine
 
 define timer the-catch
   taken
@@ -80,7 +72,6 @@ define timer the-catch
     You can hear Hannah over the machines. "Then I'll do it! I'll do it myself!"
   breaking
     There is no time left at all.
-end timer
 
 ## ---- Traits and verbs ----
 
@@ -90,12 +81,10 @@ define trait belt
   on the player examining
     phrase belt-driving when it is driving
     phrase belt-idling when it is idling
-  end on
 
   on the player touching, taking, pushing, pulling, throwing
     refuse when it is driving: belt-by-hand
     refuse belt-wants-pole
-  end on
 
   on the player shifting
     the player must have the belt pole: belt-needs-pole
@@ -107,27 +96,19 @@ define trait belt
       when idling
         change it to driving
         phrase now-driving
-    end select
-  end on
-end trait
 
 ## Each kind of record is its own sort of thing, so that two can be compared
 ## in either order.
 
 define trait record
-end trait
 
 define trait belt-record
-end trait
 
 define trait water-record
-end trait
 
 define trait hurt-record
-end trait
 
 define trait meeting-record
-end trait
 
 ## A weight changes how high the gate hangs whether it goes in or comes out,
 ## so the wheel is worked out afresh each time. A weight picked up off the
@@ -138,11 +119,9 @@ define trait iron-weight
 
   on the player taking
     refuse when Old Tull is minding: tull-minds
-  end on
 
   on the player inserting, giving, showing, dropping, throwing
     refuse when Old Tull is minding: tull-minds
-  end on
 
   after the player taking, inserting
     set the great wheel's turns to 0
@@ -163,8 +142,6 @@ define trait iron-weight
     phrase turns-21 when (it is aboard or it is in the pan) and the great wheel's turns is 21
     change it to aside when it is not in the pan
     change it to aboard when it is in the pan
-  end after
-end trait
 
 define trait trip-gear
   on the player pulling, pushing, using
@@ -173,42 +150,31 @@ define trait trip-gear
     stop the-catch when gathered
     change the story to stopped when gathered
     win joss-saved when stopped
-  end on
-end trait
 
 define trait lamp-gear
   on the player using
     refuse when it is lit: lantern-lit-already
     change it to lit
     phrase lantern-lit
-  end on
-end trait
 
 define trait pole-gear
   on the player using
     phrase pole-how
-  end on
-end trait
 
 define trait proud
   on the player accusing
     refuse when Mr Royd is promised: royd-past-that
     change Mr Royd to stiff
     phrase royd-accused
-  end on
-end trait
 
 define trait caught-child
   on the player rescuing
     refuse when not-caught: joss-not-caught
     refuse joss-held
-  end on
 
   on the player pulling, taking, touching
     refuse when not-caught: joss-let-be
     refuse joss-held
-  end on
-end trait
 
 define condition not-caught: not gathered
 
@@ -339,11 +305,9 @@ create the Mill
 
   after the player entering
     play ambient mill-beat when client has sound
-  end after
 
   after the player leaving
     stop ambient when client has sound
-  end after
 
 create Mill Yard
   a room
@@ -418,11 +382,9 @@ create the drawing aka plan
 
   on the player reading
     phrase drawing-read
-  end on
 
   on the player giving to Mr Royd
     refuse royd-will-not-hold
-  end on
 
   on the player showing to Mr Royd
     refuse when Mr Royd is stiff: royd-shut
@@ -430,7 +392,6 @@ create the drawing aka plan
     refuse when puzzled: royd-drawing-why
     change Mr Royd to promised
     phrase royd-promises
-  end on
 
 create the belt pole aka pole, fork
   a thing, singular, pole-gear
@@ -483,7 +444,6 @@ create the great wheel aka wheel, waterwheel
     phrase turns-15 when the great wheel's turns is 15
     phrase turns-18 when the great wheel's turns is 18
     phrase turns-21 when the great wheel's turns is 21
-  end on
 
 create the trip lever aka lever, iron lever, red lever, rod, slot
   a thing, singular, scenery, trip-gear
@@ -559,7 +519,6 @@ create the Spinning Room
     change the story to gathered
     start the-catch
     phrase everyone-gathers
-  end after
 
 create the spinning mules aka mule, mules, carriage, threads, broken ends, machine
   a thing, plural, scenery
@@ -586,7 +545,6 @@ create the carding belt
   after the player shifting
     phrase shaft-races when shaft-unloaded
     change the carding belt to driving when shaft-unloaded
-  end after
 
 create the spinning belt
   a thing, singular, scenery, belt
@@ -596,13 +554,11 @@ create the spinning belt
     phrase tallow-seen when the spinning belt is idling
     move the curl of tallow to the Belt Alley when the spinning belt is idling and the curl of tallow is hidden
     change the curl of tallow to found when the spinning belt is idling
-  end after
 
   after the player shifting
     phrase shaft-races when shaft-unloaded
     change the spinning belt to driving when shaft-unloaded
     phrase spinning-hangs when the spinning belt is idling
-  end after
 
 create the weaving belt
   a thing, singular, scenery, belt
@@ -611,7 +567,6 @@ create the weaving belt
   after the player shifting
     phrase looms-stop when the weaving belt is idling
     change the weaving belt to driving
-  end after
 
 create the curl of tallow aka tallow, grease, curl
   a thing, singular of curls of tallow, unlisted
@@ -621,7 +576,6 @@ create the curl of tallow aka tallow, grease, curl
 
   on the player taking
     refuse tallow-left
-  end on
 
 create the Top Landing
   a room
@@ -661,7 +615,6 @@ create the bales aka bale, wool, raw wool, fleece
     move the accident book to the Wool Loft
     change the bales to searched
     phrase book-found
-  end on
 
 ## ---- The water ----
 
@@ -706,7 +659,6 @@ create the Sluice
     phrase tull-first when not the player has seen Old Tull
     phrase tull-stranger when the player has seen Old Tull and not Old Tull remembers the player and Old Tull is minding
     phrase tull-knot when the player has seen Old Tull and not Old Tull remembers the player and Old Tull is allowing
-  end after
 
 create the sluice gate aka gate, oak gate, beam, long beam, race
   a thing, singular, scenery
@@ -729,7 +681,6 @@ create the pan aka iron pan
 
   on the player emptying
     refuse pan-one-at-a-time
-  end on
 
 create the small weight aka seven, seven-pound weight, 7
   a thing, singular, iron-weight
@@ -821,18 +772,15 @@ create Mr Royd aka royd, owner, master
     refuse when Mr Royd is promised: royd-past-that
     change Mr Royd to stiff
     phrase royd-accused
-  end on
 
   on the player showing the paper
     phrase royd-paper
-  end on
 
 define greetings for Mr Royd
   first time:
     phrase royd-hello
   on return:
     phrase royd-again
-end greetings
 
 define topics for Mr Royd
   about "the belts", "belt", "the slipping", "work":
@@ -849,7 +797,6 @@ define topics for Mr Royd
         phrase royd-shut
       when promised
         phrase royd-rail-done
-    end select
   about "the accidents", "accident", "the children", "the accident book", "ellen", "ellen firth", "the hurt children":
     phrase royd-past-that when Mr Royd is promised
     phrase royd-accused when Mr Royd is not promised
@@ -869,7 +816,6 @@ define topics for Mr Royd
         phrase royd-father-mends
       when promised
         phrase royd-father-more
-    end select
   about "the drawing", "the plan":
     phrase royd-drawing-ask
   about "hannah", "hannah sykes", "the name", "the culprit", "who":
@@ -877,14 +823,12 @@ define topics for Mr Royd
     then asks the-name
   about "crale", "amos crale", "the overlooker":
     phrase royd-crale
-end topics
 
 define exchange the-name for Mr Royd, blocking
   answer "yes", "hannah", "hannah sykes":
     lose hannah-named
   answer "no":
     phrase royd-no-name
-end exchange
 
 create Hannah Sykes aka hannah, weaver
   a person, proper, honest, loyal
@@ -910,7 +854,6 @@ define greetings for Hannah Sykes
     phrase hannah-hello
   on return:
     phrase hannah-again
-end greetings
 
 define topics for Hannah Sykes
   about "the belts", "belt", "the slipping", "the tallow", "the reason", "the wheel", "high water":
@@ -927,7 +870,6 @@ define topics for Hannah Sykes
       phrase ellen-three
     or
       phrase ellen-told
-    end select
   about "joss", "little joss", "the children":
     phrase hannah-joss
   about "mr royd", "royd", "the master":
@@ -938,7 +880,6 @@ define topics for Hannah Sykes
     phrase hannah-crale
   about "tull", "old tull":
     phrase hannah-tull
-end topics
 
 define conversation the-petition for Hannah Sykes, passive
   about "the paper", "petition", "the rail", "hours"
@@ -952,7 +893,6 @@ define conversation the-petition for Hannah Sykes, passive
     phrase paper-resumes
   conclusion:
     phrase paper-three
-end conversation
 
 create Little Joss aka joss, boy, piecer
   a person, proper, curious, caught-child
@@ -966,7 +906,6 @@ create Little Joss aka joss, boy, piecer
   goal tell-of-the-book, high
     active when Little Joss is trusting
     say joss-book to the player
-  end goal
 
 define greetings for Little Joss
   first time:
@@ -974,12 +913,10 @@ define greetings for Little Joss
   on return:
     phrase joss-name
     change Little Joss to trusting
-end greetings
 
 define initiative for Little Joss
   on silence, when Little Joss is shy:
     phrase joss-peeps
-end initiative
 
 define topics for Little Joss
   about "himself", "joss", "his name", "his age", "work", "the mules":
@@ -995,7 +932,6 @@ define topics for Little Joss
     phrase joss-hannah
   about "ellen", "ellen firth", "the accidents":
     phrase joss-ellen
-end topics
 
 create Old Tull aka tull
   a person, proper
@@ -1011,14 +947,12 @@ create Old Tull aka tull
   on the player asking_for the tally stick
     move the tally stick to the player
     phrase tull-hands-stick
-  end on
 
 define greetings for Old Tull
   first time:
     phrase tull-hello
   on return:
     phrase tull-hello-again
-end greetings
 
 define topics for Old Tull
   about "the flood", "the great flood", "floods":
@@ -1037,7 +971,6 @@ define topics for Old Tull
     phrase tull-lever
   about "his memory", "memory", "the knot", "the kerchief":
     phrase tull-memory
-end topics
 
 define exchange flood-rest-one for Old Tull, passive
   answer "yes", "more", "the rest", "go on", "continue":
@@ -1045,7 +978,6 @@ define exchange flood-rest-one for Old Tull, passive
     then asks flood-rest-two
   answer "no":
     phrase flood-no
-end exchange
 
 define exchange flood-rest-two for Old Tull, passive
   answer "yes", "more", "the rest", "go on", "continue":
@@ -1053,7 +985,6 @@ define exchange flood-rest-two for Old Tull, passive
     move the tally stick to the player
   answer "no":
     phrase flood-no
-end exchange
 
 create Amos Crale aka crale, overlooker
   a person, proper, stubborn
@@ -1067,7 +998,6 @@ create Amos Crale aka crale, overlooker
   influence hard-eye, passive, room
     makes mood nervous
     phrase crale-looms on witnessed
-  end influence
 
   on every turn while the player has seen Amos Crale and not Amos Crale is here and not gathered and one chance in 4
     select cycling
@@ -1076,20 +1006,16 @@ create Amos Crale aka crale, overlooker
       move Amos Crale to the Weaving Room
     or
       move Amos Crale to the Carding Room
-    end select
-  end on
 
   on the player asking_for the belt book
     move the belt book to the player
     phrase crale-gives-book
-  end on
 
 define greetings for Amos Crale
   first time:
     phrase crale-hello
   on return:
     phrase crale-again
-end greetings
 
 define topics for Amos Crale
   about "the belt book", "the book", "the belts", "belt", "the slipping":
@@ -1102,7 +1028,6 @@ define topics for Amos Crale
     phrase crale-chapel
   about "mr royd", "royd":
     phrase crale-royd
-end topics
 
 create Ellen Firth aka ellen
   a person, proper
@@ -1117,7 +1042,6 @@ define greetings for Ellen Firth
     phrase ellen-hello
   on return:
     phrase ellen-again
-end greetings
 
 define topics for Ellen Firth
   about "her hand", "hand", "her fingers", "the accident", "accidents", "the mule":
@@ -1130,7 +1054,6 @@ define topics for Ellen Firth
     phrase ellen-joss
   about "the belts", "belt", "the tallow":
     phrase ellen-belts
-end topics
 
 create Silas Garth
   a person, proper
@@ -1143,13 +1066,11 @@ define phrase water-sound, cycling
   The race goes by with a long tearing sound, like cloth.
 or
   Somewhere under the water a stone rolls over.
-end phrase
 
 define phrase village-sound, cycling
   Even down here you can feel the mill, through your boots.
 or
   A door shuts on the Row. A baby starts, and is hushed.
-end phrase
 
 define phrases en-US
   beat-hard:
@@ -1437,4 +1358,3 @@ before the game starts
   change the carding belt to idling
   change the small weight to aboard
   change the large weight to aboard
-end before

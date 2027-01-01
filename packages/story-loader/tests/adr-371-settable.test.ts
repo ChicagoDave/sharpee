@@ -25,7 +25,6 @@ const SOURCE = `story
 
 before the game starts
   change the player to Pilot
-end before
 
 create the Cockpit
   a room
@@ -48,19 +47,15 @@ create the guidance selector aka selector
 
   on the player setting to kepler-station
     refuse kepler-last
-  end on
 
   after the player setting
     phrase clicks
-  end after
 
 define phrase kepler-last
   Kepler is last.
-end phrase
 
 define phrase clicks
   Click.
-end phrase
 `;
 
 function compileSource(source: string): StoryIR {
@@ -145,7 +140,6 @@ describe('the clause interceptor claims only its owners (ADR-371 D1a)', () => {
 
   on the player taking
     refuse kepler-last
-  end on
 
 define phrase kepler-last`,
     );

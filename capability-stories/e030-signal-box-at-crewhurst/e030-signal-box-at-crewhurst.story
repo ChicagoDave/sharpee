@@ -19,12 +19,10 @@ story
   when drawing-in expires
     change the story to goods-in
     move the goods train to the Goods Yard
-  end when
 
   when running-in expires
     change the story to branch-in
     move the branch train to Platform Two
-  end when
 
   when drawing-out expires
     change the story to branch-away
@@ -32,7 +30,6 @@ story
     move the horse box offstage
     move the grey mare offstage
     move Lady Trask offstage
-  end when
 
   when runaway expires
     phrase wagon-in-the-sand when wagon-turned
@@ -40,7 +37,6 @@ story
     change the runaway wagon to sanded when wagon-turned
     lose wagon-through when wagon-strikes-the-junction
     lose wagon-meets-express when wagon-strikes-the-express
-  end when
 
 define condition wagon-turned: the drag lever is reversed
 define condition wagon-strikes-the-junction: the drag lever is normal and the express is held
@@ -62,12 +58,9 @@ define trait lever
 
   after the player pulling
     change it to reversed
-  end after
 
   after the player pushing
     change it to normal
-  end after
-end trait
 
 extend action pulling
   grammar
@@ -162,7 +155,6 @@ define timer drawing-in
   clearing
     The goods grinds over the points and away into the loop. The last
     wagon goes by with its tail lamp lit, and the main line is empty.
-end timer
 
 define timer running-in
   approaching
@@ -170,13 +162,11 @@ define timer running-in
   stopping
     Brakes squeal, doors open, and somebody calls the name of the station
     to nobody. The branch train is in at platform two.
-end timer
 
 define timer drawing-out
   leaving
     A guard's whistle, and the branch train draws out of platform two with
     the horse box swaying behind it. The sound goes away into the fog.
-end timer
 
 define timer runaway
   struck
@@ -206,7 +196,6 @@ define timer runaway
     The rails outside have begun to sing.
   points
     It is almost here.
-end timer
 
 ## The lock on lever seven.
 
@@ -219,21 +208,17 @@ define machine section-lock
     on enter
       change the lever lock to slack
       phrase lock-goes-slack
-    end on
     when taking the pin: open
   state open, terminal
     on enter
       change the lever lock to open
       phrase lock-falls-open
-    end on
-end machine
 
 ## Sounds that carry.
 
 define sound attention-bell
   heard: The block bell strikes once, and waits.
   heard from afar: From the signal box, thin in the fog, comes one stroke of a bell.
-end sound
 
 ## Oiling, coupling, breaking seals and saying sorry.
 
@@ -253,14 +238,10 @@ define trait bearing
     refuse when it is oiled: oiled-already
     change it to oiled
     phrase slide-takes-oil
-  end on
-end trait
 
 define trait stiff-looking
   on the player oiling
     refuse not-the-lever
-  end on
-end trait
 
 define action coupling
   grammar
@@ -272,14 +253,10 @@ define trait horse-wagon
   on Jessop coupling
     start drawing-out
     phrase jessop-couples
-  end on
-end trait
 
 define trait porters-work
   on the player coupling
     refuse porters-work-only
-  end on
-end trait
 
 define action apologising
   grammar
@@ -294,8 +271,6 @@ define trait touchy
     change it to distant
     change mood to calm
     phrase trask-forgives
-  end on
-end trait
 
 extend action attacking
   grammar
@@ -309,22 +284,16 @@ define trait sealed
     refuse when it is parted: seal-gone
     change it to parted
     phrase seal-parts
-  end on
-end trait
 
 ## Things you should not give away, and people who would not take them.
 
 define trait yours-to-keep
   on the player giving
     refuse better-keep-it
-  end on
-end trait
 
 define trait takes-nothing
   on the player giving
     refuse not-for-them
-  end on
-end trait
 
 ## The places.
 
@@ -571,8 +540,6 @@ create the frame aka lever frame, levers, plates
     each frame-lever
       phrase lever-stands-normal with plate = the match's plate with lever = the match when the match is normal
       phrase lever-stands-reversed with plate = the match's plate with lever = the match when the match is reversed
-    end each
-  end on
 
 create the express lever aka lever 1, 1, lever one, express signal
   a thing, singular, scenery, pullable, pushable, lever with plate 1
@@ -587,16 +554,13 @@ create the express lever aka lever 1, 1, lever one, express signal
     the gate lever must be reversed: held-by-the-gates
     the loop lever must be normal: held-by-the-loop
     the junction lever must be normal: held-by-the-junction
-  end on
 
   after the player pulling
     phrase express-pulled-off-early when the express is coming
     win the-road-is-clear when the express is freed
-  end after
 
   on the player pushing
     refuse when the express lever is normal: already-normal
-  end on
 
 create the goods lever aka lever 2, 2, lever two of levers two, goods signal
   a thing, singular, scenery, pullable, pushable, lever with plate 2
@@ -609,16 +573,13 @@ create the goods lever aka lever 2, 2, lever two of levers two, goods signal
     the gate lever must be reversed: held-by-the-gates
     the bolt lever must be reversed: held-for-want-of-the-bolt
     refuse when the story is not goods-taken: no-train-given
-  end on
 
   after the player pulling
     change the story to goods-coming
     start drawing-in
-  end after
 
   on the player pushing
     refuse when the goods lever is normal: already-normal
-  end on
 
 create the branch lever aka lever 3, 3, lever three, branch signal
   a thing, singular, scenery, pullable, pushable, lever with plate 3
@@ -630,16 +591,13 @@ create the branch lever aka lever 3, 3, lever three, branch signal
     refuse when the branch lever is reversed: already-reversed
     the junction lever must be reversed: held-for-want-of-the-junction
     refuse when the story is not branch-taken: no-train-given
-  end on
 
   after the player pulling
     change the story to branch-coming
     start running-in
-  end after
 
   on the player pushing
     refuse when the branch lever is normal: already-normal
-  end on
 
 create the loop lever aka lever 4, 4, lever four, loop points
   a thing, singular, scenery, pullable, pushable, lever with plate 4
@@ -650,12 +608,10 @@ create the loop lever aka lever 4, 4, lever four, loop points
   on the player pulling
     refuse when the loop lever is reversed: already-reversed
     the express lever must be normal: held-by-the-express
-  end on
 
   on the player pushing
     refuse when the loop lever is normal: already-normal
     the bolt lever must be normal: held-by-the-bolt
-  end on
 
 create the bolt lever aka lever 5, 5, lever five, loop bolt
   a thing, singular, scenery, pullable, pushable, lever with plate 5
@@ -666,13 +622,11 @@ create the bolt lever aka lever 5, 5, lever five, loop bolt
   on the player pulling
     refuse when the bolt lever is reversed: already-reversed
     the loop lever must be reversed: held-for-want-of-the-loop
-  end on
 
   on the player pushing
     refuse when the bolt lever is normal: already-normal
     the goods lever must be normal: held-by-the-goods
     refuse when goods-coming: train-on-the-points
-  end on
 
 create the junction lever aka lever 6, 6, lever six of levers six, junction points
   a thing, singular, scenery, pullable, pushable, stiff-looking, lever with plate 6
@@ -684,13 +638,11 @@ create the junction lever aka lever 6, 6, lever six of levers six, junction poin
     refuse when the junction lever is reversed: already-reversed
     the express lever must be normal: held-by-the-express
     refuse when the rusty slide is dry: junction-stiff
-  end on
 
   on the player pushing
     refuse when the junction lever is normal: already-normal
     the branch lever must be normal: held-by-the-branch
     refuse when branch-coming: train-on-the-points
-  end on
 
 create the drag lever aka lever 7, 7, lever seven, sand drag points
   a thing, singular, scenery, pullable, pushable, lever with plate 7
@@ -702,16 +654,13 @@ create the drag lever aka lever 7, 7, lever seven, sand drag points
   on the player pulling
     refuse when the drag lever is reversed: already-reversed
     the lever lock must be open: held-by-the-quarry-line
-  end on
 
   after the player pulling
     phrase drag-set
-  end after
 
   on the player pushing
     refuse when the drag lever is normal: already-normal
     refuse when the runaway wagon is running: leave-the-drag
-  end on
 
 create the gate lever aka lever 8, 8, lever eight, crossing gates lever
   a thing, singular, scenery, pullable, pushable, lever with plate 8
@@ -721,14 +670,12 @@ create the gate lever aka lever 8, 8, lever eight, crossing gates lever
 
   on the player pulling
     refuse when the gate lever is reversed: already-reversed
-  end on
 
   on the player pushing
     refuse when the gate lever is normal: already-normal
     the express lever must be normal: held-by-the-express
     the goods lever must be normal: held-by-the-goods
     refuse when goods-coming: train-on-the-points
-  end on
 
 create the block bell aka bell
   a thing, singular, scenery
@@ -740,7 +687,6 @@ create the block bell aka bell
 
   on every turn while quiet and one chance in 2
     play sound attention-bell
-  end on
 
 create the tapper aka key tapper, bell tapper
   a thing, singular, scenery, pushable
@@ -751,7 +697,6 @@ create the tapper aka key tapper, bell tapper
 
   on the player pushing, touching
     phrase how-to-ring
-  end on
 
 create the block shelf aka shelf
   a thing, singular of shelves, scenery
@@ -776,13 +721,11 @@ create the code card aka card, codes
     phrase card-reads
     phrase card-gap when gap-in-the-card
     phrase card-whole when the code card is completed
-  end on
 
   on the player reading
     phrase card-reads
     phrase card-gap when gap-in-the-card
     phrase card-whole when the code card is completed
-  end on
 
 create the day book aka train book
   a thing, singular, scenery, readable
@@ -878,11 +821,9 @@ create the locking pin aka pin
   on the player taking
     refuse when the lead seal is intact: seal-in-the-way
     refuse when the lever lock is magnetised: magnet-grips
-  end on
 
   on the player pulling
     phrase draw-it-out
-  end on
 
 create the slides aka rods, iron rods, notches
   a thing, plural, scenery
@@ -924,18 +865,15 @@ create the mug of tea aka mug, tea
 
   on the player drinking
     refuse not-your-tea
-  end on
 
   on the player giving to Jessop
     refuse not-your-tea
-  end on
 
   after the player giving to Eames
     phrase eames-drinks
     change Eames to rallied
     move the mug of tea offstage
     move the locking room key to the player
-  end after
 
 create the consignment label aka label, consignment
   a thing, singular
@@ -943,15 +881,12 @@ create the consignment label aka label, consignment
 
   on the player giving to Eames
     refuse not-for-eames
-  end on
 
   after the player giving to Jessop
     phrase jessop-has-label
-  end after
 
   on the player examining
     phrase label-looks
-  end on
 
 create the old register aka register, old book, book
   a thing, singular, readable, yours-to-keep
@@ -963,17 +898,14 @@ create the old register aka register, old book, book
   on the player reading
     phrase register-reads
     change the code card to completed
-  end on
 
   on the player examining
     phrase register-reads
     change the code card to completed
-  end on
 
   on the player remembering
     phrase register-remembered when the code card is completed
     phrase register-unread when not the code card is completed
-  end on
 
 create the shunting pole aka pole
   a thing, singular, yours-to-keep
@@ -1007,7 +939,6 @@ create the trolley aka hand trolley, platelayers' trolley
 
   on the player exiting
     refuse when the player is in the Viaduct: nowhere-to-stand
-  end on
 
 ## What the notice says.
 
@@ -1017,11 +948,9 @@ create the special notice aka notice, special traffic notice
 
   on the player examining
     phrase notice-reads
-  end on
 
   on the player reading
     phrase notice-reads
-  end on
 
 ## Scenery.
 
@@ -1243,7 +1172,6 @@ create Signaller Eames aka eames, signaller
     phrase eames-told-bells when the block bell is explained
     phrase eames-told-card when the old register is spoken-of
     phrase eames-told-seal when the slides is explained
-  end on
 
 create Jessop aka porter
   a person, proper
@@ -1256,17 +1184,14 @@ create Jessop aka porter
 
   on every turn while branch-in and Jessop is here and Jessop has the consignment label and Jessop is not in the Horse Dock
     phrase jessop-goes-on
-  end on
 
   goal couple-up, high
     active when Jessop has the consignment label and branch-in
     move to the Horse Dock
     couple the horse box
-  end goal
 
   when Jessop moves, while Jessop is here
     phrase jessop-arrives
-  end when
 
 create Lady Trask aka lady, trask
   a person, proper, touchy, takes-nothing
@@ -1281,7 +1206,6 @@ create Lady Trask aka lady, trask
   influence hauteur, passive, room
     makes mood nervous
     phrase trask-looks-you-over on witnessed
-  end influence
 
 create Fireman Hobday aka fireman, hobday
   a person, proper, takes-nothing, listener
@@ -1294,17 +1218,14 @@ create Fireman Hobday aka fireman, hobday
 
   on every turn while goods-on-the-main and Hobday is here and one chance in 6
     phrase hobday-reminds
-  end on
 
   after hearing the attention-bell, once
     phrase hobday-on-the-bell
-  end after
 
   goal back-to-the-engine, high
     active when goods-in
     act hobday-goes
     move to the Goods Yard
-  end goal
 
 create Miss Orchard aka orchard
   a person, proper, takes-nothing
@@ -1332,7 +1253,6 @@ define conversation the-frame for Eames, passive
   conclusion:
     phrase eames-frame-whole
     change the frame to explained
-end conversation
 
 define conversation the-bells for Eames, passive
   about "the bell", "the bells", "marl cross", "the trains"
@@ -1343,7 +1263,6 @@ define conversation the-bells for Eames, passive
   conclusion:
     phrase eames-bells-whole
     change the block bell to explained
-end conversation
 
 define conversation the-torn-line for Eames, passive
   about "the card", "the code", "the missing code", "the register", "the runaway"
@@ -1354,7 +1273,6 @@ define conversation the-torn-line for Eames, passive
   conclusion:
     phrase eames-card-whole
     change the old register to spoken-of
-end conversation
 
 define conversation the-seal for Eames, passive
   about "lever 7", "the sand drag", "the seal", "the pin", "the lock"
@@ -1365,7 +1283,6 @@ define conversation the-seal for Eames, passive
   conclusion:
     phrase eames-seal-whole
     change the slides to explained
-end conversation
 
 define topics for Eames
   about "the locking room", "the locking room key", "the key", "lever 6", "the junction":
@@ -1378,14 +1295,12 @@ define topics for Eames
     phrase eames-on-jessop
   about "lady trask", "horse box":
     phrase eames-on-trask
-end topics
 
 define greetings for Eames
   first time:
     phrase eames-hello
   on return:
     phrase eames-again
-end greetings
 
 define topics for Jessop
   about "horse box", "label", "lady trask", "mare":
@@ -1397,14 +1312,12 @@ define topics for Jessop
     phrase jessop-on-key
   about "oil", "oil can", "lever 6":
     phrase jessop-on-oil
-end topics
 
 define greetings for Jessop
   first time:
     phrase jessop-hello
   on return:
     phrase jessop-again
-end greetings
 
 define topics for Lady Trask
   about "mare", "grey mare", "horse", "her horse":
@@ -1425,14 +1338,12 @@ define topics for Lady Trask
   about "express":
     phrase trask-cold when Lady Trask is offended
     phrase trask-on-the-express when Lady Trask is not offended
-end topics
 
 define greetings for Lady Trask
   first time:
     phrase trask-hello
   on return:
     phrase trask-again
-end greetings
 
 define manner for Lady Trask
   when Lady Trask is cheerful:
@@ -1440,7 +1351,6 @@ define manner for Lady Trask
     beat "The mare blows, and she very nearly smiles."
   when Lady Trask is angry:
     voice cold
-end manner
 
 define topics for Fireman Hobday
   about "goods", "his train", "goods train", "rule", "rules":
@@ -1451,14 +1361,12 @@ define topics for Fireman Hobday
     phrase hobday-on-levers
   about "runaway", "quarry", "wagon", "gong":
     phrase hobday-on-the-quarry
-end topics
 
 define greetings for Fireman Hobday
   first time:
     phrase hobday-hello
   on return:
     phrase hobday-again
-end greetings
 
 define topics for Miss Orchard
   about "eames", "signaller eames", "tea", "illness", "mug":
@@ -1470,7 +1378,6 @@ define topics for Miss Orchard
     phrase orchard-on-trask
   about "platelayers", "hut", "ganger":
     phrase orchard-on-platelayers
-end topics
 
 define condition tea-is-owed: the urn is full
 
@@ -1479,7 +1386,6 @@ define greetings for Miss Orchard
     phrase orchard-hello
   on return:
     phrase orchard-again
-end greetings
 
 ## The words.
 
@@ -1488,19 +1394,15 @@ define phrase jessop-goes-on, stopping
   the pace of a man who has been told to hurry before.
 or
   Jessop goes on ahead.
-end phrase
 
 override message pulling-pulled
   {capitalize the target} comes over with a crash, and the catch drops home.
-end override
 
 override message pushing-pushing-does-nothing
   Nothing comes of pushing {the target}.
-end override
 
 override message pushing-button-pushed
   You ease {the target} back, and the catch drops home.
-end override
 
 define phrases en-US
   no-tapper:
@@ -1939,4 +1841,3 @@ define phrases en-US
 
 before the game starts
   change the player to the trainee
-end before

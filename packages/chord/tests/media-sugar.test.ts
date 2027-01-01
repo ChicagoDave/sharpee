@@ -23,7 +23,7 @@ const story = (body: string, defines: string) => `story
   story-version: 0.0.1
 
   on every turn
-${body}  end on
+${body}
 
 create Alex
   a person
@@ -31,7 +31,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Hall
   a room

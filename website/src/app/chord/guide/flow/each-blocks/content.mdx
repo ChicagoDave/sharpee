@@ -14,9 +14,7 @@ define condition labeled-pot: it is a pot and it is in the potting shed
     each frame-seedling
       move the match to the Nursery Bed
       phrase planted-out with plant = the match
-    end each
     phrase planting-done
-  end on
 ```
 
 Each matching seedling is moved and announced; then, after the loop,
@@ -34,9 +32,6 @@ created, and an empty match set simply runs the body zero times.
     each frame-seedling
       each labeled-pot
         phrase audit-pair with pot = the match
-      end each
-    end each
-  end on
 ```
 
 `each` is legal wherever statements are (`on` bodies, action bodies,

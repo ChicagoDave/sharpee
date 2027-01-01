@@ -192,3 +192,57 @@ Things section 1 could not see, which the script counts in tests: 2 lines of `ch
 **The finish line in Chord 4.5.0**: 199 rows pass, none fails, and 128 are not due yet. Every phase after this one keeps the 199.
 
 **89 derived rule tests fail in 26 of these stories before the build.** They are the tests `./sharpee test` works out from a story's clauses. They failed in the examination's copies too, so `check-capabilities.mjs` prints their number and does not fail on it. A later phase compares with 89.
+
+## 9. What Phase 3 changed
+
+Made 2027-01-01, session d79eb4, on top of `8fff3acfa`.
+
+**The compiled stories.** 395 files were compiled before and after. The 300 that compiled before give the same IR. Six files with errors differ, and each had a planted mistake in its `end` lines:
+
+- `TEST-001-J` and `TEST-002-E` of the seeded UPPS stories, `missing-end-after` and `end-mismatch` lacked an `end` line or had the wrong one. That is no longer a mistake. The first two now compile, and the other two were rewritten to hold an `end` line that is refused;
+- `missing-end-when` was rewritten in the same way;
+- `trait-unterminated` keeps its other mistake, a `flag` field.
+
+The two seeded UPPS stories no longer hold the mistake their README names. They are left as they are, because UPPS's seeds are a record of a finished study.
+
+**Lines taken out**: 8,584 in 471 Chord files, 318 in 114 pages of the website, and 2,485 in 377 test files and the playground. The website pages are the guide and the Fernhill tutorial. The plan named only the guide.
+
+**Places the plan missed**: the code that writes and checks a claims file (`packages/chord/src/claims.ts`, `packages/branch-tester/src/claims/`), Chord Ava's two writers of new blocks (`PhraseSourceEdit.cs`, `OverrideSourceEdit.cs`), the Fernhill tutorial and the playground.
+
+**A faulty rule in the script.** Its rule for a string in a list also changed the arguments of a call, such as `.replace('end after', 'end on')`. Four lines were damaged, and were mended by hand. The script also did not see `${BLOCK}end claims` inside a template, and took one blank line out with an `end` line that was written in the same string. All were mended by hand.
+
+**Chord Ava's guard was narrowed and not removed.** The plan said it goes. It still has one thing to do: the compiler refuses a line that is only `end phrase`, so the editor does not write one.
+
+**The Secret Letter** is out of its four suites. `adr-368-gerund-list` now reads three capability stories in its place, because nothing else in its list had two clauses to fold. `outline` reads the trees of a capability story and of Fernhill. Its test that a fork of ten lines has ten names is now a test that the lines of every fork have names that differ.
+
+**Snapshots recorded again**: ten in `packages/chord/tests/__snapshots__`, where nothing but line and column numbers changed, and the lexer's recording, where nothing but `end` lines left. Both were checked by a comparison that ignores positions.
+
+**A clause with nothing under it** is no longer a clause. `on the player taking` followed by `end on` was read as an empty clause, which did nothing in play. Nothing now tells it from a place, as in `on the table`, so it is refused.
+
+**Tests corrected by hand**, by what was wrong with them:
+
+| What | Where |
+|---|---|
+| Said that a missing `end` is an error; now says that the block ends where its indent does, or that the line is refused | `adr-320-threads`, `adr-327-phase1`, `adr-327-phase3`, `adr-378-passages-front-end`, `browser-classes`, `channel-record`, `character-declarations`, `claims`, `comments`, `define-sound-heard`, `opening-block`, `parser`, `parser-phase-b`, `person-identity`, `phrasebooks`, `state-machine`, `topics` in chord; `claim-fragment-gate` and `claim-lock` in branch-tester; `claim-command` in devkit |
+| Pinned a line number | `ac3-cloak-sweep`, `action-block-guards`, `adr-359-d1-thing`, `adr-360-room-groups`, `analyzer-each-package`, `analyzer-phase-c`, `formatting`, `message-contract`, `noun-dispatch-acceptance`, `phrase-uses`, `trait-classification` in chord; `overrides` in devkit; `incomplete` in world-index; `narrative-coverage-numbers`, `narrative-endings` in scripts |
+| Held Chord the script could not rewrite | `adr-366-vehicle-front-end`, `adr-368-gerund-list`, `adr-374-scope-senses`, `adr-375-sailing-front-end`, `adr-400-hearing-a-line-and-make-know`, `adr-421-who-speaks`, `counter`, `dynamic-channels`, `lexer-golden`, `media-sugar` in chord; `adr-320-phase8`, `adr-421-who-speaks`, `gh-1039-deflect-in-a-row`, `phrasebooks-runtime`, `topic-dispatch` in story-loader; `statements` and `synthetic-corpus` in world-index; `ImportTests`, `LanguageTabEditRealPathTests`, `PhraseListFileRealPathTests`, `PhraseSourceEditTests`, `PhraseWriteInPlaceRouteTests`, `WorldPhraseLocatorTests`, `WorldSourceEditTests` in Chord Ava |
+
+The line numbers that come from a file were worked out from the old file and the new one, and not copied from what the failing test received.
+
+**One test keeps the old syntax.** Chord Ava's test of an older Sharpee (5.8.3, from npm) opens a story, and that version needs its `end` lines. The story is written in the test, `LanguageTabRealPathTests.cs`.
+
+**The fixture outside the repository.** PaneHost.Tests reads a story in David's Documents folder, `Sharpee Capability Fixture/capability-fixture.story`, which has one `end before` line. It was left as it is, and the suite ran on a converted copy. The line has to come out before the suite is run on the folder itself.
+
+**The results**, beside Phase 1's:
+
+| Floor | Phase 1 | Phase 3 |
+|---|---|---|
+| `test:ci` | 74 of 74 tasks | 74 of 74 |
+| `test:scripts` | 201 tests | 234: 33 are the two suites of Phase 2 |
+| The testing surface | 386 | 391: `outline` now reads two trees |
+| PaneHost.Tests | 1,439 | 1,440. In the whole run 1,436 passed and four failed on old expectations; the four classes they are in were then corrected and run again, 94 of 94 |
+| The Dungeo chain | 949 | 949 |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same |
+| The eight test stories with a tree | pass | pass, and `tollhouse` with them |
+| The finish line | 199 rows | 200: C38 is added |
+| Derived rule tests that fail in the capability stories | 89 | 89 |

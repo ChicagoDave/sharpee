@@ -7,8 +7,6 @@ define trait trace
     change it to noticed
     phrase tells-you
     phrase pieces-fit when stranger-known
-  end after
-end trait
 
 define condition stranger-known: the tin cup is noticed and the cut tomato is noticed and the mended glasses is noticed
 define condition stranger-unknown: not stranger-known
@@ -28,8 +26,6 @@ define trait knockable
     change it to open
     change Osei to found
     phrase osei-opens
-  end on
-end trait
 
 ## The hum. A room's level says how near it is to the failing pod; the caretaker remembers the last level heard.
 
@@ -58,8 +54,6 @@ define trait humming
     set the caretaker's last-level to 3 when its level is 3
     set the caretaker's last-level to 4 when its level is 4
     set the caretaker's last-level to 5 when its level is 5
-  end on
-end trait
 
 define condition hum-over: the middle pod is steady
 define condition hum-lives: not hum-over
@@ -69,22 +63,16 @@ define condition hum-lives: not hum-over
 define trait cold-glass
   on the player touching
     phrase cold-to-touch
-  end on
-end trait
 
 define trait shut-lid
   on the player opening
     refuse lids-stay-shut
-  end on
-end trait
 
 ## A drawer of belongings under a pod. You go into one only when you know why.
 
 define trait belongings
   on the player opening
     refuse when no-reason-to-pry: not-without-reason
-  end on
-end trait
 
 define condition no-reason-to-pry: Marguerite is not asked-for-the-key
 
@@ -93,20 +81,15 @@ define condition no-reason-to-pry: Marguerite is not asked-for-the-key
 define trait sound-pod
   on the player listening
     phrase pod-quiet
-  end on
 
   on the player opening
     refuse when any leaking-pod: close-that-first
-  end on
 
   after the player opening
     phrase warmth-lost
-  end after
 
   after the player closing
     phrase warmth-kept
-  end after
-end trait
 
 define condition leaking-pod: it is a sound-pod and it is open
 
@@ -128,7 +111,6 @@ define action joining
   phrase halves-meet
 
 define trait key-half
-end trait
 
 ## Nobody raises their voice in a gallery.
 

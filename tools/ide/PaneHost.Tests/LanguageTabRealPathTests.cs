@@ -53,7 +53,7 @@ public sealed class LanguageTabRealPathTests : IDisposable
     private static NativeHostServices RealHost() => new(CapabilityPaths.ToolchainRoot);
 
     /// <summary>The window with the story open and the Language tab showing, its list and previews in.</summary>
-    private Task WithTab(IHostServices host, Func<ShellWindow, LanguageTabView, Task> body, bool settle = true) => HeadlessShell.RunAsync(async () =>
+    private Task WithTab(IHostServices host, Func<ShellWindow, LanguageTabView, Task> body, bool settle = true, string? story = null) => HeadlessShell.RunAsync(async () =>
     {
         var previous = HostServices.Current;
         HostServices.Current = host;
@@ -62,7 +62,7 @@ public sealed class LanguageTabRealPathTests : IDisposable
             var window = new ShellWindow(new RecordingPaneDoor(), Path.Combine(_scratch, "app-data"), runStartup: false);
             window.Show();
             window.UpdateLayout();
-            await window.OpenProjectAsync(StationerCopy.Into(_scratch));
+            await window.OpenProjectAsync(story is null ? StationerCopy.Into(_scratch) : StoryProject.Resolve(story)!);
             window.RightTabs.ActiveIndex = (int)ShellWindow.RightTab.Language;
             await window.ShowRightTabAsync(ShellWindow.RightTab.Language);
             if (settle) await window.LanguageSettledAsync();
@@ -422,6 +422,9 @@ public sealed class LanguageTabRealPathTests : IDisposable
         var host = new NativeHostServices(CapabilityPaths.ToolchainRoot,
             () => ToolchainResolution.Resolve(null, () => path, CapabilityPaths.ToolchainRoot));
         Assert.Equal(ToolchainTier.LoginPath, host.Toolchain.Tier);
+        // That version reads the Chord of its day, in which a line such as `end phrase` closes a block.
+        var old = Path.Combine(Directory.CreateDirectory(Path.Combine(_scratch, "older")).FullName, "older.story");
+        File.WriteAllText(old, OlderChord);
 
         await WithTab(host, async (window, tab) =>
         {
@@ -443,8 +446,15 @@ public sealed class LanguageTabRealPathTests : IDisposable
             await window.LanguageSettledAsync();
             Assert.NotNull(tab.Package);
             Assert.NotEmpty(Of<LanguageRow.Group>(tab));
-        });
+        }, story: old);
     }
+
+    private const string OlderChord =
+        "story\n  title: Older\n  authors:\n    Test\n  id: older\n  story-version: 0.0.1\n\n" +
+        "create the Shop\n  a room\n\n  A shop.\n\n" +
+        "create Alex\n  a person\n  playable\n  starts in the Shop\n\n  You.\n\n" +
+        "before the game starts\n  change the player to Alex\nend before\n\n" +
+        "define phrase bell-rings\n  The bell rings.\nend phrase\n";
 
     /// <summary>
     /// The folder holding the published older `sharpee`. It is installed from npm the first

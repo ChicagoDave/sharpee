@@ -95,7 +95,6 @@ create the Hub
 
   after the player entering while calm
     ${hubClause}
-  end after
 
 create the east door
   a door, singular, lockable, starts locked
@@ -141,11 +140,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase south-shut
   The south way is shut.
-end phrase
 `;
 
 describe('`move … to a random adjacent room` lands one traversable exit away (D1/D2)', () => {
@@ -284,7 +281,6 @@ create the Cell
 
   after the player entering
     move the player to a random adjacent room
-  end after
 
 create the Yard
   a room
@@ -301,11 +297,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase cell-shut
   The cell is shut.
-end phrase
 `;
 
 describe('an empty candidate set refuses loudly (D3)', () => {
@@ -337,7 +331,6 @@ create the Hub
 
   after the player entering while calm
     move the player to a random adjacent room
-  end after
 
 create the Stall
   a room
@@ -351,7 +344,6 @@ create the Stall
     change the story to hunted
     phrase keeper-yells
     move the player to a random adjacent room
-  end after
 
 create the Far Room
   a room
@@ -368,11 +360,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase keeper-yells
   The keeper yells and you dart away.
-end phrase
 `;
 
 describe('a `move` arrival fires the destination\'s entering clause (ADR-327 D5)', () => {
@@ -394,11 +384,9 @@ create the watcher
 
   when the monkey moves
     phrase monkey-moved
-  end when
 
 define phrase monkey-moved
   The monkey scampers off.
-end phrase
 `));
     const events = enter(b, 'hub');
     expect(messageIdsOf(events)).toContain('monkey-moved');
@@ -420,7 +408,6 @@ create the Ping
 
   after the player entering
     move the player to a random adjacent room
-  end after
 
 create the Pong
   a room
@@ -430,7 +417,6 @@ create the Pong
 
   after the player entering
     move the player to a random adjacent room
-  end after
 
 create Alex
   a person
@@ -441,7 +427,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

@@ -27,24 +27,23 @@ const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 
 
 const SOURCE =
   HEADER +
-  'define trait woman\nend trait\n\n' +
+  'define trait woman\n\n' +
   'define mood haunted like grieving, but restless\n' +
   'define personality watchful\n\n' +
-  'define fact the killer\n  Greta, the Colonel, nobody\nend fact\n\n' +
-  'define phrase colonel-acts\n  He acts.\nend phrase\n\n' +
-  'define phrase colonel-says\n  He speaks.\nend phrase\n\n' +
-  'define phrase menace-seen\n  He looms.\nend phrase\n\n' +
-  'define phrase menace-resisted\n  The look slides off.\nend phrase\n\n' +
-  'define phrase menace-lifted\n  The pressure eases.\nend phrase\n\n' +
+  'define fact the killer\n  Greta, the Colonel, nobody\n\n' +
+  'define phrase colonel-acts\n  He acts.\n\n' +
+  'define phrase colonel-says\n  He speaks.\n\n' +
+  'define phrase menace-seen\n  He looms.\n\n' +
+  'define phrase menace-resisted\n  The look slides off.\n\n' +
+  'define phrase menace-lifted\n  The pressure eases.\n\n' +
   'create the Kitchen\n  a room\n\n  A kitchen.\n\n' +
-  'create Alex\n  a person\n  playable\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+  'create Alex\n  a person\n  playable\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create the kitchen knife\n  a thing, singular of kitchen knives\n  in the Kitchen\n\n  A knife.\n\n' +
   'create Greta\n' +
   '  a person, proper\n' +
   '\n' +
   '  influence seduction, passive, proximity\n' +
   '    makes mood confused\n' +
-  '  end influence\n' +
   '\n' +
   '  A woman.\n\n' +
   'create the Colonel\n' +
@@ -66,7 +65,6 @@ const SOURCE =
   '    say colonel-says to Greta\n' +
   '    give the kitchen knife to Greta\n' +
   '    drop the kitchen knife in the Kitchen\n' +
-  '  end goal\n' +
   '\n' +
   '  influence menace, active, targeted\n' +
   '    clouds focus\n' +
@@ -75,7 +73,6 @@ const SOURCE =
   '    phrase menace-seen on witnessed\n' +
   '    phrase menace-resisted on resisted\n' +
   '    phrase menace-lifted on expired\n' +
-  '  end influence\n' +
   '\n' +
   '  resists seduction, except from a woman\n' +
   '\n' +

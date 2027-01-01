@@ -60,8 +60,6 @@ define action conjuring
 define trait conjurable
   on the wizard conjuring
     move it to the Vault
-  end on
-end trait
 
 create the key
   a thing, singular, conjurable
@@ -78,7 +76,6 @@ create the wizard
     take the key
     conjure the key into the Vault
     say wizard-gloats
-  end goal
 ```
 
 ## A list of phrases under `say`
@@ -98,7 +95,6 @@ create Mina
     say to the player:
       phrase mina-hints when Mina is anxious
       phrase mina-warns
-  end goal
 ```
 
 With nobody named, the step is `say:` with the list under it.
@@ -123,7 +119,6 @@ create the butler
     active when arrived
     say to the player:
       phrase butler-confesses when act-two
-  end goal
 ```
 
 A list is most useful when somebody can interrupt the line, because the
@@ -143,5 +138,4 @@ create Jonas Reed
     active when Jonas Reed is breaking
     seek Marta Kell
     move to the Vault
-  end goal
 ```

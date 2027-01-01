@@ -32,7 +32,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -65,7 +64,6 @@ describe('D5 — one duplicate-name gate, citing the first span (Acceptance 14)'
   it('a second `define trait` is a duplicate-name error naming the first line', () => {
     const trait = `define trait sentry
   states: alert, dozing
-end trait
 
 `;
     const errors = errorsOf(`${HEADER}${trait}${trait}${WORLD}`);
@@ -93,7 +91,6 @@ end trait
   it('namespaces do not collide — an action and a trait may share a name', () => {
     const source = `${HEADER}define trait petting
   states: calm, spooked
-end trait
 
 define action petting
   grammar
@@ -111,11 +108,9 @@ ${WORLD}`;
   it('two distinct names in one namespace are both fine', () => {
     const source = `${HEADER}define trait sentry
   states: alert, dozing
-end trait
 
 define trait skittish
   states: calm, spooked
-end trait
 
 ${WORLD}`;
     expect(errorsOf(source)).toEqual([]);
@@ -196,7 +191,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
     expect(errorsOf(source)).toEqual([]);

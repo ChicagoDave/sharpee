@@ -14,15 +14,12 @@ story
   on every turn while storm-can-come
     win storm-delivered when the player is in the Beacon Tower
     win storm-delivered-below when the player is not in the Beacon Tower
-  end on
 
   on every turn while noisy and the player is in the Heights and one chance in 10
     play sound thunder-roll
     phrase thunder-above
-  end on
   on every turn while noisy and the player is not in the Heights and one chance in 18
     phrase thunder-below
-  end on
 
 define image guildhall from "images/guildhall.png"
 define sound thunder-roll from "audio/thunder.wav"
@@ -32,7 +29,6 @@ when the game starts
   show-prologue
   show-banner
   do-first-look
-end when
 
 ## The storm comes home when all of these hold, in whatever order they came about.
 
@@ -52,7 +48,6 @@ define sequence news from Long Hallow
   12 turns later
     phrase news-bandstand
     change the story to noisy
-end sequence
 
 create the Lower House
   a region
@@ -65,7 +60,6 @@ create the Heights
 
   after the player entering, once
     phrase heights-cold
-  end after
 
 define phrase thunder-below, randomly
   Something a long way down the valley says boom, and is pleased with it.
@@ -73,7 +67,6 @@ or
   The windows hum in their frames for a moment and stop.
 or
   Far off, a roll of thunder does the same thing twice because it liked it the first time.
-end phrase
 
 define phrase thunder-above, randomly
   Thunder comes up the mountain and goes twice round the roof.
@@ -81,7 +74,6 @@ or
   The whole upper house shivers. Dust falls from a beam.
 or
   A long peal rolls under the floor and out the other side.
-end phrase
 
 create the Cable Landing aka landing
   a room
@@ -104,7 +96,6 @@ create the basket
 
   on the player entering
     refuse basket-not-now
-  end on
 
 create the wet sock aka sock
   a thing, singular
@@ -338,7 +329,6 @@ create the snowdrift aka snow, drift
 
   on the player taking
     refuse snow-in-hands
-  end on
 
 create the Airing Cupboard aka cupboard
   a room
@@ -394,12 +384,10 @@ create the rain jar aka jar
   on every turn while the rain jar is snowy and the rain jar is in the iron range
     change the rain jar to empty
     phrase jar-boils
-  end on
 
   on every turn while the rain jar is snowy and the rain jar is in the slatted rack
     change the rain jar to rainy
     phrase jar-rains
-  end on
 
 create the handbook aka book
   a thing, singular, guild-issue, readable with text "The Journeyman's Handbook. Consult it about snow, knots, dials, forms or the beacon."
@@ -413,7 +401,6 @@ define topics for the handbook
   about "dials", "sending dials", "addresses": phrase book-dials
   about "forms", "recall", "form": phrase book-forms
   about "beacon", "light", "lamp": phrase book-beacon
-end topics
 
 create the oilskin aka coat
   a thing, singular, wearable
@@ -557,39 +544,30 @@ create the province dial
 
   on the player setting to one
     change the province dial to one
-  end on
 
   on the player setting to two
     change the province dial to two
-  end on
 
   on the player setting to three
     change the province dial to three
-  end on
 
   on the player setting to four
     change the province dial to four
-  end on
 
   on the player setting to five
     change the province dial to five
-  end on
 
   on the player setting to six
     change the province dial to six
-  end on
 
   on the player setting to seven
     change the province dial to seven
-  end on
 
   on the player setting to eight
     change the province dial to eight
-  end on
 
   on the player setting to nine
     change the province dial to nine
-  end on
 
 create the valley dial
   a thing, singular, scenery, sending-dial, settable
@@ -600,39 +578,30 @@ create the valley dial
 
   on the player setting to one
     change the valley dial to one
-  end on
 
   on the player setting to two
     change the valley dial to two
-  end on
 
   on the player setting to three
     change the valley dial to three
-  end on
 
   on the player setting to four
     change the valley dial to four
-  end on
 
   on the player setting to five
     change the valley dial to five
-  end on
 
   on the player setting to six
     change the valley dial to six
-  end on
 
   on the player setting to seven
     change the valley dial to seven
-  end on
 
   on the player setting to eight
     change the valley dial to eight
-  end on
 
   on the player setting to nine
     change the valley dial to nine
-  end on
 
 create the parish dial
   a thing, singular, scenery, sending-dial, settable
@@ -643,50 +612,38 @@ create the parish dial
 
   on the player setting to one
     change the parish dial to one
-  end on
 
   on the player setting to two
     change the parish dial to two
-  end on
 
   on the player setting to three
     change the parish dial to three
-  end on
 
   on the player setting to four
     change the parish dial to four
-  end on
 
   on the player setting to five
     change the parish dial to five
-  end on
 
   on the player setting to six
     change the parish dial to six
-  end on
 
   on the player setting to seven
     change the parish dial to seven
-  end on
 
   on the player setting to eight
     change the parish dial to eight
-  end on
 
   on the player setting to nine
     change the parish dial to nine
-  end on
 
 define trait sending-dial
   after the player examining
     phrase dial-stands with figure = its state
-  end after
 
   after the player setting
     phrase needle-true when dials-right
     phrase needle-astray when not dials-right
-  end after
-end trait
 
 create the Listening Room
   a room
@@ -730,18 +687,15 @@ create the beacon
   on the player lighting
     the beacon must be filled: beacon-dry
     refuse when the beacon is lit: beacon-burning-already
-  end on
 
   after the player lighting
     phrase beacon-catches
     phrase wants-dials when not dials-right
     phrase wants-road when the knotted cord is not spent
     phrase wants-storm when the storm is not homesick
-  end after
 
   on the player extinguishing
     refuse when the beacon is lit: beacon-stays-lit
-  end on
 
 create the journeyman
   a person
@@ -755,16 +709,12 @@ create the journeyman
 define trait hands-full
   on the player giving
     refuse no-hands-free
-  end on
-end trait
 
 ## Tools the player cannot do without are kept out of other people's hands.
 
 define trait guild-issue
   on the player giving
     refuse keep-your-tools
-  end on
-end trait
 
 define trait rain-burning
   on the player pouring, filling
@@ -774,8 +724,6 @@ define trait rain-burning
     change it to filled
     change the rain jar to empty
     phrase beacon-filled
-  end on
-end trait
 
 define action pouring
   grammar
@@ -836,16 +784,12 @@ define trait ringable
   on the player pushing
     play sound counter-bell-note
     phrase bell-rings
-  end on
-end trait
 
 define trait summoning
   after the player pushing
     phrase umber-looks-up when Umber is busy
     phrase umber-winces when Umber is attentive
     change Umber to attentive
-  end after
-end trait
 
 ## Umber: the bell first, then the paper.
 
@@ -865,7 +809,6 @@ create Umber aka clerk, clerk umber
     refuse when Umber is busy: umber-does-not-see
     refuse when the recall form is blank: umber-unsigned
     refuse when the recall form is stamped: umber-already
-  end on
 
   after the player giving the recall form
     change the recall form to stamped
@@ -873,20 +816,17 @@ create Umber aka clerk, clerk umber
     move the brass key to the player
     change Umber to busy
     phrase umber-stamps
-  end after
 
 define manner for Umber
   when Umber is calm:
     beat "He squares a sheet of paper against the edge of the counter."
     beat "He looks at the clock, which is right."
-end manner
 
 define greetings for Umber
   first time:
     phrase umber-hello
   on return:
     phrase umber-again
-end greetings
 
 define topics for Umber
   about "recall form", "form", "forms", "recall", "storm": phrase umber-form
@@ -894,7 +834,6 @@ define topics for Umber
   about "bell", "custom", "ringing": phrase umber-bell
   about "hale", "guildmaster", "signature": phrase umber-hale
   about "mistake", "who did it", "who set the dials": phrase umber-mistake
-end topics
 
 ## Hale: he will sign for the wind's fault and never for his own.
 
@@ -910,7 +849,6 @@ create Hale aka guildmaster, guildmaster hale
 
   influence authority, passive, room
     phrase osk-shrinks on witnessed
-  end influence
 
   Guildmaster Hale is upright, silver and beautifully pressed, and stands as if somebody were about to unveil him. His spectacles are on the desk, where he can deny them.
 
@@ -921,42 +859,34 @@ create Hale aka guildmaster, guildmaster hale
     refuse when Hale is offended: hale-offended-still
     refuse when Hale is guarded: hale-nothing-to-recall
     the recall form must be blank: hale-signed-already
-  end on
 
   after the player giving the recall form
     change the recall form to signed
     move the recall form to the player
     phrase hale-signs
-  end after
 
   on the player showing the recall form
     refuse hale-hand-it-over
-  end on
 
   on the player saying_sorry
     change Hale to guarded when Hale is offended
     phrase hale-accepts-apology
-  end on
 
 define trait proud
   on the player praising
     phrase hale-thaws when Hale is offended
     phrase hale-agrees when Hale is not offended
     change Hale to guarded when Hale is offended
-  end on
 
   on the player scolding
     change Hale to offended
     phrase hale-takes-offence
-  end on
-end trait
 
 define greetings for Hale
   first time:
     phrase hale-hello
   on return:
     phrase hale-again
-end greetings
 
 define topics for Hale
   about "wind", "winds":
@@ -974,7 +904,6 @@ define topics for Hale
     phrase hale-thaws when Hale is offended
     phrase hale-agrees when Hale is not offended
     change Hale to guarded when Hale is offended
-end topics
 
 create Osk aka boy, page
   a person, proper, cowardly, hands-full
@@ -988,13 +917,11 @@ create Osk aka boy, page
 define greetings for Osk
   first time:
     phrase osk-hello
-end greetings
 
 define topics for Osk
   about "hale", "guildmaster": phrase osk-hale
   about "storm", "wind", "blame": phrase osk-wind
   about "ink", "inkwell": phrase osk-ink
-end topics
 
 create the inkwell aka ink
   a thing, singular of inkwells, scenery
@@ -1025,7 +952,6 @@ define greetings for Tansy
     then asks wind-question
   on return:
     phrase tansy-again
-end greetings
 
 define topics for Tansy
   about "cord", "knots", "knotted cord", "winds", "wind", "borrowing a wind", "road":
@@ -1036,7 +962,6 @@ define topics for Tansy
     phrase tansy-will-not-say when Tansy is doubtful
     phrase tansy-tells when Tansy is trusting
   about "storm": phrase tansy-storm
-end topics
 
 define exchange wind-question for Tansy, assertive
   answer "yes", "yes they do", "they do", "they mind", "of course":
@@ -1049,7 +974,6 @@ define exchange wind-question for Tansy, assertive
     phrase tansy-hurt when Tansy is trusting
   on silence:
     phrase tansy-waits
-end exchange
 
 remove from action untying
   untie the item
@@ -1063,8 +987,6 @@ define action loosening
 define trait wind-knot
   on the player loosening
     the player must be in the Gale Gallery: not-indoors
-  end on
-end trait
 
 ## One cord, three winds. How far the untying has got is a fact about the cord.
 
@@ -1089,13 +1011,11 @@ create the white knot
 
   on the player examining
     phrase knot-is-out when the knotted cord is not bound
-  end on
 
   after the player loosening
     phrase white-goes when the knotted cord is bound
     phrase knot-is-out when the knotted cord is not bound
     change the knotted cord to softened when the knotted cord is bound
-  end after
 
 create the grey knot
   a thing, singular, scenery, wind-knot
@@ -1105,14 +1025,12 @@ create the grey knot
 
   on the player examining
     phrase knot-is-out when the knotted cord is steadied or the knotted cord is spent
-  end on
 
   after the player loosening
     phrase knot-is-out when the knotted cord is steadied or the knotted cord is spent
     phrase grey-goes when the knotted cord is softened
     phrase winds-snap-back when the knotted cord is bound
     change the knotted cord to steadied when the knotted cord is softened
-  end after
 
 create the black knot
   a thing, singular, scenery, wind-knot
@@ -1122,7 +1040,6 @@ create the black knot
 
   on the player examining
     phrase knot-is-out when the knotted cord is spent
-  end on
 
   after the player loosening
     phrase knot-is-out when the knotted cord is spent
@@ -1131,7 +1048,6 @@ create the black knot
     phrase road-while-lit when the knotted cord is steadied and the beacon is lit
     change the knotted cord to bound when the knotted cord is softened
     change the knotted cord to spent when the knotted cord is steadied
-  end after
 
 create Bessamy aka cook
   a person, proper, generous, hands-full
@@ -1146,7 +1062,6 @@ define greetings for Bessamy
     phrase bessamy-hello
   on return:
     phrase bessamy-again
-end greetings
 
 define topics for Bessamy
   about "snow", "jar", "rain", "melting", "range", "airing cupboard": phrase bessamy-snow
@@ -1155,7 +1070,6 @@ define topics for Bessamy
   about "tansy", "winds", "knots": phrase bessamy-tansy
   about "storm": phrase bessamy-storm
   about "beacon", "lantern", "stair": phrase bessamy-beacon
-end topics
 
 ## The storm is young. What it feels decides whether it listens.
 
@@ -1181,13 +1095,10 @@ define trait scolded-easily
   on the player scolding
     change the storm to sulky
     phrase storm-sulks
-  end on
 
   on the player praising
     phrase storm-praised
     change the storm to gleeful when the storm is sulky
-  end on
-end trait
 
 define manner for the storm
   when the storm is gleeful:
@@ -1195,14 +1106,12 @@ define manner for the storm
     beat "Rain goes past the horn sideways."
   when the storm is sulky:
     voice flat
-end manner
 
 define greetings for the storm
   first time:
     phrase storm-hello-again
   on return:
     phrase storm-hello-again
-end greetings
 
 define conversation the-party for the storm, passive
   opens when the storm is gleeful
@@ -1220,7 +1129,6 @@ define conversation the-party for the storm, passive
     phrase storm-resuming
   conclusion:
     phrase storm-tells-end
-end conversation
 
 define topics for the storm
   about "what it has been doing", "party", "wedding", "long hallow", "fun", "its day":
@@ -1240,7 +1148,6 @@ define topics for the storm
   about "behaving", "trouble", "damage", "mess", "bride", "manners":
     change the storm to sulky
     phrase storm-sulks
-end topics
 
 define trait warmable
   on the player warming
@@ -1250,7 +1157,6 @@ define trait warmable
     phrase jar-not-warm-here when the player is not in the Kitchen and the player is not in the Airing Cupboard
     move the rain jar to the iron range when the player is in the Kitchen
     move the rain jar to the slatted rack when the player is in the Airing Cupboard
-  end on
 
   on the player filling
     the player must have the rain jar: jar-in-hand
@@ -1260,8 +1166,6 @@ define trait warmable
     the player must be in the Snow Cellar: nothing-to-fill-with
     change the rain jar to snowy
     phrase jar-takes-snow
-  end on
-end trait
 
 define phrases en-US
   news-bunting:
@@ -1522,4 +1426,3 @@ before the game starts
   change the province dial to four
   change the valley dial to seven
   change the parish dial to five
-end before

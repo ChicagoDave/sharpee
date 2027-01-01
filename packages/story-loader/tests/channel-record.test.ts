@@ -42,7 +42,6 @@ create the clock
 
   on every turn
     emit estate-clock with hour "evening" and chime "one" and tone "brass"
-  end on
 
 define channel clock
   mode replace
@@ -50,8 +49,6 @@ define channel clock
     when hour
     label "It is (hour)"
     chimes list of chime
-  end record
-end channel
 
 create Alex
   a person
@@ -59,7 +56,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 function compileSource(source: string): StoryIR {

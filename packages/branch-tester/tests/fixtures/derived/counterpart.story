@@ -7,7 +7,6 @@ story
 
 before the game starts
   change the player to Courier
-end before
 
 create the Depot
   a room
@@ -30,7 +29,6 @@ create the returns bin aka bin
   on the player throwing the dead letter
     move the dead letter to the returns bin
     phrase letter-returned
-  end on
 
 create the dead letter aka letter
   a thing, singular
@@ -46,7 +44,6 @@ create the dust ball aka ball
 
   on the player throwing at the brass gong
     change the brass gong to ringing
-  end on
 
 create the brass gong aka gong
   a thing, singular, scenery
@@ -67,7 +64,6 @@ create the grocer
     refuse when the grocer is sulking: grocer-sulks
     move the ration bar to the player
     phrase grocer-hands-bar
-  end on
 
 create the ration bar aka bar
   a thing, singular
@@ -85,20 +81,15 @@ define topics for the station directory
   about "vance":
     change the station directory to consulted
     phrase directory-vance
-end topics
 
 define phrase letter-returned
   The letter drops into the bin.
-end phrase
 
 define phrase grocer-sulks
   The grocer turns away.
-end phrase
 
 define phrase grocer-hands-bar
   The grocer hands you a bar.
-end phrase
 
 define phrase directory-vance
   VANCE SHIPPING: Company Lobby.
-end phrase

@@ -49,7 +49,6 @@ const SOURCE = [
   '',
   'before the game starts',
   '  change the player to Wren',
-  'end before',
   '',
 ].join('\n');
 

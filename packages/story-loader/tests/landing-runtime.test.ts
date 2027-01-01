@@ -85,7 +85,6 @@ create the Alley
 
   after the player entering
     ${clause}
-  end after
 
 create the monkey
   a thing, singular
@@ -102,7 +101,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

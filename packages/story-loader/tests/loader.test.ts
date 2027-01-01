@@ -249,7 +249,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     const story = createStory(ir);
@@ -309,7 +308,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     const story = createStory(ir);
@@ -355,7 +353,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     const rogue = structuredClone(ir);

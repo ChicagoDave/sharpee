@@ -72,9 +72,6 @@ define trait pettable
         phrase pet-rabbits
       when parrot
         phrase pet-parrot
-    end select
-  end on
-end trait
 
 define trait feedable
   data
@@ -95,8 +92,6 @@ define trait feedable
     change it to content
     emit fed
     phrase fed
-  end on
-end trait
 
 create the pygmy goats aka goats
   a thing, plural
@@ -109,7 +104,6 @@ create the pygmy goats aka goats
 
   after the player feeding
     award fed
-  end after
 
 create the handful of feed aka feed
   a thing, singular of handfuls of feed
@@ -125,4 +119,3 @@ create the garden snake aka snake
 
 before the game starts
   change the player to Alex
-end before

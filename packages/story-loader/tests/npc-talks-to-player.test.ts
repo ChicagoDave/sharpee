@@ -35,7 +35,6 @@ create the gong
 
   after the player taking
     the second partner talks to the player
-  end after
 
 create the bell
   a thing, singular
@@ -45,7 +44,6 @@ create the bell
 
   after the player taking
     the second partner talks to Jacqueline
-  end after
 
 create Jacqueline
   a person, proper
@@ -56,7 +54,6 @@ create Jacqueline
 
 before the game starts
   change the player to Jacqueline
-end before
 `;
 
 describe('GH #351: `<npc> talks to the player` addresses the player', () => {

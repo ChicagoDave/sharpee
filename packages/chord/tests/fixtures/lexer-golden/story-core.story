@@ -24,7 +24,6 @@ create the logbook
 
   on reading it
     phrase log-entry
-  end on
 
 create Alex
   a person
@@ -39,8 +38,6 @@ define phrases en-US
 
 define phrase weather-note
   Fog again.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

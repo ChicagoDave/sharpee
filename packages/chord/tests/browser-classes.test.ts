@@ -128,13 +128,12 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('where a bracket is checked (ADR-414 D1, D2)', () => {
   it('a platform name, a value, a void, nesting and a marker inside a bracket all compile', () => {
     const source = story(
-      'define phrase sign\n  [center=50:[strong:OPEN]] today[br]and [em:{alex-name}] is in.[p]Come in.\nend phrase\n\ndefine phrase alex-name\n  Alex\nend phrase\n',
+      'define phrase sign\n  [center=50:[strong:OPEN]] today[br]and [em:{alex-name}] is in.[p]Come in.\n\ndefine phrase alex-name\n  Alex\n',
     );
     expect(errorsOf(source).filter((d) => d.code.includes('bracket') || d.code.includes('browser'))).toEqual([]);
   });
@@ -149,9 +148,9 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
   });
 
   it('the same bracket compiles once the name is registered, wherever the block sits', () => {
-    const before = story('define browser classes\n  quiet\nend classes\n', 'A parlour, [quiet:very quiet].');
+    const before = story('define browser classes\n  quiet\n', 'A parlour, [quiet:very quiet].');
     expect(errorsOf(before)).toEqual([]);
-    const after = `${story('', 'A parlour, [quiet:very quiet].')}\ndefine browser classes\n  quiet\nend classes\n`;
+    const after = `${story('', 'A parlour, [quiet:very quiet].')}\ndefine browser classes\n  quiet\n`;
     expect(errorsOf(after)).toEqual([]);
     expect(compile(after).ir.browserClasses).toEqual(['quiet']);
   });
@@ -163,14 +162,14 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
   });
 
   it('suggests a near name from the platform\'s list or the story\'s', () => {
-    const errors = errorsOf(story('define browser classes\n  gilt\nend classes\n', 'A [stong:bold] room, [gild:gold].'));
+    const errors = errorsOf(story('define browser classes\n  gilt\n', 'A [stong:bold] room, [gild:gold].'));
     expect(errors.map((d) => d.code)).toEqual(['analysis.bracket-unregistered', 'analysis.bracket-unregistered']);
     expect(errors[0].message).toContain('strong');
     expect(errors[1].message).toContain('gilt');
   });
 
   it('an unregistered bracket inside a registered one is still an error, on its own line', () => {
-    const source = story('define browser classes\n  gilt\nend classes\n', 'A [gilt:golden and\n  [nope:odd]] room.');
+    const source = story('define browser classes\n  gilt\n', 'A [gilt:golden and\n  [nope:odd]] room.');
     const errors = errorsOf(source);
     expect(errors.map((d) => d.code)).toEqual(['analysis.bracket-unregistered']);
     expect(errors[0].span.line).toBe(lineOf(source, '[nope:odd]'));
@@ -189,7 +188,7 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
   });
 
   it('a `verbatim` phrase\'s text is not read', () => {
-    expect(errorsOf(story('define phrase card, verbatim\n  [A]  [B]\n    [nope:cut, not painted]\nend phrase\n'))).toEqual([]);
+    expect(errorsOf(story('define phrase card, verbatim\n  [A]  [B]\n    [nope:cut, not painted]\n'))).toEqual([]);
   });
 
   it('a name is not prose: a bracket in a `create` line is not this check\'s', () => {
@@ -203,7 +202,7 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
   describe('a marker nothing can bind', () => {
     const cat = (present: string): string =>
       story(`create the cat\n  a thing, singular\n  in the Parlour\n\n  A cat.\n\n  phrase present, cycling:\n    ${present}\n  or\n    The cat sleeps.\n`);
-    const dusty = (dust: string, extra = ''): string => story(`define phrase dust\n  ${dust}\nend phrase\n${extra}`, 'A parlour. {dust}');
+    const dusty = (dust: string, extra = ''): string => story(`define phrase dust\n  ${dust}\n${extra}`, 'A parlour. {dust}');
 
     it('is refused in a `present` phrase, once per text, at its first marker, naming each', () => {
       const source = cat('{You} {see} the cat watch {the table}.');
@@ -218,7 +217,7 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
     });
 
     it('is refused in a phrase set into a room\'s description, even when a statement also names the phrase', () => {
-      const speaks = 'create the lamp\n  a thing, singular\n  in the Parlour\n\n  A lamp.\n\n  after the player examining\n    phrase dust with thing = the lamp\n  end after\n';
+      const speaks = 'create the lamp\n  a thing, singular\n  in the Parlour\n\n  A lamp.\n\n  after the player examining\n    phrase dust with thing = the lamp\n';
       const source = dusty('Dust lies on {the thing}.', speaks);
       const errors = errorsOf(source);
       expect(errors.map((d) => d.code)).toEqual(['analysis.marker-unbindable']);
@@ -232,8 +231,8 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
     });
 
     it('the same marker in a phrase only a statement names still compiles', () => {
-      const speaks = 'create the lamp\n  a thing, singular\n  in the Parlour\n\n  A lamp.\n\n  after the player examining\n    phrase dust with thing = the lamp\n  end after\n';
-      expect(errorsOf(story(`define phrase dust\n  {You} {see} dust on {the thing}.\nend phrase\n${speaks}`))).toEqual([]);
+      const speaks = 'create the lamp\n  a thing, singular\n  in the Parlour\n\n  A lamp.\n\n  after the player examining\n    phrase dust with thing = the lamp\n';
+      expect(errorsOf(story(`define phrase dust\n  {You} {see} dust on {the thing}.\n${speaks}`))).toEqual([]);
     });
 
     it('a bare lowercase marker there keeps the error it already had, and gets no second one', () => {
@@ -256,20 +255,20 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
   });
 
   it.each([
-    ['a phrase', 'define phrase a\n  It is [nope:odd].\nend phrase\n', ''],
-    ['a variant of a phrase with a strategy', 'define phrase a, cycling\n  It is fine.\nor\n  It is [nope:odd].\nend phrase\n', ''],
-    ['a phrasebook entry', 'define phrasebook voice\n  a:\n    It is [nope:odd].\nend phrasebook\n', ''],
-    ['a changed standard message', 'override message waiting-time-passes\n  You wait, [nope:odd].\nend override\n', ''],
-    ['a sound\'s heard line', 'define sound bell\n  heard: The bell rings, [nope:odd].\nend sound\n', ''],
+    ['a phrase', 'define phrase a\n  It is [nope:odd].\n', ''],
+    ['a variant of a phrase with a strategy', 'define phrase a, cycling\n  It is fine.\nor\n  It is [nope:odd].\n', ''],
+    ['a phrasebook entry', 'define phrasebook voice\n  a:\n    It is [nope:odd].\n', ''],
+    ['a changed standard message', 'override message waiting-time-passes\n  You wait, [nope:odd].\n', ''],
+    ['a sound\'s heard line', 'define sound bell\n  heard: The bell rings, [nope:odd].\n', ''],
     ['the header\'s prologue', '', '  prologue:\n    A [nope:odd] morning.'],
     ['the header\'s description', '', '  description: A [nope:odd] story.'],
     ['the header\'s title', '', '  blurb: x\n  title: A [nope:odd] Title'],
-    ['a chapter\'s title', 'define chapters\n  one - Chapter I: [nope:odd]\n    begins when the game starts\nend chapters\n', '  use chapters'],
-    ['a chapter\'s description', 'define chapters\n  one - Chapter I\n    The [nope:odd] start.\n    begins when the game starts\nend chapters\n', '  use chapters'],
-    ['a sound\'s heard-from-afar line', 'define sound bell\n  heard: The bell rings.\n  heard from afar: A [nope:odd] bell.\nend sound\n', ''],
+    ['a chapter\'s title', 'define chapters\n  one - Chapter I: [nope:odd]\n    begins when the game starts\n', '  use chapters'],
+    ['a chapter\'s description', 'define chapters\n  one - Chapter I\n    The [nope:odd] start.\n    begins when the game starts\n', '  use chapters'],
+    ['a sound\'s heard-from-afar line', 'define sound bell\n  heard: The bell rings.\n  heard from afar: A [nope:odd] bell.\n', ''],
     ['a `present` phrase', 'create the parrot\n  a thing, singular\n  in the Parlour\n\n  A parrot.\n\n  phrase present:\n    The parrot [nope:odd] preens.\n', ''],
     ['a `detail` phrase', 'create the lamp\n  a thing, singular, switchable\n  in the Parlour\n\n  A lamp.\n\n  phrase detail while the lamp is on:\n    It burns [nope:odd].\n', ''],
-    ['a manner beat', 'create Will\n  a person\n  in the Parlour\n\n  A player.\n\ndefine manner for Will\n  when Will is cheerful:\n    beat "He [nope:odd] grins."\nend manner\n', ''],
+    ['a manner beat', 'create Will\n  a person\n  in the Parlour\n\n  A player.\n\ndefine manner for Will\n  when Will is cheerful:\n    beat "He [nope:odd] grins."\n', ''],
   ])('an unregistered bracket in %s is an error on its line', (_where, extra, header) => {
     const source = story(extra, 'A parlour.', header);
     const errors = errorsOf(source).filter((d) => d.code === 'analysis.bracket-unregistered');
@@ -312,20 +311,20 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
 
   it('a name the main file registers styles a bracket in an imported fragment', () => {
     const fragment = 'create the vase\n  a thing, singular\n  in the Parlour\n\n  A [gilt:gilded] vase.\n';
-    const source = story('define browser classes\n  gilt\nend classes\n\nimport "things"\n');
+    const source = story('define browser classes\n  gilt\n\nimport "things"\n');
     expect(errorsOf(source, (name) => (name === 'things.chord' ? fragment : null))).toEqual([]);
   });
 });
 
 describe('the block itself (ADR-414 D3, D5)', () => {
   it('a name the block refuses is reported once, at the block, and not again at each bracket that uses it', () => {
-    const source = story('define browser classes\n  Gilt\nend classes\n', 'A [Gilt:gold] room, [Gilt:twice].');
+    const source = story('define browser classes\n  Gilt\n', 'A [Gilt:gold] room, [Gilt:twice].');
     expect(errorsOf(source).map((d) => d.code)).toEqual(['analysis.browser-class-spelling']);
     expect(compile(source).ir.browserClasses).toBeUndefined();
   });
 
   it('two names on one line are one misspelt name', () => {
-    const errors = errorsOf(story('define browser classes\n  gilt chalk-hand\nend classes\n'));
+    const errors = errorsOf(story('define browser classes\n  gilt chalk-hand\n'));
     expect(errors.map((d) => d.code)).toEqual(['analysis.browser-class-spelling']);
     expect(errors[0].message).toContain('`gilt chalk-hand`');
   });
@@ -336,13 +335,13 @@ describe('the block itself (ADR-414 D3, D5)', () => {
   });
 
   it('anything after `define browser classes` on its line is a parse error', () => {
-    const errors = errorsOf(story('define browser classes gilt\n  chalk-hand\nend classes\n'));
+    const errors = errorsOf(story('define browser classes gilt\n  chalk-hand\n'));
     expect(errors.map((d) => d.code)).toEqual(['parse.browser-classes-head']);
     expect(errors[0].message).toContain('takes nothing else on the line');
   });
 
-  it('a block with no `end classes` is a parse error', () => {
-    const errors = errorsOf(story('define browser classes\n  gilt\n'));
-    expect(errors.map((d) => d.code)).toContain('parse.browser-classes-end');
+  it('the block ends where its indent does, and `end classes` is refused', () => {
+    expect(errorsOf(story('define browser classes\n  gilt\n'))).toEqual([]);
+    expect(errorsOf(story('define browser classes\n  gilt\nend classes\n')).map((d) => d.code)).toEqual(['parse.removed-end-line']);
   });
 });

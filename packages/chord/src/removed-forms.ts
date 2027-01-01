@@ -60,7 +60,7 @@ const FORMS = {
   'parse.removed-when': spec({
     form: 'a top-level `when` rule',
     replacement: 'an `after the player <verb>` clause on the entity or room it is about',
-    example: 'when the player takes the lamp\n  win\nend when\n',
+    example: 'when the player takes the lamp\n  win\n',
     message: () =>
       'Top-level `when` rules were removed — attach the rule to its owner: `after the player <verb>` on the entity or room it is about.',
   }),
@@ -74,7 +74,7 @@ const FORMS = {
   'parse.removed-every': spec({
     form: 'a top-level `every N turns` rule',
     replacement: 'a `define sequence`, or an `on every turn` clause on the owner',
-    example: 'every 3 turns\n  phrase drip\nend every\n',
+    example: 'every 3 turns\n  phrase drip\n',
     message: () =>
       'Top-level `every N turns` rules were removed — use a story-owned `define sequence`, or an every-turn clause on the owner.',
   }),
@@ -136,7 +136,7 @@ const FORMS = {
   'parse.removed-flag-field': spec({
     form: 'the `flag` field type in a trait\'s data',
     replacement: '`states:` on the trait',
-    example: 'define trait sticky\n  data\n    glue: flag starts false\nend trait\n',
+    example: 'define trait sticky\n  data\n    glue: flag starts false\n',
     message: () =>
       'The `flag` field type was removed (Chord has no booleans at any scope) — declare `states[, reversible]: …` on the trait and name what the thing IS in each state.',
   }),
@@ -151,7 +151,7 @@ const FORMS = {
   'parse.phrase-strategy-retired': spec({
     form: 'the phrase strategies `ordered` and `once`',
     replacement: '`stopping` and `first-time`',
-    example: 'define phrase hint, ordered\n  One.\nor\n  Two.\nend phrase\n',
+    example: 'define phrase hint, ordered\n  One.\nor\n  Two.\n',
     message: (word: string, replacement: string) =>
       `\`${word}\` is no longer a strategy adverb — use \`${replacement}\`.`,
   }),
@@ -159,7 +159,7 @@ const FORMS = {
     form: 'the `select` strategies `ordered` and `once`',
     replacement: '`stopping` and `first-time`',
     example:
-      'create the lever\n  a thing\n\n  on the player pulling\n    select ordered\n      phrase first-pull\n    or\n      phrase second-pull\n    end select\n  end on\n',
+      'create the lever\n  a thing\n\n  on the player pulling\n    select ordered\n      phrase first-pull\n    or\n      phrase second-pull\n',
     message: (word: string, replacement: string) =>
       `\`${word}\` is no longer a strategy adverb — use \`${replacement}\`.`,
   }),
@@ -228,8 +228,8 @@ const FORMS = {
     replacement: 'a `passage to <room>` block',
     example: 'create the Trench\n  a room\n  passage climb the rope to the Loft\n',
     message: () =>
-      'A passage is a block: `passage to <room>`, then `grammar` with one command per line under it, and `end passage`. ' +
-      'For example:\n  passage to the Loft\n    grammar\n      climb the rope\n  end passage',
+      'A passage is a block: `passage to <room>`, then `grammar` with one command per line under it. ' +
+      'For example:\n  passage to the Loft\n    grammar\n      climb the rope',
   }),
   // ADR-267 D15: one slot spelling.
   'parse.removed-slot-spelling': spec({
@@ -243,7 +243,7 @@ const FORMS = {
   'parse.removed-head-it': spec({
     form: 'a clause head that ends in `it`, as in `on taking it`',
     replacement: 'a head that names who acts, as in `on the player taking`',
-    example: 'create the sword\n  a thing\n\n  on taking it\n    phrase sharp\n  end on\n',
+    example: 'create the sword\n  a thing\n\n  on taking it\n    phrase sharp\n',
     message: (spelled: string, clauseKind: string, gerund: string) =>
       `\`${spelled}\` is no longer a form — name who acts: \`${clauseKind} the player ${gerund}\` (or the actor's name).`,
   }),
@@ -251,7 +251,7 @@ const FORMS = {
   'analysis.it-removed': spec({
     form: '`it` and `its` outside `define trait`',
     replacement: 'the owner\'s name',
-    example: 'create the sword\n  a thing\n\n  on the player taking\n    remove it\n  end on\n',
+    example: 'create the sword\n  a thing\n\n  on the player taking\n    remove it\n',
     message: (spelled: string, fix: string) =>
       `\`${spelled}\` is no longer a form outside \`define trait\` — ${fix}.`,
   }),
@@ -259,23 +259,31 @@ const FORMS = {
   'parse.channel-from-removed': spec({
     form: 'a channel\'s `from event` line',
     replacement: '`return <construct> from <event>`',
-    example: 'define channel clock\n  mode replace\n  from event estate-clock\nend channel\n',
+    example: 'define channel clock\n  mode replace\n  from event estate-clock\n',
     message: () =>
       '`from event` was removed — the event rides the `return … from <event>` clause: `return <construct> from <event>`.',
   }),
   'parse.channel-take-removed': spec({
     form: 'a channel\'s `take` line',
     replacement: 'a `return` line',
-    example: 'define channel clock\n  mode replace\n  take hour\nend channel\n',
+    example: 'define channel clock\n  mode replace\n  take hour\n',
     message: () =>
       '`take` was removed — a channel `return`s a construct: `return <field> from <event>`, `return "text (slot)" from <event>`, or `return phrase <key> from <event>`.',
+  }),
+  // ADR-423 change 38: a block ends where its indent does.
+  'parse.removed-end-line': spec({
+    form: 'a line that closes a block, such as `end on` or `end phrase`',
+    replacement: 'nothing: a block ends where its indent does',
+    example: 'define phrase hum\n  It hums.\nend phrase\n',
+    message: (line: string) =>
+      `\`${line}\` was removed — take the line out. A block ends where its indent does, and a line that says only \`or\`, at the indent of the block's first line, carries the block on.`,
   }),
   // Given 4, amended: no `if`.
   'parse.removed-if': spec({
     form: '`if` blocks',
     replacement: 'a `must` line, a `when` suffix on a statement, or `select`',
     example:
-      'create the Hall\n  a room\n\n  on the player entering\n    if the lamp is lit\n      win\n    end if\n  end on\n',
+      'create the Hall\n  a room\n\n  on the player entering\n    if the lamp is lit\n      win\n    end if\n',
     message: () =>
       '`if` was removed — use a `must` requirement for guards (`it must be hungry: already-fed`), a statement `when` suffix for conditionals (`award X when <condition>`), or `select` for branching.',
   }),

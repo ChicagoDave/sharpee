@@ -35,7 +35,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 const errors = (result: ReturnType<typeof compile>) => result.diagnostics.filter((d) => d.severity === 'error');
@@ -59,8 +58,6 @@ create the chandelier
         change the chandelier to lowered
       when lowered
         change the chandelier to raised
-    end select
-  end on
 `;
 
   it('lowers an entity subject to its `state` field read', () => {
@@ -82,9 +79,6 @@ create the chandelier
         change it to lowered
       when lowered
         change it to raised
-    end select
-  end on
-end trait
 
 create the Hall
   a room
@@ -133,7 +127,6 @@ create the coin
   on the player examining
     change the coin to seen when the coin is fresh
     phrase coin-seen when the coin is seen
-  end on
 `;
 
   it('resolves `the coin is fresh` as the state test, not a topic-recency read', () => {
@@ -158,8 +151,6 @@ create the coin
     const TRAIT = `define trait inspectable
   on the player examining
     change it to seen when it is fresh
-  end on
-end trait
 
 create the Hall
   a room
@@ -192,7 +183,6 @@ describe('GH #361: a declared name containing `and` or `&` reads whole', () => {
 
   after the player entering while ${name} is new
     change ${name} to greeted
-  end after
 
 create the Hall
   a room
@@ -233,7 +223,6 @@ create the lamp
 
   on the player examining
     change the Hall to lit when the lamp is warm and the Hall is dim
-  end on
 `;
     const result = compile(story(body));
     expect(errors(result)).toEqual([]);

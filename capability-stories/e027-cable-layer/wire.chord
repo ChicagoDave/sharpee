@@ -6,7 +6,6 @@ define pronouns operator
   possessive their
   possessive-pronoun theirs
   reflexive themself
-end pronouns
 
 create the shore operator aka operator
   a person
@@ -26,11 +25,9 @@ create the sounder aka clicks, clicking
     phrase leaking-clicks when silent
     phrase line-is-cut when line-in-two
     phrase lively-clicks when spliced
-  end on
 
   after the player listening
     change the sounder to heard when silent
-  end after
 
 define condition line-in-two: hauled or named
 
@@ -64,7 +61,6 @@ create the telegraph key aka key
     refuse when line-in-two: key-into-nothing
     refuse when laying: key-not-now
     win cable-speaks
-  end on
 
 create the slate aka log, log of faults
   a thing, singular, scenery, readable
@@ -74,7 +70,6 @@ create the slate aka log, log of faults
 
   on the player reading
     phrase slate-text
-  end on
 
   phrase slate-text:
     FIRST FAULT: MONDAY, MIDDLE WATCH.{br}SECOND FAULT: WEDNESDAY, FORENOON WATCH.{br}THIRD FAULT: TODAY, MORNING WATCH.
@@ -87,7 +82,6 @@ create the printed card aka card
 
   on the player reading
     phrase printed-text
-  end on
 
   phrase printed-text:
     TO TELL ONE FAULT FROM ANOTHER.{br}A BREAK: THE SOUNDER IS QUITE SILENT, AND THE SPOT RESTS AT ZERO.{br}A LEAK: THE CLICKS ARE FAINT AND RUN TOGETHER, AND THE SPOT SWINGS TOO FAR.

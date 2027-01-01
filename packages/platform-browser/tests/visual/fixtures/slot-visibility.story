@@ -22,14 +22,12 @@ story
 
 define sound chime from "audio/chime.wav"
   heard: The bell chimes once.
-end sound
 
 define image chart-picture from "img/chart.png"
 
 define channel findings
   mode append
   return "(finding)" from finding-noted
-end channel
 
 create the Chart Room aka room
   a room
@@ -45,7 +43,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the ledger aka book
   a thing, singular, readable
@@ -57,7 +54,6 @@ create the ledger aka book
     phrase ledger-text
       Soundings, in a clerk's careful hand.
     emit finding-noted with finding "soundings taken"
-  end on
 
 create the chart aka map
   a thing, singular
@@ -67,11 +63,9 @@ create the chart aka map
 
   after the player taking
     show image chart-picture
-  end after
 
   after the player dropping
     hide image
-  end after
 
 create the bell aka handbell
   a thing, singular
@@ -81,4 +75,3 @@ create the bell aka handbell
 
   after the player taking
     play sound chime
-  end after

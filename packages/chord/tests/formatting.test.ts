@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { compile, parse } from '../src';
 
-const HEADER = 'story\n  title: Format\n  authors:\n    Nobody\n  id: format\n  story-version: 0.0.1\n\ncreate Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\nend before\n\n';
+const HEADER = 'story\n  title: Format\n  authors:\n    Nobody\n  id: format\n  story-version: 0.0.1\n\ncreate Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\n\n';
 
 describe('prose block is the only phrase-text form', () => {
   it('rejects the quoted same-line form with a fix-it', () => {
@@ -14,7 +14,7 @@ describe('prose block is the only phrase-text form', () => {
     const errors = result.diagnostics.filter((d) => d.severity === 'error');
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('parse.phrase-text-form');
-    expect(errors[0].span.line).toBe(17);
+    expect(errors[0].span.line).toBe(16);
     expect(errors[0].message).toContain('indented prose block');
   });
 
@@ -79,8 +79,7 @@ describe('verbatim phrase modifier', () => {
       `    W + E\n` +
       `      S\n` +
       `\n` +
-      `  X marks the spot.\n` +
-      `end phrase\n`;
+      `  X marks the spot.\n`;
     const result = compile(source);
     expect(result.ok).toBe(true);
     const map = result.ir.phrases.locales['en-US']['treasure-map'];
@@ -90,7 +89,7 @@ describe('verbatim phrase modifier', () => {
   });
 
   it('rejects `or` variants inside a verbatim phrase', () => {
-    const source = `${HEADER}define phrase sign, verbatim\n  One.\nor\n  Two.\nend phrase\n`;
+    const source = `${HEADER}define phrase sign, verbatim\n  One.\nor\n  Two.\n`;
     const result = parse(source);
     const errors = result.diagnostics.filter((d) => d.severity === 'error');
     expect(errors.some((e) => e.code === 'parse.verbatim-variants')).toBe(true);

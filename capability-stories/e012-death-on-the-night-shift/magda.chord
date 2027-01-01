@@ -21,26 +21,21 @@ create Magda
     act magda-tips-the-flour
     move to the Oven Floor
     act magda-back-at-the-oven
-  end goal
 
   after the player accusing
     phrase magda-deflects when not case-made
     phrase magda-tells when case-made and not Magda is confessed
     phrase magda-has-told when case-made and Magda is confessed
     change Magda to confessed when case-made
-  end after
 
   on the player talking
     select stopping
       phrase magda-hello
     or
       phrase magda-again
-    end select
-  end on
 
   on the player asking
     phrase magda-shrugs
-  end on
 
 define topics for Magda
   about "len", "len garside", "the foreman", "the body", "the murder":
@@ -61,7 +56,6 @@ define topics for Magda
     phrase magda-on-shireen
   about "her apron", "the apron", "aprons", "magda's apron":
     phrase magda-on-apron
-end topics
 
 define phrases en-US
   magda-hello:

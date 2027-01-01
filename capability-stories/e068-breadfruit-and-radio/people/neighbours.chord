@@ -13,7 +13,6 @@ define greetings for Ioane
     phrase ioane-hello
   on return:
     phrase ioane-again
-end greetings
 
 define topics for Ioane
   about "the parcels", "the gifts", "the boat", "the boats":
@@ -24,7 +23,6 @@ define topics for Ioane
     phrase ioane-lagoon
   about "the paddle", "the canoe":
     phrase ioane-paddle
-end topics
 
 create Deacon Sione aka deacon
   a person, proper, devout, honest
@@ -39,7 +37,6 @@ define greetings for Deacon Sione
     phrase deacon-hello
   on return:
     phrase deacon-again
-end greetings
 
 define topics for Deacon Sione
   about the family book:
@@ -50,7 +47,6 @@ define topics for Deacon Sione
     phrase deacon-goat
   about "granny fetu", "the star":
     phrase deacon-star
-end topics
 
 define phrases en-US
   ioane-hello:

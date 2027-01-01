@@ -21,7 +21,6 @@ create the white gate aka gate, third gate, sign, lintel, leaves
     phrase third-unread when not the heron has examined the standing stone
     phrase third-read when the heron has examined the standing stone
     make Ankhu remember Lady of the Last Word when the heron has examined the standing stone
-  end on
 
 create the Threshold
   a room
@@ -35,7 +34,6 @@ create the Threshold
       step or climb or jump or go over the devourer
       step or climb or jump or go over her
     blocked while not the Devourer is fed: she-shows-her-teeth
-  end passage
 
   A porch with a floor of black stone, and the floor is scored all over in sets of four. The white gate is south. North is a doorway, and a light in it like the light in a schoolroom.
 
@@ -73,24 +71,20 @@ create the Devourer aka beast, monster, crocodile
 
   influence dread, passive, room
     phrase dread-felt on witnessed
-  end influence
 
   on the player giving the loaf
     remove the loaf
     change the Devourer to fed
     phrase she-eats
-  end on
 
   on the player talking while not the Devourer is bored
     phrase she-nods when the Devourer is amused
     phrase she-digests when the Devourer is fed
-  end on
 
   on the player asking, telling
     phrase she-yawns when the Devourer is bored
     phrase she-chats when the Devourer is amused
     phrase she-digests when the Devourer is fed
-  end on
 
 define greetings for the Devourer
   first time:
@@ -99,20 +93,17 @@ define greetings for the Devourer
   on return:
     phrase she-nods when not the Devourer is fed
     phrase she-digests when the Devourer is fed
-end greetings
 
 define topics for the Devourer
   about "hunger", "food", "eating", "hearts", "heart":
     phrase she-on-food-bored when the Devourer is bored
     phrase she-on-food-amused when the Devourer is amused
     phrase she-digests when the Devourer is fed
-end topics
 
 define manner for the Devourer
   when the Devourer is peckish:
     beat "Her tail hits the floor, once."
     beat "She drags one claw along the stone, slowly, to hear the noise."
-end manner
 
 extend action talking
   grammar
@@ -126,8 +117,6 @@ extend action talking
 define trait not-for-eating
   on the player giving
     refuse when the Devourer is here: not-food
-  end on
-end trait
 
 create the Hall of Two Truths
   a room
@@ -176,7 +165,6 @@ create the great scale aka scale, balance, pan
 
   on the player putting
     the court sheet must be finished: denials-first
-  end on
 
 create the court sheet aka sheet
   a thing, singular, scenery
@@ -236,8 +224,6 @@ define trait denial
     raise the court sheet's next by 1 when the court sheet's next is its place
     change the court sheet to finished when the court sheet's next is 5 and the court sheet is clean
     phrase court-content when the court sheet is finished
-  end on
-end trait
 
 define action denying
   grammar
@@ -251,7 +237,6 @@ define pronouns scribe-they
   possessive their
   possessive-pronoun theirs
   reflexive themself
-end pronouns
 
 create the recorder aka ibis, scribe, clerk
   a person, honest
@@ -268,15 +253,12 @@ create the recorder aka ibis, scribe, clerk
 
   on the player asking, telling
     phrase recorder-writes
-  end on
 
   on the player giving
     refuse no-bribes
-  end on
 
   on the player talking while the recorder is explained
     phrase recorder-waits
-  end on
 
 define conversation court-rules for the recorder, passive
   opens when the player is in the Hall of Two Truths
@@ -288,21 +270,18 @@ define conversation court-rules for the recorder, passive
   conclusion:
     phrase rules-three
     change the recorder to explained
-end conversation
 
 define phrasebook stiff-recorder while the recorder feels dislikes toward Ankhu
   recorder-writes:
     The recorder writes it down. They do not look up. "Also noted," they say.
   recorder-heart:
     "You asked me to write what is not so," says the recorder. "Read the roll in the alcove. I do not have to be the one to tell you."
-end phrasebook
 
 define phrasebook civil-recorder
   recorder-writes:
     The recorder writes down what you said, and then writes down that you said it. "Whether it is true is not my end of things," they say.
   recorder-heart:
     "The roll in the alcove has every wrong that is still open," says the recorder. "I keep it up to date. People like to know."
-end phrasebook
 
 define topics for the recorder
   about "wrongs", "heart", "my heart", "roll":
@@ -310,7 +289,6 @@ define topics for the recorder
   about "changing the record", "lying", "changing roll", "a lie", "mercy":
     change feeling toward Ankhu to dislikes
     phrase recorder-will-not
-end topics
 
 create the Recorder's Alcove
   a room
@@ -357,7 +335,6 @@ create the Field of Reeds
   after the player entering
     win true-of-voice when the great scale is level
     win nobody-answers when the great scale is hushed
-  end after
 
 define phrases en-US
   third-unread:

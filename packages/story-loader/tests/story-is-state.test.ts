@@ -42,7 +42,6 @@ create the sundial
 
   on the player pushing
     change the story to night
-  end on
 
 create Alex
   a person
@@ -53,11 +52,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase gate-chained
   The garden gate is chained for the night.
-end phrase
 `;
 
 describe('`the story is <state>` follows the story state at run time (GH #705)', () => {

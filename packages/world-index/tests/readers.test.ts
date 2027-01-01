@@ -51,12 +51,11 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('GH #518 — `is` predicate', () => {
   it('finds a clause-head `while <entity> is <state>` test, owned by the entity that declares the clause', () => {
-    const ir = compileSource(story('', '  on the player pushing while Tom is calm\n    change Tom to alert\n  end on\n'));
+    const ir = compileSource(story('', '  on the player pushing while Tom is calm\n    change Tom to alert\n'));
     const readers = collectStateReaders(ir);
     expect(readers).toContainEqual(
       expect.objectContaining({ target: 'tom', state: 'calm', owner: { kind: 'entity', id: 'tom' }, via: 'is' }),
@@ -64,7 +63,7 @@ describe('GH #518 — `is` predicate', () => {
   });
 
   it('reports no source line — the compiler attaches no span to a predicate condition', () => {
-    const ir = compileSource(story('', '  on the player pushing while Tom is calm\n    change Tom to alert\n  end on\n'));
+    const ir = compileSource(story('', '  on the player pushing while Tom is calm\n    change Tom to alert\n'));
     const read = collectStateReaders(ir).find((r) => r.via === 'is' && r.target === 'tom');
     // An `is` condition in the IR carries no `span`, so a never-read finding
     // built on it cannot point at the author's line until the compiler adds
@@ -76,7 +75,7 @@ describe('GH #518 — `is` predicate', () => {
 describe('GH #518 — story-state condition', () => {
   it('finds a story-phase test, targeted at `story`, owned by the entity whose clause tests it', () => {
     const ir = compileSource(
-      story('', '  on the player pushing while dusk\n    change Tom to alert\n  end on\n', '  states: dawn, dusk\n'),
+      story('', '  on the player pushing while dusk\n    change Tom to alert\n', '  states: dawn, dusk\n'),
     );
     const readers = collectStateReaders(ir);
     expect(readers).toContainEqual(
@@ -100,9 +99,6 @@ define trait ripenable
         change it to ripe
       when ripe
         change it to green
-    end select
-  end on
-end trait
 
 create the Yard
   a room
@@ -132,7 +128,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
   it('yields one read per arm, once per composing entity, with `it` bound to that composer', () => {
@@ -160,7 +155,7 @@ describe('GH #518 — omission contract (regression)', () => {
   });
 
   it('leaves out an `is` test whose object is not a state word', () => {
-    const ir = compileSource(story('', '  on the player pushing while the player is here\n    change Tom to alert\n  end on\n'));
+    const ir = compileSource(story('', '  on the player pushing while the player is here\n    change Tom to alert\n'));
     // `is here` compiles to an `is-here` predicate, not an `is` against a
     // symbol — nothing here is a state read, so nothing is guessed at.
     expect(collectStateReaders(ir).filter((r) => r.via === 'is')).toEqual([]);

@@ -27,6 +27,9 @@
      NL         = end of source line (Chord is line-oriented)
      >>>        = an indented block follows (layout; EBNF cannot express
                   indentation — the summary below is the rule)
+                  A block ends where its indent does: no line closes one
+                  (parse.removed-end-line). A line that says only `or`, at
+                  the indent of the block's first line, carries it on.
 
    Layout summary:
      - Indentation is spaces only; a tab is a lex error.
@@ -121,7 +124,7 @@ claims-file  = [ comment-run ] claims-block { comment-run } ;
                                                      <value>` phrase tag (ADR-318 D9). *)
 claims-block = "claims" NL                        (* parse.claims-head: nothing after it *)
                  >>> { needs-line } claim-decl { claim-decl }
-               "end" "claims" NL ;                (* parse.claims-empty: no claim;
+               ;                (* parse.claims-empty: no claim;
                                                      parse.claims-line: a line the block
                                                      does not know; a line headed `never`
                                                      is parse.claims-never — a claim
@@ -341,7 +344,7 @@ declaration  = create | start-block | opening-block        (* opening-block: ADR
 override-message    = "override" "message" ALIAS
                       [ "," ( STRATEGY | "verbatim" ) ] NL
                       >>> prose { "or" NL >>> prose }
-                      "end" "override" NL ;                (* the full define-phrase body;
+                      ;                (* the full define-phrase body;
                                                               an alias absent from the ACL
                                                               catalog is
                                                               analysis.unknown-message-alias *)
@@ -354,7 +357,7 @@ ALIAS               = WORD ;                               (* an ACL alias, <act
 
 define-phrasebook   = "define" "phrasebook" WORD [ "while" condition ] NL
                       >>> { phrasebook-entry }
-                      "end" "phrasebook" NL ;              (* entry-level `while` is
+                      ;              (* entry-level `while` is
                                                               analysis.phrasebook-entry-gate;
                                                               keys are STORY keys only —
                                                               dotted platform IDs are
@@ -523,7 +526,7 @@ vehicle-line = "movement" ":" ( "none" | "line" | "streets"
 sailing-block = "sailing" NL
               >>> { NUMBER "to" NUMBER "degrees" ":" sailing-cells NL
                   | "calm" ":" sailing-pace NL }
-                "end" "sailing" NL ;                       (* ADR-375 D5, D7, under `use
+                ;                       (* ADR-375 D5, D7, under `use
                                                               sailing`: the pace by the
                                                               angle off the wind, 0 dead
                                                               into it, 180 dead before;
@@ -595,7 +598,7 @@ expanse-line = "size" ":" NUMBER "by" NUMBER NL            (* ADR-376 D2: the tw
                                                               expanse-line-owner) *)
 landmarks-block = "landmarks" NL
                 >>> { name ":" NUMBER "," NUMBER NL }
-                  "end" "landmarks" NL ;                   (* ADR-376 D2: the rooms an
+                  ;                   (* ADR-376 D2: the rooms an
                                                               expanse holds at its
                                                               coordinates (parse.landmark-
                                                               row; analysis.landmark-not-
@@ -627,7 +630,7 @@ admits-word  = name | "pushing" ;                          (* ADR-378 D6: a stee
                                                               steered-vehicle *)
 pushing-block = "pushing" NL
                >>> { ( "between" name "and" name | "from" name "to" name ) NL }
-                 "end" "pushing" NL ;                      (* ADR-378 D6b: on a pushable
+                 ;                      (* ADR-378 D6b: on a pushable
                                                               thing, the ways it may be
                                                               pushed along as room pairs
                                                               — `between` both ways,
@@ -644,7 +647,7 @@ pushing-block = "pushing" NL
 position-block = "position" NL
                >>> { "when" condition ":" name NL }
                    "otherwise" ":" name NL
-                 "end" "position" NL ;                     (* ADR-366 D5a: a `drive:
+                 ;                     (* ADR-366 D5a: a `drive:
                                                               state` line's place, read
                                                               top to bottom after each
                                                               turn; every row names a
@@ -679,7 +682,7 @@ on-clause    = ( "on" | "after" ) clause-form
                                                               and move clauses, and a
                                                               composition's `while` *)
                { "," clause-modifier } NL
-               >>> { statement } "end" ( "on" | "after" ) NL ;
+               >>> { statement } ;
                                         (* terminator matches the opener *)
                                         (* ADR-394 D9: a story `define action`
                                            runs a thing's `after` clauses and
@@ -811,7 +814,7 @@ clause-modifier = "once"                          (* D5: one lifetime firing *)
 
 (* ---- start block (ADR-327 D10) ----------------------------------------- *)
 
-start-block  = "before" "the" "game" "starts" NL >>> { statement } "end" "before" NL ;
+start-block  = "before" "the" "game" "starts" NL >>> { statement } ;
                                                            (* exactly one per story
                                                               (analysis.duplicate-start-block;
                                                               analysis.start-block-missing when
@@ -830,7 +833,7 @@ start-block  = "before" "the" "game" "starts" NL >>> { statement } "end" "before
 (* ---- opening block (ADR-404) ------------------------------------------- *)
 
 opening-block   = "when" "the" "game" "starts" NL
-                  >>> { opening-routine NL } "end" "when" NL ;
+                  >>> { opening-routine NL } ;
                                                            (* the story's opening: the
                                                               routines the engine runs once
                                                               when a new game begins, in the
@@ -1146,7 +1149,7 @@ influence-block = "influence" WORD { "," WORD } NL         (* D9: author-invente
                                                               (proximity | targeted |
                                                               room), order-free *)
                >>> { influence-line }
-               "end" "influence" NL ;
+               ;
 influence-line = "clouds" "focus" NL
              | "makes" WORD WORD NL                        (* <axis> <word>: axis is
                                                               mood or threat, the word
@@ -1167,7 +1170,7 @@ define-fact  = "define" "fact" name NL                     (* D14: the closed va
                                                               (analysis.fact-empty), no
                                                               repeats *)
                >>> { name-ref-list NL }
-               "end" "fact" NL ;
+               ;
 define-profile = "define" "profile" WORD NL                (* D4: a named cognitive
                                                               profile — one row per
                                                               dimension, each at most
@@ -1176,7 +1179,7 @@ define-profile = "define" "profile" WORD NL                (* D4: a named cognit
                                                               dimensions inherit from
                                                               `clear-headed` *)
                >>> { WORD WORD NL }                        (* <dimension> <value> *)
-               "end" "profile" NL ;
+               ;
 define-mood  = "define" "mood" WORD "like" WORD
                [ "," "but" WORD ] NL ;                     (* D5: a custom mood anchored
                                                               at a platform mood, nudged
@@ -1246,12 +1249,12 @@ define-temperament = "define" "temperament" WORD NL        (* D3: at least one p
                                                               (parse.temperament-
                                                               empty); no repeats *)
                >>> { force-pair NL }
-               "end" "temperament" NL ;
+               ;
 define-code  = "define" "code" WORD NL                     (* D4: a named principle
                                                               bundle; at least one
                                                               line (parse.code-empty) *)
                >>> { never-line | protects-line | "answers" "honestly" NL }
-               "end" "code" NL ;
+               ;
 define-honor = "define" "honor" WORD NL                    (* D7: a selective face-act
                                                               bundle — one face-act per
                                                               line (backs down | shows
@@ -1260,7 +1263,7 @@ define-honor = "define" "honor" WORD NL                    (* D7: a selective fa
                                                               caught lying); at least
                                                               one (parse.honor-empty) *)
                >>> { WORD { WORD } NL }
-               "end" "honor" NL ;
+               ;
 define-topic = "define" "topic" WORD WORD { WORD } "as" WORD NL ;
                                                            (* D12a: alias a witnessed-
                                                               act topic — `<actor>
@@ -1276,7 +1279,7 @@ goal-block   = "goal" WORD "," WORD NL                     (* name, priority: cr
                                                               high | medium | low
                                                               (analysis.unknown-priority) *)
                >>> { goal-line }
-               "end" "goal" NL ;
+               ;
 goal-line    = "active" "when" condition NL                (* at most one; absent =
                                                               always active *)
              | "seek" name [ "in" name ] NL                (* walk toward an entity or
@@ -1361,7 +1364,7 @@ priority-word = "critical" | "high" | "medium" | "low" ;   (* the order lines of
 define-browser-classes = "define" "browser" "classes" NL
                   >>> { rest-of-line NL }                  (* one class name to a line,
                                                               taken whole *)
-                  "end" "classes" NL ;
+                  ;
 
 (* ---- chapters (ADR-330) — a `use chapters` extension ------------------- *)
 
@@ -1378,7 +1381,7 @@ define-browser-classes = "define" "browser" "classes" NL
 
 define-chapters = "define" "chapters" NL
                   >>> { chapter-row }
-                  "end" "chapters" NL ;
+                  ;
 chapter-row  = WORD "-" rest-of-line NL                    (* <name> - <title>: the
                                                               name is one kebab word,
                                                               what conditions say and
@@ -1423,7 +1426,7 @@ define-timer = "define" "timer" WORD [ "for" name ] NL     (* D3a: owned by an e
                                                               or the player (`for`),
                                                               else by the story *)
                >>> { timer-line }
-               "end" "timer" NL ;
+               ;
 timer-line   = WORD NL [ >>> prose-paragraph ]             (* one named turn; the body
                                                               is spoken the turn it is
                                                               reached, as a `phrase`
@@ -1443,7 +1446,7 @@ timer-clause = "when" value-expr "expires"
                                                               owner's block, possessive
                                                               from outside (`the
                                                               player's waiting`) *)
-               >>> { statement } "end" "when" NL ;
+               >>> { statement } ;
 move-clause  = "when" value-expr "moves"
                [ [ "," ] "while" condition ] NL            (* D3h: the completed move
                                                               of the named entity —
@@ -1451,7 +1454,7 @@ move-clause  = "when" value-expr "moves"
                                                               refusal (that is the
                                                               mover's own `on going`);
                                                               create blocks only *)
-               >>> { statement } "end" "when" NL ;
+               >>> { statement } ;
 landing-line = "landing" name NL                           (* D5: where a thing put in
                                                               the region lands; the
                                                               region becomes a place *)
@@ -1565,7 +1568,7 @@ passage-block = "passage" "to" ( name | "outside" ) [ "through" name ] NL
               >>> "grammar" NL
                   >>> passage-pattern NL { passage-pattern NL }
                   { passage-line }
-                "end" "passage" NL ;
+                ;
                   (* ADR-380 D1: an exit the player takes by typing one of its
                      commands, one block per way. `grammar` comes first, its
                      patterns indented under it (none is parse.passage-line); after
@@ -1790,7 +1793,7 @@ DIRECTION    = "north" | "south" | "east" | "west"
 define-condition = "define" "condition" WORD ":" condition NL ;
 define-phrase    = "define" "phrase" phrase-key [ "," ( STRATEGY | "verbatim" ) ]
                    [ "while" condition ] NL                (* CP1' trailing gate *)
-                   variant { "or" NL variant } "end" "phrase" NL ;
+                   variant { "or" NL variant } ;
                    (* verbatim: single variant, line structure + relative
                       indentation preserved; no strategies, no "or" variants *)
 variant          = prose-paragraph ;
@@ -1820,8 +1823,8 @@ STRATEGY        = "randomly" | "cycling" | "stopping" | "sticky" | "first-time" 
 (* ---- Traits, actions, sequences ---------------------------------------- *)
 
 define-trait   = "define" "trait" WORD NL
-                 { trait-line }
-                 "end" "trait" NL ;                      (* the WORD is a classifier
+                 >>> { trait-line }
+                 ;                      (* the WORD is a classifier
                                                             after `is a`, so it may not
                                                             be a kind noun, a platform
                                                             trait word, or an extension's
@@ -1937,7 +1940,7 @@ remove-from-action
                                                               error, never a silent no-op *)
 
 define-sequence= "define" "sequence" WORD { WORD } NL
-                 { sequence-step } "end" "sequence" NL ;
+                 >>> { sequence-step } ;
 
 (* ---- ADR-264 numeric counters ------------------------------------------ *)
 
@@ -1951,7 +1954,7 @@ define-machine = "define" "machine" WORD { WORD } NL
                  >>> { "role" WORD "is" name NL
                      | "starts" WORD NL
                      | machine-state }
-                 "end" "machine" NL ;
+                 ;
 machine-state  = "state" WORD [ "," "terminal" ] NL
                  >>> { machine-when | machine-on } ;
 machine-when   = "when" machine-trigger [ "while" condition ] ":" WORD NL ;
@@ -1965,7 +1968,7 @@ machine-trigger= "event" phrase-key                        (* event trigger *)
                                                               else an action gerund *)
                | condition ;
 machine-on     = ( "on" "enter" | "on" "exit" ) NL
-                 >>> { statement } "end" "on" NL ;
+                 >>> { statement } ;
                                                            (* machines are story-owned:
                                                               `it` in a body/trigger is a
                                                               compile error *)
@@ -1982,7 +1985,7 @@ define-asset   = "define" ( "sound" | "image" | "music" )
                                                               still needs a file
                                                               (analysis.asset-no-file) *)
                | "define" "sound" WORD [ "from" STRING ] NL
-                 >>> { sound-line } "end" "sound" NL ;     (* a sound that says what it
+                 >>> { sound-line } ;     (* a sound that says what it
                                                               sounds like; one of each
                                                               line at most (parse.sound-
                                                               heard-repeated) *)
@@ -2006,7 +2009,7 @@ define-channel = "define" "channel" WORD NL                (* spelling A; ADR-25
                      | "gated" "by" WORD NL                (* a client capability flag *)
                      | "return" channel-return "from" WORD NL
                        [ channel-record-body ] }           (* record members: ADR-300 D10 *)
-                 "end" "channel" NL ;
+                 ;
 channel-return = WORD | STRING | "phrase" WORD             (* field | "text (slot)" | phrase;
                                                               ADR-253 replaced `from event`
                                                               + `take` (a `take` line is now
@@ -2032,7 +2035,7 @@ channel-record-body                                        (* ADR-300 D10; legal
                                                               member name is analysis.
                                                               channel-record-duplicate. *)
              = >>> { channel-record-member }
-               "end" "record" NL ;
+               ;
 channel-record-member                                      (* `list of` yields an array:
                                                               an array field passes through,
                                                               a single value becomes one
@@ -2052,7 +2055,7 @@ define-topics  = "define" "topics" "for" name NL           (* ADR-239 D3 as amen
                                                               at least one row
                                                               (parse.topics-empty) *)
                  >>> { topic-row }
-                 "end" "topics" NL ;
+                 ;
 topic-row      = "about" topic-key ":" ( statement         (* one-line response *)
                                        | NL >>> { statement } ) ;
                                                            (* indented statement body;
@@ -2089,7 +2092,7 @@ define-manner  = "define" "manner" "for" name NL           (* ADR-320 D5 (frozen
                                                               exclusive — layering is the
                                                               scene runtime's *)
                  >>> { manner-row }
-                 "end" "manner" NL ;
+                 ;
 manner-row     = "when" condition ":" NL
                  >>> { "beat" STRING NL
                      | "voice" WORD NL } ;                 (* beats rotate at runtime,
@@ -2108,7 +2111,7 @@ define-greetings = "define" "greetings" "for" name NL      (* ADR-320 D4 (spelli
                                                               place (analysis.duplicate-
                                                               greeting) *)
                    >>> { greeting-row }
-                   "end" "greetings" NL ;
+                   ;
 greeting-row   = greeting-head ":" ( statement            (* one-line response *)
                                    | NL >>> { statement } ) ;
 greeting-head  = "first" "time"
@@ -2146,7 +2149,7 @@ define-exchange = "define" "exchange" WORD "for" name      (* ADR-320 D4 (frozen
                                                               derives strength from
                                                               intent *)
                   >>> { exchange-row }
-                  "end" "exchange" NL ;
+                  ;
 exchange-row   = exchange-head ":" ( statement             (* one-line response *)
                                    | NL >>> { statement } ) ;
 exchange-head  = "answer" topic-key                        (* what the responder says —
@@ -2187,7 +2190,7 @@ define-initiative = "define" "initiative" "for" name NL    (* ADR-320 D7 (frozen
                                                               must be (analysis.phrase-
                                                               overlap) *)
                     >>> { initiative-row }
-                    "end" "initiative" NL ;
+                    ;
 initiative-row = occasion-head [ "," priority-word ]       (* ADR-421 D2: `medium` when
                                                               unwritten (parse.initiative-
                                                               priority); refused on a row
@@ -2236,7 +2239,7 @@ define-conversation = "define" "conversation" WORD "for" name (* ADR-320 D14 (fr
                                                               are parse.conversation-
                                                               order *)
                       >>> { conversation-row }
-                      "end" "conversation" NL ;
+                      ;
 conversation-row = "about" topic-key NL                    (* the thread's topic filter —
                                                               the topic-key grammar
                                                               reused; at most one
@@ -2270,7 +2273,7 @@ define-pronouns = "define" "pronouns" WORD NL              (* ADR-242 D7 (ratche
                                                               loader registers them into
                                                               the language provider *)
                   >>> { PRONOUN-CASE WORD NL }
-                  "end" "pronouns" NL ;
+                  ;
 PRONOUN-CASE    = "subject" | "object" | "possessive"
                 | "possessive-pronoun" | "reflexive" ;
 
@@ -2594,15 +2597,15 @@ media-statement                                            (* each lowers at com
                                                               with suggestions; kind
                                                               mismatches gate *)
 select-on    = "select" "on" value-expr NL
-               >>> { "when" WORD NL >>> { statement } } "end" "select" NL ;
+               >>> { "when" WORD NL >>> { statement } } ;
 select-strategy = "select" STRATEGY NL
-               >>> { statement } { "or" NL >>> { statement } } "end" "select" NL ;
+               >>> { statement } { "or" NL >>> { statement } } ;
 ordinal-block = ORDINAL "time" NL >>> { statement } ;
 ORDINAL      = "first" | "second" | "third" | "fourth" | "fifth"
              | "sixth" | "seventh" | "eighth" | "ninth" | "tenth" ;
 each-block   = "each" WORD NL                              (* E3: iteration over a named
                                                               open condition *)
-               >>> { statement } "end" "each" NL ;
+               >>> { statement } ;
                (* legal exactly where statements are; never top-level;
                   nesting legal; `the match` binds innermost *)
 

@@ -55,4 +55,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

@@ -44,7 +44,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define topics for Hobb
   about "the soup":
@@ -54,7 +53,6 @@ define topics for Hobb
   about "the cellar":
     phrase hobb-cellar
     then asks the-dare
-end topics
 
 define exchange the-dare for Hobb
   answer "yes":
@@ -62,16 +60,13 @@ define exchange the-dare for Hobb
   answer "no":
     phrase hobb-dare-no
     leave
-end exchange
 
 define greetings for Hobb
   first time:
     phrase hobb-hello
-end greetings
 
 define phrase hobb-hello
   "You're back," says Hobb.
-end phrase
 
 define manner for Hobb
   when Hobb is calm:
@@ -79,27 +74,21 @@ define manner for Hobb
     beat "${FLAME}"
   when Hobb is angry:
     beat "He slams the ladle down."
-end manner
 
 define phrase hobb-soup
   "Leek," says Hobb.
-end phrase
 
 define phrase hobb-bread
   "Yesterday's," says Hobb.
-end phrase
 
 define phrase hobb-cellar
   "Will you go down?" says Hobb.
-end phrase
 
 define phrase hobb-dare-yes
   "Good," says Hobb.
-end phrase
 
 define phrase hobb-dare-no
   "Then I will," says Hobb.
-end phrase
 `;
 
 describe('a manner beat is printed with the answer it colors (GH #710)', () => {

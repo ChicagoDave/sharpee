@@ -28,51 +28,36 @@ define trait wick
     refuse when it is lit: already-burning
     change it to lit
     phrase kindled
-  end on
-end trait
 
 define trait lens-seat
   on the player kindling
     the glass lens must be in it: lantern-empty
     phrase light-thrown
-  end on
-end trait
 
 define trait gilded
   on the player kindling while the glass lens is in the great lantern
     phrase gilt-gleams
-  end on
-end trait
 
 define trait first-spark
   on the player kindling, once
     change it to lit
     phrase first-spark-takes
-  end on
-end trait
 
 define trait chime
   on the player kindling, once
     phrase chimed
-  end on
-end trait
 
 define trait ember
   on the player kindling
     phrase ember-glows
-  end on
 
   on the player stoking
     change it to lit
     phrase ember-flares
-  end on
-end trait
 
 define trait rub-warm
   on the player rubbing-down
     phrase rub-glows
-  end on
-end trait
 
 define action rubbing-down
   grammar
@@ -141,63 +126,48 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase already-burning
   It is burning already.
-end phrase
 
 define phrase kindled
   It catches.
-end phrase
 
 define phrase lantern-empty
   There is no lens in it.
-end phrase
 
 define phrase light-thrown
   The lens throws the light down the gallery.
-end phrase
 
 define phrase gilt-gleams
   The gilt gleams.
-end phrase
 
 define phrase first-spark-takes
   The first spark takes.
-end phrase
 
 define phrase body-refuses
   Not with your hands full.
-end phrase
 
 define phrase rubbed
   You rub it.
-end phrase
 
 define phrase rub-glows
   It glows under your hand.
-end phrase
 
 define phrase chimed
   It chimes, the once.
-end phrase
 
 define phrase ember-glows
   The ember glows.
-end phrase
 
 define phrase ember-flares
   The ember flares.
-end phrase
 
 define phrase stoked
   You stoke it.
-end phrase
 
 define phrase nothing-to-kindle
   Nothing there takes a flame.
-end phrase
 `;
 
 const lanternIsLit = (b: BootedTurns): boolean =>

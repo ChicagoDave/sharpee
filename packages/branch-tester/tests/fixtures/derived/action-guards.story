@@ -27,8 +27,6 @@ define trait hushable
     change it to still
     play ambient lapping
     phrase bell-hushed
-  end on
-end trait
 
 create the Hall
   a room
@@ -58,19 +56,14 @@ create the bell
 
 define phrase no-such-word
   You know no such word.
-end phrase
 define phrase too-loud
   The wind takes the word away.
-end phrase
 define phrase nothing-to-hush
   That makes no noise.
-end phrase
 define phrase already-quiet
   It is quiet already.
-end phrase
 define phrase bell-hushed
   The bell stills.
-end phrase
 
 create Alex
   a person, proper
@@ -79,4 +72,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

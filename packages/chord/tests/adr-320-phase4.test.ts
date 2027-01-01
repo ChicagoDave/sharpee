@@ -27,7 +27,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create Will Kemp
   a person
@@ -71,7 +70,6 @@ const EXCHANGE = `define exchange loyalty-question for Will Kemp
   on silence:
     phrase kemp-shrugs
       He shrugs.
-end exchange
 `;
 
 describe('define exchange — rows, strength, then-open wiring', () => {
@@ -100,7 +98,6 @@ describe('define exchange — rows, strength, then-open wiring', () => {
   answer "no":
     phrase kemp-denies
       "Never."
-end exchange
 `);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     expect(kemp(result).exchanges![0].strength).toBe('blocking');
@@ -112,7 +109,6 @@ define exchange loyalty-question for Richard Burbage
   answer "yes":
     phrase burbage-nods
       He nods gravely.
-end exchange
 `);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const burbage = result.ir.entities.find((e) => e.name.toLowerCase().includes('burbage'))!;
@@ -130,7 +126,6 @@ end exchange
   answer "yes":
     phrase a-key
       X.
-end exchange
 `);
     expect(errors.some((d) => d.code === 'analysis.exchange-host')).toBe(true);
   });
@@ -143,7 +138,6 @@ end exchange
   answer "aye", "yes":
     phrase b-key
       Y.
-end exchange
 `).some((d) => d.code === 'analysis.duplicate-answer')).toBe(true);
     expect(errorsOf(`define exchange e-two for Will Kemp
   on leaving:
@@ -152,7 +146,6 @@ end exchange
   on leaving:
     phrase b-key
       Y.
-end exchange
 `).some((d) => d.code === 'analysis.duplicate-answer')).toBe(true);
     expect(errorsOf(`define exchange e-three for Will Kemp
   on silence:
@@ -161,7 +154,6 @@ end exchange
   on silence:
     phrase b-key
       Y.
-end exchange
 `).some((d) => d.code === 'analysis.duplicate-answer')).toBe(true);
   });
 
@@ -173,7 +165,6 @@ end exchange
   answer "hall":
     phrase b-key
       Y.
-end exchange
 `);
     expect(errors.some((d) => d.code === 'analysis.answer-entity-collision')).toBe(true);
   });
@@ -183,17 +174,16 @@ end exchange
   answer "yes":
     phrase a-key
       X.
-end exchange
 `);
     expect(errors.some((d) => d.code === 'parse.exchange-strength')).toBe(true);
   });
 
   it('rejects malformed rows, empty bodies, and empty blocks by name', () => {
-    expect(errorsOf('define exchange e-six for Will Kemp\n  about x: phrase y\nend exchange\n')
+    expect(errorsOf('define exchange e-six for Will Kemp\n  about x: phrase y\n')
       .some((d) => d.code === 'parse.exchange-row')).toBe(true);
-    expect(errorsOf('define exchange e-seven for Will Kemp\n  answer "yes":\nend exchange\n')
+    expect(errorsOf('define exchange e-seven for Will Kemp\n  answer "yes":\n')
       .some((d) => d.code === 'parse.exchange-response')).toBe(true);
-    expect(errorsOf('define exchange e-eight for Will Kemp\nend exchange\n')
+    expect(errorsOf('define exchange e-eight for Will Kemp\n')
       .some((d) => d.code === 'parse.exchange-empty')).toBe(true);
   });
 });
@@ -208,7 +198,6 @@ describe('then asks / then invites — opening an exchange from a row', () => {
     phrase kemp-eyes-narrow
       His eyes narrow.
     then invites loyalty-question
-end topics
 
 ` + EXCHANGE;
 
@@ -233,7 +222,6 @@ define exchange why-the-change for Will Kemp
     phrase kemp-why
       "Why indeed."
     then asks loyalty-question
-end exchange
 `);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const chained = kemp(result).exchanges!.find((x) => x.name === 'why-the-change')!;
@@ -250,13 +238,11 @@ end exchange
     phrase kemp-complains-tour
       "Rain."
     then asks burbage-question
-end topics
 
 define exchange burbage-question for Richard Burbage
   answer "yes":
     phrase burbage-nods
       He nods.
-end exchange
 `);
     expect(errors.some((d) => d.code === 'analysis.then-target')).toBe(true);
   });
@@ -270,7 +256,6 @@ end exchange
 
   on the player reading
     then asks loyalty-question
-  end on
 
 ` + EXCHANGE);
     expect(errors.some((d) => d.code === 'parse.then-context')).toBe(true);
@@ -282,7 +267,6 @@ end exchange
     phrase a-key
       X.
     then ponders loyalty-question
-end topics
 `).some((d) => d.code === 'parse.then-word')).toBe(true);
   });
 });
@@ -307,7 +291,6 @@ describe('deflect to / leave — the agency statements (D8)', () => {
     phrase kemp-leaves
       Enough of this.
     leave
-end topics
 `;
 
   it('lowers deflect targets (text normalized, entity resolved) and leave', () => {
@@ -330,7 +313,6 @@ end topics
     phrase kemp-complains-tour
       "Rain."
     deflect to "the weather"
-end topics
 `);
     expect(errors.some((d) => d.code === 'analysis.deflect-target')).toBe(true);
   });
@@ -344,7 +326,6 @@ end topics
 
   on the player reading
     STMT
-  end on
 `;
     expect(errorsOf(body.replace('STMT', 'deflect to "the tour"'))
       .some((d) => d.code === 'parse.deflect-context')).toBe(true);
@@ -369,7 +350,6 @@ describe('define initiative — occasion rows (D7)', () => {
       He flinches.
   on an open floor, when Will Kemp is sad:
     hold their tongue
-end initiative
 `;
 
   it('folds all four occasion heads, the condition refinement, and the suppression row', () => {
@@ -397,7 +377,6 @@ end initiative
     phrase kemp-grumbles
       "Hm."
     hold their tongue
-end initiative
 `);
     expect(errors.some((d) => d.code === 'analysis.hold-tongue-alone')).toBe(true);
   });
@@ -406,7 +385,6 @@ end initiative
     const errors = errorsOf(`define topics for Will Kemp
   about "the tour":
     hold their tongue
-end topics
 `);
     expect(errors.some((d) => d.code === 'parse.hold-tongue-context')).toBe(true);
   });
@@ -418,7 +396,6 @@ end topics
   on silence:
     phrase a-key
       X.
-end initiative
 `).some((d) => d.code === 'analysis.initiative-host')).toBe(true);
   });
 
@@ -427,13 +404,11 @@ end initiative
   at dawn:
     phrase a-key
       X.
-end initiative
 `).some((d) => d.code === 'parse.initiative-row')).toBe(true);
     expect(errorsOf(`define initiative for Will Kemp
   on an open floor, after days:
     phrase a-key
       X.
-end initiative
 `).some((d) => d.code === 'parse.initiative-priority')).toBe(true);
   });
 });

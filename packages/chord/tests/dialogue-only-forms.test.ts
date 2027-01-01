@@ -32,7 +32,6 @@ create Jacqueline
 
 before the game starts
   change the player to Jacqueline
-end before
 `;
 
 const errorCodes = (src: string) => compile(src).diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
@@ -53,7 +52,6 @@ define topics for the second partner
   about "the weather":
     phrase weather-reply
       Fine, thank you.
-end topics
 
 define conversation first-hand for the second partner
   beat:
@@ -62,7 +60,6 @@ define conversation first-hand for the second partner
   conclusion:
     phrase hand-done
       The dance ends.
-end conversation
 `;
 
 describe('GH #349: partner-only predicates and reply moves outside dialogue', () => {
@@ -77,7 +74,6 @@ create the music
   on every turn while first-hand is concluded, once
     phrase music-stops
       The music stops.
-  end on
 `));
     const errors = result.diagnostics.filter((d) => d.severity === 'error');
     expect(errors.map((e) => e.code)).toContain('analysis.dialogue-only');
@@ -95,7 +91,6 @@ create the fan
   after the player taking while the weather was discussed
     phrase fan-flutter
       You flutter it.
-  end after
 `))).toContain('analysis.dialogue-only');
     expect(errorCodes(story(`create the Ballroom
   a room
@@ -115,7 +110,6 @@ define topics for the second partner
   about "the dance":
     phrase dance-reply
       Later.
-end topics
 `))).toEqual([]);
   });
 
@@ -140,7 +134,6 @@ define conversation first-hand for the second partner
   conclusion:
     phrase hand-done
       The dance ends.
-end conversation
 `);
     expect(errorCodes(beat)).toEqual([]);
     const inConclusion = beat.replace('    leave\n  conclusion:\n    phrase hand-done\n      The dance ends.\n', '  conclusion:\n    phrase hand-done\n      The dance ends.\n    leave\n');
@@ -162,7 +155,6 @@ create the gong
     the second partner talks to Jacqueline
     the second partner talks to the player
     the second partner talks with Jacqueline
-  end after
 `));
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const gong = result.ir!.entities.find((e) => e.id === 'gong')!;

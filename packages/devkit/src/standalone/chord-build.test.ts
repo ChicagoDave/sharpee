@@ -220,7 +220,7 @@ describe('build entry points reconcile identity (ADR-309 D3, real write moments)
       writeFileSync(
         storyFile,
         'story\n  title: Legacy\n  authors:\n    T\n  id: legacy\n  story-version: 0.0.1\n  ifid: LEGACY-ADOPT-42\n\n' +
-          'create the Den\n  a room\n\n  A small den.\n\ncreate Alex\n  a person\n  playable\n  starts in the Den\n\n  You.\n\nbefore the game starts\n  change the player to Alex\nend before\n',
+          'create the Den\n  a room\n\n  A small den.\n\ncreate Alex\n  a person\n  playable\n  starts in the Den\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n',
       );
       trapExit();
       await runBuildBrowserCommand([], storyFile);
@@ -236,7 +236,7 @@ describe('build entry points reconcile identity (ADR-309 D3, real write moments)
     const brokenDir = mkdtempSync(join(REPO_ROOT, '.tmp-chord-cmd-broken-'));
     const storySource =
       'story\n  title: C\n  authors:\n    T\n  id: c\n  story-version: 0.0.1\n  ifid: CCCC-1\n\n' +
-      'create the Den\n  a room\n\n  A small den.\n\ncreate Alex\n  a person\n  playable\n  starts in the Den\n\n  You.\n\nbefore the game starts\n  change the player to Alex\nend before\n';
+      'create the Den\n  a room\n\n  A small den.\n\ncreate Alex\n  a person\n  playable\n  starts in the Den\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n';
     try {
       writeFileSync(join(brokenDir, 'package.json'), '{ "name": "c", "version": "0.0.1" }\n');
       writeFileSync(join(brokenDir, 'c.story'), storySource);
@@ -257,7 +257,7 @@ describe('build entry points reconcile identity (ADR-309 D3, real write moments)
     const brokenDir = mkdtempSync(join(REPO_ROOT, '.tmp-chord-broken-'));
     const storySource =
       'story\n  title: B\n  authors:\n    T\n  id: b\n  story-version: 0.0.1\n  ifid: BBBB-1\n\n' +
-      'create the Den\n  a room\n\n  A small den.\n\ncreate Alex\n  a person\n  playable\n  starts in the Den\n\n  You.\n\nbefore the game starts\n  change the player to Alex\nend before\n';
+      'create the Den\n  a room\n\n  A small den.\n\ncreate Alex\n  a person\n  playable\n  starts in the Den\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n';
     const storyFile = join(brokenDir, 'b.story');
     try {
       writeFileSync(storyFile, storySource);

@@ -24,7 +24,6 @@ create the Sargasso aka sea, weed
   landmarks
     Port Royal: 3, 4
     the Reef: 12, 30
-  end landmarks
 
 create Port Royal
   a room
@@ -59,7 +58,6 @@ create the Marigold aka ship, barque
     75 to 119 degrees: furled stopped, reefed 3 turns, full 2 turns
     120 to 180 degrees: furled 6 turns, reefed 2 turns, full 1 turn
     calm: stopped
-  end sailing
 
 create the weather glass aka glass
   a thing, singular, pushable
@@ -70,11 +68,9 @@ create the weather glass aka glass
   on the player pushing
     set the Sargasso's wind to southwest
     phrase glass-tapped
-  end on
 
 define phrase glass-tapped
   The glass falls; the wind backs into the southwest.
-end phrase
 
 create the capstan
   a thing, singular, pushable
@@ -85,11 +81,9 @@ create the capstan
   on the player pushing
     set the Marigold's sails to full
     phrase all-sail
-  end on
 
 define phrase all-sail
   The capstan clanks round and every sail fills.
-end phrase
 
 create Alex
   a person
@@ -101,4 +95,3 @@ create Alex
 before the game starts
   change the player to Alex
   move Alex to the Marigold
-end before

@@ -26,11 +26,9 @@ create the owl aka bird
 
   on every turn
     phrase hoot
-  end on
 
   on every turn, once
     phrase settle
-  end on
 
 create Alex
   a person
@@ -41,12 +39,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase hoot
   The owl hoots.
-end phrase
 
 define phrase settle
   The owl settles onto its perch for the night.
-end phrase

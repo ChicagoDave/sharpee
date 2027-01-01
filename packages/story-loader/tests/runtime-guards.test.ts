@@ -38,7 +38,6 @@ create the clock
 
   on every turn
     emit estate-clock with hour "evening"
-  end on
 
 create Alex
   a person
@@ -49,7 +48,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 type Guards = {

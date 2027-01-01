@@ -8,19 +8,14 @@ define trait signed-paper
     change the log sheet to telling when the other is a the-log and it is a dated-paper
     phrase log-says-nothing when the other is a the-log and not it is a dated-paper
     phrase compare-nothing when not the other is a the-family-record and not the other is a the-log
-  end on
-end trait
 
 define trait dated-paper
-end trait
 
 define trait the-family-record
   on the player comparing
     phrase paper-against-book when the other is a signed-paper
     change it to telling when the other is a signed-paper
     phrase compare-nothing when not the other is a signed-paper
-  end on
-end trait
 
 define trait the-log
   on the player comparing
@@ -28,14 +23,10 @@ define trait the-log
     change it to telling when the other is a dated-paper
     phrase log-says-nothing when the other is a signed-paper and not the other is a dated-paper
     phrase compare-nothing when not the other is a signed-paper
-  end on
-end trait
 
 define trait signable
   on the player signing
     lose station-signed-away
-  end on
-end trait
 
 define condition case-made: the family book is telling and the log sheet is telling
 
@@ -92,7 +83,6 @@ define timer sightings for the telephone
     "Ioane, on the wharf!" says a small voice. "The birds are on the old wreck. If you were at the two palms you'd have the hill right behind you and the wreck right in front."
   deacon-sees
     "Deacon Sione, in the church tower," says a slow voice, out of breath. "From the wreck, the sea is breaking to the north, and it is breaking to the east. Exactly between the two it is smooth, all the way to Toa. That is all I can see. There is no goat up here."
-end timer
 
 define action recording
   grammar
@@ -110,8 +100,6 @@ define trait outspoken
     change it to recorded
     move the veranda tape to the player
     phrase fetu-recorded
-  end on
-end trait
 
 define action broadcasting
   grammar
@@ -129,7 +117,6 @@ define action broadcasting
   change the story to heard when order-right
   each beachfront-place
     change the match to saved when order-right
-  end each
   show image clear-sheet in turtle-layer when order-right
   show image clear-sheet in canoe-layer when order-right
   show image clear-sheet in breadfruit-layer when order-right
@@ -220,4 +207,3 @@ define condition papers-missing: not the Breadfruit Beach paper is in the folder
 define condition peg-still-bare: it is a programme and not it is in the first peg and not it is in the second peg and not it is in the third peg and not it is in the last peg
 
 define trait programme
-end trait

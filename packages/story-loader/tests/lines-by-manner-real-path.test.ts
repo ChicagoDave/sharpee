@@ -84,7 +84,6 @@ define action waltzing
 
 before the game starts
   change the player to Alex
-end before
 `);
   expect((await turnText('waltz with chair')).text).toContain('You waltz with the chair.');
   expect((await turnText('waltz chair')).text).toContain("I don't understand that.");

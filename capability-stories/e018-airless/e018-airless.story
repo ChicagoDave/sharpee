@@ -29,7 +29,6 @@ story
     phrase bell-counts-last when ticks is 0 and indoors and air is 1
     phrase helmet-counts with left = air when ticks is 0 and not indoors
     lose air-gone when air is less than 1
-  end on
 
   on every turn while leaking
     lower pressure by 1
@@ -39,43 +38,33 @@ story
     phrase bulkhead-slams when pressure is 0 and the player is not in the Aft Section
     change the bulkhead door to closed when pressure is 0
     change the Aft Section to airless when pressure is 0
-  end on
 
   on every turn
     set port-load to 0
     set starboard-load to 0
     each threes-to-port
       raise port-load by 3
-    end each
     each twos-to-port
       raise port-load by 2
-    end each
     each ones-to-port
       raise port-load by 1
-    end each
     each threes-to-starboard
       raise starboard-load by 3
-    end each
     each twos-to-starboard
       raise starboard-load by 2
-    end each
     each ones-to-starboard
       raise starboard-load by 1
-    end each
     phrase tumble-stops when tumbling and level
     change the story to steady when tumbling and level
     phrase tumble-returns when steady and not level
     change the story to tumbling when steady and not level
-  end on
 
   on every turn
     move the ship's voice to the player's location when indoors
     move the ship's voice offstage when not indoors
-  end on
 
   on every turn while in-vacuum and not suited
     kill the player no-air-here
-  end on
 
 define counter air starts 11
 
@@ -155,17 +144,12 @@ define trait store
   on the player taking
     refuse when any carried-store: one-at-a-time
     phrase store-taken with load = it
-  end on
-end trait
 
 define trait three-hundred
-end trait
 
 define trait two-hundred
-end trait
 
 define trait one-hundred
-end trait
 
 define action sealing
   grammar
@@ -184,8 +168,6 @@ define trait leaky
     the patch plate must be in the hole: sealant-sucked-out
     change it to sealed
     phrase hole-is-sealed
-  end on
-end trait
 
 define action keying
   grammar
@@ -218,13 +200,10 @@ define machine lock-cycle
   state vented
     on enter
       phrase lock-vents
-    end on
     when closing the outer: pressed
 
     on exit
       phrase lock-fills
-    end on
-end machine
 
 create the Fore Section
   a region
@@ -268,7 +247,6 @@ create the bulkhead door aka bulkhead
 
   on the player opening
     the Aft Section must be filled: bulkhead-held
-  end on
 
 create the pressure gauge aka gauge, needle, small window, window
   a thing, singular, scenery
@@ -354,7 +332,6 @@ create the hatch lever aka lever, long lever, lab lever, lamp
     refuse when the lab hatch is closed: lever-already-down
     change the lab hatch to closed
     phrase lever-shuts-hatch
-  end on
 
   on the player pushing
     refuse when the lab hatch is open: lever-already-up
@@ -364,7 +341,6 @@ create the hatch lever aka lever, long lever, lab lever, lamp
     change the bulkhead door to closed when the Aft Section is filled
     change the lab hatch to open
     change the Aft Section to airless when the Aft Section is filled
-  end on
 
 create the red wheel aka wheel, big red wheel, aft valve, iron wheel
   a thing, singular, scenery
@@ -382,7 +358,6 @@ create the red wheel aka wheel, big red wheel, aft valve, iron wheel
     lower air by 1 when the lab hatch is closed and fillings is more than 1
     set pressure to 20 when the lab hatch is closed
     change the Aft Section to filled when the lab hatch is closed
-  end on
 
 create the green tap aka tap, small green tap, garden valve
   a thing, singular, scenery
@@ -396,7 +371,6 @@ create the green tap aka tap, small green tap, garden valve
     change the green tap to run-out
     raise air by 1
     phrase tap-breathes with left = air
-  end on
 
 create the Fore Spine
   a room
@@ -490,21 +464,17 @@ create the helmet
 
   on the player wearing
     the player must wear the captain's suit: helmet-needs-suit
-  end on
 
   on the player taking_off
     refuse when in-the-open: not-out-here
-  end on
 
   after the player wearing
     change the ship's voice to fooled when suited
     phrase ship-knows-captain when suited
     phrase helmet-blinds when not suited
-  end after
 
   after the player taking_off
     change the ship's voice to watchful
-  end after
 
 create the captain's log aka log, logbook
   a thing, singular, scenery, readable with text "Changed the lock code the day we sailed. No need to write it down. I say good morning to it every day on my way out."
@@ -564,7 +534,6 @@ create the Sick Bay
 
   after the player entering
     phrase captain-has-forgotten-you when the player has seen Captain Ruiz and not Captain Ruiz remembers the player
-  end after
 
 create the steel cupboard aka cupboard, beds
   a thing, singular, scenery
@@ -628,11 +597,9 @@ create the cooling liner aka liner
 
   on the player wearing
     refuse when the player wears the captain's suit: liner-goes-under
-  end on
 
   on the player taking_off
     refuse when the player wears the captain's suit: liner-is-under
-  end on
 
 create the Aft Spine
   a room
@@ -650,7 +617,6 @@ create the Aft Spine
 
   after the player entering
     phrase leak-starts when leaking
-  end after
 
 create the balance gauge aka gauge
   a thing, singular, scenery
@@ -661,7 +627,6 @@ create the balance gauge aka gauge
   on the player examining
     phrase gauge-reads with port-side = port-load with starboard-side = starboard-load when tumbling
     phrase gauge-level when steady
-  end on
 
 create the aft ladder
   a thing, singular, scenery
@@ -736,7 +701,6 @@ create the patch plate aka plate, patch
 
   on the player taking
     refuse when the hole is sealed: plate-is-part-of-hull
-  end on
 
 create Okafor aka geologist
   a person, proper, curious
@@ -753,7 +717,6 @@ create Okafor aka geologist
     say okafor-relief to the player
     give the sealant gun to the player
     move to the Galley
-  end goal
 
 create the sealant gun aka gun, sealant
   a thing, singular
@@ -790,7 +753,6 @@ create the hole
 
   after the player putting the patch plate
     phrase plate-claps-on
-  end after
 
 create the Stern Passage
   a room
@@ -810,11 +772,9 @@ create the lab hatch
 
   on the player opening
     refuse hatch-by-lever
-  end on
 
   on the player closing
     refuse hatch-by-lever
-  end on
 
 create the Engine Room
   a room
@@ -853,13 +813,11 @@ create the captain's suit aka suit, pressure suit
 
   on the player wearing
     the player must wear the cooling liner: suit-needs-liner
-  end on
 
   on the player taking_off
     refuse when in-the-open: not-out-here
     refuse when the player wears the heated gloves: gloves-first
     refuse when the player wears the helmet: helmet-first
-  end on
 
 create the keypad
   a thing, singular, scenery
@@ -884,7 +842,6 @@ create the inner door
     the player must wear the captain's suit: lock-refuses-junior
     the player must wear the heated gloves: lock-wants-gloves
     the player must wear the helmet: lock-wants-helmet
-  end on
 
 create the Airlock
   a room
@@ -904,7 +861,6 @@ create the outer door
     refuse when the inner door is open: other-door-open
     the player must wear the heated gloves: lock-wants-gloves
     the player must wear the helmet: lock-wants-helmet
-  end on
 
 create the Hull Ladder
   a room
@@ -914,7 +870,6 @@ create the Hull Ladder
 
   after the player entering
     kill the player thrown-off when tumbling
-  end after
 
   You are holding a rung on the outside of the ship. There is no sound but
   you. The torn plating is fore, the tank cradle is up, and the lock is in.
@@ -983,13 +938,11 @@ create the tank valve aka valve, stub
 
   after the player putting the tank handle
     phrase handle-fits
-  end after
 
   on the player turning
     phrase stub-skins-gloves when the tank handle is not in the tank valve
     change the tank valve to open-wide when the tank handle is in the tank valve
     win tank-opened when the tank handle is in the tank valve
-  end on
 
 create Captain Ruiz aka captain
   a person, proper, very stubborn
@@ -1008,7 +961,6 @@ create Captain Ruiz aka captain
   when lucid expires
     change Captain Ruiz to adrift
     phrase captain-drifts when the player is in the Sick Bay
-  end when
 
 define timer lucid for Captain Ruiz
   sharp
@@ -1016,12 +968,10 @@ define timer lucid for Captain Ruiz
   tiring
   fading
   slipping
-end timer
 
 define initiative for Captain Ruiz
   on silence, when Captain Ruiz is adrift:
     phrase captain-old-orders
-end initiative
 
 define topics for Captain Ruiz
   about "strike", "meteor", "stone", "hole", "damage", "lab", "accident":
@@ -1039,7 +989,6 @@ define topics for Captain Ruiz
   about "orders", "course", "survey", "cores":
     phrase captain-old-orders when Captain Ruiz is adrift
     phrase captain-new-orders when Captain Ruiz is clear-headed
-end topics
 
 create Dr Bell aka doctor
   a person, proper, very honest
@@ -1055,19 +1004,15 @@ create Dr Bell aka doctor
   goal speak-first, high
     active when the player is in the Sick Bay
     say bell-first to the player
-  end goal
 
   on every turn while air is more than 6
     change Dr Bell to composed
-  end on
 
   on every turn while air is at most 6 and air is more than 3
     change Dr Bell to clipped
-  end on
 
   on every turn while air is at most 3
     change Dr Bell to frightened
-  end on
 
 define manner for Dr Bell
   when Dr Bell is composed:
@@ -1077,7 +1022,6 @@ define manner for Dr Bell
     voice clipped
   when Dr Bell is frightened:
     beat "Her hand is shaking, and she puts it under her arm."
-end manner
 
 define initiative for Dr Bell
   on silence, when Dr Bell is composed and Captain Ruiz is clear-headed:
@@ -1086,7 +1030,6 @@ define initiative for Dr Bell
     phrase bell-idle-clipped
   on silence, when Dr Bell is frightened:
     phrase bell-idle-frightened
-end initiative
 
 define topics for Dr Bell
   about "air", "count", "minutes", "time":
@@ -1103,7 +1046,6 @@ define topics for Dr Bell
     phrase bell-on-code
   about "suit", "liner", "cooling liner":
     phrase bell-on-suit
-end topics
 
 create Ito aka pilot
   a person, proper, very stubborn, slightly impulsive
@@ -1122,13 +1064,11 @@ create Ito aka pilot
     refuse when tumbling: ito-keeps-gloves
     move the heated gloves to the player
     phrase ito-gives-gloves
-  end on
 
   goal sit-with-the-captain, high
     active when steady and Ito is not in the Sick Bay and the player has the heated gloves
     say ito-leaves
     move to the Sick Bay
-  end goal
 
 define topics for Ito
   about "controls", "leaving", "stick", "rest":
@@ -1146,7 +1086,6 @@ define topics for Ito
     phrase ito-on-pictures
   about "harmonica":
     phrase ito-on-harmonica
-end topics
 
 create the heated gloves aka gloves
   a thing, plural of heated glove, wearable
@@ -1157,15 +1096,12 @@ create the heated gloves aka gloves
   on the player wearing
     the player must wear the captain's suit: gloves-need-suit
     refuse when the player wears the helmet: helmet-hides-wrists
-  end on
 
   on the player taking_off
     refuse when in-the-open: not-out-here
-  end on
 
   after the player taking_off
     change the ship's voice to watchful
-  end after
 
 define topics for Okafor
   about "handle", "tank handle", "tank", "lab", "drawer":
@@ -1176,7 +1112,6 @@ define topics for Okafor
     phrase okafor-on-sealant
   about "stones", "rocks":
     phrase okafor-on-stones
-end topics
 
 create the ship's voice aka ship, voice, kittiwake, computer
   a person, scenery
@@ -1190,7 +1125,6 @@ create the ship's voice aka ship, voice, kittiwake, computer
 define manner for the ship's voice
   when the ship's voice is calm:
     voice flat
-end manner
 
 define topics for the ship's voice
   about "air", "oxygen", "minutes":
@@ -1224,7 +1158,6 @@ define topics for the ship's voice
   about "me", "engineer", "captain", "who i am":
     phrase voice-names-engineer when the ship's voice is not fooled
     phrase voice-names-captain when the ship's voice is fooled
-end topics
 
 create Nessa
   a person, proper
@@ -1242,7 +1175,6 @@ or
   "You're still up," says Dr Bell. "Good. Stay up."
 or
   Dr Bell nods at you, counting.
-end phrase
 
 define phrase captain-old-orders, cycling
   "Hold the survey course," says the captain. "And tell Okafor I want those
@@ -1252,7 +1184,6 @@ or
 or
   "You there. Bring the cores in," says the captain. "And walk. Nobody runs
   on my ship."
-end phrase
 
 define phrases en-US
   bell-counts-calm:
@@ -1565,4 +1496,3 @@ define phrases en-US
 
 before the game starts
   change the player to Nessa
-end before

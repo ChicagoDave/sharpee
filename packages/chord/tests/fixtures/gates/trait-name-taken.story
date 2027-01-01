@@ -6,13 +6,10 @@ story
   story-version: 0.0.1
 
 define trait container
-end trait
 
 define trait scenery
-end trait
 
 define trait heirloom
-end trait
 
 create the Hall
   a room
@@ -28,4 +25,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

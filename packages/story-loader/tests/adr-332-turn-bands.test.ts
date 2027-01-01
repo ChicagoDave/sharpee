@@ -33,17 +33,14 @@ define chapters
     begins when the game starts
   two - Chapter II
     begins when the story becomes chase
-end chapters
 
 define timer bell for the player
-end timer
 
 define machine the watch
   starts waiting
   state waiting
     when chase: done
   state done, terminal
-end machine
 
 create the Camp
   a room
@@ -64,7 +61,6 @@ create the stone
 
   after the player taking
     Bea takes the stone
-  end after
 
 create Alex
   a person
@@ -76,7 +72,6 @@ create Alex
 before the game starts
   change the player to Alex
   start the player's bell
-end before
 `;
 
 describe('ADR-332 — turn-phase bands, on a live engine', () => {

@@ -15,36 +15,30 @@ create Mrs Dragomir
 
   on the player talking
     phrase dragomir-hello
-  end on
 
   after the player praising
     phrase dragomir-forgives when Mrs Dragomir is cross
     phrase dragomir-beams when Mrs Dragomir is pleased
     change mood to content
     change Mrs Dragomir to pleased
-  end after
 
   after the player threatening
     phrase dragomir-threatened
     change mood to angry
     change Mrs Dragomir to cross
-  end after
 
   after the player begging
     phrase dragomir-begged
-  end after
 
   after the player apologising
     phrase dragomir-forgives when Mrs Dragomir is cross
     phrase dragomir-nothing-to-forgive when Mrs Dragomir is pleased
     change mood to content
     change Mrs Dragomir to pleased
-  end after
 
   goal go-home, high
     active when ordinary and Mrs Dragomir is not in Mrs Dragomir's Kitchen
     move to Mrs Dragomir's Kitchen
-  end goal
 
 define condition cordial-is-hers: the bath is reserved
 
@@ -57,7 +51,6 @@ define exchange who-is-it-for for Mrs Dragomir
     phrase dragomir-not-for-you
   answer "mr achterberg", "achterberg", "ola", "miss hasp":
     phrase dragomir-not-for-them
-end exchange
 
 define exchange what-is-it-for for Mrs Dragomir
   answer "dregs", "pipes", "bucket", "for the dregs", "for the pipes", "the thing in the pipes":
@@ -66,7 +59,6 @@ define exchange what-is-it-for for Mrs Dragomir
     move the jar of honey to the player when Mrs Dragomir has the jar of honey
   answer "tea", "toast", "me":
     phrase dragomir-honey-for-tea
-end exchange
 
 define condition cordial-is-brewing: the bath is brewing
 
@@ -92,7 +84,6 @@ define topics for Mrs Dragomir
   about "ola": phrase dragomir-on-ola
   about "miss hasp", "hasp": phrase dragomir-on-hasp
   about "mr pell", "pell", "key", "master key": phrase dragomir-on-pell
-end topics
 
 define phrases en-US
   dragomir-beams:

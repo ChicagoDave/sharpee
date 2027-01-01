@@ -31,15 +31,12 @@ const SOURCE = (s: Slots = {}) => `story
 
 define phrase they-take
   They take it.
-end phrase
 
 define phrase not-theirs
   Not theirs.
-end phrase
 
 define timer waiting for Alex
   pausing
-end timer
 
 create the Cellar
   a room
@@ -80,7 +77,6 @@ ${s.player ?? ''}
 ${s.top ?? ''}
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -124,11 +120,11 @@ const takenBy = (b: Booted, actorIrId: string) =>
 const failure = (b: Booted, result?: { events: ISemanticEvent[] }) =>
   ([...b.stream, ...(result?.events ?? [])].find((e) => e.type === 'command.failed')?.data as { reason?: string } | undefined)?.reason ?? '';
 
-const GUARDS_TAKE_ON_ENTER = { yard: '  after the player entering\n    the guards take the sword\n  end after\n' };
+const GUARDS_TAKE_ON_ENTER = { yard: '  after the player entering\n    the guards take the sword\n' };
 
 describe('the guards take the sword — ADR-329 Acceptance item 2, through a real turn', () => {
   it('moves the sword into the guards, fires `after the guards taking` (not the player\'s head), and narrates after the entering report', async () => {
-    const b = await boot(SOURCE({ ...GUARDS_TAKE_ON_ENTER, sword: '  after the guards taking\n    phrase they-take\n  end after\n  after the player taking\n    phrase they-take\n  end after\n' }));
+    const b = await boot(SOURCE({ ...GUARDS_TAKE_ON_ENTER, sword: '  after the guards taking\n    phrase they-take\n  after the player taking\n    phrase they-take\n' }));
     expect(b.at('sword')).toBe(b.id('yard'));
 
     const result = await b.engine.executeTurn('east');
@@ -151,7 +147,7 @@ describe('the guards take the sword — ADR-329 Acceptance item 2, through a rea
   });
 
   it('a refusal on the guards\' take leaves the sword in the Yard, fires no `after`, and narrates the refusal (D5)', async () => {
-    const b = await boot(SOURCE({ ...GUARDS_TAKE_ON_ENTER, sword: '  on the guards taking\n    refuse not-theirs\n  end on\n  after the guards taking\n    phrase they-take\n  end after\n' }));
+    const b = await boot(SOURCE({ ...GUARDS_TAKE_ON_ENTER, sword: '  on the guards taking\n    refuse not-theirs\n  after the guards taking\n    phrase they-take\n' }));
     const result = await b.engine.executeTurn('east');
     expect(result.success).toBe(true);
     expect(b.at('sword')).toBe(b.id('yard'));
@@ -162,7 +158,7 @@ describe('the guards take the sword — ADR-329 Acceptance item 2, through a rea
   });
 
   it('an every-turn act with the player in another room still moves the sword, tagged absent', async () => {
-    const b = await boot(SOURCE({ guards: '  on every turn\n    the guards take the sword\n  end on\n' }));
+    const b = await boot(SOURCE({ guards: '  on every turn\n    the guards take the sword\n' }));
     expect(b.world.getLocation(b.player.id)).toBe(b.id('cellar'));
     const result = await b.engine.executeTurn('wait');
     expect(result.success).toBe(true);
@@ -174,8 +170,8 @@ describe('the guards take the sword — ADR-329 Acceptance item 2, through a rea
 
   it('a timer-fired act runs in the turn phase', async () => {
     const b = await boot(SOURCE({
-      yard: '  after the player entering\n    start Alex\'s waiting\n  end after\n',
-      player: '  when waiting expires\n    the guards take the sword\n  end when\n',
+      yard: '  after the player entering\n    start Alex\'s waiting\n',
+      player: '  when waiting expires\n    the guards take the sword\n',
     }));
     await b.engine.executeTurn('east');
     let turns = 0;
@@ -192,7 +188,7 @@ describe('the guards take the sword — ADR-329 Acceptance item 2, through a rea
     const b = await boot(SOURCE({
       swordPlace: '',
       playerStart: 'the Yard',
-      top: 'define topics for Teisha\n  about "the sword":\n    Teisha gives the sword to the player\nend topics\n\n',
+      top: 'define topics for Teisha\n  about "the sword":\n    Teisha gives the sword to the player\n\n',
     }).replace('create Teisha\n  a person\n  in the Yard\n', 'create Teisha\n  a person\n  in the Yard\n  carries the sword\n'));
     expect(b.at('sword')).toBe(b.id('teisha'));
     const result = await b.engine.executeTurn('ask Teisha about the sword');
@@ -203,7 +199,7 @@ describe('the guards take the sword — ADR-329 Acceptance item 2, through a rea
   it('re-entry stops at the cap with `runtime.act-reentry` and performs no ninth act', async () => {
     const b = await boot(SOURCE({
       ...GUARDS_TAKE_ON_ENTER,
-      sword: '  after the guards taking\n    the guards drop the sword\n  end after\n  after the guards dropping\n    the guards take the sword\n  end after\n',
+      sword: '  after the guards taking\n    the guards drop the sword\n  after the guards dropping\n    the guards take the sword\n',
     }));
     let thrown = '';
     let result: { events: ISemanticEvent[] } | undefined;
@@ -219,7 +215,7 @@ describe('the guards take the sword — ADR-329 Acceptance item 2, through a rea
   });
 
   it('the character holding the player role cannot be made to act at run time (D1, Q-3)', async () => {
-    const b = await boot(SOURCE({ yard: '  after the player entering\n    Alex takes the sword\n  end after\n' }));
+    const b = await boot(SOURCE({ yard: '  after the player entering\n    Alex takes the sword\n' }));
     let thrown = '';
     let result: { events: ISemanticEvent[] } | undefined;
     try {
@@ -273,7 +269,7 @@ describe('the guards take the sword — ADR-329 Acceptance item 2, through a rea
  * analyzer never emits — is a named load error, not a silent no-move.
  */
 describe('an acting statement with a direction', () => {
-  const GUARDS_GO_WEST = { guards: '  on every turn\n    the guards go west\n  end on\n' };
+  const GUARDS_GO_WEST = { guards: '  on every turn\n    the guards go west\n' };
 
   it('`the guards go west` moves the guards through the Yard\'s west exit', async () => {
     const b = await boot(SOURCE(GUARDS_GO_WEST));

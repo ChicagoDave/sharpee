@@ -53,7 +53,6 @@ public sealed class ComposeProblemsTests : IDisposable
     private const string Footer = """
     before the game starts
       change the player to Alex
-    end before
 
     """;
 
@@ -292,7 +291,7 @@ public sealed class ProblemsFixRouteTests : IDisposable
         + "create the Lab\n  a room\n\n  A small lab.\n\n"
         + "create the houses\n  a thing, plural\n  in the Lab\n\n  It is there.\n\n"
         + "create Alex\n  a person\n  playable\n  starts in the Lab\n\n  You.\n\n"
-        + "before the game starts\n  change the player to Alex\nend before\n";
+        + "before the game starts\n  change the player to Alex\n";
 
     private const string Shelves = "create the mice\n  a thing, plural\n  in the Lab\n\n  They are there.\n";
 

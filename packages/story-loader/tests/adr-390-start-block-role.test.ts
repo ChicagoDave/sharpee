@@ -42,7 +42,6 @@ create Brook
 
 before the game starts
 ${start}
-end before
 `;
 
 const flag = (b: Awaited<ReturnType<typeof bootTurns>>, irId: string): boolean =>

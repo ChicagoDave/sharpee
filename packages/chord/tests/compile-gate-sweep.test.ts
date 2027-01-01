@@ -51,7 +51,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -110,7 +109,6 @@ describe('inline phrase prose in every body context (#14)', () => {
   on every turn
     phrase wind-howls
       The wind howls through the gate.
-  end on
 
 create the Hall
   a room
@@ -126,7 +124,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
     expect(errorCodes(source)).toEqual([]);
@@ -161,7 +158,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define machine drawbridge
   role winch is the rusty winch
@@ -174,15 +170,12 @@ define machine drawbridge
     on enter
       phrase chains-groan
         The chains groan and pay out.
-    end on
     when stormy: lowered
 
   state lowered, terminal
     on exit
       phrase bridge-thuds
         The bridge thuds home.
-    end on
-end machine
 `;
     expect(errorCodes(source)).toEqual([]);
   });
@@ -217,7 +210,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define action pet
   grammar
@@ -227,11 +219,9 @@ define action pet
 
 define phrase petted
   You pet it.
-end phrase
 
 define phrase no-petting
   No petting now.
-end phrase
 `;
 
   it('rejects `refuse <key> when <condition>` with the fix-it error', () => {
@@ -271,11 +261,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase fall-death
   You fall.
-end phrase
 `;
 
   it('rejects `is deadly while <condition>` at COMPILE time', () => {

@@ -184,7 +184,7 @@ public sealed class PhraseSourceEditTests : IDisposable
 
         Write(PhraseSourceEdit.ChangeText(Row(book, "late-hours"), "Still open.", Files()));
 
-        Assert.Contains("define phrase late-hours while the lamp is on\n  Still open.\nend phrase", StoryText());
+        Assert.Contains("define phrase late-hours while the lamp is on\n  Still open.", StoryText());
     }
 
     [Fact]
@@ -219,7 +219,6 @@ public sealed class PhraseSourceEditTests : IDisposable
 
             before the game starts
               change the player to Alex
-            end before
 
             """);
         var book = await ComposeAsync(story);
@@ -248,7 +247,7 @@ public sealed class PhraseSourceEditTests : IDisposable
     [InlineData("window-card", "One text.", "several texts")]
     [InlineData("post-slip", "Parcels go on Mondays.", "outside the story")]
     [InlineData("till-bell", "  \n ", "needs some text")]
-    [InlineData("till-bell", "end of the day", "cannot start with the word")]
+    [InlineData("till-bell", "end phrase", "used to close a block")]
     public async Task a_change_that_cannot_be_written_is_refused(string key, string typed, string why)
     {
         var book = await ComposeAsync();
@@ -260,20 +259,30 @@ public sealed class PhraseSourceEditTests : IDisposable
     }
 
     [Fact]
-    public async Task a_later_line_starting_with_end_is_kept_on_the_line_before()
+    public async Task a_later_line_chord_would_refuse_is_kept_on_the_line_before()
     {
         var book = await ComposeAsync();
 
-        Write(PhraseSourceEdit.ChangeText(Row(book, "till-bell"), "The bell rings.\nend of the day.", Files()));
+        Write(PhraseSourceEdit.ChangeText(Row(book, "till-bell"), "The bell rings.\nend before", Files()));
 
-        Assert.Contains("    The bell rings.[br]end of the day.\n", StoryText());
-        Assert.Equal("The bell rings.[br]end of the day.", TextOf(await ComposeAsync(), "till-bell"));
+        Assert.Contains("    The bell rings.[br]end before\n", StoryText());
+        Assert.Equal("The bell rings.[br]end before", TextOf(await ComposeAsync(), "till-bell"));
+    }
+
+    [Fact]
+    public async Task a_text_may_start_with_the_word_end()
+    {
+        var book = await ComposeAsync();
+
+        Write(PhraseSourceEdit.ChangeText(Row(book, "till-bell"), "end of the day, says the bell.", Files()));
+
+        Assert.Equal("end of the day, says the bell.", TextOf(await ComposeAsync(), "till-bell"));
     }
 
     // ── Several texts ───────────────────────────────────────────────────────
 
     private const string TillBellBlock =
-        "define phrase till-bell, cycling\n  The till bell rings.\nor\n  The till bell rings twice.\nend phrase";
+        "define phrase till-bell, cycling\n  The till bell rings.\nor\n  The till bell rings twice.";
 
     [Fact]
     public async Task a_second_text_moves_a_lists_phrase_to_a_block_straight_after_the_list()
@@ -300,7 +309,7 @@ public sealed class PhraseSourceEditTests : IDisposable
         var book = await ComposeAsync();
         var expected = StoryText().Replace(
             "  unused-note:\n    Nobody ever reads this.\n\ndefine phrases fr-FR",
-            "\ndefine phrase unused-note, cycling\n  Nobody ever reads this.\nor\n  Or hardly ever.\nend phrase\n\ndefine phrases fr-FR");
+            "\ndefine phrase unused-note, cycling\n  Nobody ever reads this.\nor\n  Or hardly ever.\n\ndefine phrases fr-FR");
 
         WriteAll(PhraseSourceEdit.AddText(book, Row(book, "unused-note"), "Or hardly ever.", Files()));
 
@@ -314,13 +323,13 @@ public sealed class PhraseSourceEditTests : IDisposable
         var story = Path.Combine(_scratch, "lone.story");
         const string head = "story\n  title: Lone\n  authors:\n    Test Story\n  id: lone\n  story-version: 0.0.1\n  prologue: lone-note\n\n";
         const string rest = "\n\ncreate the Room\n  a room\n\n  A room.\n\ncreate Alex\n  a person\n  playable\n  starts in the Room\n\n  You.\n\n"
-            + "before the game starts\n  change the player to Alex\nend before\n";
+            + "before the game starts\n  change the player to Alex\n";
         File.WriteAllText(story, head + "define phrases en-US\n  lone-note:\n    The only note." + rest);
         var book = await ComposeAsync(story);
 
         WriteAll(PhraseSourceEdit.AddText(book, Row(book, "lone-note"), "A second note.", Files(story)));
 
-        Assert.Equal(head + "define phrase lone-note, cycling\n  The only note.\nor\n  A second note.\nend phrase" + rest,
+        Assert.Equal(head + "define phrase lone-note, cycling\n  The only note.\nor\n  A second note." + rest,
             File.ReadAllText(story));
         Assert.Equal(new[] { "The only note.", "A second note." }, Row(await ComposeAsync(story), "lone-note").Texts);
     }
@@ -332,8 +341,8 @@ public sealed class PhraseSourceEditTests : IDisposable
         var story = StoryText();
         var shelf = Path.Combine(_project.Folder, "back-shelf.chord");
         var expected = File.ReadAllText(shelf).Replace(
-            "define phrase shelf-smell\n  the smell of glue\nend phrase",
-            "define phrase shelf-smell, cycling\n  the smell of glue\nor\n  the smell of paste\nend phrase");
+            "define phrase shelf-smell\n  the smell of glue",
+            "define phrase shelf-smell, cycling\n  the smell of glue\nor\n  the smell of paste");
 
         var written = WriteAll(PhraseSourceEdit.AddText(book, Row(book, "shelf-smell"), "the smell of paste", Files()));
 
@@ -352,8 +361,8 @@ public sealed class PhraseSourceEditTests : IDisposable
 
         Assert.Equal(shelf, WriteAll(PhraseSourceEdit.RemoveText(Row(stopping, "shelf-smell"), 0, Files())));
         Assert.Equal(expected.Replace(
-                "define phrase shelf-smell, cycling\n  the smell of glue\nor\n  the smell of paste\nend phrase",
-                "define phrase shelf-smell\n  the smell of paste\nend phrase"),
+                "define phrase shelf-smell, cycling\n  the smell of glue\nor\n  the smell of paste",
+                "define phrase shelf-smell\n  the smell of paste"),
             File.ReadAllText(shelf));
         Assert.Equal(story, StoryText());
         await ChangesOnly(book, ComposeAsync(), "en-US||shelf-smell", "the smell of paste");
@@ -379,12 +388,12 @@ public sealed class PhraseSourceEditTests : IDisposable
         WriteAll(PhraseSourceEdit.AddText(moved, Row(moved, "window-card"), "A card in the window says Nibs.", Files()));
         Write(PhraseSourceEdit.ChangeStrategy(Row(await ComposeAsync(), "window-card"), ComposeStoryIRPhraseStrategy.Sticky, Files()));
         Assert.Contains(
-            "define phrase window-card, sticky\r\n  A card in the window says Ink.\r\nor\r\n  A card in the window says Paper.\r\nor\r\n  A card in the window says Nibs.\r\nend phrase\r\n",
+            "define phrase window-card, sticky\r\n  A card in the window says Ink.\r\nor\r\n  A card in the window says Paper.\r\nor\r\n  A card in the window says Nibs.\r\n",
             StoryText());
         WriteAll(PhraseSourceEdit.RemoveText(Row(await ComposeAsync(), "window-card"), 0, Files()));
         WriteAll(PhraseSourceEdit.RemoveText(Row(await ComposeAsync(), "window-card"), 1, Files()));
 
-        Assert.Contains("define phrase window-card\r\n  A card in the window says Paper.\r\nend phrase\r\n", StoryText());
+        Assert.Contains("define phrase window-card\r\n  A card in the window says Paper.\r\n", StoryText());
         Assert.DoesNotContain("\n", StoryText().Replace("\r\n", ""));
         var after = await ComposeAsync();
         Assert.Equal(new[] { "A card in the window says Paper." }, Row(after, "window-card").Texts);
@@ -398,13 +407,13 @@ public sealed class PhraseSourceEditTests : IDisposable
         File.WriteAllText(story,
             "story\n  title: Edges\n  authors:\n    Test Story\n  id: edges\n  story-version: 0.0.1\n  prologue: long-note\n\n"
             + "define phrases en-US\n  first-note:\n    One.\n\n  long-note:\n    A first paragraph.\n\n    A second paragraph.\n\n  last-note:\n    Three.\n\n"
-            + "define phrase random-note, randomly\n  One at random.\nend phrase\n\n"
-            + "define phrase once-note, first-time\n  The first time.\nend phrase\n\n"
-            + "define phrase wrapped-note\n  Short words in\n  two lines here.\nend phrase\n\n"
+            + "define phrase random-note, randomly\n  One at random.\n\n"
+            + "define phrase once-note, first-time\n  The first time.\n\n"
+            + "define phrase wrapped-note\n  Short words in\n  two lines here.\n\n"
             + "define action shaking\n  grammar\n    shake the target\n  the target must be reachable\n  otherwise refuse cannot-shake\n\n"
             + "  phrases en-US\n    cannot-shake:\n      Shaking that gets you nowhere.\n\n"
             + "create the Room\n  a room\n\n  A room.\n\ncreate Alex\n  a person\n  playable\n  starts in the Room\n\n  You.\n\n"
-            + "before the game starts\n  change the player to Alex\nend before\n");
+            + "before the game starts\n  change the player to Alex\n");
         return story;
     }
 
@@ -415,7 +424,7 @@ public sealed class PhraseSourceEditTests : IDisposable
         var book = await ComposeAsync(story);
         var expected = File.ReadAllText(story).Replace(
             "  long-note:\n    A first paragraph.\n\n    A second paragraph.\n\n  last-note:\n    Three.\n",
-            "  last-note:\n    Three.\n\ndefine phrase long-note, cycling\n  A first paragraph.\n\n  A second paragraph.\nor\n  Another.\nend phrase\n");
+            "  last-note:\n    Three.\n\ndefine phrase long-note, cycling\n  A first paragraph.\n\n  A second paragraph.\nor\n  Another.\n");
 
         WriteAll(PhraseSourceEdit.AddText(book, Row(book, "long-note"), "Another.", Files(story)));
 
@@ -437,7 +446,7 @@ public sealed class PhraseSourceEditTests : IDisposable
 
         WriteAll(PhraseSourceEdit.AddText(book, Row(book, key), "And another.", Files(story)));
 
-        Assert.Contains($"define phrase {key}, {word}\n  {first}\nor\n  And another.\nend phrase\n", File.ReadAllText(story));
+        Assert.Contains($"define phrase {key}, {word}\n  {first}\nor\n  And another.\n", File.ReadAllText(story));
         var after = await ComposeAsync(story);
         Assert.Equal(new[] { first, "And another." }, Row(after, key).Texts);
         Assert.Equal(strategy, Row(after, key).Entry.Strategy);
@@ -505,7 +514,7 @@ public sealed class PhraseSourceEditTests : IDisposable
 
         WriteAll(PhraseSourceEdit.AddText(book, Row(book, "late-hours"), "Still open.", Files()));
 
-        Assert.Contains("define phrase late-hours, cycling while the lamp is on\n  The lamp says the shop is still open.\nor\n  Still open.\nend phrase", StoryText());
+        Assert.Contains("define phrase late-hours, cycling while the lamp is on\n  The lamp says the shop is still open.\nor\n  Still open.", StoryText());
         var second = await ComposeAsync();
         Assert.Equal(ComposeStoryIRPhraseStrategy.Cycling, Row(second, "late-hours").Entry.Strategy);
 
@@ -526,7 +535,7 @@ public sealed class PhraseSourceEditTests : IDisposable
         WriteAll(PhraseSourceEdit.AddText(book, Row(book, "drawer-contents"), "The drawer holds string.", Files()));
 
         Assert.Contains(
-            "define phrase drawer-contents\n  The drawer holds paper clips.\nor\n  The drawer holds rubber bands.\nor\n  The drawer holds string.\nend phrase",
+            "define phrase drawer-contents\n  The drawer holds paper clips.\nor\n  The drawer holds rubber bands.\nor\n  The drawer holds string.",
             StoryText());
         var after = await ComposeAsync();
         Assert.Null(Row(after, "drawer-contents").Entry.Strategy);
@@ -534,8 +543,8 @@ public sealed class PhraseSourceEditTests : IDisposable
     }
 
     [Theory]
-    [InlineData(0, "The clock strikes twice.", "define phrase clock-strike, stopping\n  The clock strikes twice.\nor\n  The clock has stopped striking.\nend phrase")]
-    [InlineData(1, "The clock is silent.", "define phrase clock-strike, stopping\n  The clock strikes once.\nor\n  The clock is silent.\nend phrase")]
+    [InlineData(0, "The clock strikes twice.", "define phrase clock-strike, stopping\n  The clock strikes twice.\nor\n  The clock has stopped striking.")]
+    [InlineData(1, "The clock is silent.", "define phrase clock-strike, stopping\n  The clock strikes once.\nor\n  The clock is silent.")]
     public async Task one_text_of_several_is_changed_and_the_others_are_left(int index, string typed, string block)
     {
         var book = await ComposeAsync();
@@ -549,9 +558,9 @@ public sealed class PhraseSourceEditTests : IDisposable
     }
 
     [Theory]
-    [InlineData("window-card", 0, "define phrase window-card\n  A card in the window says Paper.\nend phrase")]
-    [InlineData("window-card", 1, "define phrase window-card\n  A card in the window says Ink.\nend phrase")]
-    [InlineData("drawer-contents", 1, "define phrase drawer-contents\n  The drawer holds paper clips.\nend phrase")]
+    [InlineData("window-card", 0, "define phrase window-card\n  A card in the window says Paper.")]
+    [InlineData("window-card", 1, "define phrase window-card\n  A card in the window says Ink.")]
+    [InlineData("drawer-contents", 1, "define phrase drawer-contents\n  The drawer holds paper clips.")]
     public async Task removing_one_of_two_texts_leaves_a_block_with_one_text_and_no_word(string key, int index, string block)
     {
         var book = await ComposeAsync();
@@ -579,7 +588,7 @@ public sealed class PhraseSourceEditTests : IDisposable
 
         WriteAll(PhraseSourceEdit.RemoveText(Row(three, "window-card"), index, Files()));
 
-        Assert.Contains($"define phrase window-card, cycling\n  {first}\nor\n  {second}\nend phrase\n", StoryText());
+        Assert.Contains($"define phrase window-card, cycling\n  {first}\nor\n  {second}\n", StoryText());
         var after = await ComposeAsync();
         Assert.Equal(new[] { first, second }, Row(after, "window-card").Texts);
         Assert.Equal(ComposeStoryIRPhraseStrategy.Cycling, Row(after, "window-card").Entry.Strategy);
@@ -713,7 +722,6 @@ public sealed class PhraseSourceEditTests : IDisposable
 
             before the game starts
               change the player to Alex
-            end before
 
             """;
         File.WriteAllText(story, source);
@@ -739,7 +747,7 @@ public sealed class PhraseSourceEditTests : IDisposable
             + "import \"words\"\n\n" + section
             + "create Alex\n  a person\n  playable\n  starts in the Room\n\n  You.\n\n"
             + "create the Room\n  a room\n\n  A room.\n\n"
-            + "before the game starts\n  change the player to Alex\nend before\n");
+            + "before the game starts\n  change the player to Alex\n");
         File.WriteAllText(words, "define phrases en-US\n  far-note:\n    In the other file.\n");
         var book = await ComposeAsync(story);
         var (changed, untouched) = mainHasOne ? (story, words) : (words, story);
@@ -753,13 +761,13 @@ public sealed class PhraseSourceEditTests : IDisposable
     }
 
     [Fact]
-    public void a_wrapped_line_never_starts_with_the_word_end()
+    public void a_wrapped_line_is_never_one_chord_refuses()
     {
-        var wrapped = PhraseText.Wrap(new[] { "one two three end four five" }, 14);
+        var wrapped = PhraseText.Wrap(new[] { "one two three end before" }, 14);
 
-        Assert.Equal("one two three end four five", string.Join(' ', wrapped));
+        Assert.Equal("one two three end before", string.Join(' ', wrapped));
         Assert.True(wrapped.Count > 1, "nothing was wrapped");
-        Assert.DoesNotContain(wrapped, line => line == "end" || line.StartsWith("end ", StringComparison.Ordinal));
+        Assert.DoesNotContain("end before", wrapped);
     }
 
     [Theory]

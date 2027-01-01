@@ -31,7 +31,6 @@ create the gate
 
   after the player entering, leaving
     phrase creak
-  end after
 
 create Alex
   a person
@@ -42,11 +41,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase creak
   The gate creaks.
-end phrase
 `;
 
 describe('ADR-368 AC-8 — a load error about one listed gerund lands on that word', () => {

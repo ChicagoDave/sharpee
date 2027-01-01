@@ -8,26 +8,21 @@ define trait batch
     refuse when it is in the oven and the oven is baking: still-pale
     refuse when it is in the oven and not the player has the long peel: need-the-peel
     refuse when the driver's emptiness is at least 95: hands-shake
-  end on
 
   after the player taking
     phrase tray-drawn when just-drawn
     change it to baked when just-drawn
     change the oven to cold when just-drawn
-  end after
 
   on the player inserting
     refuse when it is baked and the player is in the Oven Floor: baked-once
     refuse when it is dough and the player is in the Loading Bay: not-raw
-  end on
 
   after the player inserting
     set the oven's minutes to 0 when it is in the oven
     change the oven to baking when it is in the oven
     phrase oven-loaded when it is in the oven
     phrase tray-on-van when it is in the van
-  end after
-end trait
 
 create the Oven Floor
   a room
@@ -133,7 +128,6 @@ create the dough mixer aka mixer, bowl, dough hook
 
   on the player switching_on
     refuse use-the-buttons
-  end on
 
 create the lever
   a thing, singular, scenery, settable
@@ -152,23 +146,18 @@ create the lever
   on the player setting
     refuse when the dough mixer is unwinding: not-while-turning
     refuse when the dough mixer is mixing: not-while-turning
-  end on
 
   after the player setting to forward
     change the lever to forward
-  end after
 
   after the player setting to middle
     change the lever to middle
-  end after
 
   after the player setting to reverse
     change the lever to reverse
-  end after
 
   on the player pulling, pushing
     refuse three-notches
-  end on
 
 create the green button aka green
   a thing, singular, scenery, pushable
@@ -183,7 +172,6 @@ create the green button aka green
     refuse when the lever is middle: motor-hums
     refuse when the dough mixer is clear and the lever is reverse: nothing-more
     phrase green-pressed
-  end on
 
 create the red button aka red
   a thing, singular, scenery, pushable
@@ -196,7 +184,6 @@ create the red button aka red
     refuse when the dough mixer is clear: already-stopped
     refuse when the dough mixer is mixing: leave-it-mixing
     phrase red-pressed
-  end on
 
 define machine kneading
   role start is the green button
@@ -212,7 +199,6 @@ define machine kneading
     on enter
       change the breaker to off
       phrase fuse-blows
-    end on
     when switching_on the supply: jammed
 
   state unwinding
@@ -220,21 +206,17 @@ define machine kneading
       change the dough mixer to unwinding
       move the bunch of keys to the Mixing Room
       phrase keys-come-up
-    end on
     when pushing the stop: clear
 
   state clear
     on enter
       change the dough mixer to clear
-    end on
     when pushing the start while the lever is forward: mixing
 
   state mixing, terminal
     on enter
       change the dough mixer to mixing
       phrase mixer-runs
-    end on
-end machine
 
 ## Rye wants twenty minutes between the bowl and the proving room.
 
@@ -244,7 +226,6 @@ define sequence the rye
   20 turns later
     move the tray of rye to the Proving Room
     phrase rye-proved
-end sequence
 
 create the bunch of keys aka keys, len's keys
   a thing, singular of bunches of keys

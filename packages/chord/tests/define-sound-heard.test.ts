@@ -32,7 +32,6 @@ const HEADER = [
   '',
   'before the game starts',
   '  change the player to Ringer',
-  'end before',
   '',
 ].join('\n');
 
@@ -46,7 +45,6 @@ describe('define sound: heard lines (GH #713)', () => {
         'define sound tolling from "audio/toll.ogg"',
         '  heard: The bell tolls, close and enormous.',
         '  heard from afar: A bell tolls somewhere above you.',
-        'end sound',
       ].join('\n'),
     );
     expect(codesOf(result)).toEqual([]);
@@ -61,7 +59,7 @@ describe('define sound: heard lines (GH #713)', () => {
   });
 
   it('a block on a sound with no file states one line', () => {
-    const result = compileWith(['define sound creak', '  heard: A board creaks.', 'end sound'].join('\n'));
+    const result = compileWith(['define sound creak', '  heard: A board creaks.'].join('\n'));
     expect(codesOf(result)).toEqual([]);
     if (!result.ok) throw new Error('expected a clean compile');
     expect(result.ir.sounds).toEqual([{ name: 'creak', heard: 'A board creaks.' }]);
@@ -82,24 +80,25 @@ describe('define sound: heard lines (GH #713)', () => {
 
   it('a repeated line is refused', () => {
     const result = compileWith(
-      ['define sound tolling', '  heard: One.', '  heard: Two.', 'end sound'].join('\n'),
+      ['define sound tolling', '  heard: One.', '  heard: Two.'].join('\n'),
     );
     expect(codesOf(result)).toContain('parse.sound-heard-repeated');
   });
 
   it('a heard line with no text is refused', () => {
-    const result = compileWith(['define sound tolling', '  heard:', 'end sound'].join('\n'));
+    const result = compileWith(['define sound tolling', '  heard:'].join('\n'));
     expect(codesOf(result)).toContain('parse.sound-heard');
   });
 
   it('a line that is not a heard line is refused', () => {
-    const result = compileWith(['define sound tolling', '  loud: yes', 'end sound'].join('\n'));
+    const result = compileWith(['define sound tolling', '  loud: yes'].join('\n'));
     expect(codesOf(result)).toContain('parse.sound-body');
   });
 
-  it('a block with no `end sound` is refused', () => {
-    const result = compileWith(['define sound tolling', '  heard: One.'].join('\n'));
-    expect(codesOf(result)).toContain('parse.sound-end');
+  it('the block ends where its indent does, and `end sound` is refused', () => {
+    expect(codesOf(compileWith(['define sound tolling', '  heard: One.'].join('\n')))).not.toContain('parse.removed-end-line');
+    const result = compileWith('define sound tolling\n  heard: One.\nend sound');
+    expect(codesOf(result)).toContain('parse.removed-end-line');
   });
 });
 
@@ -114,7 +113,6 @@ describe('emit: an event name is one word (GH #713)', () => {
       '',
       '  after the player pulling',
       `    ${emitLine}`,
-      '  end after',
     ].join('\n');
 
   it('the hyphenated name compiles', () => {

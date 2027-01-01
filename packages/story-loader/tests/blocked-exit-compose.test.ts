@@ -54,7 +54,6 @@ create the bell
 
   on the player pushing
     change the story to hunted
-  end on
 
 create the gong
   a thing, singular, scenery
@@ -64,7 +63,6 @@ create the gong
 
   on the player pushing
     change the story to chase
-  end on
 
 create Alex
   a person
@@ -75,23 +73,18 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase north-deflected
   Your stomach turns you back south.
-end phrase
 
 define phrase gates-locked
   The mercenaries have locked the gates.
-end phrase
 
 define phrase yard-roped
   A rope blocks the yard for the market walk.
-end phrase
 
 define phrase yard-shut
   The yard is shut.
-end phrase
 `;
 
 function load() {

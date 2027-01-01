@@ -26,7 +26,6 @@ story
 
   on every turn while noisy and one chance in 7
     phrase loose-spells-heard
-  end on
 
 define condition wordless: not Tibb knows returning
 define condition shelved-spell: it is a loose-spell and it is in the quiet shelf
@@ -58,19 +57,15 @@ define trait loose-spell
 
   on the player taking
     refuse when quiet: spell-asleep
-  end on
 
   after the player putting
     phrase shelf-throws with item = it when it is in the quiet shelf and not its neighbour is in the quiet shelf
     phrase spell-settled with item = it when it is in the quiet shelf and its neighbour is in the quiet shelf and any unshelved-spell
     each shelved-spell
       move the match to the Quiet Bay when not its neighbour is in the quiet shelf
-    end each
     phrase all-five-calm when no unshelved-spell
     award five-shelved when no unshelved-spell
     change the story to quiet when no unshelved-spell
-  end after
-end trait
 
 ## A thing that used to be something else. If somebody is wearing it, the
 ## change closes on them, and they will not hold still for it twice.
@@ -105,8 +100,6 @@ define trait turned
     move its before to the player's location when it is not worn
     move its before to the player when the player has it
     remove it when it is not worn
-  end on
-end trait
 
 ## Pim's accidents land on the nearest small thing.
 
@@ -125,14 +118,11 @@ define trait jinxed
     refuse when it is gluey: pot-as-ever
     change it to gluey
     phrase pot-restored
-  end on
-end trait
 
 ## Nothing the page needs is ever lost by giving it to the wrong person. Only
 ## what the library is owed stays on Madam Threlkeld's side of the desk.
 
 define trait library-debt
-end trait
 
 define trait comes-back
   phrases en-US
@@ -146,8 +136,6 @@ define trait comes-back
     phrase not-due-here with item = it when Madam Threlkeld is here and not (it is a library-debt and Madam Threlkeld has it)
     phrase handed-back with item = it when not Madam Threlkeld is here and not (it is a library-debt and Madam Threlkeld has it)
     move it to the player when not (it is a library-debt and Madam Threlkeld has it)
-  end after
-end trait
 
 define trait courteous
   phrases en-US
@@ -156,8 +144,6 @@ define trait courteous
 
   on the player thanking
     phrase thanked
-  end on
-end trait
 
 define trait pourable
   phrases en-US
@@ -172,11 +158,8 @@ define trait pourable
     change the basin to steaming
     phrase basin-filled
     phrase chair-scrapes when persuaded and Corvin is clinging
-  end on
-end trait
 
 define trait washbowl
-end trait
 
 define action returning
   grammar
@@ -285,18 +268,15 @@ create Madam Threlkeld aka threlkeld, madam, librarian
 
   on the player talking
     phrase threlkeld-hello
-  end on
 
   goal hand-over-the-notice, high
     active when quiet
     give the recall notice to the player
     say threlkeld-sends-you to the player
-  end goal
 
   goal raise-the-fine, high
     active when Steady is home
     say threlkeld-names-the-fine to the player
-  end goal
 
 create the recall notice aka notice
   a thing, singular, readable, comes-back
@@ -305,15 +285,12 @@ create the recall notice aka notice
 
   on the player reading, examining
     phrase notice-text
-  end on
 
   after the player showing for Corvin
     phrase corvin-notice
-  end after
 
   after the player giving for Corvin
     phrase corvin-notice
-  end after
 
 define topics for Madam Threlkeld
   about "steady", "the overdue spell", "overdue":
@@ -339,7 +316,6 @@ define topics for Madam Threlkeld
     phrase threlkeld-rede
   about "berrin", "berrin oake", "bonesetter", "waiting list":
     phrase threlkeld-berrin
-end topics
 
 define manner for Madam Threlkeld
   when noisy:
@@ -347,7 +323,6 @@ define manner for Madam Threlkeld
     beat "She moves the date stamp a quarter of an inch, and then moves it back."
   when quiet:
     beat "She listens to the silence for a moment, as another person might sip tea."
-end manner
 
 create the Returns Room
   a room
@@ -425,7 +400,6 @@ create the Great Reading Room
 
 define phrase reading-room-noise while noisy
   whose shades rattle every time something thumps
-end phrase
 
 create the green lamps aka lamps, green lamp, shades
   a thing, plural, scenery
@@ -468,12 +442,10 @@ create the tabby cat aka index, cat, tabby
 
   on the player talking
     phrase index-hello
-  end on
 
   on the player touching
     award index-scratched
     phrase index-purrs
-  end on
 
 define topics for the tabby cat
   about "key", "gate key", "gate", "iron gate":
@@ -511,14 +483,12 @@ define topics for the tabby cat
     phrase index-daybook
   about "index", "itself", "cat":
     phrase index-itself
-end topics
 
 define exchange looking-or-finding for the tabby cat
   answer "find", "find it", "finding", "i want to find it", "to find it":
     phrase index-key-told
   answer "looking", "look", "looking for it", "i am looking for it", "both":
     phrase index-washes-paw
-end exchange
 
 create the iron gate aka gate
   a door, singular, lockable with the gate key
@@ -533,7 +503,6 @@ create the Quiet Bay
 
 define phrase bay-full while quiet
   with five books standing along it in good order
-end phrase
 
 create the quiet shelf aka shelf, empty shelf
   a supporter, singular of quiet shelves, scenery
@@ -550,7 +519,6 @@ create the shelving card aka card, rules
 
   on the player reading, examining
     phrase card-text
-  end on
 
 create the brick wall aka brick, bricks, plain brick
   a thing, singular, scenery
@@ -600,7 +568,6 @@ create the Bindery
 
 define phrase bindery-goose while Pim is fretful
   and a goose, which is not usual
-end phrase
 
 create the presses aka press, iron screws
   a thing, plural of press, scenery
@@ -636,12 +603,10 @@ create the goose
 
   on the player taking
     refuse goose-will-not
-  end on
 
   after the player returning
     change Pim to settled
     award goose-undone
-  end after
 
   score goose-undone worth 10
 
@@ -672,12 +637,10 @@ create Pim aka apprentice
 
   on the player talking
     phrase pim-hello
-  end on
 
   goal confess, high
     active when the player is in the Bindery and not Pim is settled
     say pim-confesses to the player
-  end goal
 
   on every turn while Pim is fretful and Pim is here and one chance in 3
     select cycling
@@ -689,17 +652,13 @@ create Pim aka apprentice
     or
       change the paste pot to gluey
       phrase pim-sneezes-pot
-    end select
-  end on
 
   on every turn while Pim is settled, once
     change mood to calm
-  end on
 
   after the player thanking
     award pim-thanked
     phrase pim-goes-red
-  end after
 
 define topics for Pim
   about "goose", "loud noise", "noise":
@@ -717,14 +676,12 @@ define topics for Pim
     phrase pim-accidents
   about "index", "cat":
     phrase pim-index
-end topics
 
 define initiative for Pim
   on silence, when Pim is fretful:
     phrase pim-fills-silence
   on silence, when Pim is settled:
     hold their tongue
-end initiative
 
 define manner for Pim
   when Pim is fretful:
@@ -732,7 +689,6 @@ define manner for Pim
     beat "He looks at the goose. The goose looks at him."
   when Pim is settled:
     beat "He trims a corner of leather without looking, and gets it right."
-end manner
 
 create the Spiral Stair
   a room
@@ -781,7 +737,6 @@ create the charter aka parchment, sheet
 
   on the player reading, examining
     phrase charter-text
-  end on
 
 define topics for the charter
   about "fine", "fines", "years", "paying", "payment":
@@ -792,7 +747,6 @@ define topics for the charter
     phrase charter-lending
   about "cat", "index":
     phrase charter-cat
-end topics
 
 create the Cistern Room
   a room
@@ -848,7 +802,6 @@ create the coat aka pocket, pockets, peg
     move the gate key to the player when the coat is heavy
     phrase coat-plain when the coat is turned-out
     change the coat to turned-out
-  end on
 
 create the gate key aka key, black key
   a thing, singular, comes-back
@@ -901,7 +854,6 @@ create the Rede of Returning aka rede, blue book
     change the Rede of Returning to legible when the player is in the Cistern Room
     award returning-learned when the player is in the Cistern Room
     make Tibb know returning when the player is in the Cistern Room
-  end on
 
 ## The town
 
@@ -1003,12 +955,10 @@ create Berrin Oake aka berrin, bonesetter
 
   on the player talking
     phrase berrin-hello
-  end on
 
   after the player thanking
     award berrin-thanked
     phrase berrin-thanked-line
-  end after
 
 define topics for Berrin Oake
   about "steady", "spell", "the overdue spell", "waiting", "waiting list", "slip", "waiting slip", "reservation":
@@ -1023,7 +973,6 @@ define topics for Berrin Oake
     phrase berrin-hand-candid when Berrin Oake is candid
   about "library", "threlkeld", "madam threlkeld":
     phrase berrin-library
-end topics
 
 create the waiting slip aka slip
   a thing, singular, readable, comes-back
@@ -1033,21 +982,18 @@ create the waiting slip aka slip
 
   on the player reading, examining
     phrase slip-text
-  end on
 
   after the player showing for Corvin
     phrase corvin-slip-first when the old chart is rolled
     phrase corvin-slip-last when the old chart is remembered
     change the waiting slip to shown
     award corvin-persuaded when persuaded
-  end after
 
   after the player giving for Corvin
     phrase corvin-slip-first when the old chart is rolled
     phrase corvin-slip-last when the old chart is remembered
     change the waiting slip to shown
     award corvin-persuaded when persuaded
-  end after
 
 create the Map Shop
   a room
@@ -1060,7 +1006,6 @@ create the Map Shop
 
 define phrase table-note while Corvin is clinging
   as if nobody had drawn them
-end phrase
 
 create the maps aka map, walls, lines
   a thing, plural, scenery
@@ -1109,11 +1054,9 @@ create Corvin aka mapmaker
     take off the grey glove
     give the grey glove to the player
     say corvin-asks-the-price to the player
-  end goal
 
   on every turn while Corvin is clinging and Corvin is here and not persuaded and one chance in 3
     phrase corvin-draws
-  end on
 
 define topics for Corvin
   about "steady", "glove", "grey glove", "spell", "the overdue spell", "library", "giving it up", "returning":
@@ -1137,21 +1080,18 @@ define topics for Corvin
     Corvin gives the daybook to the player when Corvin is freed and Corvin has the daybook
   about "paste", "water", "warm water", "basin":
     phrase corvin-paste
-end topics
 
 define greetings for Corvin
   first time:
     phrase corvin-hello
     then asks from-the-library
   on return: phrase corvin-again
-end greetings
 
 define exchange from-the-library for Corvin
   answer "yes", "i am", "library":
     phrase corvin-library-yes
   answer "no", "i am not":
     phrase corvin-library-no
-end exchange
 
 define manner for Corvin
   when Corvin is clinging:
@@ -1159,7 +1099,6 @@ define manner for Corvin
     beat "He takes his eyes off the pen, and it does not matter in the least."
   when Corvin is freed:
     beat "He flexes his fingers, one after another, as if counting them."
-end manner
 
 create the grey glove aka glove
   a thing, singular, wearable, turned with before the Steady, comes-back
@@ -1172,20 +1111,16 @@ create the grey glove aka glove
 
   on the player taking
     refuse when Corvin wears the grey glove: glove-stuck
-  end on
 
   on the player wearing
     refuse glove-not-yours
-  end on
 
   after Corvin giving
     change Corvin to freed
-  end after
 
   after the player returning
     change Steady to rebound when not Corvin wears the grey glove
     award steady-turned when not Corvin wears the grey glove
-  end after
 
   score steady-turned worth 15
 
@@ -1198,13 +1133,11 @@ create Steady aka steady book, spell
 
   on the player reading, examining
     phrase steady-text
-  end on
 
   after the player giving for Madam Threlkeld
     change Steady to home
     award steady-home
     phrase threlkeld-takes-steady
-  end after
 
 create the daybook aka diary, day book
   a thing, singular, readable, comes-back, library-debt
@@ -1214,17 +1147,14 @@ create the daybook aka diary, day book
 
   on the player reading, examining
     phrase daybook-text
-  end on
 
   on the player giving for Madam Threlkeld
     the Steady must be home: nothing-due
-  end on
 
   after the player giving for Madam Threlkeld
     change the daybook to received
     award fine-in-kind
     win fine-paid
-  end after
 
   score fine-in-kind worth 15
 
@@ -1286,21 +1216,18 @@ create the old chart aka chart, roll, harbour chart
 
   on the player reading, examining
     phrase chart-text
-  end on
 
   after the player showing for Corvin
     phrase corvin-chart-first when the waiting slip is folded
     phrase corvin-chart-last when the waiting slip is shown
     change the old chart to remembered
     award corvin-persuaded when persuaded
-  end after
 
   after the player giving for Corvin
     phrase corvin-chart-first when the waiting slip is folded
     phrase corvin-chart-last when the waiting slip is shown
     change the old chart to remembered
     award corvin-persuaded when persuaded
-  end after
 
 create Tibb
   a person, proper
@@ -1318,7 +1245,6 @@ or
   There is a smell of scorching, then a hiss, then a smell of wet wool.
 or
   A bang, a rush of wings, and somebody a long way off says "Shh!"
-end phrase
 
 define phrase corvin-draws, cycling
   Corvin's gloved hand goes back to the table and rules a line. He does not
@@ -1327,7 +1253,6 @@ or
   The grey glove dips the pen, and Corvin goes with it.
 or
   Another perfect line. Corvin looks at it the way you look at a clock.
-end phrase
 
 define phrase threlkeld-hello, stopping
   "You are the page," says Madam Threlkeld. "You are four minutes late. I
@@ -1336,27 +1261,23 @@ define phrase threlkeld-hello, stopping
   spells loose in this building, and you will shelve them."
 or
   "Yes?" says Madam Threlkeld.
-end phrase
 
 define phrase index-hello, stopping
   "I am the index," says the cat. "Ask me about a thing and I will tell you
   where it is."
 or
   "You again," says the index, not unkindly.
-end phrase
 
 define phrase pim-hello, stopping
   "Oh, good, it's you," says Pim. "It isn't Madam, is it? No. Good."
 or
   "Hello again," says Pim.
-end phrase
 
 define phrase berrin-hello, stopping
   "Sit down if it's broken, stand up if it isn't," says Berrin Oake, and
   then sees your badge. "Oh. You're from the library."
 or
   "Still in one piece?" says Berrin Oake.
-end phrase
 
 define phrase pim-confesses, stopping
   "I have to tell somebody," says Pim, all in one breath. "I was only
@@ -1365,7 +1286,6 @@ define phrase pim-confesses, stopping
   back? Isn't there a word?"
 or
   "It's still a goose," says Pim, before you can ask.
-end phrase
 
 define phrases en-US
   notice-text:
@@ -1735,4 +1655,3 @@ define phrases en-US
 
 before the game starts
   change the player to Tibb
-end before

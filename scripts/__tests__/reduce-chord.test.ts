@@ -19,8 +19,10 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
 const chord = createRequire(import.meta.url)(join(REPO, 'packages/chord/dist/index.js'));
 
-/** A story of one room whose bell is rung, with the text it prints. */
-const story = (text: string, more = ''): string => `story
+/** A story of one room whose bell is rung, with the text it prints; `closing` writes it with the old `end` lines. */
+const story = (text: string, { more = '', closing = false } = {}): string => {
+  const closed = (line: string): string => (closing ? `${line}\n` : '');
+  return `story
   title: Bell
   authors:
     Test
@@ -37,20 +39,18 @@ create the bell
 
   on the player pushing
     phrase rung
-  end on
-
+${closed('  end on')}
 create the ringer
   a person, playable
   in the Porch
 
 before the game starts
   change the player to the ringer
-end before
-
+${closed('end before')}
 define phrase rung
   ${text}
-end phrase
-`;
+${closed('end phrase')}`;
+};
 
 describe('the rewrite for end lines', () => {
   it('takes out each line that closes a block, and nothing else', () => {
@@ -113,7 +113,7 @@ describe('the command that rewrites files', () => {
   const inside = 'stories/bell/bell.story';
   const outside = 'branch-stories/secret-letter/bell.story';
   const other = 'stories/other/other.story';
-  const text = story('It rings.');
+  const text = story('It rings.', { closing: true });
   const without = text.split('\n').filter((line) => !/^\s*end (on|before|phrase)$/.test(line)).join('\n');
   const onDisk = (file: string): string => readFileSync(join(root, file), 'utf8');
   const rewrite = (...more: string[]) => spawnSync('node', [SCRIPT, 'rewrite', 'end-lines', '--root', root, ...more], { encoding: 'utf8' });
@@ -204,6 +204,8 @@ describe('the set and the census', () => {
   it('knows what each file is', () => {
     expect(kindOf('a/b.chord')).toBe('chord');
     expect(kindOf('website/src/app/chord/guide/a/content.mdx')).toBe('guide');
+    expect(kindOf('website/src/app/learn/fernhill/a/content.mdx')).toBe('guide');
+    expect(kindOf('website/src/app/playground/examples.ts')).toBe('inline');
     expect(kindOf('stories/a/a.tests/x.json')).toBe('tree');
     expect(kindOf('packages/chord/tests/parser.test.ts')).toBe('inline');
     expect(kindOf('packages/chord/src/parser.ts')).toBeNull();

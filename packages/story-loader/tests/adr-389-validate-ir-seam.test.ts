@@ -37,7 +37,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -91,7 +90,6 @@ create the keeper
   phrases en-US
     gleams:
       It gleams.
-end trait
 
 define action valuing
   grammar
@@ -160,7 +158,6 @@ create the lever
 
   on the player prying
     phrase pried
-  end on
 `;
     expect(() => createStory(compileClean(BASE + OPENING))).not.toThrow();
     const result = compile(BASE + OPENING + CLAUSE);

@@ -319,7 +319,7 @@ export interface SailingRowDecl {
   span: Span;
 }
 
-/** `sailing … end sailing` (ADR-375 D5): the pace by angle off the wind, and the calm row. */
+/** `sailing …` (ADR-375 D5): the pace by angle off the wind, and the calm row. */
 export interface SailingBlockDecl {
   kind: 'sailing-block';
   rows: SailingRowDecl[];
@@ -336,7 +336,7 @@ export interface LandmarkRowDecl {
   span: Span;
 }
 
-/** `landmarks … end landmarks` (ADR-376 D2): the rooms an expanse holds, each at its coordinates. */
+/** `landmarks …` (ADR-376 D2): the rooms an expanse holds, each at its coordinates. */
 export interface LandmarksBlockDecl {
   kind: 'landmarks-block';
   rows: LandmarkRowDecl[];
@@ -351,7 +351,7 @@ export interface PositionRowDecl {
 }
 
 /**
- * `position … end position` (ADR-366 D5a): where a `drive: state` line
+ * `position …` (ADR-366 D5a): where a `drive: state` line
  * vehicle is, read top to bottom; `otherwise` is null when the block lacks
  * its last row (the analyzer reports it).
  */
@@ -375,7 +375,7 @@ export interface PushingRowDecl {
 }
 
 /**
- * `pushing … end pushing` on a pushable thing (ADR-378 D6b): the ways the
+ * `pushing …` on a pushable thing (ADR-378 D6b): the ways the
  * thing may be pushed along, as room pairs the analyzer checks against the
  * map. One block per thing (the parser's gate).
  */
@@ -515,7 +515,7 @@ export interface ClaimDecl {
 }
 
 /**
- * `claims … end claims` (ADR-365 D7): the shared necessary set and the
+ * `claims …` (ADR-365 D7): the shared necessary set and the
  * claims under it. Legal only in the claims fragment the test manifest
  * selects; in a story or an imported fragment it is `analysis.claims-in-story`.
  */
@@ -527,7 +527,7 @@ export interface ClaimsDecl {
 }
 
 /**
- * `before the game starts … end before` (ADR-327 D10) — the one place a
+ * `before the game starts …` (ADR-327 D10) — the one place a
  * story assigns the player role before play begins. Effect statements only:
  * `phrase`/`emit` are an analyzer gate, because the block runs before any
  * turn exists to carry prose (the story header's `prologue:` is that seam).
@@ -565,7 +565,7 @@ export function isOpeningRoutineName(word: string | null | undefined): word is O
 }
 
 /**
- * `when the game starts … end when` (ADR-404 decisions 5 and 6) — the
+ * `when the game starts …` (ADR-404 decisions 5 and 6) — the
  * story's opening, as the routines the engine runs once when a new game
  * begins, in the order written. It holds routine lines and nothing else,
  * and may hold none. At most one per story; the analyzer refuses a second,
@@ -579,7 +579,7 @@ export interface OpeningBlockDecl {
 }
 
 /**
- * `define phrasebook <name> [while <condition>] … end phrasebook`
+ * `define phrasebook <name> [while <condition>] …`
  * (ADR-245/ADR-250 D1): a named, predicated collection of phrase entries.
  * Entries reuse the phrase-override grammar (`<key>[, strategy]:` +
  * `or` variants); an entry-level `while` parses but is an analyzer gate
@@ -615,7 +615,7 @@ export interface ImportDecl {
 }
 
 /**
- * `define topics for <entity> … end topics` (ADR-239 D3 as amended) — the
+ * `define topics for <entity> …` (ADR-239 D3 as amended) — the
  * entity's declared table of ask/tell topics + responses: a closed,
  * compile-visible set (D4 — lookup, never fuzzy). One block per entity
  * (duplicate = analyzer error); any number of `about` rows.
@@ -645,7 +645,7 @@ export interface TopicRow {
 }
 
 /**
- * `define manner for <entity> … end manner` (ADR-320 D5, vocabulary frozen
+ * `define manner for <entity> …` (ADR-320 D5, vocabulary frozen
  * 2026-08-17) — the character's declared delivery layer: state-conditioned
  * rows of ambient beats and voice markers that color any phrase the
  * character delivers which lacks a more specific authored variant. One
@@ -677,7 +677,7 @@ export type MannerLine =
   | { kind: 'voice'; word: string; span: Span };
 
 /**
- * `define greetings for <entity> … end greetings` (ADR-320 D4, spelling
+ * `define greetings for <entity> …` (ADR-320 D4, spelling
  * frozen 2026-08-17) — the scene boundary block: rows selected by the
  * boundary moment (first meeting, return, exit) refined by the frozen
  * absence words (`again so soon` / `after a while` / `after days`) and
@@ -727,7 +727,7 @@ export type GreetingHead =
 export type StrengthWord = 'passive' | 'assertive' | 'blocking';
 
 /**
- * `define exchange <key> for <entity>[, <strength>] … end exchange`
+ * `define exchange <key> for <entity>[, <strength>] …`
  * (ADR-320 D4, vocabulary frozen 2026-08-17) — a named exchange point:
  * the response set that overlays the owner's topic table while open. The
  * block holds responses only — the opening line lives in the calling row
@@ -774,7 +774,7 @@ export type ExchangeHead =
   | { kind: 'silence'; span: Span };
 
 /**
- * `define conversation <key> for <entity>[, <strength>] … end conversation`
+ * `define conversation <key> for <entity>[, <strength>] …`
  * (ADR-320 D14, vocabulary frozen 2026-08-17) — a conversation thread: an
  * author-scripted subject the owner carries beat by beat to a defined
  * conclusion, across as many sittings as it takes. Person-kind owners;
@@ -824,7 +824,7 @@ export interface ConversationBeat {
 }
 
 /**
- * `define initiative for <entity> … end initiative` (ADR-320 D7,
+ * `define initiative for <entity> …` (ADR-320 D7,
  * vocabulary frozen 2026-08-17) — authored occasion rows that force or
  * suppress a seizure. A row firing forces the moment
  * (most-specific-wins over disposition); a `hold their tongue` body
@@ -902,7 +902,7 @@ export interface ChannelRecordMember {
 }
 
 /**
- * `define channel <name> … end channel` (ADR-216; spelling A ratified by
+ * `define channel <name> …` (ADR-216; spelling A ratified by
  * David 2026-07-18; ADR-253 replaced `take`/`from event` with `return …
  * from <event>`) — a declarative data projection: a `return` construct, a
  * mode, and an optional capability gate, producing a value from the turn's
@@ -931,7 +931,7 @@ export interface PronounsDecl {
 }
 
 /**
- * `define pronouns <name> … end pronouns` (ADR-242 D7, ruled Q-1) — a
+ * `define pronouns <name> …` (ADR-242 D7, ruled Q-1) — a
  * named pronoun set as a block with five named rows (`subject`, `object`,
  * `possessive`, `possessive-pronoun`, `reflexive`), each `<case> <form>`.
  * Row completeness, duplicates, and standard-word shadowing are the
@@ -1066,13 +1066,13 @@ export interface CreateDecl {
    * order. Which a block may carry is the analyzer's gate.
    */
   vehicleLines: VehicleLine[];
-  /** The `position … end position` block (ADR-366 D5a), or null. */
+  /** The `position …` block (ADR-366 D5a), or null. */
   positionBlock: PositionBlockDecl | null;
-  /** The `pushing … end pushing` block (ADR-378 D6b), or null. */
+  /** The `pushing …` block (ADR-378 D6b), or null. */
   pushingBlock: PushingBlockDecl | null;
-  /** The `landmarks … end landmarks` block (ADR-376 D2), or null. */
+  /** The `landmarks …` block (ADR-376 D2), or null. */
   landmarksBlock: LandmarksBlockDecl | null;
-  /** `sailing … end sailing` on a vehicle (ADR-375 D5), or null. */
+  /** `sailing …` on a vehicle (ADR-375 D5), or null. */
   sailingBlock: SailingBlockDecl | null;
   /** First bare indented paragraph. */
   description: TextValue | null;
@@ -1102,9 +1102,9 @@ export interface CreateDecl {
   thinks: ThinksDecl[];
   /** `spreads …` propagation lines (ADR-310 D10) — at most one is legal (analyzer gate). */
   spreads: SpreadsDecl[];
-  /** `goal <name>, <priority> … end goal` blocks (ADR-310 D8). */
+  /** `goal <name>, <priority> …` blocks (ADR-310 D8). */
   goals: GoalDecl[];
-  /** `influence <name>, <mode>, <range> … end influence` blocks (ADR-310 D9). */
+  /** `influence <name>, <mode>, <range> …` blocks (ADR-310 D9). */
   influences: InfluenceDecl[];
   /** `resists <influence>[, except from <ref>]` lines (ADR-310 D9). */
   resists: ResistsDecl[];
@@ -1343,7 +1343,7 @@ export interface ThinksDecl {
 }
 
 /**
- * `define fact <name> … end fact` (ADR-310 D14): the closed value set that
+ * `define fact <name> …` (ADR-310 D14): the closed value set that
  * makes valued belief checkable. Body lines list values — entity names or
  * bare words (`nobody`) — additive across lines.
  */
@@ -1379,7 +1379,7 @@ export interface DefinePersonality {
 }
 
 /**
- * `define code <name> … end code` (ADR-318 D4): a named principle bundle.
+ * `define code <name> …` (ADR-318 D4): a named principle bundle.
  * Body lines are `never …` and obligation lines; `code <name>` on a create
  * block unions the bundle with the block's bare lines. Codes flatten at
  * compile time — they never reach the wire.
@@ -1406,7 +1406,7 @@ export interface DefineWitnessedTopic {
 }
 
 /**
- * `define honor <name> … end honor` (ADR-318 D7): a named selective
+ * `define honor <name> …` (ADR-318 D7): a named selective
  * face-act bundle — one face-act per body line, raw words (resolution is
  * the analyzer's gate). The ladder rung above `honor before <scope>`.
  */
@@ -1418,7 +1418,7 @@ export interface DefineHonor {
 }
 
 /**
- * `define temperament <name> … end temperament` (ADR-318 D3): a named
+ * `define temperament <name> …` (ADR-318 D3): a named
  * force ordering. Body lines are `<force> over <force>` pairs; force
  * resolution is the analyzer's gate.
  */
@@ -1430,7 +1430,7 @@ export interface DefineTemperament {
 }
 
 /**
- * `define profile <name> … end profile` (ADR-310 D4): a named cognitive
+ * `define profile <name> …` (ADR-310 D4): a named cognitive
  * profile. Body rows are `<dimension> <value>`; unstated dimensions
  * inherit from `clear-headed` at compile time (a profile is always
  * complete). Word resolution is the analyzer's gate.
@@ -1696,7 +1696,7 @@ export interface PhraseOverride {
 }
 
 /**
- * `on|after … end on|end after` behavior clause — inside a create block or a
+ * `on|after …` behavior clause — inside a create block or a
  * `define trait`. Header forms (ADR-327 D1 heads; ownership package D3/D5):
  *   `on <actor> <action> [, before <trait> | , after <trait>] [, once]`
  *   `after <actor> <action> [while <condition>] [, once]`   → reaction (D3)
@@ -1789,7 +1789,7 @@ export interface ClaimsTagDecl {
   span: Span;
 }
 
-/** `define phrase <key>[, <strategy>|, verbatim][, claims <fact> is <value>] [while <condition>] … end phrase`. */
+/** `define phrase <key>[, <strategy>|, verbatim][, claims <fact> is <value>] [while <condition>] …`. */
 export interface DefinePhrase {
   kind: 'define-phrase';
   key: string;
@@ -1821,7 +1821,7 @@ export interface DefinePhrases {
 }
 
 /**
- * `override message <alias> [, strategy] [while <cond>] … end override` (ADR-255
+ * `override message <alias> [, strategy] [while <cond>] …` (ADR-255
  * D1): override a standard-action message story-wide via a curated kebab alias.
  * Body is the full `define phrase` body (strategy/variants/verbatim/condition),
  * read by the same reader so the two never drift; the alias — never a dotted
@@ -1940,7 +1940,7 @@ export interface MediaStmt {
 // Phase B declarations (design.md §2.2/§2.3/§2.5/§3.4)
 // --------------------------------------------------------------------------
 
-/** `define trait <name> … end trait` — data, states, phrases, behavior clauses. */
+/** `define trait <name> …` — data, states, phrases, behavior clauses. */
 export interface DefineTrait {
   kind: 'define-trait';
   name: string;
@@ -2148,7 +2148,7 @@ export interface ActionRefusal {
 // and story-owned schedules.
 
 /**
- * `define machine <name> … end machine` — the ADR-119 depth, core
+ * `define machine <name> …` — the ADR-119 depth, core
  * vocabulary with no `use` line (ADR-377; spelling A ratified by David
  * 2026-07-18 under ADR-215).
  * Role lines bind names to entities; `starts <state>`; one `state` block
@@ -2209,7 +2209,7 @@ export interface MachineTransition {
 }
 
 /**
- * `define timer <name> [for <owner>] … end timer` (ADR-325 D3a) — a timer
+ * `define timer <name> [for <owner>] …` (ADR-325 D3a) — a timer
  * counts turns by name: once started it steps through `states` one per
  * turn and ends in the built-in `expired`. `owner` null = the story's.
  */
@@ -2237,7 +2237,7 @@ export interface ChapterRowDecl {
   span: Span;
 }
 
-/** `define chapters … end chapters` (ADR-330 D1) — admitted only under `use chapters` (analyzer gate). */
+/** `define chapters …` (ADR-330 D1) — admitted only under `use chapters` (analyzer gate). */
 export interface DefineChapters {
   kind: 'define-chapters';
   rows: ChapterRowDecl[];
@@ -2245,7 +2245,7 @@ export interface DefineChapters {
 }
 
 /**
- * `define browser classes … end classes` (ADR-414 D3): the story's own
+ * `define browser classes …` (ADR-414 D3): the story's own
  * bracket names, one to a line. Each line is kept whole, unlexed, so the
  * analyzer can report any spelling as written; the rules a name must keep
  * (and "one block per story") are the analyzer's.
@@ -2277,7 +2277,7 @@ export interface TimerStateDecl {
 }
 
 /**
- * `when <timer> expires [, while <cond>] … end when` (ADR-325 D3e) — the
+ * `when <timer> expires [, while <cond>] …` (ADR-325 D3e) — the
  * expiry clause head on the owner's block. `timer` is a bare name (the
  * block owner's, then the story's) or a possessive (`the player's waiting`).
  */
@@ -2297,7 +2297,7 @@ export interface LandingDecl {
 }
 
 /**
- * `when <entity> moves [, while <cond>] … end when` (ADR-325 D3h) — an
+ * `when <entity> moves [, while <cond>] …` (ADR-325 D3h) — an
  * event clause head on any entity block, riding the actor-moved event the
  * `going` action emits. Fires on the COMPLETED move only; a refusal belongs
  * on the mover's own `on going`. `it` inside the body is the clause owner.
@@ -2311,7 +2311,7 @@ export interface MoveClause {
   span: Span;
 }
 
-/** `define sequence <name> … end sequence` — timeline of chained steps. */
+/** `define sequence <name> …` — timeline of chained steps. */
 export interface DefineSequence {
   kind: 'define-sequence';
   /** Sequence name words (`closing time`). */
@@ -2446,7 +2446,7 @@ export interface HoldTongueStmt {
 }
 
 /**
- * `each <condition-name> … end each` — body-position iteration block
+ * `each <condition-name> …` — body-position iteration block
  * (ratchet E3, 2026-07-12). Hosts: `on`/`after` clause bodies, action
  * bodies, trait clause bodies, sequence steps — never top-level (given 9).
  * Inside the body `the match` is the iterated entity; `it` keeps meaning
@@ -2827,7 +2827,7 @@ export interface KillStmt {
   span: Span;
 }
 
-/** `select on <value> / when <state> … end select` */
+/** `select on <value> / when <state> …` */
 export interface SelectOnStmt {
   kind: 'select-on';
   subject: ValueExpr;
@@ -2842,7 +2842,7 @@ export interface SelectArm {
   span: Span;
 }
 
-/** `select <strategy> … or … end select` */
+/** `select <strategy> … or …` */
 export interface SelectStrategyStmt {
   kind: 'select-strategy';
   strategy: string;

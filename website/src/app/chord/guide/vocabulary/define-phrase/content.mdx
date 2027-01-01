@@ -11,7 +11,6 @@ or
   SQUAWK! Pretty bird! Pretty bird!
 or
   Pieces of eight! Pieces of eight!
-end phrase
 ```
 
 Each variant is a prose block, the *only*
@@ -31,7 +30,6 @@ define phrase turned, cycling
   You turn {the thing} over.
 or
   You turn {the thing} back.
-end phrase
 ```
 
 A phrase written with `or` and no strategy is `cycling`. A variant that
@@ -43,7 +41,6 @@ define phrase cat-notice, stopping
   The cat opens one eye.
 or
   nothing
-end phrase
 ```
 
 Two places speak a phrase with nothing to fill a marker in: a thing's
@@ -65,7 +62,6 @@ define phrase keeper-note, cycling while the zookeeper is here
   where a keeper is refilling the feeders
 or
   where a keeper is chalking today's talks on a board
-end phrase
 ```
 
 Fragments spliced into prose are written *bare*, with no leading separator
@@ -83,7 +79,6 @@ define phrase plaque-text, verbatim
   MACAWS OF THE AMERICAS
     donated by the Willowbrook Trust
   Please do not tap the glass
-end phrase
 ```
 
 A `verbatim` phrase can be spoken by a `phrase` statement but cannot
@@ -106,7 +101,6 @@ whole story and every time it prints (ADR-255):
 ```chord
 override message taking-fixed-in-place
   It will not budge, and neither will anything else bolted to this place.
-end override
 ```
 
 Now every fixed-in-place refusal in the story speaks this line instead
@@ -136,7 +130,6 @@ which is not required, so both "Got it." and this are good overrides of it:
 ```chord
 override message taking-taken
   {You} {take} {the item}, and it is heavier than it looks.
-end override
 ```
 
 `examining-examined` is given `description` and `detail`, and both are
@@ -146,7 +139,6 @@ they asked for:
 ```chord
 override message examining-examined
   You look closely. {verbatim:description}{slot:detail}
-end override
 ```
 
 How a variable is written depends on what it holds:

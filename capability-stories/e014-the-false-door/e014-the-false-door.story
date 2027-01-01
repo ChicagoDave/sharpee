@@ -28,20 +28,16 @@ story
     remove the offering bread when not watcher-in-the-way
     remove the taken loaves when not watcher-in-the-way
     move the crumbs to the Offering Chamber when not watcher-in-the-way
-  end when
 
   on every turn while dusk and hor-finds-you
     phrase hor-catches-you
     move the player to the Forecourt
-  end on
 
   on every turn while the player is in the Weaving Shed and one chance in 3
     phrase loom-sounds
-  end on
 
   on every turn while outdoors and one chance in 4
     phrase wind-sounds
-  end on
 
 define condition outdoors: the player is in the Boundary or the player is in the Causeway or the player is in the High Desert
 
@@ -58,7 +54,6 @@ define timer small-hours
     Something small runs along the foot of a wall and stops.
   scraping
     Stone moves on stone in the offering chamber, slowly, by somebody who has oiled it.
-end timer
 
 ## What happens by itself when the light changes.
 
@@ -66,12 +61,10 @@ define sequence the carver
   when the story becomes dusk
     phrase tapping
       Under your feet, for a moment, there is a sound like a beetle in a beam. Tick, tick, tick.
-end sequence
 
 define sequence the nightfall
   when the story becomes night
     phrase night-falls
-end sequence
 
 define sequence the morning
   when the story becomes dawn
@@ -80,30 +73,24 @@ define sequence the morning
   3 turns later
     phrase bakers-smoke
       There is a smell of baking on the air. Down in the Black Land they have lit the ovens, as they do every day.
-end sequence
 
 override message taking-fixed-in-place
   {capitalize the item} was here before you, and will be here after you.
-end override
 
 ## Time of day. It moves when something is done: the offering brings the dusk,
 ## Hor's round brings the night, and a name spoken aloud brings the dawn.
 
 define phrase sky-afternoon while afternoon
   The sun is well over to the west, and the light is thick and yellow
-end phrase
 
 define phrase sky-dusk while dusk
   The sun has gone behind the high desert, and the whole west is the red of a cut fig
-end phrase
 
 define phrase sky-night while night
   It is night. The stars are out in their thousands, and the sand is grey under them
-end phrase
 
 define phrase sky-dawn while dawn
   A line of light lies along the eastern bank, and the first birds are quarrelling in the reeds
-end phrase
 
 create the Black Land
   a region
@@ -200,22 +187,18 @@ create the offering bread aka bread, loaf
 
   on the player taking
     refuse when the offering table is accepted: already-given
-  end on
 
   on the player putting the offering table
     refuse when Merit is dusty: dirty-hands
-  end on
 
   after the player putting the offering table
     phrase bread-too-soon when the offering table is bare
     move the offering bread to the player when the offering table is bare
     phrase bread-set-down when the offering table is censed
     change the offering table to fed when the offering table is censed
-  end after
 
   on the player eating
     refuse not-your-bread
-  end on
 
 create the beer jar aka beer, jar
   a thing, singular, pourable
@@ -225,7 +208,6 @@ create the beer jar aka beer, jar
 
   on the player putting the offering table
     refuse beer-is-poured
-  end on
 
 create the other jars aka jars, stands, moulds
   a thing, plural, scenery
@@ -303,8 +285,6 @@ create the ancestor bust aka nose, stone head, head, bust, shrine, grandfather
       phrase bust-first
     or
       phrase bust-after
-    end select
-  end on
 
 create the mats and table aka mats, mat, low table, table, curtain
   a thing, plural of mat and table, scenery
@@ -352,11 +332,9 @@ create the censer aka incense, burner, smoke
     refuse when Merit is dusty: dirty-hands
     phrase smoke-rises when not night
     phrase smoke-is-pulled when night
-  end on
 
   after the player lighting
     change the offering table to censed when the offering table is bare
-  end after
 
 create the reed pen aka pen
   a thing, singular
@@ -376,7 +354,6 @@ create the clothes chest aka chest
 
   on the player opening
     the clothes chest must be released: chest-bound
-  end on
 
 create the leopard skin aka skin, leopard, leopardskin
   a thing, singular, wearable
@@ -564,7 +541,6 @@ create the false door aka lintel, jamb, jambs, frame, opening, door, stone door,
 
   on the player pushing, pulling, opening, entering
     refuse door-is-stone
-  end on
 
 create the offering table aka table
   a supporter, singular, scenery
@@ -583,7 +559,6 @@ create the strange ring aka ring, name ring, loop
   on the player examining, reading
     phrase ring-unread when the strange ring is unread
     phrase ring-known when the strange ring is known
-  end on
 
 create the small names aka names, signs, name
   a thing, plural, scenery, readable
@@ -593,7 +568,6 @@ create the small names aka names, signs, name
     phrase six-names when afternoon
     phrase seven-names when dusk
     phrase eight-names when night or dawn
-  end on
 
 create the taken loaves aka loaves, tia's loaves, extra loaves
   a thing, plural of taken loaf, scenery
@@ -633,7 +607,6 @@ create the sliding block aka block
     refuse when the west wall is parted: block-is-back
     change the west wall to parted
     phrase block-slides
-  end on
 
 create the Statue Cellar
   a room, dark
@@ -722,15 +695,12 @@ create Hor aka guard
 
   on every turn while Hor is asleep and the player is in the Guard Hut and one chance in 2
     phrase hor-snores
-  end on
 
   when Hor moves, while Hor is in the Statue Niche and the player is in the Statue Niche and not Hor can see the player
     phrase hor-goes-by
-  end when
 
   when Hor moves, while Hor is in the Forecourt and the player is in the Forecourt
     phrase hor-crosses
-  end when
 
   when round expires
     restart round when not lying-low
@@ -739,7 +709,6 @@ create Hor aka guard
     change Hor to asleep when lying-low
     award unseen when lying-low
     start small-hours when lying-low
-  end when
 
 ## Nobody is hidden except behind the statue, whatever they did before.
 
@@ -770,7 +739,6 @@ define timer round for Hor
     Hor goes east when Hor's round is leaving
     Hor goes east when Hor's round is crossing-the-court
     Hor goes north when Hor's round is going-home
-end timer
 
 define condition lying-low: the player is in the Statue Niche
 
@@ -788,7 +756,6 @@ define conversation the-long-watch for Hor
     then asks hear-more
   conclusion:
     phrase hor-watch-last
-end conversation
 
 define exchange hear-more for Hor, passive
   answer "yes", "aye", "go on":
@@ -796,14 +763,12 @@ define exchange hear-more for Hor, passive
   answer "no", "nay":
     phrase hor-nods-off
     change Hor to asleep
-end exchange
 
 define initiative for Hor
   on silence, when Hor is awake:
     phrase hor-wanders
   when the subject changes, when Hor is awake:
     phrase hor-changes-back
-end initiative
 
 define topics for Hor
   about "the names", "the door", "the false door":
@@ -819,7 +784,6 @@ define topics for Hor
     phrase hor-asleep-reply when Hor is asleep
     phrase hor-on-nothing when Hor is awake and not has-met-him
     lose door-is-mortared when Hor is awake and has-met-him
-end topics
 
 create Ankhu aka father, priest
   a person, proper, devout, honest
@@ -835,19 +799,15 @@ create Ankhu aka father, priest
   goal go-to-the-door, critical
     active when dawn
     move to the Offering Chamber
-  end goal
 
   when Ankhu moves, while Ankhu is in the Offering Chamber and the player is in the Offering Chamber
     phrase ankhu-arrives
-  end when
 
   on the player showing, giving
     phrase ankhu-cannot-see
-  end on
 
 define fact the list-of-names
   unchanged, changed
-end fact
 
 define topics for Ankhu
   about "the offering", "offerings", "the form", "the order":
@@ -874,7 +834,6 @@ define topics for Ankhu
   about "hor", "the guard": phrase ankhu-on-hor
   about "khenu": phrase ankhu-on-khenu
   about "the stranger", "the man", "iru", "the slot": phrase ankhu-on-stranger
-end topics
 
 define condition king-is-named: the strange ring is known
 
@@ -893,7 +852,6 @@ define exchange has-it-changed for Ankhu, assertive
     phrase ankhu-is-soothed
   on leaving:
     phrase ankhu-calls-after
-end exchange
 
 create Tia aka weaver
   a person, proper, very honest, generous
@@ -919,7 +877,6 @@ create the woven band aka band, belt
   on the player asking_for
     phrase tia-keeps-band when Tia is not unburdened
     phrase tia-gave-band when Tia is unburdened
-  end on
 
 define topics for Tia
   about "bread", "loaves", "the offerings", "the food":
@@ -943,7 +900,6 @@ define topics for Tia
   about "the cloth", "weaving", "the loom", "the hanging": phrase tia-on-cloth
   about "ankhu", "father", "my father": phrase tia-on-ankhu
   about "hor", "the guard": phrase tia-on-hor
-end topics
 
 define manner for Tia
   when Tia is cheery:
@@ -951,7 +907,6 @@ define manner for Tia
   when Tia is fretting:
     beat "She looks at the door before she looks at you."
     beat "She has lost count of her threads, and begins again."
-end manner
 
 create the stranger aka man, old man
   a person, stubborn
@@ -968,17 +923,14 @@ create the stranger aka man, old man
   goal go-to-the-door, critical
     active when the stranger is called
     move to the Offering Chamber
-  end goal
 
   when the stranger moves, while the player is in the Offering Chamber and the stranger is in the Offering Chamber
     phrase stranger-comes-out
-  end when
 
   on the player talking
     the player must wear the leopard skin: stranger-turns-away
     change the stranger to met when the stranger is aloof
     phrase stranger-title
-  end on
 
 define phrase stranger-title, cycling
   "I am the Overseer of Nothing," he says.
@@ -988,7 +940,6 @@ or
   "I am the Keeper of the Secret of the Wall."
 or
   "I am He Who Is Over the Bread at Evening."
-end phrase
 
 define topics for the stranger
   about "himself", "his name", "name", "the stranger":
@@ -1019,7 +970,6 @@ define topics for the stranger
   about "meru", "khui", "ipi", "heti", "nefu", "djau", "sebi", "tjeti", "khenu", "hor":
     phrase stranger-turns-away when not robed
     phrase stranger-not-him when robed
-end topics
 
 define condition robed: the player wears the leopard skin
 
@@ -1040,21 +990,17 @@ define exchange who-sends-you for the stranger, passive
   answer "tia":
     phrase stranger-on-tia when robed
     phrase stranger-turns-away when not robed
-end exchange
 
 define manner for the stranger
   when robed and not is-called:
     beat "He says it to the wall, in the voice of a man reading an inscription."
     beat "He inclines his head by the width of a finger."
-end manner
 
 define trait sleeper
   on the player waking
     refuse when Hor is awake: hor-is-up
     change Hor to awake
     phrase hor-wakes
-  end on
-end trait
 
 define action waking
   grammar
@@ -1098,7 +1044,6 @@ create Merit
 ## A ring can be compared with the drawing. Only the quay stela has the same signs.
 
 define trait sketch
-end trait
 
 define trait ring-of-hotepib
   on the player comparing
@@ -1106,23 +1051,17 @@ define trait ring-of-hotepib
     change the strange ring to known
     award ring-read
     phrase rings-match
-  end on
-end trait
 
 define trait ring-of-khaka
   on the player comparing
     the limestone flake must be drawn: flake-is-blank
     phrase rings-differ
-  end on
-end trait
 
 define trait drawable
   on the player drawing
     change the limestone flake to drawn
     change Merit to dusty
     phrase ring-drawn
-  end on
-end trait
 
 define trait draughty
   on the player examining, searching
@@ -1133,7 +1072,6 @@ define trait draughty
     move the sliding block to the Offering Chamber when smoke-leans
     award slot-found when smoke-leans
     change the west wall to cracked when smoke-leans
-  end on
 
   on the player censing
     phrase smoke-shows-slot when smoke-leans
@@ -1142,8 +1080,6 @@ define trait draughty
     move the sliding block to the Offering Chamber when smoke-leans
     award slot-found when smoke-leans
     change the west wall to cracked when smoke-leans
-  end on
-end trait
 
 define trait pourable
   on the player pouring
@@ -1153,8 +1089,6 @@ define trait pourable
     phrase beer-too-soon when the offering table is bare or the offering table is censed
     phrase beer-poured when the offering table is fed
     change the offering table to watered when the offering table is fed
-  end on
-end trait
 
 define action drawing
   grammar
@@ -1217,15 +1151,12 @@ define action reciting
 
 define phrase loaves-there while the taken loaves is in the Offering Chamber
   Three extra loaves have been left under the table, wrapped in a cloth.
-end phrase
 
 define phrase bread-gone while the crumbs is in the Offering Chamber
   The bread is gone. White crumbs lie on the floor.
-end phrase
 
 define phrase way-open while the west wall is parted
   Behind the hanging, a low black gap leads west.
-end phrase
 
 define phrase loom-sounds, cycling
   The loom knocks twice and is quiet.
@@ -1233,7 +1164,6 @@ or
   A spindle drops and rolls.
 or
   Thread hisses through the warp.
-end phrase
 
 define phrase wind-sounds, cycling
   The wind picks up a handful of sand, and puts it down again.
@@ -1241,7 +1171,6 @@ or
   A kite calls, very high.
 or
   Something ticks in the rocks as they change heat.
-end phrase
 
 define phrases en-US
   not-your-bread:
@@ -1487,4 +1416,3 @@ define phrases en-US
 
 before the game starts
   change the player to Merit
-end before

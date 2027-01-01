@@ -15,7 +15,6 @@ define condition idle-neighbor: it is idle
 
 define trait inked
   states: dry, wet
-end trait
 
 create the Press Room
   a room
@@ -81,8 +80,6 @@ create the lever
   on the player touching
     each idle-neighbor
       change the match to wet
-    end each
-  end on
 
 create the bell
   a thing, singular, scenery
@@ -92,7 +89,6 @@ create the bell
 
   on the player touching
     win
-  end on
 
 create Cara
   a person, proper
@@ -120,7 +116,6 @@ create Vey
 
   goal name-the-price, high
     say vey-names-price to Orrin
-  end goal
 
 create Orrin
   a person, proper
@@ -137,21 +132,17 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase vey-names-price
   "Forty a ream," says Vey.
-end phrase
 
 override message taking-taken
   Yours now.
-end override
 
 override message waiting-time-passes, cycling
   Tick.
 or
   Tock.
-end override
 
 override messages en-US
   dropping-dropped:

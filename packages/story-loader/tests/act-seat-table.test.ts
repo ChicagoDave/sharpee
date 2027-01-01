@@ -66,7 +66,6 @@ create Teisha
 
   on every turn
     ${act}
-  end on
 
 create Alex
   a person
@@ -77,7 +76,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('an acting statement seats each slot by the action seat table', () => {

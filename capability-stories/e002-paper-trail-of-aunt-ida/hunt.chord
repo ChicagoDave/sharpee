@@ -4,8 +4,6 @@
 define trait hunters-own
   on the player giving
     refuse not-for-me
-  end on
-end trait
 
 ## The rhyme cards. A card may be pinned only when its reader has learned
 ## what it is talking about, and only under the frame it belongs to.
@@ -17,7 +15,6 @@ define trait rhyme
 
   on the player taking
     refuse when it is pinned: card-stays-pinned
-  end on
 
   on the player pinning
     refuse when it is pinned: card-stays-pinned
@@ -26,8 +23,6 @@ define trait rhyme
     change it to pinned
     move it to the Portrait Passage
     phrase clip-closes with card = it
-  end on
-end trait
 
 define condition loose-rhyme: it is a rhyme and it is not pinned
 
@@ -57,11 +52,9 @@ create the white card aka card, white rhyme
 
   on every turn while the player has the white card
     award found
-  end on
 
   after the player pinning
     award placed
-  end after
 
 create the red card aka card, red rhyme
   a thing, singular, hunters-own, rhyme with portrait the oak frame
@@ -77,11 +70,9 @@ create the red card aka card, red rhyme
 
   on every turn while the player has the red card
     award found
-  end on
 
   after the player pinning
     award placed
-  end after
 
 create the green card aka card, green rhyme
   a thing, singular, hunters-own, rhyme with portrait the black frame
@@ -96,11 +87,9 @@ create the green card aka card, green rhyme
 
   on every turn while the player has the green card
     award found
-  end on
 
   after the player pinning
     award placed
-  end after
 
 create the yellow card aka card, yellow rhyme
   a thing, singular, hunters-own, rhyme with portrait the brass frame
@@ -115,11 +104,9 @@ create the yellow card aka card, yellow rhyme
 
   on every turn while the player has the yellow card
     award found
-  end on
 
   after the player pinning
     award placed
-  end after
 
 create the grey card aka card, gray card, grey rhyme
   a thing, singular, hunters-own, rhyme with portrait the looking-glass
@@ -135,11 +122,9 @@ create the grey card aka card, gray card, grey rhyme
 
   on every turn while the player has the grey card
     award found
-  end on
 
   after the player pinning
     award placed
-  end after
 
 ## The frames.
 
@@ -185,7 +170,6 @@ create the looking-glass aka mirror, little mirror, looking glass, fifth frame
       phrase glass-second
     third time
       phrase glass-third
-  end after
 
 create the brass clips aka clips, clip, frames
   a thing, plural, scenery
@@ -204,7 +188,6 @@ create the envelope
   after the player opening
     phrase envelope-opens
     change the story to hunting when gathered
-  end after
 
 create the letter aka rules of the game, Ida's letter
   a thing, singular, hunters-own
@@ -235,12 +218,10 @@ create the bronze gong aka gong
     change the white door to unlocked when rung-truly
     change the bronze gong to answered when rung-truly
     set the gong's strokes to 0
-  end when
 
 define condition rung-truly: the gong's strokes is 4 and the bronze gong is waiting
 
 define timer hush for the bronze gong
-end timer
 
 define trait ringable
   on the player ringing, attacking
@@ -251,8 +232,6 @@ define trait ringable
     phrase stroke-three when the gong's strokes is 3
     phrase stroke-four when the gong's strokes is 4
     phrase stroke-more when the gong's strokes is more than 4
-  end on
-end trait
 
 define action ringing
   grammar
@@ -294,7 +273,6 @@ create the medal board aka board, medals, baize, baize board
 
   on the player touching, pushing, pulling
     refuse when Bertram is in the Parlour: wrist-slapped
-  end on
 
 create the little medal aka medal, smallest medal, key, small key, brass key, ribbon
   a thing, singular, hunters-own
@@ -305,7 +283,6 @@ create the little medal aka medal, smallest medal, key, small key, brass key, ri
 
   on the player taking
     refuse when Bertram is in the Parlour: wrist-slapped
-  end on
 
 create the cabin trunk aka trunk
   a container, singular, scenery, openable, lockable with the little medal, starts locked
@@ -326,7 +303,6 @@ create the receipts aka receipt, bundle, doctor's receipts
   after the player examining
     change the receipts to read when the receipts is folded
     change the red card to understood when the red card is puzzling
-  end after
 
 ## The Lookout board and the trimmer.
 
@@ -339,7 +315,6 @@ create the loose board aka board, boards, floorboard, floor
 
   on the player opening
     the loose board must be pointed-out: forty-boards
-  end on
 
   phrase detail while the loose board is pointed-out:
     The third from the window has no nails in it.
@@ -359,7 +334,6 @@ create the wick trimmer aka trimmer, scissors, brass scissors
     award light-kept
     move the green card to the player
     phrase silas-remembers
-  end on
 
   on the player giving to Great-Uncle Silas
     refuse when Great-Uncle Silas is napping: silas-snores
@@ -368,7 +342,6 @@ create the wick trimmer aka trimmer, scissors, brass scissors
     award light-kept
     move the green card to the player
     phrase silas-remembers
-  end on
 
 ## Everything written in this house can be read by looking at it, and a
 ## snapshot is turned over to see the back.
@@ -394,7 +367,6 @@ create the Lisbon snapshot aka snapshot, Lisbon photograph
 
   on the player turning
     phrase lisbon-back
-  end on
 
 create the pier snapshot aka snapshot, pier photograph
   a thing, singular, hunters-own
@@ -405,7 +377,6 @@ create the pier snapshot aka snapshot, pier photograph
 
   on the player turning
     phrase pier-back
-  end on
 
 create the camel snapshot aka snapshot, camel photograph
   a thing, singular, hunters-own
@@ -415,7 +386,6 @@ create the camel snapshot aka snapshot, camel photograph
 
   on the player turning
     phrase camel-back
-  end on
 
 create the beach snapshot aka snapshot, beach photograph
   a thing, singular, hunters-own
@@ -427,7 +397,6 @@ create the beach snapshot aka snapshot, beach photograph
 
   on the player turning
     phrase beach-back
-  end on
 
 create the hatbox aka box, label
   a container, singular of hatboxes, openable, starts closed
@@ -438,12 +407,10 @@ create the hatbox aka box, label
 
   on the player opening
     the brass dial must be aligned: hatbox-holds
-  end on
 
   after the player opening
     phrase hatbox-opens
     change the story to nearly-there when hunting
-  end after
 
 create the brass dial aka dial, figures
   a thing, singular, scenery

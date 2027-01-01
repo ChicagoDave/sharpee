@@ -11,7 +11,6 @@ story
     show image map in background
     play ambient rain
     transition fade
-  end on
 
 create the Hall
   a room
@@ -32,4 +31,3 @@ define image map from "img/map.png"
 
 before the game starts
   change the player to Alex
-end before

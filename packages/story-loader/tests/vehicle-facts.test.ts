@@ -33,7 +33,6 @@ ${upper}
 
   after the player entering
     phrase upper-reached
-  end after
 
 create the funicular
   a vehicle, singular
@@ -55,7 +54,6 @@ create the switch
 
   on the player pushing
     start the funicular
-  end on
 
 create the ticket
   a thing, singular
@@ -65,7 +63,6 @@ create the ticket
 
   when the player moves
     phrase player-moved
-  end when
 
 create Alex
   a person
@@ -76,15 +73,12 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase upper-reached
   The upper station opens around you.
-end phrase
 
 define phrase player-moved
   You have moved.
-end phrase
 `;
 
 const POOL = `story
@@ -104,7 +98,6 @@ create the Pool
 
   landmarks
     the Shore: 0, 0
-  end landmarks
 
 create the Shore
   a room
@@ -126,7 +119,6 @@ create the gull
 
   when the bottle moves
     phrase bottle-moved
-  end when
 
 create Alex
   a person
@@ -137,11 +129,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase bottle-moved
   The gull watches the bottle.
-end phrase
 `;
 
 const RAFT_POOL = `story
@@ -160,7 +150,6 @@ create the Pool
 
   landmarks
     the Shore: 0, 0
-  end landmarks
 
 create the Shore
   a room
@@ -190,7 +179,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 function named(b: BootedTurns, name: string): IFEntity {

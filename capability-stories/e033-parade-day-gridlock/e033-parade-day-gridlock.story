@@ -14,7 +14,6 @@ story
   description: A donor heart, a parade, and an elephant who has made other plans.
   on every turn while the player is in the Parade Ground and one chance in 6
     phrase band-heard
-  end on
   prologue:
     The 10.14 from the coast is on time, which is the last thing today that will be. A guard hands you down a white box the size of a hatbox. Inside it, packed in ice and wired to a small patient pump, is a human heart, and it is beating.
 
@@ -66,8 +65,6 @@ define trait needs-ice
     set the cold box's ice to 60
     phrase odile-ices when the player is in the Fish Market
     phrase you-pack-the-box when the player is in the Tea Urn
-  end on
-end trait
 
 define condition not-near-ice: not near-ice
 
@@ -88,25 +85,19 @@ define action telephoning
 define trait sociable
   on the player thanking
     phrase you-say-thanks
-  end on
 
   on the player scolding
     phrase you-raise-your-voice
-  end on
-end trait
 
 define trait on-the-line
   on the player telephoning
     phrase line-is-open
-  end on
-end trait
 
 create the North Bank
   a region
 
   after the player entering, once
     phrase north-bank-sounds
-  end after
 
 create the Station Concourse
   a room
@@ -163,7 +154,6 @@ create the Viaduct Road
 
   after the player entering
     award rode-the-viaduct
-  end after
 
 create Five Ways
   a room
@@ -201,13 +191,11 @@ create the crushed ice aka ice
 
   on the player taking
     refuse ask-odile-first
-  end on
 
   on the player asking_for
     set the cold box's ice to 60 when has-box
     phrase odile-ices when has-box
     phrase odile-no-box when not has-box
-  end on
 
 create the fish
   a thing, singular of fish, scenery
@@ -245,7 +233,6 @@ create the city bus aka bus, number 9, number 9 bus
     start the city bus when bus-may-go
     start bus-ride when bus-may-go
     phrase bus-pulls-out when bus-may-go
-  end after
 
 define condition dunne-is-pleased: Officer Dunne is radiant
 
@@ -258,7 +245,6 @@ define timer bus-ride
     The bus swings past a bakery, two bandstands and a street of people waving at it by mistake.
   crawl
     The bus creeps round a stranded float in the form of a teapot. The teapot's crew salute.
-end timer
 
 create the bell cord aka cord, bell
   a thing, singular, scenery, pullable
@@ -272,7 +258,6 @@ create the bell cord aka cord, bell
     start the city bus
     start bus-ride
     phrase bell-rung
-  end on
 
 create the biscuit tin aka tin, biscuits
   a thing, singular
@@ -287,7 +272,6 @@ create the biscuit tin aka tin, biscuits
     phrase mayor-has-her-gift when the mayor has the biscuit tin
     phrase not-for-giving when not the mayor has the biscuit tin
     move the biscuit tin to the courier when not the mayor has the biscuit tin
-  end after
 
 create Officer Dunne aka dunne, officer, policeman, constable
   a person, proper, sociable, stubborn
@@ -314,14 +298,12 @@ create Officer Dunne aka dunne, officer, policeman, constable
     award won-over-dunne when Officer Dunne's goodwill is at least 3
     change mood to beaming when Officer Dunne's goodwill is at least 3
     change Officer Dunne to radiant when Officer Dunne's goodwill is at least 3
-  end after
 
   after the player scolding
     lower Officer Dunne's goodwill by 1
     change mood to sulking
     change Officer Dunne to grudging
     phrase dunne-folds-arms
-  end after
 
 define greetings for Officer Dunne
   first time:
@@ -330,7 +312,6 @@ define greetings for Officer Dunne
   on return:
     phrase dunne-again-cross when not dunne-is-pleased
     phrase dunne-again-glad when dunne-is-pleased
-end greetings
 
 define topics for Officer Dunne
   about "the bus", "number 9", "traffic", "linden road":
@@ -343,7 +324,6 @@ define topics for Officer Dunne
     phrase dunne-elephant
   about "the parade":
     phrase dunne-parade
-end topics
 
 define manner for Officer Dunne
   when not dunne-is-pleased:
@@ -352,7 +332,6 @@ define manner for Officer Dunne
   when dunne-is-pleased:
     beat "He waves on two lanes at once and somehow nobody is hurt."
     beat "He salutes the hearse."
-end manner
 
 create Odile aka fishmonger
   a person, proper, sociable, generous
@@ -365,16 +344,13 @@ create Odile aka fishmonger
 
   after the player thanking
     phrase odile-thanked
-  end after
 
   after the player scolding
     phrase odile-scolded
-  end after
 
 define greetings for Odile
   first time: phrase odile-hello
   on return: phrase odile-again
-end greetings
 
 define topics for Odile
   about "ice", "scoop", "heart", "box", "cold box":
@@ -388,7 +364,6 @@ define topics for Odile
     phrase odile-elephant
   about "the policeman", "dunne", "officer dunne":
     phrase odile-dunne
-end topics
 
 create the cold box aka box, heart
   a thing, singular, needs-ice
@@ -405,7 +380,6 @@ create the cold box aka box, heart
 
   on the player opening
     refuse only-the-surgeon
-  end on
 
   after the player giving
     lower the cold box's ice by 15 when the mayor has the cold box
@@ -413,12 +387,10 @@ create the cold box aka box, heart
     phrase mayor-lifts-the-lid when the mayor has the cold box
     phrase box-comes-back when not the mayor has the cold box
     move the cold box to the courier
-  end after
 
   on every turn
     lower the cold box's ice by 1
     lose heart-lost when the cold box's ice is at most 0
-  end on
 
 create the telephone aka phone
   a container, singular, transparent, open-inventory
@@ -427,7 +399,6 @@ create the telephone aka phone
 
   on the player dropping, giving, inserting
     refuse keep-the-phone
-  end on
 
 create Yvette aka surgeon, doctor
   a person, proper, sociable, on-the-line, scenery
@@ -440,43 +411,35 @@ create Yvette aka surgeon, doctor
 
   goal first-call, high
     say yvette-first-call to the player
-  end goal
 
   on every turn
     move Yvette here when on-foot
     move Yvette to the bicycle when the player is in the bicycle
     move Yvette to the city bus when the player is in the city bus
     move Yvette to the dragon float when the player is in the dragon float
-  end on
 
   on every turn while box-cold and Yvette is not unworried
     change Yvette to unworried
     change mood to calm
-  end on
 
   on every turn while box-cool and Yvette is unworried
     change Yvette to warned
     phrase yvette-half-gone
-  end on
 
   on every turn while box-warm and Yvette is not alarmed
     change Yvette to alarmed
     change mood to frightened
     phrase yvette-nearly-gone
-  end on
 
   after the player thanking
     phrase yvette-thanked
-  end after
 
   after the player scolding
     phrase yvette-scolded
-  end after
 
 define greetings for Yvette
   first time: phrase yvette-hello
   on return: phrase yvette-again
-end greetings
 
 define topics for Yvette
   about "ice", "box", "cold box":
@@ -495,7 +458,6 @@ define topics for Yvette
     phrase yvette-mayor
   about "the lobster", "costume", "parade", "float":
     phrase yvette-lobster
-end topics
 
 define manner for Yvette
   when Yvette is not alarmed:
@@ -504,7 +466,6 @@ define manner for Yvette
   when Yvette is alarmed:
     beat "Her voice has gone short and flat."
     beat "She has stopped clicking the pen."
-end manner
 
 create Barrier Lane
   a room
@@ -530,7 +491,6 @@ create the road barrier aka barrier, gate
 
   on the player opening
     refuse barrier-wants-code
-  end on
 
 create the keypad
   a thing, singular, scenery
@@ -563,11 +523,9 @@ create Colm aka steward
 
   after the player thanking
     phrase colm-thanked
-  end after
 
   after the player scolding
     phrase colm-scolded
-  end after
 
 create the clipboard aka list
   a thing, singular, readable
@@ -576,18 +534,15 @@ create the clipboard aka list
   on the player examining, reading
     phrase clipboard-hugged when the clipboard is hugged
     phrase clipboard-turned when the clipboard is turned
-  end on
 
   on the player taking
     refuse clipboard-is-his
-  end on
 
 define greetings for Colm
   first time: phrase colm-hello
   on return:
     phrase colm-again when not is-lobster
     phrase colm-lobster when is-lobster
-end greetings
 
 define topics for Colm
   about "the code", "barrier", "keypad", "gate":
@@ -599,14 +554,12 @@ define topics for Colm
     phrase colm-heart
   about "the elephant", "duchess":
     phrase colm-elephant
-end topics
 
 create the Parade Ground
   a region
 
   after the player entering, once
     phrase parade-sounds
-  end after
 
 create the Assembly Yard
   a room
@@ -644,7 +597,6 @@ create the lobster costume aka lobster, costume
 
   on the player giving
     refuse nobody-wants-the-lobster
-  end on
 
 create the reel of wire aka wire, reel
   a thing, singular of reels of wire
@@ -654,7 +606,6 @@ create the reel of wire aka wire, reel
 
   on the player taking
     refuse wire-is-spoken-for
-  end on
 
 create the Tea Urn
   a room
@@ -679,7 +630,6 @@ create the tub of ice aka ice, tub
     set the cold box's ice to 60 when has-box
     phrase you-pack-the-box when has-box
     phrase cold-hands when not has-box
-  end after
 
 create the parade programme aka programme, program
   a thing, singular, readable
@@ -709,26 +659,21 @@ create the dragon float aka dragon, float
   on the player examining
     first time
       phrase dragon-first-seen
-  end on
 
   on the player entering
     the player must wear the lobster costume: marshal-lifts-you-off
     refuse when Bao is not willing: bao-has-not-offered
-  end on
 
   after the player entering
     start the dragon float
-  end after
 
   on every turn while dragon-in-square and the mayor is waiting
     stop the dragon float
-  end on
 
   on every turn while dragon-in-square and the Grand Parade is packed
     change the Grand Parade to cleared
     award rode-in-the-parade
     phrase float-halts
-  end on
 
 define condition dragon-in-square: the dragon float is at the Town Hall Square
 
@@ -749,8 +694,6 @@ define trait mendable
     change the dragon's jaw to wired
     change Bao to ready
     phrase bao-mends-the-jaw
-  end on
-end trait
 
 create Bao
   a person, proper, sociable, stubborn, generous
@@ -772,22 +715,18 @@ create Bao
     take the reel of wire
     move to the Assembly Yard
     mend the dragon's jaw
-  end goal
 
   when Bao moves
     phrase bao-leaves-the-yard when the player is in the Assembly Yard and Bao is in the Costume Tent
     phrase bao-enters-the-tent when the player is in the Costume Tent and Bao is in the Costume Tent
     phrase bao-leaves-the-tent when the player is in the Costume Tent and Bao is in the Assembly Yard
     phrase bao-comes-back when the player is in the Assembly Yard and Bao is in the Assembly Yard
-  end when
 
   after the player thanking
     phrase bao-thanked
-  end after
 
   after the player scolding
     phrase bao-scolded
-  end after
 
 define greetings for Bao
   first time:
@@ -800,7 +739,6 @@ define greetings for Bao
     phrase bao-asks when Bao is ready
     phrase bao-is-driving when Bao is willing
     then asks ride-offer
-end greetings
 
 define topics for Bao
   about "ride", "lift", "seat", "parade", "float", "dragon", "dragon float":
@@ -818,7 +756,6 @@ define topics for Bao
     phrase bao-on-the-mayor
   about "the elephant", "duchess":
     phrase bao-on-the-elephant
-end topics
 
 define exchange ride-offer for Bao, assertive
   answer "yes", "yes please", "aye", "please", "ok":
@@ -829,7 +766,6 @@ define exchange ride-offer for Bao, assertive
     change Bao to willing when Bao is ready
   answer "no", "no thanks", "not yet":
     phrase bao-shrugs
-end exchange
 
 create the Grand Parade
   a room
@@ -894,15 +830,12 @@ create the mayor
   influence bonhomie, passive, room
     makes mood cheerful
     phrase bonhomie-spreads on witnessed
-  end influence
 
   after the player thanking
     phrase mayor-thanked
-  end after
 
   after the player scolding
     phrase mayor-scolded
-  end after
 
 define greetings for the mayor
   first time:
@@ -910,7 +843,6 @@ define greetings for the mayor
   on return:
     phrase mayor-again-waiting when the mayor is waiting
     phrase mayor-again-gifted when the mayor is gifted
-end greetings
 
 define topics for the mayor
   about "gift", "present", "tradition", "float", "parade":
@@ -925,12 +857,10 @@ define topics for the mayor
     phrase mayor-on-the-bridge
   about "lobster", "costume":
     phrase mayor-on-the-lobster
-end topics
 
 define initiative for the mayor
   on silence, when the mayor is waiting:
     phrase mayor-looks-at-the-box
-end initiative
 
 create the Town Hall Steps
   a room
@@ -979,19 +909,15 @@ create Duchess aka elephant
   on the player examining
     first time
       phrase duchess-first-seen
-  end on
 
   on every turn while Duchess is here and one chance in 3
     phrase duchess-does-something
-  end on
 
   after the player thanking
     phrase duchess-thanked
-  end after
 
   after the player scolding
     phrase duchess-scolded
-  end after
 
 create the Bridge Approach
   a room
@@ -1021,7 +947,6 @@ create the bunting aka gap
     change the bunting to parted
     award found-the-steps
     phrase bunting-parts
-  end after
 
 create the tape aka hut, engineer's hut, bridge
   a thing, singular, scenery
@@ -1034,7 +959,6 @@ create the River Bank
 
   after the player entering, once
     phrase river-sounds
-  end after
 
 create the River Steps
   a room
@@ -1112,7 +1036,6 @@ create the South Bank
 
   after the player entering, once
     phrase south-bank-sounds
-  end after
 
 create the South Steps
   a room
@@ -1172,7 +1095,6 @@ create the Theatre Corridor
     change the story to delivered when has-box
     award delivered-the-heart when has-box
     win heart-delivered when has-box
-  end after
 
 create the courier
   a person
@@ -1185,7 +1107,6 @@ create the courier
 
 override message going-vehicle-ride
   You are riding, not walking. You would have to get off first.
-end override
 
 define phrase band-heard, cycling
   Somewhere a brass band finishes a tune, discovers that nobody else has, and starts it again.
@@ -1193,7 +1114,6 @@ or
   A long way off the brass bands go past one another, and for a moment it is almost music.
 or
   A trombone holds one note a good deal longer than the march does.
-end phrase
 
 define phrase duchess-does-something, cycling
   Duchess lifts an ice cream out of somebody's hand, with great courtesy.
@@ -1203,7 +1123,6 @@ or
   Duchess leans on a lamp post. The lamp post leans too.
 or
   Duchess flaps her ears in time to the band, which is more than the band can manage.
-end phrase
 
 define phrases en-US
   dragon-first-seen:
@@ -1479,4 +1398,3 @@ define phrases en-US
 
 before the game starts
   change the player to the courier
-end before

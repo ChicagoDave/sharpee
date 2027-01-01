@@ -13,7 +13,6 @@ define trait treasure
   phrases en-US
     gleams:
       It gleams.
-end trait
 
 define trait gathering
   phrases en-US
@@ -23,10 +22,7 @@ define trait gathering
   on the player rattling
     each loose-treasure
       move the match to the magic sack
-    end each
     phrase gathered
-  end on
-end trait
 
 define action appraising
   grammar
@@ -68,7 +64,6 @@ create the Gallery
 
   on the player smelling
     phrase gallery-air
-  end on
 
 define phrases en-US
   gallery-air:
@@ -116,4 +111,3 @@ create the marble plinth
 
 before the game starts
   change the player to Alex
-end before

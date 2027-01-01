@@ -31,7 +31,6 @@ const SOURCE = (s: Slots) => `story
 
 define phrase not-yours
   Not yours.
-end phrase
 
 create the Parlor
   a room
@@ -76,7 +75,6 @@ create the Maid
 ${s.maid ?? ''}
   goal errand, high
 ${s.steps}
-  end goal
 
   Her.
 
@@ -89,7 +87,6 @@ ${s.player ?? ''}
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -153,7 +150,7 @@ describe('goal steps run through the execution entry — ADR-329 Acceptance item
   it('a refusal on the recipient blocks the `give`: the letter stays, the step does not advance, and the refusal narrates each turn it is retried', async () => {
     const b = await boot(SOURCE({
       steps: '    give the letter to the player\n',
-      player: '  on the Maid giving\n    refuse not-yours\n  end on\n',
+      player: '  on the Maid giving\n    refuse not-yours\n',
     }));
 
     await b.turn();

@@ -19,11 +19,9 @@ const story = (slots: { top?: string; steps: string }) => `story
 
 define phrase conjure-what
   Conjure what?
-end phrase
 
 define phrase wizard-gloats
   The wizard gloats.
-end phrase
 
 define action conjuring
   grammar
@@ -75,7 +73,6 @@ create the wizard
 
   goal secure-the-key, high
 ${slots.steps}
-  end goal
 
   A wizard.
 
@@ -88,7 +85,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

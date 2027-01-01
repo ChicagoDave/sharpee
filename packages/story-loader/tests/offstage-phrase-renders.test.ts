@@ -39,7 +39,6 @@ create the group of mercenaries
         "Go," the captain says, and they go.
       ${finalLine}
       change the story to hunted
-  end on
 
 create Jack
   a person
@@ -50,7 +49,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #329: a phrase in the arm that sends its owner away still renders', () => {

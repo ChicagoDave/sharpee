@@ -28,7 +28,7 @@ describeWithStories('what the player reads is the story\'s text (AC-13)', () => 
 
   /** The story, with an override of each message named. */
   const boot = (overrides: Record<string, string> = {}, buildDate?: string): Promise<BootedTurns> =>
-    bootTurns([SOURCE, ...Object.entries(overrides).map(([alias, text]) => `override message ${alias}\n  ${text}\nend override\n`)].join('\n'), 7, undefined, (story) => {
+    bootTurns([SOURCE, ...Object.entries(overrides).map(([alias, text]) => `override message ${alias}\n  ${text}\n`)].join('\n'), 7, undefined, (story) => {
       if (buildDate) story.config.buildDate = buildDate;
     });
 

@@ -37,7 +37,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define machine chime-listener
   starts waiting
@@ -46,7 +45,6 @@ define machine chime-listener
     when event media-sound-play: heard
 
   state heard, terminal
-end machine
 `;
 
 const MACHINE_ID = 'chord.machine.chime-listener';

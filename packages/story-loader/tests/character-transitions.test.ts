@@ -21,7 +21,7 @@ import { runValidatePhase, runExecutePhase, runReportPhase } from '@sharpee/stdl
 const STORY =
   'story\n  title: T\n  authors:\n    N\n  id: t\n\n' +
   'create the Cell\n  a room\n\n  A cell.\n\n' +
-  'create Alex\n  a person\n  playable\n  starts in the Cell\n\n  You.\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+  'create Alex\n  a person\n  playable\n  starts in the Cell\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create the Guard\n' +
   '  a person\n' +
   '  in the Cell\n' +
@@ -30,7 +30,6 @@ const STORY =
   '  on the player attacking\n' +
   '    change mood to panicked\n' +
   '    change feeling toward the player to wary of\n' +
-  '  end on\n' +
   '\n' +
   '  A guard.\n';
 

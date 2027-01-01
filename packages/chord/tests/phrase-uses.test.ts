@@ -54,52 +54,52 @@ const EXPECTED_USES = [
   s(15, 'rank-clerk | - | -'),
   s(18, 'getting-hungry | - | -'),
   s(21, 'till-bell | - | on every-turn'),
-  s(141, 'stamp-what | - | action stamping'),
-  s(142, 'too-dark | - | action stamping'),
-  s(143, 'need-stamp | - | action stamping'),
-  s(144, 'only-paper | - | action stamping'),
-  s(145, 'stamped-line | - | action stamping'),
+  s(131, 'stamp-what | - | action stamping'),
+  s(132, 'too-dark | - | action stamping'),
+  s(133, 'need-stamp | - | action stamping'),
+  s(134, 'only-paper | - | action stamping'),
+  s(135, 'stamped-line | - | action stamping'),
   // A trait's clause belongs to no thing, so the bare name is reported.
-  s(149, 'price-note | - | on touching'),
-  s(155, 'till-bell | - | -'),
-  s(160, 'opening-hours | - | -'),
-  s(166, 'till-note | - | -'),
-  s(174, 'door-shut | shop | -'),
-  s(175, 'cellar-drop | shop | -'),
-  s(178, 'window-card | shop | - | in shop.description'),
-  s(179, 'street-noise | shop | - | in shop.description'),
-  s(179, 'shelf-smell | shop | - | in shop.description'),
-  s(182, 'clock-strike | shop | - | in shop.initial-description'),
-  s(195, 'yard-fall | yard | -'),
-  s(197, 'cat-glance | yard | - | in yard.description'),
-  s(207, 'shelf-smell | bay-1 | - | in bays.bay-1-to-2.description'),
-  s(219, 'till-bell | lamp | after switching_on'),
-  s(221, 'late-hours | lamp | after switching_on'),
-  s(228, 'clock-strike | rubber-stamp | - | in rubber-stamp.description'),
-  s(240, 'price-note => price-list.price-note | price-list | on reading'),
-  s(241, 'price-card | price-list | on reading'),
-  s(251, 'price-note => till.price-note | till | after examining'),
-  s(253, 'till-bell | till | after examining'),
-  s(257, 'price-note => till.price-note | till | after opening'),
-  s(258, 'till-bell | till | after opening'),
-  s(269, 'drawer-contents | drawer | after opening'),
-  s(270, 'till-bell | drawer | after opening'),
-  s(280, 'need-stamp | ink-bottle | on taking'),
-  s(284, 'need-stamp | ink-bottle | on dropping'),
-  s(288, 'too-dark | ink-bottle | on pushing'),
-  s(292, 'ink-everywhere | ink-bottle | after examining'),
-  s(293, 'well-kept | ink-bottle | after examining'),
-  s(303, 'guillotine-fall | guillotine | after pushing'),
-  s(313, 'pell-patter | mr-pell | -'),
-  s(314, 'pell-shrugged-off | mr-pell | -'),
-  s(315, 'pell-quiet | mr-pell | -'),
-  s(320, 'pell-hum | mr-pell | -'),
-  s(321, 'pell-sorts | mr-pell | -'),
-  s(325, 'pell-greeting | mr-pell | after examining'),
-  s(330, 'nib-talk | mr-pell | topic'),
-  '../stationer-outside.chord:14 post-slip | post-slip | on reading',
-  'back-shelf.chord:15 dusty-label | dusty-box | after examining',
-  'stockroom/ledger.chord:14 day-book-entry | day-book | on reading',
+  s(139, 'price-note | - | on touching'),
+  s(143, 'till-bell | - | -'),
+  s(147, 'opening-hours | - | -'),
+  s(152, 'till-note | - | -'),
+  s(158, 'door-shut | shop | -'),
+  s(159, 'cellar-drop | shop | -'),
+  s(162, 'window-card | shop | - | in shop.description'),
+  s(163, 'street-noise | shop | - | in shop.description'),
+  s(163, 'shelf-smell | shop | - | in shop.description'),
+  s(166, 'clock-strike | shop | - | in shop.initial-description'),
+  s(179, 'yard-fall | yard | -'),
+  s(181, 'cat-glance | yard | - | in yard.description'),
+  s(191, 'shelf-smell | bay-1 | - | in bays.bay-1-to-2.description'),
+  s(203, 'till-bell | lamp | after switching_on'),
+  s(205, 'late-hours | lamp | after switching_on'),
+  s(211, 'clock-strike | rubber-stamp | - | in rubber-stamp.description'),
+  s(223, 'price-note => price-list.price-note | price-list | on reading'),
+  s(224, 'price-card | price-list | on reading'),
+  s(233, 'price-note => till.price-note | till | after examining'),
+  s(235, 'till-bell | till | after examining'),
+  s(238, 'price-note => till.price-note | till | after opening'),
+  s(239, 'till-bell | till | after opening'),
+  s(249, 'drawer-contents | drawer | after opening'),
+  s(250, 'till-bell | drawer | after opening'),
+  s(259, 'need-stamp | ink-bottle | on taking'),
+  s(262, 'need-stamp | ink-bottle | on dropping'),
+  s(265, 'too-dark | ink-bottle | on pushing'),
+  s(268, 'ink-everywhere | ink-bottle | after examining'),
+  s(269, 'well-kept | ink-bottle | after examining'),
+  s(278, 'guillotine-fall | guillotine | after pushing'),
+  s(287, 'pell-patter | mr-pell | -'),
+  s(288, 'pell-shrugged-off | mr-pell | -'),
+  s(289, 'pell-quiet | mr-pell | -'),
+  s(293, 'pell-hum | mr-pell | -'),
+  s(294, 'pell-sorts | mr-pell | -'),
+  s(297, 'pell-greeting | mr-pell | after examining'),
+  s(301, 'nib-talk | mr-pell | topic'),
+  '../stationer-outside.chord:13 post-slip | post-slip | on reading',
+  'back-shelf.chord:14 dusty-label | dusty-box | after examining',
+  'stockroom/ledger.chord:13 day-book-entry | day-book | on reading',
 ];
 
 describe('the stationer story', () => {
@@ -118,9 +118,9 @@ describe('the stationer story', () => {
   it('sites markers on the second and third lines of a description at their own columns', () => {
     const inShop = phrases.uses.filter((use) => use.within === 'shop.description');
     expect(inShop.map((use) => [use.name, use.span.line, use.span.column, use.span.endColumn])).toEqual([
-      ['window-card', 178, 4, 15],
-      ['street-noise', 179, 17, 29],
-      ['shelf-smell', 179, 36, 47],
+      ['window-card', 162, 4, 15],
+      ['street-noise', 163, 17, 29],
+      ['shelf-smell', 163, 36, 47],
     ]);
   });
 
@@ -163,10 +163,10 @@ describe('where each phrase is written', () => {
 
   it('gives each text of an author phrase the span where it is written', () => {
     const lines = (key: string): number[] => table[key].variants.map((variant) => variant.span!.line);
-    expect(lines('window-card')).toEqual([89, 91]);
-    expect(lines('price-note')).toEqual([38]);
-    expect(lines('price-list.price-note')).toEqual([237]);
-    expect(lines('till.price-note')).toEqual([252]);
+    expect(lines('window-card')).toEqual([88, 90]);
+    expect(lines('price-note')).toEqual([37]);
+    expect(lines('price-list.price-note')).toEqual([220]);
+    expect(lines('till.price-note')).toEqual([234]);
     for (const [, phrase] of named) {
       for (const variant of phrase.variants) expect(variant.span).toBeDefined();
     }
@@ -183,9 +183,9 @@ describe('where each phrase is written', () => {
 
   it('carries the same fields on another locale and on a phrasebook entry', () => {
     const french = phrases.locales['fr-FR']['need-stamp'];
-    expect([french.written, french.name, french.nameSpan!.line, french.variants[0].span!.line]).toEqual(['entry', 'need-stamp', 85, 86]);
+    expect([french.written, french.name, french.nameSpan!.line, french.variants[0].span!.line]).toEqual(['entry', 'need-stamp', 84, 85]);
     const voiced = result.ir.phrasebooks!.find((book) => book.name === 'counter-voice')!.entries!['price-note'];
-    expect([voiced.written, voiced.name, voiced.nameSpan!.line, voiced.variants[0].span!.line]).toEqual(['entry', 'price-note', 134, 135]);
+    expect([voiced.written, voiced.name, voiced.nameSpan!.line, voiced.variants[0].span!.line]).toEqual(['entry', 'price-note', 125, 126]);
   });
 
   it('leaves no name span anywhere but the phrase tables', () => {
@@ -240,15 +240,12 @@ define phrases en-US
 define channel hours
   mode replace
   return phrase ${whole} from bell-rung
-end channel
 
 define channel till
   mode event
   return record from till-rung
     note phrase ${member}
     notes list of phrase ${listed}
-  end record
-end channel
 
 create the Shop
   a room
@@ -258,7 +255,6 @@ create the Shop
   after the player examining
     emit bell-rung
     emit till-rung
-  end after
 
 create Alex
   a person
@@ -269,7 +265,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 }
 
@@ -279,8 +274,8 @@ describe('a name that no phrase has', () => {
       'analysis.missing-phrase 11 [no-band]',
       'analysis.missing-phrase 8 [no-rank]',
       'analysis.missing-phrase 27 [no-whole]',
-      'analysis.missing-phrase 33 [no-member]',
-      'analysis.missing-phrase 34 [no-listed]',
+      'analysis.missing-phrase 32 [no-member]',
+      'analysis.missing-phrase 33 [no-listed]',
     ]);
   });
 
@@ -291,8 +286,8 @@ describe('a name that no phrase has', () => {
       [8, 'a-rank'],
       [11, 'a-band'],
       [27, 'a-whole'],
-      [33, 'a-member'],
-      [34, 'a-listed'],
+      [32, 'a-member'],
+      [33, 'a-listed'],
     ]);
   });
 });
@@ -329,7 +324,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 }
 
@@ -376,7 +370,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 }
 
@@ -391,16 +384,14 @@ describe('a marker that is wrong', () => {
       `
 define phrase inner
   inner words
-end phrase
 
 define phrase outer
   Some words,
   more words,
   and {inner} at last.
-end phrase
 `,
     );
-    expect(problems(source)).toEqual(['analysis.phrase-in-phrase 15 [inner]']);
+    expect(problems(source)).toEqual(['analysis.phrase-in-phrase 14 [inner]']);
   });
 
   it('underlines a verbatim phrase set into a description at the name', () => {
@@ -409,10 +400,9 @@ end phrase
       `
 define phrase price-card, verbatim
   Nibs 2d
-end phrase
 `,
     );
-    expect(problems(source)).toEqual(['analysis.verbatim-marker 17 [price-card]']);
+    expect(problems(source)).toEqual(['analysis.verbatim-marker 16 [price-card]']);
   });
 });
 
@@ -431,7 +421,6 @@ define phrases en-US
 define phrasebook side-voice
   only-booked:
     Booked.
-end phrasebook
 
 create the Shop
   a room
@@ -449,7 +438,6 @@ create the Shop
   after the player examining
     phrase way-shut
     phrase only-booked
-  end after
 
 create the Yard
   a room
@@ -466,7 +454,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('which text a use prints', () => {
@@ -475,9 +462,9 @@ describe('which text a use prints', () => {
   it('is the thing’s own only on a clause line, and none when only a phrasebook has the name', () => {
     expect(compiled.diagnostics).toEqual([]);
     expect(compiled.ir.phrases.uses.map((use) => [use.span.line, use.name, use.phrase, use.owner])).toEqual([
-      [20, 'way-shut', 'way-shut', 'shop'],
-      [31, 'way-shut', 'shop.way-shut', 'shop'],
-      [32, 'only-booked', undefined, 'shop'],
+      [19, 'way-shut', 'way-shut', 'shop'],
+      [30, 'way-shut', 'shop.way-shut', 'shop'],
+      [31, 'only-booked', undefined, 'shop'],
     ]);
   });
 
@@ -497,13 +484,12 @@ describe('a verbatim marker written twice', () => {
       `
 define phrase price-card, verbatim
   Nibs 2d
-end phrase
 `,
     );
     const columns = compile(source).diagnostics.map((d) => [d.code, d.span.line, d.span.column, d.span.endColumn]);
     expect(columns).toEqual([
-      ['analysis.verbatim-marker', 17, 17, 27],
-      ['analysis.verbatim-marker', 17, 41, 51],
+      ['analysis.verbatim-marker', 16, 17, 27],
+      ['analysis.verbatim-marker', 16, 41, 51],
     ]);
   });
 });

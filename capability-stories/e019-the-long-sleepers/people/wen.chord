@@ -18,22 +18,18 @@ create Wen
   on every turn while Wen is beside-lio and Wen is here
     change Wen to holding-on
     phrase wen-first
-  end on
 
   after hearing the lever-locks
     make Wen know the-lever, witnessed
-  end after
 
   goal to-the-brake, high
     active when Wen is holding-on
     act wen-sets-off
     move to the Helm
-  end goal
 
 define greetings for Wen
   first time: phrase wen-again
   on return: phrase wen-again
-end greetings
 
 define conversation lio for Wen, assertive
   opens when Wen is speaking-of-lio
@@ -43,7 +39,6 @@ define conversation lio for Wen, assertive
   conclusion:
     change Wen to softened
     phrase wen-lio-done
-end conversation
 
 define conversation the-brake for Wen, assertive
   opens when Wen is weighing
@@ -51,7 +46,6 @@ define conversation the-brake for Wen, assertive
   conclusion:
     change Wen to let-go
     phrase wen-lets-go
-end conversation
 
 define topics for Wen
   about "lio", "her husband", "husband", "the dark pod", "pears", "the pear tree":
@@ -78,7 +72,6 @@ define topics for Wen
     phrase wen-heard-the-lever when Wen knows the-lever
     phrase wen-nell when not Wen knows the-lever
   about "wen", "herself", "surveying": phrase wen-herself
-end topics
 
 ## Giving somebody an order. Most of the ship is asleep and will not mind.
 
@@ -94,14 +87,11 @@ define trait hates-orders
   on the player ordering
     make Wen know the-scolding, told
     phrase wen-orders
-  end on
-end trait
 
 define manner for Wen
   when Wen is not let-go:
     beat "She does not look round."
     beat "Her hand is white on the edge of the blanket."
-end manner
 
 define phrases en-US
   wen-first:

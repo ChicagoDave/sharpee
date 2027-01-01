@@ -37,13 +37,10 @@ define action bathing
 
 define phrase nowhere-to-bathe
   Not here.
-end phrase
 define phrase water-cold
   Freezing.
-end phrase
 define phrase the-bath
   Lovely.
-end phrase
 
 create Alex
   a person, proper
@@ -52,4 +49,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

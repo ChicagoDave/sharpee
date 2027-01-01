@@ -12,22 +12,18 @@ story
     raise Lydia's fasting by 1
     phrase hunger-second when Lydia's fasting is 70
     phrase hunger-third when Lydia's fasting is 95
-  end on
   on every turn while the lamp is lit
     lower the lamp's oil by 1
     phrase lamp-low when the lamp's oil is 12 and the lamp is here
     change the lamp to unlit when the lamp's oil is less than 1
     phrase lamp-dies when the lamp's oil is less than 1 and the lamp is here
-  end on
   on every turn while not fire-will-last
     lower the stove's heat by 1
     phrase fire-sinks when the stove's heat is 60
     phrase fire-embers when the stove's heat is 20
     lose desks-burned when the stove's heat is less than 1
-  end on
   on every turn while Little Benuel is bolting
     move Little Benuel to a random adjacent room
-  end on
   on every turn while Little Benuel is bolting
     phrase boots-little-room when Little Benuel is in the Little Room and the player is in the Schoolroom
     phrase boots-cloakroom when Little Benuel is in the Cloakroom and the player is in the Schoolroom
@@ -35,14 +31,12 @@ story
     phrase boots-cellar when Little Benuel is in the Cellar and the player is in the Schoolroom
     phrase boots-back when Little Benuel is in the Schoolroom and the player is in the Schoolroom and not shut-in
     phrase benuel-at-the-door when Little Benuel is in the Schoolroom and the player is in the Schoolroom and shut-in
-  end on
   when flight expires
     change Little Benuel to watchful when Little Benuel is in the Schoolroom and Walter Pruitt is not stranded
     change Little Benuel to lost when Little Benuel is bolting
     change the front door to open when Walter Pruitt is stranded
     move Little Benuel to the Deep Snow when Walter Pruitt is stranded
     phrase benuel-gone when Walter Pruitt is stranded and the player is in the Schoolhouse
-  end when
   when homing expires
     phrase two-come-in when Walter Pruitt is stranded and the player is in the Schoolhouse
     phrase door-far-off when Walter Pruitt is stranded and the player is not in the Schoolhouse
@@ -54,25 +48,19 @@ story
     change Walter Pruitt to indoors when Walter Pruitt is stranded
     move Little Benuel to the Schoolroom
     change Little Benuel to watchful
-  end when
   on every turn while Little Benuel is watchful and Little Benuel is here and Walter Pruitt is not stranded and one chance in 25
     phrase shutter-again
     change Little Benuel to bolting
     change the roll book to doubtful
     restart flight
-  end on
   on every turn while blinding and out-in-it and one chance in 4
     phrase snow-thickens
-  end on
   on every turn while howling and out-in-it and one chance in 4
     phrase wind-takes-breath
-  end on
   on every turn while one chance in 5
     the small ones open the toy chest
-  end on
   on every turn while one chance in 5
     the small ones close the toy chest
-  end on
   authors:
     The Elegance Corpus
   description: Twenty scholars, one stove, and a night of snow.
@@ -84,7 +72,6 @@ story
 ## Who belongs under this roof, and who is out of it.
 
 define trait scholar
-end trait
 
 define condition strayed: it is a scholar and it is not in the Schoolroom and it is not in the Little Room
 
@@ -92,7 +79,6 @@ define condition strayed: it is a scholar and it is not in the Schoolroom and it
 
 define timer heating for the soapstone
   warming
-end timer
 
 define timer cooling for the soapstone
   steaming
@@ -102,7 +88,6 @@ define timer cooling for the soapstone
   comfortable
   mild
   lukewarm
-end timer
 
 define action warming
   grammar
@@ -121,15 +106,11 @@ define trait ice-bound
     the soapstone must be hot: stone-not-hot
     change it to thawed
     phrase lock-melts
-  end on
-end trait
 
 define trait splashy
   on the player pouring
     refuse when the target is not a ice-bound: pour-what
     phrase water-freezes
-  end on
-end trait
 
 define action filling
   grammar
@@ -145,8 +126,6 @@ define trait coal-bucket
     refuse when faint-with-hunger: arms-shake
     change it to full
     phrase scuttle-filled
-  end on
-end trait
 
 define condition faint-with-hunger: Lydia's fasting is at least 95
 
@@ -162,8 +141,6 @@ define trait hearthstone
   on the player toasting
     move it to the stove top
     phrase stone-to-warm
-  end on
-end trait
 
 define condition out-in-it: the player is in the Outdoors or the player is in the Fence Line
 
@@ -204,8 +181,6 @@ define trait shivering
   on the player dressing
     refuse when it is warm: katie-is-warm
     refuse katie-arms-tight
-  end on
-end trait
 
 ## Feeding the fire.
 
@@ -223,8 +198,6 @@ define trait coal-burner
     the coal scuttle must be full: need-coal
     change it to coaled
     phrase coal-in
-  end on
-end trait
 
 ## The ice on the bell.
 
@@ -244,8 +217,6 @@ define trait iced-over
     the player must have the poker: need-poker
     change it to free
     phrase ice-falls
-  end on
-end trait
 
 define action ringing
   grammar
@@ -261,8 +232,6 @@ define trait bell-pull
     phrase bell-rings when the bell is free
     phrase bell-shut-in when the bell is free and the front door is closed
     play sound school-bell when the bell is free
-  end on
-end trait
 
 ## Calling to somebody you cannot see.
 
@@ -283,15 +252,11 @@ define trait barn-eyed
     move the matches to the player
     move the lamp to the player
     phrase amos-fetches
-  end on
-end trait
 
 define trait lamp-eyed
   on the player calling
     refuse when the lamp is lit: she-looks-up
     refuse rebecca-blind
-  end on
-end trait
 
 ## Pouring.
 
@@ -308,16 +273,12 @@ define trait lamp-font
     the player must have the oil can: need-oil
     change it to brimming
     phrase lamp-filled
-  end on
-end trait
 
 ## Who will take what from your hands.
 
 define trait teachers-own
   on the player giving
     refuse hands-it-back
-  end on
-end trait
 
 define action singing
   grammar
@@ -342,7 +303,6 @@ define action watching
 
 override message going-too-dark
   You stop on the sill. It is pitch dark in there, and the floor is covered with children.
-end override
 
 ## Nobody in this school raises a hand to anybody.
 
@@ -365,7 +325,6 @@ remove from action attacking
 define sound benuel-crying
   heard: He is crying without making any more noise than he can help.
   heard from afar: Somebody small is crying in the next room, and trying not to be heard.
-end sound
 
 define sequence the storm
   at turn 30
@@ -374,17 +333,14 @@ define sequence the storm
   50 turns later
     change the story to howling
     phrase storm-worst
-end sequence
 
 define sound hymn-singing
   heard: The small ones are singing the slow hymn they know from church, one line at a time, all on one breath.
   heard from afar: From the Little Room come the small ones' voices, singing the slow church hymn one long line at a time.
-end sound
 
 define sound school-bell
   heard: The bell speaks over your head, one great round note after another.
   heard from afar: Thin and high, the school bell is ringing.
-end sound
 
 create the Schoolhouse
   a region
@@ -506,11 +462,9 @@ create the lamp aka oil lamp, kerosene lamp
 
   on the player lighting
     refuse when the lamp's oil is less than 1: lamp-is-dry
-  end on
 
   after the player filling
     set the lamp's oil to 600
-  end after
 
   A plain kerosene lamp with a glass chimney.
 
@@ -525,7 +479,6 @@ create the matches aka matchbox, box of matches
 
   on the player taking while the lamp is lit
     refuse matches-stay
-  end on
 
 create the stove
   a container, singular, scenery, coal-burner
@@ -542,7 +495,6 @@ create the stove
     change the roll book to doubtful
     start flight when Walter Pruitt is stranded
     change Little Benuel to bolting when Walter Pruitt is stranded
-  end after
 
   A pot-bellied stove with a flat iron top and a door in its belly.
 
@@ -561,21 +513,17 @@ create the soapstone aka stone, foot warmer
   after the player taking while the soapstone is hot
     restart cooling
     phrase stone-in-hand
-  end after
 
   on every turn while the soapstone is in the stove top and the soapstone is cold
     start heating
-  end on
 
   when heating expires
     change the soapstone to hot when the soapstone is in the stove top
     reset heating
-  end when
 
   when cooling expires
     change the soapstone to cold when the soapstone is not in the stove top
     phrase stone-cold when the player has the soapstone
-  end when
 
   A slab of gray soapstone with a wire handle. On a sleigh ride it goes under the lap robe to keep your feet warm.
 
@@ -604,18 +552,15 @@ create the small coat aka coat
 
   on the player giving to Katie
     refuse katie-arms-tight
-  end on
 
   after the player giving to Esther
     make Katie wear the small coat
     change Katie to warm
     phrase esther-dresses-katie
-  end after
 
   after the player giving
     move the small coat to the player when not Katie wears the small coat
     phrase hands-it-back when not Katie wears the small coat
-  end after
 
   A very small black coat, fastened with hooks and eyes.
 
@@ -626,12 +571,10 @@ create the wash line aka clothesline, rope, line
 
   on the player tying
     refuse when the player is not in the Broken Rail: nothing-to-cross
-  end on
 
   after the player tying to the broken post
     change the wash line to strung
     phrase line-strung
-  end after
 
   Sixty feet of good cotton line, coiled over a nail.
 
@@ -644,7 +587,6 @@ create the bell rope aka bellpull, bell
     phrase bell-rings when the bell is free
     phrase bell-shut-in when the bell is free and the front door is closed
     play sound school-bell when the bell is free
-  end on
 
   A rope with a knot in the end, worn dark by hands.
 
@@ -668,7 +610,6 @@ create Esther
     move to the Little Room
     act esther-feeds-small-ones
     move to the Schoolroom
-  end goal
 
   Esther King is fourteen, the eldest scholar, and this is her last winter in school. She has already tied on an apron.
 
@@ -677,7 +618,6 @@ define greetings for Esther
     phrase esther-greets
   on return:
     phrase esther-greets
-end greetings
 
 define topics for Esther
   about "going out", "woodshed", "wood", "storm", "help":
@@ -692,7 +632,6 @@ define topics for Esther
     phrase esther-on-benuel
   about "soup", "supper":
     phrase esther-on-soup
-end topics
 
 create Rebecca
   a person, proper, scholar, lamp-eyed
@@ -704,7 +643,6 @@ create Rebecca
 
   on the player asking
     phrase rebecca-waits
-  end on
 
   Rebecca Lapp, twelve, with her chin on her knees and her eyes on the window.
 
@@ -723,20 +661,17 @@ define conversation the-snow-of-ninety-nine for Rebecca, passive
   conclusion:
     change feeling toward the player to devoted to
     phrase rebecca-ends
-end conversation
 
 define greetings for Rebecca
   first time:
     phrase rebecca-greets
   on return:
     phrase rebecca-greets
-end greetings
 
 define topics for Rebecca
   about "benuel", "kitten", "hamper", "dinner hamper":
     phrase rebecca-tells when Rebecca feels devoted to the player
     phrase rebecca-holds-back when not Rebecca feels devoted to the player
-end topics
 
 create Amos
   a person, proper, scholar, night-vision, barn-eyed
@@ -751,14 +686,12 @@ define greetings for Amos
     phrase amos-greets
   on return:
     phrase amos-greets
-end greetings
 
 define topics for Amos
   about the matches:
     phrase amos-shrugs
   about "milking", "dark", "cows", "barn":
     phrase amos-on-dark
-end topics
 
 create Katie
   a person, proper, scholar, shivering
@@ -772,7 +705,6 @@ create Katie
     active when Katie is warm
     say katie-opens to the player
     give the store key to the player
-  end goal
 
   Katie Zook is five. Her nose is red.
 
@@ -787,7 +719,6 @@ define greetings for Katie
     phrase katie-greets
   on return:
     phrase katie-greets
-end greetings
 
 define topics for Katie
   about the store key:
@@ -796,7 +727,6 @@ define topics for Katie
   about "hand", "fist", "her hand", "her fist":
     phrase katie-shakes-head when Katie is cold
     phrase katie-gave when Katie is warm
-end topics
 
 create Little Benuel aka benuel, boy
   a person, proper, scholar, acute-hearing
@@ -808,15 +738,12 @@ create Little Benuel aka benuel, boy
   after hearing the school-bell
     restart homing when Little Benuel is lost
     change Little Benuel to homeward when Little Benuel is lost
-  end after
 
   on every turn while Little Benuel is lost and Little Benuel is in the Little Room
     play sound benuel-crying
-  end on
 
   on the player kissing
     phrase benuel-hugged
-  end on
 
   Benuel Esh is six, and small for it.
 
@@ -831,25 +758,21 @@ define initiative for Little Benuel
     phrase benuel-asks
   on silence, when Little Benuel is comforted:
     phrase benuel-purrs
-end initiative
 
 define timer flight
   first-door
   second-door
   third-door
-end timer
 
 define timer homing
   hearing-it
   running-home
-end timer
 
 define greetings for Little Benuel
   first time:
     phrase benuel-greets
   on return:
     phrase benuel-greets
-end greetings
 
 define topics for Little Benuel
   about "storm", "wind":
@@ -858,7 +781,6 @@ define topics for Little Benuel
     phrase benuel-on-bell
   about "kitten":
     phrase benuel-on-kitten
-end topics
 
 create Walter Pruitt aka stranger, salesman, man, mr pruitt
   a person, proper, remorseful
@@ -878,11 +800,9 @@ create Walter Pruitt aka stranger, salesman, man, mr pruitt
     say pruitt-owns-up to the player
     give the trunk key to the player
     act pruitt-lighter
-  end goal
 
   on every turn while Walter Pruitt is fed
     raise Walter Pruitt's weight by 1
-  end on
 
   A heavy man of fifty in a city overcoat, with snow in his ears. He holds his hat in front of him in both hands.
 
@@ -892,7 +812,6 @@ define greetings for Walter Pruitt
     then asks the-weather-report
   on return:
     phrase pruitt-nods
-end greetings
 
 define exchange the-weather-report for Walter Pruitt, assertive
   answer "no":
@@ -901,7 +820,6 @@ define exchange the-weather-report for Walter Pruitt, assertive
     phrase pruitt-looks-at-children
   answer "porch", "outside", "on the porch", "out on the porch":
     phrase pruitt-listens
-end exchange
 
 define topics for Walter Pruitt
   about "oil", "oil can", "kerosene":
@@ -915,7 +833,6 @@ define topics for Walter Pruitt
     phrase pruitt-on-radio
   about "benuel", "boy", "bell":
     phrase pruitt-on-bell
-end topics
 
 create the older scholars aka scholars, children, others
   a person, plural of older scholar, scholar
@@ -929,7 +846,6 @@ create the small ones aka little ones, small scholars
 
   on every turn while one chance in 16
     play sound hymn-singing
-  end on
 
   Six of them on the rug, rolled in shawls like loaves in a cloth.
 
@@ -946,12 +862,10 @@ create the soup pot aka pot
 
   on every turn while the soup pot is in the stove top and the soup pot is cold
     start simmering
-  end on
 
   when simmering expires
     change the soup pot to steaming
     move the bowl of soup to the teachers desk
-  end when
 
   Bean soup, sent by Esther's mother for tomorrow's dinner.
 
@@ -959,7 +873,6 @@ define timer simmering for the soup pot
   catching
   ticking
   bubbling
-end timer
 
 create the bowl of soup aka bowl, soup
   a thing, singular of bowls of soup, edible
@@ -968,17 +881,14 @@ create the bowl of soup aka bowl, soup
   after the player eating
     set Lydia's fasting to 0
     phrase soup-eaten
-  end after
 
   after the player giving to Walter Pruitt
     change Walter Pruitt to fed
     phrase pruitt-eats
-  end after
 
   after the player giving
     move the bowl of soup to the teachers desk when Walter Pruitt is not fed
     phrase hands-it-back when Walter Pruitt is not fed
-  end after
 
   Bean soup with a piece of ham in it, too hot to hold for long.
 
@@ -996,12 +906,10 @@ create the ginger cake aka cake, gingerbread
   after the player eating
     set Lydia's fasting to 0
     phrase cake-eaten
-  end after
 
   after the player giving to Walter Pruitt
     change Walter Pruitt to fed when Walter Pruitt is indoors
     phrase pruitt-eats
-  end after
 
   Dark, sticky and heavy as a brick.
 
@@ -1013,12 +921,10 @@ create the kitten aka cat
     change Little Benuel to comforted
     move Little Benuel to the Schoolroom
     phrase benuel-comforted
-  end after
 
   after the player giving
     move the kitten to the player when not Little Benuel is comforted
     phrase hands-it-back when not Little Benuel is comforted
-  end after
 
   A gray barn kitten with cake crumbs on its whiskers.
 
@@ -1094,11 +1000,9 @@ create the coal door aka lock, coal store door
   on the player unlocking
     the player must have the store key: no-key
     the coal door must be thawed: lock-frozen
-  end on
 
   after the player unlocking
     phrase coal-slides
-  end after
 
 create the Coal Store aka store
   a room
@@ -1156,7 +1060,6 @@ create the Open Field
 
   after the player entering
     phrase lost-in-white
-  end after
 
 create the Fence Line
   a region
@@ -1221,7 +1124,6 @@ create the fence aka rail, top rail
     phrase rail-broken when the player is in the Broken Rail
     phrase rail-far when the player is in the Far Rail
     phrase rail-shed when the player is in the Woodshed
-  end on
 
 create the broken post aka stump, splintered stump
   a thing, singular, scenery
@@ -1237,7 +1139,6 @@ create the armful of firewood aka firewood, wood, logs, oak
 
   after the player inserting the stove
     phrase wood-in
-  end after
 
 create the Lane
   a room
@@ -1663,4 +1564,3 @@ define phrases en-US
 
 before the game starts
   change the player to Lydia
-end before

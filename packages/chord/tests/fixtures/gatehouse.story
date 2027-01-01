@@ -9,7 +9,6 @@ story
   on every turn
     emit gatehouse-watch-report with post the player's location and alarm "quiet"
     play ambient wind when client has sound
-  end on
 
 create the Gate Yard
   a room
@@ -65,31 +64,24 @@ define machine drawbridge
     on enter
       phrase chains-groan
       play sound clank
-    end on
     when event gatehouse-bridge-seated: lowered
 
   state lowered, terminal
     on enter
       phrase bridge-thuds
-    end on
-end machine
 
 define channel watch
   mode replace
   return "(post) — (alarm)" from gatehouse-watch-report
-end channel
 
 define sound clank from "audio/clank.ogg"
 define sound wind from "audio/wind.ogg"
 
 define phrase chains-groan
   The chains groan and pay out.
-end phrase
 
 define phrase bridge-thuds
   The great bridge thuds home across the moat.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

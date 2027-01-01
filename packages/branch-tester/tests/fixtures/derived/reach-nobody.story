@@ -24,11 +24,9 @@ create the medal
 
   on the player showing
     refuse medal-shine
-  end on
 
 define phrase medal-shine
   The medal shines.
-end phrase
 
 create Alex
   a person, proper
@@ -37,4 +35,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

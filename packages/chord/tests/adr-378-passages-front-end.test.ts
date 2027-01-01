@@ -31,7 +31,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const ROOMS = `
@@ -61,7 +60,6 @@ create the lantern
 
 define phrase dock-sealed
   Sealed.
-end phrase
 `;
 
 const CAR = `
@@ -102,13 +100,12 @@ const errorCodes = (source: string) =>
 
 const exitsOf = (ir: StoryIR, id: string): IRExit[] => ir.entities.find((e) => e.id === id)!.exits;
 
-/** A passage block's lines for `trench()`: the head, `grammar`, its commands, any inner lines, `end passage`. */
+/** A passage block's lines for `trench()`: the head, `grammar`, its commands, and any inner lines. */
 const passage = (head: string, commands: string[], ...inner: string[]) => [
   `passage to ${head}`,
   '  grammar',
   ...commands.map((c) => `    ${c}`),
   ...inner.map((l) => `  ${l}`),
-  'end passage',
 ];
 
 describe('the passage block (ADR-380 D1)', () => {
@@ -156,15 +153,15 @@ describe('the passage block (ADR-380 D1)', () => {
   });
 
   it('a block with no `grammar` line is parse.passage-line', () => {
-    expect(errorCodes(trench('passage to the Sorting Room', '  while the lantern is warm', 'end passage'))).toContain('parse.passage-line');
+    expect(errorCodes(trench('passage to the Sorting Room', '  while the lantern is warm'))).toContain('parse.passage-line');
   });
 
   it('`grammar` with no commands under it is parse.passage-line', () => {
-    expect(errorCodes(trench('passage to the Sorting Room', '  grammar', 'end passage'))).toContain('parse.passage-line');
+    expect(errorCodes(trench('passage to the Sorting Room', '  grammar'))).toContain('parse.passage-line');
   });
 
   it('a line before `grammar`, or one the block does not take, is parse.passage-line', () => {
-    expect(errorCodes(trench('passage to the Sorting Room', '  while the lantern is warm', '  grammar', '    xyzzy', 'end passage'))).toContain('parse.passage-line');
+    expect(errorCodes(trench('passage to the Sorting Room', '  while the lantern is warm', '  grammar', '    xyzzy'))).toContain('parse.passage-line');
     expect(errorCodes(trench(...passage('the Sorting Room', ['xyzzy'], 'north to the Loading Dock')))).toEqual(['parse.passage-line']);
   });
 
@@ -174,12 +171,13 @@ describe('the passage block (ADR-380 D1)', () => {
     expect(errorCodes(trench(...passage('the Sorting Room', ['xyzzy'], 'deadly: dock-sealed', 'deadly: dock-sealed')))).toEqual(['parse.passage-line-duplicate']);
   });
 
-  it('a missing `end passage` is parse.unterminated-block', () => {
-    expect(errorCodes(trench('passage to the Sorting Room', '  grammar', '    xyzzy'))).toContain('parse.unterminated-block');
+  it('the block ends where its indent does, and `end passage` is refused', () => {
+    expect(errorCodes(trench('passage to the Sorting Room', '  grammar', '    xyzzy'))).toEqual([]);
+    expect(errorCodes(trench('passage to the Sorting Room', '  grammar', '    xyzzy', 'end passage'))).toEqual(['parse.removed-end-line']);
   });
 
   it('on a thing it is analysis.exit-non-room, as any exit is', () => {
-    const block = '  passage to the Sorting Room\n    grammar\n      xyzzy\n  end passage\n';
+    const block = '  passage to the Sorting Room\n    grammar\n      xyzzy\n';
     const codes = errorCodes(story().replace('  states: cold, warm\n', `  states: cold, warm\n${block}`));
     expect(codes).toContain('analysis.exit-non-room');
   });
@@ -243,7 +241,7 @@ describe('the retired passage lines (ADR-380 D4)', () => {
     const diag = compile(trench(line)).diagnostics.find((d) => d.code === 'parse.passage-line-form');
     expect(diag).toBeDefined();
     expect(diag!.message).toContain('passage to');
-    expect(diag!.message).toContain('end passage');
+    expect(diag!.message).toContain('`grammar`');
   });
 });
 
@@ -409,7 +407,6 @@ create the trolley
 
   pushing
 ${rows}
-  end pushing
 `;
 
   it('`between` lowers to both directed pairs; `from … to` to one', () => {
@@ -434,7 +431,7 @@ ${rows}
 
   it('on a thing that is not pushable it is analysis.pushing-not-pushable; a second block is parse.pushing-duplicate; a malformed row is parse.pushing-row', () => {
     expect(errorCodes(story(TROLLEY('    between the Sorting Room and the Loading Dock').replace('a thing, singular, pushable', 'a thing, singular')))).toContain('analysis.pushing-not-pushable');
-    expect(errorCodes(story(TROLLEY('    between the Sorting Room and the Loading Dock') + '\n  pushing\n    between the Sorting Room and the Loading Dock\n  end pushing\n'))).toContain('parse.pushing-duplicate');
+    expect(errorCodes(story(TROLLEY('    between the Sorting Room and the Loading Dock') + '\n  pushing\n    between the Sorting Room and the Loading Dock\n'))).toContain('parse.pushing-duplicate');
     expect(errorCodes(story(TROLLEY('    the Sorting Room to the Loading Dock')))).toContain('parse.pushing-row');
   });
 

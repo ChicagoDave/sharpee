@@ -43,12 +43,9 @@ define trait passenger
     raise the waybill's tickets by 1
     raise the fare tin's takings by 5 when it is not Kit
     phrase gets-on
-  end on
 
   on every turn while (it is aboard or it is agreed) and the bell is missed
     phrase grumbles
-  end on
-end trait
 
 ## Somebody with a stop to get off at. The bell rings when the stop is next.
 
@@ -59,15 +56,12 @@ define trait bound
   on every turn while (it is aboard or it is agreed) and the bell is quiet and the doors is closed and the bus is in its stop
     change the bell to ringing
     phrase bell-rings
-  end on
 
   on every turn while (it is aboard or it is agreed) and the doors is open and the bus is in its stop
     change it to gone
     move it offstage
     change the bell to quiet
     phrase gets-off
-  end on
-end trait
 
 ## This trait comes last, so that everybody has had their say about a missed
 ## stop before the bell goes quiet again.
@@ -75,8 +69,6 @@ end trait
 define trait soon-forgotten
   on every turn while the bell is missed
     change the bell to quiet
-  end on
-end trait
 
 ## The route, in the order the bus takes it.
 
@@ -329,7 +321,6 @@ create the Cooperage Cut aka cut, gap
   on the player examining
     phrase cut-seen-doubtful when the Cooperage Cut is doubtful
     phrase cut-seen-trusted when the Cooperage Cut is trusted
-  end on
 
 create the horse trough aka trough
   a thing, singular, scenery
@@ -479,7 +470,6 @@ create the bus aka forty-one, coach
 
   on the player exiting
     the doors must be open: doors-are-shut
-  end on
 
 create the dashboard aka dash, cab
   a supporter, singular, scenery
@@ -557,7 +547,6 @@ create the back seat
   after the player seating
     change the front seat to kept
     award seat-put-right
-  end after
 
 create the radio aka set, handset, radio set, stan, control
   a person
@@ -572,16 +561,13 @@ create the radio aka set, handset, radio set, stan, control
 
   on every turn while routine and the bus is in Wharf Road
     change the story to warned
-  end on
 
   goal report-the-main, critical
     active when the bus is in Wharf Road
     say stan-main-burst to the player
-  end goal
 
   on the player talking
     phrase stan-go-ahead
-  end on
 
   score everybody-agreed worth 2
 
@@ -592,7 +578,6 @@ create the fare tin aka tin
 
   on the player examining
     phrase tin-count with pence = the fare tin's takings
-  end on
 
 create the waybill
   a thing, singular, readable
@@ -602,11 +587,9 @@ create the waybill
 
   on the player examining
     phrase waybill-count with sold = the waybill's tickets
-  end on
 
   on the player reading
     phrase waybill-count with sold = the waybill's tickets
-  end on
 
 create the route card aka card
   a thing, singular, readable with text "41. Fare 5p, any distance. A driver will not leave the route without leave from Control, and Control will not give it until every passenger aboard has been asked and has agreed."
@@ -644,7 +627,6 @@ create Stan
 
   on the player talking
     phrase stan-nods
-  end on
 
 create Mr Ollerton aka ollerton, old man
   a person, proper, passenger, bound with stop the Bowling Green
@@ -658,7 +640,6 @@ create Mr Ollerton aka ollerton, old man
   on the player talking
     refuse when the front seat is taken: ollerton-says-nothing
     phrase ollerton-nods
-  end on
 
   phrase gets-on:
     Mr Ollerton hauls himself up the step, drops five pence in the tin and
@@ -673,11 +654,9 @@ create Mr Ollerton aka ollerton, old man
 
   on every turn while (Mr Ollerton is aboard or Mr Ollerton is agreed) and the front seat is empty
     change the front seat to kept
-  end on
 
   on every turn while Mr Ollerton is gone, once
     award ollerton-home
-  end on
   score ollerton-home worth 1
 
 create Mrs Abara aka abara
@@ -708,7 +687,6 @@ create Mrs Abara aka abara
     say to the player:
       phrase abara-dip-again when Mrs Abara is interrupted
       phrase abara-dip
-  end goal
 
 create the knitting bag aka knitting, wool, needles
   a thing, singular
@@ -725,7 +703,6 @@ create Kit
 
   on the player talking
     phrase kit-nods
-  end on
 
   phrase gets-on, stopping:
     A boy gets on behind the others. You have run off his ticket before he
@@ -752,7 +729,6 @@ create Mrs Tranter aka tranter
 
   on the player talking
     phrase tranter-nods
-  end on
 
   phrase gets-on:
     Mrs Tranter gets her basket up the step and then herself. "Infirmary,
@@ -767,7 +743,6 @@ create Mrs Tranter aka tranter
 
   on every turn while Mrs Tranter is gone, once
     award tranter-home
-  end on
   score tranter-home worth 1
 
 create the basket aka tea towel
@@ -787,7 +762,6 @@ create Colin aka groom, bridegroom, young man
 
   on the player talking
     phrase colin-nods
-  end on
 
   phrase gets-on:
     A young man in a hired suit jumps on, pays, and sits down in the front
@@ -799,26 +773,22 @@ create Colin aka groom, bridegroom, young man
   on every turn while Colin is aboard and the front seat is kept, once
     change the front seat to taken
     phrase bus-goes-quiet
-  end on
 
   goal ask-the-way, high
     active when Colin is aboard
     say colin-asks to the player
     wait for the story is warned
     say colin-frets to the player
-  end goal
 
   goal get-married, critical
     active when the bus is in St Barnabas Green and the doors is open
     get off the bus
     act colin-goes-in
     move to the Church Porch
-  end goal
 
   on every turn while Colin is in the Church Porch, once
     change Colin to gone
     award got-him-there
-  end on
   score got-him-there worth 2
 
 create Miss Dunmore aka dunmore, nurse
@@ -831,7 +801,6 @@ create Miss Dunmore aka dunmore, nurse
 
   on the player talking
     phrase dunmore-nods
-  end on
 
   phrase gets-on:
     A nurse gets on, pays, and lets herself down on the side seat. "Miss
@@ -845,7 +814,6 @@ create Miss Dunmore aka dunmore, nurse
 
   on every turn while Miss Dunmore is gone, once
     award dunmore-home
-  end on
   score dunmore-home worth 1
 
 create Frankie
@@ -858,11 +826,9 @@ create Frankie
 
   on going while Frankie is in the bus and the doors is open
     refuse doors-are-open
-  end on
 
   after going while Frankie is in the bus
     change the bell to missed when the bell is ringing
-  end after
 
 create the five-pence piece aka coin, five pence, money
   a thing, singular
@@ -871,12 +837,10 @@ create the five-pence piece aka coin, five pence, money
 
   on the player taking
     refuse when the five-pence piece is in the fare tin: corporation-money
-  end on
 
   after the player inserting the fare tin
     raise the fare tin's takings by 5
     phrase coin-goes-in
-  end after
 
 create the bell
   a thing, singular, scenery, soon-forgotten
@@ -893,7 +857,6 @@ define topics for the radio
     refuse when cleared: stan-has-said
     each not-yet-willing
       phrase stan-names-one with who = the match
-    end each
     phrase stan-gives-leave when no not-yet-willing
     award everybody-agreed when no not-yet-willing
     change the story to cleared when no not-yet-willing
@@ -903,7 +866,6 @@ define topics for the radio
     phrase stan-on-the-way
   about "strike", "fares", "tin", "waybill":
     phrase stan-on-fares
-end topics
 
 define topics for Mr Ollerton
   about "detour", "diversion", "going round", "leaving the route":
@@ -924,7 +886,6 @@ define topics for Mr Ollerton
   about "strike", "job", "route":
     refuse when the front seat is taken: ollerton-says-nothing
     phrase ollerton-on-the-job
-end topics
 
 define topics for Mrs Abara
   about "detour", "diversion", "going round", "leaving the route":
@@ -945,12 +906,10 @@ define topics for Mrs Abara
     refuse when cold-aboard: abara-too-cold
     phrase abara-no-more when the-conductor is concluded
     phrase abara-later when the-conductor is not concluded
-end topics
 
 define greetings for Mrs Abara
   first time:
     phrase abara-hello
-end greetings
 
 define conversation the-conductor for Mrs Abara
   about "emmanuel", "husband", "her husband", "conductor", "dip", "hill"
@@ -962,7 +921,6 @@ define conversation the-conductor for Mrs Abara
     phrase abara-three
   conclusion:
     phrase abara-four
-end conversation
 
 define topics for Kit
   about "detour", "diversion", "going round", "leaving the route":
@@ -977,7 +935,6 @@ define topics for Kit
   about "fare", "his fare", "ticket", "money", "lie", "purse":
     phrase kit-has-paid when the-fare is concluded
     phrase kit-in-a-minute when the-fare is not concluded
-end topics
 
 define conversation the-fare for Kit
   about "fare", "his fare", "ticket", "money", "lie", "purse"
@@ -990,7 +947,6 @@ define conversation the-fare for Kit
     phrase kit-pays
     raise the fare tin's takings by 5
     award kit-paid-up
-end conversation
 
 define exchange put-off for Kit
   answer "yes", "yeah", "off", "get off":
@@ -1001,7 +957,6 @@ define exchange put-off for Kit
     lower the waybill's tickets by 1
   answer "no", "stay", "you can stay", "of course not":
     phrase kit-let-be
-end exchange
 
 define topics for Mrs Tranter
   about "detour", "diversion", "going round", "leaving the route":
@@ -1011,7 +966,6 @@ define topics for Mrs Tranter
     phrase tranter-on-basket
   about "seat", "seats", "rules", "front seat":
     phrase tranter-on-seats
-end topics
 
 define topics for Colin
   about "detour", "diversion", "going round", "leaving the route":
@@ -1023,7 +977,6 @@ define topics for Colin
   about "seat", "front seat", "seats":
     phrase colin-on-the-seat when the front seat is taken
     phrase colin-on-the-back-seat when the front seat is not taken
-end topics
 
 define topics for Miss Dunmore
   about "detour", "diversion", "going round", "leaving the route":
@@ -1038,7 +991,6 @@ define topics for Miss Dunmore
     phrase dunmore-on-seats
   about "infirmary", "work", "night", "bed":
     phrase dunmore-on-nights
-end topics
 
 define topics for Stan
   about "fares", "tin", "waybill", "fare":
@@ -1049,7 +1001,6 @@ define topics for Stan
     phrase stan-on-weddings
   about "detour", "water main", "main":
     phrase stan-in-person
-end topics
 
 ## How they say it.
 
@@ -1057,7 +1008,6 @@ define manner for Mrs Abara
   when the heater is on:
     beat "Her needles go faster."
     beat "She finds the end of her wool."
-end manner
 
 define manner for the radio
   when warned:
@@ -1065,12 +1015,10 @@ define manner for the radio
     beat "Somebody is shouting in the room behind him."
   when cleared:
     voice friendly
-end manner
 
 define initiative for Colin
   on silence, when Colin is aboard or Colin is agreed:
     phrase colin-fidgets
-end initiative
 
 define phrase colin-fidgets, stopping
   "What time do you make it?" says Colin.
@@ -1078,7 +1026,6 @@ or
   Colin looks at his watch, and holds it to his ear.
 or
   "She'll think I'm not coming," says Colin.
-end phrase
 
 ## Tea, and paying in.
 
@@ -1131,11 +1078,8 @@ define trait seat
   on the player seating
     refuse when the front seat is not taken: nobody-moves
     phrase sits-there
-  end on
-end trait
 
 define trait newcomer
-end trait
 
 define action seating
   grammar
@@ -1436,4 +1380,3 @@ define phrases en-US
 
 before the game starts
   change the player to Frankie
-end before

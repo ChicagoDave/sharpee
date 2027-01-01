@@ -12,7 +12,6 @@ define timer waiting for the player
   pausing
   loitering
   interrupted one chance in 2
-end timer
 
 define timer search for the wandering mercenaries
   arriving
@@ -21,10 +20,8 @@ define timer search for the wandering mercenaries
     before they notice you!
   meanwhile, one chance in 5
     phrase merc-idle
-end timer
 
 define timer lunge for the wandering mercenaries
-end timer
 ```
 
 `for <owner>` hangs the timer on an entity or the player; with no `for`
@@ -88,7 +85,6 @@ create the wandering mercenaries
     change the wandering mercenaries to approaching
     start lunge
     phrase merc-spotted
-  end when
 ```
 
 From outside the owner the head is possessive — `when the player's

@@ -45,7 +45,6 @@ create the Workshop
   passage to the Loft
     grammar
       climb rope
-  end passage
 
 create the Loft
   a room
@@ -82,7 +81,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('ADR-386 D2: a slot before an optional element (A3)', () => {

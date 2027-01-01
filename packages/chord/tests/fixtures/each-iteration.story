@@ -50,17 +50,12 @@ define trait tidyable
       set the match's shine to 9
       award tidied
       phrase tucked when the match is in the store room
-    end each
     phrase tidy-note
-  end on
 
   on the player reading
     each dusty-thing
       phrase dust-spotted when the match is in it
-    end each
     phrase dusted
-  end on
-end trait
 
 define trait polishable
   data
@@ -76,8 +71,6 @@ define trait polishable
     it must be any penned-crate: not-penned
     change it to gleaming
     phrase polished
-  end on
-end trait
 
 create the pen
   a room
@@ -89,12 +82,8 @@ create the pen
       each dusty-thing
         move the match to the store room
         phrase inner-note when the match is in the store room
-      end each
-    end each
     each keeper-present
       phrase keeper-note
-    end each
-  end after
 
 create the store room
   a room
@@ -102,8 +91,6 @@ create the store room
   after the player entering
     each penned-crate
       change the match to gleaming when one chance in 2
-    end each
-  end after
 
 create Alex
   a person
@@ -136,16 +123,12 @@ create the dust bunny
     each stray-crate
       move the match to the store room
       phrase noted when the match is in the store room
-    end each
     phrase ledger-note
-  end on
 
 define sequence sweep up
   at turn 2
     each dusty-thing
       move the match to the store room
-    end each
-end sequence
 
 define phrases en-US
   both-note:
@@ -161,4 +144,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

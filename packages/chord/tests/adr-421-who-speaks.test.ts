@@ -48,7 +48,6 @@ function story(parts: Parts = {}): string {
 
 before the game starts
   change the player to the detective
-end before
 
 create the Hall
   a room
@@ -89,9 +88,9 @@ ${lines(parts.aliceBlock)}
 
   goal tell, medium
     active when met
-${lines(parts.alice ?? 'say one to the player', '    ')}  end goal
+${lines(parts.alice ?? 'say one to the player', '    ')}
 
-${PHRASES.map((key) => `define phrase ${key}\n  Words.\nend phrase\n`).join('\n')}
+${PHRASES.map((key) => `define phrase ${key}\n  Words.\n`).join('\n')}
 ${parts.after ?? ''}`;
 }
 
@@ -111,9 +110,9 @@ function sayEntries(alice: string): IRSayEntry[] {
   return step.phrases;
 }
 
-const row = (head: string, body = 'phrase one') => `define initiative for William\n  ${head}\n    ${body}\nend initiative\n`;
+const row = (head: string, body = 'phrase one') => `define initiative for William\n  ${head}\n    ${body}\n`;
 const thread = (marks: string, beat = 'phrase one', conclusion = 'phrase two') =>
-  `define conversation the-alibi for William${marks}\n  about "alibi"\n  beat:\n    ${beat}\n  conclusion:\n    ${conclusion}\nend conversation\n`;
+  `define conversation the-alibi for William${marks}\n  about "alibi"\n  beat:\n    ${beat}\n  conclusion:\n    ${conclusion}\n`;
 
 describe('the Drawing Room listing of ADR-421', () => {
   it('compiles with no diagnostic', () => {
@@ -338,14 +337,14 @@ describe('a list of phrases under `say`', () => {
     expect(errors({ alice: 'say one to the player:\n  phrase two' })).toEqual(['[parse.goal-step] Unexpected trailing text in the `say` step: `:`.']);
   });
   it('18: `hold their tongue` where nothing can be held', () => {
-    expect(errors({ after: 'define topics for William\n  about "weather":\n    hold their tongue\nend topics\n' })[0]).toBe(
+    expect(errors({ after: 'define topics for William\n  about "weather":\n    hold their tongue\n' })[0]).toBe(
       '[parse.hold-tongue-context] `hold their tongue` can be used only in a `define initiative` row or in a list under `say`.',
     );
   });
 });
 
 describe('`is interrupted` and `is asked` (criterion 9)', () => {
-  const clause = (condition: string): Parts => ({ aliceBlock: `on every turn while ${condition}\n  phrase one\nend on` });
+  const clause = (condition: string): Parts => ({ aliceBlock: `on every turn while ${condition}\n  phrase one` });
 
   it('`is interrupted` compiles in an ordinary condition', () => {
     expect(person(clause('Alice is interrupted'), 'alice').onClauses[0].condition).toMatchObject({
@@ -362,7 +361,7 @@ describe('`is interrupted` and `is asked` (criterion 9)', () => {
   });
   it('`is interrupted` compiles about one of several who may be the player, and about a trait’s carrier', () => {
     expect(errors({ ...clause('Cara is interrupted'), secondPlayable: true })).toEqual([]);
-    expect(errors({ after: 'define trait hushed\n  on every turn while it is interrupted\n    phrase one\n  end on\nend trait\n' })).toEqual([]);
+    expect(errors({ after: 'define trait hushed\n  on every turn while it is interrupted\n    phrase one\n' })).toEqual([]);
   });
   it('20: `is asked` where no line is chosen', () => {
     const message =
@@ -387,7 +386,7 @@ describe('`is interrupted` and `is asked` (criterion 9)', () => {
     expect(errors({ after: thread('', two, two) })).toEqual([]);
   });
   it('a declared state of the same name keeps the word', () => {
-    const own = { aliceBlock: 'states: composed, interrupted, asked\non every turn while Alice is asked or Alice is interrupted\n  phrase one\nend on' };
+    const own = { aliceBlock: 'states: composed, interrupted, asked\non every turn while Alice is asked or Alice is interrupted\n  phrase one' };
     expect(errors(own)).toEqual([]);
     // As a state of her own, `asked` says nothing about `interrupted`, but the two are one set, and cannot both hold.
     expect(errors({ ...own, alice: 'say to Cara:\n  phrase one when Alice is asked\n  phrase two when Alice is interrupted' })).toEqual([]);
@@ -398,7 +397,7 @@ describe('`is interrupted` and `is asked` (criterion 9)', () => {
 
 describe('priority words', () => {
   it('a row and a conversation carry theirs, and neither has one when it is not written (criterion 11)', () => {
-    const rows = person({ after: 'define initiative for William\n  on taking, critical, when met:\n    phrase one\n  on dropping, low:\n    phrase two\n  on silence:\n    phrase three\nend initiative\n' }, 'william').initiative!;
+    const rows = person({ after: 'define initiative for William\n  on taking, critical, when met:\n    phrase one\n  on dropping, low:\n    phrase two\n  on silence:\n    phrase three\n' }, 'william').initiative!;
     expect(rows.map((r) => r.priority)).toEqual(['critical', 'low', undefined]);
     expect(rows[0].condition).toMatchObject({ kind: 'story-state', state: 'met' });
     const marks = (text: string) => {
@@ -441,13 +440,13 @@ describe('priority words', () => {
     }
   });
   it('is kept on a row that deflects, because the topic row says its line (GH #1039)', () => {
-    const topics = 'define topics for William\n  about "manners":\n    phrase one\nend topics\n';
+    const topics = 'define topics for William\n  about "manners":\n    phrase one\n';
     const source = { after: topics + row('when the subject changes, high:', 'deflect to "manners"') };
     expect(errors(source)).toEqual([]);
     expect(person(source, 'william').initiative![0].priority).toBe('high');
   });
   it('is kept on a row whose `phrase` line stands inside a block', () => {
-    for (const body of ['first time\n      phrase one', 'select cycling\n      phrase one\n    or\n      phrase two\n    end select']) {
+    for (const body of ['first time\n      phrase one', 'select cycling\n      phrase one\n    or\n      phrase two']) {
       expect(person({ after: row('on taking, critical:', body) }, 'william').initiative![0].priority).toBe('critical');
     }
   });
@@ -484,7 +483,7 @@ describe('the phrases of one row (D)', () => {
 
 describe('the id of an `initiative` row (ADR-388 D2)', () => {
   const ids = (body: string) =>
-    person({ after: `define initiative for William\n${body}end initiative\n` }, 'william').initiative!.map((r) => r.id);
+    person({ after: `define initiative for William\n${body}` }, 'william').initiative!.map((r) => r.id);
   const taking = '  on taking:\n    phrase one\n';
   const met = '  on taking, when met:\n    phrase two\n';
 

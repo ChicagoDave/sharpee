@@ -44,4 +44,3 @@ create the ticket booth aka booth
 
 before the game starts
   change the player to Alex
-end before

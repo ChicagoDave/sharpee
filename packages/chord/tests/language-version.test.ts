@@ -348,7 +348,12 @@ const PINNED = {
   // of `make`, and `predicate` gains `remembers`, `has seen` and `has
   // examined`. `remembered` is vocabulary after `must be`. All additive; the
   // 4.5.0 pin re-recorded.
-  ebnfSha256: '21d4981518fbf67b558b33f9e710ec516a49f5085c1ea66e5e2e4083464c61da',
+  // Re-pinned 2027-01-01 (session d79eb4, ADR-423 change 38): no production
+  // ends in an `end` line, and `define-trait` and `define-sequence` show their
+  // bodies as indented blocks. Breaking: every `end` line is refused
+  // (`parse.removed-end-line`). The number moves at the publish of ADR-423's
+  // build, so this is the 4.5.0 pin re-recorded.
+  ebnfSha256: '7ac04bc33f4c55afab5a06a8772cb1dd7167b6adeb6c0eac2fa3db6bcbf3cb4c',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

@@ -33,11 +33,9 @@ create the banana
   on the player taking while the banana is shelved
     refuse when calm: banana-blocked
     phrase banana-lifted
-  end on
 
   after the player taking while the banana is shelved
     change the banana to nicked
-  end after
 
 create the crate
   a container, singular, openable, lockable with the brass key, starts locked
@@ -48,11 +46,9 @@ create the crate
 
   on the player opening
     refuse when the crate is locked: crate-stuck
-  end on
 
   after the player opening
     change the crate to breached
-  end after
 
 create the brass key
   a thing, singular
@@ -69,11 +65,9 @@ create the lamp
 
   on the player examining
     refuse when the lamp is dim: too-dark
-  end on
 
   after the player examining
     change the lamp to dim
-  end after
 
 create the relic
   a thing, singular
@@ -84,27 +78,20 @@ create the relic
 
   on the player taking
     refuse relic-cursed
-  end on
 
   after the player taking
     change the relic to taken
-  end after
 
 define phrase banana-blocked
   Too close to the keeper.
-end phrase
 define phrase banana-lifted
   Palmed.
-end phrase
 define phrase crate-stuck
   The crate is locked.
-end phrase
 define phrase too-dark
   Too dark to see it.
-end phrase
 define phrase relic-cursed
   The relic burns.
-end phrase
 
 create Alex
   a person, proper
@@ -113,4 +100,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

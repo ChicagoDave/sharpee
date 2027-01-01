@@ -47,7 +47,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -159,7 +158,6 @@ describe('passage commands register as word parts (ADR-382 D8)', () => {
   passage to the Study
     grammar
       climb [down] the ladder
-  end passage
 
   A loft.
 `;

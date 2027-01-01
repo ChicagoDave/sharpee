@@ -43,10 +43,8 @@ define chapters
     begins when the story becomes chase
   ball - Chapter IV: The Ball
     begins when the player's bell expires
-end chapters
 
 define timer bell for the player
-end timer
 
 define action fleeing
   grammar
@@ -84,7 +82,6 @@ create the apples
   on the player smelling
     refuse when during market: smell-market
     refuse when after market: smell-later
-  end on
 
 create the Street
   a room
@@ -99,27 +96,21 @@ create the Street
   after the player entering
     phrase not-yet when before street
     phrase here-now when during street
-  end after
 
 define phrase not-yet
   Not yet.
-end phrase
 
 define phrase here-now
   Here now.
-end phrase
 
 define phrase smell-market
   Apples, this chapter.
-end phrase
 
 define phrase smell-later
   Dust, now.
-end phrase
 
 define phrase no-way-back
   The market is closed to you now.
-end phrase
 
 create Alex
   a person
@@ -130,7 +121,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -354,7 +344,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
     const story = createStory(compileSource(plain), { seed: 7 });

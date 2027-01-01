@@ -21,7 +21,6 @@ const HEADER = `story
 const story = (body: string) => `${HEADER}
 before the game starts
   change the player to Alex
-end before
 
 create the Specimen Room
   a room
@@ -44,7 +43,6 @@ create the sorting machine
 ${body}
 define phrase shards
   Shards.
-end phrase
 `;
 
 function codes(source: string): string[] {
@@ -162,7 +160,6 @@ describe('broken and attached as state adjectives (ADR-373 D1, D2)', () => {
 
   after the player examining while the specimen jar is broken
     phrase shards
-  end after
 
 create the route placard
   a thing, singular, attached to the sorting machine
@@ -172,7 +169,6 @@ create the route placard
 
   after the player examining while the route placard is attached
     phrase shards
-  end after
 `))).toEqual([]);
   });
 });
@@ -187,7 +183,6 @@ describe('the breaking clause (ADR-373 D3)', () => {
 
   after the player breaking
     phrase shards
-  end after
 `));
     const jar = compiled.entities.find((e) => e.id === 'specimen-jar')!;
     expect(jar.onClauses.map((c) => `${c.clauseKind} ${c.action}`)).toContain('after breaking');
@@ -202,7 +197,6 @@ describe('the breaking clause (ADR-373 D3)', () => {
 
   on the player breaking
     phrase shards
-  end on
 `));
     expect(result.ok).toBe(false);
     const gate = result.diagnostics.find((d) => d.code === 'analysis.breaking-after-only')!;
@@ -220,7 +214,6 @@ describe('tying with a counterpart (ADR-373 D6)', () => {
 
   on the player tying to the sorting machine
     phrase shards
-  end on
 `))).toEqual([]);
   });
 });

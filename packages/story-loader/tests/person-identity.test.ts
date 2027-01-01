@@ -44,7 +44,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create Tobias
   a person, proper
@@ -70,7 +69,6 @@ define pronouns ze
   possessive zir
   possessive-pronoun zirs
   reflexive zirself
-end pronouns
 `;
 
 function load() {

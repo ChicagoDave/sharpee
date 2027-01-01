@@ -30,7 +30,6 @@ create the ${name} friar
 ${trait ? `
   after hearing the tolling
     change the ${name} friar to rung
-  end after
 ` : ''}
 create the ${name} board
   a thing, singular, scenery
@@ -41,7 +40,6 @@ create the ${name} board
 
   on every turn while the ${name} friar can hear the bell
     change the ${name} board to heard
-  end on
 `;
 
 /** Hall, Cell and Yard in a row, with the bell in the Hall and the player where told. */
@@ -55,7 +53,6 @@ const priory = (hallExit: string, cellExit: string, player = 'Hall'): string => 
 define sound tolling
   heard: The bell tolls over your head.
   heard from afar: A bell tolls in another room.
-end sound
 
 create the Hall
   a room
@@ -87,7 +84,6 @@ create the bell
 
   on every turn
     play sound tolling
-  end on
 ${hearer('near', 'listener', 'Cell')}${hearer('far', 'listener', 'Yard')}${hearer('keen', 'acute-hearing', 'Yard')}${hearer('deaf', '', 'Hall')}
 create the monk
   a person, playable
@@ -97,7 +93,6 @@ create the monk
 
 before the game starts
   change the player to the monk
-end before
 `;
 
 /** The door's own block, taken out of a story whose exits do not use it. */
@@ -191,7 +186,6 @@ const listening = (mark: string): string => `story
 
 define sound ticking
   heard: Tick, tick.
-end sound
 
 create the Hall
   a room
@@ -224,7 +218,6 @@ create the watch
 
   on every turn
     play sound ticking
-  end on
 
 create the alarm
   a thing, singular, loud
@@ -246,7 +239,6 @@ create the monk
 
 before the game starts
   change the player to the monk
-end before
 `;
 
 describe('LISTEN and closed containers follow the same rule (Acceptance 8)', () => {
@@ -340,7 +332,6 @@ create Orrin
 ${orrinListens ? `
   after hearing vey-names-price
     phrase orrin-nods
-  end after
 ` : ''}
 create Dora
   a person, proper
@@ -357,7 +348,6 @@ create Brannoc
 
   after hearing ${price}
     make Brannoc know the price, told
-  end after
 
 create Alex
   a person, playable
@@ -367,7 +357,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define conversation the-bargain for Vey
   about "the page"
@@ -379,32 +368,25 @@ define conversation the-bargain for Vey
     phrase vey-parts
   conclusion:
     phrase vey-concluded
-end conversation
 
 define topics for Vey
   about "the toll":
     phrase vey-names-price
-end topics
 
 define phrase orrin-nods
   Orrin nods.
-end phrase
 
 define phrase vey-has-it
   "I have it," says Vey.
-end phrase
 
 define phrase vey-names-price
   "Here is my price," says Vey.
-end phrase
 
 define phrase vey-concluded
   "Then we've said it," says Vey.
-end phrase
 
 define phrase vey-parts
   "Another time," says Vey.
-end phrase
 `;
 
 const PRICE = '"Here is my price," says Vey.';
@@ -413,7 +395,6 @@ const timesIn = (text: string, line: string): number => text.split(line).length 
 const says = (to?: string): string => `
   goal name-the-price, high
     say vey-names-price${to === undefined ? '' : ` to ${to}`}
-  end goal
 `;
 
 /** Boot the refectory and read what Brannoc makes of what he hears. */

@@ -27,15 +27,12 @@ const STORY = `story
 
   on every turn
     phrase clock-tick
-  end on
 
   on every turn, once
     phrase first-chime
-  end on
 
   on every turn while stormy
     phrase storm-howl
-  end on
 
 create the Garden
   a region
@@ -73,19 +70,15 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase clock-tick
   Somewhere, a clock ticks.
-end phrase
 
 define phrase first-chime
   A single chime rings out.
-end phrase
 
 define phrase storm-howl
   The storm howls.
-end phrase
 `;
 
 function compileSource(source: string): StoryIR {

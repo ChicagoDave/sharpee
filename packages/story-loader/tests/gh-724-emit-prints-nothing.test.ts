@@ -45,7 +45,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define action petting
   grammar
@@ -69,8 +68,6 @@ define trait pettable
   on the player petting
     emit petted
     phrase petted
-  end on
-end trait
 
 create the goat
   a thing, singular
@@ -105,8 +102,6 @@ define trait pettable
   on the player petting
     emit yard-animal-petted with message "LEAK-TRAIT-CLAUSE" and text "LEAK-TRAIT-TEXT" and messageId "cant-pet"
     phrase stroked
-  end on
-end trait
 
 create the goat
   a thing, singular
@@ -128,22 +123,18 @@ create the bell
     emit yard-bell-pushed with message "LEAK-ON-CLAUSE"
     start the bell's echo
     phrase rings
-  end on
 
   after the player examining
     emit yard-bell-seen with message "LEAK-AFTER-CLAUSE"
-  end after
 
   when echo expires
     emit yard-echo-ended with message "LEAK-TIMER-EXPIRY"
-  end when
 
 define timer echo for the bell
   first
   second
   meanwhile
     emit yard-echo-heard with message "LEAK-TIMER-MEANWHILE"
-end timer
 
 create the clock
   a thing, singular
@@ -153,7 +144,6 @@ create the clock
 
   on every turn
     emit yard-clock-ticked with message "LEAK-EVERY-TURN"
-  end on
 
 define action whistling
   grammar
@@ -169,7 +159,6 @@ define action whistling
 define sequence yard day
   at turn 2
     emit yard-day-turned with message "LEAK-SEQUENCE"
-end sequence
 
 define machine gate
   starts shut
@@ -181,22 +170,16 @@ define machine gate
     on enter
       emit yard-gate-opened with message "LEAK-MACHINE-ENTER"
       phrase gate-opens
-    end on
-end machine
 
 define phrase gate-opens
   The gate swings open.
-end phrase
 
 define phrase weathervane-creaks
   The weathervane creaks.
-end phrase
 
 define trait creaking
   on every turn
     phrase weathervane-creaks
-  end on
-end trait
 
 create the weathervane
   a thing, singular
@@ -208,7 +191,6 @@ create the weathervane
 define channel petting-log
   mode replace
   return message from yard-animal-petted
-end channel
 `;
 
 /** The commands that drive every path of `EVERY_PATH` at least once. */

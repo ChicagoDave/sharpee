@@ -28,6 +28,7 @@ These stories exist only as test targets.
 | `drawing-room` | 2 | two people with something to say on one turn: one interrupts the other, whose line is given when the player asks, or comes by itself | `./sharpee test test-stories/drawing-room/drawing-room.story`; `packages/branch-tester/tests/character-words.test.ts` |
 | `typesetter` | 2 | every line the platform prints that is no action's: the replies to a command that is not understood, a choice, a failed rule, a line passed on, a line heard next door, a drawer opened, a thing picked up first, an undo, a save, the banner and both prompts; and, with the copies under `seeded/`, overrides to edit, undo and mend | `packages/story-loader/tests/override-reach.test.ts`; `packages/devkit/tests/overrides.test.ts`; `tools/ide/PaneHost.Tests/LanguageTabEditRealPathTests.cs` |
 | `guardroom` | 1 | the lines that depend on how a thing was done: on or in, INSERT or PUT, three ways of eating, a blessed weapon, a killed person's possessions, and an unknown verb | `./sharpee test test-stories/guardroom/guardroom.story`; `packages/story-loader/tests/lines-by-manner-real-path.test.ts` |
+| `tollhouse` | 1 | blocks that end where their indent does: a `select` carried on by `or`, a clause straight after it, and a line of prose that begins with "end" | `./sharpee test test-stories/tollhouse/tollhouse.story`; `node scripts/check-capabilities.mjs` |
 
 A test finds this directory through its package's test configuration, never by walking up from its own file, so a published package with no test stories skips those tests.
 

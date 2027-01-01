@@ -33,7 +33,6 @@ const SOURCE = `story
 
 before the game starts
   change the player to Courier
-end before
 
 create the Ceres Surface
   a region
@@ -49,7 +48,6 @@ create the Landing Pad
 
   on the player waving
     change the player to the loader robot
-  end on
 
 create the Tram Platform
   a room
@@ -70,7 +68,6 @@ create the Crawlspace
 
   after the player jumping while the player can see the crate
     change the tally board to marked
-  end after
 
 create the view of Ceres aka ceres, view
   a thing, singular of views of Ceres, scenery

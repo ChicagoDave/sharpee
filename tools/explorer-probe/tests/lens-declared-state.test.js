@@ -10,7 +10,7 @@
  *   2. the fixture under `fixtures/declared-state-fixture/`, compiled here
  *      from source so a stale artifact never pins yesterday's compiler, with
  *      every surface and every direction pinned exactly;
- *   3. the corpus — fernhill and secret-letter's compiled IR — pinned to
+ *   3. the corpus — fernhill's compiled IR — pinned to
  *      zero findings and to an empty `platformGap` (issue #517, fixed
  *      2026-09-24: world-index's `collectStateWriters` now walks every
  *      statement-bearing root, so the sweep this lens also runs finds
@@ -218,19 +218,5 @@ describe('fernhill — the corpus pin', () => {
     assert.deepEqual(vine.written.flowering.map((s) => s.owner), ['machine:the boiler works']);
     assert.equal(vine.written.seedling, undefined);
     assert.deepEqual(Object.keys(vine.read).sort(), ['flowering', 'fruiting', 'seedling']);
-  });
-});
-
-describe('secret-letter — the corpus pin', () => {
-  let report;
-  before(() => { report = runLens(corpusStory('branch-stories/secret-letter/secret-letter.story')); });
-
-  test('41 dimensions and no findings: the spike\'s 27 inert dimensions were trait reads its model never walked', () => {
-    assert.equal(report.dimensions.length, 41);
-    assert.deepEqual(report.findings, []);
-  });
-
-  test('#517 fixed 2026-09-24: the nine timer- and move-clause writes world-index used to miss are now seen upstream', () => {
-    assert.deepEqual(report.platformGap, []);
   });
 });

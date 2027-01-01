@@ -34,7 +34,6 @@ create the cellar door
 
   after the player unlocking
     change the cellar door to swung
-  end after
 
 create the iron key
   a thing, singular
@@ -50,7 +49,6 @@ create the strongbox
 
   on the player opening
     refuse when the strongbox is locked: box-locked
-  end on
 
 create the padlock
   a thing, singular, lockable, starts locked
@@ -60,7 +58,6 @@ create the padlock
 
   on the player unlocking
     refuse padlock-rusted
-  end on
 
 create the display of pears aka pears, pear
   a thing, singular of displays of pears, scenery
@@ -76,7 +73,6 @@ create the pear aka green pear
 
   on the player taking
     refuse pear-bruised
-  end on
 
 create the shadow aka figure
   a thing, singular, scenery
@@ -86,7 +82,6 @@ create the shadow aka figure
 
   on the player examining
     refuse shadow-shifts
-  end on
 
 create the figure aka shadow
   a thing, singular, scenery
@@ -104,26 +99,19 @@ create the stove
   on the player examining
     refuse when the stove is hot and the stove is closed: stove-hot-closed
     refuse when the stove is hot: stove-hot-open
-  end on
 
 define phrase box-locked
   The strongbox is locked.
-end phrase
 define phrase padlock-rusted
   The padlock is rusted shut.
-end phrase
 define phrase pear-bruised
   The pear is bruised.
-end phrase
 define phrase shadow-shifts
   The shadow shifts.
-end phrase
 define phrase stove-hot-closed
   Hot, and closed.
-end phrase
 define phrase stove-hot-open
   Hot, and open.
-end phrase
 
 create Alex
   a person, proper
@@ -132,4 +120,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

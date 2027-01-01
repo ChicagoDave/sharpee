@@ -31,7 +31,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const SEA = `
@@ -45,7 +44,6 @@ create the Sargasso aka sea, weed
   landmarks
     Port Royal: 3, 4
     the Reef: 12, 30
-  end landmarks
 
 create Port Royal
   a room
@@ -80,7 +78,6 @@ create the Marigold aka ship, barque
     75 to 119 degrees: 2 turns
     120 to 180 degrees: 1 turn
     calm: stopped
-  end sailing
 `;
 
 const SHIP_WITH_SAILS = SHIP.replace('  seen from afar: three masts leaning to the wind\n', '  seen from afar: three masts leaning to the wind\n  sails: furled, reefed, full\n  sails start: furled\n').replace(
@@ -106,7 +103,6 @@ create the weather glass
 
   on the player pushing
 ${body}
-  end on
 `;
 
 const story = (...parts: string[]): string => HEADER + PLAYER + parts.join('');
@@ -188,7 +184,7 @@ describe('sails (D7)', () => {
   it('`sails start:` is required and names a declared setting; `sails:` needs a sailing block', () => {
     expect(errorCodes(story(SEA, SHIP_WITH_SAILS.replace('  sails start: furled\n', '')))).toContain('analysis.sails-missing-start');
     expect(errorCodes(story(SEA, SHIP_WITH_SAILS.replace('sails start: furled', 'sails start: bare')))).toContain('analysis.sails-unknown-setting');
-    const noBlock = SHIP.replace(/  sailing\n[\s\S]*?  end sailing\n/, '  pace: 2 turns\n  sails: furled, full\n  sails start: furled\n');
+    const noBlock = SHIP.replace(/  sailing\n(?: {4}.*\n)+/, '  pace: 2 turns\n  sails: furled, full\n  sails start: furled\n');
     expect(errorCodes(story(SEA, noBlock))).toContain('analysis.sails-without-sailing');
   });
 
@@ -220,7 +216,7 @@ describe('sails (D7)', () => {
   });
 
   it('`set the <vehicle>\'s sails to <setting>` and `<vehicle>\'s sails are <setting>` lower; an unknown setting is refused', () => {
-    const ir = compiled(story(SEA, SHIP_WITH_SAILS, glass("    set the Marigold's sails to full\n    phrase canvas when the Marigold's sails are not reefed"), '\ndefine phrase canvas\n  Canvas.\nend phrase\n'));
+    const ir = compiled(story(SEA, SHIP_WITH_SAILS, glass("    set the Marigold's sails to full\n    phrase canvas when the Marigold's sails are not reefed"), '\ndefine phrase canvas\n  Canvas.\n'));
     expect(findNodes(ir, 'vehicle-sails').filter((n) => 'setting' in n && 'span' in n)[0]).toMatchObject({ vehicle: { kind: 'entity', id: 'marigold' }, setting: 'full' });
     const nots = findNodes(ir, 'not');
     expect(nots.some((n) => (n['operand'] as { kind: string; setting?: string }).kind === 'vehicle-sails' && (n['operand'] as { setting?: string }).setting === 'reefed')).toBe(true);
@@ -237,7 +233,7 @@ describe('sails (D7)', () => {
 describe('the block\'s shape (D4, D5)', () => {
   it('both `pace:` and a block is analysis.sailing-and-pace; neither is analysis.vehicle-missing-pace', () => {
     expect(errorCodes(story(SEA, SHIP.replace('  stride: 1 unit\n', '  stride: 1 unit\n  pace: 2 turns\n')))).toContain('analysis.sailing-and-pace');
-    expect(errorCodes(story(SEA, SHIP.replace(/  sailing\n[\s\S]*?  end sailing\n/, '')))).toContain('analysis.vehicle-missing-pace');
+    expect(errorCodes(story(SEA, SHIP.replace(/  sailing\n(?: {4}.*\n)+/, '')))).toContain('analysis.vehicle-missing-pace');
   });
 
   it('a gap, an overlap, and a missing calm row are each named', () => {
@@ -249,7 +245,7 @@ describe('the block\'s shape (D4, D5)', () => {
 
   it('a row of another shape is parse.sailing-row; a second block is parse.sailing-duplicate', () => {
     expect(errorCodes(story(SEA, SHIP.replace('45 to 74 degrees: 4 turns', '45 through 74: four turns')))).toContain('parse.sailing-row');
-    expect(errorCodes(story(SEA, SHIP.replace('  end sailing\n', '  end sailing\n\n  sailing\n    calm: stopped\n  end sailing\n')))).toContain('parse.sailing-duplicate');
+    expect(errorCodes(story(SEA, `${SHIP}\n  sailing\n    calm: stopped\n`))).toContain('parse.sailing-duplicate');
   });
 
   it('a sailing vehicle in an expanse without a wind is analysis.sailing-without-wind; a `wind:` line of another shape is parse.vehicle-line', () => {
@@ -268,7 +264,7 @@ describe('the block\'s shape (D4, D5)', () => {
 
 describe('bearings and the reads (D2, D5)', () => {
   it('`start … heading 135 degrees` and `is heading 135 degrees` carry a bearing; a compass word keeps its direction', () => {
-    const ir = compiled(story(SEA, CONTROLLED_SHIP, glass('    start the Marigold heading 135 degrees\n    phrase bound when the Marigold is heading 135 degrees\n    phrase north when the Marigold is heading north'), '\ndefine phrase bound\n  Bound.\nend phrase\ndefine phrase north\n  North.\nend phrase\n'));
+    const ir = compiled(story(SEA, CONTROLLED_SHIP, glass('    start the Marigold heading 135 degrees\n    phrase bound when the Marigold is heading 135 degrees\n    phrase north when the Marigold is heading north'), '\ndefine phrase bound\n  Bound.\ndefine phrase north\n  North.\n'));
     expect(findNodes(ir, 'vehicle-start')[0]).toMatchObject({ bearing: 135 });
     expect(findNodes(ir, 'vehicle-start')[0]).not.toHaveProperty('heading');
     const headings = findNodes(ir, 'vehicle-heading');
@@ -278,7 +274,7 @@ describe('bearings and the reads (D2, D5)', () => {
   });
 
   it('`is in irons` lowers on a sailing vehicle', () => {
-    const ir = compiled(story(SEA, SHIP, glass('    phrase stuck when the Marigold is in irons'), '\ndefine phrase stuck\n  Stuck.\nend phrase\n'));
+    const ir = compiled(story(SEA, SHIP, glass('    phrase stuck when the Marigold is in irons'), '\ndefine phrase stuck\n  Stuck.\n'));
     expect(findNodes(ir, 'in-irons')).toEqual([{ kind: 'in-irons', vehicle: { kind: 'entity', id: 'marigold' } }]);
   });
 });
@@ -291,9 +287,9 @@ describe('the gates (D1)', () => {
   it('each sailing word without `use sailing` is analysis.sailing-needs-use', () => {
     const without = (...parts: string[]) => errorCodes(storyWithout('  use sailing\n', ...parts));
     expect(without(SEA, SHIP)).toContain('analysis.sailing-needs-use');
-    expect(without(SEA.replace('  wind: from northeast\n', ''), SHIP.replace(/  sailing\n[\s\S]*?  end sailing\n/, '  pace: 1 turn\n'))).toContain('analysis.sailing-needs-use');
-    expect(without(SEA.replace('  wind: from northeast\n', ''), SHIP.replace(/  sailing\n[\s\S]*?  end sailing\n/, '  pace: 1 turn\n').replace('commands: naval', 'commands: compass'), glass('    phrase stuck when the Marigold is in irons'), '\ndefine phrase stuck\n  Stuck.\nend phrase\n')).toContain('analysis.sailing-needs-use');
-    expect(without(SEA.replace('  wind: from northeast\n', ''), CONTROLLED_SHIP.replace(/  sailing\n[\s\S]*?  end sailing\n/, '  pace: 1 turn\n'), glass('    start the Marigold heading 90 degrees'))).toContain('analysis.sailing-needs-use');
+    expect(without(SEA.replace('  wind: from northeast\n', ''), SHIP.replace(/  sailing\n(?: {4}.*\n)+/, '  pace: 1 turn\n'))).toContain('analysis.sailing-needs-use');
+    expect(without(SEA.replace('  wind: from northeast\n', ''), SHIP.replace(/  sailing\n(?: {4}.*\n)+/, '  pace: 1 turn\n').replace('commands: naval', 'commands: compass'), glass('    phrase stuck when the Marigold is in irons'), '\ndefine phrase stuck\n  Stuck.\n')).toContain('analysis.sailing-needs-use');
+    expect(without(SEA.replace('  wind: from northeast\n', ''), CONTROLLED_SHIP.replace(/  sailing\n(?: {4}.*\n)+/, '  pace: 1 turn\n'), glass('    start the Marigold heading 90 degrees'))).toContain('analysis.sailing-needs-use');
   });
 
   it('`commands: naval` on a compass vehicle is analysis.commands-not-for-movement; `wind:` on a room is analysis.expanse-line-owner; a sailing block on a flight vehicle is analysis.sailing-not-open', () => {
@@ -327,7 +323,6 @@ create the Sparrow
   sailing
     0 to 180 degrees: 1 turn
     calm: stopped
-  end sailing
 `;
     expect(errorCodes(story(SEA, SHIP, flier))).toContain('analysis.sailing-not-open');
   });

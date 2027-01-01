@@ -57,7 +57,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #327: `, one-way` exits', () => {

@@ -50,15 +50,14 @@ create Alex
 
 before the game starts
   change the player to Alex
-${startBlockExtra}end before
-`;
+${startBlockExtra}`;
 
 describe('GH #517 — entity timerClauses', () => {
   it('finds a `change` inside a `when <timer> expires` clause, owned by the entity that declares it', () => {
     const ir = compileSource(
       story(
-        'define timer bell for Tom\nend timer\n',
-        '  when bell expires\n    change Tom to alert\n  end when\n',
+        'define timer bell for Tom\n',
+        '  when bell expires\n    change Tom to alert\n',
       ),
     );
     const writers = collectStateWriters(ir);
@@ -71,7 +70,7 @@ describe('GH #517 — entity timerClauses', () => {
 describe('GH #517 — entity moveClauses', () => {
   it('finds a `change` inside a `when <entity> moves` clause, owned by the holder entity, not the mover', () => {
     const ir = compileSource(
-      story('', '  when Alex moves\n    change Tom to alert\n  end when\n'),
+      story('', '  when Alex moves\n    change Tom to alert\n'),
     );
     const writers = collectStateWriters(ir);
     expect(writers).toContainEqual(
@@ -84,7 +83,7 @@ describe('GH #517 — entity exchanges', () => {
   it('finds a `change` inside a `define exchange` row', () => {
     const ir = compileSource(
       story(
-        'define exchange loyalty for Tom\n  answer "yes":\n    change Tom to alert\nend exchange\n',
+        'define exchange loyalty for Tom\n  answer "yes":\n    change Tom to alert\n',
         '',
       ),
     );
@@ -99,7 +98,7 @@ describe('GH #517 — entity greetings', () => {
   it('finds a `change` inside a `define greetings` row', () => {
     const ir = compileSource(
       story(
-        'define greetings for Tom\n  first time:\n    change Tom to alert\nend greetings\n',
+        'define greetings for Tom\n  first time:\n    change Tom to alert\n',
         '',
       ),
     );
@@ -114,7 +113,7 @@ describe('GH #517 — entity initiative', () => {
   it('finds a `change` inside a `define initiative` row', () => {
     const ir = compileSource(
       story(
-        'define initiative for Tom\n  on silence:\n    change Tom to alert\nend initiative\n',
+        'define initiative for Tom\n  on silence:\n    change Tom to alert\n',
         '',
       ),
     );
@@ -129,7 +128,7 @@ describe('GH #517 — entity conversations', () => {
   it('finds a `change` inside a `define conversation` beat and its conclusion', () => {
     const ir = compileSource(
       story(
-        'define conversation talk for Tom\n  beat:\n    change Tom to alert\n  conclusion:\n    change Tom to calm\nend conversation\n',
+        'define conversation talk for Tom\n  beat:\n    change Tom to alert\n  conclusion:\n    change Tom to calm\n',
         '',
       ),
     );
@@ -147,7 +146,7 @@ describe('GH #517 — story-level story.timerClauses', () => {
   it('finds a `change` inside a story-owned `when <timer> expires` clause, owned by the story', () => {
     const ir = compileSource(
       story(
-        '  when curfew expires\n    change Tom to alert\n  end when\n\ndefine timer curfew\nend timer\n',
+        '  when curfew expires\n    change Tom to alert\n\ndefine timer curfew\n',
         '',
       ),
     );
@@ -171,7 +170,7 @@ describe('GH #517 — startBlock', () => {
 describe('GH #517 — unaffected surfaces still resolve (regression)', () => {
   it('still finds a plain onClauses write, unowned surfaces unchanged', () => {
     const ir = compileSource(
-      story('', '  on the player pushing\n    change Tom to alert\n  end on\n'),
+      story('', '  on the player pushing\n    change Tom to alert\n'),
     );
     const writers = collectStateWriters(ir);
     expect(writers).toContainEqual(

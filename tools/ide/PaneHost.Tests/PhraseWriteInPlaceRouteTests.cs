@@ -471,7 +471,7 @@ public sealed class PhraseWriteInPlaceRouteTests : IDisposable
                 "the story never composed clean with mouse-squeaks-once in it");
             var text = Text(window);
             Assert.Contains("  A small grey mouse with one torn ear. {mouse-squeaks-once}\n", text);
-            Assert.EndsWith("end before\n\ndefine phrases en-US\n  mouse-squeaks-once:\n    The mouse squeaks once.\n", text);
+            Assert.EndsWith("\n\ndefine phrases en-US\n  mouse-squeaks-once:\n    The mouse squeaks once.\n", text);
             var nameEnd = text.IndexOf("{mouse-squeaks-once}", StringComparison.Ordinal) + "{mouse-squeaks-once}".Length;
             Assert.Equal(nameEnd, window.Editor.CaretOffset);
             var phrase = window.Phrases!.Rows.Single(row => row.Key == "mouse-squeaks-once");
@@ -591,7 +591,7 @@ public sealed class PhraseWriteInPlaceRouteTests : IDisposable
             "the story never composed clean with mouse-squeak in it");
         var text = Text(window);
         Assert.Contains("  A small grey mouse with one torn ear. {mouse-squeak}\n", text);
-        Assert.EndsWith("end before\n\ndefine phrases en-US\n  mouse-squeak:\n    It squeaks.\n", text);
+        Assert.EndsWith("\n\ndefine phrases en-US\n  mouse-squeak:\n    It squeaks.\n", text);
         Assert.Equal(text.IndexOf("{mouse-squeak}", StringComparison.Ordinal) + "{mouse-squeak}".Length, window.Editor.CaretOffset);
 
         window.UndoInEditor();

@@ -309,9 +309,9 @@ const EMIT_VALUE_STOPS = new Set(['and', 'when']);
 const TOP_KEYWORDS = new Set([
   'story', 'grammar', 'create', 'define', 'when', 'once', 'every', 'import', 'override',
   'extend', 'remove',
-  // ADR-327 D10: `before the game starts … end before`.
+  // ADR-327 D10: `before the game starts …`.
   'before',
-  // ADR-365 D7: `claims … end claims`, the claims fragment's one block.
+  // ADR-365 D7: `claims …`, the claims fragment's one block.
   'claims',
 ]);
 
@@ -336,7 +336,7 @@ function isOpeningHead(line: Line): boolean {
  *   a (possibly partial) StoryFile — callers gate on diagnostics.hasErrors()
  */
 export function parseStory(source: string, diagnostics: DiagnosticBag): StoryFile {
-  return new Parser(lex(source, diagnostics), diagnostics).parseFile();
+  return new Parser(linesOfBlocks(lex(source, diagnostics), diagnostics), diagnostics).parseFile();
 }
 
 /** Cursor over one line's tokens. */
@@ -437,9 +437,52 @@ function firstWord(line: Line): string | null {
   return t && t.kind === 'word' ? t.text : null;
 }
 
-/** True for `end <keyword>` lines. */
+/** The word after `end` in every line that closed a block before blocks ended where their indent does. */
+const END_LINE_WORDS = new Set([
+  'action', 'after', 'before', 'channel', 'chapters', 'claims', 'classes', 'code', 'conversation', 'each', 'every',
+  'exchange', 'fact', 'goal', 'greetings', 'honor', 'if', 'influence', 'initiative', 'landmarks', 'machine', 'manner',
+  'on', 'once', 'override', 'passage', 'phrase', 'phrasebook', 'position', 'profile', 'pronouns', 'pushing', 'record',
+  'sailing', 'select', 'sequence', 'sound', 'temperament', 'timer', 'topics', 'trait', 'when',
+]);
+
+/** True for a line that is `end` and the name of a block, and nothing else. */
 function isEndLine(line: Line): boolean {
-  return firstWord(line) === 'end';
+  const [first, second] = line.tokens;
+  return line.tokens.length === 2 && first.kind === 'word' && first.text === 'end' && second.kind === 'word' && END_LINE_WORDS.has(second.text);
+}
+
+/** True for the head of a text that is kept as typed: `define phrase sign, verbatim`, `sign, verbatim:`. */
+function opensVerbatim(line: Line): boolean {
+  return line.tokens.some((t, i) => t.kind === 'word' && t.text === 'verbatim' && line.tokens[i - 1]?.kind === 'comma');
+}
+
+/**
+ * The lines the parser reads. Two kinds are taken out first, so that every
+ * block can be read by its indent alone:
+ *   - a line that closed a block (`end on`), which is refused here and nowhere
+ *     else. In a verbatim text it is text. A line of prose that only begins
+ *     with the word is prose;
+ *   - a comment between two top-level blocks. One with more of a block after
+ *     it stays, and the block that holds it reports it.
+ * @param lines the lexed lines
+ * @param diagnostics receives one error for each line that closed a block
+ * @returns the lines that are left, in order
+ */
+function linesOfBlocks(lines: Line[], diagnostics: DiagnosticBag): Line[] {
+  let verbatimHead: number | null = null;
+  return lines.filter((line, index) => {
+    if (verbatimHead !== null && line.indent <= verbatimHead) verbatimHead = null;
+    if (line.comment) {
+      const next = lines.slice(index + 1).find((one) => !one.comment);
+      return next !== undefined && (next.indent > 0 || (firstWord(next) === 'or' && next.tokens.length === 1));
+    }
+    if (verbatimHead === null && opensVerbatim(line)) verbatimHead = line.indent;
+    else if (verbatimHead === null && isEndLine(line)) {
+      diagnostics.error('parse.removed-end-line', removedFormMessage('parse.removed-end-line', line.raw.trim()), lineSpan(line));
+      return false;
+    }
+    return true;
+  });
 }
 
 /**
@@ -598,7 +641,7 @@ const STATEMENT_OPENERS = new Set([
   'refuse', 'phrase', 'emit', 'set', 'change', 'move', 'make', 'remove', 'award', 'win', 'lose', 'kill',
   'raise', 'lower',
   'start', 'restart', 'reset', 'interrupt', 'send',
-  'if', 'select', 'each', 'end', 'else', 'or', 'when', 'at',
+  'if', 'select', 'each', 'else', 'or', 'when', 'at',
   // ADR-320 conversation-row statements (frozen 2026-08-17):
   'then', 'deflect', 'leave', 'hold',
 ]);
@@ -1559,7 +1602,7 @@ class Parser {
   }
 
   /**
-   * `define chapters … end chapters` (ADR-330 D1). One row per chapter:
+   * `define chapters …` (ADR-330 D1). One row per chapter:
    * `<name> - <title>` on the row line — the name is the first word, the
    * title is everything after the dash, taken raw so a colon or a numeral in
    * it means nothing — then, deeper, an optional description paragraph and
@@ -1580,14 +1623,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('chapters', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        if (decl.rows.length === 0) {
-          this.diagnostics.error('parse.chapters-empty', 'This `define chapters` block declares no chapters — add `<name> - <title>` rows, or remove the block.', decl.span);
-        }
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -1598,12 +1633,14 @@ class Parser {
       const row = this.parseChapterRow(line);
       if (row) decl.rows.push(row);
     }
-    this.diagnostics.error('parse.chapters-end', 'Expected `end chapters` to close the block.', decl.span);
+    if (decl.rows.length === 0) {
+      this.diagnostics.error('parse.chapters-empty', 'This `define chapters` block declares no chapters — add `<name> - <title>` rows, or remove the block.', decl.span);
+    }
     return decl;
   }
 
   /**
-   * `define browser classes … end classes` (ADR-414 D3): the story's own
+   * `define browser classes …` (ADR-414 D3): the story's own
    * bracket names, one to a line. Each line is taken whole and unlexed, so a
    * name the rules refuse (a capital, a space, two names on a line) reaches
    * the analyzer exactly as written. The rules for a name, and one block per
@@ -1632,11 +1669,6 @@ class Parser {
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
       const lc = new Cursor(line.tokens, line);
-      if (firstWord(line) === 'end' && lc.isWord('classes', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -1647,7 +1679,6 @@ class Parser {
       const name = line.raw.trim();
       decl.names.push({ name, span: spanOf(line.lineNo, line.indent + 1, Math.max(1, name.length)) });
     }
-    this.diagnostics.error('parse.browser-classes-end', 'Expected `end classes` to close the block.', decl.span);
     return decl;
   }
 
@@ -1675,7 +1706,7 @@ class Parser {
     const prose: string[] = [];
     while (this.pos < this.lines.length) {
       const next = this.lines[this.pos];
-      if (next.indent <= line.indent || isEndLine(next)) break;
+      if (next.indent <= line.indent) break;
       if (looksLikeComment(next)) {
         this.skipCommentInsideBlock(next);
         continue;
@@ -1767,11 +1798,11 @@ class Parser {
 
   /** Error recovery inside a chapters block: skip the lines deeper than a bad row. */
   private skipDeeperLines(indent: number): void {
-    while (this.pos < this.lines.length && this.lines[this.pos].indent > indent && !isEndLine(this.lines[this.pos])) this.pos++;
+    while (this.pos < this.lines.length && this.lines[this.pos].indent > indent) this.pos++;
   }
 
   /**
-   * `define timer <name> [for <owner>] … end timer` (ADR-325 D3a). Body
+   * `define timer <name> [for <owner>] …` (ADR-325 D3a). Body
    * lines: a state name (one turn, optional indented prose), `meanwhile[,
    * one chance in n]` + statements, `interrupted one chance in n`.
    */
@@ -1815,7 +1846,7 @@ class Parser {
 
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
-      if (line.indent <= headLine.indent || isEndLine(line)) break;
+      if (line.indent <= headLine.indent) break;
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -1856,7 +1887,7 @@ class Parser {
           'Expected a state name (one word), `meanwhile`, or `interrupted one chance in <n>` inside `define timer`.',
           lineSpan(line),
         );
-        while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent && !isEndLine(this.lines[this.pos])) this.pos++;
+        while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent) this.pos++;
         continue;
       }
       if (stateTok.text === 'expired') {
@@ -1864,12 +1895,12 @@ class Parser {
       }
       let text: TextValue | null = null;
       const next = this.lines[this.pos];
-      if (next && next.indent > line.indent && !isEndLine(next)) {
+      if (next && next.indent > line.indent) {
         text = this.parseProseParagraph(next.indent, line.indent);
       }
       states.push({ name: stateTok.text, text, span: lineSpan(line) });
     }
-    const endSpan = this.consumeEnd('timer', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'define-timer', name: nameTok.text, owner, states, meanwhile, interrupted, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
@@ -1889,7 +1920,7 @@ class Parser {
     return line.tokens.some((t, i) => i > 1 && t.kind === 'word' && t.text === 'expires');
   }
 
-  /** `when <timer> expires [, while <cond>] … end when` (ADR-325 D3e). */
+  /** `when <timer> expires [, while <cond>] …` (ADR-325 D3e). */
   private parseTimerClause(): TimerClause {
     const headLine = this.lines[this.pos++];
     const c = new Cursor(headLine.tokens, headLine);
@@ -1915,7 +1946,7 @@ class Parser {
       this.diagnostics.error('parse.timer-clause', 'Unexpected words after the `when … expires` head.', c.restSpan());
     }
     const body = this.parseStatements(headLine.indent, 'when');
-    const endSpan = this.consumeEnd('when', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'timer-clause', timer, condition, body, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
@@ -1960,14 +1991,12 @@ class Parser {
    * block `on` opens both: `on the table` (placement, one line) and `on the
    * player taking` (ADR-327 D1 head, a block). Since heads carry an actor the
    * article no longer separates them; block structure does — a head is
-   * followed by a deeper-indented body line or by its own `end on`, a
+   * followed by a deeper-indented body line, a
    * placement never is (comment lines are indent-0 only, ADR-249).
    */
   private isOnClauseHead(line: Line): boolean {
     const next = this.lines[this.pos + 1];
-    if (!next) return false;
-    if (next.indent > line.indent) return true;
-    return next.indent === line.indent && firstWord(next) === 'end' && next.tokens[1]?.kind === 'word' && next.tokens[1].text === 'on';
+    return next !== undefined && next.indent > line.indent;
   }
 
   /** Is this line a `when <entity> moves[, while …]` clause head (ADR-325 D3h)? */
@@ -1976,7 +2005,7 @@ class Parser {
     return line.tokens.some((t, i) => i > 1 && t.kind === 'word' && t.text === 'moves');
   }
 
-  /** `when <entity> moves [, while <cond>] … end when` (ADR-325 D3h). */
+  /** `when <entity> moves [, while <cond>] …` (ADR-325 D3h). */
   private parseMoveClause(): MoveClause {
     const headLine = this.lines[this.pos++];
     const c = new Cursor(headLine.tokens, headLine);
@@ -2002,7 +2031,7 @@ class Parser {
       this.diagnostics.error('parse.move-clause', 'Unexpected words after the `when … moves` head.', c.restSpan());
     }
     const body = this.parseStatements(headLine.indent, 'when');
-    const endSpan = this.consumeEnd('when', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'move-clause', mover, condition, body, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
@@ -2203,7 +2232,7 @@ class Parser {
   }
 
   /**
-   * `position … end position` (ADR-366 D5a): `when <condition>: <stop>`
+   * `position …` (ADR-366 D5a): `when <condition>: <stop>`
    * rows, then `otherwise: <stop>`. A row of any other shape is
    * `parse.position-row`; a row after `otherwise` is
    * `parse.position-after-otherwise`. A missing `otherwise` is the analyzer's
@@ -2246,12 +2275,12 @@ class Parser {
         this.diagnostics.error('parse.position-row', 'Expected `when <condition>: <stop>` or `otherwise: <stop>` in the `position` block.', lineSpan(line));
       }
     }
-    const endSpan = this.consumeEnd('position', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'position-block', rows, otherwise, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
   /**
-   * `pushing … end pushing` (ADR-378 D6b): the ways a pushable thing may be
+   * `pushing …` (ADR-378 D6b): the ways a pushable thing may be
    * pushed along, one row per way — `between <room> and <room>` for both
    * ways, `from <room> to <room>` for one. A row of any other shape is
    * `parse.pushing-row`. Whether the rooms are rooms, and connected, is the
@@ -2288,12 +2317,12 @@ class Parser {
       }
       rows.push({ from, to, bothWays, span: lineSpan(line) });
     }
-    const endSpan = this.consumeEnd('pushing', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'pushing-block', rows, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
   /**
-   * `landmarks … end landmarks` (ADR-376 D2): `<Room>: <x>, <y>` rows. A row
+   * `landmarks …` (ADR-376 D2): `<Room>: <x>, <y>` rows. A row
    * of any other shape is `parse.landmark-row`. That each room exists, lies
    * inside the size and is named once is the analyzer's gate.
    * @param headLine the `landmarks` line, already consumed
@@ -2323,12 +2352,12 @@ class Parser {
       }
       rows.push({ room, x: Number(x.text), y: Number(y.text), span: lineSpan(line) });
     }
-    const endSpan = this.consumeEnd('landmarks', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'landmarks-block', rows, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
   /**
-   * `sailing … end sailing` (ADR-375 D5, D7): rows `<a> to <b> degrees: <pace>`
+   * `sailing …` (ADR-375 D5, D7): rows `<a> to <b> degrees: <pace>`
    * — one pace cell, or with sails one `<setting> <pace>` cell per setting,
    * comma-separated — and one `calm: <pace>` row, where a pace is `<n>
    * turn[s]` or `stopped`. A row of any other shape is `parse.sailing-row`.
@@ -2422,7 +2451,7 @@ class Parser {
       }
       rows.push({ from, to: upTo, paces, span: lineSpan(line) });
     }
-    const endSpan = this.consumeEnd('sailing', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'sailing-block', rows, calm, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
@@ -2522,7 +2551,7 @@ class Parser {
   // ----------------------------------------------------------- start block
 
   /**
-   * `before the game starts` … statements … `end before` (ADR-327 D10).
+   * `before the game starts` … statements (ADR-327 D10).
    *
    * The head must read exactly those four words; anything else is
    * `parse.start-block` rather than a generic error, because `before` opens
@@ -2542,7 +2571,7 @@ class Parser {
     if (!isHead) {
       this.diagnostics.error(
         'parse.start-block',
-        'Expected `before the game starts` — the story\'s pre-play block, closed by `end before`.',
+        'Expected `before the game starts` — the story\'s pre-play block.',
         lineSpan(headLine),
       );
       this.recoverToTopLevel(true);
@@ -2550,14 +2579,14 @@ class Parser {
     }
     this.pos++;
     const body = this.parseStatements(headLine.indent, 'before');
-    const endSpan = this.consumeEnd('before', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'start-block', body, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
   // --------------------------------------------------------- opening block
 
   /**
-   * `when the game starts` … routine lines … `end when` (ADR-404 decisions
+   * `when the game starts` … routine lines (ADR-404 decisions
    * 5 and 6). The caller has checked the head with `isOpeningHead`.
    *
    * The body is not a statement body. Each line at the body's indent is one
@@ -2603,7 +2632,7 @@ class Parser {
         lineSpan(line),
       );
     }
-    const endSpan = this.consumeEnd('when', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'opening-block', routines, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
@@ -2920,7 +2949,7 @@ class Parser {
         const v = this.parseVehicleLine(line);
         if (v) decl.vehicleLines.push(v);
       } else if (word === 'sailing' && line.tokens.length === 1) {
-        // ADR-375 D5: the `sailing … end sailing` block of a sailing vehicle.
+        // ADR-375 D5: the `sailing …` block of a sailing vehicle.
         this.pos++;
         const block = this.parseSailingBlock(line);
         if (decl.sailingBlock) {
@@ -2929,7 +2958,7 @@ class Parser {
           decl.sailingBlock = block;
         }
       } else if (word === 'landmarks' && line.tokens.length === 1) {
-        // ADR-376 D2: the `landmarks … end landmarks` block of an expanse.
+        // ADR-376 D2: the `landmarks …` block of an expanse.
         this.pos++;
         const block = this.parseLandmarksBlock(line);
         if (decl.landmarksBlock) {
@@ -2938,7 +2967,7 @@ class Parser {
           decl.landmarksBlock = block;
         }
       } else if (word === 'position' && line.tokens.length === 1) {
-        // ADR-366 D5a: the `position … end position` block of a `drive: state` line.
+        // ADR-366 D5a: the `position …` block of a `drive: state` line.
         this.pos++;
         const block = this.parsePositionBlock(line);
         if (decl.positionBlock) {
@@ -2947,7 +2976,7 @@ class Parser {
           decl.positionBlock = block;
         }
       } else if (word === 'pushing' && line.tokens.length === 1) {
-        // ADR-378 D6b: the `pushing … end pushing` block of a pushable thing.
+        // ADR-378 D6b: the `pushing …` block of a pushable thing.
         this.pos++;
         const block = this.parsePushingBlock(line);
         if (decl.pushingBlock) {
@@ -3066,7 +3095,7 @@ class Parser {
             `\`${word} time\` is not allowed in a \`create\` block — only \`first time\` exists (RoomTrait.initialDescription has no later-visit siblings).`,
             lineSpan(line),
           );
-          while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent && !isEndLine(this.lines[this.pos])) {
+          while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent) {
             this.pos++;
           }
         } else if (decl.initialDescription) {
@@ -3075,12 +3104,12 @@ class Parser {
             'This `create` block already has a `first time` description.',
             lineSpan(line),
           );
-          while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent && !isEndLine(this.lines[this.pos])) {
+          while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent) {
             this.pos++;
           }
         } else {
           const next = this.lines[this.pos];
-          if (!next || next.indent <= line.indent || isEndLine(next)) {
+          if (!next || next.indent <= line.indent) {
             this.diagnostics.error(
               'parse.first-time-empty',
               '`first time` needs an indented prose block beneath it.',
@@ -3121,7 +3150,7 @@ class Parser {
           span: lineSpan(line),
         } as ExitDecl);
       } else if (word === 'passage' && line.tokens[1]?.kind !== 'colon') {
-        // ADR-380 D1: the `passage to <room> … end passage` block; the
+        // ADR-380 D1: the `passage to <room> …` block; the
         // colon tells it from the retired vehicle line `passage:`.
         this.pos++;
         this.parsePassageBlock(line, decl);
@@ -3312,7 +3341,7 @@ class Parser {
   }
 
   /**
-   * The `passage to <room> … end passage` block (ADR-380 D1), lowered here
+   * The `passage to <room> …` block (ADR-380 D1), lowered here
    * to the exit, blocked-exit and deadly-exit declarations a room's other
    * exits use, so every reader downstream sees one shape. The head names
    * where it leads (`through <door>` as on any exit; a `, one-way` is
@@ -3418,7 +3447,7 @@ class Parser {
       }
       first = false;
     }
-    const endSpan = this.consumeEnd('passage', head);
+    const endSpan = this.endOfBlock(head);
     if (forms === null) {
       if (!seen.has('grammar')) {
         this.diagnostics.error('parse.passage-line', 'A passage names the commands that take it — add `grammar` with one command per line under it.', lineSpan(head));
@@ -3609,7 +3638,7 @@ class Parser {
       span: lineSpan(line),
     };
     let rowLines = 0;
-    while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent && !isEndLine(this.lines[this.pos])) {
+    while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent) {
       const rowLine = this.lines[this.pos++];
       rowLines++;
       table.span = mergeSpans(table.span, lineSpan(rowLine));
@@ -4001,7 +4030,7 @@ class Parser {
         'Expected a goal name after `goal` (e.g. `goal eliminate-player, critical`).',
         lineSpan(headLine),
       );
-      this.skipCharacterBlock('goal', headLine.indent);
+      this.skipBody(headLine.indent);
       return null;
     }
     let priority: { word: string; span: Span } | null = null;
@@ -4031,11 +4060,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('goal', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -4045,7 +4069,6 @@ class Parser {
       this.pos++;
       this.parseGoalBodyLine(lc, line, decl);
     }
-    this.diagnostics.error('parse.goal-end', 'Expected `end goal` to close the block.', decl.span);
     return decl;
   }
 
@@ -4410,7 +4433,7 @@ class Parser {
         'Expected an influence name after `influence` (e.g. `influence seduction, passive, proximity`).',
         lineSpan(headLine),
       );
-      this.skipCharacterBlock('influence', headLine.indent);
+      this.skipBody(headLine.indent);
       return null;
     }
     const slots = this.parseWordSlots(c, 'influence', ', passive, proximity') ?? [];
@@ -4429,11 +4452,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('influence', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -4477,7 +4495,6 @@ class Parser {
         lineSpan(line),
       );
     }
-    this.diagnostics.error('parse.influence-end', 'Expected `end influence` to close the block.', decl.span);
     return decl;
   }
 
@@ -4714,20 +4731,6 @@ class Parser {
       return null;
     }
     return { kind: 'ref', ref };
-  }
-
-  /** Error recovery for a character block with an unusable header: skip to `end <word>` or dedent. */
-  private skipCharacterBlock(endWord: string, headIndent: number): void {
-    while (this.pos < this.lines.length) {
-      const line = this.lines[this.pos];
-      const lc = new Cursor(line.tokens, line);
-      if (firstWord(line) === 'end' && lc.isWord(endWord, 1)) {
-        this.pos++;
-        return;
-      }
-      if (line.indent <= headIndent && !looksLikeComment(line)) return;
-      this.pos++;
-    }
   }
 
   /** Raw one-word comma slots shared by `knows` and `thinks` lines. */
@@ -5544,7 +5547,7 @@ class Parser {
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
       const deepEnough = strictlyAbove !== undefined ? line.indent > strictlyAbove : line.indent >= minIndent;
-      if (!deepEnough || isEndLine(line)) break;
+      if (!deepEnough) break;
       if (!first && line.afterBlank) {
         if (strictlyAbove === undefined) break;
         paragraphs.push(current);
@@ -5586,7 +5589,7 @@ class Parser {
 
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
-      // Only a column-1 line (`end phrase`, next top-level keyword) ends the
+      // Only a column-1 line (`or`, the next top-level block) ends the
       // block — verbatim content may contain any words, including `end`.
       if (line.indent === 0) break;
       collected.push({ raw: line.raw, blankBefore: !first && line.afterBlank });
@@ -5838,15 +5841,16 @@ class Parser {
   /**
    * Read a phrase body from a header cursor positioned after the key/alias:
    * the optional `, <strategy>|verbatim` header modifier, an optional trailing
-   * `while <condition>` gate, then the indented variant lines up to
-   * `end <endWord>`. Shared by `define phrase` and ADR-255's `override message`
+   * `while <condition>` gate, then the indented variant lines, with `or`
+   * between them at the head's indent. `kind` names the construct for its
+   * messages. Shared by `define phrase` and ADR-255's `override message`
    * so the two constructs never drift (ADR-255 D1). Returns the body fields
    * (the caller supplies the `kind` and key/alias).
    */
   private readPhraseBody(
     c: Cursor,
     headLine: Line,
-    endWord: string,
+    kind: 'phrase' | 'override',
   ): { strategy: string | null; verbatim: boolean; claims: ClaimsTagDecl | null; condition: ConditionNode | null; variants: TextValue[]; span: Span } {
     let strategy: string | null = null;
     let verbatim = false;
@@ -5865,7 +5869,7 @@ class Parser {
         );
       } else if (s && s.kind === 'word' && s.text === 'verbatim') {
         verbatim = true; // grammar log 2026-07-10: whitespace-preserving text
-      } else if (s && s.kind === 'word' && s.text === 'claims' && endWord === 'phrase') {
+      } else if (s && s.kind === 'word' && s.text === 'claims' && kind === 'phrase') {
         // ADR-318 D9: `claims <fact> is <value>` — the lie-ledger tag on a
         // story phrase (never on an ACL override). Fact and value resolve
         // against `define fact` in the analyzer.
@@ -5886,7 +5890,7 @@ class Parser {
       } else {
         this.diagnostics.error(
           'parse.phrase-strategy',
-          `Expected a strategy (randomly, cycling, stopping, sticky, first-time)${endWord === 'phrase' ? ', `verbatim`, or `claims <fact> is <value>`' : ' or `verbatim`'} after the comma.`,
+          `Expected a strategy (randomly, cycling, stopping, sticky, first-time)${kind === 'phrase' ? ', `verbatim`, or `claims <fact> is <value>`' : ' or `verbatim`'} after the comma.`,
           s?.span ?? c.restSpan(),
         );
       }
@@ -5913,20 +5917,12 @@ class Parser {
     let flaggedFlushLeft = false;
     for (;;) {
       const line = this.lines[this.pos];
-      if (!line) {
-        this.diagnostics.error('parse.unterminated-block', `Missing \`end ${endWord}\`.`, span);
-        break;
-      }
+      if (!line) break;
       if (line.comment) {
         // ADR-249 — indented `##` stays prose here; only a flagged
         // (indent-0) comment line is an inside-block error.
         this.skipCommentInsideBlock(line);
         continue;
-      }
-      if (isEndLine(line)) {
-        span = mergeSpans(span, lineSpan(line));
-        this.consumeEnd(endWord, headLine);
-        break;
       }
       if (firstWord(line) === 'or' && line.tokens.length === 1) {
         if (verbatim) {
@@ -5935,21 +5931,18 @@ class Parser {
         this.pos++;
         continue;
       }
-      if (line.indent === 0 && TOP_KEYWORDS.has(firstWord(line) ?? '')) {
-        this.diagnostics.error('parse.unterminated-block', `Missing \`end ${endWord}\`.`, span);
-        break;
-      }
+      if (line.indent === 0 && TOP_KEYWORDS.has(firstWord(line) ?? '')) break;
       if (line.indent === 0) {
         // A flush-left non-keyword line makes zero progress in either
         // variant parser below (both require depth > 0) — without this
         // guard the loop appended empty variants until OOM. One diagnostic
         // for the first offending line; the rest of the flush-left run is
-        // consumed so `end <endWord>` still terminates the block.
+        // consumed, up to the next top-level block.
         if (!flaggedFlushLeft) {
           flaggedFlushLeft = true;
           this.diagnostics.error(
             'parse.phrase-text-indent',
-            `Text must be indented under \`${endWord === 'override' ? 'override message' : 'define phrase'}\`.`,
+            `Text must be indented under \`${kind === 'override' ? 'override message' : 'define phrase'}\`.`,
             lineSpan(line),
           );
         }
@@ -5965,7 +5958,7 @@ class Parser {
   }
 
   /**
-   * `define phrasebook <name> [while <condition>] … end phrasebook`
+   * `define phrasebook <name> [while <condition>] …`
    * (ADR-250 D1). Entries are phrase-override-shaped lines
    * (`<key>[, strategy]:` + `or` variants) at one indent level; the
    * body carries the ADR-249 comment guard like every end-terminated
@@ -5998,23 +5991,13 @@ class Parser {
     let span = lineSpan(headLine);
     for (;;) {
       const line = this.lines[this.pos];
-      if (!line) {
-        this.diagnostics.error('parse.phrasebook-end', 'Missing `end phrasebook`.', span);
-        break;
-      }
+      if (!line) break;
       if (line.comment) {
         // ADR-249: `##` inside a block is never a comment.
         this.skipCommentInsideBlock(line);
         continue;
       }
-      if (isEndLine(line)) {
-        span = mergeSpans(span, this.consumeEnd('phrasebook', headLine));
-        break;
-      }
-      if (line.indent === 0) {
-        this.diagnostics.error('parse.phrasebook-end', 'Missing `end phrasebook`.', span);
-        break;
-      }
+      if (line.indent === 0) break;
       if (line.tokens[0]?.kind !== 'word' || !line.tokens.some((t) => t.kind === 'colon')) {
         this.diagnostics.error('parse.phrasebook-entry', 'Expected `<key>[, strategy]:` to open a phrasebook entry.', lineSpan(line));
         this.pos++;
@@ -6039,7 +6022,7 @@ class Parser {
   // ---------------------------------------------------------------- claims
 
   /**
-   * `claims … end claims` (ADR-365 D7): `needs` lines for the shared
+   * `claims …` (ADR-365 D7): `needs` lines for the shared
    * necessary set at the block's indent, and `claim <name>` heads each
    * followed by a deeper-indented body — one predicate line and any `needs`
    * lines of its own. A head written `never` is refused once, on its own
@@ -6061,19 +6044,11 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('claims', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        if (decl.claims.length === 0 && !refusedNeverHead) {
-          this.diagnostics.error('parse.claims-empty', 'This `claims` block declares no claims — add `claim <name>` heads, or remove the block.', decl.span);
-        }
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
       }
-      if (line.indent === 0) break; // dedent without `end claims` — reported below
+      if (line.indent === 0) break;
       decl.span = mergeSpans(decl.span, lineSpan(line));
       if (word === 'needs') {
         const needs = this.parseClaimNeeds(line);
@@ -6102,12 +6077,14 @@ class Parser {
       }
       this.diagnostics.error(
         'parse.claims-line',
-        `Unrecognized line in \`claims\`: \`${line.raw.trim()}\` — expected \`needs rooms|things|verbs: …\`, \`claim <name>\` or \`end claims\`.`,
+        `Unrecognized line in \`claims\`: \`${line.raw.trim()}\` — expected \`needs rooms|things|verbs: …\` or \`claim <name>\`.`,
         lineSpan(line),
       );
       this.pos++;
     }
-    this.diagnostics.error('parse.claims-end', 'Expected `end claims` to close the block.', decl.span);
+    if (decl.claims.length === 0 && !refusedNeverHead) {
+      this.diagnostics.error('parse.claims-empty', 'This `claims` block declares no claims — add `claim <name>` heads, or remove the block.', decl.span);
+    }
     return decl;
   }
 
@@ -6259,7 +6236,7 @@ class Parser {
 
   /**
    * ADR-255: dispatch the two override forms off the word after `override`.
-   * `override message <alias> … end override` (full phrase body) vs.
+   * `override message <alias> …` (full phrase body) vs.
    * `override messages <locale>` (locale block of `alias: text` entries).
    */
   private parseOverride(): OverrideMessage | OverrideMessages | null {
@@ -6280,7 +6257,7 @@ class Parser {
     return null;
   }
 
-  /** `override message <alias> [, strategy] [while <cond>] … end override` (ADR-255 D1). */
+  /** `override message <alias> [, strategy] [while <cond>] …` (ADR-255 D1). */
   private parseOverrideMessage(): OverrideMessage {
     const headLine = this.lines[this.pos++];
     const c = new Cursor(headLine.tokens, headLine);
@@ -6360,7 +6337,7 @@ class Parser {
 
   // -------------------------------------------- Phase B declarations (§2.2/§2.3/§2.5)
 
-  /** `define trait <name>` … `end trait` — data, phrases, on-clauses. */
+  /** `define trait <name>` … — data, phrases, on-clauses. */
   private parseDefineTrait(): DefineTrait | null {
     const headLine = this.lines[this.pos++];
     const c = new Cursor(headLine.tokens, headLine);
@@ -6389,11 +6366,7 @@ class Parser {
         this.skipCommentInsideBlock(line);
         continue;
       }
-      if (line.indent === 0) {
-        if (isEndLine(line)) break;
-        this.diagnostics.error('parse.unterminated-block', 'Missing `end trait`.', lineSpan(headLine));
-        return build(lineSpan(headLine));
-      }
+      if (line.indent === 0) break;
       const word = firstWord(line);
       if (word === 'data' && line.tokens.length === 1) {
         this.pos++;
@@ -6424,7 +6397,7 @@ class Parser {
         this.pos++;
       }
     }
-    const endSpan = this.consumeEnd('trait', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return build(mergeSpans(lineSpan(headLine), endSpan));
   }
 
@@ -6564,7 +6537,7 @@ class Parser {
 
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
-      if (line.indent === 0) break; // dedent-terminated (no `end action`, design.md §2.3/§3.4)
+      if (line.indent === 0) break; // the block ends at its dedent
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -7097,7 +7070,7 @@ class Parser {
     return { kind: 'when', slot: null, condition, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
   }
 
-  /** `define sequence <name>` … steps … `end sequence` — timeline (§2.5/§3.3). */
+  /** `define sequence <name>` … steps — timeline (§2.5/§3.3). */
   private parseDefineSequence(): DefineSequence | null {
     const headLine = this.lines[this.pos++];
     const c = new Cursor(headLine.tokens, headLine);
@@ -7173,12 +7146,12 @@ class Parser {
       const body = this.parseStatements(line.indent, 'sequence');
       steps.push({ kind: 'sequence-step', timing, turns, owner, state, body, span: lineSpan(line) });
     }
-    const endSpan = this.consumeEnd('sequence', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'define-sequence', name, steps, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
   /**
-   * `define topics for <entity> … end topics` (ADR-239 D3 as amended) —
+   * `define topics for <entity> …` (ADR-239 D3 as amended) —
    * the ask/tell topic table: `about` rows in two tiers (entity /
    * quoted free-text with comma-separated aliases), each answering with
    * a one-line statement or an indented statement body.
@@ -7204,19 +7177,11 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('topics', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        if (decl.rows.length === 0) {
-          this.diagnostics.error('parse.topics-empty', 'This `define topics` block declares no rows — add `about …: <response>` rows, or remove the block.', decl.span);
-        }
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
       }
-      if (line.indent === 0) break; // dedent without `end topics` — reported below
+      if (line.indent === 0) break;
       decl.span = mergeSpans(decl.span, lineSpan(line));
       if (word === 'about') {
         const row = this.parseTopicRow(line);
@@ -7228,12 +7193,11 @@ class Parser {
       }
       this.diagnostics.error(
         'parse.topics-row',
-        `Unrecognized line in \`define topics\`: \`${line.raw.trim()}\` — expected an \`about …: <response>\` row or \`end topics\`.`,
+        `Unrecognized line in \`define topics\`: \`${line.raw.trim()}\` — expected an \`about …: <response>\` row.`,
         lineSpan(line),
       );
       this.pos++;
     }
-    this.diagnostics.error('parse.topics-end', 'Expected `end topics` to close the block.', decl.span);
     if (decl.rows.length === 0) {
       this.diagnostics.error('parse.topics-empty', 'This `define topics` block declares no rows — add `about …: <response>` rows, or remove the block.', decl.span);
     }
@@ -7321,7 +7285,7 @@ class Parser {
   }
 
   /**
-   * `define manner for <entity> … end manner` (ADR-320 D5). Rows are
+   * `define manner for <entity> …` (ADR-320 D5). Rows are
    * `when <condition>:` heads over indented `beat "<prose>"` / `voice
    * <word>` lines — no statements, no prose paragraphs: manner is delivery
    * texture, not response content.
@@ -7347,19 +7311,11 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('manner', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        if (decl.rows.length === 0) {
-          this.diagnostics.error('parse.manner-empty', 'This `define manner` block declares no rows — add `when <condition>:` rows with `beat`/`voice` lines, or remove the block.', decl.span);
-        }
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
       }
-      if (line.indent === 0) break; // dedent without `end manner` — reported below
+      if (line.indent === 0) break;
       decl.span = mergeSpans(decl.span, lineSpan(line));
       if (word === 'when') {
         const row = this.parseMannerRow(line);
@@ -7371,12 +7327,11 @@ class Parser {
       }
       this.diagnostics.error(
         'parse.manner-row',
-        `Unrecognized line in \`define manner\`: \`${line.raw.trim()}\` — expected a \`when <condition>:\` row or \`end manner\`.`,
+        `Unrecognized line in \`define manner\`: \`${line.raw.trim()}\` — expected a \`when <condition>:\` row.`,
         lineSpan(line),
       );
       this.pos++;
     }
-    this.diagnostics.error('parse.manner-end', 'Expected `end manner` to close the block.', decl.span);
     if (decl.rows.length === 0) {
       this.diagnostics.error('parse.manner-empty', 'This `define manner` block declares no rows — add `when <condition>:` rows with `beat`/`voice` lines, or remove the block.', decl.span);
     }
@@ -7450,7 +7405,7 @@ class Parser {
   }
 
   /**
-   * `define greetings for <entity> … end greetings` (ADR-320 D4). Row
+   * `define greetings for <entity> …` (ADR-320 D4). Row
    * heads are the frozen boundary spellings; bodies are statements, the
    * topic-row idiom (`it` = the owner).
    */
@@ -7475,19 +7430,11 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('greetings', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        if (decl.rows.length === 0) {
-          this.diagnostics.error('parse.greetings-empty', 'This `define greetings` block declares no rows — add boundary rows (`first time:`, `on return:`, …), or remove the block.', decl.span);
-        }
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
       }
-      if (line.indent === 0) break; // dedent without `end greetings` — reported below
+      if (line.indent === 0) break;
       decl.span = mergeSpans(decl.span, lineSpan(line));
       const row = this.parseGreetingRow(line);
       if (row) {
@@ -7495,7 +7442,6 @@ class Parser {
         decl.span = mergeSpans(decl.span, row.span);
       }
     }
-    this.diagnostics.error('parse.greetings-end', 'Expected `end greetings` to close the block.', decl.span);
     if (decl.rows.length === 0) {
       this.diagnostics.error('parse.greetings-empty', 'This `define greetings` block declares no rows — add boundary rows (`first time:`, `on return:`, …), or remove the block.', decl.span);
     }
@@ -7557,7 +7503,7 @@ class Parser {
     } else {
       this.diagnostics.error(
         'parse.greetings-row',
-        `Unrecognized line in \`define greetings\`: \`${headLine.raw.trim()}\` — expected \`first time:\`, \`on return[, <absence word>]:\`, \`asked <once|again|many times>:\`, \`on leaving:\`, or \`end greetings\`.`,
+        `Unrecognized line in \`define greetings\`: \`${headLine.raw.trim()}\` — expected \`first time:\`, \`on return[, <absence word>]:\`, \`asked <once|again|many times>:\`, or \`on leaving:\`.`,
         lineSpan(headLine),
       );
       this.pos++;
@@ -7591,7 +7537,7 @@ class Parser {
   }
 
   /**
-   * `define exchange <key> for <entity>[, <strength>] … end exchange`
+   * `define exchange <key> for <entity>[, <strength>] …`
    * (ADR-320 D4). The block holds response rows only — the opening line
    * lives in the calling row's `then asks`/`then invites` statement.
    */
@@ -7635,19 +7581,11 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('exchange', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        if (decl.rows.length === 0) {
-          this.diagnostics.error('parse.exchange-empty', 'This `define exchange` block declares no rows — add `answer …:`, `on <act/event>:`, or `on silence:` rows, or remove the block.', decl.span);
-        }
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
       }
-      if (line.indent === 0) break; // dedent without `end exchange` — reported below
+      if (line.indent === 0) break;
       decl.span = mergeSpans(decl.span, lineSpan(line));
       const row = this.parseExchangeRow(line);
       if (row) {
@@ -7655,7 +7593,6 @@ class Parser {
         decl.span = mergeSpans(decl.span, row.span);
       }
     }
-    this.diagnostics.error('parse.exchange-end', 'Expected `end exchange` to close the block.', decl.span);
     if (decl.rows.length === 0) {
       this.diagnostics.error('parse.exchange-empty', 'This `define exchange` block declares no rows — add `answer …:`, `on <act/event>:`, or `on silence:` rows, or remove the block.', decl.span);
     }
@@ -7727,7 +7664,7 @@ class Parser {
     } else {
       this.diagnostics.error(
         'parse.exchange-row',
-        `Unrecognized line in \`define exchange\`: \`${headLine.raw.trim()}\` — expected an \`answer …:\` row, an \`on <act/event>:\` row, \`on silence:\`, or \`end exchange\`.`,
+        `Unrecognized line in \`define exchange\`: \`${headLine.raw.trim()}\` — expected an \`answer …:\` row, an \`on <act/event>:\` row, or \`on silence:\`.`,
         lineSpan(headLine),
       );
       this.pos++;
@@ -7761,7 +7698,7 @@ class Parser {
   }
 
   /**
-   * `define initiative for <entity> … end initiative` (ADR-320 D7) —
+   * `define initiative for <entity> …` (ADR-320 D7) —
    * authored occasion rows that force or suppress a seizure.
    */
   private parseDefineInitiative(): DefineInitiative {
@@ -7785,19 +7722,11 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('initiative', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        if (decl.rows.length === 0) {
-          this.diagnostics.error('parse.initiative-empty', 'This `define initiative` block declares no rows — add occasion rows (`on an open floor:`, `on silence:`, …), or remove the block.', decl.span);
-        }
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
       }
-      if (line.indent === 0) break; // dedent without `end initiative` — reported below
+      if (line.indent === 0) break;
       decl.span = mergeSpans(decl.span, lineSpan(line));
       const row = this.parseInitiativeRow(line);
       if (row) {
@@ -7805,7 +7734,6 @@ class Parser {
         decl.span = mergeSpans(decl.span, row.span);
       }
     }
-    this.diagnostics.error('parse.initiative-end', 'Expected `end initiative` to close the block.', decl.span);
     if (decl.rows.length === 0) {
       this.diagnostics.error('parse.initiative-empty', 'This `define initiative` block declares no rows — add occasion rows (`on an open floor:`, `on silence:`, …), or remove the block.', decl.span);
     }
@@ -7826,7 +7754,7 @@ class Parser {
     if (colonIdx < 0) {
       this.diagnostics.error(
         'parse.initiative-row',
-        `Unrecognized line in \`define initiative\`: \`${headLine.raw.trim()}\` — expected an occasion row (\`on an open floor[, when <condition>]:\`, \`on silence:\`, \`when the subject changes:\`, \`on <act/event>:\`) or \`end initiative\`.`,
+        `Unrecognized line in \`define initiative\`: \`${headLine.raw.trim()}\` — expected an occasion row (\`on an open floor[, when <condition>]:\`, \`on silence:\`, \`when the subject changes:\`, \`on <act/event>:\`).`,
         lineSpan(headLine),
       );
       this.pos++;
@@ -8032,21 +7960,14 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('conversation', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        this.checkConversationShape(decl);
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
       }
-      if (line.indent === 0) break; // dedent without `end conversation` — reported below
+      if (line.indent === 0) break;
       decl.span = mergeSpans(decl.span, lineSpan(line));
       this.parseConversationRow(line, decl, seenOnce);
     }
-    this.diagnostics.error('parse.conversation-end', 'Expected `end conversation` to close the block.', decl.span);
     this.checkConversationShape(decl);
     return decl;
   }
@@ -8141,7 +8062,7 @@ class Parser {
     if (colonIdx < 0) {
       this.diagnostics.error(
         'parse.conversation-row',
-        `Unrecognized line in \`define conversation\`: \`${headLine.raw.trim()}\` — expected \`about <topic-keys>\`, \`opens when <condition>\`, \`beat[, when <condition>]:\`, \`on parting:\`, \`on resuming:\`, \`on refusing:\`, \`conclusion:\`, or \`end conversation\`.`,
+        `Unrecognized line in \`define conversation\`: \`${headLine.raw.trim()}\` — expected \`about <topic-keys>\`, \`opens when <condition>\`, \`beat[, when <condition>]:\`, \`on parting:\`, \`on resuming:\`, \`on refusing:\`, \`conclusion:\`.`,
         lineSpan(headLine),
       );
       this.pos++;
@@ -8236,7 +8157,7 @@ class Parser {
 
     this.diagnostics.error(
       'parse.conversation-row',
-      `Unrecognized line in \`define conversation\`: \`${headLine.raw.trim()}\` — expected \`about <topic-keys>\`, \`opens when <condition>\`, \`beat[, when <condition>]:\`, \`on parting:\`, \`on resuming:\`, \`on refusing:\`, \`conclusion:\`, or \`end conversation\`.`,
+      `Unrecognized line in \`define conversation\`: \`${headLine.raw.trim()}\` — expected \`about <topic-keys>\`, \`opens when <condition>\`, \`beat[, when <condition>]:\`, \`on parting:\`, \`on resuming:\`, \`on refusing:\`, \`conclusion:\`.`,
       lineSpan(headLine),
     );
     this.pos++;
@@ -8250,8 +8171,7 @@ class Parser {
    * `on <gerund>` is the block owner's own action (the own-block exception,
    * legal only in an actor's block — the analyzer's gate). `anything as the
    * <role>` may follow the gerund; `on every turn` is unchanged. `while
-   * <cond>` on any binding and the `, once` clause modifier (D5). Terminated
-   * by `end on` / `end after`.
+   * <cond>` on any binding and the `, once` clause modifier (D5).
    *
    * The head is split syntactically — D3's effect (the gerund is matched,
    * never guessed) without the gerund set, which lives in other files: the
@@ -8428,7 +8348,7 @@ class Parser {
     const body = binding === 'every-turn'
       ? this.parseStatements(headLine.indent, 'every-turn', 'on every turn')
       : this.parseStatements(headLine.indent, clauseKind);
-    const endSpan = this.consumeEnd(clauseKind, headLine);
+    const endSpan = this.endOfBlock(headLine);
     const span = mergeSpans(lineSpan(headLine), endSpan);
 
     // ADR-368 D3: one node per listed gerund, sharing everything but the
@@ -8588,7 +8508,7 @@ class Parser {
   }
 
   /**
-   * `define channel <name> … end channel` (ADR-216; spelling A): keyword
+   * `define channel <name> …` (ADR-216; spelling A): keyword
    * body lines `mode <word>`, `gated by <capability>`, `from event
    * <dotted.key>`, `take <field>, …`. Value validation (mode set,
    * capability flags, required lines) is the analyzer's.
@@ -8617,11 +8537,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('channel', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -8674,7 +8589,7 @@ class Parser {
         decl.fromEvent = key;
         // ADR-300 D10: a record's members are the indented lines that follow.
         if (returns.kind === 'record') {
-          returns.members = this.parseChannelRecordMembers();
+          returns.members = this.parseChannelRecordMembers(line);
           if (this.pos > 0) decl.span = mergeSpans(decl.span, lineSpan(this.lines[this.pos - 1]));
         }
         continue;
@@ -8697,11 +8612,10 @@ class Parser {
       }
       this.diagnostics.error(
         'parse.channel-body',
-        `Unrecognized line in \`define channel\`: \`${line.raw.trim()}\` — expected \`mode\`, \`gated by\`, \`return … from <event>\`, or \`end channel\`.`,
+        `Unrecognized line in \`define channel\`: \`${line.raw.trim()}\` — expected \`mode\`, \`gated by\`, or \`return … from <event>\`.`,
         lineSpan(line),
       );
     }
-    this.diagnostics.error('parse.channel-end', 'Expected `end channel` to close the block.', decl.span);
     return decl;
   }
 
@@ -8763,7 +8677,7 @@ class Parser {
 
   /**
    * Read the indented member lines of a `return record from <event>` block
-   * (ADR-300 D10) up to and including `end record`.
+   * (ADR-300 D10).
    *
    * Each line is `<member-name> <construct>` or
    * `<member-name> list of <construct>`, where a construct is the same set
@@ -8771,26 +8685,20 @@ class Parser {
    * event payload the record's `from <event>` names — a record is one event
    * read as structure, not several events joined.
    *
-   * Advances `this.pos` past `end record`. Reports and returns whatever it
+   * The block is the lines deeper than its `return` line. Reports and returns whatever it
    * collected on a malformed member, so one bad line does not cascade.
    */
-  private parseChannelRecordMembers(): ChannelRecordMember[] {
+  private parseChannelRecordMembers(returnLine: Line): ChannelRecordMember[] {
     const members: ChannelRecordMember[] = [];
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const mc = new Cursor(line.tokens, line);
-      if (word === 'end' && mc.isWord('record', 1)) {
-        this.pos++;
-        return members;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
       }
-      // Dedent out of the record block: let `define channel`'s own loop
-      // report the missing `end record` rather than swallowing the line.
-      if (line.indent === 0) break;
+      if (line.indent <= returnLine.indent) break;
       this.pos++;
 
       const nameTok = mc.next();
@@ -8818,23 +8726,18 @@ class Parser {
       }
       members.push({ name: nameTok.text, list, value, span: lineSpan(line) });
     }
-    this.diagnostics.error(
-      'parse.channel-record-end',
-      'Expected `end record` to close the `return record` block.',
-      this.pos > 0 ? lineSpan(this.lines[this.pos - 1]) : spanOf(1, 1, 1),
-    );
     return members;
   }
 
   /**
-   * `define pronouns <name> … end pronouns` (ADR-242 D7, ruled Q-1):
+   * `define pronouns <name> …` (ADR-242 D7, ruled Q-1):
    * five named rows, each `<case> <form>` — `subject`, `object`,
    * `possessive`, `possessive-pronoun`, `reflexive`. Row completeness,
    * duplicates, and standard-word shadowing are the analyzer's gates
    * (the parseDefineChannel split: parser collects, analyzer validates).
    */
   /**
-   * `define fact <name> … end fact` (ADR-310 D14). Body lines list the
+   * `define fact <name> …` (ADR-310 D14). Body lines list the
    * closed value set — comma-separated entity names or bare words
    * (`the Colonel, the Butler, nobody`), additive across lines. Value
    * resolution (entity vs literal word) is the analyzer's gate.
@@ -8859,11 +8762,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('fact', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -8881,12 +8779,11 @@ class Parser {
       }
       decl.values.push(...values);
     }
-    this.diagnostics.error('parse.fact-end', 'Expected `end fact` to close the block.', decl.span);
     return decl;
   }
 
   /**
-   * `define temperament <name> … end temperament` (ADR-318 D3). Body lines
+   * `define temperament <name> …` (ADR-318 D3). Body lines
    * are `<force> over <force>` pairs, one per line; force resolution and
    * pair-conflict checks are the analyzer's.
    */
@@ -8910,18 +8807,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('temperament', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        if (decl.pairs.length === 0) {
-          this.diagnostics.error(
-            'parse.temperament-empty',
-            'This `define temperament` block declares no orderings — add `<force> over <force>` lines, or remove the block.',
-            decl.span,
-          );
-        }
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -8942,12 +8827,18 @@ class Parser {
         }
       }
     }
-    this.diagnostics.error('parse.temperament-end', 'Expected `end temperament` to close the block.', decl.span);
+    if (decl.pairs.length === 0) {
+      this.diagnostics.error(
+        'parse.temperament-empty',
+        'This `define temperament` block declares no orderings — add `<force> over <force>` lines, or remove the block.',
+        decl.span,
+      );
+    }
     return decl;
   }
 
   /**
-   * `define code <name> … end code` (ADR-318 D4). Body lines are `never …`
+   * `define code <name> …` (ADR-318 D4). Body lines are `never …`
    * and obligation lines; anything else is refused by name.
    */
   private parseDefineCode(): DefineCode | null {
@@ -8970,18 +8861,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('code', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        if (decl.nevers.length === 0 && decl.obligations.length === 0) {
-          this.diagnostics.error(
-            'parse.code-empty',
-            'This `define code` block declares no lines — add `never …` / `protects …` / `answers honestly` lines, or remove the block.',
-            decl.span,
-          );
-        }
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -9012,7 +8891,13 @@ class Parser {
         );
       }
     }
-    this.diagnostics.error('parse.code-end', 'Expected `end code` to close the block.', decl.span);
+    if (decl.nevers.length === 0 && decl.obligations.length === 0) {
+      this.diagnostics.error(
+        'parse.code-empty',
+        'This `define code` block declares no lines — add `never …` / `protects …` / `answers honestly` lines, or remove the block.',
+        decl.span,
+      );
+    }
     return decl;
   }
 
@@ -9044,7 +8929,7 @@ class Parser {
   }
 
   /**
-   * `define honor <name> … end honor` (ADR-318 D7). Body lines are one
+   * `define honor <name> …` (ADR-318 D7). Body lines are one
    * face-act each, raw words — resolution is the analyzer's.
    */
   private parseDefineHonor(): DefineHonor | null {
@@ -9067,18 +8952,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('honor', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        if (decl.faceActs.length === 0) {
-          this.diagnostics.error(
-            'parse.honor-empty',
-            'This `define honor` block declares no face-acts — add one per line (e.g. `backs down`), or remove the block.',
-            decl.span,
-          );
-        }
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -9101,12 +8974,18 @@ class Parser {
       }
       decl.faceActs.push({ words, span: lineSpan(line) });
     }
-    this.diagnostics.error('parse.honor-end', 'Expected `end honor` to close the block.', decl.span);
+    if (decl.faceActs.length === 0) {
+      this.diagnostics.error(
+        'parse.honor-empty',
+        'This `define honor` block declares no face-acts — add one per line (e.g. `backs down`), or remove the block.',
+        decl.span,
+      );
+    }
     return decl;
   }
 
   /**
-   * `define profile <name> … end profile` (ADR-310 D4). Body rows are
+   * `define profile <name> …` (ADR-310 D4). Body rows are
    * `<dimension> <value>` — two words; dimension/value resolution and
    * compile-time completion (unstated dimensions from `clear-headed`) are
    * the analyzer's.
@@ -9136,11 +9015,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('profile', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -9160,7 +9034,6 @@ class Parser {
       }
       decl.rows.push({ dimension: dimTok.text.toLowerCase(), value: valueTok.text.toLowerCase(), span: lineSpan(line) });
     }
-    this.diagnostics.error('parse.profile-end', 'Expected `end profile` to close the block.', decl.span);
     return decl;
   }
 
@@ -9261,11 +9134,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('pronouns', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -9285,11 +9153,10 @@ class Parser {
       }
       this.diagnostics.error(
         'parse.pronouns-body',
-        `Unrecognized line in \`define pronouns\`: \`${line.raw.trim()}\` — expected \`${PRONOUN_CASES.join('`, `')}\`, or \`end pronouns\`.`,
+        `Unrecognized line in \`define pronouns\`: \`${line.raw.trim()}\` — expected one of \`${PRONOUN_CASES.join('`, `')}\`.`,
         lineSpan(line),
       );
     }
-    this.diagnostics.error('parse.pronouns-end', 'Expected `end pronouns` to close the block.', decl.span);
     return decl;
   }
 
@@ -9323,7 +9190,7 @@ class Parser {
 
   /**
    * The optional body of a `define sound`: `heard: <text>` and `heard from
-   * afar: <text>`, closed by `end sound`. A sound with no indented line
+   * afar: <text>`. A sound with no indented line
    * after its head is the one-line form and is returned as it came.
    *
    * @param decl the sound, parsed from its head line; `this.pos` is the line after it
@@ -9337,11 +9204,6 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('sound', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -9374,11 +9236,10 @@ class Parser {
       }
       this.diagnostics.error(
         'parse.sound-body',
-        `Unrecognized line in \`define sound\`: \`${line.raw.trim()}\`. Expected \`heard: <text>\`, \`heard from afar: <text>\`, or \`end sound\`.`,
+        `Unrecognized line in \`define sound\`: \`${line.raw.trim()}\`. Expected \`heard: <text>\` or \`heard from afar: <text>\`.`,
         lineSpan(line),
       );
     }
-    this.diagnostics.error('parse.sound-end', 'Expected `end sound` to close the block.', decl.span);
     return decl;
   }
 
@@ -9507,7 +9368,7 @@ class Parser {
   // -------------------------------------------------------------- machines
 
   /**
-   * `define machine <name> … end machine` (ADR-215 `use state-machines`
+   * `define machine <name> …` (ADR-215 `use state-machines`
    * depth; spelling A ratified 2026-07-18): `role <name> is <entity>`
    * bindings, `starts <state>`, and `state <name>[, terminal]` blocks. The
    * `use` requirement is the analyzer's gate.
@@ -9528,16 +9389,11 @@ class Parser {
       const line = this.lines[this.pos];
       const word = firstWord(line);
       const lc = new Cursor(line.tokens, line);
-      if (word === 'end' && lc.isWord('machine', 1)) {
-        this.pos++;
-        decl.span = mergeSpans(decl.span, lineSpan(line));
-        return decl;
-      }
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
       }
-      if (line.indent === 0) break; // dedent without `end machine` — reported below
+      if (line.indent === 0) break;
       decl.span = mergeSpans(decl.span, lineSpan(line));
       if (word === 'role') {
         this.pos++;
@@ -9578,10 +9434,9 @@ class Parser {
         }
         continue;
       }
-      this.diagnostics.error('parse.machine-body', `Unrecognized line in \`define machine\`: \`${line.raw.trim()}\` — expected \`role\`, \`starts\`, \`state\`, or \`end machine\`.`, lineSpan(line));
+      this.diagnostics.error('parse.machine-body', `Unrecognized line in \`define machine\`: \`${line.raw.trim()}\` — expected \`role\`, \`starts\`, or \`state\`.`, lineSpan(line));
       this.pos++;
     }
-    this.diagnostics.error('parse.machine-end', 'Expected `end machine` to close the block.', decl.span);
     return decl;
   }
 
@@ -9620,7 +9475,7 @@ class Parser {
         if (which && which.kind === 'word' && (which.text === 'enter' || which.text === 'exit') && lc.atEnd()) {
           this.pos++;
           const body = this.parseStatements(line.indent, 'on');
-          const endSpan = this.consumeEnd('on', line);
+          const endSpan = this.endOfBlock(line);
           state.span = mergeSpans(state.span, endSpan);
           if (which.text === 'enter') state.onEnter.push(...body);
           else state.onExit.push(...body);
@@ -9716,7 +9571,7 @@ class Parser {
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
       if (line.indent <= openIndent) break;
-      if (isEndLine(line) || ((firstWord(line) === 'else' || firstWord(line) === 'or') && line.tokens.length === 1)) break;
+      if ((firstWord(line) === 'else' || firstWord(line) === 'or') && line.tokens.length === 1) break;
       if (looksLikeComment(line)) {
         this.skipCommentInsideBlock(line);
         continue;
@@ -10327,7 +10182,7 @@ class Parser {
           lineSpan(line),
         );
         this.pos++;
-        this.recoverPastEndNested('if', line.indent);
+        this.skipBody(line.indent);
         return null;
       case 'select':
         return this.parseSelect(line, blockKeyword);
@@ -10593,7 +10448,6 @@ class Parser {
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
       if (line.indent <= headLine.indent) break;
-      if (isEndLine(line)) break;
       const stmt = this.parseStatement(line, blockKeyword, `${word} time`);
       if (stmt) {
         body.push(stmt);
@@ -10604,7 +10458,7 @@ class Parser {
   }
 
   /**
-   * `each <condition-name> … end each` — body-position iteration block
+   * `each <condition-name> …` — body-position iteration block
    * (ratchet E3, 2026-07-12). The body takes the host's statement kit —
    * `blockKeyword` propagates so refusal legality follows the host clause
    * (legal in `on`, error in `after`, exactly as outside the block).
@@ -10617,7 +10471,7 @@ class Parser {
     const nameTok = c.next();
     if (!nameTok || nameTok.kind !== 'word') {
       this.diagnostics.error('parse.each-condition', 'Expected a condition name after `each`.', c.restSpan());
-      this.recoverPastEndNested('each', headLine.indent);
+      this.skipBody(headLine.indent);
       return null;
     }
     if (!c.atEnd()) {
@@ -10628,7 +10482,7 @@ class Parser {
       );
     }
     const body = this.parseStatements(headLine.indent, blockKeyword, 'each');
-    const endSpan = this.consumeEnd('each', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'each', condition: nameTok.text, body, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
@@ -10664,7 +10518,7 @@ class Parser {
           this.pos++;
         }
       }
-      const endSpan = this.consumeEnd('select', headLine);
+      const endSpan = this.endOfBlock(headLine);
       return { kind: 'select-on', subject, arms, span: mergeSpans(lineSpan(headLine), endSpan) };
     }
 
@@ -10681,7 +10535,7 @@ class Parser {
       } else {
         this.diagnostics.error('parse.select-strategy', 'Expected `on <value>` or a strategy (randomly, cycling, stopping, sticky, first-time) after `select`.', strategyTok?.span ?? lineSpan(headLine));
       }
-      this.recoverPastEndNested('select', headLine.indent);
+      this.skipBody(headLine.indent);
       return null;
     }
     const alternatives: Statement[][] = [];
@@ -10694,42 +10548,24 @@ class Parser {
       }
       break;
     }
-    const endSpan = this.consumeEnd('select', headLine);
+    const endSpan = this.endOfBlock(headLine);
     return { kind: 'select-strategy', strategy: strategyTok.text, alternatives, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
-  /** Consume the expected `end <keyword>` line; diagnose a mismatch or absence. */
-  private consumeEnd(keyword: string, openLine: Line): Span {
-    const line = this.lines[this.pos];
-    if (line && isEndLine(line)) {
-      this.pos++;
-      const kw = line.tokens[1];
-      if (!kw || kw.kind !== 'word' || kw.text !== keyword) {
-        this.diagnostics.error(
-          'parse.end-mismatch',
-          `Expected \`end ${keyword}\` to close the block opened at line ${openLine.lineNo}, got \`${line.raw.trim()}\`.`,
-          lineSpan(line),
-        );
-      }
-      return lineSpan(line);
-    }
-    this.diagnostics.error(
-      'parse.unterminated-block',
-      `Missing \`end ${keyword}\` for the block opened at line ${openLine.lineNo}.`,
-      line ? lineSpan(line) : lineSpan(openLine),
-    );
-    return line ? lineSpan(line) : lineSpan(openLine);
+  /** The last line read of a block that has just been read to its dedent, for the block's span. */
+  private endOfBlock(headLine: Line): Span {
+    return lineSpan(this.lines[this.pos - 1] ?? headLine);
   }
 
-  /** Error recovery inside statement blocks: skip past a nested `end` at the open indent. */
-  private recoverPastEndNested(keyword: string, openIndent: number): void {
+  /**
+   * Error recovery: skip the body of a block whose head could not be read,
+   * with any `or` or `else` at the head's indent that carries it on.
+   */
+  private skipBody(headIndent: number): void {
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
-      if (line.indent <= openIndent && isEndLine(line)) {
-        this.pos++;
-        return;
-      }
-      if (line.indent === 0 && TOP_KEYWORDS.has(firstWord(line) ?? '')) return;
+      const carriesOn = line.indent === headIndent && line.tokens.length === 1 && ['or', 'else'].includes(firstWord(line) ?? '');
+      if (line.indent <= headIndent && !carriesOn) return;
       this.pos++;
     }
   }

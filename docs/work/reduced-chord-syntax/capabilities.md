@@ -326,7 +326,7 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | C35 | The plain name of a score | 1 | Phase 7 | to be written |
 | C36 | No profile, no `protects`, no `honor` | 1 | Phase 13 | to be written |
 | C37 | A burden from before the story | 1 | Phase 13 | to be written |
-| C38 | No block has an `end` line | 1 | Phase 3 | to be written |
+| C38 | No block has an `end` line | 1 | Phase 3 | card `tllbell2` of `tollhouse`: `The bell rings once.`, after `touch bell`. |
 | C39 | A thing is asked about where it was put | 1 | Phase 8 | to be written |
 
 ## The three forms of ADR-423 D12

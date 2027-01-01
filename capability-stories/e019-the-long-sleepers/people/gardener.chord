@@ -11,7 +11,6 @@ create the gardener machine aka gardener, machine
 
   on the player asking
     phrase only-plants
-  end on
 
   on every turn while the gardener machine is not here and one chance in 2
     select cycling
@@ -22,8 +21,6 @@ create the gardener machine aka gardener, machine
       the gardener machine goes east
     or
       the gardener machine goes west
-    end select
-  end on
 
 define manner for the gardener machine
   when the gardener machine is calm:
@@ -31,12 +28,10 @@ define manner for the gardener machine
     beat "It takes one brown leaf off, and puts it in a drawer in its own side."
     beat "It waters something that does not look dry."
     voice flat
-end manner
 
 define greetings for the gardener machine
   first time: phrase gardener-greets
   on return: phrase gardener-greets-again
-end greetings
 
 define topics for the gardener machine
   about "beans", "tomatoes", "tomato", "salt": phrase gardener-beans
@@ -44,7 +39,6 @@ define topics for the gardener machine
   about "the old man", "osei", "the stranger", "who lives here", "somebody": phrase gardener-osei
   about "wen": phrase gardener-wen
   about "nell", "the hum", "the pod", "the pods", "the sleepers": phrase gardener-sleepers
-end topics
 
 define conversation the-night for the gardener machine, passive
   about "night", "the lamps", "the garden lamps", "power", "the breaker", "the garden breaker", "light", "brown leaves", "leaves"
@@ -55,7 +49,6 @@ define conversation the-night for the gardener machine, passive
   conclusion:
     change the gardener machine to ready-for-night
     phrase night-done
-end conversation
 
 define phrase only-plants, cycling
   "I do not know that plant," says the machine.
@@ -63,7 +56,6 @@ or
   "That does not grow here," says the machine.
 or
   "If it is dry, water it. If it is wet, wait," says the machine.
-end phrase
 
 define phrases en-US
   gardener-greets:

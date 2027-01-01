@@ -35,7 +35,6 @@ create the plaque
     phrase plaque-text
       "Read me thrice."
     move the player to the Crypt when readings >= 3
-  end on
 
 create Nobody
   a person
@@ -46,4 +45,3 @@ create Nobody
 
 before the game starts
   change the player to Nobody
-end before

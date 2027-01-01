@@ -30,7 +30,6 @@ create the Sargasso aka sea, weed
 
   landmarks
     Port Royal: 3, 4
-  end landmarks
 
 create Port Royal
   a room
@@ -59,7 +58,6 @@ create the Marigold aka ship, barque
     75 to 119 degrees: furled stopped, reefed 3 turns, full 2 turns
     120 to 180 degrees: furled 6 turns, reefed 2 turns, full 1 turn
     calm: stopped
-  end sailing
 
 create the dinghy
   a vehicle, singular
@@ -83,7 +81,6 @@ create the weather glass aka glass
 
   on the player pushing
     set the Sargasso's wind to southwest
-  end on
 
 create the capstan
   a thing, singular, pushable
@@ -93,7 +90,6 @@ create the capstan
 
   on the player pushing
     set the Marigold's sails to full
-  end on
 
 create the tug aka tugboat
   a vehicle, singular
@@ -110,7 +106,6 @@ create the tug aka tugboat
   sailing
     0 to 180 degrees: 1 turn
     calm: stopped
-  end sailing
 
 create the whistle
   a thing, singular, pushable
@@ -120,7 +115,6 @@ create the whistle
 
   on the player pushing
     start the tug heading 135 degrees
-  end on
 
 create the bell
   a thing, singular, pushable
@@ -133,23 +127,18 @@ create the bell
     phrase bound when the Marigold is heading 135 degrees
     phrase easterly when the Marigold is heading east
     phrase canvas when the Marigold's sails are full
-  end on
 
 define phrase stuck
   Stuck.
-end phrase
 
 define phrase bound
   Bound.
-end phrase
 
 define phrase easterly
   Easterly.
-end phrase
 
 define phrase canvas
   Canvas.
-end phrase
 
 create Alex
   a person
@@ -161,7 +150,6 @@ create Alex
 before the game starts
   change the player to Alex
   move Alex to the Marigold
-end before
 `;
 
 function named(b: BootedTurns, name: string): IFEntity {

@@ -5,7 +5,6 @@ define phrasebook colette-relieved while the story is halted
     "Three millimetres from the top," says Colette. "I'd have been ruling the last line tonight."
   colette-on-trains:
     "That's one stopped," says Colette. "Now get somebody to stop the rest."
-end phrasebook
 
 define phrasebook colette-cold while Colette is cold
   colette-on-crack:
@@ -19,7 +18,6 @@ define phrasebook colette-cold while Colette is cold
   colette-on-report:
     "Then go and write it," says Colette. "There'll be no such place on it by morning. I've had
     nineteen of those."
-end phrasebook
 
 define phrasebook colette-guarded while Colette is guarded
   colette-on-crack:
@@ -31,7 +29,6 @@ define phrasebook colette-guarded while Colette is guarded
     "It's a station," says Colette. "I live in it. Are we done?"
   colette-on-gate:
     "Locked," says Colette. "It was locked when I came."
-end phrasebook
 
 define phrasebook colette-warm
   colette-on-crack:
@@ -48,4 +45,3 @@ define phrasebook colette-warm
     "I've never been through," says Colette. "There's an office. If there's paper, that's where."
   colette-on-report:
     "Write it, then," says Colette, quite kindly. "But get them to write the name first."
-end phrasebook

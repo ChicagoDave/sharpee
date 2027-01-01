@@ -10,15 +10,12 @@ create the Forest
 
   on every turn while one chance in 3
     phrase forest-birdsong
-  end on
 
   after the player entering
     phrase forest-gloom
-  end after
 
   after the player leaving
     phrase open-sky
-  end after
 
 create the Clearing
   a room
@@ -60,16 +57,12 @@ define phrase forest-birdsong, randomly
   You hear in the distance the chirping of a song bird.
 or
   A large songbird flies past overhead.
-end phrase
 
 define phrase forest-gloom
   The forest closes in around you.
-end phrase
 
 define phrase open-sky
   The trees thin and the sky opens up.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

@@ -30,7 +30,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 ${body}`;
 
@@ -114,7 +113,7 @@ describe('census 6 — entity-ref settings resolve (analysis.setting-names-no-en
   it('reports a declared-trait name value that resolves to nothing', () => {
     const src =
       story('create the goat\n  a thing, singular, feedable with food the missing snack\n  in the Vault\n\n  A goat.') +
-      '\ndefine trait feedable\n  data\n    food: entity\nend trait\n';
+      '\ndefine trait feedable\n  data\n    food: entity\n';
     const found = errors(src);
     expect(found.map((d) => d.code)).toEqual(['analysis.setting-names-no-entity']);
     expect(found[0].message).toContain('`missing snack` (config `food`) names no entity');
@@ -124,7 +123,7 @@ describe('census 6 — entity-ref settings resolve (analysis.setting-names-no-en
     const src =
       story(
         'create the goat\n  a thing, singular, feedable with food the snack\n  in the Vault\n\n  A goat.\n\ncreate the handful of feed aka snack\n  a thing, singular of handfuls of feed\n  in the Vault\n\n  Feed.',
-      ) + '\ndefine trait feedable\n  data\n    food: entity\nend trait\n';
+      ) + '\ndefine trait feedable\n  data\n    food: entity\n';
     expect(errorCodes(src)).toEqual([]);
   });
 });

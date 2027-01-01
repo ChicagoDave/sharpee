@@ -11,7 +11,6 @@ create the Grey Water aka open water
   landmarks
     Alongside: 1, 2
     the Mark Buoy: 5, 2
-  end landmarks
 
 create Alongside
   a room, proper
@@ -39,7 +38,6 @@ create the messenger line aka line, rope
 
   after the player taking
     phrase line-in-hand
-  end after
 
 create the gig
   a vehicle, singular
@@ -58,11 +56,9 @@ create the gig
     0 to 44 degrees: stopped
     45 to 180 degrees: 1 turn
     calm: stopped
-  end sailing
 
   on the player exiting
     refuse when afloat: stay-in-gig
-  end on
 
 extend action entering
   grammar

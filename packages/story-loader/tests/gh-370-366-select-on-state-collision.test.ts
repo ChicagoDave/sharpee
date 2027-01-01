@@ -31,9 +31,6 @@ define trait winch-crank
       when lowered
         change the chandelier to raised
         phrase winch-winds
-    end select
-  end on
-end trait
 
 create the Closet
   a room
@@ -55,11 +52,9 @@ create the chandelier
 
 define phrase winch-lowers
   The rope pays out and the chandelier sinks.
-end phrase
 
 define phrase winch-winds
   The rope winds in and the chandelier rises.
-end phrase
 
 create Jack
   a person
@@ -70,7 +65,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #370: `select on <entity>` runs the arm for the declared state', () => {
@@ -115,7 +109,6 @@ create the coin
   on the player examining
     change the coin to seen when the coin is fresh
     phrase coin-seen when the coin is seen
-  end on
 
 create Jack
   a person
@@ -126,7 +119,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #366: a declared state named `fresh` works as declared', () => {

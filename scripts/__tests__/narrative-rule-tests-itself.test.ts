@@ -51,7 +51,6 @@ const FIGHTING_RULE = [
   '',
   '  on every turn while the apple tree is picked',
   '    move the windfall to the Cellar',
-  '  end on',
 ];
 
 let real: TestRun;

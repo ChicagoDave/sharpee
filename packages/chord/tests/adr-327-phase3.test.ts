@@ -13,7 +13,7 @@ import { compile, IR_FORMAT, type StoryIR } from '../src';
 
 const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\n';
 const ROOM = 'create the Hall\n  a room\n\n  A hall.\n\n';
-const START = 'before the game starts\n  change the player to Alex\nend before\n';
+const START = 'before the game starts\n  change the player to Alex\n';
 const ALEX = 'create Alex\n  a person\n  playable\n  in the Hall\n\n  You.\n\n';
 
 const errorsOf = (source: string) =>
@@ -69,7 +69,7 @@ describe('D10 — the start block', () => {
   });
 
   it('a start block that never assigns the role is analysis.start-block-no-role', () => {
-    const codes = codesOf(story(`${ALEX}before the game starts\n  change the Hall to lit\nend before\n`));
+    const codes = codesOf(story(`${ALEX}before the game starts\n  change the Hall to lit\n`));
     expect(codes).toContain('analysis.start-block-no-role');
   });
 
@@ -79,7 +79,7 @@ describe('D10 — the start block', () => {
 
   it('`phrase` inside the block is analysis.start-block-narration, pointing at prologue:', () => {
     const errors = errorsOf(
-      story(`${ALEX}define phrase opening\n  A cold night.\nend phrase\n\nbefore the game starts\n  phrase opening\n  change the player to Alex\nend before\n`),
+      story(`${ALEX}define phrase opening\n  A cold night.\n\nbefore the game starts\n  phrase opening\n  change the player to Alex\n`),
     );
     expect(errors.map((d) => d.code)).toEqual(['analysis.start-block-narration']);
     expect(errors[0].message).toContain('prologue:');
@@ -87,21 +87,22 @@ describe('D10 — the start block', () => {
 
   it('a conditional role assignment compiles — which arm fires is a run-time fact', () => {
     const ir = ok(
-      story(`${ALEX}create Jack\n  a person\n  playable\n  in the Hall\n\n  A man.\n\nbefore the game starts\n  change the player to Jack when the Hall is lit\n  change the player to Alex\nend before\n`),
+      story(`${ALEX}create Jack\n  a person\n  playable\n  in the Hall\n\n  A man.\n\nbefore the game starts\n  change the player to Jack when the Hall is lit\n  change the player to Alex\n`),
     );
     expect(ir.startBlock!.body).toHaveLength(2);
     expect(ir.startBlock!.body[0]).toMatchObject({ kind: 'change-player' });
   });
 
   it('a malformed head is parse.start-block', () => {
-    expect(codesOf(story(`${ALEX}before the game begins\n  change the player to Alex\nend before\n`))).toContain(
+    expect(codesOf(story(`${ALEX}before the game begins\n  change the player to Alex\n`))).toContain(
       'parse.start-block',
     );
   });
 
-  it('an unterminated block is parse.unterminated-block', () => {
-    expect(codesOf(story(`${ALEX}before the game starts\n  change the player to Alex\n`))).toContain(
-      'parse.unterminated-block',
+  it('the block ends where its indent does, and `end before` is refused', () => {
+    expect(codesOf(story(`${ALEX}before the game starts\n  change the player to Alex\n`))).toEqual([]);
+    expect(codesOf(story(`${ALEX}before the game starts\n  change the player to Alex\nend before\n`))).toContain(
+      'parse.removed-end-line',
     );
   });
 });
@@ -119,7 +120,7 @@ describe('D10 — `create the player` is removed', () => {
 describe('D9 — `change the player to <character>`', () => {
   it('takes a multi-word name, which the plain `change` statement could not', () => {
     const ir = ok(
-      story(`create Jack Toresal\n  a person\n  playable\n  in the Hall\n\n  A man.\n\n${ALEX}before the game starts\n  change the player to Jack Toresal\nend before\n`),
+      story(`create Jack Toresal\n  a person\n  playable\n  in the Hall\n\n  A man.\n\n${ALEX}before the game starts\n  change the player to Jack Toresal\n`),
     );
     expect(ir.startBlock!.body[0]).toMatchObject({ kind: 'change-player', entity: { kind: 'entity', id: 'jack-toresal' } });
   });
@@ -127,7 +128,7 @@ describe('D9 — `change the player to <character>`', () => {
   it('lowers inside an ordinary clause body, `when` tail intact', () => {
     const ir = ok(
       whole(`create Jack\n  a person\n  playable\n  in the Hall\n\n  A man.\n\ncreate the lever
-  a thing, singular\n  in the Hall\n\n  A lever.\n\n  on the player pulling\n    change the player to Jack when the Hall is lit\n  end on\n\n`),
+  a thing, singular\n  in the Hall\n\n  A lever.\n\n  on the player pulling\n    change the player to Jack when the Hall is lit\n\n`),
     );
     const clause = ir.entities.find((e) => e.id === 'lever')!.onClauses[0];
     expect(clause.body[0]).toMatchObject({ kind: 'change-player', entity: { kind: 'entity', id: 'jack' } });
@@ -136,21 +137,21 @@ describe('D9 — `change the player to <character>`', () => {
 
   it('a non-playable target is analysis.player-target-not-playable', () => {
     const codes = codesOf(
-      whole('create Jack\n  a person\n  in the Hall\n\n  A man.\n\ncreate the lever\n  a thing, singular\n  in the Hall\n\n  A lever.\n\n  on the player pulling\n    change the player to Jack\n  end on\n\n'),
+      whole('create Jack\n  a person\n  in the Hall\n\n  A man.\n\ncreate the lever\n  a thing, singular\n  in the Hall\n\n  A lever.\n\n  on the player pulling\n    change the player to Jack\n\n'),
     );
     expect(codes).toContain('analysis.player-target-not-playable');
   });
 
   it('a non-person target is analysis.player-target-not-person', () => {
     const codes = codesOf(
-      whole('create the crate\n  a container, singular\n  in the Hall\n\n  A crate.\n\ncreate the lever\n  a thing, singular\n  in the Hall\n\n  A lever.\n\n  on the player pulling\n    change the player to the crate\n  end on\n\n'),
+      whole('create the crate\n  a container, singular\n  in the Hall\n\n  A crate.\n\ncreate the lever\n  a thing, singular\n  in the Hall\n\n  A lever.\n\n  on the player pulling\n    change the player to the crate\n\n'),
     );
     expect(codes).toContain('analysis.player-target-not-person');
   });
 
   it('an unresolved target rides the standard unknown-entity gate, and only that', () => {
     const codes = codesOf(
-      whole('create the lever\n  a thing, singular\n  in the Hall\n\n  A lever.\n\n  on the player pulling\n    change the player to Mirabel\n  end on\n\n'),
+      whole('create the lever\n  a thing, singular\n  in the Hall\n\n  A lever.\n\n  on the player pulling\n    change the player to Mirabel\n\n'),
     );
     expect(codes).toContain('analysis.unknown-entity');
     expect(codes).not.toContain('analysis.player-target-not-person');
@@ -158,7 +159,7 @@ describe('D9 — `change the player to <character>`', () => {
 
   it('`change <entity> to <state>` still reads as a state change', () => {
     const ir = ok(
-      whole('create the bell\n  a thing, singular\n  in the Hall\n  states: still, ringing\n\n  A bell.\n\n  on the player pulling\n    change the bell to ringing\n  end on\n\n'),
+      whole('create the bell\n  a thing, singular\n  in the Hall\n  states: still, ringing\n\n  A bell.\n\n  on the player pulling\n    change the bell to ringing\n\n'),
     );
     expect(ir.entities.find((e) => e.id === 'bell')!.onClauses[0].body[0]).toMatchObject({
       kind: 'change',
@@ -178,7 +179,7 @@ describe('D10 — the wire shape', () => {
   it('`the player` in a clause head is still the ROLE, resolved at fire time', () => {
     const ir = ok(
       whole(
-        'create the sword\n  a thing, singular\n  in the Hall\n\n  A sword.\n\n  on the player taking\n    refuse nope\n  end on\n\ndefine phrases en-US\n  nope:\n    Not yours.\n\n',
+        'create the sword\n  a thing, singular\n  in the Hall\n\n  A sword.\n\n  on the player taking\n    refuse nope\n\ndefine phrases en-US\n  nope:\n    Not yours.\n\n',
       ),
     );
     expect(ir.entities.find((e) => e.id === 'sword')!.onClauses[0].actor).toEqual({ kind: 'player' });

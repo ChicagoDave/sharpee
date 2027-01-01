@@ -37,11 +37,9 @@ create Jack
   You.
 
 define timer bell for the player
-end timer
 
 before the game starts
   change the player to Jack
-end before
 
 ${body}`;
 
@@ -56,7 +54,6 @@ const BLOCK = `define chapters
     begins when the game starts
   street - Chapter II: The Street
     begins when the player visits the Street for the first time
-end chapters
 `;
 
 describe('define chapters (ADR-330 D1) — the block lowers to ir.chapters', () => {
@@ -82,7 +79,6 @@ describe('define chapters (ADR-330 D1) — the block lowers to ir.chapters', () 
     begins when the player's bell expires
   busy - III
     begins when the Street becomes busy
-end chapters
 `;
     const { ir, errors } = compileStory('  use chapters\n  states: calm, chase', body);
     expect(errors).toEqual([]);
@@ -97,7 +93,6 @@ end chapters
     begins when the game starts
   chase - II
     begins when the story becomes chase
-end chapters
 `;
     const { ir, errors } = compileStory('  use chapters\n  states: calm, chase', body);
     expect(errors).toEqual([]);
@@ -126,7 +121,6 @@ describe('the gates (ADR-330 D1–D3, Acceptance 4)', () => {
     const body = `define chapters
   street - II
     begins when the player visits the Street for the first time
-end chapters
 `;
     expect(codes(compileStory('  use chapters', body).errors)).toEqual(['analysis.chapter-no-opening']);
   });
@@ -137,7 +131,6 @@ end chapters
     begins when the game starts
   again - II
     begins when the game starts
-end chapters
 `;
     const { errors } = compileStory('  use chapters', body);
     expect(codes(errors)).toEqual(['analysis.chapter-two-openings']);
@@ -150,7 +143,6 @@ end chapters
     begins when the player visits the Street for the first time
   market - I
     begins when the game starts
-end chapters
 `;
     expect(codes(compileStory('  use chapters', body).errors)).toEqual(['analysis.chapter-opening-not-first']);
   });
@@ -161,7 +153,6 @@ end chapters
     begins when the game starts
   market - II
     begins when the player visits the Street for the first time
-end chapters
 `;
     expect(codes(compileStory('  use chapters', body).errors)).toEqual(['analysis.duplicate-chapter']);
   });
@@ -170,7 +161,6 @@ end chapters
     const second = `define chapters
   coda - III
     begins when the player visits the Street for the first time
-end chapters
 `;
     expect(codes(compileStory('  use chapters', BLOCK + '\n' + second).errors)).toEqual(['analysis.duplicate-chapters']);
   });
@@ -181,7 +171,6 @@ end chapters
     begins when the game starts
   street - II
     Just a description, no moment.
-end chapters
 `;
     expect(codes(compileStory('  use chapters', body).errors)).toEqual(['parse.chapter-no-trigger']);
   });
@@ -190,7 +179,6 @@ end chapters
     const body = `define chapters
   market I
     begins when the game starts
-end chapters
 `;
     expect(codes(compileStory('  use chapters', body).errors)).toContain('parse.chapter-row');
   });
@@ -201,7 +189,6 @@ end chapters
     begins when the game starts
   street - II
     begins when Jack moves
-end chapters
 `;
     const { errors } = compileStory('  use chapters', body);
     expect(codes(errors)).toEqual(['parse.chapter-trigger', 'parse.chapter-no-trigger']);
@@ -214,7 +201,6 @@ end chapters
     begins when the game starts
   jack - II
     begins when the player visits Jack for the first time
-end chapters
 `;
     expect(codes(compileStory('  use chapters', body).errors)).toEqual(['analysis.chapter-visit-not-room']);
   });
@@ -225,7 +211,6 @@ end chapters
     begins when the game starts
   odd - II
     begins when the Street becomes odd
-end chapters
 `;
     expect(codes(compileStory('  use chapters', body).errors)).toEqual(['analysis.undeclared-state']);
   });
@@ -236,7 +221,6 @@ end chapters
     begins when the game starts
   ball - II
     begins when the gong expires
-end chapters
 `;
     expect(codes(compileStory('  use chapters', body).errors)).toEqual(['analysis.unknown-timer']);
   });
@@ -261,17 +245,14 @@ create the grocer
 
   on the player talking during street
     refuse no-time
-  end on
 
   on the player smelling while hunted-ish and during market
     refuse no-time
-  end on
 
 define condition hunted-ish: the Street is busy
 
 define phrase no-time
   No time.
-end phrase
 `);
     const r = compile(src);
     expect(r.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -298,11 +279,9 @@ create the Alley
 
 define phrase alley-shut
   Shut.
-end phrase
 
 define phrase alley-early
   Early.
-end phrase
 `);
     const r = compile(src);
     expect(r.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -321,11 +300,9 @@ create the grocer
 
   on the player talking while (the Street is busy) during market
     refuse no-time
-  end on
 
 define phrase no-time
   No time.
-end phrase
 `);
     expect(codes(compile(src).diagnostics.filter((d) => d.severity === 'error'))).toContain('parse.head-while-during');
   });
@@ -338,11 +315,9 @@ create the grocer
 
   on the player talking during ballroom
     refuse no-time
-  end on
 
 define phrase no-time
   No time.
-end phrase
 `);
     const errors = compile(src).diagnostics.filter((d) => d.severity === 'error');
     expect(codes(errors)).toEqual(['analysis.unknown-chapter']);
@@ -357,11 +332,9 @@ create the grocer
 
   on the player talking during market
     refuse no-time
-  end on
 
 define phrase no-time
   No time.
-end phrase
 `);
     expect(codes(compile(src).diagnostics.filter((d) => d.severity === 'error'))).toEqual(['analysis.chapters-needs-use']);
   });

@@ -29,30 +29,24 @@ create Curtis
   on every turn
     raise Curtis's weight by 1 when Curtis is promised
     lower Curtis's wariness by 1 when Curtis's wariness is at least 1
-  end on
 
   on the player pushing
     set Curtis's wariness to 8
     phrase curtis-shuts
-  end on
 
   after the player accusing
     set Curtis's wariness to 8
     change feeling toward the driver to dislikes
     phrase curtis-accused
-  end after
 
   on the player talking
     select stopping
       phrase curtis-hello
     or
       phrase curtis-again
-    end select
-  end on
 
   on the player asking
     phrase curtis-shrugs
-  end on
 
 define topics for Curtis
   about "len", "len garside", "the foreman", "the murder", "the body":
@@ -76,7 +70,6 @@ define topics for Curtis
   about "benny", "old benny":
     refuse when Curtis's wariness is at least 1: curtis-silent
     phrase curtis-on-benny
-end topics
 
 define phrases en-US
   curtis-hello:

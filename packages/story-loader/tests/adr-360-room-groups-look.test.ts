@@ -32,7 +32,6 @@ define phrase maze-mood, cycling
   Twisty little passages, all alike.
 or
   Little twisty passages, all alike.
-end phrase
 `);
 const FIRST = 'Maze\nTwisty little passages, all alike.\n> ';
 const SECOND = 'Maze\nLittle twisty passages, all alike.\n> ';

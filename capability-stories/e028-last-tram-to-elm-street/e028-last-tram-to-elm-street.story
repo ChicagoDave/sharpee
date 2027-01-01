@@ -11,20 +11,16 @@ story
     stop the number nine
     restart the university-halt
     phrase nine-halts when the player is in the Car of the Nine or the player is in the University Gate
-  end on
   when midnight expires
     change the story to home
     win midnight-on-elm-street
-  end when
   when university-halt expires
     start the number nine
     phrase nine-bell when the player is in the Car of the Nine or the player is in the University Gate
-  end when
   when calling-out expires
     change the number twelve to called
     move Conductor Moss to the Rear Platform
     start the number twelve
-  end when
   prologue:
     October 1953. At midnight the city stops its trams for good.
 
@@ -43,8 +39,6 @@ define trait tramcar
   on the player entering
     the player must have the clock: not-without-the-clock
     the player must have the tool roll: not-without-the-tools
-  end on
-end trait
 
 ## The clock's temper: it will bear being carried and nothing else.
 
@@ -58,8 +52,6 @@ define action tipping
 define trait delicate
   on the player tipping
     refuse never-tip-it
-  end on
-end trait
 
 ## The harbour, zone one.
 
@@ -68,7 +60,6 @@ create the Harbour Side
 
   on every turn while one chance in 9
     phrase harbour-air
-  end on
 
 create the Workshop
   a room
@@ -101,20 +92,16 @@ create the mantel clock aka clock, timepiece
 
   on the player dropping
     refuse never-tip-it
-  end on
 
   on the player throwing
     refuse never-tip-it
-  end on
 
   after the player putting the mantelpiece
     start the midnight
     phrase clock-home
-  end after
 
   on every turn while the player has the mantel clock and one chance in 8
     phrase clock-ticks
-  end on
 
 create the carrying case aka case, box
   a container, singular, openable, starts open
@@ -127,7 +114,6 @@ create the carrying case aka case, box
 
   on the player dropping
     refuse when the mantel clock is in the carrying case: never-tip-it
-  end on
 
 create the tool roll aka tools, roll
   a thing, singular
@@ -208,7 +194,6 @@ create the number four aka four, tram, car
     first time
       phrase moss-hands-transfer
       move the transfer to the player
-  end after
 
 create the Car of the Four
   a room
@@ -248,7 +233,6 @@ create Conductor Moss aka conductor
     active when the number four is under way and the player is in the Car of the Four
     say moss-thinks-aloud to the player
     say moss-thinks-on to the player
-  end goal
 
 create Pike aka driver
   a person, proper
@@ -263,7 +247,6 @@ create Pike aka driver
   goal call-the-curve, high
     active when the number four is under way and the player is in the Car of the Four
     say pike-calls-the-curve to the player
-  end goal
 
 define topics for Conductor Moss
   about "the old days", "the trams":
@@ -274,7 +257,6 @@ define topics for Conductor Moss
     phrase moss-wish
   about "the bridge":
     phrase moss-bridge
-end topics
 
 define greetings for Conductor Moss
   first time:
@@ -285,7 +267,6 @@ define greetings for Conductor Moss
   on return, again so soon:
     phrase moss-again when Conductor Moss is sad
     phrase moss-again-bright when not Conductor Moss is sad
-end greetings
 
 define manner for Conductor Moss
   when Conductor Moss is sad:
@@ -294,7 +275,6 @@ define manner for Conductor Moss
   when Conductor Moss is cheerful:
     beat "He rattles the change in his bag like a tambourine."
     beat "He leans on the rail as if it were a bar."
-end manner
 
 ## The timetable of the number four. It keeps it whether Harrow is there or
 ## not, and it goes back to the harbour only once.
@@ -311,7 +291,6 @@ define sequence the four's timetable
     phrase four-leaves-last when the player is in the Harbour Terminus
   2 turns later
     lose left-at-the-harbour when the player is in the Harbour Side
-end sequence
 
 ## The city, zone two. The number nine runs through it.
 
@@ -320,7 +299,6 @@ create the City
 
   on every turn while one chance in 9
     phrase city-air
-  end on
 
 create Guildhall Square
   a room
@@ -471,7 +449,6 @@ create the number nine aka nine, tram, car
 
   on every turn while halt-over and not the number nine is at the University Gate
     reset the university-halt
-  end on
 
 create the Car of the Nine
   a room
@@ -494,7 +471,6 @@ create the bell cord aka cord
   on the player pulling
     play sound car-bell
     phrase cord-pulled
-  end on
 
 create the spirit level aka level
   a thing, singular
@@ -506,7 +482,6 @@ create the spirit level aka level
     phrase bubble-level when the carrying case is in the strap rail and case-level
     phrase bubble-left when the carrying case is in the strap rail and case-light
     phrase bubble-right when the carrying case is in the strap rail and case-heavy
-  end on
 
 ## At the University the number nine stands for three turns, and then goes on
 ## the way it was going.
@@ -515,7 +490,6 @@ define timer university-halt
   doors-open
   doors-still-open
   bell-rings
-end timer
 
 define condition halt-over: university-halt has expired
 
@@ -524,8 +498,6 @@ define sound car-bell
 define trait ticketed
   on the player entering
     refuse when the transfer is zone-one: crabbe-bars-the-way
-  end on
-end trait
 
 define sequence the nine's timetable
   at turn 24
@@ -542,7 +514,6 @@ define sequence the nine's timetable
     phrase nine-leaves-last when the player is in Guildhall Square
   12 turns later
     lose left-in-the-city when the player is in the City
-end sequence
 
 ## The people of the Square.
 
@@ -561,7 +532,6 @@ create Rosalind aka student
   after the player giving the handbill
     change feeling toward Emil Harrow to likes
     phrase rosalind-thanks
-  end after
 
 create the pocket timetable aka book, rosalind's timetable
   a thing, singular
@@ -580,12 +550,10 @@ define topics for Rosalind
     phrase rosalind-on-moss
   about "handbills", "the handbill":
     phrase rosalind-on-handbills
-end topics
 
 define greetings for Rosalind
   first time: phrase rosalind-hello
   on return: phrase rosalind-again
-end greetings
 
 define exchange which-car for Rosalind, assertive
   answer "the last car that gets there", "the last one that gets there", "the one that gets there", "gets there":
@@ -595,7 +563,6 @@ define exchange which-car for Rosalind, assertive
     phrase rosalind-sniffs
   on silence:
     phrase rosalind-waits when not Rosalind feels likes Emil Harrow
-end exchange
 
 create Inspector Crabbe aka inspector
   a person, proper
@@ -613,26 +580,21 @@ create Inspector Crabbe aka inspector
   goal see-the-ticket, high
     active when Inspector Crabbe is officious and the player is in Guildhall Square
     act crabbe-demands
-  end goal
 
   on every turn while Inspector Crabbe is officious and the player is in the Guildhall Square and one chance in 4
     phrase crabbe-insists
-  end on
 
   on the player giving the half-crown
     refuse crabbe-no-gifts
-  end on
 
   after the player showing the transfer
     change Inspector Crabbe to satisfied when Inspector Crabbe is officious
     phrase crabbe-wrong-zone when the transfer is zone-one
     phrase crabbe-right-zone when the transfer is zone-three
-  end after
 
   after the player showing the mantel clock
     phrase crabbe-ashamed when the pocket watch is slow
     change Inspector Crabbe to ashamed when the pocket watch is slow
-  end after
 
 create the pocket watch aka watch, inspector's watch
   a thing, singular of pocket watches, mendable
@@ -649,7 +611,6 @@ create the pocket watch aka watch, inspector's watch
     phrase crabbe-still-slow when the pocket watch is slow
     change the transfer to zone-three when the pocket watch is right
     phrase crabbe-stamps when the pocket watch is right
-  end after
 
 define topics for Inspector Crabbe
   about "the watch", "his watch", "the time", "the pocket watch":
@@ -659,7 +620,6 @@ define topics for Inspector Crabbe
     then asks can-you-mend-it
   about "the ticket", "the transfer", "zone three", "a stamp":
     phrase crabbe-on-tickets
-end topics
 
 define exchange can-you-mend-it for Inspector Crabbe, passive
   answer "yes", "aye", "i can":
@@ -669,7 +629,6 @@ define exchange can-you-mend-it for Inspector Crabbe, passive
     phrase crabbe-sighs
   on silence:
     phrase crabbe-waits when watch-shames-him
-end exchange
 
 define action mending
   grammar
@@ -684,8 +643,6 @@ define trait mendable
     refuse when it is right: not-broken
     change it to right
     phrase watch-mended
-  end on
-end trait
 
 define condition watch-shames-him: Inspector Crabbe is ashamed and Inspector Crabbe has the pocket watch and the pocket watch is slow
 
@@ -709,21 +666,17 @@ create Wilf aka sleeper, old man
 
   on the player talking while Wilf is asleep
     refuse wilf-snores
-  end on
 
   on the player asking while Wilf is asleep
     refuse wilf-snores
-  end on
 
   after hearing the car-bell
     phrase wilf-wakes when Wilf is asleep
     change Wilf to awake when Wilf is asleep
-  end after
 
   after the player giving the mug of coffee
     phrase wilf-coffee
     change Wilf to warmed
-  end after
 
 define greetings for Wilf
   first time:
@@ -731,7 +684,6 @@ define greetings for Wilf
   on return:
     phrase wilf-again when Wilf is not warmed
     phrase wilf-again-warm when Wilf is warmed
-end greetings
 
 define conversation the-bricks for Wilf, passive
   about "the bridge", "the bricks", "his story"
@@ -745,7 +697,6 @@ define conversation the-bricks for Wilf, passive
   conclusion:
     move the spirit level to the player
     phrase wilf-gives-level
-end conversation
 
 ## The far end of zone two, where the number nine turns and the twelve comes
 ## out of its barn.
@@ -755,7 +706,6 @@ create the Mill Quarter
 
   on every turn while one chance in 9
     phrase city-air
-  end on
 
 create the Mill Road
   a room
@@ -778,7 +728,6 @@ create the telephone aka phone, receiver, iron box
   on every turn while the telephone is connected and the player is not in the Mill Road
     change the telephone to hung-up
     move Dispatcher Oyelaran to the Control Room
-  end on
 
 create the Bridge Foot
   a room
@@ -875,14 +824,12 @@ create Dispatcher Oyelaran aka dispatcher, voice
     say to the player:
       phrase oyelaran-nine-in when the number nine is withdrawn
       phrase oyelaran-nine-out
-  end goal
 
 define greetings for Dispatcher Oyelaran
   first time:
     phrase oyelaran-hello
   on return:
     phrase oyelaran-again
-end greetings
 
 define manner for Dispatcher Oyelaran
   when Dispatcher Oyelaran is calm:
@@ -890,7 +837,6 @@ define manner for Dispatcher Oyelaran
     beat "A pencil ticks something off."
   when Dispatcher Oyelaran is content:
     beat "The line hums, and for once nobody rings on it."
-end manner
 
 define topics for Dispatcher Oyelaran
   about "the twelve", "the number twelve", "the tram", "holding the tram", "hold the tram", "elm street":
@@ -907,7 +853,6 @@ define topics for Dispatcher Oyelaran
     change Dispatcher Oyelaran to persuaded when Emil Harrow knows the-elm-street-wish
   about "the bridge":
     phrase oyelaran-on-the-bridge
-end topics
 
 define action telephoning
   grammar
@@ -933,7 +878,6 @@ define timer calling-out
   ringing-the-barn
   poles-up
     From the depot comes a rattle, and a blue flash on the underside of the clouds.
-end timer
 
 ## The number twelve. If nobody has asked for it, it goes through Mill Road
 ## without stopping. If the dispatcher has been persuaded, it waits there.
@@ -954,21 +898,17 @@ create the number twelve aka twelve, tram, car
 
   on every turn while the number twelve is at the Mill Road and the number twelve is called
     stop the number twelve when the number twelve is under way
-  end on
 
 define trait last-car
   on the player entering
     refuse when it is shedded and the number twelve is at the Car Barn: barn-dark
     refuse when the number twelve is under way: going-too-fast
-  end on
-end trait
 
 define sequence the twelve's timetable
   at turn 100
     start the number twelve when the number twelve is shedded
   7 turns later
     lose twelve-went-through when the number twelve is shedded
-end sequence
 
 define sequence the crossing
   when the number twelve becomes crossing
@@ -977,7 +917,6 @@ define sequence the crossing
     phrase crossing-middle
   1 turns later
     phrase crossing-far-bank
-end sequence
 
 ## St Anne's rings the quarters, and the last one closes the bridge.
 
@@ -989,7 +928,6 @@ define sequence the bells of St Anne's
   55 turns later
     phrase bells-half-past
     lose bridge-swung when not the number twelve is crossing
-end sequence
 
 create the Rear Platform
   a room
@@ -1022,7 +960,6 @@ create the Lower Saloon
     phrase moss-rings-off
     change the number twelve to crossing
     start the number twelve
-  end on
 
 create the crowd aka passengers, people
   a person, singular of crowds, scenery
@@ -1051,7 +988,6 @@ create the Front Platform
   after the player entering while the carrying case is in the strap rail
     move the carrying case to the player
     phrase case-slides
-  end after
 
 ## Over the river, zone three.
 
@@ -1060,7 +996,6 @@ create the Far Side
 
   on every turn while one chance in 7
     phrase far-side-air
-  end on
 
 create the Orchard Road
   a room
@@ -1118,7 +1053,6 @@ define timer midnight
     The clock ticks. The fire settles. Far off, on Orchard Road, a tram bell rings.
   passing
     The last tram goes by. The window hums, the cups hum on the dresser, a line of yellow lights slides across the ceiling, and then there is only the street.
-end timer
 
 ## The rest is what there is to look at along the way.
 
@@ -1266,7 +1200,6 @@ create the half-crown aka coin, money
   after the player inserting the honesty box
     move the mug of coffee here
     phrase coffee-poured
-  end after
 
 define phrase harbour-air, cycling
   A halyard taps somewhere against a mast.
@@ -1274,7 +1207,6 @@ or
   The air smells of tar and cold rope.
 or
   Out past the mole a buoy rings, and rings.
-end phrase
 
 define phrase city-air, cycling
   The wires overhead hum one note and then another.
@@ -1282,19 +1214,16 @@ or
   Somewhere a car takes a bend, and the rails sing about it.
 or
   A policeman tries a shop door and walks on.
-end phrase
 
 define phrase far-side-air, cycling
   It is quiet enough to hear a leaf come down.
 or
   A dog barks once, streets away, and thinks better of it.
-end phrase
 
 define phrase clock-ticks, cycling
   The clock ticks on, even as breathing.
 or
   Harrow listens. The beat is true.
-end phrase
 
 define phrases en-US
   not-without-the-clock:
@@ -1504,4 +1433,3 @@ define phrases en-US
 
 before the game starts
   change the player to Emil Harrow
-end before

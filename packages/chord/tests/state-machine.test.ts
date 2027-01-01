@@ -45,7 +45,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 ${machine}`;
 
@@ -81,7 +80,6 @@ describe('define machine (ADR-215 state-machines depth, spelling A)', () => {
     when waiting: alert
 
   state alert
-end machine
 `),
     );
     expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
@@ -98,7 +96,6 @@ end machine
     when event gate-opened while the player is in the Gatehouse: alert
 
   state alert
-end machine
 `),
     );
     expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
@@ -114,7 +111,6 @@ end machine
   starts idle
 
   state idle
-end machine
 `,
       ),
     );
@@ -136,7 +132,6 @@ end machine
     when waiting: alerted
 
   state alert
-end machine
 `),
       ),
     ).toContain('analysis.machine-target');
@@ -149,7 +144,6 @@ end machine
   starts asleep
 
   state idle
-end machine
 `),
       ),
     ).toContain('analysis.machine-starts');
@@ -164,22 +158,21 @@ end machine
   state idle
     on enter
       move it to the Gatehouse
-    end on
-end machine
 `),
       ),
     ).toContain('analysis.story-clause-it');
   });
 
-  it('a missing `end machine` is a parse error', () => {
+  it('an `end machine` is a parse error', () => {
     expect(
       errorCodes(
         story(`define machine watch
   starts idle
 
   state idle
+end machine
 `),
       ),
-    ).toContain('parse.machine-end');
+    ).toContain('parse.removed-end-line');
   });
 });

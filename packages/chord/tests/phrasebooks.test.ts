@@ -38,7 +38,6 @@ ${mid}create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -51,7 +50,6 @@ const WINTER_BOOK = `define phrasebook winter while midnight
 
   hearth-call:
     The fire is still lit.
-end phrasebook
 
 `;
 
@@ -64,7 +62,6 @@ describe('define phrasebook (ADR-250 D1/D3)', () => {
     const src = story(`${WINTER_BOOK}define phrasebook springtime
   cold-returns:
     A last thread of chill.
-end phrasebook
 
 `);
     const result = compile(src);
@@ -89,29 +86,28 @@ end phrasebook
     const src = story(`${WINTER_BOOK}define phrasebook other
   cold-returns:
     Different voice.
-end phrasebook
 
 `);
     expect(errorCodes(src)).toEqual([]);
   });
 
   it('entry-level while raises analysis.phrasebook-entry-gate', () => {
-    const src = story('define phrasebook moody\n  cold-returns while midnight:\n    Text.\nend phrasebook\n\n');
+    const src = story('define phrasebook moody\n  cold-returns while midnight:\n    Text.\n\n');
     expect(errorCodes(src)).toContain('analysis.phrasebook-entry-gate');
   });
 
   it('a dotted platform ID as an entry key raises parse.dotted-key (ADR-254; platform-message overrides now use `override message`, ADR-255)', () => {
-    const src = story('define phrasebook noir\n  if.action.taking.taken:\n    Snatched.\nend phrasebook\n\n');
+    const src = story('define phrasebook noir\n  if.action.taking.taken:\n    Snatched.\n\n');
     expect(errorCodes(src)).toContain('parse.dotted-key');
   });
 
   it('a reserved channel key raises analysis.phrasebook-reserved-key', () => {
-    const src = story('define phrasebook sneaky\n  present:\n    Lurking.\nend phrasebook\n\n');
+    const src = story('define phrasebook sneaky\n  present:\n    Lurking.\n\n');
     expect(errorCodes(src)).toContain('analysis.phrasebook-reserved-key');
   });
 
   it('the same key twice in ONE book raises analysis.phrasebook-duplicate-key', () => {
-    const src = story('define phrasebook echo\n  cold-returns:\n    One.\n\n  cold-returns:\n    Two.\nend phrasebook\n\n');
+    const src = story('define phrasebook echo\n  cold-returns:\n    One.\n\n  cold-returns:\n    Two.\n\n');
     expect(errorCodes(src)).toContain('analysis.phrasebook-duplicate-key');
   });
 
@@ -119,28 +115,27 @@ end phrasebook
     const src = story(`${WINTER_BOOK}define phrasebook winter
   hearth-call:
     Again.
-end phrasebook
 
 `);
     expect(errorCodes(src)).toContain('analysis.duplicate-phrasebook');
   });
 
   it('a malformed header raises parse.phrasebook-header', () => {
-    expect(errorCodes(story('define phrasebook\n  k:\n    T.\nend phrasebook\n\n'))).toContain('parse.phrasebook-header');
-    expect(errorCodes(story('define phrasebook winter junk here\n  k:\n    T.\nend phrasebook\n\n'))).toContain('parse.phrasebook-header');
+    expect(errorCodes(story('define phrasebook\n  k:\n    T.\n\n'))).toContain('parse.phrasebook-header');
+    expect(errorCodes(story('define phrasebook winter junk here\n  k:\n    T.\n\n'))).toContain('parse.phrasebook-header');
   });
 
-  it('a missing end phrasebook raises parse.phrasebook-end', () => {
-    expect(errorCodes(story('define phrasebook drifty\n  cold-returns:\n    Text.\n\n'))).toContain('parse.phrasebook-end');
+  it('an `end phrasebook` raises parse.removed-end-line', () => {
+    expect(errorCodes(story('define phrasebook drifty\n  cold-returns:\n    Text.\nend phrasebook\n\n'))).toContain('parse.removed-end-line');
   });
 
   it('a ## comment inside a book raises parse.comment-inside-block (ADR-249)', () => {
-    const src = story('define phrasebook noted\n  cold-returns:\n    Text.\n\n## margin note\n\nend phrasebook\n\n');
+    const src = story('define phrasebook noted\n  cold-returns:\n    Text.\n\n## margin note\n\n  hearth-call:\n    More.\n\n');
     expect(errorCodes(src)).toContain('parse.comment-inside-block');
   });
 
   it('an unbound marker in a book entry reports with the book-qualified label', () => {
-    const src = story('define phrasebook marky\n  cold-returns:\n    See {no-such-producer}.\nend phrasebook\n\n');
+    const src = story('define phrasebook marky\n  cold-returns:\n    See {no-such-producer}.\n\n');
     const diags = compile(src).diagnostics;
     const marker = diags.find((d) => d.code === 'analysis.unbound-marker');
     expect(marker?.message).toContain('marky.cold-returns');
@@ -157,12 +152,11 @@ describe('book coverage vs the missing-phrase gate (ADR-250 D4.6)', () => {
 
   on the player taking
     phrase cold-returns
-  end on
 
 `);
 
   it('a key defined only in a book passes the missing-phrase gate', () => {
-    const src = reference('define phrasebook base\n  cold-returns:\n    Text.\nend phrasebook\n\n');
+    const src = reference('define phrasebook base\n  cold-returns:\n    Text.\n\n');
     expect(errorCodes(src)).toEqual([]);
     expect(warningCodes(src)).toEqual([]);
   });
@@ -174,7 +168,7 @@ describe('book coverage vs the missing-phrase gate (ADR-250 D4.6)', () => {
   });
 
   it('an unreferenced, uncovered key still errors analysis.missing-phrase', () => {
-    const src = story('create the lamp\n  a thing, singular, wearable\n  starts in the Cave\n\n  A lamp.\n\n  on the player taking\n    phrase never-declared\n  end on\n\n');
+    const src = story('create the lamp\n  a thing, singular, wearable\n  starts in the Cave\n\n  A lamp.\n\n  on the player taking\n    phrase never-declared\n\n');
     expect(errorCodes(src)).toContain('analysis.missing-phrase');
   });
 });
@@ -207,7 +201,7 @@ describe('use phrasebook (ADR-250 D2/D3)', () => {
 
   it('a used-book key satisfies the missing-phrase gate via the manifest key list', () => {
     PHRASEBOOK_REGISTRY.set('voices', { name: 'voices', keys: ['cold-returns'] });
-    const src = story('create the lamp\n  a thing, singular, wearable\n  starts in the Cave\n\n  A lamp.\n\n  on the player taking\n    phrase cold-returns\n  end on\n\n', '  use phrasebook voices');
+    const src = story('create the lamp\n  a thing, singular, wearable\n  starts in the Cave\n\n  A lamp.\n\n  on the player taking\n    phrase cold-returns\n\n', '  use phrasebook voices');
     expect(errorCodes(src)).toEqual([]);
   });
 
@@ -229,12 +223,12 @@ describe('use phrasebook (ADR-250 D2/D3)', () => {
 });
 
 describe('import "<file>" (ADR-251)', () => {
-  const WINTER_FRAGMENT = '## the winter voice, in its own file\n\ndefine phrasebook winter\n  cold-returns:\n    The cold finds you.\nend phrasebook\n';
+  const WINTER_FRAGMENT = '## the winter voice, in its own file\n\ndefine phrasebook winter\n  cold-returns:\n    The cold finds you.\n';
 
   it('appends .chord and splices the fragment at the import position', () => {
     // Author writes `import "voices/winter"` (no extension) — the resolver
     // is keyed on `voices/winter.chord`, proving the compiler appends it.
-    const src = story('import "voices/winter"\n\ndefine phrasebook base\n  hearth-call:\n    Warmth.\nend phrasebook\n\n');
+    const src = story('import "voices/winter"\n\ndefine phrasebook base\n  hearth-call:\n    Warmth.\n\n');
     const result = compile(src, { importResolver: (path) => (path === 'voices/winter.chord' ? WINTER_FRAGMENT : null) });
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     expect(result.ir.phrasebooks.map((b: IRPhrasebook) => b.name)).toEqual(['winter', 'base']);
@@ -244,7 +238,7 @@ describe('import "<file>" (ADR-251)', () => {
   it('splices a fragment mixing declaration kinds — D3 is not phrasebook-only', () => {
     // A `create` in a fragment was `analysis.import-fragment-content` under
     // ADR-250; D3 widens the splice to any complete declaration.
-    const MIXED = 'create the Shed\n  a room\n\n  A shed.\n\ndefine phrasebook winter\n  cold-returns:\n    The cold finds you.\nend phrasebook\n';
+    const MIXED = 'create the Shed\n  a room\n\n  A shed.\n\ndefine phrasebook winter\n  cold-returns:\n    The cold finds you.\n';
     const result = compile(story('import "extras"\n\n'), { importResolver: (path) => (path === 'extras.chord' ? MIXED : null) });
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     expect(result.ir.entities.map((e) => e.id)).toContain('shed');
@@ -265,7 +259,7 @@ describe('import "<file>" (ADR-251)', () => {
   });
 
   it('a fragment with its own import nests it (ADR-251 D5 as amended 2026-08-22)', () => {
-    const frags: Record<string, string> = { 'outer.chord': 'import "deeper"\n', 'deeper.chord': 'define phrasebook deep\n  a-key:\n    Deep.\nend phrasebook\n' };
+    const frags: Record<string, string> = { 'outer.chord': 'import "deeper"\n', 'deeper.chord': 'define phrasebook deep\n  a-key:\n    Deep.\n' };
     const codes = errorCodes(story('import "outer"\n\n'), { importResolver: (n) => frags[n] ?? null });
     expect(codes).not.toContain('analysis.import-fragment-nested');
     expect(codes).not.toContain('analysis.import-unresolved');

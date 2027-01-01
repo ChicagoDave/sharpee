@@ -53,4 +53,3 @@ extend action examining
 
 before the game starts
   change the player to Alex
-end before

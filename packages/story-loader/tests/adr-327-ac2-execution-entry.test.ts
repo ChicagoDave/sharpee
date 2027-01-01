@@ -95,19 +95,15 @@ const SOURCE = (sword: string) => `story
 
 define phrase not-yours
   Not yours.
-end phrase
 
 define phrase not-theirs
   Not theirs.
-end phrase
 
 define phrase you-take
   You take it.
-end phrase
 
 define phrase they-take
   They take it.
-end phrase
 
 create the Yard
   a room
@@ -135,26 +131,21 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
 const REFUSING = `  on the player taking
     refuse not-yours
-  end on
 
   on the guards taking
     refuse not-theirs
-  end on
 `;
 
 const NARRATING = `  after the player taking
     phrase you-take
-  end after
 
   after the guards taking
     phrase they-take
-  end after
 `;
 
 /** The sword's clause's firing counter, by the head part of its id (ADR-388 D2). */

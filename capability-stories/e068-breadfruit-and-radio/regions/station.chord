@@ -11,7 +11,6 @@ create the Studio
   on the player listening
     phrase studio-hum
       Under everything, the hut hums: the batteries, the little standby set, and a fly.
-  end on
 
 create the desk
   a thing, singular, scenery
@@ -47,14 +46,12 @@ create the monitor receiver aka receiver, monitor, radio
     phrase receiver-off-air when silent
     phrase receiver-on-air when transmitting
     phrase receiver-on-air when heard
-  end on
 
   on the player listening
     phrase hiss-in-the-wind when silent and the aerial feeder is loose
     phrase hiss-steady when silent and the aerial feeder is clamped
     phrase receiver-own-voice when transmitting
     phrase receiver-own-voice when heard
-  end on
 
 create the hiss aka noise, static
   a thing, singular, scenery
@@ -68,7 +65,6 @@ create the hiss aka noise, static
     phrase hiss-steady when silent and the aerial feeder is clamped
     phrase receiver-own-voice when transmitting
     phrase receiver-own-voice when heard
-  end on
 
 create the telephone aka phone
   a thing, singular, scenery
@@ -81,7 +77,6 @@ create the telephone aka phone
   on every turn while the telephone is quiet
     raise the telephone's minutes by 1
     change the telephone to ringing when the telephone's minutes is at least 14
-  end on
 
   on every turn while the telephone is ringing
     raise the telephone's minutes by 1
@@ -90,13 +85,11 @@ create the telephone aka phone
     phrase telephone-rings-out when the player is in the Station Porch
     set the telephone's minutes to 0 when the telephone's minutes is at least 20
     change the telephone to quiet when the telephone's minutes is 0
-  end on
 
   on every turn while the telephone is engaged and the player is not in the Studio
     move Granny Fetu to Granny Fetu's Veranda
     set the telephone's minutes to 0
     change the telephone to quiet
-  end on
 
 create the wall map aka map, chart
   a thing, singular, scenery
@@ -107,7 +100,6 @@ create the wall map aka map, chart
   after the player examining
     show image island-chart
     phrase map-stakes when Turtle Beach is staked
-  end after
 
 create the log sheet aka log
   a thing, singular, scenery, the-log
@@ -116,7 +108,6 @@ create the log sheet aka log
 
   on the player examining
     phrase log-columns
-  end on
 
 create the first peg
   a supporter, singular, scenery
@@ -183,7 +174,6 @@ create Tomasi's notebook aka notebook
 
   on the player examining
     phrase notebook-noises
-  end on
 
 create the spares tin aka tin
   a container, singular, openable, starts closed
@@ -223,7 +213,6 @@ create the Battery Shed
   on the player listening
     phrase shed-hum
       The batteries sing one long low note.
-  end on
 
 create the batteries
   a thing, plural of battery, scenery
@@ -265,13 +254,11 @@ define phrase log-columns, verbatim
   15.00   Granny Fetu    telephone   talked 40 min
   16.00   Granny Fetu    telephone   talked 10 min
   17.00   nobody                     storm coming
-end phrase
 
 define phrase hiss-in-the-wind, cycling
   You put your ear to the receiver. It hisses. Outside the wind gets up and shakes the palms, and the hiss swells with it, crackling. The wind drops, and so does the hiss.
 or
   You listen again. A gust: the hiss leaps. A lull: it sinks to a whisper. It is keeping time with the wind.
-end phrase
 
 define phrases en-US
   telephone-rings:

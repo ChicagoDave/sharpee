@@ -46,11 +46,9 @@ create the clerk
 
   on the player showing
     refuse clerk-shrug
-  end on
 
   on the player giving
     refuse clerk-shrug
-  end on
 
 create the apron
   a thing, singular, wearable
@@ -59,7 +57,6 @@ create the apron
 
   on the player wearing
     refuse apron-no
-  end on
 
 create the dough
   a thing, singular
@@ -68,7 +65,6 @@ create the dough
 
   on the player touching
     refuse dough-no
-  end on
 
 create the locket
   a thing, singular
@@ -78,7 +74,6 @@ create the locket
 
   on the player showing
     refuse locket-glint
-  end on
 
 create the medal
   a thing, singular
@@ -88,7 +83,6 @@ create the medal
 
   on the player showing
     refuse medal-shine
-  end on
 
 create the guard
   a person
@@ -98,7 +92,6 @@ create the guard
 
   on the player giving
     refuse guard-no
-  end on
 
 create the ghost
   a person
@@ -107,7 +100,6 @@ create the ghost
 
   on the player showing
     refuse ghost-fade
-  end on
 
 create the coin
   a thing, singular
@@ -116,7 +108,6 @@ create the coin
 
   on the player giving
     refuse coin-keep
-  end on
 
 create the button
   a thing, singular
@@ -137,35 +128,25 @@ create the plank
 
   on the player inserting
     refuse plank-no
-  end on
 
 define phrase clerk-shrug
   The clerk shrugs.
-end phrase
 define phrase apron-no
   Not that apron.
-end phrase
 define phrase dough-no
   Keep off the dough.
-end phrase
 define phrase locket-glint
   The locket glints.
-end phrase
 define phrase medal-shine
   The medal shines.
-end phrase
 define phrase guard-no
   The guard declines.
-end phrase
 define phrase ghost-fade
   The ghost fades.
-end phrase
 define phrase plank-no
   The plank will not fit.
-end phrase
 define phrase coin-keep
   You keep the coin.
-end phrase
 
 create Alex
   a person, proper
@@ -176,4 +157,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

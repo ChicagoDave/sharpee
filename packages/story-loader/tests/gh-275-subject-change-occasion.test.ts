@@ -22,7 +22,7 @@ import { bootEngine } from './helpers/boot-engine';
 const SOURCE =
   'story\n  title: T\n  authors:\n    N\n  id: gh275\n  story-version: 0.0.1\n\n' +
   'create the Hall\n  a room\n\n  A hall.\n\n' +
-  'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+  'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create Aemilia\n' +
   '  a person, proper\n' +
   '  in the Hall\n' +
@@ -34,14 +34,12 @@ const SOURCE =
   '    phrase aemilia-tour\n' +
   '  about "the weather":\n' +
   '    phrase aemilia-weather\n' +
-  'end topics\n\n' +
   'define initiative for Aemilia\n' +
   '  when the subject changes:\n' +
   '    phrase aemilia-marks-the-turn\n' +
-  'end initiative\n\n' +
-  'define phrase aemilia-tour\n  "A grand tour."\nend phrase\n' +
-  'define phrase aemilia-weather\n  "Fine, for the season."\nend phrase\n' +
-  'define phrase aemilia-marks-the-turn\n  "You do change the subject quickly."\nend phrase\n';
+  'define phrase aemilia-tour\n  "A grand tour."\n' +
+  'define phrase aemilia-weather\n  "Fine, for the season."\n' +
+  'define phrase aemilia-marks-the-turn\n  "You do change the subject quickly."\n';
 
 function fixtureRandom(masterSeed = 12345): RandomService {
   const streams = new Map<string, SeededRandom>();

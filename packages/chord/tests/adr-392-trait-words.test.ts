@@ -22,7 +22,6 @@ const HEADER = `story
 const story = (body: string, door = 'a door') => `${HEADER}
 before the game starts
   change the player to Alex
-end before
 
 create the Hall
   a room

@@ -21,23 +21,18 @@ story
         change the chronometer to cape-hour when the minutes is at least 60
       when cape-hour
         change the chronometer to quiet-hour when the minutes is at least 60
-    end select
     set the minutes to 0 when the minutes is at least 60
-  end on
 
   on every turn while the Cape operator is in the Radio Nook and cape-deaf
     phrase cape-signs-off when the player is in the Radio Nook
     move the Cape operator offstage
-  end on
 
   on every turn while the Cape operator is in the Radio Nook and the player is not in the Radio Nook
     move the Cape operator offstage
-  end on
 
   on every turn while running and the Constant Ellen is at the Anchorage
     change the story to anchored
     phrase anchor-down
-  end on
 
 ## The ship's clock runs five minutes to the turn. The Cape listens in the first half of every even hour.
 
@@ -52,18 +47,14 @@ define trait mailbag
   on the player taking
     refuse when any bag-in-hand: one-bag-at-a-time
     phrase bag-lifted
-  end on
 
   after the player dropping
     phrase bag-forward when it is in the Forepeak
     phrase bag-aft when it is in the Lazarette
     phrase trim-now-right when in-trim
-  end after
 
   on the player opening, giving
     refuse bag-sealed
-  end on
-end trait
 
 define condition bag-in-hand: it is a mailbag and the player has it
 define condition forward-bag: it is a mailbag and it is in the Forepeak
@@ -101,11 +92,9 @@ or
   You wait. The sea does not.
 or
   Five more minutes.
-end override
 
 override message going-no-exit-that-way
   There is no way through there.
-end override
 
 ## Putting her about.
 
@@ -143,8 +132,6 @@ define trait deckhand
     refuse when Hal is bristling: hal-will-not-hear
     move it to the Foredeck
     phrase hal-goes-forward
-  end on
-end trait
 
 ## The weather gets up in two steps while she stands on the long board.
 
@@ -157,24 +144,19 @@ define sequence the weather
     phrase gale-comes when cross-sea
     play sound gale-wind when cross-sea
     change the story to gale when cross-sea
-end sequence
 
 define sequence landfall
   when the Anchorage comes into sight
     phrase land-in-sight
-end sequence
 
 define sound rising-wind
   heard: The note of the wind in the rigging climbs from a hum to a whine.
-end sound
 
 define sound gale-wind
   heard: The whine in the rigging goes up into a shriek and stays there.
-end sound
 
 define sound radio-static
   heard: The set crackles, hums, and settles to a steady hiss.
-end sound
 
 define image compass-card from "images/compass-card.png"
 
@@ -191,7 +173,6 @@ create the Southern Ocean
 
   landmarks
     the Anchorage: 39, 34
-  end landmarks
 
 create the Constant Ellen
   a vehicle, singular, proper
@@ -211,7 +192,6 @@ create the Constant Ellen
     45 to 60 degrees: 8 turns
     61 to 180 degrees: 1 turn
     calm: stopped
-  end sailing
 
 create the Deck
   a region
@@ -274,13 +254,11 @@ create the tiller aka helm
     phrase feel-head-heavy when head-heavy
     phrase feel-bow-light when bow-light
     phrase feel-right when in-trim
-  end on
 
   after the player examining
     phrase feel-head-heavy when head-heavy
     phrase feel-bow-light when bow-light
     phrase feel-right when in-trim
-  end after
 
 create the hatches aka hatch, companionway, lazarette
   a thing, plural of hatch, scenery
@@ -299,7 +277,6 @@ create the compass aka compass card, card
     phrase compass-southwest when not running and not anchored
     phrase compass-north when running
     phrase compass-still when anchored
-  end after
 
 create the Side Deck
   a room
@@ -323,7 +300,6 @@ create the dinghy
   on the player entering, untying, taking
     the story must be anchored: dinghy-not-yet
     refuse dinghy-ready
-  end on
 
 create the lifeline aka rail, planking
   a thing, singular, scenery
@@ -360,7 +336,6 @@ create the bow
     phrase bow-head-heavy when head-heavy
     phrase bow-bow-light when bow-light
     phrase bow-right when in-trim
-  end after
 
 create the net aka spar
   a thing, singular, scenery
@@ -402,7 +377,6 @@ create the chronometer aka clock
     phrase clock-on-the-hour when the minutes is 0
     phrase clock-reads with minutes = the minutes with hours = the hours when the minutes is more than 0
     phrase clock-cape-listens when not cape-deaf
-  end on
 
 create the ladder aka oilskins
   a thing, singular, scenery
@@ -436,13 +410,11 @@ create the ginger biscuit aka biscuit, ginger
 
   on the player eating
     refuse biscuit-is-not-for-you
-  end on
 
   after the player giving to Hal
     change Hal to steady
     phrase hal-takes-biscuit
     remove the ginger biscuit
-  end after
 
 create the Radio Nook
   a room
@@ -458,7 +430,6 @@ create the radio aka set, wireless
 
   after the player switching_on
     play sound radio-static
-  end after
 
 create the log card aka radio card, notice
   a thing, singular, scenery
@@ -468,7 +439,6 @@ create the log card aka radio card, notice
 
   on the player reading, examining
     phrase card-says
-  end on
 
 create the chart table aka table, desk
   a thing, singular, scenery
@@ -498,14 +468,12 @@ create the withdrawal form aka form, post office form
   on the player reading, examining
     phrase form-says
     phrase form-says-signed when the withdrawal form is signed
-  end on
 
   on the player giving to Mr Penhallow
     refuse when Mr Penhallow is composed: form-means-nothing
     refuse when Mr Penhallow is shaken: form-false-name
     refuse when Mr Penhallow is relieved: form-is-done
     the player must have the long envelope: form-needs-the-letter
-  end on
 
   after the player giving
     phrase form-is-for-the-sender when not Mr Penhallow has the withdrawal form
@@ -514,7 +482,6 @@ create the withdrawal form aka form, post office form
     change the withdrawal form to signed when Mr Penhallow has the withdrawal form
     change Mr Penhallow to relieved when Mr Penhallow has the withdrawal form
     move the withdrawal form to the player
-  end after
 
 create the Saloon
   a room
@@ -547,7 +514,6 @@ create the island pilot aka pilot book, pilot, book
   on the player reading, examining
     change the island pilot to consulted
     phrase pilot-on-skerrow
-  end on
 
 create the Passengers' Cabin
   a room
@@ -635,26 +601,20 @@ define trait letter
   on the player weighing
     the player must reach the letter scale: needs-scale
     phrase weighs
-  end on
 
   on the player opening, reading
     refuse never-broken-a-seal
-  end on
 
   on the player giving
     refuse letters-go-in-the-pouch
-  end on
 
   on the player showing
     phrase penhallow-too-relieved when Mr Penhallow is here
-  end on
 
   after the player inserting
     phrase nothing-to-go-on when it is in the wire rack and the Cape operator is waiting
     phrase not-this-one when it is in the wire rack and the Cape operator is heard
     change the long envelope to singled-out when the long envelope is in the wire rack and the Cape operator is heard
-  end after
-end trait
 
 define condition stray-letter: it is a letter and it is not in the registered pouch and not Mr Penhallow has it
 
@@ -677,7 +637,6 @@ create the registered pouch aka pouch
   on the player giving to Ruth Rook
     refuse when any stray-letter: ruth-counts-short
     refuse when Mr Penhallow is relieved and not the player has the withdrawal form: ruth-wants-the-form
-  end on
 
   after the player giving to Ruth Rook
     lose notice-served when Mr Penhallow is not relieved and the registered pouch's doubts is at least 1
@@ -685,27 +644,21 @@ create the registered pouch aka pouch
     move the registered pouch to the player when Mr Penhallow is not relieved
     raise the registered pouch's doubts by 1
     win mail-delivered when Mr Penhallow is relieved
-  end after
 
   on the player giving to Hal
     refuse pouch-is-for-the-post-room
-  end on
 
   on the player giving to Agnes Rook
     refuse pouch-is-for-the-post-room
-  end on
 
   on the player giving to Mr Penhallow
     refuse pouch-is-for-the-post-room
-  end on
 
   on the player giving to Enoch Marl
     refuse pouch-is-for-the-post-room
-  end on
 
   after the player putting the counter
     phrase ruth-waits
-  end after
 
 create the blue letter aka letter
   a thing, singular, letter
@@ -740,7 +693,6 @@ create the long envelope aka envelope, letter
     refuse when the long envelope is unremarked: penhallow-one-letter-like-another
     change Mr Penhallow to shaken when Mr Penhallow is composed
     phrase penhallow-sees-it
-  end on
 
   Long and stiff, addressed by typewriter to The Headman, Skerrow. The postmark is Dock Road, 12 March.
 
@@ -784,8 +736,6 @@ define trait overboardable
     lose letter-drowned when the long envelope's second-thoughts is at least 1
     phrase sure-of-that when the long envelope's second-thoughts is 0
     raise the long envelope's second-thoughts by 1
-  end on
-end trait
 
 ## The Cape, by radio.
 
@@ -819,13 +769,11 @@ define topics for the Cape operator
   about "the weather", "the wind", "the gale": phrase cape-on-weather
   about "skerrow", "the island": phrase cape-on-skerrow
   about "penhallow", "mr penhallow", "the passenger": phrase cape-on-penhallow
-end topics
 
 define manner for the Cape operator
   when the Cape operator is calm:
     beat "A key clicks somewhere behind the voice."
     beat "The hiss comes up and goes down again."
-end manner
 
 ## Hal.
 
@@ -846,14 +794,12 @@ create Hal aka deckhand, boy
     say to the player:
       phrase hal-bow-heavy when not in-trim
       hold their tongue
-  end goal
 
 define greetings for Hal
   first time:
     phrase hal-greets
   on return:
     phrase hal-greets-again
-end greetings
 
 define topics for Hal
   about "the sickness", "sick", "being sick", "seasickness", "his stomach", "the colour of his face", "his health":
@@ -867,7 +813,6 @@ define topics for Hal
   about "the ketch", "the bow", "the trim", "the bags", "the mailbags": phrase hal-on-trim
   about "penhallow", "mr penhallow": phrase hal-on-penhallow
   about "agnes", "miss rook", "agnes rook": phrase hal-on-agnes
-end topics
 
 define manner for Hal
   when Hal is bristling:
@@ -875,7 +820,6 @@ define manner for Hal
   when Hal is steady:
     beat "He swallows, and looks at the horizon."
     beat "He wipes his mouth with the back of his hand."
-end manner
 
 define phrase hal-not-sick, stopping
   "Sick?" says Hal. "I've never been sick at sea in my life. It was the bacon."
@@ -883,7 +827,6 @@ or
   "I'm not sick," says Hal.
 or
   "No," says Hal.
-end phrase
 
 ## Agnes Rook. Ask about the island first and she softens; ask about her sister first and she does not.
 
@@ -909,7 +852,6 @@ create Agnes Rook aka miss rook, agnes, rook
 
   on every turn while agnes-tags-along
     move Agnes Rook here
-  end on
 
   goal remark-on-the-envelope, medium
     active when the player has the long envelope and Agnes Rook is here
@@ -917,12 +859,10 @@ create Agnes Rook aka miss rook, agnes, rook
       phrase agnes-dock-road-asked when Agnes Rook is asked
       phrase agnes-dock-road
     wait for Mr Penhallow is relieved
-  end goal
 
   when temper expires
     change Agnes Rook to guarded when Agnes Rook is offended
     phrase agnes-cools when Agnes Rook is here
-  end when
 
 define timer temper for Agnes Rook
   button
@@ -933,7 +873,6 @@ define timer temper for Agnes Rook
     Agnes Rook looks at anything but you.
   sigh
     Agnes Rook lets out a breath.
-end timer
 
 define condition agnes-tags-along: Agnes Rook is in the Skerrow and the player is in the Skerrow and Agnes Rook is not here
 define condition beach-understood: Agnes Rook is softened or the island pilot is consulted or Enoch Marl is heeded
@@ -943,7 +882,6 @@ define greetings for Agnes Rook
     phrase agnes-greets
   on return:
     phrase agnes-greets-again
-end greetings
 
 define topics for Agnes Rook
   about "skerrow", "the island", "home", "the beach", "the landing", "the landing beach", "the birds":
@@ -960,7 +898,6 @@ define topics for Agnes Rook
   about "penhallow", "mr penhallow": phrase agnes-on-penhallow
   about "the valise", "the initials", "his valise": phrase agnes-on-the-valise
   about "hal": phrase agnes-on-hal
-end topics
 
 define conversation the-quarrel for Agnes Rook, passive
   about "ruth", "her sister", "your sister", "the sister", "the quarrel", "her family"
@@ -976,7 +913,6 @@ define conversation the-quarrel for Agnes Rook, passive
     phrase agnes-takes-it-up
   conclusion:
     phrase agnes-will-go-ashore
-end conversation
 
 define manner for Agnes Rook
   when Agnes Rook is softened:
@@ -984,7 +920,6 @@ define manner for Agnes Rook
     beat "She looks past you, and not at you."
   when Agnes Rook is offended:
     voice flat
-end manner
 
 ## Mr Penhallow. He gives his own name when he has been shown the letter and has understood what the beach is.
 
@@ -1009,11 +944,9 @@ create Mr Penhallow aka penhallow, tillick, ambrose
     active when the player has the long envelope and Mr Penhallow is here
     say penhallow-small-talk to the player
     wait for Mr Penhallow is relieved
-  end goal
 
   on every turn while Mr Penhallow knows the-beach and Mr Penhallow is here, once
     phrase penhallow-takes-it-in
-  end on
 
 define greetings for Mr Penhallow
   first time:
@@ -1021,7 +954,6 @@ define greetings for Mr Penhallow
     phrase penhallow-greets-ashore when Mr Penhallow is not in the Saloon
   on return:
     phrase penhallow-greets-again
-end greetings
 
 define topics for Mr Penhallow
   about "his name", "your name", "name", "his real name", "real name", "who he is", "himself":
@@ -1037,7 +969,6 @@ define topics for Mr Penhallow
   about "his work", "work", "his job", "the survey", "the company": phrase penhallow-on-work
   about "the valise", "the initials", "his valise", "tillick", "a t": phrase penhallow-on-the-valise
   about "the letter", "the envelope", "the long envelope": phrase penhallow-on-the-letter
-end topics
 
 create the Skipper
   a person, proper
@@ -1055,7 +986,6 @@ create Skerrow
     move Agnes Rook to the Landing Beach
     move Mr Penhallow to the Landing Beach
     phrase passengers-come-ashore
-  end after
 
 create the Anchorage
   a room
@@ -1068,13 +998,11 @@ create the Anchorage
       row ashore
       row to [the] beach or shore or land or island
       go ashore
-  end passage
 
   passage to the Side Deck
     grammar
       board [the] ketch or boat or ship
       climb [the] ladder
-  end passage
 
   You are in the dinghy, under the black side of the ketch, with the oars out. The ladder goes up to her deck. North, a short pull through the kelp, is the one beach.
 
@@ -1165,7 +1093,6 @@ create the notice
 
   on the player reading, examining
     phrase notice-says
-  end on
 
 create the pigeonholes
   a thing, plural of pigeonhole, scenery
@@ -1183,21 +1110,18 @@ create Ruth Rook aka ruth, miss rook
 
   on every turn while Agnes Rook is in the Post Room, once
     phrase sisters-meet
-  end on
 
 define greetings for Ruth Rook
   first time:
     phrase ruth-greets
   on return:
     phrase ruth-greets-again
-end greetings
 
 define topics for Ruth Rook
   about "agnes", "her sister", "your sister", "agnes rook": phrase ruth-on-agnes
   about "the mail", "the letters", "the pouch", "the list": phrase ruth-on-mail
   about "the beach", "skerrow", "the island": phrase ruth-on-the-beach
   about "enoch", "the headman", "enoch marl": phrase ruth-on-enoch
-end topics
 
 create the Rook House
   a room
@@ -1239,7 +1163,6 @@ create the board aka names
 
   on the player reading, examining
     phrase board-says
-  end on
 
 create the bell
   a thing, singular, scenery
@@ -1285,7 +1208,6 @@ define greetings for Enoch Marl
     phrase enoch-greets
   on return:
     phrase enoch-greets-again
-end greetings
 
 define topics for Enoch Marl
   about "the beach", "skerrow", "the island", "the landing":
@@ -1293,7 +1215,6 @@ define topics for Enoch Marl
     phrase enoch-on-the-beach
   about "the letter", "the company", "the whaling company", "whaling": phrase enoch-on-the-company
   about "agnes", "ruth", "the sisters", "agnes rook", "ruth rook": phrase enoch-on-the-sisters
-end topics
 
 define phrases en-US
   weighs:
@@ -1572,4 +1493,3 @@ define phrases en-US
 before the game starts
   change the player to the Skipper
   start the Constant Ellen heading southwest
-end before

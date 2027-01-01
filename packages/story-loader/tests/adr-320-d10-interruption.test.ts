@@ -45,7 +45,6 @@ function source(gated: boolean): string {
 
 define timer hand for the dance
   turning
-end timer
 
 create the Ballroom
   a room
@@ -71,9 +70,7 @@ create the dance
         change the Princess to waiting
         change Jacobs to dancing
         phrase hand-off
-    end select
     restart hand
-  end when
 
 create Jacobs
   a person, proper
@@ -97,7 +94,6 @@ define conversation jacobs-hand for Jacobs, passive
     phrase jacobs-resuming
   conclusion:
     phrase jacobs-conclusion
-end conversation
 
 create the Princess
   a person, proper
@@ -119,7 +115,6 @@ define conversation princess-hand for the Princess, passive
     phrase princess-resuming
   conclusion:
     phrase princess-conclusion
-end conversation
 
 create Jacqueline
   a person, proper
@@ -131,44 +126,31 @@ create Jacqueline
 before the game starts
   change the player to Jacqueline
   start the dance's hand
-end before
 
 define phrase hand-off
   The circle turns.
-end phrase
 define phrase jacobs-beat-one
   Jacobs, one.
-end phrase
 define phrase jacobs-beat-two
   Jacobs, two.
-end phrase
 define phrase jacobs-beat-three
   Jacobs, three.
-end phrase
 define phrase jacobs-parting
   Jacobs, parting.
-end phrase
 define phrase jacobs-resuming
   Jacobs, resuming.
-end phrase
 define phrase jacobs-conclusion
   Jacobs, done.
-end phrase
 define phrase princess-beat-one
   Princess, one.
-end phrase
 define phrase princess-beat-two
   Princess, two.
-end phrase
 define phrase princess-parting
   Princess, parting.
-end phrase
 define phrase princess-resuming
   Princess, resuming.
-end phrase
 define phrase princess-conclusion
   Princess, done.
-end phrase
 `;
 }
 

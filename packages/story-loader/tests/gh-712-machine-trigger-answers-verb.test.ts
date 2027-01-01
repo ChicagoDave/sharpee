@@ -31,7 +31,6 @@ const SEIZED_WINCH = DRAWBRIDGE.replace(
     '  on the player turning',
     '    refuse when calm: winch-seized',
     '    phrase winch-turns',
-    '  end on',
     '',
   ].join('\n'),
 ).concat(
@@ -39,11 +38,9 @@ const SEIZED_WINCH = DRAWBRIDGE.replace(
     '',
     'define phrase winch-seized',
     '  The winch is seized solid.',
-    'end phrase',
     '',
     'define phrase winch-turns',
     '  The winch turns.',
-    'end phrase',
     '',
   ].join('\n'),
 );

@@ -15,20 +15,17 @@ create Moana
     active when transmitting
     say moana-off-to-the-elders
     move to the Meeting House
-  end goal
 
   on every turn while Moana is here
     change mood to cool when the player has the chrome microphone
     change mood to anxious when silent and not the player has the chrome microphone
     change mood to content when not silent and not the player has the chrome microphone
-  end on
 
 define greetings for Moana
   first time:
     phrase moana-hello
   on return:
     phrase moana-again
-end greetings
 
 define manner for Moana
   when Moana is anxious:
@@ -39,7 +36,6 @@ define manner for Moana
     beat "She is nearly smiling."
   when Moana is cool:
     beat "She looks at the chrome microphone, and then at you."
-end manner
 
 define topics for Moana
   about "the station", "the transmitter", "the hiss":
@@ -58,7 +54,6 @@ define topics for Moana
   about "the microphone", "the gift":
     phrase moana-on-gift when the player has the chrome microphone
     phrase moana-no-gift when not the player has the chrome microphone
-end topics
 
 create the call card
   a thing, singular, programme

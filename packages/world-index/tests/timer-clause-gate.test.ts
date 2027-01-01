@@ -29,7 +29,6 @@ function compileSource(source: string) {
 }
 
 const TIMER = `define timer bell for Tom
-end timer
 `;
 
 const LIFTS = `story
@@ -60,7 +59,6 @@ create Tom
 
   when bell expires
     change Tom to alert
-  end when
 
   Tom.
 
@@ -73,11 +71,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase locked-shut
   Shut.
-end phrase
 `;
 
 const STAYS_BLOCKED = `story
@@ -116,7 +112,6 @@ create Tom
 
   when bell expires
     change Tom to alert
-  end when
 
   Tom.
 
@@ -129,15 +124,12 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase locked-shut
   Shut.
-end phrase
 
 define phrase vault-shut
   Shut.
-end phrase
 `;
 
 describe('GH #517 — a timer-clause writer opens a gate on its reachable owner', () => {

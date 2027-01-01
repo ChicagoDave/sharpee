@@ -26,7 +26,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -38,7 +37,7 @@ describe('Z2: trailing `while` on the define-phrase header (CP1\')', () => {
   it('parses and resolves into IRPhrase.condition', () => {
     const result = compile(
       `${HEADER}${CLAUSE_ROOM}create the cat
-  a thing, singular\n  in the Lab\n\n  A cat.\n\ndefine phrase frag, cycling while the cat is here\n  and a cat glares from the top shelf\nor\n  nothing\nend phrase\n`,
+  a thing, singular\n  in the Lab\n\n  A cat.\n\ndefine phrase frag, cycling while the cat is here\n  and a cat glares from the top shelf\nor\n  nothing\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const frag = result.ir.phrases.locales['en-US']['frag'];
@@ -51,7 +50,7 @@ describe('Z2: trailing `while` on the define-phrase header (CP1\')', () => {
 
   it('an ungated phrase carries no condition field', () => {
     const result = compile(
-      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling\n  and dust motes drift in the light\nor\n  nothing\nend phrase\n`,
+      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling\n  and dust motes drift in the light\nor\n  nothing\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     expect(result.ir.phrases.locales['en-US']['frag'].condition).toBeUndefined();
@@ -59,7 +58,7 @@ describe('Z2: trailing `while` on the define-phrase header (CP1\')', () => {
 
   it('the gate may reference an entity declared after the phrase (pass-2 resolution)', () => {
     const result = compile(
-      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling while the owl is here\n  and an owl blinks slowly\nor\n  nothing\nend phrase\n\ncreate the owl
+      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling while the owl is here\n  and an owl blinks slowly\nor\n  nothing\n\ncreate the owl
   a thing, singular\n  in the Lab\n\n  An owl.\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -74,7 +73,7 @@ describe('Z2: trailing `while` on the define-phrase header (CP1\')', () => {
 describe('Z2: description-marker diagnostics (ADR-211 never-guess)', () => {
   it('AC-3: a separator-led variant is a load error with the bare-fragment fix-it', () => {
     const diags = diagnosticsOf(
-      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling\n  , and a spinning rack of pins wobbles by\nor\n  nothing\nend phrase\n`,
+      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling\n  , and a spinning rack of pins wobbles by\nor\n  nothing\n`,
     );
     const errors = diags.filter((d) => d.severity === 'error');
     expect(errors.map((e) => e.code)).toContain('analysis.fragment-not-bare');
@@ -100,18 +99,17 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
     const diags = diagnosticsOf(
-      `${HEADER}${twoSites}define phrase frag, cycling\n  , wrongly led\nor\n  nothing\nend phrase\n`,
+      `${HEADER}${twoSites}define phrase frag, cycling\n  , wrongly led\nor\n  nothing\n`,
     );
     expect(diags.filter((d) => d.code === 'analysis.fragment-not-bare')).toHaveLength(1);
   });
 
   it('a clause-site fragment ending in a sentence terminator is a lint warning', () => {
     const diags = diagnosticsOf(
-      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling\n  and the kettle is boiling.\nor\n  nothing\nend phrase\n`,
+      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling\n  and the kettle is boiling.\nor\n  nothing\n`,
     );
     expect(diags.filter((d) => d.severity === 'error')).toEqual([]);
     const warnings = diags.filter((d) => d.severity === 'warning');
@@ -133,11 +131,10 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
     const diags = diagnosticsOf(
-      `${HEADER}${sentenceRoom}define phrase frag, cycling\n  The kettle is boiling.\nor\n  nothing\nend phrase\n`,
+      `${HEADER}${sentenceRoom}define phrase frag, cycling\n  The kettle is boiling.\nor\n  nothing\n`,
     );
     expect(diags.filter((d) => d.code === 'analysis.fragment-terminator')).toEqual([]);
     expect(diags.filter((d) => d.severity === 'error')).toEqual([]);
@@ -145,7 +142,7 @@ end before
 
   it('a `verbatim` phrase at a description marker is a load error', () => {
     const diags = diagnosticsOf(
-      `${HEADER}${CLAUSE_ROOM}define phrase frag, verbatim\n  ASCII ART\nend phrase\n`,
+      `${HEADER}${CLAUSE_ROOM}define phrase frag, verbatim\n  ASCII ART\n`,
     );
     expect(diags.filter((d) => d.severity === 'error').map((e) => e.code)).toContain(
       'analysis.verbatim-marker',
@@ -154,14 +151,14 @@ end before
 
   it('`nothing` variants are exempt from the bare-fragment error', () => {
     const diags = diagnosticsOf(
-      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling\n  and all is well\nor\n  nothing\nend phrase\n`,
+      `${HEADER}${CLAUSE_ROOM}define phrase frag, cycling\n  and all is well\nor\n  nothing\n`,
     );
     expect(diags.filter((d) => d.severity === 'error')).toEqual([]);
   });
 
   it('a single-variant plain phrase at a marker compiles clean (string-entry shape is the loader\'s)', () => {
     const diags = diagnosticsOf(
-      `${HEADER}${CLAUSE_ROOM}define phrase frag\n  and a lone plant wilts on the sill\nend phrase\n`,
+      `${HEADER}${CLAUSE_ROOM}define phrase frag\n  and a lone plant wilts on the sill\n`,
     );
     expect(diags.filter((d) => d.severity === 'error')).toEqual([]);
   });
@@ -181,7 +178,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the jar
   a thing, singular
@@ -191,7 +187,7 @@ create the jar
 
 `;
     const diags = diagnosticsOf(
-      `${HEADER}${itemMarker}define phrase frag, cycling\n  , wrongly led\nor\n  nothing\nend phrase\n`,
+      `${HEADER}${itemMarker}define phrase frag, cycling\n  , wrongly led\nor\n  nothing\n`,
     );
     expect(diags.filter((d) => d.code === 'analysis.fragment-not-bare')).toEqual([]);
   });

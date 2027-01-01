@@ -222,8 +222,6 @@ create the box
         phrase box-opened
       when ajar
         phrase box-already
-    end select
-  end on
 
 create Alex
   a person
@@ -234,7 +232,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrases en-US
   box-opened:
@@ -349,8 +346,6 @@ create the Hall
       phrase step-one
     or
       phrase step-two
-    end select
-  end after
 
 create Alex
   a person
@@ -361,7 +356,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrases en-US
   step-one:
@@ -409,7 +403,6 @@ create the Room
 
   after the player entering
     refuse nope
-  end after
 
 create Alex
   a person
@@ -420,7 +413,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrases en-US
   nope:

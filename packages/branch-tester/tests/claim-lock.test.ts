@@ -110,7 +110,7 @@ describe('the offer (D1) — facts true at the card and not at boot', () => {
   it('every offered sentence compiles as a claim', async () => {
     const proposal = await request('mainline');
     for (const offer of proposal.offer) {
-      const compiled = compileCandidate(`claims\n  claim x\n    ${offer.sentence}\nend claims\n`);
+      const compiled = compileCandidate(`claims\n  claim x\n    ${offer.sentence}\n`);
       expect(compiled.diagnostics.filter((d) => d.severity === 'error').map((d) => d.message)).toEqual([]);
     }
   });
@@ -182,18 +182,20 @@ describe('what the lock refuses, by name', () => {
 describe('the writer (D4) and the card\'s lock (D5)', () => {
   const BLOCK = '  claim the player is in the Landing\n    the player is in the Landing\n    needs rooms: the Hall, the Landing\n    needs verbs: read\n';
 
-  it('splices before `end claims` after one blank line, and moves no other byte', () => {
-    const fragment = '## header\n\nclaims\n  needs rooms: the Hall\n\n  claim a\n    the note is read\nend claims\n';
+  it('splices at the end of the block after one blank line, and moves no other byte', () => {
+    const fragment = '## header\n\nclaims\n  needs rooms: the Hall\n\n  claim a\n    the note is read\n';
     const spliced = spliceClaimIntoFragment(fragment, BLOCK);
-    expect(spliced).toBe('## header\n\nclaims\n  needs rooms: the Hall\n\n  claim a\n    the note is read\n\n' + BLOCK + 'end claims\n');
-    expect(spliced.startsWith(fragment.slice(0, fragment.indexOf('end claims')))).toBe(true);
+    expect(spliced).toBe('## header\n\nclaims\n  needs rooms: the Hall\n\n  claim a\n    the note is read\n\n' + BLOCK);
+    expect(spliced.startsWith(fragment)).toBe(true);
+    const note = '\n## a note under the block\n';
+    expect(spliceClaimIntoFragment(fragment + note, BLOCK)).toBe(spliced + note);
     const compiled = compileCandidate(spliced);
     expect(compiled.ok).toBe(true);
     expect(compiled.claims?.claims.map((c) => c.name)).toEqual(['a', 'the player is in the Landing']);
   });
 
-  it('refuses a fragment with no `end claims`', () => {
-    expect(() => spliceClaimIntoFragment('claims\n', BLOCK)).toThrow(/no `end claims` line/);
+  it('refuses a fragment with no `claims` block', () => {
+    expect(() => spliceClaimIntoFragment('## only a note\n', BLOCK)).toThrow(/no `claims` block/);
   });
 
   it('a fresh fragment compiles with its one claim and an empty shared set', () => {

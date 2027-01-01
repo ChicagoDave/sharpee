@@ -312,7 +312,7 @@ export async function proposeLock(request: LockRequest): Promise<LockProposal> {
 
   // Lower the fact through the compiler: the candidate block is the written
   // block with the untrimmed set, so every name in it is checked too.
-  const compiled = compileCandidate(`claims\n${render(request.needs?.things ?? things.map(nameOf))}end claims\n`);
+  const compiled = compileCandidate(`claims\n${render(request.needs?.things ?? things.map(nameOf))}`);
   if (!compiled.ok || compiled.claims === null) {
     const errors = compiled.diagnostics.filter((d) => d.severity === 'error').map((d) => d.message);
     throw new Error(`the fact "${request.fact}" does not compile as a claim: ${errors.join('; ')}`);

@@ -28,7 +28,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Hall
   a room
@@ -56,25 +55,25 @@ describe('define channel (ADR-216, spelling A)', () => {
 
   it('a bad mode → analysis.channel-mode', () => {
     expect(
-      errorCodes(story('define channel c\n  mode sideways\n  return x from a-b\nend channel\n')),
+      errorCodes(story('define channel c\n  mode sideways\n  return x from a-b\n')),
     ).toEqual(['analysis.channel-mode']);
   });
 
   it('a missing `return` line → analysis.channel-return', () => {
-    expect(errorCodes(story('define channel c\n  mode event\nend channel\n'))).toEqual([
+    expect(errorCodes(story('define channel c\n  mode event\n'))).toEqual([
       'analysis.channel-return',
     ]);
   });
 
   it('`take` is removed (ADR-253) → parse.channel-take-removed pointing at `return`', () => {
-    const codes = errorCodes(story('define channel c\n  mode event\n  from event a-b\n  take x\nend channel\n'));
+    const codes = errorCodes(story('define channel c\n  mode event\n  from event a-b\n  take x\n'));
     expect(codes).toContain('parse.channel-take-removed');
     expect(codes).toContain('parse.channel-from-removed');
   });
 
   it('an unknown gate capability → analysis.unknown-capability with a suggestion', () => {
     const result = compile(
-      story('define channel c\n  mode event\n  gated by sonud\n  return x from a-b\nend channel\n'),
+      story('define channel c\n  mode event\n  gated by sonud\n  return x from a-b\n'),
     );
     const diagnostic = result.diagnostics.find((d) => d.code === 'analysis.unknown-capability')!;
     expect(diagnostic).toBeDefined();
@@ -82,7 +81,7 @@ describe('define channel (ADR-216, spelling A)', () => {
   });
 
   it('a duplicate channel name → analysis.duplicate-channel', () => {
-    const channel = 'define channel c\n  mode event\n  return x from a-b\nend channel\n';
+    const channel = 'define channel c\n  mode event\n  return x from a-b\n';
     expect(errorCodes(story(channel + channel))).toEqual(['analysis.duplicate-channel']);
   });
 });
@@ -97,7 +96,6 @@ describe('play sound is never gated on the client (Q9)', () => {
 
   on every turn
     ${line}
-  end on
 
 define sound roar from "audio/roar.ogg"
 `);
@@ -126,11 +124,9 @@ describe('client has <capability> (ADR-216)', () => {
 
   on every turn
     phrase wide when client has split-pane
-  end on
 
 define phrase wide
   The view stretches wide.
-end phrase
 `),
     );
     expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
@@ -148,11 +144,9 @@ end phrase
 
   on every turn
     phrase wide when client has widescreen
-  end on
 
 define phrase wide
   Wide.
-end phrase
 `),
       ),
     ).toEqual(['analysis.unknown-capability']);

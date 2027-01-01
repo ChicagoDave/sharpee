@@ -14,7 +14,6 @@ const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 
 
 const START = `before the game starts
   change the player to Alex
-end before
 
 `;
 

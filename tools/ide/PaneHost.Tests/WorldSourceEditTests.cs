@@ -115,8 +115,7 @@ public sealed class WorldSourceEditTests
             "  end topic\n" +
             "\n" +
             "define phrase ides-nothing\n" +
-            "  Opening night, and you carry nothing.\n" +
-            "end phrase";
+            "  Opening night, and you carry nothing.";
         var edit = WorldSourceEdit.DefiningScenery("pen", new WorldRoomPlacement("Tiring-House", "William Shakespeare"), story);
         var after = edit.ApplyTo(story);
 
@@ -134,8 +133,7 @@ public sealed class WorldSourceEditTests
             "  in the Tiring-House\n" +
             "\n" +
             "define phrase ides-nothing\n" +
-            "  Opening night, and you carry nothing.\n" +
-            "end phrase",
+            "  Opening night, and you carry nothing.",
             after);
     }
 
@@ -208,7 +206,7 @@ public sealed class WorldSourceEditTests
     public void a_second_offer_lands_correctly_in_an_unsaved_buffer()
     {
         const string onDisk =
-            "create the Tavern\n  a room\n\ndefine phrase closing-time\n  The taps run dry and Bankside goes home.\nend phrase";
+            "create the Tavern\n  a room\n\ndefine phrase closing-time\n  The taps run dry and Bankside goes home.";
         var first = WorldSourceEdit.AddingWord("bankside", "Tavern", onDisk);
         var buffer = first!.ApplyTo(onDisk);
 
@@ -218,7 +216,7 @@ public sealed class WorldSourceEditTests
         Assert.Equal(
             "create the Tavern aka bankside\n  a room\n\n" +
             "create the long bar\n  a thing, singular, scenery\n  in the Tavern\n\n" +
-            "define phrase closing-time\n  The taps run dry and Bankside goes home.\nend phrase",
+            "define phrase closing-time\n  The taps run dry and Bankside goes home.",
             after);
         Assert.DoesNotContain("The taps run dry and Bankside goes home.\ncreate", after);
     }

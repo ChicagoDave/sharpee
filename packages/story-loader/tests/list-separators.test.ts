@@ -60,7 +60,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('ADR-386 D6: a comma and `and` separate list items as readings (A7)', () => {

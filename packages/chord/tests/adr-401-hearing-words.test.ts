@@ -43,7 +43,6 @@ create the bell
 
   after the player taking
     play sound tolling
-  end after
 
 create the monk
   a person, playable
@@ -59,11 +58,9 @@ create Brannoc
 
   after hearing the tolling, once
     phrase brannoc-looks-up
-  end after
 
   on every turn while Brannoc can hear the bell and one chance in 2
     phrase brannoc-listens
-  end on
 
 create the hound
   a person, acute-hearing
@@ -73,15 +70,12 @@ create the hound
 
 define phrase brannoc-looks-up
   In the cloister, Brannoc looks up.
-end phrase
 
 define phrase brannoc-listens
   Brannoc tilts his head toward the refectory.
-end phrase
 
 before the game starts
   change the player to the monk
-end before
 `;
 
 /** A small house whose Hall, region and extra blocks each test fills in. */
@@ -123,7 +117,6 @@ create the monk
 ${parts.extra ?? ''}
 before the game starts
   change the player to the monk
-end before
 `;
 
 const compiled = (source: string): StoryIR => {
@@ -194,7 +187,7 @@ describe('`, audible` on an exit', () => {
   });
 
   it('marks a passage by a line in its block', () => {
-    const [exit] = hallExits(house({ hall: '  passage to the Attic\n    grammar\n      climb the rope\n    audible\n  end passage\n' }));
+    const [exit] = hallExits(house({ hall: '  passage to the Attic\n    grammar\n      climb the rope\n    audible\n' }));
     expect(exit).toMatchObject({ audible: true, passage: expect.arrayContaining(['climb the rope']) });
   });
 
@@ -202,8 +195,8 @@ describe('`, audible` on an exit', () => {
     ['twice on one exit', { hall: '  north to the Study, audible, audible\n' }, 'parse.exit-trailing'],
     ['on one exit of an `exits:` line', { hall: '  exits: north to the Study, audible, up to the Attic\n' }, 'parse.exits-line-audible'],
     ['on one exit of a table row', { region: '\n  exits\n    the Hall: north to the Study, audible\n' }, 'parse.exit-row-audible'],
-    ['on a passage head', { hall: '  passage to the Attic, audible\n    grammar\n      climb the rope\n  end passage\n' }, 'parse.exit-trailing'],
-    ['twice in a passage block', { hall: '  passage to the Attic\n    grammar\n      climb the rope\n    audible\n    audible\n  end passage\n' }, 'parse.passage-line-duplicate'],
+    ['on a passage head', { hall: '  passage to the Attic, audible\n    grammar\n      climb the rope\n' }, 'parse.exit-trailing'],
+    ['twice in a passage block', { hall: '  passage to the Attic\n    grammar\n      climb the rope\n    audible\n    audible\n' }, 'parse.passage-line-duplicate'],
     ['on two tables of one head', { region: '\n  exits, audible\n    the Hall: north to the Study\n\n  exits, audible\n    the Study: up to the Attic\n' }, 'analysis.exit-table-duplicate'],
   ])('is refused %s', (_what, parts, code) => {
     expect(errorsOf(house(parts))).toEqual([code]);
@@ -217,7 +210,7 @@ describe('`, audible` on an exit', () => {
 
 describe('`acute-hearing`', () => {
   const person = (traits: string, body = '') => house({ extra: `create the hound\n  a person, ${traits}\n  in the Study\n\n  A hound.\n${body}\n` });
-  const reaction = '\n  after hearing the knock\n    phrase pricks-up\n  end after\n\ndefine phrase pricks-up\n  Its ears prick up.\nend phrase\n';
+  const reaction = '\n  after hearing the knock\n    phrase pricks-up\n\ndefine phrase pricks-up\n  Its ears prick up.\n';
 
   it('makes a person a hearer without `listener`', () => {
     const ir = compiled(person('acute-hearing', reaction));
@@ -251,7 +244,7 @@ describe('`use action-sounds`', () => {
 
 describe('`can hear`', () => {
   const when = (condition: string) => house({
-    extra: `define phrase heard\n  Heard.\nend phrase\n\ncreate the clock\n  a thing, singular\n  in the Study\n\n  A clock.\n\n  on every turn while ${condition}\n    phrase heard\n  end on\n\n`,
+    extra: `define phrase heard\n  Heard.\n\ncreate the clock\n  a thing, singular\n  in the Study\n\n  A clock.\n\n  on every turn while ${condition}\n    phrase heard\n\n`,
   });
 
   it('lowers to its own predicate', () => {

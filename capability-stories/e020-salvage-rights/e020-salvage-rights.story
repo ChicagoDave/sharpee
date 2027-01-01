@@ -24,11 +24,9 @@ story
   on every turn while Unit Four is following and aboard and Unit Four is not here
     move Unit Four here
     phrase four-follows
-  end on
 
   on every turn while powered and aboard and one chance in 7
     phrase ship-hums
-  end on
 
 define condition aboard: the player is in the Wreck
 define condition ranking: the player wears the rank badge
@@ -48,16 +46,12 @@ define sound beacon-call
 define trait ship-powered
   on the player opening
     the story must be powered: no-ship-power
-  end on
-end trait
 
 ## A door the robot works. Hands do nothing for it, and it asks who is giving the order.
 
 define trait robot-opened
   on the player opening, after ship-powered
     refuse when it is closed: four-opens-that
-  end on
-end trait
 
 define trait obedient
   score hatch-ordered worth 5
@@ -70,47 +64,36 @@ define trait obedient
     change the mast hatch to open
     award hatch-ordered
     phrase four-opens-hatch
-  end on
 
   on the player summoning
     the player must wear the rank badge: four-not-your-order
     refuse when Unit Four is following: four-already-following
     change Unit Four to following
     phrase four-will-follow
-  end on
 
   on the player dismissing
     the player must wear the rank badge: four-not-your-order
     refuse when Unit Four is waiting: four-already-waiting
     change Unit Four to waiting
     phrase four-will-wait
-  end on
 
   on the player saluting
     phrase four-returns-salute when ranking
     phrase four-ignores-salute when not ranking
-  end on
-end trait
 
 define trait unmoved-by-salutes
   on the player saluting
     phrase thorne-salute
-  end on
-end trait
 
 define trait amused-by-salutes
   on the player saluting
     phrase boz-salute
-  end on
-end trait
 
 define trait persuadable
   on the player persuading
     refuse when Boz is not restless: boz-pressed
     change Boz to settled
     phrase boz-stays-a-while
-  end on
-end trait
 
 define trait hireable
   score hired worth 15
@@ -122,8 +105,6 @@ define trait hireable
     change Kesh to resigned
     award hired
     phrase kesh-resigns-to-you
-  end on
-end trait
 
 ## ---------------------------------------------------------------- verbs
 
@@ -194,7 +175,6 @@ define machine the start sequence
 
     on enter
       change the reactor to shut-down
-    end on
 
   state flowing
     when pulling the breaker: contained
@@ -203,7 +183,6 @@ define machine the start sequence
 
     on enter
       change the reactor to cooled
-    end on
 
   state contained
     when pushing the igniter: burning
@@ -212,7 +191,6 @@ define machine the start sequence
 
     on enter
       change the reactor to contained
-    end on
 
   state burning, terminal
     on enter
@@ -221,8 +199,6 @@ define machine the start sequence
       award restarted
       phrase ship-wakes
       play sound reactor-wakes
-    end on
-end machine
 
 ## ---------------------------------------------------------------- Boz and the clock
 
@@ -233,7 +209,6 @@ define sequence the patience of Boz
     phrase boz-last-warning when Boz is restless
   45 turns later
     lose boz-leaves when Boz is restless
-end sequence
 
 ## ---------------------------------------------------------------- outside
 
@@ -243,7 +218,6 @@ create the Wreck
   after the player leaving
     phrase four-stays-aboard when Unit Four is following
     change Unit Four to waiting
-  end after
 
 create Alongside Fore
   a room
@@ -311,7 +285,6 @@ create the tender aka small claims, boat, controls
   on the player exiting
     refuse when the tender is in the Break: nothing-to-step-onto
     refuse when the tender is adrift: would-drift
-  end on
 
 create the mooring clamp aka clamp, red lever, lever
   a thing, singular, scenery
@@ -324,7 +297,6 @@ create the mooring clamp aka clamp, red lever, lever
     refuse when the tender is adrift: clamp-already-off
     change the tender to adrift
     phrase clamp-off
-  end on
 
   on the player pushing
     refuse when the tender is clamped: clamp-already-on
@@ -332,7 +304,6 @@ create the mooring clamp aka clamp, red lever, lever
     change the tender to clamped
     award flown when the tender is in the Alongside Aft
     phrase clamp-on
-  end on
 
 ## ---------------------------------------------------------------- the bow half
 
@@ -381,7 +352,6 @@ create the hand lamp aka lamp, light
 
   after the player switching_on
     award lit-the-dark when the hand lamp is lit
-  end after
 
 create the Fore Passage
   a room
@@ -451,7 +421,6 @@ create the power cell aka cell
 
   on the player taking
     refuse when the hand lamp is lit and the power cell is in the hand lamp: cell-is-busy
-  end on
 
 create the Sick Bay
   a room
@@ -539,7 +508,6 @@ create the captain's log aka log
 
   after the player reading
     award learned-why
-  end after
 
 create the Bridge
   a room
@@ -582,7 +550,6 @@ create the beacon switch aka switch, beacon
     award beacon-restored
     play sound beacon-call
     win beacon-lit
-  end on
 
 ## ---------------------------------------------------------------- the lower deck
 
@@ -617,7 +584,6 @@ create the crew bunks aka bunks, curtains, curtain, tiers
 
   on the player opening, searching, looking_under
     refuse leave-them-be
-  end on
 
 create the Mate's Cabin
   a room, dark while cold
@@ -633,7 +599,6 @@ create Ines Valcourt aka mate, ines, valcourt, body, blanket, bunk
 
   on the player taking, searching, touching, pushing, pulling
     refuse leave-her-be
-  end on
 
 create the uniform jacket aka jacket, uniform
   a supporter, singular, scenery
@@ -652,13 +617,11 @@ create the rank badge aka badge, rank, silver bar
     award took-rank
     phrase badge-on
     phrase four-notices-badge when Unit Four is here
-  end after
 
   after the player taking_off
     change Unit Four to waiting
     phrase badge-off when the player is not in the Beacon Mast
     lose put-off-the-ship when the player is in the Beacon Mast
-  end after
 
 create Hydroponics
   a room, dark while cold
@@ -721,7 +684,6 @@ create the folders aka papers, folder, documents
 
   on the player taking
     refuse thorne-guards-papers
-  end on
 
 create the Cargo Spine
   a room
@@ -824,11 +786,9 @@ create the coolant valve aka valve, wheel
     the start key must be in the key panel: panel-asleep
     phrase valve-opens when the reactor is shut-down
     phrase valve-shuts when the reactor is not shut-down
-  end on
 
   on the player opening
     refuse valve-turns
-  end on
 
 create the Magnet Room
   a room
@@ -854,7 +814,6 @@ create the magnet breaker aka breaker
     phrase breaker-too-soon when the reactor is shut-down
     phrase breaker-holds when the reactor is cooled
     phrase breaker-drops when the reactor is contained
-  end on
 
 create the Reactor Hall
   a room
@@ -879,8 +838,6 @@ create the reactor aka bell
         phrase reactor-is-contained
       when running
         phrase reactor-is-running
-    end select
-  end on
 
 create the key panel aka panel, slot
   a container, singular, scenery
@@ -891,7 +848,6 @@ create the key panel aka panel, slot
 
   after the player inserting the start key
     phrase panel-wakes
-  end after
 
 create the ignition button aka button, igniter
   a thing, singular, scenery
@@ -905,7 +861,6 @@ create the ignition button aka button, igniter
     phrase ignition-dry when the reactor is shut-down
     phrase ignition-loose when the reactor is cooled
     phrase ignition-catches when the reactor is contained
-  end on
 
 create the start key aka key
   a thing, singular
@@ -927,27 +882,22 @@ create Boz aka partner
   influence gloom, passive, proximity
     makes mood sad
     phrase boz-gloom on witnessed
-  end influence
 
   goal go-home, medium
     active when Boz is restless
     say boz-wants-home to the player
-  end goal
 
   on the player asking
     phrase boz-shrugs
-  end on
 
   on the player showing the assay slip
     refuse when Boz is agreed: boz-seen-slip
     change Boz to settled when Boz is restless
     phrase boz-sees-slip
-  end on
 
 define greetings for Boz
   first time: phrase boz-hello
   on return: phrase boz-again
-end greetings
 
 define topics for Boz
   about "home", "going home", "leaving": phrase boz-on-home
@@ -962,7 +912,6 @@ define topics for Boz
   about "debt", "money", "credit union": phrase boz-on-debt
   about "thorne", "captain thorne": phrase boz-on-thorne
   about "robot", "unit four": phrase boz-on-robot
-end topics
 
 ## ---------------------------------------------------------------- Unit Four
 
@@ -979,7 +928,6 @@ create Unit Four aka robot, four, unit
 
   on the player asking
     phrase four-shrugs
-  end on
 
   A bow-legged steel robot with a 4 on its chest and carpet fluff in its treads. It has been standing here for eleven years and its posture is excellent.
 
@@ -989,13 +937,11 @@ define greetings for Unit Four
     phrase four-greets-stranger when not ranking
   on return:
     phrase four-nods
-end greetings
 
 define phrase four-follows, stopping
   Unit Four walks in behind you and stops at a respectful distance.
 or
   Unit Four follows.
-end phrase
 
 define topics for Unit Four
   about "crew", "crew list", "list", "rank": phrase four-on-crew
@@ -1007,7 +953,6 @@ define topics for Unit Four
     phrase four-on-mate-to-mate when ranking
   about "reactor", "power": phrase four-on-power
   about "badge", "rank badge": phrase four-on-badge
-end topics
 
 ## ---------------------------------------------------------------- Thorne
 
@@ -1023,24 +968,20 @@ create Captain Thorne aka thorne, captain
 
   on the player showing the claim form
     refuse thorne-reads-form
-  end on
 
   on the player showing the Salvage Code
     refuse when Captain Thorne is not confident: thorne-knows-the-code
     award passage-won
     change Captain Thorne to yielding
     phrase thorne-yields
-  end on
 
   score passage-won worth 10
 
   on the player asking
     phrase thorne-shrugs
-  end on
 
   after hearing kesh-tells-thorne
     change Captain Thorne to bereft
-  end after
 
 define conversation the-proceedings for Captain Thorne, high
   about "the proceedings"
@@ -1052,14 +993,12 @@ define conversation the-proceedings for Captain Thorne, high
     phrase thorne-hears-nothing
   conclusion:
     phrase thorne-concludes
-end conversation
 
 define exchange will-you-withdraw for Captain Thorne
   answer "yes", "i do", "withdraw":
     lose claim-withdrawn
   answer "no", "never", "i do not":
     phrase thorne-hears-no
-end exchange
 
 define greetings for Captain Thorne
   first time:
@@ -1067,7 +1006,6 @@ define greetings for Captain Thorne
   on return:
     phrase thorne-again when Captain Thorne is not bereft
     phrase thorne-again-cold when Captain Thorne is bereft
-end greetings
 
 define topics for Captain Thorne
   about "papers", "her papers", "deeds": phrase thorne-on-papers
@@ -1077,7 +1015,6 @@ define topics for Captain Thorne
     phrase thorne-on-kesh-gone when Captain Thorne is bereft
   about "robot", "unit four", "bridge": phrase thorne-on-robot
   about "law", "code", "passage": phrase thorne-on-law
-end topics
 
 ## ---------------------------------------------------------------- Kesh
 
@@ -1100,47 +1037,38 @@ create Kesh aka engineer
     say kesh-tells-thorne to Captain Thorne
     move to the Reactor Hall
     act kesh-arrives
-  end goal
 
   on the player asking
     phrase kesh-shrugs
-  end on
 
   on the player giving the coffee flask
     change the coffee flask to shared
     phrase kesh-drinks
-  end on
 
   on the player showing the payroll sheet
     refuse when Kesh is not loyal: kesh-has-read-it
     change Kesh to doubting
     phrase kesh-reads-payroll
-  end on
 
   on the player asking_for the start key
     refuse when Kesh is not resigned: kesh-will-not-steal
-  end on
 
   after the player offering-a-share
     move the start key to the player
-  end after
 
   after hearing the reactor-wakes
     phrase kesh-hears-it
-  end after
 
 define greetings for Kesh
   first time: phrase kesh-hello
   on return:
     phrase kesh-again when the coffee flask is sealed
     phrase kesh-again-warm when the coffee flask is shared
-end greetings
 
 define manner for Kesh
   when the coffee flask is shared:
     beat "She has both hands round the cup."
     beat "She very nearly smiles."
-end manner
 
 define topics for Kesh
   about "wages", "pay", "money":
@@ -1153,7 +1081,6 @@ define topics for Kesh
   about "reactor", "starting it": phrase kesh-on-reactor
   about "share", "job", "leaving", "resigning": phrase kesh-on-share
   about "robot", "unit four": phrase kesh-on-robot
-end topics
 
 ## ---------------------------------------------------------------- you
 
@@ -1173,7 +1100,6 @@ create the vacuum suit aka suit
 
   on the player taking_off
     refuse suit-stays-on
-  end on
 
 create the claim form aka form, claim
   a thing, singular, readable with text "FORM 9. I, the undersigned, saw it first."
@@ -1185,11 +1111,9 @@ define topics for the Salvage Code
   about "papers", "deeds": phrase code-papers
   about "passage", "section nine", "right of passage", "access": phrase code-passage
   about "beacon": phrase code-beacon
-end topics
 
 override message going-too-dark
   It is dark in there, and nothing you own is shining.
-end override
 
 define phrases en-US
   ship-hums:
@@ -1485,4 +1409,3 @@ define phrases en-US
 
 before the game starts
   change the player to your reflection
-end before

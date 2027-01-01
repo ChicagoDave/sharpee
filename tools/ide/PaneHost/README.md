@@ -142,7 +142,6 @@ create Fixture
 
 before the game starts
   change the player to Fixture
-end before
 ```
 
 Verify it before running the suite; the test asserts exactly this much — exit 0, one line of

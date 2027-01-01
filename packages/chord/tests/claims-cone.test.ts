@@ -71,7 +71,6 @@ create the Yard
 
   after the player entering
     change the story to hunted
-  end after
 
 create the pebble
   a thing, singular
@@ -89,7 +88,6 @@ create the apple
   after the player taking while the apple is shelved
     change the apple to nicked
     move the player to the Lane when hunted
-  end after
 
 create the bell
   a thing, singular
@@ -99,7 +97,6 @@ create the bell
 
   after the player taking
     move the player to the Lane
-  end after
 
 create the banana
   a thing, singular
@@ -110,12 +107,10 @@ create the banana
 
   on the player taking while the banana is shelved
     refuse when calm: no-bananas
-  end on
 
   after the player taking while the banana is shelved
     change the banana to nicked
     move the player to the Lane
-  end after
 
 create the loaf
   a thing, singular of loaves
@@ -126,7 +121,6 @@ create the loaf
 
   after the player taking
     change the loaf to nicked
-  end after
 
 create the brass key
   a thing, singular
@@ -156,7 +150,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 ${PHRASES}`;
 }
 
@@ -264,7 +257,6 @@ claims
     needs rooms: the Square
     needs things: the coin, the box, the brass key
     needs verbs: take, open, unlock
-end claims
 `;
 
   it('warns once per claim with inert things, on the needs things line that supplies the set, naming them and the trimmed line', () => {
@@ -295,7 +287,7 @@ end claims
 
   it('AC-9 shape 3 — a ware whose state guards an exit is kept with the guard line named; a decorative ware beside it is reported inert on the needs things line', () => {
     const source = story({ laneExtra: '  east is blocked while the loaf is shelved: loaf-guard\n' });
-    const fragment = 'claims\n  needs rooms: the Square, the Lane, the Gate\n  needs things: the loaf, the pebble\n  needs verbs: take\n\n  claim the player reaches the Gate\n    the player is in the Gate\nend claims\n';
+    const fragment = 'claims\n  needs rooms: the Square, the Lane, the Gate\n  needs things: the loaf, the pebble\n  needs verbs: take\n\n  claim the player reaches the Gate\n    the player is in the Gate\n';
     const result = compileClaims(source, fragment, { claimsFile: 'guard.claims.chord' });
     expect(result.ok).toBe(true);
     const finding = result.diagnostics.find((d) => d.code === 'analysis.claim-inert-needs')!;
@@ -309,7 +301,7 @@ end claims
   });
 
   it('when every thing is inert the finding says the line can go', () => {
-    const fragment = 'claims\n  needs rooms: the Square, the Lane, the Gate\n  needs things: the pebble, the loaf\n  needs verbs: take\n\n  claim the player reaches the Gate\n    the player is in the Gate\nend claims\n';
+    const fragment = 'claims\n  needs rooms: the Square, the Lane, the Gate\n  needs things: the pebble, the loaf\n  needs verbs: take\n\n  claim the player reaches the Gate\n    the player is in the Gate\n';
     const result = compileClaims(story(), fragment);
     const finding = result.diagnostics.find((d) => d.code === 'analysis.claim-inert-needs')!;
     expect(finding.message).toBe('`the player reaches the Gate` depends on none of the 2 things in its set — under this set nothing it depends on reads pebble, loaf. The walk still runs the set as written; the line can go.');

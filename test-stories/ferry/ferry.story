@@ -44,7 +44,6 @@ create the timetable
 
   on the player reading
     phrase timetable-text
-  end on
 
 create the ferry
   a thing, singular, scenery
@@ -62,7 +61,6 @@ create the lever
   on the player pulling
     change the ferry to docked
     phrase lever-pulled
-  end on
 
 create the biscuit aka biscuits, sack
   a thing, singular, edible
@@ -100,4 +98,3 @@ define phrases en-US
 
 before the game starts
   change the player to Marsh
-end before

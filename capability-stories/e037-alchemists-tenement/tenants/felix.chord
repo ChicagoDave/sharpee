@@ -6,7 +6,6 @@ define trait shy-of-hands
     phrase felix-grabbed when Felix is perched or Felix is at-hand
     phrase felix-grabbed-human when Felix is human
     change Felix to startled when Felix is not aloft
-  end on
 
   on the player feeding
     refuse when Felix is human: felix-corn-human
@@ -14,8 +13,6 @@ define trait shy-of-hands
     refuse when Felix is at-hand: felix-corn-at-hand
     phrase felix-comes-to-hand
     change Felix to at-hand
-  end on
-end trait
 
 create Felix aka pigeon, bird
   a person, proper, very cowardly, honest, shy-of-hands
@@ -38,15 +35,12 @@ create Felix aka pigeon, bird
         phrase felix-seen-at-hand
       when human
         phrase felix-seen-human
-    end select
-  end on
 
   on the player talking
     phrase felix-turns when Felix is at-hand
     phrase felix-coos when Felix is not at-hand and Felix is not human
     phrase felix-talks when Felix is human
     change Felix to human when Felix is at-hand
-  end on
 
   on the player giving the twist of corn
     refuse when Felix is human: felix-corn-human
@@ -54,37 +48,30 @@ create Felix aka pigeon, bird
     refuse when Felix is at-hand: felix-corn-at-hand
     phrase felix-comes-to-hand
     change Felix to at-hand
-  end on
 
   after the player giving the twist of corn
     move the twist of corn to the player
-  end after
 
   after the player praising
     phrase felix-praised when Felix is human
     phrase felix-coos when Felix is not human
-  end after
 
   after the player threatening
     phrase felix-frightened when Felix is human
     phrase felix-coos when Felix is not human
     change Felix to startled when Felix is human
-  end after
 
   after the player begging
     phrase felix-begged when Felix is human
     phrase felix-coos when Felix is not human
-  end after
 
   after the player apologising
     phrase felix-apologised when Felix is human
     phrase felix-coos when Felix is not human
-  end after
 
   goal go-home, high
     active when ordinary and Felix is not in Felix's Room
     move to Felix's Room
-  end goal
 
 define topics for Felix
   about "feather", "white feather", "feathers":
@@ -101,12 +88,10 @@ define topics for Felix
   about "dregs", "pipes":
     phrase felix-coos when Felix is not human
     phrase felix-on-dregs when Felix is human
-end topics
 
 define initiative for Felix
   on silence, when Felix is human:
     phrase felix-speaks-up
-end initiative
 
 create the white feather aka feather
   a thing, singular, tools-of-the-trade
@@ -119,7 +104,6 @@ or
   "I heard Mr Achterberg hum once," Felix offers. "Through the wall. He was walking past his pictures, and they were all going straight. He looked so happy. Then he saw me."
 or
   Felix nearly says something, and smiles instead.
-end phrase
 
 define phrases en-US
   felix-seen-aloft:

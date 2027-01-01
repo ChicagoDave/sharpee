@@ -22,21 +22,18 @@ const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 
 
 const SOURCE =
   HEADER +
-  'define trait servant\nend trait\n\n' +
+  'define trait servant\n\n' +
   // ADR-327 D10: a story says who the player is.
-  'create Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+  'create Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'define temperament steadfast\n' +
   '  duty over fear\n' +
   '  duty over desire\n' +
-  'end temperament\n\n' +
   'define honor soldiers-honor\n' +
   '  backs down\n' +
   '  shows fear\n' +
-  'end honor\n\n' +
   'define code servants-code\n' +
   '  never betrays a confidence\n' +
   '  never steals\n' +
-  'end code\n\n' +
   'create the Regiment\n  a person\n\n  Them.\n\n' +
   'create the Children\n  a person\n\n  Them.\n\n' +
   'create the Witness\n' +

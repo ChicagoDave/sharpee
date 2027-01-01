@@ -28,11 +28,9 @@ const SOURCE = `story
 
 before the game starts
   change the player to Ringer
-end before
 
 define sound tolling
   heard: The bell tolls, close and enormous.
-end sound
 
 create the Belfry
   a room
@@ -79,7 +77,6 @@ create the bell rope aka rope
 
   after the player pulling
     play sound tolling
-  end after
 `;
 
 describe('what an NPC of a Chord story perceives (ADR-400)', () => {
@@ -119,7 +116,6 @@ const REFECTORY = `story
 
 before the game starts
   change the player to Alex
-end before
 
 create the Refectory
   a room
@@ -243,7 +239,6 @@ create the bell
   after the player taking
     play sound tolling
     phrase orrin-frowns when Orrin can see the player
-  end after
 
 create Vey
   a person, proper
@@ -261,13 +256,11 @@ create Orrin
 
   after hearing vey-names-price
     make Orrin know the price, told
-  end after
 
   goal fetch-the-prior, medium
     active when Orrin knows the price
     move to the Cloister
     say orrin-tells-brannoc
-  end goal
 
 create Brannoc
   a person, proper, listener
@@ -277,7 +270,6 @@ create Brannoc
 
   after hearing the tolling, once
     phrase brannoc-looks-up
-  end after
 
 create the mole
   a person, night-vision
@@ -294,7 +286,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define conversation the-bargain for Vey
   about "the page"
@@ -304,36 +295,28 @@ define conversation the-bargain for Vey
     phrase vey-names-price
   conclusion:
     phrase vey-concluded
-end conversation
 
 define phrase vey-has-it
   "I have it," says Vey.
-end phrase
 
 define phrase vey-names-price
   "Here is my price," says Vey.
-end phrase
 
 define phrase vey-concluded
   "Then we've said it," says Vey.
-end phrase
 
 define phrase orrin-frowns
   Orrin frowns at you from the bench.
-end phrase
 
 define phrase orrin-tells-brannoc
   "She has named a price," says Orrin.
-end phrase
 
 define phrase brannoc-looks-up
   In the cloister, Brannoc looks up.
-end phrase
 `;
 
 const LEARNS = `  after hearing vey-names-price
     make Orrin know the price, told
-  end after
 `;
 
 /** A second topic, answered from a table with the line that names the price. */
@@ -341,7 +324,6 @@ const TOLL = `
 define topics for Vey
   about "the toll":
     phrase vey-names-price
-end topics
 
 `;
 
@@ -411,7 +393,7 @@ describe('a character learns from a line it perceives (ADR-400 D12)', () => {
 
   it('learns from the line a character says on breaking off a thread', async () => {
     const source = swap(BARGAIN, '  conclusion:\n', '  on parting:\n    phrase vey-parts\n  conclusion:\n')
-      + TOLL + 'define phrase vey-parts\n  "Another time," says Vey.\nend phrase\n';
+      + TOLL + 'define phrase vey-parts\n  "Another time," says Vey.\n';
     const { turn, model } = await bargain(swap(source, 'after hearing vey-names-price', 'after hearing vey-parts'));
     await turn('ask vey about page');
     expect(model.knows('price')).toBe(false);

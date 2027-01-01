@@ -44,7 +44,7 @@ const SOURCE =
   // authoring surface yet, so the contracts §2.1 symmetry is exercised
   // at the character-package level (trait-memory-access tests), and the
   // unmodeled-PC no-change leg (D7) is asserted here instead.
-  'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+  'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create Kemp\n' +
   '  a person, proper\n' +
   '  in the Hall\n' +
@@ -74,7 +74,6 @@ const SOURCE =
   '    phrase kemp-news\n' +
   '  about "the money":\n' +
   '    deflect to "the weather"\n' +
-  'end topics\n\n' +
   'define exchange the-offer for Kemp\n' +
   '  answer "yes":\n' +
   '    phrase kemp-offer-yes\n' +
@@ -87,7 +86,6 @@ const SOURCE =
   '    deflect to "the weather"\n' +
   '  on silence:\n' +
   '    phrase kemp-offer-silence\n' +
-  'end exchange\n\n' +
   'define greetings for Kemp\n' +
   '  first time:\n' +
   '    phrase kemp-first\n' +
@@ -99,42 +97,38 @@ const SOURCE =
   '    phrase kemp-persistent\n' +
   '  on leaving:\n' +
   '    phrase kemp-leaving\n' +
-  'end greetings\n\n' +
   'define manner for Kemp\n' +
   '  when Kemp is cheerful:\n' +
   '    beat "He sketches a jig step."\n' +
   '    beat "He winks at a stagehand."\n' +
-  'end manner\n\n' +
   'define topics for the Warden\n' +
   '  about "escape":\n' +
   '    phrase warden-escape\n' +
   '    then asks lock-question\n' +
-  'end topics\n\n' +
   'define exchange lock-question for the Warden\n' +
   '  answer "open it":\n' +
   '    phrase warden-storms-out\n' +
   '    leave\n' +
-  'end exchange\n\n' +
-  'define phrase kemp-tour\n  "A grand tour."\nend phrase\n' +
-  'define phrase kemp-weather-first\n  "First you ask of rain."\nend phrase\n' +
-  'define phrase kemp-weather\n  "Rain again."\nend phrase\n' +
-  'define phrase kemp-fallout-fresh\n  "Raw, that."\nend phrase\n' +
-  'define phrase kemp-fallout\n  "Old news."\nend phrase\n' +
-  'define phrase kemp-play-discussed\n  "As I said of the tour."\nend phrase\n' +
-  'define phrase kemp-play\n  "The play is the thing."\nend phrase\n' +
-  'define phrase kemp-news-change\n  "Changing the subject, are we."\nend phrase\n' +
-  'define phrase kemp-news\n  "No news."\nend phrase\n' +
-  'define phrase kemp-offer-yes\n  "Splendid!"\nend phrase\n' +
-  'define phrase kemp-offer-no\n  "Then I am gone."\nend phrase\n' +
-  'define phrase kemp-offer-weather\n  "Rain, always, on tour."\nend phrase\n' +
-  'define phrase kemp-offer-silence\n  He waits.\nend phrase\n' +
-  'define phrase kemp-first\n  He looks you up and down.\nend phrase\n' +
-  'define phrase kemp-return\n  He nods.\nend phrase\n' +
-  'define phrase kemp-return-days\n  "Where have you been?"\nend phrase\n' +
-  'define phrase kemp-persistent\n  "Persistent, are you not."\nend phrase\n' +
-  'define phrase kemp-leaving\n  He turns away.\nend phrase\n' +
-  'define phrase warden-escape\n  "Escape, is it?"\nend phrase\n' +
-  'define phrase warden-storms-out\n  "Enough!"\nend phrase\n';
+  'define phrase kemp-tour\n  "A grand tour."\n' +
+  'define phrase kemp-weather-first\n  "First you ask of rain."\n' +
+  'define phrase kemp-weather\n  "Rain again."\n' +
+  'define phrase kemp-fallout-fresh\n  "Raw, that."\n' +
+  'define phrase kemp-fallout\n  "Old news."\n' +
+  'define phrase kemp-play-discussed\n  "As I said of the tour."\n' +
+  'define phrase kemp-play\n  "The play is the thing."\n' +
+  'define phrase kemp-news-change\n  "Changing the subject, are we."\n' +
+  'define phrase kemp-news\n  "No news."\n' +
+  'define phrase kemp-offer-yes\n  "Splendid!"\n' +
+  'define phrase kemp-offer-no\n  "Then I am gone."\n' +
+  'define phrase kemp-offer-weather\n  "Rain, always, on tour."\n' +
+  'define phrase kemp-offer-silence\n  He waits.\n' +
+  'define phrase kemp-first\n  He looks you up and down.\n' +
+  'define phrase kemp-return\n  He nods.\n' +
+  'define phrase kemp-return-days\n  "Where have you been?"\n' +
+  'define phrase kemp-persistent\n  "Persistent, are you not."\n' +
+  'define phrase kemp-leaving\n  He turns away.\n' +
+  'define phrase warden-escape\n  "Escape, is it?"\n' +
+  'define phrase warden-storms-out\n  "Enough!"\n';
 
 function compileSource(source: string): StoryIR {
   const result = compile(source);

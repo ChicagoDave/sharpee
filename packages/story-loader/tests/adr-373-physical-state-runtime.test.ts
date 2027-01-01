@@ -39,7 +39,6 @@ const SOURCE = `story
 
 before the game starts
   change the player to Alex
-end before
 
 create the Specimen Room
   a room
@@ -81,7 +80,6 @@ create the specimen jar
   after the player breaking
     change the specimen jar to swept
     phrase shards
-  end after
 
 create the clay pot
   a thing, singular, breakable
@@ -109,7 +107,6 @@ create the mooring line aka line
 
   on the player tying to the sorting machine
     phrase line-made-fast
-  end on
 
 create the signal lamp
   a thing, singular
@@ -120,15 +117,12 @@ create the signal lamp
 
   after the player examining while the specimen jar is broken
     change the signal lamp to flagged
-  end after
 
 define phrase shards
   Shards everywhere.
-end phrase
 
 define phrase line-made-fast
   The line is fast.
-end phrase
 `;
 
 /** The message ids a turn emitted, in order. */

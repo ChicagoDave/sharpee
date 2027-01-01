@@ -551,5 +551,15 @@
  * reads differently; none in the repository has one. `IR_FORMAT` does not
  * move, because IR without the forms reads as before. The owner sets the
  * number when the next version is cut, not here. The EBNF hash is re-recorded.
+ *
+ * **Pending publish — ADR-423 change 38, 2027-01-01 (session d79eb4): no
+ * block has an `end` line.** A block ends where its indent does, and a line
+ * that says only `or`, at the indent of the block's first line, carries it on.
+ * Every line that closed a block is refused with a fix-it
+ * (`parse.removed-end-line`), so a story has to be rewritten. What the
+ * compiler makes of it does not change, and `IR_FORMAT` does not move. Prose
+ * may now have a line that begins with the word. The owner sets the number
+ * when the build of ADR-423 is published, not here. The EBNF hash is
+ * re-recorded.
  */
 export const CHORD_LANGUAGE_VERSION = '4.5.0';

@@ -15,17 +15,14 @@ story
 
   on every turn while engine-turning and the player is in the Works and one chance in 6
     phrase works-beat
-  end on
 
   on every turn while the player is in the River and one chance in 6
     phrase tide-sounds
-  end on
 
   on every turn while tarn-in-earshot and one chance in 7
     phrase tarn-calls-patient when Mr Tarn is patient
     phrase tarn-calls-short when Mr Tarn is short
     phrase tarn-calls-furious when Mr Tarn is furious
-  end on
 
 define sound bearing-knock from "audio/bearing-knock.wav"
 define sound engine-beat from "audio/engine-beat.wav"
@@ -68,7 +65,6 @@ define machine leaf
       move the Saint Elfrida offstage
       play sound ship-whistle
       phrase ship-goes
-    end on
     when pushing the lever: all-clear
 
   state lowered-first
@@ -78,7 +74,6 @@ define machine leaf
       move the ambulance wagon offstage
       move the boy offstage
       phrase wagon-goes
-    end on
     when pulling the lever: all-clear
 
   state all-clear, terminal
@@ -87,40 +82,28 @@ define machine leaf
       phrase ship-goes-second when wagon-through
       win bridge-honest when Mr Sallow is confessed
       win bridge-silent when Mr Sallow is not confessed
-    end on
-end machine
 
 ## Kinds of thing.
 
 define trait ballast
   on the player taking
     refuse when any carried-weight: one-weight-at-a-time
-  end on
-end trait
 
 define trait needed
   on the player giving
     refuse still-needed
-  end on
-end trait
 
 define trait hands-full
   on the player giving
     refuse no-hands-free
-  end on
-end trait
 
 define trait fuel
   on the player taking
     refuse when it is in the firebox and the firebox is lit: fuel-burning
-  end on
-end trait
 
 define trait tunnel
   on the player listening
     phrase tunnel-roars when engine-turning
-  end on
-end trait
 
 define trait shaft-bearing
   on the player listening
@@ -128,11 +111,8 @@ define trait shaft-bearing
     the player must have the stethoscope: bearing-roar
     phrase bearing-mended-sound when the new brass is in it
     phrase bearing-sound when the new brass is not in it
-  end on
-end trait
 
 define trait water-source
-end trait
 
 define trait pail
   on the player filling
@@ -142,7 +122,6 @@ define trait pail
     phrase pail-brackish when river-water-here
     change it to sweet when it is not brackish and the player is in the Yard
     change it to brackish when river-water-here
-  end on
 
   on the player tipping
     refuse when it is dry: pail-dry
@@ -152,8 +131,6 @@ define trait pail
     change the feed tank to brackish when the player is in the Boiler Room and it is brackish
     change the feed tank to sweet when the player is in the Boiler Room and it is sweet and the feed tank is dry
     change it to dry
-  end on
-end trait
 
 define condition not-at-water: not river-water-here and the player is not in the Yard
 
@@ -164,15 +141,11 @@ define trait hot-bottle
     refuse when it is hot: bottle-already-hot
     change it to hot
     phrase bottle-filled
-  end on
-end trait
 
 define trait tank-like
   on the player filling
     the player must have the bucket: tank-needs-pail
     phrase tank-pour-it
-  end on
-end trait
 
 ## Verbs the trade needs.
 
@@ -214,8 +187,6 @@ define trait accusable
     raise Mr Sallow's lies by 1
     restart Mr Sallow's sulk when Dr Penrose is here
     change Mr Sallow to stiff when Dr Penrose is here
-  end on
-end trait
 
 extend action inserting
   grammar
@@ -240,11 +211,9 @@ create the Works
 
   after the player entering
     play ambient engine-beat when engine-turning
-  end after
 
   after the player leaving
     stop ambient
-  end after
 
 create the Underworks
   a region
@@ -330,11 +299,9 @@ create the scrap ticket aka ticket, receipt, weighbridge ticket
 
   on the player reading
     phrase ticket-text
-  end on
 
   on the player giving
     refuse ticket-worth-keeping
-  end on
 
 create the grey blanket aka blanket
   a thing, singular
@@ -363,7 +330,6 @@ create the Approach
   after the player entering, once
     change Mr Sallow to guarded
     phrase sallow-is-here
-  end after
 
 create the Master's Office
   a room
@@ -402,7 +368,6 @@ create the tall clock aka clock, case, longcase clock, clock case
 
   after the player opening
     phrase clock-opened when the brass wheel is in the tall clock
-  end after
 
 create the thumbprint aka grease, print
   a thing, singular, scenery
@@ -420,12 +385,10 @@ create the brass wheel aka brass gear, clock weight
   on the player putting the gear frame
     refuse when engine-turning: wheels-moving
     refuse when the big iron wheel is in the gear frame: no-room-for-small
-  end on
 
   after the player putting the gear frame
     phrase small-wheel-on when train-short
     phrase train-complete when train-right
-  end after
 
 create the Bridge Walk
   a room
@@ -485,15 +448,12 @@ create the great lever aka lever, handle, quadrant
     refuse when the trimming box's load is less than 100: lever-light
     refuse when the trimming box's load is more than 100: lever-heavy
     phrase lever-over
-  end on
 
   after the player pulling
     phrase leaf-already-up when ship-through
-  end after
 
   after the player pushing
     phrase leaf-already-down when wagon-through
-  end after
 
 create the river water aka river, tide, grey water
   a thing, singular of river waters, scenery
@@ -698,12 +658,10 @@ create the small iron wheel aka small wheel, iron gear
   on the player putting the gear frame
     refuse when engine-turning: wheels-moving
     refuse when the big iron wheel is in the gear frame: no-room-for-small
-  end on
 
   after the player putting the gear frame
     phrase small-wheel-on when train-short
     phrase train-complete when train-right
-  end after
 
 create the anvil
   a thing, singular, ballast, needed
@@ -735,25 +693,20 @@ create the new brass aka spare brass, shell, spare
   on the player inserting
     refuse when engine-turning: shaft-moving
     the player must have the spanner: needs-spanner
-  end on
 
   on the player taking
     refuse when bearing-mended: brass-bolted-in
-  end on
 
   after the player inserting the east bearing
     phrase bearing-repaired
-  end after
 
   after the player inserting the west bearing
     phrase old-brass-perfect
     move the new brass to the player
-  end after
 
   after the player inserting the middle bearing
     phrase old-brass-perfect
     move the new brass to the player
-  end after
 
 create the Boiler Room
   a room
@@ -776,7 +729,6 @@ create the boiler aka steam
     change the boiler to steaming
     change Edie Crank to trusting
     phrase steam-is-up
-  end when
 
   when raking expires
     change the boiler to idle
@@ -785,7 +737,6 @@ create the boiler aka steam
     move the shovelful of steam coal to the Coal Store when the shovelful of steam coal is in the firebox
     move the shovelful of slack to the Coal Store when the shovelful of slack is in the firebox
     phrase edie-rakes-out
-  end when
 
 define timer climb for the boiler
   ticking
@@ -794,12 +745,10 @@ define timer climb for the boiler
     The boiler begins to sing. The gauge reads thirty.
   trembling
     The pipes tremble. The gauge reads sixty, and climbing.
-end timer
 
 define timer raking for the boiler
   sulking
     The gauge goes nowhere useful. Edie Crank reaches for her rake.
-end timer
 
 create the pressure gauge aka gauge
   a thing, singular, scenery
@@ -819,8 +768,6 @@ create the pressure gauge aka gauge
         phrase gauge-smothered
       when foaming
         phrase gauge-foaming
-    end select
-  end on
 
 create the firebox aka fire, grate, firebox door
   a container, singular, scenery, light-source with the matches, starts unlit
@@ -845,7 +792,6 @@ create the firebox aka fire, grate, firebox door
     change the boiler to raising when charge-good
     restart the boiler's climb when charge-good
     restart the boiler's raking when not charge-good
-  end on
 
 create the feed tank aka tank
   a thing, singular, scenery, tank-like
@@ -902,17 +848,14 @@ create the steam valve aka valve
 
   on the player opening
     the boiler must be steaming: valve-no-steam
-  end on
 
   after the player opening
     play ambient engine-beat
     phrase engine-starts
-  end after
 
   after the player closing
     stop ambient
     phrase engine-stops
-  end after
 
 create the clockmaker's plate aka plate
   a thing, singular, scenery, readable
@@ -922,11 +865,9 @@ create the clockmaker's plate aka plate
 
   on the player reading
     phrase plate-text
-  end on
 
   on the player examining
     phrase plate-text
-  end on
 
 create the Gear Loft
   a room
@@ -960,7 +901,6 @@ create the gear frame aka frame, studs, stud
     phrase frame-short when train-short
     phrase frame-backward when train-backward
     phrase frame-right when train-right
-  end after
 
 create the big iron wheel aka big wheel, large wheel
   a thing, singular, needed
@@ -973,11 +913,9 @@ create the big iron wheel aka big wheel, large wheel
     refuse when engine-turning: wheels-moving
     refuse when train-short: no-room-for-big
     refuse when train-right: no-room-for-big
-  end on
 
   after the player putting the gear frame
     phrase big-wheel-on
-  end after
 
 create the hand crank aka crank
   a thing, singular, scenery
@@ -991,7 +929,6 @@ create the hand crank aka crank
     phrase crank-short when train-short
     phrase crank-backward when train-backward
     phrase crank-right when train-right
-  end on
 
 ## The underworks.
 
@@ -1015,7 +952,6 @@ create the balance needle aka needle, scale
     phrase needle-light with pounds = the trimming box's load when the trimming box's load is less than 100
     phrase needle-level when the trimming box's load is 100
     phrase needle-heavy when the trimming box's load is more than 100
-  end after
 
 create the Counterweight Pit
   a room, dark
@@ -1044,7 +980,6 @@ create the trimming box
     raise the trimming box's load by 40 when the iron block is in the trimming box
     raise the trimming box's load by 70 when the anvil is in the trimming box
     raise the trimming box's load by 30 when the kerbstone is in the trimming box
-  end on
 
 create the clean squares aka squares, rust
   a thing, plural of clean square, scenery
@@ -1114,7 +1049,6 @@ create the east bearing
 
   after the player listening
     play sound bearing-knock when could-have-heard and not bearing-mended
-  end after
 
   phrase bearing-sound:
     Through the stethoscope it knocks: a dull double knock, like a visitor who
@@ -1255,23 +1189,19 @@ create Mr Sallow aka sallow, master, bridge master
     say sallow-blames-weather to the player
     act sallow-goes-in
     move to the Master's Office
-  end goal
 
   on the player talking
     phrase sallow-stiff when Mr Sallow is stiff
     phrase sallow-waits when Mr Sallow is not stiff and Mr Sallow is not interrupted
-  end on
 
   on the player showing the scrap ticket
     refuse when Mr Sallow is stiff: sallow-stiff
     refuse when Mr Sallow is confessed: sallow-ticket-again
     change Mr Sallow to confessed
     phrase sallow-confesses
-  end on
 
   when sulk expires
     change Mr Sallow to guarded
-  end when
 
 define timer sulk for Mr Sallow
   first
@@ -1279,7 +1209,6 @@ define timer sulk for Mr Sallow
   third
   fourth
   fifth
-end timer
 
 define topics for Mr Sallow
   about "bridge", "leaf", "drawbridge":
@@ -1306,7 +1235,6 @@ define topics for Mr Sallow
   about "report":
     phrase sallow-report
     then asks the-report
-end topics
 
 define exchange the-report for Mr Sallow
   answer "truth", "what i find", "everything":
@@ -1317,7 +1245,6 @@ define exchange the-report for Mr Sallow
     phrase report-helped-after when Mr Sallow is confessed
   answer "old wheels", "bad brass", "nothing", "wheels":
     phrase report-wheels
-end exchange
 
 create Edie Crank aka edie, crank, stoker
   a person, proper, stubborn, hands-full
@@ -1333,12 +1260,10 @@ create Edie Crank aka edie, crank, stoker
   on the player talking
     phrase edie-hello when the boiler is not steaming
     phrase edie-boiler-up when the boiler is steaming
-  end on
 
   on the player showing the scrap ticket
     make Edie Crank know the-missing-iron, told, certain
     phrase edie-sees-ticket
-  end on
 
 define topics for Edie Crank
   about "boiler", "fire", "steam", "fuel", "coal", "water", "fuel and water":
@@ -1360,7 +1285,6 @@ define topics for Edie Crank
   about "iron", "pit", "counterweight", "missing iron":
     phrase edie-pit when not Edie Crank knows the-missing-iron
     phrase edie-sallow-angry when Edie Crank knows the-missing-iron
-end topics
 
 define exchange heard-or-guessed for Edie Crank
   answer "heard", "i heard it", "yes", "heard it":
@@ -1369,12 +1293,10 @@ define exchange heard-or-guessed for Edie Crank
     change Edie Crank to trusting when could-have-heard
   answer "guessing", "guess", "no", "i am guessing", "guessed":
     phrase edie-guess
-end exchange
 
 define initiative for Edie Crank
   on silence, when Edie Crank is trusting:
     phrase edie-silence
-end initiative
 
 create Mr Tarn aka tarn, mate, ship's mate
   a person, proper, hands-full
@@ -1389,13 +1311,11 @@ create Mr Tarn aka tarn, mate, ship's mate
 
   on the player talking
     phrase tarn-hails
-  end on
 
   on every turn while stuck
     raise Mr Tarn's waited by 1
     change Mr Tarn to short when Mr Tarn's waited is 50
     change Mr Tarn to furious when Mr Tarn's waited is 100
-  end on
 
 define topics for Mr Tarn
   about "bridge", "work", "progress", "repairs", "engine", "leaf":
@@ -1405,7 +1325,6 @@ define topics for Mr Tarn
     change Mr Tarn to patient
   about "ship", "saint elfrida", "patients", "sick", "tide":
     phrase tarn-ship
-end topics
 
 create Dr Penrose aka penrose, doctor
   a person, proper
@@ -1421,7 +1340,6 @@ create Dr Penrose aka penrose, doctor
 
   when Dr Penrose moves
     phrase penrose-arrives when Dr Penrose is here and Mr Sallow is here
-  end when
 
   goal ask-how-long, medium
     active when Mr Sallow is not unmet
@@ -1432,19 +1350,16 @@ create Dr Penrose aka penrose, doctor
     take the grey blanket
     move to the Causeway Road
     act penrose-tucks-in
-  end goal
 
   on the player talking
     phrase penrose-boy when the player has the stethoscope
     phrase penrose-bottle when not the player has the stethoscope
-  end on
 
   on the player giving the stone bottle
     the stone bottle must be hot: bottle-still-cold
     move the stone bottle to Dr Penrose
     move the stethoscope to the player
     phrase penrose-lends
-  end on
 
 create the stethoscope
   a thing, singular
@@ -1460,58 +1375,48 @@ define topics for Dr Penrose
     phrase penrose-steth-no when not the player has the stethoscope
   about "sallow", "mr sallow", "bridge":
     phrase penrose-sallow
-end topics
 
 override message going-too-dark
   It is pitch dark. {You} {take} each step by touch.
-end override
 
 define phrase shaft-spinning while engine-turning
   The shaft is spinning, and the noise is enormous.
-end phrase
 
 define phrase works-beat, cycling
   The engine beats on, steady as a clock.
 or
   You can feel the engine through the soles of your boots.
-end phrase
 
 define phrase tide-sounds, cycling
   The tide mutters among the piles.
 or
   A gull says something short about the weather.
-end phrase
 
 define phrase tarn-calls-patient, cycling
   A shout comes up from the river. "Ahoy, the bridge! Any news for us?"
 or
   "Take your time, but not all of it!" calls a voice from the ship below.
-end phrase
 
 define phrase tarn-calls-short, cycling
   "Bridge! We've sick people here, and the tide won't wait!" shouts the mate.
 or
   "Is anybody up there doing anything?" shouts the mate from the river.
-end phrase
 
 define phrase tarn-calls-furious, cycling
   "I'll take that bridge down with an axe!" roars the mate from the river.
 or
   A long roar comes up from the ship. Only some of it is words.
-end phrase
 
 define phrase edie-hello, stopping
   "You'll be the fitter," says Edie Crank. "The last one had cleaner hands and he
   was no use. Fire's out, tank's dry. Get me steam and we'll see."
 or
   "Steam first," says Edie. "Then ask me about my noises."
-end phrase
 
 define phrase edie-silence, cycling
   Edie tilts her head at the boiler. "Hear that? That's contented, that is."
 or
   Edie leans on her rake and listens. She seems to have forgotten you, kindly.
-end phrase
 
 define phrases en-US
   sallow-waits:
@@ -1895,4 +1800,3 @@ define phrases en-US
 
 before the game starts
   change the player to the fitter
-end before

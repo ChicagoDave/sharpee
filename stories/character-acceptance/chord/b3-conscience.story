@@ -41,7 +41,6 @@ create Alex
 
 define fact the ledger
   doctored, clean
-end fact
 
 create the Steward aka steward
   a person, stubborn
@@ -52,7 +51,6 @@ create the Steward aka steward
     active when the Steward is breaking
     seek the player
     act steward-blurts-confession
-  end goal
 
   A careful man with ink-stained cuffs.
 
@@ -64,7 +62,6 @@ define topics for the Steward
   about "the truth":
     phrase steward-cracks when the Steward is breaking
     phrase steward-deflects
-end topics
 
 ## The strained voice owns the neutral topic exactly while the burdened
 ## band holds — the same character-scoped phrasebook mechanics as the b1
@@ -73,31 +70,24 @@ end topics
 define phrasebook steward-strain while the Steward is burdened
   steward-weather:
     "Fine. It is fine." The steward's fingers worry at a cuff button. "Everything is fine."
-end phrasebook
 
 define phrasebook steward-even
   steward-weather:
     "Mild enough," the steward says.
-end phrasebook
 
 define phrase steward-denies, claims the ledger is clean
   "The books balance to the penny," the steward says.
-end phrase
 
 define phrase steward-cracks
   The steward's shoulders drop. "Stop. Stop asking. I doctored them
   myself, entry by entry."
-end phrase
 
 define phrase steward-deflects
   "The truth is whatever the books say," the steward says.
-end phrase
 
 define phrase steward-blurts-confession
   The steward hurries in, wild-eyed. "I cannot carry it any longer.
   The books are doctored — it was me, all of it."
-end phrase
 
 before the game starts
   change the player to Alex
-end before

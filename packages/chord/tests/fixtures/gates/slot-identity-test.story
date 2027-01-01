@@ -6,7 +6,6 @@ story
   story-version: 0.0.1
 
 define trait treasure
-end trait
 
 define condition the-sword: it is the sword
 
@@ -22,7 +21,6 @@ define action valuing
   select on the item
     when sword
       phrase valued
-  end select
 
   phrases en-US
     nope:
@@ -56,7 +54,6 @@ create the sword
 
   after the player valuing
     phrase gleams when the sword is the sword
-  end after
 
 define phrases en-US
   gleams:
@@ -71,4 +68,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

@@ -37,7 +37,6 @@ create the call button
 
   after the player pushing
     play sound depot-klaxon
-  end after
 
 create the loader robot
   a person, listener
@@ -46,7 +45,6 @@ create the loader robot
   after hearing the depot-klaxon
     move the mail sack to the Loading Dock
     phrase robot-fetches-sack
-  end after
 ```
 
 `hearing` takes no `on` form, since a sound cannot be refused after it was
@@ -84,7 +82,6 @@ create the handbell
 
   after the player taking
     play sound handbell-ring
-  end after
 
 create the sacristan
   a person, listener
@@ -94,7 +91,6 @@ create the sacristan
 
   after hearing the handbell-ring
     move the sacristan to the Nave
-  end after
 ```
 
 `audible` works on every form of exit. See
@@ -112,11 +108,9 @@ create the hound
 
   after hearing the handbell-ring
     phrase hound-pricks-up
-  end after
 
 define phrase hound-pricks-up
   Somewhere a dog barks once.
-end phrase
 ```
 
 A played sound grows fainter with each exit it goes through. It carries
@@ -134,11 +128,9 @@ create the sexton
 
   on every turn while the sexton can hear the handbell and one chance in 4
     phrase sexton-listens
-  end on
 
 define phrase sexton-listens
   The sexton tilts his head toward the nave.
-end phrase
 ```
 
 It is false for anyone who is not the player, a `listener` or a person with
@@ -160,7 +152,6 @@ other room. A sound may state either line, both, or neither.
 define sound depot-klaxon from "audio/klaxon.wav"
   heard: The klaxon blares, flat and enormous.
   heard from afar: A klaxon is sounding somewhere in the depot.
-end sound
 
 define sound latch-click from "audio/click.wav"
 ```
@@ -215,11 +206,9 @@ create Orrin
 
   after hearing vey-names-price
     make Orrin know the price, told
-  end after
 
 define phrase vey-names-price
   "Here is my price," says Vey.
-end phrase
 ```
 
 Someone who can see the speaker does not have to be a `listener`. Someone
@@ -260,7 +249,6 @@ create the primer plunger aka plunger
   after the player pushing
     play sound boiler-thump when client has sound
     phrase primer-thumps
-  end after
 ```
 
 | Statement | Effect |
@@ -287,7 +275,6 @@ create the Iron Gates
   after the player entering while the player has the deed
     play music dawn-theme when client has music
     win fernhill-saved
-  end after
 ```
 
 `client has sound`, `client has music`, and `client has images` are true
@@ -308,11 +295,9 @@ create the Grounds
 
   after the player entering
     play ambient night-wind when client has sound
-  end after
 
   after the player leaving
     stop ambient when client has sound
-  end after
 
 create the Gravel Drive
   a room

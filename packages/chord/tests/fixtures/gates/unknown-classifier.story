@@ -9,7 +9,6 @@ define trait treasure
   phrases en-US
     gleams:
       It gleams.
-end trait
 
 define action appraising
   grammar
@@ -46,4 +45,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

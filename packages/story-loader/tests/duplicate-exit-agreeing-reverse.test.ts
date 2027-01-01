@@ -41,7 +41,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('an explicit reverse that agrees with the inferred one', () => {

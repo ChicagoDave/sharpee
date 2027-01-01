@@ -30,7 +30,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -202,7 +201,6 @@ create the Maze
 
 define phrase maze-blocked
   No.
-end phrase
 
 create the Maze
   a region
@@ -214,7 +212,7 @@ ${line}
 `);
     const errs = errors(source);
     expect(errs.map((d) => d.code)).toEqual(['analysis.room-group-line']);
-    expect(errs[0].span.line).toBe(22);
+    expect(errs[0].span.line).toBe(21);
     expect(errs[0].message).toContain('in the Maze');
   });
 
@@ -223,13 +221,11 @@ ${line}
       errorCodes(groupStory('rooms Maze 1 to 2', `
     after the player entering
       phrase maze-hello
-    end after
 
     Twisty passages.
 
 define phrase maze-hello
   Hello.
-end phrase
 `)),
     ).toEqual(['analysis.room-group-line']);
   });

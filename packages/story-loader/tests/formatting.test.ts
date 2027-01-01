@@ -38,7 +38,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the plaque
   in the Hall
@@ -46,7 +45,6 @@ create the plaque
 
   on the player reading
     phrase verse
-  end on
 
 create the map
   in the Hall
@@ -54,13 +52,11 @@ create the map
 
   on the player reading
     phrase chart
-  end on
 
 define phrase chart, verbatim
       N
     W + E
       S
-end phrase
 
 define phrases en-US
   verse:

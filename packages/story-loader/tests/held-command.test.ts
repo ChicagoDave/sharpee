@@ -45,7 +45,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #318: a bare noun after a missing-object prompt completes the command', () => {

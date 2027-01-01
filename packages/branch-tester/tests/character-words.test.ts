@@ -36,7 +36,6 @@ define mood brooding like sad, but darker
 
 before the game starts
   change the player to Alex
-end before
 
 create the Parlor
   a room
@@ -78,11 +77,9 @@ create the lamp
 
   on the player pushing while Alice is not calm
     phrase pushed
-  end on
 
 define phrase pushed
   It rocks.
-end phrase
 `;
 
 const compiled = compile(SOURCE);
@@ -169,7 +166,7 @@ describe('a declared state keeps its word', () => {
       expect(card(`Bea is ${word}`)).toEqual({ matches: false, details: `the Bea is "angry", expected "${word}"` });
     }
     expect([story('bea', 'angry'), card('Bea is angry').matches]).toEqual([true, true]);
-    const claims = compileClaims(SOURCE, 'claims\n  needs rooms: the Parlor\n  needs things: Bea\n  needs verbs: push\n\n  claim c\n    Bea is calm\nend claims\n');
+    const claims = compileClaims(SOURCE, 'claims\n  needs rooms: the Parlor\n  needs things: Bea\n  needs verbs: push\n\n  claim c\n    Bea is calm\n');
     expect(claims.claims!.claims[0]).toMatchObject({ state: { entity: 'bea', value: 'calm' } });
   });
 });
@@ -220,7 +217,6 @@ describe.skipIf(!drawingRoom || !existsSync(drawingRoom))('a walk of the drawing
 
   claim William is held back
     William is interrupted
-end claims
 `);
     expect(claims.diagnostics).toEqual([]);
     const load = async (): Promise<ClaimsGame> => assembleGame(createStory(compile(source).ir, { seed: 42 }), { seed: 42 });

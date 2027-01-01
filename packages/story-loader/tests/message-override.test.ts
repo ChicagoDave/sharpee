@@ -16,7 +16,7 @@ import { WorldModel, ActorTrait } from '@sharpee/world-model';
 import { createStory } from '../src';
 
 function load(body: string) {
-  const source = `story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\n${body}\ncreate the Hall\n  a room\n\n  A hall.\n\ncreate Alex\n  a person\n  playable\n  starts in the Hall\n\n  You.\n\nbefore the game starts\n  change the player to Alex\nend before\n`;
+  const source = `story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\n${body}\ncreate the Hall\n  a room\n\n  A hall.\n\ncreate Alex\n  a person\n  playable\n  starts in the Hall\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`;
   const result = compile(source);
   expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
   const story = createStory(result.ir);
@@ -33,7 +33,7 @@ const resolve = (world: WorldModel, id: string) =>
 
 describe('override message resolves on the platform message id (ADR-255 D6)', () => {
   it('a flat override registers its text under the resolved dotted id', () => {
-    const { world } = load('override message taking-fixed-in-place\n  It will not budge.\nend override\n');
+    const { world } = load('override message taking-fixed-in-place\n  It will not budge.\n');
     const hit = resolve(world, 'if.action.taking.fixed_in_place');
     expect(hit).toBeDefined();
     expect(hit!.template).toContain('will not budge');
@@ -43,7 +43,7 @@ describe('override message resolves on the platform message id (ADR-255 D6)', ()
 
   it('a cycling override binds its variants, as templates, to `{variants}` (full parity — D1)', () => {
     const { world } = load(
-      'override message taking-fixed-in-place, cycling\n  It will not budge.\nor\n  You heave; it stays bolted.\nend override\n',
+      'override message taking-fixed-in-place, cycling\n  It will not budge.\nor\n  You heave; it stays bolted.\n',
     );
     const hit = resolve(world, 'if.action.taking.fixed_in_place')!;
     expect(hit.template).toBe('{variants}');
@@ -56,7 +56,7 @@ describe('override message resolves on the platform message id (ADR-255 D6)', ()
   });
 
   it('an un-overridden standard message has no evaluator (platform default wins)', () => {
-    const { world } = load('override message taking-fixed-in-place\n  It will not budge.\nend override\n');
+    const { world } = load('override message taking-fixed-in-place\n  It will not budge.\n');
     expect(resolve(world, 'if.action.dropping.dropped')).toBeUndefined();
   });
 

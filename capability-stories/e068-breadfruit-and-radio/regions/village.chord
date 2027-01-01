@@ -23,7 +23,6 @@ create the Wharf
   on the player listening
     phrase wharf-sounds
       Water slaps the piles. Somewhere out past the reef there is an engine, or there soon will be.
-  end on
 
 create the crane
   a thing, singular, scenery
@@ -48,7 +47,6 @@ create the receipt book aka receipts
 
   on the player examining
     phrase receipt-lines
-  end on
 
 create the Rest House Veranda
   a room
@@ -89,7 +87,6 @@ create the folder aka papers
 
   on the player examining
     phrase folder-look
-  end on
 
 create the Turtle Beach paper aka turtle paper
   a thing, singular, signed-paper
@@ -177,11 +174,9 @@ create the family book
 
   on the player examining
     phrase family-book-page
-  end on
 
   on the player taking
     refuse family-book-stays
-  end on
 
 create the Hill Path
   a room

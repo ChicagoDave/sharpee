@@ -53,7 +53,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define conversation the-bargain for Vey
   about "the page"
@@ -65,23 +64,18 @@ define conversation the-bargain for Vey
     phrase vey-lets-you-go
   conclusion:
     phrase vey-concluded
-end conversation
 
 define phrase vey-has-it
   ${BEAT_ONE}
-end phrase
 
 define phrase vey-names-price
   ${BEAT_TWO}
-end phrase
 
 define phrase vey-lets-you-go
   ${PARTING}
-end phrase
 
 define phrase vey-concluded
   ${CONCLUSION}
-end phrase
 `;
 
 const threadOf = (b: BootedTurns) =>

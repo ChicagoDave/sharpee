@@ -87,11 +87,9 @@ create the guidance selector aka selector, dial
 
   on the player setting to kepler
     refuse selector-kepler-last
-  end on
 
   after the player setting
     phrase selector-clicks
-  end after
 ```
 
 `selector-kepler-last` and `selector-clicks` are **phrases**: names for text
@@ -113,7 +111,6 @@ create the straw bale aka bale, twine
   on the player cutting
     change the straw bale to loose
     phrase twine-cut
-  end on
 ```
 
 A price is a setting too. `costs 3 credits` lets the player `buy`,
@@ -136,7 +133,6 @@ create the ration bar
 
   after the player buying
     phrase kiosk-vends
-  end after
 ```
 
 A thing can be fixed to another. `attached to the sorting machine`
@@ -194,7 +190,6 @@ create the sample jar
 
   after the player breaking
     phrase jar-spills
-  end after
 ```
 
 A trait can be conditional: `while` puts it under the control of a

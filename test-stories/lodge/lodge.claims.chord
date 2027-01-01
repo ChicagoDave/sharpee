@@ -48,4 +48,3 @@ claims
     needs rooms: the Porch, the Hall, the Pantry, the Vault
     needs things: the valve, the strongbox
     needs verbs: turn, open
-end claims

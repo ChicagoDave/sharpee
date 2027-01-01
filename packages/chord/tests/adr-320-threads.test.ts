@@ -28,7 +28,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create Will Kemp
   a person
@@ -82,7 +81,6 @@ const THREAD = `define conversation the-defection for Will Kemp, blocking
     phrase kemp-settles-it
       "Settled, then."
     change Will Kemp to sworn
-end conversation
 `;
 
 describe('define conversation — the full thread shape on the owner', () => {
@@ -117,7 +115,6 @@ describe('define conversation — the full thread shape on the owner', () => {
   conclusion:
     phrase kemp-hall-done
       "Enough of halls."
-end conversation
 `);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const hallId = result.ir.entities.find((e) => e.name === 'Hall')!.id;
@@ -133,7 +130,6 @@ end conversation
   conclusion:
     phrase kemp-word-done
       "That is all."
-end conversation
 `);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const thread = kemp(result).conversations![0];
@@ -150,7 +146,6 @@ end conversation
   conclusion:
     phrase burbage-settles
       "Done."
-end conversation
 `;
     const result = compiled(THREAD + '\n' + burbageThread);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -173,7 +168,6 @@ describe('define conversation — rejection legs', () => {
   conclusion:
     phrase b-key
       Y.
-end conversation
 `).some((d) => d.code === 'analysis.conversation-host')).toBe(true);
   });
 
@@ -182,13 +176,11 @@ end conversation
   conclusion:
     phrase a-key
       X.
-end conversation
 `).some((d) => d.code === 'parse.conversation-no-beat')).toBe(true);
     expect(errorsOf(`define conversation open-thread for Will Kemp
   beat:
     phrase a-key
       X.
-end conversation
 `).some((d) => d.code === 'parse.conversation-no-conclusion')).toBe(true);
   });
 
@@ -203,7 +195,6 @@ end conversation
   conclusion:
     phrase c-key
       Z.
-end conversation
 `).some((d) => d.code === 'parse.conversation-duplicate-row')).toBe(true);
     expect(errorsOf(`define conversation twice-parted for Will Kemp
   beat:
@@ -218,7 +209,6 @@ end conversation
   conclusion:
     phrase d-key
       W.
-end conversation
 `).some((d) => d.code === 'parse.conversation-duplicate-row')).toBe(true);
   });
 
@@ -230,7 +220,6 @@ end conversation
   conclusion:
     phrase b-key
       Y.
-end conversation
 `).some((d) => d.code === 'parse.conversation-strength')).toBe(true);
     expect(errorsOf(`define conversation odd-row for Will Kemp
   beat:
@@ -242,7 +231,6 @@ end conversation
   conclusion:
     phrase c-key
       Z.
-end conversation
 `).some((d) => d.code === 'parse.conversation-row')).toBe(true);
     expect(errorsOf(`define conversation bad-gate for Will Kemp
   beat, after days:
@@ -251,7 +239,6 @@ end conversation
   conclusion:
     phrase b-key
       Y.
-end conversation
 `).some((d) => d.code === 'parse.conversation-beat')).toBe(true);
   });
 
@@ -264,18 +251,16 @@ end conversation
   conclusion:
     phrase b-key
       Y.
-end conversation
 `).some((d) => d.code === 'parse.conversation-opens')).toBe(true);
     expect(errorsOf(`define conversation hollow-beat for Will Kemp
   beat:
   conclusion:
     phrase a-key
       X.
-end conversation
 `).some((d) => d.code === 'parse.conversation-body')).toBe(true);
   });
 
-  it('rejects a missing end conversation', () => {
+  it('rejects `end conversation`', () => {
     expect(errorsOf(`define conversation unclosed for Will Kemp
   beat:
     phrase a-key
@@ -283,7 +268,8 @@ end conversation
   conclusion:
     phrase b-key
       Y.
-`).some((d) => d.code === 'parse.conversation-end')).toBe(true);
+end conversation
+`).some((d) => d.code === 'parse.removed-end-line')).toBe(true);
   });
 });
 
@@ -293,7 +279,6 @@ describe('conversation-row statements — then asks wiring inside beats', () => 
   answer "yes":
     phrase kemp-pleased
       He beams.
-end exchange
 
 define conversation the-defection for Will Kemp
   beat:
@@ -303,7 +288,6 @@ define conversation the-defection for Will Kemp
   conclusion:
     phrase kemp-settles-it
       "Settled."
-end conversation
 `;
     const result = compiled(withExchange);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -316,7 +300,6 @@ end conversation
   answer "yes":
     phrase burbage-nods
       He nods.
-end exchange
 
 define conversation the-defection for Will Kemp
   beat:
@@ -326,7 +309,6 @@ define conversation the-defection for Will Kemp
   conclusion:
     phrase kemp-settles-it
       "Settled."
-end conversation
 `;
     expect(errorsOf(crossOwner).some((d) => d.code === 'analysis.then-target')).toBe(true);
   });
@@ -341,7 +323,6 @@ define topics for Richard Burbage
       "So the clown is settled."
     phrase burbage-before when the-defection is not concluded
       "Kemp is Kemp."
-end topics
 `);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const burbage = result.ir.entities.find((e) => e.name.toLowerCase().includes('burbage'))!;
@@ -357,7 +338,6 @@ end topics
   about "the rose":
     phrase kemp-rose when the-defection is concluded
       "The rose."
-end topics
 `).some((d) => d.code === 'analysis.unknown-conversation')).toBe(true);
   });
 
@@ -368,7 +348,6 @@ end topics
   about "the rose":
     phrase kemp-rose when Will Kemp is sworn
       "The rose."
-end topics
 `)).toEqual([]);
   });
 });

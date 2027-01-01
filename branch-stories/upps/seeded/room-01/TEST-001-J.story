@@ -8,7 +8,6 @@ story
 
 before the game starts
   change the player to Postman
-end before
 
 ## Room 1 — the depot, where the shift begins.
 

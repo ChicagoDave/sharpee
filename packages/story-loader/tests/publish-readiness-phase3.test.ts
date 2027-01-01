@@ -40,7 +40,6 @@ create the pear
   after the player taking
     phrase lift-quietly with ware = the pear when the Weaponsmith's Stall is calm
     phrase another-one with ware = the pear when the Weaponsmith's Stall is chaotic
-  end after
 
 create the drum
   a thing, singular
@@ -50,7 +49,6 @@ create the drum
 
   after the player taking
     change the Weaponsmith's Stall to chaotic
-  end after
 
 create the Lookout
   a room
@@ -59,11 +57,9 @@ create the Lookout
 
 define phrase lift-quietly
   You pocket {the ware} without a sound.
-end phrase
 
 define phrase another-one
   No one notices you picking up another {bare ware}.
-end phrase
 
 define action peering
   grammar
@@ -77,11 +73,9 @@ define action peering
 
 define phrase peer-where
   Not that way.
-end phrase
 
 define phrase peered-generic
   You peer off {the direction}.
-end phrase
 
 create Jack
   a person
@@ -92,7 +86,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('Phase 3 on the real path', () => {

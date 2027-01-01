@@ -47,21 +47,21 @@ import { runValidatePhase, runExecutePhase, runReportPhase } from '@sharpee/stdl
 import { putToActors } from './helpers/perceive';
 
 const PHRASES =
-  'define phrase weather-line\n  "Rain again."\nend phrase\n' +
-  'define phrase weather-after\n  "Fine weather now."\nend phrase\n' +
-  'define phrase eels-line\n  "Scandalous, and I will not be drawn on it."\nend phrase\n' +
-  'define phrase beat-one\n  "First, the lease."\nend phrase\n' +
-  'define phrase beat-two\n  "Then, the timbers."\nend phrase\n' +
-  'define phrase parting-line\n  "Hold that thought."\nend phrase\n' +
-  'define phrase resuming-line\n  "As I was saying."\nend phrase\n' +
-  'define phrase refusing-line\n  "Answer me first."\nend phrase\n' +
-  'define phrase conclusion-line\n  "So it is settled."\nend phrase\n';
+  'define phrase weather-line\n  "Rain again."\n' +
+  'define phrase weather-after\n  "Fine weather now."\n' +
+  'define phrase eels-line\n  "Scandalous, and I will not be drawn on it."\n' +
+  'define phrase beat-one\n  "First, the lease."\n' +
+  'define phrase beat-two\n  "Then, the timbers."\n' +
+  'define phrase parting-line\n  "Hold that thought."\n' +
+  'define phrase resuming-line\n  "As I was saying."\n' +
+  'define phrase refusing-line\n  "Answer me first."\n' +
+  'define phrase conclusion-line\n  "So it is settled."\n';
 
 function storySource(thread: string, extra = ''): string {
   return (
     'story\n  title: T\n  authors:\n    N\n  id: phase104\n  story-version: 0.0.1\n\n' +
     'create the Hall\n  a room\n\n  A hall.\n\n' +
-    'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+    'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
     'create Kemp\n  a person, proper\n  in the Hall\n  mood cheerful\n  spreads nothing\n\n  The clown.\n\n' +
     'define topics for Kemp\n' +
     '  about "the weather":\n' +
@@ -69,7 +69,6 @@ function storySource(thread: string, extra = ''): string {
     '    phrase weather-line\n' +
     '  about "the price of eels":\n' +
     '    phrase eels-line\n' +
-    'end topics\n\n' +
     thread +
     '\n' +
     extra +
@@ -96,8 +95,7 @@ function threadBlock(opts: { strength?: string; opensWhen?: string; beatTwoWhen?
     '  conclusion:\n' +
     (opts.gatedConclusion
       ? '    phrase conclusion-line when Kemp is cheerful\n    phrase parting-line\n'
-      : '    phrase conclusion-line\n') +
-    'end conversation\n'
+      : '    phrase conclusion-line\n')
   );
 }
 
@@ -441,8 +439,8 @@ describe("AC14 — the owner's own floor turns (the tick path)", () => {
     const l = load(
       storySource(
         threadBlock({ opensWhen: 'Kemp is cheerful', beatOneExtra: 'then asks the-offer' }),
-        'define exchange the-offer for Kemp\n  answer "aye":\n    phrase offer-aye\nend exchange\n\n' +
-          'define phrase offer-aye\n  "Good."\nend phrase\n',
+        'define exchange the-offer for Kemp\n  answer "aye":\n    phrase offer-aye\n\n' +
+          'define phrase offer-aye\n  "Good."\n',
       ),
     );
 
@@ -569,15 +567,14 @@ describe('AC14 — continuation prompts (Phase 10.5: the targetless advance)', (
       storySource(
         threadBlock(),
         'create Wat\n  a person, proper\n  in the Hall\n  mood calm\n  spreads nothing\n\n  The bookkeeper.\n\n' +
-          'define topics for Wat\n  about "the dice":\n    phrase dice-line\nend topics\n\n' +
+          'define topics for Wat\n  about "the dice":\n    phrase dice-line\n\n' +
           'define conversation the-wager for Wat\n' +
           '  about "the dice"\n' +
           '  beat:\n    phrase wager-one\n' +
           '  conclusion:\n    phrase wager-done\n' +
-          'end conversation\n\n' +
-          'define phrase dice-line\n  "Loaded, every pair."\nend phrase\n' +
-          'define phrase wager-one\n  "About that wager."\nend phrase\n' +
-          'define phrase wager-done\n  "Paid in full."\nend phrase\n',
+          'define phrase dice-line\n  "Loaded, every pair."\n' +
+          'define phrase wager-one\n  "About that wager."\n' +
+          'define phrase wager-done\n  "Paid in full."\n',
       ),
     );
     const watThread = () =>
@@ -606,8 +603,8 @@ describe('AC14 — continuation prompts (Phase 10.5: the targetless advance)', (
     const l = load(
       storySource(
         threadBlock({ beatOneExtra: 'then asks the-offer' }),
-        'define exchange the-offer for Kemp\n  answer "aye":\n    phrase offer-aye\nend exchange\n\n' +
-          'define phrase offer-aye\n  "Good."\nend phrase\n',
+        'define exchange the-offer for Kemp\n  answer "aye":\n    phrase offer-aye\n\n' +
+          'define phrase offer-aye\n  "Good."\n',
       ),
     );
     ask(l, 'the rose');
@@ -626,8 +623,8 @@ describe('AC14 — precedence: an open exchange holds the thread (innermost wins
     const l = load(
       storySource(
         threadBlock({ beatOneExtra: 'then asks the-offer' }),
-        'define exchange the-offer for Kemp\n  answer "aye":\n    phrase offer-aye\nend exchange\n\n' +
-          'define phrase offer-aye\n  "Good."\nend phrase\n',
+        'define exchange the-offer for Kemp\n  answer "aye":\n    phrase offer-aye\n\n' +
+          'define phrase offer-aye\n  "Good."\n',
       ),
     );
 

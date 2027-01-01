@@ -6,8 +6,6 @@ define trait needed
   after the player giving
     move it to the player
     phrase handed-back
-  end after
-end trait
 
 create the Working Station
   a region
@@ -131,16 +129,12 @@ create the signal handle aka handle, brass handle, handle fifty-one, handle 51, 
       when danger
         change the signal handle to clear
         phrase handle-to-clear
-    end select
-  end on
 
   after the player setting to danger
     phrase handle-to-danger
-  end after
 
   after the player setting to clear
     phrase handle-to-clear
-  end after
 
 create the Lamp Room
   a room
@@ -163,7 +157,6 @@ create the charged battery
 
   on the player taking
     refuse when the charged battery is in the handlamp: battery-stays
-  end on
 
 create the lamp counter aka counter
   a supporter, singular, scenery
@@ -190,11 +183,9 @@ create the handlamp aka lamp, torch, hand lamp
 
   on the player dropping, throwing
     refuse keep-your-lamp
-  end on
 
   on the player emptying
     refuse when the charged battery is in the handlamp: battery-stays
-  end on
 
 create the flat battery aka dead battery
   a thing, singular

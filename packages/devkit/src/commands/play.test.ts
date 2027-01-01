@@ -38,7 +38,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 let projectDir: string;
@@ -105,7 +104,6 @@ create the note
 
   on the player reading
     lose
-  end on
 
 create Alex
   a person
@@ -116,7 +114,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('sharpee play: the opening and the ending (GH #704)', () => {
@@ -197,7 +194,7 @@ describe('sharpee play: the opening and the ending (GH #704)', () => {
   it("says it in the story's own words when the story overrides the line (ADR-422 D7)", async () => {
     const dir = mkdtempSync(join(tmpdir(), 'devkit-play-ended-'));
     try {
-      writeFileSync(join(dir, 'short-night.story'), `${OPENING_STORY}\noverride message prompt-ended\n  The night is over.\nend override\n`);
+      writeFileSync(join(dir, 'short-night.story'), `${OPENING_STORY}\noverride message prompt-ended\n  The night is over.\n`);
       const out = await play(['read note\n', 'look\n'], dir);
 
       expect(out.split('The night is over.').length - 1).toBe(2);
@@ -235,7 +232,7 @@ describe('sharpee play: the opening and the ending (GH #704)', () => {
 
   it('shows the story\'s prompts in a terminal, each text in its turn, and keeps the ended line for a refused command', async () => {
     const shown = await playInTerminal(
-      '\noverride message prompt, cycling\n  One?\nor\n  Two?\nend override\n\noverride message prompt-ended, cycling\n  Over one.\nor\n  Over two.\nend override\n',
+      '\noverride message prompt, cycling\n  One?\nor\n  Two?\n\noverride message prompt-ended, cycling\n  Over one.\nor\n  Over two.\n',
     );
     expect(shown.match(/One\? |Two\? |Over one\. |Over two\. /g)).toEqual(['One? ', 'Two? ', 'Over one. ', 'Over one. ']);
     expect(shown).not.toContain('\n> ');
@@ -248,7 +245,7 @@ describe("sharpee play: the opening in the story's order", () => {
     reorderedDir = mkdtempSync(join(tmpdir(), 'devkit-play-reordered-'));
     writeFileSync(
       join(reorderedDir, 'short-night.story'),
-      `${OPENING_STORY}\nwhen the game starts\n  show-prologue\n  do-first-look\n  show-banner\nend when\n`,
+      `${OPENING_STORY}\nwhen the game starts\n  show-prologue\n  do-first-look\n  show-banner\n`,
     );
   });
   afterAll(() => rmSync(reorderedDir, { recursive: true, force: true }));

@@ -74,4 +74,3 @@ create the direction signs aka signs, arrow signs
 
 before the game starts
   change the player to Alex
-end before

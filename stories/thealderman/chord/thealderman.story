@@ -100,7 +100,6 @@ define mood fearful like anxious, but darker
 define temperament professional
   duty over fear
   duty over desire
-end temperament
 
 ## --------------------------------------------------------------------- facts
 ## The fixed solution and the suspects' deniable secrets (ADR-310 D14).
@@ -109,19 +108,15 @@ end temperament
 
 define fact the killer
   Ross Bielack, Viola Wainright, John Barber, Catherine Shelby, Jack Margolin, Chelsea Sumner, nobody
-end fact
 
 define fact the whereabouts
   theatre, ballroom
-end fact
 
 define fact the debts
   paid, owed
-end fact
 
 define fact the solvency
   sound, ruined
-end fact
 
 ## --------------------------------------------------------------------- rooms
 
@@ -265,7 +260,6 @@ create Ross Bielack aka ross, ballplayer
     makes threat wary
     phrase ross-intimidates on witnessed
     phrase ross-intimidation-resisted on resisted
-  end influence
 
   A broad-shouldered man in his late twenties with calloused hands and an uneasy smile. He smells faintly of whiskey.
 
@@ -284,7 +278,6 @@ define topics for Ross Bielack
     phrase ross-alibi-bar
   about "jack", "jack margolin", "margolin":
     phrase ross-jack-opinion
-end topics
 
 ## ---------------------------------------------------------- Viola Wainright
 
@@ -338,7 +331,6 @@ define topics for Viola Wainright
     phrase viola-confesses when Viola Wainright is breaking
     phrase viola-stands-by-it when Viola Wainright is confessed and Viola Wainright is not breaking
     phrase viola-truth-deflect
-end topics
 
 ## -------------------------------------------------------------- John Barber
 
@@ -362,14 +354,12 @@ create John Barber aka john, enforcer
     active when John Barber is not calm
     move to Room Three-Oh-Two
     act john-searches-room
-  end goal
 
   influence menace, passive, room
     makes mood nervous
     makes threat wary
     phrase john-menace-noticed on witnessed
     phrase john-menace-lifted on expired
-  end influence
 
   A lean man in a perfectly tailored suit. He watches everything with flat, appraising eyes.
 
@@ -385,7 +375,6 @@ define topics for John Barber
     phrase john-alibi-docks
   about "jack", "jack margolin", "margolin":
     phrase john-jack-flat
-end topics
 
 ## --------------------------------------------------------- Catherine Shelby
 
@@ -436,7 +425,6 @@ define topics for Catherine Shelby
     phrase catherine-alibi-restaurant
   about "the guests", "the hotel":
     phrase catherine-guests-gossip
-end topics
 
 ## ------------------------------------------------------------ Jack Margolin
 
@@ -461,7 +449,6 @@ create Jack Margolin aka jack, mogul
     makes mood nervous
     phrase jack-bullies on witnessed
     phrase jack-bullying-resisted on resisted
-  end influence
 
   A heavyset man with a red face and a diamond stickpin. He fills every room he enters with sheer volume.
 
@@ -476,7 +463,6 @@ define topics for Jack Margolin
     phrase jack-hotel-brags
   about "the alibi", "room service", "last night":
     phrase jack-alibi-room-service
-end topics
 
 ## ----------------------------------------------------------- Chelsea Sumner
 
@@ -500,7 +486,6 @@ create Chelsea Sumner aka chelsea, cigarette girl
   goal seek-truth, high
     seek Catherine Shelby in the Restaurant
     say chelsea-asks-catherine to Catherine Shelby
-  end goal
 
   resists bullying
 
@@ -519,7 +504,6 @@ define topics for Chelsea Sumner
     phrase chelsea-alibi-rounds
   about "catherine", "catherine shelby":
     phrase chelsea-catherine-warm
-end topics
 
 ## ---------------------------------------------------------- the accusation
 
@@ -567,88 +551,69 @@ define trait accusable
         raise accusations by 1
         phrase accuse-chelsea-wrong
         lose case-collapsed when accusations is at least 3
-    end select
-  end on
-end trait
 
 
 ## -------------------------------------------------------------- NPC phrases
 
 define phrase ross-intimidates
   Ross squares his shoulders.
-end phrase
 
 define phrase ross-intimidation-resisted
   The look slides right off.
-end phrase
 
 define phrase john-searches-room
   Papers rustle somewhere above.
-end phrase
 
 define phrase john-menace-noticed
   The room gets quieter around John Barber.
-end phrase
 
 define phrase john-menace-lifted
   The weight of John Barber's attention lifts as you go.
-end phrase
 
 define phrase jack-bullies
   Jack leans in, too close.
-end phrase
 
 define phrase jack-bullying-resisted
   The bluster breaks like a wave.
-end phrase
 
 define phrase chelsea-asks-catherine
   Chelsea leans toward Catherine, voice low.
-end phrase
 
 ## ------------------------------------------------------ conversation: Ross
 
 define phrase ross-stephanie-angry
   Ross slams his glass down. "Don't. Don't you put her name in your
   mouth like a question."
-end phrase
 
 define phrase ross-stephanie-sad
   Ross turns his glass in slow circles. "She was the only one in this
   hotel who never wanted a thing from me. Now ask me who I think that
   leaves."
-end phrase
 
 define phrase ross-relationship-admits
   "We weren't a secret, whatever the papers would've made of it. I loved
   her. There. Write it in your little book."
-end phrase
 
 define phrase ross-relationship-deflect
   "A gentleman doesn't discuss a lady." He says it like a line he
   practiced in a mirror.
-end phrase
 
 define phrase ross-gambling-truth, claims the debts is owed
   He drops his voice. "Fine. I owe — owed — her money. Cards. She
   bankrolled my whole career and I paid her back in losses. That's the
   truth, and it's ugly enough without a murder on top."
-end phrase
 
 define phrase ross-gambling-denies, claims the debts is paid
   "Debts?" He laughs too fast. "Paid. Every cent, months ago. Whoever
   told you different is selling something."
-end phrase
 
 define phrase ross-alibi-bar
   "I was on this stool from seven until they found her. Catherine kept
   the whiskey coming. Ask her."
-end phrase
 
 define phrase ross-jack-opinion
   "Margolin?" Ross spits the name. "Man would sell his own mother a
   leaky roof. Stephanie had his deed, you know. Had him by the throat."
-end phrase
 
 ## ----------------------------------------------------- conversation: Viola
 
@@ -656,35 +621,29 @@ define phrase viola-stephanie-fond
   Viola's eyes shine, precisely as much as grief requires. "Stephanie
   was a great woman. The city is smaller tonight." It is a beautiful
   performance.
-end phrase
 
 define phrase viola-family-denies
   "Family? Stephanie had none — that was half her tragedy." A small,
   perfect smile. "We were friendly strangers, she and I."
-end phrase
 
 define phrase viola-alibi-rehearsal, claims the whereabouts is theatre
   "I was at McVicker's until ten — the director kept us late on the
   second act. I came back and the hotel was already full of policemen."
   She smooths her glove, unhurried.
-end phrase
 
 define phrase viola-inheritance-cool
   "Inheritance is a subject for relatives and vultures, detective. I am
   told I am neither." The word RELATIVES sits oddly in her mouth.
-end phrase
 
 define phrase viola-program-caught
   You hold up the program: rehearsal, eight until NINE. Viola looks at
   it for a long moment, and something behind the poise goes very still.
   "Printers," she says lightly, "make mistakes." Her hands do not.
-end phrase
 
 define phrase viola-killer-denies, claims the killer is nobody
   "The killer?" She shakes her head slowly. "Detective, look around
   you. Grief, debt, secrets — but murder? I don't believe any soul in
   this hotel had it in them. Some accident. Some stranger."
-end phrase
 
 define phrase viola-confesses, claims the whereabouts is ballroom
   The poise cracks — all at once, like ice on a pond. "The ballroom.
@@ -693,12 +652,10 @@ define phrase viola-confesses, claims the whereabouts is ballroom
   my hands before I knew it had left the curtain." She looks at her
   hands as if they belonged to the costume. "I carried her upstairs.
   I made it neat. It's what I do — I stage things."
-end phrase
 
 define phrase viola-truth-deflect
   "The truth is a role like any other, detective. Everyone here is
   playing it a little differently." She smiles, and it almost holds.
-end phrase
 
 ## Post-confession voice (seam 6): once `confessed` holds, these rows
 ## select ahead of the lies. None carries a claims tag — they assert
@@ -709,24 +666,20 @@ define phrase viola-stands-by-it
   "I said it once, and it cost me everything I had saved up to say it."
   Her voice is level, empty of theatre. "The ballroom. The cord. I will
   not take it back."
-end phrase
 
 define phrase viola-alibi-dropped
   "The theatre let us out at nine. You hold the program; I have no use
   for the lie now." She looks at her gloves without putting them on.
-end phrase
 
 define phrase viola-killer-confessed
   "You already know who, detective. I told you what happened in the
   ballroom — don't ask me to say the word as well. It will be said in a
   courtroom soon enough."
-end phrase
 
 define phrase viola-family-owns
   "Half-sisters. Same father, different luck — the family money never
   learned my name." A small, tired shrug. "That was the last thing I
   had left to keep, and I find I don't want it."
-end phrase
 
 ## ------------------------------------------------------ conversation: John
 
@@ -735,22 +688,18 @@ define phrase john-business-reveal
   "Stephanie financed my operations. I collected what she was owed and
   kept certain hands off her investments. She trusted me with that.
   Remember I did not give it up easily."
-end phrase
 
 define phrase john-stephanie-respect
   "Miss Bordeau was serious about her affairs. I respect serious
   people." He offers nothing else.
-end phrase
 
 define phrase john-alibi-docks
   "I left before ten. Business at the docks." He does not elaborate.
   Men like Barber never do.
-end phrase
 
 define phrase john-jack-flat
   "Margolin is loud. Loud men owe money." He straightens a cuff. "That
   is arithmetic, not gossip."
-end phrase
 
 ## ------------------------------------------------- conversation: Catherine
 
@@ -760,60 +709,50 @@ define phrase catherine-viola-secret-reveal
   half-sister. Same father. The family money went one way, and it did
   not go toward Viola." She looks at the door. "I promised. Remember
   that I promised."
-end phrase
 
 define phrase catherine-viola-guarded
   Something crosses Catherine's face and is gone. "Miss Wainright stays
   here often. She and Stephanie were... acquainted." The pause is a
   door closing.
-end phrase
 
 define phrase catherine-stephanie-grief
   "Thirty years I knew her. Thirty years." Catherine folds a napkin
   that was already folded. "Whoever did this ate her food and drank
   her wine. You find them, detective."
-end phrase
 
 define phrase catherine-will-executor
   "I'm the executor, yes — Stephanie's choice, not mine. The estate is
   substantial and the will is old. Older than some of the people who'd
   like to be in it."
-end phrase
 
 define phrase catherine-ross-alibi
   "Ross was at the bar all evening; I served him myself." A beat. "I
   stepped away perhaps twenty minutes, closing the restaurant. But he
   was there when I left and there when I came back, deeper in the same
   glass."
-end phrase
 
 define phrase catherine-chelsea-protective
   Catherine's voice cools five degrees. "Chelsea is a good girl doing
   honest work, and whatever you're implying, detective, you may take it
   up with me instead."
-end phrase
 
 define phrase catherine-jack-debts
   "Margolin owes — owed — Stephanie more than the hotel's worth. She
   held the deed to his precious block. He's been sweating through his
   collars for a month."
-end phrase
 
 define phrase catherine-john-suspects
   "Mr. Barber and Stephanie had dealings I was not part of. He is
   politer than his reputation. That is all I will swear to."
-end phrase
 
 define phrase catherine-alibi-restaurant
   "I was here, closing up. Chelsea can tell you — she was through on
   her rounds." She says it easily, a woman with nothing to count.
-end phrase
 
 define phrase catherine-guests-gossip
   Catherine leans in, dropping her voice into the register reserved for
   the best gossip. "Ask me about anyone in this hotel, detective.
   Thirty years, and I have watched every one of them."
-end phrase
 
 ## ------------------------------------------------------ conversation: Jack
 
@@ -822,29 +761,24 @@ define phrase jack-property-broke, claims the solvency is ruined
   deed. The debt comes due this quarter and I am RUINED, detective,
   ruined — and now she's dead and it looks like a motive, and that's
   exactly why I'd never have touched her!"
-end phrase
 
 define phrase jack-property-denies, claims the solvency is sound
   "My finances are SOUND." He says it loudly enough for the whole floor.
   "Margolin properties are the bedrock of this neighborhood. Bedrock!"
-end phrase
 
 define phrase jack-stephanie-bluster
   "Tragic. Tragic! A great loss for the city." He mops his neck with a
   silk handkerchief. "We had business, sure. Everyone had business with
   Stephanie Bordeau."
-end phrase
 
 define phrase jack-hotel-brags
   "Finest block I own — I mean, finest block in the ward." The slip
   hangs in the air a moment too long before he talks over it.
-end phrase
 
 define phrase jack-alibi-room-service
   "In my suite all night. Rang for room service at nine — steak, rare.
   Check with the kitchen, they stamp the tickets." On this one point he
   sounds genuinely unworried.
-end phrase
 
 ## --------------------------------------------------- conversation: Chelsea
 
@@ -853,35 +787,29 @@ define phrase chelsea-locket-admits
   Inside, a photograph: a young woman with Stephanie's unmistakable
   eyes. "My mother gave me up when I was born. I came here because —
   because I think it was HER, detective. And now I'll never get to ask."
-end phrase
 
 define phrase chelsea-locket-clutch
   Chelsea's hand closes over something at her collar. "It's just a
   locket. It was my mother's." She won't meet your eyes, but she won't
   lie to them either.
-end phrase
 
 define phrase chelsea-mother-evades
   "I never knew my mother." The tray trembles, just barely. "Is there
   anything else? I have my rounds."
-end phrase
 
 define phrase chelsea-stephanie-grief
   "Miss Bordeau was kind to me. Kinder than she had to be." Her eyes
   fill. "I keep thinking I should have said something to her, while
   there was time. There was something I wanted to ask her."
-end phrase
 
 define phrase chelsea-alibi-rounds
   "I was on the ground floor all evening — foyer, bar, restaurant,
   around and around. People saw me everywhere." She counts the rooms on
   her fingers, earnest as arithmetic.
-end phrase
 
 define phrase chelsea-catherine-warm
   "Catherine looks out for me. She's the only one here who does." A
   small, real smile. "Whatever she told you, you can believe it."
-end phrase
 
 ## ---------------------------------------------------------- ending phrases
 
@@ -892,45 +820,37 @@ define phrase viola-guilty
   draws off her gloves, finger by finger. "Our father owed us both a
   life, detective. I only collected mine late." The police take her at
   the foyer doors, and the Alderman Hotel breathes again.
-end phrase
 
 define phrase case-collapsed
   Three accusations, three denials, and the ward has run out of
   patience. By morning the case belongs to a downtown man with a
   cigar, and the Alderman Hotel keeps its secret. Whoever killed
   Stephanie Bordeau walks out through the foyer like any other guest.
-end phrase
 
 define phrase accuse-ross-wrong
   Ross comes off the stool with his fists balled. "I LOVED her!" It
   takes two porters to sit him back down, and the whole bar has heard
   the accusation fail.
-end phrase
 
 define phrase accuse-john-wrong
   John Barber looks at you the way a ledger looks at a smudge. "No,
   detective. And you have just spent one of your chances on a man who
   collects debts, not lives."
-end phrase
 
 define phrase accuse-catherine-wrong
   Catherine goes white, then very quiet. "Thirty years her friend."
   The words land harder than shouting. Around you, the staff's faces
   close like shutters.
-end phrase
 
 define phrase accuse-jack-wrong
   Jack bellows loudly enough to rattle the glassware, threatens three
   separate lawsuits, and demands a telegram be sent to his lawyer, his
   alderman, and his mother. The room-service ticket, stamped nine
   o'clock, does the actual arguing.
-end phrase
 
 define phrase accuse-chelsea-wrong
   Chelsea drops her tray. In the ringing silence that follows, half the
   foyer saw her face — and no one who saw it believes she did it.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

@@ -31,7 +31,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -87,7 +86,7 @@ describe('`use scoring` rank ladder (ADR-261 D2)', () => {
       '\n' +
       '  A lawn.\n' +
       '\n' +
-      'create Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\nend before\n' +
+      'create Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\n' +
       '  starts in the Lawn\n' +
       '\n' +
       '  You.\n'

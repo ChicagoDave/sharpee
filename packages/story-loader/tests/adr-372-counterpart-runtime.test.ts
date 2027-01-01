@@ -27,7 +27,6 @@ const SOURCE = `story
 
 before the game starts
   change the player to Courier
-end before
 
 create the Market Row
   a room
@@ -50,7 +49,6 @@ create the brass gong
 
   on the player throwing the dust ball
     change the brass gong to ringing
-  end on
 
 create the dome glass
   a thing, singular, scenery
@@ -67,7 +65,6 @@ create the dust ball aka ball
 
   on the player throwing at the dome glass
     change the dome glass to chipped
-  end on
 
 create the old boot aka boot
   a thing, singular

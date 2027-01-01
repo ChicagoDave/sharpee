@@ -182,7 +182,6 @@ create the crate
   after the player taking
     change the crate to opened
     phrase crate-taken
-  end after
 
 create Alex
   a person, proper
@@ -193,12 +192,9 @@ define trait stowable
   on the player stowing
     change it to stowed
     phrase crate-stowed
-  end on
   on the player fetching
     change it to fetched
     phrase crate-fetched
-  end on
-end trait
 
 define action stowing
   grammar
@@ -222,17 +218,13 @@ define action fetching
 
 define phrase crate-stowed
   Stowed.
-end phrase
 define phrase crate-fetched
   Fetched.
-end phrase
 define phrase crate-taken
   The lid comes off.
-end phrase
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('REAL-PATH — rows that save or restore on the shared derived game', () => {

@@ -23,10 +23,7 @@ define trait skittish
     refuse when no stray-treasure: all-clear
     each hungry-neighbor
       change the match to spooked
-    end each
     phrase scatter
-  end on
-end trait
 
 define action tallying
   grammar
@@ -41,7 +38,6 @@ define action tallying
 
   each stray-treasure
     move the match to the Trophy Barn
-  end each
   phrase tally-note when any stray-treasure
 
 create the Trophy Barn
@@ -67,9 +63,6 @@ create the pygmy goat
       phrase hungry-note when the match is hungry
       each stray-treasure
         move the match to the Trophy Barn
-      end each
-    end each
-  end after
 
 define sequence closing sweep
   at turn 3
@@ -77,8 +70,6 @@ define sequence closing sweep
     phrase guard-note when no smoking sign is spooked
     each hungry-neighbor
       change the match to content
-    end each
-end sequence
 
 define phrases en-US
   sealed-up:
@@ -94,7 +85,5 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before
 
 define trait treasure
-end trait

@@ -9,13 +9,10 @@ story
   states: running, halted
   on every turn while beside-the-line and the eastbound rail's traffic is rumbling
     phrase a-train-somewhere
-  end on
   on every turn while beside-the-line and the eastbound rail's traffic is singing
     phrase a-train-somewhere
-  end on
   on every turn while beside-the-line and the eastbound rail's traffic is roaring
     phrase a-train-goes-through
-  end on
   prologue:
     It is ten past one in the morning, and the last trains are carrying ballast instead of people.
     Somewhere between Cordwain Road and Harbour Cross every driver on the line takes his hand
@@ -44,4 +41,3 @@ create Ines Tollary aka Ines, Tollary
 before the game starts
   change the player to Ines Tollary
   start the eastbound rail's traffic
-end before

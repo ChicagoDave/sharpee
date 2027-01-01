@@ -10,14 +10,10 @@
  * asserts one, because inheriting the fork's room printed `Alley` against
  * branches that walk away from Alley.
  *
- * Both are compensation for the document's shape. If secret-letter's tree is
- * ever prefix-factored so siblings differ at command 1, the naming rule
- * becomes unnecessary and these tests should go with it.
+ * Both are compensation for the document's shape.
  *
- * The last describe runs against the real secret-letter document. It checks
- * the outline against an independent walk of that tree, not fixed counts:
- * the tree grows as the author records (61 lines when ADR-353 quoted its
- * numbers, 106 by 2026-09-29).
+ * One describe runs against the trees of two whole stories. It checks the
+ * outline against an independent walk of each tree, not fixed counts.
  */
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -214,20 +210,27 @@ describe('outlineOf — destinations', () => {
   });
 });
 
-describe('outlineOf against the real secret-letter tree', () => {
-  // Read-only: the real tree's files are read, never written.
-  const directory = resolve(__dirname, '../../../../../branch-stories/secret-letter/secret-letter.tests');
+/** A whole story's tree, by its directory from the repository root. Read-only: the files are never written. */
+function treeOf(path: string): TreeDocument {
+  const directory = resolve(__dirname, '../../../../..', path);
   const files: TreeFiles = {};
   for (const name of readdirSync(directory)) {
     if (!name.startsWith('.')) files[name] = readFileSync(resolve(directory, name), 'utf8');
   }
   const read = assembleTree(files);
-  if (read.status !== 'ok') {
-    // Not a soft skip: these criteria exist to hold the real tree's numbers,
-    // and a tree that will not parse falsifies them rather than excusing them.
-    throw new Error(`secret-letter.tests/ did not read: ${read.status} — ${read.message}`);
-  }
-  const document = read.document;
+  // Not a soft skip: these criteria exist to hold a whole tree, and one that
+  // will not parse falsifies them rather than excusing them.
+  if (read.status !== 'ok') throw new Error(`${path} did not read: ${read.status} — ${read.message}`);
+  return read.document;
+}
+
+// Two trees, because no one tree has every shape: the first has a fork inside
+// a fork, the second has a line that asserts where it ends.
+describe.each([
+  ['breadfruit and radio', 'capability-stories/e068-breadfruit-and-radio/e068-breadfruit-and-radio.tests', { nested: true, placed: false }],
+  ['fernhill', 'branch-stories/fernhill/fernhill.tests', { nested: false, placed: true }],
+])('outlineOf against the tree of a whole story: %s', (_name, path, has) => {
+  const document = treeOf(path);
 
   // The tree grows as the author records, so these assert against an
   // independent walk of the document rather than counts that go stale.
@@ -268,14 +271,11 @@ describe('outlineOf against the real secret-letter tree', () => {
     }
   });
 
-  it('names all ten of the fork that reads `alley · d` today', () => {
-    const fork = outlineOf(document).forks.find(f => f.command === 'd' && f.lines.length === 10);
-    expect(fork).toBeDefined();
-    const names = fork!.lines.map(l => l.name);
-    expect(new Set(names).size).toBe(10);
-    expect(names).toContain('attack mercenaries');
-    expect(names).toContain('kick mercenaries');
-    expect(names).toContain('se › wait ×7');
+  it('gives the lines of one fork names that differ', () => {
+    const forks = outlineOf(document).forks;
+    // A fork of several lines occurs on this tree, so this is not vacuous.
+    expect(Math.max(...forks.map(f => f.lines.length))).toBeGreaterThan(1);
+    for (const fork of forks) expect(new Set(fork.lines.map(l => l.name)).size).toBe(fork.lines.length);
   });
 
   it('gives a branch the last location it asserts, and none rather than inheriting one', () => {
@@ -288,9 +288,9 @@ describe('outlineOf against the real secret-letter tree', () => {
         .filter((l): l is string => l !== undefined);
       expect(line.destination).toBe(asserted.at(-1));
     }
-    // Both halves occur on the real tree, so neither is vacuous.
+    // Across the two trees both halves occur, so neither is vacuous.
     expect(lines.some(l => l.destination === undefined)).toBe(true);
-    expect(lines.some(l => l.destination !== undefined)).toBe(true);
+    expect(lines.some(l => l.destination !== undefined)).toBe(has.placed);
   });
 
   it('places every line by a chain of forks that starts on the main line and ends at the line', () => {
@@ -307,8 +307,8 @@ describe('outlineOf against the real secret-letter tree', () => {
         }
       }
     }
-    // Nested forks occur on the real tree, so the chain is not vacuously one step.
-    expect(outline.forks.some(f => f.depth > 0)).toBe(true);
+    // One of the trees has nested forks, so the chain is not vacuously one step.
+    expect(outline.forks.some(f => f.depth > 0)).toBe(has.nested);
   });
 });
 

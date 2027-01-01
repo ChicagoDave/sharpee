@@ -30,7 +30,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define sound chime from "chime.ogg"
 
@@ -44,11 +43,9 @@ create the bell
     emit yard-bell-pushed with force 2
     emit yard-bell-pushed with force 3
     play sound chime
-  end on
 
   after the player examining
     emit yard-bell-seen
-  end after
 
 create the clock
   a thing, singular
@@ -58,13 +55,10 @@ create the clock
 
   on every turn
     emit yard-clock-ticked
-  end on
 
 define trait pettable
   on the player touching
     emit animal-touched
-  end on
-end trait
 
 define action whistling
   grammar

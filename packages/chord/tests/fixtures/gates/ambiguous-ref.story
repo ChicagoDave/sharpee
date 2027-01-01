@@ -12,7 +12,6 @@ create the Closet
 
   after the player entering
     move the hook to the Closet
-  end after
 
 create the brass hook aka hook
   a thing, singular, scenery
@@ -31,4 +30,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

@@ -32,7 +32,7 @@ let projectDir = '';
 let storyPath = '';
 
 const FRAGMENT =
-  '## split-out voice fragment (ADR-251)\n\ndefine phrasebook harbor-voice\n  cold-returns:\n    The cold finds you.\nend phrasebook\n';
+  '## split-out voice fragment (ADR-251)\n\ndefine phrasebook harbor-voice\n  cold-returns:\n    The cold finds you.\n';
 
 beforeAll(async () => {
   vi.spyOn(console, 'log').mockImplementation(() => {}); // quiet scaffold/build chatter

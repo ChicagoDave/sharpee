@@ -70,7 +70,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 /** Load the story into a fresh world and return an entity's identity trait. */

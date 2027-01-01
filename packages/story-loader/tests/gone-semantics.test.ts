@@ -61,7 +61,6 @@ create the silk
 
   on the player taking
     refuse when the necklace is not in the player and the necklace is not in the Tent: silks-no-money
-  end on
 
 create the drum
   a thing, singular
@@ -72,7 +71,6 @@ create the drum
   after the player taking
     change the voices to shouting
     remove the voices
-  end after
 
 create the bell
   a thing, singular
@@ -82,7 +80,6 @@ create the bell
 
   after the player taking
     remove the necklace
-  end after
 
 create the whistle
   a thing, singular
@@ -92,7 +89,6 @@ create the whistle
 
   after the player taking
     move the voices to the Tent
-  end after
 
 create the cracked bell
   a thing, singular
@@ -103,15 +99,12 @@ create the cracked bell
   after the player taking while the voices is shouting
     phrase still-shouting
       The voices, wherever they went, were shouting.
-  end after
 
 define phrase alley-stay-hidden
   Not while the voices are here.
-end phrase
 
 define phrase silks-no-money
   You have nothing to pay with.
-end phrase
 
 create Jack
   a person
@@ -122,7 +115,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('ADR-325 Z6 as amended: `remove` marks an entity gone', () => {

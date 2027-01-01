@@ -12,7 +12,6 @@ create the box
   on the player reading
     change the box to open
     refuse cant-read
-  end on
 
 define phrases en-US
   cant-read:
@@ -24,4 +23,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

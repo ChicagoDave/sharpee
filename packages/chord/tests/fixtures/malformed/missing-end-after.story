@@ -9,6 +9,7 @@ create the East Room
   a room
   after the player entering
     phrase stumble
+  end after
 
 create the West Room
   a room
@@ -25,4 +26,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

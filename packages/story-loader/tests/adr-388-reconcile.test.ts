@@ -61,7 +61,6 @@ create the bell
   lampClause: `
   on the player examining, once
     phrase gleam
-  end on
 `,
 };
 
@@ -102,7 +101,6 @@ define chapters
     begins when the game starts
   ${e.yardChapter} - Chapter II
     begins when the player visits the Yard for the first time
-end chapters
 
 create the Market
   a region
@@ -123,7 +121,6 @@ create the Yard
 
   after the player entering
     move the lamp to the Market
-  end after
 ${e.blocks}
 create the lamp
   a thing, singular
@@ -141,7 +138,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 type EnginePrivate = { createSaveData(): ISaveData };
@@ -286,7 +282,7 @@ describe('ADR-388 AC-6 — a save restores into an edited story through the real
 
   it('an authored landing list is left alone', async () => {
     // The original, with the landing `set` by the author's clause before the save.
-    const a = await boot({ ...ORIGINAL, lampClause: `${ORIGINAL.lampClause}\n  on the player touching\n    set the Market's landing to the Yard\n  end on\n` });
+    const a = await boot({ ...ORIGINAL, lampClause: `${ORIGINAL.lampClause}\n  on the player touching\n    set the Market's landing to the Yard\n` });
     await a.play('touch lamp');
     const authored = a.world.getStateValue(landingKey('market')) as LandingRecord;
     expect(authored).toMatchObject({ rooms: ['yard'], authored: true });

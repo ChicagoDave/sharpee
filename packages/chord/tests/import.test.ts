@@ -38,7 +38,7 @@ const mainWith = (importLine: string) =>
     '', //                  14
     'before the game starts', // 15
     '  change the player to Alex', // 16
-    'end before', //        17
+    //        17
     '', //                  18
   ].join('\n');
 
@@ -67,7 +67,6 @@ describe('ADR-251 Acceptance — worked example', () => {
       '',
       'before the game starts',
       '  change the player to Alex',
-      'end before',
       '',
     ].join('\n');
     // Two creates + a cross-file reference: the gull is placed in the
@@ -150,7 +149,7 @@ describe('ADR-251 D6 (amended 2026-08-22) — spliced spans carry the fragment f
     '', //                       5
     '  after the player entering', //    6
     '    phrase no-such-key', // 7
-    '  end after', //            8
+    //            8
     '',
   ].join('\n');
   const resolver: Resolver = (name) => (name === 'regions/market.chord' ? fragment : null);
@@ -182,11 +181,11 @@ describe('ADR-251 D6 (amended 2026-08-22) — spliced spans carry the fragment f
       '', //                     14
       '  after the player entering', // 15
       '    phrase main-missing', //     16
-      '  end after', //          17
+      //          17
       '', //                     18
       'before the game starts', // 19
       '  change the player to Alex', // 20
-      'end before', //           21
+      //           21
       '',
     ].join('\n');
     const missing = errorsOf(main, resolver).filter((d) => d.code === 'analysis.missing-phrase');
@@ -256,7 +255,7 @@ describe('ADR-251 D5 (amended 2026-08-22) — imports nest (GH #302)', () => {
   it('a span two levels down names ITS file, not the fragment that imported it', () => {
     const diags = errorsOf(mainWith('import "regions/market"'), mk({
       'regions/market.chord': room('the Market', '\nimport "npcs/teisha"\n'),
-      'npcs/teisha.chord': room('the Silk Tent', '\n  after the player entering\n    phrase no-such-key\n  end after\n'),
+      'npcs/teisha.chord': room('the Silk Tent', '\n  after the player entering\n    phrase no-such-key\n'),
     }));
     const missing = diags.find((d) => d.code === 'analysis.missing-phrase');
     expect(missing).toBeDefined();

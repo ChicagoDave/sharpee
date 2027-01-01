@@ -31,7 +31,6 @@ create the Sargasso
   landmarks
     Port Royal: 3, 4
     the Reef: 12, 30
-  end landmarks
 
 create Port Royal
   a room
@@ -67,7 +66,6 @@ create the Marigold
     75 to 119 degrees: furled stopped, reefed 3 turns, full 2 turns
     120 to 180 degrees: furled 6 turns, reefed 2 turns, full 1 turn
     calm: stopped
-  end sailing
 
 create the Well Bottom
   a room
@@ -101,7 +99,6 @@ create the bucket
   position
     when the bucket holds the water: the Top of the Well
     otherwise: the Well Bottom
-  end position
 
 create the Cable Trench
   a room, dark
@@ -111,7 +108,6 @@ create the Cable Trench
     grammar
       follow the cables
       crawl along the cables
-  end passage
 
   A trench under the dock floor. Lit, the cables can be seen running
   off toward the sorting machine.
@@ -135,7 +131,6 @@ create the mail trolley
 
   pushing
     between the Sorting Room and the Loading Dock
-  end pushing
 
 create the loaf
   a thing, singular of loaves, edible
@@ -218,10 +213,8 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define trait snake
-end trait
 
 define action petting
   grammar
@@ -248,4 +241,3 @@ define action petting
 
 define phrase ice-fields
   Ice closes the way north.
-end phrase

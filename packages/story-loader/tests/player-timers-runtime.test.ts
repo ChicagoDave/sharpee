@@ -60,7 +60,6 @@ define timer wound for the player
   aching
   bleeding
     {You} {bleed} into the dirt.
-end timer
 
 define action cutting
   grammar
@@ -91,23 +90,18 @@ ${people.map((p) => `define action becoming-${p.name.toLowerCase()}
 `).join('\n')}
 define phrase collapse
   {You} {collapse}.
-end phrase
 
 define phrase whole
   Whole.
-end phrase
 
 define phrase wounded
   Wounded.
-end phrase
 
 define phrase unbloodied
   Unbloodied.
-end phrase
 
 define phrase bloodied
   Bloodied.
-end phrase
 
 create the Yard
   a room
@@ -130,11 +124,9 @@ ${people.map((p) => `create ${p.name}
 
   when wound expires
     phrase collapse
-  end when
 `).join('\n')}
 before the game starts
 ${start}
-end before
 `;
 };
 

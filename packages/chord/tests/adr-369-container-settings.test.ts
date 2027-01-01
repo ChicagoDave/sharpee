@@ -62,11 +62,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase no-way
   No way.
-end phrase
 `;
 
 const errors = (s: Slots) => compile(world(s)).diagnostics.filter((d) => d.severity === 'error');

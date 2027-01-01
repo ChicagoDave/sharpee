@@ -44,7 +44,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the lectern
   a supporter, singular
@@ -66,4 +65,3 @@ create the notice aka card
       She said "take it" and would not look at you.
 
       [the lamp gutters]
-  end on

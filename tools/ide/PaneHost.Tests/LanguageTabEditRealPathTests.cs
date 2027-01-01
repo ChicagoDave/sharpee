@@ -57,7 +57,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
 
         await scene.Keep("taking-taken", "Got it.");
 
-        Assert.Equal("override message taking-taken\n  Got it.\nend override\n", scene.LangText);
+        Assert.Equal("override message taking-taken\n  Got it.\n", scene.LangText);
         Assert.Equal(before + "\n" + Import + "\n", scene.StoryText);
         // Both unsaved: the disk has neither.
         Assert.False(File.Exists(scene.Lang));
@@ -82,7 +82,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         await scene.Keep("taking-taken", "Got it.");
         await scene.Keep("dropping-dropped", "Down.");
 
-        Assert.Equal("override message taking-taken\n  Got it.\nend override\n\noverride message dropping-dropped\n  Down.\nend override\n", scene.LangText);
+        Assert.Equal("override message taking-taken\n  Got it.\n\noverride message dropping-dropped\n  Down.\n", scene.LangText);
         Assert.Equal(1, Count(scene.StoryText, Import));
         var played = await scene.Play("take cap", "drop cap");
         Assert.Contains("Got it.", played);
@@ -127,7 +127,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         Assert.True(scene.SaysOverridden());
         Assert.Equal("Down it goes.", scene.Editor("dropping-dropped").Box.Text);
         await scene.Keep("dropping-dropped", "Thud.");
-        Assert.Equal("override message dropping-dropped\n  Thud.\nend override\n", scene.LangText);
+        Assert.Equal("override message dropping-dropped\n  Thud.\n", scene.LangText);
         Assert.Equal(1, Count(scene.StoryText, Import));
     });
 
@@ -157,7 +157,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         var story = scene.StoryText;
         await scene.Keep("taking-taken", "Mine.");
 
-        Assert.Equal("override message taking-taken\n  Mine.\nend override\n", scene.LangText);
+        Assert.Equal("override message taking-taken\n  Mine.\n", scene.LangText);
         Assert.Equal(story, scene.StoryText);
         Assert.Contains("Mine.", await scene.Play("take cap"));
     });
@@ -168,7 +168,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         await scene.Show("taking-taken");
         Assert.False(scene.SaysOverridden());
 
-        scene.Window.Editor.Document.Insert(scene.Window.Editor.Document.TextLength, "\noverride message taking-taken\n  By hand.\nend override\n");
+        scene.Window.Editor.Document.Insert(scene.Window.Editor.Document.TextLength, "\noverride message taking-taken\n  By hand.\n");
         await scene.Settled();
 
         Assert.True(scene.SaysOverridden());
@@ -239,7 +239,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
 
         await scene.UndoOverride("taking-taken");
 
-        Assert.Equal("override message dropping-dropped\n  Down.\nend override\n", scene.LangText);
+        Assert.Equal("override message dropping-dropped\n  Down.\n", scene.LangText);
         Assert.False(scene.SaysOverridden());
         Assert.Null(scene.UndoButton("taking-taken"));
         Assert.Equal("Taken.", scene.Editor("taking-taken").Box.Text);
@@ -254,7 +254,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
 
         await scene.Window.OpenAsync(scene.Lang);
         await scene.Undo();
-        Assert.Equal("override message dropping-dropped\n  Down.\nend override\n", scene.LangText);
+        Assert.Equal("override message dropping-dropped\n  Down.\n", scene.LangText);
         Assert.True(scene.SaysOverridden());
         await scene.Undo();
         Assert.Equal(lang, scene.LangText);
@@ -287,7 +287,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         foreach (var (typed, reason) in new[]
                  {
                      ("You take {the itme}.", "itme"), ("[zork:Taken.]", "zork"), ("or", "only “or”"),
-                     ("end override", "“end”"), ("  ", "needs some text"),
+                     ("end override", "only “end override”"), ("  ", "needs some text"),
                  })
         {
             await scene.Keep("taking-taken", typed);
@@ -337,7 +337,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
     {
         await scene.Keep("taking-taken", "Got it.\nend of that.\n\nYours.");
 
-        Assert.Equal("override message taking-taken\n  Got it.{br}end of that.{br}{br}Yours.\nend override\n", scene.LangText);
+        Assert.Equal("override message taking-taken\n  Got it.{br}end of that.{br}{br}Yours.\n", scene.LangText);
         Assert.Equal("Got it.\nend of that.\n\nYours.", scene.Editor("taking-taken").Box.Text);
         Assert.Contains("Got it.\nend of that.\n\nYours.", await scene.Play("take cap"));
     });
@@ -381,7 +381,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         for (var i = 0; i < 500 && scene.Window.Editor.Document.Text != scene.LangText; i++) await Task.Delay(10);
         await scene.Drawn();
         Assert.Equal(File.ReadAllText(scene.Lang), scene.Window.Editor.Document.Text);
-        Assert.Equal(6, scene.Window.Editor.TextArea.Caret.Line);
+        Assert.Equal(5, scene.Window.Editor.TextArea.Caret.Line);
     });
 
     [Fact] // AC-28
@@ -408,11 +408,11 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         Assert.Contains(scene.Under("dropping-dropped"), line => line.StartsWith("This text can’t be used:"));
 
         await scene.UndoOverride("taking-taken");
-        Assert.Equal("override message dropping-dropped\n  You drop {number:item}.\nend override\n", scene.LangText);
+        Assert.Equal("override message dropping-dropped\n  You drop {number:item}.\n", scene.LangText);
         Assert.Single(scene.Window.Overrides!.Errors);
 
         await scene.Keep("dropping-dropped", "You drop {the item}.");
-        Assert.Equal("override message dropping-dropped\n  You drop {the item}.\nend override\n", scene.LangText);
+        Assert.Equal("override message dropping-dropped\n  You drop {the item}.\n", scene.LangText);
         Assert.Empty(scene.Window.Overrides!.Errors);
         Assert.Contains("You drop the cap.", await scene.Play("take cap", "drop cap"));
     });
@@ -447,7 +447,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
     public Task a_file_whose_import_brings_an_error_is_not_imported() => WithScene("not-imported", async scene =>
     {
         await scene.Window.OpenAsync(scene.Lang);
-        scene.Window.Editor.Document.Text = "override message dropping-dropped\n  [zork:Thud.]\nend override\n";
+        scene.Window.Editor.Document.Text = "override message dropping-dropped\n  [zork:Thud.]\n";
         await scene.Settled();
         var before = scene.StoryText;
         Press(scene.Tab.AddImport);
@@ -464,7 +464,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         Press(scene.Editor("taking-taken").Keep);
         Press(scene.Editor("taking-taken").Keep);
         await scene.Settled();
-        Assert.Equal("override message taking-taken\n  Got it.\nend override\n", scene.LangText);
+        Assert.Equal("override message taking-taken\n  Got it.\n", scene.LangText);
         Assert.False(scene.Editor("taking-taken").Keep.IsVisible);
         Assert.DoesNotContain(scene.Under("taking-taken"), line => line.Contains("just changed"));
     });
@@ -531,14 +531,14 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         await scene.Type("taking-taken", "Got\n  {the itme}.\n\nend.");
         Assert.DoesNotContain(scene.Under("taking-taken"), line => line.Contains("can’t be used"));
         await scene.Keep("taking-taken", "Got\n  {the itme}.\n\nend.");
-        Assert.Contains("override message taking-taken, verbatim\n    Got\n      {the itme}.\n\n    end.\nend override\n", scene.StoryText);
+        Assert.Contains("override message taking-taken, verbatim\n    Got\n      {the itme}.\n\n    end.\n", scene.StoryText);
         Assert.Equal("Got\n  {the itme}.\n\nend.", scene.Editor("taking-taken").Box.Text);
 
         // One that leaves out what its message must say shows why at the phrase.
         var row = await scene.Show("looking-room-description");
         Assert.Contains(row.Notes, note => note.StartsWith("This text can’t be used:"));
         Assert.Contains(row.Notes, note => note.StartsWith("Every text must use:"));
-    }, "\noverride message taking-taken, verbatim\n    Got\n      {it}.\nend override\n\noverride message looking-room-description, verbatim\n  Nothing.\nend override\n");
+    }, "\noverride message taking-taken, verbatim\n    Got\n      {it}.\n\noverride message looking-room-description, verbatim\n  Nothing.\n");
 
     [Fact]
     public Task an_overrides_condition_and_strategy_stay_when_its_text_changes() => WithScene(null, async scene =>
@@ -549,7 +549,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         await scene.Keep("taking-taken", "Mine.", index: 1);
         Assert.Equal(before.Replace("  Second.\n", "  Mine.\n"), scene.StoryText);
         Assert.Contains("override message taking-taken, stopping while the player is in the Press Room\n", scene.StoryText);
-    }, "\noverride message taking-taken, stopping while the player is in the Press Room\n  First.\nor\n  Second.\nend override\n");
+    }, "\noverride message taking-taken, stopping while the player is in the Press Room\n  First.\nor\n  Second.\n");
 
     [Fact]
     public Task a_text_wrapped_by_hand_is_wrapped_again_and_two_short_paragraphs_are_not() => WithScene(null, async scene =>
@@ -557,27 +557,27 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         await scene.Show("taking-taken");
         Assert.Equal("Now it is in your hand at last.", scene.Editor("taking-taken").Box.Text);
         await scene.Keep("taking-taken", "It is in your other hand now, at last.");
-        Assert.Contains("  It is in\n  your other\n  hand now, at\n  last.\nend override", scene.StoryText);
+        Assert.Contains("  It is in\n  your other\n  hand now, at\n  last.", scene.StoryText);
         await scene.Keep("dropping-dropped", "It has gone to the floor.");
-        Assert.Contains("  It has gone to the floor.\nend override", scene.StoryText);
-    }, "\noverride message taking-taken\n  Now it is in\n  your hand at\n  last.\nend override\n\noverride message dropping-dropped\n  Yes.\n\n  No.\nend override\n");
+        Assert.Contains("  It has gone to the floor.", scene.StoryText);
+    }, "\noverride message taking-taken\n  Now it is in\n  your hand at\n  last.\n\noverride message dropping-dropped\n  Yes.\n\n  No.\n");
 
     [Fact]
     public Task windows_line_endings_and_a_last_line_with_no_ending_are_kept() => WithScene(null, async scene =>
     {
         var before = scene.StoryText;
         await scene.Keep("dropping-dropped", "Down.");
-        Assert.Equal("override message dropping-dropped\r\n  Down.\r\nend override\r\n", scene.LangText);
+        Assert.Equal("override message dropping-dropped\r\n  Down.\r\n", scene.LangText);
         Assert.Equal(before + "\r\n\r\n" + Import + "\r\n", scene.StoryText);
 
         await scene.Keep("taking-taken", "Mine.");
-        Assert.Contains("override message taking-taken\r\n  Mine.\r\nend override\r\n", scene.StoryText);
+        Assert.Contains("override message taking-taken\r\n  Mine.\r\n", scene.StoryText);
         await scene.UndoOverride("taking-taken");
-        Assert.DoesNotContain("override", scene.StoryText[scene.StoryText.LastIndexOf("end phrase", StringComparison.Ordinal)..]);
+        Assert.DoesNotContain("override", scene.StoryText[scene.StoryText.LastIndexOf("define phrase", StringComparison.Ordinal)..]);
         // No edit wrote a bare line feed: there are as many as the story opened with.
         static int Bare(string text) => Count(text, "\n") - Count(text, "\r\n");
         Assert.Equal(Bare(before), Bare(scene.StoryText));
-    }, "\noverride message taking-taken\n  Got it.\nend override", crlf: true);
+    }, "\noverride message taking-taken\n  Got it.", crlf: true);
 
     [Fact]
     public Task an_override_in_a_file_outside_the_folder_is_shown_and_not_changed() => WithScene(null, async scene =>
@@ -588,7 +588,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
         Assert.Contains(scene.Under("taking-taken"), line => line.Contains("outside the story’s folder"));
         await scene.UndoOverride("taking-taken");
         Assert.Contains(scene.Tab.Report, line => line.Text.Contains("outside the story’s folder"));
-        Assert.Equal("override message taking-taken\n  Far.\nend override\n", File.ReadAllText(Path.Combine(_scratch, "far.chord")));
+        Assert.Equal("override message taking-taken\n  Far.\n", File.ReadAllText(Path.Combine(_scratch, "far.chord")));
         Assert.Null(scene.LangText);
     }, "\nimport \"../far\"\n");
 }

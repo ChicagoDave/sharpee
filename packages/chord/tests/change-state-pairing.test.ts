@@ -35,11 +35,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase done
   Done.
-end phrase
 `;
 
 const errors = (source: string) => compile(source).diagnostics.filter((d) => d.severity === 'error');
@@ -54,8 +52,7 @@ const lamp = (compositions: string, statement: string, extra = '') => story(`cre
 
   on the player touching
     ${statement}
-    phrase done
-  end on`);
+    phrase done`);
 
 describe('change to a platform state word on a named thing (GH #707)', () => {
   it('compiles when the thing composes the paired trait', () => {
@@ -93,8 +90,6 @@ describe('change it to a platform state word inside a trait (GH #707)', () => {
     refuse when it is lit: done
     change it to lit
     phrase done
-  end on
-end trait
 
 create the hand lamp
   ${lampCompositions}
@@ -120,8 +115,6 @@ create the hand lamp
   on the player touching
     change it to lit
     phrase done
-  end on
-end trait
 
 create the fuse
   a thing, singular, wick
@@ -147,8 +140,6 @@ create the hand lamp
   on the player touching
     change it to lit
     phrase done
-  end on
-end trait
 
 create the hand lamp
   a thing, singular, wick
@@ -179,8 +170,7 @@ create the bell
 
   on the player touching
     change the oak door to open
-    phrase done
-  end on`);
+    phrase done`);
     expect(errorCodes(source)).not.toContain('analysis.change-state-pairing');
     expect(errorCodes(source)).not.toContain('analysis.undeclared-state');
   });
@@ -213,7 +203,6 @@ describe('a thing may not declare a word of a state trait it carries (GH #707)',
   it('refuses a word that reaches the thing from a trait it composes', () => {
     const source = story(`define trait banked
   states: cold, lit
-end trait
 
 create the hand lamp
   a thing, singular, light-source, banked

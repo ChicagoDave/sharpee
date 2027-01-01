@@ -43,7 +43,6 @@ create the bacon sandwich aka sandwich, greaseproof paper
     set the driver's emptiness to 0
     change the driver to fed
     phrase sandwich-eaten
-  end after
 
 create the Yard
   a room
@@ -135,13 +134,11 @@ create the wall clock aka clock
   on the player examining
     phrase clock-face with hour = the wall clock's hour with minute = the wall clock's minute when the wall clock's minute is at least 1
     phrase clock-on-the-hour with hour = the wall clock's hour when the wall clock's minute is 0
-  end on
 
   on every turn
     raise the wall clock's minute by 1
     raise the wall clock's hour by 1 when the wall clock's minute is 60
     set the wall clock's minute to 0 when the wall clock's minute is 60
-  end on
 
 create the Back Stairs Foot
   a room
@@ -171,7 +168,6 @@ create the wireless aka radio
 
   on every turn while the player is in the Canteen and one chance in 2
     phrase shipping-forecast
-  end on
 
 create the tea urn aka urn, table
   a thing, singular, scenery
@@ -187,7 +183,6 @@ create the mug of tea aka tea, mug
 
   on the player drinking
     refuse not-your-tea
-  end on
 
 create the Locker Room
   a room
@@ -209,7 +204,6 @@ create the currant bun aka bun
 
   on the player eating
     refuse bun-too-hard
-  end on
 
 create the Switch Cupboard
   a room

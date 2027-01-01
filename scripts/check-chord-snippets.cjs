@@ -289,7 +289,7 @@ const CONTEXTS = [
     // Statements: the body of a clause on a thing.
     wrap: (lines) => ({
       header: [],
-      top: ['create the harness object', '  a thing, singular', '', '  A harness object.', '', '  after the player examining', ...indent(dedent(lines), 4), '  end after'],
+      top: ['create the harness object', '  a thing, singular', '', '  A harness object.', '', '  after the player examining', ...indent(dedent(lines), 4)],
     }),
   },
   {
@@ -342,7 +342,7 @@ function withMissingPhrases(source, error) {
     for (const match of line.matchAll(/\[analysis\.missing-phrase\] Phrase `([^`]+)`/g)) missing.add(match[1]);
   }
   if (missing.size === 0) return null;
-  const stubs = [...missing].sort().map((key) => `define phrase ${key}\n  Harness text.\nend phrase`);
+  const stubs = [...missing].sort().map((key) => `define phrase ${key}\n  Harness text.`);
   const at = source.indexOf('\n\n');
   // After the story header when the source opens with one, since a header comes first.
   return source.startsWith('story') ? `${source.slice(0, at)}\n\n${stubs.join('\n\n')}${source.slice(at)}` : `${stubs.join('\n\n')}\n\n${source}`;

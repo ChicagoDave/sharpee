@@ -37,8 +37,6 @@ define trait prunable
   on the player pruning
     award tidy-secateurs
     phrase pruned
-  end on
-end trait
 ```
 
 A `create` block owns a score specific to that one entity, and here is
@@ -57,7 +55,6 @@ create the damask rose aka damask
   after the player pruning
     award deadheaded
     award green-thumb
-  end after
 ```
 
 The damask's `after` clause awards its own `deadheaded`, and also the

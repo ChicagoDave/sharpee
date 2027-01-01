@@ -79,7 +79,6 @@ describe('D10 — the role is claimed at load, from the start block', () => {
   it('the named character IS the player at turn one, and answers to `me`', async () => {
     const game = gameOf(`${TWO_ACTORS}before the game starts
   change the player to Viola
-end before
 `);
     const player = game.world.playerCharacter;
     expect(player.name).toBe('Viola');
@@ -100,7 +99,6 @@ end before
     const game = gameOf(`${TWO_ACTORS}before the game starts
   change the player to Alex when the Hall is dark
   change the player to Viola
-end before
 `);
     // The Hall is not dark, so the first arm does not fire and the second wins.
     expect(game.world.playerCharacter.name).toBe('Viola');
@@ -110,7 +108,6 @@ end before
     expect(() =>
       gameOf(`${TWO_ACTORS}before the game starts
   change the player to Alex when the Hall is dark
-end before
 `),
     ).toThrow(/before the game starts/);
   });
@@ -125,11 +122,9 @@ describe('D9 — the role moves at the turn boundary', () => {
 
   after the player taking
     change the player to Alex
-  end after
 
 before the game starts
   change the player to Viola
-end before
 `;
 
   it('a `change the player to` in a clause body moves the role, and emits game.pc_switched', async () => {
@@ -164,11 +159,9 @@ describe('D9 — two switches in one turn', () => {
   after the player taking
     change the player to Alex
     change the player to Viola
-  end after
 
 before the game starts
   change the player to Viola
-end before
 `);
     // Viola opens; the clause asks for Alex, then for Viola again. "Who is the
     // player at the end of this turn" has one answer, so the first request is
@@ -218,11 +211,9 @@ create the lever
 
   after the player taking
     change the player to Alex
-  end after
 
 before the game starts
   change the player to Viola
-end before
 `;
 
   it('does not drive the character holding the role, then drives them once it moves', async () => {
@@ -260,7 +251,6 @@ create Alex
 
   on every turn
     phrase alex-fidgets
-  end on
 
 create Viola
   a person
@@ -271,7 +261,6 @@ create Viola
 
   on every turn
     phrase viola-paces
-  end on
 
 create the lever
   a thing, singular
@@ -281,7 +270,6 @@ create the lever
 
   after the player taking
     change the player to Alex
-  end after
 
 define phrases en-US
   alex-fidgets:
@@ -291,7 +279,6 @@ define phrases en-US
 
 before the game starts
   change the player to Viola
-end before
 `;
 
   it("the PC's own every-turn clause stays silent; the other character's fires", async () => {

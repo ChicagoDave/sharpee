@@ -218,10 +218,10 @@ describe('check-chord-snippets', () => {
     });
 
     it('matches a fence shown at a different depth, and refuses one whose shape differs', () => {
-      const snapshot = ['create the Den, a room', '  on the player waiting', '    phrase tick', '  end on'];
-      expect(checker.appearsIn(['on the player waiting', '  phrase tick', 'end on'], snapshot)).toBe(true);
-      expect(checker.appearsIn(['on the player waiting', 'phrase tick', 'end on'], snapshot)).toBe(false);
-      expect(checker.appearsIn(['on the player waiting', '  phrase tock', 'end on'], snapshot)).toBe(false);
+      const snapshot = ['create the Den, a room', '  on the player waiting', '    phrase tick'];
+      expect(checker.appearsIn(['on the player waiting', '  phrase tick'], snapshot)).toBe(true);
+      expect(checker.appearsIn(['on the player waiting', 'phrase tick'], snapshot)).toBe(false);
+      expect(checker.appearsIn(['on the player waiting', '  phrase tock'], snapshot)).toBe(false);
     });
 
     it('accepts an excerpt in order from the block\'s first line, and refuses any other', () => {
@@ -244,17 +244,17 @@ describe('check-chord-snippets', () => {
     });
 
     it('keeps `or` and `end` lines inside the block they belong to', () => {
-      const blocks = checker.topLevelBlocks('define phrase a, cycling\n  One.\nor\n  Two.\nend phrase\n\ncreate the Den, a room\n');
+      const blocks = checker.topLevelBlocks('define phrase a, cycling\n  One.\nor\n  Two.\n\ncreate the Den, a room\n');
       expect(blocks.map((block) => block.key)).toEqual(['define phrase a', 'create den']);
-      expect(blocks[0].lines).toEqual(['define phrase a, cycling', '  One.', 'or', '  Two.', 'end phrase']);
+      expect(blocks[0].lines).toEqual(['define phrase a, cycling', '  One.', 'or', '  Two.']);
     });
 
     it('puts a fence into its harness at the marker\'s indentation and reads the directives', () => {
       const expanded = checker.expandHarness(
-        '## a comment\n## snapshot: chapter-17\n## refused: analysis.refusal-misplaced\n\ncreate the page, a thing\n  on the player reading\n    <<fence>>\n  end on\n',
+        '## a comment\n## snapshot: chapter-17\n## refused: analysis.refusal-misplaced\n\ncreate the page, a thing\n  on the player reading\n    <<fence>>\n',
         ['  select on its state', '    when faded'],
       );
-      expect(expanded.lines).toEqual(['create the page, a thing', '  on the player reading', '    select on its state', '      when faded', '  end on']);
+      expect(expanded.lines).toEqual(['create the page, a thing', '  on the player reading', '    select on its state', '      when faded']);
       expect(expanded.snapshot).toBe('chapter-17');
       expect(expanded.refused).toBe('analysis.refusal-misplaced');
       expect(expanded.claims).toBeNull();
@@ -266,7 +266,7 @@ describe('check-chord-snippets', () => {
 
     it('defines the phrases a diagnostic reports missing, and nothing else', () => {
       const repaired = checker.withMissingPhrases('create the Den, a room', ['fence:3:5 [analysis.missing-phrase] Phrase `tick` is not declared in en-US.']);
-      expect(repaired).toBe('define phrase tick\n  Harness text.\nend phrase\n\ncreate the Den, a room');
+      expect(repaired).toBe('define phrase tick\n  Harness text.\n\ncreate the Den, a room');
       expect(checker.withMissingPhrases('create the Den, a room', ['fence:1:1 [analysis.unknown-entity] No entity named `Den`.'])).toBeNull();
     });
 

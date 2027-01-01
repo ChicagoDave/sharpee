@@ -48,7 +48,6 @@ define machine the watch
   state waiting
     when chase: done
   state done, terminal
-end machine
 
 create the Camp
   a room
@@ -64,7 +63,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 function bootHeadless(source: string, uses?: string[]) {
@@ -102,7 +100,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('state machines are core (ADR-377 D2) — the loader installs the plugin for every story', () => {
@@ -142,7 +139,6 @@ const CHAPTERS_STORY = `story
 define chapters
   one - Chapter I
     begins when the game starts
-end chapters
 
 create the Camp
   a room
@@ -158,7 +154,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('a gated construct without its `use` — refused at createStory by validateIR (ADR-389 D4)', () => {
@@ -198,7 +193,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('install order — the registry\'s order, not the header\'s', () => {

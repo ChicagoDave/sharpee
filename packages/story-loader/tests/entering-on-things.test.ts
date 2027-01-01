@@ -106,7 +106,6 @@ create the gates
 
   on the player entering while hunted
     refuse gates-locked
-  end on
 
 create the sedan chair
   a supporter, singular, enterable
@@ -116,7 +115,6 @@ create the sedan chair
 
   after the player entering
     phrase chair-creak
-  end after
 
 create Alex
   a person
@@ -127,15 +125,12 @@ create Alex
 
 define phrase gates-locked
   The gates are locked.
-end phrase
 
 define phrase chair-creak
   The chair creaks.
-end phrase
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('entering clauses on things ride the entering interceptor (GH #341, REAL-PATH)', () => {

@@ -27,14 +27,12 @@ story
     raise load by 400 when the trolley is in the Lift Car
     raise load by 120 when the trunk is in the Lift Car
     lose building-opens when hour is 8
-  end on
 
   when dwell expires
     phrase car-stays when over-limit
     phrase car-leaves-with-you when not over-limit and the player is in the Lift Car
     phrase car-leaves-without-you when not over-limit and the player is in the Unnumbered Landing
     move lift four to the Lobby when not over-limit
-  end when
 
 define counter hour starts 4
 
@@ -53,7 +51,6 @@ define timer dwell
   lingering
   closing
     The lift doors twitch. They are thinking of closing.
-end timer
 
 ## The building's day, told by the clock.
 
@@ -62,21 +59,18 @@ define phrasebook small-hours while hour is less than 6
     The sky is black, and the rain comes out of it sideways.
   lobby-light:
     One light in three is on.
-end phrasebook
 
 define phrasebook first-light while hour is 6
   sky:
     There is a grey line along the river. It is still raining.
   lobby-light:
     The lights are coming on in rows.
-end phrasebook
 
 define phrasebook morning
   sky:
     It is morning, of a sort, and the rain has thinned to a drizzle.
   lobby-light:
     All the lights are on, and the marble looks expensive.
-end phrasebook
 
 define sequence the chimes
   at turn 80
@@ -85,7 +79,6 @@ define sequence the chimes
     phrase chime-seven
   at turn 185
     phrase chime-quarter-to
-end sequence
 
 ## Anything that asks the car to move first has to find it fit to move.
 
@@ -95,8 +88,6 @@ define trait wants-a-working-car
     refuse when the key switch is test: car-on-test
     refuse when the inspection switch is inspection: car-on-inspection
     refuse when over-limit: overloaded
-  end on
-end trait
 
 define trait floor-button
   data
@@ -106,8 +97,6 @@ define trait floor-button
     stop dwell
     move lift four to its landing
     phrase floor-called
-  end on
-end trait
 
 ## Nineteen is the end of the tenant's day. Done in order, it stops on the way.
 
@@ -125,16 +114,12 @@ define trait last-of-the-day
     restart dwell when lift four is dined and doors-will-open
     award odd-floor when lift four is dined and doors-will-open
     change lift four to idle
-  end on
-end trait
 
 ## Any floor out of its turn, and the day has to begin again.
 
 define trait out-of-turn
   after the player pushing
     change lift four to idle
-  end after
-end trait
 
 ## What was pushed into the car can be got out again at any landing.
 
@@ -144,8 +129,6 @@ define trait rolls-out
     move it to lift four's location
     phrase rolled-out
     restart dwell when lift four is at the Unnumbered Landing
-  end on
-end trait
 
 extend action pulling
   grammar
@@ -159,8 +142,6 @@ define trait signable-card
     the player must have the pen: need-pen
     change it to signed
     phrase card-signed
-  end on
-end trait
 
 define trait signable-certificate
   on the player signing
@@ -174,8 +155,6 @@ define trait signable-certificate
     the hose cabinet must be known: sign-one-way
     refuse when Ruthanne is guarded: sign-manager
     win certified
-  end on
-end trait
 
 define action signing
   grammar
@@ -188,8 +167,6 @@ define trait condemnable
     phrase condemn-first when the certificate is blank
     lose condemned when the certificate is hovering
     change the certificate to hovering
-  end on
-end trait
 
 define action condemning
   grammar
@@ -238,7 +215,6 @@ create the trolley aka test weights, weights, weight trolley
 
   pushing
     between the Loading Bay and the Lobby
-  end pushing
 
 create the Lobby
   a room
@@ -254,7 +230,6 @@ create the Lobby
 
   after the player entering
     phrase lobby-light
-  end after
 
 create the marble aka wall, lights
   a thing, singular, scenery
@@ -288,7 +263,6 @@ create the leaving card aka card, envelope
   on the player examining
     phrase card-blank when the leaving card is blank
     phrase card-has-you when the leaving card is signed
-  end on
 
 create the Basement Passage aka passage, basement
   a room
@@ -366,7 +340,6 @@ create the post book aka book
 
   on the player examining, reading
     phrase post-book-reads
-  end on
 
 create the Nineteenth Floor
   a room
@@ -417,18 +390,15 @@ create the hose cabinet aka cabinet, fire-hose cabinet, hose
 
   on the player opening
     refuse when the hose cabinet is bolted and the player is in the Service Stair: cabinet-fast
-  end on
 
   after the player opening
     phrase cabinet-gives when the hose cabinet is bolted
     change the hose cabinet to known
     award way-out
-  end after
 
   on the player examining
     phrase cabinet-outside when the player is in the Service Stair
     phrase cabinet-inside when the player is in the Crawlway
-  end on
 
 create the Twenty-Eighth Floor
   a room
@@ -449,7 +419,6 @@ create the landing doors aka doors, hole, round hole
   after the player opening
     phrase doors-show-roof when roof-in-reach
     phrase doors-show-nothing when not roof-in-reach
-  end after
 
   phrase detail while the landing doors is open and roof-in-reach:
     They stand open. The roof of the car is below the sill, down a short
@@ -470,13 +439,11 @@ create the shaft aka ladder, open shaft
     phrase shaft-shut when the landing doors is not open
     phrase doors-show-roof when the landing doors is open and roof-in-reach
     phrase doors-show-nothing when the landing doors is open and not roof-in-reach
-  end on
 
   on the player entering, climbing
     the landing doors must be open: shaft-shut
     kill the player you-fall when not roof-in-reach
     move the player to the Car Top when roof-in-reach
-  end on
 
 create the Thirty-First Floor aka canteen
   a room
@@ -503,7 +470,6 @@ create the Viewing Gallery aka gallery
 
   after the player entering
     phrase sky
-  end after
 
 create the glass aka window, windows, view, river, reflection
   a thing, singular, scenery
@@ -515,7 +481,6 @@ create the glass aka window, windows, view, river, reflection
 
   after the player examining
     phrase sky
-  end after
 
 create the Fortieth Floor
   a room
@@ -568,12 +533,10 @@ create the key switch aka switch
   on the player setting to run
     change the key switch to run
     phrase switch-to-run
-  end on
 
   on the player setting to test
     change the key switch to test
     phrase switch-to-test
-  end on
 
 create the terminals aka terminal
   a container, plural, scenery
@@ -584,7 +547,6 @@ create the terminals aka terminal
 
   on the player inserting the jumper lead
     phrase lead-across
-  end on
 
 create the relay
   a thing, singular, scenery, pullable, pushable
@@ -604,17 +566,14 @@ create the relay
     the relay must be seated: relay-already-out
     change the relay to drawn
     phrase relay-comes-out
-  end on
 
   on the player pushing
     the relay must be drawn: relay-already-in
     change the relay to seated
     phrase relay-goes-in
-  end on
 
   after the player pulling
     award clean-pull when the key switch is test and the jumper lead is in the terminals
-  end after
 
 create the hand wheel aka wheel
   a thing, singular, scenery
@@ -626,7 +585,6 @@ create the hand wheel aka wheel
     the controller must be tripped: wheel-not-needed
     change the relay to seated
     phrase wheel-winds
-  end on
 
 define machine the safety chain
   starts sound
@@ -639,10 +597,8 @@ define machine the safety chain
     on enter
       change the controller to bypassed
       phrase chain-bypassed
-    end on
     on exit
       change the controller to sound
-    end on
     when pushing the relay: sound
     when taking the jumper lead: tripped
 
@@ -650,12 +606,9 @@ define machine the safety chain
     on enter
       change the controller to tripped
       phrase chain-tripped
-    end on
     on exit
       change the controller to sound
-    end on
     when turning the hand wheel: sound
-end machine
 
 create the Roof
   a room
@@ -665,7 +618,6 @@ create the Roof
 
   after the player entering
     phrase sky
-  end after
 
 create the aerials aka gravel, parapet
   a thing, plural, scenery
@@ -689,7 +641,6 @@ create the Unnumbered Landing
     change the trunk to proven
     award landing-held
     phrase landing-proven
-  end on
 
 create the umbrella stand aka rug, stand, toast
   a thing, singular, scenery
@@ -717,7 +668,6 @@ create the Sitting Room
       go through the wardrobe
       enter the wardrobe
     while the wardrobe is parted
-  end passage
 
   An armchair, a gas ring, a shelf of tide tables, and one good lamp.
   The ceiling is low, because the floor above did not know it was here.
@@ -758,12 +708,10 @@ create the wardrobe aka coats, clothes, draught
     phrase coats-part when the wardrobe is crowded
     phrase coats-parted-already when the wardrobe is parted
     change the wardrobe to parted
-  end on
 
   after the player opening
     phrase coats-part when the wardrobe is crowded
     change the wardrobe to parted
-  end after
 
 create the Truss Gallery
   a room
@@ -775,7 +723,6 @@ create the Truss Gallery
 
   after the player entering
     phrase sky
-  end after
 
 create the beams aka geranium, slot, steel
   a thing, plural, scenery
@@ -838,7 +785,6 @@ create the gauge aka load, needle
 
   on the player examining
     phrase gauge-reads with total = load
-  end on
 
 create button G aka G, ground, lobby button
   a thing, singular, scenery, wants-a-working-car, floor-button with landing the Lobby, out-of-turn
@@ -858,7 +804,6 @@ create button four aka 4, four, fourth
 
   after the player pushing
     change lift four to posted
-  end after
 
   phrase floor-called:
     The doors close and open again on grey carpet. "Floor four," says
@@ -903,7 +848,6 @@ create button thirty-one aka 31, thirty-one, thirty-first
   after the player pushing
     change lift four to idle when lift four is dined
     change lift four to dined when lift four is posted
-  end after
 
   phrase floor-called:
     The doors close, your ears pop, and the doors open on chairs. "Floor
@@ -927,7 +871,6 @@ create the dark buttons aka 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 
 
   on the player pushing
     refuse button-dark
-  end on
 
 create the call button
   a thing, singular, scenery, wants-a-working-car
@@ -940,7 +883,6 @@ create the call button
     phrase car-comes when lift four is not here
     stop dwell
     move lift four here
-  end on
 
 create the Car Top
   a room
@@ -977,12 +919,10 @@ create the inspection switch aka control box, box, switch
   on the player setting to normal
     change the inspection switch to normal
     phrase inspection-off
-  end on
 
   on the player setting to inspection
     change the inspection switch to inspection
     phrase inspection-on
-  end on
 
 create the odd doors aka doors, unnumbered doors, number
   a thing, plural, scenery
@@ -993,7 +933,6 @@ create the odd doors aka doors, unnumbered doors, number
     phrase odd-doors-level when lift four is at the Unnumbered Landing and the wedge is stuck
     phrase odd-doors-free when lift four is at the Unnumbered Landing and the wedge is pulled
     phrase other-doors when not roof-in-reach
-  end on
 
 create the wedge
   a thing, singular
@@ -1003,13 +942,11 @@ create the wedge
   on the player examining
     phrase wedge-near when the wedge is stuck
     phrase wedge-out-now when the wedge is pulled
-  end on
 
   after the player taking, once
     change the wedge to pulled
     award wedge-out
     phrase wedge-comes-out
-  end after
 
 create the up button aka up
   a thing, singular, scenery
@@ -1040,10 +977,8 @@ create the up button aka up
         move lift four to the Thirty-First Floor
       when thirty-first-floor
         move lift four to the Fortieth Floor
-    end select
     move the wedge here when the wedge is stuck and lift four is at the Unnumbered Landing
     move the wedge offstage when the wedge is stuck and lift four is not at the Unnumbered Landing
-  end on
 
 create the down button aka down
   a thing, singular, scenery
@@ -1070,11 +1005,9 @@ create the down button aka down
         move lift four to the Twenty-Eighth Floor
       when fortieth-floor
         move lift four to the Thirty-First Floor
-    end select
     move the wedge here when the wedge is stuck and lift four is at the Unnumbered Landing
     move the wedge offstage when the wedge is stuck and lift four is not at the Unnumbered Landing
     phrase creeping-down
-  end on
 
 create the pen
   a thing, singular
@@ -1094,7 +1027,6 @@ create the inspection sheet aka sheet
     phrase sheet-relay-not when the controller is not sound or the jumper lead is in the terminals
     phrase sheet-manager-done when Ruthanne is plain
     phrase sheet-manager-not when Ruthanne is guarded
-  end on
 
 create the certificate
   a thing, singular, signable-certificate, condemnable
@@ -1109,7 +1041,6 @@ create the wristwatch aka watch
 
   on the player examining
     phrase the-time with hours = hour with minutes = minute
-  end on
 
 create the drop key
   a thing, singular
@@ -1141,7 +1072,6 @@ create Ruthanne aka manager
     act ruthanne-goes-back
     move to the Lobby
     act ruthanne-returns
-  end goal
 
 create Ozzie
   a person, proper
@@ -1158,21 +1088,18 @@ create Ozzie
     phrase ozzie-lends-key when Ozzie has the drop key
     phrase ozzie-key-lent when not Ozzie has the drop key
     move the drop key to the player when Ozzie has the drop key
-  end on
 
   on the player asking_for the jumper lead
     phrase ozzie-no-lead when Ozzie is gloomy
     phrase ozzie-lends-lead when Ozzie is cheered and Ozzie has the jumper lead
     phrase ozzie-lead-lent when Ozzie is cheered and not Ozzie has the jumper lead
     move the jumper lead to the player when Ozzie is cheered and Ozzie has the jumper lead
-  end on
 
   after the player giving the leaving card
     phrase ozzie-gets-card when the leaving card is signed
     phrase ozzie-blank-card when the leaving card is blank
     change Ozzie to cheered when the leaving card is signed
     move the leaving card to the player when the leaving card is blank
-  end after
 
 create the lift voice aka voice
   a person, scenery
@@ -1185,7 +1112,6 @@ create the lift voice aka voice
 
   on the player asking
     phrase voice-anything
-  end on
 
 create Mr Lindgren aka lindgren, tenant
   a person, proper
@@ -1200,12 +1126,10 @@ create Mr Lindgren aka lindgren, tenant
   on every turn while Mr Lindgren is alone and Mr Lindgren is here
     phrase lindgren-looks-up
     change Mr Lindgren to cautious
-  end on
 
   after the player giving the postcard
     change Mr Lindgren to trusting
     phrase lindgren-postcard
-  end after
 
   goal the-morning, low
     active when minute is less than 40
@@ -1216,7 +1140,6 @@ create Mr Lindgren aka lindgren, tenant
     act lindgren-goes-to-sit
     move to the Sitting Room
     act lindgren-sits
-  end goal
 
 create Dilys aka cleaner
   a person, proper, patrol with route [the Basement Passage, the Lobby, the Manager's Office, the Lobby] and wait-turns 6
@@ -1228,7 +1151,6 @@ create Dilys aka cleaner
 
   when Dilys moves
     phrase dilys-comes when Dilys is here and hour is less than 8
-  end when
 
 create the Inspector aka me
   a person, proper
@@ -1259,14 +1181,12 @@ define topics for Ruthanne
   about "the wardrobe", "the crawlway", "the hose cabinet", "the way out", "the second way":
     phrase ruthanne-way-secret when the hose cabinet is bolted
     phrase ruthanne-way when not the hose cabinet is bolted
-end topics
 
 define counter ruthanne-weight
 
 define greetings for Ruthanne
   first time: phrase ruthanne-hello
   on return: phrase ruthanne-again
-end greetings
 
 define manner for Ruthanne
   when Ruthanne is guarded:
@@ -1276,7 +1196,6 @@ define manner for Ruthanne
   when Ruthanne is plain:
     beat "She has put the clipboard down."
     beat "She looks at you while she says it."
-end manner
 
 define topics for Ozzie
   about "the drop key", "key", "the landing doors", "the doors":
@@ -1300,14 +1219,12 @@ define topics for Ozzie
     phrase ozzie-retires when Ozzie is gloomy
     phrase ozzie-cheered-card when Ozzie is cheered
   about "ruthanne", "the manager": phrase ozzie-ruthanne
-end topics
 
 define greetings for Ozzie
   first time:
     phrase ozzie-hello
     then asks the-cake
   on return: phrase ozzie-again
-end greetings
 
 define exchange the-cake for Ozzie
   answer "yes", "of course", "i will":
@@ -1318,7 +1235,6 @@ define exchange the-cake for Ozzie
     phrase ozzie-cake-left
   on silence:
     phrase ozzie-cake-silence
-end exchange
 
 define manner for Ozzie
   when Ozzie is gloomy:
@@ -1327,7 +1243,6 @@ define manner for Ozzie
   when Ozzie is cheered:
     beat "The card is propped up against the vice."
     beat "He is nearly humming."
-end manner
 
 define conversation the-day for the lift voice
   about "the tenant", "lindgren", "mr lindgren", "the pattern", "the buttons"
@@ -1339,7 +1254,6 @@ define conversation the-day for the lift voice
     phrase voice-nineteen
   conclusion:
     phrase voice-silent
-end conversation
 
 define topics for the lift voice
   about "the hidden floor", "the odd floor", "the floor with no button", "the floor": phrase voice-between
@@ -1350,7 +1264,6 @@ define topics for the lift voice
   about "the wedge": phrase voice-twenty-seven
   about "ruthanne", "the certificate", "eight o'clock", "the cake": phrase voice-ground
   about "ozzie", "dilys": phrase voice-below
-end topics
 
 define greetings for the lift voice
   first time:
@@ -1359,7 +1272,6 @@ define greetings for the lift voice
   on return:
     phrase voice-which
     then asks which-floor
-end greetings
 
 define exchange which-floor for the lift voice
   answer "ground", "g", "ground floor":
@@ -1404,7 +1316,6 @@ define exchange which-floor for the lift voice
     change lift four to idle
     stop dwell
     move lift four to the Fortieth Floor when fit-to-run
-end exchange
 
 define topics for Mr Lindgren
   about "the lift voice", "the voice":
@@ -1425,26 +1336,22 @@ define topics for Mr Lindgren
   about "the trunk", "the directories": phrase lindgren-trunk
   about "the wedge", "ozzie": phrase lindgren-wedge
   about "the tea", "the river": phrase lindgren-tea
-end topics
 
 define greetings for Mr Lindgren
   first time:
     phrase lindgren-hello
     change Mr Lindgren to at-ease when Mr Lindgren is cautious
   on return: phrase lindgren-again
-end greetings
 
 define topics for Dilys
   about "the tenant", "lindgren", "mr lindgren", "the hidden floor", "the odd floor", "the post", "dinner", "washing", "the pattern", "the buttons": phrase dilys-order
   about "ruthanne", "the manager": phrase dilys-ruthanne
   about "ozzie", "the card", "the leaving card": phrase dilys-ozzie
   about "the lift", "lift four": phrase dilys-lift
-end topics
 
 define greetings for Dilys
   first time: phrase dilys-hello
   on return: phrase dilys-again
-end greetings
 
 define phrase voice-anything, cycling
   "Floor nineteen," says the voice, after some thought.
@@ -1452,7 +1359,6 @@ or
   "Floor forty," says the voice. It does not seem sure.
 or
   "Ground floor," says the voice, firmly.
-end phrase
 
 define phrases en-US
   car-elsewhere:
@@ -1944,4 +1850,3 @@ define phrases en-US
 
 before the game starts
   change the player to the Inspector
-end before

@@ -12,7 +12,6 @@ create the Foyer
 
   after the player entering
     change the message to smashed
-  end after
 
 create the message
   a thing, singular, scenery
@@ -28,4 +27,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

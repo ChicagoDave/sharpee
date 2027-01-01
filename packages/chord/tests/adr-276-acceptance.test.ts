@@ -55,7 +55,6 @@ export const COMPOSITE_ACCEPTANCE_SOURCE = [
   '',
   'before the game starts',
   '  change the player to Alex',
-  'end before',
   '',
   'remove from action takingg', // typo'd removal target (census 2)
   '  take the item',
@@ -116,7 +115,6 @@ describe('ADR-276 Acceptance item 7 — alteration errors are collected', () => 
       '',
       'before the game starts',
       '  change the player to Alex',
-      'end before',
       '',
       'extend action takng', // census 1
       '  grammar',

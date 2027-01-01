@@ -23,7 +23,6 @@ create the strongbox aka box
 
   on the player examining
     win box-opened
-  end on
 
 create the loose beam aka beam
   a thing, singular, scenery
@@ -33,7 +32,6 @@ create the loose beam aka beam
 
   on the player touching
     kill the player cave-in
-  end on
 
 create Alex
   a person, proper
@@ -42,12 +40,9 @@ create Alex
 
 define phrase box-opened
   The box opens. You win.
-end phrase
 
 define phrase cave-in
   The beam gives way.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

@@ -37,7 +37,6 @@ create the monk
 
 before the game starts
   change the player to the monk
-end before
 `;
 
 /** Two rooms joined by the given lines, the Hall declared first or last. */
@@ -78,7 +77,7 @@ describe('an `audible` exit in the world', () => {
 
   it('a passage carries its own way only', async () => {
     const { world, id } = await bootTurns(pair(
-      '  north to the Cell\n  passage to the Cell\n    grammar\n      climb the rope\n    audible\n  end passage\n',
+      '  north to the Cell\n  passage to the Cell\n    grammar\n      climb the rope\n    audible\n',
       '',
     ));
     expect(audible(world, id('hall'), 'passage:climb-the-rope' as ExitKey)).toBe(true);
@@ -132,7 +131,6 @@ create the ${name} board
 
   on every turn while the ${name} friar can hear the clock
     change the ${name} board to heard
-  end on
 `).join('')}${CLOSING}`;
 
 describe('acute-hearing and `can hear`', () => {
@@ -163,7 +161,6 @@ create the ${name}
 
   on every turn while the monk can hear the ${name}
     change the ${name} to heard
-  end on
 `;
 
   it('the player hears a `loud` thing in a closed box, and not an ordinary one', async () => {
@@ -209,7 +206,6 @@ create the clock
 
   on the player examining
     change the clock to struck
-  end on
 
 create the friar
   a person, listener

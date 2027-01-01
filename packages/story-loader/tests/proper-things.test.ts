@@ -51,7 +51,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('`proper` on things (GH #342, REAL-PATH)', () => {

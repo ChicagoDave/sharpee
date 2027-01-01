@@ -49,7 +49,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const story = (...blocks: string[]) => `${HEADER}${WORLD}${blocks.join('\n')}`;
@@ -101,7 +100,7 @@ describe('the movement table is the whole table', () => {
     // `pace:` is required of a line under `drive: control` …
     expect(errorCodes(story(vehicle(`${tram}\ndrive: control`)))).toContain('analysis.vehicle-missing-pace');
     // … and not under `drive: state`, where the position block decides.
-    const state = `${tram}\ndrive: state\n\nposition\n  otherwise: the Dock\nend position`;
+    const state = `${tram}\ndrive: state\n\nposition\n  otherwise: the Dock`;
     expect(errorCodes(story(vehicle(state)))).not.toContain('analysis.vehicle-missing-pace');
     // `direction:` is required under every drive.
     expect(errorCodes(story(vehicle(`${tram.replace('\ndirection: both', '')}\ndrive: control\npace: 1 turn`)))).toContain('analysis.line-missing-direction');

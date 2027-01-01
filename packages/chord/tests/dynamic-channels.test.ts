@@ -19,7 +19,7 @@ const story = (body: string, defines: string) => `story
   story-version: 0.0.1
 
   on every turn
-${body}  end on
+${body}
 
 create Alex
   a person
@@ -27,7 +27,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Hall
   a room
@@ -147,7 +146,6 @@ describe('family channel declarations (ADR-241 D2)', () => {
         `${SOUND}define ambient wind\ndefine channel wind
   mode replace
   return strength from estate-weather
-end channel
 `,
       ),
     );

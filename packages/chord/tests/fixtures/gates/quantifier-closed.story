@@ -21,13 +21,10 @@ create the goat
 
   on the player prodding while any sweep-time
     phrase nope
-  end on
 
   after the player feeding while no sweep-time
     each sweep-time
       phrase nope
-    end each
-  end after
 
 define phrases en-US
   nope:
@@ -35,4 +32,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

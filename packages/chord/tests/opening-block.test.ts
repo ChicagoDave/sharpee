@@ -38,7 +38,7 @@ create the keeper
 
 before the game starts
   change the player to the keeper
-${inStartBlock}end before
+${inStartBlock}
 
 ${block}`;
 }
@@ -69,37 +69,37 @@ describe('the opening block compiles to the IR\'s opening list', () => {
   });
 
   it('the default order written out is the three names in that order', () => {
-    const block = 'when the game starts\n  show-prologue\n  show-banner\n  do-first-look\nend when\n';
+    const block = 'when the game starts\n  show-prologue\n  show-banner\n  do-first-look\n';
     expect(compiled(source({ block })).opening).toEqual(['show-prologue', 'show-banner', 'do-first-look']);
   });
 
   it('a reordered block keeps the author\'s order', () => {
-    const block = 'when the game starts\n  show-prologue\n  do-first-look\n  show-banner\nend when\n';
+    const block = 'when the game starts\n  show-prologue\n  do-first-look\n  show-banner\n';
     expect(compiled(source({ block })).opening).toEqual(['show-prologue', 'do-first-look', 'show-banner']);
   });
 
   it('a block that leaves routines out carries only what it names', () => {
-    const block = 'when the game starts\n  show-banner\nend when\n';
+    const block = 'when the game starts\n  show-banner\n';
     expect(compiled(source({ block })).opening).toEqual(['show-banner']);
   });
 
   it('an empty block is allowed and carries an empty list, not null', () => {
-    const block = 'when the game starts\nend when\n';
+    const block = 'when the game starts\n';
     expect(compiled(source({ block })).opening).toEqual([]);
   });
 
   it('a story with no prologue may still have a block that does not name show-prologue', () => {
-    const block = 'when the game starts\n  do-first-look\n  show-banner\nend when\n';
+    const block = 'when the game starts\n  do-first-look\n  show-banner\n';
     expect(compiled(source({ prologue: false, block })).opening).toEqual(['do-first-look', 'show-banner']);
   });
 
   it('the block may come before the start block', () => {
-    const text = source().replace('before the game starts', 'when the game starts\n  show-banner\nend when\n\nbefore the game starts');
+    const text = source().replace('before the game starts', 'when the game starts\n  show-banner\n\nbefore the game starts');
     expect(compiled(text).opening).toEqual(['show-banner']);
   });
 
   it('the list survives a JSON round trip unchanged', () => {
-    const block = 'when the game starts\n  do-first-look\n  show-prologue\nend when\n';
+    const block = 'when the game starts\n  do-first-look\n  show-prologue\n';
     const ir = compiled(source({ block }));
     expect((JSON.parse(JSON.stringify(ir)) as StoryIR).opening).toEqual(['do-first-look', 'show-prologue']);
   });
@@ -107,7 +107,7 @@ describe('the opening block compiles to the IR\'s opening list', () => {
 
 describe('what the compiler refuses about the opening', () => {
   it('a routine named twice: analysis.opening-routine-repeated, on the second line', () => {
-    const text = source({ block: 'when the game starts\n  show-banner\n  do-first-look\n  show-banner\nend when\n' });
+    const text = source({ block: 'when the game starts\n  show-banner\n  do-first-look\n  show-banner\n' });
     const found = errors(text);
     expect(found.map((d) => d.code)).toEqual(['analysis.opening-routine-repeated']);
     expect(found[0].message).toContain('`show-banner` is already in this block');
@@ -117,7 +117,7 @@ describe('what the compiler refuses about the opening', () => {
   });
 
   it('show-prologue in a story with no prologue: analysis.opening-no-prologue, on its line', () => {
-    const text = source({ prologue: false, block: 'when the game starts\n  show-prologue\n  show-banner\nend when\n' });
+    const text = source({ prologue: false, block: 'when the game starts\n  show-prologue\n  show-banner\n' });
     const found = errors(text);
     expect(found.map((d) => d.code)).toEqual(['analysis.opening-no-prologue']);
     expect(found[0].message).toContain('the story header has no `prologue:` field');
@@ -132,7 +132,7 @@ describe('what the compiler refuses about the opening', () => {
     ['show-banner now', 'show-banner now'],
     ['show-credits', 'show-credits'],
   ])('`%s` inside the block: parse.opening-statement, naming the line', (line, quoted) => {
-    const text = source({ block: `when the game starts\n  show-banner\n  ${line}\nend when\n` });
+    const text = source({ block: `when the game starts\n  show-banner\n  ${line}\n` });
     const found = errors(text);
     expect(found.map((d) => d.code)).toEqual(['parse.opening-statement']);
     expect(found[0].message).toContain(`\`${quoted}\` cannot go in a \`when the game starts\` block`);
@@ -142,17 +142,17 @@ describe('what the compiler refuses about the opening', () => {
 
   it('a statement with lines under it is one refusal, and the routines around it still parse', () => {
     const text = source({
-      block: 'when the game starts\n  show-prologue\n  select randomly\n    phrase one\n  or\n    phrase two\n  end select\n  do-first-look\nend when\n',
+      block: 'when the game starts\n  show-prologue\n  select randomly\n    phrase one\n  or\n    phrase two\n  do-first-look\n',
     });
     const found = errors(text);
-    // `select randomly`, `or` and `end select` each sit at the block's indent.
+    // `select randomly` and `or` each sit at the block's indent.
     expect(found.every((d) => d.code === 'parse.opening-statement')).toBe(true);
-    expect(found.map((d) => d.span.line)).toEqual([lineOf(text, 'select randomly'), lineOf(text, 'or'), lineOf(text, 'end select')]);
+    expect(found.map((d) => d.span.line)).toEqual([lineOf(text, 'select randomly'), lineOf(text, 'or')]);
     expect(compile(text).ir.opening).toEqual(['show-prologue', 'do-first-look']);
   });
 
   it('a line indented under a routine is refused, even when it is a routine name, and stays out of the list', () => {
-    const text = source({ block: 'when the game starts\n  show-prologue\n    show-banner\n  do-first-look\nend when\n' });
+    const text = source({ block: 'when the game starts\n  show-prologue\n    show-banner\n  do-first-look\n' });
     const found = errors(text);
     expect(found.map((d) => d.code)).toEqual(['parse.opening-statement']);
     expect(found[0].message).toContain('`show-banner` cannot go in a `when the game starts` block');
@@ -183,7 +183,7 @@ describe('what the compiler refuses about the opening', () => {
   );
 
   it('a routine name in an `after` clause body is refused the same way', () => {
-    const text = source().replace('  A stone quay.\n', '  A stone quay.\n\n  after the player waiting\n    do-first-look\n  end after\n');
+    const text = source().replace('  A stone quay.\n', '  A stone quay.\n\n  after the player waiting\n    do-first-look\n');
     const found = errors(text);
     expect(found.map((d) => d.code)).toEqual(['parse.opening-routine-outside']);
     expect(found[0].span.line).toBe(lineOf(text, 'do-first-look'));
@@ -201,7 +201,7 @@ describe('what the compiler refuses about the opening', () => {
 
   it('a second block: analysis.duplicate-opening-block, on the second, and the first is the opening', () => {
     const text = source({
-      block: 'when the game starts\n  show-banner\nend when\n\nwhen the game starts\n  do-first-look\nend when\n',
+      block: 'when the game starts\n  show-banner\n\nwhen the game starts\n  do-first-look\n',
     });
     const found = errors(text);
     expect(found.map((d) => d.code)).toEqual(['analysis.duplicate-opening-block']);
@@ -210,15 +210,15 @@ describe('what the compiler refuses about the opening', () => {
     expect(compile(text).ir.opening).toEqual(['show-banner']);
   });
 
-  it('a block with no `end when` is an unterminated block', () => {
-    const text = source({ block: 'when the game starts\n  show-banner\n' });
-    expect(errors(text).map((d) => d.code)).toEqual(['parse.unterminated-block']);
+  it('the block ends where its indent does, and `end when` is refused', () => {
+    expect(errors(source({ block: 'when the game starts\n  show-banner\n' }))).toEqual([]);
+    expect(errors(source({ block: 'when the game starts\n  show-banner\nend when\n' })).map((d) => d.code)).toEqual(['parse.removed-end-line']);
   });
 
   it('any other top-level `when` is still the removed rule form', () => {
-    const text = source({ block: 'when the player takes the lamp\n  win\nend when\n' });
+    const text = source({ block: 'when the player takes the lamp\n  win\n' });
     expect(errors(text).map((d) => d.code)).toContain('parse.removed-when');
-    expect(errors(source({ block: 'when the game starts now\n  show-banner\nend when\n' })).map((d) => d.code)).toContain(
+    expect(errors(source({ block: 'when the game starts now\n  show-banner\n' })).map((d) => d.code)).toContain(
       'parse.removed-when',
     );
   });

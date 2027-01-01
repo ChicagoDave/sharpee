@@ -19,17 +19,14 @@ story
 define browser classes
   gilt
   chalk-hand
-end classes
 
 define chapters
   morning - Chapter I: [em:Morning]
     The brushes are [u:stiff] and the door is unlocked.
     begins when the game starts
-end chapters
 
 define sound bell-ring
   heard: The shop bell rings, [strong:twice].
-end sound
 
 define phrases en-US
   sample-board:
@@ -51,27 +48,22 @@ define phrase shop-sign
   [center:THE SIGNWRITER][right:est. 1887][indent:Lettering][indent=2:Gilding][center=50:All work in oils]
 
   Signs made[br]and mended.[p]No job too small.
-end phrase
 
 define phrase window-light, cycling
   The window is [em:bright].
 or
   {You} {see} the window is [strong:brighter].
-end phrase
 
 define phrase stencil-card, verbatim
   [A]  [B]  [C]
     [em:cut, not painted]
-end phrase
 
 define phrasebook shop-voice
   closing-up:
     You turn the card to [strong:CLOSED].
-end phrasebook
 
 override message waiting-time-passes
   You wait. The paint [em:still] has not dried.
-end override
 
 create the Shop
   a room
@@ -100,7 +92,6 @@ create the sample board
 
   on the player reading
     phrase sample-board
-  end on
 
 create the colour card
   a thing, singular, scenery, readable
@@ -110,7 +101,6 @@ create the colour card
 
   on the player reading
     phrase colour-card
-  end on
 
 create the shop sign
   a thing, singular, scenery, readable
@@ -120,7 +110,6 @@ create the shop sign
 
   on the player reading
     phrase shop-sign
-  end on
 
 create the ledger
   a thing, singular, scenery, readable
@@ -130,7 +119,6 @@ create the ledger
 
   on the player reading
     phrase ledger-page
-  end on
 
 create the stencil card
   a thing, singular, scenery, readable
@@ -140,7 +128,6 @@ create the stencil card
 
   on the player reading
     phrase stencil-card
-  end on
 
 create the note
   a thing, singular, scenery, readable
@@ -151,7 +138,6 @@ create the note
   on the player reading
     phrase door-note
     phrase closing-up
-  end on
 
 create the gilt jar
   a thing, singular
@@ -162,7 +148,6 @@ create the gilt jar
   after the player examining
     phrase jar-label
     phrase named with thing = the gilt jar
-  end after
 
 create the brush
   a thing, singular
@@ -178,7 +163,6 @@ create the gilding book
 
   on the player taking
     the player must hold the brush: need-brush
-  end on
 
 create the lamp
   a thing, singular, switchable
@@ -197,7 +181,6 @@ create the shop bell
 
   after the player pushing
     play sound bell-ring
-  end after
 
 create Mrs Aldous
   a person, proper
@@ -217,13 +200,11 @@ create the signwriter
 
 before the game starts
   change the player to the signwriter
-end before
 
 define phrase turned, cycling
   You turn [strong:{the thing}] over.
 or
   You turn {the thing} back.
-end phrase
 
 create the size pot
   a thing, singular
@@ -233,4 +214,3 @@ create the size pot
 
   after the player examining
     phrase turned with thing = the size pot
-  end after

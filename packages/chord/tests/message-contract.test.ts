@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { MESSAGE_CONTRACTS, NEVER_VERBS, PACKAGE_VERBS, checkMessageText, compile } from '../src';
 
-const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ncreate Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\nend before\n\ncreate the Hall\n  a room\n\n  A hall.\n\n';
+const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ncreate Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\n\ncreate the Hall\n  a room\n\n  A hall.\n\n';
 const FIRST = HEADER.split('\n').length;
 
 /** The override's own diagnostics: code, and what the source says at the place. */
@@ -22,7 +22,7 @@ function reported(body: string) {
     message: d.message,
   }));
 }
-const override = (alias: string, text: string, options = '') => `override message ${alias}${options}\n  ${text}\nend override\n`;
+const override = (alias: string, text: string, options = '') => `override message ${alias}${options}\n  ${text}\n`;
 
 describe('an override that breaks its message\'s contract does not compile', () => {
   it.each([
@@ -58,7 +58,7 @@ describe('an override that breaks its message\'s contract does not compile', () 
   });
 
   it('a required variable left out of the second of two texts, reported there', () => {
-    const found = reported('override message scoring-promotion, cycling\n  You are {bare rank}.\nor\n  You have risen.\nend override\n');
+    const found = reported('override message scoring-promotion, cycling\n  You are {bare rank}.\nor\n  You have risen.\n');
     expect(found).toMatchObject([{ severity: 'error', code: 'missing-variable', line: 3 }]);
   });
 
@@ -76,7 +76,7 @@ describe('an override that breaks its message\'s contract does not compile', () 
 
   it('places a break in a block, and one in a later paragraph, at its marker', () => {
     expect(reported('override messages en-US\n  taking-taken:\n    Got {the itme}.\n')).toMatchObject([{ at: '{the itme}', line: 2 }]);
-    expect(reported('override message taking-taken\n  Got {the itme}.\n\n  Then {the itme}.\nend override\n')).toMatchObject([{ at: '{the itme}', line: 1 }, { at: '{the itme}', line: 3 }]);
+    expect(reported('override message taking-taken\n  Got {the itme}.\n\n  Then {the itme}.\n')).toMatchObject([{ at: '{the itme}', line: 1 }, { at: '{the itme}', line: 3 }]);
   });
 
   it('places the second writing of a marker at the second one', () => {
@@ -106,7 +106,7 @@ describe('an override that keeps the contract compiles', () => {
   });
 
   it('keeps each text\'s place in the IR', () => {
-    const { ir } = compile(HEADER + 'override message taking-taken, cycling\n  Got it.\nor\n  Mine.\nend override\n');
+    const { ir } = compile(HEADER + 'override message taking-taken, cycling\n  Got it.\nor\n  Mine.\n');
     expect(ir.messageOverrides.locales['en-US']['taking-taken'].variants.map((v) => v.span!.line - FIRST)).toEqual([1, 3]);
   });
 });
@@ -134,19 +134,19 @@ describe('checkMessageText', () => {
 
 describe('compile lists every override with what breaks it', () => {
   const good = override('taking-taken', 'Got it.');
-  const broken = 'override message scoring-promotion, cycling\n  You are {bare rank}.\nor\n  Got {bare rnak}.\nend override\n';
+  const broken = 'override message scoring-promotion, cycling\n  You are {bare rank}.\nor\n  Got {bare rnak}.\n';
 
   it('gives each one its texts, its places and its problems', () => {
     const { overrides, ok } = compile(HEADER + good + broken);
     expect(ok).toBe(false);
     expect(overrides.map((o) => [o.name, o.locale, o.written, o.strategy, o.span.line - FIRST])).toEqual([
       ['taking-taken', 'en-US', 'block', null, 0],
-      ['scoring-promotion', 'en-US', 'block', 'cycling', 3],
+      ['scoring-promotion', 'en-US', 'block', 'cycling', 2],
     ]);
     expect(overrides[0].problems).toEqual([]);
-    expect(overrides[1].texts.map((t) => [t.text, t.span.line - FIRST])).toEqual([['You are {bare rank}.', 4], ['Got {bare rnak}.', 6]]);
+    expect(overrides[1].texts.map((t) => [t.text, t.span.line - FIRST])).toEqual([['You are {bare rank}.', 3], ['Got {bare rnak}.', 5]]);
     expect(overrides[1].problems).toMatchObject([
-      { code: 'unknown-variable', severity: 'error', variable: 'rnak', offer: '{verbatim:rank}', span: { line: FIRST + 6, column: 7 } },
+      { code: 'unknown-variable', severity: 'error', variable: 'rnak', offer: '{verbatim:rank}', span: { line: FIRST + 5, column: 7 } },
       { code: 'missing-variable', severity: 'error', variable: 'rank' },
     ]);
   });
@@ -160,7 +160,7 @@ describe('compile lists every override with what breaks it', () => {
   });
 
   it('lists a name no message has, and a line for a locale the story does not use', () => {
-    const { overrides } = compile(`${HEADER}override message taking-takn\n  Got it.\nend override\noverride messages fr-FR\n  taking-taken: Pris.\n`);
+    const { overrides } = compile(`${HEADER}override message taking-takn\n  Got it.\noverride messages fr-FR\n  taking-taken: Pris.\n`);
     expect(overrides.map((o) => o.problems.map((p) => [p.severity, p.code]))).toEqual([[['error', 'unknown-message']], [['warning', 'locale-unused']]]);
     expect(overrides[0].problems[0].message).toContain('`taking-taken`');
   });

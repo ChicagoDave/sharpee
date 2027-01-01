@@ -23,7 +23,6 @@ const PLAYER = `create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const room = (name: string, ...exitLines: string[]) =>

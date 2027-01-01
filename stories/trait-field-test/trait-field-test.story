@@ -34,7 +34,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 ## Row 6 — two hats on one head (wearable on the <part>)
 
@@ -65,11 +64,9 @@ create the iron ring aka ring
 
   on the player taking_off
     refuse ring-holds
-  end on
 
 define phrase ring-holds
   The ring will not come off.
-end phrase
 
 ## Row 7 — a door that opens when unlocked; a case that closes when switched off
 
@@ -177,20 +174,16 @@ create Mira
 
   on the player giving
     refuse mira-no-gift
-  end on
 
 define phrase mira-no-gift
   Mira wrinkles her nose and shakes her head.
-end phrase
 
 define topics for Mira
   about "the weather":
     phrase mira-weather
-end topics
 
 define phrase mira-weather
   "Rain by evening," Mira says.
-end phrase
 
 create Tobias
   a person, proper

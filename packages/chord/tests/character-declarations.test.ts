@@ -10,7 +10,7 @@ import { compile } from '../src';
 const HEADER =
   'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\n' +
   // ADR-327 D10: every story names its player.
-  'create Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\nend before\n\n';
+  'create Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\n\n';
 
 function compileStory(body: string) {
   return compile(HEADER + body);
@@ -50,7 +50,7 @@ describe('D2 — personality adjectives compile into character data', () => {
 
   it('a story-defined trait shadows its personality reading', () => {
     const result = compileStory(
-      'define trait honest\n  states: shiny, dull\nend trait\n\ncreate Tobias\n  a person, honest\n\n  A man.\n',
+      'define trait honest\n  states: shiny, dull\n\ncreate Tobias\n  a person, honest\n\n  A man.\n',
     );
     const tobias = result.ir.entities.find((e) => e.id === 'tobias')!;
     expect(tobias.traits.map((t) => t.name)).toEqual(['honest']);
@@ -217,7 +217,6 @@ describe('D3 — change mood / change feeling transitions', () => {
     '  on the player attacking\n' +
     '    change mood to panicked\n' +
     '    change feeling toward the player to wary of\n' +
-    '  end on\n' +
     '\n' +
     '  A man.\n';
 
@@ -245,7 +244,7 @@ describe('D3 — change mood / change feeling transitions', () => {
 
   it('`change the Kettle to <state>` keeps its state reading', () => {
     const result = compileStory(
-      'create the Kettle\n  a thing, singular\n  states: cold, hot\n\n  on the player taking\n    change the Kettle to hot\n  end on\n\n  A kettle.\n',
+      'create the Kettle\n  a thing, singular\n  states: cold, hot\n\n  on the player taking\n    change the Kettle to hot\n\n  A kettle.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
   });
@@ -253,7 +252,7 @@ describe('D3 — change mood / change feeling transitions', () => {
 
 describe('D14 — define fact and thinks', () => {
   const WORLD =
-    'define fact the killer\n  the Colonel, the Butler, nobody\nend fact\n\n' +
+    'define fact the killer\n  the Colonel, the Butler, nobody\n\n' +
     'create the Colonel\n  a person, proper\n\n  Him.\n\n' +
     'create the Butler\n  a person, proper\n\n  Him too.\n\n';
 
@@ -320,15 +319,15 @@ describe('D14 — define fact and thinks', () => {
 
   it('duplicate fact names, empty and duplicate value sets each error', () => {
     expect(
-      errorsOf('define fact the killer\n  nobody\nend fact\n\ndefine fact the killer\n  nobody\nend fact\n').filter(
+      errorsOf('define fact the killer\n  nobody\n\ndefine fact the killer\n  nobody\n').filter(
         (e) => e.code === 'analysis.duplicate-fact',
       ),
     ).toHaveLength(1);
     expect(
-      errorsOf('define fact the killer\nend fact\n').filter((e) => e.code === 'analysis.fact-empty'),
+      errorsOf('define fact the killer\n').filter((e) => e.code === 'analysis.fact-empty'),
     ).toHaveLength(1);
     expect(
-      errorsOf('define fact the killer\n  nobody, nobody\nend fact\n').filter(
+      errorsOf('define fact the killer\n  nobody, nobody\n').filter(
         (e) => e.code === 'analysis.fact-value-duplicate',
       ),
     ).toHaveLength(1);
@@ -351,9 +350,9 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
   it('mood words, feels, and knows all gate a per-line `when`', () => {
     const result = compileStory(
       WORLD +
-        'define phrase colonel-terse when the Colonel is panicked\n  "What."\nend phrase\n\n' +
-        'define phrase colonel-warm when the Colonel feels trusts toward the player\n  He smiles.\nend phrase\n\n' +
-        'define phrase colonel-knowing when the Colonel knows the murder\n  He looks away.\nend phrase\n',
+        'define phrase colonel-terse when the Colonel is panicked\n  "What."\n\n' +
+        'define phrase colonel-warm when the Colonel feels trusts toward the player\n  He smiles.\n\n' +
+        'define phrase colonel-knowing when the Colonel knows the murder\n  He looks away.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
   });
@@ -382,8 +381,8 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
   it('a character-scoped phrasebook is stamped; a story-scoped one is not', () => {
     const result = compileStory(
       WORLD +
-        'define phrasebook mustard-cornered while the Colonel is panicked\n  greeting:\n    "What."\nend phrasebook\n\n' +
-        'define phrasebook plain-voice\n  greeting:\n    Hello.\nend phrasebook\n',
+        'define phrasebook mustard-cornered while the Colonel is panicked\n  greeting:\n    "What."\n\n' +
+        'define phrasebook plain-voice\n  greeting:\n    Hello.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const cornered = result.ir.phrasebooks.find((b) => b.name === 'mustard-cornered')!;
@@ -395,8 +394,8 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
   it('D16: two books gating the same speaker ambiguously are analysis.phrasebook-tie', () => {
     const errors = errorsOf(
       WORLD +
-        'define phrasebook cornered while the Colonel is panicked\n  greeting:\n    "What."\nend phrasebook\n\n' +
-        'define phrasebook warm while the Colonel feels trusts toward the player\n  greeting:\n    He smiles.\nend phrasebook\n',
+        'define phrasebook cornered while the Colonel is panicked\n  greeting:\n    "What."\n\n' +
+        'define phrasebook warm while the Colonel feels trusts toward the player\n  greeting:\n    He smiles.\n',
     );
     expect(errors.filter((e) => e.code === 'analysis.phrasebook-tie')).toHaveLength(1);
   });
@@ -404,8 +403,8 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
   it('D16: two books on the same subject with different moods are exclusive and pass', () => {
     const result = compileStory(
       WORLD +
-        'define phrasebook cornered while the Colonel is panicked\n  greeting:\n    "What."\nend phrasebook\n\n' +
-        'define phrasebook sunny while the Colonel is cheerful\n  greeting:\n    He beams.\nend phrasebook\n',
+        'define phrasebook cornered while the Colonel is panicked\n  greeting:\n    "What."\n\n' +
+        'define phrasebook sunny while the Colonel is cheerful\n  greeting:\n    He beams.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
   });
@@ -413,7 +412,7 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
   it('an entity state shadowing a mood word keeps its state reading', () => {
     const result = compileStory(
       'create the Kettle\n  a thing, singular\n  states: calm, boiling\n\n  A kettle.\n\n' +
-        'define phrasebook kettle-voice while the Kettle is calm\n  greeting:\n    It sits.\nend phrasebook\n',
+        'define phrasebook kettle-voice while the Kettle is calm\n  greeting:\n    It sits.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const book = result.ir.phrasebooks.find((b) => b.name === 'kettle-voice')!;
@@ -424,7 +423,7 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
 describe('D4/D5 — cognitive profiles', () => {
   it('a named define profile completes from clear-headed and applies to an entity', () => {
     const result = compileStory(
-      'define profile hollowed\n  perception filtered\n  coherence drifting\nend profile\n\n' +
+      'define profile hollowed\n  perception filtered\n  coherence drifting\n\n' +
         'create Iris\n  a person\n  cognitive-profile hollowed\n\n  Her.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -464,7 +463,7 @@ describe('D4/D5 — cognitive profiles', () => {
   });
 
   it('a define profile shadowing a preset name is refused', () => {
-    const errors = errorsOf('define profile braced\n  coherence drifting\nend profile\n');
+    const errors = errorsOf('define profile braced\n  coherence drifting\n');
     expect(errors.filter((e) => e.code === 'analysis.profile-shadows-preset')).toHaveLength(1);
   });
 
@@ -477,7 +476,7 @@ describe('D4/D5 — cognitive profiles', () => {
 
   it('bad rows inside define profile diagnose without killing the block', () => {
     const errors = errorsOf(
-      'define profile odd\n  vibes drifting\n  coherence wobbly\n  coherence drifting\n  coherence drifting\nend profile\n',
+      'define profile odd\n  vibes drifting\n  coherence wobbly\n  coherence drifting\n  coherence drifting\n',
     );
     expect(errors.filter((e) => e.code === 'analysis.unknown-dimension')).toHaveLength(1);
     expect(errors.filter((e) => e.code === 'analysis.unknown-dimension-value')).toHaveLength(1);
@@ -498,10 +497,9 @@ describe('D5 — custom vocabulary (Option 2)', () => {
         '\n' +
         '  on the player attacking\n' +
         '    change mood to haunted\n' +
-        '  end on\n' +
         '\n' +
         '  Her.\n\n' +
-        'define phrasebook iris-haunted while Iris is haunted\n  greeting:\n    She stares.\nend phrasebook\n',
+        'define phrasebook iris-haunted while Iris is haunted\n  greeting:\n    She stares.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     expect(result.ir.customMoods).toMatchObject([{ name: 'haunted', like: 'grieving', but: 'restless' }]);
@@ -586,11 +584,11 @@ describe('D10 — spreads propagation lines', () => {
 
   it('D8/D9 goal, influence, and resists declarations compile into character data', () => {
     const result = compileStory(
-      'define phrase mustard-attacks-player\n  He lunges.\nend phrase\n\n' +
-        'define phrase ginger-brushes-against\n  She brushes past.\nend phrase\n\n' +
-        'define phrase ginger-brushes-against-no-effect\n  Nothing happens.\nend phrase\n\n' +
-        'define phrase ginger-moves-off\n  The air clears.\nend phrase\n\n' +
-        'define trait woman\nend trait\n\n' +
+      'define phrase mustard-attacks-player\n  He lunges.\n\n' +
+        'define phrase ginger-brushes-against\n  She brushes past.\n\n' +
+        'define phrase ginger-brushes-against-no-effect\n  Nothing happens.\n\n' +
+        'define phrase ginger-moves-off\n  The air clears.\n\n' +
+        'define trait woman\n\n' +
         'create the Kitchen\n  a room\n\n  A kitchen.\n\n' +
         'create the kitchen knife\n  a thing, singular of kitchen knives\n  in the Kitchen\n\n  A knife.\n\n' +
         'create Robin\n  a person\n  playable\n\n  Me.\n\n' +
@@ -604,7 +602,6 @@ describe('D10 — spreads propagation lines', () => {
         '    seek the kitchen knife in the Kitchen\n' +
         '    wait for the player is here\n' +
         '    act mustard-attacks-player\n' +
-        '  end goal\n' +
         '\n' +
         '  A man.\n\n' +
         'create Ginger\n' +
@@ -617,7 +614,6 @@ describe('D10 — spreads propagation lines', () => {
         '    phrase ginger-brushes-against on witnessed\n' +
         '    phrase ginger-brushes-against-no-effect on resisted\n' +
         '    phrase ginger-moves-off on expired\n' +
-        '  end influence\n' +
         '\n' +
         '  A woman.\n\n' +
         'create Margaret\n' +
@@ -662,9 +658,9 @@ describe('D10 — spreads propagation lines', () => {
   it('goal and influence diagnostics: unknown priority, unknown slot, unknown effect word, dead resists', () => {
     const errors = errorsOf(
       'create Tobias\n  a person\n\n' +
-        '  goal flee, urgent\n    move to Tobias\n  end goal\n\n' +
-        '  influence menace, loudly\n    clouds focus\n  end influence\n\n' +
-        '  influence sulk, passive, proximity\n    makes mood grumpy\n  end influence\n\n' +
+        '  goal flee, urgent\n    move to Tobias\n\n' +
+        '  influence menace, loudly\n    clouds focus\n\n' +
+        '  influence sulk, passive, proximity\n    makes mood grumpy\n\n' +
         '  resists charm\n\n' +
         '  A man.\n',
     );
@@ -676,27 +672,26 @@ describe('D10 — spreads propagation lines', () => {
 
   it('a duplicate expired phrase arm errors like the witnessed/resisted duplicates', () => {
     const errors = errorsOf(
-      'define phrase air-clears\n  The air clears.\nend phrase\n\n' +
-        'define phrase air-clears-again\n  Again.\nend phrase\n\n' +
+      'define phrase air-clears\n  The air clears.\n\n' +
+        'define phrase air-clears-again\n  Again.\n\n' +
         'create Tobias\n  a person\n\n' +
         '  influence menace, passive, proximity\n' +
         '    makes mood nervous\n' +
         '    phrase air-clears on expired\n' +
         '    phrase air-clears-again on expired\n' +
-        '  end influence\n\n' +
         '  A man.\n',
     );
     expect(errors.filter((e) => e.code === 'analysis.influence-effect-duplicate')).toHaveLength(1);
   });
 
-  it('an unclosed goal block and an unknown step verb each error', () => {
+  it('an `end goal` line and an unknown step verb each error', () => {
     expect(
-      errorsOf('create Tobias\n  a person\n\n  goal flee, low\n    move to Tobias\n\n  A man.\n').filter(
-        (e) => e.code === 'parse.goal-end',
+      errorsOf('create Tobias\n  a person\n\n  goal flee, low\n    move to Tobias\n  end goal\n\n  A man.\n').filter(
+        (e) => e.code === 'parse.removed-end-line',
       ),
     ).toHaveLength(1);
     expect(
-      errorsOf('create Tobias\n  a person\n\n  goal flee, low\n    wander around\n  end goal\n\n  A man.\n').filter(
+      errorsOf('create Tobias\n  a person\n\n  goal flee, low\n    wander around\n\n  A man.\n').filter(
         (e) => e.code === 'parse.goal-step',
       ),
     ).toHaveLength(1);
@@ -724,7 +719,7 @@ describe('D10 — spreads propagation lines', () => {
 describe('ADR-318 D3/D7 — temperaments', () => {
   it('a named def reaches StoryIR.temperaments and the binding references it', () => {
     const result = compileStory(
-      'define temperament steadfast\n  duty over fear\n  duty over desire\nend temperament\n\ncreate Tobias\n  a person\n  temperament steadfast\n\n  A man.\n',
+      'define temperament steadfast\n  duty over fear\n  duty over desire\n\ncreate Tobias\n  a person\n  temperament steadfast\n\n  A man.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     expect(result.ir.temperaments?.map((t) => ({ name: t.name, pairs: t.pairs }))).toEqual([
@@ -738,7 +733,7 @@ describe('ADR-318 D3/D7 — temperaments', () => {
 
   it('state-bound bindings carry their `while` state (the Witness shape)', () => {
     const result = compileStory(
-      'define temperament timid\n  fear over duty\nend temperament\n\ndefine temperament steadfast\n  duty over fear\nend temperament\n\ncreate the Witness\n  a person\n  states: cowed, resolute\n  temperament timid while cowed\n  temperament steadfast while resolute\n\n  Him.\n',
+      'define temperament timid\n  fear over duty\n\ndefine temperament steadfast\n  duty over fear\n\ncreate the Witness\n  a person\n  states: cowed, resolute\n  temperament timid while cowed\n  temperament steadfast while resolute\n\n  Him.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const witness = result.ir.entities.find((e) => e.id === 'witness')!;
@@ -765,7 +760,7 @@ describe('ADR-318 D3/D7 — temperaments', () => {
 
   it('`with` overrides fold onto the named base as a synthesized def', () => {
     const result = compileStory(
-      'define temperament steadfast\n  duty over fear\n  duty over desire\nend temperament\n\ncreate Tobias\n  a person\n  temperament steadfast with fear over duty\n\n  A man.\n',
+      'define temperament steadfast\n  duty over fear\n  duty over desire\n\ncreate Tobias\n  a person\n  temperament steadfast with fear over duty\n\n  A man.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const tobias = result.ir.entities.find((e) => e.id === 'tobias')!;
@@ -792,7 +787,7 @@ describe('ADR-318 D3/D7 — temperaments', () => {
 
   it('an unknown force errors with the vocabulary and a suggestion', () => {
     const errors = errorsOf(
-      'define temperament brave\n  duty over feer\nend temperament\n\ncreate Tobias\n  a person\n  temperament brave\n\n  A man.\n',
+      'define temperament brave\n  duty over feer\n\ncreate Tobias\n  a person\n  temperament brave\n\n  A man.\n',
     );
     const unknown = errors.filter((e) => e.code === 'analysis.unknown-force');
     expect(unknown).toHaveLength(1);
@@ -801,12 +796,12 @@ describe('ADR-318 D3/D7 — temperaments', () => {
 
   it('a self-pair and a reversed duplicate each error', () => {
     expect(
-      errorsOf('define temperament odd\n  duty over duty\nend temperament\n').filter(
+      errorsOf('define temperament odd\n  duty over duty\n').filter(
         (e) => e.code === 'analysis.temperament-self-pair',
       ),
     ).toHaveLength(1);
     const reversed = errorsOf(
-      'define temperament torn\n  duty over fear\n  fear over duty\nend temperament\n',
+      'define temperament torn\n  duty over fear\n  fear over duty\n',
     ).filter((e) => e.code === 'analysis.temperament-pair-duplicate');
     expect(reversed).toHaveLength(1);
     expect(reversed[0].message).toContain('contradicts');
@@ -815,11 +810,11 @@ describe('ADR-318 D3/D7 — temperaments', () => {
   it('a duplicate def name and an unknown reference each error', () => {
     expect(
       errorsOf(
-        'define temperament brave\n  duty over fear\nend temperament\n\ndefine temperament brave\n  honor over fear\nend temperament\n',
+        'define temperament brave\n  duty over fear\n\ndefine temperament brave\n  honor over fear\n',
       ).filter((e) => e.code === 'analysis.duplicate-temperament'),
     ).toHaveLength(1);
     const unknown = errorsOf(
-      'define temperament steadfast\n  duty over fear\nend temperament\n\ncreate Tobias\n  a person\n  temperament stedfast\n\n  A man.\n',
+      'define temperament steadfast\n  duty over fear\n\ncreate Tobias\n  a person\n  temperament stedfast\n\n  A man.\n',
     ).filter((e) => e.code === 'analysis.unknown-temperament');
     expect(unknown).toHaveLength(1);
     expect(unknown[0].message).toContain('steadfast');
@@ -828,14 +823,14 @@ describe('ADR-318 D3/D7 — temperaments', () => {
   it('a `while` state the entity never declares errors', () => {
     expect(
       errorsOf(
-        'define temperament timid\n  fear over duty\nend temperament\n\ncreate Tobias\n  a person\n  states: calm-state, angry-state\n  temperament timid while cowed\n\n  A man.\n',
+        'define temperament timid\n  fear over duty\n\ncreate Tobias\n  a person\n  states: calm-state, angry-state\n  temperament timid while cowed\n\n  A man.\n',
       ).filter((e) => e.code === 'analysis.temperament-unknown-state'),
     ).toHaveLength(1);
   });
 
   it('two bindings live for the same state — and two unconditional — are ties', () => {
     const sameState = errorsOf(
-      'define temperament timid\n  fear over duty\nend temperament\n\ndefine temperament brave\n  duty over fear\nend temperament\n\ncreate Tobias\n  a person\n  states: cowed, free\n  temperament timid while cowed\n  temperament brave while cowed\n\n  A man.\n',
+      'define temperament timid\n  fear over duty\n\ndefine temperament brave\n  duty over fear\n\ncreate Tobias\n  a person\n  states: cowed, free\n  temperament timid while cowed\n  temperament brave while cowed\n\n  A man.\n',
     ).filter((e) => e.code === 'analysis.temperament-tie');
     expect(sameState).toHaveLength(1);
     const unconditional = errorsOf(
@@ -856,10 +851,10 @@ describe('ADR-318 D3/D7 — temperaments', () => {
 
   it('an empty define block and a malformed pair line each error at parse', () => {
     expect(
-      errorsOf('define temperament hollow\nend temperament\n').filter((e) => e.code === 'parse.temperament-empty'),
+      errorsOf('define temperament hollow\n').filter((e) => e.code === 'parse.temperament-empty'),
     ).toHaveLength(1);
     expect(
-      errorsOf('define temperament odd\n  duty above fear\nend temperament\n').filter(
+      errorsOf('define temperament odd\n  duty above fear\n').filter(
         (e) => e.code === 'parse.temperament-pair',
       ),
     ).toHaveLength(1);
@@ -890,7 +885,7 @@ describe('ADR-318 D4/D5 — principles, obligations, codes', () => {
 
   it('harms takes anyone/classifier/entity scopes; a plain except is the object carve-out', () => {
     const result = compileStory(
-      'define trait servant\nend trait\n\ncreate the Duke\n  a person\n\n  Him.\n\ncreate the Bodyguard\n  a person\n  never harms a servant\n  never abandons the Duke\n  never steals, except the Duke\n\n  Him.\n',
+      'define trait servant\n\ncreate the Duke\n  a person\n\n  Him.\n\ncreate the Bodyguard\n  a person\n  never harms a servant\n  never abandons the Duke\n  never steals, except the Duke\n\n  Him.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const guard = result.ir.entities.find((e) => e.id === 'bodyguard')!;
@@ -911,7 +906,7 @@ describe('ADR-318 D4/D5 — principles, obligations, codes', () => {
 
   it('a code flattens before bare lines and never reaches the wire', () => {
     const result = compileStory(
-      'define code servants-code\n  never betrays a confidence\n  never steals\n  protects the Household\nend code\n\ncreate the Household\n  a person\n\n  Them.\n\ncreate the Butler\n  a person\n  code servants-code\n  never lies\n\n  Him.\n',
+      'define code servants-code\n  never betrays a confidence\n  never steals\n  protects the Household\n\ncreate the Household\n  a person\n\n  Them.\n\ncreate the Butler\n  a person\n  code servants-code\n  never lies\n\n  Him.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const butler = result.ir.entities.find((e) => e.id === 'butler')!;
@@ -944,12 +939,12 @@ describe('ADR-318 D4/D5 — principles, obligations, codes', () => {
     ).toHaveLength(1);
     expect(
       errorsOf(
-        'define code oath\n  never lies\nend code\n\ndefine code oath\n  never steals\nend code\n',
+        'define code oath\n  never lies\n\ndefine code oath\n  never steals\n',
       ).filter((e) => e.code === 'analysis.duplicate-code'),
     ).toHaveLength(1);
     expect(
       errorsOf(
-        'define code oath\n  never lies\nend code\n\ncreate Tobias\n  a person\n  code oath\n  never lies\n\n  A man.\n',
+        'define code oath\n  never lies\n\ncreate Tobias\n  a person\n  code oath\n  never lies\n\n  A man.\n',
       ).filter((e) => e.code === 'analysis.principle-duplicate'),
     ).toHaveLength(1);
     expect(
@@ -965,9 +960,9 @@ describe('ADR-318 D4/D5 — principles, obligations, codes', () => {
         (e) => e.code === 'analysis.character-line-person-only',
       ),
     ).toHaveLength(1);
-    expect(errorsOf('define code hollow\nend code\n').filter((e) => e.code === 'parse.code-empty')).toHaveLength(1);
+    expect(errorsOf('define code hollow\n').filter((e) => e.code === 'parse.code-empty')).toHaveLength(1);
     expect(
-      errorsOf('define code odd\n  goal flee, low\nend code\n').filter((e) => e.code === 'parse.code-line'),
+      errorsOf('define code odd\n  goal flee, low\n').filter((e) => e.code === 'parse.code-line'),
     ).toHaveLength(1);
   });
 });
@@ -988,7 +983,7 @@ describe('ADR-318 D7 — honor', () => {
 
   it('a named bundle binds its subset; the def never reaches the wire; except lists entities', () => {
     const result = compileStory(
-      'define honor soldiers-honor\n  backs down\n  shows fear\nend honor\n\ncreate the Duke\n  a person\n\n  Him.\n\ncreate the Sergeant\n  a person\n  honor soldiers-honor before anyone, except the Duke\n\n  Him.\n',
+      'define honor soldiers-honor\n  backs down\n  shows fear\n\ncreate the Duke\n  a person\n\n  Him.\n\ncreate the Sergeant\n  a person\n  honor soldiers-honor before anyone, except the Duke\n\n  Him.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const sergeant = result.ir.entities.find((e) => e.id === 'sergeant')!;
@@ -1001,25 +996,25 @@ describe('ADR-318 D7 — honor', () => {
   });
 
   it('a classifier scope resolves (`honor before a servant`)', () => {
-    const result = compileStory('define trait servant\nend trait\n\ncreate the Master\n  a person\n  honor before a servant\n\n  Him.\n');
+    const result = compileStory('define trait servant\n\ncreate the Master\n  a person\n  honor before a servant\n\n  Him.\n');
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const master = result.ir.entities.find((e) => e.id === 'master')!;
     expect(master.character?.honor?.scope).toEqual({ kind: 'classifier', value: 'servant' });
   });
 
   it('an unknown face-act, a duplicate face-act, and a duplicate bundle each error', () => {
-    const unknown = errorsOf('define honor odd\n  faints\nend honor\n').filter(
+    const unknown = errorsOf('define honor odd\n  faints\n').filter(
       (e) => e.code === 'analysis.unknown-face-act',
     );
     expect(unknown).toHaveLength(1);
     expect(unknown[0].message).toContain('backs down');
     expect(
-      errorsOf('define honor odd\n  backs down\n  backs down\nend honor\n').filter(
+      errorsOf('define honor odd\n  backs down\n  backs down\n').filter(
         (e) => e.code === 'analysis.face-act-duplicate',
       ),
     ).toHaveLength(1);
     expect(
-      errorsOf('define honor odd\n  pleads\nend honor\n\ndefine honor odd\n  backs down\nend honor\n').filter(
+      errorsOf('define honor odd\n  pleads\n\ndefine honor odd\n  backs down\n').filter(
         (e) => e.code === 'analysis.duplicate-honor',
       ),
     ).toHaveLength(1);
@@ -1027,7 +1022,7 @@ describe('ADR-318 D7 — honor', () => {
 
   it('an unknown bundle reference and a second honor line each error', () => {
     const unknown = errorsOf(
-      'define honor soldiers-honor\n  backs down\nend honor\n\ncreate Tobias\n  a person\n  honor soldier-honor before anyone\n\n  A man.\n',
+      'define honor soldiers-honor\n  backs down\n\ncreate Tobias\n  a person\n  honor soldier-honor before anyone\n\n  A man.\n',
     ).filter((e) => e.code === 'analysis.unknown-honor');
     expect(unknown).toHaveLength(1);
     expect(unknown[0].message).toContain('soldiers-honor');
@@ -1049,7 +1044,7 @@ describe('ADR-318 D7 — honor', () => {
         (e) => e.code === 'parse.honor-before',
       ),
     ).toHaveLength(1);
-    expect(errorsOf('define honor hollow\nend honor\n').filter((e) => e.code === 'parse.honor-empty')).toHaveLength(1);
+    expect(errorsOf('define honor hollow\n').filter((e) => e.code === 'parse.honor-empty')).toHaveLength(1);
   });
 });
 
@@ -1075,7 +1070,7 @@ describe('ADR-318 D8/D4 — burdened by, confided, band predicates', () => {
 
   it('band words gate conditions and goal activation (`active when the Penitent is breaking`)', () => {
     const result = compileStory(
-      'create the Chapel\n  a room\n\n  A chapel.\n\ncreate the Penitent\n  a person\n  knows the accident, witnessed\n  burdened by the accident\n  goal confess, critical\n    active when the Penitent is breaking\n    move to the Chapel\n  end goal\n\n  Him.\n',
+      'create the Chapel\n  a room\n\n  A chapel.\n\ncreate the Penitent\n  a person\n  knows the accident, witnessed\n  burdened by the accident\n  goal confess, critical\n    active when the Penitent is breaking\n    move to the Chapel\n\n  Him.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const penitent = result.ir.entities.find((e) => e.id === 'penitent')!;
@@ -1085,7 +1080,7 @@ describe('ADR-318 D8/D4 — burdened by, confided, band predicates', () => {
 
   it('two character-scoped books split on different band words are provably exclusive (D16)', () => {
     const result = compileStory(
-      'create the Steward\n  a person\n  knows the crime, witnessed\n\n  Him.\n\ndefine phrasebook steward-calm while the Steward is clear\n  greeting: Fine day.\nend phrasebook\n\ndefine phrasebook steward-strained while the Steward is burdened\n  greeting: What do you want.\nend phrasebook\n',
+      'create the Steward\n  a person\n  knows the crime, witnessed\n\n  Him.\n\ndefine phrasebook steward-calm while the Steward is clear\n  greeting: Fine day.\n\ndefine phrasebook steward-strained while the Steward is burdened\n  greeting: What do you want.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     expect(result.ir.phrasebooks.map((b) => b.specificity)).toEqual(['character', 'character']);
@@ -1107,7 +1102,7 @@ describe('ADR-318 D8/D4 — burdened by, confided, band predicates', () => {
   it('`confided` on a thinks line and a duplicate confided each error', () => {
     expect(
       errorsOf(
-        'define fact the killer\n  the Master, nobody\nend fact\n\ncreate the Master\n  a person\n\n  Him.\n\ncreate Tobias\n  a person\n  thinks the killer is nobody, confided\n\n  A man.\n',
+        'define fact the killer\n  the Master, nobody\n\ncreate the Master\n  a person\n\n  Him.\n\ncreate Tobias\n  a person\n  thinks the killer is nobody, confided\n\n  A man.\n',
       ).filter((e) => e.code === 'analysis.unknown-thinks-slot'),
     ).toHaveLength(1);
     expect(
@@ -1128,12 +1123,12 @@ describe('ADR-318 D8/D4 — burdened by, confided, band predicates', () => {
 
 describe('ADR-318 D9/D12a — claims tags and witnessed-act aliases', () => {
   const STEWARD_FACTS =
-    'define fact the killer\n  the Master, nobody\nend fact\n\ncreate the Master\n  a person\n\n  Him.\n\n';
+    'define fact the killer\n  the Master, nobody\n\ncreate the Master\n  a person\n\n  Him.\n\n';
 
   it('a claims tag lands on the phrase with the canonical value (the Steward shape)', () => {
     const result = compileStory(
       STEWARD_FACTS +
-        'define phrase steward-truth, claims the killer is the Master\n  He did it.\nend phrase\n\ndefine phrase steward-alibi, claims the killer is nobody\n  No one did.\nend phrase\n',
+        'define phrase steward-truth, claims the killer is the Master\n  He did it.\n\ndefine phrase steward-alibi, claims the killer is nobody\n  No one did.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const phrases = result.ir.phrases.locales['en-US'];
@@ -1144,7 +1139,7 @@ describe('ADR-318 D9/D12a — claims tags and witnessed-act aliases', () => {
   it('claims composes with a strategy slot; a line without the tag carries nothing', () => {
     const result = compileStory(
       STEWARD_FACTS +
-        'define phrase steward-dodge, cycling, claims the killer is nobody\n  Not me.\n  or\n  Ask another.\nend phrase\n\ndefine phrase steward-weather\n  Fine day.\nend phrase\n',
+        'define phrase steward-dodge, cycling, claims the killer is nobody\n  Not me.\n  or\n  Ask another.\n\ndefine phrase steward-weather\n  Fine day.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const phrases = result.ir.phrases.locales['en-US'];
@@ -1155,11 +1150,11 @@ describe('ADR-318 D9/D12a — claims tags and witnessed-act aliases', () => {
 
   it('a claims value outside the fact set and an unknown fact each error', () => {
     const outside = errorsOf(
-      STEWARD_FACTS + 'define phrase steward-wild, claims the killer is somebody\n  Them!\nend phrase\n',
+      STEWARD_FACTS + 'define phrase steward-wild, claims the killer is somebody\n  Them!\n',
     );
     expect(outside.filter((e) => e.code === 'analysis.unknown-claim-value')).toHaveLength(1);
     expect(
-      errorsOf('define phrase p, claims the weapon is a knife\n  A knife.\nend phrase\n').filter(
+      errorsOf('define phrase p, claims the weapon is a knife\n  A knife.\n').filter(
         (e) => e.code === 'analysis.unknown-fact',
       ),
     ).toHaveLength(1);
@@ -1215,7 +1210,7 @@ describe('ADR-318 D9/D12a — claims tags and witnessed-act aliases', () => {
 describe('ADR-318 D8 — unknown band word in a predicate', () => {
   it('a near-band typo errors with the band words in the offered vocabulary', () => {
     const errors = errorsOf(
-      'create Tobias\n  a person\n  knows the accident, witnessed\n  goal confess, low\n    active when Tobias is burdned\n    move to Tobias\n  end goal\n\n  A man.\n',
+      'create Tobias\n  a person\n  knows the accident, witnessed\n  goal confess, low\n    active when Tobias is burdned\n    move to Tobias\n\n  A man.\n',
     );
     const unknown = errors.filter((e) => e.code === 'analysis.unknown-value');
     expect(unknown).toHaveLength(1);

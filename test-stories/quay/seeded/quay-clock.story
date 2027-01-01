@@ -30,12 +30,10 @@ define timer tide
     The water under the quay begins to draw out.
   ebbing
     The tide is going, and taking the last of the light with it.
-end timer
 
 define sequence the evening
   at turn 3
     phrase lamp-overdue
-end sequence
 
 define chapters
   dusk - Chapter I: Dusk
@@ -43,7 +41,6 @@ define chapters
     begins when the game starts
   lamp - Chapter II: The Lamp
     begins when the player visits the Lamp Room for the first time
-end chapters
 
 create the Quay
   a room
@@ -84,4 +81,3 @@ create the keeper
 before the game starts
   change the player to the keeper
   start tide
-end before

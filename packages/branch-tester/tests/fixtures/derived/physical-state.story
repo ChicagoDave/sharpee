@@ -7,7 +7,6 @@ story
 
 before the game starts
   change the player to Courier
-end before
 
 create the Specimen Room
   a room
@@ -37,7 +36,6 @@ create the specimen jar aka jar
   after the player breaking
     change the specimen jar to swept
     phrase shards
-  end after
 
 create the mooring line aka line
   a thing, singular
@@ -49,7 +47,6 @@ create the mooring line aka line
   on the player tying to the sorting machine
     change the mooring line to fast
     phrase line-made-fast
-  end on
 
 create the call button aka button
   a thing, singular, scenery, pushable
@@ -59,7 +56,6 @@ create the call button aka button
 
   after the player pushing
     play sound bell
-  end after
 
 create the Back Room
   a room
@@ -77,18 +73,14 @@ create the porter aka porter
     move the porter to the Back Room
     move the porter to the Specimen Room
     phrase porter-answers
-  end after
 
 define sound bell
 
 define phrase porter-answers
   The porter looks in and out again.
-end phrase
 
 define phrase shards
   Shards.
-end phrase
 
 define phrase line-made-fast
   Fast.
-end phrase

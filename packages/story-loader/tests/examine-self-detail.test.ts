@@ -41,11 +41,9 @@ create the dress
 
   after the player taking
     change Jack to dressed
-  end after
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #325: `x me` renders the player’s own detail lines', () => {

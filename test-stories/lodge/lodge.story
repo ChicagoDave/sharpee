@@ -17,7 +17,6 @@ create the Porch
 
   after the player entering while the player has the deed
     win lodge-kept
-  end after
 
 create the Hall
   a room
@@ -57,7 +56,6 @@ create the notice
 
   on the player reading
     phrase notice-text
-  end on
 
 create the warden
   a person
@@ -69,7 +67,6 @@ create the warden
   on the player giving
     change the warden to mellow when the warden has the brandy
     phrase warden-mellows when the warden is mellow
-  end on
 
 create the valve
   a thing, singular, scenery
@@ -81,7 +78,6 @@ create the valve
   on the player turning
     change the valve to running
     phrase valve-turns
-  end on
 
 create the brandy aka bottle
   a thing, singular
@@ -105,7 +101,6 @@ create the ledger
   on the player reading
     change the ledger to studied
     phrase ledger-text
-  end on
 
 create the strongbox aka box
   a container, singular, openable
@@ -128,7 +123,6 @@ create Wren
 
 define topics for the warden
   about "the vault": phrase warden-vault
-end topics
 
 define phrases en-US
   lodge-kept:
@@ -152,4 +146,3 @@ define phrases en-US
 
 before the game starts
   change the player to Wren
-end before

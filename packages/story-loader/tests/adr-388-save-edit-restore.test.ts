@@ -60,11 +60,9 @@ create the lamp
 ${inserted}
   on the player examining, once
     phrase first-look
-  end on
 
   on the player touching, once
     phrase first-touch
-  end on
 
 create Alex
   a person
@@ -75,13 +73,11 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const INSERTED = `
   on the player smelling
     phrase sniffed
-  end on
 `;
 
 type EnginePrivate = { createSaveData(): ISaveData; loadSaveData(data: ISaveData): void };

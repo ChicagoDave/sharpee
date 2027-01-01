@@ -70,10 +70,10 @@ describe('a preview is what the engine prints (AC-4)', () => {
 });
 
 describe('a text gets the compiler\'s own reason (AC-32)', () => {
-  const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ncreate Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\nend before\n\ncreate the Hall\n  a room\n\n  A hall.\n\n';
+  const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ncreate Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\n\ncreate the Hall\n  a room\n\n  A hall.\n\n';
   /** The compiler's errors and warnings for the text written as an override. */
   const compiled = (alias: string, text: string) => {
-    const { diagnostics } = compile(`${HEADER}override message ${alias}\n  ${text}\nend override\n`);
+    const { diagnostics } = compile(`${HEADER}override message ${alias}\n  ${text}\n`);
     const of = (severity: string) => diagnostics.filter((d) => d.severity === severity).map((d) => d.message);
     return { errors: of('error'), warnings: of('warning') };
   };

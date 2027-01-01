@@ -216,10 +216,10 @@ describe('traits-basic.story (design.md §2.2/§3.2 + ownership package)', () =>
 });
 
 describe('malformed Phase B fixtures — one mistake, one diagnostic', () => {
-  it('trait without end trait', () => {
+  it('a removed field in a trait, which ends where its indent does', () => {
     const result = parse(fixture('malformed/trait-unterminated.story'));
     const errors = result.diagnostics.filter((d) => d.severity === 'error');
-    expect(errors.some((e) => e.code === 'parse.unterminated-block')).toBe(true);
+    expect(errors.map((e) => e.code)).toEqual(['parse.removed-flag-field']);
     expect(result.ast.declarations.some((d) => d.kind === 'create')).toBe(true);
   });
 
@@ -245,14 +245,14 @@ describe('malformed Phase B fixtures — one mistake, one diagnostic', () => {
 
 describe('trait data-field trailing tokens (zoo-chain finding, 2026-07-12)', () => {
   it('an uncomma\'d `starts` tail is a parse error, not a silently dropped initial', () => {
-    const src = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ndefine trait shiny\n  data\n    shine: number starts 1\nend trait\n';
+    const src = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ndefine trait shiny\n  data\n    shine: number starts 1\n';
     const result = parse(src);
     const errors = result.diagnostics.filter((d) => d.severity === 'error');
     expect(errors.some((d) => d.code === 'parse.trait-field-trailing')).toBe(true);
   });
 
   it('the comma form still parses with the initial captured', () => {
-    const src = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ndefine trait shiny\n  data\n    shine: number, starts 1\nend trait\n';
+    const src = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ndefine trait shiny\n  data\n    shine: number, starts 1\n';
     const result = parse(src);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const trait = result.ast.declarations.find((d) => d.kind === 'define-trait') as { data: Array<{ initial: string | null }> };

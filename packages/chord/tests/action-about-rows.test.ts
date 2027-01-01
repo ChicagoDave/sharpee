@@ -12,7 +12,7 @@ import { compile } from '../src';
 const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\n';
 const WORLD =
   'create the Chapel\n  a room\n\n  A chapel.\n\ncreate the altar\n  a thing, singular\n  in the Chapel\n\n  A stone altar.\n\n' +
-  'create Alex\n  a person\n  playable\n  starts in the Chapel\n\n  You.\n\nbefore the game starts\n  change the player to Alex\nend before\n';
+  'create Alex\n  a person\n  playable\n  starts in the Chapel\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n';
 const PHRASES = '\n  phrases en-US\n    knelt:\n      You kneel.\n    prayed:\n      You pray.\n    unheard:\n      Nothing.\n\n';
 
 const praying = (lines: string) =>
@@ -39,7 +39,7 @@ describe('about rows on a define action (ADR-383 D9)', () => {
   it("a row body's select keys its occurrence counter under the action, by IR row index", () => {
     const result = compile(
       praying(
-        '  the subject is a topic\n  about "storms":\n    phrase knelt\n  about "rain":\n    select cycling\n      phrase knelt\n    or\n      phrase prayed\n    end select\n',
+        '  the subject is a topic\n  about "storms":\n    phrase knelt\n  about "rain":\n    select cycling\n      phrase knelt\n    or\n      phrase prayed\n',
       ),
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);

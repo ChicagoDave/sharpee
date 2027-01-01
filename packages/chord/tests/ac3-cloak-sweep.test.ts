@@ -47,7 +47,7 @@ describe('AC-3 sweep: gates fire on cloak.story-shaped sources', () => {
   });
 
   it('ambiguous reference, with rename suggestion', () => {
-    // Line 44: the player `wears the cloak` while a second entity also
+    // Line 45: the player `wears the cloak` while a second entity also
     // carries the `cloak` alias — alias match is no longer unique.
     const mutated =
       CLOAK.replace('wears the velvet cloak', 'wears the cloak') +
@@ -55,14 +55,14 @@ describe('AC-3 sweep: gates fire on cloak.story-shaped sources', () => {
     const errors = errorsOf(mutated);
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.ambiguous-reference');
-    expect(errors[0].span.line).toBe(46);
+    expect(errors[0].span.line).toBe(45);
     expect(errors[0].message).toContain('velvet cloak');
     expect(errors[0].message).toContain('opera cloak');
   });
 
   it('refusal inside a select arm (phase-order rule, on-block)', () => {
     // The trampled arm mutates first (`change`), then refuses — the refuse
-    // lands on line 76 of the mutated copy. ADR-289 D3 reclassified this:
+    // lands on line 75 of the mutated copy. ADR-289 D3 reclassified this:
     // the refusal is inside a `select` arm, so it is dead by position
     // regardless of what any arm mutated, and arm one's `change` is never
     // what gets blamed. The straight-line after-mutation shape keeps
@@ -76,7 +76,7 @@ describe('AC-3 sweep: gates fire on cloak.story-shaped sources', () => {
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.refusal-misplaced');
     expect(errors[0].message).toContain('select');
-    expect(errors[0].span.line).toBe(76); // +1 since the hook's `holds 1` line (ADR-369 D2); -6 for the aka lines ADR-410 moved onto their heads
+    expect(errors[0].span.line).toBe(75); // +1 since the hook's `holds 1` line (ADR-369 D2); -6 for the aka lines ADR-410 moved onto their heads
   });
 
   it('unbound marker in a phrase', () => {
@@ -88,6 +88,6 @@ describe('AC-3 sweep: gates fire on cloak.story-shaped sources', () => {
     // 94: the define-verb → extend-action migration (ADR-270 D7) added two
     // lines above this site in the cloak-shaped source.
     // 95, not 94: a marker's error sits on the marker's own line (ADR-415 D2).
-    expect(errors[0].span.line).toBe(95); // +1 since the hook's `holds 1` line (ADR-369 D2); -6 for the aka lines ADR-410 moved onto their heads
+    expect(errors[0].span.line).toBe(92); // +1 since the hook's `holds 1` line (ADR-369 D2); -6 for the aka lines ADR-410 moved onto their heads
   });
 });

@@ -60,7 +60,6 @@ create the bucket
   position
     when the bucket holds the water: the Top of the Well
     otherwise: the Well Bottom
-  end position
 ```
 
 ```transcript
@@ -121,20 +120,16 @@ create the brake aka lever, brake lever
   on the player pushing
     start the tram car when the tram car is not under way
     phrase brake-off
-  end on
 
 define phrase brake-off
   The brake comes off.
-end phrase
 
 define phrase tram-lurch
   The tram car lurches into motion.
-end phrase
 
 define sequence the tram ride
   when the tram car becomes under way
     phrase tram-lurch
-end sequence
 ```
 
 ```transcript
@@ -293,11 +288,9 @@ create the anchor
   on the player pulling
     stop the Marigold
     phrase anchor-dropped
-  end on
 
 define phrase anchor-dropped
   The anchor goes over the side and the chain runs out.
-end phrase
 ```
 
 ```transcript

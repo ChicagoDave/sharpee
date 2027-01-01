@@ -24,7 +24,6 @@ create the Garden
 
   after the player entering
     win garden-reached
-  end after
 
 create Alex
   a person, proper
@@ -33,8 +32,6 @@ create Alex
 
 define phrase garden-reached
   You reach the garden. You win.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

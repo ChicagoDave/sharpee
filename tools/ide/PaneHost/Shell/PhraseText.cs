@@ -10,7 +10,7 @@
 // with it: the words are kept on the line before, and a paragraph that would start with it
 // is refused.
 //
-// Public interface: PhraseText (ForEditing, ToSourceLines, Wrap, StartsWithEnd).
+// Public interface: PhraseText (ForEditing, ToSourceLines, Wrap, IsEndLine).
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text;
@@ -71,9 +71,9 @@ internal static class PhraseText
             blank = false;
 
             if (verbatim) written.Add(line);
-            else if (StartsWithEnd(line))
+            else if (IsEndLine(line))
             {
-                if (!continues) return (written, "A paragraph cannot start with the word “end”, because Chord reads that as the end of a block.");
+                if (!continues) return (written, $"A paragraph cannot be only “{line}”, because Chord refuses that line: it used to close a block.");
                 written[^1] += Break + line;
             }
             else
@@ -88,7 +88,7 @@ internal static class PhraseText
     /// <summary>
     /// Breaks prose lines longer than <paramref name="width"/> at spaces, for a text the
     /// author had wrapped by hand: a single line break in prose reads as a space. No new line
-    /// starts with `end`.
+    /// is one that Chord refuses.
     /// </summary>
     public static IReadOnlyList<string> Wrap(IReadOnlyList<string> lines, int width)
     {
@@ -99,7 +99,7 @@ internal static class PhraseText
             while (rest.Length > width)
             {
                 var at = rest.LastIndexOf(' ', width);
-                while (at > 0 && StartsWithEnd(rest[(at + 1)..])) at = rest.LastIndexOf(' ', at - 1);
+                while (at > 0 && IsEndLine(rest[(at + 1)..])) at = rest.LastIndexOf(' ', at - 1);
                 if (at <= 0) break;
                 wrapped.Add(rest[..at].TrimEnd());
                 rest = rest[(at + 1)..].TrimStart();
@@ -109,8 +109,13 @@ internal static class PhraseText
         return wrapped;
     }
 
-    /// <summary>Whether a line's first word is `end`.</summary>
-    internal static bool StartsWithEnd(string line) =>
-        line.StartsWith("end", StringComparison.Ordinal)
-        && (line.Length == 3 || !(char.IsLetterOrDigit(line[3]) || line[3] == '-' || line[3] == '_'));
+    /// <summary>
+    /// Whether a line is `end` and one more lowercase word, as `end phrase` is. Chord refuses
+    /// the ones that used to close a block; which words those are is the compiler's to know.
+    /// </summary>
+    internal static bool IsEndLine(string line)
+    {
+        var words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return words.Length == 2 && words[0] == "end" && words[1].All(char.IsAsciiLetterLower);
+    }
 }

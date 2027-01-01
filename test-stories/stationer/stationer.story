@@ -19,7 +19,6 @@ story
     fatal at 500
   on every turn
     phrase till-bell when the drawer is open
-  end on
 
 import "back-shelf"
 import "stockroom/ledger"
@@ -89,51 +88,42 @@ define phrase window-card, cycling
   A card in the window says Ink.
 or
   A card in the window says Paper.
-end phrase
 
 define phrase street-noise, randomly
   a paper chain
 or
   a wall calendar
-end phrase
 
 define phrase clock-strike, stopping
   The clock strikes once.
 or
   The clock has stopped striking.
-end phrase
 
 define phrase cat-glance, sticky
   The cat looks at you.
 or
   The cat looks away.
-end phrase
 
 define phrase pell-greeting, first-time
   "Good morning," says Mr Pell, looking up.
 or
   "Morning," says Mr Pell.
-end phrase
 
 define phrase drawer-contents
   The drawer holds paper clips.
 or
   The drawer holds rubber bands.
-end phrase
 
 define phrase price-card, verbatim
   Nibs     2d
     Ink    4d
-end phrase
 
 define phrase late-hours while the lamp is on
   The lamp says the shop is still open.
-end phrase
 
 define phrasebook counter-voice
   price-note:
     The counter voice names a price.
-end phrasebook
 
 define action stamping
   grammar
@@ -147,25 +137,19 @@ define action stamping
 define trait priced
   on the player touching
     phrase price-note
-  end on
-end trait
 
 define sequence closing
   at turn 40
     phrase till-bell
-end sequence
 
 define channel hours
   mode replace
   return phrase opening-hours from shop-bell-rung
-end channel
 
 define channel till
   mode event
   return record from till-rung
     note phrase till-note
-  end record
-end channel
 
 create the Shop
   a room
@@ -219,7 +203,6 @@ create the lamp
     phrase till-bell
     emit shop-bell-rung
     phrase late-hours
-  end after
 
 create the rubber stamp
   a thing, singular
@@ -239,7 +222,6 @@ create the price list
   on the player reading
     phrase price-note
     phrase price-card
-  end on
 
 create the till
   a thing, singular, scenery, openable
@@ -251,13 +233,11 @@ create the till
     phrase price-note
       The till shows its own price.
     phrase till-bell
-  end after
 
   after the player opening
     phrase price-note
     phrase till-bell
     emit till-rung
-  end after
 
 create the drawer
   a thing, singular, scenery, openable
@@ -268,7 +248,6 @@ create the drawer
   after the player opening
     phrase drawer-contents
     phrase till-bell
-  end after
 
 create the ink bottle
   a thing, singular
@@ -278,20 +257,16 @@ create the ink bottle
 
   on the player taking
     the player must hold the rubber stamp: need-stamp
-  end on
 
   on the player dropping
     refuse need-stamp
-  end on
 
   on the player pushing
     refuse when the lamp is off: too-dark
-  end on
 
   after the player examining
     lose ink-everywhere when the lamp is off
     win well-kept when the lamp is on
-  end after
 
 create the guillotine
   a thing, singular, scenery, pushable
@@ -301,7 +276,6 @@ create the guillotine
 
   after the player pushing
     kill the player guillotine-fall
-  end after
 
 create Mr Pell
   a person, proper
@@ -313,22 +287,18 @@ create Mr Pell
     phrase pell-patter on witnessed
     phrase pell-shrugged-off on resisted
     phrase pell-quiet on expired
-  end influence
 
   goal tidy, medium
     active when the lamp is on
     say pell-hum
     act pell-sorts
-  end goal
 
   after the player examining
     phrase pell-greeting
-  end after
 
 define topics for Mr Pell
   about "nibs":
     phrase nib-talk
-end topics
 
 create Alex
   a person
@@ -339,4 +309,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

@@ -203,7 +203,6 @@ create the crate
 
   pushing
     from the Lane to the Barn
-  end pushing
 
 create the strongbox
   a container, singular
@@ -227,5 +226,4 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;

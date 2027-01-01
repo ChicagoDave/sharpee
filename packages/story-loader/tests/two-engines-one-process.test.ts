@@ -44,7 +44,6 @@ define action ${verb}bing
 ` : ''}
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('ADR-387 D4: two engines in one process', () => {

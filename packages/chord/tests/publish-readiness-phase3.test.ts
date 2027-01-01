@@ -36,7 +36,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 const errorsOf = (src: string, resolver?: (path: string) => string | null) =>
@@ -58,7 +57,6 @@ create the Candlemaker's Stall
 
   after the player entering while the Weaponsmith's Stall is blocked
     change the Candlemaker's Stall to blocked
-  end after
 `;
 
   it('resolves the possessive name as the entity in a `while` condition and a `change` target', () => {
@@ -85,7 +83,6 @@ create the Bar
 
   after the player entering while the innkeeper's location is the Bar
     change the innkeeper to cross
-  end after
 `));
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const bar = result.ir!.entities.find((e) => e.id === 'bar')!;
@@ -102,7 +99,6 @@ describe('GH #335: `phrase … with … when …` parses in both orders', () => 
 
   after the player taking
     ${line}
-  end after
 
 create the Stall
   a room
@@ -112,7 +108,6 @@ create the Stall
 
 define phrase lift-quietly
   You pocket {the item} without a sound.
-end phrase
 `;
 
   it('`with … when …` yields a binding and a condition', () => {
@@ -151,7 +146,6 @@ describe('GH #337: the `bare` hint marker passes the marker gate', () => {
   after the player taking
     phrase another-one
     phrase named-ware with ware = the pear
-  end after
 
 create the Stall
   a room
@@ -160,11 +154,9 @@ create the Stall
 
 define phrase another-one
   No one notices you picking up another {bare item}.
-end phrase
 
 define phrase named-ware
   Another {bare ware}, then.
-end phrase
 `));
     expect(errors).toEqual([]);
   });
@@ -177,7 +169,6 @@ end phrase
 
 define phrase orphan
   Another {gizmo}.
-end phrase
 `));
     expect(errors.map((e) => e.code)).toContain('analysis.unbound-marker');
   });
@@ -193,7 +184,6 @@ describe('GH #324: inline kill keys are unique across imported files', () => {
   after the player entering
     kill the player
       The ${name} gets you.
-  end after
 `;
     const resolver = (path: string) =>
       path === 'north.chord' ? fragment('north wind', 'North Room') : path === 'south.chord' ? fragment('south wind', 'South Room') : null;

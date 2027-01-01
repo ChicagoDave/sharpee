@@ -48,19 +48,16 @@ define phrase opening-lines, cycling
   The [em:first] morning.
 or
   The [strong:second] morning.
-end phrase
 
 define phrase bell-swing, cycling
   The bell swings [em:left].
 or
   The bell swings [strong:right].
-end phrase
 
 override message waiting-time-passes, cycling
   You wait, [em:patiently].
 or
   You wait, [strong:less patiently].
-end override
 
 create the Parlour
   a room
@@ -75,7 +72,6 @@ create the bell
 
   after the player pushing
     phrase bell-swing
-  end after
 
 create the parrot
   a thing, singular
@@ -97,7 +93,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 interface Entry {

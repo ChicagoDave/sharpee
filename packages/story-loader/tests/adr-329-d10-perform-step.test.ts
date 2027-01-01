@@ -34,15 +34,12 @@ const SOURCE = (s: Slots) => `story
 
 define phrase conjure-what
   Conjure what?
-end phrase
 
 define phrase not-now
   Not now.
-end phrase
 
 define phrase wizard-gloats
   The wizard gloats.
-end phrase
 
 define action conjuring
   grammar
@@ -54,8 +51,6 @@ ${s.must ?? ''}
 define trait conjurable
   on the wizard conjuring
     move it to the Vault
-  end on
-end trait
 
 create the Tower
   a room
@@ -87,7 +82,6 @@ create the wizard
 
   goal errand, high
 ${s.steps}
-  end goal
 
   A wizard.
 
@@ -100,7 +94,6 @@ ${s.player ?? ''}
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -194,7 +187,7 @@ describe('a goal step in an action\'s own words — ADR-329 Acceptance item 7, t
   it('a refused `perform` leaves the world unchanged, does not advance, and narrates its refusal to the present player each turn', async () => {
     const b = await boot(SOURCE({
       steps: '    open the chest\n    act wizard-gloats\n',
-      chest: '  on the wizard opening\n    refuse not-now\n  end on\n',
+      chest: '  on the wizard opening\n    refuse not-now\n',
     }));
     const isOpen = () => (b.world.getEntity(b.id('chest'))!.get(TraitType.OPENABLE) as OpenableTrait).isOpen;
     expect(isOpen()).toBe(false);

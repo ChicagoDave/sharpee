@@ -35,7 +35,6 @@ create the apple
   on the player eating
     phrase apple-first-bite
       Crisp and delicious!
-  end on
 
 create Jack
   a person, playable
@@ -45,7 +44,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 const textOf = (b: ITextBlock): string =>

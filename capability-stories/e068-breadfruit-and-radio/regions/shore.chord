@@ -2,7 +2,6 @@
 
 define trait beachfront
   states, reversible: free, staked, saved
-end trait
 
 create the Breadfruit Grove
   a room
@@ -60,7 +59,6 @@ create the turtle stakes
     move the turtle stakes offstage
     show image clear-sheet in turtle-layer
     phrase stakes-up
-  end on
 
 create the breadfruit stakes
   a thing, plural of breadfruit stake, scenery
@@ -72,7 +70,6 @@ create the breadfruit stakes
     move the breadfruit stakes offstage
     show image clear-sheet in breadfruit-layer
     phrase stakes-up
-  end on
 
 create the canoe stakes
   a thing, plural of canoe stake, scenery
@@ -84,7 +81,6 @@ create the canoe stakes
     move the canoe stakes offstage
     show image clear-sheet in canoe-layer
     phrase stakes-up
-  end on
 
 define phrases en-US
   no-paddle:

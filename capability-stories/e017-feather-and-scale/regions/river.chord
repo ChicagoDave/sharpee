@@ -58,7 +58,6 @@ create the Ferry Landing
       get in or on or into or onto boat
       get in or on or into or onto the boat
     while the reed boat is moored
-  end passage
 
   Black water, perfectly still, with no far side that you can see. A flight of steps goes down into it, and a reed boat is tied at the bottom with somebody sitting in it. The wadi is south.
 
@@ -100,7 +99,6 @@ create the Ferry
       go ashore
       disembark
     while the reed boat is crossed
-  end passage
 
   The boat is wider than it looked. There is a bench for the dead, polished by use.
 
@@ -131,7 +129,6 @@ create the ferryman aka boatman
 
   on the player giving
     refuse no-fare
-  end on
 
   He is an old man with a pole. His body faces the bow and his head faces the stern. It does not seem to be an injury. He looks at where people have been.
 
@@ -139,14 +136,12 @@ create the ferryman aka boatman
     change the ferryman to waiting when mid-story
     phrase ferryman-interrupted when not the ferryman is finished
     phrase ferryman-done when the ferryman is finished
-  end on
 
   on the player talking
     phrase ferryman-curt when the ferryman is waiting
     phrase ferryman-interrupted when mid-story
     change the ferryman to waiting when mid-story
     phrase ferryman-done when the ferryman is finished
-  end on
 
 define condition mid-story: the ferryman is begun or the ferryman is midway
 
@@ -169,15 +164,11 @@ define topics for the ferryman
           when crossed
             change the reed boat to moored
             phrase rows-back
-        end select
-    end select
-end topics
 
 define manner for the ferryman
   when the ferryman is resigned:
     beat "He spits over the side, on the side he can see."
     beat "He shifts the pole from one hand to the other."
-end manner
 
 remove from action talking
   go on
@@ -236,7 +227,6 @@ create the Far Landing
       board or enter ferry
       get in or on or into or onto boat
       get in or on or into or onto the boat
-  end passage
   north to the First Gate
 
   Steps go up out of the water, the twins of the steps on the other side. The boat waits below. North, a wall crosses the whole world, and there is a gate in it.

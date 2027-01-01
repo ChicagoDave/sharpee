@@ -46,7 +46,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -56,7 +55,7 @@ const moveOf = (src: string): MoveStmt => {
   const monkey = r.ast.declarations.find((d) => d.kind === 'create' && d.name.words.join(' ') === 'monkey') as { onClauses: { body: MoveStmt[] }[] };
   return monkey.onClauses.flatMap((c) => c.body).find((s) => s.kind === 'move')!;
 };
-const clause = (stmt: string) => story(`  on every turn\n    ${stmt}\n  end on\n`);
+const clause = (stmt: string) => story(`  on every turn\n    ${stmt}\n`);
 
 describe('move destinations (ADR-325 D1–D2)', () => {
   it("`move X to <owner>'s location` parses as a location place and lowers to the location field", () => {
@@ -117,12 +116,12 @@ describe('move destinations (ADR-325 D1–D2)', () => {
 describe("is in <owner>'s location (ADR-325 D1)", () => {
   it('accepts the possessive place in a condition', () => {
     expect(errs(clause("change the monkey to wary when Teisha is in the player's location"))).not.toContain('parse.place');
-    const src = story("  states: calm, wary\n  on every turn\n    change the monkey to wary when Teisha is in the player's location\n  end on\n");
+    const src = story("  states: calm, wary\n  on every turn\n    change the monkey to wary when Teisha is in the player's location\n");
     expect(errs(src)).toEqual([]);
   });
 
   it("accepts the plural possessive (`the guards' location`, GH #305)", () => {
-    const src = story("  states: calm, wary\n  on every turn\n    change the monkey to wary when the monkey is in the guards' location\n  end on\n")
+    const src = story("  states: calm, wary\n  on every turn\n    change the monkey to wary when the monkey is in the guards' location\n")
       .replace('create Alex', "create the guards\n  a person, plural\n  in the Alley\n\n  Guards.\n\ncreate Alex");
     expect(errs(src)).toEqual([]);
   });

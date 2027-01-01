@@ -2,13 +2,10 @@
 ## only in the loft.
 
 define trait floured
-end trait
 
 define trait loft-rye-on-his
-end trait
 
 define trait loft-rye-on-hers
-end trait
 
 create Len's apron
   a thing, singular of Len's aprons, proper, floured, loft-rye-on-his

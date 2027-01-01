@@ -53,13 +53,11 @@ define chapters
 ${chapter}
   street - Chapter II: The Street
     begins when the player visits the Street for the first time
-end chapters
 
 define timer search for the guards
 ${turn}
   arriving
   lingering
-end timer
 
 define phrases en-US
   in-market:
@@ -118,7 +116,6 @@ create the guards
 ${clause}
   on every turn
     phrase tock
-  end on
 
 create Alex
   a person
@@ -129,7 +126,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const INSERTED_CHAPTER = `  waiting - Chapter: Waiting
@@ -138,7 +134,6 @@ const INSERTED_TURN = `  prowling`;
 const INSERTED_CLAUSE = `
   on every turn
     phrase tick
-  end on
 `;
 
 type EnginePrivate = { createSaveData(): ISaveData; loadSaveData(data: ISaveData): void };
@@ -301,7 +296,7 @@ describe('ADR-388 D3 — scheduler daemons persist by clause id', () => {
     await a.play('wait');
     const save = a.saver.createSaveData();
 
-    const b = await boot(SOURCE({ clause: '\n  on the player examining\n    phrase tick\n  end on\n' }));
+    const b = await boot(SOURCE({ clause: '\n  on the player examining\n    phrase tick\n' }));
     b.saver.loadSaveData(save);
     expect(b.daemonStates().find((d) => d.id === 'chord.entity-turn.guards.on-every-turn')?.runCount).toBe(2);
   });
@@ -362,7 +357,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
   it('is seeded from the IR as not authored, and a `set` marks it authored', async () => {

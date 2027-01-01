@@ -61,7 +61,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the knife
   a thing, singular of knives
@@ -79,11 +78,9 @@ const CUTTABLE_ROPE = `create the rope
   on the player cutting
     phrase rope-severed
     move the rope to the Bin
-  end on
 
 define phrase rope-severed
-  The rope parts with a snap.
-end phrase`;
+  The rope parts with a snap.`;
 
 describe('cuttable trait adjective (ADR-230 D3c)', () => {
   it('loads clean and stamps the tool as a resolved WORLD id, not a raw name', () => {
@@ -128,11 +125,9 @@ describe('cuttable trait adjective (ADR-230 D3c)', () => {
 
   on the player cutting
     phrase nope
-  end on
 
 define phrase nope
-  Snip.
-end phrase`);
+  Snip.`);
     expect(() => loadStory(source)).toThrowError(/`chainsaw` \(config `tool`\) names no entity/);
   });
 
@@ -159,7 +154,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the shovel
   a thing, singular
@@ -174,11 +168,9 @@ create the sand
 
   on the player digging
     phrase sand-shifts
-  end on
 
 define phrase sand-shifts
   The sand shifts.
-end phrase
 `;
     const { story, world, player } = loadStory(source);
     const sand = world.getEntity('sand')!;
@@ -211,8 +203,6 @@ end phrase
 
   on the player cutting
     phrase trait-snip
-  end on
-end trait
 
 create the rope
   in the Shed
@@ -222,11 +212,9 @@ create the rope
 
   on the player cutting
     phrase entity-snip
-  end on
 
 define phrase entity-snip
-  Snap.
-end phrase`);
+  Snap.`);
     expect(() => loadStory(source)).toThrowError(/has 2 cutting implementations/);
   });
 
@@ -286,11 +274,9 @@ describe('the loader writes one tool-requirement shape (Older-1)', () => {
 
   on the player burning
     phrase letter-burns
-  end on
 
 define phrase letter-burns
   The letter curls into ash.
-end phrase
 
 create the lantern
   in the Shed

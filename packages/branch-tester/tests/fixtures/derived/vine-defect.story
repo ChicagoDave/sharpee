@@ -33,7 +33,6 @@ create the vine
 
   after the player pruning while the vine is fruiting, once
     award fruited
-  end after
 
 create the garden shears aka shears
   a thing, singular
@@ -50,7 +49,6 @@ create the silver locket aka locket
   on the player taking
     remove the silver locket
     win locket-found
-  end on
 
 create Alex
   a person, proper
@@ -68,9 +66,6 @@ define trait prunable
         phrase vine-fruits
       when fruiting
         phrase vine-done
-    end select
-  end on
-end trait
 
 define action pruning
   grammar
@@ -85,20 +80,14 @@ define action pruning
 
 define phrase need-shears
   You need shears.
-end phrase
 define phrase vine-too-young
   Too young.
-end phrase
 define phrase vine-fruits
   Fruit!
-end phrase
 define phrase vine-done
   Done.
-end phrase
 define phrase locket-found
   The locket is yours.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

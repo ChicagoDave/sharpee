@@ -41,7 +41,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 const errors = (result: ReturnType<typeof compile>) => result.diagnostics.filter((d) => d.severity === 'error');
@@ -49,7 +48,6 @@ const errors = (result: ReturnType<typeof compile>) => result.diagnostics.filter
 const MERCENARIES = (gate: string) => `define timer pole-destruction for the player
   axe
   chopping
-end timer
 
 create the mercenaries
   a thing, scenery, plural of mercenary
@@ -63,11 +61,9 @@ create the mercenaries
 
   on the player listening
     phrase merc-below when the player's pole-destruction has started
-  end on
 
 define phrase merc-below
   Chopping, from below.
-end phrase
 `;
 
 describe('GH #359: a timer read is accepted on `phrase detail while`', () => {

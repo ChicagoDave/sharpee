@@ -11,7 +11,6 @@ create the message
 
   on the player reading
     phrase message-intact when the message is intactt
-  end on
 
 define phrases en-US
   message-intact:
@@ -23,4 +22,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

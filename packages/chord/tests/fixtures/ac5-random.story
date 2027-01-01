@@ -14,7 +14,6 @@ create the East Room
 
   after the player entering
     phrase crossing-mutter
-  end after
 
 create the West Room
   a room
@@ -24,11 +23,9 @@ create the West Room
 
   after the player entering
     phrase crossing-mutter
-  end after
 
   after the player entering while one chance in 3
     phrase lucky-draught
-  end after
 
 create Alex
   a person
@@ -43,7 +40,6 @@ or
   You hum a scrap of tune.
 or
   Your footsteps echo oddly.
-end phrase
 
 define phrases en-US
   lucky-draught:
@@ -51,4 +47,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

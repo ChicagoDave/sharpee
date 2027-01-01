@@ -14,4 +14,3 @@ create Mab
 
 before the game starts
   change the player to Mab
-end before

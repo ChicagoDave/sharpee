@@ -21,25 +21,21 @@ create Tomasi
 
   on every turn while not silent and not Tomasi is confessed
     change mood to cheerful
-  end on
 
   on the player asking_for the brass clamp
     move the brass clamp to the player when Tomasi has the brass clamp
     phrase tomasi-hands-clamp
-  end on
 
   on the player showing the Canoe Beach paper
     phrase tomasi-confesses
     change Tomasi to confessed
     change mood to sad
-  end on
 
   on the player showing the Breadfruit Beach paper
     phrase tomasi-sees-forgery when not Tomasi is confessed
     phrase tomasi-sees-it-again when Tomasi is confessed
     change Tomasi to confessed
     change mood to sad
-  end on
 
 define condition tomasi-comes-along: the hiss is explained and not the player is in the Masthead and not heard
 
@@ -53,14 +49,12 @@ or
   nothing
 or
   nothing
-end phrase
 
 define greetings for Tomasi
   first time:
     phrase tomasi-hello
   on return:
     phrase tomasi-again
-end greetings
 
 define exchange think-less-of-me for Tomasi, passive
   answer "no", "of course not", "never":
@@ -71,7 +65,6 @@ define exchange think-less-of-me for Tomasi, passive
     phrase tomasi-stung
   on silence:
     phrase tomasi-looks-down
-end exchange
 
 define topics for Tomasi
   about "the clamp", "the brass clamp", "the loose clamp":
@@ -96,7 +89,6 @@ define topics for Tomasi
     change Tomasi to confessed when tomasi-ready-to-tell
   about "mr sterling", "sterling":
     phrase tomasi-on-sterling
-end topics
 
 define condition tomasi-ready-to-tell: Tomasi is eased or Tomasi is confessed or Tomasi is breaking
 

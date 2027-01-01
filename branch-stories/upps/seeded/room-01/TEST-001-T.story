@@ -8,7 +8,6 @@ story
 
 before the game starts
   change the player to Postman
-end before
 
 ## Room 1 — the depot, where the shift begins.
 
@@ -51,4 +50,3 @@ create the route card aka card, route
 define phrase dock-sealed
   The loading dock door stays shut until your shift is cleared to
   launch.
-end phrase

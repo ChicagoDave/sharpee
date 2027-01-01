@@ -8,7 +8,6 @@ story
 
 before the game starts
   change the player to Postman
-end before
 
 ## Room 1 — the depot, where the shift begins.
 
@@ -46,7 +45,6 @@ create the mail satchel aka satchel, bag
 
   on the player giving
     refuse satchel-is-yours
-  end on
 
 create the route card aka card, route
   a thing, singular, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
@@ -56,12 +54,10 @@ create the route card aka card, route
 
   on the player giving
     refuse card-is-yours
-  end on
 
   after the player showing while the player is in the Landing Pad, once
     change the pad master to waved-through
     phrase quint-waved
-  end after
 
 create the dock door aka door, loading door, dock
   a thing, singular, scenery
@@ -84,7 +80,6 @@ create the mail bundle aka bundle, mail, parcels, route mail
   after the player taking, once
     change the dock door to cleared
     phrase dock-clears
-  end after
 
 create the Loading Dock aka dock, loading bay, bay
   a room
@@ -100,7 +95,6 @@ create the Loading Dock aka dock, loading bay, bay
 
   after the player entering, once
     phrase dock-arrival
-  end after
 
 create the courier ship aka ship, courier, sparrow, ramp, skids
   a thing, singular, scenery
@@ -123,7 +117,6 @@ create the loader robot aka robot, loader, unit
     phrase robot-loads when the loader robot has the mail bundle and the courier ship is buttoned
     phrase robot-reloads when the loader robot has the mail bundle and the courier ship is boarding
     change the courier ship to boarding when the loader robot has the mail bundle and the courier ship is buttoned
-  end after
 
 create the mail crates aka crates, crate, stack
   a thing, singular, scenery
@@ -149,7 +142,6 @@ create the Hold aka cargo hold, sparrow's hold, cargo bay
 
   after the player entering, once
     phrase hold-arrival
-  end after
 
 create the cargo netting aka netting, net, nets, webbing
   a thing, singular, scenery
@@ -176,7 +168,6 @@ create the space suit aka suit, eva suit, pressure suit
   after the player wearing, once
     change the cockpit hatch to free
     phrase preflight-complete
-  end after
 
 create the cockpit hatch aka hatch, ladder
   a thing, singular, scenery
@@ -199,7 +190,6 @@ create the Cockpit aka flight deck, bridge, nose
 
   after the player entering, once
     phrase cockpit-arrival
-  end after
 
 create the flight couch aka couch, seat, pilot seat, chair, harness
   a thing, singular, enterable, scenery
@@ -224,16 +214,13 @@ create the fold drive aka drive, fold, fold switch, red switch, switch
 
   on the player switching_on
     the player must be in the flight couch: not-strapped-in
-  end on
 
   after the player switching_on, once
     change the courier ship to underway
     phrase fold-begins
-  end after
 
   on the player switching_off
     refuse fold-no-abort
-  end on
 
 create the viewport aka port, window, glass
   a thing, singular, scenery
@@ -271,12 +258,10 @@ create the outer hatch aka hatch, outer door, wheel, slab, window
   on the player opening
     refuse when the courier ship is buttoned: hatch-in-dock
     refuse when the courier ship is boarding: hatch-in-dock
-  end on
 
   after the player opening, once
     kill the player hatch-into-the-fold when the courier ship is underway
     phrase ceres-outside when the courier ship is landed
-  end after
 
 create the pressure gauge aka gauge, dial
   a thing, singular, scenery
@@ -290,7 +275,6 @@ define sequence the fold
   5 turns later
     change the courier ship to landed
     phrase fold-ends
-end sequence
 
 ## Room 6 — Ceres, and the first of Vance's hands.
 
@@ -306,7 +290,6 @@ create the Landing Pad aka pad, pad 14, pad fourteen, ceres, cement
 
   after the player entering, once
     phrase pad-arrival
-  end after
 
 create the pad master aka quint, dolores, master, dolores quint, pad master quint
   a person
@@ -319,13 +302,11 @@ create the pad master aka quint, dolores, master, dolores quint, pad master quin
 
   after the player giving
     lose parcel-signed-away when the pad master has the mail bundle
-  end after
 
 define topics for the pad master
   about "the parcel", "the bundle", "the mail": phrase quint-parcel
   about "vance", "mr vance", "aurelio vance": phrase quint-vance
   about "the dome", "piazzi town", "the tram": phrase quint-dome
-end topics
 
 create the tram line aka tram, line, rails, track, rail
   a thing, singular, scenery
@@ -337,157 +318,129 @@ create the tram line aka tram, line, rails, track, rail
 define phrase dock-sealed
   The loading dock door stays shut until your shift is cleared to
   launch.
-end phrase
 
 define phrase dock-clears
   The sorting machine gives a satisfied clunk. On the east wall, the
   panel beside the dock door flips from red to green, and the door
   rolls up into the ceiling.
-end phrase
 
 define phrase dock-arrival
   Your boots ring on the deck plates. Somewhere above, a fan the size
   of a house turns over once and stops.
-end phrase
 
 define phrase ramp-up
   The Sparrow's ramp stays up. The loader robot's amber light blinks
   at you, patient as a clock.
-end phrase
 
 define phrase satchel-is-yours
   The satchel stays on your shoulder. A carrier without a satchel is
   just somebody in grey.
-end phrase
 
 define phrase card-is-yours
   The route card is the one thing on this dock that is yours to keep.
-end phrase
 
 define phrase robot-loads
   The loader robot unfolds its arms, takes the bundle as gently as an
   egg, and rolls to the Sparrow. The ramp comes down with a hiss of
   hydraulics, and the robot trundles up it and back out, empty. Its
   brow light turns green.
-end phrase
 
 define phrase hold-arrival
   The air in here smells of hot plastic and old coffee. Somewhere
   forward, a system you cannot name ticks over.
-end phrase
 
 define phrase hatch-latched
   The cockpit hatch is dogged shut, and the placard says why.
-end phrase
 
 define phrase preflight-complete
   The suit seals at the neck with a click you feel in your teeth. Up
   the ladder, four latches knock back one after another, and the
   placard flips over: PRE-FLIGHT COMPLETE.
-end phrase
 
 define phrase cockpit-arrival
   Your helmet brushes the overhead. Somebody has taped a photograph
   of a dog to the edge of the console.
-end phrase
 
 define phrase not-strapped-in
   The Sparrow will not fold with its pilot standing up. Get in the
   couch.
-end phrase
 
 define phrase fold-begins
   You flip up the red cover and throw the switch. The console lights
   from left to right, the hull hums up through the couch into your
   spine, and outside the viewport the hangar folds away like a
   letter.
-end phrase
 
 define phrase fold-no-abort
   Once the fold drive is lit there is no switching it off. The
   Sparrow goes where the mail goes.
-end phrase
 
 define phrase hatch-in-dock
   The outer hatch stays shut while the Sparrow sits in the dock. Mail
   goes out by the ramp here, not the lock.
-end phrase
 
 define phrase hatch-into-the-fold
   You spin the wheel. The gauge was right: there is nothing out there,
   not even vacuum, and the fold takes the hatch, the airlock and the
   carrier in it as neatly as a letter slid into a slot. Route 7 will
   be reassigned.
-end phrase
 
 define phrase fold-ends
   The hum drops out of the hull all at once. Through the nearest port,
   grey rock swings up and stops: Ceres, close enough to read the
   painted numbers on its landing pads. The Sparrow settles with a
   thump you feel in your boots.
-end phrase
 
 define phrase ceres-outside
   The hatch swings out onto a landing pad the colour of old cement,
   numbered 14 in paint that has been touched up by hand. A tram line
   runs away toward a dome, and the sky is black at noon.
-end phrase
 
 define phrase hatch-shut
   The outer hatch is shut. Nobody walks through a hatch on Ceres
   without opening it first.
-end phrase
 
 define phrase pad-arrival
   Your boots come down in a sixth of the weight they left the depot
   with, and the dust takes a long time to settle. A woman in a patched
   suit is already walking toward you from the tram.
-end phrase
 
 define phrase quint-blocks
   The pad master steps into the gap between you and the tram car.
   "Nobody rides north off my pad until I've signed for what's come
   in." She holds out a gloved hand.
-end phrase
 
 define phrase quint-parcel
   "Everything that lands on 14 gets signed for by me. That's the
   rule." She taps the clipboard. "Hand it over, and you can be gone
   before the dust settles."
-end phrase
 
 define phrase quint-vance
   She goes very still. "Mr Vance owns the pads, the tram and the air
   you're breathing, carrier, and he doesn't take mail. I don't know
   any Vance." The clipboard goes behind her back.
-end phrase
 
 define phrase quint-dome
   "Piazzi Town. Four thousand people under one roof, and a tram that
   runs when I say." She looks at the tram car. "It isn't saying."
-end phrase
 
 define phrase quint-waved
   She reads the route card twice, and her mouth gets smaller each
   time. "Route 7. Addressee delivery, no proxy signature." She hands
   it back and steps out of the gap. "Tram's that way. Mind the
   brake."
-end phrase
 
 define phrase parcel-signed-away
   Quint signs the clipboard with a flourish, "D. Quint for the
   addressee", tucks the bundle under one arm and climbs into the
   tram car. The brake comes off. By the time the dust settles she
   is a dot under the dome, and Route 7 has nothing left to deliver.
-end phrase
 
 define phrase robot-reloads
   The loader robot takes the bundle without ceremony this time and
   trundles it up the ramp again. Its brow light stays green.
-end phrase
 
 define phrase ramp-sealed
   The ramp has been sealed since the fold. Whatever is on the other
   side of it now, it is not the depot.
-end phrase
 

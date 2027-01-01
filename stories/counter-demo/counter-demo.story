@@ -8,7 +8,6 @@ story
   on every turn
     raise dread by 20
     kill the player when dread is at least 100
-  end on
 
 define counter dread starts 0 between 0 and 100
 
@@ -27,4 +26,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

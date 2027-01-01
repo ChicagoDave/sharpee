@@ -106,7 +106,6 @@ create the Yard
 
   after the player entering
 ${verbs.split('\n').map((l) => `    ${l}`).join('\n')}
-  end after
 
 create the guards
   a person, plural
@@ -124,7 +123,6 @@ create the guards
   when search expires
     change the guards to alert
     phrase expired-line
-  end when
 ${extra}
 create Alex
   a person
@@ -135,15 +133,13 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
 const TIMER = `define timer search for the guards
   arriving
   lingering
-    The guards are getting close.
-end timer`;
+    The guards are getting close.`;
 
 describe('stepping (D3f)', () => {
   it('a timer started on turn T reaches its first named turn on T+1 and expires after the last, firing `expires` once', () => {
@@ -164,7 +160,7 @@ describe('stepping (D3f)', () => {
   });
 
   it('a timer with no named turns expires on T+1', () => {
-    const b = boot(SOURCE('start the guards\' search', '', 'define timer search for the guards\nend timer'));
+    const b = boot(SOURCE('start the guards\' search', '', 'define timer search for the guards'));
     b.enterYard();
     expect(b.tick()).toEqual([]);
     expect(b.tick()).toEqual(['guards.expired-line']);
@@ -272,7 +268,7 @@ describe('verbs (D3c)', () => {
   });
 
   it('an interrupt on the turn it would have expired anyway is just expiry — once', () => {
-    const b = boot(SOURCE('start the guards\' search when the guards is calm\ninterrupt the guards\' search when the guards is alert', '', 'define timer search for the guards\n  arriving\nend timer'));
+    const b = boot(SOURCE('start the guards\' search when the guards is calm\ninterrupt the guards\' search when the guards is alert', '', 'define timer search for the guards\n  arriving'));
     b.enterYard();
     b.tick();
     b.tick(); // arriving
@@ -287,8 +283,7 @@ describe('meanwhile and interrupted (D3a)', () => {
   arriving
   lingering
   meanwhile
-    phrase idle
-end timer`;
+    phrase idle`;
 
   it('`meanwhile` runs each running turn, never on the expiring turn, never before the first step', () => {
     const b = boot(SOURCE('start the guards\' search', '', TEXTURED));
@@ -307,8 +302,7 @@ end timer`;
   d
   e
   f
-  interrupted one chance in 2
-end timer`;
+  interrupted one chance in 2`;
     const b = boot(SOURCE('start the guards\' search', '', CHANCY), 11);
     b.enterYard();
     const narrated: string[][] = [];
@@ -323,7 +317,7 @@ end timer`;
 });
 
 describe('reads (D3d)', () => {
-  const READS = (cond: string) => SOURCE('start the guards\' search', `  on every turn while ${cond}\n    phrase idle\n  end on\n`);
+  const READS = (cond: string) => SOURCE('start the guards\' search', `  on every turn while ${cond}\n    phrase idle\n`);
 
   it('`is <turn>` holds only on that turn', () => {
     const b = boot(READS('search is lingering'));

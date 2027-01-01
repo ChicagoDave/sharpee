@@ -32,7 +32,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Lodge
   a room
@@ -49,20 +48,16 @@ create the sword
 
 define phrase reply-a
   One answer.
-end phrase
 
 define phrase reply-b
   Another answer.
-end phrase
 
 define phrase reply-c
   A third answer.
-end phrase
 
 define topics for the porter
   about "the folly":
-${rows}
-end topics`;
+${rows}`;
 
 describe('analysis.phrase-overlap — defaults', () => {
   it('one conditional line plus a trailing default is the legal idiom', () => {

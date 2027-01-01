@@ -36,7 +36,6 @@ const FIXTURE = `story
 
   on every turn while one chance in 12
     change Tom to alert
-  end on
 
 define phrases en-US
   need-shears:
@@ -69,9 +68,6 @@ define trait prunable
         phrase fruits
       when fruiting
         phrase done
-    end select
-  end on
-end trait
 
 define action pruning
   grammar
@@ -86,7 +82,6 @@ define timer bell for Tom
   ringing
   meanwhile, one chance in 5
     phrase hum
-end timer
 
 define machine the gate works
   role latch is the lever
@@ -98,16 +93,13 @@ define machine the gate works
   state open
     on enter
       change Tom to alert
-    end on
     when pulling the lever while Tom is alert: shut
-end machine
 
 define sequence the long night
   at turn 14
     change the story to dusk
   when Tom becomes alert
     phrase idle
-end sequence
 
 create the Yard
   a room
@@ -154,7 +146,6 @@ create Tom
   on the player pushing while Tom is calm, once
     refuse when Tom is alert: clank
     change Tom to alert
-  end on
 
   after the player prodding
     first time
@@ -162,35 +153,28 @@ create Tom
     second time
       change Tom to calm
     phrase idle
-  end after
 
   on the player kicking
     select cycling
       change Tom to alert
     or
       change Tom to calm
-    end select
-  end on
 
   when bell expires
     change Tom to alert
-  end when
 
   when Alex moves
     change Tom to calm
-  end when
 
   Tom.
 
 define topics for Tom
   about the locket:
     change Tom to alert
-end topics
 
 define greetings for Tom
   first time:
     change Tom to alert
-end greetings
 
 create Alex
   a person
@@ -201,7 +185,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 /**
@@ -502,7 +485,6 @@ describe('a goal\'s `say` step (ADR-421 D4)', () => {
 
 before the game starts
   change the player to Alex
-end before
 
 create the Hall
   a room
@@ -523,17 +505,15 @@ create Bram
 ${say}
 define phrase one
   "One."
-end phrase
 
 define phrase two
   "Two."
-end phrase
 `;
     const paths = (say: string) => collectClauseBranches(compileSource(story(say))).map((branch) => branch.clause);
     const without = paths('');
     expect(without.length).toBeGreaterThan(0);
-    expect(paths('\n  goal speak, medium\n    say one to the player\n  end goal\n')).toEqual(without);
-    expect(paths('\n  goal speak, medium\n    say to the player:\n      phrase one when Bram is interrupted\n      hold their tongue\n  end goal\n')).toEqual(without);
+    expect(paths('\n  goal speak, medium\n    say one to the player\n')).toEqual(without);
+    expect(paths('\n  goal speak, medium\n    say to the player:\n      phrase one when Bram is interrupted\n      hold their tongue\n')).toEqual(without);
   });
 });
 
@@ -560,7 +540,6 @@ create Orrin
 
   after hearing names-price
     make Orrin know the price
-  end after
 
 create Alex
   a person
@@ -571,11 +550,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase names-price
   A price.
-end phrase
 `);
     const [branch] = collectClauseBranches(ir).filter((b) => b.clause.kind === 'on' && b.clause.action === 'hearing');
     expect(branch.clause).toMatchObject({ line: 'names-price' });

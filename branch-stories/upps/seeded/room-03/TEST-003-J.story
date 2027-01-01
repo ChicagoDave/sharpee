@@ -8,7 +8,6 @@ story
 
 before the game starts
   change the player to Postman
-end before
 
 ## Room 1 — the depot, where the shift begins.
 
@@ -46,7 +45,6 @@ create the mail satchel aka satchel, bag
 
   on the player giving
     refuse satchel-is-yours
-  end on
 
 create the route card aka card, route
   a thing, singular, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
@@ -75,7 +73,6 @@ create the mail bundle aka bundle, mail, parcels, route mail
   after the player taking, once
     change the dock door to cleared
     phrase dock-clears
-  end after
 
 create the Loading Dock aka dock, loading bay, bay
   a room
@@ -91,7 +88,6 @@ create the Loading Dock aka dock, loading bay, bay
 
   after the player entering, once
     phrase dock-arrival
-  end after
 
 create the courier ship aka ship, courier, sparrow, ramp, skids
   a thing, singular, scenery
@@ -114,7 +110,6 @@ create the loader robot aka robot, loader, unit
     change the courier ship to boarding when the loader robot has the mail bundle
     phrase robot-loads when the loader robot has the mail bundle
     move the mail bundle to the Hold when the loader robot has the mail bundle
-  end after
 
 create the mail crates aka crates, crate, stack
   a thing, singular, scenery
@@ -137,7 +132,6 @@ create the Hold aka cargo hold, sparrow's hold, cargo bay
 
   after the player entering, once
     phrase hold-arrival
-  end after
 
 create the cargo netting aka netting, net, nets, webbing
   a thing, singular, scenery
@@ -171,45 +165,36 @@ create the cockpit hatch aka hatch, ladder, cockpit
 define phrase dock-sealed
   The loading dock door stays shut until your shift is cleared to
   launch.
-end phrase
 
 define phrase dock-clears
   The sorting machine gives a satisfied clunk. On the east wall, the
   panel beside the dock door flips from red to green, and the door
   rolls up into the ceiling.
-end phrase
 
 define phrase dock-arrival
   Your boots ring on the deck plates. Somewhere above, a fan the size
   of a house turns over once and stops.
-end phrase
 
 define phrase ramp-up
   The Sparrow's ramp stays up. The loader robot's amber light blinks
   at you, patient as a clock.
-end phrase
 
 define phrase satchel-is-yours
   The satchel stays on your shoulder. A carrier without a satchel is
   just somebody in grey.
-end phrase
 
 define phrase card-is-yours
   The route card is the one thing on this dock that is yours to keep.
-end phrase
 
 define phrase robot-loads
   The loader robot unfolds its arms, takes the bundle as gently as an
   egg, and rolls to the Sparrow. The ramp comes down with a hiss of
   hydraulics, and the robot trundles up it and back out, empty. Its
   brow light turns green.
-end phrase
 
 define phrase hold-arrival
   The air in here smells of hot plastic and old coffee. Somewhere
   forward, a system you cannot name ticks over.
-end phrase
 
 define phrase hatch-latched
   The cockpit hatch is dogged shut, and the placard says why.
-end phrase

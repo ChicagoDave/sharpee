@@ -32,7 +32,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -187,7 +186,6 @@ create the crowbar
   it('keyed NAMED fields on authored traits keep their keyword (the carve-out)', () => {
     const result = compile(story(`define trait feedable
   data food: entity
-end trait
 
 create the goat
   a thing, singular, feedable with food the handful of feed

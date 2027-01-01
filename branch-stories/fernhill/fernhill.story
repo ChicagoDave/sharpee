@@ -16,12 +16,10 @@ story
 
   on every turn while one chance in 12
     phrase distant-bell
-  end on
 
   on every turn while Smoke is fed and Smoke is not here
     move Smoke here
     phrase smoke-follows
-  end on
 
 ## The estate exterior — the night begins here.
 
@@ -30,24 +28,20 @@ create the Grounds
 
   on every turn while one chance in 6
     phrase night-wind
-  end on
 
   after the player entering
     phrase cold-returns
     play ambient night-wind when client has sound
-  end after
 
   after the player leaving
     stop ambient when client has sound
     phrase out-of-the-wind
-  end after
 
 create the House
   a region
 
   after the player entering
     phrase house-hush
-  end after
 
 create the Iron Gates aka gates, gate
   a room
@@ -58,7 +52,6 @@ create the Iron Gates aka gates, gate
   after the player entering while the player has the deed
     play music dawn-theme when client has music
     win fernhill-saved
-  end after
 
   first time
     The cab is already grinding away down the lane, its lamps swallowed
@@ -132,7 +125,6 @@ create the Folly
   after the player entering, once
     change the fuse to lit
     phrase fuse-catches
-  end after
 
 create the Entrance Hall aka hall
   a room
@@ -192,11 +184,9 @@ create the Cellar
 
   on every turn
     phrase cellar-drip
-  end on
 
   on every turn while the oil lamp is lit, once
     phrase lamplight-startle
-  end on
 
 create the folly door aka warped door
   a door, singular
@@ -206,7 +196,6 @@ create the folly door aka warped door
 
   on the player opening while tobias is not shaken
     refuse folly-jammed
-  end on
 
 create the pantry door aka white door
   a door, singular, lockable, starts unlocked
@@ -222,7 +211,6 @@ create the cellar door aka grey door
 
   after the player opening, once
     award unsealed
-  end after
 
 create the doormat aka mat
   a supporter, singular, scenery
@@ -241,7 +229,6 @@ create the tarnished key aka key, small, crank
 
   after the player taking, once
     award found
-  end after
 
 create the oil lamp aka lamp
   a thing, singular, light-source, switchable
@@ -264,7 +251,6 @@ create the boiler aka furnace, cast-iron
     refuse when the boiler is cold: boiler-clank
     refuse when the boiler is filled: boiler-clank
     award lit, once
-  end on
 
 create the stopcock aka cock, water valve
   a thing, singular, scenery
@@ -274,7 +260,6 @@ create the stopcock aka cock, water valve
 
   on the player turning
     phrase stopcock-turns
-  end on
 
 create the primer plunger aka primer, plunger
   a thing, singular, scenery, pushable
@@ -284,7 +269,6 @@ create the primer plunger aka primer, plunger
 
   on the player pushing while the boiler is cold
     refuse primer-dry
-  end on
 
 define machine the boiler works
   role furnace is the boiler
@@ -297,14 +281,12 @@ define machine the boiler works
     on enter
       change the boiler to filled
       phrase water-gurgles
-    end on
     when pushing the primer plunger: primed
 
   state primed
     on enter
       change the boiler to primed
       phrase primer-thumps
-    end on
     when switching_on the furnace: running
 
   state running, terminal
@@ -314,8 +296,6 @@ define machine the boiler works
       phrase pipes-warm
       phrase vine-stirs
       play sound boiler-thump
-    end on
-end machine
 
 create the solicitor's letter aka summons
   a thing, singular, readable
@@ -329,7 +309,6 @@ create the solicitor's letter aka summons
       "…the property known as FERNHILL to be sold at public auction at
       first light. Any party asserting prior title must produce the
       original deed of the estate before the fall of the hammer."
-  end on
 
 create the travelling trunk aka trunk
   a container, singular, openable
@@ -353,7 +332,6 @@ create the diary page aka page, diary
       vine with it. Let it. What matters is safe where the fire went,
       and only the little silver thing will open it. If I cannot keep
       Fernhill, no bank and no buyer shall have the proof of it."
-  end on
 
 create the half-burned letter aka burned letter
   a thing, singular, readable with text "…arrangements with the county bank, where the deed may rest secure until…"
@@ -384,7 +362,6 @@ create the framed photograph aka photograph, photo, frame
 
   after the player examining
     show image folly-photograph when client has images
-  end after
 
 create the grey overcoat aka overcoat, coat, verity's overcoat
   a container, singular, wearable
@@ -472,7 +449,6 @@ create the vine aka determined vine
 
   after the player pruning while the vine is fruiting, once
     award fruited
-  end after
 
 create Smoke aka cat, grey cat
   a person, proper
@@ -484,7 +460,6 @@ create Smoke aka cat, grey cat
 
   on every turn while Smoke is fed and the player is in the Greenhouse, once
     phrase smoke-nose
-  end on
 
 create the furnace poker aka poker
   a thing, singular
@@ -494,7 +469,6 @@ create the furnace poker aka poker
 
   on the player taking while the boiler is running
     refuse poker-hot
-  end on
 
 define trait feedable
   data
@@ -515,8 +489,6 @@ define trait feedable
     it must be peckish: already-fed-cat
     change it to fed
     phrase cat-eats
-  end on
-end trait
 
 define action feeding
   grammar
@@ -540,9 +512,6 @@ define trait prunable
         phrase vine-fruits
       when fruiting
         phrase vine-done
-    end select
-  end on
-end trait
 
 define trait windable
   on the player winding
@@ -550,8 +519,6 @@ define trait windable
     it must be stopped: clock-already-going
     change it to ticking
     phrase clock-wound
-  end on
-end trait
 
 define action pruning
   grammar
@@ -587,20 +554,17 @@ create the fuse aka fireworks fuse
 
   on every turn while the fuse is lit
     phrase fuse-hiss
-  end on
 
   on the player cutting
     change the fuse to cut
     award nerve, once
     phrase fuse-cut-through
-  end on
 
 define sequence the fuse burn
   when the fuse becomes lit
     phrase fuse-racing
   3 turns later
     kill the player fuse-blast when the fuse is lit
-end sequence
 
 define sequence the long night
   at turn 14
@@ -610,7 +574,6 @@ define sequence the long night
     phrase small-hours
   at turn 130
     lose dawn-comes
-end sequence
 
 create the deed box aka box, steel box, silver box
   a container, singular
@@ -631,13 +594,11 @@ create the deed aka title deed, title
 
   after the player taking, once
     award recovered
-  end after
 
   on the player reading
     phrase deed-text
       "…the house and grounds known as FERNHILL, held in perpetuity by
       the family and heirs of the bearer of this instrument."
-  end on
 
 create Mrs Kettle aka housekeeper, kettle, housekeepers
   a person, proper, guard
@@ -653,7 +614,6 @@ create Mrs Kettle aka housekeeper, kettle, housekeepers
     change Mrs Kettle to softened when Mrs Kettle has the sherry bottle
     award softened, once when Mrs Kettle is softened
     phrase kettle-softened when Mrs Kettle is softened
-  end on
 
 create Tobias aka groundskeeper, groundskeepers
   a person, proper, patrol with route [the Gravel Drive, the Fountain Court, the Boiler Shed] and wait-turns 5 and announces-movement true
@@ -668,7 +628,6 @@ create Tobias aka groundskeeper, groundskeepers
 
   on the player asking
     phrase tobias-shrug
-  end on
 
 create the silver locket aka locket
   a thing, singular
@@ -687,12 +646,10 @@ define topics for tobias
     award truth, once
     phrase tobias-folly-reply
   about "the bank": phrase tobias-bank-reply
-end topics
 
 define topics for Mrs Kettle
   about the grey overcoat: phrase kettle-coat-reply
   about "the study", "verity's study": phrase kettle-study-reply
-end topics
 
 create Wren
   a person
@@ -714,7 +671,6 @@ create the auction notice aka notice, sign
     phrase notice-text
       "Sale to be conducted at the property at first light. Viewing by
       arrangement with the solicitors, Messrs. Hobbes & Vane."
-  end on
 
 create the lime trees aka trees, limes
   a thing, scenery, plural
@@ -762,7 +718,6 @@ create the case clock aka clock, tall clock
     phrase clock-chime
     emit estate-clock with hour "evening" when evening
     emit estate-clock with hour "past midnight" when midnight
-  end on
 
 create the writing desk aka desk
   a supporter, singular, scenery
@@ -821,17 +776,14 @@ define channel clock
   mode replace
   gated by sidebar
   return "The clock: (hour)" from estate-clock
-end channel
 
 define phrase long-road
   The lane runs three dark miles to the village, and the cab is gone.
   You are not leaving without what you came for.
-end phrase
 
 define phrase frost-sealed
   The glass door to the folly path is sealed fast under a rind of
   frost. Nothing short of real warmth in these pipes will shift it.
-end phrase
 
 define phrase night-wind, randomly
   The wind comes off the downs and worries at the bare limes.
@@ -839,234 +791,189 @@ or
   A gust rattles every pane in the greenhouse at once.
 or
   The wind drops for a moment, and the night is very quiet.
-end phrase
 
 define phrase distant-bell
   Far off in the village, the church bell counts another quarter hour
   gone.
-end phrase
 
 define phrase cold-returns, first-time
   The cold finds you the moment you step out, and means it.
 or
   The cold again, familiar now.
-end phrase
 
 define phrase out-of-the-wind
   You step out of the wind, and your ears sing in the sudden quiet.
-end phrase
 
 define phrase house-hush
   The house holds its old hush — mothballs, cold ash, and wax.
-end phrase
 
 define phrase kettle-blocks
   Mrs Kettle does not move from the study door. "The study is not for
   visitors," she says, to her knitting.
-end phrase
 
 define phrase kettle-softened
   Mrs Kettle turns the bottle to read the label, and something in her
   shoulders comes down an inch. "Her ladyship's oloroso. Well." She
   steps away from the study door. "Five minutes, mind."
-end phrase
 
 define phrase kettle-coat-reply
   "Her walking coat. Twenty winters old and warmer than anything you
   could buy now. She'd not begrudge you the loan of it tonight."
-end phrase
 
 define phrase kettle-study-reply
   "Shut since the spring, and it'll stay shut. Unless," she looks at
   you over the needles, "you were to bring me something that made the
   evening kinder."
-end phrase
 
 define phrase tobias-shrug
   Tobias turns his head and spits, which appears to be his whole
   opinion on the subject.
-end phrase
 
 define phrase tobias-boiler-reply
   "She's not dead, just cold. Fill her, set the valve, then light
   her — in that order, mind, or she'll clank at you like church
   bells."
-end phrase
 
 define phrase tobias-locket-reply
   Tobias goes very still when he sees it. "Her little silver box.
   She wore it the night of the fire and never after. Whatever it
   opens, it's up at the folly."
-end phrase
 
 define phrase tobias-folly-reply
   The lantern stops swinging. "Twenty years I've not opened that
   door, and her ladyship neither." He looks up the dark hill for a
   long moment. "Go on then, if you must. The door's only warped, not
   cursed. Shoulder it."
-end phrase
 
 define phrase tobias-bank-reply
   "Bank?" He snorts. "Bank never had it. Her ladyship trusted banks
   the way foxes trust hounds."
-end phrase
 
 define phrase boiler-clank
   You twist the dial and the boiler answers with a hollow CLANK, like
   church bells dropped down a well. Cold, dry iron. The brass plate
   insists: FILL. PRIME. LIGHT.
-end phrase
 
 define phrase stopcock-turns
   You crank the stopcock a hard quarter-turn.
-end phrase
 
 define phrase primer-dry
   The plunger sinks with a dry wheeze and comes up again. Nothing to
   prime — the jacket is empty.
-end phrase
 
 define phrase water-gurgles
   Somewhere inside the iron, water gurgles down into the jacket.
-end phrase
 
 define phrase primer-thumps
   The plunger meets resistance at last and thumps home. The boiler
   is primed.
-end phrase
 
 define phrase pipes-warm
   Flame catches with a soft whump, and within moments the pipes begin
   to tick and stretch as warmth crawls toward the greenhouse.
-end phrase
 
 define phrase fuse-catches
   The warped door's first draught in twenty years drags across the
   floor — and wakes a thread of sparks in the old blasting cord. The
   fuse is burning toward the cache.
-end phrase
 
 define phrase fuse-hiss, cycling
   The fuse hisses on, eating its slow way toward the fireworks.
 or
   Sparks walk the waxed cord, closer now.
-end phrase
 
 define phrase fuse-racing
   It is racing you.
-end phrase
 
 define phrase fuse-cut-through
   The shears bite through the waxed cord. The spark train staggers,
   gutters, and dies a hand's breadth from the cache.
-end phrase
 
 define phrase fuse-blast
   The cache goes up in one white roar, and the folly keeps its
   secrets after all.
-end phrase
 
 define phrase dusk-deepens
   Somewhere beyond the grounds the last light goes out of the sky.
   Midnight is coming on.
-end phrase
 
 define phrase cellar-drip, cycling
   Somewhere back in the vaults, a drop falls.
 or
   Drip. The dark keeps its own time.
-end phrase
 
 define phrase lamplight-startle
   Something small skitters away from your lamplight and is gone.
-end phrase
 
 define phrase need-shears
   Bare-fingered pinching will mangle it. This wants the garden shears.
-end phrase
 
 define phrase vine-too-young
   It is all stem and hope — nothing to prune yet. What it wants is
   warmth in these pipes.
-end phrase
 
 define phrase vine-fruits
   You take the dead growth off in three clean cuts, and the vine
   answers the warmth almost while you watch: a single heavy fruit
   swells, splits — and something small and silver slides out into the
   leaf mould. Verity's own way of banking.
-end phrase
 
 define phrase vine-done
   The vine has given everything it kept.
-end phrase
 
 define phrase vine-stirs
   At the warm end of the greenhouse staging, something green stirs.
-end phrase
 
 define phrase need-winding-key
   The little brass door wants its crank key — the kind a careful
   housekeeper leaves in a coat pocket.
-end phrase
 
 define phrase clock-already-going
   It is wound and walking. Tick, tock.
-end phrase
 
 define phrase clock-wound
   The key turns, the weights climb, and the old clock clears its
   throat and begins to walk again: tick, tock, after twenty years.
-end phrase
 
 define phrase clock-chime
   The case clock counts the quarter, bright and even, through the
   whole house.
-end phrase
 
 define phrase poker-hot
   The poker has been drinking the furnace's heat — it would take the
   skin off your palm.
-end phrase
 
 define phrase smoke-follows
   Smoke pads after you, unhurried, as if it were her own idea.
-end phrase
 
 define phrase smoke-nose
   Smoke pads down the staging, ignores the vine entirely, and noses
   hard at the leaf mould at the warm end. Cats know where things are
   buried.
-end phrase
 
 define phrase mantel-hint while the diary page is read
    — and over it Verity's photograph, which you cannot stop looking
   at now
-end phrase
 
 define phrase small-hours
   The small hours settle over Fernhill. Dawn — and the auction — are
   no longer an abstraction.
-end phrase
 
 define phrase dawn-comes
   Grey light finds the gates, and with it the first motorcar of the
   auction party. Whatever Fernhill still hides, it will hide it for
   strangers now.
-end phrase
 
 define phrase fernhill-saved
   You come down the drive with the deed of Fernhill inside your coat,
   and the iron gates, for the first time tonight, look like they are
   holding the world out rather than you in. At dawn the hammer will
   fall on nothing: the proof came out of the fire after all.
-end phrase
 
 define phrase folly-jammed
   The warped door doesn't shift. Twenty years of weather have set it
   like a jaw — and something in you doesn't care to force Verity's
   folly without knowing more of it.
-end phrase
 
 ## ADR-250 phrasebooks — the night changes the voice (E2E spine, D9).
 ## The weathervane is the deterministic probe: vane-mood lives only in
@@ -1081,32 +988,26 @@ create the iron weathervane aka weathervane, vane
 
   after the player examining
     phrase vane-mood
-  end after
 
   after the player pushing
     phrase vane-story
-  end after
 
   after the player touching
     phrase vane-quiet
-  end after
 
 define phrase vane-story
   The weathervane creaks the same one story it always tells, whatever
   the hour.
-end phrase
 
 ## Rank promotions (ADR-261 D7). The platform speaks no promotion
 ## sentence at all, so these are the only words a rise is ever given.
 
 define phrase settling-in
   The house has stopped listening for your footsteps.
-end phrase
 
 define phrase the-house-knows-you
   Somewhere below, a door you have never opened settles on its hinges,
   as if it had been waiting to be yours.
-end phrase
 
 define phrasebook midnight-voice while midnight
   vane-mood, first-time:
@@ -1116,7 +1017,6 @@ define phrasebook midnight-voice while midnight
 
   vane-story:
     A book must never win this line.
-end phrasebook
 
 define phrasebook evening-voice
   vane-mood, first-time:
@@ -1129,8 +1029,6 @@ define phrasebook evening-voice
 
   vane-quiet:
     The vane keeps its own counsel.
-end phrasebook
 
 before the game starts
   change the player to Wren
-end before

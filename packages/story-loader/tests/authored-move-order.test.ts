@@ -40,7 +40,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 /** Index of the first event carrying this phrase key (message ids are owner-prefixed, `owner.key`), or -1. */
@@ -71,7 +70,6 @@ create the hole
     phrase hole-drop
       You drop into the dark.
     move the player to the Sewer
-  end on
 
 create the rope
   a thing, singular
@@ -83,7 +81,6 @@ create the rope
     phrase rope-slip
       The rope slips and you fall.
     move the player to the Sewer
-  end after
 
 create the Sewer
   a room
@@ -93,7 +90,6 @@ create the Sewer
   after the player entering
     phrase olmer-drops
       Olmer drops down into the muck next to you.
-  end after
 ` + PLAYER('the Cell');
 
   it('from an `on the player entering` mover (`enter hole`): the clause’s own text, the room, then the arrival text', async () => {
@@ -139,7 +135,6 @@ create the token
 
   after the player taking
     move the player to the Stall
-  end after
 
 create the Stall
   a room
@@ -150,7 +145,6 @@ create the Stall
     phrase keeper-yells
       The keeper yells and you dart away.
     move the player to the Far Room
-  end after
 
 create the Far Room
   a room
@@ -176,7 +170,6 @@ define chapters
     begins when the game starts
   alley - Chapter VI: The Alley
     begins when the player visits the Alley for the first time
-end chapters
 
 create the Yard
   a room
@@ -192,7 +185,6 @@ create the coin
 
   after the player taking
     move the player to the Alley
-  end after
 
 create the Alley
   a room
@@ -204,7 +196,6 @@ create the Alley
     phrase alley-hurry
       You hurry on through to the street.
     move the player to the Street
-  end after
 
 create the Street
   a room
@@ -266,7 +257,6 @@ create the gallows
     phrase gallows-rise
       Somewhere, carpenters begin to hammer.
     move the gallows to the Hall
-  end when
 
 define action releasing
   grammar

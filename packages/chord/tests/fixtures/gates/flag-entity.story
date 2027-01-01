@@ -26,7 +26,6 @@ create the ward
 
   after the player examining
     change the ward to raised
-  end after
 
 create the token
   a thing, singular
@@ -55,7 +54,6 @@ create the Foyer
     phrase heard when the ward is raised
     phrase heard when the token is spent
     phrase heard when the pocket watch is stopped
-  end after
 
 create Alex
   a person
@@ -71,4 +69,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

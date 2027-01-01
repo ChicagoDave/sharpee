@@ -48,55 +48,45 @@ define phrase turned, cycling
   You turn [strong:{the thing}] over.
 or
   You turn {the thing} back.
-end phrase
 
 define phrase voiced, cycling
   {You} {tap} the lid.
 or
   {You} {shake} it.
-end phrase
 
 define phrase loose
   The tap drips.
 or
   The tap is quiet.
-end phrase
 
 define phrase sparing, cycling
   You wind {the thing}.
 or
   nothing
-end phrase
 
 define phrase broken-lines, cycling
   One line,{br}then {the thing}.
 or
   One line only.
-end phrase
 
 define phrase half-bound, cycling
   The latch holds.
 or
   The latch lifts {the missing}.
-end phrase
 
 define phrase opening-lines, cycling
   A morning for {the missing}.
 or
   A plain morning.
-end phrase
 
 define phrase rattled, cycling
   {capitalize the target} rattles.
 or
   {capitalize the target} is still.
-end phrase
 
 define trait shakeable
   on the player shaking
     phrase rattled
-  end on
-end trait
 
 define action shaking
   grammar
@@ -113,13 +103,11 @@ define phrasebook plain-voice
     You hum to {the thing}.
   or
     You hum {the thing} a second verse.
-end phrasebook
 
 override message taking-fixed-in-place, cycling
   {capitalize the item} will not move.
 or
   nothing
-end override
 
 create the Hall
   a room
@@ -134,7 +122,6 @@ create the jar
 
   after the player examining
     phrase turned with thing = the jar
-  end after
 
 create the box
   a thing, singular
@@ -144,7 +131,6 @@ create the box
 
   after the player examining
     phrase voiced
-  end after
 
 create the tap
   a thing, singular, scenery
@@ -154,7 +140,6 @@ create the tap
 
   after the player examining
     phrase loose
-  end after
 
 create the clock
   a thing, singular
@@ -164,7 +149,6 @@ create the clock
 
   after the player examining
     phrase sparing with thing = the clock
-  end after
 
 create the lamp
   a thing, singular
@@ -174,7 +158,6 @@ create the lamp
 
   after the player examining
     phrase broken-lines with thing = the lamp
-  end after
 
 create the latch
   a thing, singular, scenery
@@ -184,7 +167,6 @@ create the latch
 
   after the player examining
     phrase half-bound
-  end after
 
 create the drum
   a thing, singular, shakeable
@@ -201,7 +183,6 @@ create the kettle
 
   after the player examining
     phrase hummed with thing = the kettle
-  end after
 
 create the hero
   a person
@@ -212,7 +193,6 @@ create the hero
 
 before the game starts
   change the player to the hero
-end before
 `;
 
 interface Entry {

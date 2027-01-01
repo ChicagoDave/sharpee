@@ -12,19 +12,16 @@ create Mr Achterberg
 
   influence disapproval, passive, room
     phrase disapproval-felt on witnessed
-  end influence
 
   goal attend, critical
     active when meeting
     move to the Common Room
     wait for ordinary
-  end goal
 
   goal post-the-notice, high
     active when ordinary and Mr Achterberg has the sale notice
     move to the Entrance Hall
     pin the sale notice
-  end goal
 
   goal carry-the-petition, medium
     active when ordinary and not Mr Achterberg has the sale notice
@@ -33,38 +30,31 @@ create Mr Achterberg
     move to the Top Landing
     act achterberg-petitions
     move to Mr Achterberg's Parlour
-  end goal
 
   when Mr Achterberg moves, while the player can see Mr Achterberg
     phrase achterberg-straightens
-  end when
 
   after the player praising
     phrase achterberg-flattered when ordinary
     phrase achterberg-for-what when meeting
-  end after
 
   after the player threatening
     phrase achterberg-digs-in when ordinary
     phrase achterberg-walks-out when meeting
     move Mr Achterberg to the Top Landing when meeting
     change the story to ordinary when meeting
-  end after
 
   after the player begging
     phrase achterberg-begged
-  end after
 
   after the player apologising
     phrase achterberg-apologised
-  end after
 
   on the player showing the torn packet
     phrase achterberg-digs-in when ordinary
     phrase achterberg-walks-out when meeting
     move Mr Achterberg to the Top Landing when meeting
     change the story to ordinary when meeting
-  end on
 
 define action pinning
   grammar
@@ -76,8 +66,6 @@ define trait postable
   on Mr Achterberg pinning
     move it to the Entrance Hall
     phrase achterberg-pins-notice
-  end on
-end trait
 
 create the sale notice aka notice
   a thing, singular, scenery, postable, readable with text "TO ALL TENANTS. The undersigned proposes the sale of this building, vacant. A meeting will be held as soon as somebody rings for one. J. Achterberg."
@@ -101,14 +89,12 @@ define topics for Mr Achterberg
   about "dregs", "pipes": phrase achterberg-on-dregs
   about "packet", "torn packet", "powder", "toffee": phrase achterberg-on-packet
   about "felix", "ola", "mrs dragomir", "miss hasp", "tenants": phrase achterberg-on-tenants
-end topics
 
 define greetings for Mr Achterberg
   first time:
     phrase achterberg-hello
   on return:
     phrase achterberg-hello-again
-end greetings
 
 define phrase achterberg-straightens, cycling
   Mr Achterberg comes past, and something that had been hanging crooked on the wall all day is suddenly straight.
@@ -116,7 +102,6 @@ or
   As Mr Achterberg goes by, the banister squares its shoulders.
 or
   Mr Achterberg passes. The doormats line up behind him. He pretends not to notice.
-end phrase
 
 define phrases en-US
   disapproval-felt:

@@ -57,7 +57,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 const textOf = (b: ITextBlock): string => b.content.map((c) => (typeof c === 'string' ? c : JSON.stringify(c))).join('');

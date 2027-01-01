@@ -159,8 +159,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "role": null,
           "span": {
             "column": 3,
-            "endColumn": 12,
-            "endLine": 17,
+            "endColumn": 27,
+            "endLine": 16,
             "line": 15,
           },
         },
@@ -210,8 +210,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 20,
-            "line": 20,
+            "endLine": 19,
+            "line": 19,
           },
           "words": [
             "room",
@@ -228,8 +228,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         "span": {
           "column": 3,
           "endColumn": 23,
-          "endLine": 23,
-          "line": 23,
+          "endLine": 22,
+          "line": 22,
         },
         "text": "A bare western room.",
       },
@@ -241,8 +241,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 24,
-            "endLine": 21,
-            "line": 21,
+            "endLine": 20,
+            "line": 20,
           },
           "to": {
             "article": "the",
@@ -250,8 +250,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             "span": {
               "column": 11,
               "endColumn": 24,
-              "endLine": 21,
-              "line": 21,
+              "endLine": 20,
+              "line": 20,
             },
             "words": [
               "East",
@@ -280,8 +280,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         "span": {
           "column": 8,
           "endColumn": 21,
-          "endLine": 19,
-          "line": 19,
+          "endLine": 18,
+          "line": 18,
         },
         "words": [
           "West",
@@ -296,8 +296,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "actionSpan": {
             "column": 20,
             "endColumn": 28,
-            "endLine": 25,
-            "line": 25,
+            "endLine": 24,
+            "line": 24,
           },
           "actor": {
             "kind": "ref",
@@ -307,8 +307,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
               "span": {
                 "column": 9,
                 "endColumn": 19,
-                "endLine": 25,
-                "line": 25,
+                "endLine": 24,
+                "line": 24,
               },
               "words": [
                 "player",
@@ -317,8 +317,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             "span": {
               "column": 9,
               "endColumn": 19,
-              "endLine": 25,
-              "line": 25,
+              "endLine": 24,
+              "line": 24,
             },
           },
           "binding": "object",
@@ -329,16 +329,16 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
               "nameSpan": {
                 "column": 12,
                 "endColumn": 27,
-                "endLine": 26,
-                "line": 26,
+                "endLine": 25,
+                "line": 25,
               },
               "params": [],
               "phraseKey": "crossing-mutter",
               "span": {
                 "column": 5,
                 "endColumn": 27,
-                "endLine": 26,
-                "line": 26,
+                "endLine": 25,
+                "line": 25,
               },
               "stmtWhen": null,
             },
@@ -351,9 +351,9 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "role": null,
           "span": {
             "column": 3,
-            "endColumn": 12,
-            "endLine": 27,
-            "line": 25,
+            "endColumn": 27,
+            "endLine": 25,
+            "line": 24,
           },
         },
         {
@@ -361,8 +361,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "actionSpan": {
             "column": 20,
             "endColumn": 28,
-            "endLine": 29,
-            "line": 29,
+            "endLine": 27,
+            "line": 27,
           },
           "actor": {
             "kind": "ref",
@@ -372,8 +372,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
               "span": {
                 "column": 9,
                 "endColumn": 19,
-                "endLine": 29,
-                "line": 29,
+                "endLine": 27,
+                "line": 27,
               },
               "words": [
                 "player",
@@ -382,8 +382,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             "span": {
               "column": 9,
               "endColumn": 19,
-              "endLine": 29,
-              "line": 29,
+              "endLine": 27,
+              "line": 27,
             },
           },
           "binding": "object",
@@ -394,16 +394,16 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
               "nameSpan": {
                 "column": 12,
                 "endColumn": 25,
-                "endLine": 30,
-                "line": 30,
+                "endLine": 28,
+                "line": 28,
               },
               "params": [],
               "phraseKey": "lucky-draught",
               "span": {
                 "column": 5,
                 "endColumn": 25,
-                "endLine": 30,
-                "line": 30,
+                "endLine": 28,
+                "line": 28,
               },
               "stmtWhen": null,
             },
@@ -415,8 +415,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             "span": {
               "column": 35,
               "endColumn": 50,
-              "endLine": 29,
-              "line": 29,
+              "endLine": 27,
+              "line": 27,
             },
           },
           "kind": "on-clause",
@@ -425,9 +425,9 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "role": null,
           "span": {
             "column": 3,
-            "endColumn": 12,
-            "endLine": 31,
-            "line": 29,
+            "endColumn": 25,
+            "endLine": 28,
+            "line": 27,
           },
         },
       ],
@@ -448,8 +448,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "span": {
         "column": 1,
         "endColumn": 50,
-        "endLine": 29,
-        "line": 19,
+        "endLine": 27,
+        "line": 18,
       },
       "spreads": [],
       "startsStates": [],
@@ -476,8 +476,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 34,
-            "line": 34,
+            "endLine": 31,
+            "line": 31,
           },
           "words": [
             "person",
@@ -491,8 +491,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 35,
-            "line": 35,
+            "endLine": 32,
+            "line": 32,
           },
           "words": [
             "playable",
@@ -509,8 +509,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         "span": {
           "column": 3,
           "endColumn": 22,
-          "endLine": 38,
-          "line": 38,
+          "endLine": 35,
+          "line": 35,
         },
         "text": "Determined-looking.",
       },
@@ -535,8 +535,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         "span": {
           "column": 8,
           "endColumn": 12,
-          "endLine": 33,
-          "line": 33,
+          "endLine": 30,
+          "line": 30,
         },
         "words": [
           "Alex",
@@ -555,8 +555,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 13,
             "endColumn": 26,
-            "endLine": 36,
-            "line": 36,
+            "endLine": 33,
+            "line": 33,
           },
           "words": [
             "East",
@@ -567,8 +567,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         "span": {
           "column": 3,
           "endColumn": 26,
-          "endLine": 36,
-          "line": 36,
+          "endLine": 33,
+          "line": 33,
         },
       },
       "placementLines": [
@@ -580,8 +580,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             "span": {
               "column": 13,
               "endColumn": 26,
-              "endLine": 36,
-              "line": 36,
+              "endLine": 33,
+              "line": 33,
             },
             "words": [
               "East",
@@ -592,8 +592,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 26,
-            "endLine": 36,
-            "line": 36,
+            "endLine": 33,
+            "line": 33,
           },
         },
       ],
@@ -610,8 +610,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "span": {
         "column": 1,
         "endColumn": 22,
-        "endLine": 38,
-        "line": 33,
+        "endLine": 35,
+        "line": 30,
       },
       "spreads": [],
       "startsStates": [],
@@ -631,14 +631,14 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "nameSpan": {
         "column": 15,
         "endColumn": 30,
-        "endLine": 40,
-        "line": 40,
+        "endLine": 37,
+        "line": 37,
       },
       "span": {
         "column": 1,
-        "endColumn": 11,
-        "endLine": 46,
-        "line": 40,
+        "endColumn": 29,
+        "endLine": 42,
+        "line": 37,
       },
       "strategy": "randomly",
       "variants": [
@@ -649,8 +649,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 32,
-            "endLine": 41,
-            "line": 41,
+            "endLine": 38,
+            "line": 38,
           },
           "text": "You mutter about the weather.",
         },
@@ -661,8 +661,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 27,
-            "endLine": 43,
-            "line": 43,
+            "endLine": 40,
+            "line": 40,
           },
           "text": "You hum a scrap of tune.",
         },
@@ -673,8 +673,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 29,
-            "endLine": 45,
-            "line": 45,
+            "endLine": 42,
+            "line": 42,
           },
           "text": "Your footsteps echo oddly.",
         },
@@ -688,14 +688,14 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "nameSpan": {
             "column": 3,
             "endColumn": 16,
-            "endLine": 49,
-            "line": 49,
+            "endLine": 45,
+            "line": 45,
           },
           "span": {
             "column": 3,
             "endColumn": 44,
-            "endLine": 50,
-            "line": 49,
+            "endLine": 46,
+            "line": 45,
           },
           "value": {
             "form": "prose",
@@ -704,8 +704,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             "span": {
               "column": 5,
               "endColumn": 44,
-              "endLine": 50,
-              "line": 50,
+              "endLine": 46,
+              "line": 46,
             },
             "text": "A lucky draught of air sweeps past you.",
           },
@@ -716,8 +716,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "span": {
         "column": 1,
         "endColumn": 44,
-        "endLine": 50,
-        "line": 48,
+        "endLine": 46,
+        "line": 44,
       },
     },
     {
@@ -727,8 +727,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "span": {
             "column": 3,
             "endColumn": 28,
-            "endLine": 53,
-            "line": 53,
+            "endLine": 49,
+            "line": 49,
           },
           "stmtWhen": null,
           "target": {
@@ -737,8 +737,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             "span": {
               "column": 24,
               "endColumn": 28,
-              "endLine": 53,
-              "line": 53,
+              "endLine": 49,
+              "line": 49,
             },
             "words": [
               "Alex",
@@ -749,9 +749,9 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "kind": "start-block",
       "span": {
         "column": 1,
-        "endColumn": 11,
-        "endLine": 54,
-        "line": 52,
+        "endColumn": 28,
+        "endLine": 49,
+        "line": 48,
       },
     },
   ],
@@ -796,8 +796,8 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
   "kind": "story-file",
   "span": {
     "column": 1,
-    "endColumn": 11,
-    "endLine": 54,
+    "endColumn": 28,
+    "endLine": 49,
     "line": 1,
   },
 }
@@ -1451,8 +1451,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "role": null,
           "span": {
             "column": 3,
-            "endColumn": 12,
-            "endLine": 40,
+            "endColumn": 40,
+            "endLine": 39,
             "line": 34,
           },
         },
@@ -1502,8 +1502,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 43,
-            "line": 43,
+            "endLine": 42,
+            "line": 42,
           },
           "words": [
             "person",
@@ -1517,8 +1517,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 44,
-            "line": 44,
+            "endLine": 43,
+            "line": 43,
           },
           "words": [
             "playable",
@@ -1535,8 +1535,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         "span": {
           "column": 3,
           "endColumn": 27,
-          "endLine": 48,
-          "line": 48,
+          "endLine": 47,
+          "line": 47,
         },
         "text": "As good-looking as ever.",
       },
@@ -1561,8 +1561,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         "span": {
           "column": 8,
           "endColumn": 12,
-          "endLine": 42,
-          "line": 42,
+          "endLine": 41,
+          "line": 41,
         },
         "words": [
           "Alex",
@@ -1581,8 +1581,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 13,
             "endColumn": 41,
-            "endLine": 45,
-            "line": 45,
+            "endLine": 44,
+            "line": 44,
           },
           "words": [
             "Foyer",
@@ -1596,8 +1596,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         "span": {
           "column": 3,
           "endColumn": 41,
-          "endLine": 45,
-          "line": 45,
+          "endLine": 44,
+          "line": 44,
         },
       },
       "placementLines": [
@@ -1609,8 +1609,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             "span": {
               "column": 13,
               "endColumn": 41,
-              "endLine": 45,
-              "line": 45,
+              "endLine": 44,
+              "line": 44,
             },
             "words": [
               "Foyer",
@@ -1624,8 +1624,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 3,
             "endColumn": 41,
-            "endLine": 45,
-            "line": 45,
+            "endLine": 44,
+            "line": 44,
           },
         },
       ],
@@ -1642,8 +1642,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
       "span": {
         "column": 1,
         "endColumn": 27,
-        "endLine": 48,
-        "line": 42,
+        "endLine": 47,
+        "line": 41,
       },
       "spreads": [],
       "startsStates": [],
@@ -1660,8 +1660,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 9,
             "endColumn": 25,
-            "endLine": 46,
-            "line": 46,
+            "endLine": 45,
+            "line": 45,
           },
           "words": [
             "velvet",
@@ -1687,8 +1687,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 51,
-            "line": 51,
+            "endLine": 50,
+            "line": 50,
           },
           "words": [
             "thing",
@@ -1702,8 +1702,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 51,
-            "line": 51,
+            "endLine": 50,
+            "line": 50,
           },
           "words": [
             "singular",
@@ -1717,8 +1717,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 22,
             "endColumn": 30,
-            "endLine": 51,
-            "line": 51,
+            "endLine": 50,
+            "line": 50,
           },
           "words": [
             "wearable",
@@ -1735,8 +1735,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         "span": {
           "column": 3,
           "endColumn": 37,
-          "endLine": 55,
-          "line": 53,
+          "endLine": 54,
+          "line": 52,
         },
         "text": "A handsome cloak, of velvet trimmed with satin, and slightly splattered with raindrops. Its blackness is so deep that it almost seems to suck light from the room.",
       },
@@ -1761,8 +1761,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         "span": {
           "column": 8,
           "endColumn": 24,
-          "endLine": 50,
-          "line": 50,
+          "endLine": 49,
+          "line": 49,
         },
         "words": [
           "velvet",
@@ -1789,8 +1789,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
       "span": {
         "column": 1,
         "endColumn": 63,
-        "endLine": 53,
-        "line": 50,
+        "endLine": 52,
+        "line": 49,
       },
       "spreads": [],
       "startsStates": [],
@@ -1820,8 +1820,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 58,
-            "line": 58,
+            "endLine": 57,
+            "line": 57,
           },
           "words": [
             "supporter",
@@ -1835,8 +1835,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 16,
             "endColumn": 24,
-            "endLine": 58,
-            "line": 58,
+            "endLine": 57,
+            "line": 57,
           },
           "words": [
             "singular",
@@ -1850,8 +1850,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 26,
             "endColumn": 33,
-            "endLine": 58,
-            "line": 58,
+            "endLine": 57,
+            "line": 57,
           },
           "words": [
             "scenery",
@@ -1868,8 +1868,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         "span": {
           "column": 3,
           "endColumn": 53,
-          "endLine": 62,
-          "line": 62,
+          "endLine": 61,
+          "line": 61,
         },
         "text": "It's just a small brass hook, screwed to the wall.",
       },
@@ -1884,8 +1884,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 59,
-            "line": 59,
+            "endLine": 58,
+            "line": 58,
           },
         },
       ],
@@ -1905,8 +1905,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         "span": {
           "column": 8,
           "endColumn": 22,
-          "endLine": 57,
-          "line": 57,
+          "endLine": 56,
+          "line": 56,
         },
         "words": [
           "brass",
@@ -1926,8 +1926,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 6,
             "endColumn": 19,
-            "endLine": 60,
-            "line": 60,
+            "endLine": 59,
+            "line": 59,
           },
           "words": [
             "Cloakroom",
@@ -1937,8 +1937,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 60,
-          "line": 60,
+          "endLine": 59,
+          "line": 59,
         },
       },
       "placementLines": [
@@ -1950,8 +1950,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             "span": {
               "column": 6,
               "endColumn": 19,
-              "endLine": 60,
-              "line": 60,
+              "endLine": 59,
+              "line": 59,
             },
             "words": [
               "Cloakroom",
@@ -1961,8 +1961,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 3,
             "endColumn": 19,
-            "endLine": 60,
-            "line": 60,
+            "endLine": 59,
+            "line": 59,
           },
         },
       ],
@@ -1979,8 +1979,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
       "span": {
         "column": 1,
         "endColumn": 53,
-        "endLine": 62,
-        "line": 57,
+        "endLine": 61,
+        "line": 56,
       },
       "spreads": [],
       "startsStates": [],
@@ -2012,8 +2012,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 65,
-            "line": 65,
+            "endLine": 64,
+            "line": 64,
           },
           "words": [
             "thing",
@@ -2030,8 +2030,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
               "span": {
                 "column": 24,
                 "endColumn": 47,
-                "endLine": 65,
-                "line": 65,
+                "endLine": 64,
+                "line": 64,
               },
               "value": "messages in the sawdust",
               "valueKind": "word",
@@ -2041,8 +2041,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 12,
             "endColumn": 47,
-            "endLine": 65,
-            "line": 65,
+            "endLine": 64,
+            "line": 64,
           },
           "words": [
             "singular",
@@ -2056,8 +2056,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 49,
             "endColumn": 56,
-            "endLine": 65,
-            "line": 65,
+            "endLine": 64,
+            "line": 64,
           },
           "words": [
             "scenery",
@@ -2089,8 +2089,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         "span": {
           "column": 8,
           "endColumn": 34,
-          "endLine": 64,
-          "line": 64,
+          "endLine": 63,
+          "line": 63,
         },
         "words": [
           "message",
@@ -2107,8 +2107,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "actionSpan": {
             "column": 17,
             "endColumn": 24,
-            "endLine": 69,
-            "line": 69,
+            "endLine": 68,
+            "line": 68,
           },
           "actor": {
             "kind": "ref",
@@ -2118,8 +2118,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
               "span": {
                 "column": 6,
                 "endColumn": 16,
-                "endLine": 69,
-                "line": 69,
+                "endLine": 68,
+                "line": 68,
               },
               "words": [
                 "player",
@@ -2128,8 +2128,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             "span": {
               "column": 6,
               "endColumn": 16,
-              "endLine": 69,
-              "line": 69,
+              "endLine": 68,
+              "line": 68,
             },
           },
           "binding": "object",
@@ -2144,16 +2144,16 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                       "nameSpan": {
                         "column": 16,
                         "endColumn": 30,
-                        "endLine": 72,
-                        "line": 72,
+                        "endLine": 71,
+                        "line": 71,
                       },
                       "params": [],
                       "phraseKey": "message-intact",
                       "span": {
                         "column": 9,
                         "endColumn": 30,
-                        "endLine": 72,
-                        "line": 72,
+                        "endLine": 71,
+                        "line": 71,
                       },
                       "stmtWhen": null,
                     },
@@ -2164,8 +2164,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                       "span": {
                         "column": 9,
                         "endColumn": 12,
-                        "endLine": 73,
-                        "line": 73,
+                        "endLine": 72,
+                        "line": 72,
                       },
                       "stmtWhen": null,
                     },
@@ -2173,8 +2173,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                   "span": {
                     "column": 7,
                     "endColumn": 18,
-                    "endLine": 71,
-                    "line": 71,
+                    "endLine": 70,
+                    "line": 70,
                   },
                   "value": "intact",
                 },
@@ -2186,16 +2186,16 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                       "nameSpan": {
                         "column": 16,
                         "endColumn": 32,
-                        "endLine": 75,
-                        "line": 75,
+                        "endLine": 74,
+                        "line": 74,
                       },
                       "params": [],
                       "phraseKey": "message-trampled",
                       "span": {
                         "column": 9,
                         "endColumn": 32,
-                        "endLine": 75,
-                        "line": 75,
+                        "endLine": 74,
+                        "line": 74,
                       },
                       "stmtWhen": null,
                     },
@@ -2203,8 +2203,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                   "span": {
                     "column": 7,
                     "endColumn": 20,
-                    "endLine": 74,
-                    "line": 74,
+                    "endLine": 73,
+                    "line": 73,
                   },
                   "value": "trampled",
                 },
@@ -2216,16 +2216,16 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                       "nameSpan": {
                         "column": 16,
                         "endColumn": 35,
-                        "endLine": 77,
-                        "line": 77,
+                        "endLine": 76,
+                        "line": 76,
                       },
                       "params": [],
                       "phraseKey": "message-obliterated",
                       "span": {
                         "column": 9,
                         "endColumn": 35,
-                        "endLine": 77,
-                        "line": 77,
+                        "endLine": 76,
+                        "line": 76,
                       },
                       "stmtWhen": null,
                     },
@@ -2236,8 +2236,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                       "span": {
                         "column": 9,
                         "endColumn": 13,
-                        "endLine": 78,
-                        "line": 78,
+                        "endLine": 77,
+                        "line": 77,
                       },
                       "stmtWhen": null,
                     },
@@ -2245,8 +2245,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                   "span": {
                     "column": 7,
                     "endColumn": 23,
-                    "endLine": 76,
-                    "line": 76,
+                    "endLine": 75,
+                    "line": 75,
                   },
                   "value": "obliterated",
                 },
@@ -2254,9 +2254,9 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
               "kind": "select-on",
               "span": {
                 "column": 5,
-                "endColumn": 15,
-                "endLine": 79,
-                "line": 70,
+                "endColumn": 13,
+                "endLine": 77,
+                "line": 69,
               },
               "subject": {
                 "base": {
@@ -2267,8 +2267,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                     "span": {
                       "column": 15,
                       "endColumn": 28,
-                      "endLine": 70,
-                      "line": 70,
+                      "endLine": 69,
+                      "line": 69,
                     },
                     "words": [
                       "message",
@@ -2277,8 +2277,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                   "span": {
                     "column": 15,
                     "endColumn": 28,
-                    "endLine": 70,
-                    "line": 70,
+                    "endLine": 69,
+                    "line": 69,
                   },
                 },
                 "field": [
@@ -2288,8 +2288,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                 "span": {
                   "column": 15,
                   "endColumn": 34,
-                  "endLine": 70,
-                  "line": 70,
+                  "endLine": 69,
+                  "line": 69,
                 },
               },
             },
@@ -2302,9 +2302,9 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "role": null,
           "span": {
             "column": 3,
-            "endColumn": 9,
-            "endLine": 80,
-            "line": 69,
+            "endColumn": 13,
+            "endLine": 77,
+            "line": 68,
           },
         },
       ],
@@ -2318,8 +2318,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 6,
             "endColumn": 19,
-            "endLine": 66,
-            "line": 66,
+            "endLine": 65,
+            "line": 65,
           },
           "words": [
             "Foyer",
@@ -2330,8 +2330,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 66,
-          "line": 66,
+          "endLine": 65,
+          "line": 65,
         },
       },
       "placementLines": [
@@ -2343,8 +2343,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             "span": {
               "column": 6,
               "endColumn": 19,
-              "endLine": 66,
-              "line": 66,
+              "endLine": 65,
+              "line": 65,
             },
             "words": [
               "Foyer",
@@ -2355,8 +2355,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 3,
             "endColumn": 19,
-            "endLine": 66,
-            "line": 66,
+            "endLine": 65,
+            "line": 65,
           },
         },
       ],
@@ -2373,8 +2373,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
       "span": {
         "column": 1,
         "endColumn": 24,
-        "endLine": 69,
-        "line": 64,
+        "endLine": 68,
+        "line": 63,
       },
       "spreads": [],
       "startsStates": [],
@@ -2384,8 +2384,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 11,
             "endColumn": 17,
-            "endLine": 67,
-            "line": 67,
+            "endLine": 66,
+            "line": 66,
           },
         },
         {
@@ -2393,8 +2393,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 19,
             "endColumn": 27,
-            "endLine": 67,
-            "line": 67,
+            "endLine": 66,
+            "line": 66,
           },
         },
         {
@@ -2402,8 +2402,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 29,
             "endColumn": 40,
-            "endLine": 67,
-            "line": 67,
+            "endLine": 66,
+            "line": 66,
           },
         },
       ],
@@ -2433,8 +2433,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
               "span": {
                 "column": 5,
                 "endColumn": 9,
-                "endLine": 84,
-                "line": 84,
+                "endLine": 81,
+                "line": 81,
               },
               "word": "hook",
             },
@@ -2443,8 +2443,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
               "span": {
                 "column": 10,
                 "endColumn": 18,
-                "endLine": 84,
-                "line": 84,
+                "endLine": 81,
+                "line": 81,
               },
               "word": "item",
             },
@@ -2453,8 +2453,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
               "span": {
                 "column": 19,
                 "endColumn": 21,
-                "endLine": 84,
-                "line": 84,
+                "endLine": 81,
+                "line": 81,
               },
               "word": "on",
             },
@@ -2463,8 +2463,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
               "span": {
                 "column": 22,
                 "endColumn": 30,
-                "endLine": 84,
-                "line": 84,
+                "endLine": 81,
+                "line": 81,
               },
               "word": "hook",
             },
@@ -2472,8 +2472,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 5,
             "endColumn": 30,
-            "endLine": 84,
-            "line": 84,
+            "endLine": 81,
+            "line": 81,
           },
         },
       ],
@@ -2484,8 +2484,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
       "span": {
         "column": 1,
         "endColumn": 10,
-        "endLine": 83,
-        "line": 82,
+        "endLine": 80,
+        "line": 79,
       },
       "topics": [],
     },
@@ -2496,14 +2496,14 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "nameSpan": {
             "column": 3,
             "endColumn": 13,
-            "endLine": 87,
-            "line": 87,
+            "endLine": 84,
+            "line": 84,
           },
           "span": {
             "column": 3,
             "endColumn": 25,
-            "endLine": 89,
-            "line": 87,
+            "endLine": 86,
+            "line": 84,
           },
           "value": {
             "form": "prose",
@@ -2512,8 +2512,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             "span": {
               "column": 5,
               "endColumn": 25,
-              "endLine": 89,
-              "line": 88,
+              "endLine": 86,
+              "line": 85,
             },
             "text": "You've only just arrived, and besides, the weather outside seems to be getting worse.",
           },
@@ -2523,14 +2523,14 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "nameSpan": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 90,
-            "line": 90,
+            "endLine": 87,
+            "line": 87,
           },
           "span": {
             "column": 3,
             "endColumn": 53,
-            "endLine": 91,
-            "line": 90,
+            "endLine": 88,
+            "line": 87,
           },
           "value": {
             "form": "prose",
@@ -2539,8 +2539,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             "span": {
               "column": 5,
               "endColumn": 53,
-              "endLine": 91,
-              "line": 91,
+              "endLine": 88,
+              "line": 88,
             },
             "text": "Blundering around in the dark isn't a good idea!",
           },
@@ -2550,14 +2550,14 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "nameSpan": {
             "column": 3,
             "endColumn": 17,
-            "endLine": 92,
-            "line": 92,
+            "endLine": 89,
+            "line": 89,
           },
           "span": {
             "column": 3,
             "endColumn": 70,
-            "endLine": 93,
-            "line": 92,
+            "endLine": 90,
+            "line": 89,
           },
           "value": {
             "form": "prose",
@@ -2566,8 +2566,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             "span": {
               "column": 5,
               "endColumn": 70,
-              "endLine": 93,
-              "line": 93,
+              "endLine": 90,
+              "line": 90,
             },
             "text": "The message, neatly marked in the sawdust, reads... You have won!",
           },
@@ -2577,14 +2577,14 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "nameSpan": {
             "column": 3,
             "endColumn": 19,
-            "endLine": 94,
-            "line": 94,
+            "endLine": 91,
+            "line": 91,
           },
           "span": {
             "column": 3,
             "endColumn": 40,
-            "endLine": 95,
-            "line": 94,
+            "endLine": 92,
+            "line": 91,
           },
           "value": {
             "form": "prose",
@@ -2593,8 +2593,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             "span": {
               "column": 5,
               "endColumn": 40,
-              "endLine": 95,
-              "line": 95,
+              "endLine": 92,
+              "line": 92,
             },
             "text": "You can just make out: Y.u h..e w.n",
           },
@@ -2604,14 +2604,14 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "nameSpan": {
             "column": 3,
             "endColumn": 22,
-            "endLine": 96,
-            "line": 96,
+            "endLine": 93,
+            "line": 93,
           },
           "span": {
             "column": 3,
             "endColumn": 69,
-            "endLine": 97,
-            "line": 96,
+            "endLine": 94,
+            "line": 93,
           },
           "value": {
             "form": "prose",
@@ -2620,8 +2620,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             "span": {
               "column": 5,
               "endColumn": 69,
-              "endLine": 97,
-              "line": 97,
+              "endLine": 94,
+              "line": 94,
             },
             "text": "The message has been trampled beyond recognition. You have lost!",
           },
@@ -2632,8 +2632,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
       "span": {
         "column": 1,
         "endColumn": 69,
-        "endLine": 97,
-        "line": 86,
+        "endLine": 94,
+        "line": 83,
       },
     },
     {
@@ -2643,8 +2643,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "span": {
             "column": 3,
             "endColumn": 28,
-            "endLine": 100,
-            "line": 100,
+            "endLine": 97,
+            "line": 97,
           },
           "stmtWhen": null,
           "target": {
@@ -2653,8 +2653,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             "span": {
               "column": 24,
               "endColumn": 28,
-              "endLine": 100,
-              "line": 100,
+              "endLine": 97,
+              "line": 97,
             },
             "words": [
               "Alex",
@@ -2665,9 +2665,9 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
       "kind": "start-block",
       "span": {
         "column": 1,
-        "endColumn": 11,
-        "endLine": 101,
-        "line": 99,
+        "endColumn": 28,
+        "endLine": 97,
+        "line": 96,
       },
     },
   ],
@@ -2712,8 +2712,8 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
   "kind": "story-file",
   "span": {
     "column": 1,
-    "endColumn": 11,
-    "endLine": 101,
+    "endColumn": 28,
+    "endLine": 97,
     "line": 1,
   },
 }

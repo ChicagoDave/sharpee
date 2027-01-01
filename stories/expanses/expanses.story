@@ -25,11 +25,9 @@ create the Belt aka belt, void
   landmarks
     the Mining Platform: 3, 3
     the Derelict: 14, 6
-  end landmarks
 
 define phrase ice-fields
   Ice closes the way north; the skiff will not answer that heading.
-end phrase
 
 create the Mining Platform
   a room
@@ -73,12 +71,10 @@ create the cask aka barrel
 
 define phrase land-ho
   The lookout cries: the Derelict is in sight.
-end phrase
 
 define sequence landfall
   when the Derelict comes into sight
     phrase land-ho
-end sequence
 
 create Alex
   a person
@@ -89,4 +85,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

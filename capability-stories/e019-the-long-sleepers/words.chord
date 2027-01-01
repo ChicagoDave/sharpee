@@ -116,8 +116,6 @@ define phrase pieces-fit, stopping
   Tea at night, salt on a tomato, glasses mended with fuse wire. You put the three together and get a person: somebody old, who reads, who comes up when nobody is awake to hear. And the one light on the empty decks is outside the schoolroom door.
 or
   nothing
-end phrase
 
 override message going-too-dark
   It is dark down there, and you do not know the floor. Your own breathing comes back to you from the walls.
-end override

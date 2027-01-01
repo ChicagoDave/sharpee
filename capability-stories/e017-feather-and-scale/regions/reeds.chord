@@ -24,7 +24,6 @@ create the Reed Shore
     phrase servant-wades-out when servant-behind
     move the clay servant here when servant-behind
     move the heron offstage when the player is the heron
-  end after
 
 create the green reeds aka reeds, reed, mud, water
   a thing, plural of green reed, scenery
@@ -83,7 +82,6 @@ create the Far Shore
     phrase servant-wades-out when servant-behind
     move the clay servant here when servant-behind
     move the heron offstage when the player is the heron
-  end after
 
 create the grey stones aka stones, pebbles, beach
   a thing, plural of grey stone, scenery
@@ -101,11 +99,9 @@ create the heron aka me, myself, bird
 
   on taking, dropping, putting, inserting, opening, pushing, pulling, giving
     refuse no-hands
-  end on
 
   on talking, asking, telling
     refuse only-a-croak
-  end on
 
 define condition away-from-the-reeds: not (the player is in the Reed Shore or the player is in the Far Shore)
 

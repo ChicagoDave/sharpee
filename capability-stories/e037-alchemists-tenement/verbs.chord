@@ -58,16 +58,12 @@ define trait signable
     refuse when the master key is yours: signed-already
     change the master key to yours
     phrase book-signed
-  end on
-end trait
 
 ## What the job depends on is not to be given away.
 
 define trait tools-of-the-trade
   on the player giving
     refuse keep-it-by-you
-  end on
-end trait
 
 define action ringing
   grammar
@@ -88,8 +84,6 @@ define trait summoning
     phrase meeting-gathers
     phrase felix-absent when Felix is not human
     phrase motion-put
-  end on
-end trait
 
 ## The vote. Three of the four neighbours are enough.
 
@@ -200,4 +194,3 @@ define phrases en-US
 
 override message asking-for-refused
   {capitalize the recipient} does not say no. People here like to be asked about a thing before they are asked for it.
-end override

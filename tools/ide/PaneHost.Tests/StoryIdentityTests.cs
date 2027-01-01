@@ -27,7 +27,6 @@ public sealed class StoryHeaderIFIDTests
         "    rank \"Trespasser\" at 0\n\n" +
         "  on every turn while one chance in 12\n" +
         "    phrase distant-bell\n" +
-        "  end on\n\n" +
         "create the Grounds\n" +
         "  a region\n\n";
 

@@ -22,7 +22,6 @@ story
 define sound prising
   heard: Iron shrieks on iron, close by, and stops.
   heard from afar: Somewhere past the wall, iron complains about iron.
-end sound
 
 create the Terrace
   a room
@@ -46,7 +45,6 @@ create the bell
 
   after the player examining
     emit lexer-bell-found with what "bell" and note "it has no clapper"
-  end after
 
 create Alex
   a person
@@ -57,14 +55,11 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 when the game starts
   show-prologue
   do-first-look
   show-banner
-end when
 
 define phrase gate-chained
   The garden gate is chained for the night.
-end phrase

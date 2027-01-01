@@ -211,7 +211,6 @@ try {
 
   on every turn
     emit proof-pulse with beat "steady"
-  end on
 
 create the Hall
   a room
@@ -227,7 +226,6 @@ create the player
 define channel pulse
   mode replace
   return beat from proof-pulse
-end channel
 `,
     );
     await runBuildBrowserCommand([], panelApp);

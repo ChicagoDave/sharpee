@@ -33,7 +33,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -117,7 +116,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
     const l = load(source);
@@ -165,7 +163,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

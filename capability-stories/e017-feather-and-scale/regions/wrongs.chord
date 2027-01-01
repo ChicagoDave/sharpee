@@ -75,7 +75,6 @@ create the sealed bin aka bin, bins
 
   on the player opening
     the clay seal must be broken: seal-holds
-  end on
 
 create the clay seal aka seal, cord, clay
   a thing, singular, scenery, breakable
@@ -85,7 +84,6 @@ create the clay seal aka seal, cord, clay
 
   after the player breaking
     phrase seal-snaps
-  end after
 
 create the sack of seed corn aka sack, seed corn, corn, seed, grain
   a thing, singular of sacks of seed corn, not-for-eating
@@ -95,14 +93,12 @@ create the sack of seed corn aka sack, seed corn, corn, seed, grain
 
   on the player taking
     refuse when the storage jar is filled: corn-stays
-  end on
 
   after the player inserting the storage jar
     change the storage jar to filled
     lower the heart's burden by 1
     phrase corn-returned
     phrase heart-lighter
-  end after
 
 create the Widow's Yard
   a room
@@ -157,7 +153,6 @@ create the grain balance aka balance, pan, beam, scale
 
   after the player putting the false weight
     phrase false-again
-  end after
 
 create the false weight
   a thing, singular, not-for-eating
@@ -199,7 +194,6 @@ create the boundary stone aka stone, marker
   on the player taking, pushing, pulling, raising
     refuse when the boundary stone is restored: stone-home
     refuse stone-too-heavy
-  end on
 
 create the clay servant aka servant, answerer, figure, blue figure, shabti
   a person, follower, rousable
@@ -211,7 +205,6 @@ create the clay servant aka servant, answerer, figure, blue figure, shabti
 
   on the player giving
     refuse servant-carries-nothing
-  end on
 
   phrase detail while the clay servant is asleep:
     Its eyes are shut. You suppose that somebody has to wake it.
@@ -221,21 +214,17 @@ create the clay servant aka servant, answerer, figure, blue figure, shabti
 
   on going
     refuse when the clay servant is asleep: servant-asleep
-  end on
 
 define topics for the clay servant
   about "work", "job", "stone", "boundary stone", "field":
     phrase servant-asleep when the clay servant is asleep
     phrase servant-ready when the clay servant is awake
-end topics
 
 define trait rousable
   on the player rousing
     refuse when the clay servant is awake: servant-already
     change the clay servant to awake
     phrase here-i-am
-  end on
-end trait
 
 define action rousing
   grammar
@@ -255,8 +244,6 @@ define trait liftable-by-servants
     lower the heart's burden by 1
     phrase stone-restored
     phrase heart-lighter
-  end on
-end trait
 
 define action ordering
   grammar

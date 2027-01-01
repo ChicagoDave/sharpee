@@ -67,7 +67,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('an action registers exactly the lines it writes (ADR-384 D5)', () => {

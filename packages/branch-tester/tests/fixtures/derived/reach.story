@@ -22,7 +22,6 @@ create the Hall
 
   after the player entering
     phrase hall-entered
-  end after
 
 create the Pantry
   a room
@@ -49,7 +48,6 @@ create the scroll
 
   on the player reading
     phrase scroll-text
-  end on
 
 create the cellar door
   a door, singular, lockable with the iron key
@@ -59,7 +57,6 @@ create the cellar door
 
   after the player opening
     change the cellar door to swung
-  end after
 
 create the iron key
   a thing, singular
@@ -76,7 +73,6 @@ create the rope
 
   on the player cutting
     change the rope to cut
-  end on
 
 create the knife
   a thing, singular of knives
@@ -93,7 +89,6 @@ create the cook
 define topics for the cook
   about "the weather": phrase weather-talk
   about the rope: phrase rope-talk
-end topics
 
 create Alex
   a person, proper
@@ -102,17 +97,12 @@ create Alex
 
 define phrase hall-entered
   You enter the hall.
-end phrase
 define phrase scroll-text
   The scroll reads.
-end phrase
 define phrase weather-talk
   Fine weather.
-end phrase
 define phrase rope-talk
   Mind that rope.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

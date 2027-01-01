@@ -10,12 +10,9 @@ define trait tagged-key
 
   on the player examining, reading
     phrase tag-reads with figure = its old-number
-  end on
 
   on the player taking
     refuse when it is in the Key Cage: ask-dot-first
-  end on
-end trait
 
 define condition key-in-hand: it is a tagged-key and the player has it
 
@@ -69,12 +66,10 @@ create the plan drawers aka drawers, plans
 
   on the player searching, opening
     refuse ledger-lost
-  end on
 
   after Dot searching
     move the ledger to Dot
     change Dot to delighted
-  end after
 
 create the ledger aka renumbering ledger
   a thing, singular, readable with text "LOCKS RENUMBERED, 1951. Under Vesper Street there are three lines. VS 3 is now C 208. VS 7 is now C 212. VS 12 is now C 221."
@@ -100,7 +95,6 @@ create the three key aka key three, key 3
   after the player giving to Dot
     move the three key to the Key Cage
     phrase dot-takes-key-back
-  end after
 
 create the seven key aka key seven, key 7
   a thing, singular, readable, tagged-key with old-number 7
@@ -109,7 +103,6 @@ create the seven key aka key seven, key 7
   after the player giving to Dot
     move the seven key to the Key Cage
     phrase dot-takes-key-back
-  end after
 
 create the twelve key aka key twelve, key 12
   a thing, singular, readable, tagged-key with old-number 12
@@ -118,7 +111,6 @@ create the twelve key aka key twelve, key 12
   after the player giving to Dot
     move the twelve key to the Key Cage
     phrase dot-takes-key-back
-  end after
 
 create Dot
   a person, proper, honest
@@ -134,18 +126,15 @@ create Dot
 
   on every turn while Dot is humming and one chance in 3
     phrase dot-hums
-  end on
 
   on the player showing the old ticket
     phrase dot-sees-ticket when Dot is humming
     phrase dot-has-seen-ticket when Dot is not humming
     change Dot to searching when Dot is humming
-  end on
 
   after the player giving the old ticket
     phrase dot-sees-ticket when Dot is humming
     change Dot to searching when Dot is humming
-  end after
 
   goal find-the-ledger, high
     active when Dot is searching
@@ -155,7 +144,6 @@ create Dot
     move to the Reading Room
     put the ledger on the long table
     say dot-found-it to the player
-  end goal
 
 define topics for Dot
   about "vesper street", "the station", "the missing record", "the gap", "the closed station":
@@ -169,7 +157,6 @@ define topics for Dot
     then asks which-key
   about "the controller":
     phrase dot-on-controller
-end topics
 
 define exchange which-key for Dot, blocking
   answer "three", "3", "vs 3", "number three":
@@ -184,4 +171,3 @@ define exchange which-key for Dot, blocking
     phrase dot-one-at-a-time when any key-in-hand
     phrase dot-lends when not any key-in-hand
     move the twelve key to the player when not any key-in-hand
-end exchange

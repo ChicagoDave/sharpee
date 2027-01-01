@@ -151,7 +151,6 @@ describe('sharpee test — a claim never gates the build (ADR-365 D9, AC-3)', ()
         '',
         '  claim the note has been read',
         '    the note is read',
-        'end claims',
         '',
       ].join('\n'),
     });
@@ -166,7 +165,7 @@ describe('sharpee test — a claims file the command cannot run exits 2 (ADR-365
   it('a fragment not in the lock\'s canonical shape is named by block and line, and nothing runs (ADR-367 AC-5)', async () => {
     const dir = projectVariant(FIXTURE, 'claims-tier', 7, FRAGMENT, {
       name: FRAGMENT,
-      text: ['claims', '  claim the note has been read', '    the note is read', '    needs things: the note', '    needs rooms: the Hall', 'end claims', ''].join('\n'),
+      text: ['claims', '  claim the note has been read', '    the note is read', '    needs things: the note', '    needs rooms: the Hall', ''].join('\n'),
     });
     const { code, stdout, stderr } = await runCapturing([dir]);
     expect(code).toBe(2);
@@ -188,7 +187,7 @@ describe('sharpee test — a claims file the command cannot run exits 2 (ADR-365
   it('a fragment that does not compile, with the diagnostic at its line', async () => {
     const dir = projectVariant(FIXTURE, 'claims-tier', 7, FRAGMENT, {
       name: FRAGMENT,
-      text: ['claims', '  needs rooms: the Hall', '  needs things: the note', '  needs verbs: read', '', '  claim the teapot is read', '    the teapot is read', 'end claims', ''].join('\n'),
+      text: ['claims', '  needs rooms: the Hall', '  needs things: the note', '  needs verbs: read', '', '  claim the teapot is read', '    the teapot is read', ''].join('\n'),
     });
     const { code, stderr, stdout } = await runCapturing([dir]);
     expect(code).toBe(2);
@@ -211,7 +210,6 @@ describe('sharpee test — a claims file the command cannot run exits 2 (ADR-365
         '',
         '  never the note leaves the Hall',
         '    the note is not in the Hall',
-        'end claims',
         '',
       ].join('\n'),
     });

@@ -18,28 +18,22 @@ story
     trowel, and nobody has told you not to help.
   on every turn while the player is in Long Acre and one chance in 5
     phrase rooks-talk
-  end on
   on every turn while the player is in Withy Bottom and one chance in 5
     phrase water-talks
-  end on
   on every turn while gwyn-with-you and Gwyn is not here
     move Gwyn here
     phrase gwyn-follows
-  end on
   on every turn while any stray-gate and Tam is watchful
     each stray-gate
       change the match to closed
-    end each
     change Tam to barring
     phrase tam-bars
     move Tam to the Farmyard
     move the player to the Farmyard
-  end on
   when boiling expires
     change the tea urn to off
     move the mug of tea to the Kitchen
     phrase urn-clicks-off when the player is in the Hall Building
-  end when
 
 ## What counts as leaving a gate: it stands open, and you are no longer
 ## beside it. Once Tam trusts you he stops counting.
@@ -69,10 +63,8 @@ define machine permission
     on enter
       each stray-gate
         change the match to closed
-      end each
       change Tam to watchful
       phrase tam-warns
-    end on
     when Tam is barring: barred
 
   state barred
@@ -81,25 +73,20 @@ define machine permission
   state forgiven
     on enter
       change Tam to easy
-    end on
     when any stray-gate: lost
 
   state lost, terminal
     on enter
       lose off-the-land
-    end on
-end machine
 
 define timer boiling
   ticking
   muttering
   rattling
-end timer
 
 define timer bale-count for Tam
   counting
   counting-again
-end timer
 
 define sound tone-low
 
@@ -116,18 +103,13 @@ define trait farm-gate
 
   on the player opening
     refuse when Tam is barring: tam-reaches-over
-  end on
 
   after the player closing
     change it to shut-behind
-  end after
-end trait
 
 define trait porch-boots
   on the player taking, wearing, pushing
     refuse not-your-boots
-  end on
-end trait
 
 define trait buried-signal
   data
@@ -140,31 +122,23 @@ define trait buried-signal
     change it to dug
     move its find to the player
     phrase furrow-yields
-  end on
 
   on the player sweeping-over
     refuse when it is dug: hole-is-quiet
     phrase signal-noise
     phrase noise-means-nothing when not the newcomer knows the tones
     phrase signal-meaning when the newcomer knows the tones
-  end on
-end trait
 
 define trait suspect
   on the player accusing
     phrase accused-answer
-  end on
 
   on the player giving
     refuse gift-refused
-  end on
-end trait
 
 define trait club-kit
   on the player giving
     refuse you-will-need-it
-  end on
-end trait
 
 define trait guilty
   on the player accusing
@@ -174,8 +148,6 @@ define trait guilty
     move the iron key to the player when proof-against-gwyn and gwyn-has-not-owned-up
     change Reverend Oduya to unburdened when proof-against-gwyn and gwyn-has-not-owned-up
     change Gwyn to owned-up when proof-against-gwyn and gwyn-has-not-owned-up
-  end on
-end trait
 
 ## New verbs.
 
@@ -244,8 +216,6 @@ define trait screw-on
     change the detector to deep
     remove it
     phrase coil-fitted
-  end on
-end trait
 
 ## The village hall.
 
@@ -380,7 +350,6 @@ create the tea urn aka urn
 
   on the player switching_on, switching_off
     refuse nestas-urn
-  end on
 
 create the sink aka hatch
   a thing, singular, scenery
@@ -425,11 +394,9 @@ create the steel cupboard aka cupboard
     the top lock must be unlocked: top-lock-holds
     the middle lock must be unlocked: middle-lock-holds
     the bottom lock must be unlocked: bottom-lock-holds
-  end on
 
   on the player unlocking
     refuse which-lock
-  end on
 
 create the top lock
   a thing, singular, scenery, lockable with the brass key, starts locked
@@ -504,11 +471,9 @@ create the Bus Shelter aka shelter
   on the player saying_yes while Gwyn is owned-up
     change Gwyn to coming
     phrase gwyn-comes
-  end on
 
   on the player saying_no while Gwyn is owned-up
     phrase gwyn-stays
-  end on
 
 create the timetable aka drawing
   a thing, singular, scenery
@@ -621,7 +586,6 @@ define topics for the tithe map
   about "chalk", "downs": phrase map-chalk
   about "long acre", "loam", "ewe pasture": phrase map-loam
   about "churchyard", "black soil", "soil": phrase map-black
-end topics
 
 ## The farm.
 
@@ -650,7 +614,6 @@ create the Farmyard aka yard
   on the player saying_sorry while Tam is barring
     emit sorry-said
     phrase tam-forgives
-  end on
 
 create the quad bike aka quad, bike, straw, seat
   a thing, singular, scenery
@@ -915,13 +878,11 @@ create the silver cup aka cup
 
   on the player giving to Gwyn
     refuse gwyn-and-the-cup
-  end on
 
   after the player inserting the display case
     change the story to over
     win cup-home when the silver cup is found-by-you
     win gwyns-find when the silver cup is found-by-gwyn
-  end after
 
 create the detector aka loaner, stem, speaker, metal detector
   a thing, singular, club-kit
@@ -944,14 +905,12 @@ create the trowel
     the player must be in the Hummock: gwyn-not-yet
     the detector must be deep: gwyn-not-yet
     the silver cup must be buried: nothing-more
-  end on
 
   after the player giving to Gwyn
     change the silver cup to found-by-gwyn
     move the silver cup to the player
     change Gwyn to proud
     phrase gwyn-digs-it-up
-  end after
 
 ## The members.
 
@@ -972,15 +931,12 @@ create Pauline aka chair, chairwoman
     change Pauline to impressed
     move the brass key to the player
     phrase pauline-hands-key
-  end after
 
   after the player showing the horseshoe
     phrase pauline-iron
-  end after
 
   after the player showing the bottle top
     phrase pauline-bottle-top
-  end after
 
   phrase gift-refused:
     "It's yours," says Pauline. "I only need to be shown things."
@@ -1002,19 +958,16 @@ define manner for Pauline
     beat "She ticks something."
     beat "She looks at you over the clipboard."
     beat "She straightens a chair that was straight."
-end manner
 
 define greetings for Pauline
   first time: phrase pauline-hello
   on return:
     phrase pauline-again when Pauline is brisk
     phrase pauline-again-warmly when Pauline is impressed
-end greetings
 
 define initiative for Pauline
   on silence:
     phrase pauline-remarks
-end initiative
 
 define topics for Pauline
   about "note", "cup", "silver cup", "theft", "thief": phrase pauline-cup
@@ -1026,7 +979,6 @@ define topics for Pauline
   about "rules", "club rules": phrase pauline-rules
   about "nesta": phrase pauline-nesta
   about "reverend", "reverend oduya": phrase pauline-reverend
-end topics
 
 create Nesta
   a person, proper, suspect
@@ -1041,22 +993,18 @@ create Nesta
   goal offer-tea, high
     active when the player is in the Kitchen
     say nesta-offers to the player
-  end goal
 
   on the player saying_yes while Nesta is offering
     change Nesta to brewing
     change the tea urn to on
     restart boiling
     phrase nesta-brews
-  end on
 
   on the player saying_no while Nesta is offering
     phrase nesta-no-tea
-  end on
 
   on the player talking while Nesta is offering
     phrase nesta-tea-offer
-  end on
 
   phrase accused-answer:
     "Me?" says Nesta, delighted. "Oh, I wish I had the energy." She tells you
@@ -1065,7 +1013,6 @@ create Nesta
 define initiative for Nesta
   on silence, when Nesta is brewing:
     phrase nesta-remarks
-end initiative
 
 define exchange tea-offer for Nesta
   answer "yes", "please", "yes please":
@@ -1076,11 +1023,9 @@ define exchange tea-offer for Nesta
     change Nesta to brewing when Nesta is offering
   answer "no", "no thanks":
     phrase nesta-no-tea
-end exchange
 
 define greetings for Nesta
   on return: phrase nesta-again
-end greetings
 
 define topics for Nesta
   about "tea", "mug":
@@ -1091,7 +1036,6 @@ define topics for Nesta
   about "boots", "her boots", "mud", "blue clay", "clay": phrase nesta-boots
   about "gwyn": phrase nesta-gwyn
   about "key", "keys": phrase nesta-keys
-end topics
 
 create Gwyn
   a person, proper, guilty, listener
@@ -1108,11 +1052,9 @@ create Gwyn
   on the player giving the mug of tea
     remove the mug of tea
     phrase gwyn-tea
-  end on
 
   after hearing the tone-sings
     phrase gwyn-hears
-  end after
 
 define condition gwyn-has-not-owned-up: Gwyn is glum or Gwyn is hurt or Gwyn is cheered
 
@@ -1121,7 +1063,6 @@ define initiative for Gwyn
     hold their tongue
   on silence, when not gwyn-low:
     phrase gwyn-remarks
-end initiative
 
 define exchange bottle-tops for Gwyn
   answer "no", "not at all", "of course not":
@@ -1131,7 +1072,6 @@ define exchange bottle-tops for Gwyn
   answer "yes", "a bit":
     change Gwyn to hurt
     phrase gwyn-is-hurt
-end exchange
 
 define exchange come-along for Gwyn
   answer "yes", "of course", "come on":
@@ -1141,14 +1081,12 @@ define exchange come-along for Gwyn
   answer "no":
     phrase gwyn-stays when Gwyn is owned-up
     phrase gwyn-says-little when Gwyn is not owned-up
-end exchange
 
 define greetings for Gwyn
   first time:
     phrase gwyn-hello
     then asks bottle-tops
   on return: phrase gwyn-again
-end greetings
 
 define topics for Gwyn
   about "bottle tops", "bottle top", "collection", "his collection", "biscuit tin", "tin":
@@ -1168,7 +1106,6 @@ define topics for Gwyn
     phrase gwyn-withy when not Gwyn is owned-up
     then asks come-along
   about "pauline": phrase gwyn-pauline
-end topics
 
 define condition gwyn-low: Gwyn is glum or Gwyn is hurt
 
@@ -1194,7 +1131,6 @@ create Reverend Oduya aka vicar, rev, oduya
 define initiative for Reverend Oduya
   on silence, when Reverend Oduya is troubled:
     phrase reverend-nearly-speaks
-end initiative
 
 define exchange break-his-word for Reverend Oduya
   answer "no", "never", "of course not":
@@ -1205,12 +1141,10 @@ define exchange break-his-word for Reverend Oduya
   answer "yes":
     phrase reverend-disappointed when Reverend Oduya is troubled
     phrase reverend-nods when Reverend Oduya is not troubled
-end exchange
 
 define greetings for Reverend Oduya
   first time: phrase reverend-hello
   on return: phrase reverend-again
-end greetings
 
 define topics for Reverend Oduya
   about "cup", "silver cup", "thief", "theft", "confession", "his word":
@@ -1222,7 +1156,6 @@ define topics for Reverend Oduya
     phrase reverend-key
   about "gwyn": phrase reverend-gwyn
   about "boots", "mud", "his boots": phrase reverend-boots
-end topics
 
 create Tam aka farmer
   a person, proper, suspect
@@ -1239,17 +1172,14 @@ create Tam aka farmer
     phrase tam-goes-to-the-barn
     Tam goes east
     restart bale-count
-  end on
 
   when bale-count expires, while Tam is in the Barn
     phrase tam-goes-to-the-yard
     Tam goes west
-  end when
 
   on the player saying_sorry while Tam is barring
     emit sorry-said
     phrase tam-forgives
-  end on
 
   phrase accused-answer:
     "What'd I do with a cup that size?" says Tam. He seems to be thinking it
@@ -1263,7 +1193,6 @@ create the gate key
 define initiative for Tam
   on silence:
     phrase tam-remarks
-end initiative
 
 define topics for Tam
   about "gate", "gates", "bottom gate", "withy bottom", "chain":
@@ -1275,12 +1204,10 @@ define topics for Tam
   about "cup", "silver cup", "thief": phrase tam-cup
   about "gwyn": phrase tam-gwyn
   about "dog", "quad bike": phrase tam-dog
-end topics
 
 define greetings for Tam
   first time: phrase tam-hello
   on return: phrase tam-again
-end greetings
 
 create the newcomer
   a person
@@ -1298,13 +1225,11 @@ or
   "Ten to four," says Pauline, looking at the clock. It is not.
 or
   "We were in the papers, you know," says Pauline.
-end phrase
 
 define phrase nesta-remarks, cycling
   "I've had that urn longer than I had my husband," says Nesta.
 or
   Nesta hums something in four-four and dries a cup that is dry.
-end phrase
 
 define phrase gwyn-remarks, cycling
   "Bus is late," says Gwyn. There has been no bus since March.
@@ -1312,20 +1237,17 @@ or
   "You want to go slow," says Gwyn. "Slow as a cow."
 or
   "It's a nice noise, a chirp," says Gwyn. "If you don't hope."
-end phrase
 
 define phrase reverend-nearly-speaks, cycling
   "The thing is—" says the Reverend. "No. Nothing."
 or
   "If a person were to—" says the Reverend, and looks hard at the mower.
-end phrase
 
 define phrase tam-remarks, cycling
   "Forty gates on this farm," says Tam. "Thirty-seven are none of your
   business."
 or
   "Sheep can count, you know," says Tam. "They count gates."
-end phrase
 
 define phrase rooks-talk, cycling
   The rooks discuss you.
@@ -1333,7 +1255,6 @@ or
   A rook says one word, and all the others agree with it.
 or
   Forty rooks get up, go round once, and sit down again.
-end phrase
 
 define phrase water-talks, cycling
   Water trickles somewhere under the rushes.
@@ -1341,7 +1262,6 @@ or
   Something small plops into something deep.
 or
   The mud lets go of your boot with a kissing noise.
-end phrase
 
 define phrase sweep-drains, cycling
   The detector beeps at a drain.
@@ -1349,14 +1269,12 @@ or
   The detector beeps at a different drain.
 or
   The detector finds the first drain again, and is just as pleased.
-end phrase
 
 define phrase wet-hole, cycling
   You dig a hole. It fills with water. You fill it with clay instead, as the
   rule requires.
 or
   Another hole, and more water. You put it all back.
-end phrase
 
 define phrase gwyn-follows, cycling
   Gwyn comes squelching after you.
@@ -1364,7 +1282,6 @@ or
   Gwyn arrives a moment later, holding his cap on.
 or
   Gwyn catches you up, and says nothing about it.
-end phrase
 
 define phrases en-US
   not-your-boots:
@@ -1680,4 +1597,3 @@ define phrases en-US
 
 before the game starts
   change the player to the newcomer
-end before

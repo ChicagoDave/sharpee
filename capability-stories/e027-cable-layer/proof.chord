@@ -4,12 +4,9 @@
 define trait needed
   on the player throwing
     refuse when afloat: not-overboard
-  end on
 
   on the player giving
     refuse hold-on-to-it
-  end on
-end trait
 
 ## The faulty length, and the things that point to the man who made it.
 
@@ -22,7 +19,6 @@ create the faulty length aka length, fault, faulty cable, cable
     move the iron nail to the Joint Shop when the iron nail is hidden
     phrase nail-found when the iron nail is hidden
     change the iron nail to found
-  end on
 
 create the iron nail
   a thing, singular, needed
@@ -34,7 +30,6 @@ create the iron nail
     refuse when the iron nail is laid: seen-that
     change the iron nail to laid
     phrase orde-sees-nail
-  end on
 
   on the player showing to Chief Whitlock
     refuse when Chief Whitlock is convinced: whitlock-seen-it
@@ -42,12 +37,10 @@ create the iron nail
     change Chief Whitlock to convinced when no onlooker
     phrase whitlock-scorns when Chief Whitlock is stung
     phrase whitlock-looks when Chief Whitlock is convinced
-  end on
 
   on the player showing to Splicer Doyle
     raise Splicer Doyle's weight by 2
     phrase doyle-sees-nail
-  end on
 
 define condition onlooker: it is a person and it is not the junior electrician and it is not Chief Whitlock and it can see Chief Whitlock
 
@@ -60,7 +53,6 @@ create the carpenter's book aka book, stores book
 
   on the player reading
     phrase book-text
-  end on
 
   phrase book-text:
     NAILS, THREE-INCH CUT: ONE POUND TO TOLLEY, CABLE HAND, FOR A MESS SHELF. Nobody else has drawn a nail since the ship sailed.
@@ -70,7 +62,6 @@ create the carpenter's book aka book, stores book
     raise Captain Orde's case by 1
     change the carpenter's book to laid
     phrase orde-sees-book
-  end on
 
 create the keg aka nail keg, keg of nails
   a thing, singular, scenery
@@ -87,7 +78,6 @@ create the watch bill aka bill, list
 
   on the player reading
     phrase bill-text
-  end on
 
   phrase bill-text:
     MONDAY, MIDDLE WATCH: TOLLEY, MERROW.{br}WEDNESDAY, FORENOON WATCH: TOLLEY, HALE.{br}TODAY, MORNING WATCH: TOLLEY, STRICK.
@@ -97,7 +87,6 @@ create the watch bill aka bill, list
     raise Captain Orde's case by 1
     change the watch bill to laid
     phrase orde-sees-bill
-  end on
 
 create the canvas rolls aka canvas, rolls, sails
   a thing, plural, scenery
@@ -110,7 +99,6 @@ create the canvas rolls aka canvas, rolls, sails
     move the muffled mallet to the Sail Locker
     change the muffled mallet to found
     phrase mallet-found
-  end on
 
 create the muffled mallet aka mallet, hammer
   a thing, singular, needed
@@ -123,7 +111,6 @@ create the muffled mallet aka mallet, hammer
     raise Captain Orde's case by 1
     change the muffled mallet to laid
     phrase orde-sees-mallet
-  end on
 
 create the twist of rag aka twist, rag, doyle's nails
   a thing, singular of twists of rag, needed
@@ -136,14 +123,11 @@ create the twist of rag aka twist, rag, doyle's nails
     raise Captain Orde's case by 1
     change the twist of rag to laid
     phrase orde-sees-twist
-  end on
 
 define trait blameless
   on the player accusing
     raise Captain Orde's doubts by 1
     phrase orde-asks-proof
-  end on
-end trait
 
 define trait to-blame
   on the player accusing
@@ -153,8 +137,6 @@ define trait to-blame
     change the story to named
     change Tolley to owned-up
     phrase tolley-owns-up
-  end on
-end trait
 
 define condition settled: named or spliced
 define condition thin-case: Captain Orde's case is less than 2

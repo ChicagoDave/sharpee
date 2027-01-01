@@ -37,22 +37,18 @@ create the Underground
 
   on every turn
     phrase underground-hum
-  end on
 
 create the Mines
   a region
 
   on every turn
     phrase mine-drip
-  end on
 
   on every turn, once
     phrase first-drip
-  end on
 
   on every turn while stormy
     phrase storm-rumble
-  end on
 
 create the Round Room
   a room
@@ -92,23 +88,18 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase underground-hum
   A low hum fills the dark.
-end phrase
 
 define phrase mine-drip
   Water drips somewhere in the mines.
-end phrase
 
 define phrase first-drip
   The first drip echoes.
-end phrase
 
 define phrase storm-rumble
   Thunder rumbles down the shafts.
-end phrase
 `;
 
 function compileSource(source: string): StoryIR {

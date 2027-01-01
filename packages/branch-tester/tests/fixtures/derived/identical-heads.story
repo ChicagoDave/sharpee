@@ -20,8 +20,6 @@ define trait glowing
       phrase glow-once
     second time
       phrase glow-twice
-  end on
-end trait
 
 create the Hall
   a room
@@ -40,21 +38,18 @@ create the clock
       phrase tick-one
     second time
       phrase tick-two
-  end on
 
   on every turn while the clock is wound
     first time
       phrase chime-one
     second time
       phrase chime-two
-  end on
 
   on the player examining
     first time
       phrase face-once
     second time
       phrase face-twice
-  end on
 
 create the lamp
   a thing, singular, glowing
@@ -64,28 +59,20 @@ create the lamp
 
 define phrase tick-one
   The clock ticks.
-end phrase
 define phrase tick-two
   The clock ticks again.
-end phrase
 define phrase chime-one
   The clock chimes.
-end phrase
 define phrase chime-two
   The clock chimes again.
-end phrase
 define phrase face-once
   The face is blank.
-end phrase
 define phrase face-twice
   Still blank.
-end phrase
 define phrase glow-once
   It glows faintly.
-end phrase
 define phrase glow-twice
   It glows a little brighter.
-end phrase
 
 create Alex
   a person, proper
@@ -94,4 +81,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

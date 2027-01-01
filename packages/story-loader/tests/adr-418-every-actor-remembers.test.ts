@@ -33,7 +33,6 @@ create the Yard
 
   on the player remembering
     phrase yard-memory
-  end on
 
 create the Cellar
   a room
@@ -49,15 +48,12 @@ create the loose slate
 
   after the player taking
     emit slate-fell
-  end after
 
   on the player remembering
     phrase slate-memory
-  end on
 
   on the player examining
     refuse not-now
-  end on
 
 create Hobb
   a person, proper
@@ -75,7 +71,6 @@ create Bess
 
   on the player remembering
     phrase bess-memory
-  end on
 
 create Ann
   a person, proper
@@ -87,7 +82,6 @@ create Ann
 
 before the game starts
   change the player to Ann
-end before
 `;
 
 describe('the people of a story', () => {
@@ -121,7 +115,6 @@ define chapters
     begins when the game starts
   mill - Chapter II
     begins when the player visits the Mill for the first time
-end chapters
 
 create the Yard
   a room
@@ -156,7 +149,6 @@ create Cal
 
 before the game starts
   change the player to Bea
-end before
 `;
 
 describe('a first visit (Acceptance 15)', () => {
@@ -286,7 +278,6 @@ create the brass key
   on the player remembering
     phrase key-unseen when not the player has seen the brass key
     phrase key-seen when the player has seen the brass key
-  end on
 
 create the loose slate
   a thing, singular
@@ -298,7 +289,6 @@ create the loose slate
     make Ann stop remembering
     start Ann's recovering
     phrase struck
-  end after
 
 create the bell
   a thing, singular
@@ -309,7 +299,6 @@ create the bell
   after the player touching
     make Ann forget the brass key
     make Hobb remember for 40 turns
-  end after
 
 create the horn
   a thing, singular
@@ -320,7 +309,6 @@ create the horn
   after the player touching
     make Ann remember everything
     make Hobb start remembering
-  end after
 
 create the drum
   a thing, singular
@@ -332,7 +320,6 @@ create the drum
     make Ann forget everything
     make Ann stop remembering
     make Ann remember the Cellar
-  end after
 
 create the gauge
   a thing, singular
@@ -345,7 +332,6 @@ create the gauge
     phrase ann-examined when Ann has examined the brass key
     phrase hobb-remembers when Hobb remembers Ann
     phrase bereft when any bereft
-  end after
 
 create Hobb
   a person, proper
@@ -369,14 +355,12 @@ create Ann
   when recovering expires
     make Ann start remembering
     phrase cleared
-  end when
 
 define condition bereft: it is a person and not it remembers the brass key
 
 define timer recovering for Ann
   ache
     Your head is clearing.
-end timer
 
 define action fetching
   grammar
@@ -406,7 +390,6 @@ define phrases en-US
 
 before the game starts
   change the player to Ann
-end before
 `;
 
 describe('what a Chord story says of memory', () => {

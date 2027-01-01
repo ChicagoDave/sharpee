@@ -34,19 +34,15 @@ create the Gate
 
   after the player entering while the player has the deed
     win saved
-  end after
 
   on the player pushing
     win saved
-  end on
 
   on the player pulling
     kill the player fuse-blast
-  end on
 
   on the player kicking
     kill the player
-  end on
 
 create the deed
   a thing, singular, scenery
@@ -62,11 +58,9 @@ create Alex
 define sequence the long night
   at turn 3
     lose dawn-comes
-end sequence
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('endingsOf — the endings denominator (ADR-356 D5)', () => {
@@ -121,7 +115,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `);
     expect(endingsOf(ir)).toEqual([]);
   });

@@ -23,7 +23,6 @@ story
     move the crew to the Hearth Hollow
     move the wicker cage to the Shingle Landing
     phrase keel-on-stones
-  end on
   on every turn while the Sea-Hind is at the Broad Beach, once
     change the story to landed
     change the crew to idle
@@ -34,7 +33,6 @@ story
     move Skorri to the Birch Wood
     move the crew to the Headland
     phrase keel-on-sand
-  end on
   use expanses
   use sailing
   authors:
@@ -60,7 +58,6 @@ define chapters
   the-land - The Fourth Part: The Land
     Of the land in the west, and of who had come there before.
     begins when the player visits the Broad Beach for the first time
-end chapters
 
 ## Listening is the same wherever you stand on the ship, on the isle and on the land.
 
@@ -70,28 +67,20 @@ define trait aboard-sounds
   on the player listening
     phrase deck-sounds when afloat
     phrase beached-sounds when not afloat
-  end on
-end trait
 
 define trait isle-sounds
   on the player listening
     phrase isle-heard
-  end on
-end trait
 
 ## What cannot be reached, and what ought not to be given away.
 
 define trait far-off
   on the player touching, taking
     refuse too-far
-  end on
-end trait
 
 define trait needful
   on the player giving
     refuse keep-it
-  end on
-end trait
 
 ## The sea, and the ship on it.
 
@@ -110,7 +99,6 @@ create the Whale Road
     the Kettle: 8, 4
     the Seal Water: 6, 2
     the Broad Beach: 2, 3
-  end landmarks
 
 create the Sea-Hind aka ship, longship, sea hind
   a vehicle, singular of Sea-Hinds, proper
@@ -129,7 +117,6 @@ create the Sea-Hind aka ship, longship, sea hind
     0 to 30 degrees: 2 turns
     31 to 180 degrees: 1 turn
     calm: 2 turns
-  end sailing
 
 create the Deck
   a region
@@ -145,13 +132,11 @@ create the Stem aka bow, prow
 
   after the player entering
     phrase water-view
-  end after
 
   passage to Your Bench
     grammar
       go aft
       aft
-  end passage
 
 create Your Bench aka bench, benches
   a room, aboard-sounds
@@ -166,7 +151,6 @@ create Your Bench aka bench, benches
       go ashore
       ashore
     while the Sea-Hind is at the Broad Beach
-  end passage
 
   Eight benches a side, and yours is the third on the south side, worn smooth by somebody who is dead now. The Stem is forward, to the west. The Raven Hold is aft, to the east.
 
@@ -175,13 +159,11 @@ create Your Bench aka bench, benches
       go forward
       forward
       fore
-  end passage
 
   passage to the Raven Hold
     grammar
       go aft
       aft
-  end passage
 
 create the Raven Hold aka hold
   a room, aboard-sounds
@@ -196,13 +178,11 @@ create the Raven Hold aka hold
       go forward
       forward
       fore
-  end passage
 
   passage to the Steerboard
     grammar
       go aft
       aft
-  end passage
 
 create the Steerboard aka steering place, stern
   a room, aboard-sounds
@@ -215,7 +195,6 @@ create the Steerboard aka steering place, stern
       go forward
       forward
       fore
-  end passage
 
 create the Awning
   a room, aboard-sounds
@@ -405,7 +384,6 @@ create the limpets aka limpet
 
   on the player taking
     the limpets must be loose: limpets-clamp
-  end on
 
   on the player attacking
     the player must have the hammer stone: need-a-hammer
@@ -413,7 +391,6 @@ create the limpets aka limpet
     change the limpets to loose
     move the limpets to the player
     phrase limpets-knocked
-  end on
 
 extend action attacking
   grammar
@@ -447,7 +424,6 @@ create the green branch aka branch, twig
 
   after the player taking, once
     phrase branch-found
-  end after
 
 create the ember pot aka ember, embers
   a thing, singular of ember pots, needful
@@ -478,7 +454,6 @@ create the hearth aka ring, fireplace, fire
   after the player inserting the armful of driftwood
     change the hearth to laid
     phrase hearth-laid
-  end after
 
   after the player inserting the ember pot
     move the ember pot to the player
@@ -486,7 +461,6 @@ create the hearth aka ring, fireplace, fire
     phrase fire-catches when the hearth is laid
     change the hearth to lit when the hearth is laid
     change the hearth to burning when the hearth is laid
-  end after
 
   on the player lighting
     refuse when the hearth is burning: burning-already
@@ -494,7 +468,6 @@ create the hearth aka ring, fireplace, fire
     the player must have the ember pot: need-an-ember
     change the hearth to burning
     phrase fire-catches
-  end on
 
 create the soapstone pot aka pot
   a container, singular, cookpot
@@ -505,7 +478,6 @@ create the soapstone pot aka pot
 
   on the player taking
     refuse pot-too-heavy
-  end on
 
 create the hard cakes aka cakes, cake, food
   a thing, plural of hard cake
@@ -516,7 +488,6 @@ create the hard cakes aka cakes, cake, food
   after the player giving
     move the hard cakes to the player
     phrase bag-comes-back
-  end after
 
 create the horn
   a thing, singular, blowable, needful
@@ -540,8 +511,6 @@ define action cooking
 define trait ingredient
   on the player cooking
     refuse cook-in-the-pot
-  end on
-end trait
 
 define trait cookpot
   states, reversible: clean, spoiled
@@ -561,8 +530,6 @@ define trait cookpot
     move the hard cakes to the player when keeping-mix
     each in-the-pot
       move the match offstage when the hard cakes is made
-    end each
-  end on
 
   after the player emptying
     move the limpets to the Tide Pools
@@ -572,8 +539,6 @@ define trait cookpot
     move the lump of tallow to the Hearth Hollow
     change it to clean
     phrase pot-tipped
-  end after
-end trait
 
 extend action emptying
   grammar
@@ -594,7 +559,6 @@ define trait raven
 
   on the player taking
     refuse raven-pecks
-  end on
 
   on the player loosing
     refuse when it is flown: raven-gone
@@ -603,8 +567,6 @@ define trait raven
     refuse when the Sea-Hind is under way: raven-wait
     its moment must be the sea's state: raven-comes-back
     change it to flown
-  end on
-end trait
 
 remove from action dropping
   release the item
@@ -635,7 +597,6 @@ create Old Mother aka mother, ravens, raven
     award loosed-old-mother
     phrase old-mother-goes-back
     move Old Mother offstage
-  end after
 
   phrase raven-comes-back:
     You open the cage, and Old Mother walks out along your arm, goes once round the mast and comes back to Asa's wrist. "She only ever goes to the last land that she stood on," says Asa. "She is no use to us when we cannot see where that was."
@@ -650,7 +611,6 @@ create Hop
   after the player loosing
     award loosed-hop
     phrase hop-sees-nothing
-  end after
 
   phrase raven-comes-back:
     Hop goes up the mast, looks round and comes straight down to Asa's wrist. "Hop is for looking when there is nothing to see," says Asa. "She goes high, and if there is no land she comes back and says so. It has to be empty sea, or she tells us nothing."
@@ -666,7 +626,6 @@ create Glede
     award loosed-glede
     phrase glede-goes-ahead
     move Glede offstage
-  end after
 
   phrase raven-comes-back:
     Glede goes round the mast twice, sees Asa with a crust in her hand, and comes back to it. "Glede goes to the nearest dinner," says Asa, "and just now that is me. Keep her for the water where the swell crosses. Then the nearest dinner will be the land."
@@ -697,7 +656,6 @@ define action rowing
       change the story to skerried
       send the Sea-Hind to the Gap Mouth
       phrase rowing-to-skerries
-  end select
 
 define sequence putting to sea
   when the story becomes westering
@@ -713,7 +671,6 @@ define sequence putting to sea
     send the Sea-Hind to 28, 5
     phrase branch-convinces
     move the player to Your Bench
-end sequence
 
 define conversation the-empty-sea for Ketil
   opens when the sea is empty and not home was discussed
@@ -724,7 +681,6 @@ define conversation the-empty-sea for Ketil
     phrase ketil-comforted when Ketil knows the homesickness
     phrase ketil-thoughtful when Ketil knows the stubbornness and not Ketil knows the homesickness
     phrase ketil-let-it-go when not Ketil knows the stubbornness and not Ketil knows the homesickness
-end conversation
 
 define exchange would-you-turn for Ketil, passive
   answer "yes", "i would", "aye":
@@ -733,14 +689,12 @@ define exchange would-you-turn for Ketil, passive
   answer "no", "i would not", "never":
     make Ketil know the stubbornness, told, certain
     phrase ketil-hears-no
-end exchange
 
 ## The skerries. Every water has one safe way through it, and shows it.
 
 define trait skerry
   data
     safe-way: one of ahead, steerboard, larboard, back
-end trait
 
 define condition this-water: it is a skerry and the Sea-Hind is at it
 
@@ -761,7 +715,6 @@ define action calling while skerried
     phrase keel-scrapes when the direction is not the match's safe-way
     phrase ragnfrid-bails when the direction is not the match's safe-way and scrapes is 3
     phrase good-call when the direction is the match's safe-way
-  end each
   award threaded-the-skerries when the Sea-Hind is at the Seal Water and the direction is ahead
   select on the Sea-Hind's location
     when gap-mouth
@@ -778,7 +731,6 @@ define action calling while skerried
     when seal-water
       send the Sea-Hind to the Broad Beach when the direction is ahead
       send the Sea-Hind to the Gap Mouth when the direction is not ahead
-  end select
   phrase water-view
 
 define counter scrapes
@@ -816,37 +768,30 @@ create the Seal Water
 define phrasebook at-the-gap while the Sea-Hind is at the Gap Mouth
   water-view:
     Rocks stand out of the sea from one side to the other, with white water round their feet. Dead ahead there is one gap. The water in the gap is dark, and on both sides of it the water is green.
-end phrasebook
 
 define phrasebook at-the-tooth while the Sea-Hind is at the Tooth Channel
   water-view:
     A black rock like a tooth stands dead ahead with foam on it. To larboard the water is as green as a bottle. To steerboard it is dark.
-end phrasebook
 
 define phrasebook at-the-kelp while the Sea-Hind is at the Kelp Street
   water-view:
     Kelp fills the water ahead and to steerboard, and all of it lies combed over in one direction, to larboard, like hair.
-end phrasebook
 
 define phrasebook at-the-kettle while the Sea-Hind is at the Kettle
   water-view:
     The water here goes round and round, and it is green ahead and white to larboard. To steerboard five seals lie asleep on a ledge, with their chins on the water.
-end phrasebook
 
 define phrasebook at-the-seal while the Sea-Hind is at the Seal Water
   water-view:
     The seals watch you come in. On both sides there are green shallows. Ahead the water is dark all the way to a long white beach.
-end phrasebook
 
 define phrasebook on-the-open-sea while seeking or westering
   water-view:
     A long way off, the sea and the sky meet in a line. There is nothing on it that you would swear to.
-end phrasebook
 
 define phrasebook at-rest
   water-view:
     The ship lies still.
-end phrasebook
 
 ## What Ragnfrid may be told, and when.
 
@@ -868,7 +813,6 @@ define condition stood-by-ketil: ketil-stands and not skorri-stands
 define sound horn-call
   heard: The horn makes one long flat note that you can feel in your teeth.
   heard from afar: A horn is sounding, a long way off.
-end sound
 
 define action blowing
   grammar
@@ -884,16 +828,12 @@ define trait blowable
     change the crew to gathered
     play sound horn-call
     phrase people-come
-  end on
-end trait
 
 ## The land.
 
 define trait shore-sounds
   on the player listening
     phrase shore-heard
-  end on
-end trait
 
 create the Shore
   a region
@@ -1005,7 +945,6 @@ create the hearthstones aka hearthstone, ashes, ash, warm stones
 
   on the player touching
     phrase stones-are-warm
-  end on
 
 create the flat stone
   a supporter, singular, scenery
@@ -1016,7 +955,6 @@ create the flat stone
 
   after the player putting the whalebone comb
     win guests-of-the-land
-  end after
 
 create the drying rack aka rack
   a supporter, singular, scenery
@@ -1033,7 +971,6 @@ create the split fish aka fish
 
   on the player taking
     refuse not-your-fish
-  end on
 
 create the mended basket aka basket
   a thing, singular, needful
@@ -1043,7 +980,6 @@ create the mended basket aka basket
 
   after the player taking
     phrase basket-taken
-  end after
 
 create the whalebone comb aka comb
   a thing, singular, needful
@@ -1052,7 +988,6 @@ create the whalebone comb aka comb
 
   after the player dropping
     win guests-of-the-land when the player is in the Warm Hearth
-  end after
 
 ## What is at the edge of the sea.
 
@@ -1072,12 +1007,9 @@ define trait cloudbank
     change it to parted
     change Ketil to sunk
     phrase bank-parts
-  end on
 
   on the player examining
     phrase bank-gone when it is parted or not seeking
-  end on
-end trait
 
 define trait landfall
   score called-the-land worth 10
@@ -1090,8 +1022,6 @@ define trait landfall
     award called-the-land
     send the Sea-Hind to the Shingle Landing
     phrase the-oar-goes-over
-  end on
-end trait
 
 create the sea aka water, waves, horizon
   a thing, singular, scenery
@@ -1102,7 +1032,6 @@ create the sea aka water, waves, horizon
 
   after the player examining
     phrase water-view
-  end after
 
   phrase detail while the sea is astern:
     The isle lies behind you, small and green. Ahead there is thin cloud from edge to edge, and the sun is somewhere inside it.
@@ -1133,7 +1062,6 @@ create the low bank aka smear, smudge, low cloud
 
   on the player examining
     phrase bank-gone when not seeking
-  end on
 
 create the birds aka auks, auk, puffins
   a thing, plural of bird, scenery, far-off
@@ -1147,7 +1075,6 @@ create the birds aka auks, auk, puffins
     phrase birds-now when not seeking
     phrase birds-read when seeking and the rower knows the bird sign
     phrase birds-unread when seeking and not the rower knows the bird sign
-  end on
 
 create the second swell aka swell, beat, planks, hull
   a thing, singular of swells, scenery
@@ -1161,7 +1088,6 @@ create the second swell aka swell, beat, planks, hull
     phrase swell-later when not seeking
     phrase swell-felt when seeking and the rower knows the swell sign
     phrase swell-unread when seeking and not the rower knows the swell sign
-  end on
 
 ## The people of the ship.
 
@@ -1190,12 +1116,10 @@ create Ragnfrid aka chieftain, steerswoman
   influence steadiness, passive, room
     makes mood calm
     phrase ragnfrid-steadies on witnessed
-  end influence
 
   goal answer-the-horn, high
     active when the crew is gathered
     move to the Council Stone
-  end goal
 
   on the player showing the green branch
     refuse when Ragnfrid is hard: ragnfrid-is-hard
@@ -1206,25 +1130,21 @@ create Ragnfrid aka chieftain, steerswoman
     refuse when the hard cakes is wanted: no-food-no-road
     change the story to westering
     phrase you-hold-it-up
-  end on
 
   goal walk-the-meadow, medium
     active when the story is landed
     move to the Meadow
     act ragnfrid-paces
-  end goal
 
   goal see-the-hearth, high
     active when the hearthstones is told
     move to the Warm Hearth
     act ragnfrid-warms-hand
-  end goal
 
   on the player saying_sorry
     phrase ragnfrid-pardons when Ragnfrid is hard
     phrase ragnfrid-nothing-to-pardon when Ragnfrid is open
     change Ragnfrid to open
-  end on
 
 create Ketil aka neighbour
   a person, proper
@@ -1247,13 +1167,11 @@ create Ketil aka neighbour
   goal answer-the-horn, high
     active when the crew is gathered
     move to the Council Stone
-  end goal
 
   on the player giving the hard cakes
     refuse when Ketil is merry: ketil-full
     change Ketil to merry
     phrase ketil-eats
-  end on
 
 create Skorri aka hunter
   a person, proper
@@ -1268,17 +1186,14 @@ create Skorri aka hunter
 
   on every turn while the story is ashore, once
     change feeling toward the rower to neutral
-  end on
 
   goal answer-the-horn, high
     active when the crew is gathered
     move to the Council Stone
-  end goal
 
   on the player showing the green branch
     change feeling toward the rower to trusts
     phrase skorri-sees-branch
-  end on
 
 create Asa aka raven keeper
   a person, proper
@@ -1297,12 +1212,10 @@ create Asa aka raven keeper
     act asa-has-crab
     move to the Shingle Landing
     act asa-feeds-ladies
-  end goal
 
   goal answer-the-horn, high
     active when the crew is gathered
     move to the Council Stone
-  end goal
 
 create the crab aka crabs, scraps
   a thing, singular
@@ -1321,15 +1234,12 @@ create the crew aka rowers, others, men, women
   goal answer-the-horn, medium
     active when the crew is gathered
     move to the Council Stone
-  end goal
 
   on the player talking
     phrase crew-talk
-  end on
 
   on every turn while the crew is here and one chance in 4
     phrase crew-mutters
-  end on
 
 define phrase crew-mutters, cycling
   Somebody starts the rowing song and gives it up.
@@ -1341,7 +1251,6 @@ or
   A woman laughs, and then everybody is quiet again.
 or
   Somebody says that the old man at the winter fire was drunk. Somebody else says that he was always drunk, and usually right.
-end phrase
 
 ## What they say.
 
@@ -1376,7 +1285,6 @@ define topics for Ragnfrid
   about "food", "rules", "her rules", "council":
     refuse when Ragnfrid is hard: ragnfrid-is-hard
     phrase ragnfrid-rules
-end topics
 
 define exchange the-proof for Ragnfrid, blocking
   answer the green branch:
@@ -1393,14 +1301,12 @@ define exchange the-proof for Ragnfrid, blocking
     lose the-way-home when the Council Stone is warned
     phrase home-warning when the Council Stone is undecided
     change the Council Stone to warned
-end exchange
 
 define greetings for Ragnfrid
   first time:
     phrase ragnfrid-hello
   on return:
     phrase ragnfrid-again
-end greetings
 
 define topics for Ketil
   about "geese", "my sign", "dream":
@@ -1418,14 +1324,12 @@ define topics for Ketil
     refuse when during the-land: ketil-on-the-beach
     phrase ketil-asks-you
     then asks would-you-turn
-end topics
 
 define greetings for Ketil
   first time:
     phrase ketil-hello
   on return:
     phrase ketil-again
-end greetings
 
 define manner for Ketil
   when Ketil is low:
@@ -1437,7 +1341,6 @@ define manner for Ketil
   when Ketil is merry:
     beat "He knocks his shoulder against yours."
     beat "He grins, and he has a tooth missing that you never noticed."
-end manner
 
 define topics for Skorri
   about "land", "cloud", "clouds", "signs", "banks":
@@ -1453,14 +1356,12 @@ define topics for Skorri
     phrase skorri-geese
   about "skerries", "rocks", "verse", "rowing verse", "strokes", "calling":
     phrase skorri-verse
-end topics
 
 define greetings for Skorri
   first time:
     phrase skorri-hello
   on return:
     phrase skorri-again
-end greetings
 
 define manner for Skorri
   when Skorri feels dislikes the rower:
@@ -1468,7 +1369,6 @@ define manner for Skorri
     beat "He spits over the side."
   when Skorri feels trusts the rower:
     beat "He makes room for you beside him."
-end manner
 
 define topics for Asa
   about "ravens", "birds":
@@ -1485,7 +1385,6 @@ define topics for Asa
   about "glede":
     refuse when Asa is unmet: asa-begin-again
     phrase asa-on-glede
-end topics
 
 define greetings for Asa
   first time:
@@ -1493,7 +1392,6 @@ define greetings for Asa
     phrase asa-hello
   on return:
     phrase asa-again
-end greetings
 
 define phrases en-US
   keel-on-sand:
@@ -1795,4 +1693,3 @@ define phrases en-US
 
 before the game starts
   change the player to the rower
-end before

@@ -23,7 +23,6 @@ define condition hungry-neighbor: it is hungry
 
 define trait skittish
   states: calm, spooked
-end trait
 
 create the Barn
   a room
@@ -41,9 +40,7 @@ create the cow bell aka bell
   on the player touching
     each hungry-neighbor
       change the match to spooked
-    end each
     phrase rung
-  end on
 
 create Alex
   a person
@@ -54,11 +51,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase rung
   The bell clanks.
-end phrase
 `;
 
 const CAT = `create the barn cat aka cat

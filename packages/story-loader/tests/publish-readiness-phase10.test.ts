@@ -79,13 +79,10 @@ create the bell
 
   after the player taking
     Teisha gives the dress to the player
-  end after
 
 define trait hangable
   on the player hanging
     phrase hung-it
-  end on
-end trait
 
 remove from action putting
   hang the item on the hook
@@ -98,7 +95,6 @@ define action hanging
 
 define phrase hung-it
   You hang {the item} over {the target}.
-end phrase
 
 create Jack
   a person, proper
@@ -110,7 +106,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('Phase 10 on the real path', () => {

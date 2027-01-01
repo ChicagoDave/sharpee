@@ -26,7 +26,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the cat
   a thing, singular
@@ -44,7 +43,7 @@ describe('Z3: reserved channel keys', () => {
   it.each(['present', 'entered', 'exited', 'disappeared', 'detail'])(
     'a bare `define phrase %s` is a load error (analysis.reserved-name)',
     (key) => {
-      const errors = errorsOf(`${HEADER}${WORLD}define phrase ${key}\n  Text.\nend phrase\n`);
+      const errors = errorsOf(`${HEADER}${WORLD}define phrase ${key}\n  Text.\n`);
       expect(errors.map((e) => e.code)).toContain('analysis.reserved-name');
     },
   );
@@ -52,7 +51,7 @@ describe('Z3: reserved channel keys', () => {
   it('emitting a channel via a `phrase` statement is a load error (channels are never pushed)', () => {
     const errors = errorsOf(
       `${HEADER}${WORLD}create the bell
-  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on the player examining\n    phrase present\n      Pushed.\n  end on\n`,
+  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on the player examining\n    phrase present\n      Pushed.\n`,
     );
     expect(errors.map((e) => e.code)).toContain('analysis.channel-pushed');
   });
@@ -142,7 +141,7 @@ describe('Z6: the `remove` statement', () => {
   it('parses and IR-compiles alongside `move`, with the D7 when-suffix', () => {
     const result = compile(
       `${HEADER}${WORLD}create the bell
-  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on the player examining\n    remove the cat when the cat is here\n  end on\n`,
+  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on the player examining\n    remove the cat when the cat is here\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const clause = result.ir.entities.find((e) => e.id === 'bell')!.onClauses[0];
@@ -156,7 +155,7 @@ describe('Z6: the `remove` statement', () => {
   it('`remove the crumbs` resolves the owner by name in its own block', () => {
     const result = compile(
       `${HEADER}${WORLD}create the crumbs
-  a thing, singular\n  in the Lab\n\n  Crumbs.\n\n  after the player taking\n    remove the crumbs\n  end after\n`,
+  a thing, singular\n  in the Lab\n\n  Crumbs.\n\n  after the player taking\n    remove the crumbs\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const clause = result.ir.entities.find((e) => e.id === 'crumbs')!.onClauses[0];
@@ -165,7 +164,7 @@ describe('Z6: the `remove` statement', () => {
 
   it('is a member of the D13 sequence mutation kit', () => {
     const result = compile(
-      `${HEADER}${WORLD}define sequence cleanup\n  at turn 3\n    remove the cat\nend sequence\n`,
+      `${HEADER}${WORLD}define sequence cleanup\n  at turn 3\n    remove the cat\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     expect(result.ir.sequences[0].steps[0].body[0]).toMatchObject({
@@ -177,7 +176,7 @@ describe('Z6: the `remove` statement', () => {
   it('`remove the player` is a load error (analysis.remove-player)', () => {
     const errors = errorsOf(
       `${HEADER}${WORLD}create the bell
-  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on the player examining\n    remove the player\n  end on\n`,
+  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on the player examining\n    remove the player\n`,
     );
     expect(errors.map((e) => e.code)).toContain('analysis.remove-player');
   });

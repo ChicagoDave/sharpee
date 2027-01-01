@@ -66,7 +66,6 @@ describe('payloaded emit (ADR-216)', () => {
   on every turn
     emit sky-crack with volume 11 when stormy
     emit petted
-  end on
 
 create Alex
   a person
@@ -74,7 +73,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Hall
   a room

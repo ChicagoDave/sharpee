@@ -18,7 +18,6 @@ const story = (step: string, listener = '', active = 'the player is in the Offic
 
 before the game starts
   change the player to the clerk
-end before
 
 create the Porch
   a room
@@ -48,21 +47,17 @@ create Bram
   goal report, high
     active when ${active}
     ${step}
-  end goal
 ${listener}
 define phrase b-one, cycling
   "Bram one."
 or
   "Bram one again."
-end phrase
 
 define phrase b-greets
   {capitalize the speaker} says hello.
-end phrase
 
 define phrase b-hums, verbatim
   La   la.
-end phrase
 `;
 
 /** Someone with a character model, so a line to her opens a conversation. */

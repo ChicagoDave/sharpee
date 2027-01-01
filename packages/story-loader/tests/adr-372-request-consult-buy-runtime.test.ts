@@ -33,7 +33,6 @@ const SOURCE = `story
 
 before the game starts
   change the player to Courier
-end before
 
 create the Market Row
   a room
@@ -42,11 +41,9 @@ create the Market Row
 
   on the player waving
     change the player to Clerk
-  end on
 
   on the player jumping
     change the player to Drifter
-  end on
 
 create Courier
   a person
@@ -68,7 +65,6 @@ create the grocer
   on the player asking_for the ration bar
     move the ration bar to the player
     phrase grocer-hands-bar
-  end on
 
 create the ration bar aka bar
   a thing, singular
@@ -103,7 +99,6 @@ create Drifter
 define topics for the grocer
   about "apples":
     phrase grocer-apples
-end topics
 
 create the map
   a thing, singular, costs 4 credits
@@ -134,19 +129,15 @@ define topics for the station directory
   about "vance":
     change the station directory to consulted
     phrase directory-vance
-end topics
 
 define phrase grocer-apples
   Apples are dear this week.
-end phrase
 
 define phrase grocer-hands-bar
   The grocer hands you a bar.
-end phrase
 
 define phrase directory-vance
   VANCE SHIPPING: Company Lobby.
-end phrase
 `;
 
 /** The message ids a turn emitted, in order. */

@@ -101,17 +101,14 @@ create the Grounds
 
   on every turn while one chance in 6
     phrase night-wind
-  end on
 
   after the player entering
     phrase cold-returns
     play ambient night-wind when client has sound
-  end after
 
   after the player leaving
     stop ambient when client has sound
     phrase out-of-the-wind
-  end after
 ```
 
 There are three patterns in one block: a **region daemon** (the

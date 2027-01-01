@@ -4,12 +4,24 @@
 - Review the unapproved plan to build ADR-423, the reduced Chord syntax, and correct it.
 - After David's approval, do Phase 1: the census, the check of each change against the code, the target grammar and the list of capabilities.
 - Do Phase 2: the conversion script, the comparison of compiled stories, and the capability stories with their check.
+- Do Phase 3: take every `end` line out of Chord.
 
 ## Phase Context
 - **Plan**: Build ADR-423, the reduced Chord syntax (`docs/work/reduced-chord-syntax/plan.md`), 17 phases
-- **Phases executed**: Phase 1, "Census, the check of each change against the code, and the target grammar" (Large), and Phase 2, "The conversion tool and the IR comparison" (Large). Both are DONE in the plan.
-- **Tool calls used**: 153 of 400 in the state file at this write
-- **Phase outcome**: Both completed. Phase 3 is CURRENT (since 2027-01-01) and not started. The flip of Phase 2 reported no out-of-scope changes.
+- **Phases executed**: Phase 1, "Census, the check of each change against the code, and the target grammar", Phase 2, "The conversion tool and the IR comparison", and Phase 3, "No block has an `end` line" (all Large). All three are DONE in the plan.
+- **Tool calls used**: 272 of 400 in the state file at this write
+- **Phase outcome**: All three completed. Phase 4 is CURRENT (since 2027-01-01) and not started.
+- **Out-of-scope changes** (printed by the flip of Phase 3; the flip of Phase 2 printed none):
+  - out of scope: packages/character/tests/roundtrip/{compiled-roundtrip,id-translation,normative-roundtrip}.test.ts
+  - out of scope: packages/chord/src/{ast,claims,ir,version}.ts
+  - out of scope: scripts/check-chord-snippets.cjs
+  - out of scope: scripts/g3-fernhill-browser-proof.mjs
+  - out of scope: scripts/reduce-chord.mjs
+  - out of scope: tools/ide/PaneHost/README.md
+  - out of scope: tools/ide/PaneHost/Shell/{OverrideSourceEdit,PhraseSourceEdit}.cs
+  - out of scope: tools/ide/web/testing-surface/tests/{ac-signoff-cli,tree-session-real-path}.test.ts
+  - out of scope: website/src/app/learn/fernhill/{browser,endings,people,state,things,time,world}/content.mdx
+  - out of scope: website/src/app/playground/examples.ts
 
 ## Completed
 
@@ -43,12 +55,39 @@ Later phases compare the Dungeo unit transcripts with these numbers, not with a 
 
 ### Phase 2
 - `scripts/reduce-chord.mjs` has four commands. `ir` compiles every Chord file in the set and writes the result without source positions. `compare` lists what differs between two such sets. `rewrite` applies a named rewrite, and writes only when given `--write`. `census` counts the old forms.
-- Its first rewrite takes out `end` lines. The dry run, repeated at this write, finds 4,752 in the 351 files the census counted, which is the census's number. With the capability stories it finds 8,584 in 471 files, and it leaves 34 places for a person (33 in tests, one in the guide). Nothing has been rewritten yet.
+- Its first rewrite takes out `end` lines. The dry run in Phase 2 found 8,584 in 471 Chord files, 4,752 of them in the 351 files the census counted. Phase 3 then ran it.
 - `capability-stories/` holds the examination's 48 stories, copied from the archive with their test trees: 13,133 cards. Their personal content is all invented by the examination, and nothing private is in them. 150 claims were added, and the cards were pinned through branch-tester's canonical writer [reported by session, unverified].
-- `scripts/check-capabilities.mjs` plays those stories and checks each row of `capabilities.md` that is due. The "Shown by" column is filled for the 199 rows of 4.5.0: 186 name a card and 13 name a package test. The other 128 rows are not due yet.
-- The check was run twice, the second time with a log (`logs/reduced-chord-syntax/phase-2-check-capabilities.log`): 199 rows passed, and all 13,133 cards passed. The second run also reports C38 as having no card. Phase 3 became CURRENT between the two, and it writes that card.
-- `pnpm test:scripts`: 230 tests in 29 files passed (event log, 2027-01-01 04:09:40; `phase-2-test-scripts.log`). Phase 1 had 201 in 27.
-- What Phase 3 compares with is in `logs/reduced-chord-syntax/ir-before-phase-3/`: 395 compiled files, written at 04:10 and not committed. `node scripts/reduce-chord.mjs ir <directory>` makes it again, but only before Phase 3 changes the compiler or the stories.
+- `scripts/check-capabilities.mjs` plays those stories and checks each row of `capabilities.md` that is due. The "Shown by" column is filled for the 199 rows of 4.5.0: 186 name a card and 13 name a package test. The other 128 rows were not due in Phase 2.
+- The check was run twice, the second time with a log (`logs/reduced-chord-syntax/phase-2-check-capabilities.log`): 199 rows passed, and all 13,133 cards passed. The second run also reported C38 as having no card, because Phase 3 had become CURRENT. Phase 3 wrote that card.
+- `pnpm test:scripts`: 230 tests in 29 files passed (event log, 2027-01-01 04:09:40; `phase-2-test-scripts.log`). Phase 1 had 201 in 27. Four more tests were added after this run.
+- The compiled stories from before Phase 3 are in `logs/reduced-chord-syntax/ir-before-phase-3/`: 395 compiled files, not committed. The ones after it are in `ir-after-phase-3/` beside it, for Phase 4 to compare with.
+
+### Phase 3
+- A block now ends where its indent does. A line with only `or`, at the indent of the block's first line, carries the block on. The compiler refuses every `end` line with `parse.removed-end-line` and says to take it out.
+- Lines taken out: 8,584 in 471 Chord files, 318 in 114 website pages, and 2,485 in 377 test files and the playground.
+- The compare command, repeated at 04:48, covers 396 files. Seven differ: the new `tollhouse`, and six files whose planted mistake was in their `end` lines. Every file that compiled before gives the same result, positions aside.
+- `TEST-001-J` and `TEST-002-E` of the seeded UPPS stories now compile, so they no longer hold the mistake their README names. They were left as they are, as the record of a finished study. Three malformed fixtures were rewritten to hold an `end` line that is refused.
+- `test-stories/tollhouse/` is new, with six cards. Among them are TOUCH BELL three times and LOOK, whose paragraph has a source line starting with "end".
+- A clause with nothing under it is now refused. It used to compile as an empty clause that did nothing in play.
+- The plan had missed the code that writes and checks claims files, two writers in Chord Ava, the Fernhill tutorial and the playground. All were converted.
+- The Secret Letter is out of the four suites that read it.
+- `release-note-entries.md` is new and holds what authors will see.
+- The last runs, all 2027-01-01, read from the logs in `logs/reduced-chord-syntax/`:
+
+| Suite | Phase 1 | Phase 3 | Log written |
+|---|---|---|---|
+| `test:ci` | 74 of 74 tasks | 74 of 74 tasks, 46 from turbo's cache | 04:28 |
+| `pnpm test:scripts` | 201 tests | 234 tests | 04:29 |
+| Testing surface | 386 tests | 391 tests | 04:29 |
+| PaneHost.Tests, whole run | 1,439 tests | 1,436 of 1,440 | 04:43 |
+| PaneHost.Tests, the four classes corrected afterwards | | 94 of 94 | 04:46 |
+| Dungeo chain | 949 tests | 949 tests | 04:30 |
+| Dungeo unit transcripts, seed 42 | 1,715 of 1,737 | the same counts and the same failures | 04:30 |
+| Test stories with a tree | eight pass | nine pass, `tollhouse` among them | 04:23 |
+| `check-capabilities.mjs` | | 200 rows and 13,139 cards pass, 127 rows not due, 89 derived rule tests fail as before | 04:30 |
+| The four `./repokit` checks (aliases, grammar, protocol, manifest) | pass | each exits 0 (`phase-3-checks.log`) | 04:49 |
+
+PaneHost.Tests has not had a whole run in which every test passed since the last corrections. Those corrections were in test files only. Phase 4 changes Chord Ava and will run the suite whole.
 
 ## Key Decisions
 
@@ -64,6 +103,12 @@ David: "convert all except secret letter, keep the script, and commit". The sess
 ### 4. The conversion script stays in `scripts/` (Ruling 3, answered by David)
 Nothing reads it after the merge.
 
+### 5. Phase 3 includes the claims files
+David said "commit phase 2, rewrite the fixtures". The session read this as their go for Phase 3, with the claims code included.
+
+### 6. The failing tests were corrected, and more was converted (David)
+After the first round of failures David answered "a": correct them all, convert the tutorial and the playground, and refresh Chord Ava's toolchain. The later PaneHost corrections were made under the same answer.
+
 ## Findings to carry forward
 The detail is in `census.md`, sections 3 to 8.
 
@@ -77,13 +122,21 @@ The detail is in `census.md`, sections 3 to 8.
 - 89 derived rule tests fail in 26 of the capability stories before any change (the same log). These are the tests `./sharpee test` works out from a story's clauses. `check-capabilities.mjs` prints their number and does not fail on it. Later phases compare with 89.
 
 ## Next Phase
-- **Phase 3**: "No block has an `end` line". A block ends where its indent does, a line with only `or` carries it on, and every `end` line is refused with a suggested correction.
+- **Phase 4**: "Names". The article on the `create` line is printed as written, `singular` and `plural` are written only where the article does not tell, a name is read with or without its article, and a long list of rooms gets an indented section.
 - **Tier**: Large (400 tool-call budget)
-- **Entry state**: not met. Phase 2 is DONE, but David has still to see the parser change and say to go on. The phase changes the parser in `packages/chord`, tests across the packages, devkit's template and Chord Ava. The fixtures that only test `end` lines are listed for David first, and each is rewritten or deleted on David's word.
+- **Entry state**: not met. Phase 3 is DONE, and Phase 4 has not started. It waits for David's answers to three questions, which were put to him and not answered before he finalized:
+  1. **Ruling 4**: what the compiler does with `singular` or `plural` where the article already says the number. Recommended, option a: accept a redundant `singular` after `create a` or `create an`, refuse `plural` there, and have the script take the redundant word out.
+  2. **People created with `the` and without `proper`**, such as `create the zookeeper`, which print "a zookeeper" today. Recommended: convert them to `create a zookeeper`, so that nothing printed changes. The plan's Rd6 says otherwise: they would print "the zookeeper", and each would be listed in the census. Choosing the recommendation means changing Rd6. The session put the number at about 250 [reported by session, unverified]. The census does not hold this count, and a rough text search at this write found about 350 in the tracked Chord files outside the archives and the Secret Letter, so Phase 4 should count them.
+  3. **Permission to start Phase 4** in chord, story-loader and Chord Ava, including the loader's change to how a name and its article are built.
 
 ## Open Items
 
 Nothing was filed or closed this session, as instructed. The ids below are issues already open.
+
+### Not filed
+- The website's guide, tutorial and playground now use syntax that the published Chord 4.5.0 cannot read. The site must not be deployed from this branch before the new version is published.
+- David's fixture `~/Documents/Sharpee Capability Fixture/capability-fixture.story` still has one `end before` line, at line 22. It has to come out before PaneHost.Tests is run on that folder. The suite ran on a converted copy.
+- The staged toolchain at `~/Library/Caches/net.sharpee.panehost/stage` now holds this branch's compiler.
 
 ### Short Term
 - 999: A trait on the second noun of a standard two-noun action is never asked (PUT X IN Y, THROW X AT Y)
@@ -100,25 +153,34 @@ Nothing was filed or closed this session, as instructed. The ids below are issue
 - `docs/work/reduced-chord-syntax/plan.md`, `census.md`, `capabilities.md`, `reduced-chord.ebnf` and `check-target.mjs`
 - `docs/architecture/adrs/adr-423-the-reduced-chord-syntax.md` - the dated note
 
-**Phase 2** (staged by the next commit):
-- `scripts/reduce-chord.mjs` and `scripts/check-capabilities.mjs` - new
-- `scripts/__tests__/reduce-chord.test.ts` and `scripts/__tests__/check-capabilities.test.ts` - new
+**Committed in `8fff3acfa`** (Phase 2):
+- `scripts/reduce-chord.mjs`, `scripts/check-capabilities.mjs` and their two test files - new
 - `capability-stories/` - new, 48 stories
-- `docs/work/reduced-chord-syntax/capabilities.md` - the "Shown by" column for 4.5.0
-- `docs/work/reduced-chord-syntax/census.md` - section 8
-- `docs/work/reduced-chord-syntax/plan.md` - Phase 2 marked DONE, with its evidence
+- `capabilities.md`, `census.md` and `plan.md` in `docs/work/reduced-chord-syntax/`
 
-The new files were added with `git add -N`, which records their names and not their contents, so the commit has to add them in full. `git status --short packages stories branch-stories test-stories tools` printed nothing at this write.
+**Phase 3** (staged by the next commit, about 1,015 files):
+- `packages/chord/src/` - `parser.ts`, `removed-forms.ts`, `completion.ts`, `claims.ts`, `ast.ts`, `ir.ts`, `version.ts`, and `packages/chord/chord.ebnf`
+- `packages/branch-tester/src/claims/` - `claim-fragment-gate.ts` and `claim-lock.ts`
+- `tools/ide/PaneHost/Shell/` - `ImportRefactor.cs`, `OverrideSourceEdit.cs`, `PhraseSourceEdit.cs`, `PhraseText.cs`
+- `test-stories/tollhouse/` and `docs/work/reduced-chord-syntax/release-note-entries.md` - new
+- The Chord stories, the tests that hold Chord, and 115 files under `website/`
+- `docs/architecture/chord-grammar-changes.md`, and the census, capabilities and plan. Census section 9 lists the tests corrected by hand.
+
+The four `tollhouse` files were added with `git add -N`, which records their names and not their contents, and `release-note-entries.md` is untracked. The commit has to add all five in full.
 
 ## Notes
 
-**Session duration**: about 5 hours 40 minutes from start to this write, including a gap of several hours.
+**Session duration**: about 7 hours from start to this write, including a gap of several hours.
 
 **Approach**: Each change was checked by reading the code. Where the code did not settle the question, a small story was played on the bundle.
 
 **A mistake**: the first run of the testing-surface suite used a wrong command and found no tests. The documented command, `npx vitest run --root tools/ide/web/testing-surface`, was then run and 386 tests passed.
 
 **A test that failed**: one new test in `check-capabilities.test.ts` failed on its first run (event log, 04:02:13), because it planted a card with its keys out of order. Work stopped, David said to fix it, and it passed when run again (04:09:05).
+
+**Failures in Phase 3**: 66 tests failed in the first round: 60 in `test:ci` (`phase-3-test-ci.log`) and 6 in `test:scripts` (`phase-3-test-scripts.log`). The causes were old expectations and lines the script had damaged. Work stopped until David answered. Later the PaneHost tests did not build, because the script had damaged two lines (`phase-3-panehost.log`), and then four tests failed on old expectations (`phase-3-panehost-2.log`).
+
+**A fault in the script**: its rule for a string in a list also changed the arguments of a call. Four lines were damaged and mended by hand. Census section 9 has this and two smaller faults. Read the script's changes to test files before trusting them in later phases.
 
 **Rulings**: 4 to 9 are open. Ruling 4 is needed before Phase 4, 5 before Phase 11, 6 and 7 before Phase 12, and 8 and 9 before Phase 16.
 
@@ -129,38 +191,42 @@ The new files were added with `git add -N`, which records their names and not th
 ## Session Metadata
 
 - **Session**: d79eb4
-- **Status**: IN-FLIGHT
+- **Status**: COMPLETE (unverified: how the capability cards were pinned, and the number of people created with `the` and without `proper`)
 - **Blocker**: N/A
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: 78aa5fe94 (Phase 1, not pushed) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261231-2229-reduced-chord-syntax.md`
+- **Commits**: 78aa5fe94 (Phase 1) and 8fff3acfa (Phase 2), neither pushed — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261231-2229-reduced-chord-syntax.md`
 
 ## Dependency/Prerequisite Check
 
 - **Prerequisites met**: David's approval of the plan, answers to Rulings 1, 2 and 3, and the bundle built with `./repokit build dungeo`
-- **Prerequisites discovered**: David's word to start Phase 3
+- **Prerequisites discovered**: David's answers to the three questions under Next Phase
 
 ## Architectural Decisions
 
-- ADR-423: a note was added that names the working grammar. The decision is unchanged.
+- ADR-423: a note was added that names the working grammar. The decision is unchanged. Phase 3 builds its change 38.
 
 ## Mutation Audit
 
-- Files with state-changing logic modified: `scripts/reduce-chord.mjs`, whose `rewrite --write` changes source files and whose `ir` writes files. `check-capabilities.mjs` only reads and plays stories.
+- Files with state-changing logic modified: `scripts/reduce-chord.mjs`, whose `rewrite --write` changes source files and whose `ir` writes files. `check-capabilities.mjs` only reads and plays stories. In Phase 3, Chord Ava's `ImportRefactor.cs`, `OverrideSourceEdit.cs` and `PhraseSourceEdit.cs`, which change an author's source, and the claims writer in `packages/chord/src/claims.ts`.
 - Tests verify actual state mutations (not just events): yes. Four tests added after the first write of this section run the script on a scratch repository and read the files back.
-- The tests cover `rewrite` with `--write`, without it, within given paths, and for a rewrite that does not exist. The suite passes with 25 tests. The full script run of 230 was before these four.
-- The event log has no record of a `mutation-verification` run on these scripts.
+- The tests cover `rewrite` with `--write`, without it, within given paths, and for a rewrite that does not exist. They are in the 234 that passed at 04:29.
+- Phase 3's Chord Ava writers are covered by PaneHost.Tests, and `claims.ts` by `test:ci`. Whether each changed line is asserted on was not checked at this write.
+- `mutation-verification` was not run on the scripts or on Phase 3's source.
 
 ## Test Coverage Delta
 
-- Tests added: 29, in two new files (21 for `reduce-chord`, 8 for `check-capabilities`)
-- `pnpm test:scripts` passing before: 201, after: 230 (evidence: `phase-1-test-scripts.log` 03:39 and `phase-2-test-scripts.log` 04:09, both 2027-01-01)
-- The other suites were not run again in Phase 2. Nothing under `packages/`, `stories/`, `branch-stories/`, `test-stories/` or `tools/` changed, so their baselines stand.
-- Known untested areas: the 128 capability rows marked `to be written` have no story yet.
+- Tests added: 33 in two new script test files (25 for `reduce-chord`, 8 for `check-capabilities`), and the `tollhouse` story with six cards. Phase 3's other changes to test counts are in the table under Phase 3.
+- `pnpm test:scripts` passing before: 201, after: 234 (evidence: `phase-1-test-scripts.log` 03:39 and `phase-3-test-scripts-2.log` 04:29, both 2027-01-01)
+- Known untested areas: the 127 capability rows that are not due have no story yet, and PaneHost.Tests needs a whole run.
 
 ---
 
 **Progressive update**: checkpoint 2027-01-01 03:51 — the plan reviewed, corrected and approved, and Phase 1 done
 
 **Progressive update**: checkpoint 2027-01-01 04:11 — Rulings 2 and 3 answered, Phase 1 committed, and Phase 2 done
+
+**Progressive update**: checkpoint 2027-01-01 04:49 — Phase 2 committed, Phase 3 done, and Phase 4 waiting for Ruling 4 and David's word
+
+**Progressive update**: session completed 2027-01-01 05:28 — the four repository checks confirmed from their log, the first round's failures confirmed from the logs, and the three questions Phase 4 waits for recorded

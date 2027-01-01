@@ -29,11 +29,9 @@ const HEADER = `story
 
   on every turn
     phrase hum
-  end on
 
   on every turn while the lamp is lit
     phrase hum
-  end on
 
 define phrases en-US
   one:
@@ -48,8 +46,6 @@ define sound bell
 define trait glowing
   on the player rubbing
     phrase one
-  end on
-end trait
 
 create the Hall
   a room
@@ -58,11 +54,9 @@ create the Hall
 
   after the player entering, once
     phrase one
-  end after
 
   after the player entering while the lamp is lit
     phrase two
-  end after
 
 create the lamp
   a thing, singular, glowing
@@ -84,28 +78,21 @@ const ROUNDS = (middle = '') => `${HEADER}create the troll
       phrase one
     or
       phrase two
-    end select
-  end on
 ${middle}
   on going
     phrase hum
-  end on
 
   after hearing the bell
     phrase hum
-  end after
 
   on every turn while the lamp is lit
     phrase one
-  end on
 
   on every turn while the lamp is dim
     select stopping
       phrase one
     or
       phrase two
-    end select
-  end on
 
 create Alex
   a person
@@ -116,7 +103,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 function ir(source: string): StoryIR {
@@ -192,7 +178,7 @@ describe('ADR-388 AC-3 — head-derived clause ids', () => {
 
   it('AC-2, compiler half: a clause inserted ahead re-keys nothing but a numbered twin', () => {
     const before = clausesOf(ir(ROUNDS()), 'troll').map((c) => c.id);
-    const after = clausesOf(ir(ROUNDS('  on the player examining\n    phrase hum\n  end on\n')), 'troll').map((c) => c.id);
+    const after = clausesOf(ir(ROUNDS('  on the player examining\n    phrase hum\n')), 'troll').map((c) => c.id);
     expect(after).toEqual([before[0], 'troll.on-examining-by-player', ...before.slice(1)]);
   });
 

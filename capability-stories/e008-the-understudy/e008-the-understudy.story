@@ -18,7 +18,6 @@ define chapters
     begins when the game starts
   company - Two: The Company Is Called
     begins when the story becomes gathered
-end chapters
 
 define condition in-costume: the player wears the black dress and the player wears the lace cap
 define condition half-dressed: (the player wears the black dress and not the player wears the lace cap) or (the player wears the lace cap and not the player wears the black dress)
@@ -43,7 +42,6 @@ define sequence the calls
     phrase call-beginners
   at turn 150
     lose third-act-bell
-end sequence
 
 ## A slip stays up only if it is the next one in the running order.
 
@@ -53,34 +51,26 @@ define trait cue-slip
 
   on the player putting
     its place must be the cue board's pinned: out-of-order
-  end on
 
   after the player putting
     raise the cue board's pinned by 1
     phrase slip-pinned
     phrase board-complete when running-order
-  end after
 
   on the player taking
     refuse when it is in the cue board: leave-it-pinned
-  end on
-end trait
 
 ## Both halves of the maid's costume belong to Miss Quill until she lends them.
 
 define trait borrowed
   on the player taking
     refuse when Miss Quill is not told: quill-stops-you
-  end on
 
   on the player wearing
     refuse when Miss Quill is not told: quill-stops-you
-  end on
 
   on the player taking_off
     refuse when the player is in the Stage and the house curtain is jammed: not-out-here
-  end on
-end trait
 
 define trait drinking-glass
   states: tainted, rinsed, filled
@@ -92,7 +82,6 @@ define trait drinking-glass
     phrase carmine-does-not-match when the target is the carmine stick
     phrase brick-matches when the target is the brick stick
     change the brick stick to matched when the target is the brick stick
-  end on
 
   on the player rinsing
     the player must have it: pick-it-up-first
@@ -102,7 +91,6 @@ define trait drinking-glass
     the brick stick must be matched: evidence-first
     change it to rinsed
     phrase glass-rinsed
-  end on
 
   on the player filling
     the player must have it: pick-it-up-first
@@ -111,8 +99,6 @@ define trait drinking-glass
     the player must reach the decanter: nothing-to-pour
     change it to filled
     phrase glass-filled
-  end on
-end trait
 
 ## A stick of paint is only ever tried against the thumbprint on the glass.
 
@@ -120,16 +106,12 @@ define trait greasepaint
   on the player comparing
     the player must have the wine glass: nothing-to-match
     the wine glass must be tainted: print-has-gone
-  end on
-end trait
 
 ## What the case rests on is not to be handed about.
 
 define trait evidence
   on the player giving
     refuse keep-your-evidence
-  end on
-end trait
 
 ## Praise warms him, accusation hardens him, and he can always be warmed again.
 
@@ -140,18 +122,14 @@ define trait grand-manner
     phrase roland-already-warm when it is flattered
     phrase roland-warms when it is not flattered
     change it to flattered
-  end on
 
   on the player threatening
     change it to stiff
     phrase roland-stiffens
-  end on
 
   on the player comforting
     phrase roland-comforted when it is not stiff
     phrase roland-past-comfort when it is stiff
-  end on
-end trait
 
 define trait heavy-conscience
   states: denying, confessed, cleared
@@ -161,17 +139,13 @@ define trait heavy-conscience
     phrase vivian-ready when it is cleared
     phrase vivian-dreads when it is confessed
     phrase vivian-leans when it is denying
-  end on
 
   on the player threatening
     set Vivian Lace's qualms to 0
     phrase vivian-shuts
-  end on
 
   on the player flattering
     phrase vivian-flattered
-  end on
-end trait
 
 define trait late-lamented
   states: mourned, toasted
@@ -182,14 +156,10 @@ define trait late-lamented
     refuse when it is toasted: toasted-already
     change it to toasted
     phrase toast-proposed
-  end on
-end trait
 
 define trait rattling
   on the player rattling
     phrase thunder-rolls
-  end on
-end trait
 
 define action comparing
   grammar
@@ -309,7 +279,6 @@ create the Stage
       phrase stage-applause
     second time
       phrase stage-again
-  end after
 
 create the Far Wing
   a room
@@ -484,7 +453,6 @@ create the call bell aka bell
 
   on the player pushing
     refuse hands-off-the-bell
-  end on
 
 create the cue board aka board
   a supporter, singular, scenery
@@ -560,7 +528,6 @@ create the wine glass aka glass
     refuse when the wine glass is tainted: drink-poison
     refuse when the wine glass is filled: keep-it-for-him
     refuse nothing-in-it
-  end on
 
 create the pink stick aka pink greasepaint, pink paint
   a thing, singular, greasepaint, evidence
@@ -570,7 +537,6 @@ create the pink stick aka pink greasepaint, pink paint
 
   after the player comparing
     phrase pink-does-not-match
-  end after
 
 create the carmine stick aka carmine greasepaint, carmine paint
   a thing, singular, greasepaint, evidence
@@ -580,7 +546,6 @@ create the carmine stick aka carmine greasepaint, carmine paint
 
   after the player comparing
     phrase carmine-does-not-match
-  end after
 
 create the brick stick aka brick greasepaint, brick paint
   a thing, singular, greasepaint, evidence
@@ -591,12 +556,10 @@ create the brick stick aka brick greasepaint, brick paint
 
   on the player taking
     refuse when Roland Thane is here: not-my-paint
-  end on
 
   after the player comparing
     change the brick stick to matched
     phrase brick-matches
-  end after
 
 create the gin bottle aka gin
   a thing, singular, evidence
@@ -607,7 +570,6 @@ create the gin bottle aka gin
 
   after the player examining
     change the gin bottle to noticed
-  end after
 
 create the couch aka rug
   a thing, singular of couches, scenery
@@ -898,16 +860,13 @@ create Mr Pomfret aka stage manager
 
   on the player giving the wine glass
     refuse wrong-hands
-  end on
 
   goal hurry-them, high
     active when gathered
     say pomfret-hurries to the player
-  end goal
 
   after the player accusing
     phrase pomfret-was-calling
-  end after
 
 create Archie Dell
   a person, proper
@@ -930,22 +889,18 @@ create Archie Dell
 
   on the player giving the wine glass
     refuse wrong-hands
-  end on
 
   goal grumble, medium
     active when gathered
     say archie-grumbles to the player
-  end goal
 
   after the player giving the coffee cup
     remove the coffee cup
     change Archie Dell to steady
     phrase archie-drinks-coffee
-  end after
 
   after the player accusing
     phrase archie-had-the-tray
-  end after
 
 create Vivian Lace
   a person, proper, remorseful, heavy-conscience
@@ -958,26 +913,21 @@ create Vivian Lace
 
   on the player giving the wine glass
     refuse wrong-hands
-  end on
 
   influence misery, passive, room
     phrase vivian-misery on witnessed
-  end influence
 
   on every turn while Vivian Lace is denying and Vivian Lace's qualms is at least 3 and Vivian Lace is here
     change Vivian Lace to confessed
     phrase vivian-confesses
-  end on
 
   after the player showing the gin bottle
     phrase vivian-sees-bottle when Vivian Lace is denying
     phrase vivian-relieved when Vivian Lace is confessed
     change Vivian Lace to cleared when Vivian Lace is confessed
-  end after
 
   after the player accusing
     phrase vivian-had-the-thunder
-  end after
 
 create Miss Quill aka wardrobe mistress
   a person, proper, curious
@@ -995,16 +945,13 @@ create Miss Quill aka wardrobe mistress
 
   on the player giving the wine glass
     refuse wrong-hands
-  end on
 
   goal remark, medium
     active when gathered
     say quill-remarks to the player
-  end goal
 
   after the player accusing
     phrase quill-had-the-pins
-  end after
 
 create Roland Thane
   a person, proper, vain, grand-manner
@@ -1024,12 +971,10 @@ create Roland Thane
     active when waiting and the call bell is not silent
     act roland-goes-out
     move to the Manager's Office
-  end goal
 
   goal protest, low
     active when gathered
     say roland-protests to the player
-  end goal
 
   on the player giving the wine glass
     the story must be gathered: roland-not-here
@@ -1037,14 +982,12 @@ create Roland Thane
     refuse when Roland Thane is stiff: roland-too-stiff
     refuse when Roland Thane is cool: roland-declines
     refuse when Helena Marchant is mourned: roland-wants-a-reason
-  end on
 
   after the player giving the wine glass
     change the story to unmasked
     phrase roland-drinks
     win curtain-up when Vivian Lace is cleared
     lose house-lights when Vivian Lace is not cleared
-  end after
 
   after the player accusing
     select on the house curtain's state
@@ -1061,12 +1004,9 @@ create Roland Thane
             move Mr Pomfret to the Stage
             change the house curtain to drawn
             change the story to gathered
-        end select
       when drawn
         change Roland Thane to stiff
         phrase roland-stiffens
-    end select
-  end after
 
 create the prompter
   a person
@@ -1086,7 +1026,6 @@ create the prompter
 define greetings for Mr Pomfret
   first time: phrase pomfret-hello
   on return: phrase pomfret-again
-end greetings
 
 define topics for Mr Pomfret
   about "the time", "the bell", "the interval": phrase pomfret-time
@@ -1094,7 +1033,6 @@ define topics for Mr Pomfret
   about "the stage", "crossing", "crossing the stage", "the curtain": phrase pomfret-stage
   about "helena", "helena marchant", "the murder": phrase pomfret-helena
   about "vivian", "vivian lace", "archie", "archie dell", "roland", "roland thane", "miss quill": phrase pomfret-people
-end topics
 
 define greetings for Archie Dell
   first time:
@@ -1105,7 +1043,6 @@ define greetings for Archie Dell
     phrase archie-jokes when Archie Dell is merry
     phrase archie-weeps when Archie Dell is maudlin
     phrase archie-sober when Archie Dell is steady
-end greetings
 
 define topics for Archie Dell
   about "helena", "helena marchant", "the murder": phrase archie-helena
@@ -1116,7 +1053,6 @@ define topics for Archie Dell
     phrase archie-too-merry when Archie Dell is merry
     phrase archie-weeps when Archie Dell is maudlin
     phrase archie-told-you when Archie Dell is steady and the-ghost is concluded
-end topics
 
 define conversation the-ghost for Archie Dell
   about "the ghost", "the colonel", "what he saw", "tonight", "the far wing"
@@ -1129,7 +1065,6 @@ define conversation the-ghost for Archie Dell
   conclusion:
     phrase archie-ghost-four
     move the shot slip to the player
-end conversation
 
 define greetings for Vivian Lace
   first time:
@@ -1138,7 +1073,6 @@ define greetings for Vivian Lace
   on return:
     phrase vivian-again when Vivian Lace is not cleared
     phrase vivian-ready when Vivian Lace is cleared
-end greetings
 
 define topics for Vivian Lace
   about "helena", "helena marchant", "the murder", "the part":
@@ -1154,7 +1088,6 @@ define topics for Vivian Lace
     phrase vivian-dreads when Vivian Lace is confessed and the gin bottle is not noticed
     phrase vivian-ready when Vivian Lace is cleared
     change Vivian Lace to cleared when Vivian Lace is confessed and the gin bottle is noticed
-end topics
 
 define greetings for Miss Quill
   first time:
@@ -1163,7 +1096,6 @@ define greetings for Miss Quill
   on return:
     phrase quill-again when Miss Quill is told
     phrase quill-waits when Miss Quill is not told
-end greetings
 
 define exchange is-she-dead for Miss Quill
   answer "yes", "she is dead", "dead", "the truth":
@@ -1172,7 +1104,6 @@ define exchange is-she-dead for Miss Quill
   answer "no", "she is resting", "not dead":
     change Miss Quill to misled
     phrase quill-sniffs
-end exchange
 
 define topics for Miss Quill
   about "the costume", "the dress", "the cap", "the maid", "helena", "helena marchant", "the murder":
@@ -1183,12 +1114,10 @@ define topics for Miss Quill
   about "vivian", "vivian lace": phrase quill-vivian
   about "archie", "archie dell": phrase quill-archie
   about "the drops", "poison", "her heart": phrase quill-drops
-end topics
 
 define greetings for Roland Thane
   first time: phrase roland-hello
   on return: phrase roland-again
-end greetings
 
 define topics for Roland Thane
   about "helena", "helena marchant", "his wife", "the murder": phrase roland-helena
@@ -1196,11 +1125,9 @@ define topics for Roland Thane
   about "the second act", "the far wing", "where he was", "tonight": phrase roland-alibi
   about "the letter", "the money", "the company": phrase roland-money
   about "his performance", "himself", "hamlet": phrase roland-himself
-end topics
 
 define phrase vivian-misery while Vivian Lace is not cleared
   You can feel Vivian Lace being unhappy from the far side of the room.
-end phrase
 
 define phrases en-US
   hauled-back:
@@ -1484,4 +1411,3 @@ define phrases en-US
 
 before the game starts
   change the player to the prompter
-end before

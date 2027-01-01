@@ -509,7 +509,6 @@ export function generateStory(rooms: number, ratios: StoryRatios, shape: CorpusS
       lines.push('');
       lines.push(`define phrase shut-${leverSlug(obstacle.lever)}`);
       lines.push('  The way stays shut while the lever is thrown back.');
-      lines.push('end phrase');
       lines.push('');
     }
   }
@@ -529,7 +528,7 @@ export function generateStory(rooms: number, ratios: StoryRatios, shape: CorpusS
   lines.push(prose(rooms, words));
   lines.push('');
   // ADR-327 D10: a story says who the player is.
-  lines.push('before the game starts', '  change the player to Alex', 'end before', '');
+  lines.push('before the game starts', '  change the player to Alex', '');
 
   return lines.join('\n');
 }

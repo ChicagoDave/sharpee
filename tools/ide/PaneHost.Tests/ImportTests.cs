@@ -18,7 +18,7 @@ public sealed class ImportRefactorTests
     private const string Source =
         "story\n  title: Harbor\n  id: harbor\n\n" +
         "create the Quay\n  a room\n\n  Salt air.\n\n" +
-        "define phrase gull-cry\n  A gull cries.\nend phrase\n\n" +
+        "define phrase gull-cry\n  A gull cries.\n\n" +
         "create the Pier\n  a room\n\n  Planks.\n";
 
     private static ImportExtraction Extract(string source, int start, int length, string name = "x")
@@ -89,7 +89,7 @@ public sealed class ImportRefactorTests
     {
         var start = Source.IndexOf("Salt", StringComparison.Ordinal);
         var end = Source.IndexOf("A gull", StringComparison.Ordinal) + 2;
-        Assert.Equal("create the Quay\n  a room\n\n  Salt air.\n\ndefine phrase gull-cry\n  A gull cries.\nend phrase\n",
+        Assert.Equal("create the Quay\n  a room\n\n  Salt air.\n\ndefine phrase gull-cry\n  A gull cries.\n",
             Extract(Source, start, end - start).FragmentText);
     }
 
@@ -97,8 +97,8 @@ public sealed class ImportRefactorTests
     public void a_selection_starting_on_a_blank_line_starts_at_the_next_declaration()
     {
         var start = Source.IndexOf("\n\ndefine phrase", StringComparison.Ordinal) + 1;
-        var end = Source.IndexOf("end phrase", StringComparison.Ordinal) + 3;
-        Assert.Equal("define phrase gull-cry\n  A gull cries.\nend phrase\n", Extract(Source, start, end - start).FragmentText);
+        var end = Source.IndexOf("A gull cries.", StringComparison.Ordinal) + 3;
+        Assert.Equal("define phrase gull-cry\n  A gull cries.\n", Extract(Source, start, end - start).FragmentText);
     }
 
     [Fact]

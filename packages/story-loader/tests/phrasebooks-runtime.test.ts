@@ -34,7 +34,6 @@ create the bell
 
   on the player pushing
     change the story to midnight
-  end on
 
 create Alex
   a person
@@ -45,11 +44,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase told-tale
   The story text wins.
-end phrase
 
 define phrasebook midnight-voice while midnight
   cold-returns:
@@ -57,7 +54,6 @@ define phrasebook midnight-voice while midnight
 
   told-tale:
     A book must never win this.
-end phrasebook
 
 define phrasebook evening-voice
   cold-returns, first-time:
@@ -67,7 +63,6 @@ define phrasebook evening-voice
 
   hearth-call:
     The hearth glows.
-end phrasebook
 `;
 
 function load(source = SOURCE) {
@@ -132,7 +127,7 @@ describe('arbitration + live predicates (ADR-245 D3 / ADR-240)', () => {
   });
 
   it('no active covering book resolves undefined (fall through to the render default)', () => {
-    const noDefault = SOURCE.replace(/define phrasebook evening-voice[\s\S]*?end phrasebook\n/, '');
+    const noDefault = SOURCE.replace(/define phrasebook evening-voice.*\n(?: .*\n|\n(?= ))+/, '');
     const cw = load(noDefault);
     // Evening: only midnight-voice exists and its predicate is false.
     expect(resolve(cw.world, 'cold-returns')).toBeUndefined();

@@ -18,18 +18,14 @@ define trait treasure
   on the player polishing
     it must be any loose-treasure: already-safe
     phrase polished
-  end on
-end trait
 
 define trait cursed
   on every turn
     phrase whisper when one chance in 1000
-  end on
 
   phrases en-US
     whisper:
       Something whispers.
-end trait
 
 define trait sweepable
   phrases en-US
@@ -39,10 +35,7 @@ define trait sweepable
   on the player sweeping
     each loose-treasure
       move the match to the vault
-    end each
     phrase swept
-  end on
-end trait
 
 define action appraising
   grammar
@@ -117,4 +110,3 @@ create the idol
 
 before the game starts
   change the player to Alex
-end before

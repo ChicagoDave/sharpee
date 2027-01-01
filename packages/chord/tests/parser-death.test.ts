@@ -84,14 +84,12 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Crypt
   a room
 
   after the player entering
     ${stmt}
-  end after
 
 define phrases en-US
   curse:
@@ -137,7 +135,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Ledge
   a room

@@ -8,7 +8,6 @@ story
 every 3 turns
   phrase hum
     A vending machine hums.
-end every
 
 create Alex
   a person
@@ -16,4 +15,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

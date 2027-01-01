@@ -53,11 +53,9 @@ const GATES_STORY = `story
 
 define phrase taboo
   Hands off.
-end phrase
 
 define phrase taken-wild
   It snaps at you.
-end phrase
 
 define action prodding
   grammar
@@ -78,14 +76,10 @@ define trait skittish
     refuse when it is tame: taboo
     change it to feral
     phrase taken-wild
-  end on
-end trait
 
 define trait shy
   on the player taking, once
     phrase taken-wild
-  end on
-end trait
 
 define trait poddable
   states, reversible: tame, feral
@@ -94,8 +88,6 @@ define trait poddable
     refuse when it is tame: taboo
     change it to feral
     phrase taken-wild
-  end on
-end trait
 
 define trait prickly
   states, reversible: tame, feral
@@ -103,8 +95,6 @@ define trait prickly
   on the player prodding, once
     change it to feral
     phrase taken-wild
-  end on
-end trait
 
 define action waving
   grammar
@@ -124,18 +114,13 @@ define action waving
 define trait wavable
   on the player waving while wild-day
     phrase taken-wild
-  end on
-end trait
 
 define trait perky
   on the player prodding
     phrase perked-up
-  end on
-end trait
 
 define phrase perked-up
   It perks right up.
-end phrase
 
 create the Camp
   a room
@@ -153,7 +138,6 @@ create the badger
     refuse when the badger is tame: taboo
     change the badger to feral
     phrase taken-wild
-  end on
 
 create the vole
   a thing, singular
@@ -163,7 +147,6 @@ create the vole
 
   on the player taking, once
     phrase taken-wild
-  end on
 
 create the stoat
   a thing, singular, skittish
@@ -211,7 +194,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

@@ -45,7 +45,6 @@ ${lines(key)}
 
   after the player taking
     ${does}
-  end after
 
 create Ann
   a person, proper
@@ -60,7 +59,6 @@ define phrases en-US
 ${top}
 before the game starts
   change the player to Ann
-end before
 `;
 
 const compiled = (parts: Parts) => {
@@ -191,8 +189,8 @@ describe('the memory conditions', () => {
 
 describe('what a story asks about memory', () => {
   it('is a clause on remembering, on a thing or on a trait', () => {
-    expect(memoryQuestions(compiled({ key: ['on the player remembering', '  phrase got', 'end on', ''] }))).toEqual([{ person: 'player', subject: 'brass-key' }]);
-    expect(memoryQuestions(compiled({ top: '\ndefine trait haunting\n  on the player remembering\n    phrase got\n  end on\nend trait\n' }))).toEqual([{ person: 'player', subject: null }]);
+    expect(memoryQuestions(compiled({ key: ['on the player remembering', '  phrase got', ''] }))).toEqual([{ person: 'player', subject: 'brass-key' }]);
+    expect(memoryQuestions(compiled({ top: '\ndefine trait haunting\n  on the player remembering\n    phrase got\n' }))).toEqual([{ person: 'player', subject: null }]);
   });
 
   it('is each condition, each statement that brings a memory back, each `remembered` slot and each clause on remembering', () => {

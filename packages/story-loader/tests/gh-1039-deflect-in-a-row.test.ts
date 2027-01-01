@@ -42,7 +42,6 @@ const tavern = ({ kemp = '', offer = '    phrase offer\n', topics = '', rows = S
 
 before the game starts
   change the player to Alex
-end before
 
 create the Tavern
   a room
@@ -67,9 +66,8 @@ define topics for Will Kemp
   about "the offer", "ten pounds":
 ${offer}  about "the weather":
     phrase weather
-${topics}end topics
-${rows && `\ndefine initiative for Will Kemp\n${rows}end initiative\n`}
-${WORDS.map((word) => `define phrase ${word}\n  "<${word}>"\nend phrase\n`).join('\n')}
+${topics}${rows && `\ndefine initiative for Will Kemp\n${rows}`}
+${WORDS.map((word) => `define phrase ${word}\n  "<${word}>"\n`).join('\n')}
 ${after}`;
 
 const saidIn = (text: string): string[] => [...text.matchAll(/<([a-z-]+)>/g)].map(([, word]) => word);
@@ -88,7 +86,7 @@ const tally = (game: BootedTurns) => game.world.getStateValue(counterKey('tally'
 const offerRuns = (game: BootedTurns) => game.world.getStateValue('chord.occurrence.topic.will-kemp.0');
 
 const RIVER = '  about "the river":\n    phrase own\n';
-const PRICE = 'define exchange the-price for Will Kemp\n  answer "yes":\n    phrase late\nend exchange\n';
+const PRICE = 'define exchange the-price for Will Kemp\n  answer "yes":\n    phrase late\n';
 
 const person = (name: string, lines = ''): string =>
   `create ${name}\n  a person, proper\n  in the Tavern\n  mood calm\n${lines}\n  ${name}.\n\n`;
@@ -235,7 +233,7 @@ describe('`deflect to` in an `initiative` row', () => {
     const claims = 'define phrase offer, claims the culprit is nobody';
     const game = await bootTurns(tavern({ topics: RIVER })
       .replace('  mood cheerful\n', '  mood cheerful\n  thinks the culprit is Will Kemp, certain\n')
-      .replace('create the Tavern', 'define fact the culprit\n  Will Kemp, nobody\nend fact\n\ncreate the Yard\n  a room\n  north to the Tavern\n\n  A yard.\n\ncreate the Tavern')
+      .replace('create the Tavern', 'define fact the culprit\n  Will Kemp, nobody\n\ncreate the Yard\n  a room\n  north to the Tavern\n\n  A yard.\n\ncreate the Tavern')
       .replace('  A low room.', '  south to the Yard\n\n  A low room.')
       .replace('define phrase offer\n', `${claims}\n`));
     await play(game, 'talk to will', 'ask will about the river', 'ask will about the weather', 'south', 'wait');
@@ -247,7 +245,7 @@ describe('`deflect to` in an `initiative` row', () => {
 
   it('is discussed on both sides when the partner has a character model', async () => {
     const game = await bootTurns(tavern({
-      kemp: '  goal greet, high\n    say own to Cara\n  end goal\n',
+      kemp: '  goal greet, high\n    say own to Cara\n',
       rows: '  on silence:\n    deflect to "the offer"\n',
       after: person('Cara'),
     }));
@@ -292,7 +290,7 @@ describe('`deflect to` in an `initiative` row', () => {
 
   describe('someone interrupts him', () => {
     const crowd = person('Cara', '  interrupts Will Kemp:\n    phrase cut-in\n') + person('Dora')
-      + 'define initiative for Cara\n  on harm:\n    phrase cara\nend initiative\n';
+      + 'define initiative for Cara\n  on harm:\n    phrase cara\n';
 
     /** The player strikes Dora; Cara cuts in on what Kemp has to say about it. */
     async function interrupted(): Promise<BootedTurns> {
@@ -328,7 +326,6 @@ describe('`deflect to` in a thread\'s beat', () => {
     deflect to "the offer"
   conclusion:
     phrase late
-end conversation
 `;
 
   it('says the topic row\'s line on his own turn, and the thread goes on', async () => {
@@ -347,7 +344,7 @@ end conversation
   });
 
   /** Cara cuts in on the first thing Kemp would say, and on nothing after it. */
-  const caraOnce = person('Cara', '  interrupts Will Kemp:\n    phrase cut-in\n  goal speak-up, medium\n    say cara to the player\n  end goal\n');
+  const caraOnce = person('Cara', '  interrupts Will Kemp:\n    phrase cut-in\n  goal speak-up, medium\n    say cara to the player\n');
 
   it('a held beat is said even when the player has come to the topic, and its thread goes on', async () => {
     const game = await bootTurns(tavern({ rows: '', after: caraOnce + thread }));
@@ -363,7 +360,7 @@ end conversation
       offer: '    first time\n      phrase offer\n',
       rows: '',
       after: person('Cara', '  interrupts Will Kemp while Will Kemp is bothered\n  goal speak-up, low\n'
-        + '    say cara to the player\n'.repeat(8) + '  end goal\n')
+        + '    say cara to the player\n'.repeat(8))
         + thread.replace('  beat:\n    deflect to "the offer"\n', '  beat:\n    phrase own\n  on resuming:\n    deflect to "the offer"\n'),
     }).replace('create the Tavern', 'create the Yard\n  a room\n  north to the Tavern\n\n  A yard.\n\ncreate the Tavern')
       .replace('  A low room.', '  south to the Yard\n\n  A low room.'));

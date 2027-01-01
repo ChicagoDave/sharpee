@@ -114,7 +114,6 @@ create the staff gate aka gate, metal gate, staff door
       The staff gate is set into the fence.
     phrase gate-status-open when the staff gate is open
       The staff gate is set into the fence, standing wide open.
-  end on
 
 create the welcome sign aka sign
   a thing, singular
@@ -260,7 +259,6 @@ create the info plaque aka plaque, brass plaque
 
       HOLLAND LOP RABBITS — Known for their floppy ears. Our pair,
       Biscuit and Marmalade, were born here in 2023.
-  end on
 
 create the aviary plaque aka information board
   a thing, singular
@@ -277,7 +275,6 @@ create the aviary plaque aka information board
 
       SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is
       42.
-  end on
 
 create the warning sign aka warning, yellow sign
   a thing, singular
@@ -291,7 +288,6 @@ create the warning sign aka warning, yellow sign
       CAUTION: The Nocturnal Animals Exhibit is kept dark. Please use a
       flashlight. Do NOT use camera flash. (We don't talk about the
       Great Owl Incident of 2022.)
-  end on
 
 create the zoo brochure aka brochure, pamphlet, leaflet
   a thing, singular
@@ -302,7 +298,6 @@ create the zoo brochure aka brochure, pamphlet, leaflet
 
   on the player reading
     phrase brochure-text
-  end on
 
 create the zoo map aka map, folding map
   a thing, singular
@@ -404,7 +399,6 @@ or
   and the enamel-pin rack stands picked half bare
 or
   nothing
-end phrase
 
 define trait pettable
   phrases en-US
@@ -413,8 +407,6 @@ define trait pettable
 
   on the player petting
     phrase petted
-  end on
-end trait
 
 define trait feedable
   data
@@ -434,14 +426,10 @@ define trait feedable
     it must be hungry: already-fed
     change it to content
     phrase fed
-  end on
-end trait
 
 define trait chatty
   on every turn while one chance in 2
     phrase parrot-chatter
-  end on
-end trait
 
 define trait restless
   phrases en-US
@@ -451,8 +439,6 @@ define trait restless
 
   on every turn while it is hungry
     phrase bleating
-  end on
-end trait
 
 remove from action touching
   stroke the thing
@@ -559,7 +545,6 @@ define sequence feeding time
   8 turns later
     change the pygmy goats to hungry
     phrase zoo-feeding-time-announced
-end sequence
 
 define phrase parrot-chatter, randomly
   Polly wants a cracker!
@@ -571,7 +556,6 @@ or
   Who's a good bird? WHO'S A GOOD BIRD?
 or
   BAWK! Welcome to the zoo!
-end phrase
 
 define phrase brochure-text, verbatim
   WILLOWBROOK FAMILY ZOO — Your Guide
@@ -583,7 +567,6 @@ define phrase brochure-text, verbatim
     Nocturnal Animals — Staff Area
 
   "Where every visit is a wild adventure!"
-end phrase
 
 define phrases en-US
   staff-gate-blocked:
@@ -598,4 +581,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

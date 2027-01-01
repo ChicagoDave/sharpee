@@ -73,7 +73,6 @@ create Kemp
     phrase kemp-storms-off
       Kemp bows and walks out toward the tavern.
     move Kemp to the Tavern
-  end on
 
 create Alex
   a person
@@ -84,7 +83,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 /** Kemp's one every-turn clause is his clause 1. */

@@ -63,7 +63,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const PROMPT = 'Which do you mean: the brass clock or the wall clock?';

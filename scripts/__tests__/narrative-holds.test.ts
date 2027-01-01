@@ -1,7 +1,7 @@
 /**
  * narrative-holds.test.ts — the author narrative's beats, as claims about any
  * story rather than measurements of one story. The other `narrative-*` suites
- * pin the test story's own numbers (16 of 20, "Gate", line 203); this one
+ * pin the test story's own numbers (16 of 20, "Gate", line 190); this one
  * asks whether each beat holds on whatever story it is pointed at: the test story `orchard`
  * always, and the story `NARRATIVE_STORY` names alongside it.
  *

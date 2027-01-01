@@ -37,7 +37,6 @@ define chapters
     begins when the game starts
   street - Chapter II: The Street
     begins when the player visits the Street for the first time
-end chapters
 
 create the Market
   a room
@@ -60,7 +59,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 /** Mount the element set `chord-browser-entry.ts.template` looks up by id. */

@@ -11,24 +11,20 @@ create Chief Whitlock aka chief, whitlock
 
   on every turn while Chief Whitlock is here and Chief Whitlock is blaming and one chance in 5
     phrase chief-booms
-  end on
 
   goal see-the-fault, medium
     active when hauled
     move to the Joint Shop
-  end goal
 
   goal write-the-letter, high
     active when Chief Whitlock is stung
     move to the Electricians' Cabin
-  end goal
 
 define greetings for Chief Whitlock
   first time:
     phrase whitlock-hello
   on return:
     phrase whitlock-again
-end greetings
 
 define topics for Chief Whitlock
   about "the fault", "the signal", "the cable", "the makers", "cable makers", "the letter":
@@ -41,7 +37,6 @@ define topics for Chief Whitlock
     phrase whitlock-on-farrow
   about "the operator", "the shore operator":
     phrase whitlock-on-operator
-end topics
 
 create Miss Farrow aka farrow
   a person, proper, honest, curious, blameless
@@ -66,7 +61,6 @@ define conversation the-dead-line for Miss Farrow
     then asks the-reading
   conclusion:
     phrase farrow-waits
-end conversation
 
 define exchange the-reading for Miss Farrow, assertive
   answer "leak", "it is a leak", "it's a leak":
@@ -78,7 +72,6 @@ define exchange the-reading for Miss Farrow, assertive
     change feeling toward the junior electrician to wary of
     phrase farrow-wrong
     then asks the-reading
-end exchange
 
 define condition line-not-dead: not silent
 define condition chief-listening: Chief Whitlock is here and Chief Whitlock is not convinced
@@ -88,7 +81,6 @@ define greetings for Miss Farrow
     phrase farrow-hello
   on return:
     phrase farrow-again
-end greetings
 
 define topics for Miss Farrow
   about "the signal", "the line", "the reading", "the clicks", "the fault":
@@ -106,7 +98,6 @@ define topics for Miss Farrow
     phrase farrow-on-orde
   about "the nail", "nails", "the iron nail":
     phrase farrow-on-nail
-end topics
 
 create Splicer Doyle aka doyle, splicer
   a person, proper, loyal, remorseful, blameless
@@ -129,12 +120,10 @@ create Splicer Doyle aka doyle, splicer
     seek the player
     wait for doyle-lighter-now
     move to the Joint Shop
-  end goal
 
   on every turn while doyle-ready and Splicer Doyle is here
     move the twist of rag to the player
     phrase doyle-comes-clean
-  end on
 
 define condition doyle-ready: Splicer Doyle's weight is at least 3 and Splicer Doyle has the twist of rag
 define condition doyle-lighter-now: not Splicer Doyle has the twist of rag
@@ -145,7 +134,6 @@ define greetings for Splicer Doyle
     phrase doyle-hello
   on return:
     phrase doyle-again
-end greetings
 
 define topics for Splicer Doyle
   about "the nail", "nails", "the iron nail", "the fault", "the faulty length":
@@ -160,7 +148,6 @@ define topics for Splicer Doyle
     phrase doyle-on-chief when Chief Whitlock is convinced
   about "the compound", "gum", "tar", "the splice", "the joint", "splicing":
     phrase doyle-on-compound
-end topics
 
 create Captain Orde aka captain, orde
   a person, proper, honest, stubborn, blameless
@@ -188,13 +175,10 @@ create Captain Orde aka captain, orde
         change Captain Orde to on-the-bridge
         Captain Orde goes west
         Captain Orde goes up
-    end select
     restart pause
-  end on
 
   when Captain Orde moves
     phrase orde-arrives when Captain Orde is here
-  end when
 
   Not tall, and never in a hurry. He knows the name of everybody aboard.
 
@@ -209,7 +193,6 @@ define greetings for Captain Orde
   on return:
     phrase orde-again when Captain Orde's doubts is 0
     phrase orde-doubts when Captain Orde's doubts is at least 1
-end greetings
 
 define topics for Captain Orde
   about "stopping", "stopping the ship", "the ship", "the splice", "splicing", "holding", "ten minutes":
@@ -227,7 +210,6 @@ define topics for Captain Orde
     phrase orde-on-proof
   about "tolley", "doyle", "miss farrow", "whitlock", "the chief":
     phrase orde-on-men
-end topics
 
 create Tolley
   a person, proper, generous, to-blame
@@ -243,7 +225,6 @@ define greetings for Tolley
     phrase tolley-hello
   on return:
     phrase tolley-again
-end greetings
 
 define topics for Tolley
   about "the nail", "nails", "the iron nail", "the mallet", "the fault":
@@ -253,7 +234,6 @@ define topics for Tolley
     phrase tolley-on-weather
   about "doyle":
     phrase tolley-on-doyle
-end topics
 
 ## The captain walks his rounds, four turns or more at each stop. He does not
 ## walk away from the player, and he stays where he is while he holds the ship.
@@ -265,7 +245,6 @@ define timer pause for Captain Orde
   two
   three
   four
-end timer
 
 ## Tolley has twelve turns in the tank and twelve in his berth, until he is
 ## named. After that he stays in his berth.
@@ -283,7 +262,6 @@ define timer spell for Tolley
   ten
   eleven
   twelve
-end timer
 
 define condition spell-over: Tolley's spell has expired and Tolley is friendly
 
@@ -294,7 +272,6 @@ define machine watches
     on enter
       move Tolley to the Tank Floor
       restart Tolley's spell
-    end on
     when Tolley is owned-up: confined
     when spell-over: in-his-berth
 
@@ -302,15 +279,12 @@ define machine watches
     on enter
       move Tolley to the Berth Deck
       restart Tolley's spell
-    end on
     when Tolley is owned-up: confined
     when spell-over: in-the-tank
 
   state confined, terminal
     on enter
       move Tolley to the Berth Deck
-    end on
-end machine
 
 define phrase chief-booms, cycling
   "Bad cable," the Chief says to nobody in particular. Nobody in particular disagrees.
@@ -318,7 +292,6 @@ or
   "Air in the gum," says the Chief, to the room.
 or
   "Eighty pounds a mile," says the Chief, "and not one honest mile in it."
-end phrase
 
 define phrases en-US
   whitlock-hello:

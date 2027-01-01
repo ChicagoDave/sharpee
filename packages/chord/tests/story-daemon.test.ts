@@ -34,11 +34,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase clock-tick
   Somewhere, a clock ticks.
-end phrase
 `;
 
 describe('story-owned `on every turn` (ADR-236 D7, ratchet R4)', () => {
@@ -47,7 +45,6 @@ describe('story-owned `on every turn` (ADR-236 D7, ratchet R4)', () => {
       story(`
   on every turn
     phrase clock-tick
-  end on
 `),
     );
     expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
@@ -65,7 +62,6 @@ describe('story-owned `on every turn` (ADR-236 D7, ratchet R4)', () => {
 
   on every turn while stormy, once
     phrase clock-tick
-  end on
 `),
     );
     expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
@@ -80,7 +76,6 @@ describe('story-owned `on every turn` (ADR-236 D7, ratchet R4)', () => {
         story(`
   on every turn
     move it to the Hall
-  end on
 `),
       ),
     ).toEqual(['analysis.story-clause-it']);
@@ -92,7 +87,6 @@ describe('story-owned `on every turn` (ADR-236 D7, ratchet R4)', () => {
         story(`
   on every turn while its state is calm
     phrase clock-tick
-  end on
 `),
       ),
     ).toContain('analysis.story-clause-it');
@@ -104,7 +98,6 @@ describe('story-owned `on every turn` (ADR-236 D7, ratchet R4)', () => {
         story(`
   on the player taking
     phrase clock-tick
-  end on
 `),
       ),
     ).toContain('parse.story-clause');
@@ -115,7 +108,6 @@ describe('story-owned `on every turn` (ADR-236 D7, ratchet R4)', () => {
       story(`
   after every turn
     phrase clock-tick
-  end after
 `),
     );
     expect(codes).toContain('parse.after-every-turn');

@@ -48,8 +48,6 @@ create the tablet
     or
       phrase two
         Two.
-    end select
-  end on
 
 define trait chimed
   on the player pushing
@@ -59,9 +57,6 @@ define trait chimed
     or
       phrase clang
         A clang.
-    end select
-  end on
-end trait
 
 create the bell
   a thing, singular, scenery, pushable, chimed
@@ -84,7 +79,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

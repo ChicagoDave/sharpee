@@ -21,7 +21,6 @@ create the goat
   on the player prodding
     change the match to content
     phrase prod-note with animal = the match
-  end on
 
 define phrases en-US
   prod-note:
@@ -29,4 +28,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

@@ -16,24 +16,20 @@ define browser classes
   gilt
   chalk-hand
   note-2
-end classes
 
 define phrase bench-label
   The label says [gilt:GOLD LEAF], and under it [chalk-hand:do not shake].
 
   A line[br]and another.[p][center=50:A centred close] and \[a printed bracket\].
-end phrase
 
 define phrase tip, cycling
   The tip is [em:steady].
 or
   The tip is [strong:steadier], [note-2:mostly].
-end phrase
 
 define phrase stencil, verbatim
   [A]  [B]
     [em:not read here]
-end phrase
 
 create the Bench
   a room
@@ -48,7 +44,6 @@ create the leaf book
 
   after the player examining
     phrase bench-label
-  end after
 
 create the gilder
   a person
@@ -59,4 +54,3 @@ create the gilder
 
 before the game starts
   change the player to the gilder
-end before

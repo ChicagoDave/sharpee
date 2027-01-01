@@ -97,8 +97,8 @@ describe('a line whose END STATE card is removed', () => {
     const { endings } = derivedSummary(gapRun);
     expect(endings).toMatchObject({ declared: 3, reached: 1 });
     expect(endings.unreached.map((ending) => ending.id)).toEqual(['harvest-home', 'bellyache']);
-    expect(endings.unreached[0]).toEqual({ id: 'harvest-home', statement: 'win', line: 67, file: null });
+    expect(endings.unreached[0]).toEqual({ id: 'harvest-home', statement: 'win', line: 62, file: null });
     expect(gapRun.stderr).toContain('Endings reached: 1 / 3');
-    expect(gapRun.stderr).toContain('  orchard.story:67 · harvest-home (win)');
+    expect(gapRun.stderr).toContain('  orchard.story:62 · harvest-home (win)');
   });
 });

@@ -66,7 +66,6 @@ create the brass key aka key
 
   on the player taking
     phrase pocketed
-  end on
 
 create Alex
   a person
@@ -77,11 +76,9 @@ create Alex
 
 define phrase pocketed
   You slip the key into your pocket. It feels important.
-end phrase
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const TWO_ROOMS = `story
@@ -116,7 +113,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const LAMP_ROOM = `story
@@ -152,7 +148,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const LOCKED_STUDY = `story
@@ -194,7 +189,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 /** The story the editor opens with. */

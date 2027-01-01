@@ -16,19 +16,16 @@ create Mr Sterling aka Sterling, developer
     makes mood content
     phrase sterling-charms on witnessed
     phrase sterling-charm-resisted on resisted
-  end influence
 
   on the player showing the Breadfruit Beach paper
     phrase sterling-shown-early when not case-made
     phrase sterling-caught when case-made
     change Mr Sterling to caught when case-made
     change mood to angry when case-made
-  end on
 
   on the player giving the chrome microphone
     move the chrome microphone to Mr Sterling
     phrase sterling-takes-back
-  end on
 
 define greetings for Mr Sterling
   first time:
@@ -37,7 +34,6 @@ define greetings for Mr Sterling
   on return:
     phrase sterling-again when Mr Sterling is charming
     phrase sterling-cold when Mr Sterling is caught
-end greetings
 
 define exchange the-gift for Mr Sterling, passive
   answer "yes", "thank you", "please":
@@ -48,7 +44,6 @@ define exchange the-gift for Mr Sterling, passive
     phrase sterling-shrugs
   on silence:
     phrase sterling-waits
-end exchange
 
 define topics for Mr Sterling
   about "the beaches", "turtle beach", "canoe beach", "breadfruit beach":
@@ -68,7 +63,6 @@ define topics for Mr Sterling
     phrase sterling-on-stakes
   about "the weather", "the storm":
     phrase sterling-storm
-end topics
 
 create the chrome microphone
   a thing, singular

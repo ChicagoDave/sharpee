@@ -78,7 +78,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('the gate asks the matcher and its answer travels (ADR-385 D3, D4, D6)', () => {

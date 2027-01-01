@@ -49,7 +49,6 @@ define manner for Will Kemp
     beat "He snaps his fingers at a passing thought and grins."
   when Will Kemp is stung:
     voice flat
-end manner
 
 define greetings for Will Kemp
   first time:
@@ -68,7 +67,6 @@ define greetings for Will Kemp
     phrase kemp-weary
   on leaving:
     phrase kemp-turns-away
-end greetings
 
 define topics for Will Kemp
   about "the rose", "the offer":
@@ -80,7 +78,6 @@ define topics for Will Kemp
   about "the weather":
     phrase kemp-marks-the-turn when the subject changes
     phrase kemp-on-the-weather
-end topics
 
 define initiative for Will Kemp
   on an open floor, when Will Kemp is cheerful:
@@ -93,7 +90,6 @@ define initiative for Will Kemp
     deflect to "the weather"
   on harm:
     phrase kemp-on-violence
-end initiative
 
 define exchange the-offer for Will Kemp, blocking
   answer "yes", "aye", "sworn":
@@ -106,7 +102,6 @@ define exchange the-offer for Will Kemp, blocking
     leave
   on silence:
     phrase kemp-offer-silence
-end exchange
 
 define exchange the-plain-question for William Shakespeare
   answer "a hired man":
@@ -114,14 +109,12 @@ define exchange the-plain-question for William Shakespeare
     then invites the-second-question
   on silence:
     phrase shakespeare-reads-silence
-end exchange
 
 define exchange the-second-question for William Shakespeare
   answer "norwich":
     phrase shakespeare-takes-norwich
   on silence:
     phrase shakespeare-reads-silence-again
-end exchange
 
 define conversation the-defection for Will Kemp, blocking
   about "the rose", "the offer", "henslowe"
@@ -138,7 +131,6 @@ define conversation the-defection for Will Kemp, blocking
   conclusion:
     phrase kemp-concluded-sworn when Will Kemp is sworn
     phrase kemp-concluded-cooled
-end conversation
 
 define conversation the-suspicion for William Shakespeare, passive
   about "the book", "the papers"
@@ -153,7 +145,6 @@ define conversation the-suspicion for William Shakespeare, passive
     phrase shakespeare-takes-it-up
   conclusion:
     phrase shakespeare-shuts-the-book
-end conversation
 
 define phrases en-US
   kemp-sizes-you-up:
@@ -229,4 +220,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

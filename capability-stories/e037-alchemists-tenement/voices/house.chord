@@ -20,7 +20,6 @@ define phrasebook quiet-house while the Dregs is settled
 
   basement-smell:
     The basement smells of brick.
-end phrasebook
 
 define phrasebook troubled-house
   pipes-on-the-ground-floor, cycling:
@@ -44,7 +43,6 @@ define phrasebook troubled-house
 
   basement-smell:
     The basement smells of cold soup and old promises.
-end phrasebook
 
 ## What people call you, before and after the book is signed.
 
@@ -69,7 +67,6 @@ define phrasebook proper-caretaker while the master key is yours
     "Come in, come in. The door said you were the caretaker," says Miss Hasp. "It likes your hands."
   or
     "One moment," says Miss Hasp to a padlock. "Yes, dear?"
-end phrasebook
 
 define phrasebook new-caretaker
   dragomir-hello, stopping:
@@ -92,4 +89,3 @@ define phrasebook new-caretaker
     "Come in, come in. The door said you were the new caretaker," says Miss Hasp. "It likes your hands."
   or
     "One moment," says Miss Hasp to a padlock. "Yes, dear?"
-end phrasebook

@@ -42,7 +42,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 ```
 
 The player sees:
@@ -112,7 +111,6 @@ create the capstan
   on the player turning
     phrase capstan-turns
       You lean into the capstan and it comes round, pawls clacking.
-  end on
 
 create the signal cord aka cord
   a thing, singular, scenery, pullable
@@ -124,7 +122,6 @@ create the signal cord aka cord
     change the story to signaled
     phrase cord-rings
       Far across the water, a bell answers the cord.
-  end on
 
 create Alex
   a person
@@ -141,26 +138,20 @@ define machine ferry
   state casting-off
     on enter
       phrase rope-pays-out
-    end on
     when signaled: underway
 
   state underway, terminal
     on enter
       phrase ferry-underway
-    end on
-end machine
 
 define phrase rope-pays-out
   The rope pays out and the ferry noses off the far bank.
-end phrase
 
 define phrase ferry-underway
   The ferry is underway, beating slowly toward you.
-end phrase
 
 before the game starts
   change the player to Alex
-end before
 ```
 
 The player sees:

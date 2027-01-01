@@ -97,7 +97,6 @@ create the Blank Fog
   after the player entering
     phrase fog-turns-you
     move the player to the Mooring
-  end after
 
 create the cinders aka towpath
   a thing, plural of cinder, scenery

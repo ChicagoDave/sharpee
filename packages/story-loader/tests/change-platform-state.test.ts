@@ -54,16 +54,12 @@ define trait banked
   on the player pushing
     change it to lit
     phrase flame-wakes
-  end on
-end trait
 
 define trait wick
   on the player touching
     refuse when it is lit: already-burning
     change it to lit
     phrase flame-wakes
-  end on
-end trait
 
 create the Lamp Room
   a room, dark
@@ -84,7 +80,6 @@ create the cracked lens aka lens
   on the player pulling
     change the cracked lens to whole
     phrase lens-mends
-  end on
 
 create the brass key
   a thing, singular
@@ -101,7 +96,6 @@ create the strongbox aka box
     change the strongbox to unlocked
     change the strongbox to open
     phrase box-springs
-  end on
 
 create the tall candle
   a thing, singular, light-source, starts unlit
@@ -124,9 +118,7 @@ create the taper
   on the player pulling
     each cold-candle
       change the match to lit
-    end each
     phrase tapers-round
-  end on
 
 create the gong
   a thing, singular
@@ -137,9 +129,7 @@ create the gong
   on the player pulling
     each any-candle
       change the match to open
-    end each
     phrase tapers-round
-  end on
 
 create the brazier
   a thing, singular, banked
@@ -162,12 +152,10 @@ create the striker
   on the player pulling
     change the electric torch to lit
     phrase flame-wakes
-  end on
 
   on the player pushing
     change the electric torch to on
     phrase flame-wakes
-  end on
 
 create the fuse
   a thing, singular
@@ -179,7 +167,6 @@ create the fuse
   on the player pulling
     change the fuse to lit
     phrase fuse-catches
-  end on
 
 create Alex
   a person
@@ -191,31 +178,24 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase already-burning
   It is already burning.
-end phrase
 
 define phrase flame-wakes
   The flame wakes.
-end phrase
 
 define phrase lens-mends
   The crack closes.
-end phrase
 
 define phrase box-springs
   The strongbox springs open.
-end phrase
 
 define phrase tapers-round
   You take the taper round.
-end phrase
 
 define phrase fuse-catches
   The fuse catches.
-end phrase
 `;
 
 describe('change to a platform state word writes the trait (GH #707)', () => {

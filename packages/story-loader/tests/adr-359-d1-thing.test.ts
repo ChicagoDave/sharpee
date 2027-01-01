@@ -37,7 +37,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the cap
   a thing, singular, wearable
@@ -49,7 +48,6 @@ define trait heirloom
   phrases en-US
     old:
       It is very old.
-end trait
 
 create the scarf
   a thing, singular of scarves, wearable

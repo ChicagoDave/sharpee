@@ -299,7 +299,7 @@ describe('a story with imported files', () => {
   });
 
   it('answers in a file imported by an imported file, and in one imported twice', () => {
-    const inner = caretIn('create the crate\n  a thing, singular\n  in the Stockroom\n\n  A crate.\n\n  after the player examining\n    phrase |\n  end after\n');
+    const inner = caretIn('create the crate\n  a thing, singular\n  in the Stockroom\n\n  A crate.\n\n  after the player examining\n    phrase |\n');
     const nested = complete({
       story: STORY,
       imports: { ...IMPORTS, 'back-shelf.chord': 'import "crates"\n\n' + IMPORTS['back-shelf.chord'], 'crates.chord': inner.text },
@@ -323,7 +323,7 @@ describe('a story with imported files', () => {
   });
 
   it('is quiet in a file it was given that the story does not import', () => {
-    const spare = caretIn(read('spare.chord') + '\ncreate the spare box\n  a thing, singular\n  in the Stockroom\n\n  A box.\n\n  after the player examining\n    phrase |\n  end after\n');
+    const spare = caretIn(read('spare.chord') + '\ncreate the spare box\n  a thing, singular\n  in the Stockroom\n\n  A box.\n\n  after the player examining\n    phrase |\n');
     const answer = complete({
       story: STORY,
       imports: { ...IMPORTS, 'spare.chord': spare.text },
@@ -338,7 +338,7 @@ describe('a story with imported files', () => {
   it('reads an imported file as the editor holds it, not as it is on disk', () => {
     const unsaved = IMPORTS['back-shelf.chord'].replace(
       'define phrase shelf-smell\n',
-      'define phrase shelf-dust\n  dust, mostly\nend phrase\n\ndefine phrase shelf-smell\n',
+      'define phrase shelf-dust\n  dust, mostly\n\ndefine phrase shelf-smell\n',
     );
     const caret = inStory('    emit shop-bell-rung\n', '    emit shop-bell-rung\n    phrase |\n');
     const answer = complete({
@@ -365,9 +365,9 @@ describe('a story with imported files', () => {
 describe('the edges of the request', () => {
   const BARE =
     'story\n  title: Bare\n  authors:\n    Test Story\n  id: bare\n  story-version: 0.0.1\n\n'
-    + 'create the Room\n  a room\n\n  A room.\n\n  after the player waiting\n    phrase |\n  end after\n\n'
+    + 'create the Room\n  a room\n\n  A room.\n\n  after the player waiting\n    phrase |\n\n'
     + 'create Alex\n  a person\n  playable\n  starts in the Room\n\n  You.\n\n'
-    + 'before the game starts\n  change the player to Alex\nend before\n';
+    + 'before the game starts\n  change the player to Alex\n';
 
   it('says a name may stand, with no names, in a story that has no phrases yet', () => {
     const caret = caretIn(BARE);
@@ -377,7 +377,7 @@ describe('the edges of the request', () => {
   });
 
   it('answers at the last line of a text that does not end with a line end', () => {
-    const caret = caretIn(BARE.replace('    phrase |\n  end after', '').trimEnd() + '\n\ndefine trait rung\n  on the player touching\n    phrase |');
+    const caret = caretIn(BARE.replace('    phrase |', '').trimEnd() + '\n\ndefine trait rung\n  on the player touching\n    phrase |');
     const answer = complete({ story: caret.text, line: caret.line, column: caret.column });
 
     expect(answer.quiet).toBe(false);

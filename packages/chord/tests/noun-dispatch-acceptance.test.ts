@@ -36,16 +36,16 @@ describe('a noun-dispatch story is refused form by form', () => {
     expect(reported).toEqual([
       '8 warning analysis.flag-entity',
       '44 error analysis.story-action-on-clause',
-      '61 error analysis.story-action-bare-head',
-      '68 error analysis.unknown-classifier',
-      '69 error analysis.unknown-classifier',
+      '60 error analysis.story-action-bare-head',
+      '66 error analysis.unknown-classifier',
+      '67 error analysis.unknown-classifier',
+      '68 error analysis.slot-identity-test',
+      '69 error analysis.slot-identity-test',
       '70 error analysis.slot-identity-test',
-      '71 error analysis.slot-identity-test',
-      '72 error analysis.slot-identity-test',
-      '76 error analysis.refusal-misplaced',
-      '98 error analysis.slot-identity-test',
-      '101 error analysis.refusal-after-mutation',
-      '111 error analysis.repeats-standard-grammar',
+      '73 error analysis.refusal-misplaced',
+      '95 error analysis.slot-identity-test',
+      '98 error analysis.refusal-after-mutation',
+      '108 error analysis.repeats-standard-grammar',
     ]);
   });
 

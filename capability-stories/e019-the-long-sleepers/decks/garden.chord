@@ -26,19 +26,15 @@ define condition garden-dark: the middle pod is steadying or the middle pod is s
 
 define phrase garden-by-day while not garden-dark
   They stand under lamps that never go down.
-end phrase
 
 define phrase garden-by-night while garden-dark
   The lamps are down, and in the light from the doorway the leaves have begun to droop, like people who have finally been allowed to sit.
-end phrase
 
 define phrase lamps-by-day while not garden-dark
   It is noon under them. It has been noon for forty-one years.
-end phrase
 
 define phrase lamps-by-night while garden-dark
   They tick as they cool.
-end phrase
 
 create the bean rows aka beans, tomatoes, rows, plants
   a thing, plural, scenery

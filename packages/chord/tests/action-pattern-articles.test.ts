@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { compile } from '../src';
 
 const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\n';
-const WORLD = 'create the Barn\n  a room\n\n  A barn.\n\ncreate Alex\n  a person\n  playable\n  starts in the Barn\n\n  You.\n\nbefore the game starts\n  change the player to Alex\nend before\n';
+const WORLD = 'create the Barn\n  a room\n\n  A barn.\n\ncreate Alex\n  a person\n  playable\n  starts in the Barn\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n';
 
 /** A `define action shooting` with the given lines, a dispatch-miss phrase and a world. */
 const action = (lines: string) =>
@@ -90,7 +90,7 @@ describe('analysis.slot-unused', () => {
   it('does not fire on a slot only a story phrase the action speaks reads', () => {
     const source =
       `${HEADER}define action hanging\n  grammar\n    hang the item on the hook\n  phrase hung\n\n` +
-      `define phrase hung\n  {capitalize the item} {verb:hangs item} from {the hook}.\nend phrase\n\n${WORLD}`;
+      `define phrase hung\n  {capitalize the item} {verb:hangs item} from {the hook}.\n\n${WORLD}`;
     expect(unused(source)).toEqual([]);
   });
 

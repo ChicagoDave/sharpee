@@ -19,7 +19,6 @@ const HEADER = `story
 const story = (body: string) => `${HEADER}
 before the game starts
   change the player to Courier
-end before
 
 create the Market Row
   a room
@@ -60,7 +59,6 @@ create the old boot
 ${body}
 define phrase rung
   Bong.
-end phrase
 `;
 
 function codes(source: string): string[] {
@@ -114,7 +112,6 @@ describe('the counterpart tail (ADR-372 D1)', () => {
   it('names the item from the target side: `throwing the dust ball`', () => {
     const compiled = ir(onGong(`  on the player throwing the dust ball
     phrase rung
-  end on
 `));
     const clauses = clausesOf(compiled, 'brass-gong');
     expect(clauses).toHaveLength(1);
@@ -124,7 +121,6 @@ describe('the counterpart tail (ADR-372 D1)', () => {
   it('names the target from the item side, a preposition before the article: `throwing at the brass gong`', () => {
     const clauses = clausesOf(ir(onBall(`  on the player throwing at the brass gong
     phrase rung
-  end on
 `)), 'dust-ball');
     expect(clauses[0]).toMatchObject({ action: 'throwing', counterpart: 'brass-gong' });
   });
@@ -132,7 +128,6 @@ describe('the counterpart tail (ADR-372 D1)', () => {
   it('takes a bare preposition before a proper name: `throwing at Tobias`', () => {
     const clauses = clausesOf(ir(onBall(`  on the player throwing at Tobias
     phrase rung
-  end on
 `)), 'dust-ball');
     expect(clauses[0]).toMatchObject({ action: 'throwing', counterpart: 'tobias' });
   });
@@ -140,7 +135,6 @@ describe('the counterpart tail (ADR-372 D1)', () => {
   it('reads one word after `to` on a two-noun gerund as the counterpart, not a value', () => {
     const clauses = clausesOf(ir(onBall(`  on the player giving to Tobias
     phrase rung
-  end on
 `)), 'dust-ball');
     expect(clauses[0]).toMatchObject({ action: 'giving', counterpart: 'tobias' });
     expect(clauses[0].valueTail).toBeUndefined();
@@ -149,7 +143,6 @@ describe('the counterpart tail (ADR-372 D1)', () => {
   it('reads an article after `to` as a counterpart', () => {
     const clauses = clausesOf(ir(onBall(`  on the player putting to the old boot
     phrase rung
-  end on
 `)), 'dust-ball');
     expect(clauses[0]).toMatchObject({ action: 'putting', counterpart: 'old-boot' });
   });
@@ -157,7 +150,6 @@ describe('the counterpart tail (ADR-372 D1)', () => {
   it('leaves an untailed head without a counterpart', () => {
     const clauses = clausesOf(ir(onGong(`  on the player throwing
     phrase rung
-  end on
 `)), 'brass-gong');
     expect(clauses[0].counterpart).toBeUndefined();
   });
@@ -165,35 +157,30 @@ describe('the counterpart tail (ADR-372 D1)', () => {
   it('refuses a tail on a one-noun gerund', () => {
     expect(codes(onGong(`  on the player taking the dust ball
     phrase rung
-  end on
 `))).toContain('analysis.head-counterpart-one-noun');
   });
 
   it('refuses a counterpart that is not a thing', () => {
     expect(codes(onGong(`  on the player throwing the silver spoon
     phrase rung
-  end on
 `))).toContain('analysis.head-counterpart-unknown');
   });
 
   it('refuses a counterpart that is the block owner', () => {
     expect(codes(onGong(`  on the player throwing at the brass gong
     phrase rung
-  end on
 `))).toContain('analysis.head-counterpart-is-owner');
   });
 
   it('refuses a tail on a gerund list', () => {
     expect(codes(onGong(`  on the player throwing the dust ball, giving
     phrase rung
-  end on
 `))).toContain('parse.head-counterpart-list');
   });
 
   it('catches a bare proper name after the gerund at compile time', () => {
     expect(codes(onBall(`  on the player throwing Tobias
     phrase rung
-  end on
 `))).toContain('analysis.head-counterpart-bare-name');
   });
 });

@@ -191,7 +191,6 @@ create the tin mug aka mug
 
   on every turn while the tin mug is filled and the tin mug's heat is at least 1
     lower the tin mug's heat by 1
-  end on
 
 create the pan of cocoa aka pan, cocoa
   a thing, singular of pans of cocoa, scenery

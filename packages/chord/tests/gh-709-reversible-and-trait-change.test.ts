@@ -36,11 +36,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase done
   Done.
-end phrase
 `;
 
 const errors = (source: string) => compile(source).diagnostics.filter((d) => d.severity === 'error');
@@ -57,8 +55,6 @@ const hushable = (statement: string, traitStates = '') => `define trait hushable
   on the player touching
     ${statement}
     phrase done
-  end on
-end trait
 `;
 
 describe('the forward-only refusal spells the corrected line (GH #709)', () => {
@@ -66,8 +62,7 @@ describe('the forward-only refusal spells the corrected line (GH #709)', () => {
 
   on the player touching
     change the tower bell to silent
-    phrase done
-  end on`);
+    phrase done`);
 
   it('quotes `states, reversible:` with the set\'s own states', () => {
     const found = errors(source);
@@ -125,9 +120,7 @@ ${bell('')}
   on the player touching
     each hungry-neighbor
       change the match to ${state}
-    end each
-    phrase done
-  end on`);
+    phrase done`);
 
   it('compiles when a thing in the story declares the state', () => {
     expect(errorCodes(sweep('content'))).toEqual([]);

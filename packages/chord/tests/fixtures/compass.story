@@ -9,7 +9,6 @@ story
     emit chord-compass-updated with heading "north" and target the well and windspeed 12
     play sound roar
     phrase roar-text when not client has sound
-  end on
 
 create the Courtyard
   a room
@@ -33,14 +32,11 @@ define channel compass
   mode replace
   gated by images
   return "(heading) toward (target)" from chord-compass-updated
-end channel
 
 define sound roar from "audio/roar.ogg"
 
 define phrase roar-text
   A deafening roar shakes the room.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

@@ -74,7 +74,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('a gate failure names the phrase and the reason (ADR-385 D8)', () => {

@@ -34,23 +34,17 @@ define machine drawbridge
   state lowering
     on enter
       phrase chains-groan
-    end on
     when stormy: lowered
 
   state lowered, terminal
     on enter
       phrase bridge-thuds
-    end on
-end machine
 
 define phrase chains-groan
   The chains groan and pay out.
-end phrase
 
 define phrase bridge-thuds
   The bridge thuds home.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

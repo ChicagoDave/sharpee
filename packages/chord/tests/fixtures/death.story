@@ -34,7 +34,6 @@ create the Tomb
 
   after the player entering
     kill the player tomb-curse
-  end after
 
 define phrases en-US
   over-the-falls:
@@ -50,4 +49,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

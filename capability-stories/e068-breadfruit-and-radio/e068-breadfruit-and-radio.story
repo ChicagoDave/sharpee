@@ -13,11 +13,9 @@ story
   states: silent, transmitting, heard
   on every turn, once
     play ambient station-hum in station-bed
-  end on
   on every turn while tomasi-comes-along and not Tomasi is here
     move Tomasi here
     phrase tomasi-catches-up
-  end on
   prologue:
     Nukulei, 1974. In the night the storm went over the islands like a cart with a loose wheel. This morning the sky is washed and innocent, the breadfruit is all over the ground, and Radio Lagoon is off the air.
 
@@ -43,7 +41,6 @@ define counter signal
 define channel signal-dial
   mode replace
   return strength from signal-changed
-end channel
 
 import "regions/station"
 import "regions/village"
@@ -66,4 +63,3 @@ create the announcer
 
 before the game starts
   change the player to the announcer
-end before

@@ -41,7 +41,7 @@ const CHARACTER_TURN_KEY = 'character.turn';
 const SOURCE =
   'story\n  title: T\n  authors:\n    N\n  id: phase9\n  story-version: 0.0.1\n\n' +
   'create the Hall\n  a room\n\n  A hall.\n\n' +
-  'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+  'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create Aemilia\n' +
   '  a person, proper\n' +
   '  in the Hall\n' +
@@ -56,7 +56,6 @@ const SOURCE =
   '  about "the tour":\n' +
   '    phrase aemilia-tour\n' +
   '    then asks the-offer\n' +
-  'end topics\n\n' +
   'define exchange the-offer for Aemilia\n' +
   '  answer "yes", "aye":\n' +
   '    phrase aemilia-offer-yes\n' +
@@ -66,12 +65,11 @@ const SOURCE =
   '    phrase aemilia-offer-leaving\n' +
   '  on silence:\n' +
   '    phrase aemilia-offer-silence\n' +
-  'end exchange\n\n' +
-  'define phrase aemilia-tour\n  "A grand tour."\nend phrase\n' +
-  'define phrase aemilia-offer-yes\n  "Splendid!"\nend phrase\n' +
-  'define phrase aemilia-offer-bram\n  "Ah, him."\nend phrase\n' +
-  'define phrase aemilia-offer-leaving\n  "Off already?"\nend phrase\n' +
-  'define phrase aemilia-offer-silence\n  "Nothing to say?"\nend phrase\n';
+  'define phrase aemilia-tour\n  "A grand tour."\n' +
+  'define phrase aemilia-offer-yes\n  "Splendid!"\n' +
+  'define phrase aemilia-offer-bram\n  "Ah, him."\n' +
+  'define phrase aemilia-offer-leaving\n  "Off already?"\n' +
+  'define phrase aemilia-offer-silence\n  "Nothing to say?"\n';
 
 function compileSource(source: string): StoryIR {
   const result = compile(source);

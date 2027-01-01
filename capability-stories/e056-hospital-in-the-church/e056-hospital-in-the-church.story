@@ -15,19 +15,16 @@ story
     change the story to small-hours
     phrase order-comes when the player is in the Chancel
     phrase horse-in-the-lane when not the player is in the Chancel
-  end on
 
   on every turn while small-hours and all-set-right, once
     change the story to daybreak
     phrase light-comes
-  end on
 
   on every turn while small-hours and the player is in the Wash Place and Josiah is free, once
     move Corporal Strake to the Wash Place
     move Josiah to the Wash Place
     change Josiah to held
     phrase strake-comes
-  end on
 
 define chapters
   the-night - Night
@@ -36,13 +33,11 @@ define chapters
     begins when the story becomes small-hours
   the-daybreak - Daybreak
     begins when the story becomes daybreak
-end chapters
 
 define browser classes
   pencil-hand
   register-hand
   slate-chalk
-end classes
 
 define pronouns the-pair
   subject they
@@ -50,7 +45,6 @@ define pronouns the-pair
   possessive their
   possessive-pronoun theirs
   reflexive themselves
-end pronouns
 
 define counter halves starts 6
 
@@ -58,15 +52,12 @@ define counter halves starts 6
 
 define fact the name
   dunn, laird
-end fact
 
 define fact the brushfire
   set, caught
-end fact
 
 define fact the place
   church, ship
-end fact
 
 define profile fevered
   perception augmented
@@ -74,20 +65,16 @@ define profile fevered
   coherence fragmented
   lucidity episodic
   self-model uncertain
-end profile
 
 define code the-rule
   never betrays a confidence
   never abandons anyone
-end code
 
 define temperament frightened
   fear over duty
-end temperament
 
 define temperament steadied
   duty over fear
-end temperament
 
 ## Conditions
 
@@ -111,27 +98,20 @@ define trait patient
     change its cup to half-dosed
     lower halves by 1
     phrase half-measured
-  end on
 
   on the player wholing
     change its cup to whole-dosed
     lower halves by 2
     phrase whole-measured
-  end on
-end trait
 
 define trait medicine-cup
   states, reversible: undosed, half-dosed, whole-dosed
-end trait
 
 define trait whole-owed
-end trait
 
 define trait half-owed
-end trait
 
 define trait none-owed
-end trait
 
 define action halving
   grammar
@@ -167,10 +147,8 @@ define action counting
   phrase count-is-wrong when any wrong-cup
   each wrong-cup
     phrase cup-is-wrong with cup = the match
-  end each
   each used-cup
     change the match to undosed when the morphia packet is not shared
-  end each
   set halves to 6 when the morphia packet is not shared
 
 ## The church
@@ -229,7 +207,6 @@ create the scalpel
 
   on the player taking while Corporal Hale is bitter
     refuse hale-grips
-  end on
 
 create Sergeant Maddox aka maddox
   a person, proper, stubborn, patient with cup the horn cup
@@ -241,7 +218,6 @@ create Sergeant Maddox aka maddox
 
   on the player talking
     phrase maddox-greets
-  end on
 
 create the horn cup
   a thing, singular, scenery, medicine-cup, whole-owed
@@ -257,7 +233,6 @@ create the wrapped hands aka hands, bandages, burns, maddox's hands
   on the player examining
     change the wrapped hands to seen when the wrapped hands is covered
     phrase hands-seen
-  end on
 
 create the Chancel
   a room
@@ -285,7 +260,6 @@ create the slate aka rule, chalk
 
   on the player examining, reading
     phrase slate-text
-  end on
 
 create the medicine chest aka chest
   a container, singular, scenery
@@ -313,12 +287,10 @@ create Surgeon Pell aka pell, doctor
 
   on the player talking
     phrase pell-greets
-  end on
 
   on every turn while small-hours, once
     make Surgeon Pell know the-ambulances, told, certain
     change Surgeon Pell to eased
-  end on
 
 create Finch aka orderly
   a person, proper, patrol with route [the Chancel, the Nave, the Porch, the Churchyard, the Porch, the Nave] and wait-turns 3
@@ -331,7 +303,6 @@ create Finch aka orderly
 
   on the player talking
     phrase finch-greets
-  end on
 
 create the Vestry
   a room
@@ -390,18 +361,15 @@ create the altar cloth aka cloth, white cloth, flag
 
   on the player taking while Reverend Poole is dreading
     refuse cloth-is-pooles
-  end on
 
   on the player raising, waving
     the player must have the altar cloth: cloth-not-held
     refuse when the altar cloth is raised: cloth-is-up
     change the altar cloth to raised
     phrase cloth-goes-up
-  end on
 
   after the player dropping
     change the altar cloth to folded
-  end after
 
 create the Linen Room
   a room
@@ -429,7 +397,6 @@ create the register aka hospital register, book
   on the player examining, reading
     phrase register-wrong when the register is mistaken
     phrase register-right when the register is corrected
-  end on
 
 create the penknife aka knife
   a thing, singular of penknives, needed
@@ -463,25 +430,21 @@ create Sister Agathe aka agathe, sister, nun
 
   on the player talking
     phrase agathe-greets
-  end on
 
   goal first-count, medium
     active when nightfall
     move to the Nave
     act agathe-counts
     move to the Linen Room
-  end goal
 
   goal second-count, medium
     active when small-hours
     move to the Nave
     act agathe-counts-again
     move to the Linen Room
-  end goal
 
   on every turn while the morphia packet is shared, once
     change Sister Agathe to warmed
-  end on
 
 create the West Aisle
   a room
@@ -509,7 +472,6 @@ create Amos Dunn aka dunn, private, private dunn, jesse laird, laird, jesse
 
   on the player talking
     phrase dunn-greets
-  end on
 
 create the left hand aka palm, left palm, hand, fist
   a thing, singular, scenery
@@ -519,7 +481,6 @@ create the left hand aka palm, left palm, hand, fist
   on the player examining
     change the left hand to looked-at when the left hand is shut
     phrase palm-smooth
-  end on
 
 create the pewter cup
   a thing, singular, scenery, medicine-cup, half-owed
@@ -573,7 +534,6 @@ create Elam Tate aka elam, boy
   on the player talking
     phrase elam-asks when Elam Tate is waiting
     phrase elam-content when Elam Tate is answered
-  end on
 
 create the china cup
   a thing, singular, scenery, medicine-cup, whole-owed
@@ -592,7 +552,6 @@ create the Porch
   after the player entering while daybreak
     phrase register-first when the register is mistaken
     win dawn-at-bethel when the register is corrected
-  end after
 
 create the benches aka bench
   a thing, plural of bench, scenery
@@ -675,12 +634,10 @@ create Reverend Poole aka poole, reverend, minister
 
   on the player talking
     phrase poole-greets
-  end on
 
   influence reproach, passive, proximity
     makes mood anxious
     phrase poole-reproach on witnessed
-  end influence
 
   phrase detail while Reverend Poole is dreading:
     He keeps looking at the roof, as if to remember it.
@@ -690,7 +647,6 @@ create Reverend Poole aka poole, reverend, minister
   on every turn while Reverend Poole knows the-ambulances and Reverend Poole is dreading
     change Reverend Poole to assured
     change mood to calm
-  end on
 
 create the Burying Ground
   a room
@@ -722,7 +678,6 @@ create the two diggers aka diggers, burial party, soldiers
 
   on the player talking
     phrase party-on-names
-  end on
 
 create Beyond the Wall
   a room
@@ -803,15 +758,12 @@ create Josiah aka josiah cole, son
 
   on the player talking
     phrase josiah-greets
-  end on
 
   on every turn while Josiah is held and the player is in the Wash Place
     Corporal Strake attacks Josiah
-  end on
 
   on Corporal Strake attacking
     phrase strake-shakes
-  end on
 
 create the Wash Place
   a room
@@ -839,7 +791,6 @@ create Hester Cole aka hester, laundress
 
   on the player talking
     phrase hester-greets
-  end on
 
 create the Union coat aka coat, jacket, lining
   a thing, singular, scenery
@@ -853,7 +804,6 @@ create the Union coat aka coat, jacket, lining
     change the Union coat to opened
     move the mother's letter to the player
     phrase letter-found
-  end on
 
 create the mother's letter aka letter
   a thing, singular of mother's letters, readable
@@ -864,11 +814,9 @@ create the mother's letter aka letter
   on the player reading, examining
     change the mother's letter to known when the mother's letter is unread
     phrase letter-text
-  end on
 
   on the player giving
     refuse show-instead
-  end on
 
   on the player showing to Amos Dunn
     refuse when Amos Dunn is confessed: dunn-has-told
@@ -876,7 +824,6 @@ create the mother's letter aka letter
     refuse when the left hand is shut: dunn-hides-hand
     change Amos Dunn to confessed
     phrase dunn-breaks
-  end on
 
 create the Spring Path
   a room
@@ -912,7 +859,6 @@ create the willow aka tree, willow tree
   on the player cutting
     move the willow bark to the player
     phrase bark-cut
-  end on
 
 create the willow bark aka bark
   a thing, singular, needed
@@ -922,7 +868,6 @@ create the willow bark aka bark
   after the player inserting the kettle
     phrase bark-in-cold when the kettle is watered
     phrase bark-in-dry when the kettle is dry
-  end after
 
 create the willow draught aka draught, medicine
   a thing, singular, strainable
@@ -938,7 +883,6 @@ create the willow draught aka draught, medicine
     remove the willow draught
     change Corporal Rudd to cooled
     phrase rudd-cools
-  end on
 
 create Church Lane
   a room
@@ -963,7 +907,6 @@ create Corporal Strake aka strake, provost
 
   on the player talking
     phrase strake-on-passes
-  end on
 
 create the Picket Post
   a room
@@ -995,7 +938,6 @@ create Private Lund aka lund, picket
 
   on the player talking
     phrase lund-greets
-  end on
 
 create the Open Field
   a room
@@ -1022,7 +964,6 @@ create the Broken Bridge
   after the player entering while the Broken Bridge is silent
     change the Broken Bridge to challenged
     phrase who-comes
-  end after
 
 create the black water aka creek, water
   a thing, singular of black waters, scenery
@@ -1052,7 +993,6 @@ create Sergeant Tate aka uncle, tate
 
   on the player talking
     phrase tate-on-elam
-  end on
 
 create Elam's note aka note, message
   a thing, singular of notes, proper, openable, starts closed
@@ -1064,19 +1004,16 @@ create Elam's note aka note, message
 
   on the player opening
     phrase seal-broken
-  end on
 
   on the player reading
     refuse when Elam's note is closed: note-is-shut
     phrase note-text
-  end on
 
   on the player giving to Sergeant Tate
     refuse when Elam's note is closed: tate-wont-touch
     remove Elam's note
     move the twist of tobacco to the player
     phrase tate-reads
-  end on
 
 create the twist of tobacco aka twist, tobacco
   a thing, singular of twists of tobacco, for-elam
@@ -1087,14 +1024,12 @@ create the twist of tobacco aka twist, tobacco
     remove the twist of tobacco
     change Elam Tate to answered
     phrase elam-hears
-  end on
 
 create the pass
   a thing, singular of passes, readable
 
   on the player examining, reading
     phrase pass-text
-  end on
 
   on the player giving to Corporal Strake
     refuse when Josiah is not held: strake-shrugs
@@ -1102,14 +1037,12 @@ create the pass
     move Corporal Strake to Church Lane
     remove the pass
     phrase strake-goes
-  end on
 
   on the player giving to Hester Cole
     refuse when Josiah is held: give-it-to-strake
     change Josiah to passed
     remove the pass
     phrase hester-has-pass
-  end on
 
 create the nurse aka me, myself
   a person
@@ -1121,27 +1054,20 @@ create the nurse aka me, myself
 
 before the game starts
   change the player to the nurse
-end before
 
 ## Verbs of the story
 
 define trait accusable
   on the player accusing
     phrase dunn-swears when it is a patient
-  end on
-end trait
 
 define trait needed
   on the player giving
     refuse keep-that
-  end on
-end trait
 
 define trait for-elam
   on the player giving
     the player must be in the East Aisle: keep-that
-  end on
-end trait
 
 define action accusing
   grammar
@@ -1165,8 +1091,6 @@ define trait fillable
     refuse when the kettle is boiled: kettle-has-boiled
     change the kettle to watered
     phrase kettle-filled
-  end on
-end trait
 
 define action boiling
   grammar
@@ -1184,8 +1108,6 @@ define trait boilable
     move the kettle to the iron stove
     change the kettle to boiled
     phrase kettle-boils
-  end on
-end trait
 
 define action pouring
   grammar
@@ -1203,8 +1125,6 @@ define trait pourable
     change the willow draught to rough
     move the willow draught to the player
     phrase draught-poured
-  end on
-end trait
 
 define action straining
   grammar
@@ -1220,8 +1140,6 @@ define trait strainable
     refuse when the willow draught is clear: is-strained
     change the willow draught to clear
     phrase draught-strained
-  end on
-end trait
 
 define action writing
   grammar
@@ -1297,44 +1215,34 @@ define trait face-keeping
   on the player flattering
     lower Reverend Poole's offence by 1
     phrase poole-flattered
-  end on
 
   on the player insulting
     raise Reverend Poole's offence by 1
     phrase poole-insulted
-  end on
 
   on the player apologizing
     set Reverend Poole's offence to 0
     phrase poole-forgives
-  end on
-end trait
 
 ## What they say
 
 define phrase dunn-lies, claims the name is dunn
   "Dunn. Amos Dunn, private." He says it to the rafters, pat, like a boy saying his verse.
-end phrase
 
 define phrase dunn-lies-again, claims the name is dunn
   "Amos Dunn. I told you." He cannot look at you. His thumb goes round and round on the shut hand.
-end phrase
 
 define phrase dunn-swears, claims the name is dunn
   "It's Dunn. It's on the paper, ain't it? Amos Dunn." You have nothing in your hand to say otherwise, and he sees that you have not.
-end phrase
 
 define phrase dunn-breaks-alone, claims the name is laird
   "Amos -" he says, and stops. It will not come out again. "No. It's Laird. Jesse Laird, and I never was in your army. He was dead in the creek, ma'am, and he had a coat, and I was so afraid of the prison."
-end phrase
 
 define phrase hale-accuses, claims the brushfire is set
   "His company set that brush afire with our wounded lying in it. My brother Will was in there. I was told it by a man who knew, and there he lies with a pillow."
-end phrase
 
 define phrase rudd-sees-ship, claims the place is ship
   "She's rolling, Ellen. Hear her timbers? They've hung the lamps too low, and there's water coming in where the preacher stands."
-end phrase
 
 define topics for Amos Dunn
   about "his name", "name", "your name", "who are you":
@@ -1351,7 +1259,6 @@ define topics for Amos Dunn
   about "his mother", "mother", "letter":
     phrase dunn-on-mother when Amos Dunn is hidden
     phrase dunn-on-mother-true when Amos Dunn is confessed
-end topics
 
 define topics for Corporal Rudd
   about "ship", "church", "where he is", "fever":
@@ -1363,12 +1270,10 @@ define topics for Corporal Rudd
   about "amos dunn", "dunn", "amos", "secret":
     phrase rudd-raves-amos when Corporal Rudd is feverish
     phrase rudd-knows-amos when Corporal Rudd is cooled
-end topics
 
 define initiative for Corporal Rudd
   on silence, when Corporal Rudd is feverish:
     phrase rudd-raves
-end initiative
 
 define topics for Sister Agathe
   about "secret", "his secret", "dunn's secret", "confidence":
@@ -1381,7 +1286,6 @@ define topics for Sister Agathe
     phrase agathe-on-count
   about "register":
     phrase agathe-on-register
-end topics
 
 define manner for Sister Agathe
   when Sister Agathe is exact:
@@ -1390,7 +1294,6 @@ define manner for Sister Agathe
   when Sister Agathe is warmed:
     beat "She puts her pencil down to answer you."
     beat "She touches your sleeve."
-end manner
 
 define topics for Hester Cole
   about "secret", "his secret", "dunn's secret", "confidence":
@@ -1404,19 +1307,16 @@ define topics for Hester Cole
   about "what she did", "telling":
     phrase hester-easy when Hester Cole is clear
     phrase hester-weighed when not Hester Cole is clear
-end topics
 
 define topics for Josiah
   about "his mother", "hester", "mother":
     phrase josiah-on-hester
   about "news", "talk":
     phrase josiah-on-news
-end topics
 
 define topics for Corporal Strake
   about "pass", "passes", "josiah", "the boy":
     phrase strake-on-passes
-end topics
 
 define topics for Surgeon Pell
   about "medicine", "morphia", "doses", "rule":
@@ -1437,13 +1337,11 @@ define topics for Surgeon Pell
   about "ambulances", "army", "order":
     phrase pell-no-orders when Surgeon Pell is spent
     phrase pell-orders when Surgeon Pell is eased
-end topics
 
 define topics for Finch
   about "news", "ambulances", "army":
     phrase finch-has-news when Finch knows the-ambulances
     phrase finch-no-news when not Finch knows the-ambulances
-end topics
 
 define topics for Reverend Poole
   about "secret", "his secret", "dunn's secret", "confidence":
@@ -1460,14 +1358,12 @@ define topics for Reverend Poole
   about "sunday":
     phrase poole-asks
     then asks clear-the-pews
-end topics
 
 define exchange clear-the-pews for Reverend Poole
   answer "yes":
     phrase poole-pleased
   answer "no":
     phrase poole-stood-up-to
-end exchange
 
 define conversation the-grievance for Reverend Poole, passive
   about "pews", "grievance"
@@ -1479,7 +1375,6 @@ define conversation the-grievance for Reverend Poole, passive
     phrase poole-grievance-three
   conclusion:
     phrase poole-grievance-done
-end conversation
 
 define topics for Corporal Hale
   about "sergeant maddox", "maddox", "brother", "his brother", "will", "brushfire":
@@ -1494,7 +1389,6 @@ define topics for Corporal Hale
     phrase hale-at-peace when Corporal Hale is persuaded
     move the scalpel to the player when the wrapped hands is explained and Corporal Hale is bitter
     change Corporal Hale to persuaded when the wrapped hands is explained
-end topics
 
 define topics for Sergeant Maddox
   about "corporal hale", "hale":
@@ -1507,44 +1401,36 @@ define topics for Sergeant Maddox
     phrase maddox-silent when the wrapped hands is covered
     phrase maddox-explains when not the wrapped hands is covered
     change the wrapped hands to explained when not the wrapped hands is covered
-end topics
 
 define topics for Elam Tate
   about "message", "uncle", "word", "himself":
     phrase elam-asks when Elam Tate is waiting
     phrase elam-content when Elam Tate is answered
-end topics
 
 define topics for the two diggers
   about "graves", "names", "trench", "war":
     phrase party-on-names
-end topics
 
 define topics for Private Lund
   about "flag", "white cloth", "crossing", "manners", "far side", "field":
     phrase lund-on-flag
   about "letter", "note", "message", "seal":
     phrase lund-on-letters
-end topics
 
 define topics for Sergeant Tate
   about "elam", "nephew":
     phrase tate-on-elam
-end topics
 
 define greetings for Corporal Rudd
   first time: phrase rudd-greets
-end greetings
 
 define greetings for Corporal Hale
   first time: phrase hale-greets
-end greetings
 
 ## Everything else that is printed
 
 override message asking-unknown-topic
   {capitalize the target} {verb:gives target} a small shake of the head, and that is all the answer you get.
-end override
 
 define phrases en-US
   order-comes:

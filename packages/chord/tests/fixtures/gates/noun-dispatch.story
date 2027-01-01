@@ -43,7 +43,6 @@ create the tin cup
 
   on the player polishing
     phrase polished
-  end on
 
 create the display case
   a thing, singular, scenery
@@ -60,7 +59,6 @@ create Alex
 
   after appraising
     phrase appraised
-  end after
 
 define action appraising
   grammar
@@ -72,7 +70,6 @@ define action appraising
   select on the item
     when silver spoon
       change the silver spoon to priced
-  end select
   refuse when the player holds the item: put-it-down
   phrase appraised
   phrase first-appraisal when the narrator is listening
@@ -120,4 +117,3 @@ define action pocketing
 
 before the game starts
   change the player to Alex
-end before

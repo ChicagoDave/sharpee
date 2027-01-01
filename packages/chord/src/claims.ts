@@ -24,7 +24,7 @@
  *
  * The fragment's syntax is written here too, beside the compile that reads
  * it: a tool that adds a claim (the lock, ADR-367 D4) renders the block,
- * splices it before `end claims`, or starts a fresh fragment through
+ * splices it at the end of the `claims` block, or starts a fresh fragment through
  * `renderClaimBlock`, `spliceClaimIntoFragment` and `claimsFragmentWith`,
  * and never spells a claims line itself.
  *
@@ -487,7 +487,7 @@ export interface ClaimBlockSource {
 /**
  * Render one claim as the block a `claims` fragment holds: the head, the
  * predicate line, and a `needs` line for each non-empty list, two-space
- * indented as it sits inside `claims … end claims`. No comment line is
+ * indented as it sits inside `claims …`. No comment line is
  * written: `##` is legal only at the top level, outside every block.
  *
  * @param claim the claim
@@ -506,26 +506,25 @@ export function renderClaimBlock(claim: ClaimBlockSource): string {
 }
 
 /**
- * Splice a rendered block into a claims fragment before its last
- * `end claims` line, preceded by one blank line. Every other byte stays
- * where it was.
+ * Splice a rendered block into a claims fragment at the end of its `claims`
+ * block, after one blank line. Every other byte stays where it was, a comment
+ * under the block included.
  *
  * @param fragment the fragment's text
  * @param block the rendered block (`renderClaimBlock`)
  * @returns the new text
- * @throws when the fragment has no `end claims` line
+ * @throws when the fragment has no `claims` block
  */
 export function spliceClaimIntoFragment(fragment: string, block: string): string {
   const lines = fragment.split('\n');
-  let at = -1;
-  for (let i = lines.length - 1; i >= 0; i--) {
-    if (lines[i].trim() === 'end claims') { at = i; break; }
-  }
-  if (at === -1) throw new Error('the claims fragment has no `end claims` line to write before');
+  const open = lines.findIndex((line) => line.trimEnd() === 'claims');
+  if (open === -1) throw new Error('the claims fragment has no `claims` block to write in');
+  let last = open;
+  for (let i = open + 1; i < lines.length; i++) if (/^\s+\S/.test(lines[i])) last = i;
   const blockLines = block.replace(/\n$/, '').split('\n');
-  const head = lines.slice(0, at);
-  while (head.length > 0 && head[head.length - 1].trim() === '') head.pop();
-  return [...head, '', ...blockLines, ...lines.slice(at)].join('\n');
+  const rest = lines.slice(last + 1);
+  // The fragment ends in a line end, whatever it ended in before.
+  return [...lines.slice(0, last + 1), ...(last === open ? [] : ['']), ...blockLines, ...(rest.length ? rest : [''])].join('\n');
 }
 
 /**
@@ -544,7 +543,6 @@ export function claimsFragmentWith(storyTitle: string, block: string): string {
     '',
     'claims',
     block.replace(/\n$/, ''),
-    'end claims',
     '',
   ].join('\n');
 }

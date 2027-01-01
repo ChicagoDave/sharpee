@@ -36,7 +36,6 @@ create the Grocery Stall
   after the player entering
     phrase grocer-glares
       The grocer glares at you.
-  end after
 
 create the Lane
   a room
@@ -53,7 +52,6 @@ create the banana
     phrase slip-away
       You slip away to another part of the market.
     move the player to the Grocery Stall
-  end after
 
 create the apple
   a thing, singular
@@ -65,7 +63,6 @@ create the apple
     phrase apple-fumble
       Somewhere, anywhere.
     move the player to a random adjacent room
-  end after
 
 create the pear
   a thing, singular
@@ -75,7 +72,6 @@ create the pear
 
   after the player taking
     move the grocer to the Lane
-  end after
 
 create the grocer
   a person
@@ -92,7 +88,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #331: an authorial move of the player describes the destination', () => {

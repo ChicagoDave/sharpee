@@ -29,7 +29,6 @@ const SOURCE = `story
     play ambient rain
     stop ambient
     show image map in floorplan
-  end on
 
 create the Hall
   a room
@@ -45,7 +44,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define sound rain from "audio/rain.wav"
 define image map from "img/map.png"

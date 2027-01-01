@@ -239,19 +239,20 @@ describe('malformed fixtures — one mistake, one diagnostic, parsing continues'
   it('top-level when rule: removal diagnostic with the owner fix-it, later declarations still parse', () => {
     const result = parse(fixture('malformed/missing-end-when.story'));
     const errors = result.diagnostics.filter((d) => d.severity === 'error');
-    expect(errors).toHaveLength(1);
-    expect(errors[0].code).toBe('parse.removed-when');
+    expect(errors.map((e) => e.code).sort()).toEqual(['parse.removed-end-line', 'parse.removed-when']);
+    errors.sort((a, b) => a.span.line - b.span.line);
     expect(errors[0].message).toContain('after the player <verb>');
     expect(result.ast.declarations.some((d) => d.kind === 'create')).toBe(true);
     expect(result.ast.declarations.some((d) => d.kind === 'define-phrases')).toBe(true);
   });
 
-  it('missing end after: single unterminated-block error, later create still parses', () => {
+  it('one block closed with `end after`: one error on that line, later create still parses', () => {
     const result = parse(fixture('malformed/missing-end-after.story'));
     const errors = result.diagnostics.filter((d) => d.severity === 'error');
     expect(errors).toHaveLength(1);
-    expect(errors[0].code).toBe('parse.unterminated-block');
-    expect(errors[0].message).toContain('end after');
+    expect(errors[0].code).toBe('parse.removed-end-line');
+    expect(errors[0].message).toContain('`end after` was removed');
+    expect(errors[0].span.line).toBe(12);
     const creates = result.ast.declarations.filter((d): d is CreateDecl => d.kind === 'create');
     expect(creates.length).toBeGreaterThanOrEqual(2);
   });
@@ -268,11 +269,12 @@ describe('malformed fixtures — one mistake, one diagnostic, parsing continues'
     expect(result.ast.declarations.some((d) => d.kind === 'define-phrases')).toBe(true);
   });
 
-  it('end mismatch: reports the mismatch and still parses the trailing phrases block', () => {
+  it('end lines in the wrong order: each is reported on its line, and the blocks are read by their indents', () => {
     const result = parse(fixture('malformed/end-mismatch.story'));
     const errors = result.diagnostics.filter((d) => d.severity === 'error');
-    expect(errors.length).toBeGreaterThanOrEqual(1);
-    expect(errors.some((e) => e.code === 'parse.end-mismatch')).toBe(true);
+    expect(errors.map((e) => [e.code, e.span.line])).toEqual([['parse.removed-end-line', 16], ['parse.removed-end-line', 17]]);
+    const message = result.ast.declarations.find((d): d is CreateDecl => d.kind === 'create');
+    expect(message?.onClauses[0].body).toMatchObject([{ kind: 'select-on', arms: [{ value: 'intact' }] }]);
     expect(result.ast.declarations.some((d) => d.kind === 'define-phrases')).toBe(true);
   });
 
@@ -293,7 +295,7 @@ describe('ownership-package removals — parse errors with fix-its (ratchet 2026
   }
 
   it('top-level once rule: removed, fix-it names the `, once` clause modifier', () => {
-    const errors = errorsOf(`${HEADER}once after-hours\n  phrase bye\nend once\n`);
+    const errors = errorsOf(`${HEADER}once after-hours\n  phrase bye\n`);
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('parse.removed-once');
     expect(errors[0].message).toContain(', once');
@@ -315,7 +317,7 @@ describe('ownership-package removals — parse errors with fix-its (ratchet 2026
 
   it('if statement: removed, fix-it names must, the when suffix, and select', () => {
     const errors = errorsOf(
-      `${HEADER}create the Hall\n  a room\n\n  A hall.\n\n  on the player entering\n    if it is a room\n      win\n    end if\n  end on\n`,
+      `${HEADER}create the Hall\n  a room\n\n  A hall.\n\n  on the player entering\n    if it is a room\n      win\n`,
     );
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('parse.removed-if');
@@ -325,21 +327,21 @@ describe('ownership-package removals — parse errors with fix-its (ratchet 2026
   });
 
   it('flag trait-field type: removed, fix-it names trait states', () => {
-    const errors = errorsOf(`${HEADER}define trait sticky\n  data\n    glue: flag starts false\nend trait\n`);
+    const errors = errorsOf(`${HEADER}define trait sticky\n  data\n    glue: flag starts false\n`);
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('parse.removed-flag-field');
     expect(errors[0].message).toContain('states[, reversible]');
   });
 
   it('refuse inside an after clause: reactions cannot refuse (D3)', () => {
-    const errors = errorsOf(`${HEADER}create the Hall\n  a room\n\n  A hall.\n\n  after the player entering\n    refuse nope\n  end after\n`);
+    const errors = errorsOf(`${HEADER}create the Hall\n  a room\n\n  A hall.\n\n  after the player entering\n    refuse nope\n`);
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('parse.react-refusal');
     expect(errors[0].message).toContain('`on` clause');
   });
 
   it('must not: negative requirements are not a form (D6)', () => {
-    const errors = errorsOf(`${HEADER}define trait guard\n  on the player opening\n    it must not be locked: nope\n  end on\nend trait\n`);
+    const errors = errorsOf(`${HEADER}define trait guard\n  on the player opening\n    it must not be locked: nope\n`);
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('parse.must-negative');
     expect(errors[0].message).toContain('refuse when');
@@ -355,7 +357,7 @@ describe('define phrase — flush-left body text (OOM guard, 2026-07-19)', () =>
 
   it('column-1 prose: ONE indent diagnostic, the block terminates, later declarations parse', () => {
     const result = parse(
-      `${HEADER}define phrase p\nProse at column zero.\nAnother flush-left line.\nend phrase\n\ncreate the Hall\n  a room\n\n  A hall.\n`,
+      `${HEADER}define phrase p\nProse at column zero.\nAnother flush-left line.\n\ncreate the Hall\n  a room\n\n  A hall.\n`,
     );
     const errors = result.diagnostics.filter((d) => d.severity === 'error');
     expect(errors).toHaveLength(1);
@@ -367,13 +369,13 @@ describe('define phrase — flush-left body text (OOM guard, 2026-07-19)', () =>
   });
 
   it('verbatim variant: the same guard holds (parseVerbatimBlock also requires depth)', () => {
-    const errors = errorsOf(`${HEADER}define phrase v, verbatim\nFlush left.\nend phrase\n`);
+    const errors = errorsOf(`${HEADER}define phrase v, verbatim\nFlush left.\n`);
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('parse.phrase-text-indent');
   });
 
   it('indented prose is untouched: zero diagnostics', () => {
-    const errors = errorsOf(`${HEADER}define phrase ok\n  Properly indented prose.\nend phrase\n`);
+    const errors = errorsOf(`${HEADER}define phrase ok\n  Properly indented prose.\n`);
     expect(errors).toEqual([]);
   });
 });

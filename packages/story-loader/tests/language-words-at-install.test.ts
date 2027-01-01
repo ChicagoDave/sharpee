@@ -43,7 +43,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('ADR-387 D2: the world carries its language words from install', () => {

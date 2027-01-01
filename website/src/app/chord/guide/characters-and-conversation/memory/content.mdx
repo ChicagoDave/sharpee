@@ -19,7 +19,6 @@ create the gate
     phrase gate-plain when not the player has seen the brass key
     phrase gate-keyhole when the player has seen the brass key
     phrase hobb-winks when Hobb remembers the brass key
-  end on
 ```
 
 - **`<person> remembers <subject>`** is true while the person has the
@@ -103,7 +102,6 @@ create the Yard
 
   after the player entering
     phrase hobb-stranger when the player has seen Hobb and not Hobb remembers the player
-  end after
 ```
 
 Do not ask in Hobb's [greetings](/chord/guide/characters-and-conversation/greetings).
@@ -144,12 +142,10 @@ create the loose slate
     make Ann stop remembering
     start Ann's recovering
     phrase struck
-  end after
 
 define timer recovering for Ann
   ache
     Your head is clearing.
-end timer
 ```
 
 Ann's block then ends it:
@@ -158,7 +154,6 @@ Ann's block then ends it:
   when recovering expires
     make Ann start remembering
     phrase cleared
-  end when
 ```
 
 What Ann saw in between was never remembered, so nothing brings it back.
@@ -216,7 +211,6 @@ create the brass key
   on the player remembering
     phrase key-unseen when not the player has seen the brass key
     phrase key-seen when the player has seen the brass key
-  end on
 ```
 
 `on Ann remembering` gives text for one character only. A person or a room

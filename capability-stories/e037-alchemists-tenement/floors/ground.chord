@@ -122,7 +122,6 @@ create the master key aka key
   on every turn while key-is-astray
     move the master key to the key hook
     phrase key-goes-home
-  end on
 
 create the caretaker's book aka book, page
   a thing, singular of caretaker's books, scenery, signable
@@ -176,7 +175,6 @@ create the box of washing soda aka soda, washing soda, box, crystals, soda cryst
     move the box of washing soda to the player
     move the white froth to the bucket
     phrase soda-goes-in
-  end after
 
 create the bottle of bleach aka bleach, bottle
   a thing, singular of bottles of bleach, tools-of-the-trade
@@ -188,7 +186,6 @@ create the bottle of bleach aka bleach, bottle
     move the bottle of bleach to the player
     move the yellow smoke to the bucket
     phrase bleach-goes-in
-  end after
 
 create the Courtyard
   a room

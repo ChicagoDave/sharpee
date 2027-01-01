@@ -36,12 +36,10 @@ create the Dormitory
     refuse when the orphans is asleep: dont-wake-them
     phrase bunk-dozing
     change the orphans to asleep
-  end on
 
   on the player waking
     phrase you-snap-awake
     change the orphans to awake
-  end on
 
 create the orphans
   a person, plural
@@ -52,15 +50,12 @@ create the orphans
 
 define phrase bunk-dozing
   Your breath comes slower, heavier.
-end phrase
 
 define phrase you-snap-awake
   You snap awake.
-end phrase
 
 define phrase dont-wake-them
   The children are asleep.
-end phrase
 
 create Jack
   a person
@@ -71,7 +66,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #362: sleeping and waking are standard actions a room reacts to', () => {

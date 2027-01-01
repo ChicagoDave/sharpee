@@ -36,7 +36,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -64,7 +63,6 @@ create the innkeeper
 
   on the player prodding
 ${indented}
-  end on
 
 ${PHRASES}`;
 }
@@ -108,7 +106,7 @@ describe('D3 — the leading validate partition (Acceptance 8, 9, 10)', () => {
 
   it('Acceptance 8: a refusal inside a `select on` arm is misplaced', () => {
     const errors = errorsOf(
-      innkeeper('select on the innkeeper\'s state\n  when idle\n    refuse nope\n  when roused\n    phrase fine\nend select'),
+      innkeeper('select on the innkeeper\'s state\n  when idle\n    refuse nope\n  when roused\n    phrase fine'),
     );
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.refusal-misplaced');
@@ -118,7 +116,7 @@ describe('D3 — the leading validate partition (Acceptance 8, 9, 10)', () => {
   it('Acceptance 10: a refusal in arm two is NOT accused of following arm one’s mutation', () => {
     const errors = errorsOf(
       innkeeper(
-        'select on the innkeeper\'s state\n  when idle\n    change the innkeeper to roused\n  when roused\n    refuse nope\nend select',
+        'select on the innkeeper\'s state\n  when idle\n    change the innkeeper to roused\n  when roused\n    refuse nope',
       ),
     );
     expect(errors).toHaveLength(1);
@@ -127,7 +125,7 @@ describe('D3 — the leading validate partition (Acceptance 8, 9, 10)', () => {
   });
 
   it('a refusal inside a `select cycling` alternative is misplaced', () => {
-    const errors = errorsOf(innkeeper('select cycling\n  refuse nope\nor\n  phrase fine\nend select'));
+    const errors = errorsOf(innkeeper('select cycling\n  refuse nope\nor\n  phrase fine'));
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.refusal-misplaced');
   });
@@ -141,7 +139,7 @@ describe('D3 — the leading validate partition (Acceptance 8, 9, 10)', () => {
   it('a select whose arms all mutate still ends the partition — a refusal after it is after-mutation', () => {
     const errors = errorsOf(
       innkeeper(
-        'select on the innkeeper\'s state\n  when idle\n    change the innkeeper to roused\n  when roused\n    phrase fine\nend select\nrefuse when the innkeeper is roused: nope',
+        'select on the innkeeper\'s state\n  when idle\n    change the innkeeper to roused\n  when roused\n    phrase fine\nrefuse when the innkeeper is roused: nope',
       ),
     );
     expect(errors).toHaveLength(1);
@@ -150,7 +148,7 @@ describe('D3 — the leading validate partition (Acceptance 8, 9, 10)', () => {
 
   it('a select with no mutation in any arm still ends the partition', () => {
     const errors = errorsOf(
-      innkeeper('select cycling\n  phrase fine\nor\n  phrase nope\nend select\nrefuse when the innkeeper is roused: nope'),
+      innkeeper('select cycling\n  phrase fine\nor\n  phrase nope\nrefuse when the innkeeper is roused: nope'),
     );
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.refusal-misplaced');
@@ -174,8 +172,6 @@ create the innkeeper
         refuse nope
       when roused
         phrase fine
-    end select
-  end after
 
 ${PHRASES}`;
     const errors = errorsOf(source);
@@ -195,7 +191,6 @@ create the innkeeper
   after the player prodding
     first time
       the player must be in the Bar: nope
-  end after
 
 ${PHRASES}`;
     const errors = errorsOf(source);
@@ -205,7 +200,7 @@ ${PHRASES}`;
 
   it('the same refusal in an `on` clause’s select is the analyzer’s gate, not the parser’s', () => {
     const errors = errorsOf(
-      innkeeper('select on the innkeeper\'s state\n  when idle\n    refuse nope\n  when roused\n    phrase fine\nend select'),
+      innkeeper('select on the innkeeper\'s state\n  when idle\n    refuse nope\n  when roused\n    phrase fine'),
     );
     expect(errors.every((e) => e.code !== 'parse.react-refusal')).toBe(true);
   });
@@ -214,7 +209,6 @@ ${PHRASES}`;
 describe('D10 — an unbound `it` validates against the union of declared states (Acceptance 17, 18)', () => {
   const TRAIT = `define trait feedable
   states: hungry, fed
-end trait
 
 `;
 
@@ -267,12 +261,10 @@ create the cat
 
   on the player prodding while it is hungry
     phrase fine
-  end on
 
   phrases en-US
     fine:
       Fine.
-end trait
 
 ${WORLD}
 create the cat

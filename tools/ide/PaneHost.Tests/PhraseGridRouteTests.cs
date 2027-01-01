@@ -436,7 +436,7 @@ public sealed class PhraseGridRouteTests : IDisposable
         var expected = before
             .Replace("  till-bell:\n    The till bell rings.\n", "")
             .Replace("    Nobody ever reads this.\n\ndefine phrases fr-FR",
-                "    Nobody ever reads this.\n\ndefine phrase till-bell, cycling\n  The till bell rings.\nor\n  The till bell rings twice.\nend phrase\n\ndefine phrases fr-FR");
+                "    Nobody ever reads this.\n\ndefine phrase till-bell, cycling\n  The till bell rings.\nor\n  The till bell rings twice.\n\ndefine phrases fr-FR");
         var line = Line(window, "till-bell");
 
         line.Box!.Focus();
@@ -559,8 +559,8 @@ public sealed class PhraseGridRouteTests : IDisposable
         await AddText(window, "shelf-smell", "the smell of paste", 2);
 
         Assert.Equal(
-            held.Replace("define phrase shelf-smell\n  the smell of glue\nend phrase",
-                "define phrase shelf-smell, cycling\n  the smell of glue\nor\n  the smell of paste\nend phrase"),
+            held.Replace("define phrase shelf-smell\n  the smell of glue",
+                "define phrase shelf-smell, cycling\n  the smell of glue\nor\n  the smell of paste"),
             window.CurrentText(shelf));
         Assert.True(window.OpenDocumentIndex(shelf) >= 0, "the imported file was not opened");
         Assert.Equal(disk, File.ReadAllBytes(shelf));
@@ -641,7 +641,7 @@ public sealed class PhraseGridRouteTests : IDisposable
         Push(line.KeepNew!);
         await UntilRow(window, "late-hours", row => row.Texts.Count == 2, "the second text was not added");
         Assert.Contains(
-            "define phrase late-hours, randomly while the lamp is on\n  The lamp says the shop is still open.\nor\n  Still open.\nend phrase",
+            "define phrase late-hours, randomly while the lamp is on\n  The lamp says the shop is still open.\nor\n  Still open.",
             document.Text);
         Assert.Equal(new string?[] { "•", "•" }, Marks(Line(window, "late-hours")));
     });

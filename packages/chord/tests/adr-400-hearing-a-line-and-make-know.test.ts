@@ -13,7 +13,6 @@ import { compile } from '../src';
 
 const CLAUSE = `  after hearing vey-names-price
     make Orrin know the price, told
-  end after
 `;
 
 /** A story whose Orrin carries `clause`, and whose Vey says `vey-names-price`. */
@@ -60,11 +59,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase vey-names-price
   "Here is my price," says Vey.
-end phrase
 `;
 
 const errorsOf = (source: string) => compile(source).diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
@@ -90,7 +87,7 @@ describe('after hearing <phrase-key>', () => {
     ['a key that names no phrase', CLAUSE.replace('vey-names-price', 'vey-names-prize'), 'analysis.missing-phrase'],
     ['a sound without its article', CLAUSE.replace('vey-names-price', 'tolling'), 'analysis.hearing-needs-article'],
     ['a written actor', CLAUSE.replace('hearing', 'Orrin hearing'), 'analysis.hearing-actor'],
-    ['`on` in place of `after`', CLAUSE.replace('after hearing', 'on hearing').replace('end after', 'end on'), 'analysis.hearing-after-only'],
+    ['`on` in place of `after`', CLAUSE.replace('after hearing', 'on hearing'), 'analysis.hearing-after-only'],
   ])('refuses %s', (_name, clause, code) => {
     expect(errorsOf(story(clause))).toEqual([code]);
   });
@@ -136,7 +133,6 @@ define conversation the-bargain for Orrin
     make ${who} know the price
   conclusion:
     phrase vey-names-price
-end conversation
 `;
     expect(errorsOf(talk('Orrin'))).toEqual([]);
     expect(errorsOf(talk('Vey'))).toEqual(['analysis.know-not-character']);

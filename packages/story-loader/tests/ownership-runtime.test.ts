@@ -66,7 +66,6 @@ const MARCH_STORY = `story
 
 define trait ripenable
   states: green, ripe, rotten
-end trait
 
 create the Orchard
   a room
@@ -76,7 +75,6 @@ create the Orchard
 
   after the player entering
     change the plum to ripe
-  end after
 
 create the Barn
   a room
@@ -86,7 +84,6 @@ create the Barn
 
   after the player entering
     change the story to noon
-  end after
 
 create the plum
   a thing, singular, scenery
@@ -102,7 +99,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -162,7 +158,6 @@ create the Shore
 
   after the player entering
     change the tide to low
-  end after
 
 create the tide
   a thing, singular, scenery
@@ -178,7 +173,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -213,7 +207,6 @@ create the plum
 define sequence ripening
   at turn 2
     change the plum to ripe
-end sequence
 
 create Alex
   a person
@@ -224,7 +217,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -262,20 +254,15 @@ define trait jumpy
 
   on every turn
     phrase fidget
-  end on
-end trait
 
 define phrase snort
   The bull snorts.
-end phrase
 
 define phrase hoot
   The owl hoots.
-end phrase
 
 define phrase creak
   The rafters creak.
-end phrase
 
 create the Meadow
   a room
@@ -291,7 +278,6 @@ create the Barn
 
   on every turn
     phrase creak
-  end on
 
 create the bull
   a thing, singular, scenery
@@ -300,7 +286,6 @@ create the bull
 
   on every turn while one chance in 2
     phrase snort
-  end on
 
 create the owl
   a thing, singular, scenery
@@ -308,7 +293,6 @@ create the owl
 
   on every turn, once
     phrase hoot
-  end on
 
 create Alex
   a person
@@ -319,7 +303,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -412,12 +395,9 @@ define trait pokeable
     it must be calm: too-angry
     change it to angry
     phrase poked
-  end on
-end trait
 
 define phrase glow
   The lantern glows.
-end phrase
 
 create the Camp
   a room
@@ -436,7 +416,6 @@ create the lantern
 
   on every turn
     phrase glow when the lantern is bright
-  end on
 
 create Alex
   a person
@@ -447,7 +426,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -545,7 +523,6 @@ const GATE_STORY = `story
 
 define phrase gate-open
   The gate stands open.
-end phrase
 
 create the Yard
   a room
@@ -554,7 +531,6 @@ create the Yard
 
   on every turn
     phrase gate-open when the iron gate is open
-  end on
 
 create the iron gate
   a thing, singular, scenery
@@ -570,7 +546,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

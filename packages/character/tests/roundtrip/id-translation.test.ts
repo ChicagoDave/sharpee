@@ -13,7 +13,7 @@ import { applyCompiledCharacter, type AppliedCharacter } from '../../src/index.j
 
 const SOURCE =
   'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\n' +
-  'create Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+  'create Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create the Kitchen\n  a room\n\n  A kitchen.\n\n' +
   'create the kitchen knife\n  a thing, singular of kitchen knives\n  in the Kitchen\n\n  A knife.\n\n' +
   'create the Duke\n  a person\n\n  Him.\n\n' +
@@ -25,7 +25,6 @@ const SOURCE =
   '  honor before the Duke\n' +
   '  goal eliminate, critical\n' +
   '    seek the kitchen knife in the Kitchen\n' +
-  '  end goal\n' +
   '\n' +
   '  Her.\n';
 
@@ -74,7 +73,7 @@ describe('Phase 5 — IR→world id translation through the one seam', () => {
 
   it('a `say` step is lowered as one phrase or as its list, and `to the player` stays a role (ADR-421 D4)', () => {
     const step = (say: string) => {
-      const result = compile(SOURCE.replace('    seek the kitchen knife in the Kitchen\n', say) + '\ndefine phrase one\n  One.\nend phrase\n');
+      const result = compile(SOURCE.replace('    seek the kitchen knife in the Kitchen\n', say) + '\ndefine phrase one\n  One.\n');
       expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
       const maid = result.ir.entities.find((e) => e.id === 'maid')!;
       const npc = new WorldModel().createEntity('Maid', 'actor');
@@ -92,7 +91,7 @@ describe('Phase 5 — IR→world id translation through the one seam', () => {
 
   it('an `interrupts` line is lowered with its condition and its phrase (ADR-421 D3)', () => {
     const rules = (line: string) => {
-      const result = compile(SOURCE.replace('  goal ', `${line}\n  goal `) + '\ndefine phrase one\n  One.\nend phrase\n');
+      const result = compile(SOURCE.replace('  goal ', `${line}\n  goal `) + '\ndefine phrase one\n  One.\n');
       expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
       const maid = result.ir.entities.find((e) => e.id === 'maid')!;
       const npc = new WorldModel().createEntity('Maid', 'actor');

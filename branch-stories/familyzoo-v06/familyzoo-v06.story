@@ -152,7 +152,6 @@ create the zoo brochure aka brochure, pamphlet, leaflet
 
   on the player reading
     phrase brochure-text
-  end on
 
 create the zoo map aka map, folding map
   a thing, singular
@@ -203,8 +202,6 @@ define phrase brochure-text, verbatim
     Nocturnal Animals — Staff Area
 
   "Where every visit is a wild adventure!"
-end phrase
 
 before the game starts
   change the player to Alex
-end before

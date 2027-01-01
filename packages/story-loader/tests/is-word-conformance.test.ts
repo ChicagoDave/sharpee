@@ -88,7 +88,6 @@ create the vase
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('a trait adjective after `is` reads the composition', () => {

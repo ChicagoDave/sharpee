@@ -4,16 +4,12 @@ story
   story-version: 1.0.0
   on every turn while the player is in the Grounds and one chance in 9
     phrase grounds-sound
-  end on
   on every turn while the player is in the Public Houses and one chance in 9
     phrase houses-sound
-  end on
   on every turn while the player is in the Glasshouse Nine and one chance in 9
     phrase nine-sound
-  end on
   on every turn while the player is in the Science Wing and one chance in 9
     phrase wing-sound
-  end on
   authors:
     Claude
   description: A botanist is dead among the orchids, and the humidity chart says nobody came in.
@@ -41,57 +37,48 @@ create the Grounds
 
   after the player entering
     play ambient rain-on-gravel when client has sound
-  end after
 
 create the Public Houses
   a region
 
   after the player entering
     play ambient rain-on-glass when client has sound
-  end after
 
 create Glasshouse Nine
   a region
 
   after the player entering
     play ambient slow-dripping when client has sound
-  end after
 
 create the Science Wing
   a region
 
   after the player entering
     play ambient freezer-hum when client has sound
-  end after
 
 define sound mister-roar
   heard: The misters roar, and I am wet to the skin.
   heard from afar: Through the glass I can hear the misters running.
-end sound
 
 define phrase grounds-sound, cycling
   Rain ticks on the gravel.
 or
   The rain comes across the lawns in a long breath, and passes.
-end phrase
 
 define phrase houses-sound, cycling
   High overhead the rain runs down the glass.
 or
   A drop finds its way through the roof and lands on a broad leaf.
-end phrase
 
 define phrase nine-sound, cycling
   Something drips, counts four, and drips again.
 or
   Water ticks from pane to bench to floor.
-end phrase
 
 define phrase wing-sound, cycling
   Behind a wall, the seed freezer hums.
 or
   The seed freezer shudders, stops, and starts again.
-end phrase
 
 ## The grounds.
 
@@ -107,7 +94,6 @@ create the Gatehouse
     lose taken-at-six when the flower bed is daybreak
     change the flower bed to daybreak when the flower bed is small-hours
     change the flower bed to small-hours when the flower bed is night-blooming
-  end on
 
   My post: a desk, a dead kettle and a row of hooks. The garden gate is south, and I have locked it. The Avenue runs north into the dark.
 
@@ -187,7 +173,6 @@ create the Founder's Lodge
 
   after Lionel Carrow going
     phrase lionel-goes-out
-  end after
 
   A fire, two leather chairs and a wall of dead Carrows in gilt frames. The Avenue is east.
 
@@ -336,7 +321,6 @@ create the Vestibule
 
   after the player entering while the mister dial is sulphur
     phrase sulphur-warning
-  end after
 
   An airlock of wet glass, one stride long. The glass door to the orchids is north, a grey steel door is west, and the Night Garden is south.
 
@@ -357,11 +341,9 @@ create the Warm Aisle
 
   on every turn while the mister dial is gentle or the mister dial is full
     play sound mister-roar
-  end on
 
   after the player entering while the mister dial is sulphur
     kill the player sulphur-death
-  end after
 
   Heat, and a long slate bench under the glass. Four plants stand on it: a blue vanda, a moth orchid, a vanilla vine and a queen of the night. The Vestibule is south. North, past a curtain of plastic strips, the house is kept cool.
 
@@ -380,7 +362,6 @@ create the Cool Aisle
       phrase good-evening
     second time
       phrase no-greeting
-  end after
 
   Mountain orchids, small and dark, on tiers of cork. Dr Voss lies where I found her, on the wet tiles, with her coat buttoned. The warm end is south.
 
@@ -509,7 +490,6 @@ create the pressed sheet aka sheet, last sheet, blotting paper
     phrase sheet-hour when the player has examined the brass plate
     change the pressed sheet to timed when the player has examined the brass plate
     award read-the-hour when the pressed sheet is timed
-  end on
 
 ## The controller that runs the climate of Nine.
 
@@ -525,31 +505,24 @@ create the hour clock aka clock
 
   on the player setting
     the pressed sheet must be timed: which-hour
-  end on
 
   on the player setting to noon
     change the hour clock to noon
-  end on
 
   on the player setting to six
     change the hour clock to six
-  end on
 
   on the player setting to eight
     change the hour clock to eight
-  end on
 
   on the player setting to nine
     change the hour clock to nine
-  end on
 
   on the player setting to ten
     change the hour clock to ten
-  end on
 
   on the player setting to three
     change the hour clock to three
-  end on
 
 create the vents aka vent, louvres, lever, vent lever
   a thing, plural, scenery, openable, starts open
@@ -571,23 +544,18 @@ create the mister dial aka misters, mister, dial
 
   on the player setting to idle
     change the mister dial to idle
-  end on
 
   on the player setting to gentle
     change the mister dial to gentle
-  end on
 
   on the player setting to full
     change the mister dial to full
-  end on
 
   on the player setting to sulphur
     change the mister dial to sulphur
-  end on
 
   after the player setting to sulphur
     phrase sulphur-starts
-  end after
 
 create the green button aka button
   a thing, singular, scenery, pushable
@@ -600,7 +568,6 @@ create the green button aka button
     phrase needle-dips when not sunday-night
     phrase needle-holds when sunday-night
     award reran-the-night when sunday-night
-  end on
 
 create the chart aka needle, recorder, chart recorder, humidity chart
   a thing, singular, scenery
@@ -624,20 +591,16 @@ define machine the retrial
   state proved, terminal
     on enter
       change the chart to worthless
-    end on
-end machine
 
 ## The bench. Three of the four plants have never been moved.
 
 define trait potted
   on the player taking, pushing, pulling, turning
     refuse clean-ring
-  end on
 
   phrases en-US
     clean-ring:
       I ease the pot aside. Under it is a clean pale ring in the slate, the width of the pot and years old. I ease it back.
-end trait
 
 create the slate bench aka bench, slate
   a supporter, singular, scenery
@@ -678,14 +641,12 @@ create the queen of the night aka queen, night cactus, spent flower
 
   on the player taking
     refuse queen-heavy
-  end on
 
   on the player pushing, pulling, turning
     phrase queen-moved when the queen of the night is planted
     phrase queen-again when the queen of the night is shifted
     award found-the-place
     change the queen of the night to shifted
-  end on
 
 ## The log. Three names, oldest in the garden first.
 
@@ -761,7 +722,6 @@ create the dinner jacket aka cuff, sleeve
     change the dinner jacket to glowing
     award saw-the-pollen
     phrase cuff-glows
-  end on
 
 create the linen jacket
   a thing, singular, wearable
@@ -825,7 +785,6 @@ define sequence the-night
     change the flower bed to daybreak when the flower bed is small-hours
   at turn 300
     lose taken-at-six
-end sequence
 
 ## Naming the killer.
 
@@ -838,21 +797,16 @@ define action accusing
 define trait blameless
   on the player accusing
     lose wrong-name
-  end on
-end trait
 
 define trait guilty
   on the player accusing
     win nine-answered when case-complete
     phrase lionel-laughs when not case-complete
-  end on
-end trait
 
 define phrase lionel-laughs, stopping
   "On what grounds, Harker?" says Lionel, and he laughs, and the worst of it is that he waits politely for an answer. I do not have all of it yet.
 or
   "Still short of something, Harker?" says Lionel. I am.
-end phrase
 
 define action praising
   grammar
@@ -870,13 +824,10 @@ define trait proud
   on the player praising
     phrase lionel-preens
     change it to preening
-  end on
 
   on the player insulting
     phrase lionel-offended
     change it to affronted
-  end on
-end trait
 
 ## Dr Sato, cold until he sees the press.
 
@@ -895,13 +846,11 @@ create Dr Imre Sato aka sato, imre, dr sato
     phrase sato-thaws when Dr Imre Sato is guarded
     phrase sato-again when Dr Imre Sato is thawed
     change Dr Imre Sato to thawed
-  end on
 
   on the player showing the pressed sheet
     phrase sato-thaws when Dr Imre Sato is guarded
     phrase sato-again when Dr Imre Sato is thawed
     change Dr Imre Sato to thawed
-  end on
 
 define manner for Dr Imre Sato
   when Dr Imre Sato is guarded:
@@ -910,7 +859,6 @@ define manner for Dr Imre Sato
   when Dr Imre Sato is thawed:
     beat "He turns his chair to face me."
     beat "He almost smiles, and it goes."
-end manner
 
 define topics for Dr Imre Sato
   about "the light", "nine", "glasshouse nine", "sunday", "sunday night":
@@ -920,7 +868,6 @@ define topics for Dr Imre Sato
     phrase sato-on-voss when Dr Imre Sato is thawed
     phrase sato-rival when Dr Imre Sato is guarded
   about "lionel", "lionel carrow", "carrow": phrase sato-on-lionel
-end topics
 
 ## Bea, who goes round and round with her can.
 
@@ -937,11 +884,9 @@ create Bea Nolan aka bea
   after the player giving the flask
     change Bea Nolan to soothed
     phrase bea-drinks
-  end after
 
   on every turn while Bea Nolan is here and one chance in 3
     phrase bea-waters
-  end on
 
 define phrase bea-waters, cycling
   Bea tips her can over something that is already wet.
@@ -949,7 +894,6 @@ or
   Bea feels the soil, finds it sodden, and waters it.
 or
   Bea murmurs to a leaf, and waters it.
-end phrase
 
 define topics for Bea Nolan
   about "sunday", "sunday night", "misters", "vents", "nine", "glasshouse nine":
@@ -958,7 +902,6 @@ define topics for Bea Nolan
   about "dr voss", "voss", "ada", "ada voss":
     phrase bea-on-voss when Bea Nolan is soothed
     phrase bea-sorry when Bea Nolan is frightened
-end topics
 
 ## Lionel, who believes in his own name.
 
@@ -977,15 +920,12 @@ create Lionel Carrow aka lionel
   influence founders-weight, passive, room
     makes mood fearful
     phrase lionel-looms on witnessed
-  end influence
 
   on every turn while lodge-lit and one chance in 14
     change the story to lodge-empty
-  end on
 
   when Lionel Carrow moves
     change the story to lodge-lit when Lionel Carrow is in the Founder's Lodge
-  end when
 
   goal lean-on-priya, medium
     active when lodge-empty
@@ -995,7 +935,6 @@ create Lionel Carrow aka lionel
     act lionel-lingers
     act lionel-straightens
     move to the Founder's Lodge
-  end goal
 
 define mood fearful like anxious, but darker
 
@@ -1007,7 +946,6 @@ define topics for Lionel Carrow
   about "dr voss", "voss", "ada", "ada voss", "sunday", "sunday night":
     phrase lionel-on-voss when Lionel Carrow is not affronted
     phrase lionel-silent when Lionel Carrow is affronted
-end topics
 
 create the founder's key aka gilt key
   a thing, singular
@@ -1041,7 +979,6 @@ define exchange did-i-do-it for Priya, assertive
   on leaving:
     phrase priya-calls-after
     leave
-end exchange
 
 define topics for Priya
   about "log", "climate log", "password":
@@ -1054,32 +991,26 @@ define topics for Priya
     phrase priya-hushed when overheard
     phrase priya-promised when not overheard and Priya's pressings is at most 1
     phrase priya-breaks when not overheard and Priya's pressings is more than 1
-end topics
 
 define greetings for Priya
   first time: phrase priya-hello
   on return: phrase priya-nods
-end greetings
 
 define greetings for Lionel Carrow
   first time: phrase lionel-hello
   on return: phrase lionel-nods
-end greetings
 
 define greetings for Dr Imre Sato
   first time: phrase sato-hello
   on return: phrase sato-nods
-end greetings
 
 define greetings for Bea Nolan
   first time: phrase bea-hello
   on return: phrase bea-nods
-end greetings
 
 define greetings for Tamsin
   first time: phrase tamsin-hello
   on return: phrase tamsin-nods
-end greetings
 
 ## Tamsin, who only wants to go home.
 
@@ -1098,7 +1029,6 @@ define topics for Tamsin
     phrase tamsin-gave when not Tamsin has the flask
     move the flask to the player when Tamsin has the flask
   about "home", "going home": phrase tamsin-home
-end topics
 
 create the flask aka tea, thermos
   a thing, singular
@@ -1108,7 +1038,6 @@ create the flask aka tea, thermos
   on the player asking_for
     phrase tamsin-gives
     move the flask to the player
-  end on
 
 define phrases en-US
   gate-locked:
@@ -1263,8 +1192,6 @@ define phrases en-US
 
 before the game starts
   change the player to Harker
-end before
 
 override message going-too-dark
   It is pitch dark down here. The bulb has been dead since spring.
-end override

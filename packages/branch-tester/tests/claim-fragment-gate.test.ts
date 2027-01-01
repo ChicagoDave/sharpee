@@ -26,7 +26,7 @@ describe('the lock\'s own output is canonical', () => {
     expect(checkCanonicalFragment(fresh)).toEqual({ status: 'canonical' });
     const spliced = spliceClaimIntoFragment(fresh, SECOND);
     expect(checkCanonicalFragment(spliced)).toEqual({ status: 'canonical' });
-    const shared = `claims\n  needs rooms: the Folly\n  needs verbs: open\n\n${BLOCK}\n## a note between blocks\n\n${SECOND}end claims\n`;
+    const shared = `claims\n  needs rooms: the Folly\n  needs verbs: open\n\n${BLOCK}\n## a note between blocks\n\n${SECOND}`;
     expect(checkCanonicalFragment(shared)).toEqual({ status: 'canonical' });
     expect(checkCanonicalFragment('')).toEqual({ status: 'canonical' });
   });
@@ -42,31 +42,31 @@ describe('the lock\'s own output is canonical', () => {
 
 describe('departures are named by block and line', () => {
   it('needs out of order, twice, before the predicate, or empty', () => {
-    expect(problemsOf(`claims\n  claim x\n    the deed box is open\n    needs things: the deed box\n    needs rooms: the Folly\nend claims\n`))
+    expect(problemsOf(`claims\n  claim x\n    the deed box is open\n    needs things: the deed box\n    needs rooms: the Folly\n`))
       .toEqual(['claim x:5: `needs rooms` after `needs things`; the lock writes rooms, things, verbs']);
-    expect(problemsOf(`claims\n  claim x\n    the deed box is open\n    needs rooms: a\n    needs rooms: b\nend claims\n`))
+    expect(problemsOf(`claims\n  claim x\n    the deed box is open\n    needs rooms: a\n    needs rooms: b\n`))
       .toEqual(['claim x:5: `needs rooms` twice']);
-    expect(problemsOf(`claims\n  claim x\n    needs rooms: a\n    the deed box is open\nend claims\n`))
+    expect(problemsOf(`claims\n  claim x\n    needs rooms: a\n    the deed box is open\n`))
       .toEqual(['claim x:3: `needs rooms` before the predicate line']);
-    expect(problemsOf(`claims\n  claim x\n    the deed box is open\n    needs verbs:\nend claims\n`))
+    expect(problemsOf(`claims\n  claim x\n    the deed box is open\n    needs verbs:\n`))
       .toEqual(['claim x:4: `needs verbs` names nothing; the lock omits an empty list']);
   });
 
   it('blank lines between blocks: none, or two', () => {
-    expect(problemsOf(`claims\n${BLOCK}${SECOND}end claims\n`))
+    expect(problemsOf(`claims\n${BLOCK}${SECOND}`))
       .toEqual(['claim the deed box is open:7: the next block follows without a blank line']);
-    expect(problemsOf(`claims\n${BLOCK}\n\n${SECOND}end claims\n`))
+    expect(problemsOf(`claims\n${BLOCK}\n\n${SECOND}`))
       .toEqual(['claim the deed box leaves the Folly:9: 2 blank lines before the block; the lock writes exactly one']);
   });
 
-  it('indentation, tabs, trailing whitespace, a missing newline, a missing end', () => {
-    expect(problemsOf(`claims\n   claim x\n    the deed box is open\nend claims\n`))
+  it('indentation, tabs, trailing whitespace, a missing newline, a line that closes the block', () => {
+    expect(problemsOf(`claims\n   claim x\n    the deed box is open\n`))
       .toEqual(['the fragment:2: a line at 3 spaces outside any block: claim x', 'the fragment:3: a line at 4 spaces outside any block: the deed box is open']);
-    expect(problemsOf(`claims\n  claim x\n      the deed box is open\nend claims\n`))
+    expect(problemsOf(`claims\n  claim x\n      the deed box is open\n`))
       .toEqual(['claim x:3: a line at 6 spaces inside `claim x`; the lock indents the body by four', 'claim x:2: the block has no predicate line']);
-    expect(problemsOf(`claims\n\tclaim x\n    the deed box is open\nend claims\n`)[0]).toContain('a tab character');
-    expect(problemsOf(`claims\n  claim x \n    the deed box is open\nend claims\n`)[0]).toBe('the fragment:2: trailing whitespace');
-    expect(problemsOf(`claims\n${BLOCK}end claims`)).toEqual(['the fragment:7: the file does not end with a newline']);
-    expect(problemsOf(`claims\n${BLOCK}`)).toEqual(['the fragment:6: no `end claims` line']);
+    expect(problemsOf(`claims\n\tclaim x\n    the deed box is open\n`)[0]).toContain('a tab character');
+    expect(problemsOf(`claims\n  claim x \n    the deed box is open\n`)[0]).toBe('the fragment:2: trailing whitespace');
+    expect(problemsOf(`claims\n${BLOCK.trimEnd()}`)).toEqual(['the fragment:6: the file does not end with a newline']);
+    expect(problemsOf(`claims\n${BLOCK}\nend claims\n`)).toEqual(['the fragment:8: a line at 0 spaces outside any block: end claims']);
   });
 });

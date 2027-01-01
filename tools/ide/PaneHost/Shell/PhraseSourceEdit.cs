@@ -501,7 +501,7 @@ internal static class PhraseSourceEdit
             return PhraseEdit.Refused($"The text of {name} starts with a line that says only “or”, which a block reads as the start of the next text. Add another text to it in the source.");
 
         var nl = map.NewLine;
-        var block = $"define phrase {name}, cycling{nl}{Indented(first, Indent, nl)}{nl}or{nl}{Indented(lines, Indent, nl)}{nl}end phrase";
+        var block = $"define phrase {name}, cycling{nl}{Indented(first, Indent, nl)}{nl}or{nl}{Indented(lines, Indent, nl)}";
         var what = $"add a text to {name}";
 
         if (onlyEntry)

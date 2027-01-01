@@ -1,0 +1,64 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Tollhouse"
+        ]
+      },
+      "id": "tllopen1",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A squat stone house beside the road. The road runs on to the end of the valley, where the bridge is."
+        ]
+      },
+      "command": "look",
+      "id": "tlllook1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The bell hums under your hand."
+        ]
+      },
+      "command": "touch bell",
+      "id": "tllbell1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The bell rings once."
+        ]
+      },
+      "command": "touch bell",
+      "id": "tllbell2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The bell is still."
+        ]
+      },
+      "command": "touch bell",
+      "id": "tllbell3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The bell swings and comes to rest."
+        ]
+      },
+      "command": "push bell",
+      "id": "tllpush1",
+      "type": "turn"
+    }
+  ],
+  "id": "tllmain1"
+}

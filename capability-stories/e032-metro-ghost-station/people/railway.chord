@@ -14,12 +14,10 @@ create Ferhat aka driver
   goal say-hello, medium
     active when the player is in the Front Carriage
     say ferhat-hello to the player
-  end goal
 
 define initiative for Ferhat
   on silence, when Ferhat is hiding-it:
     phrase ferhat-fills-silence
-end initiative
 
 define topics for Ferhat
   about "stopping", "stop", "stopping the train", "stopping here":
@@ -34,7 +32,6 @@ define topics for Ferhat
     phrase ferhat-confesses when Ferhat is hiding-it and the player has seen the enamel sign
     phrase ferhat-excuse when Ferhat is hiding-it and not the player has seen the enamel sign
     change Ferhat to owned-up when the player has seen the enamel sign
-end topics
 
 create the controller
   a person
@@ -53,21 +50,18 @@ create the controller
   goal ask-for-it-in-writing, high
     active when the player is in the Control Room and not the player has seen the enamel sign
     say controller-greets to the player
-  end goal
 
   on the player showing the closure order
     phrase controller-reads-order when the story is running
     phrase controller-gives-way when the story is halted
     win back-on-the-map when the story is halted and the controller is unaware
     win back-on-the-map-without-her when the story is halted and the controller is told
-  end on
 
   after the player giving the closure order
     phrase controller-reads-order when the story is running
     phrase controller-gives-way when the story is halted
     win back-on-the-map when the story is halted and the controller is unaware
     win back-on-the-map-without-her when the story is halted and the controller is told
-  end after
 
 define topics for the controller
   about "vesper street", "the station", "the closed station", "the tape", "mile four":
@@ -79,7 +73,6 @@ define topics for the controller
   about "colette", "the woman":
     change the controller to told
     phrase controller-on-colette
-end topics
 
 create Nils Torrick aka Nils
   a person, proper
@@ -95,4 +88,3 @@ create Nils Torrick aka Nils
   goal tell-about-the-handle, medium
     active when the player is in the Control Room and the signal handle is clear
     say nils-on-handle to the player
-  end goal

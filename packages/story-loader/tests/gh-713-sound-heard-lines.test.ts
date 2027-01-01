@@ -26,12 +26,10 @@ const SOURCE = `story
 
 before the game starts
   change the player to Ringer
-end before
 
 define sound tolling
   heard: The bell tolls, close and enormous.
   heard from afar: A bell tolls somewhere above you.
-end sound
 
 define sound catch
 
@@ -55,7 +53,6 @@ create the bell rope aka rope
 
   after the player pulling
     play sound tolling
-  end after
 
 create the brass latch aka latch
   a thing, singular, scenery, pullable
@@ -66,11 +63,9 @@ create the brass latch aka latch
   after the player pulling
     play sound catch
     phrase latch-gives
-  end after
 
 define phrase latch-gives
   The latch gives with a small click.
-end phrase
 `;
 
 describe('a sound says what its declaration wrote (GH #713)', () => {

@@ -104,7 +104,6 @@ create the staff gate aka gate, metal gate, staff door
       The staff gate is set into the fence.
     phrase gate-status-open when the staff gate is open
       The staff gate is set into the fence, standing wide open.
-  end on
 
 create the welcome sign aka sign
   a thing, singular
@@ -221,7 +220,6 @@ create the aviary plaque aka information board
 
       SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is
       42.
-  end on
 
 create the warning sign aka warning, yellow sign
   a thing, singular
@@ -235,7 +233,6 @@ create the warning sign aka warning, yellow sign
       CAUTION: The Nocturnal Animals Exhibit is kept dark. Please use a
       flashlight. Do NOT use camera flash. (We don't talk about the
       Great Owl Incident of 2022.)
-  end on
 
 create the zoo brochure aka brochure, pamphlet, leaflet
   a thing, singular
@@ -246,7 +243,6 @@ create the zoo brochure aka brochure, pamphlet, leaflet
 
   on the player reading
     phrase brochure-text
-  end on
 
 create the zoo map aka map, folding map
   a thing, singular
@@ -310,7 +306,6 @@ define phrase brochure-text, verbatim
     Nocturnal Animals — Staff Area
 
   "Where every visit is a wild adventure!"
-end phrase
 
 define phrases en-US
   staff-gate-blocked:
@@ -325,4 +320,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

@@ -13,10 +13,8 @@ story
 
   on every turn while the player is in the Gates and one chance in 5
     phrase far-sharpening
-  end on
   on every turn while the player is in the Reeds and one chance in 4
     phrase wings-overhead
-  end on
 
 import "regions/words"
 import "regions/tomb"
@@ -62,7 +60,6 @@ create the heart
     phrase trial-four when the heart's burden is 4
     phrase trial-some when the heart's burden is more than 0 and the heart's burden is less than 4
     phrase trial-level when the heart's burden is 0
-  end after
 
   after the player putting the great scale
     phrase heart-level when the heart's burden is 0
@@ -70,7 +67,6 @@ create the heart
     phrase heart-hushed when heart-keeps-quiet
     change the great scale to hushed when heart-keeps-quiet
     lose heart-eaten when the heart's burden is more than 0 and not heart-keeps-quiet
-  end after
 
 define condition heart-keeps-quiet: the heart's burden is more than 0 and the scarab is in the great scale
 
@@ -93,4 +89,3 @@ create the rod of office aka rod, staff
 
 before the game starts
   change the player to Ankhu
-end before

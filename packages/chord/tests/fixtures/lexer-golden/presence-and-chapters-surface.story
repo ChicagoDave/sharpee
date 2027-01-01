@@ -26,7 +26,6 @@ define chapters
     begins when the player visits Commerce Street for the first time
   alarm - Chapter III: The Alarm
     begins when Tobias becomes alarmed
-end chapters
 
 create the Grounds
   a region
@@ -34,11 +33,9 @@ create the Grounds
 
   on every turn while one chance in 6 and before alarm
     phrase night-wind
-  end on
 
   after the player entering
     phrase cold-returns
-  end after
 
 create the Market Square
   a room
@@ -65,13 +62,11 @@ create the Alley
     move the wizard here
     set the Grounds's landing to Commerce Street
     change Tobias to alarmed
-  end after
 
 define timer waiting for the player
   pausing
   loitering
   interrupted one chance in 2
-end timer
 
 define timer search for the wandering mercenaries
   arriving
@@ -80,10 +75,8 @@ define timer search for the wandering mercenaries
     before they notice you!
   meanwhile, one chance in 5
     phrase merc-idle
-end timer
 
 define timer lunge for the wandering mercenaries
-end timer
 
 create the wandering mercenaries
   a person, plural of wandering mercenary
@@ -96,18 +89,15 @@ create the wandering mercenaries
     change the wandering mercenaries to approaching
     start lunge
     phrase merc-spotted
-  end when
 
   on every turn while search is lingering and during commerce
     phrase footsteps-behind
-  end on
 
   after the player talking
     stop search
     restart search
     reset search
     interrupt search
-  end after
 
 create Tobias aka the grocer, groundskeeper
   a person, proper
@@ -119,14 +109,12 @@ create Tobias aka the grocer, groundskeeper
 
   on the player talking during commerce
     refuse no-time-to-chat
-  end on
 
   phrase detail during market:
     The stallkeeper looks nervous and irritable.
 
   on every turn while the player's waiting has started and after market
     phrase tobias-mutters
-  end on
 
 create the wizard
   a person
@@ -140,7 +128,6 @@ create the wizard
     take the brass key
     go east
     say wizard-gloats
-  end goal
 
 create the brass key
   a thing, singular
@@ -158,7 +145,6 @@ create the pear
     phrase another-one
     phrase named-ware with ware = the pear
     move the player to a random adjacent room
-  end after
 
 create Alex
   a person
@@ -169,44 +155,33 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase night-wind
   A wind gets in under the stalls and lifts the awnings.
-end phrase
 
 define phrase cold-returns
   The cold finds you again the moment you are outside.
-end phrase
 
 define phrase merc-idle
   One of the mercenaries spits, thoughtfully.
-end phrase
 
 define phrase merc-spotted
   A shout, and two heads turn your way at once.
-end phrase
 
 define phrase footsteps-behind
   Footsteps, keeping pace with yours.
-end phrase
 
 define phrase no-time-to-chat
   Tobias waves you off without looking up.
-end phrase
 
 define phrase tobias-mutters
   Tobias mutters something about the price of everything.
-end phrase
 
 define phrase wizard-gloats
   "So," says the wizard, to nobody in particular.
-end phrase
 
 define phrase another-one
   No one notices you picking up another {bare item}.
-end phrase
 
 define phrase named-ware
   Another {bare ware}, then.
-end phrase

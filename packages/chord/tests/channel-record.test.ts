@@ -27,7 +27,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Hall
   a room
@@ -42,11 +41,9 @@ create the clock
 
   on every turn
     emit estate-clock with hour "evening" and chime "one" and extra "x"
-  end on
 
 define channel clock
 ${channelBody}
-end channel
 `;
 
 const errorCodes = (source: string) =>
@@ -70,7 +67,6 @@ describe('define channel `return record` (ADR-300 D10)', () => {
           '  return record from estate-clock',
           '    when hour',
           '    label "It is (hour)"',
-          '  end record',
         ].join('\n'),
       ),
     );
@@ -92,7 +88,6 @@ describe('define channel `return record` (ADR-300 D10)', () => {
           '  mode replace',
           '  return record from estate-clock',
           '    chimes list of chime',
-          '  end record',
         ].join('\n'),
       ),
     );
@@ -111,7 +106,6 @@ describe('define channel `return record` (ADR-300 D10)', () => {
           '  gated by status-bar',
           '  return record from estate-clock',
           '    when hour',
-          '  end record',
         ].join('\n'),
       ),
     );
@@ -130,7 +124,6 @@ describe('define channel `return record` (ADR-300 D10)', () => {
           '  return record from estate-clock',
           '    when hour',
           '    oops nosuchfield',
-          '  end record',
         ].join('\n'),
       ),
     );
@@ -143,7 +136,6 @@ describe('define channel `return record` (ADR-300 D10)', () => {
           '  mode replace',
           '  return record from estate-clock',
           '    oops nosuchfield',
-          '  end record',
         ].join('\n'),
       ),
     )).toContain('analysis.channel-return-field');
@@ -156,7 +148,6 @@ describe('define channel `return record` (ADR-300 D10)', () => {
           '  mode replace',
           '  return record from estate-clock',
           '    label "It is (nosuchfield)"',
-          '  end record',
         ].join('\n'),
       ),
     )).toContain('analysis.channel-return-field');
@@ -164,7 +155,7 @@ describe('define channel `return record` (ADR-300 D10)', () => {
 
   it('rejects a record with no members, naming the alternative', () => {
     const source = story(
-      ['  mode replace', '  return record from estate-clock', '  end record'].join('\n'),
+      ['  mode replace', '  return record from estate-clock'].join('\n'),
     );
     expect(errorCodes(source)).toContain('analysis.channel-record-empty');
     expect(errorText(source)).toMatch(/return the construct directly/);
@@ -178,7 +169,6 @@ describe('define channel `return record` (ADR-300 D10)', () => {
           '  return record from estate-clock',
           '    when hour',
           '    when chime',
-          '  end record',
         ].join('\n'),
       ),
     )).toContain('analysis.channel-record-duplicate');
@@ -190,17 +180,16 @@ describe('define channel `return record` (ADR-300 D10)', () => {
         '  mode replace',
         '  return record from estate-clock',
         '    inner record',
-        '  end record',
       ].join('\n'),
     );
     expect(errorCodes(source)).toContain('parse.channel-record-nested');
     expect(errorText(source)).toMatch(/records do not nest/);
   });
 
-  it('rejects an unclosed record block', () => {
-    expect(errorCodes(
-      story(['  mode replace', '  return record from estate-clock', '    when hour'].join('\n')),
-    )).toContain('parse.channel-record-end');
+  it('ends a record where its indent does, and rejects `end record`', () => {
+    const lines = ['  mode replace', '  return record from estate-clock', '    when hour'].join('\n');
+    expect(errorCodes(story(lines))).toEqual([]);
+    expect(errorCodes(story(`${lines}\n  end record`))).toEqual(['parse.removed-end-line']);
   });
 
   it('rejects trailing text after a member construct', () => {
@@ -210,7 +199,6 @@ describe('define channel `return record` (ADR-300 D10)', () => {
           '  mode replace',
           '  return record from estate-clock',
           '    when hour chime',
-          '  end record',
         ].join('\n'),
       ),
     )).toContain('parse.channel-record-member');

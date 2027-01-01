@@ -50,7 +50,6 @@ function storySource(extraLines: string[] = []): string {
     // declarations still land at top level.
     'before the game starts',
     '  change the player to Alex',
-    'end before',
     '',
   ].join('\n');
 }
@@ -185,7 +184,7 @@ describe('compose --json — piped stdout integrity (the real IDE transport)', (
           `  The ${a} ${b} stretches on, panelled and echoing, its far corners lost in shadow.`, '');
       }
     }
-    lines.push('create Alex', '  a person', '  playable', `  starts in the ${first[0]} ${second[0]}`, '', '  You.', '', 'before the game starts', '  change the player to Alex', 'end before', '');
+    lines.push('create Alex', '  a person', '  playable', `  starts in the ${first[0]} ${second[0]}`, '', '  You.', '', 'before the game starts', '  change the player to Alex', '');
 
     const sub = mkdtempSync(join(DIR, 'bigpipe-'));
     const file = join(sub, 'big.story');

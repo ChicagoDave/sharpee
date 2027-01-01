@@ -56,9 +56,6 @@ story
             move the desk drawer to the Collection Room
             award won-the-desk
             change the story to settled
-        end select
-    end select
-  end when
 
   score won-the-desk worth 10
 
@@ -70,7 +67,6 @@ define timer hammer
   meanwhile
     phrase going-once when hammer is once
     phrase going-twice when hammer is twice
-end timer
 
 define phrasebook pike-patter while Mr Lusk is calling-pike
   lot-called:
@@ -79,7 +75,6 @@ define phrasebook pike-patter while Mr Lusk is calling-pike
     "Two for the pike, going once, he'll not eat much—"
   going-twice:
     "Going twice, the pike, last chance to disappoint your wife—"
-end phrasebook
 
 define phrasebook bureau-patter while Mr Lusk is calling-bureau
   lot-called:
@@ -88,7 +83,6 @@ define phrasebook bureau-patter while Mr Lusk is calling-bureau
     "Twenty for the bureau, going once, it's a lot of walnut—"
   going-twice:
     "Going twice, the bureau, don't scratch your nose, madam, unless you mean it—"
-end phrasebook
 
 define phrasebook roll-top-patter while Mr Lusk is calling-roll-top
   lot-called:
@@ -97,7 +91,6 @@ define phrasebook roll-top-patter while Mr Lusk is calling-roll-top
     "Eighteen the roll-top, going once—"
   going-twice:
     "Going twice, the roll-top, going up, going down, sticking a bit—"
-end phrasebook
 
 define phrasebook forty-patter while Mr Lusk is calling-forty
   lot-called:
@@ -106,7 +99,6 @@ define phrasebook forty-patter while Mr Lusk is calling-forty
     "Lot forty, going once—"
   going-twice:
     "Lot forty, going twice, the hammer's up—"
-end phrasebook
 
 ## Bidding on lot forty goes three, four, five, and with Fenella six, seven, eight.
 
@@ -150,7 +142,6 @@ define action bidding
       phrase you-bid-seven when the plain desk's price is 7
       change the gavel to with-fenella when the plain desk's price is 7
       raise the plain desk's price by 1 when the plain desk's price is 7
-  end select
 
 define action sitting
   grammar
@@ -197,12 +188,9 @@ define trait for-sale
 
   on the player taking
     refuse when it is on-offer: pay-first
-  end on
 
   after the player buying
     change it to paid-for
-  end after
-end trait
 
 ## The four pieces with a wren under them.
 
@@ -215,8 +203,6 @@ define trait wren-marked
     phrase mark-found when it is unread
     change it to copied
     award found-the-wrens when no wren-to-find
-  end on
-end trait
 
 define condition copied-piece: it is a wren-marked and it is copied
 define condition wren-to-find: it is a wren-marked and it is unread
@@ -230,8 +216,6 @@ define trait decoy
     phrase fenella-asks when it is overlooked
     change it to noticed when it is overlooked
     stop Fenella Voss's stroll when it is noticed
-  end after
-end trait
 
 ## Her round of the rooms. She stands still while she waits for an answer.
 
@@ -260,14 +244,12 @@ define timer stroll for Fenella Voss
     Fenella Voss goes north when stroll is to-store or stroll is to-furniture
     Fenella Voss goes south when stroll is from-store or stroll is to-saleroom
     phrase fenella-wanders-in when Fenella Voss is here and not fenella-standing
-end timer
 
 define condition fenella-standing: Fenella Voss's stroll is looking-round or Fenella Voss's stroll is still-looking or Fenella Voss's stroll is among-clocks or Fenella Voss's stroll is looking-again or Fenella Voss's stroll is in-store or Fenella Voss's stroll is among-china or Fenella Voss's stroll is over-tea
 
 define sequence the viewing
   at turn 1
     start Fenella Voss's stroll
-end sequence
 
 ## The answer is heard by Fenella if the two of you are talking, and by the room if you are not.
 
@@ -275,25 +257,19 @@ define trait hears-your-answer
   on the player saying_no while Fenella Voss is here and any noticed-decoy
     each coveted-decoy
       change the match to overlooked
-    end each
     each noticed-decoy
       change the match to coveted
-    end each
     phrase fenella-hooked
     award bluffed
     restart Fenella Voss's stroll
-  end on
 
   on the player saying_yes while Fenella Voss is here and any noticed-decoy
     each noticed-decoy
       change the match to overlooked
-    end each
     phrase fenella-laughs
     restart Fenella Voss's stroll
-  end on
 
   score bluffed worth 6
-end trait
 
 ## Outside.
 
@@ -387,7 +363,6 @@ create the oak settle aka settle, cushion, bench
     phrase settle-coin when the oak settle is unsearched
     raise Nell Harker's coins by 1 when the oak settle is unsearched
     change the oak settle to emptied
-  end on
 
 create the Cloakroom
   a room
@@ -417,7 +392,6 @@ create the spectacles aka glasses, specs
     phrase dora-takes-spectacles
     change Dora Kemp to softened when Dora Kemp is guarded
     award returned-them
-  end on
 
 create the Office
   a room
@@ -438,7 +412,6 @@ create the bidding paddle aka paddle
 
   after the player buying
     phrase paddle-bought
-  end after
 
 create the catalogue aka catalog
   a thing, singular, for-sale, costs 1 coins, readable with text "37, PIKE. 38, WALNUT BUREAU, FURNITURE ROOM. 39, ROLL-TOP DESK, FURNITURE ROOM. 40, CLERK'S DESK, LONG STORE, BEHIND THE WARDROBE. ALL THREE DESKS FROM MR KEMP'S STUDY."
@@ -458,12 +431,10 @@ define topics for Miss Pruett
   about "paddle", "paddles", "bidding", "rules", "sale": phrase pruett-rules
   about "mr lusk", "lusk": phrase pruett-lusk
   about "lot forty", "desk", "desks": phrase pruett-desks
-end topics
 
 define greetings for Miss Pruett
   first time: phrase pruett-hello
   on return: phrase pruett-yes
-end greetings
 
 ## Upstairs.
 
@@ -529,7 +500,6 @@ create the Saleroom
 
   on the player going
     refuse when selling: keep-your-seat
-  end on
 
 create the rostrum
   a supporter, singular, scenery
@@ -602,7 +572,6 @@ create the bacon sandwich aka sandwich, bacon
     phrase alf-moves-wardrobe
     change the wardrobe to shifted
     award fed-alf
-  end on
 
 create the China Room
   a room
@@ -640,7 +609,6 @@ create the walnut bureau aka bureau, lot thirty-eight, lot 38
 
   on the player looking_under
     phrase bureau-under
-  end on
 
 create the roll-top desk aka roll-top, rolltop, lot thirty-nine, lot 39
   a thing, singular, scenery, decoy
@@ -650,7 +618,6 @@ create the roll-top desk aka roll-top, rolltop, lot thirty-nine, lot 39
 
   on the player looking_under
     phrase roll-top-under
-  end on
 
 create the card table
   a thing, singular, scenery
@@ -660,7 +627,6 @@ create the card table
 
   on the player looking_under
     phrase thistle-found
-  end on
 
 create the Rug Room
   a room
@@ -727,7 +693,6 @@ create the wardrobe aka mirror, mahogany
   on the player pulling, pushing
     refuse when the wardrobe is shifted: wardrobe-enough
     kill the player wardrobe-falls
-  end on
 
 create the plain desk aka ink stain, stain, desk, clerk's desk, lot forty, lot 40
   a thing, singular, scenery
@@ -740,14 +705,11 @@ create the plain desk aka ink stain, stain, desk, clerk's desk, lot forty, lot 4
 
   on the player examining
     refuse when the wardrobe is blocking: desk-behind-wardrobe
-  end on
 
   after the player examining while viewing and Fenella Voss is here
     each coveted-decoy
       change the match to overlooked
-    end each
     phrase fenella-wants-forty
-  end after
 
   on the player looking_under
     refuse when the wardrobe is blocking: desk-behind-wardrobe
@@ -755,7 +717,6 @@ create the plain desk aka ink stain, stain, desk, clerk's desk, lot forty, lot 4
     phrase desk-wren when Mr Pym is satisfied
     award knew-the-desk when Mr Pym is satisfied
     change the plain desk to proven when Mr Pym is satisfied
-  end on
 
 define condition wardrobe-in-the-way: the wardrobe is blocking
 
@@ -775,20 +736,17 @@ define topics for Alf
   about "supper", "sandwich", "bacon", "food": phrase alf-supper
   about "mr lusk", "lusk": phrase alf-lusk
   about "fenella", "fenella voss", "miss voss": phrase alf-fenella
-end topics
 
 define exchange a-favour for Alf
   answer "yes", "aye":
     phrase alf-hand-it-over when the player has the bacon sandwich
     phrase alf-cannot-smell-it when not the player has the bacon sandwich
   answer "no": phrase alf-shame
-end exchange
 
 define greetings for Alf
   first time: phrase alf-hello
   on return, again so soon: phrase alf-again
   on return: phrase alf-hello-back
-end greetings
 
 create the Porters' Room
   a room
@@ -880,20 +838,16 @@ create the desk drawer aka drawer, wide drawer
 
   on the player examining
     phrase drawer-short when the desk drawer is open
-  end on
 
   on the player searching
     phrase drawer-bare when the desk drawer is attached
-  end on
 
   on the player pulling
     refuse when the desk drawer is not open: drawer-will-not-come
-  end on
 
   after the player pulling
     move the back panel to the Collection Room
     phrase panel-seen
-  end after
 
 create the back panel aka panel
   a thing, singular, scenery
@@ -906,7 +860,6 @@ create the back panel aka panel
     change the back panel to sprung
     move the small drawer to the Collection Room
     phrase panel-springs
-  end on
 
 create the small drawer
   a container, singular, scenery
@@ -925,14 +878,12 @@ create the deed aka paper
     phrase dora-cold when Dora Kemp is not confessed
     award found-the-deed
     win freehold
-  end on
 
   on the player giving to Dora Kemp
     phrase dora-relieved when Dora Kemp is confessed
     phrase dora-cold when Dora Kemp is not confessed
     award found-the-deed
     win freehold
-  end on
 
 ## The people in the viewing rooms.
 
@@ -951,7 +902,6 @@ create Mr Lusk aka lusk, auctioneer
     active when viewing
     say lusk-on-chairs to the player
     say lusk-on-coughs to the player
-  end goal
 
 define topics for Mr Lusk
   about "lot forty", "lot 40", "desk", "desks":
@@ -963,13 +913,11 @@ define topics for Mr Lusk
   about "reuben kemp", "mr kemp", "kemp", "dora", "dora kemp":
     phrase lusk-on-kemp when viewing
     phrase lusk-busy when not viewing
-end topics
 
 define manner for Mr Lusk
   when viewing:
     beat "He straightens a chair with his foot without looking at it."
     beat "He looks at his watch, and then at you, as if comparing them."
-end manner
 
 create Major Tuffnell aka major, tuffnell
   a person, proper
@@ -982,12 +930,10 @@ create Major Tuffnell aka major, tuffnell
   goal explain-himself, medium
     active when viewing
     say major-explains to the player
-  end goal
 
 define topics for Major Tuffnell
   about "bidding", "sale", "lot forty", "desk": phrase major-on-bidding
   about "mr lusk", "lusk": phrase major-on-lusk
-end topics
 
 create Fenella Voss aka fenella, dealer
   a person, proper, cunning, very vain, hears-your-answer
@@ -1000,12 +946,10 @@ create Fenella Voss aka fenella, dealer
 
   when stroll expires
     restart stroll
-  end when
 
 define topics for Fenella Voss
   about "walnut bureau", "bureau", "lot thirty-eight", "lot 38", "roll-top desk", "roll-top", "lot thirty-nine", "lot 39", "desk", "desks", "lot forty", "lot 40": phrase fenella-doubts
   about "furniture", "sale": phrase fenella-on-furniture
-end topics
 
 create Mr Pym aka pym
   a person, proper
@@ -1022,7 +966,6 @@ define topics for Mr Pym
     phrase pym-names-wren when Mr Pym is satisfied
   about "desk", "desks", "lot forty":
     phrase pym-on-desks
-end topics
 
 create Dora Kemp aka dora
   a person, proper, honest, remorseful
@@ -1040,11 +983,9 @@ create Dora Kemp aka dora
   goal see-the-desk-go, high
     active when settled
     move to the Collection Room
-  end goal
 
   when Dora Kemp moves
     phrase dora-arrives when Dora Kemp is in the Collection Room and Dora Kemp is here
-  end when
 
 define condition dora-will-tell: Dora Kemp is not guarded or Dora Kemp's denials is at least 3
 
@@ -1056,18 +997,15 @@ define topics for Dora Kemp
     raise Dora Kemp's denials by 1
   about "father", "her father", "reuben", "reuben kemp", "mr kemp": phrase dora-on-father
   about "desk", "desks", "lot forty": phrase dora-on-desks
-end topics
 
 define manner for Dora Kemp
   when Dora Kemp is guarded:
     beat "She moves a cufflink a quarter of an inch, and moves it back."
     beat "She does not look at you while she says it."
-end manner
 
 define greetings for Dora Kemp
   first time: phrase dora-hello
   on return: phrase dora-again
-end greetings
 
 ## The player and what she carries.
 
@@ -1089,7 +1027,6 @@ create the purse aka coins, coin, money
 
   on the player examining
     phrase purse-count with count = Nell Harker's coins
-  end on
 
 create the notebook aka book of marks
   a thing, singular
@@ -1102,8 +1039,6 @@ create the notebook aka book of marks
     phrase notebook-heading when any copied-piece
     each copied-piece
       phrase notebook-line with piece = the match
-    end each
-  end on
 
   on the player showing to Mr Pym
     phrase pym-no-marks when no copied-piece
@@ -1111,7 +1046,6 @@ create the notebook aka book of marks
     phrase pym-names-wren when no wren-to-find
     award named-the-maker when no wren-to-find
     change Mr Pym to satisfied when no wren-to-find
-  end on
 
 create the letter
   a thing, singular, readable with text "MY DEAR HARKER, IT IS SIGNED AND IT IS IN THE DESK, IN THE DRAWER BEHIND THE DRAWER. NOBODY LOOKS THERE BUT ME. LOOK FOR THE BIRD. R. KEMP."
@@ -1330,4 +1264,3 @@ define phrases en-US
 
 before the game starts
   change the player to Nell Harker
-end before

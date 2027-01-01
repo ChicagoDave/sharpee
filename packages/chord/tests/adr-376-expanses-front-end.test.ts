@@ -33,7 +33,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const BELT = `
@@ -46,7 +45,6 @@ create the Belt aka belt, void
   landmarks
     the Mining Platform: 3, 3
     the Derelict: 14, 9
-  end landmarks
 `;
 
 const SKIFF = `
@@ -156,7 +154,6 @@ create the Western Ocean
   landmarks
     Port Royal: 40, 250
     the Azores: 610, 300
-  end landmarks
 
 create the Marigold
   a vehicle, singular, openable, transparent
@@ -200,11 +197,9 @@ create the cask of rum aka cask, rum
 
 define phrase ice-fields
   Ice.
-end phrase
 
 define phrase storm-wall
   Storm.
-end phrase
 `;
 
 const OCEAN_PLAYER = PLAYER.replace('starts in the Mining Platform', 'starts in Port Royal');
@@ -286,14 +281,14 @@ describe('the expanse\'s own diagnostics (D2, D8)', () => {
   });
 
   it('`while` on an edge is analysis.edge-while; an exit or a non-side blocked line is analysis.expanse-exit', () => {
-    expect(errorCodes(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  north is blocked while the skiff is under way: no-north\n'), SKIFF, LANDMARKS, '\ndefine phrase no-north\n  No.\nend phrase\n'))).toContain('analysis.edge-while');
+    expect(errorCodes(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  north is blocked while the skiff is under way: no-north\n'), SKIFF, LANDMARKS, '\ndefine phrase no-north\n  No.\n'))).toContain('analysis.edge-while');
     expect(errorCodes(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  up to the Derelict\n'), SKIFF, LANDMARKS))).toContain('analysis.expanse-exit');
-    expect(errorCodes(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  up is blocked: no-up\n'), SKIFF, LANDMARKS, '\ndefine phrase no-up\n  No.\nend phrase\n'))).toContain('analysis.expanse-exit');
+    expect(errorCodes(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  up is blocked: no-up\n'), SKIFF, LANDMARKS, '\ndefine phrase no-up\n  No.\n'))).toContain('analysis.expanse-exit');
   });
 
   it('`size:`, `drift:` or a `landmarks` block off an expanse name the owner', () => {
     expect(errorCodes(story(BELT, SKIFF, LANDMARKS.replace('  a room\n  seen from afar: a cluster', '  a room\n  size: 3 by 3\n  seen from afar: a cluster')))).toContain('analysis.expanse-line-owner');
-    expect(errorCodes(story(BELT, SKIFF, LANDMARKS.replace('  A platform.\n', '  A platform.\n\n  landmarks\n    the Derelict: 1, 1\n  end landmarks\n')))).toContain('analysis.landmarks-owner');
+    expect(errorCodes(story(BELT, SKIFF, LANDMARKS.replace('  A platform.\n', '  A platform.\n\n  landmarks\n    the Derelict: 1, 1\n')))).toContain('analysis.landmarks-owner');
   });
 
   it('a `drift:` line of another shape is parse.vehicle-line', () => {
@@ -387,7 +382,6 @@ create the console
 
   on the player pushing
 ${body}
-  end on
 `;
 
 describe('`start … heading` on an open vehicle (D3)', () => {
@@ -446,7 +440,7 @@ describe('the voyage reads (D7)', () => {
       '    phrase edge when the skiff is on the horizon',
       '    phrase close when the skiff is within 5 of the Derelict',
       '    phrase cell when the skiff is not within 2 of 14, 9',
-    ].join('\n')), '\ndefine phrase seen\n  Seen.\nend phrase\ndefine phrase near\n  Near.\nend phrase\ndefine phrase far\n  Far.\nend phrase\ndefine phrase edge\n  Edge.\nend phrase\ndefine phrase close\n  Close.\nend phrase\ndefine phrase cell\n  Cell.\nend phrase\n'));
+    ].join('\n')), '\ndefine phrase seen\n  Seen.\ndefine phrase near\n  Near.\ndefine phrase far\n  Far.\ndefine phrase edge\n  Edge.\ndefine phrase close\n  Close.\ndefine phrase cell\n  Cell.\n'));
     expect(findNodes(ir, 'in-sight')).toEqual([{ kind: 'in-sight', thing: { kind: 'entity', id: 'derelict' } }]);
     const bands = findNodes(ir, 'sight-band');
     expect(bands).toEqual([
@@ -464,9 +458,9 @@ describe('the voyage reads (D7)', () => {
 
   it('`is within` on a compass vehicle, a non-landmark point and a sight read without the use line are each refused', () => {
     const BOAT = '\ncreate the boat\n  a vehicle, singular\n  in the Derelict\n  movement: compass\n  carries: in\n  drive: control\n  pace: 1 turn\n\n  A boat.\n';
-    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, BOAT, console('    phrase x when the boat is within 3 of the Derelict'), '\ndefine phrase x\n  X.\nend phrase\n'))).toContain('analysis.vehicle-condition-not-for-movement');
-    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, console('    phrase x when the skiff is within 3 of the console'), '\ndefine phrase x\n  X.\nend phrase\n'))).toContain('analysis.not-a-destination');
-    const noUse = storyNoUse('\ncreate the Mining Platform\n  a room\n\n  A platform.\n\ncreate the rock\n  a thing, singular\n  in the Mining Platform\n\n  A rock.\n', console('    phrase x when the rock is in sight').replace('in the Derelict', 'in the Mining Platform'), '\ndefine phrase x\n  X.\nend phrase\n');
+    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, BOAT, console('    phrase x when the boat is within 3 of the Derelict'), '\ndefine phrase x\n  X.\n'))).toContain('analysis.vehicle-condition-not-for-movement');
+    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, console('    phrase x when the skiff is within 3 of the console'), '\ndefine phrase x\n  X.\n'))).toContain('analysis.not-a-destination');
+    const noUse = storyNoUse('\ncreate the Mining Platform\n  a room\n\n  A platform.\n\ncreate the rock\n  a thing, singular\n  in the Mining Platform\n\n  A rock.\n', console('    phrase x when the rock is in sight').replace('in the Derelict', 'in the Mining Platform'), '\ndefine phrase x\n  X.\n');
     expect(errorCodes(noUse)).toContain('analysis.expanses-needs-use');
   });
 
@@ -477,8 +471,8 @@ describe('the voyage reads (D7)', () => {
   });
 
   it('`when <thing> comes into sight` anchors a sequence step as the state `in sight`', () => {
-    const ir = compiled(story(BELT, SKIFF, LANDMARKS, '\ndefine phrase land-ho\n  Land ho.\nend phrase\n\ndefine sequence landfall\n  when the Derelict comes into sight\n    phrase land-ho\nend sequence\n'));
+    const ir = compiled(story(BELT, SKIFF, LANDMARKS, '\ndefine phrase land-ho\n  Land ho.\n\ndefine sequence landfall\n  when the Derelict comes into sight\n    phrase land-ho\n'));
     expect(ir.sequences[0].steps[0]).toMatchObject({ timing: 'becomes', anchor: { owner: 'derelict', state: 'in sight' } });
-    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ndefine phrase land-ho\n  Land ho.\nend phrase\n\ndefine sequence landfall\n  when the Derelict comes into view\n    phrase land-ho\nend sequence\n'))).toContain('parse.sequence-anchor');
+    expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ndefine phrase land-ho\n  Land ho.\n\ndefine sequence landfall\n  when the Derelict comes into view\n    phrase land-ho\n'))).toContain('parse.sequence-anchor');
   });
 });

@@ -28,13 +28,10 @@ const STORY = `story
 
 define timer bell for the player
   dusk
-end timer
 
 define trait prunable
   on the player pushing
     change it to fruiting
-  end on
-end trait
 
 create the Greenhouse
   a room
@@ -105,7 +102,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 let world: WorldModel;
@@ -418,7 +414,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
   let stoveWorld: WorldModel;
   const stoveById = (irId: string): IFEntity => {
@@ -501,7 +496,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
   let lampWorld: WorldModel;
   const lampById = (irId: string): IFEntity => {

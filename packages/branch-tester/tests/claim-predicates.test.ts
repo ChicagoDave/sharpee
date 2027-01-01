@@ -173,19 +173,15 @@ create the stopcock
 
   on the player turning
     phrase a
-  end on
 
   after the player turning, once
     phrase a
-  end after
 
   on every turn while the stopcock is here
     phrase a
-  end on
 
   on every turn, once
     phrase a
-  end on
 
 create Alex
   a person
@@ -196,7 +192,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `);
     expect(diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const byFired = clauseKeysByFiredOf(ir);

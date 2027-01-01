@@ -95,11 +95,9 @@ create the humming pipe
 
   on every turn
     phrase pipe-knock
-  end on
 
 define phrase pipe-knock
   The pipe knocks once.
-end phrase
 
 create Alex
   a person
@@ -107,7 +105,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `);
     const pipe = entity(ir, 'humming-pipe');
     expect(pipe.onClauses).toHaveLength(1);

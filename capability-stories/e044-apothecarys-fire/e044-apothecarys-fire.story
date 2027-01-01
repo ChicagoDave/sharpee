@@ -20,7 +20,6 @@ define trait reagent-bottle
 
   on the player taking
     refuse when Dr Roth is waiting: bottles-stay
-  end on
 
   on the player testing
     the tool must be a testing-tool: no-such-test
@@ -50,8 +49,6 @@ define trait reagent-bottle
         phrase silver-clear when the tool is a silver-solution
         phrase copper-dull when the tool is a copper-wire
         phrase splint-wet when the tool is a pine-splint
-    end select
-  end on
 
   on the player pouring
     refuse when Dr Roth is waiting: roth-not-yet
@@ -82,26 +79,17 @@ define trait reagent-bottle
       when water
         phrase wrong-acid
         change the flask to spoiled
-    end select
-  end on
 
   on the player tasting, smelling, drinking
     refuse never-taste
-  end on
-end trait
 
 define condition leave-given: Dr Roth is content-with-method
 
 define trait testing-tool
-end trait
 define trait litmus-paper
-end trait
 define trait silver-solution
-end trait
 define trait copper-wire
-end trait
 define trait pine-splint
-end trait
 
 define action testing
   grammar
@@ -127,11 +115,8 @@ define trait printed-label
     set the slate bench's wrong to 0
     each misplaced-label
       raise the slate bench's wrong by 1
-    end each
     phrase roth-counts with wrong = the slate bench's wrong when no loose-label and the slate bench's wrong is at least 1
     change Dr Roth to satisfied when the slate bench's wrong is 0
-  end after
-end trait
 
 define condition misplaced-label: it is a printed-label and it is not in its home
 define condition loose-label: it is a printed-label and it is not in the square bottle and it is not in the round bottle and it is not in the tall bottle and it is not in the ribbed bottle and it is not in the squat bottle
@@ -147,7 +132,6 @@ create the Laboratory
 
   after the player entering
     phrase roth-question-stands when Dr Roth is satisfied
-  end after
 
 define trait grain-weight
   data
@@ -167,8 +151,6 @@ define trait grain-weight
     phrase lies-level when it is counted and beam-is-level
     each sample-on-pan
       change the match to weighed when beam-is-level
-    end each
-  end after
 
   after the player taking
     lower the balance's load by 50 when its grains is 50 and it is counted
@@ -183,9 +165,6 @@ define trait grain-weight
     change it to racked
     each sample-on-pan
       change the match to weighed when beam-is-level
-    end each
-  end after
-end trait
 
 define trait sample
   states, reversible: uncut, loose, weighed
@@ -195,7 +174,6 @@ define trait sample
     phrase dips-right when it is in the left pan and weights-heavier
     phrase lies-level when it is in the left pan and beam-is-level
     change it to weighed when it is in the left pan and beam-is-level
-  end after
 
   on the player pouring
     it must be weighed: weigh-first
@@ -206,8 +184,6 @@ define trait sample
     set the flask's boil to 0
     move it offstage
     phrase filings-in
-  end on
-end trait
 
 define condition sample-on-pan: it is a sample and it is in the left pan
 define condition big-on-pan: the left pan holds the brass filings or the left pan holds the packet filings or the left pan holds the brown heap
@@ -232,8 +208,6 @@ define trait reaction-vessel
     change it to empty
     set the flask's film to 1
     phrase flask-emptied
-  end on
-end trait
 
 remove from action emptying
   empty the target
@@ -266,8 +240,6 @@ define trait precipitant
     change the brown powder to loose when the story is fair-minded
     phrase heap-falls when the story is deceived
     phrase powder-falls when the story is fair-minded
-  end on
-end trait
 
 define action filing
   grammar
@@ -283,8 +255,6 @@ define trait soft-metal
     change the brass filings to loose
     move the brass filings to the player
     phrase bar-filed
-  end on
-end trait
 
 ## The burner is worked by its cock, and the pressure in the pipe works it too.
 
@@ -294,13 +264,10 @@ define trait gas-cock
     refuse when it is roaring: no-higher
     phrase cock-opened
     emit cock-opened
-  end on
   on the player dimming
     refuse when it is out: already-out
     phrase cock-closed
     emit cock-closed
-  end on
-end trait
 
 define action brightening
   grammar
@@ -326,14 +293,12 @@ define machine flame
     on enter
       change the burner to out
       phrase flame-out when the player is in the Fume Room
-    end on
     when event cock-opened: low
   state low
     on enter
       change the gas pipe to steady
       change the burner to low
       phrase flame-low when the player is in the Fume Room
-    end on
     when gas-shut: out
     when event cock-opened: blue
     when event cock-closed: out
@@ -341,7 +306,6 @@ define machine flame
     on enter
       change the burner to blue
       phrase flame-blue when the player is in the Fume Room
-    end on
     when gas-shut: out
     when event cock-opened: roaring
     when event cock-closed: low
@@ -352,10 +316,8 @@ define machine flame
       change the gas pipe to steady
       change the burner to roaring
       phrase flame-roaring when the player is in the Fume Room
-    end on
     when gas-shut: out
     when event cock-closed: blue
-end machine
 
 ## Manners. What people make of them is their own affair.
 
@@ -393,8 +355,6 @@ define trait bottle-washer
         change Bertie to steady
       when steady
         change Bertie to bright
-    end select
-  end on
   on the player scolding
     phrase bertie-scolded
     select on Bertie's state
@@ -402,9 +362,6 @@ define trait bottle-washer
         change Bertie to steady
       when steady
         change Bertie to glum
-    end select
-  end on
-end trait
 
 ## The widow only moves him if you know what you are talking about, and
 ## a threat has to wear off first.
@@ -418,11 +375,8 @@ define trait mine-owner
   on the player threatening
     set Mr Quarles's offence to 1
     phrase quarles-stiffens
-  end on
   on the player flattering
     phrase quarles-flattered
-  end on
-end trait
 
 define trait fillable
   on the player filling
@@ -430,8 +384,6 @@ define trait fillable
     it must be drained: already-full
     change it to full
     phrase tea-poured
-  end on
-end trait
 
 define action filling
   grammar
@@ -657,8 +609,6 @@ create the burner aka flame, gas burner
         phrase burner-is-blue
       when roaring
         phrase burner-is-roaring
-    end select
-  end on
 
   on every turn while the burner is blue and one chance in 4
     phrase pressure-moves when the player is in the Fume Room
@@ -666,8 +616,6 @@ create the burner aka flame, gas burner
       change the gas pipe to climbing
     or
       change the gas pipe to sinking
-    end select
-  end on
 
 create the gas pipe aka pipe
   a thing, singular, scenery
@@ -731,8 +679,6 @@ create the hall clock aka clock, tall clock
         phrase clock-late
       when last
         phrase clock-last
-    end select
-  end on
 
 create Assay Street
   a room
@@ -783,7 +729,6 @@ create the share certificate aka certificate
 
   after the player examining, reading
     change the share certificate to studied
-  end after
 
 create the window
   a thing, singular, scenery
@@ -913,7 +858,6 @@ create the flask
     change the story to fair-minded when the flask's boil is at least 2
     change the flask to dissolved when the flask's simmer is at least 4
     change the flask to spoiled when the flask's boil is at least 2
-  end on
 
 create the Furnace Room
   a room
@@ -1015,7 +959,6 @@ create the gas meter aka meter, gas, pipes
 
   on the player switching_on
     phrase gas-hisses
-  end on
 
 create the red lever aka lever
   a thing, singular, scenery
@@ -1075,7 +1018,6 @@ define topics for the chemistry primer
   about "tests", "acids", "litmus": phrase primer-tests
   about "aqua regia", "gold", "metals": phrase primer-regia
   about "copperas": phrase primer-copperas
-end topics
 
 create the Staff Room
   a room
@@ -1125,7 +1067,6 @@ create the packet filings aka packet, paper packet
 
   after the player pouring
     change the story to deceived
-  end after
 
 create the brown powder
   a thing, singular, sample
@@ -1163,13 +1104,11 @@ create Bertie aka boy
   after the player giving the flask
     start washing
     phrase bertie-takes-flask
-  end after
 
   after the player giving the currant bun
     change Bertie to bright
     remove the currant bun
     phrase bertie-bun
-  end after
 
   when washing expires
     move the flask to the draining board
@@ -1177,7 +1116,6 @@ create Bertie aka boy
     set the flask's film to 0 when Bertie is bright
     phrase flask-back-clean when Bertie is bright
     phrase flask-back-filmed when Bertie is not bright
-  end when
 
   goal speak-first, medium
     active when the player is in the Scullery
@@ -1185,23 +1123,19 @@ create Bertie aka boy
       phrase bertie-speaks-cheerful when Bertie is bright
       phrase bertie-speaks-sulky when Bertie is glum
       phrase bertie-speaks-ordinary when Bertie is steady
-  end goal
 
   on every turn while the player is in the Scullery and one chance in 4
     phrase bertie-idles
-  end on
 
 define timer washing for Bertie
   scrubbing
   rinsing
-end timer
 
 define topics for Bertie
   about "labels", "bottles":
     phrase bertie-labels
   about "washing", "flask":
     phrase bertie-washing
-end topics
 
 create Mr Quarles aka Quarles, mine owner
   a person, proper, mine-owner, cunning, remorseful
@@ -1221,12 +1155,10 @@ create Mr Quarles aka Quarles, mine owner
     makes threat uneasy
     phrase quarles-helps on witnessed
     phrase quarles-resisted on resisted
-  end influence
 
   on the player asking_for the iron key
     refuse when Mr Quarles is smooth: quarles-no-key
     refuse quarles-key-given
-  end on
 
   after the player showing the share certificate
     change the share certificate to studied
@@ -1235,12 +1167,10 @@ create Mr Quarles aka Quarles, mine owner
     move the iron key to the player when widow-told
     change Mr Quarles to ashamed when widow-told
     set Mr Quarles's offence to 0 when widow-told-cold
-  end after
 
   goal see-it-through, medium
     active when proof-weighed
     move to the Hearing Room
-  end goal
 
 define topics for Mr Quarles
   about "widow pell", "the widow", "mrs pell", "hannah pell":
@@ -1257,7 +1187,6 @@ define topics for Mr Quarles
   about "key", "iron key", "strong room":
     phrase quarles-no-key when Mr Quarles is smooth
     phrase quarles-key-given when Mr Quarles is ashamed
-end topics
 
 define conversation quarles-helping for Mr Quarles, passive
   opens when the player is in the Front Hall
@@ -1266,7 +1195,6 @@ define conversation quarles-helping for Mr Quarles, passive
     then asks the-packet
   conclusion:
     phrase quarles-smiles
-end conversation
 
 define exchange the-packet for Mr Quarles
   answer "yes", "thank you", "please":
@@ -1277,7 +1205,6 @@ define exchange the-packet for Mr Quarles
     phrase quarles-refused
   on silence:
     phrase quarles-unanswered
-end exchange
 
 create Magistrate Finch aka Finch, magistrate
   a person, proper
@@ -1302,13 +1229,11 @@ create Magistrate Finch aka Finch, magistrate
   on every turn while Magistrate Finch is convinced
     win finch-judges when the story is fair-minded
     lose finch-fooled when the story is deceived
-  end on
 
   goal hear-the-case, high
     active when proof-weighed
     move to the Hearing Room
     say finch-ready to the player
-  end goal
 
   after the player giving the teacup
     change the teacup to drained
@@ -1317,7 +1242,6 @@ create Magistrate Finch aka Finch, magistrate
     change Magistrate Finch to eased
     change feeling toward Nora Vance to likes
     phrase finch-tea
-  end after
 
 define topics for Magistrate Finch
   about "the acid", "aqua regia", "chemistry", "the gold", "the test":
@@ -1331,14 +1255,12 @@ define topics for Magistrate Finch
     change Magistrate Finch to following when proof-weighed and Magistrate Finch is eased
   about "coach":
     phrase finch-coach
-end topics
 
 define exchange shall-i-go-on for Magistrate Finch, blocking
   answer "yes", "go on", "ready", "continue":
     phrase finch-nods
   on silence:
     phrase finch-waits
-end exchange
 
 define conversation tea-lesson for Magistrate Finch
   opens when Magistrate Finch is following
@@ -1351,7 +1273,6 @@ define conversation tea-lesson for Magistrate Finch
   conclusion:
     phrase finch-three
     change Magistrate Finch to convinced
-end conversation
 
 create Nora Vance
   a person, proper
@@ -1398,7 +1319,6 @@ create Dr Roth aka Selma, doctor, Selma Roth
   goal attend-the-hearing, high
     active when proof-weighed
     move to the Hearing Room
-  end goal
 
 define topics for Dr Roth
   about "bottles", "labels": phrase roth-on-bottles
@@ -1411,7 +1331,6 @@ define topics for Dr Roth
     phrase roth-asks-again
     then asks which-first
   about "quarles", "mr quarles", "mine": phrase roth-on-quarles
-end topics
 
 define conversation examination for Dr Roth, blocking
   opens when Dr Roth is satisfied
@@ -1420,7 +1339,6 @@ define conversation examination for Dr Roth, blocking
     then asks which-first
   conclusion:
     phrase roth-gives-leave when Dr Roth is content-with-method
-end conversation
 
 define exchange which-first for Dr Roth, blocking
   answer "salt", "spirits of salt":
@@ -1431,7 +1349,6 @@ define exchange which-first for Dr Roth, blocking
     then asks which-first
   on silence:
     phrase roth-waits
-end exchange
 
 define sequence the afternoon
   at turn 100
@@ -1445,7 +1362,6 @@ define sequence the afternoon
     phrase bell-three
   60 turns later
     lose coach-gone
-end sequence
 
 define phrase bertie-idles, randomly
   Bertie sings two lines of a hymn and forgets the third.
@@ -1455,31 +1371,26 @@ or
   Bertie looks out of the window at nothing.
 or
   Bertie holds a beaker up to the light, and puts it down again quickly.
-end phrase
 
 define phrase roth-on-bottles, stopping
   "Five bottles, five labels. Test, then label. I will not have a thing used in my laboratory that does not say what it is."
 or
   "You have had my rule. Litmus first, and it will save you half the work."
-end phrase
 
 define phrase roth-on-tests, stopping
   "Litmus for acid or alkali. Then silver, copper and a splint, and let the bottle tell you. Never the tongue."
 or
   "Any test, any bottle, as often as you like. The bottle does not tire of it."
-end phrase
 
 define phrase roth-on-acid, stopping
   "Aqua regia. Two acids, neither of which will touch gold alone. You will tell me which goes in first."
 or
   "I shall ask you again. Which acid goes in first?"
-end phrase
 
 define phrase roth-on-quarles, stopping
   "Mr Quarles is a helpful man. I have never trusted a sample that arrived with help."
 or
   "I have said what I think of Mr Quarles. Weigh something."
-end phrase
 
 define phrases en-US
   bell-one:
@@ -1743,4 +1654,3 @@ define phrases en-US
 
 before the game starts
   change the player to Nora Vance
-end before

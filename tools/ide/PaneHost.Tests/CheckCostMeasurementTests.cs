@@ -96,7 +96,7 @@ public sealed class CheckCostMeasurementTests : IDisposable
                 fragment.Append(
                     $"create crate {number}\n  a thing, singular\n  in the Hall\n\n" +
                     $"  A wooden crate, stencilled with the number {number} and tied with string.\n\n" +
-                    $"  after the player examining\n    phrase note-{number}\n  end after\n\n" +
+                    $"  after the player examining\n    phrase note-{number}\n\n" +
                     $"define phrases en-US\n  note-{number}:\n    Crate {number} smells of sawdust.\n\n");
             }
             File.WriteAllText(Path.Combine(folder, $"part{part:D2}.chord"), fragment.ToString());
@@ -104,7 +104,7 @@ public sealed class CheckCostMeasurementTests : IDisposable
         story.Append(
             "\ncreate the Hall\n  a room\n\n  A long hall stacked with crates.\n\n" +
             "create Alex\n  a person\n  playable\n  starts in the Hall\n\n  You.\n\n" +
-            "before the game starts\n  change the player to Alex\nend before\n");
+            "before the game starts\n  change the player to Alex\n");
         var path = Path.Combine(folder, "crates.story");
         File.WriteAllText(path, story.ToString());
         return path;

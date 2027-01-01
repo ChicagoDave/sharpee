@@ -24,8 +24,6 @@ define trait sealable
     change it to ajar
     emit unsealed
     phrase unsealed-empty when it is a container and it holds nothing
-  end on
-end trait
 
 define trait barrable
   data
@@ -37,8 +35,6 @@ define trait barrable
 
   on the player opening, before sealable
     refuse when its key is in the Break Room: barred
-  end on
-end trait
 
 define trait carrying-limit
   data
@@ -51,8 +47,6 @@ define trait carrying-limit
 
   on the player taking anything as the taker
     refuse when the taker holds the flimsy basket: hands-full
-  end on
-end trait
 
 remove from action sleeping
   nap
@@ -90,4 +84,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

@@ -55,7 +55,6 @@ const STORY = `story
 
   on every turn
     phrase tick
-  end on
 
 define trait jumpy
   phrases en-US
@@ -64,20 +63,15 @@ define trait jumpy
 
   on every turn
     phrase fidget
-  end on
-end trait
 
 define phrase tick
   The clock ticks.
-end phrase
 
 define phrase hoot
   The owl hoots.
-end phrase
 
 define phrase creak
   The rafters creak.
-end phrase
 
 create the Meadow
   a room
@@ -93,7 +87,6 @@ create the Barn
 
   on every turn
     phrase creak
-  end on
 
 create the bull
   a thing, singular, scenery
@@ -106,7 +99,6 @@ create the owl
 
   on every turn
     phrase hoot
-  end on
 
 create Alex
   a person
@@ -117,7 +109,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

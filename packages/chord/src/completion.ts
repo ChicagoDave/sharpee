@@ -141,7 +141,7 @@ export function complete(request: CompletionRequest): CompletionAnswer {
   const probed = text.slice(0, line.start + from) + probe + (closes ? '}' : '') + text.slice(line.start + to);
 
   const story = request.file === undefined ? probed : request.story;
-  const declared = `${story}${story.endsWith('\n') ? '' : '\n'}\ndefine phrase ${probe}\n  ${probe}\nend phrase\n`;
+  const declared = `${story}${story.endsWith('\n') ? '' : '\n'}\ndefine phrase ${probe}\n  ${probe}\n`;
   const given = request.file === undefined ? imports : { ...imports, [request.file]: probed };
   const { ir } = compile(declared, {
     importResolver: (path) => (Object.prototype.hasOwnProperty.call(given, path) ? given[path] : null),

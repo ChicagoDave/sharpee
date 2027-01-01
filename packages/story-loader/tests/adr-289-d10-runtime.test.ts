@@ -26,7 +26,6 @@ define condition hungry-one: it is hungry
 
 define trait feedable
   states: hungry, fed
-end trait
 
 create the Barn
   a room
@@ -42,7 +41,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the goat
   a thing, singular, feedable

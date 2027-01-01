@@ -83,7 +83,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('articles and determiners are split once by the English parser (ADR-385 D2)', () => {

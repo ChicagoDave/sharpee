@@ -8,11 +8,9 @@ story
 
   on every turn while the courier ship is at the Landing Pad, once
     phrase fold-ends-ceres
-  end on
 
   on every turn while the courier ship is at the Collar Vestibule, once
     phrase fold-ends-titan
-  end on
 
 ## The fold's end is narrated from the story: a clause on the ship would be
 ## sourced at the ship's own room, and the carrier aboard is in a room inside
@@ -20,7 +18,6 @@ story
 
 before the game starts
   change the player to Postman
-end before
 
 ## Room 1 — the depot, where the shift begins.
 
@@ -36,11 +33,9 @@ create the Sorting Room aka depot, sorting
 
   on the player jumping
     phrase depot-jump
-  end on
 
   on the player saying_yes, saying_no
     phrase depot-answer
-  end on
 
 create Postman
   a person
@@ -89,7 +84,6 @@ create the sample jar aka jar, customs jar
   after the player breaking
     change the sample jar to spilled
     phrase jar-spills
-  end after
 
 create the parcel twine aka twine, string
   a thing, singular
@@ -99,7 +93,6 @@ create the parcel twine aka twine, string
 
   on the player tying to the sorting machine
     phrase twine-on-machine
-  end on
 
 create the mail satchel aka satchel, bag
   a container, singular, wearable
@@ -110,7 +103,6 @@ create the mail satchel aka satchel, bag
 
   on the player giving
     refuse satchel-is-yours
-  end on
 
 create the route card aka card, route
   a thing, singular, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
@@ -120,16 +112,13 @@ create the route card aka card, route
 
   on the player giving, dropping
     refuse card-is-yours
-  end on
 
   on the player waving while the player is in the Landing Pad
     phrase quint-waved-at
-  end on
 
   after the player showing while the player is in the Landing Pad, once
     change the pad master to waved-through
     phrase quint-waved
-  end after
 
 create the returns bin aka bin, returns, return bin
   a container, singular, scenery
@@ -140,12 +129,10 @@ create the returns bin aka bin, returns, return bin
 
   after the player emptying
     phrase bin-emptied
-  end after
 
   on the player throwing the dead letter
     move the dead letter to the returns bin
     phrase letter-returned
-  end on
 
 create the canteen kiosk aka kiosk, canteen, vending kiosk
   a container, singular, scenery, unlisted
@@ -164,7 +151,6 @@ create the ration bar aka bar, ration
 
   after the player buying
     phrase kiosk-vends
-  end after
 
 create the flask of coffee aka flask, coffee, depot coffee
   a thing, singular of flasks of coffee, costs 4 credits
@@ -182,11 +168,9 @@ create the dead letter aka letter, envelope
   on the player burning
     remove the dead letter
     phrase letter-burned
-  end on
 
   on the player throwing at the sorting machine
     phrase machine-spits-letter
-  end on
 
 create the disposal torch aka torch, burner, disposal
   a thing, singular
@@ -204,7 +188,6 @@ create the mail trolley aka trolley, cart
 
   pushing
     between the Sorting Room and the Loading Dock
-  end pushing
 
 create the dock door aka door, loading door, dock
   a thing, singular, scenery
@@ -227,7 +210,6 @@ create the mail bundle aka bundle, mail, parcels, route mail
   after the player taking, once
     change the dock door to cleared
     phrase dock-clears
-  end after
 
 create the Loading Dock aka dock, loading bay, bay
   a room
@@ -242,7 +224,6 @@ create the Loading Dock aka dock, loading bay, bay
 
   after the player entering, once
     phrase dock-arrival
-  end after
 
 ## The Sparrow is one vehicle. Its rooms are aboard it, the ramp and the
 ## hatch each lead outside to wherever the ship is, and the fold drive sends
@@ -265,11 +246,9 @@ create the courier ship aka ship, courier, sparrow, ramp, skids
 
   on the player entering
     refuse when the courier ship is buttoned: ramp-up
-  end on
 
   on the player lowering, raising
     phrase ramp-is-the-robots
-  end on
 
 create the loader robot aka robot, loader, unit
   a person, listener, night-vision
@@ -281,21 +260,18 @@ create the loader robot aka robot, loader, unit
 
   on the player kissing
     phrase robot-kissed
-  end on
 
   after the player giving
     phrase robot-loads when the loader robot has the mail bundle and the courier ship is buttoned
     phrase robot-reloads when the loader robot has the mail bundle and the courier ship is boarding
     change the courier ship to boarding when the loader robot has the mail bundle and the courier ship is buttoned
     move the mail bundle to the Hold when the loader robot has the mail bundle
-  end after
 
   after hearing the depot-klaxon
     move the loader robot to the Cable Trench
     move the mail sack to the Loading Dock when the loader robot can see the mail sack
     move the loader robot to the Loading Dock
     phrase robot-fetches-sack
-  end after
 
 create the sodium lights aka lights, lamps, sodium lamps, girders
   a thing, singular, scenery
@@ -312,7 +288,6 @@ create the call button aka button, call, red button
 
   after the player pushing
     play sound depot-klaxon
-  end after
 
 create the floor grating aka grating, grate, trench
   a thing, singular, scenery
@@ -330,7 +305,6 @@ create the Cable Trench
       follow the cables
       crawl along the cables
     while the Cable Trench is not dark
-  end passage
 
   A trench under the dock floor, just deep enough to stand in, where
   power cables run in bundles along both walls. The grating is
@@ -377,7 +351,6 @@ create the mail crates aka crates, crate, stack
 
   on the player looking_under
     phrase crates-underneath
-  end on
 
 ## Room 3 — the robot loads the mail, and the ramp comes down.
 
@@ -395,7 +368,6 @@ create the Hold aka cargo hold, sparrow's hold, cargo bay
 
   after the player entering, once
     phrase hold-arrival
-  end after
 
 create the cargo netting aka netting, net, nets, webbing
   a thing, singular, scenery
@@ -422,7 +394,6 @@ create the space suit aka suit, eva suit, pressure suit
   after the player wearing, once
     change the cockpit hatch to free
     phrase preflight-complete
-  end after
 
 create the specimen jar aka jar, sample jar, glass jar
   a container, singular, openable, transparent
@@ -467,7 +438,6 @@ create the Cockpit aka flight deck, bridge, nose
 
   after the player entering, once
     phrase cockpit-arrival
-  end after
 
 create the flight couch aka couch, seat, pilot seat, chair, harness
   a thing, singular, enterable, scenery
@@ -492,16 +462,12 @@ create the guidance selector aka selector, guidance, destination selector, dial
         phrase selector-reads-titan
       when kepler
         phrase selector-reads-kepler
-    end select
-  end after
 
   on the player setting to kepler
     refuse selector-kepler-last
-  end on
 
   after the player setting
     phrase selector-clicks
-  end after
 
 create the card slot aka slot, reader, card reader
   a container, singular, scenery
@@ -528,17 +494,14 @@ create the fold drive aka drive, fold, fold switch, red switch, switch
   on the player switching_on
     the player must be in the flight couch: not-strapped-in
     refuse when the outer hatch is open: fold-hatch-open
-  end on
 
   after the player switching_on
     send the courier ship to the Landing Pad when the guidance selector is ceres
     send the courier ship to the Collar Vestibule when the guidance selector is titan
     phrase fold-begins
-  end after
 
   on the player switching_off
     refuse when the courier ship is under way: fold-no-abort
-  end on
 
 create the flight manual aka manual, handbook, pilot's handbook
   a thing, singular, readable with text "UPPS COURIER, SPARROW CLASS: PILOT'S HANDBOOK. Consult the index for the system you need."
@@ -582,13 +545,11 @@ create the outer hatch aka hatch, outer door, wheel, slab, window
 
   on the player opening
     refuse when the courier ship is at the Loading Dock: hatch-in-dock
-  end on
 
   after the player opening
     kill the player hatch-into-the-fold when the courier ship is under way
     phrase ceres-outside when the courier ship is at the Landing Pad
     phrase titan-outside when the courier ship is at the Collar Vestibule
-  end after
 
 create the pressure gauge aka gauge, dial
   a thing, singular, scenery
@@ -601,7 +562,6 @@ define topics for the flight manual
   about "the fold", "the fold drive", "folding": phrase manual-fold
   about "the airlock", "the outer hatch", "the hatch": phrase manual-airlock
   about "the selector", "guidance": phrase manual-selector
-end topics
 
 ## Room 6 — Ceres, and the first of Vance's hands.
 
@@ -616,15 +576,12 @@ create the Landing Pad aka pad, pad 14, pad fourteen, ceres, cement
 
   after the player entering, once
     phrase pad-arrival
-  end after
 
   on the player saying_yes while the pad master is unconvinced
     phrase quint-takes-yes-as-the-card
-  end on
 
   on the player saying_no, saying_sorry while the pad master is unconvinced
     phrase quint-shrugs
-  end on
 
 ## Quint has no conversation block yet, so an answer on the pad is an answer
 ## to nobody and the room hears it (the two clauses above). When her thread
@@ -642,13 +599,11 @@ create the pad master aka quint, dolores, master, dolores quint, pad master quin
 
   after the player giving
     lose parcel-signed-away when the pad master has the mail bundle
-  end after
 
   on the player asking_for the tram token
     refuse when the pad master is unconvinced: quint-no-token
     move the tram token to the player
     phrase quint-hands-token
-  end on
 
 create the tram token aka token, brass token, fare token
   a thing, singular
@@ -660,7 +615,6 @@ define topics for the pad master
   about "the parcel", "the bundle", "the mail": phrase quint-parcel
   about "vance", "mr vance", "aurelio vance": phrase quint-vance
   about "the dome", "piazzi town", "the tram": phrase quint-dome
-end topics
 
 create the tram line aka tram, line, rails, track, rail
   a thing, singular, scenery
@@ -688,7 +642,6 @@ create the tram car aka car, open car, tram's car
 
   on the player entering
     refuse when the pad master is unconvinced: quint-blocks
-  end on
 
 create the brake lever aka brake, lever
   a thing, singular, pushable
@@ -699,11 +652,9 @@ create the brake lever aka brake, lever
   on the player pushing
     start the tram car when the tram car is not under way
     phrase brake-released
-  end on
 
 define phrase brake-released
   The brake comes off with a clank and the car takes up the slack.
-end phrase
 
 create the Piazzi Platform aka platform, piazzi, dome
   a room
@@ -727,7 +678,6 @@ create the Collar Vestibule aka vestibule, collar, docking collar
 
   after the player entering, once
     phrase collar-arrival
-  end after
 
 create the Shuttle Gate aka gate, shuttle gate, departure gate
   a room
@@ -754,7 +704,6 @@ create the drop shuttle aka shuttle, drop shuttle, capsule
 
   after the player exiting
     phrase kraken-arrival when the drop shuttle is at the Kraken Landing
-  end after
 
 create the drop lever aka lever, drop, handle
   a thing, singular, pushable, scenery
@@ -768,13 +717,11 @@ create the drop lever aka lever, drop, handle
     phrase shuttle-drops when the drop shuttle is at the Shuttle Gate
     phrase shuttle-rises when the drop shuttle is at the Kraken Landing
     start the drop shuttle
-  end on
 
 define sequence the drop
   when the drop shuttle becomes under way
   2 turns later
     phrase shuttle-window
-end sequence
 
 create the Kraken Landing aka landing, kraken landing, pad
   a room
@@ -787,327 +734,265 @@ create the Kraken Landing aka landing, kraken landing, pad
 define phrase collar-arrival
   The collar's inner door rolls aside on an airlock bigger than the
   Sparrow's whole hold, and a voice from nowhere says ARRIVAL LOGGED.
-end phrase
 
 define phrase shuttle-drops
   The lever goes over with a thunk you feel in your spine. The cradle
   lets go, the window fills with orange, and the station is gone.
-end phrase
 
 define phrase shuttle-rises
   The lever goes over, the cradle lets go, and the shore drops away
   under the window into its own orange weather.
-end phrase
 
 define phrase shuttle-already-dropping
   The lever is already over. The shuttle goes where the track goes.
-end phrase
 
 define phrase shuttle-window
   Through the window the haze thins for a moment: a black sea with a
   slow swell on it, a line of boardwalk, a single light turning at
   the end of it. Then the orange closes over again.
-end phrase
 
 define phrase kraken-arrival
   Your boots come down on the landing stage. Out on the shore, a
   lighthouse turns its beam through the murk, once, and goes on
   turning.
-end phrase
 
 define phrase depot-jump
   The sorting machine pauses mid-chuckle, then goes on without you.
-end phrase
 
 define phrase depot-answer
   The sorting machine takes that as addressed to it, and files it.
-end phrase
 
 define phrase crates-underneath
   Dust, a bent staple, and the floor.
-end phrase
 
 define phrase robot-kissed
   The loader's status light goes red, then amber again. It has filed
   a report.
-end phrase
 
 define phrase letter-burned
   The dead letter goes up in a flat orange sheet and is gone before
   the smell reaches you. Nobody will miss it.
-end phrase
 
 define phrase ramp-is-the-robots
   The ramp is the loader's to work, and the loader does not take
   requests from carriers.
-end phrase
 
 define phrase selector-kepler-last
   Kepler Station is the last stop on Route 7. The card says Ceres
   first.
-end phrase
 
 define phrase selector-reads-ceres
   The pointer rests on CERES.
-end phrase
 
 define phrase selector-reads-titan
   The pointer rests on TITAN.
-end phrase
 
 define phrase selector-reads-kepler
   The pointer rests on KEPLER.
-end phrase
 
 define phrase selector-clicks
   The selector clicks home and the console takes a moment to agree.
-end phrase
 
 define phrase bin-emptied
   The sorting machine stops chuckling for a moment, as if it had
   been counting on that one.
-end phrase
 
 define phrase quint-takes-yes-as-the-card
   "Yes what? Yes you have a route card?" She holds out her hand.
-end phrase
 
 define phrase quint-shrugs
   Quint shrugs. "Nobody asked you anything."
-end phrase
 
 define phrase quint-waved-at
   Quint does not wave back. The clipboard stays where it is.
-end phrase
 
 define phrase dock-sealed
   The loading dock door stays shut until your shift is cleared to
   launch.
-end phrase
 
 define phrase dock-clears
   The sorting machine gives a satisfied clunk. On the east wall, the
   panel beside the dock door flips from red to green, and the door
   rolls up into the ceiling.
-end phrase
 
 define phrase dock-arrival
   Your boots ring on the deck plates. Somewhere above, a fan the size
   of a house turns over once and stops.
-end phrase
 
 define phrase ramp-up
   The Sparrow's ramp stays up. The loader robot's amber light blinks
   at you, patient as a clock.
-end phrase
 
 define phrase satchel-is-yours
   The satchel stays on your shoulder. A carrier without a satchel is
   just somebody in grey.
-end phrase
 
 define phrase card-is-yours
   The route card is the one thing on this dock that is yours to keep.
-end phrase
 
 define phrase robot-loads
   The loader robot unfolds its arms, takes the bundle as gently as an
   egg, and rolls to the Sparrow. The ramp comes down with a hiss of
   hydraulics, and the robot trundles up it and back out, empty. Its
   brow light turns green.
-end phrase
 
 define phrase hold-arrival
   The air in here smells of hot plastic and old coffee. Somewhere
   forward, a system you cannot name ticks over.
-end phrase
 
 define phrase hatch-latched
   The cockpit hatch is dogged shut, and the placard says why.
-end phrase
 
 define phrase preflight-complete
   The suit seals at the neck with a click you feel in your teeth. Up
   the ladder, four latches knock back one after another, and the
   placard flips over: PRE-FLIGHT COMPLETE.
-end phrase
 
 define phrase cockpit-arrival
   Your helmet brushes the overhead. Somebody has taped a photograph
   of a dog to the edge of the console.
-end phrase
 
 define phrase not-strapped-in
   The Sparrow will not fold with its pilot standing up. Get in the
   couch.
-end phrase
 
 define phrase fold-begins
   You flip up the red cover and throw the switch. The console lights
   from left to right, the hull hums up through the couch into your
   spine, and outside the viewport the hangar folds away like a
   letter.
-end phrase
 
 define phrase fold-no-abort
   Once the fold drive is lit there is no switching it off. The
   Sparrow goes where the mail goes.
-end phrase
 
 define phrase hatch-in-dock
   The outer hatch stays shut while the Sparrow sits in the dock. Mail
   goes out by the ramp here, not the lock.
-end phrase
 
 define phrase hatch-into-the-fold
   You spin the wheel. The gauge was right: there is nothing out there,
   not even vacuum, and the fold takes the hatch, the airlock and the
   carrier in it as neatly as a letter slid into a slot. Route 7 will
   be reassigned.
-end phrase
 
 define phrase fold-ends-ceres
   The hum drops out of the hull all at once. Through the nearest port,
   grey rock swings up and stops: Ceres, close enough to read the
   painted numbers on its landing pads. The Sparrow settles with a
   thump you feel in your boots.
-end phrase
 
 define phrase fold-ends-titan
   The hum drops out of the hull all at once. Through the nearest port,
   orange haze fills the glass from edge to edge, and a ring of lights
   slides across it: Huygens Orbital, with Titan underneath it like a
   lamp under a cloth. Something clamps onto the hull with a clang.
-end phrase
 
 define phrase fold-hatch-open
   The fold drive will not light with the outer hatch standing open.
   The console is quite firm about it.
-end phrase
 
 define phrase titan-outside
   The hatch swings out into a docking collar, a ribbed steel throat
   with CUSTOMS stencilled around it in four languages. The air that
   comes in smells of cold rubber.
-end phrase
 
 define phrase ceres-outside
   The hatch swings out onto a landing pad the colour of old cement,
   numbered 14 in paint that has been touched up by hand. A tram line
   runs away toward a dome, and the sky is black at noon.
-end phrase
 
 define phrase hatch-shut
   The outer hatch is shut. Nobody walks through a shut hatch without
   opening it first.
-end phrase
 
 define phrase pad-arrival
   Your boots come down in a sixth of the weight they left the depot
   with, and the dust takes a long time to settle. A woman in a patched
   suit is already walking toward you from the tram.
-end phrase
 
 define phrase quint-blocks
   The pad master steps into the gap between you and the tram car.
   "Nobody rides north off my pad until I've signed for what's come
   in." She holds out a gloved hand.
-end phrase
 
 define phrase quint-parcel
   "Everything that lands on 14 gets signed for by me. That's the
   rule." She taps the clipboard. "Hand it over, and you can be gone
   before the dust settles."
-end phrase
 
 define phrase quint-vance
   She goes very still. "Mr Vance owns the pads, the tram and the air
   you're breathing, carrier, and he doesn't take mail. I don't know
   any Vance." The clipboard goes behind her back.
-end phrase
 
 define phrase quint-dome
   "Piazzi Town. Four thousand people under one roof, and a tram that
   runs when I say." She looks at the tram car. "It isn't saying."
-end phrase
 
 define phrase quint-waved
   She reads the route card twice, and her mouth gets smaller each
   time. "Route 7. Addressee delivery, no proxy signature." She hands
   it back and steps out of the gap. "Tram's that way. Mind the
   brake."
-end phrase
 
 define phrase parcel-signed-away
   Quint signs the clipboard with a flourish, "D. Quint for the
   addressee", tucks the bundle under one arm and climbs into the
   tram car. The brake comes off. By the time the dust settles she
   is a dot under the dome, and Route 7 has nothing left to deliver.
-end phrase
 
 define phrase robot-reloads
   The loader robot takes the bundle without ceremony this time and
   trundles it up the ramp again. Its brow light stays green.
-end phrase
 
 define phrase ramp-sealed
   The ramp has been sealed since the fold. Whatever is on the other
   side of it now, it is not the depot.
-end phrase
 
 define phrase letter-returned
   The dead letter skims across the floor and drops into the returns
   bin as if it knew the way. Undeliverables always find their way
   back.
-end phrase
 
 define phrase machine-spits-letter
   The sorting machine snatches the letter out of the air, reads the
   address, finds no world by that name, and spits it back onto the
   floor.
-end phrase
 
 define phrase kiosk-vends
   The kiosk counts your credits twice, grudgingly, and lets go of
   what you paid for.
-end phrase
 
 define phrase manual-fold
   FOLD DRIVE, p. 41: "The drive will not engage without a seated,
   harnessed pilot. Once engaged, the fold cannot be aborted. Do not
   open any hatch while folding."
-end phrase
 
 define phrase manual-airlock
   PORT AIRLOCK, p. 58: "Check the gauge. Then the window. Then the
   wheel. A gauge reading of nothing means you are still in the fold."
-end phrase
 
 define phrase manual-selector
   GUIDANCE SELECTOR, p. 12: "The selector holds one destination. Set
   it to the first stop on the route card before engaging the drive."
-end phrase
 
 define phrase quint-no-token
   "Tokens are for people I've signed off." Quint taps the clipboard.
   "You're not signed off."
-end phrase
 
 define phrase quint-hands-token
   Quint fishes a brass token out of a patch pocket and flicks it to
   you. "One fare. Don't make me regret it."
-end phrase
 
 
 define phrase jar-spills
   Titan sand hisses out across the depot floor, orange and finer than
   flour. Somebody in customs is going to want a form.
-end phrase
 
 define phrase twine-on-machine
   The sorting machine stops chuckling long enough to register that it
   has been tied to something, then decides it has not.
-end phrase
 
 define sound depot-klaxon
 
@@ -1115,4 +1000,3 @@ define phrase robot-fetches-sack
   The loader robot rolls to the grating, drops into the trench without
   slowing, and comes back up a moment later with a mail sack hooked on
   one arm. It sets the sack down beside you and resumes waiting.
-end phrase

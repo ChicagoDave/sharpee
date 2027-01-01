@@ -37,7 +37,6 @@ create the machine
     change the machine to humming
     phrase machine-hums
       The machine shudders into a low hum.
-  end on
 
 create Alex
   a person
@@ -48,12 +47,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase note, cycling while the brass bell is here
   and a brass bell gleams on a shelf
-end phrase
 
 define phrase hum, cycling while the machine is humming
   and the air vibrates faintly
-end phrase

@@ -386,7 +386,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 // A credit line is plain text (David, 2026-12-16; ADR-414 D1): the compiler

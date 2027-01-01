@@ -42,7 +42,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 const textOf = (b: ITextBlock): string =>

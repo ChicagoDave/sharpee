@@ -9,7 +9,6 @@ override; `one chance in N` rolls dice.
     phrase cat-glare when the cat is alert and not one chance in 4
     phrase cat-purr when (the cat is alert and one chance in 4) or the cat wears the ribbon
     change the cat to alert when the cat is dozing
-  end on
 ```
 
 The predicates test what an author would point at:
@@ -20,7 +19,6 @@ The predicates test what an author would point at:
     phrase barrow-visible when the player can see the barrow
     phrase barrow-in-gate when the barrow is in the Orchard Gate
     phrase barrow-is-thing when the barrow is a container
-  end on
 ```
 
 In full: `is a`/`is an` tests kind or trait, `is in` tests location,
@@ -75,7 +73,6 @@ define condition vine-tomato: it is a tomato and it is not in the harvest basket
   on the player examining
     phrase basket-empty when no gathered-tomato
     phrase basket-laden when any gathered-tomato
-  end on
 ```
 
 Quantifiers demand an open condition; `any` over a closed one (no free

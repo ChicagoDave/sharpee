@@ -41,7 +41,6 @@ create the necklace
 
   on the player taking while the monkey has the necklace
     refuse monkey-guards-necklace
-  end on
 
 create the peanut
   a thing, singular
@@ -50,7 +49,6 @@ create the peanut
 
 define phrase monkey-guards-necklace
   The monkey screeches and holds the necklace out of reach.
-end phrase
 
 define action kicking
   grammar
@@ -60,17 +58,13 @@ define action kicking
 
 define phrase kick-self
   Not so hard really, was it?
-end phrase
 
 define phrase kicked
   You kick it.
-end phrase
 
 define trait kick-yourself
   on the player kicking
     refuse kick-self
-  end on
-end trait
 
 create Jack
   a person
@@ -82,7 +76,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #313: NPC-carried items are in scope', () => {

@@ -50,7 +50,6 @@ export function checkCanonicalFragment(text: string): FragmentCanonicalCheck {
   if (lines[lines.length - 1] === '') lines.pop();
 
   let inClaims = false;
-  let seenEnd = false;
   let blockHead: string | undefined;
   let blockLine = 0;
   let predicateSeen = false;
@@ -87,13 +86,11 @@ export function checkCanonicalFragment(text: string): FragmentCanonicalCheck {
       blankSinceLastBlock = 0;
       continue;
     }
-    if (seenEnd) { file(line, 'text after `end claims`'); continue; }
     if (!inClaims) {
       if (trimmed === 'claims' && raw === 'claims') { inClaims = true; continue; }
       file(line, 'expected `claims` (or a `##` comment) before the first block');
       continue;
     }
-    if (raw === 'end claims') { closeBlock(); seenEnd = true; continue; }
     const indent = raw.length - raw.trimStart().length;
     if (indent === 2) {
       const head = /^(claim|never) (.+)$/.exec(trimmed);
@@ -134,7 +131,6 @@ export function checkCanonicalFragment(text: string): FragmentCanonicalCheck {
     else problems.push({ where: blockHead, line, message: `a line at ${indent} spaces inside \`${blockHead}\`; the lock indents the body by four` });
   }
   if (blockHead !== undefined) closeBlock();
-  if (inClaims && !seenEnd) file(lines.length, 'no `end claims` line');
   if (!inClaims && text.trim().length > 0) file(1, 'no `claims` block');
 
   return problems.length === 0 ? { status: 'canonical' } : { status: 'non-canonical', problems };

@@ -33,11 +33,9 @@ create the Belt aka belt, void
   landmarks
     the Mining Platform: 3, 3
     the Derelict: 14, 6
-  end landmarks
 
 define phrase ice-fields
   Ice closes the way north.
-end phrase
 
 create the Mining Platform
   a room
@@ -86,7 +84,6 @@ create the helm
 
   on the player pushing
     start the skiff heading east
-  end on
 
 create the compass
   a thing, singular, pushable
@@ -96,7 +93,6 @@ create the compass
 
   on the player pushing
     start the skiff heading north
-  end on
 
 create the tiller
   a thing, singular, pushable
@@ -106,7 +102,6 @@ create the tiller
 
   on the player pushing
     start the skiff heading west
-  end on
 
 create the console
   a thing, singular, pushable
@@ -116,7 +111,6 @@ create the console
 
   on the player pushing
     send the skiff to the Derelict
-  end on
 
 create the plotter
   a thing, singular, pushable
@@ -126,7 +120,6 @@ create the plotter
 
   on the player pushing
     send the skiff to 6, 1
-  end on
 
 create the brake
   a thing, singular, pushable
@@ -136,7 +129,6 @@ create the brake
 
   on the player pushing
     stop the skiff
-  end on
 
 create the fog horn aka horn
   a thing, singular, pushable
@@ -146,7 +138,6 @@ create the fog horn aka horn
 
   on the player pushing
     set the Belt's visibility to 2
-  end on
 
 create the lookout bell aka bell
   a thing, singular, pushable
@@ -161,31 +152,24 @@ create the lookout bell aka bell
     phrase horizon when the Derelict is on the horizon
     phrase close when the skiff is within 3 of the Derelict
     phrase cell when the skiff is within 1 of 13, 5
-  end on
 
 define phrase seen
   Seen.
-end phrase
 
 define phrase near
   Near.
-end phrase
 
 define phrase middling
   Middling.
-end phrase
 
 define phrase horizon
   Horizon.
-end phrase
 
 define phrase close
   Close.
-end phrase
 
 define phrase cell
   Cell.
-end phrase
 
 create the winch
   a thing, singular, pushable
@@ -197,7 +181,6 @@ create the winch
     move the anchor to the skiff's location
     move the bottle to the skiff's location
     move the cask to the skiff's location
-  end on
 
 create the anchor
   a thing, singular
@@ -229,12 +212,10 @@ create the cask aka cask
 
 define phrase land-ho
   Land ho.
-end phrase
 
 define sequence landfall
   when the Derelict comes into sight
     phrase land-ho
-end sequence
 
 create the beacon
   a thing, singular, pushable
@@ -244,7 +225,6 @@ create the beacon
 
   on the player pushing
     start the skiff heading northeast
-  end on
 
 create the relay
   a thing, singular, pushable
@@ -254,7 +234,6 @@ create the relay
 
   on the player pushing
     send the skiff to 13, 6
-  end on
 
 create the hatch
   a thing, singular, pushable
@@ -264,7 +243,6 @@ create the hatch
 
   on the player pushing
     move the player to the Derelict
-  end on
 
 create the harbour bell
   a thing, singular, pushable
@@ -274,7 +252,6 @@ create the harbour bell
 
   on the player pushing
     phrase skiff-seen when the skiff is in sight
-  end on
 
 create the hull bell
   a thing, singular, pushable
@@ -284,11 +261,9 @@ create the hull bell
 
   on the player pushing
     phrase skiff-seen when the skiff is in sight
-  end on
 
 define phrase skiff-seen
   A glint of hull.
-end phrase
 
 create Alex
   a person
@@ -299,7 +274,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const FUNICULAR = `story
@@ -339,7 +313,6 @@ create the switch
 
   on the player pushing
     start the funicular
-  end on
 
 create Alex
   a person
@@ -350,7 +323,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 function named(b: BootedTurns, name: string): IFEntity {
@@ -624,7 +596,6 @@ create the Pool
     the Northwest Rock: 0, 2
     the Southeast Rock: 2, 0
     the Southwest Rock: 0, 0
-  end landmarks
 
 create the North Shore
   a room
@@ -701,7 +672,6 @@ create the lever
 
   on the player pushing
     start the raft heading south
-  end on
 
 create Alex
   a person
@@ -712,7 +682,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('wash-up and the silence of an empty vehicle (D10, ADR-366 D7a)', () => {

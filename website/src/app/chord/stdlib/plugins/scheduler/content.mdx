@@ -51,17 +51,14 @@ define sequence kettle coming to the boil
     phrase kettle-boils
       The kettle reaches a rolling boil.
     change the story to boiling
-end sequence
 
 define sequence steam
   when the story becomes boiling
     phrase steam-note
       Steam fogs the little window over the sink.
-end sequence
 
 before the game starts
   change the player to Alex
-end before
 ```
 
 The player sees:
@@ -115,7 +112,6 @@ story
 
   on every turn
     phrase tide-works
-  end on
 
 create the Jetty
   a room
@@ -136,7 +132,6 @@ create the Lighthouse
   on every turn
     phrase lamp-hum
       The lamp's clockwork hums up through the floor.
-  end on
 
 create the brass clock aka clock
   a thing, singular, scenery
@@ -147,7 +142,6 @@ create the brass clock aka clock
   on every turn
     phrase clock-ticks
       The brass clock ticks once, heavily.
-  end on
 
 create Alex
   a person
@@ -156,11 +150,9 @@ create Alex
 
 define phrase tide-works
   Out past the bar, the tide keeps working at the rocks.
-end phrase
 
 before the game starts
   change the player to Alex
-end before
 ```
 
 The player sees:

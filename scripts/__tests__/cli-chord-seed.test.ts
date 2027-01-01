@@ -44,7 +44,6 @@ create the metronome
 
   on every turn and one chance in 2
     phrase tick-tock
-  end on
 
 create Alex
   a person
@@ -55,11 +54,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase tick-tock
   The metronome clacks.
-end phrase
 `;
 
 const TRANSCRIPT = `title: Chance determinism probe

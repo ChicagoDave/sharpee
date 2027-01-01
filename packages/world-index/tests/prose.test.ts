@@ -87,7 +87,6 @@ create the notice
 
   on the player reading
     phrase verse
-  end on
 
 create Alex
   a person
@@ -96,11 +95,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase verse
   Roses are red.
-end phrase
 `;
 
   it('takes the line that has a thing and a clause', () => {

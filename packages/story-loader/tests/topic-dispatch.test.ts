@@ -28,12 +28,12 @@ const FIXTURE = readFileSync(join(CHORD_FIXTURES, 'topic-basic.story'), 'utf8');
 
 /** The fixture without its catch-all clauses (AC-4's default branch). */
 const NO_CATCH_ALL = FIXTURE
-  .replace(/ {2}on the player asking\n {4}phrase shrug-reply\n {2}end on\n\n/, '')
-  .replace(/ {2}on the player telling\n {4}phrase nod-reply\n {2}end on\n\n/, '');
+  .replace(/ {2}on the player asking\n {4}phrase shrug-reply\n\n/, '')
+  .replace(/ {2}on the player telling\n {4}phrase nod-reply\n\n/, '');
 
 /** A porter with ONLY a catch-all clause and no table — the pre-ADR-239
  *  shape, pinning the seedData addition's non-effect on plain clauses. */
-const CLAUSE_ONLY = FIXTURE.replace(/define topics for the porter[\s\S]*?end topics\n\n/, '');
+const CLAUSE_ONLY = FIXTURE.replace(/define topics for the porter\n(?: .*\n)+\n/, '');
 
 function compileSource(source: string): StoryIR {
   const result = compile(source);

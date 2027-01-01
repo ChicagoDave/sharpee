@@ -32,7 +32,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 ${body}`;
 
@@ -93,7 +92,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -119,13 +117,13 @@ describe('census 13 — tool-gated gerunds register exactly one implementation (
   });
 
   it('accepts exactly one entity-level implementation', () => {
-    expect(errorCodes(rope('cuttable', '\n  on the player cutting\n    change the rope to cut\n  end on\n'))).toEqual([]);
+    expect(errorCodes(rope('cuttable', '\n  on the player cutting\n    change the rope to cut\n'))).toEqual([]);
   });
 
   it('reports two implementations (entity clause + composed trait clause)', () => {
     const src =
-      rope('cuttable, sharp', '\n  on the player cutting\n    change the rope to cut\n  end on\n') +
-      '\ndefine trait sharp\n  states, reversible: keen, dull\n\n  on the player cutting\n    change it to dull\n  end on\nend trait\n';
+      rope('cuttable, sharp', '\n  on the player cutting\n    change the rope to cut\n') +
+      '\ndefine trait sharp\n  states, reversible: keen, dull\n\n  on the player cutting\n    change it to dull\n';
     const found = errors(src);
     expect(found.map((d) => d.code)).toEqual(['analysis.gerund-implementation']);
     expect(found[0].message).toContain('has 2 cutting implementations');
@@ -170,7 +168,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
     expect(errorCodes(src)).toEqual([]);
@@ -206,7 +203,7 @@ describe('census 15 — traits must be declared or v1 vocabulary (analysis.trait
   it('accepts a declared define trait', () => {
     const src =
       story('create the box\n  a thing, singular, glowy\n  in the Vault\n\n  A box.') +
-      '\ndefine trait glowy\n  states, reversible: dim, bright\nend trait\n';
+      '\ndefine trait glowy\n  states, reversible: dim, bright\n';
     expect(errorCodes(src)).toEqual([]);
   });
 });

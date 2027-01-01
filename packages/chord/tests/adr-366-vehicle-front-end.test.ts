@@ -31,7 +31,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const ROOMS = `
@@ -73,7 +72,6 @@ create the bucket
   position
     when the bucket holds the water: the Top of the Well
     otherwise: the Well Bottom
-  end position
 `;
 
 const TRAM = `
@@ -261,7 +259,7 @@ create the bathtub
   });
 
   it('a `position` block off a line is analysis.vehicle-line-not-for-movement', () => {
-    const src = story(BICYCLE.replace('  A bicycle.\n', '  A bicycle.\n\n  position\n    otherwise: the Well Bottom\n  end position\n'));
+    const src = story(BICYCLE.replace('  A bicycle.\n', '  A bicycle.\n\n  position\n    otherwise: the Well Bottom\n'));
     expect(errorCodes(src)).toContain('analysis.vehicle-line-not-for-movement');
   });
 });
@@ -307,12 +305,12 @@ describe('the line (ADR-366 D5a)', () => {
   });
 
   it('`drive: state` without a `position` block is analysis.state-without-position', () => {
-    const src = story(BUCKET.replace(/\n  position[\s\S]*end position\n/, '\n'));
+    const src = story(BUCKET.replace(/\n  position\n(?: {4}.*\n)+/, '\n'));
     expect(errorCodes(src)).toContain('analysis.state-without-position');
   });
 
   it('a `position` block under `drive: control` is analysis.position-without-state', () => {
-    const src = story(TRAM.replace('  A tram.\n', '  A tram.\n\n  position\n    otherwise: the Well Bottom\n  end position\n'));
+    const src = story(TRAM.replace('  A tram.\n', '  A tram.\n\n  position\n    otherwise: the Well Bottom\n'));
     expect(errorCodes(src)).toContain('analysis.position-without-state');
   });
 
@@ -480,7 +478,6 @@ create the lever
 
   on the player pulling
 ${body}
-  end on
 `.replace('the water', owner);
 
   it('`start` and `stop` on a controlled line lower to the vehicle statements', () => {
@@ -495,7 +492,6 @@ ${body}
     const ir = compiled(story(TRAM.replace(/tram car/g, 'tram'), `
 define timer tram
   ticking
-end timer
 `, clause('    start the tram')));
     const body = ir.entities.find((e) => e.id === 'lever')!.onClauses[0].body;
     expect(body[0]).toMatchObject({ kind: 'timer', verb: 'start', name: 'tram', owner: null });
@@ -558,11 +554,9 @@ create the lever
 
   on the player pulling
     refuse when ${condition}: not-now
-  end on
 
 define phrase not-now
   Not now.
-end phrase
 `;
 
   it('`is under way`, `is at` and `is heading` lower to the vehicle conditions', () => {
@@ -601,11 +595,9 @@ define sequence the tram ride
   when the tram car becomes under way
   2 turns later
     phrase tram-halfway
-end sequence
 
 define phrase tram-halfway
   Halfway.
-end phrase
 `));
     expect(ir.sequences[0].steps[0]).toMatchObject({ timing: 'becomes', anchor: { owner: 'tram-car', state: 'under way' } });
   });
@@ -616,11 +608,9 @@ define sequence the ride
   when ${owner} becomes under way
   2 turns later
     phrase tram-halfway
-end sequence
 
 define phrase tram-halfway
   Halfway.
-end phrase
 `;
     expect(errorCodes(story(seq('the water')))).toContain('analysis.not-a-vehicle');
     expect(errorCodes(story(BICYCLE, seq('the bicycle')))).toContain('analysis.vehicle-condition-not-for-movement');

@@ -85,7 +85,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define action waving
   grammar
@@ -94,7 +93,6 @@ define action waving
 
 define phrase waved
   You wave it about.
-end phrase
 `;
 
   interface DispatchAction {

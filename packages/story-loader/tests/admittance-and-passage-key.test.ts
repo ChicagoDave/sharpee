@@ -61,7 +61,6 @@ create the crate
   pushing
     from the Lane to the Shed
     from the Lane to the Barn
-  end pushing
 
 create the barrel
   a thing, singular, pushable
@@ -78,7 +77,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('admittance lowers to one shape (D17)', () => {

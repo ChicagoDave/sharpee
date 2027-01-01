@@ -40,15 +40,12 @@ create the butler
 
   on the player showing
     phrase butler-sees-the-letter
-  end on
 
   on the player giving
     refuse butler-sees-the-letter
-  end on
 
 define phrase butler-sees-the-letter, ${strategy}
 ${arms.map((a) => `  ${a}`).join('\nor\n')}
-end phrase
 
 create Jack
   a person
@@ -59,7 +56,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 const STARES = 'The butler stares intently at the letter.';

@@ -55,7 +55,6 @@ create the bell
 
   after the player touching
     make Ann remember the relic
-  end after
 
 create the gong
   a thing, singular, scenery
@@ -78,10 +77,9 @@ define phrases en-US
 
 before the game starts
   change the player to Ann
-end before
 `;
-const MOVES = '  after the player touching\n    move the player to the Crypt when Ann remembers the relic\n  end after';
-const REFUSES = '  on the player touching while Ann has seen the relic\n    refuse boom\n  end on';
+const MOVES = '  after the player touching\n    move the player to the Crypt when Ann remembers the relic';
+const REFUSES = '  on the player touching while Ann has seen the relic\n    refuse boom';
 
 function compiled(source: string): StoryIR {
   const result = compile(source);

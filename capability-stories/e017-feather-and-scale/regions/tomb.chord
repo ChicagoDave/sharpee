@@ -51,7 +51,6 @@ create the Offering Chapel
       go or walk through the false door
       go or walk through the door
       go or walk through door
-  end passage
 
   This is the room the living come to, or came to, twice. There is an offering table, and beside it a sign-list cut into the plaster. On the west wall is a false door, carved shut in solid stone, for the use of the dead.
 
@@ -72,7 +71,6 @@ create the true weight
     lower the heart's burden by 1
     phrase true-at-last
     phrase heart-lighter
-  end after
 
 create the false door aka stone door, door
   a thing, singular, scenery

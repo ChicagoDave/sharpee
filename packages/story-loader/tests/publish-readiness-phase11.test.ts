@@ -59,7 +59,6 @@ create the fuse
   on the player cutting
     change the fuse to cut
     phrase fuse-cut-through
-  end on
 
 create the shears
   a thing, singular
@@ -79,14 +78,12 @@ define topics for Kemp
   about "the offer":
     phrase kemp-offers
     then asks the-offer
-end topics
 
 define exchange the-offer for Kemp
   answer "yes", "aye":
     phrase kemp-glad
   answer "no":
     phrase kemp-sad
-end exchange
 
 define conversation the-weather-talk for Kemp, passive
   about "the weather"
@@ -98,39 +95,30 @@ define conversation the-weather-talk for Kemp, passive
     phrase kemp-parting
   conclusion:
     phrase kemp-weather-done
-end conversation
 
 define phrase fuse-cut-through
   The shears bite through the cord.
-end phrase
 
 define phrase kemp-offers
   "The clown is yours, if you say so. Well?"
-end phrase
 
 define phrase kemp-glad
   "Sworn, then," says Kemp.
-end phrase
 
 define phrase kemp-sad
   "Then it is finished," says Kemp.
-end phrase
 
 define phrase kemp-weather
   "Rain on the thatch," says Kemp.
-end phrase
 
 define phrase kemp-weather-more
   "And more to come," says Kemp.
-end phrase
 
 define phrase kemp-parting
   Kemp turns back to his ale.
-end phrase
 
 define phrase kemp-weather-done
   "Enough of weather," says Kemp.
-end phrase
 
 create Jack
   a person, proper
@@ -141,7 +129,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('Phase 11 on the real path', () => {

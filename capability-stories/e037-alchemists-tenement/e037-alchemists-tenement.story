@@ -17,7 +17,6 @@ story
     phrase pipes-on-the-first-floor when the player is in the First Floor
     phrase pipes-on-the-second-floor when the player is in the Second Floor
     phrase pipes-on-the-top-floor when the player is in the Top Floor
-  end on
 
   on every turn while the Dregs is climbing
     raise the Dregs's pressure by 1
@@ -27,7 +26,6 @@ story
     phrase dregs-at-top when dregs-surge and the Dregs's level is 3
     set the Dregs's pressure to 0 when dregs-surge
     lose dregs-in-the-tank when the Dregs's level is 4
-  end on
 
 import "verbs"
 
@@ -62,7 +60,6 @@ create the caretaker aka me, myself, self
 
 before the game starts
   change the player to the caretaker
-end before
 
 define phrases en-US
   dregs-at-first:

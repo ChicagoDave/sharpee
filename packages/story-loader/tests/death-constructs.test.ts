@@ -222,7 +222,6 @@ create the Crypt
 
   after the player entering
     kill the player crypt-curse when the player has the amulet
-  end after
 
 define phrases en-US
   crypt-curse:
@@ -234,7 +233,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `);
     const story = createStory(ir, { seed: 42 });
     const world = new WorldModel();

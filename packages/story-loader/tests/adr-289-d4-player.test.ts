@@ -74,7 +74,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     expect(l.world.getStateValue(CHORD_STATE_PREFIX + 'alex')).toBe('fresh');
@@ -92,7 +91,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     // Per-entity counter key shape (ADR-264 D1/D5), owner-qualified by the
@@ -111,7 +109,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     expect(l.world.getStateValue(CHORD_STATE_PREFIX + 'alex')).toBeUndefined();
@@ -130,7 +127,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     expect(locationName(l, l.player.id)).toBe('Kitchen');
@@ -147,7 +143,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     expect(locationName(l, l.player.id)).toBe('Kitchen');
@@ -163,7 +158,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     // The loader places what the author wrote and nothing else. `Hall` is the
@@ -191,7 +185,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     const cookId = 'cook';
@@ -215,7 +208,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     expect(locationName(l, 'cook')).toBe('Kitchen');

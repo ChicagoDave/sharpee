@@ -20,7 +20,6 @@ const HEADER = `story
 const story = (body: string, courierLines = '  counter credits starts 10\n') => `${HEADER}
 before the game starts
   change the player to Courier
-end before
 
 create the Directory Hall
   a room
@@ -49,7 +48,6 @@ create the crate
 ${body}
 define phrase vance
   Vance.
-end phrase
 `;
 
 function codes(source: string): string[] {
@@ -68,7 +66,6 @@ describe('topics on a readable thing (ADR-372 D4)', () => {
     const compiled = ir(story(`define topics for the station directory
   about "vance":
     phrase vance
-end topics
 `));
     const directory = compiled.entities.find((e) => e.id === 'station-directory')!;
     expect(directory.topics).toHaveLength(1);
@@ -78,7 +75,6 @@ end topics
     expect(codes(story(`define topics for the crate
   about "vance":
     phrase vance
-end topics
 `))).toContain('analysis.topics-host');
   });
 
@@ -86,7 +82,6 @@ end topics
     expect(codes(story(`define topics for the station directory
   about "vance":
     leave
-end topics
 `))).toContain('analysis.topics-readable-conversation');
   });
 });

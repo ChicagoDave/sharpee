@@ -58,26 +58,19 @@ create Alex
 define trait coin-like
   on the player presenting
     phrase coin-consulted
-  end on
-end trait
 
 define trait bob-like
   on the player presenting
     phrase bob-consulted
-  end on
-end trait
 
 define phrase coin-consulted
   The coin is consulted.
-end phrase
 
 define phrase bob-consulted
   Bob is consulted.
-end phrase
 
 before the game starts
   change the player to Alex
-end before
 
 remove from action putting
   hang the item on the hook

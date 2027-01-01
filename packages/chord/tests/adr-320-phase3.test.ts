@@ -27,7 +27,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create Will Kemp
   a person
@@ -59,7 +58,6 @@ describe('define manner — rows, beats, voice, minted phrase keys', () => {
     beat "He winks at the nearest stagehand."
   when Will Kemp is sad:
     voice flat
-end manner
 `;
 
   it('folds rows onto the owner with deterministic beat keys and registered phrases', () => {
@@ -92,7 +90,6 @@ end manner
     const errors = errorsOf(`define manner for the Hall
   when Will Kemp is sad:
     voice flat
-end manner
 `);
     expect(errors.some((d) => d.code === 'analysis.manner-host')).toBe(true);
   });
@@ -102,19 +99,18 @@ end manner
   when Will Kemp is sad:
     voice flat
     voice hollow
-end manner
 `);
     expect(errors.some((d) => d.code === 'analysis.manner-voice-duplicate')).toBe(true);
   });
 
   it('rejects malformed rows, beats, voices, and empty blocks by name', () => {
-    expect(errorsOf('define manner for Will Kemp\n  about x: phrase y\nend manner\n')
+    expect(errorsOf('define manner for Will Kemp\n  about x: phrase y\n')
       .some((d) => d.code === 'parse.manner-row')).toBe(true);
-    expect(errorsOf('define manner for Will Kemp\n  when Will Kemp is sad:\n    beat flat\nend manner\n')
+    expect(errorsOf('define manner for Will Kemp\n  when Will Kemp is sad:\n    beat flat\n')
       .some((d) => d.code === 'parse.manner-beat')).toBe(true);
-    expect(errorsOf('define manner for Will Kemp\n  when Will Kemp is sad:\n    voice "flat"\nend manner\n')
+    expect(errorsOf('define manner for Will Kemp\n  when Will Kemp is sad:\n    voice "flat"\n')
       .some((d) => d.code === 'parse.manner-voice')).toBe(true);
-    expect(errorsOf('define manner for Will Kemp\nend manner\n')
+    expect(errorsOf('define manner for Will Kemp\n')
       .some((d) => d.code === 'parse.manner-empty')).toBe(true);
   });
 });
@@ -136,7 +132,6 @@ describe('define greetings — boundary rows', () => {
   on leaving:
     phrase kemp-turns-away
       He turns away.
-end greetings
 `;
 
   it('folds boundary rows onto the owner with lowered heads', () => {
@@ -163,20 +158,19 @@ end greetings
   first time:
     phrase b-key
       Two.
-end greetings
 `);
     expect(errors.some((d) => d.code === 'analysis.duplicate-greeting')).toBe(true);
   });
 
   it('rejects unknown absence and repetition words by naming the vocabulary', () => {
-    const absence = errorsOf('define greetings for Will Kemp\n  on return, after ages:\n    phrase k\n      X.\nend greetings\n');
+    const absence = errorsOf('define greetings for Will Kemp\n  on return, after ages:\n    phrase k\n      X.\n');
     expect(absence.some((d) => d.code === 'parse.greetings-absence')).toBe(true);
-    const rep = errorsOf('define greetings for Will Kemp\n  asked thrice:\n    phrase k\n      X.\nend greetings\n');
+    const rep = errorsOf('define greetings for Will Kemp\n  asked thrice:\n    phrase k\n      X.\n');
     expect(rep.some((d) => d.code === 'parse.greetings-asked')).toBe(true);
   });
 
   it('rejects a non-person host and a duplicate block', () => {
-    expect(errorsOf('define greetings for the Hall\n  first time:\n    phrase k\n      X.\nend greetings\n')
+    expect(errorsOf('define greetings for the Hall\n  first time:\n    phrase k\n      X.\n')
       .some((d) => d.code === 'analysis.greetings-host')).toBe(true);
     expect(errorsOf(GREETINGS + '\n' + GREETINGS)
       .some((d) => d.code === 'analysis.duplicate-greetings-block')).toBe(true);
@@ -196,7 +190,6 @@ describe('time and threading predicates — IR condition kinds', () => {
     const cond = mannerConditionOf(`define manner for Will Kemp
   when the falling-out is fresh:
     voice sharp
-end manner
 `);
     expect(cond).toEqual({ kind: 'recency', topic: 'falling-out', word: 'fresh' });
   });
@@ -205,7 +198,6 @@ end manner
     const cond = mannerConditionOf(`define manner for Will Kemp
   when the falling-out is not stale:
     voice warm
-end manner
 `);
     expect(cond).toEqual({
       kind: 'not',
@@ -217,7 +209,6 @@ end manner
     const cond = mannerConditionOf(`define manner for Will Kemp
   when the falling-out was discussed:
     voice quiet
-end manner
 `);
     expect(cond).toEqual({ kind: 'discussed', topic: 'falling-out' });
   });
@@ -226,14 +217,12 @@ end manner
     const subjectChanges = mannerConditionOf(`define manner for Will Kemp
   when the subject changes:
     beat "He takes the change of subject gratefully."
-end manner
 `);
     expect(subjectChanges).toEqual({ kind: 'subject-changes' });
 
     const asked = mannerConditionOf(`define manner for Will Kemp
   when asked again:
     voice weary
-end manner
 `);
     expect(asked).toEqual({ kind: 'asked', word: 'again' });
   });
@@ -242,7 +231,6 @@ end manner
     const cond = mannerConditionOf(`define manner for Will Kemp
   when the falling-out is fresh and Will Kemp is sad:
     voice bitter
-end manner
 `);
     expect(cond.kind).toBe('and');
     if (cond.kind === 'and') {
@@ -256,7 +244,6 @@ end manner
     const errors = errorsOf(`define manner for Will Kemp
   when Will Kemp is cheerful:
     voice bright
-end manner
 `);
     expect(errors).toEqual([]);
   });

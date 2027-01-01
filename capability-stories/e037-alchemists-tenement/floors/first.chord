@@ -52,7 +52,6 @@ create the jar of honey aka honey, jar
     move the jar of honey to the player
     move the golden swirl to the bucket
     phrase honey-goes-in
-  end after
 
 create Mrs Dragomir's Bathroom
   a room
@@ -75,7 +74,6 @@ create the bath aka tub, cordial, courage cordial
 
   when rebrew expires
     change the bath to promised
-  end when
 
 create the plug aka chain
   a thing, singular, scenery
@@ -97,7 +95,6 @@ create the plug aka chain
     change Mrs Dragomir to cross when not goes-to-felix
     change the bath to brewing
     restart the bath's rebrew
-  end on
 
 ## Where the bath drains to, by the valves in the basement.
 
@@ -117,7 +114,6 @@ define timer rebrew for the bath
   steeping
   humming
     The new bath begins to hum.
-end timer
 
 create Mr Achterberg's Parlour
   a room
@@ -147,7 +143,6 @@ create Mr Achterberg's Study
   after the player entering
     change Mr Achterberg's Study to trespassed when Mr Achterberg's Study is private
     phrase key-goes-cold
-  end after
 
 create the writing desk
   a supporter, singular, scenery

@@ -20,7 +20,6 @@ story
     phrase feeling-peckish when the driver's emptiness is 40
     phrase feeling-hungry when the driver's emptiness is 70
     phrase feeling-shaky when the driver's emptiness is 95
-  end on
 
   on every turn while the oven is not cold
     raise the oven's minutes by 1
@@ -32,7 +31,6 @@ story
     lose cold-oven when the oven's burnt is at least 3
     change the oven to baking when the oven's minutes is at least 35
     set the oven's minutes to 0 when the oven's minutes is at least 35
-  end on
 
   on every turn while not Old Benny is here
     raise Old Benny's rounds by 1
@@ -42,11 +40,9 @@ story
     move Old Benny to the Back Stairs Foot when Old Benny's rounds is 24
     set Old Benny's rounds to 0 when Old Benny's rounds is 24
     phrase benny-comes-in when Old Benny is here
-  end on
 
   on every turn while Old Benny is here and not Old Benny remembers the driver
     phrase benny-new-face
-  end on
 
 ## The case against Magda needs all three: what fell, whose apron, and who
 ## was seen.
@@ -90,8 +86,6 @@ create the docket aka clipboard, list
     phrase none-ticked when no van-tray
     each van-tray
       phrase ticked-off with tray = the match
-    end each
-  end after
 
   phrase detail while Old Benny is sorted:
     Something heavy fell in the sack bay tonight.
@@ -115,8 +109,6 @@ define sequence the night
     phrase ten-to-five
   at turn 160
     lose five-oclock
-end sequence
 
 before the game starts
   change the player to the driver
-end before

@@ -38,10 +38,10 @@ describe('an action that tests which thing was named is refused (analysis.slot-i
   it('reports the refusal, the requirement, the negated `when` suffix and the `select on`, and nothing else', () => {
     expect(ok).toBe(false);
     expect(errors.map((d) => `${d.span.line} ${d.code}`)).toEqual([
+      '15 analysis.slot-identity-test',
       '16 analysis.slot-identity-test',
-      '17 analysis.slot-identity-test',
-      '20 analysis.slot-identity-test',
-      '22 analysis.slot-identity-test',
+      '19 analysis.slot-identity-test',
+      '21 analysis.slot-identity-test',
     ]);
   });
 
@@ -58,10 +58,10 @@ describe('an action that tests which thing was named is refused (analysis.slot-i
   });
 
   it('leaves `is a <trait>`, `holds the item`, a named condition, a direction slot and an owner\'s own clause alone', () => {
-    // Lines 18, 19, 21: is-a with holds, `must be any`, is-a in a `when`;
-    // line 39: the directions slot tested against a word; line 58: the
+    // Lines 17, 18, 20: is-a with holds, `must be any`, is-a in a `when`;
+    // line 37: the directions slot tested against a word; line 56: the
     // sword's own clause.
-    for (const line of [18, 19, 21, 39, 58]) {
+    for (const line of [17, 18, 20, 37, 56]) {
       expect(errors.some((d) => d.span.line === line)).toBe(false);
     }
   });

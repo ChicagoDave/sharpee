@@ -19,7 +19,6 @@ const HEADER = `story
 const story = (body: string) => `${HEADER}
 before the game starts
   change the player to Courier
-end before
 
 create the Ceres Surface
   a region
@@ -56,7 +55,6 @@ create Courier
 
 define phrase shards
   Shards.
-end phrase
 
 ${body}`;
 
@@ -198,11 +196,9 @@ describe('hearing (ADR-374 D6)', () => {
 
   after hearing the klaxon
     phrase shards
-  end after
 
   after hearing the chime
     phrase shards
-  end after
 `)).entities.find((e) => e.id === 'loader-robot')!;
     expect(robot.onClauses.map((c) => c.sound)).toEqual(['klaxon', 'chime']);
   });
@@ -216,7 +212,6 @@ describe('hearing (ADR-374 D6)', () => {
 
   after hearing the klaxon
     phrase shards
-  end after
 `))).toEqual([]);
   });
 
@@ -229,7 +224,6 @@ describe('hearing (ADR-374 D6)', () => {
 
   after hearing the klaxon
     phrase shards
-  end after
 `))).toEqual(['analysis.hearing-not-listener']);
   });
 
@@ -242,7 +236,6 @@ describe('hearing (ADR-374 D6)', () => {
 
   ${head}
     phrase shards
-  end ${head.startsWith('on') ? 'on' : 'after'}
 `);
     expect(codes(listener('after hearing the siren'))).toEqual(['analysis.hearing-unknown-sound']);
     expect(codes(listener('on hearing the klaxon'))).toEqual(['analysis.hearing-after-only']);
@@ -259,7 +252,6 @@ describe('hearing (ADR-374 D6)', () => {
   after the player pulling
     play sound klaxon
     play sound chime
-  end after
 `)).entities.find((e) => e.id === 'lever')!;
     expect(lever.onClauses[0].body).toEqual([
       expect.objectContaining({ kind: 'play-sound', sound: 'klaxon' }),
@@ -285,11 +277,9 @@ create the ball
 
   on the player throwing at the gong
     phrase shards
-  end on
 
   on the player throwing at the crate
     phrase shards
-  end on
 `))).toEqual([]);
   });
 });

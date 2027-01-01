@@ -35,4 +35,3 @@ create the caretaker
 
 before the game starts
   change the player to the caretaker
-end before

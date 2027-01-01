@@ -6,10 +6,8 @@ story
   story-version: 0.0.1
 
 define trait treasure
-end trait
 
 define trait polishable
-end trait
 
 define trait counterfeit
   phrases en-US
@@ -18,8 +16,6 @@ define trait counterfeit
 
   on the player appraising
     refuse paste
-  end on
-end trait
 
 create the Pawnshop
   a room
@@ -43,7 +39,6 @@ create the brass lamp
 
   after the player appraising
     change the brass lamp to priced
-  end after
 
 create the silver spoon
   a thing, singular
@@ -55,7 +50,6 @@ create the silver spoon
 
   after the player appraising
     change the silver spoon to priced
-  end after
 
 create the glass eye
   a thing, singular
@@ -74,7 +68,6 @@ create the tin cup
 
   after the player polishing
     change the tin cup to shiny
-  end after
 
 create the display case
   a thing, singular, scenery
@@ -125,4 +118,3 @@ define action polishing
 
 before the game starts
   change the player to Alex
-end before

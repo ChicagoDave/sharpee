@@ -9,10 +9,8 @@ story
   description: Six climbed the tower, five came down, and the bells never missed a stroke.
   on every turn while the player is in the Tower and Amos Fell is not unconvinced and one chance in 5
     phrase tower-noise
-  end on
   on every turn while the player is in the Churchyard and one chance in 6
     phrase yard-noise
-  end on
   prologue:
     Marl Saxby, October 1913. The letter that asked you here came a fortnight ago: a visiting ringer wanted, to make up a full band for the feast.
 
@@ -40,7 +38,6 @@ or
   A rook says something harsh, and another agrees.
 or
   Somewhere above you the clock takes a slow iron breath.
-end phrase
 
 define phrase yard-noise, cycling
   The rooks lift off the tower, think better of it, and settle.
@@ -48,7 +45,6 @@ or
   Wind goes through the yew with a sound like a skirt on stairs.
 or
   A robin follows you at a distance, hoping you will dig.
-end phrase
 
 ## The church clock is heard differently in each part of the parish.
 
@@ -58,7 +54,6 @@ define sequence the afternoon
     phrase clock-church when the player is in the Church
     phrase clock-yard when the player is in the Churchyard
     phrase clock-far when the player is in the Village
-end sequence
 
 define condition by-lamplight: the hand lantern is lit and the player holds the hand lantern
 define condition stroke-known: the fifth bell is not unheard
@@ -280,21 +275,16 @@ create the letter aka invitation
 define trait bell-rope
   on the player pulling
     refuse when Amos Fell is unconvinced: ropes-forbidden
-  end on
 
   after the player pulling
     emit rope-pulled
-  end after
 
   on the player taking
     refuse rope-stays
-  end on
-end trait
 
 define sound treble-voice
   heard: Thin and bright, a wren in a hedge.
   heard from afar: From overhead: thin and bright, a wren in a hedge.
-end sound
 
 create the treble rope
   a thing, singular, scenery, bell-rope
@@ -304,11 +294,9 @@ create the treble rope
 
   after the player pulling
     play sound treble-voice
-  end after
 
   after Ned Tull pulling
     play sound treble-voice
-  end after
 
   phrase rope-stays:
     The treble rope is Violet Marsh's, and it is spliced to its wheel besides.
@@ -316,7 +304,6 @@ create the treble rope
 define sound second-voice
   heard: A glass struck with a knife.
   heard from afar: From overhead: a glass struck with a knife.
-end sound
 
 create the second rope
   a thing, singular, scenery, bell-rope
@@ -326,11 +313,9 @@ create the second rope
 
   after the player pulling
     play sound second-voice
-  end after
 
   after Ned Tull pulling
     play sound second-voice
-  end after
 
   phrase rope-stays:
     The clay on the second rope would come away in your hands. The rope would not.
@@ -338,7 +323,6 @@ create the second rope
 define sound third-voice
   heard: Bright, with a crack in her laugh.
   heard from afar: From overhead: bright, with a crack in her laugh.
-end sound
 
 create the third rope
   a thing, singular, scenery, bell-rope
@@ -348,11 +332,9 @@ create the third rope
 
   after the player pulling
     play sound third-voice
-  end after
 
   after Ned Tull pulling
     play sound third-voice
-  end after
 
   phrase rope-stays:
     The third rope runs up through its hole and stays there.
@@ -360,7 +342,6 @@ create the third rope
 define sound fourth-voice
   heard: Broad and calm, like a cow in a far field.
   heard from afar: From overhead: broad and calm, like a cow in a far field.
-end sound
 
 create the fourth rope
   a thing, singular, scenery, bell-rope
@@ -370,11 +351,9 @@ create the fourth rope
 
   after the player pulling
     play sound fourth-voice
-  end after
 
   after Ned Tull pulling
     play sound fourth-voice
-  end after
 
   phrase rope-stays:
     The fourth rope belongs to its bell.
@@ -382,7 +361,6 @@ create the fourth rope
 define sound fifth-voice
   heard: Honey off a spoon, low and slow.
   heard from afar: From overhead: honey off a spoon, low and slow.
-end sound
 
 create the fifth rope
   a thing, singular, scenery, bell-rope
@@ -396,15 +374,12 @@ create the fifth rope
   after the player examining while by-lamplight, once
     move the chalky fibres to the Ringing Chamber
     phrase fibres-loose
-  end after
 
   after the player pulling
     play sound fifth-voice
-  end after
 
   after Ned Tull pulling
     play sound fifth-voice
-  end after
 
   phrase rope-stays:
     You have no wish to walk off with a dead man's rope.
@@ -412,7 +387,6 @@ create the fifth rope
 define sound tenor-voice
   heard: You feel it in your teeth before you hear it.
   heard from afar: From overhead: you feel it in your teeth before you hear it.
-end sound
 
 create the tenor rope
   a thing, singular, scenery, bell-rope
@@ -422,11 +396,9 @@ create the tenor rope
 
   after the player pulling
     play sound tenor-voice
-  end after
 
   after Ned Tull pulling
     play sound tenor-voice
-  end after
 
   phrase rope-stays:
     The tenor rope has a ton of bronze on the other end of it.
@@ -445,7 +417,6 @@ define machine queens
   state standing
     on enter
       phrase clash
-    end on
     when pulling the treble rope while Amos Fell is not unconvinced: treble-away
 
   state treble-away
@@ -473,8 +444,6 @@ define machine queens
       change the fifth bell to dead-stroked
       change Mr Lorimer to rattled
       phrase queens-rung
-    end on
-end machine
 
 create the fifth bell aka clapper
   a thing, singular, scenery
@@ -489,11 +458,9 @@ create the fifth bell aka clapper
   after the player examining while stroke-known, once
     move the kid glove to the Bell Chamber
     phrase glove-found
-  end after
 
   on the player taking
     refuse fifth-bell-stays
-  end on
 
 create the tenor bell aka tenor
   a thing, singular, scenery
@@ -503,7 +470,6 @@ create the tenor bell aka tenor
 
   on the player taking
     refuse tenor-bell-stays
-  end on
 
 create the oak frame aka frame, wheels
   a thing, singular, scenery
@@ -525,7 +491,6 @@ create the kid glove aka glove
   on the player showing to Mr Lorimer
     change Mr Lorimer to cornered
     phrase lorimer-sees-glove
-  end on
 
 create the ivy
   a container, singular of ivies, scenery
@@ -535,7 +500,6 @@ create the ivy
 
   on the player pulling
     refuse ivy-search-it
-  end on
 
 create the long ladder aka ladder
   a thing, singular, concealed, leanable
@@ -547,12 +511,10 @@ create the long ladder aka ladder
   after the player taking
     change the long ladder to lying
     phrase ladder-taken
-  end after
 
   on the player climbing
     the long ladder must be raised: ladder-flat
     move the player to the Spire Loft
-  end on
 
 define action leaning
   grammar
@@ -570,8 +532,6 @@ define trait leanable
     move it here
     change it to raised
     phrase ladder-raised
-  end on
-end trait
 
 create the sack
   a container, singular, openable, starts closed
@@ -588,7 +548,6 @@ create the chalice aka cup, silver
   after the player taking, once
     change Mr Lorimer to cornered
     phrase chalice-found
-  end after
 
 create the paten aka plate
   a thing, singular
@@ -938,7 +897,6 @@ create Ned Tull aka sexton
 
   on the player asking
     phrase ned-shrugs
-  end on
 
 define topics for Ned Tull
   about "the ladder", "his ladder", "hooks":
@@ -948,7 +906,6 @@ define topics for Ned Tull
   about "bells", "the change", "queens":
     phrase ned-heard-bells when stroke-known
     phrase ned-no-bells when not stroke-known
-end topics
 
 create Lettie Orme aka landlady
   a person, proper, innocent
@@ -960,7 +917,6 @@ create Lettie Orme aka landlady
 
   on the player asking
     phrase lettie-shrugs
-  end on
 
 define topics for Lettie Orme
   about "violet", "violet marsh", "chalk":
@@ -972,7 +928,6 @@ define topics for Lettie Orme
   about "bells", "the change", "queens":
     phrase lettie-heard-bells when stroke-known
     phrase lettie-no-bells when not stroke-known
-end topics
 
 ## Violet rang two ropes, and every flat question makes her say she did not.
 
@@ -992,16 +947,13 @@ create Violet Marsh aka schoolmistress
 
   on the player asking
     phrase violet-shrugs
-  end on
 
   on the player showing the chalky fibres
     change Violet Marsh to confessed when Violet Marsh is denying
     phrase violet-confesses
-  end on
 
   on the player showing the kid glove
     phrase violet-knows-glove
-  end on
 
 define topics for Violet Marsh
   about "josiah", "josiah crane", "thursday", "the fifth", "ringing":
@@ -1012,7 +964,6 @@ define topics for Violet Marsh
     phrase violet-what-glove when not Violet Marsh remembers the kid glove
   about "amos", "amos fell":
     phrase violet-on-amos
-end topics
 
 define phrase violet-lies, stopping
   "Josiah was at his rope," says Violet. "From first to last." She says it to the blackboard.
@@ -1020,7 +971,6 @@ or
   "I have told you. He was at his rope." The chalk snaps in her fingers.
 or
   "Please," she says. "I have said it to everyone who asked. If you want something else from me, bring me something I cannot say it to."
-end phrase
 
 create Percy Gant aka smith
   a person, proper, thin-skinned, innocent
@@ -1036,7 +986,6 @@ create Percy Gant aka smith
   on the player asking
     phrase percy-sullen when Percy Gant is sullen
     phrase percy-shrugs when Percy Gant is not sullen
-  end on
 
 define topics for Percy Gant
   about "josiah", "josiah crane":
@@ -1046,7 +995,6 @@ define topics for Percy Gant
     refuse when Percy Gant is sullen: percy-sullen
     change Percy Gant to trusting
     phrase percy-owns-ear
-end topics
 
 define conversation what-percy-saw for Percy Gant, passive
   about "thursday", "the tower", "that night"
@@ -1059,7 +1007,6 @@ define conversation what-percy-saw for Percy Gant, passive
     phrase percy-saw-ladder
   conclusion:
     phrase percy-saw-done
-end conversation
 
 define action mocking
   grammar
@@ -1079,14 +1026,11 @@ define trait thin-skinned
   on the player mocking
     change it to sullen
     phrase percy-mocked
-  end on
 
   on the player apologising
     it must be sullen: nothing-to-mend
     change it to guarded
     phrase percy-mended
-  end on
-end trait
 
 ## The curate comes to the player of his own accord, and each time he is less easy.
 
@@ -1117,38 +1061,30 @@ create Mr Lorimer aka curate
       Mr Lorimer goes south
     or
       Mr Lorimer goes west
-    end select
-  end on
 
   on every turn while Mr Lorimer is rattled and Mr Lorimer is here, once
     phrase lorimer-frets
-  end on
 
   on every turn while Mr Lorimer is cornered and Mr Lorimer is here, once
     phrase lorimer-begs
-  end on
 
   goal welcome, medium
     active when Mr Lorimer is easy
     wait for Mr Lorimer is here
     say lorimer-welcomes to the player
-  end goal
 
   goal fret, high
     active when Mr Lorimer is rattled
     seek the player
     move to the Vestry
-  end goal
 
   goal beg, critical
     active when Mr Lorimer is cornered
     seek the player
     move to the Parsonage Parlour
-  end goal
 
   on the player asking
     phrase lorimer-shrugs
-  end on
 
 define topics for Mr Lorimer
   about "josiah", "josiah crane", "body", "friday":
@@ -1157,20 +1093,17 @@ define topics for Mr Lorimer
     phrase lorimer-silver
   about "glove", "gloves":
     phrase lorimer-glove
-end topics
 
 define initiative for Mr Lorimer
   on silence, when Mr Lorimer is easy:
     phrase lorimer-train
   on silence, when Mr Lorimer is rattled:
     phrase lorimer-dust
-end initiative
 
 define manner for Mr Lorimer
   when Mr Lorimer is calm:
     beat "He smooths the front of his coat."
     beat "He smiles a moment after he should."
-end manner
 
 create Constable Hobday aka constable, policeman
   a person, proper
@@ -1183,24 +1116,20 @@ create Constable Hobday aka constable, policeman
 
   on the player asking
     phrase hobday-shrugs
-  end on
 
   on the player showing the chalice
     phrase hobday-theft when Amos Fell is not doubting
     move Mr Lorimer offstage when Amos Fell is doubting
     win fifth-rings when Amos Fell is doubting
-  end on
 
   on the player showing the kid glove
     phrase hobday-glove
-  end on
 
 define topics for Constable Hobday
   about "josiah", "josiah crane", "misadventure":
     phrase hobday-josiah
   about "amos", "amos fell", "captain":
     phrase hobday-amos
-end topics
 
 define action accusing
   grammar
@@ -1214,14 +1143,10 @@ define trait innocent
     raise Constable Hobday's wrong-names by 1
     phrase hobday-writes when Constable Hobday's wrong-names is less than 3
     lose evening-train when Constable Hobday's wrong-names is at least 3
-  end on
-end trait
 
 define trait guilty
   on the player accusing
     phrase hobday-wants-more
-  end on
-end trait
 
 define action departing
   grammar
@@ -1252,22 +1177,18 @@ create Amos Fell aka captain
 
   on the player asking
     phrase amos-shrugs
-  end on
 
   on the player showing the chalky fibres
     raise Amos Fell's doubts by 1 when the chalky fibres is unremarked
     change the chalky fibres to weighed
     phrase amos-fibres
-  end on
 
   on every turn while Amos Fell is satisfied and Amos Fell's doubts is at least 3
     change Amos Fell to doubting
     phrase amos-gives-way
-  end on
 
   on the player showing the kid glove
     phrase amos-glove
-  end on
 
 define topics for Amos Fell
   about "the ropes", "ringing", "the test", "ear", "ringer":
@@ -1288,48 +1209,39 @@ define topics for Amos Fell
     phrase amos-violet when violet-owned-up
   about "josiah", "josiah crane", "thursday":
     phrase amos-josiah
-end topics
 
 define manner for Amos Fell
   when Amos Fell is calm:
     beat "He runs a thumb along the wall, checking the plaster."
     beat "He speaks as if words were charged by the foot."
-end manner
 
 define greetings for Amos Fell
   first time: phrase amos-hello
   on return: phrase amos-again
-end greetings
 
 define greetings for Violet Marsh
   first time: phrase violet-hello
   on return: phrase violet-again
-end greetings
 
 define greetings for Percy Gant
   first time: phrase percy-hello
   on return: phrase percy-again
-end greetings
 
 define greetings for Lettie Orme
   first time: phrase lettie-hello
   on return: phrase lettie-again
-end greetings
 
 define greetings for Ned Tull
   first time: phrase ned-hello
   on return: phrase ned-again
-end greetings
 
 define greetings for Mr Lorimer
   first time: phrase lorimer-hello
   on return: phrase lorimer-again
-end greetings
 
 define greetings for Constable Hobday
   first time: phrase hobday-hello
   on return: phrase hobday-again
-end greetings
 
 define exchange first-bell for Amos Fell, blocking
   answer "fourth":
@@ -1340,7 +1252,6 @@ define exchange first-bell for Amos Fell, blocking
     phrase ear-wrong
     Ned Tull pulls the fourth rope
     then asks first-bell
-end exchange
 
 define exchange second-bell for Amos Fell, blocking
   answer "treble":
@@ -1351,7 +1262,6 @@ define exchange second-bell for Amos Fell, blocking
     phrase ear-wrong
     Ned Tull pulls the fourth rope
     then asks first-bell
-end exchange
 
 define exchange third-bell for Amos Fell, blocking
   answer "fifth":
@@ -1363,7 +1273,6 @@ define exchange third-bell for Amos Fell, blocking
     phrase ear-wrong
     Ned Tull pulls the fourth rope
     then asks first-bell
-end exchange
 
 define phrases en-US
   amos-offers-test:
@@ -1584,4 +1493,3 @@ define phrases en-US
 
 before the game starts
   change the player to Ellis Ward
-end before

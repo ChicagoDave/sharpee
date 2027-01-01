@@ -3,8 +3,6 @@
 define trait accusable
   on the player accusing
     phrase you-say-it
-  end on
-end trait
 
 define action accusing
   grammar

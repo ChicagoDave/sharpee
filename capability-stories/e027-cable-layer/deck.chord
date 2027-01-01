@@ -15,8 +15,6 @@ define trait open-to-the-sea
   on the player listening
     phrase sea-heard when the Constant Anne is steaming
     phrase sea-heard-stopped when the Constant Anne is holding
-  end on
-end trait
 
 create the Weather Decks
   a region
@@ -189,7 +187,6 @@ create the sea aka ocean, water, waves
   on the player listening
     phrase sea-heard when the Constant Anne is steaming
     phrase sea-heard-stopped when the Constant Anne is holding
-  end on
 
   on the player examining
     select on the sea's state
@@ -199,8 +196,6 @@ create the sea aka ocean, water, waves
         phrase sea-swelling
       when heavy
         phrase sea-heavy
-    end select
-  end on
 
 create the Constant Anne aka ship
   a thing, singular, scenery, proper

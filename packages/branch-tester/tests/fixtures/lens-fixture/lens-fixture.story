@@ -37,4 +37,3 @@ create Nobody
 
 before the game starts
   change the player to Nobody
-end before

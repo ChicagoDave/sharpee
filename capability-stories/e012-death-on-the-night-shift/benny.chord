@@ -17,39 +17,31 @@ create Old Benny aka benny
     phrase benny-sees-bun
     change Old Benny to sorted when Old Benny knows thump-tonight
     phrase benny-sorted when Old Benny knows thump-tonight
-  end on
 
   on the player showing the caraway tin
     make Old Benny know thump-tonight, inferred, certain
     phrase benny-smells-caraway
     change Old Benny to sorted when Old Benny knows sacks-tuesday
     phrase benny-sorted when Old Benny knows sacks-tuesday
-  end on
 
   on the player showing
     phrase benny-other-story
-  end on
 
   after the player accusing
     change feeling toward the driver to neutral
     phrase benny-accused
-  end after
 
   on every turn
     raise Old Benny's lull by 1
-  end on
 
   on the player talking
     select stopping
       phrase benny-hello
     or
       phrase benny-knows-you
-    end select
-  end on
 
   on the player asking
     phrase benny-shrugs
-  end on
 
 define topics for Old Benny
   about "the thump", "the noise", "the sack bay", "len", "len garside", "the foreman":
@@ -70,7 +62,6 @@ define topics for Old Benny
     phrase benny-on-magda
   about "curtis":
     phrase benny-on-curtis
-end topics
 
 define phrases en-US
   benny-comes-in:

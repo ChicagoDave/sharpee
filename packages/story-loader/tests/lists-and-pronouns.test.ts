@@ -96,7 +96,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('lists, all but and pronouns resolve through the matcher (ADR-385 D5, D7)', () => {

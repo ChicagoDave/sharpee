@@ -12,7 +12,6 @@ story
 
 define timer flicker for the brass bell
   turning
-end timer
 
 create the Hall
   a room
@@ -30,7 +29,6 @@ create the brass bell aka bell
     change the brass bell to ringing
     change the story to alarmed
     phrase bell-rings
-  end when
 
 create the first partner
   a person
@@ -47,8 +45,6 @@ create Alex
 before the game starts
   change the player to Alex
   start the brass bell's flicker
-end before
 
 define phrase bell-rings
   The bell rings.
-end phrase

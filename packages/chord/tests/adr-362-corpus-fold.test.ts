@@ -34,7 +34,6 @@ const REPO = resolve(__dirname, '..', '..', '..');
 const CORPUS = [
   'branch-stories/fernhill/fernhill.story',
   'branch-stories/ides-of-march/ides-of-march.story',
-  'branch-stories/secret-letter/secret-letter.story',
   'branch-stories/upps/upps.story',
   'stories/cloak-of-darkness/cloak.story',
   'stories/counter-demo/counter-demo.story',

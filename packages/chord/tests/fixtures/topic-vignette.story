@@ -19,7 +19,6 @@ create the gamekeeper
 
   on the player asking
     phrase keeper-shrug
-  end on
 
 create the locket
   a thing, singular
@@ -29,19 +28,15 @@ create the locket
 
 define phrase locket-reply
   "Found that by the boathouse, the morning after."
-end phrase
 
 define phrase fire-reply
   "The fire? Before my time. Ask her ladyship — or better, don't."
-end phrase
 
 define phrase ladyship-reply
   The gamekeeper looks away. "She doesn't take visitors. Not since."
-end phrase
 
 define phrase keeper-shrug
   "Couldn't say," the gamekeeper mutters, and spits.
-end phrase
 
 define topics for the gamekeeper
   about the locket: phrase locket-reply
@@ -49,7 +44,6 @@ define topics for the gamekeeper
   about "her ladyship":
     phrase ladyship-reply
     change the gamekeeper to unsettled
-end topics
 
 create Alex
   a person
@@ -60,4 +54,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

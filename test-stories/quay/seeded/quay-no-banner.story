@@ -18,7 +18,6 @@ define chapters
     begins when the game starts
   lamp - Chapter II: The Lamp
     begins when the player visits the Lamp Room for the first time
-end chapters
 
 create the Quay
   a room
@@ -58,9 +57,7 @@ create the keeper
 
 before the game starts
   change the player to the keeper
-end before
 
 when the game starts
   show-prologue
   do-first-look
-end when

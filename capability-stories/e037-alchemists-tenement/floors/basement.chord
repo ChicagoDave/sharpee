@@ -5,7 +5,6 @@ create the Basement
 
   after the player entering
     phrase basement-smell
-  end after
 
 create the Basement Passage
   a room
@@ -51,7 +50,6 @@ create the drain cock aka cock, brass handle, handle
     phrase cock-drops when the Dregs is climbing and the Dregs's level is at least 1
     lower the Dregs's level by 1 when the Dregs is climbing
     set the Dregs's pressure to 0
-  end on
 
 create the bucket aka zinc bucket, pail, mixture
   a container, singular, pourable, tools-of-the-trade
@@ -67,8 +65,6 @@ create the bucket aka zinc bucket, pail, mixture
 define trait dissolved
   on the player taking
     refuse too-wet-to-take
-  end on
-end trait
 
 create the white froth aka froth
   a thing, singular, dissolved
@@ -122,8 +118,6 @@ define trait pourable
     move the golden swirl offstage
     move the yellow smoke offstage
     move the white feather to Felix when the white feather is in the bucket
-  end on
-end trait
 
 define condition bucket-is-empty: the white froth is not in the bucket and the golden swirl is not in the bucket and the yellow smoke is not in the bucket and the white feather is not in the bucket
 
@@ -160,7 +154,6 @@ create the twist of corn aka corn, twist, birdseed, maize
   on the player giving
     refuse when Felix is not here: corn-is-for-birds
     refuse when meeting: corn-is-for-birds
-  end on
 
 create the Valve Room
   a room
@@ -191,16 +184,13 @@ create the lever
   on the player setting to west
     change the lever to west
     phrase lever-goes-west
-  end on
 
   on the player setting to east
     change the lever to east
     phrase lever-goes-east
-  end on
 
   on the player pulling, pushing, turning
     phrase lever-wants-telling
-  end on
 
 create the wheel
   a thing, singular, scenery, settable
@@ -218,16 +208,13 @@ create the wheel
   on the player setting to lower
     change the wheel to lower
     phrase wheel-goes-lower
-  end on
 
   on the player setting to upper
     change the wheel to upper
     phrase wheel-goes-upper
-  end on
 
   on the player pulling, pushing, turning
     phrase wheel-wants-telling
-  end on
 
 create the red valve aka valve, return, return valve, little red valve
   a thing, singular, scenery, openable, starts open
@@ -278,7 +265,6 @@ create the Dregs aka dreg, thing, grey thing, water, sludge
       phrase dregs-warn
     second time
       kill the player damp-patch
-  end on
 
 define phrases en-US
   cock-settled:

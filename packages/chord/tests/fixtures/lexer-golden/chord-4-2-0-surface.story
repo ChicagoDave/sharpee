@@ -14,7 +14,6 @@ story
 
 before the game starts
   change the player to Wren
-end before
 
 create the Greenhouse
   a room

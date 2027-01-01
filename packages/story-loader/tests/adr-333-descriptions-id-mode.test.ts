@@ -49,11 +49,9 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 
 define phrase note
   and a kettle whistles somewhere
-end phrase
 `;
 
 const textOf = (b: ITextBlock): string =>

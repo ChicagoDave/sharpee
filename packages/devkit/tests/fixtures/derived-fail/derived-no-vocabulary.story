@@ -23,7 +23,6 @@ create the mat
 
   on the player entering_room
     phrase mat-seen
-  end on
 
 create Alex
   a person, proper
@@ -32,8 +31,6 @@ create Alex
 
 define phrase mat-seen
   Mat seen.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

@@ -16,7 +16,6 @@ create the Parlor
 
   after the player entering
     change the vase to sealed
-  end after
 
 create Alex
   a person
@@ -27,4 +26,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

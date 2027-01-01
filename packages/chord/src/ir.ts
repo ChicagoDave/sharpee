@@ -163,7 +163,7 @@ export interface StoryIR {
   announceModes: Record<string, string>;
   entities: IREntity[];
   /**
-   * `before the game starts … end before` (ADR-327 D10) — the story's one
+   * `before the game starts …` (ADR-327 D10) — the story's one
    * pre-play block. The loader runs its body at the end of `initializeWorld`,
    * against a fully built world; the role assignment it performs is what
    * `createPlayer` then returns. Null only for a story the analyzer already
@@ -172,7 +172,7 @@ export interface StoryIR {
    */
   startBlock: { body: IRStatement[]; span: Span } | null;
   /**
-   * `when the game starts … end when` (ADR-404 decisions 5, 6 and 10) — the
+   * `when the game starts …` (ADR-404 decisions 5, 6 and 10) — the
    * story's opening, as the ordered routine names the engine runs once when
    * a new game begins. The list is exactly what the author wrote: a routine
    * left out is not run, and an empty list prints nothing. Null means the
@@ -2214,7 +2214,7 @@ export type IRStatement =
     }
   | { kind: 'ordinal'; ordinal: number; body: IRStatement[]; span: Span }
   /**
-   * `each <open-condition> … end each` (ratchet E3, 2026-07-12): run the
+   * `each <open-condition> …` (ratchet E3, 2026-07-12): run the
    * body once per matching world entity in creation order, `the match`
    * bound to that entity; empty set = no-op.
    */

@@ -69,8 +69,8 @@ public static class ImportRefactor
 
     /// <summary>
     /// Snaps a selection to whole top-level declarations and describes the move. A
-    /// declaration is a column-0 header line plus every indented, blank or <c>end …</c> line
-    /// after it up to the next column-0 header; a run of <c>##</c> lines is one construct.
+    /// declaration is a column-0 header line plus every indented or blank line, and every <c>or</c> that
+    /// carries its text on, after it up to the next column-0 header; a run of <c>##</c> lines is one construct.
     /// </summary>
     /// <param name="source">The whole buffer.</param>
     /// <param name="selectionStart">The selection's start (UTF-16).</param>
@@ -158,8 +158,7 @@ public static class ImportRefactor
         {
             if (text.Length == 0 || text.All(c => c is ' ' or '\t')) return LineKind.Blank;
             if (text[0] is ' ' or '\t') return LineKind.Body;
-            var firstWord = text.Split(' ', 2)[0];
-            return firstWord == "end" ? LineKind.Body : LineKind.Header;
+            return text.TrimEnd() == "or" ? LineKind.Body : LineKind.Header;
         }
     }
 }

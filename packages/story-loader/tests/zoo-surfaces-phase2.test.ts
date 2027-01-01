@@ -58,7 +58,6 @@ create the Lab
 
   after the player entering
     phrase note
-  end after
 
 create the Annex
   a room
@@ -80,13 +79,11 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase note, cycling${gate}
   and a cat glares from the top shelf
 or
   nothing
-end phrase
 `;
 }
 
@@ -197,13 +194,11 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase note, cycling
   and a kettle whistles somewhere
 or
   nothing
-end phrase
 `;
     const booted = boot(compileSource(source));
     const { identity, room } = roomBits(booted);
@@ -238,11 +233,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase note
   and a lone plant wilts on the sill
-end phrase
 `;
     const booted = boot(compileSource(source));
     expect(roomBits(booted).room.snippets?.note).toBe('and a lone plant wilts on the sill');

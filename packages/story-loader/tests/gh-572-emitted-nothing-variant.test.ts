@@ -34,13 +34,11 @@ create the parrot
     phrase parrot-look
       The macaw tilts its head.
     phrase aside
-  end on
 
 define phrase aside, first-time
   (A small plaque notes the macaws are rescues.)
 or
   nothing
-end phrase
 
 create Jack
   a person
@@ -51,7 +49,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #572: an emitted `nothing` variant prints nothing', () => {

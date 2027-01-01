@@ -43,19 +43,15 @@ create the woolen cap
 
   on the player touching
     make the player wear the woolen cap
-  end on
 
   on the player smelling
     make the player take off the woolen cap
-  end on
 
   on the player examining
     make Teisha wear the woolen cap
-  end on
 
   on the player listening
     make Teisha take off the woolen cap
-  end on
 
 create Teisha
   a person
@@ -72,7 +68,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 async function boot() {

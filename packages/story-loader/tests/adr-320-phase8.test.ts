@@ -56,7 +56,7 @@ const SOURCE =
   'create the Hall\n  a room\n  east to the Yard\n\n  A hall.\n\n' +
   'create the Yard\n  a room\n  west to the Hall\n\n  A yard.\n\n' +
   'create the Cell\n  a room\n\n  A cell.\n\n' +
-  'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+  'create Alex\n  a person\n  playable\n  in the Hall\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create Aemilia\n' +
   '  a person, proper\n' +
   '  in the Hall\n' +
@@ -73,21 +73,18 @@ const SOURCE =
   '  about "the tour":\n' +
   '    phrase aemilia-tour\n' +
   '    then asks the-offer\n' +
-  'end topics\n\n' +
   'define exchange the-offer for Aemilia\n' +
   '  answer "yes":\n' +
   '    phrase aemilia-offer-yes\n' +
   '  answer "no":\n' +
   '    phrase aemilia-offer-no\n' +
-  'end exchange\n\n' +
   'define initiative for Bram\n' +
   '  on harm:\n' +
   '    phrase bram-condemns\n' +
-  'end initiative\n\n' +
-  'define phrase aemilia-tour\n  "A grand tour."\nend phrase\n' +
-  'define phrase aemilia-offer-yes\n  "Splendid!"\nend phrase\n' +
-  'define phrase aemilia-offer-no\n  "A pity."\nend phrase\n' +
-  'define phrase bram-condemns\n  "Shame on you!"\nend phrase\n';
+  'define phrase aemilia-tour\n  "A grand tour."\n' +
+  'define phrase aemilia-offer-yes\n  "Splendid!"\n' +
+  'define phrase aemilia-offer-no\n  "A pity."\n' +
+  'define phrase bram-condemns\n  "Shame on you!"\n';
 
 function compileSource(source: string): StoryIR {
   const result = compile(source);
@@ -293,10 +290,10 @@ describe('Phase 8 initiative runner — a forcing `on <act>` row seizes a witnes
 describe('#273 — an initiative-row `then asks` opens its exchange in a player scene (Phase 10.3)', () => {
   const SOURCE_273 =
     SOURCE.replace(
-      'define initiative for Bram\n  on harm:\n    phrase bram-condemns\nend initiative\n\n',
-      'define initiative for Bram\n  on harm:\n    phrase bram-condemns\n    then asks bram-question\nend initiative\n\n' +
-        'define exchange bram-question for Bram\n  answer "yes":\n    phrase bram-yes\nend exchange\n\n',
-    ) + 'define phrase bram-yes\n  "Good."\nend phrase\n';
+      'define initiative for Bram\n  on harm:\n    phrase bram-condemns\n',
+      'define initiative for Bram\n  on harm:\n    phrase bram-condemns\n    then asks bram-question\n\n' +
+        'define exchange bram-question for Bram\n  answer "yes":\n    phrase bram-yes\n\n',
+    ) + 'define phrase bram-yes\n  "Good."\n';
 
   it('the seizure serves and the exchange opens on real scene state — no throw, no wedge', () => {
     const l = load(SOURCE_273);
@@ -400,8 +397,8 @@ describe('AC12 — mid-scene save/restore through the real SaveRestoreService', 
 
 describe('GH #349 — `leave` served on the speaker’s own turn (publish-readiness Phase 6)', () => {
   const SOURCE_LEAVE = SOURCE.replace(
-    'define initiative for Bram\n  on harm:\n    phrase bram-condemns\nend initiative\n\n',
-    'define initiative for Bram\n  on harm:\n    phrase bram-condemns\n    leave\nend initiative\n\n',
+    'define initiative for Bram\n  on harm:\n    phrase bram-condemns\n',
+    'define initiative for Bram\n  on harm:\n    phrase bram-condemns\n    leave\n\n',
   );
 
   it('the seizure speaks, the scene closes, nothing throws, the next turn ticks clean', () => {

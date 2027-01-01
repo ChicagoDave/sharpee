@@ -16,7 +16,6 @@ define sequence the stakes go in
     move the breadfruit stakes to Breadfruit Beach
     show image breadfruit-stakes in breadfruit-layer
     phrase staking-seen when the player is in Breadfruit Beach
-end sequence
 
 define sequence the evening boat
   at turn 170
@@ -25,7 +24,6 @@ define sequence the evening boat
     phrase boat-ties-up
   30 turns later
     lose boat-sails
-end sequence
 
 define phrases en-US
   staking-seen:

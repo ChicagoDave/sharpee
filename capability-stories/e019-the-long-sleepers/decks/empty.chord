@@ -44,7 +44,6 @@ create the schoolroom door
 
   on the player opening
     refuse when Osei is hiding: door-is-held
-  end on
 
 create the Unlived House
   a room, dark

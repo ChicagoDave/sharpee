@@ -39,11 +39,9 @@ define timer wound for the player
   bleeding
     {You} {bleed} into the dirt.
   weak
-end timer
 
 before the game starts
   change the player to Alex
-end before
 
 ${body}`;
 
@@ -82,18 +80,18 @@ describe('`define timer … for the player` is one timer per playable character'
 
 describe('a read, condition or verb on the player\'s timer keeps the role as its owner', () => {
   it.each([1, 2, 3])('%i playable: `start the player\'s wound` and `the player\'s wound has started`', (playable) => {
-    const ir = ok(story(playable, onYard('  on every turn while the player\'s wound has started\n    start the player\'s wound\n  end on\n')));
+    const ir = ok(story(playable, onYard('  on every turn while the player\'s wound has started\n    start the player\'s wound\n')));
     const clause = ir.entities.find((e) => e.id === 'gate')!.onClauses[0];
     expect(clause.condition).toEqual({ kind: 'timer-has', name: 'wound', owner: { kind: 'player' }, what: 'started' });
     expect(clause.body[0]).toMatchObject({ kind: 'timer', verb: 'start', name: 'wound', owner: { kind: 'player' } });
   });
 
   it('a turn the player\'s timer does not have is refused', () => {
-    expect(errorCodes(story(2, onYard('  on every turn while the player\'s wound is fainting\n    start the player\'s wound\n  end on\n')))).toContain('analysis.unknown-timer-state');
+    expect(errorCodes(story(2, onYard('  on every turn while the player\'s wound is fainting\n    start the player\'s wound\n')))).toContain('analysis.unknown-timer-state');
   });
 
   it('a named character\'s timer reads by their own name (`Brook\'s wound is bleeding`)', () => {
-    const ir = ok(story(2, onYard('  on every turn while Brook\'s wound is bleeding\n    start Alex\'s wound\n  end on\n')));
+    const ir = ok(story(2, onYard('  on every turn while Brook\'s wound is bleeding\n    start Alex\'s wound\n')));
     const clause = ir.entities.find((e) => e.id === 'gate')!.onClauses[0];
     expect(clause.condition).toMatchObject({ kind: 'predicate', subject: { kind: 'timer', name: 'wound', owner: { kind: 'entity', id: 'brook' } } });
     expect(clause.body[0]).toMatchObject({ kind: 'timer', verb: 'start', name: 'wound', owner: { kind: 'entity', id: 'alex' } });
@@ -101,7 +99,7 @@ describe('a read, condition or verb on the player\'s timer keeps the role as its
 });
 
 describe('an event on the player\'s timer names one person', () => {
-  const expiresOnGate = (who: string) => onYard(`  when ${who} wound expires\n    change the Gate to open\n  end when\n`).replace('  A gate.', '  states: shut, open\n\n  A gate.');
+  const expiresOnGate = (who: string) => onYard(`  when ${who} wound expires\n    change the Gate to open\n`).replace('  A gate.', '  states: shut, open\n\n  A gate.');
 
   it('1 playable: `when the player\'s wound expires` is that character\'s', () => {
     const ir = ok(story(1, expiresOnGate('the player\'s')));
@@ -128,7 +126,6 @@ describe('an event on the player\'s timer names one person', () => {
     begins when the game starts
   fall - Chapter II: The Fall
     begins when ${who} wound expires
-end chapters
 `;
 
   it('1 playable: a chapter beginning when the player\'s wound expires is that character\'s', () => {

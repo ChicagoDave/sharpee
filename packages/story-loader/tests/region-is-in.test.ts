@@ -86,7 +86,6 @@ create the Gate
   after the player entering
     phrase in-market when the player is in the Market
     phrase in-stalls when the player is in the Stalls
-  end after
 
 create the Hat Stall
   a room
@@ -98,7 +97,6 @@ create the Hat Stall
   after the player entering
     phrase in-market when the player is in the Market
     phrase in-stalls when the player is in the Stalls
-  end after
 
 create the Camp
   a room
@@ -109,7 +107,6 @@ create the Camp
   after the player entering
     phrase in-market when the player is in the Market
     phrase coin-stowed when the coin is in the chest
-  end after
 
 create the chest
   a container, singular
@@ -132,19 +129,15 @@ create Alex
 
 define phrase in-market
   Inside the market.
-end phrase
 
 define phrase in-stalls
   Among the stalls.
-end phrase
 
 define phrase coin-stowed
   The coin is stowed.
-end phrase
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('`is in <region>` is a membership test (GH #339, REAL-PATH)', () => {

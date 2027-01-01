@@ -38,7 +38,7 @@ public sealed class IndexRoomLensRealPathTests : IDisposable
         + "  ifid: 5A2E4B77-1C3D-4E5F-8A9B-0C1D2E3F4A5B\n\n"
         + "create the Lab\n  a room\n\n"
         + "create Alex\n  a person\n  playable\n  starts in the Lab\n\n  You.\n\n"
-        + "before the game starts\n  change the player to Alex\nend before\n";
+        + "before the game starts\n  change the player to Alex\n";
 
     /// <summary>Composes a story with the real in-repo CLI and returns the IR it printed.</summary>
     private static async Task<JsonNode> ComposeIrAsync(string story)

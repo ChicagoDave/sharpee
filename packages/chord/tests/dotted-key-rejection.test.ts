@@ -16,7 +16,7 @@ function errorsOf(source: string) {
 
 describe('dotted labels are rejected (ADR-254)', () => {
   it('a dotted define-phrase key raises parse.dotted-key at the dot with a kebab fix-it', () => {
-    const errors = errorsOf(`${HEADER}define phrase zoo.pa.closed\n  Closed.\nend phrase\n`);
+    const errors = errorsOf(`${HEADER}define phrase zoo.pa.closed\n  Closed.\n`);
     const dotted = errors.filter((e) => e.code === 'parse.dotted-key');
     expect(dotted).toHaveLength(1);
     expect(dotted[0].message).toContain('zoo-pa-closed');
@@ -31,7 +31,7 @@ describe('dotted labels are rejected (ADR-254)', () => {
   });
 
   it('the compile fails (error severity) on a dotted label', () => {
-    const result = parse(`${HEADER}define phrase a.b\n  Hi.\nend phrase\n`);
+    const result = parse(`${HEADER}define phrase a.b\n  Hi.\n`);
     expect(
       result.diagnostics.some((d) => d.severity === 'error' && d.code === 'parse.dotted-key'),
     ).toBe(true);
@@ -41,7 +41,7 @@ describe('dotted labels are rejected (ADR-254)', () => {
 describe('event-type sites reject dots too (ADR-256 — the ban is uniform)', () => {
   it('a dotted `emit` event id raises parse.dotted-key with a kebab fix-it', () => {
     const errors = errorsOf(
-      `${HEADER}create the Hall\n  a room\n\n  on every turn\n    emit media.sound.play\n  end on\n\n  A hall.\n`,
+      `${HEADER}create the Hall\n  a room\n\n  on every turn\n    emit media.sound.play\n\n  A hall.\n`,
     );
     const dotted = errors.filter((e) => e.code === 'parse.dotted-key');
     expect(dotted).toHaveLength(1);
@@ -50,14 +50,14 @@ describe('event-type sites reject dots too (ADR-256 — the ban is uniform)', ()
 
   it('a dotted channel `return … from <event>` key raises parse.dotted-key', () => {
     const errors = errorsOf(
-      `${HEADER}define channel c\n  mode event\n  return hour from estate.clock\nend channel\n`,
+      `${HEADER}define channel c\n  mode event\n  return hour from estate.clock\n`,
     );
     expect(errors.some((e) => e.code === 'parse.dotted-key')).toBe(true);
   });
 
   it('a dotted machine `when event` trigger raises parse.dotted-key', () => {
     const errors = errorsOf(
-      `${HEADER}define machine m\n  starts idle\n  state idle\n    when event gate.opened: idle\n  end state\nend machine\n`,
+      `${HEADER}define machine m\n  starts idle\n  state idle\n    when event gate.opened: idle\n  end state\n`,
     );
     expect(errors.some((e) => e.code === 'parse.dotted-key')).toBe(true);
   });

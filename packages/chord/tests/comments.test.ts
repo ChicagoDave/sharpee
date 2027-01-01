@@ -52,7 +52,6 @@ ${mid}create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -131,28 +130,27 @@ describe('ADR-249 parser: comment position (AC group 2)', () => {
     expect(errorCodes(src)).toContain('lex.comment-blank-lines');
   });
 
-  it('a comment inside an end-terminated body (define phrase) raises parse.comment-inside-block', () => {
-    const src = story('define phrase greeting\n  Hello there.\n\n## note to self\n\nend phrase\n\n');
-    const codes = errorCodes(src);
-    expect(codes).toContain('parse.comment-inside-block');
-    // the block still terminates — no cascading unterminated-block error
-    expect(codes).not.toContain('parse.unterminated-block');
+  it('a comment inside a body (define phrase) raises parse.comment-inside-block, and one under it does not', () => {
+    const inside = story('define phrase greeting, cycling\n  Hello there.\n\n## note to self\n\nor\n  Hello again.\n\n');
+    expect(errorCodes(inside)).toEqual(['parse.comment-inside-block']);
+    const under = story('define phrase greeting\n  Hello there.\n\n## note to self\n\n');
+    expect(errorCodes(under)).toEqual([]);
   });
 
   it('an indented `##` line in phrase prose renders verbatim (opacity)', () => {
-    const src = story('define phrase greeting\n  Hello there.\n  ## still deciding on this line\nend phrase\n\n');
+    const src = story('define phrase greeting\n  Hello there.\n  ## still deciding on this line\n\n');
     const result = compile(src);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     expect(JSON.stringify(result.ir)).toContain('## still deciding on this line');
   });
 
   it('an indented `##` line in a code position (trait body) raises parse.comment-inside-block', () => {
-    const src = story('define trait glowy\n  ## brightness lives here\n  states: dim, bright\nend trait\n\n');
+    const src = story('define trait glowy\n  ## brightness lives here\n  states: dim, bright\n\n');
     expect(errorCodes(src)).toContain('parse.comment-inside-block');
   });
 
   it('an indented `##` line in a statement body raises parse.comment-inside-block', () => {
-    const mid = 'create the lamp\n  a thing, singular, portable\n  starts in the Cave\n\n  A lamp.\n\n  on the player taking\n    ## remember to gate this\n    phrase taken-note\n  end on\n\n';
+    const mid = 'create the lamp\n  a thing, singular, portable\n  starts in the Cave\n\n  A lamp.\n\n  on the player taking\n    ## remember to gate this\n    phrase taken-note\n\n';
     expect(errorCodes(story(mid))).toContain('parse.comment-inside-block');
   });
 

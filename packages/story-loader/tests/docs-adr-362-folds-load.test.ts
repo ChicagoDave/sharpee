@@ -43,7 +43,7 @@ function foldFences(page: string): string[] {
 function loadFence(fence: string): void {
   const firstRoom = /^create (.+?)(?: aka .+)?\n {2}a room\b/m.exec(fence)?.[1];
   if (!firstRoom) throw new Error('a fold fence creates a room, with its kind on the line below its name');
-  const player = `create Alex\n  a person\n  playable\n  starts in ${firstRoom}\n\n  You.\n\nbefore the game starts\n  change the player to Alex\nend before\n`;
+  const player = `create Alex\n  a person\n  playable\n  starts in ${firstRoom}\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`;
   const result = compile(`${HEADER}${fence.trimEnd()}\n\n${player}`);
   const errors = result.diagnostics.filter((d) => d.severity === 'error');
   if (errors.length > 0) {

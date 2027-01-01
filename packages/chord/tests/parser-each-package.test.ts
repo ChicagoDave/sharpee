@@ -116,7 +116,7 @@ describe('each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12)', ()
 
 describe('must be any <name> (membership, David 2026-07-12 — P3)', () => {
   const mustLine = (predicate: string) =>
-    ['create the shed', '  a room', '', '  on the player prodding', `    it must ${predicate}: nope`, '  end on'].join('\n');
+    ['create the shed', '  a room', '', '  on the player prodding', `    it must ${predicate}: nope`].join('\n');
 
   it('parses standalone `be any <name>` as the is-any predicate', () => {
     const result = parse(mustLine('be any barn-occupant'));
@@ -146,7 +146,7 @@ describe('must be any <name> (membership, David 2026-07-12 — P3)', () => {
 
 describe('each host positions (parse-time, never top-level)', () => {
   it('rejects a top-level each block with parse.each-top-level', () => {
-    const result = parse('story\n  title: T\n  authors:\n    A\n\neach stray-treasure\n  phrase tidy\nend each\n');
+    const result = parse('story\n  title: T\n  authors:\n    A\n\neach stray-treasure\n  phrase tidy\n');
     expect(result.ok).toBe(false);
     expect(result.diagnostics.some((d) => d.code === 'parse.each-top-level')).toBe(true);
   });
@@ -159,8 +159,6 @@ describe('each host positions (parse-time, never top-level)', () => {
       '  on the player prodding',
       '    each',
       '      phrase tidy',
-      '    end each',
-      '  end on',
     ].join('\n');
     const result = parse(src);
     expect(result.diagnostics.some((d) => d.code === 'parse.each-condition')).toBe(true);

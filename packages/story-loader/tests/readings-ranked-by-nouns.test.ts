@@ -105,7 +105,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('ADR-386 D4: two consecutive slots split by their names (A1, A2)', () => {

@@ -14,11 +14,9 @@ create the hive box aka hive, box
   on the player opening
     refuse when the hive box is humming: bees-disturbed
     change the hive box to quiet
-  end on
 
   after the player opening
     phrase honey-smell
-  end after
 ```
 
 The division is enforced: `refuse`, `refuse when`, and `must` are parse
@@ -47,11 +45,9 @@ create the ledger
 
   on the player taking
     refuse ledger-not-yours
-  end on
 
   after Marguerite taking
     phrase she-checks-the-column
-  end after
 ```
 
 The two clauses sit on the same object and fire for different people. Write
@@ -78,7 +74,6 @@ create Marguerite
 
   on going
     refuse she-will-not-leave-the-ledger
-  end on
 ```
 
 That bare head is her own going. Outside a person's block it is an error
@@ -100,7 +95,6 @@ create the farmland view aka view, meadows, farms
 
   on the player taking, touching, pushing, pulling, climbing, searching
     refuse view-too-far
-  end on
 ```
 
 The list works on `after` heads and bare heads too, and anything after it
@@ -126,7 +120,6 @@ create the Landing Pad aka pad, pad 14
 
   on the player jumping
     phrase pad-jump
-  end on
 
 create the pad master
   a person
@@ -135,11 +128,9 @@ create the pad master
 
   on the player saying_yes while the pad master is unconvinced
     phrase quint-takes-yes-as-the-card
-  end on
 
   on the player saying_no, saying_sorry
     phrase quint-shrugs
-  end on
 ```
 
 `yes`, `no` and `sorry` go in the block of the person the player is talking
@@ -180,7 +171,6 @@ create the returns bin
   on the player throwing the dead letter
     move the dead letter to the returns bin
     phrase letter-returned
-  end on
 
 create the dead letter
   a thing, singular
@@ -188,7 +178,6 @@ create the dead letter
 
   on the player throwing at the sorting machine
     phrase machine-spits-letter
-  end on
 ```
 
 The tail is read from the end of the head. The last `the`, `a` or `an`
@@ -219,7 +208,6 @@ create the pad master
     refuse when the pad master is unconvinced: quint-no-token
     move the tram token to the player
     phrase quint-hands-token
-  end on
 ```
 
 ## Reacting to a break
@@ -240,7 +228,6 @@ create the sample jar
   after the player breaking
     change the sample jar to spilled
     phrase jar-spills
-  end after
 ```
 
 Only `after` works here. By the time `breaking` fires the thing is

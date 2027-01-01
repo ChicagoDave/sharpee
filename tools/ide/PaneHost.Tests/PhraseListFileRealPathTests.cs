@@ -22,7 +22,7 @@ namespace PaneHost.Tests;
 public sealed class PhraseListFileRealPathTests : IDisposable
 {
     /// <summary>One override with a comma, quotation marks and an accent in it; `typed-in-story` has one with two texts.</summary>
-    private const string Punctuated = "\noverride message eating-eaten\n  \"Délicieux,\" you say, and mean it.\nend override\n";
+    private const string Punctuated = "\noverride message eating-eaten\n  \"Délicieux,\" you say, and mean it.\n";
 
     private readonly string _scratch = Path.Combine(HeadlessShell.ScratchRoot, "phrase-list-" + Guid.NewGuid().ToString("N"));
 
@@ -144,7 +144,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
         var (_, _, changed) = await Import(scene, Saved(list));
 
         Assert.True(changed, Said(scene));
-        Assert.Equal("override message taking-taken\n  You take {the item}.\nend override\n", scene.LangText);
+        Assert.Equal("override message taking-taken\n  You take {the item}.\n", scene.LangText);
         Assert.Empty(scene.Window.Overrides!.Errors);
     });
 
@@ -198,7 +198,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
 
         Assert.Equal(new[] { "Importing edited.json will:", "Write 1 new override.", "Change 1 override.", "Undo 1 override." }, lines);
         Assert.True(changed, Said(scene));
-        Assert.Equal("override message wearing-worn\n  On it goes.\nend override\n", scene.LangText);
+        Assert.Equal("override message wearing-worn\n  On it goes.\n", scene.LangText);
         Assert.Equal(story.Replace("  Yours now.\n", "  Mine.\n").Replace("  dropping-dropped:\n    Down it goes.\n", "") + "\nimport \"en-us-lang\"\n", scene.StoryText);
         Assert.Equal(story, File.ReadAllText(scene.Story));
         Assert.False(File.Exists(scene.Lang));
@@ -226,7 +226,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
         // The same of a phrase the story overrides: its override goes, and the others stay.
         var (_, _, changed) = await Import(scene, ListOf(("taking-taken", "Got.", " Got. ")));
         Assert.True(changed, Said(scene));
-        Assert.Equal(story.Replace("override message taking-taken\n  Yours now.\nend override\n\n", ""), scene.StoryText);
+        Assert.Equal(story.Replace("override message taking-taken\n  Yours now.\n\n", ""), scene.StoryText);
         Assert.Null(scene.LangText);
     });
 
@@ -275,7 +275,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
         Assert.Contains(lines, line => line.StartsWith("dropping-dropped: ") && line.Contains("zork"));
         Assert.Contains(lines, line => line.StartsWith("waiting-time-passes: ") && line.Contains("several texts"));
         Assert.Contains("Write 1 new override.", lines);
-        Assert.Equal("override message wearing-worn\n  On it goes.\nend override\n", scene.LangText);
+        Assert.Equal("override message wearing-worn\n  On it goes.\n", scene.LangText);
         Assert.Equal(story + "\nimport \"en-us-lang\"\n", scene.StoryText);
     });
 
@@ -290,12 +290,12 @@ public sealed class PhraseListFileRealPathTests : IDisposable
             ("eating-eaten", "Eaten.", "Got {itme}.")));
 
         Assert.True(changed, Said(scene));
-        Assert.Contains(lines, line => line.StartsWith("closing-closed: ") && line.Contains("“end”"));
+        Assert.Contains(lines, line => line.StartsWith("closing-closed: ") && line.Contains("only “end override”"));
         Assert.Contains(lines, line => line.StartsWith("wearing-worn: ") && line.Contains("only “or”"));
         Assert.Contains("Warnings:", lines);
         Assert.Contains(lines, line => line.StartsWith("eating-eaten: ") && line.Contains("read as a verb"));
         Assert.Contains("  opening-opened:\n    taking-taken:\n", scene.StoryText);
-        Assert.Contains("override message eating-eaten\n  Got {itme}.\nend override\n", scene.LangText);
+        Assert.Contains("override message eating-eaten\n  Got {itme}.\n", scene.LangText);
         Assert.DoesNotContain("closing-closed", scene.LangText);
         Assert.Empty(scene.Window.Overrides!.Errors);
     });
@@ -311,7 +311,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
 
         Assert.True((await Import(scene, ListOf(("taking-taken", "Taken.", "Taken.")))).Changed, Said(scene));
         Assert.DoesNotContain("override message", scene.StoryText);
-    }, "\noverride message taking-taken while the player is in the Press Room\n  Here.\nend override\n");
+    }, "\noverride message taking-taken while the player is in the Press Room\n  Here.\n");
 
     // ── Files that are refused, and a summary that is cancelled ─────────────
 
@@ -369,11 +369,11 @@ public sealed class PhraseListFileRealPathTests : IDisposable
             "Notes,text,name,original\nmine,\"Got it, \"\"friend\"\".\",taking-taken,Taken.,,\n\n,Down.,dropping-dropped,Dropped.\n,,wearing-worn\n");
         var (lines, _, changed) = await Import(scene, ListPath("moved.csv"));
         Assert.True(changed, Said(scene));
-        Assert.Equal("override message taking-taken\n  Got it, \"friend\".\nend override\n\noverride message dropping-dropped\n  Down.\nend override\n", scene.LangText);
+        Assert.Equal("override message taking-taken\n  Got it, \"friend\".\n\noverride message dropping-dropped\n  Down.\n", scene.LangText);
         // Cut short, its text and its original are both empty. That does not undo the override it has.
         Assert.Contains("wearing-worn: Its text is empty.", lines);
-        Assert.Contains("override message wearing-worn\n  Mine.\nend override", scene.StoryText);
-    }, "\noverride message wearing-worn\n  Mine.\nend override\n");
+        Assert.Contains("override message wearing-worn\n  Mine.", scene.StoryText);
+    }, "\noverride message wearing-worn\n  Mine.\n");
 
     // ── Other places and other forms ────────────────────────────────────────
 
@@ -382,7 +382,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
     {
         await scene.Keep("taking-taken", "Got it.");
         var (story, lang) = (scene.StoryText, scene.LangText);
-        const string typed = "\noverride message dropping-dropped\n  By hand.\nend override\n";
+        const string typed = "\noverride message dropping-dropped\n  By hand.\n";
 
         // The import changes only the overrides file, and the author types in the story file.
         var (lines, canImport, changed) = await Import(scene, ListOf(("eating-eaten", "Eaten.", "Yum.")),
@@ -415,7 +415,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
         Phrase(list, "taking-taken")["text"] = "Taken.";
         Assert.True((await Import(scene, Saved(list))).Changed, Said(scene));
         Assert.DoesNotContain("override message", scene.StoryText);
-    }, "\noverride message taking-taken, verbatim\n    Got\n      {it}.\nend override\n");
+    }, "\noverride message taking-taken, verbatim\n    Got\n      {it}.\n");
 
     [Theory]
     [InlineData("Mine.")]
@@ -426,7 +426,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
         var (lines, canImport, _) = await Import(scene, ListOf(("taking-taken", "Taken.", text)));
         Assert.False(canImport);
         Assert.Contains(lines, line => line.StartsWith("taking-taken: ") && line.Contains("outside the story’s folder"));
-        Assert.Equal("override message taking-taken\n  Far.\nend override\n", File.ReadAllText(Path.Combine(_scratch, "far.chord")));
+        Assert.Equal("override message taking-taken\n  Far.\n", File.ReadAllText(Path.Combine(_scratch, "far.chord")));
         Assert.Equal(story, scene.StoryText);
         Assert.Null(scene.LangText);
     }, "\nimport \"../far\"\n");
@@ -439,7 +439,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
         Assert.True(changed, Said(scene));
         Assert.Contains("1 phrase in the file will be skipped:", lines);
         Assert.Contains(lines, line => line.StartsWith("wearing-worn: ") && line.Contains("zork"));
-        Assert.Equal("override message eating-eaten\n  Yum.\nend override\n\noverride message dropping-dropped\n  Down.\nend override\n", scene.LangText);
+        Assert.Equal("override message eating-eaten\n  Yum.\n\noverride message dropping-dropped\n  Down.\n", scene.LangText);
     });
 
     [Fact]
@@ -479,8 +479,8 @@ public sealed class PhraseListFileRealPathTests : IDisposable
         Assert.True((await Import(scene, ListOf(("dropping-dropped", "Dropped.", "Dropped."), ("taking-taken", "Taken.", "Mine."),
             ("wearing-worn", "Worn.", "On."), ("eating-eaten", "Eaten.", "Yum.")))).Changed, Said(scene));
 
-        Assert.Equal("override message taking-taken\r\n  Mine.\r\nend override\r\n\r\noverride message wearing-worn\r\n  On.\r\nend override\r\n\r\n"
-                     + "override message eating-eaten\r\n  Yum.\r\nend override\r\n", scene.LangText);
+        Assert.Equal("override message taking-taken\r\n  Mine.\r\n\r\noverride message wearing-worn\r\n  On.\r\n\r\n"
+                     + "override message eating-eaten\r\n  Yum.\r\n", scene.LangText);
         Assert.Equal(story, scene.StoryText);
     }, crlf: true);
 

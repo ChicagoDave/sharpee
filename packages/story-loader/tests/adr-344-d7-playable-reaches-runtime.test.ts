@@ -56,7 +56,6 @@ create Jack
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const playable = (world: WorldModel, name: string): boolean | undefined => {

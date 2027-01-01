@@ -14,12 +14,9 @@ define trait guarded
 
   on the player taking
     refuse blocked-once
-  end on
 
   on the player taking while the actor holds the rope
     refuse blocked-twice
-  end on
-end trait
 
 create the rope
   a thing, singular, scenery
@@ -32,12 +29,10 @@ create the Foyer
   after the player entering
     phrase ping
       Ping.
-  end after
 
   after the player entering
     phrase pong
       Pong.
-  end after
 
 create Alex
   a person
@@ -48,4 +43,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

@@ -27,12 +27,10 @@ story
     move the tall camel here
     move the black camel here
     phrase caravan-comes-up
-  end on
 
   on every turn while seeking
     lower measures by 1
     lose water-gone when measures is at most 0
-  end on
 
   on every turn while seeking
     raise thirst by 1
@@ -40,11 +38,9 @@ story
     phrase thirst-bad when thirst is 24
     phrase thirst-worst when thirst is 32
     kill the player thirst-kills when thirst is at least 40
-  end on
 
   on every turn while seeking
     raise the sun's hour by 1
-  end on
 
   on every turn while the sun's hour is at least 5
     set the sun's hour to 0
@@ -65,8 +61,6 @@ story
       when hidden
         change the sun to rising
         phrase watch-dawn
-    end select
-  end on
 
   on every turn while the player is in the Camel Ground
     set the grey camel's burden to 0
@@ -93,7 +87,6 @@ story
     phrase grey-bellows when the grey camel's burden is more than 4
     phrase tall-bellows when the tall camel's burden is more than 7
     phrase black-bellows when the black camel's burden is more than 7
-  end on
 
 ## Water is counted in measures; everybody drinks from the same skins.
 
@@ -114,19 +107,15 @@ define condition water-nearly-gone: measures is at most 18
 
 define phrase night-sky while the sun is hidden
   The dark is thick with stars, and only the one in the north keeps still
-end phrase
 
 define browser classes
   verse
-end classes
 
 define sound the-singing
   heard: Yusuf beats the time on the saddle-board with two fingers.
-end sound
 
 define sound water-below
   heard: Far down, a drop falls into standing water, and then another.
-end sound
 
 ## A wrong way costs the whole caravan half a day.
 
@@ -138,8 +127,6 @@ define trait pack-camel
     change Zaynab to warmed
     raise the factor's patience by 10
     phrase camel-drinks
-  end on
-end trait
 
 define trait proud
   on the player thanking
@@ -149,14 +136,11 @@ define trait proud
     phrase factor-is-thanked when factor-can-be-thanked
     award won-over when factor-can-be-thanked
     change the factor to persuaded when factor-can-be-thanked
-  end on
 
   on the player shaming
     phrase factor-shamed when not the factor is persuaded
     phrase factor-shamed-late when the factor is persuaded
     change the factor to dug-in when not the factor is persuaded
-  end on
-end trait
 
 define condition factor-can-be-thanked: bales-left and (the factor is biding or the factor is grumbling)
 
@@ -191,10 +175,8 @@ define trait tallied
   on the player counting
     award counted
     win salt-counted
-  end on
 
   score counted worth 5
-end trait
 
 extend action putting
   grammar
@@ -306,7 +288,6 @@ create the waterskins aka water, skins, goatskins
 
   on the player drinking
     refuse zaynab-pours
-  end on
 
 create the Song Fire
   a room
@@ -388,8 +369,6 @@ create the sun aka sky, shadow of the sun
         phrase sun-sinking
       when hidden
         phrase sun-hidden
-    end select
-  end on
 
 create the ration
   a thing, singular
@@ -413,34 +392,27 @@ create Tariq aka guide
     lower Tariq's hold by 1
     phrase tariq-forgets when Tariq's hold is 0
     change Tariq to guessing when Tariq's hold is 0
-  end on
 
 define manner for Tariq
   when Tariq is guessing:
     beat "Tariq rubs at his eyes with the end of his veil."
     beat "He turns half round, and back again."
-end manner
 
 define phrase way-east
   "Morning in your face. That is east. There is nothing to argue about."
-end phrase
 
 define phrase way-south
   "The still star is north. Put it at your back and you go south, down onto the white. Ride the camel until a shore stops you. Then go into the evening, west, and there is a tree."
-end phrase
 
 define phrase way-river
   "The river with no water is there, west. Then it is north, and north, and north, until the camel kneels."
-end phrase
 
 define phrase way-plain
   "The way is the way we are going. Ask me where it forks."
-end phrase
 
 define greetings for Tariq
   first time: phrase tariq-hello
   on return: phrase tariq-nods
-end greetings
 
 define topics for Tariq
   about "the first verse", "the second verse", "the third verse", "the fourth verse", "the verse", "the song":
@@ -459,7 +431,6 @@ define topics for Tariq
     phrase tariq-on-the-well
   about "his memory", "being a boy", "the boy":
     phrase tariq-on-memory
-end topics
 
 create Zaynab aka water keeper, keeper
   a person, proper
@@ -480,16 +451,13 @@ create Zaynab aka water keeper, keeper
     move the wooden bowl to the player
     lower measures by 1
     phrase zaynab-pours-one
-  end on
 
   after hearing factor-complains
     change the factor to grumbling
-  end after
 
 define greetings for Zaynab
   first time: phrase zaynab-hello
   on return: phrase zaynab-waits
-end greetings
 
 define topics for Zaynab
   about "water", "the measures":
@@ -501,7 +469,6 @@ define topics for Zaynab
   about "the factor":
     phrase zaynab-on-factor when Zaynab is even-handed
     phrase zaynab-on-factor-warm when Zaynab is warmed
-end topics
 
 create the wooden bowl aka bowl, cup
   a thing, singular, drinkable
@@ -515,7 +482,6 @@ create the wooden bowl aka bowl, cup
     change the wooden bowl to empty
     set thirst to 0
     phrase bowl-drunk
-  end on
 
 create Old Yusuf aka yusuf, singer
   a person, proper
@@ -546,12 +512,10 @@ define conversation the-road-song for Old Yusuf
     phrase song-resumes
   conclusion:
     phrase song-done
-end conversation
 
 define greetings for Old Yusuf
   first time: phrase yusuf-hello
   on return: phrase yusuf-listens
-end greetings
 
 define topics for Old Yusuf
   about "the first verse", "the beginning":
@@ -570,7 +534,6 @@ define topics for Old Yusuf
     phrase not-that-verse-yet when not the player has seen the Old Woman Tree
   about "the merchant":
     phrase yusuf-on-merchant
-end topics
 
 create the factor
   a person, proud
@@ -586,18 +549,15 @@ create the factor
     active when water-half-gone and the factor is biding
     seek Zaynab
     say factor-complains to Zaynab
-  end goal
 
   on every turn while seeking and (the factor is grumbling or the factor is dug-in)
     lower the factor's patience by 1
     phrase factor-looks-north when the factor's patience is 6
     lose turned-back when the factor's patience is at most 0
-  end on
 
 define greetings for the factor
   first time: phrase factor-hello
   on return: phrase factor-waits
-end greetings
 
 define topics for the factor
   about "the cloth", "the bales": phrase factor-on-cloth
@@ -605,7 +565,6 @@ define topics for the factor
   about "turning back", "the water":
     phrase factor-on-turning when not the factor is persuaded
     phrase factor-on-going-on when the factor is persuaded
-end topics
 
 ## The road
 
@@ -622,7 +581,6 @@ create the Gravel Plain
   after the player entering, once
     change the story to seeking
     award loaded
-  end after
 
   score loaded worth 10
 
@@ -644,7 +602,6 @@ create the Stone Sea
   after the player entering
     lower measures by 8
     phrase half-a-day-lost
-  end after
 
 create the Two Sisters
   a room
@@ -657,7 +614,6 @@ create the Two Sisters
 
   after the player entering, once
     phrase sisters-reached
-  end after
 
 create the two stones aka stones, sisters
   a thing, plural, scenery
@@ -675,7 +631,6 @@ create the Red Dune
   after the player entering
     lower measures by 8
     phrase half-a-day-lost
-  end after
 
 create the red sand aka dune, sand
   a thing, singular, scenery
@@ -708,7 +663,6 @@ create the White Pan
     the Two Sisters: 5, 3
     the Old Woman Tree: 1, 0
     the Soft Crust: 7, 0
-  end landmarks
 
 create the riding camel aka white camel, empty saddle
   a vehicle, singular
@@ -739,7 +693,6 @@ create the Soft Crust
   after the player entering
     lower measures by 8
     phrase half-a-day-lost
-  end after
 
 create the grey mud aka mud, crust
   a thing, singular, scenery
@@ -761,7 +714,6 @@ create the Old Woman Tree
   after the player entering, once
     award crossed
     phrase tree-reached
-  end after
 
 create the bent acacia aka acacia, tree, thorns
   a thing, singular, scenery
@@ -807,7 +759,6 @@ create the compass box aka brass box, box, compass
     award opened
     move the paper slip to the player
     phrase box-opens
-  end on
 
 create the outer ring
   a thing, singular, scenery, settable
@@ -865,7 +816,6 @@ create the Blind Canyon
   after the player entering
     lower measures by 8
     phrase half-a-day-lost
-  end after
 
 create the yellow wall aka wall, rock
   a thing, singular, scenery
@@ -908,7 +858,6 @@ create the merchant's seal aka seal, signet
     award won-over
     change the factor to persuaded
     phrase factor-sees-seal
-  end on
 
 create the Kneeling Camel
   a room
@@ -951,8 +900,6 @@ define trait blind-digging
   on the player digging
     lower measures by 4
     phrase hole-with-nothing
-  end on
-end trait
 
 create the western sand
   a thing, singular, scenery, blind-digging, diggable with the digging tools
@@ -981,7 +928,6 @@ create the northern sand
     award found-the-planks when the sun is overhead
     phrase planks-found when the sun is overhead
     change the northern sand to opened when the sun is overhead
-  end on
 
 create the Well of Nine Camels
   a room
@@ -996,7 +942,6 @@ create the Well of Nine Camels
     set thirst to 0
     play sound water-below
     phrase water-at-last
-  end after
 
 create the black water aka water, stair
   a thing, singular, scenery, drinkable
@@ -1006,7 +951,6 @@ create the black water aka water, stair
 
   on the player drinking
     phrase sweet-water
-  end on
 
 create the Salt Store
   a room
@@ -1021,7 +965,6 @@ create the salt slabs aka salt, slabs, slab
 
   on the player taking
     refuse count-first
-  end on
 
 create Idris
   a person, proper
@@ -1032,7 +975,6 @@ create Idris
 
 before the game starts
   change the player to Idris
-end before
 
 define phrases en-US
   caravan-comes-up:

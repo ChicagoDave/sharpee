@@ -15,7 +15,6 @@ define phrase quay-opening, cycling
   The last ferry left an hour ago, and someone has to light the lamp.
 or
   The lamp has been cold since the last ferry left.
-end phrase
 
 define chapters
   dusk - Chapter I: Dusk
@@ -23,7 +22,6 @@ define chapters
     begins when the game starts
   lamp - Chapter II: The Lamp
     begins when the player visits the Lamp Room for the first time
-end chapters
 
 create the Quay
   a room
@@ -63,4 +61,3 @@ create the keeper
 
 before the game starts
   change the player to the keeper
-end before

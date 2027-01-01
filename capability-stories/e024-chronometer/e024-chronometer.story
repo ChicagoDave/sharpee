@@ -22,11 +22,9 @@ story
 
   on every turn while standing-on
     raise bells by 1
-  end on
 
   on every turn while one chance in 14
     phrase ship-moves when the player is not in the Reef Water and standing-on
-  end on
 
 define counter bells
 
@@ -42,33 +40,27 @@ define machine the night
     on enter
       change the moon to climbing
       phrase middle-watch-called
-    end on
     when bells is at least 170: morning-watch
 
   state morning-watch
     on enter
       change the moon to westering
       phrase morning-watch-called
-    end on
     when bells is at least 230: surf-heard
 
   state surf-heard
     on enter
       phrase surf-warning
-    end on
     when bells is at least 260: white-water
 
   state white-water
     on enter
       phrase last-warning
-    end on
     when bells is at least 285: struck
 
   state struck, terminal
     on enter
       lose ship-struck
-    end on
-end machine
 
 define phrase ship-moves, randomly
   The ship leans, thinks about it, and comes back. Everything that hangs swings with her.
@@ -78,7 +70,6 @@ or
   She lifts to a sea, hangs a moment, and slides down the back of it.
 or
   Somewhere a block knocks against a spar, twice, and stops.
-end phrase
 
 ## Instruments. Each says what it measures; some can spare a part and some cannot.
 
@@ -88,8 +79,6 @@ define trait instrument
 
   after the player examining
     phrase what-it-measures with measure = its measures
-  end after
-end trait
 
 define trait spare
   data
@@ -103,14 +92,10 @@ define trait spare
     change it to robbed
     move its part to the player
     phrase part-comes-out with prize = its part
-  end on
-end trait
 
 define trait needed-whole
   on the player stripping
     refuse cannot-spare
-  end on
-end trait
 
 define action stripping
   grammar
@@ -131,7 +116,6 @@ define trait clockwork
     change the chronometer to open
     change the chronometer to bared
     phrase clock-bared
-  end on
 
   on the player winding
     refuse when the chronometer is sealed: wind-sealed
@@ -147,11 +131,8 @@ define trait clockwork
         award clock-mended
         raise the assistant's standing by 1
         phrase clock-runs
-    end select
-  end on
 
   score clock-mended worth 10
-end trait
 
 define action winding
   grammar
@@ -223,7 +204,6 @@ define action taking-a-sight
     when westering
       change the notebook to wide
       phrase sight-wide
-  end select
 
 ## The lock on the captain's desk.
 
@@ -249,8 +229,6 @@ define action dialling
 define trait kept
   on the player giving
     refuse keep-it
-  end on
-end trait
 
 ## The upper deck.
 
@@ -308,7 +286,6 @@ create the Waist
       board the cutter
       enter the cutter
     blocked while standing-on: no-cutter-yet
-  end passage
 
 create the rope aka coils, ropes, shrouds, chocks, pins
   a thing, singular, scenery
@@ -333,7 +310,6 @@ create the deck planks aka deck, planks, plank
     phrase deck-first when the deck planks is untried
     phrase deck-again when the deck planks is felt
     change the deck planks to felt
-  end on
 
 create the Maintop
   a room
@@ -374,7 +350,6 @@ create the captain's desk aka desk, chart desk, paper, note, slip, lid
 
   on the player opening
     the brass lock must be freed: desk-is-shut
-  end on
 
 create the brass lock aka lock, wheels
   a thing, singular, scenery
@@ -391,7 +366,6 @@ create the reef chart aka chart, map
 
   on the player giving
     the player must be in the Quarterdeck: keep-it
-  end on
 
 create the Stern Gallery
   a room
@@ -453,13 +427,11 @@ create the almanac aka tables, book, nautical almanac
   on the player reading
     change the assistant to taught
     phrase almanac-text
-  end on
 
 define topics for the almanac
   about "moon", "lunars", "time", "greenwich", "angle", "angles", "method", "star":
     change the assistant to taught
     phrase almanac-text
-end topics
 
 create the silver pencil case aka pencil case, case, pencil
   a thing, singular
@@ -469,7 +441,6 @@ create the silver pencil case aka pencil case, case, pencil
 
   on the player giving
     the player must be in the Surgeon's Cabin: keep-it
-  end on
 
 create the Astronomer's Cabin
   a room
@@ -490,7 +461,6 @@ create the pedometer
 
   on the player taking
     refuse when Halloran is not told: halloran-keeps-it
-  end on
 
 create the small spring aka spring
   a thing, singular, kept
@@ -499,7 +469,6 @@ create the small spring aka spring
 
   on the player taking
     refuse when the small spring is in the chronometer: leave-it-in
-  end on
 
 create the brass screw aka screw
   a thing, singular, kept
@@ -508,7 +477,6 @@ create the brass screw aka screw
 
   on the player taking
     refuse when the brass screw is in the chronometer: leave-it-in
-  end on
 
 create the Instrument Room
   a room
@@ -543,40 +511,32 @@ create the chronometer aka clock, ship's clock, hands, box
 
   on the player taking, pushing, pulling
     refuse clock-is-bolted
-  end on
 
   on the player opening
     refuse when the chronometer is not sealed: already-open
     the player must hold the turnscrew: need-turnscrew
     phrase clock-bared
-  end on
 
   after the player opening
     change the chronometer to bared
-  end after
 
   on the player closing
     refuse leave-the-back-off
-  end on
 
   on the player inserting the small spring
     refuse when the chronometer is sealed: still-sealed
     phrase spring-goes-in
-  end on
 
   after the player inserting the small spring
     change the chronometer to sprung
-  end after
 
   on the player inserting the brass screw
     refuse when the chronometer is sealed: still-sealed
     refuse when the chronometer is bared: screw-too-soon
     phrase screw-goes-in
-  end on
 
   after the player inserting the brass screw
     change the chronometer to whole
-  end after
 
 create the sextant
   a thing, singular, instrument with measures angles, needed-whole, kept
@@ -601,7 +561,6 @@ create the barometer
 
   on the player taking
     refuse barometer-stays
-  end on
 
   phrase cannot-spare:
     The barometer has quicksilver in it, and is the only thing aboard that knows about hurricanes. Nobody would thank you.
@@ -743,7 +702,6 @@ create the ginger jar aka ginger, jar, preserved ginger
 
   on the player giving
     the player must be in the Surgeon's Cabin: keep-it
-  end on
 
 ## The people.
 
@@ -771,13 +729,11 @@ create Halloran aka mr halloran, astronomer
   goal own-up, high
     active when Halloran is told and clock-going
     move to the Quarterdeck
-  end goal
 
   on every turn while Halloran is told and Halloran is in the Quarterdeck and the player is in the Quarterdeck
     change Halloran to owned-up
     lower Halloran's standing by 3
     phrase halloran-owns-up
-  end on
 
 define condition clock-going: the chronometer is running or the chronometer is right
 
@@ -798,12 +754,10 @@ define topics for Halloran
   about "moon", "lunars":
     phrase halloran-moon-later when Halloran is not told
     phrase halloran-moon when Halloran is told
-end topics
 
 define greetings for Halloran
   first time: phrase halloran-greets
   on return: phrase halloran-greets-again
-end greetings
 
 define conversation the-confession for Halloran
   opens when Halloran is spent
@@ -819,7 +773,6 @@ define conversation the-confession for Halloran
     change Halloran to told
     change the assistant to taught
     phrase the-moon-will-tell-you
-end conversation
 
 create Captain Reeve aka captain, reeve
   a person, proper
@@ -840,11 +793,9 @@ create Captain Reeve aka captain, reeve
     raise the assistant's standing by 2 when the chronometer is right and standing-on
     change Captain Reeve to civil when the chronometer is right
     change the story to launched when the chronometer is right
-  end on
 
   on the player giving the reef chart
     phrase reeve-wants-to-see-it
-  end on
 
   score captain-convinced worth 10
 
@@ -867,14 +818,12 @@ define topics for Captain Reeve
     phrase reeve-on-noon
   about "desk", "chart", "lock":
     phrase reeve-on-desk
-end topics
 
 define greetings for Captain Reeve
   first time: phrase reeve-greets
   on return:
     phrase reeve-greets-again when standing-on
     phrase reeve-sends-you when launched
-end greetings
 
 define manner for Captain Reeve
   when Captain Reeve is curt:
@@ -883,7 +832,6 @@ define manner for Captain Reeve
   when Captain Reeve is civil:
     beat "He gives you the whole of his attention, which is new."
     beat "He has turned his back on the compass to talk to you."
-end manner
 
 create Tama aka pilot, pilot tama, navigator
   a person, proper
@@ -911,12 +859,10 @@ define topics for Tama
     phrase tama-on-clock
   about "raiatea", "home":
     phrase tama-on-raiatea
-end topics
 
 define greetings for Tama
   first time: phrase tama-greets
   on return: phrase tama-greets-again
-end greetings
 
 create Bligh-Cole aka surgeon, surgeon bligh-cole, mr bligh-cole
   a person, proper
@@ -935,22 +881,18 @@ create Bligh-Cole aka surgeon, surgeon bligh-cole, mr bligh-cole
 
   on the player giving the ginger jar
     phrase surgeon-eats
-  end on
 
   after the player giving the ginger jar
     change Bligh-Cole to settled
-  end after
 
   on the player giving the silver pencil case
     refuse when Bligh-Cole is queasy: surgeon-too-sick
     phrase surgeon-trades
-  end on
 
   after the player giving the silver pencil case
     move the silver watch to the player
     award watch-borrowed
     raise the assistant's standing by 1
-  end after
 
   score watch-borrowed worth 10
 
@@ -965,7 +907,6 @@ define topics for Bligh-Cole
     phrase surgeon-on-ginger when Bligh-Cole is settled
   about "clock", "chronometer", "captain":
     phrase surgeon-on-clock
-end topics
 
 define exchange the-pledge for Bligh-Cole, passive
   answer "silver pencil case", "pencil case", "my pencil case", "pencil":
@@ -978,12 +919,10 @@ define exchange the-pledge for Bligh-Cole, passive
     phrase pledge-lantern
   answer "nothing", "no":
     phrase pledge-nothing
-end exchange
 
 define greetings for Bligh-Cole
   first time: phrase surgeon-greets
   on return: phrase surgeon-greets-again
-end greetings
 
 create the silver watch aka watch, surgeon's watch
   a thing, singular, kept
@@ -1010,7 +949,6 @@ create Obed Tansy aka tansy, carpenter
     refuse when the player has the turnscrew: tansy-has-lent
     phrase tansy-lends
     move the turnscrew to the player
-  end on
 
 define topics for Obed Tansy
   about "turnscrew", "screwdriver", "tools", "clock":
@@ -1023,12 +961,10 @@ define topics for Obed Tansy
     phrase tansy-on-halloran
   about "tama", "pilot":
     phrase tansy-on-tama
-end topics
 
 define greetings for Obed Tansy
   first time: phrase tansy-greets
   on return: phrase tansy-greets-again
-end greetings
 
 create the assistant
   a person, playable
@@ -1059,7 +995,6 @@ create the notebook aka page
     phrase page-low when the notebook is low
     phrase page-middling when the notebook is middling
     phrase page-wide when the notebook is wide
-  end on
 
 ## The passage. Every reach is one step of the cutter from the next.
 
@@ -1077,7 +1012,6 @@ create the Reef Water aka sea, water, reef
     the Throat: 6, 13
     the Inner Reach: 8, 15
     the Lagoon: 11, 15
-  end landmarks
 
 create the Ship's Side
   a room
@@ -1094,7 +1028,6 @@ create the Long Swell
 
   after the player entering
     phrase long-swell
-  end after
 
 create the Crossing
   a room
@@ -1104,7 +1037,6 @@ create the Crossing
 
   after the player entering
     phrase crossing-swell
-  end after
 
 create the Throat
   a room
@@ -1114,7 +1046,6 @@ create the Throat
 
   after the player entering
     phrase throat-swell
-  end after
 
 create the Inner Reach
   a room
@@ -1124,7 +1055,6 @@ create the Inner Reach
 
   after the player entering
     phrase inner-swell
-  end after
 
 create the Lagoon
   a room
@@ -1136,7 +1066,6 @@ create the Lagoon
     phrase lagoon-reached
     award passage-found
     raise the assistant's standing by 2
-  end after
 
   score passage-found worth 10
 
@@ -1158,32 +1087,26 @@ create the cutter aka boat
     0 to 44 degrees: 1 turn
     45 to 180 degrees: 1 turn
     calm: 1 turn
-  end sailing
 
   on the player entering
     refuse when Tama feels wary of the player: no-pilot
-  end on
 
   after the player entering
     move Tama to the cutter
     phrase cutter-boarded
     phrase side-swell
-  end after
 
   on the player exiting
     refuse when the cutter is not at the Ship's Side: no-swimming
-  end on
 
   on the player steering
     refuse when the cutter is within 0 of the Lagoon: nowhere-better
-  end on
 
   after the player steering
     phrase coral-scrapes when not safe-course and the cutter is sound
     kill the player cutter-lost when not safe-course and the cutter is scraped
     change the cutter to scraped when not safe-course
     stop the cutter when not safe-course
-  end after
 
 define condition course-in: (the cutter is within 0 of the Ship's Side and the cutter is heading northeast) or (the cutter is within 0 of the Long Swell and the cutter is heading north) or (the cutter is within 0 of the Crossing and the cutter is heading northwest) or (the cutter is within 0 of the Throat and the cutter is heading northeast) or (the cutter is within 0 of the Inner Reach and the cutter is heading east)
 
@@ -1199,11 +1122,9 @@ create the blue light aka signal, signal light, light, flare
 
   on the player taking
     refuse blue-light-stays
-  end on
 
   on the player lighting
     refuse when the cutter is not within 0 of the Lagoon: light-too-soon
-  end on
 
   after the player lighting
     raise Tama's standing by 5
@@ -1212,7 +1133,6 @@ create the blue light aka signal, signal light, light, flare
     phrase book-halloran with figure = Halloran's standing
     phrase book-tama with figure = Tama's standing
     win ship-is-safe
-  end after
 
 create the tiller aka oars, oar, sail
   a thing, singular, scenery
@@ -1222,23 +1142,18 @@ create the tiller aka oars, oar, sail
 
 define phrase long-swell while the cutter is within 0 of the Long Swell
   Tama says: "The long one is still there. But there is a short one now, quick, slapping. The short one comes out of the south."
-end phrase
 
 define phrase crossing-swell while the cutter is within 0 of the Crossing
   Tama says: "The short one has stopped. The long one has bent itself round the reef: now it comes from the southeast. And to the north I feel nothing. Nothing at all."
-end phrase
 
 define phrase throat-swell while the cutter is within 0 of the Throat
   Tama says: "Loud, eh? Don't listen. There is a short one again, across the long one. It comes from the southwest."
-end phrase
 
 define phrase inner-swell while the cutter is within 0 of the Inner Reach
   Tama says: "One swell, tired, a long one. It comes from the west. It has nothing left to hit."
-end phrase
 
 define phrase side-swell while Tama is in the cutter and the cutter is within 0 of the Ship's Side
   Tama says: "One swell, and only one. It is long. It comes from the southwest, up under your left heel, and goes away in front of you."
-end phrase
 
 define phrases en-US
   barometer-stays:
@@ -1529,4 +1444,3 @@ define phrases en-US
 
 before the game starts
   change the player to the assistant
-end before

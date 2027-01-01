@@ -35,45 +35,32 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const SOURCE = `${HEAD}define trait corded
   on the player pulling
     the charm must be in the tin: no-charm
     phrase cord-gives
-  end on
-end trait
 
 define trait stuck
   on the player pulling
     refuse when it is in the Bell Room: stuck-fast
-  end on
-end trait
 
 define trait jammed
   on the player pulling
     refuse when it is in the Bell Room: jammed-tight
-  end on
-end trait
 
 define trait barred
   on the player pulling, before stuck
     refuse when it is in the Bell Room: barred-shut
-  end on
-end trait
 
 define trait latched
   on the player pulling, after stuck
     refuse when it is in the Bell Room: latched-down
-  end on
-end trait
 
 define trait chiming
   after the player pulling
     phrase chime-rings
-  end after
-end trait
 
 create the Bell Room
   a room
@@ -107,12 +94,10 @@ create the lantern
 
   on the player pulling
     the lens must be in the lantern: lantern-empty
-  end on
 
   after the player pulling
     change the lantern to glowing
     phrase lantern-glows
-  end after
 
 create the censer
   a thing, singular, corded, chiming
@@ -124,7 +109,6 @@ create the censer
   after the player pulling
     change the censer to smoking
     phrase censer-smokes
-  end after
 
 create the bell
   a thing, singular, stuck
@@ -134,7 +118,6 @@ create the bell
 
   on the player pulling
     refuse when the bell is in the Bell Room: own-refusal
-  end on
 
 create the gong
   a thing, singular, stuck
@@ -144,7 +127,6 @@ create the gong
 
   on the player pulling, after stuck
     refuse when the gong is in the Bell Room: own-refusal
-  end on
 
 create the drum
   a thing, singular, stuck
@@ -154,7 +136,6 @@ create the drum
 
   on the player pulling, before stuck
     refuse when the drum is in the Bell Room: own-refusal
-  end on
 
 create the lamp
   a thing, singular, corded
@@ -166,7 +147,6 @@ create the lamp
   on the player pulling, after corded
     change the lamp to warm
     phrase own-words
-  end on
 
 create the torch
   a thing, singular, corded
@@ -178,7 +158,6 @@ create the torch
   on the player pulling
     change the torch to warm
     phrase own-words
-  end on
 
 create the chime
   a thing, singular, stuck, jammed
@@ -206,51 +185,39 @@ create the hatch
 ${ALEX}
 define phrase no-charm
   The cord wants the charm in the tin.
-end phrase
 
 define phrase cord-gives
   The cord gives.
-end phrase
 
 define phrase lantern-empty
   The lantern has no lens.
-end phrase
 
 define phrase lantern-glows
   The lantern glows.
-end phrase
 
 define phrase censer-smokes
   The censer smokes.
-end phrase
 
 define phrase chime-rings
   A chime rings.
-end phrase
 
 define phrase stuck-fast
   It is stuck fast.
-end phrase
 
 define phrase jammed-tight
   It is jammed tight.
-end phrase
 
 define phrase barred-shut
   It is barred shut.
-end phrase
 
 define phrase latched-down
   It is latched down.
-end phrase
 
 define phrase own-refusal
   This one refuses in its own words.
-end phrase
 
 define phrase own-words
   It answers in its own words.
-end phrase
 `;
 
 describe('a thing\'s own clauses and its trait\'s clauses for one action (GH #708)', () => {
@@ -348,8 +315,6 @@ describe('the order clauses are consulted in', () => {
 const DANCE = `${HEAD}define trait hand-of-the-dance
   on the player asking while it is waiting
     refuse not-your-hand
-  end on
-end trait
 
 create the Bell Room
   a room
@@ -366,7 +331,6 @@ create Mara
 define topics for Mara
   about "the weather":
     phrase mara-weather
-end topics
 
 create the cord
   a thing, singular
@@ -377,19 +341,15 @@ create the cord
   on the player pulling
     change Mara to waiting
     phrase music-stops
-  end on
 ${ALEX}
 define phrase not-your-hand
   She is not your hand in this dance.
-end phrase
 
 define phrase mara-weather
   "Fair, for the season."
-end phrase
 
 define phrase music-stops
   The music stops.
-end phrase
 `;
 
 describe('a trait\'s guarded clause beside the owner\'s topic table (GH #350)', () => {
@@ -423,14 +383,11 @@ create the bell
 ${ownClause}${ALEX}
 define phrase nope
   No.
-end phrase
 `;
 
 const refusing = (name: string, modifier = ''): string => `define trait ${name}
   on the player pulling${modifier}
     refuse when it is in the Bell Room: nope
-  end on
-end trait
 
 `;
 
@@ -444,7 +401,6 @@ describe('a stated order that cannot be honored refuses to load', () => {
     const own = `
   on the player pulling, after sealed
     refuse when the bell is in the Bell Room: nope
-  end on
 `;
     const source = withTraits(refusing('stuck'), 'a thing, stuck', own);
     await expect(bootTurns(source)).rejects.toThrow(/`, after sealed` names no trait/);
@@ -459,7 +415,6 @@ describe('a stated order that cannot be honored refuses to load', () => {
     const own = `
   after the player entering, after stuck
     phrase nope
-  end after
 `;
     const source = `${HEAD}${refusing('stuck')}
 create the Bell Room
@@ -469,7 +424,6 @@ create the Bell Room
 ${own}${ALEX}
 define phrase nope
   No.
-end phrase
 `;
     await expect(bootTurns(source)).rejects.toThrow(/`, after stuck` places nothing on this `entering` clause/);
   });
@@ -479,7 +433,6 @@ end phrase
       'define topics for Mara',
       `define phrase mara-shrugs
   She shrugs.
-end phrase
 
 define topics for Mara`,
     ).replace(
@@ -488,7 +441,6 @@ define topics for Mara`,
 
   on the player asking, after hand-of-the-dance
     phrase mara-shrugs
-  end on
 `,
     );
     await expect(bootTurns(source)).rejects.toThrow(/cannot move `Mara`'s `asking` clause/);
@@ -534,12 +486,9 @@ describe('the priority a trait\'s clauses are registered under', () => {
     const torn = `define trait torn
   on the player pulling, before stuck
     refuse when it is in the Bell Room: nope
-  end on
 
   after the player pulling, after jammed
     phrase nope
-  end after
-end trait
 
 `;
     const [jammed, tornAt, stuck] = priorities(refusing('stuck') + refusing('jammed') + torn, ['jammed', 'torn', 'stuck']);

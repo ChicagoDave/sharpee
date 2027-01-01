@@ -54,23 +54,18 @@ const SOURCE = (sword: string, jack = '', gate = '', player = '') => `story
 
 define phrase not-yours
   Not yours.
-end phrase
 
 define phrase not-theirs
   Not theirs.
-end phrase
 
 define phrase jack-grabs
   Jack grabs.
-end phrase
 
 define phrase you-arrive
   You arrive.
-end phrase
 
 define phrase they-arrive
   They arrive.
-end phrase
 
 create the Yard
   a room
@@ -111,7 +106,6 @@ ${player}
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -135,11 +129,9 @@ const messageIdsOf = (events: ISemanticEvent[]) =>
 
 const SWORD = `  on the player taking
     refuse not-yours
-  end on
 
   on the guards taking
     refuse not-theirs
-  end on
 `;
 
 describe('explicit heads on the interceptor path — the head names who acts', () => {
@@ -154,7 +146,7 @@ describe('explicit heads on the interceptor path — the head names who acts', (
   });
 
   it('only the matching clause counts a firing — the other keeps its occurrence unset (state, not return)', () => {
-    const b = boot(SOURCE('  after the player taking\n    phrase you-arrive\n  end after\n\n  after the guards taking\n    phrase they-arrive\n  end after\n'));
+    const b = boot(SOURCE('  after the player taking\n    phrase you-arrive\n\n  after the guards taking\n    phrase they-arrive\n'));
     consult(b, b.entity('sword'), 'if.action.taking', b.playerId);
     expect(occurrence(b, 'sword', 'after-taking-by-player')).toBe(1);
     expect(occurrence(b, 'sword', 'after-taking-by-guards')).toBeUndefined();
@@ -164,7 +156,7 @@ describe('explicit heads on the interceptor path — the head names who acts', (
   });
 
   it('a clause for another actor sits out its `after` phrases too', () => {
-    const b = boot(SOURCE('  after the player taking\n    phrase you-arrive\n  end after\n\n  after the guards taking\n    phrase they-arrive\n  end after\n'));
+    const b = boot(SOURCE('  after the player taking\n    phrase you-arrive\n\n  after the guards taking\n    phrase they-arrive\n'));
     const report = consult(b, b.entity('sword'), 'if.action.taking', b.id('guards')).report!;
     const ids = (report.emit ?? []).map((e) => (e.payload as { messageId?: string }).messageId);
     expect(ids).toEqual(['they-arrive']);
@@ -194,7 +186,6 @@ describe('bare heads ride the actor consultation (D1 own-block exception, Q1 any
   const JACK = `  on taking
     refuse when Jack is busy: jack-grabs
     change Jack to busy
-  end on
 `;
 
   it("Jack's block registers on Jack under the actor key, not under the action's own id", () => {
@@ -224,7 +215,7 @@ describe('bare heads ride the actor consultation (D1 own-block exception, Q1 any
   });
 
   it("the player's own bare head is marked at createPlayer (the player is created after bind in this order)", () => {
-    const b = boot(SOURCE('', '', '', '  on taking\n    refuse not-yours\n  end on\n'));
+    const b = boot(SOURCE('', '', '', '  on taking\n    refuse not-yours\n'));
     const player = b.world.getEntity(b.playerId)!;
     expect(consult(b, player, actorConsultationId('if.action.taking'), b.playerId).veto).toMatchObject({ error: 'not-yours' });
   });
@@ -233,11 +224,9 @@ describe('bare heads ride the actor consultation (D1 own-block exception, Q1 any
 describe('the event path — `after <actor> entering` filters on the mover', () => {
   const GATE = `  after the player entering
     phrase you-arrive
-  end after
 
   after the guards entering
     phrase they-arrive
-  end after
 `;
   const arrival = (b: Booted, actorId: string): ISemanticEvent => ({
     id: 'm1',
@@ -263,7 +252,7 @@ describe('the event path — `after <actor> entering` filters on the mover', () 
   it('a `move` effect arriving fires the moved actor\'s clause through the loader\'s own D5 arrival', () => {
     // The guards' every-turn clause moves them to the Gate; the Gate's
     // `after the guards entering` fires from the move, not from any walk.
-    const src = SOURCE('', '', GATE).replace('  Guards.\n', '  on every turn\n    move the guards to the Gate\n  end on\n\n  Guards.\n');
+    const src = SOURCE('', '', GATE).replace('  Guards.\n', '  on every turn\n    move the guards to the Gate\n\n  Guards.\n');
     const b = boot(src);
     const daemons = b.story.runtime.buildSchedulerDaemons();
     expect(daemons.length).toBeGreaterThan(0);

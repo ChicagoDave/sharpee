@@ -21,7 +21,6 @@ create the black gate aka gate, first gate, sign, lintel, leaves
     phrase first-unread when not the player has examined the sign-list
     phrase first-read when the player has examined the sign-list
     make Ankhu remember Long of Knives when the player has examined the sign-list
-  end on
 
 create the Passage of Knives
   a room
@@ -38,7 +37,6 @@ create the knives aka blades, walls
 
   on the player taking, touching
     refuse knives-sharp
-  end on
 
 create the Second Gate
   a room
@@ -57,7 +55,6 @@ create the green gate aka gate, second gate, sign, lintel, leaves
     phrase second-unread when not the ferryman is finished
     phrase second-read when the ferryman is finished
     make Ankhu remember She Who Counts when the ferryman is finished
-  end on
 
 define phrases en-US
   first-unread:

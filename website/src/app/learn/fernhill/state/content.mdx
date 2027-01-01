@@ -23,9 +23,6 @@ define trait prunable
         phrase vine-fruits
       when fruiting
         phrase vine-done
-    end select
-  end on
-end trait
 ```
 
 The `must` line is a guard with a named refusal. The flowering arm is
@@ -78,8 +75,6 @@ define trait feedable
     it must be peckish: already-fed-cat
     change it to fed
     phrase cat-eats
-  end on
-end trait
 ```
 
 Composed with its field filled in:
@@ -109,7 +104,6 @@ create the furnace poker aka poker
 
   on the player taking while the boiler is running
     refuse poker-hot
-  end on
 ```
 
 `refuse <phrase>` stops the action and speaks; the standard TAKE resumes

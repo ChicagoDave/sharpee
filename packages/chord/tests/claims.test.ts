@@ -42,7 +42,6 @@ create the note aka paper
   on the player reading
     phrase note-text
       "Back by dawn."
-  end on
 
 create the kettle
   a thing, singular
@@ -66,7 +65,6 @@ create Mo
 
 define topics for Mo
   about "the weather": change Mo to glad
-end topics
 
 create Alex
   a person
@@ -77,7 +75,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const FRAGMENT = `## The fixture's claims.
@@ -125,7 +122,6 @@ claims
 
   claim the note answered reading
     the note has been read
-end claims
 `;
 
 const codesOf = (diagnostics: ReadonlyArray<{ severity: string; code: string }>) =>
@@ -166,7 +162,7 @@ describe('compileClaims — the Fernhill-shaped fragment', () => {
   it('a declared state wins over a platform flag word of the same spelling', () => {
     // `read` is the readable flag word; a thing that declares a `read` state means its own.
     const story = STORY.replace('states: cold, hot', 'states: fresh, read');
-    const result = compileClaims(story, 'claims\n  needs rooms: the Hall\n  needs things: the kettle\n  needs verbs: read\n\n  claim the kettle is read\n    the kettle is read\nend claims\n');
+    const result = compileClaims(story, 'claims\n  needs rooms: the Hall\n  needs things: the kettle\n  needs verbs: read\n\n  claim the kettle is read\n    the kettle is read\n');
     expect(result.diagnostics.filter((d) => d.severity === 'error').map((d) => `${d.code}: ${d.message}`)).toEqual([]);
     expect(result.ok).toBe(true);
     expect(result.claims?.claims[0]).toEqual({ name: 'the kettle is read', state: { entity: 'kettle', value: 'read' } });
@@ -184,13 +180,13 @@ describe('AC-6 — the story is untouched by its claims', () => {
   });
 
   it('a claims block inside the story is refused by name and the story does not compile', () => {
-    const result = compile(`${STORY}\nclaims\n  needs rooms: the Hall\n  needs things: the note\n  needs verbs: read\n\n  claim the note has been read\n    the note is read\nend claims\n`);
+    const result = compile(`${STORY}\nclaims\n  needs rooms: the Hall\n  needs things: the note\n  needs verbs: read\n\n  claim the note has been read\n    the note is read\n`);
     expect(result.ok).toBe(false);
     expect(codesOf(result.diagnostics)).toEqual(['analysis.claims-in-story']);
   });
 
   it('a claims block in an imported fragment is refused the same way, at the fragment\'s span', () => {
-    const fragment = 'claims\n  needs rooms: the Hall\n  needs things: the note\n  needs verbs: read\n\n  claim the note has been read\n    the note is read\nend claims\n';
+    const fragment = 'claims\n  needs rooms: the Hall\n  needs things: the note\n  needs verbs: read\n\n  claim the note has been read\n    the note is read\n';
     const result = compile(`${STORY}\nimport "claims"\n`, { importResolver: (name) => (name === 'claims.chord' ? fragment : null) });
     expect(result.ok).toBe(false);
     const refusal = result.diagnostics.find((d) => d.code === 'analysis.claims-in-story');
@@ -200,7 +196,7 @@ describe('AC-6 — the story is untouched by its claims', () => {
 
 describe('the fragment is one claims block and nothing else', () => {
   const codes = (fragment: string) => codesOf(compileClaims(STORY, fragment, { claimsFile: 'x.claims.chord' }).diagnostics);
-  const BLOCK = 'claims\n  needs rooms: the Hall\n  needs things: the note\n  needs verbs: read\n\n  claim the note has been read\n    the note is read\nend claims\n';
+  const BLOCK = 'claims\n  needs rooms: the Hall\n  needs things: the note\n  needs verbs: read\n\n  claim the note has been read\n    the note is read\n';
 
   it('a story header in the fragment', () => {
     expect(codes(`story\n  title: Nope\n  authors:\n    N\n  id: nope\n\n${BLOCK}`)).toContain('claims.fragment-story');
@@ -235,23 +231,23 @@ describe('parse errors, each by code', () => {
   const NEEDS = '  needs rooms: the Hall\n  needs things: the note\n  needs verbs: read\n';
 
   it('an empty block', () => {
-    expect(codes(`claims\n${NEEDS}end claims\n`)).toEqual(['parse.claims-empty']);
+    expect(codes(`claims\n${NEEDS}`)).toEqual(['parse.claims-empty']);
   });
 
   it('a claim with no predicate line, and one with two', () => {
-    expect(codes(`claims\n${NEEDS}\n  claim says nothing\n    needs verbs: read\nend claims\n`)).toEqual(['parse.claim-no-predicate']);
-    expect(codes(`claims\n${NEEDS}\n  claim says two things\n    the note is read\n    the kettle is hot\nend claims\n`)).toEqual(['parse.claim-two-predicates']);
+    expect(codes(`claims\n${NEEDS}\n  claim says nothing\n    needs verbs: read\n`)).toEqual(['parse.claim-no-predicate']);
+    expect(codes(`claims\n${NEEDS}\n  claim says two things\n    the note is read\n    the kettle is hot\n`)).toEqual(['parse.claim-two-predicates']);
   });
 
   it('a needs line with an unknown key, and an empty one', () => {
-    expect(codes(`claims\n  needs doors: the Hall\n${NEEDS}\n  claim c\n    the note is read\nend claims\n`)).toEqual(['parse.claim-needs']);
-    expect(codes(`claims\n  needs verbs:\n${NEEDS}\n  claim c\n    the note is read\nend claims\n`)).toEqual(['parse.claim-needs']);
+    expect(codes(`claims\n  needs doors: the Hall\n${NEEDS}\n  claim c\n    the note is read\n`)).toEqual(['parse.claim-needs']);
+    expect(codes(`claims\n  needs verbs:\n${NEEDS}\n  claim c\n    the note is read\n`)).toEqual(['parse.claim-needs']);
   });
 
-  it('a line the block does not know, a nameless claim, and a missing end', () => {
-    expect(codes(`claims\n${NEEDS}  wants the Hall\n\n  claim c\n    the note is read\nend claims\n`)).toEqual(['parse.claims-line']);
-    expect(codes(`claims\n${NEEDS}\n  claim\n    the note is read\nend claims\n`)).toEqual(['parse.claim-name']);
-    expect(codes(`claims\n${NEEDS}\n  claim c\n    the note is read\n`)).toEqual(['parse.claims-end']);
+  it('a line the block does not know, a nameless claim, and a line that closes the block', () => {
+    expect(codes(`claims\n${NEEDS}  wants the Hall\n\n  claim c\n    the note is read\n`)).toEqual(['parse.claims-line']);
+    expect(codes(`claims\n${NEEDS}\n  claim\n    the note is read\n`)).toEqual(['parse.claim-name']);
+    expect(codes(`claims\n${NEEDS}\n  claim c\n    the note is read\nend claims\n`)).toEqual(['parse.removed-end-line']);
   });
 
   describe('a `never` head is refused', () => {
@@ -259,7 +255,7 @@ describe('parse errors, each by code', () => {
     const NEVER = '  never the note leaves the Hall\n    the note is not in the Hall\n    needs verbs: take\n';
 
     it('with exactly one error on the head line, its message pinned, and no claim set returned', () => {
-      const result = compileClaims(STORY, `claims\n${NEEDS}\n${POSITIVE}\n${NEVER}end claims\n`);
+      const result = compileClaims(STORY, `claims\n${NEEDS}\n${POSITIVE}\n${NEVER}`);
       const errors = result.diagnostics.filter((d) => d.severity === 'error');
       expect(errors.map((d) => d.code)).toEqual(['parse.claims-never']);
       // Lines: claims, three needs, blank, two of the positive claim, blank, then the head.
@@ -273,32 +269,32 @@ describe('parse errors, each by code', () => {
     });
 
     it('a block whose only head is a `never` reports that code alone, not an empty block as well', () => {
-      expect(codes(`claims\n${NEEDS}\n${NEVER}end claims\n`)).toEqual(['parse.claims-never']);
+      expect(codes(`claims\n${NEEDS}\n${NEVER}`)).toEqual(['parse.claims-never']);
     });
 
     it('the lines under a refused head report nothing of their own, however malformed', () => {
-      expect(codes(`claims\n${NEEDS}\n${POSITIVE}\n  never the note leaves the Hall\n    wants the Hall\n    needs doors: the Hall\nend claims\n`)).toEqual(['parse.claims-never']);
+      expect(codes(`claims\n${NEEDS}\n${POSITIVE}\n  never the note leaves the Hall\n    wants the Hall\n    needs doors: the Hall\n`)).toEqual(['parse.claims-never']);
     });
 
     it('two `never` heads are two errors, one per head', () => {
-      expect(codes(`claims\n${NEEDS}\n${NEVER}\n  never the kettle boils\n    the kettle is hot\nend claims\n`)).toEqual(['parse.claims-never', 'parse.claims-never']);
+      expect(codes(`claims\n${NEEDS}\n${NEVER}\n  never the kettle boils\n    the kettle is hot\n`)).toEqual(['parse.claims-never', 'parse.claims-never']);
     });
 
     it('the message carries no decision-record reference', () => {
-      const result = compileClaims(STORY, `claims\n${NEEDS}\n${NEVER}end claims\n`);
+      const result = compileClaims(STORY, `claims\n${NEEDS}\n${NEVER}`);
       expect(result.diagnostics[0].message).not.toMatch(/ADR|D\d/);
     });
   });
 
   it('the claim-only forms refuse their malformed spellings', () => {
-    expect(codes(`claims\n${NEEDS}\n  claim c\n    the story ends\nend claims\n`)).toEqual(['parse.claim-ending']);
-    expect(codes(`claims\n${NEEDS}\n  claim c\n    Mo was asked about the weather\nend claims\n`)).toEqual(['parse.claim-asked']);
+    expect(codes(`claims\n${NEEDS}\n  claim c\n    the story ends\n`)).toEqual(['parse.claim-ending']);
+    expect(codes(`claims\n${NEEDS}\n  claim c\n    Mo was asked about the weather\n`)).toEqual(['parse.claim-asked']);
   });
 });
 
 describe('resolution errors, each by code and naming the claim', () => {
   const one = (predicate: string, needs = '  needs rooms: the Hall\n  needs things: the note, Mo, the kettle\n  needs verbs: read\n') =>
-    compileClaims(STORY, `claims\n${needs}\n  claim the case\n    ${predicate}\nend claims\n`);
+    compileClaims(STORY, `claims\n${needs}\n  claim the case\n    ${predicate}\n`);
   const codes = (predicate: string, needs?: string) => codesOf(one(predicate, needs).diagnostics);
 
   it('an unknown or ambiguous name', () => {
@@ -331,7 +327,7 @@ describe('resolution errors, each by code and naming the claim', () => {
 create the kettle
 `);
     const say = (predicate: string) =>
-      compileClaims(PEOPLE, `claims\n  needs rooms: the Hall\n  needs things: Alice, Mo, the kettle\n  needs verbs: read\n\n  claim the case\n    ${predicate}\nend claims\n`);
+      compileClaims(PEOPLE, `claims\n  needs rooms: the Hall\n  needs things: Alice, Mo, the kettle\n  needs verbs: read\n\n  claim the case\n    ${predicate}\n`);
     const messageOf = (predicate: string): string => {
       const { diagnostics } = say(predicate);
       expect(codesOf(diagnostics)).toEqual(['claims.state-unknown']);
@@ -395,20 +391,20 @@ describe('writing a claim — the fragment syntax Chord writes beside its parser
   it('an empty list writes no `needs` line, and the head is always `claim`', () => {
     const block = renderClaimBlock({ name: 'the box leaves the Hall', predicate: 'the box is not in the Hall', needs: { rooms: [], things: ['the box'] } });
     expect(block).toBe('  claim the box leaves the Hall\n    the box is not in the Hall\n    needs things: the box\n');
-    const result = compileClaims(STORY, `claims\n${block}end claims\n`);
+    const result = compileClaims(STORY, `claims\n${block}`);
     expect(result.claims?.claims[0]).toEqual({ name: 'the box leaves the Hall', needs: { things: ['box'] }, placement: { thing: 'box', notIn: 'hall' } });
   });
 
-  it('a second claim spliced before `end claims` compiles beside the first', () => {
+  it('a second claim spliced into the block compiles beside the first', () => {
     const first = renderClaimBlock({ name: 'a', predicate: 'the note is read' });
     const second = renderClaimBlock({ name: 'b', predicate: 'the kettle is hot' });
     const fragment = spliceClaimIntoFragment(claimsFragmentWith('Claims Fixture', first), second);
     expect(compileClaims(STORY, fragment).claims?.claims.map((claim) => claim.name)).toEqual(['a', 'b']);
   });
 
-  it('refuses a claim with no name or no predicate, and a fragment with no `end claims`', () => {
+  it('refuses a claim with no name or no predicate, and a fragment with no `claims` block', () => {
     expect(() => renderClaimBlock({ name: ' ', predicate: 'the note is read' })).toThrow(/needs a name/);
     expect(() => renderClaimBlock({ name: 'a', predicate: '' })).toThrow(/"a" needs a predicate/);
-    expect(() => spliceClaimIntoFragment('claims\n', '  claim a\n    the note is read\n')).toThrow(/no `end claims` line/);
+    expect(() => spliceClaimIntoFragment('## only a note\n', '  claim a\n    the note is read\n')).toThrow(/no `claims` block/);
   });
 });

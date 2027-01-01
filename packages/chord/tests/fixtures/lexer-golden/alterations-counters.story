@@ -13,7 +13,6 @@ story
   on every turn
     raise dread by 20
     kill the player when dread >= 100
-  end on
 
 define counter dread starts 0 between 0 and 100
 
@@ -26,7 +25,6 @@ create the Vault
     raise dread by 5 when dread < 40
     phrase vault-hum when dread <= 60
     phrase vault-roar when dread is at least 80
-  end on
 
 create the orc
   a person, combatant with skill 7 and hostile true
@@ -66,4 +64,3 @@ remove from action examining
 
 before the game starts
   change the player to Alex
-end before

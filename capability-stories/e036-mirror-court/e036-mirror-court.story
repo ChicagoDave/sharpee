@@ -24,17 +24,14 @@ story
     move the queen here
     phrase queen-walks when not the player is in the Still Room
     phrase queen-enters-stillness when the player is in the Still Room
-  end on
 
 define browser classes
   voice
-end classes
 
 define sound bell-note
 
 define sound court-breath
   heard: All round the room, faintly, the old voices stop to listen.
-end sound
 
 ## Where the player and the keeper are standing.
 
@@ -57,8 +54,6 @@ define trait resonant
     phrase sentence-hangs when the passing sentence is here
     phrase promise-hangs when the small promise is here
     phrase own-voice when it is voiced
-  end on
-end trait
 
 ## Talking to any of the court leaves your voice in the room, and lets go
 ## of whatever echo you were holding.
@@ -67,36 +62,26 @@ define trait courtier
   after the player asking, telling, talking
     each player-room
       change the match to voiced
-    end each
     each held-echo
       phrase echo-slips
-    end each
     move the passing sentence to the Robing Room when the player has the passing sentence
     move the small promise to the Nursery when the player has the small promise
-  end after
-end trait
 
 define trait loose-echo
   on the player taking
     phrase echo-taken
-  end on
 
   on the player giving, showing, throwing, putting, inserting
     refuse echo-wont
-  end on
 
   on the player listening
     phrase echo-words
-  end on
-end trait
 
 ## What the embassy cannot spare.
 
 define trait keepsake
   on the player giving, throwing
     refuse not-to-give
-  end on
-end trait
 
 define trait ringable
   on the player ringing
@@ -105,8 +90,6 @@ define trait ringable
     change the moth hanging to suspected when the player is in the Moth Gallery and the moth hanging is ordinary
     phrase bell-in-stillness when the player is in the Still Room
     phrase bell-comes-back when bell-answered
-  end on
-end trait
 
 ## Ways of treating a queen.
 
@@ -116,14 +99,12 @@ define trait sovereign
     phrase queen-mended when the queen is offended
     change the queen to withdrawn when the queen is offended and not the queen has the wooden top
     change the queen to warmed when the queen is offended and the queen has the wooden top
-  end on
 
   on the player ordering
     refuse when the queen is coming: queen-already-coming
     change the queen to offended
     change mood to angry
     phrase queen-affronted
-  end on
 
   on the player inviting
     refuse when the queen is coming: queen-already-coming
@@ -133,8 +114,6 @@ define trait sovereign
     the player must have the oath: queen-asks-what
     change the queen to coming
     phrase queen-rises
-  end on
-end trait
 
 define action ringing
   grammar
@@ -189,14 +168,12 @@ create the Inner Palace
 
   after the player entering, once
     phrase inner-air
-  end after
 
 create the Low Rooms
   a region
 
   after the player entering, once
     phrase low-air
-  end after
 
 create the Embassy Gate
   a room, resonant
@@ -238,7 +215,6 @@ create the Long Road Home
 
   after the player entering
     lose went-home
-  end after
 
 create the Carp Court
   a room, resonant
@@ -299,7 +275,6 @@ create the sealed instructions aka instructions, orders, seal
   on the player reading, opening
     change the sealed instructions to known
     phrase instructions-read
-  end on
 
   phrase detail while the sealed instructions is sealed:
     The seal is unbroken.
@@ -417,13 +392,11 @@ create the passing sentence aka sentence
     phrase door-hears when at-the-door
     phrase sentence-too-old when cellar-bitter
     phrase echo-goes-home when not at-the-door and not cellar-bitter
-  end on
 
   after the player dropping
     award door-spoken when at-the-door
     change the listening door to open when at-the-door
     move the passing sentence to the Robing Room
-  end after
 
 create the Door Lobby
   a room, resonant
@@ -443,12 +416,10 @@ create the listening door aka door, bronze ears, ears
 
   on the player opening
     refuse when the listening door is closed: door-is-listening
-  end on
 
   on the player closing
     refuse when the listening door is closed: door-already
     refuse door-stays
-  end on
 
 create the Mirror Court
   a room, resonant
@@ -553,14 +524,12 @@ create the small promise aka promise
     phrase promise-freezes when cellar-bitter
     phrase promise-not-cold when the player is in the Ice Cellar and not cellar-bitter
     phrase echo-goes-home when not the player is in the Ice Cellar
-  end on
 
   after the player dropping
     award promise-frozen when cellar-bitter
     move the small bead to the player when cellar-bitter
     remove the small promise when cellar-bitter
     move the small promise to the Nursery when not cellar-bitter
-  end after
 
 create the small bead
   a thing, singular, keepsake
@@ -569,15 +538,12 @@ create the small bead
 
   on the player taking
     refuse when the small bead is in the oath frame: bead-holds
-  end on
 
   on the player putting the oath frame
     phrase first-notch
-  end on
 
   after the player putting the oath frame
     change the oath frame to begun
-  end after
 
 create the Colonnade
   a room, resonant
@@ -621,11 +587,9 @@ create the jars aka jar, shelves, shelf, labels
 
   on the player listening
     phrase jar-murmur
-  end on
 
   on the player taking
     refuse jars-not-yours
-  end on
 
 create the Listening Loft
   a room, resonant
@@ -718,7 +682,6 @@ create the heron hanging aka heron
 
   on the player searching, pulling
     phrase heron-plaster
-  end on
 
 create the stag hanging aka stag
   a thing, singular, scenery
@@ -728,7 +691,6 @@ create the stag hanging aka stag
 
   on the player searching, pulling
     phrase stag-plaster
-  end on
 
 create the moth hanging aka moth
   a thing, singular, scenery
@@ -745,7 +707,6 @@ create the moth hanging aka moth
     change the moth hanging to drawn
     award stillness-found
     phrase moth-opens
-  end on
 
   phrase detail while the moth hanging is drawn:
     It is hooked back, and there is a doorway behind it.
@@ -759,7 +720,6 @@ create the Still Room
 
   on the player listening
     phrase real-silence
-  end on
 
 create the wool walls aka wool, walls, cork
   a thing, plural of wool wall, scenery
@@ -778,7 +738,6 @@ create the grey bead
   on the player putting the oath frame
     the green bead must be in the oath frame: grey-rolls-out
     phrase third-notch
-  end on
 
   after the player putting the oath frame
     remove the small bead
@@ -787,7 +746,6 @@ create the grey bead
     change the oath frame to entire
     move the oath to the player
     award oath-joined
-  end after
 
 create the green bead
   a thing, singular, keepsake
@@ -797,16 +755,13 @@ create the green bead
 
   on the player taking
     refuse when the green bead is in the oath frame: bead-holds
-  end on
 
   on the player putting the oath frame
     the small bead must be in the oath frame: green-rolls-out
     phrase second-notch
-  end on
 
   after the player putting the oath frame
     change the oath frame to halfway
-  end after
 
 create the oath aka rod, glass rod
   a thing, singular
@@ -818,28 +773,22 @@ create the oath aka rod, glass rod
     refuse when the queen is in the Throne Room: oath-not-here
     the queen must be in the Still Room: oath-not-yet
     phrase oath-taken-up
-  end on
 
   after the player giving to the queen
     phrase ninian-own-words when Ninian feels trusts toward the player
     win oath-spoken
-  end after
 
   on the player throwing
     refuse not-to-give
-  end on
 
   on the player giving to Lord Vesper
     refuse vesper-wants-terms
-  end on
 
   on the player giving to Ninian
     refuse not-to-give
-  end on
 
   on the player giving to the echo keeper
     refuse not-to-give
-  end on
 
 create the Chapel of Oaths
   a room, resonant
@@ -910,26 +859,21 @@ create the queen aka her majesty, majesty
   influence majesty, passive, room
     makes mood calm
     phrase majesty-felt on witnessed
-  end influence
 
   on the player asking
     phrase queen-no-words
-  end on
 
   on the player talking
     phrase queen-no-words
-  end on
 
   on the player giving the wooden top
     refuse when the queen is offended: queen-wont-look
     phrase queen-takes-top
-  end on
 
   after the player giving the wooden top
     change the queen to warmed
     change mood to content
     play sound court-breath
-  end after
 
   phrase present:
     The queen is here, very upright, saying nothing.
@@ -953,7 +897,6 @@ define topics for the queen
     phrase queen-on-promises
   about "silence", "still room", "silent room", "moth":
     phrase queen-on-silence
-end topics
 
 create Lord Vesper aka vesper, lord
   a person, proper, courtier, very vain, cunning, curious
@@ -970,19 +913,15 @@ create Lord Vesper aka vesper, lord
   goal hear-the-oath, high
     active when the oath frame is entire
     move to the Listening Loft
-  end goal
 
   on the player giving
     refuse vesper-no-gifts
-  end on
 
   on the player talking
     phrase vesper-greets
-  end on
 
   on the player asking
     phrase vesper-tastes
-  end on
 
 define topics for Lord Vesper
   about "promises", "promise", "queen's promises", "bead", "beads", "price", "trade", "jars", "gates":
@@ -1004,7 +943,6 @@ define topics for Lord Vesper
     the player must have the oath: vesper-no-oath
     phrase vesper-bids
     then asks the-sale
-end topics
 
 define exchange the-price for Lord Vesper
   answer "secret", "my secret", "yes", "army", "no army":
@@ -1015,14 +953,12 @@ define exchange the-price for Lord Vesper
     change Lord Vesper to paid when secret-ready
   answer "no", "nothing", "never":
     phrase vesper-patient
-end exchange
 
 define exchange the-sale for Lord Vesper
   answer "yes", "sold", "aye":
     lose oath-sold
   answer "no", "never":
     phrase vesper-patient
-end exchange
 
 create Ninian aka page, boy
   a person, proper, courtier
@@ -1040,25 +976,20 @@ create Ninian aka page, boy
   goal follow-her, medium
     active when the queen is coming and Ninian feels trusts toward the player
     move to the Moth Gallery
-  end goal
 
   on the player giving the honey cake
     phrase ninian-eats
-  end on
 
   after the player giving the honey cake
     change feeling toward the player to trusts
     change mood to content
-  end after
 
   on the player talking
     phrase ninian-greets-warily when not Ninian feels trusts toward the player
     phrase ninian-greets-warmly when Ninian feels trusts toward the player
-  end on
 
   on the player asking
     phrase ninian-shrugs
-  end on
 
 define manner for Ninian
   when not Ninian feels trusts toward the player:
@@ -1067,7 +998,6 @@ define manner for Ninian
   when Ninian feels trusts toward the player:
     beat "He licks honey off his thumb."
     beat "He does the voice, too, and does it well."
-end manner
 
 define topics for Ninian
   about "queen":
@@ -1089,7 +1019,6 @@ define topics for Ninian
     phrase ninian-on-ice
   about "himself", "ninian", "his voice":
     phrase ninian-on-himself
-end topics
 
 create the echo keeper aka keeper, sweeper
   a person, scenery, listener, courtier, patrol with route [the Sweeping Room, the Colonnade, the Mirror Court, the Throne Room, the Mirror Court, the Moth Gallery, the Chapel of Oaths, the Moth Gallery, the Mirror Court, the Colonnade] and wait-turns 3
@@ -1108,29 +1037,22 @@ create the echo keeper aka keeper, sweeper
 
   on the player giving
     refuse keeper-no-gifts
-  end on
 
   on the player talking
     phrase keeper-greets
-  end on
 
   on the player asking
     phrase keeper-sweeps-on
-  end on
 
   after hearing the bell-note
     phrase keeper-cocks-head when the echo keeper is here
-  end after
 
   when the echo keeper moves
     phrase keeper-arrives when the echo keeper is here
-  end when
 
   on every turn
     each keeper-room
       change the match to hushed
-    end each
-  end on
 
 define topics for the echo keeper
   about "bell", "handbell", "his bell":
@@ -1145,7 +1067,6 @@ define topics for the echo keeper
     phrase keeper-on-vesper
   about "queen", "oath", "beads":
     phrase keeper-on-queen
-end topics
 
 create the handbell aka bell
   a thing, singular, ringable, keepsake
@@ -1156,7 +1077,6 @@ create the handbell aka bell
     phrase keeper-has-lent when not the echo keeper has the handbell
     phrase keeper-lends when the echo keeper has the handbell
     move the handbell to the player
-  end on
 
 create the broom aka pan
   a thing, singular, scenery
@@ -1191,7 +1111,6 @@ define phrase keeper-arrives, cycling
 or
   The echo keeper shuffles in, broom first, and the room grows quieter
   behind him.
-end phrase
 
 define phrase jar-murmur, cycling
   You put an ear to a jar. [voice:You have my word], it says, over and over, like
@@ -1201,13 +1120,11 @@ or
 or
   You try one with a crown on the label. It is empty. No: it is holding its
   breath.
-end phrase
 
 define phrase ninian-greets-warily, cycling
   "As the chamberlain says," Ninian offers, "'Wait there, please.'"
 or
   "As the cook says, 'Mind your feet.'"
-end phrase
 
 define phrases en-US
   hanging-echo:
@@ -1525,4 +1442,3 @@ define phrases en-US
 
 before the game starts
   change the player to the ambassador
-end before

@@ -133,7 +133,7 @@ internal sealed class LanguageTabScene(ShellWindow window, string folder)
             var folder = Directory.CreateDirectory(Path.Combine(scratch, "typesetter")).FullName;
             foreach (var file in Directory.GetFiles(source).Where(file => Path.GetExtension(file) is ".story" or ".chord"))
                 File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
-            File.WriteAllText(Path.Combine(scratch, "far.chord"), "override message taking-taken\n  Far.\nend override\n");
+            File.WriteAllText(Path.Combine(scratch, "far.chord"), "override message taking-taken\n  Far.\n");
             var story = Path.Combine(folder, "typesetter.story");
             var text = File.ReadAllText(story) + added;
             File.WriteAllText(story, crlf ? text.Replace("\n", "\r\n") : text);

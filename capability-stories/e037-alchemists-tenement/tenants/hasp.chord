@@ -11,30 +11,24 @@ create Miss Hasp
   on the player talking
     phrase hasp-hello when Mr Achterberg's Study is not trespassed
     phrase hasp-knows when Mr Achterberg's Study is trespassed
-  end on
 
   after the player praising
     phrase hasp-praised
-  end after
 
   after the player threatening
     phrase hasp-threatened
-  end after
 
   after the player begging
     phrase hasp-begged
-  end after
 
   after the player apologising
     phrase hasp-forgives when Mr Achterberg's Study is trespassed
     phrase hasp-nothing-to-forgive when Mr Achterberg's Study is not trespassed
     change Mr Achterberg's Study to forgiven when Mr Achterberg's Study is trespassed
-  end after
 
   goal go-home, high
     active when ordinary and Miss Hasp is not in Miss Hasp's Workshop
     move to Miss Hasp's Workshop
-  end goal
 
 define topics for Miss Hasp
   about "key", "master key", "hook":
@@ -49,7 +43,6 @@ define topics for Miss Hasp
   about "dregs", "pipes": phrase hasp-on-dregs
   about "meeting", "vote", "sale": phrase hasp-on-meeting
   about "ola", "felix", "mrs dragomir": phrase hasp-on-neighbours
-end topics
 
 define phrases en-US
   hasp-knows:

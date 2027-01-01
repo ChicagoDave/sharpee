@@ -22,7 +22,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Hall
   a room
@@ -37,11 +36,9 @@ create the clock
 
   on every turn
     emit estate-clock with hour "evening"
-  end on
 
 define channel clock
 ${channelBody}
-end channel
 `;
 
 const errorCodes = (source: string) =>
@@ -68,7 +65,7 @@ describe('define channel `return` (ADR-253 D1)', () => {
   it('a phrase return parses to { kind: phrase }', () => {
     const src = story('  mode replace\n  return phrase clock-line from estate-clock').replace(
       'define channel clock',
-      'define phrase clock-line\n  The clock chimes.\nend phrase\n\ndefine channel clock',
+      'define phrase clock-line\n  The clock chimes.\n\ndefine channel clock',
     );
     const ch = dataChannel(src);
     expect(ch.returns).toEqual({ kind: 'phrase', phrase: 'clock-line' });

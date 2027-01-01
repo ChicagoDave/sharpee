@@ -24,10 +24,10 @@ import { runValidatePhase, runExecutePhase, runReportPhase } from '@sharpee/stdl
 
 const SOURCE =
   'story\n  title: T\n  authors:\n    N\n  id: char-dialogue\n  story-version: 0.0.1\n\n' +
-  'define fact the killer\n  Viola, nobody\nend fact\n\n' +
+  'define fact the killer\n  Viola, nobody\n\n' +
   'create the Parlor\n  a room\n\n  A parlor.\n\n' +
   'create the Study\n  a room\n\n  A study.\n\n' +
-  'create Alex\n  a person\n  playable\n  in the Parlor\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+  'create Alex\n  a person\n  playable\n  in the Parlor\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create Viola\n  a person, proper\n  in the Study\n\n  An actress.\n\n' +
   'create Watson\n  a person, proper\n  in the Parlor\n  mood calm\n\n  A friend.\n\n' +
   'create the Maid\n' +
@@ -46,11 +46,10 @@ const SOURCE =
   '    phrase maid-killer-truth\n' +
   '  about "the secret": phrase maid-secret-reveal\n' +
   '  about "the weather": phrase maid-weather\n' +
-  'end topics\n\n' +
-  'define phrase maid-killer-lie, claims the killer is nobody\n  "No one did it."\nend phrase\n\n' +
-  'define phrase maid-killer-truth, claims the killer is Viola\n  "Viola did it."\nend phrase\n\n' +
-  'define phrase maid-secret-reveal\n  "The secret, then."\nend phrase\n\n' +
-  'define phrase maid-weather\n  "Fine weather."\nend phrase\n';
+  'define phrase maid-killer-lie, claims the killer is nobody\n  "No one did it."\n\n' +
+  'define phrase maid-killer-truth, claims the killer is Viola\n  "Viola did it."\n\n' +
+  'define phrase maid-secret-reveal\n  "The secret, then."\n\n' +
+  'define phrase maid-weather\n  "Fine weather."\n';
 
 function compileSource(source: string): StoryIR {
   const result = compile(source);

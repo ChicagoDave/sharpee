@@ -57,7 +57,6 @@ create the bell
 
   on the player pushing
     change the gate warden to bored
-  end on
 
 create Alex
   a person
@@ -68,15 +67,12 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase north-deflected
   Turned back.
-end phrase
 
 define phrase gates-locked
   Locked.
-end phrase
 `;
 
 const FALLBACK_ARM = `story
@@ -110,15 +106,12 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase yard-roped
   Roped off.
-end phrase
 
 define phrase yard-shut
   Shut.
-end phrase
 `;
 
 describe('GH #315 — the gate index holds every arm per edge', () => {

@@ -23,9 +23,6 @@ define trait shakeable
         phrase tree-drops
       when picked
         phrase tree-done
-    end select
-  end on
-end trait
 
 define trait crankable
   on the player cranking
@@ -33,8 +30,6 @@ define trait crankable
     it must be idle: press-already-running
     change it to running
     phrase press-starts
-  end on
-end trait
 
 define action shaking
   grammar
@@ -65,7 +60,6 @@ create the Gate
 
   after the player entering while the player has the windfall
     win harvest-home
-  end after
 
 create the Rows
   a room
@@ -104,7 +98,6 @@ create the sign
 
   on the player reading
     phrase sign-text
-  end on
 
 create the apple tree aka tree
   a thing, singular, scenery, shakeable
@@ -115,7 +108,6 @@ create the apple tree aka tree
 
   after the player shaking while the apple tree is picked, once
     phrase tree-rests
-  end after
 
 create the windfall aka apple
   a thing, singular
@@ -145,7 +137,6 @@ create the water valve aka valve
     change the water valve to running
     change the apple tree to laden
     phrase valve-turns
-  end on
 
 create the cider press aka press
   a thing, singular, scenery, crankable
@@ -175,15 +166,12 @@ create the old hive aka hive
 
   on every turn while the old hive is angry and the player is in the Hive Yard
     lose stung
-  end on
 
   on every turn while the old hive is stirring and the player is in the Hive Yard
     change the old hive to angry
-  end on
 
   on every turn while the old hive is calm and the player is in the Hive Yard
     change the old hive to stirring
-  end on
 
 create the green apple
   a thing, singular, edible
@@ -193,7 +181,6 @@ create the green apple
 
   after the player eating
     lose bellyache
-  end after
 
 create the honeycomb aka comb
   a thing, singular
@@ -211,7 +198,6 @@ create Ash
 define topics for the keeper
   about the cider press: phrase keeper-press-reply
   about the windfall: phrase keeper-windfall-reply
-end topics
 
 define phrases en-US
   need-pole:
@@ -247,4 +233,3 @@ define phrases en-US
 
 before the game starts
   change the player to Ash
-end before

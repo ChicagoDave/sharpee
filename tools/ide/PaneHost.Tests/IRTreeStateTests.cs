@@ -47,7 +47,6 @@ public sealed class IRTreeStateTests : IDisposable
 
     before the game starts
       change the player to Alex
-    end before
 
     """;
 

@@ -64,7 +64,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const errors = (s: Slots) => compile(world(s)).diagnostics.filter((d) => d.severity === 'error');

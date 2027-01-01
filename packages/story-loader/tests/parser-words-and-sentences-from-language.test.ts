@@ -64,7 +64,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('ADR-387 D6: list words and the possessive through the real engine', () => {

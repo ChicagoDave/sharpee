@@ -67,7 +67,6 @@ create the Stall
 
   after the player entering
     ${stallClause}
-  end after
 
 create the Alley
   a room
@@ -104,7 +103,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

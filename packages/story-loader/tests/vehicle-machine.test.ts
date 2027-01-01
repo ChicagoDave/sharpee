@@ -70,7 +70,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the bucket
   a vehicle, singular
@@ -87,7 +86,6 @@ create the bucket
   position
     when the bucket holds the water: the Top of the Well
     otherwise: the Well Bottom
-  end position
 
 create the tram car
   a vehicle, singular
@@ -131,7 +129,6 @@ create the lever
 
   on the player pulling
     start the tram car when the tram car is not under way
-  end on
 
 create the tiller
   a thing, singular, pullable
@@ -141,7 +138,6 @@ create the tiller
 
   on the player pulling
     start the Marigold heading north
-  end on
 
 create the hatch
   a thing, singular, pushable
@@ -151,7 +147,6 @@ create the hatch
 
   on the player pushing
     move Alex to the Airlock
-  end on
 
 create the gangway
   a thing, singular, pushable
@@ -161,7 +156,6 @@ create the gangway
 
   on the player pushing
     move Alex to the Marigold
-  end on
 
 create the quay
   a thing, singular, pushable
@@ -171,7 +165,6 @@ create the quay
 
   on the player pushing
     move Alex to the Reef
-  end on
 
 create the plotter
   a thing, singular, pushable
@@ -181,16 +174,13 @@ create the plotter
 
   on the player pushing
     send the Sparrow to the Reef when the Sparrow is at the Harbour
-  end on
 
 define phrase tram-lurch
   The tram car lurches into motion.
-end phrase
 
 define sequence the tram ride
   when the tram car becomes under way
     phrase tram-lurch
-end sequence
 `;
 
 function named(b: BootedTurns, name: string): IFEntity {

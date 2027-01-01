@@ -9,7 +9,6 @@ story
 
   on every turn while becalmed and one chance in 6
     phrase the-calm-goes-on
-  end on
 
   on every turn while accused
     lower patience by 1
@@ -17,22 +16,18 @@ story
     phrase rail-four when patience is 4
     phrase rail-one when patience is 1
     lose boy-overboard when patience is 0
-  end on
 
   on every turn while blowing and the Constance is under way and not the Constance is in irons and not the Constance is heading southwest
     phrase sails-draw
-  end on
 
   on every turn while blowing and the Constance is within 1 of the Rain
     change the story to raining
     stop the Constance
     start squall
     phrase rain-begins
-  end on
 
   when squall expires
     lose squall-gone
-  end when
   authors:
     The Chord Elegance Corpus
   description: A becalmed barque, a dry throat, and a crew that wants somebody to blame.
@@ -52,7 +47,6 @@ create the Doldrums aka ocean
 
   landmarks
     the Rain: 5, 6
-  end landmarks
 
 create the Rain
   a room
@@ -78,12 +72,10 @@ create the Constance aka ship, barque, constance lund
     0 to 44 degrees: stopped
     45 to 180 degrees: 1 turn
     calm: stopped
-  end sailing
 
   on the player steering
     the player must be in the Quarterdeck: not-at-the-wheel
     refuse when dead-calm: no-wind-to-steer-by
-  end on
 
 ## The bow is north on the map, so that fore and aft can be typed anywhere aboard.
 
@@ -161,7 +153,6 @@ create the Quarterdeck
   after Mr Dace entering while Mr Dace is writing
     change Mr Dace to counting
     phrase dace-writes when the player is in the Quarterdeck
-  end after
 
   The place the ship is worked from. The wheel stands by itself with nobody at it, there being nothing to steer. The waist is forward, the poop is up, and the companionway goes down to the saloon.
 
@@ -248,7 +239,6 @@ create the Water Tier
   after Mr Dace entering while Mr Dace is counting
     change Mr Dace to writing
     phrase dace-counts when the player is in the Water Tier
-  end after
 
   Eight water casks lie on their sides in two rows, bung up, wedged tight. A tally board hangs on a nail. It is cooler here than anywhere aboard. The hold is forward.
 
@@ -454,7 +444,6 @@ create the deck log aka log, logbook
 define counter casks-struck
 
 define trait hollow-cask
-end trait
 
 ## A cask is counted the first time it is struck and never again.
 
@@ -467,8 +456,6 @@ define trait water-cask
     change it to chalked
     phrase it-rings with cask = it when it is a hollow-cask
     phrase it-thuds with cask = it when it is not a hollow-cask
-  end on
-end trait
 
 define action sounding
   grammar
@@ -529,8 +516,6 @@ define trait signable
 
   on Mr Dace signing
     change it to signed
-  end on
-end trait
 
 define action signing
   grammar
@@ -550,7 +535,6 @@ create the tally book aka tally
     move Bosun Pratt to the Waist
     move the men to the Waist
     phrase word-goes-round
-  end after
 
 create Mr Dace aka mate, first mate
   a person, proper, very honest, stubborn, accusable
@@ -571,13 +555,11 @@ create Mr Dace aka mate, first mate
     active when Mr Dace is counting
     act dace-sets-off
     move to the Water Tier
-  end goal
 
   goal go-up-to-write, medium
     active when Mr Dace is writing
     act dace-climbs
     move to the Quarterdeck
-  end goal
 
   goal check-the-count, high
     active when Mr Dace is checking
@@ -587,7 +569,6 @@ create Mr Dace aka mate, first mate
     seek the player
     say dace-signed to the player
     give the tally book to the player
-  end goal
 
 define topics for Mr Dace
   about "the casks", "the water", "the count":
@@ -602,7 +583,6 @@ define topics for Mr Dace
   about "the captain": phrase dace-captain
   about "the boy", "luck", "the calm": phrase dace-luck
   about "steering": phrase dace-wheel
-end topics
 
 define exchange how-many for Mr Dace, assertive
   answer "five", "5", "five hollow":
@@ -613,7 +593,6 @@ define exchange how-many for Mr Dace, assertive
     phrase dace-throws-back
   on silence:
     phrase dace-waits
-end exchange
 
 define condition nobody-to-accuse: becalmed or accused or confessed or blowing or raining
 
@@ -638,7 +617,6 @@ define counter proofs
 define sound whistling
   heard: Tolly begins to whistle, three notes up and two down, without knowing that he is doing it.
   heard from afar: Somewhere on deck a boy is whistling.
-end sound
 
 define timer nerves for Tolly
   quiet
@@ -648,7 +626,6 @@ define timer nerves for Tolly
   fidgeting
   humming
   pursing
-end timer
 
 define timer squall
   first-drops
@@ -666,7 +643,6 @@ define timer squall
   last-drops
     You can count the drops on the deck.
   dripping
-end timer
 
 define action knocking
   grammar
@@ -682,8 +658,6 @@ define trait door-of-the-captain
     change it to knocked-upon when Captain Isaksen is in the Captain's Cabin
     phrase isaksen-calls when Captain Isaksen is in the Captain's Cabin
     phrase nobody-answers when not Captain Isaksen is in the Captain's Cabin
-  end on
-end trait
 
 create the cabin door aka captain's door
   a door, singular, openable, starts closed, door-of-the-captain
@@ -711,8 +685,6 @@ define trait accusable
   on the player accusing
     refuse when nobody-to-accuse: too-soon-to-accuse
     phrase denies-it
-  end on
-end trait
 
 define action threatening
   grammar
@@ -740,13 +712,10 @@ define trait ringleader
     refuse when not-at-the-rail: pratt-laughs
     lower patience by 2
     phrase pratt-threatened
-  end on
 
   on the player pleading
     refuse when not-at-the-rail: pratt-laughs
     phrase pratt-unmoved
-  end on
-end trait
 
 define trait whistler
   on the player asking-to-whistle
@@ -757,8 +726,6 @@ define trait whistler
     move Bosun Pratt to the Foredeck
     move the men to the Foredeck
     phrase wind-comes
-  end on
-end trait
 
 define condition not-at-the-rail: becalmed or searching or confessed or blowing or raining
 
@@ -773,8 +740,6 @@ define trait confessor
     change mood to cold when not in-private
     move the brass key to the player when captain-will-answer
     change the story to confessed when captain-will-answer
-  end on
-end trait
 
 create Tolly aka boy, ship's boy
   a person, proper, very loyal, impulsive, whistler, accusable
@@ -792,11 +757,9 @@ create Tolly aka boy, ship's boy
   when nerves expires
     play sound whistling when becalmed
     restart nerves
-  end when
 
   after the player asking, telling
     restart nerves
-  end after
 
   phrase denies-it:
     "Me, sir?" says Tolly. "I can't lift a bung, sir. I've tried."
@@ -807,7 +770,6 @@ define topics for Tolly
   about "the bosun", "pratt", "bosun pratt": phrase tolly-pratt
   about "the captain", "captain isaksen": phrase tolly-captain
   about "the wind", "the rain", "the sails": phrase tolly-wind
-end topics
 
 create Bosun Pratt aka bosun
   a person, proper, very stubborn, listener, ringleader, accusable
@@ -823,12 +785,10 @@ create Bosun Pratt aka bosun
     makes mood anxious
     phrase pratt-looms on witnessed
     phrase pratt-shrugged-off on resisted
-  end influence
 
   after hearing the whistling
     change mood to angry
     phrase pratt-growls when Bosun Pratt is here
-  end after
 
   on the player showing the tally book
     first time
@@ -836,7 +796,6 @@ create Bosun Pratt aka bosun
       phrase pratt-reads-tally
     second time
       phrase pratt-has-seen-it
-  end on
 
   on the player showing the deck log
     first time
@@ -844,14 +803,12 @@ create Bosun Pratt aka bosun
       phrase pratt-reads-log
     second time
       phrase pratt-has-seen-it
-  end on
 
   on every turn while accused and doubts is 2
     change the story to searching
     change Tolly to safe
     change the cabin door to open
     phrase pratt-lets-go
-  end on
 
   phrase denies-it:
     "I would sooner drink my own blood than a shipmate's water," says Pratt. "Say that again and I will show you some."
@@ -872,7 +829,6 @@ define conversation the-jonah for Bosun Pratt, passive
     phrase pratt-resumes
   conclusion:
     phrase pratt-concludes
-end conversation
 
 define topics for Bosun Pratt
   about "luck", "bad luck", "the calm", "the jonah": phrase pratt-said-so when the-jonah is concluded
@@ -881,7 +837,6 @@ define topics for Bosun Pratt
     phrase pratt-knows-nothing when becalmed
     phrase pratt-knows-now when not becalmed
   about "the old purser": phrase pratt-old-purser
-end topics
 
 create the men aka crew, sailors
   a person, plural of sailor
@@ -907,7 +862,6 @@ create Mother Okoro aka passenger
     active when Mother Okoro is trusting or accused or searching
     seek the player
     say okoro-tells to the player
-  end goal
 
   phrase denies-it:
     "I wondered how long it would be," says Mother Okoro. "Look at my corks, Mr Hale. My wax. My mark. I bought that water, and I have the receipt, and I will read it to you."
@@ -921,7 +875,6 @@ define exchange write-the-jars for Mother Okoro, assertive
     phrase okoro-trusts
   on silence:
     phrase okoro-waits
-end exchange
 
 define topics for Mother Okoro
   about the water jars:
@@ -936,7 +889,6 @@ define topics for Mother Okoro
     phrase okoro-again when Mother Okoro is unburdened
   about "cloth", "liverpool", "freetown": phrase okoro-cloth
   about "the calm", "luck": phrase okoro-luck
-end topics
 
 create the water jars aka jars, stone jars, jar
   a thing, plural
@@ -947,12 +899,10 @@ create the water jars aka jars, stone jars, jar
   on the player taking
     refuse when not-with-okoro: jars-too-heavy
     phrase jars-are-hers
-  end on
 
   after the player taking
     move the water jars to the Passenger's Cabin
     change Mother Okoro to stiff when Mother Okoro is guarded or Mother Okoro is trusting
-  end after
 
 define condition not-with-okoro: not Mother Okoro is here
 
@@ -973,18 +923,15 @@ create Captain Isaksen aka captain
     act isaksen-waits
     act isaksen-goes-below
     move to the Captain's Cabin
-  end goal
 
   on every turn while Captain Isaksen is standing and Captain Isaksen is in the Captain's Cabin and not the player is in the Captain's Cabin and not the player is in the Stern Gallery
     change Captain Isaksen to praying
     change the cabin door to closed
-  end on
 
   goal stand-in-the-rain, high
     active when raining
     move to the Waist
     act isaksen-stands
-  end goal
 
   on every turn while Captain Isaksen is praying and the player is in the Captain's Cabin and Captain Isaksen is in the Captain's Cabin
     phrase isaksen-ready when the cabin door is knocked-upon
@@ -993,7 +940,6 @@ create Captain Isaksen aka captain
     change mood to cold when not the cabin door is knocked-upon
     change Captain Isaksen to standing
     change the cabin door to quiet
-  end on
 
 
 define topics for Captain Isaksen
@@ -1007,7 +953,6 @@ define topics for Captain Isaksen
     phrase isaksen-water-cold when Captain Isaksen is cold
     phrase isaksen-water-warm when not Captain Isaksen is cold
   about the silver cup: phrase isaksen-cup
-end topics
 
 create the lump of wax aka wax, candle wax
   a thing, singular of lumps of wax
@@ -1019,7 +964,6 @@ create the lump of wax aka wax, candle wax
     first time
       raise proofs by 1
       phrase wax-found
-  end after
 
 create the silver cup aka cup, christening cup
   a thing, singular
@@ -1031,7 +975,6 @@ create the silver cup aka cup, christening cup
     first time
       raise proofs by 1
       phrase cup-found
-  end after
 
 define action rigging
   grammar
@@ -1049,8 +992,6 @@ define trait riggable
     move it to the Waist
     change it to spread
     phrase awning-spread
-  end on
-end trait
 
 ## The rain takes one turn to wash the salt out of the awning. Water led to
 ## the breaker before that is spoiled, so the spoiling is looked at first, then
@@ -1064,22 +1005,18 @@ create the awning aka canvas
 
   on the player taking
     refuse when the awning is spread or the awning is rinsed: awning-is-up
-  end on
 
   on every turn while raining and the awning is spread and the hose is in the breaker
     change the breaker to brackish
     phrase breaker-spoiled
-  end on
 
   on every turn while raining and breaker-ready and the awning is rinsed
     move Captain Isaksen to the Waist
     win wind-and-water
-  end on
 
   on every turn while raining and the awning is spread
     change the awning to rinsed
     phrase awning-rinsed when the player is in the Waist
-  end on
 
 define condition breaker-ready: the hose is in the breaker and the breaker is dry and the breaker is in the Waist
 
@@ -1106,8 +1043,6 @@ define trait tippable
     change it to dry
     move the canvas hose to the player when the canvas hose is in the breaker
     phrase breaker-emptied
-  end on
-end trait
 
 create the canvas hose aka hose
   a thing, singular
@@ -1118,11 +1053,9 @@ create the canvas hose aka hose
   on the player inserting
     refuse when the awning is salty: nothing-to-lead-from
     refuse when not-in-the-waist: nothing-to-lead-from
-  end on
 
   after the player inserting
     phrase hose-led
-  end after
 
 define condition not-in-the-waist: not the player is in the Waist
 
@@ -1149,7 +1082,6 @@ or
   Someone forward laughs, and stops.
 or
   Yesterday's cabbage leaf is still floating by the rudder, where the cook dropped it.
-end phrase
 
 define phrase sails-draw, cycling
   The sails are full and quiet. Water talks along the hull.
@@ -1157,19 +1089,15 @@ or
   She leans, and holds her lean. The sails do not stir.
 or
   The wake runs out behind her as straight as a rule.
-end phrase
 
 override message going-vehicle-in-irons
   The leading edges of the sails shiver and shake. She is pointing too near the wind, and she stops dead. She must bear away.
-end override
 
 override message steering-vehicle-no-such-command
   She is turned by degrees, so many to port or so many to starboard, and then sent ahead.
-end override
 
 override message going-too-dark
   It is dark below, and there are ladders. You feel your way down and see nothing.
-end override
 
 define phrases en-US
   rail-eight:
@@ -1403,9 +1331,7 @@ create Hale
   after hearing okoro-tells
     raise proofs by 1
     change Mother Okoro to unburdened
-  end after
 
 before the game starts
   change the player to Hale
   start Tolly's nerves
-end before

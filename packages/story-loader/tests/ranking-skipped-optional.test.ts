@@ -62,7 +62,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('a skipped optional word costs a grammar line nothing (ADR-384 D1)', () => {

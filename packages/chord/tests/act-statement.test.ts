@@ -20,11 +20,9 @@ const story = (slots: { top?: string; yard?: string; guards?: string; sword?: st
 
 define phrase nope
   Nope.
-end phrase
 
 define timer waiting for Alex
   pausing
-end timer
 
 define action kicking
   grammar
@@ -73,7 +71,6 @@ ${slots.player ?? ''}
 before the game starts
   change the player to Alex
 ${slots.before ?? ''}
-end before
 
 `;
 
@@ -97,7 +94,7 @@ const actsIn = (node: unknown, out: ActIR[] = []): ActIR[] => {
   return out;
 };
 
-const afterEntering = (stmt: string) => story({ yard: `  after the player entering\n    ${stmt}\n  end after\n` });
+const afterEntering = (stmt: string) => story({ yard: `  after the player entering\n    ${stmt}\n` });
 
 describe('the acting statement lowers to IR (ADR-329 D1/D2)', () => {
   it('`the guards take the sword` in an `after` body is one act: taking, shape `take :item`, item → the sword', () => {
@@ -163,7 +160,7 @@ describe('the acting statement lowers to IR (ADR-329 D1/D2)', () => {
   });
 
   it('an act counts as a mutation for phase order: a refusal after it is the existing dead-refusal error', () => {
-    const codes = codesOf(story({ sword: '  on the player taking\n    the guards take the sword\n    refuse nope\n  end on\n' }));
+    const codes = codesOf(story({ sword: '  on the player taking\n    the guards take the sword\n    refuse nope\n' }));
     // The intercept-body gate fires (D3); the phase-order sweep still sees the
     // act as a mutation, exactly like `move` — no second, contradictory verdict.
     expect(codes).toContain('analysis.act-in-intercept');
@@ -172,18 +169,18 @@ describe('the acting statement lowers to IR (ADR-329 D1/D2)', () => {
 
 describe('where a character may act (ADR-329 D3)', () => {
   it('`on every turn`, `when … expires`, `when … moves`, and conversation rows all admit the statement', () => {
-    const everyTurn = ok(story({ guards: '  on every turn\n    the guards take the sword\n  end on\n' }));
+    const everyTurn = ok(story({ guards: '  on every turn\n    the guards take the sword\n' }));
     expect(actsIn(everyTurn)).toHaveLength(1);
-    const expires = ok(story({ player: '  when waiting expires\n    the guards take the sword\n  end when\n' }));
+    const expires = ok(story({ player: '  when waiting expires\n    the guards take the sword\n' }));
     expect(actsIn(expires)).toHaveLength(1);
-    const moves = ok(story({ guards: '  when the player moves\n    the guards take the sword\n  end when\n' }));
+    const moves = ok(story({ guards: '  when the player moves\n    the guards take the sword\n' }));
     expect(actsIn(moves)).toHaveLength(1);
-    const row = ok(story({ top: 'define topics for Teisha\n  about "the sword":\n    Teisha gives the sword to the player\nend topics\n\n' }));
+    const row = ok(story({ top: 'define topics for Teisha\n  about "the sword":\n    Teisha gives the sword to the player\n\n' }));
     expect(actsIn(row)).toHaveLength(1);
   });
 
   it('an `on` intercept body refuses the statement by name, pointing at `after`', () => {
-    const found = errorsOf(story({ sword: '  on the player taking\n    the guards take the sword\n  end on\n' }));
+    const found = errorsOf(story({ sword: '  on the player taking\n    the guards take the sword\n' }));
     expect(found.map((d) => d.code)).toEqual(['analysis.act-in-intercept']);
     expect(found[0].message).toContain('`after` clause');
   });

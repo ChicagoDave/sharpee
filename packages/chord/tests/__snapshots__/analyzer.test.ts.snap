@@ -307,8 +307,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "routing": "interceptor",
           "span": {
             "column": 3,
-            "endColumn": 12,
-            "endLine": 40,
+            "endColumn": 40,
+            "endLine": 39,
             "line": 34,
           },
         },
@@ -375,8 +375,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 43,
-            "line": 43,
+            "endLine": 42,
+            "line": 42,
           },
         },
       ],
@@ -388,15 +388,15 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
         "span": {
           "column": 3,
           "endColumn": 41,
-          "endLine": 45,
-          "line": 45,
+          "endLine": 44,
+          "line": 44,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 27,
-        "endLine": 48,
-        "line": 42,
+        "endLine": 47,
+        "line": 41,
       },
       "startsStates": [],
       "states": [],
@@ -442,8 +442,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 51,
-            "line": 51,
+            "endLine": 50,
+            "line": 50,
           },
         },
       ],
@@ -453,8 +453,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
       "span": {
         "column": 1,
         "endColumn": 63,
-        "endLine": 53,
-        "line": 50,
+        "endLine": 52,
+        "line": 49,
       },
       "startsStates": [],
       "states": [],
@@ -468,8 +468,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 51,
-            "line": 51,
+            "endLine": 50,
+            "line": 50,
           },
         },
         {
@@ -479,8 +479,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 22,
             "endColumn": 30,
-            "endLine": 51,
-            "line": 51,
+            "endLine": 50,
+            "line": 50,
           },
         },
       ],
@@ -527,8 +527,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 58,
-            "line": 58,
+            "endLine": 57,
+            "line": 57,
           },
         },
       ],
@@ -540,15 +540,15 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 60,
-          "line": 60,
+          "endLine": 59,
+          "line": 59,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 53,
-        "endLine": 62,
-        "line": 57,
+        "endLine": 61,
+        "line": 56,
       },
       "startsStates": [],
       "states": [],
@@ -562,8 +562,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 16,
             "endColumn": 24,
-            "endLine": 58,
-            "line": 58,
+            "endLine": 57,
+            "line": 57,
           },
         },
         {
@@ -573,8 +573,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 26,
             "endColumn": 33,
-            "endLine": 58,
-            "line": 58,
+            "endLine": 57,
+            "line": 57,
           },
         },
       ],
@@ -630,8 +630,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 65,
-            "line": 65,
+            "endLine": 64,
+            "line": 64,
           },
         },
       ],
@@ -642,8 +642,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "actionSpan": {
             "column": 17,
             "endColumn": 24,
-            "endLine": 69,
-            "line": 69,
+            "endLine": 68,
+            "line": 68,
           },
           "actor": {
             "kind": "player",
@@ -661,8 +661,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
                       "span": {
                         "column": 9,
                         "endColumn": 30,
-                        "endLine": 72,
-                        "line": 72,
+                        "endLine": 71,
+                        "line": 71,
                       },
                       "stmtWhen": null,
                     },
@@ -672,8 +672,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
                       "span": {
                         "column": 9,
                         "endColumn": 12,
-                        "endLine": 73,
-                        "line": 73,
+                        "endLine": 72,
+                        "line": 72,
                       },
                       "stmtWhen": null,
                     },
@@ -681,8 +681,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
                   "span": {
                     "column": 7,
                     "endColumn": 18,
-                    "endLine": 71,
-                    "line": 71,
+                    "endLine": 70,
+                    "line": 70,
                   },
                   "value": "intact",
                 },
@@ -695,8 +695,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
                       "span": {
                         "column": 9,
                         "endColumn": 32,
-                        "endLine": 75,
-                        "line": 75,
+                        "endLine": 74,
+                        "line": 74,
                       },
                       "stmtWhen": null,
                     },
@@ -704,8 +704,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
                   "span": {
                     "column": 7,
                     "endColumn": 20,
-                    "endLine": 74,
-                    "line": 74,
+                    "endLine": 73,
+                    "line": 73,
                   },
                   "value": "trampled",
                 },
@@ -718,8 +718,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
                       "span": {
                         "column": 9,
                         "endColumn": 35,
-                        "endLine": 77,
-                        "line": 77,
+                        "endLine": 76,
+                        "line": 76,
                       },
                       "stmtWhen": null,
                     },
@@ -729,8 +729,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
                       "span": {
                         "column": 9,
                         "endColumn": 13,
-                        "endLine": 78,
-                        "line": 78,
+                        "endLine": 77,
+                        "line": 77,
                       },
                       "stmtWhen": null,
                     },
@@ -738,8 +738,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
                   "span": {
                     "column": 7,
                     "endColumn": 23,
-                    "endLine": 76,
-                    "line": 76,
+                    "endLine": 75,
+                    "line": 75,
                   },
                   "value": "obliterated",
                 },
@@ -747,9 +747,9 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
               "kind": "select-on",
               "span": {
                 "column": 5,
-                "endColumn": 15,
-                "endLine": 79,
-                "line": 70,
+                "endColumn": 13,
+                "endLine": 77,
+                "line": 69,
               },
               "subject": {
                 "base": {
@@ -771,9 +771,9 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "routing": "interceptor",
           "span": {
             "column": 3,
-            "endColumn": 9,
-            "endLine": 80,
-            "line": 69,
+            "endColumn": 13,
+            "endLine": 77,
+            "line": 68,
           },
         },
       ],
@@ -783,15 +783,15 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 66,
-          "line": 66,
+          "endLine": 65,
+          "line": 65,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 24,
-        "endLine": 69,
-        "line": 64,
+        "endLine": 68,
+        "line": 63,
       },
       "startsStates": [],
       "states": [
@@ -815,8 +815,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 12,
             "endColumn": 47,
-            "endLine": 65,
-            "line": 65,
+            "endLine": 64,
+            "line": 64,
           },
         },
         {
@@ -826,8 +826,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 49,
             "endColumn": 56,
-            "endLine": 65,
-            "line": 65,
+            "endLine": 64,
+            "line": 64,
           },
         },
       ],
@@ -865,8 +865,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
       "span": {
         "column": 1,
         "endColumn": 10,
-        "endLine": 83,
-        "line": 82,
+        "endLine": 80,
+        "line": 79,
       },
     },
   ],
@@ -980,8 +980,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 3,
             "endColumn": 27,
-            "endLine": 48,
-            "line": 48,
+            "endLine": 47,
+            "line": 47,
           },
           "strategy": null,
           "variants": [
@@ -995,8 +995,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 3,
             "endColumn": 53,
-            "endLine": 62,
-            "line": 62,
+            "endLine": 61,
+            "line": 61,
           },
           "strategy": null,
           "variants": [
@@ -1011,14 +1011,14 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "nameSpan": {
             "column": 3,
             "endColumn": 13,
-            "endLine": 87,
-            "line": 87,
+            "endLine": 84,
+            "line": 84,
           },
           "span": {
             "column": 3,
             "endColumn": 25,
-            "endLine": 89,
-            "line": 87,
+            "endLine": 86,
+            "line": 84,
           },
           "strategy": null,
           "variants": [
@@ -1027,8 +1027,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
               "span": {
                 "column": 5,
                 "endColumn": 25,
-                "endLine": 89,
-                "line": 88,
+                "endLine": 86,
+                "line": 85,
               },
               "text": "You've only just arrived, and besides, the weather outside seems to be getting worse.",
             },
@@ -1085,14 +1085,14 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "nameSpan": {
             "column": 3,
             "endColumn": 17,
-            "endLine": 92,
-            "line": 92,
+            "endLine": 89,
+            "line": 89,
           },
           "span": {
             "column": 3,
             "endColumn": 70,
-            "endLine": 93,
-            "line": 92,
+            "endLine": 90,
+            "line": 89,
           },
           "strategy": null,
           "variants": [
@@ -1101,8 +1101,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
               "span": {
                 "column": 5,
                 "endColumn": 70,
-                "endLine": 93,
-                "line": 93,
+                "endLine": 90,
+                "line": 90,
               },
               "text": "The message, neatly marked in the sawdust, reads... You have won!",
             },
@@ -1114,14 +1114,14 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "nameSpan": {
             "column": 3,
             "endColumn": 22,
-            "endLine": 96,
-            "line": 96,
+            "endLine": 93,
+            "line": 93,
           },
           "span": {
             "column": 3,
             "endColumn": 69,
-            "endLine": 97,
-            "line": 96,
+            "endLine": 94,
+            "line": 93,
           },
           "strategy": null,
           "variants": [
@@ -1130,8 +1130,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
               "span": {
                 "column": 5,
                 "endColumn": 69,
-                "endLine": 97,
-                "line": 97,
+                "endLine": 94,
+                "line": 94,
               },
               "text": "The message has been trampled beyond recognition. You have lost!",
             },
@@ -1143,14 +1143,14 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "nameSpan": {
             "column": 3,
             "endColumn": 19,
-            "endLine": 94,
-            "line": 94,
+            "endLine": 91,
+            "line": 91,
           },
           "span": {
             "column": 3,
             "endColumn": 40,
-            "endLine": 95,
-            "line": 94,
+            "endLine": 92,
+            "line": 91,
           },
           "strategy": null,
           "variants": [
@@ -1159,8 +1159,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
               "span": {
                 "column": 5,
                 "endColumn": 40,
-                "endLine": 95,
-                "line": 95,
+                "endLine": 92,
+                "line": 92,
               },
               "text": "You can just make out: Y.u h..e w.n",
             },
@@ -1172,14 +1172,14 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "nameSpan": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 90,
-            "line": 90,
+            "endLine": 87,
+            "line": 87,
           },
           "span": {
             "column": 3,
             "endColumn": 53,
-            "endLine": 91,
-            "line": 90,
+            "endLine": 88,
+            "line": 87,
           },
           "strategy": null,
           "variants": [
@@ -1188,8 +1188,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
               "span": {
                 "column": 5,
                 "endColumn": 53,
-                "endLine": 91,
-                "line": 91,
+                "endLine": 88,
+                "line": 88,
               },
               "text": "Blundering around in the dark isn't a good idea!",
             },
@@ -1200,8 +1200,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "span": {
             "column": 3,
             "endColumn": 37,
-            "endLine": 55,
-            "line": 53,
+            "endLine": 54,
+            "line": 52,
           },
           "strategy": null,
           "variants": [
@@ -1254,8 +1254,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
         "span": {
           "column": 16,
           "endColumn": 30,
-          "endLine": 72,
-          "line": 72,
+          "endLine": 71,
+          "line": 71,
         },
       },
       {
@@ -1270,8 +1270,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
         "span": {
           "column": 16,
           "endColumn": 32,
-          "endLine": 75,
-          "line": 75,
+          "endLine": 74,
+          "line": 74,
         },
       },
       {
@@ -1286,8 +1286,8 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
         "span": {
           "column": 16,
           "endColumn": 35,
-          "endLine": 77,
-          "line": 77,
+          "endLine": 76,
+          "line": 76,
         },
       },
     ],
@@ -1307,17 +1307,17 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
         "span": {
           "column": 3,
           "endColumn": 28,
-          "endLine": 100,
-          "line": 100,
+          "endLine": 97,
+          "line": 97,
         },
         "stmtWhen": null,
       },
     ],
     "span": {
       "column": 1,
-      "endColumn": 11,
-      "endLine": 101,
-      "line": 99,
+      "endColumn": 28,
+      "endLine": 97,
+      "line": 96,
     },
   },
   "story": {

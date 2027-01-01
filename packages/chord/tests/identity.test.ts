@@ -49,8 +49,6 @@ const LAMP_CLAUSES = `
       phrase one
     or
       phrase two
-    end select
-  end on
 `;
 
 /** The fixture: one of every family, with slots for the edits the tests make. */
@@ -83,8 +81,6 @@ const SOURCE = (
       phrase hum
     or
       phrase one
-    end select
-  end on
 
 define phrases en-US
   hum:
@@ -101,11 +97,9 @@ define counter ${opts.counterName ?? 'madness'} starts 0 between 0 and 100
 define timer bell for the player
   ringing
   fading
-end timer
 
 define chapters
 ${(opts.chapterRows ?? CHAPTER_ROWS).join('\n')}
-end chapters
 
 define action kicking
   grammar
@@ -117,13 +111,10 @@ define action kicking
     phrase one
   or
     phrase two
-  end select
 
 define trait glowing
   on the player rubbing
     phrase one
-  end on
-end trait
 
 create the Market
   a region
@@ -148,7 +139,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 function identityOf(source: string): IRIdentity {
@@ -273,7 +263,7 @@ describe('ADR-388 AC-7 (compiler half) — the stamp moves with structure and no
   });
 
   it('a new clause changes the stamp', () => {
-    const edited = identityOf(SOURCE({ lampClauses: `${LAMP_CLAUSES}\n  on the player touching\n    phrase two\n  end on\n` }));
+    const edited = identityOf(SOURCE({ lampClauses: `${LAMP_CLAUSES}\n  on the player touching\n    phrase two\n` }));
     expect(edited.clauses).toContainEqual({ id: 'lamp.on-touching-by-player', once: false });
     expect(edited.stamp).not.toBe(identityOf(SOURCE()).stamp);
   });

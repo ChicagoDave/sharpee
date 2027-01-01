@@ -13,20 +13,16 @@ story
 
   on every turn
     lower minutes-left by 1
-  end on
 
   on every turn while minutes-left is at most 60, once
     phrase gong-five
-  end on
 
   on every turn while minutes-left is at most 15, once
     phrase gong-quarter
-  end on
 
   on every turn while minutes-left is at most 0, once
     lose second-game when not Teodor Vas is warned
     phrase round-without-him when Teodor Vas is warned
-  end on
 
 define counter minutes-left starts 120
 
@@ -55,14 +51,10 @@ define trait brandt-written
     the player must have the magnifying glass: only-a-suspicion
     change the official scoresheet to matched
     phrase one-hand
-  end on
-end trait
 
 define trait honest-sheet
   on the player comparing
     phrase two-hands
-  end on
-end trait
 
 define action following
   grammar
@@ -80,8 +72,6 @@ define trait square-list
     move the player to Vault e3 when the player is in Vault e2
     move the player to Vault e2 when the player is in Vault d2
     move the player to Vault d2 when the player is in Vault d1
-  end on
-end trait
 
 define action dialling
   grammar
@@ -105,7 +95,6 @@ define action dialling
       phrase dial-falls-home when the square is "g7"
       change the safe dial to at-rest when not the square is "g7"
       phrase dial-spins-back when not the square is "g7"
-  end select
 
 define action comforting
   grammar
@@ -118,8 +107,6 @@ define trait bereaved
   on the player comforting
     change it to open-hearted
     phrase lena-comforted
-  end on
-end trait
 
 define action warning
   grammar
@@ -130,8 +117,6 @@ define action warning
 define trait unthreatened
   on the player warning
     phrase warned-the-wrong-one
-  end on
-end trait
 
 define trait next-victim
   on the player warning
@@ -139,8 +124,6 @@ define trait next-victim
     the player must have the vial: warning-without-proof
     change it to warned
     phrase teodor-believes
-  end on
-end trait
 
 define action accusing
   grammar
@@ -151,16 +134,12 @@ define action accusing
 define trait guiltless
   on the player accusing
     lose wrong-mate
-  end on
-end trait
 
 define trait guilty
   on the player accusing
     refuse when case-has-a-hole: ilse-takes-you-apart
     win mate
     phrase lena-coda when Lena Roth is open-hearted
-  end on
-end trait
 
 ## The ground floor.
 
@@ -215,7 +194,6 @@ create the board-one clock aka clock, tournament clock
     refuse when the board-one clock is halted: clock-already-stopped
     change the board-one clock to halted
     phrase clock-stops
-  end on
 
 extend action examining
   grammar
@@ -236,17 +214,14 @@ create the tea glass aka glass, tea
   on the player smelling
     change the tea glass to suspect
     phrase tea-smells
-  end on
 
   on the player drinking
     lose tea-drunk
-  end on
 
   after the player showing to Herr Amsler
     phrase amsler-cold-tea when not the tea glass is suspect
     phrase amsler-gives-key when the tea glass is suspect
     move the pass key to the player when the tea glass is suspect
-  end after
 
 create the pocket watch aka watch
   a thing, singular
@@ -255,7 +230,6 @@ create the pocket watch aka watch
 
   on the player examining
     phrase watch-face with left = minutes-left
-  end on
 
 create the arbiter aka me, myself
   a person
@@ -346,7 +320,6 @@ create the chess clock aka clock, adjournment clock
   on the player pushing
     refuse when adjournment-over: clock-has-done-its-work
     phrase adjournment-starts
-  end on
 
 create the palms aka chairs, glass wall
   a thing, plural, scenery
@@ -365,8 +338,6 @@ define machine adjournment
     on enter
       change Teodor Vas to free
       phrase teodor-moves
-    end on
-end machine
 
 create the Terrace
   a room
@@ -376,14 +347,12 @@ create the Terrace
 
   after the player entering
     set chill to 0
-  end after
 
   on every turn while the player is in the Terrace
     raise chill by 1
     phrase cold-bites when chill is 2
     phrase cold-drives-you-in when chill is at least 4
     move the player to the Front Hall when chill is at least 4
-  end on
 
 create the snow aka glacier, village lights, lights
   a thing, singular, scenery
@@ -440,7 +409,6 @@ create the cellar plan aka plan, frame
   on the player examining
     change the cellar plan to studied
     phrase plan-text
-  end on
 
 create the framed game aka game, score, Glass Rook Game
   a thing, singular, scenery
@@ -448,7 +416,6 @@ create the framed game aka game, score, Glass Rook Game
 
   on the player examining
     phrase game-text
-  end on
 
 create the books aka ladder, shelves
   a thing, plural, scenery
@@ -510,7 +477,6 @@ create the iron safe aka safe
 
   on the player opening
     the safe dial must be released: safe-is-shut
-  end on
 
 create the safe dial aka dial
   a thing, singular, scenery
@@ -528,7 +494,6 @@ create the agreement aka contract, paper
   after the player showing to Ilse Brandt
     raise Ilse Brandt's pressure by 1
     phrase ilse-sees-agreement
-  end after
 
 create the register aka hotel register, large desk, desk
   a thing, singular, scenery
@@ -577,13 +542,10 @@ create the corridor window aka window, carpet
 define trait occupied
   on the player opening
     refuse when it is unlocked: guest-has-bolted
-  end on
 
   on the player unlocking
     lower minutes-left by 10
     phrase disturbs-guest
-  end on
-end trait
 
 create door 21
   a thing, singular, scenery, occupied, openable, lockable with the pass key, starts locked
@@ -593,7 +555,6 @@ create door 21
 
   on the player listening
     phrase snoring
-  end on
 
   phrase disturbs-guest:
     The key turns, somebody screams, and Herr Moser wants your name, your employer and an apology. It takes ten minutes to give him all three.
@@ -606,7 +567,6 @@ create door 22
 
   on the player listening
     phrase dripping
-  end on
 
   phrase disturbs-guest:
     Dr Keel is in the bath. He is slow to anger and slower to finish. It takes ten minutes.
@@ -618,7 +578,6 @@ create door 23
 
   on the player listening
     phrase ticking
-  end on
 
 create the pass key aka key
   a thing, singular
@@ -659,12 +618,10 @@ create the vial aka bottle, blue bottle
     change Teodor Vas to warned when Teodor Vas is free
     phrase teodor-believes when Teodor Vas is warned
     phrase teodor-will-not-speak when Teodor Vas is thinking
-  end after
 
   after the player showing to Ilse Brandt
     raise Ilse Brandt's pressure by 1
     phrase ilse-sees-vial
-  end after
 
 create the order card aka card, order
   a thing, singular
@@ -774,7 +731,6 @@ create Among the Arches
 
   after the player entering
     move the player to Vault d1
-  end after
 
 create the ice aka blocks, straw
   a thing, plural of ice block, scenery
@@ -809,11 +765,9 @@ create Ilse Brandt aka Brandt, Fräulein Brandt
     move to the Kitchen
     act ilse-at-the-kettle
     move to the Bar
-  end goal
 
   when Ilse Brandt moves
     phrase ilse-passes when Ilse Brandt is here
-  end when
 
 define topics for Ilse Brandt
   about "roth", "casimir roth", "casimir":
@@ -827,13 +781,11 @@ define topics for Ilse Brandt
   about "1952", "the title", "the match":
     raise Ilse Brandt's pressure by 1
     phrase ilse-on-1952
-end topics
 
 define manner for Ilse Brandt
   when Ilse Brandt is calm:
     beat "She moves a black pawn without looking at it."
     beat "She turns the little board round and considers the other side."
-end manner
 
 create Teodor Vas aka Vas, Teodor
   a person, proper, honest, stubborn, guiltless, next-victim
@@ -851,7 +803,6 @@ create Teodor Vas aka Vas, Teodor
 
   on the player asking, telling, talking while Teodor Vas is thinking
     refuse teodor-will-not-speak
-  end on
 
 define topics for Teodor Vas
   about "roth", "casimir roth", "casimir":
@@ -866,7 +817,6 @@ define topics for Teodor Vas
   about "tea", "poison", "monkshood":
     refuse when Teodor Vas is thinking: teodor-will-not-speak
     phrase teodor-on-tea
-end topics
 
 create Mr Okafor aka Okafor, journalist
   a person, proper, curious, guiltless, unthreatened, patrol with route [the Front Hall, the Salon, the Dining Room] and wait-turns 5 and announces-movement true
@@ -880,7 +830,6 @@ create Mr Okafor aka Okafor, journalist
 define greetings for Mr Okafor
   first time: phrase okafor-hello
   on return: phrase okafor-again
-end greetings
 
 define conversation gossip for Mr Okafor, assertive
   opens when Mr Okafor is hungry
@@ -890,7 +839,6 @@ define conversation gossip for Mr Okafor, assertive
   conclusion:
     phrase okafor-done when Mr Okafor is fed
     phrase okafor-gives-up when Mr Okafor is hungry
-end conversation
 
 define exchange a-trade for Mr Okafor
   answer "poison", "poisoned", "murder", "monkshood", "he was poisoned":
@@ -901,7 +849,6 @@ define exchange a-trade for Mr Okafor
     phrase okafor-shrugs
   on leaving:
     phrase okafor-calls-after
-end exchange
 
 define topics for Mr Okafor
   about "poison", "murder", "monkshood", "roth":
@@ -910,7 +857,6 @@ define topics for Mr Okafor
     phrase okafor-wants-proof when not the tea glass is suspect
   about "brandt", "ilse", "ilse brandt":
     phrase okafor-on-ilse
-end topics
 
 create Lena Roth aka Lena, pianist, daughter
   a person, proper, bereaved, guiltless, unthreatened
@@ -934,11 +880,9 @@ create Lena Roth aka Lena, pianist, daughter
 
   on every turn while Lena Roth is numb and one chance in 4
     play sound one-note
-  end on
 
   on every turn while Lena Roth is open-hearted and one chance in 4
     play sound nocturne
-  end on
 
 define topics for Lena Roth
   about "her father", "father", "your father", "roth", "casimir":
@@ -956,10 +900,8 @@ define topics for Lena Roth
         phrase lena-needs-certainty when not the tea glass is suspect
         phrase lena-gives-copy when the tea glass is suspect
         move the carbon copy to the player when the tea glass is suspect
-    end select
   about "brandt", "ilse", "ilse brandt":
     phrase lena-on-ilse
-end topics
 
 create the carbon copy aka carbon, carbon scoresheet, copy
   a thing, singular, honest-sheet, square-list
@@ -969,12 +911,10 @@ create the carbon copy aka carbon, carbon scoresheet, copy
 define sound one-note
   heard: Lena presses one key and listens until it has quite gone.
   heard from afar: From the salon comes one piano note, the same one as before.
-end sound
 
 define sound nocturne
   heard: The slow piece turns a corner and goes on.
   heard from afar: From the salon comes a slow piece in a minor key, properly played.
-end sound
 
 create Herr Amsler aka Amsler, manager
   a person, proper, guiltless, unthreatened
@@ -992,7 +932,6 @@ define topics for Herr Amsler
     phrase amsler-on-keys
   about "safe":
     phrase amsler-on-the-safe
-end topics
 
 define phrases en-US
   round-without-him:
@@ -1161,4 +1100,3 @@ define phrases en-US
 
 before the game starts
   change the player to the arbiter
-end before

@@ -61,7 +61,6 @@ ${player}
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -112,7 +111,7 @@ describe('the landing line (D5)', () => {
 });
 
 describe('a region as a place (D5)', () => {
-  const clause = (stmt: string) => `  after going\n    ${stmt}\n  end after\n`;
+  const clause = (stmt: string) => `  after going\n    ${stmt}\n`;
 
   it('`move … to <region>` and `<region>\'s location` need a landing', () => {
     expect(errs(story('', '', clause('move the monkey to the Market')))).toContain('analysis.region-not-a-place');
@@ -122,7 +121,7 @@ describe('a region as a place (D5)', () => {
 
   it('a membership test needs no landing: `is in <region>` is legal on a landing-less region (GH #339)', () => {
     expect(errs(story('', '', clause('move the monkey to the Alley when the player is in the Market')))).not.toContain('analysis.region-not-a-place');
-    expect(errs(story('', '', '  after going while the player is in the Stalls\n    move the monkey to the Alley\n  end after\n'))).not.toContain('analysis.region-not-a-place');
+    expect(errs(story('', '', '  after going while the player is in the Stalls\n    move the monkey to the Alley\n'))).not.toContain('analysis.region-not-a-place');
   });
 
   it("`is in <region>'s location` stays landing-gated — a region's location IS its landing (D5)", () => {

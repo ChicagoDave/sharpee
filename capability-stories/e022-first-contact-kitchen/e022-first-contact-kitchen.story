@@ -36,12 +36,10 @@ define trait flavour
     move its pinch to the stockpot
     raise pinches by 1
     phrase pinch-goes-in with thing = it
-  end on
 
   on the player tasting
     phrase tastes-of-nothing-yet when it is cryptic
     phrase tastes-of-a-word with thing = it with word = its word when it is understood
-  end on
 
   after the player giving, showing
     move it to the player
@@ -59,64 +57,48 @@ define trait flavour
         phrase smoke-lesson when Amber is here
       when shared
         phrase lume-lesson when Amber is here
-    end select
     phrase slate-tastes when Slate is here
     phrase rust-tastes when Rust is here
     phrase handed-back when no visitor-present
-  end after
-end trait
 
 define trait pinchful
-end trait
 
 ## A course can be tasted, and it is served at one table only.
 
 define trait course
   on the player serving
     the player must be in the Banquet Hall: not-at-the-table
-  end on
 
   on the player giving
     refuse course-is-served
-  end on
 
   on the player tasting
     phrase cook-tastes-course
-  end on
-end trait
 
 ## Things the cook will not part with, because dinner depends on them.
 
 define trait kept
   on the player giving
     refuse keep-hold-of-it
-  end on
-end trait
 
 ## Everybody aboard answers thanks, a sharp word and hurrying.
 
 define trait aboard
   on the player thanking
     phrase thanked
-  end on
 
   on the player insulting
     phrase stung
     emit slate-insulted when Slate is here
-  end on
 
   on the player apologising
     phrase sorry-said
-  end on
 
   on the player hurrying
     phrase hurried
     emit slate-insulted when Slate is here
-  end on
-end trait
 
 define trait visitor
-end trait
 
 ## Hobart eats what she is asked to eat only when somebody has noticed her work.
 
@@ -126,14 +108,11 @@ define trait taster
     phrase hobart-tastes when Hobart is mollified
     phrase hobart-wants-seconds when Hobart is satisfied
     change Hobart to satisfied when Hobart is mollified
-  end on
 
   on the player commanding
     phrase hobart-digs-in when Hobart is not satisfied
     phrase hobart-wants-seconds when Hobart is satisfied
     change Hobart to wary when Hobart is mollified
-  end on
-end trait
 
 define counter pinches
 
@@ -180,7 +159,6 @@ define action scraping
   refuse when pinches is 0: pot-is-empty
   each in-pot
     move the match offstage
-  end each
   set pinches to 0
   phrase pot-scraped
 
@@ -227,7 +205,6 @@ define action cooking
   move the odd plate to the player when not wanted-dish
   each in-pot
     move the match offstage
-  end each
   set pinches to 0
   phrase hobart-hears-the-pot when Hobart is not in the Anteroom
   move Hobart to the Anteroom when Hobart is not in the Anteroom
@@ -294,14 +271,12 @@ define machine temper
     on enter
       change Slate to composed
       phrase slate-settles
-    end on
     when event slate-insulted: stiff
 
   state stiff
     on enter
       change Slate to stiff
       phrase slate-stiffens
-    end on
     when event slate-insulted: offended
     when event slate-soothed: composed
 
@@ -309,15 +284,12 @@ define machine temper
     on enter
       change Slate to offended
       phrase slate-takes-offence
-    end on
     when event slate-insulted: leaving
     when event slate-soothed: composed
 
   state leaving, terminal
     on enter
       lose visitors-leave
-    end on
-end machine
 
 ## ---- the kitchens ----
 
@@ -351,7 +323,6 @@ create the stockpot aka pot
   on the player examining
     phrase pot-look
     phrase pot-look-empty when no in-pot
-  end on
 
 create the bread board aka board
   a supporter, singular, scenery
@@ -367,7 +338,6 @@ create the loaf aka bread, crust
 
   on the player eating
     phrase ate-bread
-  end on
 
 create the menu card aka menu, card
   a thing, singular, readable, kept
@@ -377,7 +347,6 @@ create the menu card aka menu, card
 
   on the player reading
     phrase menu-text
-  end on
 
 create the pinch of brine
   a thing, singular of pinches of brine, scenery, pinchful
@@ -428,7 +397,6 @@ create Pim
 
   on every turn while Pim is here and one chance in 9
     phrase pim-drops
-  end on
 
 create the Pantry
   a room
@@ -555,17 +523,14 @@ create the cup of camomile tea aka tea, cup, camomile tea
 
   on the player drinking
     refuse tea-is-for-lund
-  end on
 
   on the player giving
     refuse when Lund is not here: tea-is-for-lund
-  end on
 
   after the player giving
     move the cup of camomile tea offstage
     change Lund to steady when Lund is frantic
     phrase lund-drinks
-  end after
 
 create the Hydroponics Garden
   a room
@@ -599,7 +564,6 @@ create the lemon
 
   after the player giving to Slate
     emit slate-soothed
-  end after
 
 create the camomile flowers aka camomile, flowers, flower
   a thing, plural, kept
@@ -611,7 +575,6 @@ create the camomile flowers aka camomile, flowers, flower
     move the camomile flowers offstage
     move the cup of camomile tea to the player
     phrase tea-made
-  end after
 
 create the Bee House
   a room
@@ -705,7 +668,6 @@ create the boarding pass aka pass
     change Lund to signed
     move the boarding pass to the player
     phrase lund-signs
-  end on
 
 create the Protocol Room
   a room
@@ -728,7 +690,6 @@ define topics for the bound record
   about "menu", "dinner", "food": phrase record-menu
   about "guests", "visitors", "slate": phrase record-guests
   about "ending", "end": phrase record-ending
-end topics
 
 create the Security Post
   a room
@@ -750,7 +711,6 @@ create the logbook aka log
 
   on the player reading
     phrase logbook-text
-  end on
 
 create the Infirmary
   a room
@@ -869,14 +829,12 @@ create Hobart aka officer, officer hobart
 
   after the player thanking
     change Hobart to mollified when Hobart is wary
-  end after
 
   goal ask-about-the-soup, high
     active when Amber is telling
     act hobart-coughs
     say hobart-asks to the player
     move to the Anteroom
-  end goal
 
 create the Banquet Hall
   a room
@@ -885,7 +843,6 @@ create the Banquet Hall
 
   on the player saying_sorry
     phrase slate-sorry-has-a-taste
-  end on
 
 create the white table aka table, white lamp
   a thing, singular, scenery
@@ -927,15 +884,12 @@ create Slate
   influence hauteur, passive, room
     makes mood nervous
     phrase slate-hauteur on witnessed
-  end influence
 
   on the player saying_sorry
     phrase slate-sorry-has-a-taste
-  end on
 
   on the player attacking
     refuse not-that
-  end on
 
 create the Lift Lobby
   a room
@@ -975,16 +929,13 @@ create the ration biscuit aka biscuit, ration
 
   on the player eating
     refuse biscuit-tried-once
-  end on
 
   on the player giving
     refuse when Rust is not here: keep-hold-of-it
-  end on
 
   after the player giving
     move the lume jar to the player
     phrase rust-trades
-  end after
 
 create the Docking Ring
   a room
@@ -1023,7 +974,6 @@ create the Scent Passage
   on the player smelling
     phrase passage-smell when the salt cellar is cryptic
     phrase passage-smell-read when the salt cellar is understood
-  end on
 
 create the bands aka curtains, band, smells
   a thing, plural, scenery
@@ -1039,7 +989,6 @@ create the Listening Bowl
   on the player smelling
     phrase bowl-smell-unread when the crock of smoked butter is cryptic
     phrase bowl-smell when the crock of smoked butter is understood
-  end on
 
 create the pool
   a thing, singular, scenery
@@ -1055,7 +1004,6 @@ create the Spice Loft
   on the player smelling
     phrase loft-smell when the lume jar is cryptic
     phrase loft-smell-read when the lume jar is understood
-  end on
 
 create the bundles aka bundle, jars, ribs
   a thing, plural, scenery
@@ -1090,11 +1038,9 @@ create the lume jar aka lume, spice
   on the player eating
     phrase heart-stops
     move the player to the Infirmary
-  end on
 
   on the player asking_for
     phrase rust-will-not-sell
-  end on
 
   phrase slate-tastes:
     "Shared," says the voice-box, and Slate looks at you properly for the first time. "What is?"
@@ -1115,7 +1061,6 @@ create the black broth aka broth
     phrase broth-lands when waiting
     move the black broth offstage when waiting
     change the story to admitted when waiting
-  end after
 
 create the sharp soup aka soup
   a thing, singular, course
@@ -1128,7 +1073,6 @@ create the sharp soup aka soup
     phrase soup-lands when admitted
     move the sharp soup offstage when admitted
     change the story to apologised when admitted
-  end after
 
 create the smoked parcels aka parcels, parcel, dumplings
   a thing, plural, course
@@ -1140,7 +1084,6 @@ create the smoked parcels aka parcels, parcel, dumplings
     emit slate-insulted when not apologised
     change the story to agreed when apologised
     win supper-shared when agreed
-  end after
 
 create the odd plate aka plate
   a thing, singular, course
@@ -1174,14 +1117,11 @@ create the odd plate aka plate
         phrase odd-haunted-home
       when all-afraid
         phrase odd-all-afraid
-    end select
-  end on
 
   after the player serving
     phrase odd-puzzles when not odd-is-rude
     phrase odd-insults when odd-is-rude
     emit slate-insulted when odd-is-rude
-  end after
 
 define condition odd-is-rude: the odd plate is be-sorry or the odd plate is be-afraid or the odd plate is go-home or the odd plate is divide-you or the odd plate is pity-your-home or the odd plate is regret-sharing
 
@@ -1206,8 +1146,6 @@ create the notebook aka notes
     phrase notebook-heading when any known-flavour
     each known-flavour
       phrase notebook-line with thing = the match with word = the match's word
-    end each
-  end on
 
 ## ---- talk ----
 
@@ -1243,12 +1181,10 @@ define topics for Amber
     phrase amber-on-ship
   about "hobart":
     phrase amber-on-hobart
-end topics
 
 define greetings for Amber
   first time: phrase amber-hello
   on return: phrase amber-hello-again
-end greetings
 
 define conversation the-first-dinner for Amber
   about "first dinner", "dinner", "eleven years ago", "past"
@@ -1262,14 +1198,12 @@ define conversation the-first-dinner for Amber
     phrase dinner-three
   conclusion:
     phrase dinner-ends
-end conversation
 
 define exchange are-you-afraid for Amber
   answer "yes", "a little", "i am", "very":
     phrase afraid-yes
   answer "no", "not now", "not any more":
     phrase afraid-no
-end exchange
 
 define topics for Slate
   about "talks", "peace":
@@ -1280,11 +1214,9 @@ define topics for Slate
     phrase slate-on-amber
   about "sorry", "apology", "sour", "lemon":
     phrase slate-sorry-has-a-taste
-end topics
 
 define greetings for Slate
   first time: phrase slate-hello
-end greetings
 
 define topics for Lund
   about "ship", "boarding pass", "pass", "lock", "lume", "spice":
@@ -1303,11 +1235,9 @@ define topics for Lund
     phrase lund-on-visitors-frantic when Lund is frantic
   about "hobart":
     phrase lund-on-hobart
-end topics
 
 define greetings for Lund
   first time: phrase lund-hello
-end greetings
 
 define manner for Lund
   when Lund is frantic:
@@ -1317,7 +1247,6 @@ define manner for Lund
   when Lund is not frantic:
     beat "He takes a sip of tea."
     beat "He leaves the pen alone."
-end manner
 
 define topics for Hobart
   about "soup", "broth", "food", "dinner":
@@ -1329,11 +1258,9 @@ define topics for Hobart
     phrase hobart-on-door
   about "lund", "ambassador":
     phrase hobart-on-lund
-end topics
 
 define greetings for Hobart
   first time: phrase hobart-hello
-end greetings
 
 define topics for Rust
   about "lume", "spice", "trade", "lume jar":
@@ -1342,11 +1269,9 @@ define topics for Rust
     phrase rust-on-quiet
   about "talks", "peace":
     phrase rust-on-talks
-end topics
 
 define greetings for Rust
   first time: phrase rust-hello
-end greetings
 
 define topics for Pim
   about "next", "help", "dinner", "advice", "what to do", "work":
@@ -1357,11 +1282,9 @@ define topics for Pim
     phrase pim-on-lund
   about "hobart":
     phrase pim-on-hobart
-end topics
 
 define greetings for Pim
   first time: phrase pim-hello
-end greetings
 
 ## ---- what everybody says about the talks, stage by stage ----
 
@@ -1378,7 +1301,6 @@ define phrasebook before-the-first-course while waiting
     "Nobody has said a word," says Slate. "First say what was."
   rust-on-talks:
     "Is it today?" says Rust. "Nobody tells me. They only shout."
-end phrasebook
 
 define phrasebook after-the-first-course while admitted
   pim-on-talks:
@@ -1393,7 +1315,6 @@ define phrasebook after-the-first-course while admitted
     "You were afraid," says Slate. "So were we. That is what was. Now, what is owed?"
   rust-on-talks:
     "I heard somebody say afraid," says Rust. "From two decks off. It was well said."
-end phrasebook
 
 define phrasebook after-the-second-course while apologised
   pim-on-talks:
@@ -1408,7 +1329,6 @@ define phrasebook after-the-second-course while apologised
     "It was well said," says Slate. "One thing is left to say. What may be?"
   rust-on-talks:
     "It is nearly quiet down there," says Rust, with longing.
-end phrasebook
 
 ## ---- what comes of hurrying people: Lund has two answers, by his nerves ----
 
@@ -1417,95 +1337,76 @@ define phrasebook hurrying-a-frantic-man while Lund is here and Lund is frantic
     "Hurry? Hurry!" Lund picks up a pen, puts it down, and picks up the other pen. That has made it worse.
   or
     "I am hurrying," says Lund, from slightly further under the desk. That has made it worse again.
-end phrasebook
 
 define phrasebook hurrying-a-calm-man while Lund is here
   hurried:
     "No," says Lund, with wonder. "I don't believe I shall."
-end phrasebook
 
 define phrasebook hurrying-anybody
   hurried:
     Nothing goes any faster.
-end phrasebook
 
 ## ---- the mood of a room, stage by stage ----
 
 define phrase corridor-waiting while waiting
   and everybody who passes is walking on tiptoe
-end phrase
 
 define phrase hall-waiting while waiting
   and the silence has been ironed
-end phrase
 
 define phrase corridor-admitted while admitted
   and somebody nearby is almost humming
-end phrase
 
 define phrase hall-admitted while admitted
   and one empty bowl stands on the cloth
-end phrase
 
 define phrase corridor-apologised while apologised
   and a door stands open that is usually shut, with someone laughing inside
-end phrase
 
 define phrase hall-apologised while apologised
   and two empty bowls stand on the cloth, beside a chair that Slate has moved out for somebody
-end phrase
 
 ## ---- Pim's advice: the first book that fits is the one he reads from ----
 
 define phrasebook advice-feed-hobart while any held-course and Hobart is not satisfied
   pim-advice:
     "Officer Hobart won't let that past till she's cleared it. Don't order her about. Thank her for something, then ask her to taste it. Nobody ever thanks her."
-end phrasebook
 
 define phrasebook advice-serve while any held-course
   pim-advice:
     "Get it on the table, Chef! Up to the Banquet Hall and serve it, before it goes cold. If it says what you mean it to."
-end phrasebook
 
 define phrasebook advice-soothe while Slate is not composed
   pim-advice:
     "You've put the grey one's back up. Take them something sour. That's sorry, isn't it?"
-end phrasebook
 
 define phrasebook advice-broth while waiting and the salt cellar is understood and the head of chicory is understood
   pim-advice:
     "You know salt and you know bitter. That's [em:we] and [em:afraid]. Add them both to the pot and cook it. That's what was, isn't it?"
-end phrasebook
 
 define phrasebook advice-soup while admitted and the salt cellar is understood and the lemon is understood
   pim-advice:
     "What's owed is a sorry, Chef. Salt and lemon in the pot. [em:We], [em:sorry]."
-end phrasebook
 
 define phrasebook advice-parcels while apologised and the lume jar is understood and the crock of smoked butter is understood and the player has the lume jar
   pim-advice:
     "Smoke and lume, Chef. A home, shared. Go on. I've got shivers."
-end phrasebook
 
 define phrasebook advice-trade while apologised and Lund is signed
   pim-advice:
     "Lume, that's what you want now, and the only lume there is, is up in the loft of their ship. They've had every flavour there is, up there. I'd take them something with none."
-end phrasebook
 
 define phrasebook advice-lund while apologised and Lund is frantic
   pim-advice:
     "You'll be wanting something off the visitors' ship to finish, and only the ambassador can sign a pass. He's in bits. Camomile in the hot-water urn, that's what my nan did."
-end phrasebook
 
 define phrasebook advice-pass while apologised
   pim-advice:
     "The ambassador's himself again. Ask him about the ship, and he'll sign you a pass."
-end phrasebook
 
 define phrasebook advice-to-begin-with
   pim-advice:
     "You can't cook with a word you can't read, Chef. Collect what's in the stores and take it up to Amber in the Lounge. Hand it over, or just ask. And ask about the first dinner, eleven years back."
-end phrasebook
 
 ## ---- words ----
 
@@ -1515,7 +1416,6 @@ or
   Behind you a plate finds the floor. "That one was cracked," says Pim. "It is now."
 or
   Pim whistles, salutes the stockpot, and puts his elbow in the flour.
-end phrase
 
 define phrases en-US
   hunger-peckish:
@@ -1797,8 +1697,6 @@ define phrases en-US
 
 override message hunger-starved
   You sit down for one minute on the edge of the nearest solid thing, to let the stars go by. That is all anybody remembers of the cook. They find you face down in your own stockpot, alive, seasoned, and in no state to serve. The talks are put off for ever.
-end override
 
 before the game starts
   change the player to the cook
-end before

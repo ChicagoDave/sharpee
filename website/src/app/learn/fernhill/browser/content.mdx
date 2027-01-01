@@ -33,7 +33,6 @@ Cues are one-line statements wherever a rule already narrates:
       …
       phrase pipes-warm
       play sound boiler-thump when client has sound
-    end on
 ```
 
 ```chord
@@ -41,14 +40,12 @@ create the framed photograph aka photograph, photo, frame
   a thing, singular, scenery
   after the player examining
     show image folly-photograph when client has images
-  end after
 ```
 
 ```chord
   after the player entering while the player has the deed
     play music dawn-theme when client has music
     win fernhill-saved
-  end after
 ```
 
 The thump rides the boiler's ignition line; the photograph appears when
@@ -64,11 +61,9 @@ An ambient is a looping bed of sound. The Grounds' crossing reactions
   after the player entering
     phrase cold-returns
     play ambient night-wind when client has sound
-  end after
 
   after the player leaving
     stop ambient when client has sound
-  end after
 ```
 
 A bare `play ambient` plays into the default bed, `main`; a bare
@@ -97,7 +92,6 @@ projects it:
     phrase clock-chime
     emit estate-clock with hour "evening" when evening
     emit estate-clock with hour "past midnight" when midnight
-  end on
 ```
 
 ```chord
@@ -105,7 +99,6 @@ define channel clock
   mode replace
   gated by sidebar
   return "The clock: (hour)" from estate-clock
-end channel
 ```
 
 `emit <event-id> with <field> <value>` carries data; the channel `return`s

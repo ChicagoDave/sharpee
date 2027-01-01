@@ -41,7 +41,6 @@ ${player}
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -52,18 +51,14 @@ const TIMERS = `define timer search for the guards
   meanwhile, one chance in 5
     phrase idle
   interrupted one chance in 3
-end timer
 
 define timer waiting for the player
   pausing
-end timer
 
 define timer curfew
-end timer
 
 define phrase idle
   They mutter.
-end phrase
 `;
 
 const errs = (src: string) => compile(src).diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
@@ -90,7 +85,7 @@ describe('define timer (D3a)', () => {
 
   it("spans a turn's prose, not its name line (GH #840)", () => {
     const src = story(
-      'define timer waking\n  creak\n    Somewhere above you, old timber\n    takes a weight.\n  sway\nend timer',
+      'define timer waking\n  creak\n    Somewhere above you, old timber\n    takes a weight.\n  sway',
       '',
       '',
     );
@@ -100,26 +95,26 @@ describe('define timer (D3a)', () => {
     const span = ir.phrases.locales[ir.phrases.defaultLocale]['waking.creak'].span;
     expect(span).toEqual({ line: nameLine + 1, column: 5, endLine: nameLine + 2, endColumn: '    takes a weight.'.length + 1 });
     // The duplicate-turn diagnostic still points at the turn's name line.
-    const dup = compile(story('define timer t\n  a\n  a\nend timer', '', '')).diagnostics.find((d) => d.code === 'analysis.duplicate-timer-state');
-    expect(dup?.span.line).toBe(story('define timer t\n  a\n  a\nend timer', '', '').split('\n').lastIndexOf('  a') + 1);
+    const dup = compile(story('define timer t\n  a\n  a', '', '')).diagnostics.find((d) => d.code === 'analysis.duplicate-timer-state');
+    expect(dup?.span.line).toBe(story('define timer t\n  a\n  a', '', '').split('\n').lastIndexOf('  a') + 1);
   });
 
   it('rejects `expired` written as a turn', () => {
-    expect(errs(story('define timer t for the guards\n  expired\nend timer', '', ''))).toContain('parse.timer-expired');
+    expect(errs(story('define timer t for the guards\n  expired', '', ''))).toContain('parse.timer-expired');
   });
 
   it('rejects a duplicate turn and a duplicate timer', () => {
-    expect(errs(story('define timer t for the guards\n  a\n  a\nend timer', '', ''))).toContain('analysis.duplicate-timer-state');
-    expect(errs(story('define timer t\nend timer\ndefine timer t\nend timer', '', ''))).toContain('analysis.duplicate-timer');
+    expect(errs(story('define timer t for the guards\n  a\n  a', '', ''))).toContain('analysis.duplicate-timer-state');
+    expect(errs(story('define timer t\ndefine timer t', '', ''))).toContain('analysis.duplicate-timer');
   });
 
   it('rejects an unknown owner', () => {
-    expect(errs(story('define timer t for the captain\nend timer', '', ''))).toContain('analysis.unknown-entity');
+    expect(errs(story('define timer t for the captain', '', ''))).toContain('analysis.unknown-entity');
   });
 });
 
 describe('timer verbs (D3c)', () => {
-  const inGuards = (stmt: string) => story(TIMERS, `  on every turn\n    ${stmt}\n  end on\n`, '');
+  const inGuards = (stmt: string) => story(TIMERS, `  on every turn\n    ${stmt}\n`, '');
   const verb = (src: string) => {
     const ir = ok(src);
     return ir.entities.find((e) => e.id === 'guards')!.onClauses[0].body[0];
@@ -144,7 +139,7 @@ describe('timer verbs (D3c)', () => {
   });
 
   it("the plural possessive works from the player's block (GH #305)", () => {
-    const ir = ok(story(TIMERS, '', "  on every turn\n    restart the guards\' search\n  end on\n"));
+    const ir = ok(story(TIMERS, '', "  on every turn\n    restart the guards\' search\n"));
     expect(ir.entities.find((e) => e.id === 'alex')!.onClauses[0].body[0]).toMatchObject({ verb: 'restart', name: 'search', owner: { kind: 'entity', id: 'guards' } });
   });
 
@@ -161,7 +156,7 @@ describe('timer verbs (D3c)', () => {
 });
 
 describe('timer reads (D3d)', () => {
-  const cond = (c: string) => story(TIMERS, `  on every turn while ${c}\n    phrase idle\n  end on\n`, '');
+  const cond = (c: string) => story(TIMERS, `  on every turn while ${c}\n    phrase idle\n`, '');
   const condition = (src: string) => ok(src).entities.find((e) => e.id === 'guards')!.onClauses[0].condition;
 
   it('`is <turn>` reads the named turn against the timer\'s own list', () => {
@@ -170,7 +165,7 @@ describe('timer reads (D3d)', () => {
   });
 
   it('an entity state and a timer turn sharing a word are told apart by subject', () => {
-    const src = story(TIMERS.replace('  arriving\n', '  arriving\n  calm\n'), '  on every turn while the guards is calm and search is calm\n    phrase idle\n  end on\n', '');
+    const src = story(TIMERS.replace('  arriving\n', '  arriving\n  calm\n'), '  on every turn while the guards is calm and search is calm\n    phrase idle\n', '');
     expect(errs(src)).toEqual([]);
   });
 
@@ -189,9 +184,9 @@ describe('when <timer> expires (D3e)', () => {
   it('lowers on an entity naming the clause owner, and on the story header', () => {
     const src = story(
       TIMERS,
-      "  when search expires\n    change the guards to alert\n  end when\n\n  when the player's waiting expires, while the guards is calm\n    start search\n  end when\n",
+      "  when search expires\n    change the guards to alert\n\n  when the player's waiting expires, while the guards is calm\n    start search\n",
       '',
-    ).replace('  story-version: 0.0.1\n', '  story-version: 0.0.1\n\n  when curfew expires\n    phrase idle\n  end when\n');
+    ).replace('  story-version: 0.0.1\n', '  story-version: 0.0.1\n\n  when curfew expires\n    phrase idle\n');
     const ir = ok(src);
     const guards = ir.entities.find((e) => e.id === 'guards')!;
     expect(guards.timerClauses).toMatchObject([
@@ -203,6 +198,6 @@ describe('when <timer> expires (D3e)', () => {
   });
 
   it('rejects a timer the owner does not have and the story does not declare', () => {
-    expect(errs(story(TIMERS, '  when waiting expires\n    phrase idle\n  end when\n', ''))).toContain('analysis.unknown-timer');
+    expect(errs(story(TIMERS, '  when waiting expires\n    phrase idle\n', ''))).toContain('analysis.unknown-timer');
   });
 });

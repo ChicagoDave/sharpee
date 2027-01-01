@@ -75,7 +75,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -244,7 +243,6 @@ describe('turning: `on the player turning` through stdlib turningAction (REAL-PA
   on the player turning
     phrase crank-groans
     move the prize to the Shed
-  end on
 
 create the prize
   a thing, singular
@@ -253,8 +251,7 @@ create the prize
   A prize.
 
 define phrase crank-groans
-  The crank groans and something drops nearby.
-end phrase`));
+  The crank groans and something drops nearby.`));
     const crank = world.getEntity('crank')!;
     const prize = world.getEntity('prize')!;
 

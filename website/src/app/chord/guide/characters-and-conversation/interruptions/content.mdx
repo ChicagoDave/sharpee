@@ -20,7 +20,6 @@ create William
   goal give-his-alibi, medium
     active when met
     say william-alibi to the player
-  end goal
 
 create Alice
   a person, proper
@@ -37,7 +36,6 @@ create Alice
       phrase alice-answers when Alice is interrupted and Alice is asked
       phrase alice-tries-again when Alice is interrupted and Alice is not asked
       phrase alice-saw-someone
-  end goal
 ```
 
 The story state `met` begins when the player walks in, so both have a line
@@ -150,7 +148,6 @@ create Ada
     active when seated
     say ada-begins to the player
     say ada-goes-on to the player
-  end goal
 
 create Ned
   a person, proper
@@ -163,7 +160,6 @@ create Ned
     active when seated
     say ned-corrects-her to the player
     say ned-finishes to the player
-  end goal
 ```
 
 ```
@@ -207,7 +203,6 @@ create Lady Marsh
     active when called
     say marsh-welcomes to the player
     say marsh-reads-the-minutes to the player
-  end goal
 
 create Pell
   a person, proper
@@ -218,7 +213,6 @@ create Pell
   goal object, medium
     active when called
     say pell-objects to the player
-  end goal
 
 create Rudge
   a person, proper
@@ -229,7 +223,6 @@ create Rudge
   goal complain, high
     active when called
     say rudge-complains to the player
-  end goal
 ```
 
 ```
@@ -263,7 +256,6 @@ define initiative for Nell
     change Nell to frightened
     phrase nell-explains when Nell is interrupted
     phrase nell-cries-out
-end initiative
 ```
 
 Voss interrupts Nell, and has a row for the same act:

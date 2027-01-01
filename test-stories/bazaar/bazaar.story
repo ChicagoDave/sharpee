@@ -97,4 +97,3 @@ define phrases en-US
 
 before the game starts
   change the player to Pell
-end before

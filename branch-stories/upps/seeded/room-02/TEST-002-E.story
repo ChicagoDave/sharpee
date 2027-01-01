@@ -8,7 +8,6 @@ story
 
 before the game starts
   change the player to Postman
-end before
 
 ## Room 1 — the depot, where the shift begins.
 
@@ -85,7 +84,6 @@ create the Loading Dock aka dock, loading bay, bay
 
   after the player entering, once
     phrase dock-arrival
-  end after
 
 create the courier ship aka ship, courier, sparrow, ramp, skids
   a thing, singular, scenery
@@ -113,20 +111,16 @@ create the mail crates aka crates, crate, stack
 define phrase dock-sealed
   The loading dock door stays shut until your shift is cleared to
   launch.
-end phrase
 
 define phrase dock-clears
   The sorting machine gives a satisfied clunk. On the east wall, the
   panel beside the dock door flips from red to green, and the door
   rolls up into the ceiling.
-end phrase
 
 define phrase dock-arrival
   Your boots ring on the deck plates. Somewhere above, a fan the size
   of a house turns over once and stops.
-end phrase
 
 define phrase ramp-up
   The Sparrow's ramp stays up. The loader robot's amber light blinks
   at you, patient as a clock.
-end phrase

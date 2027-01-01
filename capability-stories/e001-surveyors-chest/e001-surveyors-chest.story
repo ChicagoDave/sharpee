@@ -18,25 +18,21 @@ story
 
   on every turn while the player is in the Drowned Village and one chance in 9
     phrase village-air
-  end on
 
   on every turn while pike-is-left-behind
     move Desmond Pike here
     phrase pike-catches-up
-  end on
 
   when sluice expires
     lose washed-away when the player is in the Mud Flat
     change the Mud Flat to flooded when the player is not in the Mud Flat
     phrase water-comes when the player is not in the Mud Flat
     restart ebb when the player is not in the Mud Flat and the player is not in Heron Knoll
-  end when
 
   when ebb expires
     change the Mud Flat to drained
     reset sluice
     phrase water-goes
-  end when
 
 ## ---- The regions ----
 
@@ -49,7 +45,6 @@ create the Drowned Village
   after the player entering, once
     phrase village-hush
       Below the old waterline the birdsong stops. Everything from here down is the same grey.
-  end after
 
 create the Mud Flat
   a region
@@ -62,7 +57,6 @@ create the Mud Flat
     phrase siren-sounds when sluice has not started
     award got-past-the-constable
     start sluice
-  end after
 
 create the sun aka sky, sunlight
   a thing, singular, scenery
@@ -144,7 +138,6 @@ create the Water Board coat aka coat, oilskin, uniform
   after the player taking, once
     phrase coat-nobody
       Nobody asks what you are doing. The hut has a used-to-it look.
-  end after
 
 create the Dam Walk
   a room
@@ -167,7 +160,6 @@ create the valve house aka iron door, sluice
 
   on the player opening
     refuse valve-house-locked
-  end on
 
 create the Old Road
   a room
@@ -206,11 +198,9 @@ create the rowing boat aka boat, dinghy
   on the player entering
     refuse when the rowing boat is in the Slipway: boat-is-high-and-dry
     the player must have the pay chest: not-without-the-chest
-  end on
 
   after the player entering
     win chest-goes-home
-  end after
 
 create Orrin Tull aka orrin, tull, diver
   a person, proper, cunning, slightly honest
@@ -233,22 +223,18 @@ create Orrin Tull aka orrin, tull, diver
     change Orrin Tull to smoking
     award paid-the-diver
     phrase orrin-pays
-  end on
 
   on the player showing the tobacco tin
     phrase orrin-hand-it-over
-  end on
 
   on the player showing
     phrase orrin-not-that
-  end on
 
   goal fetch-the-clerk, critical
     active when the Mud Flat is flooded and the player is in Heron Knoll
     act orrin-pushes-off
     move to Heron Knoll
     say orrin-get-in to the player
-  end goal
 
 create Orrin's Shed aka shed
   a room
@@ -270,7 +256,6 @@ create the diving boot aka lead boot, boot
 
   on the player taking
     refuse boot-is-orrins
-  end on
 
 ## ---- The village ----
 
@@ -312,7 +297,6 @@ create the postcard aka card
 
   on the player reading
     phrase postcard-back
-  end on
 
   A picture postcard of Nether Skelder, brown as tea, in a slip of oiled paper. On the back: MR. A. FRAY, AT MRS. DIMMOCK'S, SMITHY LANE. WAGES TO BE HELD UNTIL SATURDAY. BY ORDER.
 
@@ -333,7 +317,6 @@ create the Market Cross
   after the player entering, once
     change Desmond Pike to trailing
     phrase pike-introduces-himself
-  end after
 
 create the stone cross aka cross, steps
   a supporter, singular of crosses, scenery, enterable
@@ -365,15 +348,12 @@ create Desmond Pike aka desmond, pike, collector, suit, linen suit
     phrase pike-corrects-the-map when Desmond Pike is trailing and the borrowed map is not crossed
     award let-pike-talk when the borrowed map is not crossed
     change Desmond Pike to corrected when the borrowed map is not crossed
-  end on
 
   on the player giving
     refuse pike-wants-nothing-of-yours
-  end on
 
   on every turn while Desmond Pike is here and one chance in 5
     phrase pike-remarks
-  end on
 
 create the field notebook aka notebook
   a thing, singular
@@ -382,7 +362,6 @@ create the field notebook aka notebook
 
   on the player taking, reading, examining
     refuse pike-shuts-the-book
-  end on
 
 create the Churchyard
   a room
@@ -424,12 +403,10 @@ create the Church Tower
 
   after the player entering
     phrase pike-no-stairs when Desmond Pike is in the Nave
-  end after
 
   on the player listening
     phrase tower-jackdaw
       They say the bell still rings under the water. There is no water, and no bell. A jackdaw says something short.
-  end on
 
 create the jackdaw aka bird
   a thing, singular, scenery
@@ -495,7 +472,6 @@ create the doorstep aka step, crust, letters
   on the player examining
     phrase step-crusted when the doorstep is crusted
     phrase step-clean when the doorstep is scraped
-  end on
 
 create the Schoolroom
   a room
@@ -552,7 +528,6 @@ create Mabel Crane aka mabel, farmer
 
   on the player asking, telling, talking
     refuse when dressed-as-the-board: mabel-not-to-the-board
-  end on
 
   on the player giving the china dog
     move the china dog to Mabel Crane
@@ -560,20 +535,16 @@ create Mabel Crane aka mabel, farmer
     change Mabel Crane to kindly
     award brought-the-dog-home
     phrase mabel-has-the-dog
-  end on
 
   on the player showing the china dog
     phrase mabel-sees-the-dog
-  end on
 
   on the player giving
     refuse when dressed-as-the-board: mabel-not-to-the-board
-  end on
 
   on the player showing
     refuse when dressed-as-the-board: mabel-not-to-the-board
     phrase mabel-not-that
-  end on
 
 create the tobacco tin aka tobacco, tin, shag
   a thing, singular of tobacco tins, readable with text "BLACK BELL SHAG. NONE STRONGER."
@@ -582,13 +553,10 @@ create the tobacco tin aka tobacco, tin, shag
 
   on the player giving
     refuse when Mabel Crane is here: mabel-done-with-tobacco
-  end on
 
 define trait belongs-to-mabel
   on the player taking
     refuse when Mabel Crane is guarded: mabel-minds-her-things
-  end on
-end trait
 
 create the spade
   a thing, singular, belongs-to-mabel, unwanted
@@ -628,7 +596,6 @@ create the china dog aka dog, spaniel
 
   on the player giving
     refuse when Orrin Tull is here: orrin-knows-the-dog
-  end on
 
 create the Mill Yard
   a room
@@ -667,7 +634,6 @@ create the Mud Edge
 
   after the player entering
     change Constable Wren to doubtful when not dressed-as-the-board
-  end after
 
 create the green knoll aka knoll, heron
   a thing, singular, scenery
@@ -689,7 +655,6 @@ create Constable Wren aka wren, constable, policeman
 
   on the player giving, showing
     refuse wren-no-gifts
-  end on
 
 create the folding chair aka chair
   a supporter, singular, scenery, enterable
@@ -699,7 +664,6 @@ create the folding chair aka chair
 
   on the player entering
     refuse wrens-chair
-  end on
 
 create the skyline aka tower, church tower, church, valley, wet flat, flat
   a thing, singular, scenery
@@ -758,14 +722,12 @@ create Heron Knoll
 
   after the player entering
     award crossed-the-flat
-  end after
 
   after Orrin Tull entering
     move the rowing boat to Heron Knoll
     phrase orrin-lands
     phrase orrin-brings-the-spade when not the player has the spade and the turf is whole-turf
     move the spade to Heron Knoll when not the player has the spade and the turf is whole-turf
-  end after
 
 create the turf aka ground, grass, hump
   a thing, singular of turfs, scenery, diggable with the spade
@@ -775,14 +737,12 @@ create the turf aka ground, grass, hump
   on the player examining
     phrase turf-whole when the turf is whole-turf
     phrase turf-dug when the turf is dug
-  end on
 
   on the player digging
     the turf must be whole-turf: already-dug
     change the turf to dug
     move the pay chest to Heron Knoll
     phrase chest-comes-up
-  end on
 
 create the pay chest aka chest, box
   a container, singular, openable, starts closed
@@ -801,7 +761,6 @@ create the pay book aka ledger, book
 
   on the player examining, reading
     phrase pay-book-reads
-  end on
 
   A narrow account book in oilcloth.
 
@@ -812,13 +771,10 @@ define trait unwanted
     refuse when Orrin Tull is here: orrin-not-that
     refuse when Mabel Crane is here and dressed-as-the-board: mabel-not-to-the-board
     refuse when Mabel Crane is here: mabel-not-that
-  end on
-end trait
 
 ## ---- Scraping ----
 
 define trait blade
-end trait
 
 define trait silted
   states: crusted, scraped
@@ -830,8 +786,6 @@ define trait silted
     change it to scraped
     award first-bearing
     phrase bearing-in-stone
-  end on
-end trait
 
 define action scraping
   grammar
@@ -888,7 +842,6 @@ define action sighting
       award fixed-the-spot when at-the-bridge
       change the borrowed map to crossed when at-the-bridge
       change the borrowed map to blank when not at-the-bridge
-  end select
 
 ## ---- The siren and the water ----
 
@@ -903,7 +856,6 @@ define timer sluice
     There is a sound from the dam like a bath being thought about.
   roaring
     The sound from the dam is not a drip any more.
-end timer
 
 define timer ebb
   brimming
@@ -916,7 +868,6 @@ define timer ebb
   draining
   shining
   sinking
-end timer
 
 extend action dropping
   grammar
@@ -932,7 +883,6 @@ define greetings for Mabel Crane
   on return:
     phrase mabel-again when Mabel Crane is guarded
     phrase mabel-again-kindly when Mabel Crane is kindly
-end greetings
 
 define topics for Mabel Crane
   about "fray", "mr fray", "ansel fray", "surveyor", "bearing", "bearings":
@@ -965,7 +915,6 @@ define topics for Mabel Crane
     phrase mabel-not-to-the-board when dressed-as-the-board
     phrase mabel-minds-her-things when not dressed-as-the-board and Mabel Crane is guarded
     phrase mabel-lends when not dressed-as-the-board and Mabel Crane is kindly
-end topics
 
 define greetings for Orrin Tull
   first time:
@@ -973,7 +922,6 @@ define greetings for Orrin Tull
     phrase orrin-hello-board when dressed-as-the-board
   on return:
     phrase orrin-again
-end greetings
 
 define topics for Orrin Tull
   about "bearing", "bearings", "second bearing", "fray", "mr fray", "ansel fray", "surveyor":
@@ -994,7 +942,6 @@ define topics for Orrin Tull
     phrase orrin-pike
   about "wren", "constable", "constable wren":
     phrase orrin-wren
-end topics
 
 define exchange the-swap for Orrin Tull
   answer "nothing", "no", "none":
@@ -1005,7 +952,6 @@ define exchange the-swap for Orrin Tull
     phrase orrin-bearing-again when Orrin Tull is smoking
   answer "tobacco", "tobacco tin", "a tin":
     phrase orrin-hand-it-over
-end exchange
 
 define greetings for Desmond Pike
   first time:
@@ -1013,7 +959,6 @@ define greetings for Desmond Pike
     phrase pike-hello-board when dressed-as-the-board
   on return:
     phrase pike-again
-end greetings
 
 define topics for Desmond Pike
   about "order", "notebook", "field notebook", "bearing", "bearings":
@@ -1032,12 +977,10 @@ define topics for Desmond Pike
     phrase pike-orrin
   about "wren", "constable", "constable wren", "mud":
     phrase pike-wren
-end topics
 
 define initiative for Desmond Pike
   on silence:
     phrase pike-fills-the-gap
-end initiative
 
 define greetings for Constable Wren
   first time:
@@ -1045,7 +988,6 @@ define greetings for Constable Wren
     phrase wren-hello-board when dressed-as-the-board
   on return:
     phrase wren-again
-end greetings
 
 define topics for Constable Wren
   about "mud", "flat", "knoll", "heron", "water":
@@ -1062,19 +1004,16 @@ define topics for Constable Wren
     phrase wren-orrin
   about "pike", "desmond pike", "desmond", "collector":
     phrase wren-pike
-end topics
 
 define initiative for Constable Wren
   on harm, high:
     phrase wren-on-harm
-end initiative
 
 define manner for Constable Wren
   when Constable Wren is calm:
     beat "He makes a note of it, and of the time."
     beat "He straightens his helmet, which was straight."
     beat "He looks at the mud, in case it has tried anything."
-end manner
 
 ## ---- The clerk ----
 
@@ -1105,17 +1044,14 @@ or
   The mud ticks as it dries.
 or
   A breeze comes down the street, finds nobody in, and goes away.
-end phrase
 
 define condition pike-is-left-behind: Desmond Pike is not unmet and Desmond Pike is not here and the player is in the Drowned Village and the player is not in the Church Tower
 
 define phrase the-flat-dry while the Mud Flat is drained
   South of it the mud is wet, brown and shining.
-end phrase
 
 define phrase the-flat-wet while the Mud Flat is flooded
   South of it is a yard of brown water, sliding past.
-end phrase
 
 define phrase pike-catches-up, cycling
   Desmond Pike strolls after you, not looking at you with great care.
@@ -1127,7 +1063,6 @@ or
   nothing
 or
   nothing
-end phrase
 
 define phrase pike-remarks, cycling
   "You're holding that compass like a sandwich," says Pike, behind you.
@@ -1137,13 +1072,11 @@ or
   "I had a map like that," says Pike. "I had it corrected."
 or
   Pike blows dust off one shoe, and then off the other, so as to be fair.
-end phrase
 
 define phrase pike-fills-the-gap, cycling
   "I find people always run out of conversation just before I do," says Pike.
 or
   "Take your time," says Pike. "I have a watch."
-end phrase
 
 define phrases en-US
   valve-house-locked:
@@ -1389,4 +1322,3 @@ define phrases en-US
 
 before the game starts
   change the player to the museum clerk
-end before

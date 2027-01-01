@@ -33,7 +33,6 @@ create the Lane
       phrase arrived
     second time
       phrase returned
-  end after
 
 create the voices
   a thing, singular, scenery
@@ -49,36 +48,27 @@ create the voices
     third time
       phrase heard-three
       move the voices offstage
-  end on
 
   on the player examining
     first time
       phrase looked-once
     second time
       phrase looked-twice
-  end on
 
 define phrase heard-one
   Someone below says one thing.
-end phrase
 define phrase heard-two
   Someone below says a second thing.
-end phrase
 define phrase heard-three
   Someone below says a third thing, and the voices fade.
-end phrase
 define phrase looked-once
   You cannot see them, only hear them.
-end phrase
 define phrase looked-twice
   Still only voices.
-end phrase
 define phrase arrived
   You step into the lane.
-end phrase
 define phrase returned
   The lane again.
-end phrase
 
 create Alex
   a person, proper
@@ -87,4 +77,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

@@ -40,7 +40,6 @@ create the lamp
     refuse when the bell is rung and the lamp is cold: lamp-contradiction
     refuse when one chance in 2 or the bell is still: lamp-flickers
     change the lamp to warm
-  end on
 
 create the bell
   a thing, singular, ringable
@@ -52,7 +51,6 @@ create the bell
   on the player examining
     refuse when the bell is still and the lamp is cold: too-dark
     change the bell to rung
-  end on
 
 define trait ringable
   on the player ringing
@@ -61,8 +59,6 @@ define trait ringable
     refuse when lit-or-rung: ring-quiet
     change it to rung
     phrase bell-rings
-  end on
-end trait
 
 create the gong
   a thing, singular
@@ -73,7 +69,6 @@ create the gong
   on the player examining
     refuse when the cat is here: cat-startled
     phrase gong-shines
-  end on
 
 create the cat
   a thing, singular
@@ -101,35 +96,24 @@ define action ringing
 
 define phrase lamp-bell-first
   The bell first.
-end phrase
 define phrase lamp-contradiction
   Never.
-end phrase
 define phrase lamp-flickers
   It flickers.
-end phrase
 define phrase bell-outside
   The bell is outside.
-end phrase
 define phrase ring-done
   Done.
-end phrase
 define phrase ring-quiet
   Quiet.
-end phrase
 define phrase too-dark
   Too dark.
-end phrase
 define phrase bell-rings
   It rings.
-end phrase
 define phrase cat-startled
   The cat bolts.
-end phrase
 define phrase gong-shines
   It shines.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

@@ -62,7 +62,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the iron ring
   a thing, singular
@@ -74,7 +73,6 @@ create the iron ring
 
   on the player taking
     refuse stuck-fast
-  end on
 `;
 
 describe('entity-scoped refusal key resolution (ADR-231 D1)', () => {
@@ -151,13 +149,10 @@ define phrase held-fast, randomly
   The first arm.
 or
   The second arm.
-end phrase
 
 define trait bolted
   on the player taking
     refuse held-fast
-  end on
-end trait
 
 create the Yard
   a room
@@ -173,7 +168,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the statue
   a thing, singular
@@ -183,7 +177,6 @@ create the statue
 
   on the player taking
     refuse held-fast
-  end on
 
 create the bench
   a thing, singular, bolted

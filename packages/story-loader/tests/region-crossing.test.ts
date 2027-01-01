@@ -32,26 +32,21 @@ create the Underground
 
   after the player entering
     phrase under-in
-  end after
 
   after the player leaving
     phrase under-out
-  end after
 
   after the player entering while stormy
     phrase under-storm
-  end after
 
 create the Mines
   a region
 
   after the player entering
     phrase mine-in
-  end after
 
   after the player leaving
     phrase mine-out
-  end after
 
 create the Round Room
   a room
@@ -93,27 +88,21 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase under-in
   The air turns cool and still.
-end phrase
 
 define phrase under-out
   Open sky again.
-end phrase
 
 define phrase under-storm
   Thunder follows you below.
-end phrase
 
 define phrase mine-in
   Timber props crowd close.
-end phrase
 
 define phrase mine-out
   The props fall behind.
-end phrase
 `;
 
 function compileSource(source: string): StoryIR {
@@ -216,8 +205,7 @@ describe('region crossing reactions (ADR-236 D6, REAL-PATH)', () => {
   east to the Coal Seam
 
   after the player leaving
-    phrase under-out
-  end after`,
+    phrase under-out`,
     );
     const build = () => {
       const rogue = createStory(compileSource(source), { seed: 11 });

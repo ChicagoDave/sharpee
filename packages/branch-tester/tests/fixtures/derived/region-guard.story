@@ -47,7 +47,6 @@ create the gate
   on the player examining
     refuse when the player is in the Grounds: gate-from-inside
     phrase gate-from-outside
-  end on
 
 define action whistling
   grammar
@@ -57,16 +56,12 @@ define action whistling
 
 define phrase gate-from-inside
   Iron bars, seen from the wrong side.
-end phrase
 define phrase gate-from-outside
   Iron bars.
-end phrase
 define phrase hush
   The groundskeeper glares.
-end phrase
 define phrase whistle-free
   A cheerful tune.
-end phrase
 
 create Alex
   a person, proper
@@ -75,4 +70,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

@@ -14,25 +14,19 @@ story
 
 before the game starts
   change the player to Keeper
-end before
 
 define trait wick
   on the player kindling
     refuse when it is lit: already-burning
     change it to lit
     phrase kindled
-  end on
 
   on the player lighting
     refuse light-needs-the-word
-  end on
-end trait
 
 define trait lens-seat
   on the player kindling
     the glass lens must be in it: lantern-empty
-  end on
-end trait
 
 define action kindling
   grammar
@@ -63,31 +57,24 @@ extend action kindling
 
 define phrase already-burning
   It is burning already.
-end phrase
 
 define phrase kindled
   It catches.
-end phrase
 
 define phrase light-needs-the-word
   A flame here wants the word, not a match.
-end phrase
 
 define phrase lantern-empty
   There is no lens in it to throw the light.
-end phrase
 
 define phrase shouted
   You shout. The bell tolls through the middle of it.
-end phrase
 
 define phrase hummed
   You hum.
-end phrase
 
 define phrase lens-mends
   The crack closes.
-end phrase
 
 create the Lamp Room
   a room
@@ -134,7 +121,6 @@ create the cracked lens aka lens
   on the player pulling
     change the cracked lens to whole
     phrase lens-mends
-  end on
 
 create the tower bell aka bell
   a thing, singular, scenery

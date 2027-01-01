@@ -57,7 +57,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -113,7 +112,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -141,7 +139,7 @@ function tick(daemons: SchedulerDaemon[], world: WorldModel, turn: number): ISem
 describe('raise / lower runtime mutation (ADR-264 D2)', () => {
   it('raise accrues each turn and clamps silently at the ceiling', () => {
     const { world, daemons } = loadDaemons(
-      DAEMON_STORY('  on every turn\n    raise madness by 30\n  end on', 'define counter madness between 0 and 100'),
+      DAEMON_STORY('  on every turn\n    raise madness by 30', 'define counter madness between 0 and 100'),
     );
     tick(daemons, world, 1); expect(world.getStateValue(counterKey('madness'))).toBe(30);
     tick(daemons, world, 2); expect(world.getStateValue(counterKey('madness'))).toBe(60);
@@ -151,7 +149,7 @@ describe('raise / lower runtime mutation (ADR-264 D2)', () => {
 
   it('lower subtracts and clamps silently at the floor', () => {
     const { world, daemons } = loadDaemons(
-      DAEMON_STORY('  on every turn\n    lower madness by 40\n  end on', 'define counter madness starts 100 between 0 and 100'),
+      DAEMON_STORY('  on every turn\n    lower madness by 40', 'define counter madness starts 100 between 0 and 100'),
     );
     tick(daemons, world, 1); expect(world.getStateValue(counterKey('madness'))).toBe(60);
     tick(daemons, world, 2); expect(world.getStateValue(counterKey('madness'))).toBe(20);
@@ -174,7 +172,6 @@ create the Camp
 
   on every turn while the player's arrows is at least 1
     lower the player's arrows by 1
-  end on
 
 create Alex
   a person
@@ -186,7 +183,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
   it('reads and lowers the counter on the character holding the role, and the gate stops at zero', () => {
@@ -203,7 +199,7 @@ end before
 describe('set <tally> to <n> runtime mutation (ADR-325 D4)', () => {
   it('assigns absolutely, regardless of the current value', () => {
     const { world, daemons } = loadDaemons(
-      DAEMON_STORY('  on every turn\n    raise madness by 30\n    set madness to 7\n  end on', 'define counter madness between 0 and 100'),
+      DAEMON_STORY('  on every turn\n    raise madness by 30\n    set madness to 7', 'define counter madness between 0 and 100'),
     );
     tick(daemons, world, 1); expect(world.getStateValue(counterKey('madness'))).toBe(7);
     tick(daemons, world, 2); expect(world.getStateValue(counterKey('madness'))).toBe(7);
@@ -211,11 +207,11 @@ describe('set <tally> to <n> runtime mutation (ADR-325 D4)', () => {
 
   it('clamps to the declared bounds', () => {
     const { world, daemons } = loadDaemons(
-      DAEMON_STORY('  on every turn\n    set madness to 500\n  end on', 'define counter madness between 0 and 100'),
+      DAEMON_STORY('  on every turn\n    set madness to 500', 'define counter madness between 0 and 100'),
     );
     tick(daemons, world, 1); expect(world.getStateValue(counterKey('madness'))).toBe(100);
     const low = loadDaemons(
-      DAEMON_STORY('  on every turn\n    set madness to 2\n  end on', 'define counter madness starts 50 between 10 and 100'),
+      DAEMON_STORY('  on every turn\n    set madness to 2', 'define counter madness starts 50 between 10 and 100'),
     );
     tick(low.daemons, low.world, 1); expect(low.world.getStateValue(counterKey('madness'))).toBe(10);
   });
@@ -224,7 +220,7 @@ describe('set <tally> to <n> runtime mutation (ADR-325 D4)', () => {
 describe('set … when <cond> (statement suffix)', () => {
   it('resets only once the gate holds', () => {
     const { world, daemons } = loadDaemons(
-      DAEMON_STORY('  on every turn\n    raise madness by 4\n    set madness to 0 when madness is at least 8\n  end on', 'define counter madness between 0 and 10'),
+      DAEMON_STORY('  on every turn\n    raise madness by 4\n    set madness to 0 when madness is at least 8', 'define counter madness between 0 and 10'),
     );
     tick(daemons, world, 1); expect(world.getStateValue(counterKey('madness'))).toBe(4);
     tick(daemons, world, 2); expect(world.getStateValue(counterKey('madness'))).toBe(0);
@@ -238,7 +234,7 @@ describe('counter comparison gates a runtime statement (ADR-264 D3)', () => {
   const runGate = (cmp: string) => {
     const { world, daemons } = loadDaemons(
       DAEMON_STORY(
-        `  on every turn\n    raise madness by 30\n    kill the player when madness ${cmp}\n  end on`,
+        `  on every turn\n    raise madness by 30\n    kill the player when madness ${cmp}`,
         'define counter madness between 0 and 100',
       ),
     );

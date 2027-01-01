@@ -40,11 +40,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase gate-chained
   The garden gate is chained for the night.
-end phrase
 `;
 }
 

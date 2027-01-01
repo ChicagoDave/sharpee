@@ -43,7 +43,6 @@ create the warped door
 
   on the player opening while the warped door is jammed
     refuse door-jammed
-  end on
 
 create the deed box aka box
   a container, singular, openable
@@ -73,14 +72,12 @@ create the fuse
 
   on every turn while the fuse is lit
     phrase fuse-hiss
-  end on
 
 define sequence the burn
   when the fuse becomes lit
     phrase fuse-racing
   2 turns later
     kill the player fuse-blast when the fuse is lit
-end sequence
 
 create the taper
   a thing, singular
@@ -90,23 +87,18 @@ create the taper
 
   on the player dropping
     change the fuse to lit
-  end on
 
 define phrase door-jammed
   The warped door does not shift; something in you does not care to force it.
-end phrase
 
 define phrase fuse-hiss
   Sparks walk the cord.
-end phrase
 
 define phrase fuse-racing
   It is racing you.
-end phrase
 
 define phrase fuse-blast
   The cache goes up in one white roar.
-end phrase
 
 create Jack
   a person, proper
@@ -117,7 +109,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('Phase 12 on the real path', () => {

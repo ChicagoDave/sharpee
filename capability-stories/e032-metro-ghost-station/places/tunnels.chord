@@ -40,13 +40,11 @@ create the bell push aka bell, push
     start the Front Carriage's slowdown when the train is at the Cordwain Road Platform and the signal handle is clear
     send the train to the Harbour Cross Platform when the train is at Signal Fifty-One
     send the train to the Cordwain Road Platform when the train is at the Harbour Cross Platform
-  end on
 
 define timer slowdown for the Front Carriage
   slowing
     The train slows. Ferhat lifts one hand to the black window, as you might to a neighbour, and
     for the length of a breath there are tiles going by, not tunnel. Then the train picks up again.
-end timer
 
 create the Harbour Cross Platform
   a room
@@ -62,7 +60,6 @@ create the Tea Stall
 
   after the player entering while Colette is not warm and not the player has the cup of tea
     move the cup of tea to the Tea Stall
-  end after
 
 create the urn aka tea urn
   a thing, singular, scenery
@@ -78,7 +75,6 @@ create the cup of tea aka tea, cup
 
   on the player drinking
     refuse not-your-tea
-  end on
 
 define condition lamp-in-hand: (the player has the handlamp and the handlamp is lit) or (the player has the red lantern and the red lantern is lit)
 define condition no-light: not lamp-in-hand
@@ -96,8 +92,6 @@ define trait trackside
     phrase wall-rumbles when wall-train
     phrase rail-sings when rail-train
     phrase rail-roars when the eastbound rail's traffic is roaring
-  end on
-end trait
 
 create the Tunnels
   a region
@@ -161,15 +155,12 @@ create the Eastbound Track
 
   on every turn while the eastbound rail's traffic is singing
     phrase rail-warns-you
-  end on
 
   on every turn while the eastbound rail's traffic is shaking
     phrase rail-warns-you-twice
-  end on
 
   on every turn while the eastbound rail's traffic is roaring and the player is in the Eastbound Track
     lose struck
-  end on
 
 create the eastbound rail aka rail, rails, live rail, track
   a thing, singular, scenery, trackside
@@ -179,7 +170,6 @@ create the eastbound rail aka rail, rails, live rail, track
 
   when traffic expires
     restart traffic
-  end when
 
 define timer traffic for the eastbound rail
   quiet
@@ -190,4 +180,3 @@ define timer traffic for the eastbound rail
   singing
   shaking
   roaring
-end timer

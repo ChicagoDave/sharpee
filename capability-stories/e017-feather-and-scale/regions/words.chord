@@ -11,14 +11,10 @@ define trait gate-name
     refuse when its gate is open: name-already-said
     change its gate to open
     phrase gate-opens
-  end on
-end trait
 
 define trait gateway
   on the player opening, pushing, attacking
     refuse gate-wants-its-name
-  end on
-end trait
 
 create Long of Knives
   a thing, proper, singular of Longs of Knives, gate-name with gate the black gate

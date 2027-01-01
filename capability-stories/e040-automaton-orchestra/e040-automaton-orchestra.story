@@ -27,7 +27,6 @@ define trait bandsman
   on every turn while the test crank is driving
     phrase motion-stops with stopper = it when it is not coupled
     change the test crank to stalled when it is not coupled
-  end on
 
   on the player coupling
     refuse when it is coupled: already-coupled
@@ -35,12 +34,9 @@ define trait bandsman
     change it to coupled
     raise mended by 1
     phrase couples
-  end on
 
   on the player inserting, putting, giving
     refuse fit-it-instead
-  end on
-end trait
 
 define condition twelve-go: the test crank is running
 
@@ -55,8 +51,6 @@ define trait cogged
     change it to coupled
     raise mended by 1
     phrase cog-meshes
-  end on
-end trait
 
 define trait one-armed
   score arm-restored worth 10
@@ -66,7 +60,6 @@ define trait one-armed
     change the test crank to running
     award line-turns
     phrase motion-arrives
-  end on
 
   on the player fitting
     refuse when it is coupled: already-coupled
@@ -77,8 +70,6 @@ define trait one-armed
     raise mended by 1
     award arm-restored
     phrase arm-fitted
-  end on
-end trait
 
 define counter mended
 
@@ -184,7 +175,6 @@ create the harpist aka thon
 
   on the player asking, telling, talking
     phrase harpist-is-tin
-  end on
 
 create the cellist
   a thing, singular, scenery, bandsman
@@ -236,7 +226,6 @@ create the test crank aka crank, handle
     phrase crank-again when twelve-go
     phrase crank-starts when not twelve-go
     change the test crank to driving when not twelve-go
-  end on
 
 create the large cog
   a thing, singular, needed-tonight
@@ -313,7 +302,6 @@ create the Long Passage aka passage
 
   after Jem entering
     phrase jem-arrives when Jem is here
-  end after
 
 create the playbills aka playbill, bills, walls
   a thing, plural, scenery
@@ -335,7 +323,6 @@ create the Green Room
 
   after Jem entering
     phrase jem-arrives when Jem is here
-  end after
 
 create the sofa aka horsehair sofa
   a thing, singular, scenery
@@ -374,7 +361,6 @@ create the spinning top aka top, toy
 
   on the player giving
     refuse when Jem is not here: keep-hold
-  end on
 
 create the Dressing Room
   a room
@@ -409,7 +395,6 @@ create the Prompt Wings aka wings
 
   after Jem entering
     phrase jem-arrives when Jem is here
-  end after
 
 create the prompter's desk aka desk, prompt book, flats, ropes
   a thing, singular, scenery
@@ -478,7 +463,6 @@ define trait tunable
     phrase pipe-flat with pipe = it when fork-rings and (it is low or it is flat)
     phrase pipe-true with pipe = it when fork-rings and it is in-tune
     phrase pipe-sharp with pipe = it when fork-rings and it is sharp
-  end on
 
   on the player raising
     refuse when it is sharp: collar-at-top
@@ -487,7 +471,6 @@ define trait tunable
     change it to flat when it is low
     award pipes-in-tune when pipes-true
     phrase pipe-raised with pipe = it
-  end on
 
   on the player lowering
     refuse when it is low: collar-at-bottom
@@ -496,8 +479,6 @@ define trait tunable
     change it to in-tune when it is sharp
     award pipes-in-tune when pipes-true
     phrase pipe-lowered with pipe = it
-  end on
-end trait
 
 define condition untuned-pipe: it is a tunable and it is not in-tune
 
@@ -537,13 +518,11 @@ create the bass pipe aka bass
 
 define sound fork-note
   heard: The tuning fork sings one thin, steady note.
-end sound
 
 define timer ring
   singing
   fading
   dying
-end timer
 
 create the tuning fork aka fork
   a thing, singular, needed-tonight
@@ -555,7 +534,6 @@ create the tuning fork aka fork
     restart ring
     play sound fork-note
     phrase fork-struck
-  end on
 
 ## The workshop and the drum
 
@@ -596,7 +574,6 @@ define counter filled
 define counter right
 
 define trait pin
-end trait
 
 define condition drum-pin: it is a pin
 
@@ -626,10 +603,8 @@ create the tune drum aka drum, holes
     award drum-pinned when right is 4
     each drum-pin
       move the match to the pin tray when the tune drum is blank
-    end each
     set filled to 0 when the tune drum is blank
     set right to 0 when the tune drum is blank
-  end on
 
 create the pin tray aka tray
   a container, singular, scenery
@@ -648,7 +623,6 @@ create the brass pin
     raise filled by 1
     raise right by 1 when filled is 3
     phrase taps-doh
-  end after
 
 create the copper pin
   a thing, singular, pin
@@ -661,7 +635,6 @@ create the copper pin
     raise filled by 1
     raise right by 1 when filled is 2
     phrase taps-me
-  end after
 
 create the steel pin
   a thing, singular, pin
@@ -674,7 +647,6 @@ create the steel pin
     raise filled by 1
     raise right by 1 when filled is 1
     phrase taps-soh
-  end after
 
 create the silver pin
   a thing, singular, pin
@@ -687,7 +659,6 @@ create the silver pin
     raise filled by 1
     raise right by 1 when filled is 4
     phrase taps-high-doh
-  end after
 
 ## The front of the house
 
@@ -722,7 +693,6 @@ create the Foyer
 
   after Miss Lark entering
     phrase lark-arrives when Miss Lark is here
-  end after
 
 create the glass case aka case, display
   a container, singular, scenery, transparent, openable, starts closed
@@ -732,7 +702,6 @@ create the glass case aka case, display
 
   on the player opening
     refuse case-locked
-  end on
 
 create the marble aka paint, columns
   a thing, singular, scenery
@@ -747,7 +716,6 @@ create the Box Office
 
   after Miss Lark entering
     phrase lark-arrives when Miss Lark is here
-  end after
 
 create the seating plan aka plan
   a thing, singular, scenery
@@ -773,7 +741,6 @@ create the Front Steps aka steps, street
 
   after Miss Lark entering
     phrase lark-arrives when Miss Lark is here
-  end after
 
 create the gas sign aka sign, cabs
   a thing, singular, scenery
@@ -825,7 +792,6 @@ create the clockwork nightingale aka nightingale, bird
 
   on the player giving
     refuse when Miss Lark is not here: keep-hold
-  end on
 
 create the Gods aka gallery, balcony
   a room
@@ -890,8 +856,6 @@ define trait windable
     phrase wind-one when windings is 1
     phrase wind-two when windings is 2
     phrase wind-three when windings is at least 3
-  end on
-end trait
 
 define counter windings
 
@@ -924,7 +888,6 @@ create the starting lever aka lever, knob, plate
     refuse when any untuned-pipe: pipes-not-ready
     the player must have the winding key: key-not-ready
     phrase lever-goes-over
-  end on
 
 create the winding key
   a thing, singular, needed-tonight
@@ -942,7 +905,6 @@ define timer waltz
     Madame Orsini's voice goes up over the strings. There is not a cough from the house.
   last-chord
     The tune climbs to its last chord and holds it.
-end timer
 
 define timer clapping
   roaring
@@ -951,7 +913,6 @@ define timer clapping
     They are calling for Zoller. They are calling for Orsini. They are still clapping.
   slackening
     The clapping is beginning to thin.
-end timer
 
 define machine performance
   role lever is the starting lever
@@ -965,7 +926,6 @@ define machine performance
       change the story to overture
       play music larkspur-waltz
       restart waltz
-    end on
     when waltz has expired: clapped
 
   state clapped
@@ -976,7 +936,6 @@ define machine performance
       restart clapping
       phrase applause-breaks when the player is in the Spring Room
       phrase applause-far-off when the player is not in the Spring Room
-    end on
     when spring-tight: encored
     when clapping has expired: curtained
 
@@ -984,7 +943,6 @@ define machine performance
     on enter
       change the story to preparing
       phrase curtain-comes-in
-    end on
     when pulling the lever: playing
 
   state encored, terminal
@@ -993,8 +951,6 @@ define machine performance
       award spring-rewound
       play music larkspur-waltz
       win the-larkspur-plays
-    end on
-end machine
 
 define sequence the calls
   at turn 40
@@ -1003,7 +959,6 @@ define sequence the calls
     phrase call-the-quarter when preparing
   30 turns later
     phrase call-beginners when preparing
-end sequence
 
 ## What you bring
 
@@ -1014,7 +969,6 @@ create the letter
 
   on the player giving
     refuse when Mr Tibbet is not here: keep-hold
-  end on
 
 create Ness Cordery aka me
   a person, proper
@@ -1046,26 +1000,21 @@ create Mr Tibbet aka tibbet, doorkeeper, keeper
     refuse when the player has the iron key: tibbet-knows-you
     move the iron key to the player
     phrase tibbet-reads
-  end on
 
   on the player giving the letter
     refuse when the player has the iron key: tibbet-knows-you
-  end on
 
   after the player giving the letter
     move the letter to the player
     move the iron key to the player
     phrase tibbet-reads
-  end after
 
   on the player asking_for the iron key
     refuse tibbet-wants-writing
-  end on
 
 define greetings for Mr Tibbet
   first time: phrase tibbet-hello
   on return: phrase tibbet-again
-end greetings
 
 define topics for Mr Tibbet
   about "the key", "the iron key", "the drum room", "the drum": phrase tibbet-key
@@ -1078,7 +1027,6 @@ define topics for Mr Tibbet
   about "the arm", "the conductor":
     refuse when arm-traded: tibbet-arm-out
     phrase tibbet-arm
-end topics
 
 create Herr Zoller aka zoller, builder
   a person, proper
@@ -1100,27 +1048,22 @@ create Herr Zoller aka zoller, builder
   on every turn while mended is at least 3 and Herr Zoller is despairing
     change Herr Zoller to hopeful
     phrase zoller-rises when Herr Zoller is here
-  end on
 
   on every turn while twelve-go and Herr Zoller is not glad
     change Herr Zoller to glad
-  end on
 
   on every turn while Herr Zoller is here and one chance in 4
     phrase zoller-mutters when Herr Zoller is despairing
     phrase zoller-murmurs when Herr Zoller is hopeful
     phrase zoller-hums when Herr Zoller is glad
-  end on
 
   goal hand-over-the-key, high
     active when twelve-go
     seek the player
-  end goal
 
   on every turn while twelve-go and Herr Zoller has the winding key and Herr Zoller is here
     move the winding key to the player
     phrase zoller-key
-  end on
 
 create the crate aka oil can, apron
   a thing, singular, scenery
@@ -1133,7 +1076,6 @@ define greetings for Herr Zoller
     phrase zoller-hello when not twelve-go
     phrase zoller-players-glad when twelve-go
   on return: phrase zoller-again
-end greetings
 
 define conversation lotte for Herr Zoller
   about "the conductor", "lotte", "his sister", "the waltz", "the tune"
@@ -1143,7 +1085,6 @@ define conversation lotte for Herr Zoller
   conclusion:
     phrase lotte-four when the conductor is not coupled
     phrase lotte-four-whole when the conductor is coupled
-end conversation
 
 define topics for Herr Zoller
   about "the players", "the orchestra", "the automata", "the machines", "the line":
@@ -1171,7 +1112,6 @@ define topics for Herr Zoller
   about "madame orsini", "orsini": phrase zoller-orsini
   about "mr tibbet", "tibbet": phrase zoller-tibbet
   about "the nightingale": phrase zoller-nightingale
-end topics
 
 define action flattering
   grammar
@@ -1206,21 +1146,16 @@ define trait vain-about-the-hall
   on the player flattering
     change Miss Lark to softened
     phrase lark-softens
-  end on
 
   on the player apologising
     change Miss Lark to brisk
     phrase lark-forgives
-  end on
-end trait
 
 ## Things the evening depends on. The player keeps hold of them.
 
 define trait needed-tonight
   on the player giving
     refuse keep-hold
-  end on
-end trait
 
 define trait showpiece
   on the player demanding
@@ -1228,8 +1163,6 @@ define trait showpiece
     refuse when Miss Lark is not here: demand-nothing
     change Miss Lark to offended
     phrase lark-digs-in
-  end on
-end trait
 
 create Miss Lark aka lark, impresario
   a person, proper, cunning, very vain, vain-about-the-hall
@@ -1244,7 +1177,6 @@ create Miss Lark aka lark, impresario
 
   influence patter, passive, room
     phrase lark-patter on witnessed
-  end influence
 
   on every turn while Miss Lark is not here and one chance in 2
     select cycling
@@ -1255,17 +1187,13 @@ create Miss Lark aka lark, impresario
       Miss Lark goes north
     or
       Miss Lark goes south
-    end select
-  end on
 
   on every turn while tickets is less than 90 and (Miss Lark is in the Front Steps or Miss Lark is in the Box Office)
     raise tickets by 2
     phrase lark-sells when Miss Lark is here
-  end on
 
   on the player giving the clockwork nightingale
     refuse when Miss Lark is offended: lark-still-cross
-  end on
 
   after the player giving the clockwork nightingale
     change the glass case to open
@@ -1273,29 +1201,24 @@ create Miss Lark aka lark, impresario
     change the glass case to closed
     move the conductor's arm to the player
     phrase lark-swaps
-  end after
 
   on the player showing the clockwork nightingale
     refuse lark-eyes-the-bird
-  end on
 
   on the player asking_for the conductor's arm
     refuse when Miss Lark is offended: lark-still-cross
     refuse when Miss Lark is brisk: lark-busy
     refuse lark-names-it
-  end on
 
   on the player saying_sorry
     change Miss Lark to brisk
     phrase lark-forgives
-  end on
 
 define condition arm-traded: the clockwork nightingale is in the glass case
 
 define greetings for Miss Lark
   first time: phrase lark-hello
   on return: phrase lark-again
-end greetings
 
 define topics for Miss Lark
   about "the arm", "his arm", "the glass case", "the conductor", "the case":
@@ -1312,7 +1235,6 @@ define topics for Miss Lark
   about "the nightingale":
     refuse when arm-traded: lark-has-traded
     phrase lark-names-it
-end topics
 
 define trait easily-frightened
   on the player threatening
@@ -1320,13 +1242,10 @@ define trait easily-frightened
     change Jem to sulking
     restart Jem's sulk
     phrase jem-clams-up
-  end on
 
   on the player apologising
     change Jem to hiding when Jem is sulking
     phrase jem-forgives
-  end on
-end trait
 
 create Jem aka boy, call boy
   a person, proper, easily-frightened
@@ -1346,7 +1265,6 @@ create Jem aka boy, call boy
 
   on the player giving the spinning top
     refuse when Jem is honest: jem-keep-it
-  end on
 
   after the player giving the spinning top
     move the large cog to the player
@@ -1355,15 +1273,12 @@ create Jem aka boy, call boy
     change Jem to honest
     award cogs-back
     phrase jem-swaps
-  end after
 
   on the player showing the spinning top
     refuse jem-wants-top
-  end on
 
   on the player attacking
     refuse not-the-boy
-  end on
 
   on every turn while Jem is not here and one chance in 2
     select cycling
@@ -1374,8 +1289,6 @@ create Jem aka boy, call boy
       Jem goes south
     or
       Jem goes west
-    end select
-  end on
 
   on every turn while Jem is here and Jem is hiding and Jem's weight is at least 3
     move the large cog to the player
@@ -1384,22 +1297,18 @@ create Jem aka boy, call boy
     change Jem to honest
     award cogs-back
     phrase jem-owns-up
-  end on
 
   when sulk expires
     change Jem to hiding when Jem is sulking
-  end when
 
 define timer sulk for Jem
   scowling
   kicking-the-wall
   sniffing
-end timer
 
 define greetings for Jem
   first time: phrase jem-hello
   on return: phrase jem-again
-end greetings
 
 define condition jem-untroubled: Jem's weight is 0
 
@@ -1427,7 +1336,6 @@ define topics for Jem
   about "miss lark", "lark": phrase jem-lark
   about "madame orsini", "orsini": phrase jem-orsini
   about "mr tibbet", "tibbet": phrase jem-tibbet
-end topics
 
 define exchange jem-bargain for Jem
   answer "the top", "the spinning top":
@@ -1438,7 +1346,6 @@ define exchange jem-bargain for Jem
     phrase jem-nothing
   on silence:
     phrase jem-waits
-end exchange
 
 create Madame Orsini aka orsini, singer, madame
   a person, proper, very stubborn, vain
@@ -1455,27 +1362,22 @@ create Madame Orsini aka orsini, singer, madame
   on the player asking_for the tuning fork
     refuse when the player has the tuning fork: orsini-lent-it
     refuse orsini-what-for
-  end on
 
   on the player asking_for the song sheet
     refuse when any untuned-pipe: orsini-not-yet
     refuse orsini-lent-it
-  end on
 
   goal hear-the-pipes, high
     active when pipes-true
     seek the player
-  end goal
 
   goal take-the-stage, medium
     active when the player has the song sheet
     move to the Stage
-  end goal
 
   on every turn while pipes-true and Madame Orsini has the song sheet and Madame Orsini is here
     move the song sheet to the player
     phrase orsini-satisfied
-  end on
 
 create the song sheet aka song, sheet music, sheet
   a thing, singular, needed-tonight, readable with text "THE LARKSPUR WALTZ, by Lotte Zoller. Opening: SOH, ME, DOH, HIGH DOH."
@@ -1485,7 +1387,6 @@ create the song sheet aka song, sheet music, sheet
 define greetings for Madame Orsini
   first time: phrase orsini-hello
   on return: phrase orsini-again
-end greetings
 
 define exchange what-for for Madame Orsini
   answer "the pipes", "to tune the pipes", "for the pipes", "the organ", "tuning", "the organ pipes":
@@ -1493,7 +1394,6 @@ define exchange what-for for Madame Orsini
     move the tuning fork to the player
   answer "nothing", "no":
     phrase orsini-hmph
-end exchange
 
 define condition fork-is-hers: Madame Orsini has the tuning fork
 
@@ -1516,7 +1416,6 @@ define topics for Madame Orsini
   about "jem": phrase orsini-jem
   about "mr tibbet", "tibbet": phrase orsini-tibbet
   about "the players", "the orchestra", "the harpist": phrase orsini-players
-end topics
 
 define pronouns thon
   subject thon
@@ -1524,7 +1423,6 @@ define pronouns thon
   possessive thons
   possessive-pronoun thons
   reflexive thonself
-end pronouns
 
 define phrases en-US
   already-coupled:
@@ -1562,7 +1460,6 @@ or
   Herr Zoller pats the cellist's tin knee. "Not your fault, old friend. Not your fault."
 or
   Herr Zoller asks the drummer whether he is cold. He appears to listen to the answer.
-end phrase
 
 define phrase zoller-murmurs, cycling
   "Up straight," Herr Zoller tells the hornist. "We may have visitors."
@@ -1570,7 +1467,6 @@ or
   Herr Zoller puts one drop of oil on the violist's elbow, and thanks her for her patience.
 or
   "Listen to me," says Herr Zoller to the whole row. "Nobody is to hope yet. But sit up."
-end phrase
 
 define phrase zoller-hums, cycling
   Herr Zoller straightens the conductor's collar and steps back to look.
@@ -1578,7 +1474,6 @@ or
   Herr Zoller hums three bars of a waltz, and nods to the harpist, who waits thons turn.
 or
   "Beautiful," says Herr Zoller to nobody made of flesh. "All of you, beautiful."
-end phrase
 
 define phrase lark-sells, cycling
   "Two in the circle, sir, and you'll thank me for them!" Miss Lark tears off tickets without looking.
@@ -1586,7 +1481,6 @@ or
   "Twelve marvels and a nightingale of a soprano!" cries Miss Lark. "Sixpence! It's hardly decent!"
 or
   Miss Lark sells a gentleman the seat behind a pillar, and has him grateful for it.
-end phrase
 
 define phrases en-US
   harpist-is-tin:
@@ -1909,4 +1803,3 @@ before the game starts
   change the flautist to slipped
   change the cellist to slipped
   change the player to Ness Cordery
-end before

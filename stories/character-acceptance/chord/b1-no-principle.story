@@ -38,7 +38,6 @@ create the Witness aka witness, clerk
 
   on the player attacking
     change mood to panicked
-  end on
 
   A thin clerk who saw everything and wishes he had not.
 
@@ -47,7 +46,6 @@ define topics for the Witness
     phrase witness-secret-reveal
   about "the weather", "small talk":
     phrase witness-weather
-end topics
 
 ## The witness's voice lives in phrasebooks (ADR-310 D13/D16): the
 ## character-scoped panicked book is declared first and wins outright
@@ -57,12 +55,10 @@ end topics
 define phrasebook witness-panic while the Witness is panicked
   witness-weather:
     "Please—" The clerk's voice cracks. "I cannot talk about the weather right now."
-end phrasebook
 
 define phrasebook witness-calm
   witness-weather:
     "Cold for the season," the clerk says evenly.
-end phrasebook
 
 define phrases en-US
   witness-secret-reveal:
@@ -70,4 +66,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

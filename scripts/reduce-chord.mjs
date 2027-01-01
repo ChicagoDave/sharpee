@@ -80,7 +80,8 @@ export const isLeftOut = (file) => LEFT_OUT.some((prefix) => file.startsWith(pre
  */
 export function kindOf(file) {
   if (/\.(story|chord)$/.test(file)) return 'chord';
-  if (/^website\/src\/app\/chord\/.*\.mdx$/.test(file)) return 'guide';
+  if (/^website\/src\/app\/(chord|learn)\/.*\.mdx$/.test(file)) return 'guide';
+  if (file === 'website/src/app/playground/examples.ts') return 'inline';
   if (/\.tests\/[^/]+\.json$/.test(file)) return 'tree';
   if (/\.(ts|js|mjs|cjs|cs)$/.test(file) && /(^|\/)(tests?|__tests__|fixtures|[^/]*\.Tests)\/|\.(test|spec)\.[a-z]+$/.test(file)) return 'inline';
   return null;

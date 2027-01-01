@@ -35,7 +35,6 @@ create the note aka paper
   on the player reading
     phrase note-text
       "Back by dawn."
-  end on
 
 create the bench
   a thing, singular, scenery
@@ -52,4 +51,3 @@ create Nobody
 
 before the game starts
   change the player to Nobody
-end before

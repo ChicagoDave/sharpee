@@ -36,7 +36,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the widget
   a thing, singular
@@ -51,7 +50,7 @@ describe('Z5: strategy adverbs (ADR-211 Decision 4)', () => {
     '`define phrase k, %s` parses and lands in the IR',
     (adverb) => {
       const result = compile(
-        `${HEADER}${WORLD}define phrase mood, ${adverb}\n  One.\nor\n  Two.\nend phrase\n`,
+        `${HEADER}${WORLD}define phrase mood, ${adverb}\n  One.\nor\n  Two.\n`,
       );
       expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
       expect(result.ir.phrases.locales['en-US']['mood'].strategy).toBe(adverb);
@@ -64,7 +63,7 @@ describe('Z5: strategy adverbs (ADR-211 Decision 4)', () => {
     ['once', 'first-time'],
   ])('AC-13: `define phrase k, %s` is a load error naming `%s`', (retired, replacement) => {
     const errors = errorsOf(
-      `${HEADER}${WORLD}define phrase hint, ${retired}\n  One.\nor\n  Two.\nend phrase\n`,
+      `${HEADER}${WORLD}define phrase hint, ${retired}\n  One.\nor\n  Two.\n`,
     );
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('parse.phrase-strategy-retired');
@@ -77,7 +76,7 @@ describe('Z5: strategy adverbs (ADR-211 Decision 4)', () => {
   ])('Z5 applies at the `select` site too: `select %s` errors naming `%s`', (retired, replacement) => {
     const errors = errorsOf(
       `${HEADER}${WORLD}create the lever
-  a thing, singular\n  in the Lab\n\n  A lever.\n\n  on the player pull\n    select ${retired}\n      phrase a\n        First.\n    or\n      phrase b\n        Second.\n    end select\n  end on\n`,
+  a thing, singular\n  in the Lab\n\n  A lever.\n\n  on the player pull\n    select ${retired}\n      phrase a\n        First.\n    or\n      phrase b\n        Second.\n`,
     );
     expect(errors.map((e) => e.code)).toContain('parse.select-strategy-retired');
     const retiredError = errors.find((e) => e.code === 'parse.select-strategy-retired')!;
@@ -87,7 +86,7 @@ describe('Z5: strategy adverbs (ADR-211 Decision 4)', () => {
   it('`select sticky` parses clean (new adverb accepted at the select site)', () => {
     const result = compile(
       `${HEADER}${WORLD}create the lever
-  a thing, singular\n  in the Lab\n\n  A lever.\n\n  on the player pull\n    select sticky\n      phrase a\n        First.\n    or\n      phrase b\n        Second.\n    end select\n  end on\n`,
+  a thing, singular\n  in the Lab\n\n  A lever.\n\n  on the player pull\n    select sticky\n      phrase a\n        First.\n    or\n      phrase b\n        Second.\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
   });
@@ -95,7 +94,7 @@ describe('Z5: strategy adverbs (ADR-211 Decision 4)', () => {
   it('D5 regression: the rule modifier `, once` still parses while the adverb is retired', () => {
     const result = compile(
       `${HEADER}${WORLD}create the bell
-  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on every turn while the widget is here, once\n    phrase ding\n      Ding.\n  end on\n`,
+  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on every turn while the widget is here, once\n    phrase ding\n      Ding.\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
   });
@@ -105,7 +104,7 @@ describe('Z4: the `here` deictic', () => {
   it('`while <entity> is here` parses to the is-here predicate and IR-compiles', () => {
     const result = compile(
       `${HEADER}${WORLD}create the bell
-  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on every turn while the widget is here\n    phrase ding\n      Ding.\n  end on\n`,
+  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on every turn while the widget is here\n    phrase ding\n      Ding.\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const bell = result.ir.entities.find((e) => e.id === 'widget' || e.id === 'bell');
@@ -122,7 +121,7 @@ describe('Z4: the `here` deictic', () => {
   it('`is not here` carries negation', () => {
     const result = compile(
       `${HEADER}${WORLD}create the bell
-  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on every turn while the widget is not here\n    phrase ding\n      Ding.\n  end on\n`,
+  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on every turn while the widget is not here\n    phrase ding\n      Ding.\n`,
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const clause = result.ir.entities.find((e) => e.id === 'bell')!.onClauses[0];
@@ -132,7 +131,7 @@ describe('Z4: the `here` deictic', () => {
   it('a literal subject is a load error (analysis.here-subject)', () => {
     const errors = errorsOf(
       `${HEADER}${WORLD}create the bell
-  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on every turn while 3 is here\n    phrase ding\n      Ding.\n  end on\n`,
+  a thing, singular\n  in the Lab\n\n  A bell.\n\n  on every turn while 3 is here\n    phrase ding\n      Ding.\n`,
     );
     expect(errors.map((e) => e.code)).toContain('analysis.here-subject');
   });
@@ -153,7 +152,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -177,14 +175,14 @@ end before
 
   it('`second time` at create scope is a load error', () => {
     const errors = errorsOf(
-      `${HEADER}create the Hall\n  a room\n  second time\n    Prose.\n\n  A hall.\n\ncreate Alex\n  a person\n  playable\n  in the Hall\n\nbefore the game starts\n  change the player to Alex\nend before\n`,
+      `${HEADER}create the Hall\n  a room\n  second time\n    Prose.\n\n  A hall.\n\ncreate Alex\n  a person\n  playable\n  in the Hall\n\nbefore the game starts\n  change the player to Alex\n`,
     );
     expect(errors.map((e) => e.code)).toContain('parse.create-ordinal-time');
   });
 
   it('`first time` on a non-room is a load error', () => {
     const errors = errorsOf(
-      `${HEADER}create the Lab\n  a room\n\n  A lab.\n\ncreate Alex\n  a person\n  playable\n  in the Lab\n\nbefore the game starts\n  change the player to Alex\nend before\n\ncreate the widget
+      `${HEADER}create the Lab\n  a room\n\n  A lab.\n\ncreate Alex\n  a person\n  playable\n  in the Lab\n\nbefore the game starts\n  change the player to Alex\n\ncreate the widget
   a thing, singular\n  in the Lab\n  first time\n    Shiny.\n\n  A widget.\n`,
     );
     expect(errors.map((e) => e.code)).toContain('analysis.first-time-non-room');
@@ -192,7 +190,7 @@ end before
 
   it('a duplicate `first time` block is a load error', () => {
     const errors = errorsOf(
-      `${HEADER}create the Hall\n  a room\n  first time\n    One.\n  first time\n    Two.\n\n  A hall.\n\ncreate Alex\n  a person\n  playable\n  in the Hall\n\nbefore the game starts\n  change the player to Alex\nend before\n`,
+      `${HEADER}create the Hall\n  a room\n  first time\n    One.\n  first time\n    Two.\n\n  A hall.\n\ncreate Alex\n  a person\n  playable\n  in the Hall\n\nbefore the game starts\n  change the player to Alex\n`,
     );
     expect(errors.map((e) => e.code)).toContain('parse.first-time-duplicate');
   });

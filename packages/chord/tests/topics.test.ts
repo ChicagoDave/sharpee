@@ -28,7 +28,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Lodge
   a room
@@ -46,15 +45,12 @@ create the sword aka blade
 
 define phrase sword-reply
   Old and notched.
-end phrase
 
 define phrase treasure-reply
   Heaps of it, all cursed.
-end phrase
 
 define phrase folly-reply
   Nobody speaks of the folly.
-end phrase
 
 ${body}`;
 
@@ -64,7 +60,6 @@ const FULL_TABLE = `define topics for the porter
   about "the folly":
     phrase folly-reply
     change the porter to nervous
-end topics
 `;
 
 describe('`define topics` table block (ADR-239 D3 as amended / D4)', () => {
@@ -100,7 +95,6 @@ describe('`define topics` table block (ADR-239 D3 as amended / D4)', () => {
     const result = compile(story(`define topics for the porter
   about the sword: phrase gate-story
     They brought it here before my time, you know.
-end topics
 `));
     expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
     const porter = result.ir.entities.find((e) => e.id === 'porter')!;
@@ -114,7 +108,6 @@ end topics
   it('rejects a missing `for` (parse.topics-for)', () => {
     expect(errorCodes(story(`define topics the porter
   about the sword: phrase sword-reply
-end topics
 `))).toContain('parse.topics-for');
   });
 
@@ -122,21 +115,18 @@ end topics
     expect(errorCodes(story(`define topics for the porter
   about the sword: phrase sword-reply
   concerning the moon: phrase sword-reply
-end topics
 `))).toContain('parse.topics-row');
   });
 
   it('rejects an unquoted alias after the comma (parse.topics-alias)', () => {
     expect(errorCodes(story(`define topics for the porter
   about "treasure", the hoard: phrase treasure-reply
-end topics
 `))).toContain('parse.topics-alias');
   });
 
   it('rejects a missing `:` after the topic key (parse.topics-colon)', () => {
     expect(errorCodes(story(`define topics for the porter
   about the sword phrase sword-reply
-end topics
 `))).toContain('parse.topics-colon');
   });
 
@@ -144,24 +134,23 @@ end topics
     expect(errorCodes(story(`define topics for the porter
   about the sword:
   about "treasure": phrase treasure-reply
-end topics
 `))).toContain('parse.topics-response');
   });
 
   it('rejects an empty block (parse.topics-empty)', () => {
     expect(errorCodes(story(`define topics for the porter
-end topics
 `))).toContain('parse.topics-empty');
   });
 
-  it('rejects a block missing `end topics` (parse.topics-end)', () => {
+  it('ends the block where its indent does, and rejects `end topics` (parse.removed-end-line)', () => {
     expect(errorCodes(story(`define topics for the porter
   about the sword: phrase sword-reply
+end topics
 
 create the gate
   a thing, singular
   in the Lodge
-`))).toContain('parse.topics-end');
+`))).toEqual(['parse.removed-end-line']);
   });
 
   // --------------------------------------------- analyzer gates (AC-3)
@@ -170,7 +159,6 @@ create the gate
     expect(errorCodes(story(`define topics for the porter
   about the sword: phrase sword-reply
   about the blade: phrase treasure-reply
-end topics
 `))).toContain('analysis.duplicate-topic');
   });
 
@@ -178,7 +166,6 @@ end topics
     expect(errorCodes(story(`define topics for the porter
   about "treasure": phrase treasure-reply
   about "The Treasure": phrase folly-reply
-end topics
 `))).toContain('analysis.duplicate-topic');
   });
 
@@ -186,7 +173,6 @@ end topics
     expect(errorCodes(story(`define topics for the porter
   about "gold", "the hoard": phrase treasure-reply
   about "hoard": phrase folly-reply
-end topics
 `))).toContain('analysis.duplicate-topic');
   });
 
@@ -194,7 +180,6 @@ end topics
     expect(errorCodes(story(`define topics for the porter
   about the sword: phrase sword-reply
   about "sword": phrase treasure-reply
-end topics
 `))).toContain('analysis.topic-entity-collision');
   });
 
@@ -202,14 +187,12 @@ end topics
     expect(errorCodes(story(`define topics for the porter
   about "blade": phrase treasure-reply
   about the sword: phrase sword-reply
-end topics
 `))).toContain('analysis.topic-entity-collision');
   });
 
   it('a quoted entry matching an entity NOT in the table is legal — the gate is per-table, not global (D4)', () => {
     const result = compile(story(`define topics for the porter
   about "sword": phrase sword-reply
-end topics
 `));
     expect(result.diagnostics.filter((d) => d.code !== 'analysis.missing-ifid')).toEqual([]);
     const porter = result.ir.entities.find((e) => e.id === 'porter')!;
@@ -219,40 +202,33 @@ end topics
   it('rejects a second `define topics` block for the same entity (analysis.duplicate-topics-block)', () => {
     expect(errorCodes(story(`define topics for the porter
   about the sword: phrase sword-reply
-end topics
 
 define topics for the gatekeeper
   about "treasure": phrase treasure-reply
-end topics
 `))).toContain('analysis.duplicate-topics-block');
   });
 
   it('rejects a table on a non-person — thing and room alike (analysis.topics-host)', () => {
     expect(errorCodes(story(`define topics for the sword
   about "treasure": phrase treasure-reply
-end topics
 `))).toContain('analysis.topics-host');
     expect(errorCodes(story(`define topics for the Lodge
   about "treasure": phrase treasure-reply
-end topics
 `))).toContain('analysis.topics-host');
   });
 
   it('unknown owner and unknown row entity take the standard unresolved-entity error', () => {
     expect(errorCodes(story(`define topics for the ghost
   about "treasure": phrase treasure-reply
-end topics
 `))).toContain('analysis.unknown-entity');
     expect(errorCodes(story(`define topics for the porter
   about the ghost: phrase treasure-reply
-end topics
 `))).toContain('analysis.unknown-entity');
   });
 
   it('a missing response phrase key gates like any phrase reference (analysis.missing-phrase)', () => {
     expect(errorCodes(story(`define topics for the porter
   about "treasure": phrase never-declared
-end topics
 `))).toContain('analysis.missing-phrase');
   });
 });

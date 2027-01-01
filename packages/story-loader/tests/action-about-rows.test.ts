@@ -114,7 +114,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('a define action answers its topic slot with about rows (ADR-383 D9)', () => {

@@ -48,4 +48,3 @@ create the route card aka card, route
 define phrase dock-sealed
   The loading dock door stays shut until your shift is cleared to
   launch.
-end phrase

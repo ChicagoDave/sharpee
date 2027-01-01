@@ -19,9 +19,9 @@ const CLI = fileURLToPath(new URL('../dist/cli.js', import.meta.url));
 const STORY = readFileSync(fileURLToPath(new URL('../../../test-stories/typesetter/typesetter.story', import.meta.url)), 'utf8');
 const LENGTH = STORY.split('\n').length;
 
-const GOOD = 'override message taking-taken\n  {You} {take} {the item}.\nend override\n';
-const BROKEN = 'override message scoring-promotion\n  Up you go.\nend override\n';
-const MENDED = 'override message scoring-promotion\n  Up you go, {bare rank}.\nend override\n';
+const GOOD = 'override message taking-taken\n  {You} {take} {the item}.\n';
+const BROKEN = 'override message scoring-promotion\n  Up you go.\n';
+const MENDED = 'override message scoring-promotion\n  Up you go, {bare rank}.\n';
 
 /** A folder with the typesetter story, `more` added at its end, and any other files. */
 function seeded(name: string, more: string, files: Record<string, string> = {}): string {
@@ -52,10 +52,10 @@ describe('sharpee overrides', () => {
       overrides: [
         { name: 'taking-taken', locale: 'en-US', file: 'typesetter.story', line: LENGTH, contract: 'kept', breaks: [], warnings: [] },
         {
-          name: 'scoring-promotion', locale: 'en-US', file: 'typesetter.story', line: LENGTH + 3, contract: 'broken', warnings: [],
+          name: 'scoring-promotion', locale: 'en-US', file: 'typesetter.story', line: LENGTH + 2, contract: 'broken', warnings: [],
           breaks: [{
             code: 'missing-variable', variable: 'rank', offer: '{verbatim:rank}', message: expect.stringContaining('must use {verbatim:rank}'),
-            start: { line: LENGTH + 4, column: 3 }, end: { line: LENGTH + 4, column: 13 },
+            start: { line: LENGTH + 3, column: 3 }, end: { line: LENGTH + 3, column: 13 },
           }],
         },
       ],
@@ -63,8 +63,8 @@ describe('sharpee overrides', () => {
     const text = sharpee(folder, 'overrides', 'typesetter.story');
     expect(text.status).toBe(1);
     expect(text.stdout).toContain(`typesetter.story:${LENGTH} taking-taken: no errors`);
-    expect(text.stdout).toContain(`typesetter.story:${LENGTH + 3} scoring-promotion: broken`);
-    expect(text.stdout).toContain(`  typesetter.story:${LENGTH + 4}:3 error: \`scoring-promotion\` must use {verbatim:rank}`);
+    expect(text.stdout).toContain(`typesetter.story:${LENGTH + 2} scoring-promotion: broken`);
+    expect(text.stdout).toContain(`  typesetter.story:${LENGTH + 3}:3 error: \`scoring-promotion\` must use {verbatim:rank}`);
     expect(text.stdout).toContain('Overrides: 2. Broken: 1.');
     // A break is not counted as one of the story's other errors.
     expect(text.stderr).not.toContain('other error');
@@ -76,7 +76,7 @@ describe('sharpee overrides', () => {
   });
 
   it('gives a doubtful text a warning, and the override still keeps its contract', () => {
-    const folder = seeded('warned', 'override message taking-taken\n  Got {itme}.\nend override\n');
+    const folder = seeded('warned', 'override message taking-taken\n  Got {itme}.\n');
     const { status, stdout } = sharpee(folder, 'overrides', '--json');
     expect(status).toBe(0);
     expect(listed(stdout)).toMatchObject({
@@ -87,7 +87,7 @@ describe('sharpee overrides', () => {
   });
 
   it('reports a name no message has as a break, once', () => {
-    const { status, stdout, stderr } = sharpee(seeded('no-such-name', 'override message taking-takn\n  Got it.\nend override\n'), 'overrides', '--json');
+    const { status, stdout, stderr } = sharpee(seeded('no-such-name', 'override message taking-takn\n  Got it.\n'), 'overrides', '--json');
     expect(status).toBe(1);
     expect(listed(stdout).overrides).toMatchObject([{ name: 'taking-takn', contract: 'broken', breaks: [{ code: 'unknown-message' }] }]);
     expect(stderr).not.toContain('other error');
@@ -99,7 +99,7 @@ describe('sharpee overrides', () => {
   });
 
   it('names the imported file an override is in, and places a break in it', () => {
-    const folder = seeded('imported', 'import "en-us-lang"\n', { 'en-us-lang.chord': 'override message taking-taken\n  Got {the itme}.\nend override\n' });
+    const folder = seeded('imported', 'import "en-us-lang"\n', { 'en-us-lang.chord': 'override message taking-taken\n  Got {the itme}.\n' });
     const { status, stdout } = sharpee(folder, 'overrides', '--json');
     expect(status).toBe(1);
     expect(listed(stdout).overrides).toMatchObject([{
@@ -139,7 +139,7 @@ describe('compose --json carries the overrides', () => {
   };
 
   it('on a clean story, with what an editor needs to change one', () => {
-    const payload = composed(seeded('compose-clean', `override message taking-taken, cycling\n  Got it.\nor\n  Mine.\nend override\n`));
+    const payload = composed(seeded('compose-clean', `override message taking-taken, cycling\n  Got it.\nor\n  Mine.\n`));
     expect(payload.ir).toBeDefined();
     expect(payload.overrides).toMatchObject([{
       name: 'taking-taken', contract: 'kept', written: 'block', strategy: 'cycling', verbatim: false, conditional: false,
@@ -149,7 +149,7 @@ describe('compose --json carries the overrides', () => {
 
   it('with the marks of a conditional one, a verbatim one and a line of a block', () => {
     const payload = composed(seeded('compose-marks',
-      'override message taking-taken while the player is in the Press Room\n  Got it.\nend override\noverride message dropping-dropped, verbatim\n  Down.\nend override\noverride messages en-US\n  waiting-time-passes: Tick.\n'));
+      'override message taking-taken while the player is in the Press Room\n  Got it.\noverride message dropping-dropped, verbatim\n  Down.\noverride messages en-US\n  waiting-time-passes: Tick.\n'));
     expect(payload.overrides!.map(({ name, written, conditional, verbatim }) => [name, written, conditional, verbatim])).toEqual([
       ['taking-taken', 'block', true, false],
       ['dropping-dropped', 'block', false, true],

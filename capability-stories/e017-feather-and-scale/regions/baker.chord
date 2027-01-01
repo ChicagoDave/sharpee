@@ -29,18 +29,15 @@ create Hepu aka baker
 
   on the player asking, telling
     phrase hepu-nothing-else
-  end on
 
   on the player giving
     refuse hepu-wants-nothing
-  end on
 
   on the player talking
     phrase hepu-rod when the player has the rod of office
     phrase hepu-listens when hepu-is-open and Hepu is listening
     phrase hepu-says-little when hepu-is-open and hepu-is-shut
     phrase hepu-at-peace when hepu-is-open and Hepu is forgiving
-  end on
 
 define condition hepu-is-open: not the player has the rod of office
 define condition hepu-is-shut: Hepu is bitter or Hepu is cold
@@ -49,7 +46,6 @@ define manner for Hepu
   when Hepu is resigned:
     beat "Hepu rubs at the flour in his palm. It does not come off."
     beat "Hepu looks along the row of the dead, and back."
-end manner
 
 define topics for Hepu
   about "receipt", "debt", "oven", "bakery", "bread", "trough":
@@ -58,7 +54,6 @@ define topics for Hepu
     phrase hepu-on-hatred
   about the rod of office:
     phrase hepu-rod
-end topics
 
 define trait wronged-by-ankhu
   on the player flattering
@@ -66,20 +61,17 @@ define trait wronged-by-ankhu
     refuse when Hepu is forgiving: hepu-at-peace
     change Hepu to cold
     phrase hepu-flattered
-  end on
 
   on the player threatening
     refuse when Hepu is forgiving: hepu-at-peace
     change Hepu to cold
     phrase hepu-threatened
-  end on
 
   on the player confessing
     refuse when the player has the rod of office: hepu-rod
     refuse when Hepu is forgiving: hepu-at-peace
     change Hepu to listening
     phrase hepu-hears-it
-  end on
 
   on the player begging
     refuse when the player has the rod of office: hepu-rod
@@ -91,8 +83,6 @@ define trait wronged-by-ankhu
     move the loaf to the player
     phrase hepu-forgives
     phrase heart-lighter
-  end on
-end trait
 
 define action flattering
   grammar
@@ -133,7 +123,6 @@ create the loaf aka bread, loaf of bread
 
   on the player eating
     refuse loaf-not-yours
-  end on
 
 define phrases en-US
   hepu-nothing-else:

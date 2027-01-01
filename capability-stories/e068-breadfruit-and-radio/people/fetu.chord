@@ -10,20 +10,17 @@ create Granny Fetu aka Fetu, granny, voice
   on the player examining
     phrase fetu-on-the-line when the telephone is engaged
     phrase fetu-in-person when not the telephone is engaged
-  end on
 
   on the player showing the Breadfruit Beach paper
     refuse when the telephone is engaged: fetu-cannot-see
     change Granny Fetu to roused when Granny Fetu is grumbling
     phrase fetu-sees-paper
-  end on
 
 define greetings for Granny Fetu
   first time:
     phrase fetu-hello
   on return:
     phrase fetu-again
-end greetings
 
 define conversation the-hourly-news for Granny Fetu, passive
   about "the news"
@@ -39,14 +36,12 @@ define conversation the-hourly-news for Granny Fetu, passive
     phrase fetu-resumes
   conclusion:
     phrase fetu-concludes
-end conversation
 
 define timer told-of-the-hiss for Granny Fetu
   just-said
   still-warm
   cooling
   half-forgotten
-end timer
 
 define condition hiss-just-told: Granny Fetu's told-of-the-hiss has started and not Granny Fetu's told-of-the-hiss has expired
 
@@ -63,7 +58,6 @@ define topics for Granny Fetu
     phrase fetu-on-goat
   about "the signature", "the star", "her name":
     phrase fetu-on-star
-end topics
 
 create the veranda tape aka tape
   a thing, singular, programme

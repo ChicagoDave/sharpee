@@ -19,11 +19,9 @@ create the porter
 
   on the player asking
     phrase shrug-reply
-  end on
 
   on the player telling
     phrase nod-reply
-  end on
 
 create the sword
   a thing, singular
@@ -33,23 +31,18 @@ create the sword
 
 define phrase sword-reply
   "They brought that blade back from the folly."
-end phrase
 
 define phrase treasure-reply
   "Heaps of it, all cursed."
-end phrase
 
 define phrase folly-reply
   The porter's eyes dart to the window. "We don't speak of the folly."
-end phrase
 
 define phrase shrug-reply
   The porter shrugs. "Couldn't say."
-end phrase
 
 define phrase nod-reply
   The porter nods along politely.
-end phrase
 
 define topics for the porter
   about the sword: phrase sword-reply
@@ -57,7 +50,6 @@ define topics for the porter
   about "the folly":
     phrase folly-reply
     change the porter to nervous
-end topics
 
 create Alex
   a person
@@ -68,4 +60,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

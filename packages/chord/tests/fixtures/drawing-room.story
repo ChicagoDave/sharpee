@@ -11,7 +11,6 @@ define personality timid
 
 before the game starts
   change the player to the detective
-end before
 
 create the Hall
   a room
@@ -27,7 +26,6 @@ create the Drawing Room
 
   after the player entering, once
     change the story to met
-  end after
 
 create the detective
   a person, playable
@@ -46,7 +44,6 @@ create William
   goal give-his-alibi, medium
     active when met
     say william-alibi to the player
-  end goal
 
 create Alice
   a person, proper, timid
@@ -63,26 +60,20 @@ create Alice
       phrase alice-answers when Alice is interrupted and Alice is asked
       phrase alice-tries-again when Alice is interrupted and Alice is not asked
       phrase alice-saw-someone
-  end goal
 
 define phrase william-cuts-in
   "I'm sorry, Alice, I must speak first."
-end phrase
 
 define phrase william-alibi
   "Detective, I can assure you no one was in the kitchen at the time of
   the murder."
-end phrase
 
 define phrase alice-saw-someone
   "I heard the kitchen door, Detective. Just before the scream."
-end phrase
 
 define phrase alice-answers
   "He's wrong, Detective. I heard the kitchen door, just before the
   scream."
-end phrase
 
 define phrase alice-tries-again
   "Detective, please. I heard the kitchen door."
-end phrase

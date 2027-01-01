@@ -11,7 +11,6 @@ create the tarnished key aka key, small, crank
 
   after the player taking, once
     award found
-  end after
 ```
 
 Awards ride whatever rule marks the achievement: a topic row (`award
@@ -29,7 +28,6 @@ create the Iron Gates aka gates, gate
   after the player entering while the player has the deed
     play music dawn-theme when client has music
     win fernhill-saved
-  end after
 ```
 
 **Lose** comes from the timeline's `at turn 130 → lose dawn-comes`
@@ -54,19 +52,16 @@ or
   A gust rattles every pane in the greenhouse at once.
 or
   The wind drops for a moment, and the night is very quiet.
-end phrase
 
 define phrase cold-returns, first-time
   The cold finds you the moment you step out, and means it.
 or
   The cold again, familiar now.
-end phrase
 
 define phrase cellar-drip, cycling
   Somewhere back in the vaults, a drop falls.
 or
   Drip. The dark keeps its own time.
-end phrase
 ```
 
 `randomly` shuffles, `cycling` rotates in order, `first-time` speaks its
@@ -83,7 +78,6 @@ whose snippet only exists once the diary has been read:
 define phrase mantel-hint while the diary page is read
    — and over it Verity's photograph, which you cannot stop looking
   at now
-end phrase
 ```
 
 Before the diary is read, the sentence reads clean, with no seam. After it

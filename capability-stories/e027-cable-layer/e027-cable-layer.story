@@ -15,7 +15,6 @@ story
     move the cable ends offstage
     restart Captain Orde's pause
     phrase time-gone
-  end when
   prologue:
     Nine hundred miles of cable lie behind the Constant Anne, and eleven hundred are still coiled in her tank. Twice this week the signal has died, and twice the hands have hauled back the cable, cut out the bad length and gone on.
 
@@ -45,4 +44,3 @@ create the junior electrician aka junior, electrician, myself
 before the game starts
   change the player to the junior electrician
   start Captain Orde's pause
-end before

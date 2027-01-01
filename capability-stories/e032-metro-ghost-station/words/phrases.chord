@@ -165,19 +165,15 @@ define phrase ferhat-hello, stopping
   no, I don't know why they slow down."
 or
   "Two on the bell," says Ferhat.
-end phrase
 
 define phrase ferhat-fills-silence, stopping
   "It's a straight bit of track," says Ferhat, though you have not asked. "People think there's a
   curve. There's no curve."
 or
   nothing
-end phrase
 
 override message going-too-dark
   You step out of the light, and the dark closes over you.
-end override
 
 override message going-vehicle-arrived
   {capitalize the vehicle} slows, and stops at {bare stop}.
-end override

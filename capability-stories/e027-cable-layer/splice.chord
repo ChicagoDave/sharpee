@@ -9,7 +9,6 @@ create the gum aka chest of gum, gum chest, chest, measure of gum
   after the player adding
     raise the compound pot's gum by 1
     phrase gum-in
-  end after
 
 create the tar aka barrel of tar, tar barrel, barrel, measure of tar
   a thing, singular, scenery, measured
@@ -19,7 +18,6 @@ create the tar aka barrel of tar, tar barrel, barrel, measure of tar
 
   after the player adding
     phrase tar-in
-  end after
 
 create the iron stove aka stove, fire
   a thing, singular, scenery
@@ -48,7 +46,6 @@ create the compound pot aka pot, compound, mixture
   when cooling expires
     change the compound pot to stiff when the compound pot is molten
     phrase pot-stiffens when the compound pot is stiff and pot-near
-  end when
 
 define condition nothing-in-pot: the compound pot's fill is 0
 define condition part-filled: the compound pot is raw and the compound pot's fill is at least 1
@@ -74,14 +71,11 @@ define timer cooling for the compound pot
   fourteen
   fifteen
   sixteen
-end timer
 
 define trait measured
   on the player adding
     refuse when the compound pot's fill is 4: pot-full
     raise the compound pot's fill by 1
-  end on
-end trait
 
 define action adding while the player is in the Galley
   grammar
@@ -104,7 +98,6 @@ define trait meltable
     phrase melt-good when good-mix
     phrase melt-treacle when too-much-tar
     phrase melt-cracks when too-much-gum
-  end on
 
   on the player pouring
     the player must see the cable ends: nothing-to-pour-on
@@ -118,8 +111,6 @@ define trait meltable
     set the compound pot's gum to 0
     set the compound pot's fill to 0
     phrase ends-sealed
-  end on
-end trait
 
 define action heating
   grammar
@@ -163,7 +154,6 @@ define timer holding
     Eight.
   nine
     Nine. "Now or not at all," somebody calls down the hatch.
-end timer
 
 define trait jointed
   states, reversible: raw-ended, stripped, twisted, sealed, bound
@@ -175,14 +165,12 @@ define trait jointed
     the player must have the jointer's knife: needs-knife
     change it to stripped
     phrase ends-stripped
-  end on
 
   on the player turning
     refuse when it is raw-ended: strip-first
     it must be stripped: step-done
     change it to twisted
     phrase ends-twisted
-  end on
 
   on the player binding
     refuse when it is raw-ended: strip-first
@@ -194,8 +182,6 @@ define trait jointed
     change the Constant Anne to steaming
     change the story to spliced
     phrase ends-bound
-  end on
-end trait
 
 create the cable ends aka ends, joint, splice, copper
   a thing, plural, scenery, jointed
@@ -241,7 +227,6 @@ create the splicer's card aka card
 
   on the player reading
     phrase splice-text
-  end on
 
   phrase splice-text:
     FOUR MEASURES TO THE POT: THREE OF GUM TO ONE OF TAR. MELT TOGETHER. USE HOT.{br}THE JOINT: STRIP THE ENDS. TWIST THE COPPER. POUR THE COMPOUND. BIND WITH YARN.

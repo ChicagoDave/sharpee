@@ -32,7 +32,6 @@ define chapters
   finishing - Chapter Three: The Last Rhyme
     One card left, and it does not sound like anyone you have met.
     begins when the story becomes nearly-there
-end chapters
 
 import "house"
 
@@ -53,4 +52,3 @@ create Win aka Winifred, Win Ashby, myself
 before the game starts
   change the player to Win
   start Great-Uncle Silas's drowse
-end before

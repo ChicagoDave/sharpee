@@ -29,14 +29,11 @@ define topics for the clerk
   about "the weather":
     phrase weather-fine when the clerk is calm
     phrase weather-grumble
-end topics
 
 define phrase weather-fine
   Fine weather.
-end phrase
 define phrase weather-grumble
   Grumble.
-end phrase
 
 create Alex
   a person, proper
@@ -45,4 +42,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

@@ -7,11 +7,9 @@ story
 
 define trait feedable
   states, reversible: hungry, content
-end trait
 
 define trait moody
   states, reversible: content, grumpy
-end trait
 
 create the llama
   a thing, singular, scenery
@@ -26,4 +24,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

@@ -36,7 +36,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 /** A world that ignores the id a caller asks for, as a world without ADR-388 would. */

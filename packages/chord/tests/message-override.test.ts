@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { compile, MESSAGE_OVERRIDE_ALIASES } from '../src';
 
-const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ncreate Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\nend before\n\n';
+const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ncreate Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\n\n';
 const ROOM = '\ncreate the Hall\n  a room\n\n  A hall.\n';
 
 function compileSource(body: string) {
@@ -20,7 +20,7 @@ const errorCodes = (r: ReturnType<typeof compile>) =>
 
 describe('override message (ADR-255 D1)', () => {
   it('a single-alias override parses and the IR carries the alias + phrase body', () => {
-    const r = compileSource('override message taking-fixed-in-place\n  It will not budge.\nend override\n');
+    const r = compileSource('override message taking-fixed-in-place\n  It will not budge.\n');
     expect(errorCodes(r)).toEqual([]);
     const table = r.ir.messageOverrides.locales['en-US'];
     expect(Object.keys(table)).toEqual(['taking-fixed-in-place']);
@@ -31,7 +31,7 @@ describe('override message (ADR-255 D1)', () => {
 
   it('full define-phrase parity: `, cycling` with `or` variants (D1)', () => {
     const r = compileSource(
-      'override message taking-fixed-in-place, cycling\n  It will not budge.\nor\n  You heave; it stays bolted.\nend override\n',
+      'override message taking-fixed-in-place, cycling\n  It will not budge.\nor\n  You heave; it stays bolted.\n',
     );
     expect(errorCodes(r)).toEqual([]);
     const entry = r.ir.messageOverrides.locales['en-US']['taking-fixed-in-place'];
@@ -51,7 +51,7 @@ describe('override message (ADR-255 D1)', () => {
 
 describe('override alias validation (ADR-255 D4)', () => {
   it('an alias absent from the catalog raises analysis.unknown-message-alias', () => {
-    const r = compileSource('override message not-a-real-alias\n  Nope.\nend override\n');
+    const r = compileSource('override message not-a-real-alias\n  Nope.\n');
     expect(errorCodes(r)).toContain('analysis.unknown-message-alias');
   });
 
@@ -65,13 +65,13 @@ describe('override alias validation (ADR-255 D4)', () => {
 
   it('a duplicate override alias raises analysis.duplicate-message-override', () => {
     const r = compileSource(
-      'override message taking-taken\n  Got it.\nend override\n\noverride message taking-taken\n  Again.\nend override\n',
+      'override message taking-taken\n  Got it.\n\noverride message taking-taken\n  Again.\n',
     );
     expect(errorCodes(r)).toContain('analysis.duplicate-message-override');
   });
 
   it('a dotted alias is a parse error (ADR-254 — an alias is one kebab token)', () => {
-    const r = compileSource('override message if.action.taking.fixed_in_place\n  Nope.\nend override\n');
+    const r = compileSource('override message if.action.taking.fixed_in_place\n  Nope.\n');
     expect(errorCodes(r)).toContain('parse.dotted-key');
   });
 });

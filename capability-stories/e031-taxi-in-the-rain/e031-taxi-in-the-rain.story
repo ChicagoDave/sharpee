@@ -24,7 +24,6 @@ story
     raise hour by 1 when minute is 60
     set minute to 0 when minute is 60
     set hour to 1 when hour is 13
-  end on
 
   on every turn while collection-time
     change the story to baited when swapped
@@ -35,13 +34,11 @@ story
     move Wilf offstage
     move the taped case offstage when baited
     move the light case offstage when straight
-  end on
 
   on every turn while Constable Pugh's patience is 3
     move the cab to the Station Rank
     set Constable Pugh's patience to 0
     phrase pugh-moves-on
-  end on
 
   on every turn while half-past-one
     change the story to foiled when in-place and baited and Constable Pugh is convinced
@@ -49,7 +46,6 @@ story
     win wet-money when in-place and baited
     lose getaway-driver when in-place and straight
     lose another-cab when not in-place
-  end on
 
 define counter hour starts 11
 
@@ -81,34 +77,27 @@ define browser classes
   radio
   dashboard
   pencil
-end classes
 
 ## Streets are where the cab goes, and where it rains.
 
 define trait street
   on every turn while the player is in it and one chance in 5
     phrase rain-line
-  end on
 
   on every turn while the player is in it and the cab is rolling
     phrase professor-knows when professor-aboard and Professor Lindqvist remembers it
     phrase professor-does-not when professor-aboard and not Professor Lindqvist remembers it
     change the cab to standing
-  end on
-end trait
 
 ## Something a fare left behind, and which means something.
 
 define trait clue
-end trait
 
 ## Things you would be a fool to hand over tonight.
 
 define trait kept
   on the player giving
     refuse hold-on-to-it
-  end on
-end trait
 
 ## A fare says where, and means it.
 
@@ -122,8 +111,6 @@ define trait fare
     it must be in its destination: not-here
     move its leaves to the back seat
     phrase sets-down
-  end on
-end trait
 
 define action setting-down
   grammar
@@ -144,27 +131,22 @@ extend action putting
 override message going-vehicle-cannot-go
   Not in a cab. If there is a door that way, you will have to get out and
   walk through it.
-end override
 
 override message going-too-dark
   It is black in there, and it smells of old ice. You stop where you are
   and wish for the torch out of the cab.
-end override
 
 override message asking-too-far
   Not through the glass. The windows on thirty-one have been stuck shut
   since the spring.
-end override
 
 override message telling-too-far
   Not through the glass. The windows on thirty-one have been stuck shut
   since the spring.
-end override
 
 override message talking-too-far
   Not through the glass. The windows on thirty-one have been stuck shut
   since the spring.
-end override
 
 ## The Centre
 
@@ -210,7 +192,6 @@ create the station clock aka big clock, clock
   on the player examining
     phrase clock-hour with h = hour when minute is 0
     phrase clock-face with h = hour with m = minute when minute is at least 1
-  end on
 
 create the sweeper aka man with a broom, broom, tickets, heap
   a thing, singular, scenery
@@ -228,7 +209,6 @@ create the evening paper aka newspaper, paper
 
   on the player reading
     phrase paper-says
-  end on
 
 create the Cabmen's Shelter aka shelter
   a room
@@ -267,11 +247,9 @@ create the trestle table aka table
   after the player putting
     each clue-laid-out
       phrase dot-counts with thing = the match when not whole-story
-    end each
     change Dot to certain when whole-story
     phrase dot-sees-it when whole-story
     phrase dot-not-yet when not whole-story
-  end after
 
 create the bun aka currant bun
   a thing, singular
@@ -281,11 +259,9 @@ create the bun aka currant bun
 
   after the player taking
     phrase bun-slate
-  end after
 
   on the player eating
     refuse bun-not-yours
-  end on
 
 create the mug of tea aka mug, tea
   a thing, singular of mugs of tea, drinkable, kept
@@ -428,7 +404,6 @@ create the trolley aka luggage trolley
     phrase trolley-light when the light case is in the trolley
     phrase trolley-no-label when the taped case is in the trolley and the luggage label is not in the taped case
     phrase trolley-swapped when swapped
-  end after
 
 create the heavy case aka cello case, heavy cello case
   a supporter, singular, kept
@@ -481,7 +456,6 @@ create the Porter's Lodge aka lodge
   after the player entering
     phrase professor-gets-in when Professor Lindqvist is here
     move Professor Lindqvist to the cab when Professor Lindqvist is here
-  end after
 
 create the pigeonholes aka pigeonhole, gas fire
   a thing, plural of pigeonhole, scenery
@@ -514,7 +488,6 @@ create the Docks
 
   after the player entering
     phrase docks-smell
-  end after
 
 create the Tram Bridge aka bridge
   a room, street
@@ -566,7 +539,6 @@ create Pier Nine aka pier
     phrase wilf-gets-in when Wilf is here
     move the light case to the cab when Wilf is here
     move Wilf to the cab when Wilf is here
-  end after
 
 create the crates aka crate, bulb
   a thing, plural of crate, scenery
@@ -752,11 +724,9 @@ create the cab aka taxi, car, thirty-one
 
   on the player entering
     phrase cab-in
-  end on
 
   on the player exiting
     phrase cab-out
-  end on
 
 create the back seat aka seat
   a supporter, singular, scenery
@@ -773,7 +743,6 @@ create the dashboard clock aka clock, dashboard
   on the player examining
     phrase clock-hour with h = hour when minute is 0
     phrase clock-face with h = hour with m = minute when minute is at least 1
-  end on
 
 create the radio
   a thing, singular of radios, scenery
@@ -795,7 +764,6 @@ create the stopwatch aka watch
 
   after the player putting the trestle table
     phrase watch-means
-  end after
 
 create the survey aka map, roll, paper roll
   a thing, singular, clue, kept
@@ -807,7 +775,6 @@ create the survey aka map, roll, paper roll
 
   after the player putting the trestle table
     phrase survey-means
-  end after
 
 create the matchbook aka matches, book of matches, note
   a thing, singular, clue, kept
@@ -818,7 +785,6 @@ create the matchbook aka matches, book of matches, note
 
   after the player putting the trestle table
     phrase matches-mean
-  end after
 
 create the light case aka cello case, light cello case
   a supporter, singular, kept
@@ -830,7 +796,6 @@ create the light case aka cello case, light cello case
 
   on the player taking
     refuse when Wilf is in the cab: wilf-holds-on
-  end on
 
 create the luggage label aka label
   a thing, singular, kept
@@ -841,7 +806,6 @@ create the luggage label aka label
   after the player putting the taped case
     phrase label-tied
     phrase trolley-swapped when swapped
-  end after
 
 ## The people
 
@@ -863,32 +827,26 @@ create Sal
 
   on the player asking
     phrase sal-shrugs
-  end on
 
   goal traffic-report, medium
     active when Exchange Street's rounds is 1
     say sal-traffic to the player
-  end goal
 
   goal call-the-professor, high
     active when professor-fare
     say sal-calls-professor to the player
-  end goal
 
   goal call-the-boy, high
     active when cello-fare
     say sal-calls-boy to the player
-  end goal
 
   goal call-it-quiet, high
     active when quiet
     say sal-calls-quiet to the player
-  end goal
 
   goal call-the-booking, critical
     active when baited or straight
     say sal-calls-booking to the player
-  end goal
 
 create the woman in green aka woman, green, lady
   a person
@@ -916,12 +874,10 @@ create Professor Lindqvist aka professor, lindqvist
 
   on every turn while Professor Lindqvist is in the cab and the player is in the cab
     start Professor Lindqvist's muddle
-  end on
 
   when muddle expires
     phrase professor-forgets-you when the player is in the cab and Professor Lindqvist is in the cab
     restart muddle
-  end when
 
   phrase not-here, cycling:
     He gets out, thanks you, and tries his key in the nearest door. It
@@ -939,7 +895,6 @@ create Professor Lindqvist aka professor, lindqvist
 
   on the player talking while Professor Lindqvist is home
     phrase professor-at-home
-  end on
 
   after the player setting-down
     move Professor Lindqvist to the Professor's Hall
@@ -947,7 +902,6 @@ create Professor Lindqvist aka professor, lindqvist
     change the story to cello-fare
     move Wilf to Pier Nine
     move the light case to Pier Nine
-  end after
 
 define timer muddle for Professor Lindqvist
   attending
@@ -957,7 +911,6 @@ define timer muddle for Professor Lindqvist
   wandering
   drifting
   frowning
-end timer
 
 create Wilf aka boy, lad
   a person, proper, fare with destination the Cornmarket and leaves the matchbook
@@ -985,19 +938,16 @@ create Wilf aka boy, lad
 
   on the player talking while Wilf is in the Stage Door
     phrase wilf-waits
-  end on
 
   after the player setting-down
     move Wilf to the Stage Door
     move the light case to the trolley
     change the story to quiet
-  end after
 
   after the player giving the bun
     change Wilf to confessed
     move the bun to the counter
     phrase wilf-tells
-  end after
 
 create Dot
   a person, proper
@@ -1011,7 +961,6 @@ create Dot
 
   on the player asking
     phrase dot-shrugs
-  end on
 
 create Constable Pugh aka pugh, constable, policeman
   a person, proper
@@ -1035,26 +984,21 @@ create Constable Pugh aka pugh, constable, policeman
     phrase pugh-arrives when Constable Pugh's paces is 0 and the player is in Exchange Street
     phrase pugh-plods-in when Constable Pugh's paces is 6 and the player is in Cornmarket
     phrase pugh-plods-in when Constable Pugh's paces is 8 and the player is in the Station Rank
-  end on
 
   on every turn while in-place and Constable Pugh is in Exchange Street
     raise Constable Pugh's patience by 1
     phrase pugh-warns when Constable Pugh's patience is 2
-  end on
 
   on every turn while not in-place
     set Constable Pugh's patience to 0
-  end on
 
   on the player asking
     phrase pugh-shrugs
-  end on
 
   on the player showing
     phrase pugh-doubts when Dot is not certain
     phrase pugh-believes when Dot is certain
     change Constable Pugh to convinced when Dot is certain
-  end on
 
 create the Driver aka me, myself, self
   a person, proper
@@ -1076,7 +1020,6 @@ create the Driver aka me, myself, self
     change the story to professor-fare when green-paid-up
     move the woman in green offstage when professor-fare
     phrase wilf-arrives when Wilf is in the cab and the cab is in Cornmarket
-  end after
 
   on sleeping
     the player must be in the cab: doze-where
@@ -1088,7 +1031,6 @@ create the Driver aka me, myself, self
     set minute to 19
     set Constable Pugh's paces to 9
     phrase doze-off
-  end on
 
 ## What people have to say
 
@@ -1100,7 +1042,6 @@ define exchange always-nights for the woman in green
   answer "why", "why do you ask", "who wants to know":
     change the woman in green to chilled
     phrase green-nosy
-end exchange
 
 define exchange faces for the woman in green
   answer "no", "never", "i never look":
@@ -1109,7 +1050,6 @@ define exchange faces for the woman in green
   answer "yes", "always", "sometimes":
     change the woman in green to chilled
     phrase green-disapproves
-end exchange
 
 define conversation the-ride for the woman in green
   opens when the player is in the cab
@@ -1123,7 +1063,6 @@ define conversation the-ride for the woman in green
     then asks faces
   conclusion:
     phrase green-settles
-end conversation
 
 define manner for the woman in green
   when the woman in green is warm:
@@ -1132,29 +1071,24 @@ define manner for the woman in green
   when the woman in green is chilled:
     beat "She is looking at the back of your neck."
     beat "She moves an inch further from the door."
-end manner
 
 define topics for the woman in green
   about "the hotel", "the miramar", "hotel miramar": phrase green-on-hotel
   about "the bank", "exchange street", "twice": phrase green-on-bank
   about "her name", "name", "herself", "her": phrase green-on-name
   about "the weather", "the rain": phrase green-on-rain
-end topics
 
 define exchange the-light for Professor Lindqvist
   answer "go on", "tell me more", "continue", "yes", "goes where", "where":
     phrase light-rest
-end exchange
 
 define exchange the-sound for Professor Lindqvist
   answer "go on", "tell me more", "continue", "yes", "a sort of what", "what":
     phrase bell-rest
-end exchange
 
 define exchange the-door for Professor Lindqvist
   answer "go on", "tell me more", "continue", "yes", "it is what", "what":
     phrase door-rest
-end exchange
 
 define conversation the-way-home for Professor Lindqvist
   opens when Professor Lindqvist is in the cab and the player is in the cab
@@ -1169,7 +1103,6 @@ define conversation the-way-home for Professor Lindqvist
     then asks the-door
   conclusion:
     phrase professor-that-is-all
-end conversation
 
 define topics for Professor Lindqvist
   about "home", "his house", "address", "where he lives": phrase professor-on-home
@@ -1178,12 +1111,10 @@ define topics for Professor Lindqvist
   about "the door", "his wife", "wife", "blue door": phrase door-rest
   about "the culvert", "the survey", "the roll", "the tunnel": phrase professor-on-survey
   about "the woman in green", "young lady", "the lady": phrase professor-on-green
-end topics
 
 define initiative for Wilf
   on silence, when Wilf is hungry:
     phrase wilf-worries
-end initiative
 
 define topics for Wilf
   about "the case", "the cello", "cello case", "the job", "the bank", "the robbery":
@@ -1191,7 +1122,6 @@ define topics for Wilf
     phrase wilf-says-cello when Wilf is hungry
   about "the woman in green", "the lady": phrase wilf-on-green
   about "food", "supper", "the bun", "his stomach": phrase wilf-on-food
-end topics
 
 define topics for Sal
   about "the woman in green", "the woman", "my fare": phrase sal-on-green
@@ -1206,7 +1136,6 @@ define topics for Sal
   about "the trams", "the tram": phrase sal-on-trams
   about "the weather", "the rain": phrase sal-on-rain
   about "herself", "sal": phrase sal-on-sal
-end topics
 
 define topics for Dot
   about "the bank", "the robbery", "the job":
@@ -1220,7 +1149,6 @@ define topics for Dot
   about "constable pugh", "pugh": phrase dot-on-pugh
   about "wilf", "the boy": phrase dot-on-boy
   about "the things", "lost property", "the stopwatch", "the survey", "the matchbook": phrase dot-on-things
-end topics
 
 define topics for Constable Pugh
   about "the robbery", "the bank", "the job", "the plan", "the woman in green":
@@ -1229,7 +1157,6 @@ define topics for Constable Pugh
     phrase pugh-doubts when Dot is not certain
   about "his beat", "the beat", "his round", "four minutes": phrase pugh-on-beat
   about "the rain", "the weather": phrase pugh-on-rain
-end topics
 
 ## Words
 
@@ -1244,7 +1171,6 @@ or
 or
   It is the kind of rain that has read about you and knows where you
   live.
-end phrase
 
 define phrase professor-does-not, cycling
   Professor Lindqvist looks out. "What an interesting street. I have
@@ -1256,7 +1182,6 @@ or
   he says. "Very nice. But no."
 or
   "Is this abroad?" says Professor Lindqvist.
-end phrase
 
 define phrase docks-smell, stopping
   The smell of herring and hot tar gets in through the heater.
@@ -1264,14 +1189,12 @@ or
   Herring again.
 or
   nothing
-end phrase
 
 define phrase sal-cuts-in, cycling
   A click and a howl from under the dashboard, and [radio:"Thirty-one,
   thirty-one, stop talking and listen."]
 or
   The radio clears its throat over the top of everybody.
-end phrase
 
 define phrase wilf-worries, cycling
   "Mister," says Wilf, "can you go to prison for carrying a box? If
@@ -1282,7 +1205,6 @@ or
 or
   "I'm not hungry," says Wilf, to nobody. "I just like looking at
   chip shops."
-end phrase
 
 define phrases en-US
   too-wet:
@@ -1667,4 +1589,3 @@ define phrases en-US
 
 before the game starts
   change the player to the Driver
-end before

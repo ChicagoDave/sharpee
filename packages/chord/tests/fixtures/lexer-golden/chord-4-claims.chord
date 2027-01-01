@@ -17,4 +17,3 @@ claims
     needs rooms: the Hall
     needs things: the iron key
     needs verbs: take
-end claims

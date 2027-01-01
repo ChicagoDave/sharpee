@@ -13,7 +13,6 @@ create the East Room
   after the player entering
     frobnicate the message
     phrase stumble
-  end after
 
 define phrases en-US
   stumble:
@@ -25,4 +24,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

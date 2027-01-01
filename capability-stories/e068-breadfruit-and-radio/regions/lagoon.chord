@@ -3,8 +3,6 @@
 define trait on-the-water
   on every turn while the player is in it
     move the canoe to it
-  end on
-end trait
 
 create the Inner Lagoon
   a room, on-the-water
@@ -71,7 +69,6 @@ create the Coral Heads
   after the player entering
     phrase scraped
     move the player to the Inner Lagoon
-  end after
 
 create Toa Landing
   a room, on-the-water
@@ -100,8 +97,6 @@ create the transmitter aka cabinet
         phrase transmitter-warm
       when running
         phrase transmitter-running
-    end select
-  end on
 
   on the player listening
     select on the transmitter's state
@@ -113,8 +108,6 @@ create the transmitter aka cabinet
         phrase transmitter-hums
       when running
         phrase transmitter-sings
-    end select
-  end on
 
 create the instruction card aka card
   a thing, singular, scenery
@@ -136,7 +129,6 @@ create the tension lever aka lever
 
   on the player pulling
     phrase lever-thrown
-  end on
 
 create the tuning wheel aka wheel
   a thing, singular, scenery
@@ -164,9 +156,7 @@ create the tuning wheel aka wheel
         change the tuning wheel to low
         set signal to 30
         phrase wheel-low
-    end select
     emit signal-changed with strength signal
-  end on
 
 create the meter aka needle
   a thing, singular, scenery
@@ -174,7 +164,6 @@ create the meter aka needle
 
   on the player examining
     phrase meter-reads with amount = signal
-  end on
 
 create the Mast Foot
   a room
@@ -209,7 +198,6 @@ create the Masthead
   on the player listening
     phrase masthead-wind
       Wind, and under it the feeder tapping on the steel.
-  end on
 
 create the aerial feeder aka feeder
   a supporter, singular, scenery
@@ -220,19 +208,16 @@ create the aerial feeder aka feeder
   on the player examining
     phrase feeder-loose when the aerial feeder is loose
     phrase feeder-clamped when the aerial feeder is clamped
-  end on
 
   after the player putting the brass clamp
     change the aerial feeder to clamped
     phrase clamp-goes-on
-  end after
 
 define timer warm-up for the transmitter
   glimmering
     Behind the glass, one by one, the valves begin to glow.
   glowing
     The cabinet ticks as it warms.
-end timer
 
 define machine transmitter-works
   role heaters is the heater switch
@@ -247,7 +232,6 @@ define machine transmitter-works
     on enter
       change the transmitter to warming
       restart the transmitter's warm-up
-    end on
     when the transmitter's warm-up has expired: warm
     when pulling the tension: tripped
 
@@ -255,7 +239,6 @@ define machine transmitter-works
     on enter
       change the transmitter to warm
       phrase valves-warm
-    end on
     when pulling the tension while the aerial feeder is clamped: running
     when pulling the tension while the aerial feeder is loose: tripped
 
@@ -266,7 +249,6 @@ define machine transmitter-works
       reset the transmitter's warm-up
       change the heater switch to off
       change the transmitter to cold
-    end on
     when switching_on the heaters: warming
     when pulling the tension: tripped
 
@@ -278,8 +260,6 @@ define machine transmitter-works
       emit signal-changed with strength signal
       play ambient carrier-hum in station-bed
       phrase on-the-air
-    end on
-end machine
 
 define phrases en-US
   scraped:

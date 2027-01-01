@@ -50,7 +50,6 @@ create the bell
 
   after the player taking
     move the woolen cap to the cloth satchel
-  end after
 
 create Jack
   a person
@@ -62,7 +61,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #314: tool-less take-from and the worn flag through a container', () => {

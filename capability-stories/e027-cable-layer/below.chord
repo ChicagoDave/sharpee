@@ -4,8 +4,6 @@ define trait below-decks
   on the player listening
     phrase engines-heard when the Constant Anne is steaming
     phrase engines-stopped when the Constant Anne is holding
-  end on
-end trait
 
 create the Between Decks
   a region
@@ -19,7 +17,6 @@ create the beat of the engines aka beat
   on the player listening
     phrase engines-heard when the Constant Anne is steaming
     phrase engines-stopped when the Constant Anne is holding
-  end on
 
 create the Lower Passage
   a room, below-decks
@@ -45,7 +42,6 @@ create the Testing Room
 
   on the player listening
     phrase testing-room-quiet
-  end on
 
   A dark, still room built round one table, so that nothing shakes it. The end of the cable comes in through the wall to a sounder and a key, and a spot of light from the galvanometer lies on a paper scale. A slate hangs by the door. The Instrument Store is north, and the passage is south.
 
@@ -195,7 +191,6 @@ create the first draft aka draft, first letter
 
   on the player reading
     phrase draft-text
-  end on
 
   phrase draft-text:
     SIRS, I AM ASTONISHED. YOUR CABLE HAS FAILED TWICE IN ONE WEEK, AND I CAN ONLY SUPPOSE THAT IT WAS MADE BY CHILDREN.

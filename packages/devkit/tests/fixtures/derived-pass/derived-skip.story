@@ -14,7 +14,6 @@ story
 
 define timer flicker for the brass bell
   turning
-end timer
 
 create the Hall
   a room
@@ -30,15 +29,12 @@ create the brass bell aka bell
 
   on the player examining while flicker has expired
     phrase bell-after
-  end on
 
   on the player smelling while flicker is turning
     phrase bell-mid
-  end on
 
   on the player touching
     change the brass bell to ringing
-  end on
 
 create Alex
   a person, proper
@@ -47,12 +43,9 @@ create Alex
 
 define phrase bell-after
   After the flicker.
-end phrase
 
 define phrase bell-mid
   Mid-flicker.
-end phrase
 
 before the game starts
   change the player to Alex
-end before

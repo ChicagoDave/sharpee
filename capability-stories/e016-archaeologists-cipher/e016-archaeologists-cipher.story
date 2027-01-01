@@ -31,20 +31,17 @@ define chapters
     begins when the stela becomes raked
   lecture - The Lecture
     begins when Professor Wick becomes doubting
-end chapters
 
 define browser classes
   hieroglyph
   recipe-card
   telegram
-end classes
 
 ## The player has reason to doubt a group of signs once the player has looked at the column that teaches its rule.
 
 define condition taught-sign: it is a sign-group and the player has examined its lesson
 
 define trait misspelt
-end trait
 
 define trait sign-group
   data
@@ -55,8 +52,6 @@ define trait sign-group
     refuse when the tracing is marked: ring-drawn
     it must be any taught-sign: no-reason-yet
     it must be a misspelt: sound-spelling
-  end on
-end trait
 
 define action marking
   grammar
@@ -84,8 +79,6 @@ define trait chemical
     change the dish to ready when the dish's stage is 4
     award developer-mixed when developer-ready
     phrase bath-right when developer-ready
-  end on
-end trait
 
 define trait water-carrier
   on the player adding
@@ -98,8 +91,6 @@ define trait water-carrier
     phrase water-in when the dish is clean
     raise the dish's stage by 1 when the dish is clean
     change the jug to empty
-  end on
-end trait
 
 define action adding
   grammar
@@ -115,8 +106,6 @@ define action adding
 define trait keepsake
   on the player giving
     refuse not-giving
-  end on
-end trait
 
 define trait clear-water
   on the player drawing
@@ -124,8 +113,6 @@ define trait clear-water
     the jug must be empty: jug-is-full
     change the jug to clear
     phrase jug-filled-clear
-  end on
-end trait
 
 define trait gritty-water
   on the player drawing
@@ -133,8 +120,6 @@ define trait gritty-water
     the jug must be empty: jug-is-full
     change the jug to gritty
     phrase jug-filled-gritty
-  end on
-end trait
 
 define action drawing
   grammar
@@ -148,8 +133,6 @@ define action drawing
 define trait praiseable
   on the player praising
     phrase you-praise
-  end on
-end trait
 
 define action praising
   grammar
@@ -251,7 +234,6 @@ create the swallow
     change the tracing to marked
     award spelling-found
     phrase swallow-marked
-  end after
 
 create the arch
   a thing, singular, scenery
@@ -329,7 +311,6 @@ create the telegram
 
   on the player taking, touching, pulling
     refuse telegram-is-his
-  end on
 
 create the books aka grammars, king lists, copies
   a thing, plural, scenery
@@ -396,7 +377,6 @@ create the pump aka iron pump
 
   on the player pushing, pulling, turning
     refuse pump-splashes
-  end on
 
 create the filter jar aka clay jar, clay filter jar, filter, zir, basin
   a thing, singular, scenery, clear-water
@@ -465,14 +445,12 @@ create the dish aka porcelain dish, bath
 
   on the player inserting
     refuse pour-instead
-  end on
 
   on the player emptying
     move the mess of brown muck offstage
     change the dish to clean
     set the dish's stage to 0
     phrase dish-emptied
-  end on
 
 create the mess of brown muck aka muck, gravy
   a thing, singular of messes of brown muck, scenery
@@ -499,7 +477,6 @@ create the glass plate aka plate, negative
 
   on the player taking, opening
     refuse plate-is-hers
-  end on
 
 create the print aka photograph
   a thing, singular
@@ -508,17 +485,13 @@ create the print aka photograph
 
   on the player giving to Professor Aldous Wick
     refuse wick-put-it-down
-  end on
 
   on the player giving
     refuse not-giving
-  end on
 
 define trait developable
   on Clemence Hart developing
     move the print to Clemence Hart
-  end on
-end trait
 
 define action developing
   grammar
@@ -600,15 +573,12 @@ create the stela aka queen's stela, stone, queen
     phrase stela-raked when raking-light
     phrase stela-daylight when daylight
     phrase stela-flat when flat-light
-  end on
 
   on the player taking
     refuse stela-taking
-  end on
 
   on the player pushing, pulling
     refuse stela-heavy
-  end on
 
 ## The desert side
 
@@ -888,20 +858,16 @@ create the limestone chip aka chip, trial piece, paperweight, flake, practice si
 
   on the player taking
     refuse yusra-pay-first
-  end on
 
   on the player examining
     change Yusra to wary when Yusra is neutral and Yusra is here
-  end on
 
   on the player buying
     refuse when Yusra is not at-ease: chip-not-for-sale
-  end on
 
   after the player buying
     award chip-bought
     phrase chip-sold
-  end after
 
 create the scarab aka stone scarab
   a thing, singular, costs 1 piastres
@@ -911,12 +877,10 @@ create the scarab aka stone scarab
 
   on the player taking
     refuse yusra-pay-first
-  end on
 
   after the player buying
     change Yusra to at-ease
     phrase scarab-sold
-  end after
 
 create the Carving Room
   a room
@@ -965,45 +929,36 @@ create Professor Aldous Wick aka professor, wick, aldous
   influence grandeur, passive, room
     makes mood nervous
     phrase wick-looms on witnessed
-  end influence
 
   on the player showing the tracing
     refuse when the tracing is clean: wick-sees-clean
     lose telegram-sent when Professor Aldous Wick is offended
     phrase wick-insulted when Professor Aldous Wick is courteous
     change Professor Aldous Wick to offended when Professor Aldous Wick is courteous
-  end on
 
   on the player showing the print
     phrase wick-put-it-down
-  end on
 
   on the player giving the limestone chip
     refuse when Professor Aldous Wick is not doubting: wick-no-paperweight
-  end on
 
   after the player giving the limestone chip
     phrase wick-has-chip when the stela is not reported
     win telegram-torn when the stela is reported
-  end after
 
   on the player showing the limestone chip
     refuse wick-hand-it-over
-  end on
 
   after the player praising
     change Professor Aldous Wick to courteous when Professor Aldous Wick is offended
     phrase wick-soothed
-  end after
 
   on the player saying_sorry
     change Professor Aldous Wick to courteous when Professor Aldous Wick is offended
     phrase wick-soothed
-  end on
 
   on the player asking
     phrase wick-no-answer
-  end on
 
 define condition print-to-hand: the print is in the study desk
 
@@ -1033,12 +988,10 @@ define topics for Professor Aldous Wick
     phrase wick-on-the-telegram
   about "dunmore", "percival dunmore":
     phrase wick-on-dunmore
-end topics
 
 define greetings for Professor Aldous Wick
   first time: phrase wick-greets
   on return: phrase wick-greets-again
-end greetings
 
 create Reis Mahmoud aka reis, foreman
   a person, proper, very honest
@@ -1061,15 +1014,12 @@ create Reis Mahmoud aka reis, foreman
     change Reis Mahmoud to unburdened
     phrase reis-tells
     move the magazine key to the player
-  end on
 
   on the player asking_for the magazine key
     refuse reis-keeps-key
-  end on
 
   on the player asking
     phrase reis-courteous
-  end on
 
 create the magazine key aka key
   a thing, singular, keepsake
@@ -1089,12 +1039,10 @@ define topics for Reis Mahmoud
     phrase reis-keeps-key
   about "the professor", "wick":
     phrase reis-on-wick
-end topics
 
 define greetings for Reis Mahmoud
   first time: phrase reis-greets
   on return: phrase reis-greets-again
-end greetings
 
 create Clemence Hart aka clemence, miss hart, hart
   a person, proper, curious
@@ -1114,7 +1062,6 @@ create Clemence Hart aka clemence, miss hart, hart
     say clemence-hands-print to the player
     give the print to the player
     move to the Darkroom
-  end goal
 
   goal go-out-for-air, low
     active when Clemence Hart is in the Darkroom and not developer-ready
@@ -1122,22 +1069,18 @@ create Clemence Hart aka clemence, miss hart, hart
     act clemence-wipes
     act clemence-goes-out
     move to the Courtyard
-  end goal
 
   goal go-back-to-the-plates, low
     active when Clemence Hart is in the Courtyard
     act clemence-breathes
     act clemence-goes-in
     move to the Darkroom
-  end goal
 
   when Clemence Hart moves
     phrase clemence-comes when Clemence Hart is here
-  end when
 
   on the player asking
     phrase clemence-shrugs
-  end on
 
 define greetings for Clemence Hart
   first time:
@@ -1145,7 +1088,6 @@ define greetings for Clemence Hart
     then asks hurry-question
   on return:
     phrase clemence-nods
-end greetings
 
 define exchange hurry-question for Clemence Hart, assertive
   answer "yes", "he did", "aye":
@@ -1154,12 +1096,10 @@ define exchange hurry-question for Clemence Hart, assertive
   answer "no", "he did not", "nobody":
     change Clemence Hart to friendly
     phrase clemence-goes-warm
-end exchange
 
 define initiative for Clemence Hart
   when the subject changes, when Clemence Hart is unmet:
     phrase clemence-notices
-end initiative
 
 define topics for Clemence Hart
   about "the plates", "the plate", "the developer", "soda", "washing soda":
@@ -1174,7 +1114,6 @@ define topics for Clemence Hart
     phrase clemence-on-wick
   about "dunmore", "percival dunmore":
     phrase clemence-on-dunmore
-end topics
 
 create Yusra
   a person, proper, cunning, somewhat vain, praiseable
@@ -1190,11 +1129,9 @@ create Yusra
   after the player praising
     change Yusra to at-ease
     phrase yusra-pleased
-  end after
 
   on the player asking
     phrase yusra-no-answer
-  end on
 
 define manner for Yusra
   when Yusra is wary:
@@ -1203,7 +1140,6 @@ define manner for Yusra
   when Yusra is at-ease:
     beat "She turns a chip of stone over and over in her fingers as she talks."
     beat "She pours you tea without asking."
-end manner
 
 define topics for Yusra
   about "the carving", "her carving", "her work", "copies", "her hand":
@@ -1219,12 +1155,10 @@ define topics for Yusra
     change Yusra to wary when Yusra is neutral
   about "dunmore", "percival dunmore":
     phrase yusra-on-dunmore
-end topics
 
 define greetings for Yusra
   first time: phrase yusra-greets
   on return: phrase yusra-greets-again
-end greetings
 
 create Girgis aka rider, post rider
   a person, proper, impulsive
@@ -1236,11 +1170,9 @@ create Girgis aka rider, post rider
 
   on every turn while Girgis is here and one chance in 2
     phrase girgis-fidgets
-  end on
 
   on the player asking
     phrase girgis-shrugs
-  end on
 
 define topics for Girgis
   about "the telegram", "london":
@@ -1249,12 +1181,10 @@ define topics for Girgis
     phrase girgis-on-donkey
   about "dunmore", "percival dunmore":
     phrase girgis-on-dunmore
-end topics
 
 define greetings for Girgis
   first time: phrase girgis-greets
   on return: phrase girgis-greets-again
-end greetings
 
 create the draughtsman
   a person
@@ -1272,15 +1202,12 @@ create the purse
 
   on the player examining
     phrase purse-count with count = the draughtsman's piastres
-  end on
 
   on the player giving to Reis Mahmoud
     refuse reis-no-money
-  end on
 
   on the player giving
     refuse not-giving
-  end on
 
 define phrase girgis-fidgets, cycling
   Girgis counts his one brass button.
@@ -1290,7 +1217,6 @@ or
   Girgis walks to the gate, looks at the sun, and walks back.
 or
   Girgis pulls his coat straight, in case the telegram should come out at last.
-end phrase
 
 define phrases en-US
   need-pen:
@@ -1520,4 +1446,3 @@ define phrases en-US
 
 before the game starts
   change the player to the draughtsman
-end before

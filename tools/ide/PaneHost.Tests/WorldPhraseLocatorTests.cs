@@ -84,7 +84,7 @@ public sealed class WorldPhraseLocatorTests
         var story = Path.Combine(RepoPaths.RepoRoot, "branch-stories", "ides-of-march", "ides-of-march.story");
         Assert.True(File.Exists(story), $"the ides-of-march story is missing at {story}");
 
-        var located = WorldPhraseLocator.Locate("tiring-house door", File.ReadAllText(story), new WorldSourceSpan(33, 3, 37, 14));
-        Assert.Equal(36, located!.Line);
+        var located = WorldPhraseLocator.Locate("tiring-house door", File.ReadAllText(story), new WorldSourceSpan(32, 3, 36, 14));
+        Assert.Equal(35, located!.Line);
     }
 }

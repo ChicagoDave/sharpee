@@ -10,7 +10,6 @@ create the Waking Room
     refuse when nell-in-danger: cannot-sleep-hum
     refuse when wen-undecided: cannot-sleep-wen
     win the-watch-kept
-  end on
 
   first time
     The lid lifts and the cold runs out of it over your feet. You sit up in a white room the size of a pantry. There is one open pod, which is yours, and one hook, for one coat. The corridor is north.
@@ -25,7 +24,6 @@ create the open pod aka pod
     refuse when nell-in-danger: cannot-sleep-hum
     refuse when wen-undecided: cannot-sleep-wen
     win the-watch-kept
-  end on
 
 define condition nell-in-danger: the middle pod is not steady
 define condition wen-undecided: Wen is not let-go
@@ -127,7 +125,6 @@ create the brown loaf aka loaf, bread
     change Osei to trusting when Osei is found
     phrase osei-takes-bread
     remove the brown loaf
-  end after
 
 create the tin cup aka cup
   a thing, singular, trace
@@ -172,7 +169,6 @@ create the passenger list aka list, names
   on the player reading
     phrase list-as-found when not Osei is confessed
     phrase list-with-osei when Osei is confessed
-  end on
 
 define topics for the passenger list
   about "hana", "hana virtanen", "virtanen": phrase list-hana
@@ -180,7 +176,6 @@ define topics for the passenger list
   about "lio", "lio marchetti", "marchetti", "wen": phrase list-marchetti
   about "nell", "nell achterberg": phrase list-nell
   about "osei": phrase list-osei
-end topics
 
 create the desk
   a supporter, singular, scenery

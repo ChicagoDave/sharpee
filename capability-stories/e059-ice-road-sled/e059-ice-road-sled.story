@@ -14,20 +14,16 @@ story
   on every turn while the player is in the Long Pan and one chance in 3
     play sound ice-groan
     phrase pan-talks
-  end on
   on every turn while sled-light and the sled is in the Stretch 5
     phrase wind-takes-the-sled
     move the sled to the Long Pan
-  end on
   on every turn while marrow-strikes
     phrase marrow-robs
     move the oil cask to the Marrow's Camp
     move Marrow to the Marrow's Camp
-  end on
   on every turn while the player is in the Harbour Ice and the Ostrey lamp is lit
     win ostrey-lit when the Ostrey lamp is filled
     lose one-hour when the Ostrey lamp is dry
-  end on
   description: An ember, a sled, and forty miles of moving ice.
   prologue:
     Nine nights ago the lamp at Ostrey went out. Across the frozen sea you
@@ -61,7 +57,6 @@ define condition oil-within-reach: the Ostrey lamp is dry and the oil cask is no
 define sound ice-groan from "audio/ice-groan.wav"
 define sound gap-wind from "audio/gap-wind.wav"
   heard: The wind in the gap holds one low note, and holds it.
-end sound
 define music lamp-theme from "audio/lamp-theme.wav"
 
 ## Hallin.
@@ -137,12 +132,10 @@ define manner for the dogs' keeper
   when the dogs' keeper is calm:
     beat "He picks a burr out of the dog's ruff and does not look round."
     beat "The dog thumps her tail, once, as if that settled it."
-end manner
 
 define greetings for the dogs' keeper
   first time: phrase keeper-hello
   on return: phrase keeper-again
-end greetings
 
 define conversation the-old-ice for the dogs' keeper
   about "the ice", "the road", "the pan", "ostrey"
@@ -152,17 +145,13 @@ define conversation the-old-ice for the dogs' keeper
     phrase keeper-two
   conclusion:
     phrase keeper-three
-end conversation
 
 define topics for the dogs' keeper
   about "the dogs", "the team", "the sled", "the harness", "tallow": phrase keeper-on-team
-end topics
 
 define trait sled-dog
   on the player touching
     phrase dog-patted
-  end on
-end trait
 
 create Brindle
   a thing, singular, proper, sled-dog
@@ -206,7 +195,6 @@ create the Sledge Shed
 
   on the player going
     refuse when the player is in the sled and the sled is resting: no-dogs
-  end on
 
 create the sled aka sledge
   a vehicle, singular, scenery, unlisted
@@ -239,7 +227,6 @@ create the sled aka sledge
 
   on the player exiting
     refuse when open-pan: stay-on
-  end on
 
 create the oil cask aka cask, oil, barrel
   a thing, singular, pourable
@@ -260,7 +247,6 @@ create the net anchor aka anchor, iron
   on every turn while the player has the net anchor and the player has the oil cask
     move the net anchor here
     phrase iron-or-oil
-  end on
 
   phrase present while the net anchor is in the sled:
     The iron anchor sits over the back runners and presses them into the snow.
@@ -287,28 +273,23 @@ create Sessa aka lead driver
   goal walk-to-the-ice, medium
     active when Sessa is ashamed
     move to Shore Ice
-  end goal
 
   goal go-home, high
     active when Sessa is trusting
     move to the Quay Street
-  end goal
 
   on the player giving the bone goggles
     refuse when Sessa is proud: sessa-pretends
-  end on
 
   after the player giving the bone goggles
     change Sessa to trusting
     make Sessa wear the bone goggles
     phrase sessa-gives-staff
     move the sounding staff to the player
-  end after
 
 define greetings for Sessa
   first time: phrase sessa-hello
   on return: phrase sessa-waits
-end greetings
 
 define topics for Sessa
   about "her eyes", "being blind", "blindness", "the glare", "her sight":
@@ -319,7 +300,6 @@ define topics for Sessa
   about "the flags": phrase sessa-on-flags
   about "the staff", "the sounding staff", "listening": phrase sessa-on-staff
   about "ostrey": phrase sessa-on-ostrey
-end topics
 
 create the sounding staff aka staff
   a thing, singular of sounding staffs
@@ -328,7 +308,6 @@ create the sounding staff aka staff
 
 define greetings for Tallow
   first time: phrase tallow-listens
-end greetings
 
 define topics for Tallow
   about "the sled", "pulling", "the ice", "ostrey", "work", "the road", "running":
@@ -336,7 +315,6 @@ define topics for Tallow
     move Tallow offstage
     move the team to the sled
     phrase tallow-asked
-end topics
 
 create the team aka dogs, eight dogs, tallow, lead dog
   a thing, plural of dog, sled-dog
@@ -345,7 +323,6 @@ create the team aka dogs, eight dogs, tallow, lead dog
 
   on the player taking
     refuse dogs-stay-hitched
-  end on
 
   phrase present while the team is in the sled:
     The dogs stand steaming in the traces of your sled.
@@ -412,7 +389,6 @@ create the Stretch 3
 
   on the player going
     refuse when the player is not in the sled: dogs-would-go
-  end on
 
 create the white ice aka ice
   a thing, singular, scenery
@@ -458,7 +434,6 @@ create the slope aka polished slope
   on the player climbing
     refuse when the player is in the Ridge Top: slope-goes-down
     refuse no-way-back
-  end on
 
 create the Ridge Hut
   a room
@@ -494,13 +469,11 @@ create the peat brick aka peat
 
   on the player inserting the fire pot
     refuse when the fire pot is bright: pot-needs-nothing
-  end on
 
   after the player inserting the fire pot
     change the fire pot to bright
     remove the peat brick
     phrase ember-fed
-  end after
 
 create the Glass
   a room
@@ -533,7 +506,6 @@ create the Marrow's Camp
 
   after the player entering while Marrow is not turned
     phrase marrow-says-it
-  end after
 
 create Marrow aka trader
   a person, proper
@@ -550,7 +522,6 @@ create Marrow aka trader
   influence despair, passive, room
     makes mood sad
     phrase marrow-despair on witnessed
-  end influence
 
   on the player showing the tally stick
     refuse when Marrow is hardened: marrow-will-not-look
@@ -558,12 +529,10 @@ create Marrow aka trader
     move the long boards to the sled
     phrase marrow-turns
     phrase marrow-returns when the oil cask is in the Marrow's Camp
-  end on
 
 define greetings for Marrow
   first time: phrase marrow-hello
   on return: phrase marrow-nods
-end greetings
 
 define topics for Marrow
   about "the money", "the autumn", "his promise", "stealing", "his shame":
@@ -577,7 +546,6 @@ define topics for Marrow
     phrase marrow-softens when Marrow is hardened
     phrase marrow-on-boards when Marrow is not hardened
     change Marrow to grasping when Marrow is hardened
-end topics
 
 create Pell aka boy
   a person, proper
@@ -590,7 +558,6 @@ create Pell aka boy
 
 define topics for Pell
   about "ostrey", "his sister", "marrow": phrase pell-on-ostrey
-end topics
 
 create the long boards aka boards, planks
   a thing, plural of long board, scenery, spanning
@@ -606,7 +573,6 @@ create the long boards aka boards, planks
   on the player taking
     refuse when Marrow is not turned: boards-are-marrows
     refuse when the long boards is laid: boards-are-down
-  end on
 
 define trait spanning
   on the player bridging
@@ -615,8 +581,6 @@ define trait spanning
     change it to laid
     move it to the Near Lip
     phrase boards-go-down
-  end on
-end trait
 
 extend action entering
   grammar
@@ -690,7 +654,6 @@ create the Wind Gap
 
   on every turn while the player is in the Wind Gap
     play sound gap-wind
-  end on
 
 create Ostrey
   a region
@@ -737,22 +700,18 @@ create Ansa aka lamp keeper
 
   on the player showing the fire pot
     refuse when the fire pot is not open: ansa-doubts
-  end on
 
   after the player showing the fire pot
     change Ansa to convinced
     phrase ansa-believes
     move the wick to the player
-  end after
 
 define greetings for Ansa
   first time: phrase ansa-speaks
   on return: phrase ansa-waits
-end greetings
 
 define topics for Ansa
   about "the lamp", "the wick", "ostrey", "the dark", "the fire": phrase ansa-speaks
-end topics
 
 create the wick
   a thing, singular
@@ -778,13 +737,11 @@ create the Ostrey lamp aka lamp, great lamp, bowl, clip
     the player must have the fire pot: lamp-needs-fire
     the fire pot must be open: lamp-needs-fire
     refuse when oil-within-reach: lamp-needs-oil
-  end on
 
   after the player lighting
     play music lamp-theme when client has music
     phrase lamp-catches when the Ostrey lamp is filled
     phrase lamp-catches-dry when the Ostrey lamp is dry
-  end after
 
 define trait pourable
   on the player pouring
@@ -792,8 +749,6 @@ define trait pourable
     change the Ostrey lamp to filled
     remove it
     phrase oil-goes-in
-  end on
-end trait
 
 define action pouring
   grammar
@@ -830,21 +785,17 @@ create Uluk aka fire carrier
     or
       phrase uluk-frightened-again
         "Could somebody shut the lid?" says Uluk. "I can't do it. I'd have to put my hand there."
-    end select
-  end on
 
   goal ride-with-the-fire, high
     active when the sled is harnessed
     seek the sled
     get on the sled
-  end goal
 
   goal stop-at-the-hut, critical
     active when the sled is in the Ridge Top
     get off the sled
     act uluk-goes-in
     go east
-  end goal
 
 define topics for Uluk
   about "the fire", "the pot", "fear", "his hand", "his hands", "burning", "being afraid":
@@ -854,17 +805,14 @@ define topics for Uluk
     phrase uluk-after when Uluk is unburdened
     move the fire pot to the player when the fire pot is not open and Uluk is travelling and Uluk is in the Ridge Hut
     change Uluk to unburdened when the fire pot is not open and Uluk is in the Ridge Hut
-end topics
 
 define greetings for Uluk
   first time: phrase uluk-hello
   on return: phrase uluk-nods
-end greetings
 
 define initiative for Uluk
   on silence, when the fire pot is open:
     phrase uluk-mutters
-end initiative
 
 create the live coal aka coal, ember
   a thing, singular, scenery
@@ -880,7 +828,6 @@ create the live coal aka coal, ember
 
   on the player taking, touching, showing
     refuse coal-stays
-  end on
 
 create the fire pot aka pot, clay pot
   a container, singular, openable, starts open, light-source, starts lit
@@ -897,24 +844,19 @@ create the fire pot aka pot, clay pot
 
   on the player taking
     refuse when Uluk has the fire pot: uluk-holds-on
-  end on
 
   after the player opening
     change the fire pot to lit
-  end after
 
   after the player closing
     change the fire pot to unlit
     phrase pot-shuts
-  end after
 
   on the player lighting while the player is not in the Dark Lamp House
     refuse coal-is-coal
-  end on
 
   on the player extinguishing
     refuse coal-is-coal
-  end on
 
   on every turn while the fire pot is open and the fire pot is in the Wind Gap
     select on the fire pot's state
@@ -924,8 +866,6 @@ create the fire pot aka pot, clay pot
       when low
         change the fire pot to dead
         lose fire-lost
-    end select
-  end on
 
 create the worn step aka step
   a thing, singular, scenery
@@ -1101,19 +1041,15 @@ create the driver
     phrase ice-is-thick when idle-ear
     phrase only-wind when not the player has the sounding staff
     change the Long Pan to understood when ear-to-the-ice
-  end on
 
   on taking, opening, closing
     refuse when the player has the oil cask: arms-full
-  end on
 
 override message going-too-dark
   It is black in here. You can hear your own breath and nothing else.
-end override
 
 override message going-no-exit-that-way
   There is no road that way.
-end override
 
 define phrase pan-talks, cycling
   Somewhere under the runners the ice groans, long and low, like a door in a
@@ -1125,24 +1061,20 @@ or
   The ice ticks, like a cooling stove.
 or
   Far off to the east something the size of a hill shifts its weight.
-end phrase
 
 define phrase harbour-dark while the Ostrey lamp is not lit
   Boats are frozen in at their moorings with snow to the gunwales. There is no
   smoke and no light.
-end phrase
 
 define phrase harbour-lit while the Ostrey lamp is lit
   The boats have shadows now. Yellow light comes down from the lamp house
   window, over the roofs and the snow and the ice, as far as the mouth of the
   Wind Gap.
-end phrase
 
 define phrase pan-ice
   White ice, flat as a table, and the wind going over it from right to left.
   The flags go by one at a time. Nothing here is different from what was here
   before.
-end phrase
 
 define phrases en-US
   dogs-hold-to-the-flags:
@@ -1450,4 +1382,3 @@ define phrases en-US
 
 before the game starts
   change the player to the driver
-end before

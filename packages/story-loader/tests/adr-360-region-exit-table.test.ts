@@ -42,7 +42,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const exitsOf = (b: BootedTurns, irId: string) =>
@@ -86,7 +85,6 @@ create the Maze
 
   after the player entering
     phrase maze-closes-in
-  end after
 
 create the Maze 64
   a room
@@ -111,11 +109,9 @@ create Alex
 
 define phrase maze-closes-in
   The passages close in around you.
-end phrase
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('ADR-360 AC-4 — a room that differs joins from its own block (REAL-PATH)', () => {

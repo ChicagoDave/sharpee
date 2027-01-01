@@ -25,7 +25,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const errorsOf = (source: string) => parse(source).diagnostics.filter((d) => d.severity === 'error');

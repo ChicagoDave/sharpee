@@ -29,7 +29,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -95,7 +94,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -103,22 +101,22 @@ describe('raise / lower mutation (ADR-264 D2)', () => {
   const errs = (src: string) => compile(src).diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
 
   it('accepts raising a declared story-global counter', () => {
-    expect(errs(withClause('  on every turn\n    raise madness by 5\n  end on'))).toEqual([]);
+    expect(errs(withClause('  on every turn\n    raise madness by 5'))).toEqual([]);
   });
 
   it('rejects raising an undeclared counter', () => {
-    expect(errs(withClause('  on every turn\n    raise ghost by 5\n  end on'))).toContain('analysis.unknown-counter');
+    expect(errs(withClause('  on every turn\n    raise ghost by 5'))).toContain('analysis.unknown-counter');
   });
 
   it('rejects a negative amount', () => {
-    expect(errs(withClause('  on every turn\n    raise madness by -5\n  end on'))).toContain('parse.counter-amount');
+    expect(errs(withClause('  on every turn\n    raise madness by -5'))).toContain('parse.counter-amount');
   });
 });
 
 describe('counter conditions — both spellings (ADR-264 D3)', () => {
   const errs = (src: string) => compile(src).diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
   const decls = 'define counter madness between 0 and 100';
-  const gate = (cmp: string) => withClause(`  on every turn\n    kill the player when madness ${cmp}\n  end on`, decls);
+  const gate = (cmp: string) => withClause(`  on every turn\n    kill the player when madness ${cmp}`, decls);
 
   it('accepts every word comparison', () => {
     for (const cmp of ['is at least 90', 'is more than 50', 'is at most 10', 'is less than 5', 'is 0']) {
@@ -160,8 +158,7 @@ describe('possessive counter reference — singular and plural owners (GH #305)'
     `  a person${plural ? ', plural' : ''}\n` +
     (counter ? '  counter suspicion starts 0 between 0 and 10\n' : '') +
     '  on every turn\n' +
-    `    raise the ${name}${plural ? "'" : "'s"} suspicion by 1\n` +
-    '  end on\n\n' +
+    `    raise the ${name}${plural ? "'" : "'s"} suspicion by 1\n\n` +
     `  The ${name}.\n`;
 
   it("accepts `the innkeeper's suspicion` on a singular owner", () => {
@@ -201,7 +198,6 @@ create the Camp
 
   on every turn while the player's arrows is at least 1
     lower the player's arrows by 1
-  end on
 
 create Alex
   a person
@@ -212,7 +208,6 @@ ${counterLine}
 ${secondPlayable}
 before the game starts
   change the player to Alex
-end before
 `;
 
   it('lowers a read and a mutation through the role to the counter, not a trait field', () => {
@@ -252,7 +247,7 @@ describe('set <tally> to <n> — the one absolute write (ADR-325 D4)', () => {
   };
 
   it('lowers a story-global tally to set-counter', () => {
-    const ir = lowered(withClause('  on every turn\n    set madness to 0\n  end on'));
+    const ir = lowered(withClause('  on every turn\n    set madness to 0'));
     expect(ir.story.onClauses[0].body[0]).toMatchObject({ kind: 'set-counter', counter: 'madness', owner: null, value: 0 });
   });
 
@@ -276,7 +271,6 @@ create the innkeeper
 
   on every turn
     set the innkeeper's suspicion to 2
-  end on
 
   Inn.
 
@@ -287,13 +281,11 @@ create Alex
 
   after going
     set the innkeeper's suspicion to 5
-  end after
 
   You.
 
 before the game starts
   change the player to Alex
-end before
 
 `;
     const ir = lowered(src);
@@ -302,17 +294,17 @@ end before
   });
 
   it('takes a number, not an expression', () => {
-    expect(errs(withClause('  on every turn\n    set madness to the player\n  end on'))).toContain('analysis.set-counter-value');
+    expect(errs(withClause('  on every turn\n    set madness to the player'))).toContain('analysis.set-counter-value');
   });
 
   it('a timer is still refused', () => {
-    expect(errs(withClause('  on every turn\n    set curfew to 3\n  end on', 'define timer curfew\nend timer'))).toContain('analysis.tally-verb-on-timer');
+    expect(errs(withClause('  on every turn\n    set curfew to 3', 'define timer curfew'))).toContain('analysis.tally-verb-on-timer');
   });
 
   it('takes the statement `when` suffix and rejects trailing words', () => {
-    const ir = lowered(withClause('  on every turn\n    set madness to 0 when madness is at least 8\n  end on'));
+    const ir = lowered(withClause('  on every turn\n    set madness to 0 when madness is at least 8'));
     expect(ir.story.onClauses[0].body[0]).toMatchObject({ kind: 'set-counter', value: 0 });
     expect((ir.story.onClauses[0].body[0] as { stmtWhen: unknown }).stmtWhen).not.toBeNull();
-    expect(errs(withClause('  on every turn\n    set madness to 0 madly\n  end on'))).toContain('parse.set-trailing');
+    expect(errs(withClause('  on every turn\n    set madness to 0 madly'))).toContain('parse.set-trailing');
   });
 });

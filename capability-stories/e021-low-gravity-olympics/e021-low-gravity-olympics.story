@@ -19,7 +19,6 @@ story
     raise load by 5 when the player has the steel slug
     raise load by 3 when the player has the brass slug
     raise load by 2 when the player has the lead slug
-  end on
 
   when final-call expires
     play sound starting-gun
@@ -29,7 +28,6 @@ story
     lose no-card when at-the-line and not the player has the start card
     lose left-the-track when at-the-line and the player has the start card and not ballast-right
     lose ran-without-you when not at-the-line
-  end when
 
 ## The load is every kilo of ballast you carry, on the belt or in your hands.
 ## It is counted afresh at the end of each turn. The lead slug is hollow, so it
@@ -64,7 +62,6 @@ define sequence the hour
   at turn 240
     lose fell-at-sixth when unprotested and at-the-line
     lose ran-without-you when unprotested and not at-the-line
-end sequence
 
 define timer final-call
   twenty
@@ -90,12 +87,10 @@ define timer final-call
   two
     "Hurdlers," say the loudspeakers, rather plainly now, "take your marks."
   one
-end timer
 
 define browser classes
   scoreboard
   stamp
-end classes
 
 ## The athletes' village.
 
@@ -122,7 +117,6 @@ create the Practice Pit aka pit
     phrase coach-signs when on-the-mark and Coach Adeyemi is waiting
     move the start card to the player when on-the-mark and Coach Adeyemi is waiting
     change Coach Adeyemi to satisfied when on-the-mark and Coach Adeyemi is waiting
-  end on
 
 create the white mark aka mark
   a thing, singular, scenery
@@ -187,17 +181,13 @@ create the ballast belt aka belt
 
   after the player wearing
     phrase belt-worn with total = load
-  end after
 
   after the player putting the scales
     phrase belt-on-scales
-  end after
 
 define trait slug
   after the player putting
     phrase scale-reading when it is in the scales
-  end after
-end trait
 
 ## Each slug tells the scales its own weight.
 
@@ -376,7 +366,6 @@ create the Gear Cage aka cage
 
   after the player entering
     phrase mags-nearly when Mags is wary
-  end after
 
 create the wire shelves aka shelves, tags
   a thing, plural of shelf, scenery
@@ -391,11 +380,9 @@ create the Track
 
   after the player entering
     play ambient crowd-murmur when client has sound
-  end after
 
   after the player leaving
     stop ambient when client has sound
-  end after
 
 create the Athletes' Tunnel aka tunnel
   a room
@@ -417,7 +404,6 @@ create the Start Line
 
   on the player listening
     phrase crowd-heard
-  end on
 
   Eight lanes of red track curve away under the dome, and the whole of Tycho Rise is sitting round them with flags and sandwiches. Your lane is the fourth. A gun waits on the starter's stand. The hurdles go away to the east, and the tunnel is west.
 
@@ -435,7 +421,6 @@ create the starting gun aka gun, starter's stand
 
   on the player taking
     refuse gun-not-yours
-  end on
 
 create the lanes aka lane, red track
   a thing, plural of lane, scenery
@@ -466,7 +451,6 @@ create the hurdle aka crossbar, feet
   on the player pushing
     phrase hurdle-rocks when the hurdle is loosened
     phrase hurdle-stands when the hurdle is bolted-down
-  end on
 
 create the loose bolt aka bolt, bolts, scratches
   a thing, singular, five-sided-head, needed
@@ -562,7 +546,6 @@ create the squeaky moon aka moon
 
   on the player pushing
     phrase moon-squeaks
-  end on
 
 create the paper flag
   a thing, singular
@@ -582,7 +565,6 @@ create the Fountain Terrace aka terrace
     move the player to the Concourse when laden
     phrase leapt-tram when not laden
     move the player to the Tram Roof when not laden
-  end on
 
 create the fountain aka water, ropes
   a thing, singular, scenery
@@ -620,7 +602,6 @@ create the Tram Roof
     move the player to the Concourse when laden
     phrase leapt-gantry when not laden
     move the player to the Lamp Gantry when not laden
-  end on
 
 create the parade aka parade float
   a thing, singular, scenery
@@ -642,7 +623,6 @@ create the Lamp Gantry aka gantry
     move the player to the Garden Terrace when not laden and vent-blowing
     phrase leapt-palm when not laden and not vent-blowing
     move the player to the Statue's Palm when not laden and not vent-blowing
-  end on
 
 create the lamps aka lamp, catwalk
   a thing, plural of lamp, scenery
@@ -669,7 +649,6 @@ define timer gusts for the air vent
     The air vent sighs and stops.
   still
   waiting
-end timer
 
 create the air vent aka vent, grille
   a thing, singular, scenery
@@ -685,7 +664,6 @@ create the air vent aka vent, grille
 
   when gusts expires
     restart gusts
-  end when
 
 create the Statue's Palm aka palm
   a room
@@ -740,7 +718,6 @@ create the white line aka line
 
   on the player entering
     phrase feet-on-the-line
-  end on
 
 create the Rules Library aka library
   a room
@@ -767,7 +744,6 @@ define topics for the rule book
   about "the evidence", "proof": phrase book-evidence
   about "respect", "manners": phrase book-respect
   about "the gun", "starting", "the final": phrase book-gun
-end topics
 
 create the Tower Stair aka stair
   a room
@@ -827,11 +803,8 @@ define trait needed
   after the player giving
     phrase handed-back when Tansy has it or Mags has it or Lio has it or Coach Adeyemi has it
     move it to the player when Tansy has it or Mags has it or Lio has it or Coach Adeyemi has it
-  end after
-end trait
 
 define trait five-sided-head
-end trait
 
 define trait bolt-turner
   data
@@ -842,8 +815,6 @@ define trait bolt-turner
     phrase socket-six when its socket is six-sided
     phrase socket-square when its socket is square
     change the loose bolt to matched when its socket is five-sided
-  end on
-end trait
 
 create the torque wrench aka wrench
   a thing, singular of wrenches, bolt-turner with socket six-sided
@@ -886,30 +857,25 @@ create Coach Adeyemi aka coach, adeyemi
     refuse when the player has the pocket tool: tool-lent
     move the pocket tool to the player
     phrase coach-lends
-  end on
 
   on the player asking_for the start card
     phrase coach-card-not-yet when Coach Adeyemi is waiting
     phrase coach-card-given when Coach Adeyemi is satisfied
-  end on
 
   on the player asking
     phrase coach-shrugs
-  end on
 
 define greetings for Coach Adeyemi
   first time:
     phrase coach-hello
   on return:
     phrase coach-hello-again
-end greetings
 
 define topics for Coach Adeyemi
   about "ballast", "the belt", "weight": phrase coach-ballast
   about "lio": phrase coach-lio
   about "mags": phrase coach-mags
   about "the hurdles", "hurdle", "bolt", "the bolts": phrase coach-bolt
-end topics
 
 define conversation the-proverb for Coach Adeyemi, passive
   about "the jump", "proverbs", "advice", "the fall"
@@ -921,14 +887,12 @@ define conversation the-proverb for Coach Adeyemi, passive
     phrase proverb-three
   conclusion:
     phrase proverb-four
-end conversation
 
 define manner for Coach Adeyemi
   when Coach Adeyemi is content:
     beat "She squares her clipboard."
     beat "She looks at the dent in the wall, and then, kindly, does not."
     beat "She taps her pencil on the board, twice."
-end manner
 
 ## Lio, who is much too friendly.
 
@@ -952,17 +916,14 @@ create Lio
     move the champion's key to the player
     phrase lio-lends when Lio is not stung
     phrase lio-lends-sorry when Lio is stung
-  end on
 
   on the player showing the loose bolt
     phrase lio-nervous when not the player has the champion's key
     phrase lio-confesses when the player has the champion's key
     change Lio to confessed when the player has the champion's key
-  end on
 
   on the player asking
     phrase lio-anything
-  end on
 
 define topics for Lio
   about "last night", "the night", "the hurdles", "hurdle":
@@ -977,7 +938,6 @@ define topics for Lio
   about "the posters", "poster", "winning": phrase lio-posters
   about "the key": phrase lio-key
   about "mags": phrase lio-mags
-end topics
 
 define conversation the-greeting for Lio, assertive
   opens when Lio is here
@@ -988,7 +948,6 @@ define conversation the-greeting for Lio, assertive
     phrase lio-relieved when Lio is forgiven
     phrase lio-wilts when Lio is stung
     phrase lio-carries-on when Lio is not forgiven and Lio is not stung
-end conversation
 
 define exchange hard-feelings for Lio
   answer "no", "none", "no hard feelings":
@@ -997,7 +956,6 @@ define exchange hard-feelings for Lio
   answer "yes", "some", "plenty":
     change Lio to stung
     phrase lio-hard-feelings
-end exchange
 
 ## Mags, who saw something.
 
@@ -1015,23 +973,19 @@ create Mags
   after the player giving the lucky washer
     change Mags to trusting
     phrase mags-washer
-  end after
 
   on the player giving the protest form
     refuse when Mags is wary: mags-wont-sign
     change the protest form to witnessed
     phrase mags-signs
     move the protest form to the player
-  end on
 
   on the player asking
     phrase mags-gear
-  end on
 
   goal tell-what-she-saw, high
     active when Mags is trusting
     say mags-saw to the player
-  end goal
 
 define topics for Mags
   about "last night", "the hurdles", "hurdle", "lio":
@@ -1040,22 +994,18 @@ define topics for Mags
   about "the washer", "the string": phrase mags-string
   about "the wrench": phrase mags-wrench
   about "the form", "form nine", "witness": phrase mags-form
-end topics
 
 define greetings for Mags
   first time:
     phrase mags-hello
   on return:
     phrase mags-hello-again
-end greetings
 
 define initiative for Mags
   on silence, when Mags is wary:
     phrase mags-almost
-end initiative
 
 define trait official
-end trait
 
 define condition gift-to-the-bench: Judge Prewitt has it and it is not an official
 
@@ -1085,25 +1035,20 @@ create Judge Prewitt aka prewitt, judge
     change the hurdle to bolted-down
     start final-call
     phrase protest-upheld
-  end on
 
   after the player giving
     phrase rule-gifts when any gift-to-the-bench
     each gift-to-the-bench
       move the match to the player
-    end each
-  end after
 
   on the player asking
     phrase prewitt-no-rule
-  end on
 
 define greetings for Judge Prewitt
   first time:
     phrase prewitt-hello
   on return:
     phrase prewitt-hello-again
-end greetings
 
 define topics for Judge Prewitt
   about "the sash", "dress": phrase prewitt-sash
@@ -1113,7 +1058,6 @@ define topics for Judge Prewitt
   about "respect", "manners": phrase prewitt-respect
   about "the gun", "final", "the race": phrase prewitt-gun
   about "a favour", "please", "mercy", "exception": phrase prewitt-favour
-end topics
 
 define action paying-respect
   grammar
@@ -1133,20 +1077,17 @@ create Tansy aka steward
 
   on the player asking
     phrase tansy-shrugs
-  end on
 
 define greetings for Tansy
   first time:
     phrase tansy-hello
   on return:
     phrase tansy-hello
-end greetings
 
 define topics for Tansy
   about "the tower", "the turnstile", "judge", "protest": phrase tansy-tower
   about "the tram", "roofs", "the terrace": phrase tansy-tram
   about "lio": phrase tansy-lio
-end topics
 
 extend action pushing
   grammar
@@ -1180,13 +1121,11 @@ or
   "Oh, it's you," says Mags. "Only I wondered whether, no. Never mind."
 or
   Mags takes a breath, holds it, and counts some straps instead.
-end phrase
 
 define phrase sank, cycling
   You jump. With all that ballast on you it is an Earth jump, and it goes as far as an Earth jump goes. You sink past the rail, slowly and with dignity, and settle on the Concourse. A small child applauds.
 or
   You jump, and the ballast votes against it. Down you go, upright, like a man in a lift. What you carry weighs the same in your hands as it does on your belt.
-end phrase
 
 define phrases en-US
   jump-no-belt:
@@ -1437,4 +1376,3 @@ create Robin Vale
 before the game starts
   change the player to Robin Vale
   start the air vent's gusts
-end before

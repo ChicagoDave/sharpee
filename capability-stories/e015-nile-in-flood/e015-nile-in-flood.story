@@ -7,13 +7,10 @@ story
   use expanses
   on every turn while standing and the player is in the Town and one chance in 9
     phrase town-noise
-  end on
   on every turn while standing and the player is in the Temple and one chance in 7
     phrase temple-chant
-  end on
   on every turn while Ipi is willing and not ipi-frightened and not Ipi is here
     move Ipi here
-  end on
   authors:
     The Sharpee Corpus
   description: The river has not risen. The priests say it has, and the tax depends on the number.
@@ -43,21 +40,16 @@ define trait gauge
         phrase unit-palms
       when fingers
         phrase unit-fingers
-    end select
     phrase want-two-more when it is unread and readings-wanted is 2
     phrase want-one-more when it is unread and readings-wanted is 1
     phrase readings-done when it is unread and readings-wanted is 0
     change it to taken
-  end on
-end trait
 
 ## Sitre's pole is hers. She lends the reading when she has decided about you.
 
 define trait lent
   on the player measuring
     refuse when Sitre is guarded: pole-not-yours
-  end on
-end trait
 
 define action measuring
   grammar
@@ -83,19 +75,14 @@ define trait cut-mark
         phrase comes-white
       when old
         phrase stays-dark
-    end select
-  end on
 
   on the player comparing
     refuse when it is grimed: too-dirty
     refuse when its age is old: chisel-too-narrow
     change it to matched
     phrase chisel-fits
-  end on
-end trait
 
 define trait blade
-end trait
 
 define action comparing
   grammar
@@ -125,8 +112,6 @@ define trait fillable
     refuse when the water jar is filled: jar-full-already
     change the water jar to filled
     phrase jar-fills
-  end on
-end trait
 
 define action filling
   grammar
@@ -145,8 +130,6 @@ define trait clay-sealed
     the player must have the gauge seal: no-seal
     change it to sealed
     phrase seal-pressed
-  end on
-end trait
 
 define condition sixteen-promised: Sehetep is promised and not Henu knows seed-price
 
@@ -184,21 +167,16 @@ define trait brittle-seal
     it must be sealed: nothing-to-unseal
     change it to loose
     phrase commission-opened
-  end on
-end trait
 
 ## The report wants a number before it wants a seal.
 
 define trait blank-form
   on the player sealing
     refuse when the papyrus's figure is 0: nothing-written
-  end on
 
   on the player unsealing
     the papyrus must be sealed: nothing-to-unseal
     phrase report-is-sealed
-  end on
-end trait
 
 define action unsealing
   grammar
@@ -213,27 +191,21 @@ define trait timid
   on the player threatening
     raise its fright by 1
     phrase ipi-freezes
-  end on
 
   on the player comforting
     refuse when Ipi's fright is 0: ipi-calm-enough
     lower its fright by 1
     phrase ipi-breathes
-  end on
-end trait
 
 define trait proud
   on the player insulting
     raise its chill by 1
     phrase sehetep-goes-cold
-  end on
 
   on the player making-amends
     refuse when Sehetep's chill is 0: no-offence-taken
     lower its chill by 1
     phrase sehetep-thaws
-  end on
-end trait
 
 define action threatening
   grammar
@@ -364,7 +336,6 @@ create the commission aka roll
     second time
       change the commission to loose
       phrase commission-opened
-  end on
 
   phrase detail while the commission is sealed:
     The seal is whole.
@@ -694,7 +665,6 @@ create the practice tablet aka tablet
   after the player examining
     phrase signs-learned when Henu is unlettered
     change Henu to numerate when Henu is unlettered
-  end after
 
 create the flood list aka list, floods
   a thing, singular, readable with text "Year by year, the height of the river."
@@ -709,7 +679,6 @@ define topics for the flood list
     phrase list-this-year
   about "sixteen", "good years", "the high years":
     phrase list-good-years
-end topics
 
 create the Priests' Workshop
   a room
@@ -746,7 +715,6 @@ create the star table aka stars, parapet, table
     phrase table-too-hard when Henu is unlettered
     phrase seasons-learned when Henu is numerate
     change Henu to sky-read when Henu is numerate
-  end after
 
 create the valley
   a thing, singular, scenery
@@ -765,7 +733,6 @@ create the Midstream
   landmarks
     the Ferry Landing: 1, 0
     the Far Bank: 1, 5
-  end landmarks
 
 create the ferry aka boat
   a vehicle, singular
@@ -788,7 +755,6 @@ create the sounding pole aka pole
 
   on the player taking
     refuse pole-is-working
-  end on
 
   phrase reading:
     Sitre drives the pole down to the old stone sill and draws it up wet. The wet part ends at three coils, three hoops and six strokes. That is three hundred and thirty-six.
@@ -816,7 +782,6 @@ define greetings for Sitre
   on return:
     phrase sitre-friend when Sitre is frank
     phrase sitre-stranger when Sitre is guarded
-end greetings
 
 define exchange her-question for Sitre
   answer "high", "yes", "it is high", "she is high", "sixteen":
@@ -827,7 +792,6 @@ define exchange her-question for Sitre
     change Sitre to frank
   on silence:
     phrase sitre-waits
-end exchange
 
 define topics for Sitre
   about "the river", "the flood", "the water", "the height", "the number":
@@ -845,7 +809,6 @@ define topics for Sitre
     change the commission to sealed when the commission is loose
   about "the old keeper", "my master":
     phrase sitre-old-keeper
-end topics
 
 create Nebet aka farmer
   a person, proper, generous
@@ -857,7 +820,6 @@ create Nebet aka farmer
 
   when Nebet moves
     phrase nebet-comes when Nebet is here
-  end when
 
   on every turn while not Nebet is here and one chance in 5
     select on Nebet's location
@@ -865,8 +827,6 @@ create Nebet aka farmer
         Nebet goes south
       when threshing-floor
         Nebet goes north
-    end select
-  end on
 
 define topics for Nebet
   about "the seed", "the seed grain", "the tax", "sixteen", "the grain", "the mark":
@@ -874,12 +834,10 @@ define topics for Nebet
     make Henu know seed-price, told
   about "the river", "the flood", "the canal", "the fields":
     phrase nebet-river
-end topics
 
 define greetings for Nebet
   first time: phrase nebet-first
   on return: phrase nebet-again
-end greetings
 
 create the River Land
   a region
@@ -964,7 +922,6 @@ create the boundary marker aka stone, marker
 define sequence the falling river
   at turn 60
     raise the stair's fall by 1
-end sequence
 
 ## The people of the town and the temple
 
@@ -982,12 +939,10 @@ create Khety aka scribe
   goal attend-the-hall, high
     active when withdrawn
     move to the Audience Hall
-  end goal
 
   on every turn while withdrawn and Khety is in the Audience Hall, once
     make Khety know the-confession, told, certain
     phrase khety-arrives
-  end on
 
   after the player showing the commission
     phrase khety-broken-seal when the commission is loose
@@ -996,18 +951,15 @@ create Khety aka scribe
     Khety gives the bolt-hook to the player when the commission is sealed and Khety is doubting
     change feeling toward Henu to trusts when the commission is sealed and Khety is doubting
     change Khety to trusting when the commission is sealed
-  end after
 
   on the player giving the papyrus
     the papyrus must be sealed: khety-wants-seal
     refuse when the papyrus's figure is 12 and not Khety knows the-confession: khety-other-number
     phrase khety-takes-it
-  end on
 
   after the player giving the papyrus
     win twelve-sent when the papyrus's figure is 12
     lose sixteen-sent when the papyrus's figure is 16
-  end after
 
 define manner for Khety
   when Khety is doubting:
@@ -1016,14 +968,12 @@ define manner for Khety
   when Khety is trusting:
     beat "He puts his brush down to answer you."
     beat "He inclines his head by the width of a finger."
-end manner
 
 define greetings for Khety
   first time: phrase khety-first
   on return:
     phrase khety-return-stiff when Khety is doubting
     phrase khety-return-warm when Khety is trusting
-end greetings
 
 define topics for Khety
   about "the seal", "the gauge seal", "my seal", "the hook", "the bolt-hook", "the seal room":
@@ -1034,7 +984,6 @@ define topics for Khety
     phrase khety-number when not Khety knows the-confession
   about "the tax", "the report":
     phrase khety-tax
-end topics
 
 create Ipi aka priest
   a person, proper, very remorseful, cowardly, timid
@@ -1058,34 +1007,27 @@ create Ipi aka priest
           Ipi goes south
         or
           Ipi goes north
-        end select
       when temple-forecourt
         Ipi goes north
-    end select
-  end on
 
   when Ipi moves
     phrase ipi-comes-in when Ipi is here and not Ipi is willing
     phrase ipi-keeps-up when Ipi is here and Ipi is willing
-  end when
 
   on every turn while standing and Ipi is here and one chance in 5
     phrase ipi-fidgets
-  end on
 
   after the player showing the bronze chisel
     phrase ipi-looks-away when Ipi is denying and the upper mark is not matched
     phrase ipi-breaks when Ipi is denying and the upper mark is matched
     phrase ipi-knows-it when Ipi is not denying
     change Ipi to shaken when Ipi is denying and the upper mark is matched
-  end after
 
   on every turn while Ipi is willing and Ipi is in the Audience Hall and the player is in the Audience Hall
     phrase ipi-confesses
     change Ipi to confessed
     change the story to withdrawn
     phrase sehetep-yields
-  end on
 
 define phrase ipi-fidgets, stopping
   Ipi rubs one thumb across the palm of his other hand.
@@ -1095,12 +1037,10 @@ or
   Ipi scrubs his hands with sand until the skin is red.
 or
   Ipi has rubbed the skin off one knuckle. He does not seem to know it.
-end phrase
 
 define greetings for Ipi
   first time: phrase ipi-first
   on return: phrase ipi-again
-end greetings
 
 define topics for Ipi
   about "the mark", "the upper mark", "the new mark", "the false mark", "sixteen", "the gauge", "the wall", "the chisel":
@@ -1116,7 +1056,6 @@ define topics for Ipi
     phrase ipi-will-come when Ipi is shaken and Henu knows seed-price and not ipi-frightened
     phrase ipi-ready when Ipi is willing and Henu knows seed-price and not ipi-frightened
     change Ipi to willing when Ipi is shaken and Henu knows seed-price and not ipi-frightened
-end topics
 
 create Sehetep aka nomarch, governor
   a person, proper, vain, proud
@@ -1132,7 +1071,6 @@ create Sehetep aka nomarch, governor
   influence favour, passive, room
     makes mood content
     phrase favour-warms on witnessed
-  end influence
 
   The nomarch of the district, in very white linen. He has the gift of looking at one person as though the rest had gone home.
 
@@ -1145,7 +1083,6 @@ define conversation the-request for Sehetep, assertive
     then asks write-sixteen
   conclusion:
     phrase sehetep-ends
-end conversation
 
 define exchange write-sixteen for Sehetep
   answer "yes", "sixteen", "i will", "agreed":
@@ -1156,7 +1093,6 @@ define exchange write-sixteen for Sehetep
     phrase sehetep-cool
   answer "later", "perhaps", "maybe", "i must measure":
     phrase sehetep-patient
-end exchange
 
 define topics for Sehetep
   about "the river", "the number", "the height", "twelve", "the mark", "sixteen", "the flood":
@@ -1166,7 +1102,6 @@ define topics for Sehetep
   about "the seal", "the seal room":
     phrase sehetep-silent when hall-is-cold
     phrase sehetep-seal when not hall-is-cold
-end topics
 
 define phrases en-US
   only-strokes:
@@ -1431,4 +1366,3 @@ define phrases en-US
 before the game starts
   change the player to Henu
   change the commission to sealed
-end before

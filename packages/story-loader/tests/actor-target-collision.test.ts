@@ -86,7 +86,6 @@ create the loaf
 
   on the player smelling
     phrase tasty
-  end on
 
 create the stone
   a thing, singular
@@ -103,19 +102,15 @@ create Alex
 
   on smelling
     phrase market-smell
-  end on
 
 define phrase tasty
   The food smells tasty!
-end phrase
 
 define phrase market-smell
   The market smells.
-end phrase
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('actor/target override collision resolves target-first (GH #340, REAL-PATH)', () => {

@@ -3,7 +3,6 @@
 
 define phrase shelf-smell
   the smell of glue
-end phrase
 
 create the dusty box
   a thing, singular
@@ -13,4 +12,3 @@ create the dusty box
 
   after the player examining
     phrase dusty-label
-  end after

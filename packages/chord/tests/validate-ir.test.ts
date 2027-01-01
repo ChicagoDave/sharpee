@@ -45,7 +45,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -245,7 +244,7 @@ create the oak door
 
   it('a thing that loses its place and is only changed and tested is a flag entity: a warning, which the loader does not refuse (analysis.flag-entity)', () => {
     const ir = compileClean(
-      BASE.replace('  starts in the Vault\n', '  starts in the Vault\n\n  after the player waiting\n    change the lever to thrown when the lever is upright\n  end after\n') +
+      BASE.replace('  starts in the Vault\n', '  starts in the Vault\n\n  after the player waiting\n    change the lever to thrown when the lever is upright\n') +
         `
 create the lever
   a thing, singular
@@ -296,7 +295,7 @@ create the lever
       BASE.replace('  story-version: 0.0.1\n', '  story-version: 0.0.1\n  states: calm, stormy\n').replace(
         '  a room\n\n  A vault.\n',
         '  a room\n  north is deadly while stormy: fall-death\n\n  A vault.\n',
-      ) + 'define phrase fall-death\n  You fall.\nend phrase\n';
+      ) + 'define phrase fall-death\n  You fall.\n';
     const result = compile(source);
     expect(result.ok).toBe(false);
     expect(codes(result.ir)).toEqual(['analysis.deadly-while-unsupported']);
@@ -308,19 +307,17 @@ create the lever
 
 const SCORING_SOURCE = BASE
   .replace('  story-version: 0.0.1\n', '  story-version: 0.0.1\n  use scoring\n    rank "Curious Visitor" at 0\n  score lamp worth 20\n')
-  .replace('create the Vault\n  a room\n', 'create the Vault\n  a room\n\n  after the player entering\n    award lamp\n  end after\n');
+  .replace('create the Vault\n  a room\n', 'create the Vault\n  a room\n\n  after the player entering\n    award lamp\n');
 
 const CHAPTERS_SOURCE = BASE
   .replace('  story-version: 0.0.1\n', '  story-version: 0.0.1\n  use chapters\n')
-  .replace('create the crate\n  a container, singular\n  in the Vault\n', 'create the crate\n  a container, singular\n  in the Vault\n\n  on the player taking during one\n    refuse no-time\n  end on\n') +
+  .replace('create the crate\n  a container, singular\n  in the Vault\n', 'create the crate\n  a container, singular\n  in the Vault\n\n  on the player taking during one\n    refuse no-time\n') +
   `define chapters
   one - Chapter I
     begins when the game starts
-end chapters
 
 define phrase no-time
   No time.
-end phrase
 `;
 
 const EXPANSES_SOURCE = BASE
@@ -336,7 +333,6 @@ const EXPANSES_SOURCE = BASE
 
   landmarks
     the Vault: 3, 3
-  end landmarks
 
 create the skiff
   a vehicle, singular of skiffs, openable
@@ -354,7 +350,6 @@ create the skiff
 
 define phrase no-north
   Nothing that way.
-end phrase
 `;
 
 const COMBAT_SOURCE = BASE
@@ -414,7 +409,7 @@ describe('validateIR holds every `use` gate (D4c: the gated constructs and words
     expect(messages(rogue)[0]).toContain('`Belt` writes `use sailing` vocabulary');
 
     const written = without(
-      compileClean(EXPANSES_SOURCE.replace('create the crate\n  a container, singular\n  in the Vault\n', "create the crate\n  a container, singular\n  in the Vault\n\n  on the player taking\n    set the Belt's wind to calm\n  end on\n")),
+      compileClean(EXPANSES_SOURCE.replace('create the crate\n  a container, singular\n  in the Vault\n', "create the crate\n  a container, singular\n  in the Vault\n\n  on the player taking\n    set the Belt's wind to calm\n")),
       'sailing',
     );
     const words = validateIR(written).filter((d) => d.message.startsWith('`set … wind`'));

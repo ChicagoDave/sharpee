@@ -73,7 +73,6 @@ public sealed class StoryBuildReportTests
 
     before the game starts
       change the player to Wren
-    end before
 
     """;
 

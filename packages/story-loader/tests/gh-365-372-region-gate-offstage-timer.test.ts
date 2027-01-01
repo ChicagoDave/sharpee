@@ -123,7 +123,6 @@ create the Inner
   on every turn while day
     change the story to night
     move Bobby to the Plaza
-  end on
 
 create the Street
   a room
@@ -153,7 +152,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('GH #365 — a region daemon does not mutate the world while the player is outside it', () => {
@@ -207,7 +205,6 @@ define timer overheard for the raid
     Row four.
   row-five
     Row five.
-end timer
 
 create the raid
   a thing, singular, proper
@@ -221,7 +218,6 @@ create the raid
   when overheard expires
     change the raid to aftermath
     phrase closet-door-opens
-  end when
 
 create the Closet
   a room
@@ -230,7 +226,6 @@ create the Closet
 
   after the player entering
     start the raid's overheard
-  end after
 
 create the Hall
   a room
@@ -246,7 +241,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 describe('GH #372 — a timer owned by a never-placed entity speaks from the player', () => {

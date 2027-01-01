@@ -118,7 +118,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -190,7 +189,6 @@ create the Lab
   after the player entering
     move the cat to the Annex when the cat is in the Lab
     move the cat to the Annex when the cat is in the Hall
-  end after
 
 create the Annex
   a room
@@ -204,7 +202,6 @@ create the Hall
 
   after the player entering
     move the cat to the Hall when the cat is in the Annex
-  end after
 
 create the cat
   a thing, singular
@@ -229,7 +226,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -289,7 +285,6 @@ create the Lab
 
   after the player entering
     remove the cat when the cat is here
-  end after
 
 create the Annex
   a room
@@ -314,7 +309,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -433,7 +427,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

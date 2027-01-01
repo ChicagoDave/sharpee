@@ -14,14 +14,12 @@ create Osei aka old man, stowaway
     active when Osei is trusting
     say osei-sets-off to the player
     move to the Galley
-  end goal
 
 define greetings for Osei
   first time:
     phrase osei-first
     then asks the-log
   on return: phrase osei-again
-end greetings
 
 ## If you will not raise the matter, he will.
 
@@ -29,7 +27,6 @@ define initiative for Osei
   on silence, when Osei is found:
     phrase osei-asks-again
     then asks the-log
-end initiative
 
 define exchange the-log for Osei, assertive
   answer "no", "never", "I will not":
@@ -39,7 +36,6 @@ define exchange the-log for Osei, assertive
     phrase osei-nods
   on leaving:
     phrase osei-calls-after
-end exchange
 
 define topics for Osei
   about "the log", "the report", "reporting", "reporting him", "trust":
@@ -63,7 +59,6 @@ define topics for Osei
   about "nell", "the hum", "bay nine": phrase osei-nell
   about "the boats", "paper boats": phrase osei-boats
   about "himself", "osei", "stowing away": phrase osei-himself
-end topics
 
 define conversation the-weight for Osei, passive, high
   opens when Osei's weight is at least 2 and Osei is trusting
@@ -72,13 +67,11 @@ define conversation the-weight for Osei, passive, high
   conclusion:
     change Osei to confessed
     phrase osei-confesses
-end conversation
 
 define manner for Osei
   when Osei is found:
     beat "He squares the corner of a book against the edge of the shelf."
     beat "He looks at the door, and then at the floor."
-end manner
 
 define phrases en-US
   osei-first:

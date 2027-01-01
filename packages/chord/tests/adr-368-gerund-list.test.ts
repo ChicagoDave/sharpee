@@ -74,7 +74,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 ${PHRASES}`;
 
@@ -105,7 +104,7 @@ function withoutSpans(value: unknown): unknown {
   return value;
 }
 
-const REFUSE = '    refuse nope\n  end on\n';
+const REFUSE = '    refuse nope\n';
 
 describe('AC-1 — a listed head is one clause per gerund, in order, otherwise identical', () => {
   it('`on the player taking, touching, pushing` compiles to three clauses', () => {
@@ -135,12 +134,12 @@ describe('AC-1 — a listed head is one clause per gerund, in order, otherwise i
 
 describe('AC-2 — the list rides every head form', () => {
   it('`after` heads', () => {
-    const list = clausesOf(ok({ sword: '  after the player taking, dropping\n    phrase note\n  end after\n' }), 'sword');
+    const list = clausesOf(ok({ sword: '  after the player taking, dropping\n    phrase note\n' }), 'sword');
     expect(list.map((c) => [c.clauseKind, c.action])).toEqual([['after', 'taking'], ['after', 'dropping']]);
   });
 
   it('a bare own-block head in a person\'s block, with `while` and `, once`', () => {
-    const list = clausesOf(ok({ jack: `  on taking, dropping while the Hall is quiet, once\n    phrase morning\n  end on\n` }), 'jack');
+    const list = clausesOf(ok({ jack: `  on taking, dropping while the Hall is quiet, once\n    phrase morning\n` }), 'jack');
     expect(list.map((c) => c.action)).toEqual(['taking', 'dropping']);
     for (const c of list) {
       expect(c).toMatchObject({ binding: 'self', actor: null, once: true });
@@ -155,21 +154,21 @@ describe('AC-2 — the list rides every head form', () => {
     const top =
       'define action petting\n  grammar\n    pet the animal\n  otherwise refuse nope\n\n' +
       'define action grooming\n  grammar\n    groom the animal\n  otherwise refuse nope\n\n' +
-      `define trait handled\n  on the player petting, grooming anything as the animal\n${REFUSE}end trait\n`;
+      `define trait handled\n  on the player petting, grooming anything as the animal\n${REFUSE}`;
     const list = traitClausesOf(ok({ top, sword: '  handled\n' }), 'handled');
     expect(list.map((c) => c.action)).toEqual(['petting', 'grooming']);
     for (const c of list) expect(c).toMatchObject({ binding: 'role', role: 'animal' });
   });
 
   it('a trait-ordering modifier after the list applies to every clause', () => {
-    const top = 'define trait careful\n  on the player taking\n    phrase note\n  end on\nend trait\n';
+    const top = 'define trait careful\n  on the player taking\n    phrase note\n';
     const list = clausesOf(ok({ top, sword: `  on the player taking, touching, before careful\n${REFUSE}` }), 'sword');
     expect(list.map((c) => c.action)).toEqual(['taking', 'touching']);
     for (const c of list) expect(c.ordering).toEqual({ relation: 'before', trait: 'careful' });
   });
 
   it('`during <chapter>` after a list is the chapter condition on every clause', () => {
-    const top = 'define chapters\n  opening - Chapter I\n    begins when the game starts\nend chapters\n';
+    const top = 'define chapters\n  opening - Chapter I\n    begins when the game starts\n';
     const header = 'use chapters\n';
     const src = world({ top, sword: `  on the player taking, touching during opening\n${REFUSE}` }).replace('story-version: 0.0.1\n', `story-version: 0.0.1\n  ${header}`);
     const r = compile(src);
@@ -202,13 +201,13 @@ describe('AC-3 — what is not a list', () => {
   });
 
   it('`on every turn, taking` stays `parse.on-modifier`', () => {
-    const c = codes({ sword: '  on every turn, taking\n    phrase note\n  end on\n' });
+    const c = codes({ sword: '  on every turn, taking\n    phrase note\n' });
     expect(c).toContain('parse.on-modifier');
     expect(c).not.toContain('parse.head-gerund');
   });
 
   it('`, once` and `, before <trait>` after a single gerund still parse as modifiers', () => {
-    const top = 'define trait careful\n  on the player taking\n    phrase note\n  end on\nend trait\n';
+    const top = 'define trait careful\n  on the player taking\n    phrase note\n';
     const list = clausesOf(ok({ top, sword: `  on the player taking, once, before careful\n${REFUSE}` }), 'sword');
     expect(list).toHaveLength(1);
     expect(list[0]).toMatchObject({ action: 'taking', once: true, ordering: { relation: 'before', trait: 'careful' } });
@@ -251,7 +250,7 @@ describe('AC-7 — a list may mix a standard action and a dispatch verb', () => 
   // The lists are written in a trait the sword composes: a story action runs
   // a trait's `on` clauses, never a thing's own (analysis.story-action-on-clause).
   const top = 'define action petting\n  grammar\n    pet the animal\n  the animal must be reachable\n  refuse without animal: nope\n  otherwise refuse nope\n\n';
-  const handled = (clause: string) => ({ top: `${top}define trait handled\n${clause}end trait\n`, sword: '  handled\n' });
+  const handled = (clause: string) => ({ top: `${top}define trait handled\n${clause}`, sword: '  handled\n' });
 
   it('routes each expanded clause by its own action', () => {
     const list = traitClausesOf(ok(handled(`  on the player taking, petting\n${REFUSE}`)), 'handled');
@@ -259,7 +258,7 @@ describe('AC-7 — a list may mix a standard action and a dispatch verb', () => 
   });
 
   it('a body naming the dispatch verb\'s slot is an error on the standard-action clause only', () => {
-    const body = '    move the animal to the Hall\n  end on\n';
+    const body = '    move the animal to the Hall\n';
     const alone = errors(handled(`  on the player petting\n${body}`));
     expect(alone).toEqual([]);
     const mixed = errors(handled(`  on the player taking, petting\n${body}`));
@@ -270,7 +269,7 @@ describe('AC-7 — a list may mix a standard action and a dispatch verb', () => 
 
 describe('AC-8 (chord half) — both region crossings on one head', () => {
   it('`after the player entering, leaving` on a region is two event clauses', () => {
-    const list = clausesOf(ok({ grounds: '  after the player entering, leaving\n    phrase note\n  end after\n' }), 'grounds');
+    const list = clausesOf(ok({ grounds: '  after the player entering, leaving\n    phrase note\n' }), 'grounds');
     expect(list.map((c) => c.action)).toEqual(['entering', 'leaving']);
   });
 });
@@ -284,8 +283,10 @@ const REPO = resolve(__dirname, '..', '..', '..');
 const CORPUS = [
   'branch-stories/fernhill/fernhill.story',
   'branch-stories/ides-of-march/ides-of-march.story',
-  'branch-stories/secret-letter/secret-letter.story',
   'branch-stories/upps/upps.story',
+  'capability-stories/e028-last-tram-to-elm-street/e028-last-tram-to-elm-street.story',
+  'capability-stories/e030-signal-box-at-crewhurst/e030-signal-box-at-crewhurst.story',
+  'capability-stories/e072-ghost-of-the-galleon/e072-ghost-of-the-galleon.story',
   'stories/cloak-of-darkness/cloak.story',
   'stories/counter-demo/counter-demo.story',
   'stories/friendly-zoo/zoo.story',
@@ -310,7 +311,7 @@ interface Clause {
   body: string;
 }
 
-/** Read the clause starting at `i`, or null when the line is not a head or the clause does not close. */
+/** Read the clause starting at `i`, or null when the line is not a head or has nothing under it. */
 function readClause(lines: string[], i: number): Clause | null {
   const m = HEAD.exec(lines[i]);
   if (!m) return null;
@@ -319,14 +320,13 @@ function readClause(lines: string[], i: number): Clause | null {
   const words = head.split(/\s+/);
   const gerund = words[words.length - 1];
   const actor = words.slice(0, -1).join(' ');
-  for (let j = i + 1; j < lines.length; j++) {
-    const line = lines[j];
-    if (line === `${indent}end ${kind}`) {
-      return { start: i, end: j, indent, kind, actor, gerund, tail, body: lines.slice(i + 1, j).join('\n') };
-    }
-    if (line !== '' && !line.startsWith(indent) && !line.startsWith('##')) return null;
+  // The clause ends where its indent does: its last line is the last one deeper than its head.
+  let end = i;
+  for (let j = i + 1; j < lines.length && (lines[j] === '' || lines[j].startsWith(`${indent} `)); j++) {
+    if (lines[j] !== '') end = j;
   }
-  return null;
+  if (end === i) return null;
+  return { start: i, end, indent, kind, actor, gerund, tail, body: lines.slice(i + 1, end + 1).join('\n') };
 }
 
 /** Fold every run of adjacent clauses that differ only by gerund onto one head. Returns the text and the number of heads folded. */

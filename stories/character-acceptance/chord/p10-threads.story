@@ -40,7 +40,6 @@ create the Archive
   after the player entering while quiet-day
     phrase night-passes
     change the story to next-day
-  end after
 
 create Alex
   a person
@@ -61,7 +60,6 @@ define topics for the Prompter
   about "the ledger":
     phrase ledger-after when the-shortfall is concluded
     phrase ledger-line
-end topics
 
 define conversation the-shortfall for the Prompter
   about "the shortfall"
@@ -79,48 +77,36 @@ define conversation the-shortfall for the Prompter
     phrase resuming-line
   conclusion:
     phrase conclusion-line
-end conversation
 
 define phrase ledger-line
   "The ledger keeps its own counsel."
-end phrase
 
 define phrase ledger-after
   "Now that you know the whole of it, read the ledger yourself."
-end phrase
 
 define phrase beat-one
   "It began with a missing shilling."
-end phrase
 
 define phrase beat-two
   "Then a missing pound, and nobody blinked."
-end phrase
 
 define phrase beat-three
   "By Michaelmas the drawer was bare."
-end phrase
 
 define phrase beat-four
   "And the master's seal was on every receipt."
-end phrase
 
 define phrase parting-line
   "Hold that thought."
-end phrase
 
 define phrase resuming-line
   "As I was saying about the shortfall."
-end phrase
 
 define phrase conclusion-line
   "So now you know where the money went."
-end phrase
 
 define phrase night-passes
   "The lamps burn down; morning finds you among the shelves."
-end phrase
 
 before the game starts
   change the player to Alex
-end before

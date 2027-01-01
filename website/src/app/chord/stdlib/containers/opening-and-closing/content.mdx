@@ -40,7 +40,6 @@ create the biscuit tin aka tin
 
   on the player closing
     refuse tin-warped
-  end on
 
   phrase tin-warped:
     The lid is warped; it will not seat again.
@@ -64,11 +63,9 @@ create Alex
 
 override message closing-closed
   You swing it shut.
-end override
 
 before the game starts
   change the player to Alex
-end before
 ```
 
 The player sees:

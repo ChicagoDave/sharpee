@@ -22,10 +22,10 @@ import { putToActors } from './helpers/perceive';
 
 const SOURCE =
   'story\n  title: T\n  authors:\n    N\n  id: char-phase5\n  story-version: 0.0.1\n\n' +
-  'define fact the killer\n  the Duke, nobody\nend fact\n\n' +
+  'define fact the killer\n  the Duke, nobody\n\n' +
   'create the Parlor\n  a room\n\n  A parlor.\n\n' +
   'create the Cellar\n  a room\n\n  A cellar.\n\n' +
-  'create Alex\n  a person\n  playable\n  in the Parlor\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\nend before\n\n' +
+  'create Alex\n  a person\n  playable\n  in the Parlor\n\n  Me.\n\nbefore the game starts\n  change the player to Alex\n\n' +
   'create the Duke\n  a person\n  in the Parlor\n\n  Him.\n\n' +
   'create the Maid\n' +
   '  a person\n' +
@@ -40,7 +40,6 @@ const SOURCE =
   '    active when the Maid knows the secret\n' +
   '    wait for the Duke is in the Cellar\n' +
   '    wait for the player is in the Cellar\n' +
-  '  end goal\n' +
   '\n' +
   '  Her.\n';
 

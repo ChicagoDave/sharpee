@@ -106,7 +106,7 @@ describe('sharpee claim — the lock (D2, D4, D5) and the rerun (AC-1, AC-5)', (
     expect(first.stdout).toContain('Pinned "the player is in the Landing" on card card0003.');
 
     const fragment = readFileSync(path.join(dir, FRAGMENT), 'utf8');
-    expect(fragment).toContain('\nclaims\n  claim the player is in the Landing\n    the player is in the Landing\n    needs rooms: the Hall, the Landing\n    needs verbs: read\nend claims\n');
+    expect(fragment).toContain('\nclaims\n  claim the player is in the Landing\n    the player is in the Landing\n    needs rooms: the Hall, the Landing\n    needs verbs: read\n');
     const manifest = JSON.parse(readFileSync(path.join(dir, 'claims-tier.tests', 'manifest.json'), 'utf8'));
     expect(manifest).toEqual({ claims: FRAGMENT, seed: 7, story: 'claims-tier', version: 3 });
     const segment = JSON.parse(readFileSync(path.join(dir, 'claims-tier.tests', 'mainline.json'), 'utf8'));
@@ -117,8 +117,8 @@ describe('sharpee claim — the lock (D2, D4, D5) and the rerun (AC-1, AC-5)', (
     expect(second.code).toBe(0);
     expect(second.stdout).toContain(`Written: appended to ${path.relative(process.cwd(), path.join(dir, FRAGMENT))}`);
     const appended = readFileSync(path.join(dir, FRAGMENT), 'utf8');
-    expect(appended.startsWith(fragment.slice(0, fragment.indexOf('end claims')))).toBe(true);
-    expect(appended).toContain('\n\n  claim the note gets read\n    the note is read\n    needs rooms: the Hall\n    needs things: the note\n    needs verbs: read\nend claims\n');
+    expect(appended.startsWith(fragment)).toBe(true);
+    expect(appended).toContain('\n\n  claim the note gets read\n    the note is read\n    needs rooms: the Hall\n    needs things: the note\n    needs verbs: read\n');
     expect(JSON.parse(readFileSync(path.join(dir, 'claims-tier.tests', 'mainline.json'), 'utf8')).cards[1].locks).toEqual(['the note gets read']);
 
     // The rerun: the tree is canonical, both claims are held by the line, no walk runs, exit 0.

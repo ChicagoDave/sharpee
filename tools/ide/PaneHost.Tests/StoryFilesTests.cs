@@ -234,7 +234,7 @@ public sealed class StoryFilesTests : IDisposable
             await window.EditCheckSettledAsync();
 
             window.Editor.Document.Insert(window.Editor.Document.TextLength,
-                "\ndefine phrase brand-new\n  Fresh.\nend phrase\n");
+                "\ndefine phrase brand-new\n  Fresh.\n");
             await window.EditCheckSettledAsync();
 
             Assert.Contains(window.PillsInEditor, pill => pill.Site.Shows.Any(row => row.Key == "brand-new"));

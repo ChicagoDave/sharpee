@@ -19,7 +19,6 @@ const HEADER = `story
 const story = (body: string) => `${HEADER}
 before the game starts
   change the player to Pilot
-end before
 
 create the Cockpit
   a room
@@ -62,7 +61,6 @@ describe('flammable (ADR-371 D2)', () => {
 
   on the player burning
     remove the letter
-  end on
 `))).toEqual([]);
   });
 
@@ -81,7 +79,6 @@ create the letter
 
   on the player burning
     remove the letter
-  end on
 `));
     const letter = compiled.entities.find((e) => e.id === 'letter')!;
     const flammable = letter.traits.find((t) => t.name === 'flammable')!;
@@ -137,19 +134,15 @@ ${clauses}`);
   it('compiles on a setting head to a clause carrying valueTail', () => {
     const compiled = ir(dial(`  on the player setting to high
     refuse too-hot
-  end on
 
   after the player setting
     phrase clicks
-  end after
 
 define phrase too-hot
   Too hot.
-end phrase
 
 define phrase clicks
   Click.
-end phrase
 `));
     const clauses = compiled.entities.find((e) => e.id === 'dial')!.onClauses;
     expect(clauses).toHaveLength(2);
@@ -160,33 +153,27 @@ end phrase
   it('refuses a word that is not one of the states', () => {
     expect(codes(dial(`  on the player setting to mars
     refuse no
-  end on
 
 define phrase no
   No.
-end phrase
 `))).toContain('analysis.setting-tail-unknown');
   });
 
   it('refuses the tail on any other gerund', () => {
     expect(codes(dial(`  on the player taking to high
     refuse no
-  end on
 
 define phrase no
   No.
-end phrase
 `))).toContain('analysis.head-value-tail');
   });
 
   it('refuses a tail with no value', () => {
     expect(codes(dial(`  on the player setting to
     refuse no
-  end on
 
 define phrase no
   No.
-end phrase
 `))).toContain('parse.head-value-tail');
   });
 });

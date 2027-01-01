@@ -6,10 +6,8 @@ story
   states: searching, gathered
   on every turn while the player is in the Canal and one chance in 9
     phrase canal-fog
-  end on
   on every turn while the player is in the Yard Side and one chance in 9
     phrase yard-fog
-  end on
   authors:
     The Elegance Corpus
   description: A drowned lock keeper, a locked door, and what everybody remembers.
@@ -36,7 +34,6 @@ define condition heard-witness: it is a witness and it is heard
 
 define trait witness
   states: waiting, heard
-end trait
 
 define action reviewing
   grammar
@@ -45,10 +42,8 @@ define action reviewing
   phrase notes-head
   each heard-witness
     phrase notes-heard with person = the match
-  end each
   each waiting-witness
     phrase notes-waiting with person = the match
-  end each
   phrase notes-coat when the yellow oilskin is disowned
   phrase notes-door when the coal shed key is proven
   phrase notes-boy when Jory is calm
@@ -78,8 +73,6 @@ define trait passage-card
     move it to the second peg when any on-first and no on-second
     move it to the first peg when no on-first
     phrase card-hung
-  end after
-end trait
 
 define machine the-verdict
   starts reading
@@ -94,15 +87,12 @@ define machine the-verdict
       phrase muddle-pump when the supper card is in the first peg and the pump card is not in the second peg
       phrase muddle-tray when the supper card is in the first peg and the pump card is in the second peg and the tray card is not in the third peg
       phrase muddle-yard when the supper card is in the first peg and the pump card is in the second peg and the tray card is in the third peg
-    end on
     when board-gap: reading
 
   state settled, terminal
     on enter
       change the passage board to settled
       phrase alibi-broken
-    end on
-end machine
 
 create the supper card
   a thing, singular, passage-card
@@ -138,13 +128,10 @@ define trait soundable
     change the story to gathered
     each absent-guest
       move the match to the Dining Room
-    end each
     move Jory to the Dining Room when Jory is calm
     phrase gong-sounds
     phrase gong-jory when Jory is calm
     phrase gong-no-jory when Jory is not calm
-  end on
-end trait
 
 define action sounding
   grammar
@@ -162,16 +149,12 @@ define trait blameless
   on the player accusing
     the story must be gathered: not-gathered
     lose wrong-launch
-  end on
-end trait
 
 define trait culprit
   on the player accusing
     the story must be gathered: not-gathered
     win the-fog-lifts when case-complete
     phrase amory-unpicks when not case-complete
-  end on
-end trait
 
 ## ---- Hester ----
 
@@ -189,16 +172,13 @@ create Hester Vane aka hester, mrs vane, widow
     change mood to grieving
     change the wedding photograph to shared
     phrase hester-grieves
-  end on
 
   on the player asking
     phrase hester-did-not-see
-  end on
 
 define greetings for Hester Vane
   first time: phrase hester-greets
   on return: phrase hester-nods
-end greetings
 
 define topics for Hester Vane
   about "the evening", "tonight", "dinner", "supper":
@@ -213,7 +193,6 @@ define topics for Hester Vane
     phrase hester-edmund when the wedding photograph is not shared
     phrase hester-edmund-soft when the wedding photograph is shared
   about "dr amory", "amory", "the doctor", "lyle amory": phrase hester-doctor
-end topics
 
 create the wash house key
   a thing, singular
@@ -238,15 +217,12 @@ create Dr Amory aka amory, doctor, lyle, lyle amory
     active when searching and Dr Amory is here
     say amory-on-himself to the player
     say amory-on-patients to the player
-  end goal
 
   on the player asking
     phrase amory-changes-subject
-  end on
 
   on the player showing the cachou tin
     phrase amory-tin
-  end on
 
 define topics for Dr Amory
   about "the evening", "tonight", "dinner", "supper":
@@ -261,12 +237,10 @@ define topics for Dr Amory
       phrase amory-edmund-slips
     third time
       phrase amory-changes-subject
-end topics
 
 define initiative for Dr Amory
   on silence:
     phrase amory-fills-silence
-end initiative
 
 ## ---- Nan ----
 
@@ -281,19 +255,15 @@ create Nan Tockett aka nan, maid
 
   on the player asking
     phrase nan-did-not-see
-  end on
 
   on the player showing the cachou tin
     phrase nan-tin
-  end on
 
   on every turn while Nan Tockett can see Jory
     move the last sighting to Jory's location
-  end on
 
   when Nan Tockett moves while Nan Tockett is here
     phrase nan-passes
-  end when
 
   on every turn while searching
     select cycling
@@ -330,8 +300,6 @@ create Nan Tockett aka nan, maid
       Nan Tockett goes west
     or
       Nan Tockett goes south
-    end select
-  end on
 
 define topics for Nan Tockett
   about "the evening", "tonight", "dinner", "supper":
@@ -344,7 +312,6 @@ define topics for Nan Tockett
   about "jory", "the boy", "the lad", "the lock boy":
     phrase nan-saw-jory with place = the last sighting's location when Nan Tockett has seen Jory
     phrase nan-no-jory when not Nan Tockett has seen Jory
-end topics
 
 ## ---- Captain Rook ----
 
@@ -360,19 +327,16 @@ create Captain Rook aka rook, captain
 
   on the player asking
     phrase rook-did-not-see
-  end on
 
   on the player showing the yellow oilskin
     phrase rook-coat when the yellow oilskin is not disowned
     phrase rook-coat-now when the yellow oilskin is disowned
-  end on
 
   on the player showing the wedding photograph
     phrase rook-photo-alone when not Captain Rook has seen the yellow oilskin
     phrase rook-corrected when Captain Rook has seen the yellow oilskin
     change the yellow oilskin to disowned when Captain Rook has seen the yellow oilskin
     change feeling toward the pilot to trusts when the yellow oilskin is disowned
-  end on
 
 define topics for Captain Rook
   about "the evening", "tonight", "dinner", "supper":
@@ -388,7 +352,6 @@ define topics for Captain Rook
   about "dr amory", "amory", "the doctor", "lyle amory":
     phrase rook-doctor when not Captain Rook feels trusts toward the pilot
     phrase rook-doctor-free when Captain Rook feels trusts toward the pilot
-end topics
 
 ## ---- Jory ----
 
@@ -407,8 +370,6 @@ define trait skittish
     phrase jory-calms when it is warmed
     change it to calm when it is warmed
     change it to heartened when it is frightened
-  end on
-end trait
 
 define action reassuring
   grammar
@@ -433,9 +394,7 @@ create Jory aka boy, lad, lock boy
       move Jory to the Boathouse when Jory is not calm
     or
       move Jory to the Stable when Jory is not calm
-    end select
     phrase jory-said-it when Jory is calm
-  end on
 
   on the player giving the tin mug
     the tin mug must be filled: jory-empty-mug
@@ -444,12 +403,10 @@ create Jory aka boy, lad, lock boy
     phrase jory-calms when Jory is heartened
     change Jory to calm when Jory is heartened
     change Jory to warmed when Jory is frightened
-  end on
 
   goal tell-it, critical
     active when Jory is calm
     say jory-tells to the player
-  end goal
 
 ## ---- Cocoa ----
 
@@ -460,8 +417,6 @@ define trait fillable
     change it to filled
     set the tin mug's heat to 16
     phrase mug-filled
-  end on
-end trait
 
 define action filling
   grammar
@@ -483,12 +438,10 @@ create the pilot
 
 before the game starts
   change the player to the pilot
-end before
 
 override message going-too-dark
   It is black in there, and full of things to fall over. {You} {need} a
   light.
-end override
 
 define phrases en-US
   fog-turns-you:

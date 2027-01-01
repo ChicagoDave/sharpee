@@ -38,15 +38,12 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase turned-back
   Turned back.
-end phrase
 
 define phrase shut
   Shut.
-end phrase
 `;
 }
 

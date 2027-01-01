@@ -73,7 +73,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -159,7 +158,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the front door
   a door, singular, lockable
@@ -414,7 +412,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
   /** Read one entity out of the fixture, failing loudly if it drifted. */

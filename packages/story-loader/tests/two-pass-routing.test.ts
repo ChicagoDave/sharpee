@@ -76,8 +76,6 @@ create the tablet
       raise tablet-beta by 1
       phrase beta
         Beta.
-    end select
-  end on
 
 create the dial
   a thing, singular, scenery, readable
@@ -97,8 +95,6 @@ create the dial
         raise dial-beta by 1
         phrase beta
           Beta.
-    end select
-  end on
 
 create the trap
   a thing, singular, scenery, readable
@@ -111,7 +107,6 @@ create the trap
     phrase warning when the trap is armed
       The trap is armed.
     change the trap to spent
-  end on
 
 create the kettle
   a thing, singular, scenery, readable
@@ -124,7 +119,6 @@ create the kettle
     change the kettle to softened when the kettle is wary
     phrase softened-note when the kettle is softened
       Something in her eases.
-  end on
 
 create the ledger
   a thing, singular, scenery, readable
@@ -141,7 +135,6 @@ create the ledger
       raise ledger-beta by 1
       phrase beta
         Beta.
-  end on
 
 create the bin
   a container, singular
@@ -161,8 +154,6 @@ create the shelf
       move the match to the Vault
       phrase counted
         Counted.
-    end each
-  end on
 
 create Alex
   a person
@@ -173,7 +164,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 

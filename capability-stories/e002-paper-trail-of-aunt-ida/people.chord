@@ -4,16 +4,12 @@
 define trait well-brought-up
   on the player giving
     refuse not-for-me
-  end on
-end trait
 
 ## Waking somebody up.
 
 define trait rousable
   on the player rousing
     phrase you-touch-a-sleeve
-  end on
-end trait
 
 define action rousing
   grammar
@@ -31,7 +27,6 @@ define pronouns thon
   possessive thons
   possessive-pronoun thons
   reflexive thonself
-end pronouns
 
 create Mr Tansley aka Tansley, solicitor
   a person, proper, well-brought-up
@@ -64,32 +59,26 @@ create Cousin Bertram aka Bertram, cousin
     active when Cousin Bertram is digging
     move to the Boathouse
     act bertram-digs
-  end goal
 
   goal come-home, high
     active when Cousin Bertram is returning
     move to the Parlour
     act bertram-back
-  end goal
 
   on every turn while Cousin Bertram is digging
     raise Cousin Bertram's spadework by 1
     change Cousin Bertram to returning when Cousin Bertram's spadework is at least 14
-  end on
 
   on every turn while Cousin Bertram is returning and Cousin Bertram is in the Parlour
     change Cousin Bertram to boasting
     set Cousin Bertram's spadework to 0
-  end on
 
   on the player showing the red card
     phrase bertram-caught
-  end on
 
   on the player showing the receipts
     change the receipts to admitted
     phrase bertram-owns-up
-  end on
 
 create Great-Uncle Silas aka Silas, uncle, great uncle
   a person, proper, rousable
@@ -112,23 +101,19 @@ create Great-Uncle Silas aka Silas, uncle, great uncle
 
   on the player asking, telling, talking while Great-Uncle Silas is napping
     refuse silas-snores
-  end on
 
   on the player showing
     refuse when Great-Uncle Silas is napping: silas-snores
     phrase silas-very-nice
-  end on
 
   after the player rousing
     phrase silas-wakes when Great-Uncle Silas is napping
     phrase silas-was-awake when Great-Uncle Silas is awake
     change Great-Uncle Silas to awake
     restart drowse
-  end after
 
   on every turn
     raise Great-Uncle Silas's dinnerless by 1
-  end on
 
   when drowse expires
     select on Great-Uncle Silas's state
@@ -138,9 +123,7 @@ create Great-Uncle Silas aka Silas, uncle, great uncle
       when napping
         change Great-Uncle Silas to awake
         phrase silas-stirs
-    end select
     restart drowse
-  end when
 
 define timer drowse for Great-Uncle Silas
   settling
@@ -149,7 +132,6 @@ define timer drowse for Great-Uncle Silas
   sinking
   sagging
   snuffling
-end timer
 
 create Lottie
   a person, proper, curious, honest, well-brought-up
@@ -169,13 +151,10 @@ create Lottie
       move Lottie to the Attic
     or
       move Lottie to the Nursery
-    end select
     phrase lottie-appears when Lottie is here
-  end on
 
   on the player showing the white card
     phrase lottie-reads-card
-  end on
 
 create Mrs Pell aka Pell, cook
   a person, proper, loyal, stubborn, well-brought-up
@@ -193,7 +172,6 @@ create Mrs Pell aka Pell, cook
   goal back-to-work, medium
     active when the bronze gong is answered
     move to the Kitchen
-  end goal
 
 create Perry Quill aka Perry, Quill, lodger
   a person, proper, curious, well-brought-up
@@ -206,12 +184,10 @@ create Perry Quill aka Perry, Quill, lodger
 
   on the player showing
     phrase perry-is-shown with who = Perry Quill
-  end on
 
 define greetings for Mr Tansley
   first time: phrase tansley-greets
   on return: phrase tansley-again
-end greetings
 
 define topics for Mr Tansley
   about "rules", "game", "hunt", "envelope", "treasure", "rhymes", "cards": phrase tansley-rules
@@ -223,13 +199,11 @@ define topics for Mr Tansley
   about "lottie": phrase tansley-lottie
   about "perry", "perry quill": phrase tansley-perry
   about "gong", "abroad": phrase tansley-gong
-end topics
 
 define greetings for Cousin Bertram
   first time: phrase bertram-greets
   on return: phrase bertram-again
   asked many times: phrase bertram-pestered
-end greetings
 
 define topics for Cousin Bertram
   about "boathouse", "lookout", "attic", "cellar", "clue", "hiding place", "treasure":
@@ -253,7 +227,6 @@ define topics for Cousin Bertram
   about "lottie": phrase bertram-lottie
   about "mrs pell", "pell": phrase bertram-pell
   about "me", "win", "croquet": phrase bertram-win
-end topics
 
 define greetings for Great-Uncle Silas
   first time:
@@ -266,7 +239,6 @@ define greetings for Great-Uncle Silas
   on return, after days:
     phrase silas-who-are-you
     then asks your-name
-end greetings
 
 define exchange your-name for Great-Uncle Silas
   answer "win", "winifred", "winifred ashby", "win ashby", "i am win":
@@ -276,7 +248,6 @@ define exchange your-name for Great-Uncle Silas
     then asks your-name
   on leaving:
     phrase silas-name-later
-end exchange
 
 define topics for Great-Uncle Silas
   about "dinner", "tea", "lunch":
@@ -297,12 +268,10 @@ define topics for Great-Uncle Silas
   about "me", "win", "croquet": phrase silas-win
   about "memory", "forgetting", "remembering": phrase silas-memory
   about "doctor": phrase silas-doctor
-end topics
 
 define greetings for Lottie
   first time: phrase lottie-first
   on return: phrase lottie-again
-end greetings
 
 define topics for Lottie
   about "hiding places", "hiding place", "hiding places in the house", "secret", "secrets", "lookout":
@@ -319,7 +288,6 @@ define topics for Lottie
   about "mrs pell", "pell": phrase lottie-pell
   about "perry": phrase lottie-perry
   about "ida", "aunt ida": phrase lottie-ida
-end topics
 
 define exchange can-you-keep-a-secret for Lottie
   answer "yes", "aye", "i can", "i promise":
@@ -330,7 +298,6 @@ define exchange can-you-keep-a-secret for Lottie
     phrase lottie-sulks
   on leaving:
     phrase lottie-calls-after
-end exchange
 
 define exchange will-you-look for Lottie
   answer "yes", "aye", "always", "i would", "i promise":
@@ -338,12 +305,10 @@ define exchange will-you-look for Lottie
     phrase lottie-believes
   answer "no", "not really":
     phrase lottie-shrugs
-end exchange
 
 define greetings for Mrs Pell
   first time: phrase pell-first
   on return: phrase pell-again
-end greetings
 
 define topics for Mrs Pell
   about "white door", "ida's door", "miss ida's door", "her door", "ida's room", "key", "house key":
@@ -363,7 +328,6 @@ define topics for Mrs Pell
   about "me", "win", "croquet":
     change the grey card to understood when the grey card is puzzling
     phrase pell-croquet
-end topics
 
 define conversation a-place-for-thomas for Mrs Pell, passive
   about "the table", "table", "the extra place", "extra place", "place", "seventh place", "the napkin", "napkin", "thomas", "the boat"
@@ -379,12 +343,10 @@ define conversation a-place-for-thomas for Mrs Pell, passive
     phrase pell-thomas-end
     change the green card to understood when the green card is puzzling
     award heard-out
-end conversation
 
 define greetings for Perry Quill
   first time: phrase perry-greets
   on return: phrase perry-again
-end greetings
 
 define topics for Perry Quill
   about "thon", "pronoun", "dictionary", "word": phrase perry-thon
@@ -396,4 +358,3 @@ define topics for Perry Quill
   about "lottie": phrase perry-lottie
   about "silas", "great-uncle silas": phrase perry-silas
   about "mrs pell", "pell": phrase perry-pell
-end topics

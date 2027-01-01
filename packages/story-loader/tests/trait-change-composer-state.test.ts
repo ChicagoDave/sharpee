@@ -24,8 +24,6 @@ define trait hushable
     refuse when it is not tolling: already-quiet
     change it to silent
     phrase bell-hushed
-  end on
-end trait
 
 create the Bell Stair
   a room
@@ -48,15 +46,12 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase already-quiet
   The bell is silent already.
-end phrase
 
 define phrase bell-hushed
   The bell hangs silent.
-end phrase
 `;
 
 const BELL = CHORD_STATE_PREFIX + 'tower-bell';

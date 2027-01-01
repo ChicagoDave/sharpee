@@ -39,8 +39,8 @@ internal static partial class OverrideText
         if (string.IsNullOrWhiteSpace(typed)) return (Array.Empty<string>(), "An override needs some text.");
         if (verbatim) return PhraseText.ToSourceLines(typed, verbatim: true);
         var line = AsSource(typed);
-        return PhraseText.StartsWithEnd(line)
-            ? (new[] { line }, "A text cannot start with the word “end”, because Chord reads that as the end of the override.")
+        return PhraseText.IsEndLine(line)
+            ? (new[] { line }, $"A text cannot be only “{line}”, because Chord refuses that line: it used to close a block.")
             : (new[] { line }, null);
     }
 
@@ -220,7 +220,7 @@ internal static class OverrideSourceEdit
     }
 
     /// <summary>An `override message` block of one text.</summary>
-    internal static string Block(string name, string text, string nl) => $"override message {name}{nl}  {text}{nl}end override{nl}";
+    internal static string Block(string name, string text, string nl) => $"override message {name}{nl}  {text}{nl}";
 
     /// <summary>What goes between a file's last line and a declaration written after it: one blank line.</summary>
     internal static string Gap(string text, string nl) =>

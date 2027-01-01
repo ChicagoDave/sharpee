@@ -30,7 +30,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const SHAFT = `${HEADER}
@@ -42,7 +41,6 @@ create the Shaft
       climb the rope
     while the lever is pulled
     blocked while the gate is shut: rope-snagged
-  end passage
 
   A shaft with a rope.
 
@@ -60,7 +58,6 @@ create the lever
 
   on the player pushing
     change the lever to pulled
-  end on
 
 create the gate
   a thing, singular, pushable
@@ -71,11 +68,9 @@ create the gate
 
   on the player pushing
     change the gate to open
-  end on
 
 define phrase rope-snagged
   The rope is snagged on the gate.
-end phrase
 ${PLAYER}`;
 
 describe('a passage both hidden and blocked refuses as hidden', () => {
@@ -124,7 +119,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define action shooting
   grammar
@@ -162,12 +156,10 @@ create the Shaft
   passage to the Cellar
     grammar
       climb down the ladder
-  end passage
 
   passage to the Loft
     grammar
       climb up the rope
-  end passage
 
   A shaft with a ladder and a rope.
 
@@ -232,7 +224,6 @@ create the bolt
 
   on the player pushing
     change the bolt to shot
-  end on
 
 create Alex
   a person
@@ -243,11 +234,9 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase bolted
   The door is bolted.
-end phrase
 `;
 
 describe('every word for leaving takes the author\'s `out` exit (parser review step 1)', () => {

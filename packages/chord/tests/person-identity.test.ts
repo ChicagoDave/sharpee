@@ -24,7 +24,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the Hall
   a room
@@ -39,7 +38,6 @@ const ZE_BLOCK = `define pronouns ze
   possessive zir
   possessive-pronoun zirs
   reflexive zirself
-end pronouns
 `;
 
 const compiled = (body: string) => {
@@ -202,9 +200,10 @@ ${ZE_BLOCK}`));
     expect(result.ir.pronounSets).toHaveLength(1);
   });
 
-  it('an unrecognized body line and a missing `end pronouns` are parse errors', () => {
+  it('an unrecognized body line and an `end pronouns` are parse errors', () => {
     expect(codesOf(`define pronouns ze
   subjective ze
-`)).toEqual(expect.arrayContaining(['parse.pronouns-body', 'parse.pronouns-end']));
+end pronouns
+`)).toEqual(expect.arrayContaining(['parse.pronouns-body', 'parse.removed-end-line']));
   });
 });

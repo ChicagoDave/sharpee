@@ -42,13 +42,12 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
 const diags = (src: string) => compile(src).diagnostics.filter((d) => d.severity === 'error');
 const errs = (src: string) => diags(src).map((d) => d.code);
-const clause = (stmt: string) => story(`  on every turn\n    ${stmt}\n  end on\n`);
+const clause = (stmt: string) => story(`  on every turn\n    ${stmt}\n`);
 const moveOf = (src: string): MoveStmt => {
   const r = compile(src);
   const monkey = r.ast.declarations.find((d) => d.kind === 'create' && d.name.words.join(' ') === 'monkey') as { onClauses: { body: MoveStmt[] }[] };
@@ -100,7 +99,7 @@ describe('the spelling is exact (ADR-326 D1)', () => {
   });
 
   it('a room merely named with those words is not the place', () => {
-    const src = story('  on every turn\n    move the monkey to the Alley\n  end on\n');
+    const src = story('  on every turn\n    move the monkey to the Alley\n');
     expect(errs(src)).toEqual([]);
     expect(moveOf(src).place.kind).toBe('name');
   });

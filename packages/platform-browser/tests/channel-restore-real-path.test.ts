@@ -44,7 +44,6 @@ const SOURCE = `story
 define channel findings
   mode append
   return "(what): (note)" from fixture-thing-found
-end channel
 
 create the Lodge
   a room
@@ -66,7 +65,6 @@ create the leaf
 
   after the player examining
     emit fixture-thing-found with what "leaf" and note "one line of ink"
-  end after
 
 create the bell
   a thing, singular
@@ -76,7 +74,6 @@ create the bell
 
   after the player examining
     emit fixture-thing-found with what "bell" and note "it has no clapper"
-  end after
 
 create Alex
   a person
@@ -87,7 +84,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 /** The parts of a mounted page a test reads. */

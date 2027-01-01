@@ -36,7 +36,6 @@ const SOURCE = `story
 
 before the game starts
   change the player to Courier
-end before
 
 define sound klaxon
 
@@ -82,7 +81,6 @@ create the lever
 
   after the player pulling
     play sound klaxon
-  end after
 
 create the loader robot aka robot
   a person, listener
@@ -93,11 +91,9 @@ create the loader robot aka robot
 
   after hearing the klaxon
     change the loader robot to alerted
-  end after
 
   after hearing the chime
     change the loader robot to chimed
-  end after
 
 create the deaf crate
   a thing, singular
@@ -115,7 +111,6 @@ create the far sensor
 
   after hearing the klaxon
     change the far sensor to tripped
-  end after
 
 create the matchbook
   a thing, singular

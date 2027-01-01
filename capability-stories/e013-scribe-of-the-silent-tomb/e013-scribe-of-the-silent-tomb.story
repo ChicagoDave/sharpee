@@ -21,8 +21,6 @@ define trait taught-sign
 
   on the player taking
     refuse only-drawn
-  end on
-end trait
 
 ## Every carved text turns on one sign. Until I know that sign, the text stops
 ## me there; afterwards the same wall gives its meaning.
@@ -40,16 +38,12 @@ define trait inscribed
   on the player examining, reading
     phrase stopped when not its sign is in the potsherd
     phrase reading when its sign is in the potsherd
-  end on
-end trait
 
 ## I keep what I still need, and nobody but the master wants a jar or a pattern.
 
 define trait wants-nothing
   on the player giving
     refuse wants-none-of-it
-  end on
-end trait
 
 ## Mending a false sign is a painter's work, and nobody else's.
 
@@ -57,8 +51,6 @@ define trait mendable
   on Meryet mending
     change it to mended
     phrase meryet-mends
-  end on
-end trait
 
 define action mending
   grammar
@@ -79,14 +71,10 @@ define trait touchy
         change it to guarding
       when guarding
         change it to softened
-    end select
-  end on
 
   on the player insulting
     change it to insulted
     phrase merneb-bristles
-  end on
-end trait
 
 define action praising
   grammar
@@ -108,8 +96,6 @@ define trait guardian
     refuse when Nebnefer is formal: named-unheard
     refuse when Nebnefer is satisfied: named-already
     phrase name-spoken
-  end on
-end trait
 
 define action naming
   grammar
@@ -139,7 +125,6 @@ define machine the naming
   state faltered
     on enter
       phrase names-wrong
-    end on
     when event wakeful-named: one-named
     when event knife-named: faltered
     when event shadows-named: faltered
@@ -149,8 +134,6 @@ define machine the naming
       change Nebnefer to satisfied
       change the cedar gate to open
       phrase names-right
-    end on
-end machine
 
 ## The slab sits on two beds. It binds when one side stands two measures lower.
 
@@ -170,11 +153,9 @@ define trait sand-bed
         change it to half
       when half
         change it to spent
-    end select
     phrase slab-tips when slab-tilted
     phrase theft-told when slab-seated and the grain sack is known
     win tomb-finished when slab-seated
-  end on
 
   on the player shovelling
     the player must have the basket: no-basket
@@ -185,9 +166,6 @@ define trait sand-bed
         change it to full
       when spent
         change it to half
-    end select
-  end on
-end trait
 
 define action tapping
   grammar
@@ -392,7 +370,6 @@ create the Descending Stair
     phrase soot-again when the Descending Stair is smudged
     change the Descending Stair to smudged
     move the player to the Pillared Hall
-  end after
 
   Steep steps, each one cut a little differently from the last. The painted
   stars follow the stair down, close enough to touch.
@@ -430,7 +407,6 @@ create the cedar gate
   on the player opening
     refuse when Nebnefer is formal: gate-not-greeted
     refuse when Nebnefer is asking: gate-not-named
-  end on
 
 create the Burial Chamber
   a room, dark
@@ -542,7 +518,6 @@ create the offering text
     phrase offering-false when arms-known and not the offering text is mended
     phrase offering-true when arms-known and the offering text is mended
     change the offering text to exposed when arms-known and the offering text is forged
-  end on
 
 create the gate text
   a thing, singular, scenery, readable, inscribed with sign the leaf sign
@@ -564,8 +539,6 @@ define trait fillable
     refuse when it is full: already-full
     change it to full
     phrase dips-it
-  end on
-end trait
 
 define action filling
   grammar
@@ -593,7 +566,6 @@ create the water jar aka jar
 
   on the player giving to Khaemwaset
     the water jar must be full: jar-is-dry
-  end on
 
 create Khaemwaset aka master, scribe
   a person, proper, honest, stubborn, devout
@@ -615,7 +587,6 @@ define greetings for Khaemwaset
     phrase master-looks-up
   asked again:
     phrase master-names-tasks
-end greetings
 
 define topics for Khaemwaset
   about the leaf sign:
@@ -642,7 +613,6 @@ define topics for Khaemwaset
   about "merneb", "grain", "sacks":
     phrase master-on-grain when the grain sack is known
     phrase master-on-merneb when not the grain sack is known
-end topics
 
 define conversation the-leaf-lesson for Khaemwaset, blocking
   opens when Khaemwaset has the water jar
@@ -652,7 +622,6 @@ define conversation the-leaf-lesson for Khaemwaset, blocking
   conclusion:
     phrase leaf-closing when the leaf sign is in the potsherd
     phrase left-unanswered when not the leaf sign is in the potsherd
-end conversation
 
 define exchange the-leaf-question for Khaemwaset, blocking
   answer "gates", "gate", "among gates", "doors", "door":
@@ -661,7 +630,6 @@ define exchange the-leaf-question for Khaemwaset, blocking
   answer "boats", "boat", "among boats":
     phrase leaf-wrong
     then asks the-leaf-question
-end exchange
 
 create the firepot aka coal, cup, cord
   a thing, singular
@@ -671,7 +639,6 @@ create the firepot aka coal, cup, cord
 
   on the player giving to Khaemwaset
     refuse still-needed
-  end on
 
 create Meryet aka painter
   a person, proper, honest, loyal, remorseful, wants-nothing
@@ -688,14 +655,12 @@ create Meryet aka painter
   on every turn while the Descending Stair is smudged, once
     change mood to angry
     phrase meryet-smells-smoke
-  end on
 
   goal confide, high
     active when arms-known
     wait for the player is in the Pillared Hall
     seek the player
     say meryet-confides to the player
-  end goal
 
   goal mend-in-secret, medium
     active when the offering text is exposed
@@ -703,7 +668,6 @@ create Meryet aka painter
     move to the Offering Niche
     mend the offering text
     move to the Pillared Hall
-  end goal
 
 define topics for Meryet
   about "the false signs", "signs", "wall", "walls", "plaster":
@@ -716,14 +680,12 @@ define topics for Meryet
     phrase meryet-on-wicks
   about "merneb":
     phrase meryet-on-merneb
-end topics
 
 define greetings for Meryet
   first time:
     phrase meryet-greets
   on return:
     phrase meryet-nods
-end greetings
 
 define manner for Meryet
   when Meryet is angry:
@@ -731,7 +693,6 @@ define manner for Meryet
   when Meryet is calm:
     beat "She turns the brush over in her fingers."
     beat "She looks up at her stars and down again."
-end manner
 
 create Merneb aka foreman
   a person, proper, vain, very impulsive, cunning, touchy, wants-nothing
@@ -746,11 +707,9 @@ create Merneb aka foreman
 
   on every turn while Merneb is here, once
     phrase merneb-looms
-  end on
 
   on every turn while Merneb is here and one chance in 5
     phrase merneb-shouts
-  end on
 
 define phrase merneb-shouts, cycling
   "You there! Lift with the legs!" Merneb shouts, at nobody I can see.
@@ -758,7 +717,6 @@ or
   "Is that what I pay for?" Merneb asks the empty path.
 or
   Merneb claps his hands twice and looks round to see who has heard it.
-end phrase
 
 define topics for Merneb
   about "the grain", "barley", "sacks", "stolen grain":
@@ -772,14 +730,12 @@ define topics for Merneb
     phrase merneb-on-huy
   about "the crew", "his work", "tomb", "work":
     phrase merneb-boasts
-end topics
 
 define greetings for Merneb
   first time:
     phrase merneb-greets
   on return:
     phrase merneb-again
-end greetings
 
 create Nebnefer aka doorkeeper
   a person, proper, devout, stubborn, wants-nothing
@@ -795,7 +751,6 @@ create Nebnefer aka doorkeeper
   goal hail-the-stranger, high
     active when the player is in the Hall of Gates and Nebnefer is formal
     say nebnefer-hails to the player
-  end goal
 
 define greetings for Nebnefer
   first time:
@@ -803,7 +758,6 @@ define greetings for Nebnefer
     phrase nebnefer-greets
   on return:
     phrase nebnefer-returns
-end greetings
 
 define conversation the-watch for Nebnefer, passive
   opens when Nebnefer is asking
@@ -815,12 +769,10 @@ define conversation the-watch for Nebnefer, passive
     phrase nebnefer-go-in-peace
   conclusion:
     phrase nebnefer-last
-end conversation
 
 define topics for Nebnefer
   about "the names", "guardians", "gate":
     phrase nebnefer-on-names
-end topics
 
 define manner for Nebnefer
   when Nebnefer is satisfied:
@@ -828,7 +780,6 @@ define manner for Nebnefer
     beat "He pats the side of the gate as if it were a cow."
   when not Nebnefer is satisfied:
     beat "He strikes the floor once with his staff."
-end manner
 
 create the cliff aka rock, white rock
   a thing, singular of cliffs, scenery
@@ -966,7 +917,6 @@ create the Wakeful One aka wakeful
 
   after the player naming
     emit wakeful-named
-  end after
 
 create the Knife Bearer aka knife
   a thing, singular, proper, scenery, guardian
@@ -976,7 +926,6 @@ create the Knife Bearer aka knife
 
   after the player naming
     emit knife-named
-  end after
 
 create She Who Swallows Shadows aka swallower, shadows
   a thing, singular, proper, scenery, guardian
@@ -986,7 +935,6 @@ create She Who Swallows Shadows aka swallower, shadows
 
   after the player naming
     emit shadows-named
-  end after
 
 create Huy aka carver
   a person, proper, cowardly, honest, remorseful, wants-nothing
@@ -1009,20 +957,17 @@ define topics for Huy
     phrase huy-on-children
   about "merneb":
     phrase huy-on-merneb
-end topics
 
 define greetings for Huy
   first time:
     phrase huy-greets
   on return:
     phrase huy-flinches
-end greetings
 
 define manner for Huy
   when Huy is nervous:
     beat "He wipes his hands, and then wipes them again."
     beat "He looks past me at the door."
-end manner
 
 create the tool chest aka chest, box
   a container, singular, scenery, openable, starts open
@@ -1041,11 +986,9 @@ create the nicked chisel
   after the player showing to Huy
     phrase huy-owns-up when Huy is denying
     change Huy to confessed when Huy is denying
-  end after
 
   on the player giving to Khaemwaset
     refuse still-needed
-  end on
 
 create the broad chisel
   a thing, singular
@@ -1067,7 +1010,6 @@ create the tally ostracon aka tally
   on the player examining, reading
     change the tally ostracon to read
     phrase tally-says
-  end on
 
 create the ledge stone aka stone
   a supporter, singular, scenery
@@ -1085,12 +1027,10 @@ create the grain sack
 
   on the player taking
     refuse sack-too-heavy
-  end on
 
   after the player examining
     change the grain sack to known
     phrase sack-understood, once
-  end after
 
 create the mallet
   a thing, singular
@@ -1099,7 +1039,6 @@ create the mallet
 
   on the player giving to Khaemwaset
     refuse still-needed
-  end on
 
 create the basket
   a thing, singular
@@ -1109,7 +1048,6 @@ create the basket
 
   on the player giving to Khaemwaset
     refuse still-needed
-  end on
 
 create the east bed aka east plug, east sand
   a thing, singular, scenery, sand-bed
@@ -1147,11 +1085,9 @@ create the potsherd aka shard, sherd, sign list, signs, wine jar
 
   on the player inserting, emptying
     refuse not-a-bowl
-  end on
 
   on the player giving to Khaemwaset
     refuse still-needed
-  end on
 
 ## The second task: the pattern that somebody threw away.
 
@@ -1178,7 +1114,6 @@ define conversation the-arms-lesson for Khaemwaset, blocking
   conclusion:
     phrase arms-closing when the arms sign is in the potsherd
     phrase left-unanswered when not the arms sign is in the potsherd
-end conversation
 
 define exchange the-arms-question for Khaemwaset, blocking
   answer "refuse", "they refuse", "refusing":
@@ -1187,7 +1122,6 @@ define exchange the-arms-question for Khaemwaset, blocking
   answer "give", "they give", "giving":
     phrase arms-wrong
     then asks the-arms-question
-end exchange
 
 ## The third task: a flame that does not smoke. Only salted linen burns clear.
 
@@ -1198,18 +1132,14 @@ define condition smoking: the lamp is lit and not clear-wick
 define condition lit-way: the player has the lamp and the lamp is lit
 
 define trait wick
-end trait
 
 define trait mineral
-end trait
 
 define trait saltable
   on the player salting
     it must be plain: already-salted
     change it to salted
     phrase salts-it
-  end on
-end trait
 
 define action salting
   grammar
@@ -1241,21 +1171,17 @@ create the lamp
   on the player lighting
     refuse when no fitted-wick: no-wick
     refuse when the player is in the Lower Tomb and not clear-wick: never-down-here
-  end on
 
   after the player lighting
     phrase lights-clear when clear-wick
     phrase lights-smoky when not clear-wick
-  end after
 
   on every turn while the lamp is lit and no fitted-wick
     change the lamp to unlit
     phrase lamp-dies
-  end on
 
   on the player giving to Khaemwaset
     refuse still-needed
-  end on
 
 create the dirty wick
   a thing, singular, wick
@@ -1275,7 +1201,6 @@ create the linen strip aka strip, linen
 
   on the player giving to Khaemwaset
     refuse still-needed
-  end on
 
 create the lump of salt aka salt
   a thing, singular of lumps of salt, mineral
@@ -1286,7 +1211,6 @@ create the lump of salt aka salt
 
   on the player giving to Khaemwaset
     refuse still-needed
-  end on
 
 define conversation the-balance-lesson for Khaemwaset, blocking
   opens when burning-clear and the player has the lamp
@@ -1296,7 +1220,6 @@ define conversation the-balance-lesson for Khaemwaset, blocking
   conclusion:
     phrase balance-closing when the balance sign is in the potsherd
     phrase left-unanswered when not the balance sign is in the potsherd
-end conversation
 
 define exchange the-balance-question for Khaemwaset, blocking
   answer "level", "when level", "both level":
@@ -1305,7 +1228,6 @@ define exchange the-balance-question for Khaemwaset, blocking
   answer "low", "one low", "when one is low":
     phrase balance-wrong
     then asks the-balance-question
-end exchange
 
 define phrases en-US
   pattern-welcome:
@@ -1659,4 +1581,3 @@ create Hori aka me, myself
 
 before the game starts
   change the player to Hori
-end before

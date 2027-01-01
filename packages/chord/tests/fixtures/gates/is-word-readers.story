@@ -14,7 +14,6 @@ define action counting
     phrase fixed when the match is scenery
     phrase polished when the match is gleaming
     phrase polished when the match is gleamng
-  end each
 
   phrases en-US
     fixed:
@@ -43,4 +42,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

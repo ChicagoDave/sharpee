@@ -49,7 +49,6 @@ define action sweeping
   each yard-thing
     move the match to the Shed
     phrase swept-note when the match is in the Shed
-  end each
 
   phrases en-US
     swept-note:
@@ -72,7 +71,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the camera
   a thing, singular

@@ -17,11 +17,9 @@ create the drum brake aka brake, lever, iron lever
 
   on the player setting
     the story must be laying: brake-not-yours
-  end on
 
   after the player setting
     phrase brake-set
-  end after
 
 define condition brake-right: (the sea is calm and the drum brake is hard) or (the sea is swelling and the drum brake is easy) or (the sea is heavy and the drum brake is slack)
 
@@ -32,7 +30,6 @@ define timer swell for the drum brake
   running-on
   turning
     Far out, the look of the sea is changing.
-end timer
 
 define machine trick
   role brake is the drum brake
@@ -46,7 +43,6 @@ define machine trick
       change the sea to calm
       restart the drum brake's swell
       phrase trick-calm
-    end on
     when brake-left: walked-off
     when the drum brake's swell has expired while brake-right: long-swell
     when the drum brake's swell has expired: snatched
@@ -56,7 +52,6 @@ define machine trick
       change the sea to swelling
       restart the drum brake's swell
       phrase trick-swell
-    end on
     when brake-left: walked-off
     when the drum brake's swell has expired while brake-right: heavy-sea
     when the drum brake's swell has expired: snatched
@@ -66,7 +61,6 @@ define machine trick
       change the sea to heavy
       restart the drum brake's swell
       phrase trick-heavy
-    end on
     when brake-left: walked-off
     when the drum brake's swell has expired while brake-right: relieved
     when the drum brake's swell has expired: snatched
@@ -74,13 +68,11 @@ define machine trick
   state snatched
     on enter
       phrase trick-snatched
-    end on
     when the player is in the Drum Platform: calm-water
 
   state walked-off
     on enter
       phrase trick-left
-    end on
     when the player is in the Drum Platform: calm-water
 
   state relieved, terminal
@@ -88,8 +80,6 @@ define machine trick
       change the sea to swelling
       change the story to silent
       phrase trick-relieved
-    end on
-end machine
 
 define phrases en-US
   brake-not-yours:

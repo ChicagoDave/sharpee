@@ -39,7 +39,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #326: `first time` renders on the first arrival by going', () => {

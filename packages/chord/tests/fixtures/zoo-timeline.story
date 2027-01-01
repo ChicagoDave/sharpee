@@ -22,14 +22,10 @@ create Alex
 define trait chatty
   on every turn while the player can see it and one chance in 2
     phrase parrot-chatter
-  end on
-end trait
 
 define trait candid
   on every turn while the player can see it and one chance in 2
     phrase parrot-candor
-  end on
-end trait
 
 define phrase parrot-chatter, randomly
   Polly wants a cracker!
@@ -37,13 +33,11 @@ or
   SQUAWK! Pretty bird! Pretty bird!
 or
   Pieces of eight! Pieces of eight!
-end phrase
 
 define phrase parrot-candor, randomly
   Honestly? The crackers here are stale.
 or
   You should see what the flamingos say about you.
-end phrase
 
 define sequence closing time
   at turn 5
@@ -64,13 +58,11 @@ define sequence closing time
       *DING DONG* "The Willowbrook Family Zoo is now closed. Thank you for
       visiting! We hope to see you again soon!"
     change the story to after-hours
-end sequence
 
 define sequence lockup
   when the story becomes after-hours
     phrase zoo-lockup
       Somewhere in the dark, a gate clangs shut.
-end sequence
 
 define sequence goat bleats
   at turn 3
@@ -82,7 +74,6 @@ define sequence goat bleats
     phrase goat-bleat
   3 turns later
     phrase goat-bleat
-end sequence
 
 create the Staff Gate
   a room
@@ -101,7 +92,6 @@ create Sam the zookeeper aka Sam, zookeeper
       Sam the zookeeper checks her watch, waves goodnight to the animals,
       and lets herself out through the staff gate.
     phrase keeper-wave when the player is in the Aviary
-  end on
 
 create the parrot
   a person
@@ -117,4 +107,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

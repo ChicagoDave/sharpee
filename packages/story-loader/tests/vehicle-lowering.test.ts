@@ -80,7 +80,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the bucket
   a vehicle, singular
@@ -97,7 +96,6 @@ create the bucket
   position
     when the bucket holds the water: the Top of the Well
     otherwise: the Well Bottom
-  end position
 
 create the bicycle
   a vehicle, singular
@@ -336,7 +334,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the tram car
   a vehicle, singular
@@ -379,7 +376,6 @@ create the lever
 
   on the player pulling
     start the tram car when the tram car is not under way
-  end on
 
 create the brake
   a thing, singular, pullable
@@ -389,7 +385,6 @@ create the brake
 
   on the player pulling
     stop the tram car when the tram car is under way
-  end on
 
 create the tiller
   a thing, singular, pullable
@@ -399,7 +394,6 @@ create the tiller
 
   on the player pulling
     start the Marigold heading north when the Marigold is at the Harbour
-  end on
 
 create the helm
   a thing, singular, pullable
@@ -409,7 +403,6 @@ create the helm
 
   on the player pulling
     stop the Marigold when the Marigold is heading north
-  end on
 
 create the plotter
   a thing, singular, pushable
@@ -419,7 +412,6 @@ create the plotter
 
   on the player pushing
     send the Sparrow to the Reef when the Sparrow is at the Harbour
-  end on
 `;
 
   it('start, stop and send set the machine state, each gated by a vehicle read', async () => {

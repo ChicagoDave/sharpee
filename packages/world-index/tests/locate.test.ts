@@ -42,7 +42,6 @@ const PLAYER = [
   '',
   'before the game starts',
   '  change the player to Wren',
-  'end before',
   '',
 ];
 

@@ -5,7 +5,6 @@ There are thirteen statements. The pumpkin below uses most of them:
     set the pumpkin's tally to 3
     phrase tape-reading with girth = the pumpkin's tally
     emit pumpkin-measured
-  end on
 
   on the player picking
     change the pumpkin to picked
@@ -13,7 +12,6 @@ There are thirteen statements. The pumpkin below uses most of them:
     move the pumpkin to the Compost Corner when the pumpkin is picked
     phrase picked-note
     win harvest-glory when the pumpkin's tally is 3
-  end on
 ```
 
 - **`phrase <key>`** speaks the named text.
@@ -31,7 +29,6 @@ There are thirteen statements. The pumpkin below uses most of them:
   after the player entering
     phrase apiary-hum
       The hum reaches you before the gate has even closed.
-  end after
   ```
 - **`emit <word>`** raises a story event other clauses and the platform
   can observe.
@@ -119,7 +116,6 @@ There are thirteen statements. The pumpkin below uses most of them:
     a room
     after the player entering
       the guards take the sword
-    end after
 
     A yard.
   ```
@@ -139,5 +135,4 @@ There are thirteen statements. The pumpkin below uses most of them:
     remove the champion slug
     phrase trap-emptied
     lose when the champion pumpkin is picked
-  end on
 ```

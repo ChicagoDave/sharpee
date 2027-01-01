@@ -12,7 +12,6 @@ define sequence countdown
   eventually
     phrase tock
       Tock.
-end sequence
 
 create Alex
   a person
@@ -20,4 +19,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

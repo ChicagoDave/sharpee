@@ -191,7 +191,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 const errorCodes = (src: string) => compile(src).diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
 
@@ -220,7 +219,6 @@ create the Yard
 
   after the player entering
     ${stmt}
-  end after
 
   A yard.
 
@@ -245,7 +243,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 const actsIn = (node: unknown, out: Array<Record<string, unknown>> = []): Array<Record<string, unknown>> => {
   if (Array.isArray(node)) node.forEach((n) => actsIn(n, out));

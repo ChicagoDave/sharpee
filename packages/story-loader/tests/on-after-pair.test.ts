@@ -35,13 +35,11 @@ create the tablet
   on the player reading
     phrase tablet-text
       The letters bite deep: REMEMBER.
-  end on
 
   after the player reading, once
     change the tablet to studied
     phrase tablet-after
       Something in the words stays with you.
-  end after
 
 create the bell
   a thing, singular, scenery
@@ -59,20 +57,16 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define trait chimed
   on the player pushing
     phrase bell-swings
       The bell swings.
-  end on
 
   after the player pushing, once
     change it to rung
     phrase bell-echo
       The echo hangs on.
-  end after
-end trait
 `;
 
 const TRAIT_SOURCE = SOURCE.replace(`create the bell

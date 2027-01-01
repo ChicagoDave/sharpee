@@ -26,7 +26,6 @@ create the Street
 
   after the player entering
 ${lines.split('\n').map((l) => `    ${l}`).join('\n')}
-  end after
 
 create the woolen cap
   a thing, singular, wearable
@@ -55,7 +54,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 const errors = (result: ReturnType<typeof compile>) => result.diagnostics.filter((d) => d.severity === 'error');

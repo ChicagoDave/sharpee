@@ -12,8 +12,6 @@ define trait tethered
 
   on the player taking
     refuse when not the actor holds the rope: no-rope
-  end on
-end trait
 
 create the rope
   a thing, singular, scenery
@@ -26,4 +24,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

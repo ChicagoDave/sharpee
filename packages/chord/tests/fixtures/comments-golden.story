@@ -45,7 +45,6 @@ create the Foyer Bar aka bar
       change the message to trampled
     third time
       change the message to obliterated
-  end after
 
 create Alex
   a person
@@ -84,8 +83,6 @@ create the message in the sawdust aka message, sawdust, floor, writing
       when obliterated
         phrase message-obliterated
         lose
-    end select
-  end on
 
 extend action putting
   grammar
@@ -108,4 +105,3 @@ define phrases en-US
 
 before the game starts
   change the player to Alex
-end before

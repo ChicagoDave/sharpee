@@ -18,13 +18,10 @@ story
   score laid-over-the-town worth 5
   on every turn while the player is in the Low Town and one chance in 8
     phrase low-town-sounds
-  end on
   on every turn while the player is in the Middle Town and one chance in 8
     phrase middle-town-sounds
-  end on
   on every turn while the player is in the High Town and one chance in 8
     phrase high-town-sounds
-  end on
   prologue:
     Varrow, October 1884.
 
@@ -387,7 +384,6 @@ create the parapet aka slate, slab
     change the parapet to charted
     award laid-over-the-town
     phrase map-meets-town
-  end after
 
   A slab of slate at the height of your ribs, with the whole town laid out
   beyond it: roofs, stairs, smoke.
@@ -440,7 +436,6 @@ create the Folded Stair
 
   after the player leaving
     phrase stair-turns-you-out
-  end after
 
 create the Heron Landing
   a room
@@ -499,7 +494,6 @@ create the Head of the Stair
 
   after the player entering
     award walked-the-map
-  end after
 
   The stair stops at a wall with a gate in it. There is no name on the gate
   and no number. The Bee Landing is back to the east.
@@ -511,7 +505,6 @@ create the Fifth Terrace
   after the player entering
     award came-home
     win five-seats-filled
-  end after
 
   A garden on a shelf of rock, walled on three sides and open on the fourth
   to the whole of the plain. Five stone seats stand in a half ring.
@@ -542,12 +535,8 @@ define trait overlaid
     phrase lines-cross when it is in the tracing lamp and its under is not in the tracing lamp
     each laid-piece
       move the match to the player when its under is not in the tracing lamp
-    end each
-  end after
-end trait
 
 define trait map-piece
-end trait
 
 define condition laid-piece: it is a map-piece and it is in the tracing lamp
 
@@ -565,11 +554,9 @@ create the tracing lamp aka lamp, glass
   after the player putting the black piece while four-are-laid
     each laid-piece
       move the match offstage
-    end each
     move the finished map to the player
     award drawn-together
     phrase five-are-one
-  end after
 
 create the black piece aka my piece, black linen
   a thing, singular, map-piece, overlaid with under the brown piece
@@ -597,7 +584,6 @@ create the green piece aka green linen
 
   on the player taking
     refuse when the green piece is in the shop frame: brite-not-that-way
-  end on
 
 create the red piece aka red linen
   a thing, singular, map-piece
@@ -647,7 +633,6 @@ create the finished map aka map
   on the player examining
     phrase map-is-a-knot when the parapet is bare
     phrase map-shows-stair when the parapet is charted
-  end on
 
 create the brass handle aka handle, bow, brass half
   a thing, singular, half-key
@@ -678,8 +663,6 @@ define trait half-key
     remove the iron shank
     move the gate key to the player
     phrase one-key-again
-  end on
-end trait
 
 ## What can be said to anybody in Varrow. Each person answers in their own words.
 
@@ -713,20 +696,15 @@ define action inviting
 define trait townsfolk
   on the player praising
     phrase praised
-  end on
 
   on the player scolding
     phrase scolded
-  end on
 
   on the player thanking
     phrase thanked
-  end on
 
   on the player inviting
     phrase invited
-  end on
-end trait
 
 define condition at-the-table: Ansgar is in the Drawing Room and Brite is in the Drawing Room and the player is in the Drawing Room
 
@@ -749,12 +727,10 @@ create Ansgar aka brother
 
   on the player talking
     phrase ansgar-greets
-  end on
 
   influence disapproval, passive, room
     makes mood nervous
     phrase ansgar-disapproves on witnessed
-  end influence
 
   phrase praised:
     "It's a stone," says Ansgar. "It's meant to be straight." But he turns
@@ -770,20 +746,17 @@ create Ansgar aka brother
 
   on every turn while Ansgar is in the Lodge and Ansgar is here and Ansgar is unforgiving and one chance in 3
     phrase ansgar-works
-  end on
 
   after the player showing the doctor's receipt while Ansgar is unforgiving
     make Ansgar know the debt
     change Ansgar to indebted
     phrase ansgar-reads
-  end after
 
   goal settle-the-debt, high
     active when Ansgar knows the debt
     move to the Drawing Room
     wait for at-the-table
     say ansgar-owns-up to Brite
-  end goal
 
 define topics for Ansgar
   about "the map", "his piece", "the red piece", "the pieces":
@@ -794,7 +767,6 @@ define topics for Ansgar
   about "father", "the headstone", "the grave": phrase ansgar-father
   about "colm", "dagny": phrase ansgar-others
   about "the key", "the handle", "the gate": phrase ansgar-key
-end topics
 
 create Brite aka shopkeeper, sister
   a person, proper, scenery, generous, townsfolk
@@ -825,35 +797,28 @@ create Brite aka shopkeeper, sister
   on the player talking
     phrase brite-greets
     change Brite to warm when Brite is cool
-  end on
 
   after the player praising, thanking
     change Brite to warm when Brite is cool
-  end after
 
   after the player scolding
     change Brite to cool when Brite is warm
-  end after
 
   on the player saying_sorry
     change Brite to warm when Brite is cool
     phrase brite-forgives
-  end on
 
   on the player giving the silver crown
     refuse when Brite is cool: brite-pushes-it-back
-  end on
 
   after the player giving the silver crown
     phrase brite-sells when Brite is in the Brite's Shop
     phrase brite-sells-away when Brite is not in the Brite's Shop
     move the green piece to the player
     award fairly-bought
-  end after
 
   after the player showing the doctor's receipt
     phrase brite-receipt
-  end after
 
   after the player inviting
     phrase brite-wont when Brite is cool
@@ -861,7 +826,6 @@ create Brite aka shopkeeper, sister
     phrase brite-already when Brite is bidden or Brite is seated
     move the green piece to Brite when Brite is warm and the green piece is in the shop frame
     change Brite to bidden when Brite is warm
-  end after
 
   after hearing ansgar-owns-up
     move the red piece to the player
@@ -870,14 +834,12 @@ create Brite aka shopkeeper, sister
     change Brite to seated
     change the story to gathered
     award same-table
-  end after
 
   goal go-home, high
     active when Brite is bidden
     move to the Drawing Room
     wait for at-the-table
     say brite-begins to Ansgar
-  end goal
 
 define topics for Brite
   about "the map", "her piece", "the green piece", "the frame":
@@ -887,7 +849,6 @@ define topics for Brite
   about "ansgar": phrase brite-ansgar
   about "colm", "the fiddle": phrase brite-colm
   about "dagny": phrase brite-dagny
-end topics
 
 define exchange the-manners for Brite, assertive
   answer "please", "please may i", "thank you":
@@ -896,7 +857,6 @@ define exchange the-manners for Brite, assertive
   answer "no", "nothing":
     change Brite to cool when Brite is warm
     phrase brite-not-pleased
-end exchange
 
 create Colm
   a person, proper, very remorseful, townsfolk
@@ -922,17 +882,14 @@ create Colm
 
   on the player talking
     phrase colm-greets
-  end on
 
   after the player showing the black piece while Colm is guarded
     change Colm to owned-up
     phrase colm-owns-up
-  end after
 
   after the player showing the blue piece
     change Colm to relieved
     phrase colm-relieved
-  end after
 
 define topics for Colm
   about "the map", "his piece", "the blue piece", "the pieces":
@@ -946,7 +903,6 @@ define topics for Colm
   about "ansgar", "brite": phrase colm-others
   about "father": phrase colm-father
   about "dagny": phrase colm-dagny
-end topics
 
 define conversation the-bad-night for Colm
   opens when Colm is owned-up
@@ -956,7 +912,6 @@ define conversation the-bad-night for Colm
     phrase colm-in-the-morning
   conclusion:
     phrase colm-never-look
-end conversation
 
 define trait lined
   on the player searching, looking_under, touching
@@ -966,8 +921,6 @@ define trait lined
     move the blue piece to the player
     award never-looked
     phrase blue-found
-  end on
-end trait
 
 create the green plush aka plush, lining
   a thing, singular of green plushes, scenery, lined
@@ -984,11 +937,9 @@ create the fiddle case aka case
 
   on the player taking
     refuse case-stays
-  end on
 
   on the player opening
     refuse when Colm is guarded: case-is-his-grief
-  end on
 
 create the fiddle
   a thing, singular
@@ -998,7 +949,6 @@ create the fiddle
 
   on the player taking
     refuse fiddle-stays
-  end on
 
 create the bed aka blankets
   a thing, singular, scenery
@@ -1008,7 +958,6 @@ create the bed aka blankets
 
   on the player searching, looking_under
     phrase bed-searched
-  end on
 
 create the small window aka window
   a thing, singular, scenery
@@ -1055,11 +1004,9 @@ create Dagny
 
   on the player talking
     phrase dagny-greets
-  end on
 
   on every turn while Dagny is here and not reading-the-wind and one chance in 3
     phrase dagny-keeps-watch
-  end on
 
 define condition reading-the-wind: the wind bell's gusts is ringing
 
@@ -1082,7 +1029,6 @@ define topics for Dagny
   about "the key", "the shank", "the gate":
     refuse when reading-the-wind: dagny-taking-reading
     phrase dagny-key
-end topics
 
 define conversation the-watch for Dagny
   about "the lamp", "the watch", "father", "the tower"
@@ -1094,7 +1040,6 @@ define conversation the-watch for Dagny
     phrase dagny-watch-three
   conclusion:
     phrase dagny-watch-done
-end conversation
 
 create the wind bell aka bell
   a thing, singular, scenery
@@ -1104,12 +1049,10 @@ create the wind bell aka bell
 
   on every turn while the wind bell's gusts has not started and the player is in the Weather Tower
     start the wind bell's gusts
-  end on
 
   when gusts expires
     restart the wind bell's gusts
     phrase dagny-comes-back when the player is in the Weather Tower
-  end when
 
 define timer gusts for the wind bell
   veering
@@ -1120,7 +1063,6 @@ define timer gusts for the wind bell
   ringing
     The wind bell rings. "Wait," says Dagny, in the middle of a word, and
     goes to the window to take the reading.
-end timer
 
 create Tilde aka sweeper
   a person, proper, townsfolk, patrol with route [the Fountain Square, the Dyers' Steps, the Middle Landing, the Lantern Stair, the Rampart Walk, the Lantern Stair, the Middle Landing, the Dyers' Steps] and wait-turns 4
@@ -1133,7 +1075,6 @@ create Tilde aka sweeper
 
   on the player talking
     phrase tilde-greets
-  end on
 
   phrase praised:
     "Get on with you," says Tilde.
@@ -1151,7 +1092,6 @@ define topics for Tilde
   about "dagny": phrase tilde-dagny
   about "the map", "the pieces", "father": phrase tilde-map
   about "the gate", "the stair", "the folded stair": phrase tilde-stair
-end topics
 
 create Elin aka me, myself
   a person, proper
@@ -1165,65 +1105,53 @@ create Elin aka me, myself
 
 define phrase piece-in-frame while the green piece is in the shop frame
   and in a frame on the wall, a piece of a map
-end phrase
 
 define phrase ansgar-greets, stopping
   Ansgar looks up. "Elin," he says, and then, because something more seems
   to be needed, "You've grown."
 or
   Ansgar nods.
-end phrase
 
 define phrase brite-greets, stopping
   "Good morning," you say, and Brite puts down her pencil. "Good morning,
   Elin," she says. "Well. Somebody still says it."
 or
   Brite inclines her head.
-end phrase
 
 define phrase colm-greets, stopping
   "Elin!" Colm is half out of his chair before he remembers something, and
   sits down again. "You look well. Do I look well? Don't say."
 or
   Colm lifts the empty glass to you.
-end phrase
 
 define phrase dagny-greets, stopping
   "West by south, freshening," says Dagny. "Hello, Elin. I saw the cart."
 or
   "You again," says Dagny, pleased.
-end phrase
 
 define phrase tilde-greets, stopping
   "It's the little one!" says Tilde. "Mind my heap. Are they talking yet?
   No. Well. You ask me about any of them you like."
 or
   "Still here, still dusty," says Tilde.
-end phrase
 
 define phrase case-lies-open while the fiddle case is open
   and a fiddle case lying open on the boards
-end phrase
 
 define phrase ansgar-at-work while Ansgar is in the Lodge
   Ansgar is bent over the stone with his back to you.
-end phrase
 
 define phrase ansgar-at-table while Ansgar is in the Drawing Room
   Ansgar sits at the long table with his hat on his knee.
-end phrase
 
 define phrase brite-at-counter while Brite is in the Brite's Shop
   Brite is behind the counter, doing her accounts.
-end phrase
 
 define phrase brite-at-table while Brite is in the Drawing Room
   Brite sits at the long table, very straight, with her gloves on.
-end phrase
 
 define phrase ansgar-disapproves while Ansgar is unforgiving
   You find that you are standing up straight.
-end phrase
 
 define phrase dagny-keeps-watch, cycling
   Dagny trims the great lamp, which does not need it.
@@ -1231,7 +1159,6 @@ or
   Dagny goes to the west window and looks at the weather that is coming.
 or
   Dagny writes a line in the logbook and blots it.
-end phrase
 
 define phrases en-US
   not-leaving:
@@ -1501,4 +1428,3 @@ define phrases en-US
 
 before the game starts
   change the player to Elin
-end before

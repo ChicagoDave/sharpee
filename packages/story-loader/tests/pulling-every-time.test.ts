@@ -39,7 +39,6 @@ create the bell rope aka rope
       phrase rope-dust
     third time
       phrase rope-enough
-  end on
 
 create the iron grille aka grille
   a thing, singular, scenery
@@ -58,7 +57,6 @@ create the brass handle aka handle
       phrase handle-stiff
     second time
       phrase handle-gives
-  end on
 
 create the stone sundial aka sundial
   a thing, singular, scenery
@@ -68,7 +66,6 @@ create the stone sundial aka sundial
 
   on the player pushing
     phrase sundial-shifts
-  end on
 
 create Alex
   a person
@@ -79,31 +76,24 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase rope-nothing
   You haul on the rope. Far above, nothing answers.
-end phrase
 
 define phrase rope-dust
   You haul again, and dust sifts down out of the dark.
-end phrase
 
 define phrase rope-enough
   The rope has given all it is going to give.
-end phrase
 
 define phrase handle-stiff
   The handle is stiff, and holds.
-end phrase
 
 define phrase handle-gives
   The handle gives a finger's width.
-end phrase
 
 define phrase sundial-shifts
   The sundial grinds a little way round on its plinth.
-end phrase
 `;
 
 describe('a pullable thing answers every pull (GH #706)', () => {

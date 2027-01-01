@@ -7,13 +7,11 @@ story
 
 define phrase again
   Like I said.
-end phrase
 
 define phrase tent-reply, first-time
   Quite the tent.
 or
   {again} Quite the tent.
-end phrase
 
 create the Field
   a room
@@ -29,4 +27,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

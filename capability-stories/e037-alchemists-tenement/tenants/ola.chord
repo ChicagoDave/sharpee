@@ -16,35 +16,28 @@ create Ola
   on the player talking
     change Ola to met
     phrase ola-hello
-  end on
 
   on the player showing the torn packet
     phrase ola-packet-again when the torn packet is explained
     phrase ola-confesses when the torn packet is anonymous
     change the torn packet to explained
     change Ola to met
-  end on
 
   after the player praising
     phrase ola-praised
-  end after
 
   after the player threatening
     phrase ola-threatened
-  end after
 
   after the player begging
     phrase ola-begged
-  end after
 
   after the player apologising
     phrase ola-apologised
-  end after
 
   goal go-home, high
     active when ordinary and Ola is not in Ola's Bedroom
     move to Ola's Bedroom
-  end goal
 
 ## Asked about it twice, she can hardly hold it. The third time, it comes out.
 
@@ -73,7 +66,6 @@ define topics for Ola
   about "mrs dragomir", "miss hasp", "magic", "planets":
     phrase ola-wants-hello when Ola is waiting
     phrase ola-on-magic when Ola is met
-end topics
 
 define phrases en-US
   ola-wants-hello:

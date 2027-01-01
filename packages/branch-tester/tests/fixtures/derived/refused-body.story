@@ -26,11 +26,9 @@ create the dishes
   on the player taking
     phrase dishes-dried
     change the dishes to clean
-  end on
 
 define phrase dishes-dried
   You dry a plate.
-end phrase
 
 create Alex
   a person, proper
@@ -39,4 +37,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

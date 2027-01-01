@@ -11,19 +11,14 @@ story
     rank "Hedge Witch, Nearly" at 65
   on every turn while out-of-doors and one chance in 9
     play sound geese
-  end on
   on every turn while blowing and in-the-weather and one chance in 4
     play sound wind-howl
-  end on
   on every turn while in-the-weather and one chance in 8
     play sound curlew
-  end on
   on every turn while the player is in the Wood and one chance in 6
     play sound drip
-  end on
   on every turn while Sukey Marl is here and Sukey Marl's lingered is 0 and Sukey Marl is not asking
     phrase sukey-comes
-  end on
   authors:
     The Chord Corpus
   description: Two failures behind me, one currant bun in hand, and nobody will say when the examination begins.
@@ -36,15 +31,12 @@ define image thrumble-map from "images/nether-thrumble.svg"
 
 define sound pen-scratch
   heard: Somewhere, quite close, a pen scratches.
-end sound
 
 define sound fiddle
   heard: Behind the bar somebody saws at a fiddle. It is losing.
-end sound
 
 define sound geese
   heard: The geese go by in a gang, looking for trouble.
-end sound
 
 define condition out-of-doors: the player is in the Lane End or the player is in the Hollow Lane or the player is in the Green or the player is in the Churchyard
 
@@ -60,8 +52,6 @@ define trait mannerly
   after the player talking
     play sound pen-scratch when it is slighted
     change it to greeted
-  end after
-end trait
 
 ## Whatever I offer is meant for somebody. Anybody else has no use for it, and Mr Thwaite takes offence.
 
@@ -71,15 +61,12 @@ define trait gift
 
   on the player giving
     refuse when its meant is not here and Mr Thwaite is not here: wants-keeping
-  end on
 
   after the player giving while Mr Thwaite is here
     move it to the player
     first time
       raise slips by 1
     phrase thwaite-no-gifts
-  end after
-end trait
 
 define phrases en-US
   wants-keeping:
@@ -89,7 +76,6 @@ define phrases en-US
 
 override message talking-no-response
   I have said my good morning. I could ask about something, or say goodbye and begin again.
-end override
 
 extend action talking
   grammar
@@ -182,7 +168,6 @@ create the beggar aka old woman, beggar woman, woman
     award shared-bun
     play sound pen-scratch
     phrase granny-eats
-  end after
 
   score shared-bun worth 5
   score courtesy worth 5
@@ -203,7 +188,6 @@ create the bun aka currant bun
 
   on the player eating
     refuse bun-not-mine
-  end on
 
 define phrases en-US
   bun-not-mine:
@@ -235,14 +219,12 @@ define greetings for the beggar
     phrase granny-again when not the beggar has the bun
   asked again:
     phrase granny-nags
-end greetings
 
 define topics for the beggar
   about "the exam", "the examination": phrase granny-on-exam
   about "strangers", "manners", "the gentleman": phrase granny-on-strangers
   about "granny", "granny ashlock", "the examiners": phrase granny-on-granny
   about the bun: phrase granny-on-bun
-end topics
 
 create the Green
   a room
@@ -268,7 +250,6 @@ create the Inn aka taproom
 
   on every turn while one chance in 5
     play sound fiddle
-  end on
 
 create the fire
   a thing, singular, scenery
@@ -302,7 +283,6 @@ create Nobbin aka carter
     award cured-nobbin
     play sound pen-scratch
     phrase nobbin-drinks
-  end after
 
   score cured-nobbin worth 10
 
@@ -311,7 +291,6 @@ define manner for Nobbin
     beat "HIC. The settle moves an inch."
     beat "HIC. He holds his breath, goes red, and lets it go."
     beat "HIC. Beer slops over his thumb."
-end manner
 
 define phrases en-US
   nobbin-first:
@@ -335,13 +314,11 @@ define greetings for Nobbin
   on return:
     phrase nobbin-again when Nobbin is hiccuping
     phrase nobbin-well when Nobbin is cured
-end greetings
 
 define topics for Nobbin
   about "the cure", "hiccups", "herbs": phrase nobbin-on-cure
   about "manners", "strangers", "beggar, bird and bush": phrase nobbin-on-manners
   about "the exam", "the examination": phrase nobbin-on-exam
-end topics
 
 create the bottle of cure aka cure
   a thing, singular of bottles of cure, gift with meant the Nobbin
@@ -397,7 +374,6 @@ create Mr Thwaite aka thwaite, schoolmaster
     win passed-clean when slips is less than 1
     win passed-with-a-blot when slips is 1
     win passed-by-a-whisker when slips is more than 1
-  end after
 
   score handed-in worth 5
 
@@ -419,7 +395,6 @@ define manner for Mr Thwaite
   when Mr Thwaite is calm:
     beat "He rules a line."
     beat "He blots something."
-end manner
 
 define phrases en-US
   thwaite-first:
@@ -438,13 +413,11 @@ define greetings for Mr Thwaite
     phrase thwaite-first
   on return:
     phrase thwaite-again
-end greetings
 
 define topics for Mr Thwaite
   about "the exam", "the examination": phrase thwaite-on-exam
   about "the paper", "the exam paper", "the examination paper": phrase thwaite-on-paper
   about "marks", "the ledger", "gifts": phrase thwaite-on-marks
-end topics
 
 create the Dairy
   a room
@@ -466,7 +439,6 @@ create the pan of milk aka milk, pan
 
   on the player drinking
     refuse milk-not-mine
-  end on
 
 define phrases en-US
   milk-not-mine:
@@ -479,7 +451,6 @@ create the cheese
 
   on the player eating
     refuse cheese-not-mine
-  end on
 
 define phrases en-US
   cheese-not-mine:
@@ -528,7 +499,6 @@ create the notice board aka board
   on the player reading
     phrase board-points when the drains notice is in the Green
     phrase board-bare when the drains notice is not in the Green
-  end on
 
 create the drains notice aka notice, drains, paper
   a thing, singular, scenery, readable
@@ -551,11 +521,9 @@ create the drains notice aka notice, drains, paper
       award found-paper
       play sound pen-scratch
       phrase drains-three
-  end on
 
   on the player taking
     refuse notice-dull
-  end on
 
   score found-paper worth 10
 
@@ -582,11 +550,9 @@ create the examination paper aka exam paper, paper
 
   on the player reading
     phrase the-questions
-  end on
 
   on the player giving
     refuse when Mr Thwaite is not here: paper-waits
-  end on
 
 define phrases en-US
   the-questions:
@@ -635,7 +601,6 @@ create Bram aka hedge, bush
     refuse when Bram is slighted: bram-rustles
     change feeling toward Tansy to trusts
     phrase bram-gossip
-  end on
 
 define phrases en-US
   bram-first:
@@ -669,7 +634,6 @@ define greetings for Bram
   on return:
     award courtesy
     phrase bram-again
-end greetings
 
 define topics for Bram
   about "the exam", "the examination": phrase bram-on-exam
@@ -678,7 +642,6 @@ define topics for Bram
     phrase bram-name-again when the-winds-tale is concluded
     phrase bram-too-shy when not the-winds-tale is concluded
   about "dorcas", "the name": phrase bram-name-again when the-winds-tale is concluded
-end topics
 
 define conversation the-winds-tale for Bram
   about "the wind", "the nag", "the tor"
@@ -691,7 +654,6 @@ define conversation the-winds-tale for Bram
   conclusion:
     make Tansy know the-winds-name, told, certain
     phrase bram-tale-three
-end conversation
 
 create Ashlock's Garden
   a room
@@ -743,12 +705,9 @@ define condition stewing-herb: it is a quarrelsome and it is in the pot
 define trait quarrelsome
   on the player taking
     refuse when it is in the pot: herb-holds-on
-  end on
 
   after the player examining
     phrase grumble
-  end after
-end trait
 
 define action stirring
   grammar
@@ -773,18 +732,14 @@ define trait stirrable
       when full
         each stewing-herb
           remove the match
-        end each
         change the pot to settled
         award brewed
         play sound pen-scratch
         phrase stir-settles
       when settled
         phrase stir-done
-    end select
-  end on
 
   score brewed worth 10
-end trait
 
 create the pot aka black pot, cauldron, brew
   a container, singular, scenery, stirrable
@@ -808,27 +763,22 @@ create the pot aka black pot, cauldron, brew
     change the pot to boiling-over when the pot is not empty
     change the pot to sulking when the pot is empty
     phrase sulkwort-sinks when the pot is sulking
-  end after
 
   after the player inserting the vainglory
     change the pot to boiling-over when the pot is not sulking
     change the pot to crowded when the pot is sulking
     phrase vainglory-floats when the pot is crowded
-  end after
 
   after the player inserting the grudgeroot
     change the pot to boiling-over when the pot is not coaxed
     change the pot to full when the pot is coaxed
     phrase grudgeroot-sinks when the pot is full
-  end after
 
   on every turn while the pot is boiling-over
     each stewing-herb
       move the match to Ashlock's Kitchen
-    end each
     change the pot to empty
     phrase pot-boils-over
-  end on
 
 define phrases en-US
   grumble:
@@ -875,8 +825,6 @@ define trait fillable
     remove it
     move the bottle of cure to the player
     phrase bottled
-  end on
-end trait
 
 create the empty bottle aka bottle
   a thing, singular, fillable, gift with meant the Mr Thwaite
@@ -898,11 +846,9 @@ define phrases en-US
 
 define sound curlew
   heard: Out on the moss a curlew goes up like a kettle.
-end sound
 
 define sound wind-howl
   heard: The wind comes down off the tor and shoves me between the shoulders.
-end sound
 
 create the Moor
   a region
@@ -980,14 +926,12 @@ create the book of manners aka book, almanac
 
   on the player reading
     phrase manners-first-page
-  end on
 
 define topics for the book of manners
   about "beggar", "beggars": phrase manners-beggar
   about "bird", "birds", "magpie": phrase manners-bird
   about "bush", "hedge", "hedges": phrase manners-bush
   about "crossroads", "gentleman", "gentlemen": phrase manners-gentleman
-end topics
 
 define phrases en-US
   manners-first-page:
@@ -1051,7 +995,6 @@ define greetings for the magpie
     phrase magpie-again when not the magpie has the vainglory
     move the vainglory to the Magpie Thorn when the magpie has the vainglory
     award courtesy
-end greetings
 
 define phrases en-US
   magpie-first:
@@ -1068,7 +1011,6 @@ create the vainglory aka purple flower, flower
 
   on the player taking
     refuse when the magpie has the vainglory: magpie-laughs
-  end on
 
   phrase grumble:
     It lets me know that it does not share. If it has to go in with others, it will want somebody to stir it in directly and tell it that it is lovely.
@@ -1089,7 +1031,6 @@ create the nine stones aka stones, aunts, stone
 define greetings for the nine stones
   first time: phrase aunts-hum
   on return: phrase aunts-hum
-end greetings
 
 define phrases en-US
   aunts-hum:
@@ -1188,7 +1129,6 @@ define phrases en-US
 
 define sound drip
   heard: Something drips, thinks about it, and drips again.
-end sound
 
 create the Wood
   a region
@@ -1244,12 +1184,10 @@ create the badger
     remove the cheese
     move the badger offstage
     phrase badger-goes
-  end after
 
 define greetings for the badger
   first time: phrase badger-snores
   on return: phrase badger-snores
-end greetings
 
 define phrases en-US
   badger-snores:
@@ -1267,7 +1205,6 @@ create the grudgeroot aka root
 
   on the player taking
     refuse when the badger is here: badger-sits
-  end on
 
   phrase grumble:
     It remembers every wrong ever done to it. It will only go in last, when the others have been stirred and settled, so that it can say it was left till last.
@@ -1300,7 +1237,6 @@ create the gentleman aka stranger, man
     award saw-him-off
     play sound pen-scratch
     phrase gentleman-goes
-  end after
 
   after the player giving the horseshoe
     move the horseshoe to the player
@@ -1308,7 +1244,6 @@ create the gentleman aka stranger, man
     award saw-him-off
     play sound pen-scratch
     phrase gentleman-goes
-  end after
 
   score saw-him-off worth 5
 
@@ -1322,11 +1257,9 @@ define greetings for the gentleman
     phrase gentleman-again when the gentleman is delighted
     raise slips by 1 when the gentleman is watchful
     change the gentleman to delighted
-end greetings
 
 define topics for the gentleman
   about "the exam", "the examination": phrase gentleman-on-exam
-end topics
 
 define phrases en-US
   gentleman-delighted:
@@ -1370,7 +1303,6 @@ create Sukey Marl aka sukey, candidate
 
   on every turn while Sukey Marl is not asking
     raise Sukey Marl's lingered by 1
-  end on
 
   on every turn while Sukey Marl is not asking and Sukey Marl's lingered is at least 5
     set Sukey Marl's lingered to 0
@@ -1383,20 +1315,16 @@ create Sukey Marl aka sukey, candidate
       move Sukey Marl to Hollow Lane
     or
       move Sukey Marl to Ashlock's Garden
-    end select
-  end on
 
 define phrase sukey-goes, cycling
   Sukey looks at the sky, knows what time it is, and walks off.
 or
   Sukey ties a bundle with one hand and is away down the path.
-end phrase
 
 define phrase sukey-comes, cycling
   Sukey comes along with a basket, naming plants under her breath.
 or
   Sukey arrives, straightens something that was already straight, and nods to me.
-end phrase
 
 define phrases en-US
   sukey-first:
@@ -1426,7 +1354,6 @@ define exchange frightened for Sukey Marl, assertive
   answer "no", "not at all":
     change Sukey Marl to prim
     phrase sukey-liar
-end exchange
 
 define greetings for Sukey Marl
   first time:
@@ -1438,13 +1365,11 @@ define greetings for Sukey Marl
     phrase sukey-return-prim when Sukey Marl is not friendly
     change Sukey Marl to asking when Sukey Marl is not friendly
     then asks frightened
-end greetings
 
 define manner for Sukey Marl
   when Sukey Marl is friendly:
     beat "She pushes a loose plait out of her face."
     beat "She does up a button and forgets the next one."
-end manner
 
 define topics for Sukey Marl
   about "the exam", "the examination": phrase sukey-on-exam
@@ -1452,7 +1377,6 @@ define topics for Sukey Marl
     phrase sukey-on-word when Sukey Marl is friendly
     phrase sukey-on-word-prim when Sukey Marl is not friendly
   about "herbs", "the cure", "the pot": phrase sukey-on-herbs
-end topics
 
 create Tansy Mugg aka tansy
   a person, proper
@@ -1467,4 +1391,3 @@ create Tansy Mugg aka tansy
 before the game starts
   change the player to Tansy Mugg
   show image thrumble-map
-end before

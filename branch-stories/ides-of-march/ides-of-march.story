@@ -21,7 +21,6 @@ define mood stung like sad, but darker
 
 define fact the stranger
   harmless, henslowes
-end fact
 
 ## --------------------------------------------------------------------- rooms
 
@@ -91,8 +90,6 @@ create Your Lodging
         lose ides-no-kemp
       when nothing-yet
         lose ides-nothing
-    end select
-  end after
 
   after the player entering while second-day
     phrase night-two
@@ -101,7 +98,6 @@ create Your Lodging
     move William Shakespeare to the Stage
     move Will Kemp to the Stage
     move the player to the Yard
-  end after
 
   after the player entering while first-day
     phrase night-one
@@ -110,7 +106,6 @@ create Your Lodging
     move William Shakespeare to the Tiring-House
     move Will Kemp to the Yard
     move the player to the Yard
-  end after
 
 ## -------------------------------------------------------------------- things
 
@@ -137,7 +132,6 @@ create the play-book aka book, playbook, prompt-book, the play
 
   on the player taking while William Shakespeare is in the Tiring-House
     refuse book-guarded
-  end on
 
 create the property sword aka sword, foil
   a thing, singular
@@ -210,7 +204,6 @@ create Will Kemp aka kemp, will, the clown
       motion. Then he makes the company a low, perfect, poisonous
       bow, and walks out toward Bankside.
     move Will Kemp to the Tavern
-  end on
 
 define topics for Will Kemp
   about "the jig", "the dance", "the crowd":
@@ -264,7 +257,6 @@ define topics for Will Kemp
       true rival on this bank. A bear needs no poet, no book, and no
       REHEARSAL, and the yard loves him anyway. There is a lesson in
       that bear, and none of us will learn it."
-end topics
 
 define greetings for Will Kemp
   first time:
@@ -286,7 +278,6 @@ define greetings for Will Kemp
   on leaving:
     phrase kemp-parting
       "Go on, then. The exits are the best part of any man's role."
-end greetings
 
 define manner for Will Kemp
   when Will Kemp is cheerful:
@@ -295,7 +286,6 @@ define manner for Will Kemp
     beat "He snaps his fingers at a passing thought and grins."
   when Will Kemp is stung:
     voice flat
-end manner
 
 define initiative for Will Kemp
   on an open floor, when Will Kemp is cheerful:
@@ -304,7 +294,6 @@ define initiative for Will Kemp
       cue at all, "custom being custom."
   on an open floor, when Will Kemp is stung:
     hold their tongue
-end initiative
 
 ## The defection is a conversation Kemp himself carries to its end once
 ## the storm has cooled: he opens it, he holds it against every other
@@ -328,7 +317,6 @@ define conversation the-defection for Will Kemp, blocking
   conclusion:
     phrase kemp-concluded-sworn when Will Kemp is sworn
     phrase kemp-concluded-cooled
-end conversation
 
 define exchange the-offer for Will Kemp
   answer "yes", "aye", "sworn":
@@ -357,7 +345,6 @@ define exchange the-offer for Will Kemp
     phrase kemp-offer-leaving
       "Walk away, then," Kemp calls after you, light as a thrown
       knife. "But the question walks with you."
-end exchange
 
 ## ------------------------------------------------------------ Richard Burbage
 
@@ -382,13 +369,11 @@ create Richard Burbage aka burbage, richard, the tragedian
     say burbage-runs-one to the first hired man
     say burbage-runs-two to the first hired man
     say burbage-runs-three to the first hired man
-  end goal
 
   goal cut-the-clown, high
     active when second-day
     seek Will Kemp
     move to the Stage
-  end goal
 
 define topics for Richard Burbage
   about "the play", "caesar", "julius caesar":
@@ -422,7 +407,6 @@ define topics for Richard Burbage
       "The heavens are painted, hired man." He points one finger
       straight up at the stage roof. "Those are the only heavens
       whose weather concerns this company. Attend to them."
-end topics
 
 ## On opening morning Burbage drills every hired man in his business,
 ## the false one included, and will not be moved off the subject until
@@ -440,7 +424,6 @@ define conversation the-drilling for Richard Burbage, blocking
     phrase burbage-drills-again
   conclusion:
     phrase burbage-drills-done
-end conversation
 
 define greetings for Richard Burbage
   first time:
@@ -463,7 +446,6 @@ define greetings for Richard Burbage
     phrase burbage-parting
       Burbage has already turned back to the work before you are off
       the boards.
-end greetings
 
 define manner for Richard Burbage
   when Richard Burbage is calm:
@@ -471,7 +453,6 @@ define manner for Richard Burbage
     beat "He weighs the words before he spends them, like coin."
   when Richard Burbage is angry:
     voice iron
-end manner
 
 define initiative for Richard Burbage
   on an open floor:
@@ -482,7 +463,6 @@ define initiative for Richard Burbage
       strides and stands where the trouble is, immovable as the
       pillars. "This house opens in days. Whatever quarrel you have
       brought into it, it leaves by the same door you did."
-end initiative
 
 define exchange who-are-you for Richard Burbage, blocking
   answer "norwich", "a norwich man", "from norwich":
@@ -508,7 +488,6 @@ define exchange who-are-you for Richard Burbage, blocking
       "The question keeps, hired man," Burbage says to your back,
       unhurried. "I ask it once more the next time you cross my
       stage."
-end exchange
 
 ## -------------------------------------------------------- William Shakespeare
 
@@ -531,7 +510,6 @@ create William Shakespeare aka shakespeare, will shakespeare, the poet
     active when second-day and Will Kemp is in the Tavern
     seek Richard Burbage
     say shakespeare-confers to Richard Burbage
-  end goal
 
 create the pen
   a thing, singular, scenery
@@ -566,7 +544,6 @@ define topics for William Shakespeare
       "It rains on the just and the unjust, and worst on the
       thatch." He does not look up. "You did not cross the yard to
       ask me of weather, but I note that you wish me to think so."
-end topics
 
 ## The poet's suspicion is a conversation he is content to let drift
 ## and always returns to: every talk of the book picks up where the
@@ -596,7 +573,6 @@ define conversation the-suspicion for William Shakespeare, passive
     phrase shakespeare-takes-it-up
   conclusion:
     phrase shakespeare-shuts-the-book
-end conversation
 
 define greetings for William Shakespeare
   first time:
@@ -615,7 +591,6 @@ define greetings for William Shakespeare
   on leaving:
     phrase shakespeare-parting
       The pen resumes before the door has done swinging.
-end greetings
 
 define manner for William Shakespeare
   when William Shakespeare is calm:
@@ -623,12 +598,10 @@ define manner for William Shakespeare
     beat "The pen keeps moving; some of what it writes is you."
   when William Shakespeare is anxious:
     voice low
-end manner
 
 define initiative for William Shakespeare
   on an open floor:
     hold their tongue
-end initiative
 
 define exchange the-plain-question for William Shakespeare
   answer "a hired man", "nobody", "my own man":
@@ -659,7 +632,6 @@ define exchange the-plain-question for William Shakespeare
     phrase shakespeare-question-keeps
       "It is not a door you can leave by, that question," he says to
       your back, mild as milk.
-end exchange
 
 ## --------------------------------------------------------------- background
 
@@ -684,38 +656,32 @@ define phrase night-one
   to Henslowe in your head, and the house's first day of rehearsal
   turns over into its second. Morning finds you back at the Globe,
   in the yard, with two days left.
-end phrase
 
 define phrase night-two
   The second night. Across the river the city sleeps easy; on this
   bank, nobody does. Morning comes cold and clear: the last day of
   rehearsal. Tomorrow, Caesar opens the Globe, and everything not
   carried across Bankside by then stays here for good.
-end phrase
 
 define phrase book-guarded
   Shakespeare's hand arrives on the play-book a half-second before
   yours, without hurry, as if it had always been on its way there.
   "No," he says, pleasantly.
-end phrase
 
 define phrase burbage-runs-one
   "BE PATIENT TILL THE LAST." Burbage walks the line out along the
   boards, testing the new house's ear. "Romans, countrymen, and
   lovers, hear me for my cause."
-end phrase
 
 define phrase burbage-runs-two
   "Not that I loved Caesar less," Burbage tells the empty galleries,
   "but that I loved Rome more." He holds the pause, listening to
   where the words land in the timber.
-end phrase
 
 define phrase burbage-runs-three
   "As he was valiant, I honour him. But, as he was ambitious, I slew
   him." Burbage lets the line die clean, then nods once at the house,
   satisfied with its acoustics if nothing else.
-end phrase
 
 define phrase shakespeare-confers
   Shakespeare draws Burbage aside by the pillar, voice pitched for
@@ -723,14 +689,12 @@ define phrase shakespeare-confers
   make none that did not cheapen the killing. If Will goes, he goes
   because the work turned, not because we did. I would have him know
   that much, someday, from one of us."
-end phrase
 
 define phrase kemp-too-raw
   Kemp's head comes round before the sentence is done. "Not NOW,
   friend." The voice is dead level, which from Kemp is shouting.
   "Ask me of roses and Henslowes some other hour, when the boards
   have cooled."
-end phrase
 
 define phrase kemp-hears-the-rose
   Kemp turns the pot once in his hands and looks south, over the
@@ -740,7 +704,6 @@ define phrase kemp-hears-the-rose
   you came to say, then. All of it, plainly. And understand me,
   friend — once begun, this is the only talk I have in me until it
   is finished."
-end phrase
 
 define phrase kemp-names-his-price
   "Hear my price before you name Philip's." He counts it off on his
@@ -749,7 +712,6 @@ define phrase kemp-names-his-price
   set-down-for-them in my scenes — the yard writes my lines with me,
   fresh, every house." He leans back. "Cheap, for what walks out of
   this company when I do."
-end phrase
 
 define phrase kemp-bids-the-question
   "Well. You know what I am owed and you know what I am worth, which
@@ -757,45 +719,38 @@ define phrase kemp-bids-the-question
   down and gives you the whole of his attention, a thing crowds pay
   for. "So ask it. Ask me the question Philip sent across the river
   in your mouth."
-end phrase
 
 define phrase kemp-holds-the-thread
   "No, friend." The word comes down flat as a trapdoor. "You opened
   the Rose with me, and the Rose we finish. THIS first; the rest of
   the world after."
-end phrase
 
 define phrase kemp-takes-it-up
   "Where were we." It is not a question; Kemp has never once lost
   his place. "Aye — the Rose, and what is owed to Kemp."
-end phrase
 
 define phrase kemp-concluded-sworn
   "Done, then, and done plainly." He claps his hands once, the sound
   of a house letting go its breath. "Tell Philip: the clown comes to
   the Rose, jigs and all, and the Globe may bury its Caesar with
   full honours. This talk is finished, friend — and finished WELL."
-end phrase
 
 define phrase kemp-concluded-cooled
   "Then it is finished." He says it lightly, and the lightness is
   the armour. "The Rose was asked, and the Rose was answered, and
   Kemp keeps his own counsel from here. We shall not speak of it
   again."
-end phrase
 
 define phrase kemp-rose-settled
   "That matter is settled, friend." He waves it away with a
   flourish, the showman's full stop. "Ask the tavern; they will
   ballad it soon enough."
-end phrase
 
 define phrase kemp-brushes-off
   "The Rose!" Kemp waves it off with a flourish that lands nowhere.
   "Henslowe's old barn. Why would Kemp look south, friend? Kemp is of
   the Globe." The line arrives a half-beat too quick, like a cue
   snatched early.
-end phrase
 
 ## ------------------------------------------------- suspicion-thread phrases
 
@@ -804,7 +759,6 @@ define phrase shakespeare-reads-you
   is you it writes. "Kemp, when the talk is of Kemp. The door, when
   the talk is of doors. And the property table, hired man, whenever
   the talk is of anything else. A man's eyes keep his true accounts."
-end phrase
 
 define phrase shakespeare-names-the-cost
   "Understand what the book is." He lays his hand flat on the pages,
@@ -813,17 +767,14 @@ define phrase shakespeare-names-the-cost
   the world. The man who carries it across the river carries every
   supper this house will eat next winter. I want you to know the
   weight of it — whoever you are — before your hands do."
-end phrase
 
 define phrase shakespeare-lets-it-lie
   Shakespeare lets the subject go the way a fisherman pays out
   line — without hurry, and without letting go of the end.
-end phrase
 
 define phrase shakespeare-takes-it-up
   "The book, then. Again." The pen rests. "You always come back to
   it, and so I shall always come back to you. Where were we."
-end phrase
 
 define phrase shakespeare-shuts-the-book
   "There. Now we have read each other to the end." He looks at you
@@ -831,12 +782,10 @@ define phrase shakespeare-shuts-the-book
   what you are, or near enough, and you know the book's weight, and
   each of us knows the other knows. That is where this talk ends —
   whatever you do next, do it knowing it is watched."
-end phrase
 
 define phrase shakespeare-book-settled
   "We have finished with the book, you and I." The pen does not
   pause. "Everything after this is not talk; it is testimony."
-end phrase
 
 ## -------------------------------------------------- drilling-thread phrases
 
@@ -846,7 +795,6 @@ define phrase burbage-drills-the-entrance
   second citizens, stage left, spear UP — this is a forum, not a
   hedgerow. You stand where I set you and you look at Caesar. Not at
   the house. Caesar."
-end phrase
 
 define phrase burbage-drills-the-cue
   "Your cue is 'Peace, ho! Caesar speaks.'" He gives the line its
@@ -854,19 +802,16 @@ define phrase burbage-drills-the-cue
   my attention. Not after, on pain of the same. The house opens
   TODAY, and today every man in it is exactly where the play says he
   is."
-end phrase
 
 define phrase burbage-drills-again
   "As I was saying — and I say it once more because it was not
   finished." Burbage picks the drill up exactly where it stopped, a
   man who has never in his life lost a cue.
-end phrase
 
 define phrase burbage-drills-done
   "Good." One nod, the full wage of Burbage's approval. "Be where
   the play says. Do what the play says. Tonight the house learns
   what we are — see it does not learn it from your mistakes."
-end phrase
 
 ## ----------------------------------------------------------- ending phrases
 
@@ -879,7 +824,6 @@ define phrase ides-won
   no questions, which from Henslowe is a knighthood. Nobody at the
   Globe ever learns your name; you were a hired man, and the house
   eats faces.
-end phrase
 
 define phrase ides-no-book
   Kemp is sworn, and Henslowe is glad of him, and pays half. The
@@ -887,7 +831,6 @@ define phrase ides-no-book
   hand, and by the month's end all London is talking of the Globe's
   Caesar, from which the Rose must sit and profit nothing. Half an
   errand, Henslowe observes, is a whole man's wages wasted.
-end phrase
 
 define phrase ides-no-kemp
   The book crosses Bankside under your coat, and Henslowe turns its
@@ -895,14 +838,12 @@ define phrase ides-no-kemp
   unsworn, and a Caesar without an audience-beloved clown to bring
   them in is just a play, at a house nobody yet loves. Henslowe pays
   half, and reminds you which half you failed.
-end phrase
 
 define phrase ides-nothing
   Opening night, and you carry to Henslowe exactly what you arrived
   with: a coat, an account of yourself, and nothing. The Globe keeps
   its book and, for a season more at least, its clown. Henslowe's
   arithmetic on the subject of your wages is brief and total.
-end phrase
 
 define phrase unmasked-lose
   Bankside is not wide, but it has never seemed wider than it does
@@ -910,8 +851,6 @@ define phrase unmasked-lose
   on your back and Henslowe's silver still sewn in your coat. The
   Admiral's Men will hear of it by supper. Henslowe does not pay for
   a burned man.
-end phrase
 
 before the game starts
   change the player to Nick Bray
-end before

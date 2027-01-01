@@ -12,7 +12,6 @@ define sequence the long night
     phrase small-hours
   at turn 130
     lose dawn-comes
-end sequence
 ```
 
 `at turn N` steps fire on schedule; the last one is the losing ending:
@@ -32,7 +31,6 @@ create the Folly
   after the player entering, once
     change the fuse to lit
     phrase fuse-catches
-  end after
 ```
 
 ```chord
@@ -41,7 +39,6 @@ define sequence the fuse burn
     phrase fuse-racing
   3 turns later
     kill the player fuse-blast when the fuse is lit
-end sequence
 ```
 
 `when <entity> becomes <state>` starts the clock; `N turns later` steps
@@ -56,11 +53,9 @@ create the Cellar
   a room
   on every turn
     phrase cellar-drip
-  end on
 
   on every turn while the oil lamp is lit, once
     phrase lamplight-startle
-  end on
 ```
 
 An entity's `on every turn` clause fires only while the player is there
@@ -86,14 +81,12 @@ define machine the boiler works
     on enter
       change the boiler to filled
       phrase water-gurgles
-    end on
     when pushing the primer plunger: primed
 
   state primed
     on enter
       change the boiler to primed
       phrase primer-thumps
-    end on
     when switching_on the furnace: running
 
   state running, terminal
@@ -103,8 +96,6 @@ define machine the boiler works
       phrase pipes-warm
       phrase vine-stirs
       play sound boiler-thump when client has sound
-    end on
-end machine
 ```
 
 Transitions are *player actions on world entities* (`when turning the

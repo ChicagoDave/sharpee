@@ -28,7 +28,6 @@ create the Cable Trench
       follow the cables
       crawl along the cables
     while the lantern is warm
-  end passage
 
   A trench under the dock floor.
 
@@ -40,13 +39,11 @@ create the Loading Dock
   passage to the Yard
     grammar
       climb the rope
-  end passage
 
   The dock.
 
   after the player entering
     phrase dock-arrival
-  end after
 
 create the Yard
   a room
@@ -89,7 +86,6 @@ create the knob
 
   on the player pushing
     change the lantern to warm
-  end on
 
 create the gate
   a thing, singular
@@ -106,7 +102,6 @@ create the crank
 
   on the player pushing
     change the gate to raised
-  end on
 
 create the seal
   a thing, singular
@@ -123,7 +118,6 @@ create the lever
 
   on the player pushing
     change the seal to broken
-  end on
 
 create the trolley aka cart
   a thing, singular, pushable
@@ -139,7 +133,6 @@ create the crate
 
   pushing
     from the Yard to the Annex
-  end pushing
 
 create the barrel
   a thing, singular, pushable
@@ -154,15 +147,12 @@ define action releasing while the player is in the Sorting Room
 
 define phrase let-go
   You let go.
-end phrase
 
 define phrase dock-sealed
   The dock door is sealed.
-end phrase
 
 define phrase dock-arrival
   Sacks everywhere.
-end phrase
 
 create Alex
   a person
@@ -173,7 +163,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const whereIs = (b: BootedTurns) => b.world.getLocation(b.player.id);

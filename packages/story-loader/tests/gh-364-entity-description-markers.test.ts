@@ -34,7 +34,6 @@ create the sky
 
   on the player examining
     change the sky to night
-  end on
 
 create the lanterns
   a thing, scenery, plural
@@ -44,13 +43,11 @@ create the lanterns
 
 define phrase lantern-night while the sky is night
   Lamps burn along the street.
-end phrase
 
 define phrase lantern-tail, cycling
   One flickers.
 or
   All are dark.
-end phrase
 
 create Jack
   a person
@@ -61,7 +58,6 @@ create Jack
 
 before the game starts
   change the player to Jack
-end before
 `;
 
 describe('GH #364: markers splice in an entity description', () => {

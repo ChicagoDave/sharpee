@@ -53,11 +53,9 @@ const SOURCE = (guards: string, player: string) => `story
 
 define phrase merc-held
   The guards hold you fast.
-end phrase
 
 define timer waiting for Alex
   pausing
-end timer
 
 create the Yard
   a room
@@ -86,7 +84,6 @@ ${player}
 
 before the game starts
   change the player to Alex
-end before
 
 `;
 
@@ -118,11 +115,9 @@ function goFrom(b: Booted, roomIrId: string) {
 describe("the player's own going (D3h)", () => {
   const PLAYER = `  on going while the guards is alert
     refuse merc-held
-  end on
 
   after going
     restart waiting
-  end after
 `;
 
   it('binds on the player under the actor-consultation key — an unmarked room carries no going interceptor (ADR-327 D1)', () => {
@@ -153,7 +148,7 @@ describe("the player's own going (D3h)", () => {
   });
 
   it("`it` inside the clause is the player, not the room", () => {
-    const b = boot(SOURCE('', '  after going\n    move the player to the Gate\n  end after\n'));
+    const b = boot(SOURCE('', '  after going\n    move the player to the Gate\n'));
     goFrom(b, 'yard');
     expect(b.world.getLocation(b.playerId)).toBe('gate');
   });
@@ -168,13 +163,11 @@ describe("the player's own going (D3h)", () => {
 
 define phrase merc-held
   Held.
-end phrase
 
 create the Yard
   a room
   on the player going
     refuse merc-held
-  end on
 
   A yard.
 
@@ -192,7 +185,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `;
     const b = boot(src);
@@ -206,7 +198,6 @@ describe('when <entity> moves (D3h)', () => {
   const GUARDS = `  when the player moves, while the guards is calm
     change the guards to alert
     phrase merc-held
-  end when
 `;
 
   const moved = (b: Booted, actorId: string) =>
@@ -239,7 +230,7 @@ describe('when <entity> moves (D3h)', () => {
   });
 
   it('an entity mover matches that entity, read off the event envelope', () => {
-    const b = boot(SOURCE('', '  when the guards moves\n    restart waiting\n  end when\n'));
+    const b = boot(SOURCE('', '  when the guards moves\n    restart waiting\n'));
     moved(b, b.playerId);
     expect(b.world.getStateValue(timerKey('alex.waiting'))).toBeUndefined();
     moved(b, 'guards');
@@ -262,7 +253,7 @@ describe('when <entity> moves (D3h)', () => {
 
 describe('kill the player with an inline body (D3i)', () => {
   it('speaks the body and reaches the player-died sink', () => {
-    const b = boot(SOURCE('  when the player moves\n    kill the player\n      The guards close in. That is the end of you.\n  end when\n', ''));
+    const b = boot(SOURCE('  when the player moves\n    kill the player\n      The guards close in. That is the end of you.\n', ''));
     const events = b.story.runtime.fireMoveClauses(b.world, {
       id: 'm1',
       type: 'if.event.actor_moved',

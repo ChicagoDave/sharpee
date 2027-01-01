@@ -18,26 +18,21 @@ story
 
   on every turn while ashore and one chance in 5
     phrase sea-voice
-  end on
 
   on every turn while below-decks and one chance in 5
     phrase timber-voice
-  end on
 
   when foul-air expires
     kill the player drowned-below
-  end when
 
   on every turn while Salazar's walk has expired and Salazar is in the Galley
     Salazar goes west
     Salazar goes south
     phrase salazar-back when Salazar is here
-  end on
 
   when glass-time expires
     change the half-hour glass to run-out
     phrase sand-gone when the player can see the half-hour glass
-  end when
 
 define condition ashore: the player is in the Shore
 define condition below-decks: the player is in the Fore Decks or the player is in the After Decks
@@ -49,16 +44,12 @@ define condition salazar-ready: Salazar feels trusts toward the diver and Old Tr
 define trait drowned
   after the player examining
     phrase drowned-wet
-  end after
 
   on the player touching
     phrase drowned-cold
-  end on
 
   on the player kissing
     phrase drowned-cold
-  end on
-end trait
 
 define trait watch-standing
   on the player relieving
@@ -70,10 +61,8 @@ define trait watch-standing
     award watch-stood
     play music last-watch when client has music
     win watch-relieved
-  end on
 
   score watch-stood worth 1
-end trait
 
 define trait ringable
   on the player ringing, attacking
@@ -82,8 +71,6 @@ define trait ringable
     change it to struck
     phrase bell-struck
     play sound eight-bells
-  end on
-end trait
 
 define trait fillable
   on the player filling
@@ -91,8 +78,6 @@ define trait fillable
     refuse when it is filled: already-filled
     change it to filled
     phrase lamp-filled
-  end on
-end trait
 
 define trait cowable
   on the player threatening
@@ -100,8 +85,6 @@ define trait cowable
     change it to sullen
     restart Old Tregear's sulk
     phrase tregear-shuts
-  end on
-end trait
 
 define action relieving
   grammar
@@ -150,7 +133,6 @@ define timer foul-air
     Your lungs pull, and get cold, and pull again.
   second-breath
     Your sight is closing in from the edges. Up. You must go back up now.
-end timer
 
 define timer glass-time
   running-one
@@ -159,7 +141,6 @@ define timer glass-time
   running-four
   running-five
   running-six
-end timer
 
 ## The shore.
 
@@ -230,12 +211,10 @@ create the winch aka handle, drum
   on the player setting to aft
     change the winch to aft
     phrase winch-aft
-  end on
 
   on the player setting to forward
     change the winch to forward
     phrase winch-forward
-  end on
 
 create the bull's-eye lamp aka lamp, bullseye
   a thing, singular, light-source with the tinderbox, starts unlit
@@ -402,12 +381,10 @@ create the great lamp aka beacon lamp, wick
 
   on the player lighting
     refuse when the great lamp is dry: wick-scorched
-  end on
 
   after the player lighting
     award true-light
     phrase beacon-burns
-  end after
 
 create the ladders aka ladder, rungs, stair, steps
   a thing, plural, scenery
@@ -491,7 +468,6 @@ create the diving bell aka brass bell, bell
   position
     when the winch is aft: the After Hatch
     otherwise: the Fore Hatch
-  end position
 
 create the signal cord aka cord
   a thing, singular, scenery, pullable
@@ -506,9 +482,7 @@ create the signal cord aka cord
         change the winch to aft
       when aft
         change the winch to forward
-    end select
     phrase cord-answered
-  end on
 
 ## The wreck, forward.
 
@@ -518,11 +492,9 @@ create the Fore Decks
   after the player entering while the winch is aft
     restart foul-air
     phrase air-not-yours
-  end after
 
   after the player leaving
     stop foul-air
-  end after
 
 create the Forecastle
   a room
@@ -564,7 +536,6 @@ create the half-hour glass aka glass, sandglass, hourglass
   after the player taking, once
     award boy-eased
     phrase wat-lets-go
-  end after
 
   on the player turning
     refuse when the half-hour glass is running: glass-running
@@ -572,7 +543,6 @@ create the half-hour glass aka glass, sandglass, hourglass
     change the half-hour glass to running
     restart glass-time
     phrase glass-turned
-  end on
 
 create the Galley
   a room
@@ -641,7 +611,6 @@ define timer walk for Salazar
   pacing
   turning
   returning
-end timer
 
 create the cabin key
   a thing, singular
@@ -656,11 +625,9 @@ create the After Decks
   after the player entering while the winch is forward
     restart foul-air
     phrase air-not-yours
-  end after
 
   after the player leaving
     stop foul-air
-  end after
 
 create the Half Deck
   a room
@@ -760,7 +727,6 @@ create Sergeant Vane aka sergeant, vane, marine
     change Sergeant Vane to stood-down
     award guard-eased
     phrase vane-yields
-  end on
 
 create the marine's hanger aka hanger, sword
   a thing, singular, weapon with damage 5
@@ -832,7 +798,6 @@ create the ship's bell aka bell, eight bells
   after the player inserting the bell clapper
     change the ship's bell to hung
     phrase clapper-hung
-  end after
 
 create Boatswain Creed aka boatswain, creed, bosun, watch
   a person, proper, drowned, watch-standing, listener, loyal, stubborn
@@ -850,11 +815,9 @@ create Boatswain Creed aka boatswain, creed, bosun, watch
 
   after hearing the eight-bells
     phrase creed-counts
-  end after
 
   on every turn while not Boatswain Creed remembers the player
     change Boatswain Creed to wary
-  end on
 
 ## The living.
 
@@ -870,22 +833,18 @@ create Nell Tregear aka nell, girl, daughter
   after the player showing the horn lantern
     change the horn lantern to recognised
     phrase nell-sees-lantern
-  end after
 
   goal face-her-father, high
     active when the horn lantern is recognised and Old Tregear is not confessed
     move to the Tregear's Cottage
-  end goal
 
   goal tend-the-winch, medium
     active when Nell Tregear is willing and the horn lantern is unowned
     move to the Barge Deck
-  end goal
 
   goal go-to-the-winch, medium
     active when Nell Tregear is willing and Old Tregear is confessed
     move to the Barge Deck
-  end goal
 
 create Old Tregear aka father, old man
   a person, proper, cowable, remorseful, stubborn
@@ -903,22 +862,18 @@ create Old Tregear aka father, old man
   influence hush, passive, room
     makes mood nervous
     phrase hush-falls on witnessed
-  end influence
 
   when sulk expires
     change Old Tregear to silent
-  end when
 
   on the player showing the horn lantern
     change Old Tregear to shaken when Old Tregear is not confessed
     phrase tregear-sees-lantern
-  end on
 
 define timer sulk for Old Tregear
   fuming
   stewing
   cooling
-end timer
 
 create the beacon key
   a thing, singular
@@ -945,7 +900,6 @@ define topics for Nell Tregear
     phrase nell-winch
   about "the wreck", "the crew", "the names", "the list":
     phrase nell-names
-end topics
 
 define greetings for Nell Tregear
   first time:
@@ -953,7 +907,6 @@ define greetings for Nell Tregear
     then asks the-gallows
   on return:
     phrase nell-again
-end greetings
 
 define exchange the-gallows for Nell Tregear
   answer "no", "never":
@@ -964,7 +917,6 @@ define exchange the-gallows for Nell Tregear
     change Nell Tregear to cold
     change mood to angry
     phrase nell-cold
-end exchange
 
 define topics for Old Tregear
   about "the light", "the false light", "the horn lantern", "that night", "the wreck":
@@ -980,29 +932,24 @@ define topics for Old Tregear
         phrase tregear-tells
       when confessed
         phrase tregear-told
-    end select
   about "the beacon", "the beacon key":
     phrase tregear-beacon when Old Tregear is not confessed
     phrase tregear-beacon-after when Old Tregear is confessed
   about "nell", "his daughter":
     phrase tregear-nell
-end topics
 
 define greetings for Old Tregear
   first time:
     phrase tregear-hello
-end greetings
 
 define manner for Nell Tregear
   when Nell Tregear is nervous:
     beat "She winds the twine tighter round her hand."
-end manner
 
 define topics for Sergeant Vane
   about "the magazine", "the captain", "his orders":
     phrase vane-orders when Sergeant Vane is standing-guard
     phrase vane-stood when Sergeant Vane is stood-down
-end topics
 
 define topics for Wat Penrose
   about "creed", "the boatswain", "boatswain creed":
@@ -1013,14 +960,12 @@ define topics for Wat Penrose
     phrase wat-captain
   about "the watchword", "the word":
     phrase wat-word
-end topics
 
 define greetings for Wat Penrose
   first time:
     phrase wat-hello
   on return:
     phrase wat-again
-end greetings
 
 define topics for Salazar
   about "the lights", "the light", "that night":
@@ -1047,15 +992,12 @@ define topics for Salazar
         move the cabin key to the player when salazar-ready
         award lookout-eased when salazar-ready
         change Salazar to unburdened when salazar-ready
-    end select
-end topics
 
 define greetings for Salazar
   first time:
     phrase salazar-hello
   on leaving:
     phrase salazar-walks-off
-end greetings
 
 define topics for Boatswain Creed
   about "the wreck", "the reef", "the sinking", "the ship":
@@ -1070,7 +1012,6 @@ define topics for Boatswain Creed
   about "the light", "the pencarrow light":
     phrase creed-light when the great lamp is lit
     phrase creed-no-light when the great lamp is not lit
-end topics
 
 define greetings for Boatswain Creed
   first time:
@@ -1079,14 +1020,12 @@ define greetings for Boatswain Creed
   on return:
     phrase creed-challenge
     then asks the-word
-end greetings
 
 define exchange the-word for Boatswain Creed
   answer "candlemas":
     phrase creed-deaf when Boatswain Creed is shutting-out
     phrase creed-accepts when Boatswain Creed is not shutting-out
     change Boatswain Creed to heeding when Boatswain Creed is not shutting-out
-end exchange
 
 ## The two ways the sea sounds, before and after the light.
 
@@ -1095,14 +1034,12 @@ define phrasebook lit-sea while the great lamp is lit
     A long swell comes in and breaks without spite.
   or
     The beam goes over the water and the water lies down under it.
-end phrasebook
 
 define phrasebook dark-sea
   sea-voice, cycling:
     Out on the reef the sea takes a breath and lets it go.
   or
     A bell sounds, very faint, from where no bell is.
-end phrasebook
 
 define phrase timber-voice, cycling
   The timbers work and settle.
@@ -1110,37 +1047,29 @@ or
   Overhead, bare feet cross a deck.
 or
   Somebody coughs, wetly, a long way off.
-end phrase
 
 ## How a fight is told.
 
 override message attacking-combat-attack-missed
   {You} {swing} at {the target} and {cut} nothing but air.
-end override
 
 override message attacking-combat-attack-knocked-out
   That blow puts {the target} down on one knee, but not for long.
-end override
 
 override message attacking-combat-attack-killed
   {You} {have} beaten {the target} to the deck.
-end override
 
 override message attacking-already-dead
   {capitalize the target} {verb:has target} been beaten once, and fairly.
-end override
 
 override message attacking-items-spilled
   The sword rings on the copper.
-end override
 
 override message npc-guard-blocks
   {capitalize the speaker} {verb:squares speaker} up to you across the passage.
-end override
 
 override message waiting-time-passes while below-decks
   You wait. Nothing changes. Nothing has changed here for six years.
-end override
 
 define phrases en-US
   drowned-cold:
@@ -1312,4 +1241,3 @@ define phrases en-US
 
 before the game starts
   change the player to the diver
-end before

@@ -48,7 +48,6 @@ create the Petting Zoo aka petting area, pen
 
   after the player entering
     award visit
-  end after
 
 create the Aviary aka bird house, dome
   a room
@@ -63,18 +62,15 @@ create the Aviary aka bird house, dome
 
   after the player entering
     award visit
-  end after
 
   after the player entering while not after-hours
     phrase parrot-notices
       The parrot ruffles its feathers and eyes you with interest.
-  end after
 
   after the player entering while after-hours
     phrase parrot-nods
       The parrot glances at you and nods, as if recognizing a fellow
       after-hours regular.
-  end after
 
 create the Supply Room aka storage room, storeroom
   a room
@@ -89,7 +85,6 @@ create the Supply Room aka storage room, storeroom
 
   after the player entering
     award visit
-  end after
 
 create the Nocturnal Animals Exhibit aka nocturnal exhibit, nocturnal animals, exhibit
   a room, dark
@@ -102,7 +97,6 @@ create the Nocturnal Animals Exhibit aka nocturnal exhibit, nocturnal animals, e
 
   after the player entering
     award visit
-  end after
 
 create the Gift Shop aka shop, store
   a room
@@ -115,7 +109,6 @@ create the Gift Shop aka shop, store
 
   after the player entering
     award visit
-  end after
 
 create the Staff Parking Lot
   a room
@@ -150,7 +143,6 @@ create the staff gate aka gate, metal gate, staff door
       The staff gate is set into the fence.
     phrase gate-status-open when the staff gate is open
       The staff gate is set into the fence, standing wide open.
-  end on
 
 create the welcome sign aka sign
   a thing, singular, scenery
@@ -247,7 +239,6 @@ create the snake aka python, snake enclosure
       what it's like in here? They keep the lights on 'dim' and call it
       'nocturnal.' I haven't seen actual moonlight in three years.
       Three. Years."
-  end on
 
 create the stuffed animals aka plush, toys
   a thing, scenery, plural
@@ -288,7 +279,6 @@ create the info plaque aka plaque, brass plaque
 
       HOLLAND LOP RABBITS — Known for their floppy ears. Our pair,
       Biscuit and Marmalade, were born here in 2023.
-  end on
 
 create the aviary plaque aka information board
   a thing, singular, scenery, readable
@@ -304,7 +294,6 @@ create the aviary plaque aka information board
 
       SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is
       42.
-  end on
 
 create the warning sign aka warning, yellow sign
   a thing, singular, scenery, readable
@@ -317,7 +306,6 @@ create the warning sign aka warning, yellow sign
       CAUTION: The Nocturnal Animals Exhibit is kept dark. Please use a
       flashlight. Do NOT use camera flash. (We don't talk about the
       Great Owl Incident of 2022.)
-  end on
 
 create the zoo brochure aka brochure, pamphlet, leaflet
   a thing, singular, readable
@@ -329,7 +317,6 @@ create the zoo brochure aka brochure, pamphlet, leaflet
   on the player reading
     award read
     phrase brochure-text
-  end on
 
 create the zoo map aka map, folding map
   a thing, singular
@@ -340,7 +327,6 @@ create the zoo map aka map, folding map
 
   after the player taking
     award collected
-  end after
 
 create the backpack aka rucksack, pack
   a container, singular
@@ -430,7 +416,6 @@ or
   and the enamel-pin rack stands picked half bare
 or
   nothing
-end phrase
 
 define trait pettable
   phrases en-US
@@ -440,8 +425,6 @@ define trait pettable
   on the player petting
     emit petted
     phrase petted
-  end on
-end trait
 
 define trait feedable
   data
@@ -462,20 +445,14 @@ define trait feedable
     change it to content
     emit fed
     phrase fed
-  end on
-end trait
 
 define trait chatty
   on every turn while one chance in 2
     phrase parrot-chatter
-  end on
-end trait
 
 define trait candid
   on every turn while one chance in 2
     phrase parrot-candor
-  end on
-end trait
 
 define trait restless
   phrases en-US
@@ -485,8 +462,6 @@ define trait restless
 
   on every turn while it is hungry
     phrase bleating
-  end on
-end trait
 
 define action petting
   grammar
@@ -550,7 +525,6 @@ create the zookeeper aka keeper, sam
       toward the staff parking lot. A moment later, you hear an engine
       start and fade into the distance.
     move the zookeeper to the Staff Parking Lot
-  end on
 
 create the parrot aka macaw, scarlet macaw
   a person
@@ -575,7 +549,6 @@ create the parrot aka macaw, scarlet macaw
       and watches you with one bright eye.
     phrase flavor
     phrase aside
-  end on
 
   on every turn while after-hours, once
     award confession
@@ -585,7 +558,6 @@ create the parrot aka macaw, scarlet macaw
       performative squawking is over, let me tell you something: that
       toucan? Complete fraud. Can't even crack a nut properly. And don't
       get me started on the gift shop markup."
-  end on
 
 create the pygmy goats aka goats, goat
   a thing, scenery, plural
@@ -611,7 +583,6 @@ create the pygmy goats aka goats, goat
 
   after the player feeding
     award fed
-  end after
 
   on every turn while after-hours, once
     award confession
@@ -621,7 +592,6 @@ create the pygmy goats aka goats, goat
       You could swear it sounds like: "Finally. Do you have any idea
       what it's like being called 'cute' six hundred times a day? We are
       MAJESTIC."
-  end on
 
 create the rabbits aka rabbit, bunnies
   a thing, scenery, plural
@@ -645,7 +615,6 @@ create the rabbits aka rabbit, bunnies
 
   after the player feeding
     award fed
-  end after
 
   on every turn while after-hours, once
     award confession
@@ -655,7 +624,6 @@ create the rabbits aka rabbit, bunnies
       the distinct impression they're critiquing the quality of today's
       pellets. "Barely adequate," the thumping seems to say. "Last
       Tuesday's batch was far superior."
-  end on
 
 create the parrots aka macaws, birds
   a thing, scenery, plural
@@ -682,7 +650,6 @@ define sequence closing time
       *DING DONG* "The Willowbrook Family Zoo is now closed. Thank you
       for visiting! We hope to see you again soon!"
     change the story to after-hours
-end sequence
 
 define sequence feeding time
   at turn 11
@@ -699,7 +666,6 @@ define sequence feeding time
   8 turns later
     change the pygmy goats to hungry
     phrase zoo-feeding-time-announced
-end sequence
 
 define phrase parrot-chatter, randomly
   Polly wants a cracker!
@@ -711,7 +677,6 @@ or
   Who's a good bird? WHO'S A GOOD BIRD?
 or
   BAWK! Welcome to the zoo!
-end phrase
 
 define phrase parrot-candor, randomly
   Finally, they're gone. Do you know how exhausting it is to say "Polly
@@ -728,7 +693,6 @@ or
 or
   You seem alright. Most visitors just want selfies. At least you're
   still here.
-end phrase
 
 define phrase brochure-text, verbatim
   WILLOWBROOK FAMILY ZOO — Your Guide
@@ -740,7 +704,6 @@ define phrase brochure-text, verbatim
     Nocturnal Animals — Staff Area
 
   "Where every visit is a wild adventure!"
-end phrase
 
 define phrases en-US
   staff-gate-blocked:
@@ -759,14 +722,11 @@ or
   The parrot cocks its head and rasps, "Pretty bird! Pretty bird!"
 or
   The parrot preens one wing, ignoring you with theatrical disdain.
-end phrase
 
 define phrase aside, first-time
   (A small plaque notes the macaws are rescues from the illegal pet trade.)
 or
   nothing
-end phrase
 
 before the game starts
   change the player to Alex
-end before

@@ -30,25 +30,20 @@ create Shireen
     change Shireen to trusting when Shireen is guarded and Shireen has the mug of tea
     change feeling toward the driver to trusts when Shireen has the mug of tea
     phrase shireen-takes-tea when Shireen has the mug of tea
-  end after
 
   after the player accusing
     change feeling toward the driver to dislikes
     phrase shireen-accused
-  end after
 
   on the player talking
     select stopping
       phrase shireen-hello
     or
       phrase shireen-again
-    end select
-  end on
 
   on the player asking
     phrase shireen-brief when Shireen is guarded
     phrase shireen-shrugs when not Shireen is guarded
-  end on
 
 define manner for Shireen
   when Shireen is guarded:
@@ -57,7 +52,6 @@ define manner for Shireen
     beat "She clicks the biro in and out."
   when Shireen is trusting:
     beat "She has both hands round the mug."
-end manner
 
 define topics for Shireen
   about "len", "len garside", "the foreman", "the murder", "the body":
@@ -81,7 +75,6 @@ define topics for Shireen
     phrase shireen-on-magda
   about "benny", "old benny":
     phrase shireen-on-benny
-end topics
 
 define phrases en-US
   shireen-hello:

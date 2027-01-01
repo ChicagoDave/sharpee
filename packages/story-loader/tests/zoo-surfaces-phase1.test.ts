@@ -66,7 +66,6 @@ create the Hall
 
   after the player entering
     phrase mood
-  end after
 
 create Alex
   a person
@@ -77,13 +76,11 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 define phrase mood, ${adverb}
   One.
 or
   Two.
-end phrase
 `);
     const hall = 'hall';
     const events = story.runtime.fireEventClauses(world, {
@@ -121,8 +118,6 @@ create the Hall
     or
       phrase pick-two
         Second.
-    end select
-  end after
 
 create Alex
   a person
@@ -133,7 +128,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     const hall = 'hall';
@@ -185,7 +179,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 create the widget
   a thing, singular
@@ -202,7 +195,6 @@ create the bell
   on every turn while the widget is here
     phrase ding
       Ding.
-  end on
 `;
 
   function messageIdsOf(events: ISemanticEvent[]): unknown[] {
@@ -267,7 +259,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     const room = world.getEntity('zoo-entrance')!;
@@ -310,7 +301,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 
 `);
     const room = world.getEntity('hall')!;

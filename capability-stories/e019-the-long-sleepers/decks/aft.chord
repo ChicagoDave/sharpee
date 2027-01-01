@@ -31,11 +31,9 @@ create the garden breaker
 
   on the player switching_off
     the gardener machine must be ready-for-night: lamps-are-guarded
-  end on
 
   after the player switching_off
     phrase garden-freed
-  end after
 
 create the heat breaker
   a thing, singular, scenery, switchable, starts on
@@ -45,11 +43,9 @@ create the heat breaker
 
   on the player switching_off
     refuse when Osei is in the Empty Decks: somebody-lives-there
-  end on
 
   after the player switching_off
     phrase heat-freed
-  end after
 
 create the gallery breaker
   a thing, singular, scenery, switchable, starts on
@@ -59,11 +55,9 @@ create the gallery breaker
 
   on the player switching_off
     refuse not-forty-for-one
-  end on
 
 define sound lever-locks
   heard from afar: Something heavy locks into place, a room or two away.
-end sound
 
 create the coupling lever aka lever
   a thing, singular, scenery
@@ -81,7 +75,6 @@ create the coupling lever aka lever
     change the middle pod to steadying
     phrase lever-holds
     play sound lever-locks
-  end on
 
 create the Archive Lobby
   a room
@@ -124,18 +117,15 @@ create the sealed letter aka letter, envelope
 
   on the player opening, reading
     refuse not-yours-to-open
-  end on
 
   on the player giving to Wen
     refuse when Wen is beside-lio: wen-wont-look
     refuse when Wen is holding-on: wen-wont-look
     refuse when Wen is speaking-of-lio: wen-wont-look
-  end on
 
   after the player giving to Wen
     change Wen to has-read
     phrase wen-reads
-  end after
 
 create the pear cutting aka cutting
   a thing, singular
@@ -145,11 +135,9 @@ create the pear cutting aka cutting
 
   after the player giving to the gardener machine
     phrase gardener-takes-cutting
-  end after
 
   after the player giving to Wen
     phrase wen-takes-cutting
-  end after
 
 create the Helm
   a room
@@ -170,7 +158,6 @@ create the red handle aka handle, brake, long brake
       phrase brake-warning
     second time
       lose voyage-ended
-  end on
 
 create the helm chair aka chair
   a supporter, singular, scenery, enterable

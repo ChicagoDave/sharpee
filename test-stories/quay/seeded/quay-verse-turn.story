@@ -16,7 +16,6 @@ define phrase quay-verse, verbatim
       an hour ago,
           and someone has to light
       the lamp.
-end phrase
 
 define chapters
   dusk - Chapter I: Dusk
@@ -24,7 +23,6 @@ define chapters
     begins when the game starts
   lamp - Chapter II: The Lamp
     begins when the player visits the Lamp Room for the first time
-end chapters
 
 create the Quay
   a room
@@ -63,7 +61,6 @@ create the notice
 
   on the player reading
     phrase quay-verse
-  end on
 
 create the keeper
   a person
@@ -74,4 +71,3 @@ create the keeper
 
 before the game starts
   change the player to the keeper
-end before

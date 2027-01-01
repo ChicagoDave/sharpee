@@ -31,7 +31,6 @@ const story = (top: string, body: string) => `story
 
 define phrase none
   Nothing.
-end phrase
 
 define action bestowing
   grammar
@@ -85,7 +84,6 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before
 `;
 
 const errorsOf = (src: string) => compile(src).diagnostics.filter((d) => d.severity === 'error');
@@ -96,8 +94,8 @@ const ok = (src: string): StoryIR => {
   return result.ir!;
 };
 const goalStep = (line: string): IRGoalStep =>
-  ok(story('', `  goal errand, high\n    ${line}\n  end goal\n`)).entities.find((e) => e.id === 'teisha')!.character!.goals[0].steps[0];
-const actOf = (line: string) => `  on every turn\n    ${line}\n  end on\n`;
+  ok(story('', `  goal errand, high\n    ${line}\n`)).entities.find((e) => e.id === 'teisha')!.character!.goals[0].steps[0];
+const actOf = (line: string) => `  on every turn\n    ${line}\n`;
 
 describe('actionRoles', () => {
   it('a story action`s table comes from its own lines, read in definition order', () => {
@@ -160,7 +158,7 @@ describe('a goal step seats its slots by the table', () => {
   });
 
   it('a topic slot is refused with `analysis.act-unseated-slot`', () => {
-    const errors = errorsOf(story('', '  goal errand, high\n    ask Bob about the coin\n  end goal\n'));
+    const errors = errorsOf(story('', '  goal errand, high\n    ask Bob about the coin\n'));
     expect(errors.map((e) => e.code)).toEqual(['analysis.act-unseated-slot']);
     expect(errors[0].message).toContain('`topic` is a topic slot of `asking`');
   });

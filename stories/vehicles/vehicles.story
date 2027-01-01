@@ -49,7 +49,6 @@ create the bucket
   position
     when the bucket holds the water: the Top of the Well
     otherwise: the Well Bottom
-  end position
 
 ## The tram: a controlled line out and back, and a one-way funicular.
 
@@ -93,20 +92,16 @@ create the brake aka lever, brake lever
   on the player pushing
     start the tram car when the tram car is not under way
     phrase brake-off
-  end on
 
 define phrase brake-off
   The brake comes off.
-end phrase
 
 define phrase tram-lurch
   The tram car lurches into motion.
-end phrase
 
 define sequence the tram ride
   when the tram car becomes under way
     phrase tram-lurch
-end sequence
 
 create the Lower Station
   a room
@@ -140,11 +135,9 @@ create the cable switch aka switch
   on the player pushing
     start the funicular
     phrase switch-thrown
-  end on
 
 define phrase switch-thrown
   You throw the switch.
-end phrase
 
 ## The water: a compass vehicle on a region that admits it.
 
@@ -203,11 +196,9 @@ create the anchor
   on the player pulling
     stop the Marigold
     phrase anchor-dropped
-  end on
 
 define phrase anchor-dropped
   The anchor goes over the side and the chain runs out.
-end phrase
 
 ## The streets: a car steered by GO along ways that admit it (D5b, D6).
 ## The High Street region admits it, the Alley admits it by itself, the
@@ -305,4 +296,3 @@ create Alex
 
 before the game starts
   change the player to Alex
-end before

@@ -36,7 +36,6 @@ create the wash house door
   after the player unlocking
     change the coal shed key to proven
     phrase two-doors-one-key
-  end after
 
 create the coal shed door
   a door, singular, openable, lockable with the coal shed key, starts locked
@@ -91,7 +90,6 @@ create the yellow oilskin aka oilskin, coat, pocket
     first time
       move the cachou tin to the player
       phrase tin-found
-  end on
 
 create the cachou tin aka tin, cachous, violets
   a thing, singular
