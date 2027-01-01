@@ -1,0 +1,154 @@
+## The reeds. A man can't cross them, and a heron with a heavy heart can't
+## get off the ground. While he is a heron the man is nowhere, and what he
+## was carrying is there with him.
+
+create the Reeds
+  a region
+
+create the Reed Shore
+  a room
+  in the Reeds
+  north to the Deep Reeds
+  north is blocked while the player is Ankhu: reeds-too-deep
+  south is blocked while the player is the heron: heron-keeps-to-water
+
+  The floor of the hall runs down into mud, and the mud into water, and out of the water come the reeds, green and close and three times your height. They go north as far as there is any north. The hall is south.
+
+  phrase detail while the player is the heron:
+    None of it looks difficult now.
+
+  after the player entering
+    change the player to Ankhu when the player is the heron
+    move Ankhu here when the player is the heron
+    phrase man-again when the player is the heron
+    phrase servant-wades-out when servant-behind
+    move the clay servant here when servant-behind
+    move the heron offstage when the player is the heron
+  end after
+
+create the green reeds aka reeds, reed, mud, water
+  a thing, plural of green reed, scenery
+  in the Reed Shore and the Far Shore
+
+  They stand so close together that a snake would have to turn sideways.
+
+create the Deep Reeds
+  a room
+  in the Reeds
+  north to the Far Shore
+  east to the Heron's Islet
+
+  From above, the reeds are one green animal lying asleep, and its breath goes across it in long strokes. You have never been anywhere so quiet or needed so little. There is a bare islet to the east. The mud of one shore is south, and the stones of the other are north.
+
+  phrase detail while the clay servant is awake:
+    Something small and blue is wading along the bottom after your shadow.
+
+create the green animal aka reeds, reed, water, breath
+  a thing, singular, scenery
+  in the Deep Reeds
+
+  There are frogs in it. You find that you know exactly where.
+
+create the Heron's Islet
+  a room
+  in the Reeds
+
+  A hump of dry ground with one old nest on it, and a standing stone that every heron since the first has used to clean its bill. There is a sign cut in the stone. The open reeds are west.
+
+create the nest
+  a thing, singular, scenery
+  in the Heron's Islet
+
+  It is a good nest. You would add a stick on the left.
+
+create the standing stone aka stone, sign, carving
+  a thing, singular, scenery, readable
+  in the Heron's Islet
+
+  A closed mouth, cut deep, and a line drawn under it. A picture of the same mouth on a gate is beside it, and beside that some clerk with time on his hands has written the meaning: LADY OF THE LAST WORD.
+
+create the Far Shore
+  a room
+  in the Reeds
+  north to the Third Gate
+  south to the Deep Reeds
+  south is blocked while the player is Ankhu: reeds-too-deep
+
+  A beach of flat grey stones, each with a hole worn through it. The reeds are south. North, the ground goes up to a last wall.
+
+  after the player entering
+    change the player to Ankhu when the player is the heron
+    move Ankhu here when the player is the heron
+    phrase man-again when the player is the heron
+    phrase servant-wades-out when servant-behind
+    move the clay servant here when servant-behind
+    move the heron offstage when the player is the heron
+  end after
+
+create the grey stones aka stones, pebbles, beach
+  a thing, plural of grey stone, scenery
+  in the Far Shore
+
+  You look through one. You see the other side of it.
+
+create the heron aka me, myself, bird
+  a person
+  playable
+  pronouns it
+  starts in the Heron's Islet
+
+  You are grey and white and mostly neck. You have two very good legs, one spear, and no pockets.
+
+  on taking, dropping, putting, inserting, opening, pushing, pulling, giving
+    refuse no-hands
+  end on
+
+  on talking, asking, telling
+    refuse only-a-croak
+  end on
+
+define condition away-from-the-reeds: not (the player is in the Reed Shore or the player is in the Far Shore)
+
+define condition servant-behind: the clay servant is in the Deep Reeds or the clay servant is in the Heron's Islet
+
+define action becoming
+  grammar
+    be [a] heron
+    become [a] heron
+    say be [a] heron
+    turn into a heron
+  refuse when the player is the heron: heron-already
+  the player must have the grey feather: no-feather
+  the player must have the heart: no-heart
+  refuse when away-from-the-reeds: not-at-the-water
+  refuse when the heart's burden is more than 2: too-heavy-to-fly
+  move the heron here
+  change the player to the heron
+  move Ankhu offstage
+  phrase heron-now
+
+define phrases en-US
+  reeds-too-deep:
+    You go in up to the knees, and then up to the waist, and then a good deal further than that, very quickly. You get back to the shore by holding on to the reeds. A man cannot cross here.
+  heron-keeps-to-water:
+    You take two steps toward the hall. It is dry in there, and there are people. You come back.
+  no-hands:
+    You have wings where that would need hands.
+  only-a-croak:
+    You say it. It comes out as KRAAK.
+  heron-already:
+    You are one. You say so. KRAAK.
+  no-feather:
+    You say the words. You have no feather in your hand, so they are only words.
+  no-heart:
+    You say the words. Nothing happens. You have left your heart somewhere, and there is nobody to change.
+  not-at-the-water:
+    You say the words. Something in your shoulders looks round for water and reeds, and does not find them.
+  too-heavy-to-fly:
+    You say BE HERON, and for one moment you are one. You run along the mud with your wings out, and you do not go up. The heart drags along the ground like an anchor. Then you are a man lying on his face in the mud. There is too much weight in it.
+  heron-now:
+    You hold up the feather and say BE HERON. Your knees change their minds about which way they go. The shore drops, and the thing under you is air.
+  servant-wades-out:
+    A small blue figure walks up out of the water after you, streaming, with its hoes held over its head.
+  man-again:
+    The ground comes up, and your feet take it badly, because they are feet. You are a man in linen again, with your heart in your hands and everything else you were carrying where it was.

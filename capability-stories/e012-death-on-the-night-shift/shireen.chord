@@ -1,0 +1,124 @@
+## Shireen came in to copy a ledger, and knows nothing of what is downstairs.
+
+create the Accounts Office
+  a room
+
+  Two desks, an adding machine, and a gas fire with one bar lit. The flour ledger is open under the lamp, and somebody has been copying it out. The landing is west.
+
+create the flour ledger aka ledger, adding machine, lamp, gas fire, desks
+  a thing, singular, scenery, readable
+  in the Accounts Office
+
+  Forty sacks of rye that nobody baked. Beside the last of them Shireen has written NO and underlined it twice.
+
+create Shireen
+  a person, proper, accusable
+  pronouns she
+  in the Accounts Office
+  mood nervous
+  feels wary of the driver
+  states: guarded, trusting, releasing
+
+  She keeps the books, and she keeps them in the daytime. She has her coat on and a biro in her fist.
+
+  phrase detail while Shireen is guarded:
+    She has put herself between you and the ledger.
+  phrase detail while not Shireen is guarded:
+    She has sat down.
+
+  after the player giving
+    change Shireen to trusting when Shireen is guarded and Shireen has the mug of tea
+    change feeling toward the driver to trusts when Shireen has the mug of tea
+    phrase shireen-takes-tea when Shireen has the mug of tea
+  end after
+
+  after the player accusing
+    change feeling toward the driver to dislikes
+    phrase shireen-accused
+  end after
+
+  on the player talking
+    select stopping
+      phrase shireen-hello
+    or
+      phrase shireen-again
+    end select
+  end on
+
+  on the player asking
+    phrase shireen-brief when Shireen is guarded
+    phrase shireen-shrugs when not Shireen is guarded
+  end on
+
+define manner for Shireen
+  when Shireen is guarded:
+    voice clipped
+    beat "She looks past you at the stairs."
+    beat "She clicks the biro in and out."
+  when Shireen is trusting:
+    beat "She has both hands round the mug."
+end manner
+
+define topics for Shireen
+  about "len", "len garside", "the foreman", "the murder", "the body":
+    phrase shireen-hears-of-len when not Shireen knows lens-death
+    phrase shireen-on-len-short when Shireen knows lens-death and Shireen is guarded
+    phrase shireen-on-len when Shireen knows lens-death and not Shireen is guarded
+    make Shireen know lens-death, told, certain
+  about "curtis", "the promise", "the back door", "blame":
+    phrase shireen-frightened when Shireen is guarded
+    phrase shireen-releases when Shireen is trusting
+    phrase shireen-released when Shireen is releasing
+    make Shireen know curtis-blamed, told, certain
+    change Shireen to releasing when Shireen is trusting
+  about "the ledger", "the flour ledger", "the books", "the rye", "the figures", "flour":
+    phrase shireen-ledger-short when Shireen is guarded
+    phrase shireen-ledger when not Shireen is guarded
+  about "who is here", "the building", "tonight", "who":
+    phrase shireen-who-alone when not told-who-is-here
+    phrase shireen-who-knows when told-who-is-here
+  about "magda":
+    phrase shireen-on-magda
+  about "benny", "old benny":
+    phrase shireen-on-benny
+end topics
+
+define phrases en-US
+  shireen-hello:
+    "Who's that? Oh. The driver." Shireen has not let go of the desk. "I'm only finishing something."
+  shireen-again:
+    "Yes?" says Shireen.
+  shireen-brief:
+    "I don't know," says Shireen.
+  shireen-shrugs:
+    "I'd tell you if I knew," says Shireen. "I only know the books, and what the books say isn't right."
+  shireen-takes-tea:
+    She looks at the mug as if it might be a trick, and then sits down, all at once, and drinks half of it. "Thank you," says Shireen. "I've been up here since one with my coat on. I'd forgotten there was such a thing as tea."
+  shireen-hears-of-len:
+    You tell her. She sits very still. "Dead," says Shireen. "I heard them moving about. I thought he'd come up and find me. I thought that was the worst thing it could be."
+  shireen-on-len-short:
+    "He told me to leave it wrong," says Shireen. "That's all."
+  shireen-on-len:
+    "He told me to leave the figures wrong," says Shireen. "He was quite pleasant about it. He said who would they believe, a girl in accounts or a foreman, and anyway it was Benny's name on the dockets. So I came in at night to copy it all out before he could lose the book. I was going to take it to Mr Ormerod in the morning."
+  shireen-frightened:
+    "What about him?" says Shireen, too quickly. "Is he all right?" You start to tell her what people are saying, but she is too frightened to take it in. She is shaking with cold as much as anything.
+  shireen-releases:
+    You tell her that everybody downstairs thinks Curtis is hiding something, and that he will not say what.
+
+    "Oh, the daft lad," says Shireen. "He let me in. That's all it is. I made him promise, because I thought if Len found out I'd lose my place." She puts down the mug. "Well, he's let off. You tell him that. Say it was me that said so, or he won't have it."
+  shireen-released:
+    "He's let off," says Shireen. "Go and tell him, please. Don't leave him down there with it."
+  shireen-ledger-short:
+    "It's the ledger," says Shireen. "I keep it."
+  shireen-ledger:
+    "Forty sacks of rye went out since August that we never baked and never sold," says Shireen. "Every one's signed for by Benny. I've seen Benny sign for his wages. It takes him a minute and a half, and it doesn't look like that."
+  shireen-who-alone:
+    "Nobody knows I'm here," says Shireen. "There's you. There's Benny, I heard the broom. I don't know who else."
+  shireen-who-knows:
+    "You, and Benny, and Curtis, and Magda," says Shireen, counting on her fingers. She gets to the thumb and stops. "And him."
+  shireen-on-magda:
+    "She'd have found it out," says Shireen. "She can tell a short sack by picking it up."
+  shireen-on-benny:
+    "He'd have gone to prison for it and apologised," says Shireen.
+  shireen-accused:
+    "With what?" says Shireen. "A biro?" She stands up again, and pulls her coat closed. "I thought you were nice."

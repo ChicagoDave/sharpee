@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "the iron nail is laid"
+        ]
+      },
+      "command": "show nail to captain",
+      "id": "2kw15q1z",
+      "type": "turn"
+    }
+  ],
+  "id": "247lan12",
+  "ordinal": 0,
+  "parent": "ys0tl5j1"
+}

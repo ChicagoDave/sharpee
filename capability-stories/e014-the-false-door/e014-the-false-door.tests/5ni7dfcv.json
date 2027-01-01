@@ -1,0 +1,13 @@
+{
+  "cards": [
+    {
+      "command": "hide behind statue",
+      "id": "5ptq785i",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5ni7dfcv",
+  "ordinal": 0,
+  "parent": "4zhg2cqp"
+}

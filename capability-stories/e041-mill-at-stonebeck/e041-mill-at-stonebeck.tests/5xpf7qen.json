@@ -1,0 +1,19 @@
+{
+  "cards": [
+    {
+      "command": "ask hannah about the paper",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell me more",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5xpf7qen",
+  "ordinal": 0,
+  "parent": "5e3wc2lf"
+}

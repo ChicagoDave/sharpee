@@ -1,0 +1,152 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "23f8py10",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5gmxeoid",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5px1w40j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is about to go"
+        ]
+      },
+      "command": "z",
+      "id": "4nlczvji",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5lse4j7z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "dkit6t29",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6bxf0oka",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "534gxwfd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "58xr8qm7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5e8lx0e8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "60mtc824",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5ghyug35",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3ge9bimr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "67go7jhp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "dqwitmbx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "7iihhjpd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3xgu7yb8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3e31udl4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1943iptw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is about to go"
+        ]
+      },
+      "command": "z",
+      "id": "lyqc6beo",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "g5rr7tcq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with the milk"
+        ]
+      },
+      "command": "z",
+      "ending": "left-at-the-harbour",
+      "id": "1f9ikx67",
+      "type": "turn"
+    }
+  ],
+  "id": "r9nh5pkx",
+  "ordinal": 1,
+  "parent": "1s4tu2kp"
+}

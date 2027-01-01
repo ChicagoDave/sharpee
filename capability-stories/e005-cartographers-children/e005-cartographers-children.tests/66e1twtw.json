@@ -1,0 +1,241 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It is one key"
+        ],
+        "states": [
+          "gate-key.location = player"
+        ]
+      },
+      "command": "fit handle to shank",
+      "id": "bjy2j9cg",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put brown piece on lamp",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "come up together, one map"
+        ],
+        "states": [
+          "finished-map.location = player"
+        ]
+      },
+      "command": "put black piece on lamp",
+      "id": "4pjbd457",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "they make a knot"
+        ]
+      },
+      "command": "x map",
+      "id": "4ryevgj3",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "exactly where you were"
+        ],
+        "states": [
+          "the parapet is bare"
+        ]
+      },
+      "command": "up",
+      "id": "ecx19ppz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The stair lets you out into the court, where it began."
+        ]
+      },
+      "command": "south",
+      "id": "1061ncvl",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "your father's joke comes clear"
+        ],
+        "states": [
+          "the parapet is charted"
+        ]
+      },
+      "command": "put map on parapet",
+      "id": "2b27dx1j",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lets you out into the court"
+        ]
+      },
+      "command": "west",
+      "id": "5nlx0t85",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Fish Landing",
+          "A landing with a fish carved in the wall."
+        ]
+      },
+      "command": "up",
+      "id": "4wjwsf32",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bee Landing"
+        ]
+      },
+      "command": "down",
+      "id": "f2p2xxjl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a wall with a gate in it"
+        ],
+        "states": [
+          "player.location = Head of the Stair"
+        ]
+      },
+      "command": "west",
+      "id": "5bo45ant",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "locked"
+        ]
+      },
+      "command": "open gate",
+      "id": "5bdtvsh8",
+      "type": "turn"
+    }
+  ],
+  "id": "66e1twtw",
+  "ordinal": 0,
+  "parent": "d622czhq"
+}

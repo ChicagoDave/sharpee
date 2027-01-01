@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "ask hannah about ellen",
+      "id": "9ryfbvne",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell me more",
+      "id": "5jvoe4dm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "1llimswl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask hannah about ellen",
+      "id": "22tuzdpx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask hannah about ellen",
+      "id": "2c6h8thb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The rest is hers"
+        ]
+      },
+      "command": "ask hannah about ellen",
+      "id": "vfoyxrsg",
+      "type": "turn"
+    }
+  ],
+  "id": "42pay800",
+  "ordinal": 1,
+  "parent": "5e3wc2lf"
+}

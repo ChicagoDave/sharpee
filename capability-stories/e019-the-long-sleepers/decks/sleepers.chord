@@ -1,0 +1,190 @@
+## The spine, the three galleries, and the overflow bay at the end of the cold.
+
+create the Galleries
+  a region
+
+create the pod racks aka racks, pods
+  a thing, plural, scenery
+  in the Galleries
+
+  Glass lids, and under each a face with the colour of candle wax. They look like people deciding something.
+
+create the blue lights aka lights
+  a thing, plural, scenery
+  in the Galleries
+
+  One small blue light to a sleeper. Blue means yes.
+
+create the Fore Spine
+  a room, humming with level 1
+  west to Gallery One
+  east to Gallery Two
+  south to the Mid Spine
+
+  The spine is a long tube with a handrail, running aft. Gallery One is west and Gallery Two is east. A ladder goes up to the watch deck, and the spine goes on to the south.
+
+create the spine aka tube
+  a thing, singular, scenery
+  in the Fore Spine and the Mid Spine and the Aft Spine
+
+  A tube as wide as a street and as long as a village, with the ship hung round it.
+
+create the stair aka stairs
+  a thing, singular, scenery
+  in the Mid Spine and the Stairhead and the Lantern Street
+
+  The treads still have their paper on.
+
+create the handrail aka rail
+  a thing, singular, scenery
+  in the Fore Spine
+
+  Cold steel. If you rest your hand on it you can feel the ship, and today you can feel something in the ship.
+
+create Gallery One
+  a room, humming with level 1
+  in the Galleries
+
+  Racks of pods go up out of sight on both sides, a thousand of them, each with a small blue light. The nearest has a nameplate that says HANA VIRTANEN, and a drawer under it. The spine is east.
+
+  first time
+    Nobody told you about the sound of it: a thousand people not quite breathing. Racks of pods go up out of sight on both sides, each with a small blue light. The nearest has a nameplate that says HANA VIRTANEN, and a drawer under it. The spine is east.
+
+create the Virtanen pod aka hana, nameplate
+  a thing, singular, scenery, cold-glass, shut-lid
+  in the Gallery One
+
+  Hana Virtanen, shipwright. She has a scar through one eyebrow, and she looks as if she had just been told a joke.
+
+create the Virtanen drawer
+  a container, singular, scenery, openable, starts closed, belongings
+  in the Gallery One
+
+  A flat steel drawer with room for the things a person keeps in a pocket.
+
+create the toothed half aka key half
+  a thing, singular of toothed halves, key-half
+  in the Virtanen drawer
+
+  Half a key, split down its length. This half has the teeth.
+
+create Gallery Two
+  a room, humming with level 1
+  in the Galleries
+
+  Racks of pods, and small blue lights, and one gap in the lights at the height of your shoulder. The spine is west.
+
+create the dark pod aka gap, lio's pod
+  a thing, singular, scenery, cold-glass, shut-lid
+  in the Gallery Two
+
+  The nameplate says LIO MARCHETTI, PEAR GROWER. There is no light and there is nobody in it. Whoever took him away has polished the glass.
+
+create the empty pod
+  a thing, singular, scenery, cold-glass, shut-lid
+  in the Gallery Two
+
+  WEN MARCHETTI, SURVEYOR. The lid is up and the bedding is thrown back.
+
+create the Mid Spine
+  a room, humming with level 2
+  west to Gallery Three
+  east to the Garden
+  south to the Aft Spine
+  down to the Stairhead
+
+  The middle of the ship. Gallery Three is west and the Garden is east. The spine runs north and south. A stair that was not meant to be used yet goes down.
+
+create Gallery Three
+  a room, humming with level 3
+  in the Galleries
+  west to the Cold Passage
+
+  A small gallery of forty pods, for the old and the ill, kept a little warmer than the others. The pod by the door has a nameplate that says DOV CASTELLAN, and a drawer under it. The spine is east. A low passage goes west behind the racks.
+
+create the Castellan pod aka dov, nameplate
+  a thing, singular, scenery, cold-glass, shut-lid
+  in the Gallery Three
+
+  Dov Castellan, notary. He is eighty-one, and was eighty-one when they put him in.
+
+create the Castellan drawer
+  a container, singular, scenery, openable, starts closed, belongings
+  in the Gallery Three
+
+  A flat steel drawer, very tidy.
+
+create the looped half aka key half
+  a thing, singular of looped halves, key-half
+  in the Castellan drawer
+
+  Half a key, split down its length. This half has the loop for a string.
+
+create the Cold Passage
+  a room, humming with level 4
+  west to Bay Nine
+
+  A crawlway behind the racks, furred with frost. It goes west to Bay Nine and east to Gallery Three.
+
+create the frost
+  a thing, singular, scenery
+  in the Cold Passage
+
+  A sleeve has wiped a clean line along it, at the height of a man who stoops.
+
+create Bay Nine
+  a room, humming with level 5
+  in the Galleries
+
+  A bay made late, when the lists were already full. There are three pods in it, a left pod, a middle pod and a right pod, all with their blue lights on. The passage is east.
+
+create the left pod aka left panel
+  a thing, singular, scenery, openable, starts closed, cold-glass, sound-pod
+  in the Bay Nine
+
+  RUTH OYELARAN, WELL DIGGER. A blue light, and a service panel in the side.
+
+create the right pod aka right panel
+  a thing, singular, scenery, openable, starts closed, cold-glass, sound-pod
+  in the Bay Nine
+
+  TOMAS BREY, NO TRADE GIVEN. A blue light, and a service panel in the side.
+
+create the middle pod aka middle panel, nell
+  a thing, singular, scenery, openable, starts closed, cold-glass
+  in the Bay Nine
+  states: humming-badly, located, steadying, steady
+
+  NELL ACHTERBERG, AGED NINE. A blue light, and a service panel in the side. She has a paper boat in her hand.
+
+  phrase detail while the middle pod is steady:
+    The coil inside is grey again, and quiet.
+
+  on the player listening
+    phrase middle-hums when the middle pod is not steady
+    phrase pod-quiet when the middle pod is steady
+  end on
+
+  on the player opening
+    refuse when any leaking-pod: close-that-first
+  end on
+
+  after the player opening
+    change the middle pod to located when the middle pod is humming-badly
+    phrase nell-found
+  end after
+
+## When the lever goes over, the ship takes a few breaths to answer.
+
+define sequence the ship answers
+  when the middle pod becomes steadying
+    phrase lamps-sink
+      Somewhere behind you the garden lamps go down, one bar at a time. It is the first night there has been in this ship for forty-one years.
+  1 turns later
+    phrase hum-drops
+      The hum in the walls drops, and wavers, and finds a lower note.
+  1 turns later
+    change the middle pod to steady
+    phrase hum-ends
+      The hum stops. You had not known how loud it was. In Bay Nine a girl of nine goes on sleeping.
+end sequence

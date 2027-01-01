@@ -1,0 +1,72 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open front door",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "packed solid with ice"
+        ],
+        "states": [
+          "the coal door is frozen"
+        ]
+      },
+      "command": "unlock lock with key",
+      "id": "3e3mpfpw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lets go with a click"
+        ],
+        "states": [
+          "the coal door is thawed"
+        ]
+      },
+      "command": "hold stone against lock",
+      "id": "2mv1zqsj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "and it swings open",
+          "rattling out over your boots",
+          "and it swings open."
+        ],
+        "states": [
+          "the coal door is open"
+        ]
+      },
+      "command": "unlock lock with key",
+      "id": "17evi9i1",
+      "type": "turn"
+    }
+  ],
+  "id": "lginncwr",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"You were very nearly good,\""
+        ]
+      },
+      "command": "put heart on great scale",
+      "ending": "heart-eaten",
+      "id": "5hum4j25",
+      "type": "turn"
+    }
+  ],
+  "id": "4xoaqvvn",
+  "ordinal": 0,
+  "parent": "opaoawn4"
+}

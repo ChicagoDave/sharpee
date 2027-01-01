@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "And what do we say?"
+        ]
+      },
+      "command": "ask brite about map",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "see what it buys"
+        ],
+        "states": [
+          "Brite is warm"
+        ]
+      },
+      "command": "please",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wraps it, unwraps it"
+        ],
+        "states": [
+          "green piece.location = player"
+        ]
+      },
+      "command": "give crown to brite",
+      "id": "4kcyma4t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "In the corner: B"
+        ]
+      },
+      "command": "x green piece",
+      "id": "bji6ld5g",
+      "type": "turn"
+    }
+  ],
+  "id": "52u3upyo",
+  "ordinal": 0,
+  "parent": "62f7z874"
+}

@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "command": "wear helmet",
+      "id": "27m6yu0s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cannot see your wrists"
+        ]
+      },
+      "command": "wear gloves",
+      "id": "6dmyvz63",
+      "type": "turn"
+    },
+    {
+      "command": "remove helmet",
+      "id": "514x1f4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You put on"
+        ]
+      },
+      "command": "wear gloves",
+      "id": "38eaezhr",
+      "type": "turn"
+    }
+  ],
+  "id": "1n8b9k2l",
+  "ordinal": 1,
+  "parent": "2a2dwmul"
+}

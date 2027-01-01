@@ -1,0 +1,70 @@
+{
+  "cards": [
+    {
+      "command": "ask vivian about helena",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I put salts in her gin"
+        ],
+        "states": [
+          "Vivian Lace is confessed"
+        ]
+      },
+      "command": "comfort vivian",
+      "id": "5jcd1bf8",
+      "type": "turn"
+    },
+    {
+      "command": "take pink stick",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nothing goes off my rail"
+        ]
+      },
+      "command": "wear dress",
+      "id": "58akjz0j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is Miss Marchant dead?"
+        ]
+      },
+      "command": "talk to quill",
+      "id": "4y0qu5pi",
+      "type": "turn"
+    }
+  ],
+  "id": "2mm50gei",
+  "ordinal": 0,
+  "parent": "1gtzr6hw"
+}

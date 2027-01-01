@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "command": "felix",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine bath",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask mrs dragomir about honey",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask mrs dragomir about dregs",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "uaij8krs",
+  "ordinal": 0,
+  "parent": "1sds09es"
+}

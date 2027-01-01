@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Put on a belt"
+        ]
+      },
+      "command": "jump",
+      "id": "5kfngfmo",
+      "type": "turn"
+    },
+    {
+      "command": "talk to coach",
+      "id": "30se2si7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goes where the wind has a house"
+        ]
+      },
+      "command": "ask coach about jump",
+      "id": "5ceghntw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a proverb about ballast"
+        ]
+      },
+      "command": "tell me more",
+      "id": "1o1evw0m",
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "mo5tfj1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "explained the explanation"
+        ]
+      },
+      "command": "and?",
+      "id": "2c7cmcpb",
+      "type": "turn"
+    },
+    {
+      "command": "ask coach about lio",
+      "id": "4cm48nxh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask coach for card",
+      "id": "5ah8lpda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask coach about cheese",
+      "id": "4itzdqoy",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3k0pb487",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "command": "pull treble rope",
+      "id": "13yscony",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "begin again from the treble"
+        ]
+      },
+      "command": "pull fifth rope",
+      "id": "jf89w2k8",
+      "type": "turn"
+    },
+    {
+      "command": "pull third rope",
+      "id": "32tljasl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull treble rope",
+      "id": "4qjfx9xd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull third rope",
+      "id": "4aej0nbm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull fifth rope",
+      "id": "iymgkbsz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull second rope",
+      "id": "26cbk32y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull fourth rope",
+      "id": "4h47fp69",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Her second stroke is dead"
+        ]
+      },
+      "command": "pull tenor rope",
+      "id": "4hurmheo",
+      "type": "turn"
+    }
+  ],
+  "id": "5cvpsydp",
+  "ordinal": 4,
+  "parent": "196y3u2u"
+}

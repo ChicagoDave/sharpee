@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "5k3d8wks",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "c3jw9a3o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5w0c9vkp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "40jlirib",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like a carpet",
+          "The water does not come like a wave in a painting."
+        ]
+      },
+      "command": "z",
+      "ending": "washed-away",
+      "id": "muczypp8",
+      "type": "turn"
+    }
+  ],
+  "id": "64gxh4jx",
+  "ordinal": 1,
+  "parent": "5xpf7qen"
+}

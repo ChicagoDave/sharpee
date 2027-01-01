@@ -1,0 +1,81 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "signed for that straight off"
+        ]
+      },
+      "command": "ask osk about wind",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "put your finger on it"
+        ],
+        "states": [
+          "Hale is excused"
+        ]
+      },
+      "command": "tell hale about wind",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Shocking wind"
+        ],
+        "states": [
+          "the recall form is signed"
+        ]
+      },
+      "command": "give form to hale",
+      "id": "4q592v5r",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "STEADY next"
+        ]
+      },
+      "command": "read verse",
+      "id": "3pick602",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do you think they mind it"
+        ]
+      },
+      "command": "talk to tansy",
+      "id": "39ynvule",
+      "type": "turn"
+    }
+  ],
+  "id": "5jkby0xv",
+  "ordinal": 0,
+  "parent": "1d4iyrf5"
+}

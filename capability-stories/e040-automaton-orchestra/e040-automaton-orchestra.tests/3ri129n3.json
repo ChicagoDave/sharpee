@@ -1,0 +1,50 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You have never mended an orchestra"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Admit the bearer everywhere, Tibbet"
+        ]
+      },
+      "command": "read letter",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "till I'd seen it in writing"
+        ]
+      },
+      "command": "talk to tibbet",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Have you anything in writing you could show me?"
+        ]
+      },
+      "command": "ask tibbet for iron key",
+      "id": "2j4ndi77",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

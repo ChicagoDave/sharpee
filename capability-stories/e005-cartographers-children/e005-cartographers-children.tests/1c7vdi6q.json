@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "drop shank",
+      "id": "1uubnvgt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Half a key is a paperweight"
+        ]
+      },
+      "command": "fit handle to shank",
+      "id": "48s0qord",
+      "type": "turn"
+    }
+  ],
+  "id": "1c7vdi6q",
+  "ordinal": 1,
+  "parent": "d622czhq"
+}

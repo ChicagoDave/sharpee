@@ -1,0 +1,183 @@
+{
+  "cards": [
+    {
+      "command": "inventory",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see Ketil here"
+        ]
+      },
+      "command": "east",
+      "id": "56qr8s6t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is horrible"
+        ],
+        "states": [
+          "Ketil is merry"
+        ]
+      },
+      "command": "give cakes to ketil",
+      "id": "3etdimdh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hard cakes"
+        ]
+      },
+      "command": "inventory",
+      "id": "68bd4qrz",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see an auk feather and Skorri here"
+        ]
+      },
+      "command": "up",
+      "id": "421q0jr3",
+      "type": "turn"
+    },
+    {
+      "command": "talk to skorri",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I will stand there too"
+        ]
+      },
+      "command": "show branch to skorri",
+      "id": "3wwk0mdj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "People look at the shape"
+        ]
+      },
+      "command": "ask skorri about land",
+      "id": "2xjv65ph",
+      "type": "turn"
+    },
+    {
+      "command": "take feather",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine green light",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take horn",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The horn makes one long flat note"
+        ],
+        "states": [
+          "the crew is gathered"
+        ]
+      },
+      "command": "blow horn",
+      "id": "4igqjft2",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What have you got to show me?"
+        ]
+      },
+      "command": "ask ragnfrid about going west",
+      "id": "4ktg8wkq",
+      "type": "turn"
+    }
+  ],
+  "id": "4s2z29a4",
+  "ordinal": 0,
+  "parent": "2ebo8y42"
+}

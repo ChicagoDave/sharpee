@@ -1,0 +1,209 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "2ocdot3e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1wqdozmp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "heads turn"
+        ]
+      },
+      "command": "blow horn",
+      "id": "2q2164hm",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6ivhmn3p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "et37mfqn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1pw613l6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "26aos2eq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4b23ekae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody moves"
+        ],
+        "states": [
+          "the story is ashore"
+        ]
+      },
+      "command": "ask ragnfrid about going west",
+      "id": "5ly4xk7x",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Ketil is merry"
+        ]
+      },
+      "command": "give cakes to ketil",
+      "id": "bakk0q9h",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It must be two"
+        ]
+      },
+      "command": "ask ragnfrid about going west",
+      "id": "2bbdhj5w",
+      "type": "turn"
+    },
+    {
+      "command": "show branch to skorri",
+      "id": "4xd938l2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What have you got to show me?"
+        ]
+      },
+      "command": "ask ragnfrid about going west",
+      "id": "5gppaiv4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a great many sure people"
+        ]
+      },
+      "command": "say trust me",
+      "id": "2tumc1qq",
+      "type": "turn"
+    },
+    {
+      "command": "ask ragnfrid about going west",
+      "id": "27babocv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shuts like a door"
+        ],
+        "states": [
+          "Ragnfrid is hard"
+        ]
+      },
+      "command": "say coward",
+      "id": "4iomitac",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I do not hear anybody"
+        ]
+      },
+      "command": "ask ragnfrid about going west",
+      "id": "5lr86z3g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Now you have spoken well"
+        ],
+        "states": [
+          "Ragnfrid is open"
+        ]
+      },
+      "command": "sorry",
+      "id": "6bwti4fk",
+      "type": "turn"
+    },
+    {
+      "command": "ask ragnfrid about going west",
+      "id": "flyqaxq5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do not beg"
+        ]
+      },
+      "command": "say please",
+      "id": "36vp9i4q",
+      "type": "turn"
+    },
+    {
+      "command": "ask ragnfrid about going west",
+      "id": "5gli6twr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Think first"
+        ]
+      },
+      "command": "say go home",
+      "id": "r7csivx4",
+      "type": "turn"
+    },
+    {
+      "command": "ask ragnfrid about going west",
+      "id": "3iei30jr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You row east for eleven days"
+        ]
+      },
+      "command": "say go home",
+      "ending": "the-way-home",
+      "id": "1wq00iia",
+      "type": "turn"
+    }
+  ],
+  "id": "1akndted",
+  "ordinal": 1,
+  "parent": "2ebo8y42"
+}

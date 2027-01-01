@@ -1,0 +1,84 @@
+## Names, and the act of saying them. A name is something a person knows,
+## so each one is remembered or it is not. Reading a gate is what puts its
+## name into Ankhu's head.
+
+define trait gate-name
+  data
+    gate: entity
+
+  on the player naming
+    the player must see its gate: name-not-here
+    refuse when its gate is open: name-already-said
+    change its gate to open
+    phrase gate-opens
+  end on
+end trait
+
+define trait gateway
+  on the player opening, pushing, attacking
+    refuse gate-wants-its-name
+  end on
+end trait
+
+create Long of Knives
+  a thing, proper, singular of Longs of Knives, gate-name with gate the black gate
+
+  A name.
+
+create She Who Counts
+  a thing, proper, singular of They Who Count, gate-name with gate the green gate
+
+  A name.
+
+create Lady of the Last Word
+  a thing, proper, singular of Ladies of the Last Word, gate-name with gate the white gate
+
+  A name.
+
+## Whoever reads a thing here has looked at it, and the other way about.
+
+extend action examining
+  grammar
+    read the target
+    peruse the target
+    study the target
+
+remove from action answering
+  say the response
+
+define action naming
+  grammar
+    say the name
+    speak the name
+  the name must be remembered
+  otherwise refuse not-a-name
+
+define action misnaming
+  grammar
+    say the words
+    speak the words
+  the words takes the rest of the line
+  phrase wrong-name when the player is in the First Gate
+  phrase wrong-name when the player is in the Second Gate
+  phrase wrong-name when the player is in the Third Gate
+  phrase idle-words when not at-a-gate
+
+define condition at-a-gate: the player is in the First Gate or the player is in the Second Gate or the player is in the Third Gate
+
+define phrases en-US
+  not-a-name:
+    You say it aloud. It is not the name of anything.
+  name-not-here:
+    You say it aloud. It is a true name, but it is not the name of anything here.
+  name-already-said:
+    The gate knows its own name. You need not go on about it.
+  no-fare:
+    "I do not take fares," says the ferryman. "I take an interest. Hardly anyone does."
+  gate-opens:
+    You say the name. It goes into the wood like a key, and the doors swing back without a sound.
+  gate-wants-its-name:
+    It does not move at all. It is waiting for you to say what it is called.
+  wrong-name:
+    The gate considers this. "No," it says, in a voice like a hinge. "And you have not read it, so you are guessing. We get a great many guesses."
+  idle-words:
+    You say it aloud. Nothing here was waiting to hear it.

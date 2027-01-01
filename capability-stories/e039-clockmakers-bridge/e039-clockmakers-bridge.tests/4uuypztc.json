@@ -1,0 +1,102 @@
+{
+  "cards": [
+    {
+      "command": "northeast",
+      "id": "3j691f3o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "still tastes of salt"
+        ],
+        "states": [
+          "the bucket is brackish"
+        ]
+      },
+      "command": "fill bucket from butt",
+      "id": "32o6xiun",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1xludgcv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take steam coal",
+      "id": "3gmzqep9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "67vipzo7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1htkus78",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put steam coal in firebox",
+      "id": "464ifvza",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a salty scum rises"
+        ]
+      },
+      "command": "pour bucket into tank",
+      "id": "2fgb5gzl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You've given her the"
+        ],
+        "states": [
+          "the boiler is foaming"
+        ]
+      },
+      "command": "light firebox",
+      "id": "15k6ups3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "leaps to sixty"
+        ]
+      },
+      "command": "x gauge",
+      "id": "58mxygbu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Again"
+        ],
+        "states": [
+          "the boiler is idle"
+        ]
+      },
+      "command": "wait",
+      "id": "5t9cahle",
+      "type": "turn"
+    }
+  ],
+  "id": "4uuypztc",
+  "ordinal": 1,
+  "parent": "5e15xqni"
+}

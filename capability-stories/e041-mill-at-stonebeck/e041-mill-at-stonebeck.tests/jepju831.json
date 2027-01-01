@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Two floors!"
+        ],
+        "states": [
+          "the spinning belt is driving"
+        ]
+      },
+      "command": "shift spinning belt",
+      "id": "y7al14l0",
+      "type": "turn"
+    }
+  ],
+  "id": "jepju831",
+  "ordinal": 3,
+  "parent": "uaij8krs"
+}

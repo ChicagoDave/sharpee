@@ -1,0 +1,151 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "until the third-act bell"
+        ]
+      },
+      "command": "talk to pomfret",
+      "id": "2tnxv46k",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "would not let the Queen across in a coat"
+        ]
+      },
+      "command": "ask pomfret about crossing the stage",
+      "id": "2y3j4x6n",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "If it is not on the sheet, it did not happen"
+        ]
+      },
+      "command": "accuse roland",
+      "id": "4odo0co7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "four hundred people are looking"
+        ]
+      },
+      "command": "north",
+      "id": "68eqtz5t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "by the collar of your cardigan"
+        ]
+      },
+      "command": "east",
+      "id": "1tzjk8lh",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take toast slip",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That does not come next"
+        ]
+      },
+      "command": "pin toast slip on board",
+      "id": "1boa8eq3",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take coffee",
+      "id": "1dhr969e",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Give us a line"
+        ]
+      },
+      "command": "talk to archie",
+      "id": "i3r5kw4z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He would tell it better sober"
+        ]
+      },
+      "command": "ask archie about ghost",
+      "id": "33tk637y",
+      "type": "turn"
+    }
+  ],
+  "id": "2qy54l06",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

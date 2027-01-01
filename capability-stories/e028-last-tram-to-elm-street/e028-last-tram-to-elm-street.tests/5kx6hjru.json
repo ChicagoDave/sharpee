@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "end of the number four line"
+        ]
+      },
+      "command": "north",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    }
+  ],
+  "id": "5kx6hjru",
+  "ordinal": 0,
+  "parent": "1qb4frgc"
+}

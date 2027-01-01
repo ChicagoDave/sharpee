@@ -1,0 +1,148 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "20fq22pd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "4bekozaq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "3h7v6h27",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "1b1eov82",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "1n8z24bo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "4ear7xwa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "2irg16ww",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "64axoigp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "5ommijrp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3f3mij6u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "14bnpjix",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Don't ask me again"
+        ]
+      },
+      "command": "ask bell about air",
+      "id": "5zrfuoso",
+      "type": "turn"
+    },
+    {
+      "command": "tell captain about strike",
+      "id": "1k8srr6o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "390xngow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bell about air",
+      "id": "3bo9zinc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "55qj2vu1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "62mpq1i7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "66jfc2f7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "3g4sa5cm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "19b4kujl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "4me043te",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does not count this one"
+        ]
+      },
+      "command": "turn wheel",
+      "ending": "air-gone",
+      "id": "2iccrayy",
+      "type": "turn"
+    }
+  ],
+  "id": "v4l3v44l",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

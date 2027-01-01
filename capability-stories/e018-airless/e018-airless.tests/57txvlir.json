@@ -1,0 +1,150 @@
+{
+  "cards": [
+    {
+      "command": "open inner door",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not while the other door is open"
+        ]
+      },
+      "command": "open outer door",
+      "id": "1la0fkfm",
+      "type": "turn"
+    },
+    {
+      "command": "close inner door",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one white breath"
+        ]
+      },
+      "command": "open outer door",
+      "id": "421q0jr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You leave it where it is"
+        ]
+      },
+      "command": "remove helmet",
+      "id": "6c0tl6b1",
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "skins your gloves"
+        ],
+        "states": [
+          "the tank valve is shut"
+        ]
+      },
+      "command": "turn valve",
+      "id": "44cbyfh8",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with a hole in it"
+        ]
+      },
+      "command": "in",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "command": "take handle",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The socket drops over the stub"
+        ]
+      },
+      "command": "put handle on valve",
+      "id": "5vblyqiv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the whole ship draw breath"
+        ],
+        "states": [
+          "the tank valve is open-wide"
+        ]
+      },
+      "command": "turn valve",
+      "ending": "tank-opened",
+      "id": "1zwku501",
+      "type": "turn"
+    }
+  ],
+  "id": "57txvlir",
+  "ordinal": 0,
+  "parent": "1sh9xli2"
+}

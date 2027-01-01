@@ -1,0 +1,51 @@
+## What Colette says, by how she feels about the inspector.
+
+define phrasebook colette-relieved while the story is halted
+  colette-on-crack:
+    "Three millimetres from the top," says Colette. "I'd have been ruling the last line tonight."
+  colette-on-trains:
+    "That's one stopped," says Colette. "Now get somebody to stop the rest."
+end phrasebook
+
+define phrasebook colette-cold while Colette is cold
+  colette-on-crack:
+    "Put it in your report," says Colette.
+  colette-on-trains:
+    "Put it in your report," says Colette.
+  colette-on-station:
+    "You know the way out," says Colette.
+  colette-on-gate:
+    "You know the way out," says Colette.
+  colette-on-report:
+    "Then go and write it," says Colette. "There'll be no such place on it by morning. I've had
+    nineteen of those."
+end phrasebook
+
+define phrasebook colette-guarded while Colette is guarded
+  colette-on-crack:
+    "I'm not telling an orange coat about it," says Colette. "I've told nineteen."
+  colette-on-trains:
+    "They slow down," says Colette. "That's all you need to know. It's a cold place to stand and
+    talk. I've had nothing hot since the stove went."
+  colette-on-station:
+    "It's a station," says Colette. "I live in it. Are we done?"
+  colette-on-gate:
+    "Locked," says Colette. "It was locked when I came."
+end phrasebook
+
+define phrasebook colette-warm
+  colette-on-crack:
+    "Nineteen years I was a ganger," says Colette, "and nineteen reports I've sent since, and every
+    one came back 'no such place'. So I measure it, and I write it on the wall. Go to the east end
+    and look."
+  colette-on-trains:
+    "I stand at the east end with the lantern, and the good ones slow down. But it won't hold a
+    loaded one much longer. Wait till the rail sings. If it's only the wall that rumbles, that's
+    the next tunnel, and you're waving at nobody."
+  colette-on-station:
+    "Somebody has to live next to it," says Colette, "or nobody would know."
+  colette-on-gate:
+    "I've never been through," says Colette. "There's an office. If there's paper, that's where."
+  colette-on-report:
+    "Write it, then," says Colette, quite kindly. "But get them to write the name first."
+end phrasebook

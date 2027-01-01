@@ -1,0 +1,58 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "He has thought of worse"
+        ],
+        "states": [
+          "Old Tregear is sullen"
+        ]
+      },
+      "command": "threaten old tregear",
+      "id": "1evc5mvl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "says nothing"
+        ]
+      },
+      "command": "ask old tregear about the light",
+      "id": "yuvop3yp",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "n9cjbr99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "xpzs2h3r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4hpw6rv4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I know nothing of any light"
+        ]
+      },
+      "command": "ask old tregear about the light",
+      "id": "4ep119ng",
+      "type": "turn"
+    }
+  ],
+  "id": "7ldojf8e",
+  "ordinal": 1,
+  "parent": "1rbooigl"
+}

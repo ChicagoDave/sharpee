@@ -1,0 +1,94 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "ribs of iron"
+        ],
+        "states": [
+          "the handlamp is lit"
+        ]
+      },
+      "command": "west",
+      "id": "eo3pdvxi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is a train about"
+        ]
+      },
+      "command": "west",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The rail is singing"
+        ]
+      },
+      "command": "listen",
+      "id": "5xpojiqi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "puts you back in the refuge"
+        ]
+      },
+      "command": "north",
+      "id": "19m1yjqd",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a train in the"
+        ]
+      },
+      "command": "listen",
+      "id": "6dndkbw7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is no place to wait"
+        ]
+      },
+      "command": "north",
+      "id": "g3afz3kh",
+      "type": "turn"
+    }
+  ],
+  "id": "26po4v2n",
+  "ordinal": 0,
+  "parent": "3x5bgh0i"
+}

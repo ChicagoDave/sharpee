@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "under it, sand"
+        ]
+      },
+      "command": "dig western sand",
+      "id": "1iti0gtf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "under it, sand"
+        ]
+      },
+      "command": "dig northern sand",
+      "id": "5ur7xn74",
+      "type": "turn"
+    }
+  ],
+  "id": "6aueqze9",
+  "ordinal": 1,
+  "parent": "58e5j2de"
+}

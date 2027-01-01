@@ -1,0 +1,139 @@
+{
+  "cards": [
+    {
+      "command": "ask shireen about len",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give tea to shireen",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine shireen",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask shireen about len",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "he's let off"
+        ],
+        "states": [
+          "Shireen is releasing"
+        ]
+      },
+      "command": "tell shireen about curtis",
+      "id": "277y83nd",
+      "type": "turn"
+    },
+    {
+      "command": "ask shireen about tonight",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1kdaumts",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take rye",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put rye in oven",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "coming out of the proving room"
+        ],
+        "states": [
+          "Curtis is spoken"
+        ]
+      },
+      "command": "tell curtis about shireen",
+      "id": "1sxhfy3s",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is a tick against"
+        ]
+      },
+      "command": "examine docket",
+      "id": "fzzavjuj",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1enoj7m0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "vtx9p81b",
+  "ordinal": 0,
+  "parent": "26ielhjl"
+}

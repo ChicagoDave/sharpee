@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "There is no heron here"
+        ]
+      },
+      "command": "east",
+      "id": "20otqxjl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "strip of brick"
+        ]
+      },
+      "command": "out",
+      "id": "4xt58zjh",
+      "type": "turn"
+    }
+  ],
+  "id": "1x98fy10",
+  "ordinal": 1,
+  "parent": "3xeqkuvz"
+}

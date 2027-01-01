@@ -1,0 +1,13 @@
+{
+  "cards": [
+    {
+      "command": "take off badge",
+      "ending": "put-off-the-ship",
+      "id": "2ulk2v1h",
+      "type": "turn"
+    }
+  ],
+  "id": "394iuboz",
+  "ordinal": 1,
+  "parent": "4jedyvvc"
+}

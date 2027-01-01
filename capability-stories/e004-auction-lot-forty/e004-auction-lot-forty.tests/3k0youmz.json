@@ -1,0 +1,38 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "going once"
+        ]
+      },
+      "command": "wait",
+      "id": "1hls9c7p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "going twice"
+        ]
+      },
+      "command": "wait",
+      "id": "3zft0qlr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Sold to the Major"
+        ]
+      },
+      "command": "wait",
+      "ending": "outbid-by-major",
+      "id": "6clpif7e",
+      "type": "turn"
+    }
+  ],
+  "id": "3k0youmz",
+  "ordinal": 1,
+  "parent": "3qf6m887"
+}

@@ -1,0 +1,38 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You are not leaving before you"
+        ]
+      },
+      "command": "south",
+      "id": "5oiz1n50",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't understand that",
+          "I don't understand that."
+        ]
+      },
+      "command": "attack wall",
+      "id": "44hakha3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stubble fields"
+        ]
+      },
+      "command": "x plain",
+      "id": "1nar2k2c",
+      "type": "turn"
+    }
+  ],
+  "id": "5g8ao9ih",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

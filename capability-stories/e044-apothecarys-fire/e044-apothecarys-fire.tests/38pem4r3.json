@@ -1,0 +1,250 @@
+{
+  "cards": [
+    {
+      "command": "no",
+      "id": "5c7zu0lt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3gt755fy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine shops",
+      "id": "kqwbwnvm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1yb4vrt3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "44mcd185",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3brgh1jr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "SALT BEFORE NITRE"
+        ]
+      },
+      "command": "examine notebooks",
+      "id": "4f4dp7gw",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3kzxwuaz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "k77f7wr6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Litmus reddens"
+        ]
+      },
+      "command": "look up acids in primer",
+      "id": "2d3nocjy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "aqua regia"
+        ]
+      },
+      "command": "look up gold in primer",
+      "id": "692njp2i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "brown powder"
+        ]
+      },
+      "command": "look up copperas in primer",
+      "id": "1t4uqkdm",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2bovchvb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4yo4rq2l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take bun",
+      "id": "5nl2gqhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "32x2juid",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4n24f5ox",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4tbc2qty",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine finch",
+      "id": "pt19ck2f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is that the proof"
+        ]
+      },
+      "command": "ask finch about tea",
+      "id": "4geem3f6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It goes at five"
+        ]
+      },
+      "command": "ask finch about coach",
+      "id": "4wm424na",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1k4hdbip",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "yod69w2o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "16faesic",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1fp7mo3o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1hhixrk9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine coach",
+      "id": "1wu3xrbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "51jd8to2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3epxwd3m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4xh3ijgw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She never said not the labels"
+        ]
+      },
+      "command": "ask bertie about labels",
+      "id": "5r7enoi9",
+      "type": "turn"
+    },
+    {
+      "command": "ask bertie about flask",
+      "id": "68g4m2u7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It comes out how it comes out"
+        ]
+      },
+      "command": "ask bertie about washing",
+      "id": "4if0ifs7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a flask you can't see"
+        ],
+        "states": [
+          "Bertie is bright"
+        ]
+      },
+      "command": "give bun to bertie",
+      "id": "5uf6aipn",
+      "type": "turn"
+    }
+  ],
+  "id": "38pem4r3",
+  "ordinal": 2,
+  "parent": "j0xmm3iz"
+}

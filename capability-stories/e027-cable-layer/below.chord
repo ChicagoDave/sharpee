@@ -1,0 +1,227 @@
+## Everything under the main deck.
+
+define trait below-decks
+  on the player listening
+    phrase engines-heard when the Constant Anne is steaming
+    phrase engines-stopped when the Constant Anne is holding
+  end on
+end trait
+
+create the Between Decks
+  a region
+
+create the beat of the engines aka beat
+  a thing, singular of beats of the engines, scenery
+  in the Between Decks
+
+  You feel it through your boots more than you hear it.
+
+  on the player listening
+    phrase engines-heard when the Constant Anne is steaming
+    phrase engines-stopped when the Constant Anne is holding
+  end on
+
+create the Lower Passage
+  a room, below-decks
+  in the Between Decks
+  north to the Testing Room
+  south to the Electricians' Cabin
+  west to the Saloon
+  southwest to the Galley
+  east to the Joint Shop
+
+  A passage lit by one lamp, with a door for every trade. The Testing Room is north, your own cabin south, the Saloon west, the Galley southwest and the Joint Shop east. A ladder goes up to the Main Deck.
+
+create the passage lamp aka lamp
+  a thing, singular, scenery
+  in the Lower Passage
+
+  It swings with the ship, and the shadows swing the other way.
+
+create the Testing Room
+  a room
+  in the Between Decks
+  north to the Instrument Store
+
+  on the player listening
+    phrase testing-room-quiet
+  end on
+
+  A dark, still room built round one table, so that nothing shakes it. The end of the cable comes in through the wall to a sounder and a key, and a spot of light from the galvanometer lies on a paper scale. A slate hangs by the door. The Instrument Store is north, and the passage is south.
+
+create the Instrument Store
+  a room, below-decks
+  in the Between Decks
+
+  Shelves of brass and glass, each in its own bed of green cloth. A printed card is pinned to the wall. The Testing Room is south.
+
+create the spare instruments aka shelves, brass, glass
+  a thing, plural, scenery
+  in the Instrument Store
+
+  Two spare galvanometers, a box of mirrors no bigger than a fingernail, and a great many screws.
+
+create the Electricians' Cabin
+  a room, below-decks
+  in the Between Decks
+
+  Two bunks and a washstand. The upper bunk is yours. The Chief's papers cover the other, and most of the washstand. The passage is north.
+
+create the Chief's papers aka papers, letters, bunks
+  a thing, plural, scenery
+  in the Electricians' Cabin
+
+  Drafts of a letter to the cable makers. The first begins "Sirs, I am astonished". By the fourth he is no longer astonished.
+
+create the Saloon
+  a room, below-decks
+  in the Between Decks
+
+  One long table with a rail round it, so that dinner stays where it is put. The passage is east.
+
+create the long table aka table
+  a thing, singular, scenery
+  in the Saloon
+
+  Someone has worked out a sum on it in pencil: miles left, divided by miles a day. The answer is well into October.
+
+create the Galley
+  a room, below-decks
+  in the Between Decks
+
+  Half of the Galley belongs to the cook, and half to the splicers, and there is a line of chalk down the deck to say so. The splicers' half has an iron stove, a chest of gum and a barrel of tar. The passage is northeast.
+
+create the Joint Shop
+  a room, below-decks
+  in the Between Decks
+  south to the Carpenter's Shop
+  east to the Tank Head
+
+  Every joint in the cable is made here, on one scarred bench under one good lamp. The Carpenter's Shop is south, the Tank Head is east, and the passage is west.
+
+create the Carpenter's Shop
+  a room, below-decks
+  in the Between Decks
+
+  Sawdust and clean tools. A keg of nails stands under the vice. The Joint Shop is north.
+
+create the vice aka tools, sawdust
+  a thing, singular, scenery
+  in the Carpenter's Shop
+
+  The carpenter is on deck mending a hatch, and has left everything exactly where he can find it.
+
+create the Tank Head
+  a room, below-decks
+  in the Between Decks
+  down to the Tank Floor
+
+  A gallery round the top of the cable tank. The cable comes up out of the middle and goes away through the roof, one turn after another, without stopping. A ladder goes down inside. The Joint Shop is west.
+
+create the Tank Floor
+  a room, below-decks
+  in the Between Decks
+
+  You stand on the cable itself, coiled flat from wall to wall and wet to keep it sound. The hands walk round and round here, lifting each turn as the ship draws it away. The only way out is up.
+
+create the coiled cable aka cable, coil
+  a thing, singular, scenery
+  in the Tank Floor
+
+  Seven strands of copper, a thick coat of gum, and iron wire over all. Eleven hundred miles of it are here under your boots.
+
+create the Berth Deck
+  a room, below-decks
+  in the Between Decks
+  west to the Sail Locker
+  east to the Engine Room
+
+  Hammocks in rows, and sea chests under them. A mess shelf hangs on the wall. The Sail Locker is west, the Engine Room is east, and a ladder goes up to the Foredeck.
+
+create the mess shelf aka shelf
+  a thing, singular of mess shelves, scenery
+  in the Berth Deck
+
+  It holds eleven tin mugs and hangs from two loops of rope. There is not a nail in it.
+
+create the hammocks aka chests, sea chests
+  a thing, plural, scenery
+  in the Berth Deck
+
+  Half of them are full. The hands sleep when they can.
+
+create the Sail Locker
+  a room, below-decks
+  in the Between Decks
+
+  Spare canvas in rolls, stacked to the beams and seldom moved. It is hard to hear anything in here. The Berth Deck is east.
+
+create the Engine Room
+  a room, below-decks
+  in the Between Decks
+  down to the Stokehold
+
+  Two great cranks go round in the lamplight, and a man with an oil can walks between them as if they were cows. The Berth Deck is west, and the Stokehold is down.
+
+create the cranks aka engines, engine
+  a thing, plural, scenery
+  in the Engine Room
+
+  They turn at the speed the drum can bear, and no faster.
+
+create the Stokehold
+  a room, below-decks
+  in the Between Decks
+
+  Heat, coal, and four men stripped to the waist. They nod to you and go on. The way out is up.
+
+create the coal aka furnaces, stokers
+  a thing, singular of coals, scenery
+  in the Stokehold
+
+  Forty tons a day. The stokers say it is the only thing aboard that nobody ever asks about.
+
+create the washstand
+  a thing, singular, scenery
+  in the Electricians' Cabin
+
+  A tin basin and a jug, and a very small piece of soap.
+
+create the first draft aka draft, first letter
+  a thing, singular, readable
+  in the Electricians' Cabin
+
+  The Chief's first letter to the makers, thrown down behind the washstand.
+
+  on the player reading
+    phrase draft-text
+  end on
+
+  phrase draft-text:
+    SIRS, I AM ASTONISHED. YOUR CABLE HAS FAILED TWICE IN ONE WEEK, AND I CAN ONLY SUPPOSE THAT IT WAS MADE BY CHILDREN.
+
+create the gallery rail aka gallery, rail, tank
+  a thing, singular, scenery
+  in the Tank Head
+
+  The tank goes down below it like a well, forty feet across.
+
+create the oil man aka man, oil can, can
+  a thing, singular of oil men, scenery
+  in the Engine Room
+
+  He puts one drop of oil where one drop is wanted, and walks on.
+
+create the great tank aka tank, walls
+  a thing, singular, scenery
+  in the Tank Floor
+
+  Iron walls, sweating with sea water.
+
+define phrases en-US
+  testing-room-quiet:
+    It is kept quiet in here for the sake of one thing, and that is the sounder.
+  engines-heard:
+    The engines beat, slow and even, somewhere under your feet.
+  engines-stopped:
+    The engines have stopped. You can hear a man cough three rooms away.

@@ -1,0 +1,103 @@
+{
+  "cards": [
+    {
+      "command": "close plank door",
+      "id": "4tlv905h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "close inside door",
+      "id": "3hcue0uq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "how thick is the wall"
+        ]
+      },
+      "command": "talk to benuel",
+      "id": "2r7k4hf1",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3sniqldg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4evo01lc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3mzaw6zl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Benuel throws himself at a door"
+        ]
+      },
+      "command": "wait",
+      "id": "2lw920n0",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "681beg32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2rti1cw0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2km5rp7w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "db5j94sz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2o7ddpfn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "49syqach",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Little Benuel is watchful"
+        ]
+      },
+      "command": "count children",
+      "id": "dhq4dniq",
+      "type": "turn"
+    }
+  ],
+  "id": "2oceimz9",
+  "ordinal": 5,
+  "parent": "xz112d3e"
+}

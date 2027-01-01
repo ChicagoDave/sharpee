@@ -1,0 +1,80 @@
+{
+  "cards": [
+    {
+      "command": "talk to brite",
+      "id": "43icmgex",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "invite brite",
+      "id": "1m9nyrt4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take green piece",
+      "id": "4m75plu8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "40xcpliq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2h2hz75u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "6ddi98xy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5r87o0g6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2077r3e6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4eqogbaf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "38f1s7o5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I brought it with me"
+        ],
+        "states": [
+          "green piece.location = player"
+        ]
+      },
+      "command": "give crown to brite",
+      "id": "487m3w8y",
+      "type": "turn"
+    }
+  ],
+  "id": "3em92f42",
+  "ordinal": 2,
+  "parent": "62f7z874"
+}

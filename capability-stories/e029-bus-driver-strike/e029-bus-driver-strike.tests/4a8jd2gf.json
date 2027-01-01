@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "command": "open doors",
+      "id": "2ungegkv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "3eqjl7v3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1ttr4pvd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They'll be running you ragged"
+        ]
+      },
+      "command": "buy tea",
+      "id": "3lcdnbq2",
+      "type": "turn"
+    },
+    {
+      "command": "drink tea",
+      "id": "1lgx3kwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you have not got five pence"
+        ]
+      },
+      "command": "buy tea",
+      "id": "1gdgkqgi",
+      "type": "turn"
+    }
+  ],
+  "id": "4a8jd2gf",
+  "ordinal": 1,
+  "parent": "5n683zkh"
+}

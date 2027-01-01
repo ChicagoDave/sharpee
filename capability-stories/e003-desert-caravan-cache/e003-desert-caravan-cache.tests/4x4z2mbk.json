@@ -1,0 +1,108 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "This is the wrong way"
+        ]
+      },
+      "command": "west",
+      "id": "27u20yqx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is the wrong way"
+        ]
+      },
+      "command": "north",
+      "id": "59pvp5ds",
+      "type": "turn"
+    },
+    {
+      "command": "ask zaynab about water",
+      "id": "3zl400u6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4xa74iuu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "68lj9phi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3az07am3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4sz5i6gu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "hwcf8djr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "7ai4ra85",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I could not say"
+        ]
+      },
+      "command": "ask tariq about the way",
+      "id": "5tgkjv52",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3newuknl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2mz2t1q6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2rq8dxhd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns the last skin inside out"
+        ]
+      },
+      "command": "west",
+      "ending": "water-gone",
+      "id": "1o6wrz6d",
+      "type": "turn"
+    }
+  ],
+  "id": "4x4z2mbk",
+  "ordinal": 1,
+  "parent": "216phe2y"
+}

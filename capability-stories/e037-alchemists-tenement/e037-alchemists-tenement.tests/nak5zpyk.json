@@ -1,0 +1,19 @@
+{
+  "cards": [
+    {
+      "command": "examine felix",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask felix about feather",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "nak5zpyk",
+  "ordinal": 0,
+  "parent": "d622czhq"
+}

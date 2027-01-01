@@ -1,0 +1,52 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Take the parlourmaid"
+        ],
+        "states": [
+          "Miss Quill is told"
+        ]
+      },
+      "command": "yes",
+      "id": "sj3620ty",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I've only been told"
+        ]
+      },
+      "command": "ask quill about the drops",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "command": "take dress and cap",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The bell shrills in every room at once"
+        ]
+      },
+      "command": "take change slip",
+      "id": "65fxsutn",
+      "type": "turn"
+    },
+    {
+      "command": "wear dress",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5ovvqs72",
+  "ordinal": 0,
+  "parent": "2mm50gei"
+}

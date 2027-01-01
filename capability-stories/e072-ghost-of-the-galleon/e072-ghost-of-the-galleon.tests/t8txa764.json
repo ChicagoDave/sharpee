@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "mnljhpww",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3w0csvvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "mbsr23jt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2anpsa69",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the air is not for you"
+        ]
+      },
+      "command": "down",
+      "id": "5uir3fvu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "You must go back up now"
+        ]
+      },
+      "command": "up",
+      "id": "4u221bi1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "shows you to a hammock"
+        ]
+      },
+      "command": "look",
+      "id": "43fqz2s6",
+      "type": "turn"
+    }
+  ],
+  "id": "t8txa764",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

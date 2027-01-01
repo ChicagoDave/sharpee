@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "We have her now, thank you"
+        ]
+      },
+      "command": "set brake to hard",
+      "id": "1667k78j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the slow beat of the engines"
+        ]
+      },
+      "command": "listen",
+      "id": "2vmv1ods",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The end of the ship"
+        ]
+      },
+      "command": "aft",
+      "id": "6bgv81x2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The paying-out drum turns here"
+        ]
+      },
+      "command": "go forward",
+      "id": "jypwkpyr",
+      "type": "turn"
+    }
+  ],
+  "id": "29pow9fn",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

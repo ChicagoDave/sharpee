@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "handed back"
+        ]
+      },
+      "command": "give steady to corvin",
+      "id": "5mwrodqg",
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "1x4fh4ai",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "33c8o6rb",
+  "ordinal": 1,
+  "parent": "5ni7dfcv"
+}

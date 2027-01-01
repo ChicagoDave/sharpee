@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "11 minutes, Engineer"
+        ]
+      },
+      "command": "ask ship about air",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lies on zero"
+        ]
+      },
+      "command": "open bulkhead door",
+      "id": "4u487hum",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "AIR GOES WHERE IT CAN"
+        ]
+      },
+      "command": "read card",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "OPEN"
+        ]
+      },
+      "command": "examine lever",
+      "id": "4taxig9t",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

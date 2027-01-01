@@ -1,0 +1,237 @@
+{
+  "cards": [
+    {
+      "command": "threaten mrs dragomir",
+      "id": "5cdlxjn8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "threaten felix",
+      "id": "kl2v6gg2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4j5s9h10",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine felix",
+      "id": "67niqq7c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is not enough"
+        ]
+      },
+      "command": "vote",
+      "id": "4y88gzfm",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1rhpv3z9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5vqhebbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3vr6o2u0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "o4esmj4o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "69sazl3y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to miss hasp",
+      "id": "35onpx5b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "qz2fab2o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "40kf794r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3yu7geks",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine felix",
+      "id": "2zn0dmol",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give corn to felix",
+      "id": "3l4agh2i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to felix",
+      "id": "12s6vzjk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "knwen18k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5y2ulkev",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1q224l77",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine mrs dragomir",
+      "id": "2dlwbij9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "thank mrs dragomir",
+      "id": "3x4u4mag",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask mrs dragomir about felix",
+      "id": "7641pbt8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "62r41rkm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4llugaln",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2r4fax1u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Unpleasantness"
+        ]
+      },
+      "command": "threaten mr achterberg",
+      "id": "2tuq5sog",
+      "type": "turn"
+    },
+    {
+      "command": "beg mr achterberg",
+      "id": "ecu2dmrh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "praise mr achterberg",
+      "id": "6bvzmvio",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "kmimfyws",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2f22tyku",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2yod3kh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3dlsrtbk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "286he9oe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring bell",
+      "id": "1yw3ngyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3tmvb901",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "vote",
+      "ending": "vote-carried",
+      "id": "4st9d068",
+      "type": "turn"
+    }
+  ],
+  "id": "2d9fd9m4",
+  "ordinal": 1,
+  "parent": "2ew3labp"
+}

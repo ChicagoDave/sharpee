@@ -1,0 +1,159 @@
+{
+  "cards": [
+    {
+      "command": "close valve",
+      "id": "52zkaml9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3nbilrx9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "32aqczqw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ieke4qo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2cd5kx0m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5qrmlec8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open clock",
+      "id": "45gtuol8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take brass wheel",
+      "id": "633advlf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "6bcrugst",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5on9rsmj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4f6k5d8w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "hd4sqsjk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1xai6kxw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "n8g38v88",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put brass wheel on frame",
+      "id": "5dk7adov",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tooth finds tooth"
+        ]
+      },
+      "command": "put small wheel on frame",
+      "id": "4bzwjm5k",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4mbo3i66",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open valve",
+      "id": "5hfl8ndy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6bfluno5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5or5sbli",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1y1fl8pt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1mxbsl2x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4b6ewh9v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "will not take the load"
+        ]
+      },
+      "command": "push lever",
+      "id": "1lzc5s87",
+      "type": "turn"
+    }
+  ],
+  "id": "51uedwcr",
+  "ordinal": 2,
+  "parent": "1uv3n0ez"
+}

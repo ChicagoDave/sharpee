@@ -1,0 +1,157 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "blue-white glare",
+          "dials still need setting right"
+        ],
+        "notContains": [
+          "no road through yet"
+        ],
+        "states": [
+          "the beacon is lit"
+        ]
+      },
+      "command": "light beacon",
+      "id": "148knzek",
+      "type": "turn"
+    },
+    {
+      "command": "put out beacon",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x beacon",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring bell",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"In order,\""
+        ],
+        "states": [
+          "the recall form is stamped"
+        ]
+      },
+      "command": "give form to umber",
+      "id": "30qo76zr",
+      "type": "turn"
+    },
+    {
+      "command": "x form",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock case with key",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open case",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x parish dial",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "17l35hyp",
+  "ordinal": 0,
+  "parent": "3xeqkuvz"
+}

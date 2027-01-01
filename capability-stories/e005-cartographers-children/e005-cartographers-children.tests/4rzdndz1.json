@@ -1,0 +1,243 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "He would pay a debt if it killed him"
+        ]
+      },
+      "command": "ask brite about ansgar",
+      "id": "3mtdx0b4",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1oehkwcc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4kzxdlyb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5bfdqcqi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "i1j51vvi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1brrca8c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "25jh0scj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3t49fobk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open desk",
+      "id": "592l9o81",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take receipt",
+      "id": "2o6o095q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1ejfbx9m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "112m96j7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "pfqtjrqg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "ppfpenpv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4m27vmy4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4vmqo0jm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "28dijj6f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'll be at the table"
+        ]
+      },
+      "command": "show receipt to ansgar",
+      "id": "mo9lait0",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3m2hetz4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "28r2kx14",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3td4e7fd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "31x4qvdf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "So somebody lifted the lid"
+        ]
+      },
+      "command": "show receipt to brite",
+      "id": "5hk6wuuv",
+      "type": "turn"
+    },
+    {
+      "command": "praise brite",
+      "id": "1f38vep8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "But I shall not speak"
+        ]
+      },
+      "command": "invite brite",
+      "id": "6509smir",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "15pejb1e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "42j9os0e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3a8ee60g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5g2kp4tk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2m3ga24w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5y3rkjh7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ansgar sits"
+        ]
+      },
+      "command": "west",
+      "id": "3y9cvy8k",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5121tdw4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2s9bfjqm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "99scfi8n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "inventory",
+      "id": "1b946o7q",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4rzdndz1",
+  "ordinal": 1,
+  "parent": "52u3upyo"
+}

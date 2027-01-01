@@ -1,0 +1,64 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing in it"
+        ]
+      },
+      "command": "examine mirror",
+      "id": "649tdffj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "family chin"
+        ]
+      },
+      "command": "examine mirror",
+      "id": "376a4kow",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "this is not the face for it"
+        ]
+      },
+      "command": "pin grey card under brass frame",
+      "id": "67av89jl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's seven for dinner",
+          "The last clip closes."
+        ],
+        "states": [
+          "the story is settled"
+        ]
+      },
+      "command": "pin grey card under mirror",
+      "ending": "house-is-yours",
+      "id": "56snxl7w",
+      "type": "turn"
+    }
+  ],
+  "id": "gjdqlq76",
+  "ordinal": 0,
+  "parent": "2culwtv2"
+}

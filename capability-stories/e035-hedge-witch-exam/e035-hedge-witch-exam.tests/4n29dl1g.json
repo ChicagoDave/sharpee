@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "a stranger started in without a good morning"
+        ]
+      },
+      "command": "ask bram about wind",
+      "id": "1v082434",
+      "type": "turn"
+    },
+    {
+      "command": "greet bram",
+      "id": "4z91ty39",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't know you well enough"
+        ]
+      },
+      "command": "ask bram about wind",
+      "id": "xw0f5kka",
+      "type": "turn"
+    }
+  ],
+  "id": "4n29dl1g",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

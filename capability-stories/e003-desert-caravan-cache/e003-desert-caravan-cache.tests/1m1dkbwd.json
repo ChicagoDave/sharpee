@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "burns through a sandal"
+        ]
+      },
+      "command": "south",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "where had we got to"
+        ]
+      },
+      "command": "ask yusuf about the song",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the still star at your spine"
+        ]
+      },
+      "command": "go on",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "fills the wooden bowl"
+        ]
+      },
+      "command": "ask zaynab for water",
+      "id": "3ltxnbie",
+      "type": "turn"
+    }
+  ],
+  "id": "1m1dkbwd",
+  "ordinal": 0,
+  "parent": "3mtdwsal"
+}

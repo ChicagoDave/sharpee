@@ -1,0 +1,79 @@
+{
+  "cards": [
+    {
+      "command": "unlock study door with key",
+      "id": "63fcjga9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open study door",
+      "id": "3oydk053",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1qntreg9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read offer",
+      "id": "1t1amo9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "32hx0yvw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "342ynkua",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "34wr0d07",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4dr1tmq8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2gq0x30t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to miss hasp",
+      "id": "5apy5zl6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "apologise to miss hasp",
+      "id": "3i57gw9i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask miss hasp about study",
+      "id": "3kbpbzcm",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "24qt44k9",
+  "ordinal": 1,
+  "parent": "5n683zkh"
+}

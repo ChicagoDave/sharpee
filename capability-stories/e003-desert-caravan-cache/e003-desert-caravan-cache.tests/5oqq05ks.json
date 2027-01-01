@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "This is the wrong way"
+        ]
+      },
+      "command": "east",
+      "id": "4k8ou725",
+      "type": "turn"
+    },
+    {
+      "command": "x wall",
+      "id": "56y82v61",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5la0x4p9",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5oqq05ks",
+  "ordinal": 1,
+  "parent": "26uv1y8h"
+}

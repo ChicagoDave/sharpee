@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "out",
+      "id": "1nnvbu3y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Glass overhead"
+        ]
+      },
+      "command": "east",
+      "id": "2mhc2tb8",
+      "type": "turn"
+    },
+    {
+      "command": "take carnation",
+      "id": "68sp1dt0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "342kf4sb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter bus",
+      "id": "3x9wzhip",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4x3tcn73",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "61gaw01m",
+  "ordinal": 2,
+  "parent": "1qb4frgc"
+}

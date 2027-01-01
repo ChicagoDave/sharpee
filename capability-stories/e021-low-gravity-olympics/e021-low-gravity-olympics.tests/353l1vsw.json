@@ -1,0 +1,66 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "Lio is stung"
+        ]
+      },
+      "command": "yes",
+      "id": "4z8hhk62",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "In bed by nine"
+        ]
+      },
+      "command": "ask lio about last night",
+      "id": "5ghirqxo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "least I can do"
+        ]
+      },
+      "command": "ask lio for key",
+      "id": "62w4n5bf",
+      "type": "turn"
+    },
+    {
+      "command": "ask lio about last night",
+      "id": "1zxuvwdv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is the third time he has said it"
+        ],
+        "states": [
+          "Lio is confessed"
+        ]
+      },
+      "command": "ask lio about last night",
+      "id": "2fcqjbzw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Only the sixth"
+        ]
+      },
+      "command": "ask lio about last night",
+      "id": "ktpw2hui",
+      "type": "turn"
+    }
+  ],
+  "id": "353l1vsw",
+  "ordinal": 1,
+  "parent": "3jcaw7d5"
+}

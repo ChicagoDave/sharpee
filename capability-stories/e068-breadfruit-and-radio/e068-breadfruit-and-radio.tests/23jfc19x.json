@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "3o4n9uvu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5hudzxba",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1x4svszn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "looks at the chrome microphone"
+        ]
+      },
+      "command": "ask moana about the gift",
+      "id": "4v6vstpa",
+      "type": "turn"
+    },
+    {
+      "command": "sign station paper",
+      "ending": "station-signed-away",
+      "id": "5da9m2re",
+      "type": "turn"
+    }
+  ],
+  "id": "23jfc19x",
+  "ordinal": 0,
+  "parent": "69tzouy5"
+}

@@ -1,0 +1,184 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "it is"
+        ],
+        "states": [
+          "leaf-sign.location = potsherd"
+        ]
+      },
+      "command": "say gates",
+      "id": "qpb3fkli",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Look where things are"
+        ]
+      },
+      "command": "wait",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "command": "give pattern to khaemwaset",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They refuse"
+        ],
+        "states": [
+          "arms-sign.location = potsherd"
+        ]
+      },
+      "command": "say refuse",
+      "id": "37alxfrh",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I will not hear one"
+        ]
+      },
+      "command": "accuse huy",
+      "id": "3215m3y0",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the dead man shall pass"
+        ]
+      },
+      "command": "read well text",
+      "id": "2loegx55",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "painted night"
+        ]
+      },
+      "command": "north",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "painting them out"
+        ]
+      },
+      "command": "wait",
+      "id": "3yqcnfbe",
+      "type": "turn"
+    },
+    {
+      "command": "talk to meryet",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask meryet about signs",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to huy",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nobody can find the pattern"
+        ]
+      },
+      "command": "ask huy about signs",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "command": "take nicked chisel",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I only cut them"
+        ],
+        "states": [
+          "Huy is confessed"
+        ]
+      },
+      "command": "show nicked chisel to huy",
+      "id": "4xrif027",
+      "type": "turn"
+    },
+    {
+      "command": "ask huy about signs",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4tyis6tm",
+  "ordinal": 0,
+  "parent": "53oxx7o0"
+}

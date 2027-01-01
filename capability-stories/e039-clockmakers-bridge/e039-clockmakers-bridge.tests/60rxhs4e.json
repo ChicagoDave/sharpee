@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "3zuxohdo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open valve",
+      "id": "ne6g9jk5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5u0xlure",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3qtn3z93",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5rhn81wg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "13av09go",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2w3kyk15",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "moves the wrong way"
+        ]
+      },
+      "command": "pull lever",
+      "id": "1j918ssa",
+      "type": "turn"
+    }
+  ],
+  "id": "60rxhs4e",
+  "ordinal": 1,
+  "parent": "fmopbfgl"
+}

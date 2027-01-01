@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "get off sled",
+      "id": "2cf3pj49",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It was not a step"
+        ]
+      },
+      "command": "west",
+      "id": "5ibkmts0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It was not a step"
+        ]
+      },
+      "command": "look",
+      "id": "u9ohoe98",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The floe goes over like a plate"
+        ]
+      },
+      "command": "wait",
+      "id": "5azym38e",
+      "type": "turn"
+    }
+  ],
+  "id": "2e06rjua",
+  "ordinal": 1,
+  "parent": "wth73opi"
+}

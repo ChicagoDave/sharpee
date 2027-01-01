@@ -1,0 +1,56 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "She will not do that twice"
+        ],
+        "states": [
+          "the cutter is scraped"
+        ]
+      },
+      "command": "east",
+      "id": "40ygopbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The short one comes out of the south"
+        ]
+      },
+      "command": "look",
+      "id": "285em7o8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bent itself round the reef"
+        ]
+      },
+      "command": "north",
+      "id": "3sa1858p",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4ccqizns",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the coral does not let go"
+        ]
+      },
+      "command": "east",
+      "id": "muczypp8",
+      "type": "turn"
+    }
+  ],
+  "id": "609ub642",
+  "ordinal": 1,
+  "parent": "3lukissu"
+}

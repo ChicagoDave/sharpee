@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"Your choice,\""
+        ]
+      },
+      "command": "give chrome microphone to sterling",
+      "id": "1ic8i7b0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "all on paper"
+        ]
+      },
+      "command": "ask sterling about the beaches",
+      "id": "a48vopg7",
+      "type": "turn"
+    }
+  ],
+  "id": "1wyehmb9",
+  "ordinal": 1,
+  "parent": "69tzouy5"
+}

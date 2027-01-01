@@ -1,0 +1,126 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "handed back",
+          "somebody waiting"
+        ]
+      },
+      "command": "give slip to corvin",
+      "id": "2a1w173t",
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "85pcr9yc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "35wr5fyq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pour kettle into basin",
+      "id": "3qfbn6l6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fill basin with kettle",
+      "id": "5s6j0jtw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5csu3r4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1qsrcheg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take chart",
+      "id": "1bid8thk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4ommq1tv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give chart to corvin",
+      "id": "3e1qfif9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2nbsn4sz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "41c1jb05",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5xao9ade",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ok8dtix",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3rnvru98",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6a20v5xo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5voijrz8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1i7n4bh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask corvin about steady",
+      "id": "1v1ej3ru",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2tn9102j",
+  "ordinal": 1,
+  "parent": "5xpf7qen"
+}

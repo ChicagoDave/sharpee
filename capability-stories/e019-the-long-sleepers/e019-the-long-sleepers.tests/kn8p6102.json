@@ -1,0 +1,722 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I had got ready for a different one."
+        ],
+        "states": [
+          "Osei is trusting"
+        ]
+      },
+      "command": "no",
+      "id": "315o4fz8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do not let us say it twice."
+        ]
+      },
+      "command": "ask osei about the log",
+      "id": "qb7mplwe",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "So that it is nobody's place."
+        ]
+      },
+      "command": "ask osei about the list",
+      "id": "kdsq4ehf",
+      "type": "turn"
+    },
+    {
+      "command": "ask osei about wen",
+      "id": "1eq5eag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have a coat."
+        ]
+      },
+      "command": "ask osei about the heat",
+      "id": "56w92e0g",
+      "type": "turn"
+    },
+    {
+      "command": "ask osei about nell",
+      "id": "1xxhftvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He would like you to have asked him something else."
+        ]
+      },
+      "command": "ask osei about lio",
+      "id": "68x1nkx2",
+      "type": "turn"
+    },
+    {
+      "command": "ask osei about boats",
+      "id": "569howm0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask osei about himself",
+      "id": "i3xns21i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask osei about tea",
+      "id": "h0o8rk2e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask osei about the lamps",
+      "id": "3722en5a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "18mll3c7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "dy0aso4x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "20cwd29f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "qicwdj3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ocr55o5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3jpjhhwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6a1r6cst",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "17m084px",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x osei",
+      "id": "3vjj1ejd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1u7pfy9j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5poh1ovh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1lqtw1pt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1pv6d29i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is louder here"
+        ]
+      },
+      "command": "listen",
+      "id": "2rufrvo8",
+      "type": "turn"
+    },
+    {
+      "command": "x castellan pod",
+      "id": "sv5vdkiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open castellan drawer",
+      "id": "zd3kbq2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take looped half",
+      "id": "kl1bcfhz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is nothing for that to join to."
+        ]
+      },
+      "command": "join looped half with lamp",
+      "id": "4t2tm5sf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are holding a key."
+        ]
+      },
+      "command": "join looped half to toothed half",
+      "id": "1d3cesg9",
+      "type": "turn"
+    },
+    {
+      "command": "x archive key",
+      "id": "2byfijhf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "4fumelh9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "21keo2c2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x frost",
+      "id": "4h44i91w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The hum fills the crawlway."
+        ]
+      },
+      "command": "listen",
+      "id": "hiq6zuxa",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1zjw8k4l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You would have to listen to each."
+        ]
+      },
+      "command": "listen",
+      "id": "ov3sq2y0",
+      "type": "turn"
+    },
+    {
+      "command": "x left pod",
+      "id": "nkoz0qgi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x right pod",
+      "id": "4o94fjwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is a slow tick"
+        ]
+      },
+      "command": "listen to left pod",
+      "id": "22rpn7sl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is not the one"
+        ],
+        "states": [
+          "the left pod is open"
+        ]
+      },
+      "command": "open left pod",
+      "id": "2nsnnc5d",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Close that first."
+        ]
+      },
+      "command": "open middle pod",
+      "id": "4wq1xw0f",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stays blue"
+        ]
+      },
+      "command": "close left pod",
+      "id": "akspm9b9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the print of your hand"
+        ]
+      },
+      "command": "touch middle pod",
+      "id": "2ohifjak",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is this one."
+        ]
+      },
+      "command": "listen to middle pod",
+      "id": "sqb3v68g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nell Achterberg, aged nine, has a week or so."
+        ],
+        "states": [
+          "the middle pod is located"
+        ]
+      },
+      "command": "open middle pod",
+      "id": "5upd96od",
+      "type": "turn"
+    },
+    {
+      "command": "x middle pod",
+      "id": "4c98foux",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3qtyeipc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is fainter here"
+        ]
+      },
+      "command": "listen",
+      "id": "39rax2fv",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3b94x8mv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5lpkaas5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "67v7ffxo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "584zjb5r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x board",
+      "id": "21jasj1b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "No breaker is off"
+        ]
+      },
+      "command": "pull lever",
+      "id": "2zdxl9wq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Your hand will not do it."
+        ],
+        "states": [
+          "the gallery breaker is on"
+        ]
+      },
+      "command": "turn off gallery breaker",
+      "id": "4s3uznla",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One load, free."
+        ]
+      },
+      "command": "turn off garden breaker",
+      "id": "120s9r84",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One load is not enough. It wants two."
+        ],
+        "states": [
+          "the middle pod is located"
+        ]
+      },
+      "command": "pull lever",
+      "id": "26j6hrr0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the pipes begin to tick"
+        ]
+      },
+      "command": "turn off heat breaker",
+      "id": "53lx9jli",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goes all the way over and locks",
+          "the garden lamps go down"
+        ],
+        "states": [
+          "the middle pod is steadying"
+        ]
+      },
+      "command": "pull lever",
+      "id": "1wofg3nj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "finds a lower note"
+        ]
+      },
+      "command": "wait",
+      "id": "3q80zm1t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The hum stops."
+        ],
+        "states": [
+          "the middle pod is steady"
+        ]
+      },
+      "command": "wait",
+      "id": "3x9a64nc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is holding"
+        ]
+      },
+      "command": "pull lever",
+      "id": "5w6fy4uy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is a very good sound."
+        ]
+      },
+      "command": "listen",
+      "id": "1bdnmfn0",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4tbjtmn2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "khy306l3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x archive door",
+      "id": "1jb1eh59",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open archive door",
+      "id": "4vf5vguz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock archive door with toothed half",
+      "id": "zub9ebhx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You unlock the archive door"
+        ],
+        "states": [
+          "the archive door is unlocked"
+        ]
+      },
+      "command": "unlock archive door with archive key",
+      "id": "2igweitg",
+      "type": "turn"
+    },
+    {
+      "command": "open archive door",
+      "id": "44fccmso",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1xl5zpjq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x boxes",
+      "id": "1j87elf0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open marchetti box",
+      "id": "669jz0wn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take letter",
+      "id": "1eppi805",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x letter",
+      "id": "58syxnwo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is not addressed to you."
+        ]
+      },
+      "command": "open letter",
+      "id": "159xjsms",
+      "type": "turn"
+    },
+    {
+      "command": "take cutting",
+      "id": "4yrap3bd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x cutting",
+      "id": "2p00rxlj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6b4z6jjv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "26hglgrx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "484bdxfg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x handle",
+      "id": "1203bb1i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x helm chair",
+      "id": "up7rea7k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Wen's hand is on it."
+        ]
+      },
+      "command": "pull handle",
+      "id": "5oac8a3p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Both her hands are on the handle now."
+        ],
+        "states": [
+          "Wen is holding-on"
+        ]
+      },
+      "command": "ask wen about the brake",
+      "id": "5a9xiwhq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Don't tell me what I owe them"
+        ],
+        "states": [
+          "Wen is holding-on"
+        ]
+      },
+      "command": "tell wen to stop",
+      "id": "36q13wz3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Go and tell somebody else what to do."
+        ]
+      },
+      "command": "ask wen about lio",
+      "id": "1thg1q34",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't want paper"
+        ]
+      },
+      "command": "give letter to wen",
+      "id": "1or5rb70",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "On a hill with no soil."
+        ]
+      },
+      "command": "ask wen about lio",
+      "id": "3kdldhk7",
+      "type": "turn"
+    }
+  ],
+  "id": "kn8p6102",
+  "ordinal": 0,
+  "parent": "32juvzkg"
+}

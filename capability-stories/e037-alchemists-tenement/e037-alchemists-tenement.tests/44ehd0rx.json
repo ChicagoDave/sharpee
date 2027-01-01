@@ -1,0 +1,111 @@
+{
+  "cards": [
+    {
+      "command": "close red valve",
+      "id": "437qgbpt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set wheel to lower",
+      "id": "352f6g81",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set lever to east",
+      "id": "arr5kgkx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "10vlwlka",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1ohftv22",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3f16ozjs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "203n6cjs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2xwsxh6c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sea shanty"
+        ]
+      },
+      "command": "pull plug",
+      "id": "10hiutmf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "still brewing"
+        ]
+      },
+      "command": "pull plug",
+      "id": "27ueja8m",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2ttkxy54",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "12uvzlix",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4ry08xwm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "47rkfjh9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine bath",
+      "id": "51aagl8r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull plug",
+      "id": "ht8yf4hd",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "44ehd0rx",
+  "ordinal": 1,
+  "parent": "wvwj7ia6"
+}

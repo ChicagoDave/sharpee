@@ -1,0 +1,171 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "spoon in her hand"
+        ]
+      },
+      "command": "talk to esther",
+      "id": "466t5epu",
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "2pm54sjm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to rebecca",
+      "id": "53e2w3g7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "4z86ww57",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Amos nods"
+        ]
+      },
+      "command": "talk to amos",
+      "id": "16acryw6",
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "zm108f8j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "looks at your shoes"
+        ]
+      },
+      "command": "talk to katie",
+      "id": "6b0dbcig",
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "5hhli9m4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cows know where they are"
+        ]
+      },
+      "command": "ask amos about milking",
+      "id": "12mnqiwg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "But I can"
+        ]
+      },
+      "command": "ask benuel about bell",
+      "id": "dg2xorjr",
+      "type": "turn"
+    },
+    {
+      "command": "ask esther about soup",
+      "id": "26mmp4r5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1p6em7mb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take coat",
+      "id": "3w06nvbz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open hamper",
+      "id": "6dbvx8hn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take kitten",
+      "id": "655svhy5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1qd847m3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It comes straight back"
+        ]
+      },
+      "command": "give coat to rebecca",
+      "id": "8ce0p29l",
+      "type": "turn"
+    },
+    {
+      "command": "give kitten to benuel",
+      "id": "5u3x636s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "when he remembers he is six"
+        ]
+      },
+      "command": "hug benuel",
+      "id": "1hs08jr5",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1es8xoq0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take toy chest",
+      "id": "66qhel6z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nobody listens to the wind"
+        ]
+      },
+      "command": "sing",
+      "id": "2a1vdmkv",
+      "type": "turn"
+    }
+  ],
+  "id": "z1rpvj73",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

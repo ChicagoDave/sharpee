@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"I shall stop.\""
+        ]
+      },
+      "command": "why",
+      "id": "30t32bsm",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "21xgv32c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3f30p68u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1x4cpyrk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1f2atzvn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "5ctno85c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask woman about hotel",
+      "id": "3psw51d9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask woman about bank",
+      "id": "1pobzww2",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "kylef5yk",
+  "ordinal": 1,
+  "parent": "1qb4frgc"
+}

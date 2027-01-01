@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "in irons"
+        ]
+      },
+      "command": "steer south",
+      "id": "3tj6ri3w",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing out there to stand on"
+        ]
+      },
+      "command": "get out",
+      "id": "5dr6r7z9",
+      "type": "turn"
+    },
+    {
+      "command": "steer east",
+      "id": "46e6w38w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5sofb0ve",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "arrives at the Mark Buoy"
+        ]
+      },
+      "command": "z",
+      "id": "1g0z8hde",
+      "type": "turn"
+    }
+  ],
+  "id": "5rkwn846",
+  "ordinal": 1,
+  "parent": "4davucp4"
+}

@@ -1,0 +1,177 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "dead two winters"
+        ],
+        "states": [
+          "Percy Gant is trusting"
+        ]
+      },
+      "command": "ask percy about ear",
+      "id": "4g0d9dcf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like a man hearing mice"
+        ]
+      },
+      "command": "ask percy about thursday",
+      "id": "ehqdj3oi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "light behind the louvres"
+        ]
+      },
+      "command": "go on",
+      "id": "2qko8p6j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like a man posting a letter"
+        ]
+      },
+      "command": "go on",
+      "id": "4igqjft2",
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine ivy",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "long ladder",
+          "Hidden inside the ivy, you discover: a long ladder."
+        ]
+      },
+      "command": "search ivy",
+      "id": "4ktg8wkq",
+      "type": "turn"
+    },
+    {
+      "command": "take ladder",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Harwich"
+        ]
+      },
+      "command": "east",
+      "id": "1fpum2e0",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cartwheel"
+        ]
+      },
+      "command": "south",
+      "id": "2phu0qae",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "6rm819dc",
+  "ordinal": 0,
+  "parent": "53oxx7o0"
+}

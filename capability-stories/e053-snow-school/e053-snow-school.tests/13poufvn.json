@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The clapper swings free"
+        ],
+        "states": [
+          "the bell is free"
+        ]
+      },
+      "command": "knock ice off bell with poker",
+      "id": "47h1bktn",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "13poufvn",
+  "ordinal": 0,
+  "parent": "1wfiwhxs"
+}

@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "command": "d",
+      "id": "2hhdd3oa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "43lrjjma",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "67t57yny",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter gig",
+      "id": "mxwgcgbr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "steer east",
+      "id": "47jj44ce",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5lr1w45l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The sea has had enough"
+        ]
+      },
+      "command": "throw nail",
+      "id": "418r5dg5",
+      "type": "turn"
+    }
+  ],
+  "id": "2ibdi79a",
+  "ordinal": 1,
+  "parent": "d622czhq"
+}

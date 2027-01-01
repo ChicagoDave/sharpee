@@ -1,0 +1,133 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "2l2voe3c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "looked at his heels"
+        ]
+      },
+      "command": "talk to tariq",
+      "id": "12gbko5h",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Go and get it from the old man"
+        ]
+      },
+      "command": "tell tariq about the first verse",
+      "id": "1g9doiqn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What I am told runs out of me"
+        ]
+      },
+      "command": "ask tariq about his memory",
+      "id": "3s68h1jf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there was a rock, I think"
+        ]
+      },
+      "command": "ask tariq about the way",
+      "id": "1st72sph",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3j0ahpp7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4jvhmdgt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Three days"
+        ]
+      },
+      "command": "talk to factor",
+      "id": "50kqt5ei",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "somebody had better thank me for it"
+        ]
+      },
+      "command": "ask factor about cloth",
+      "id": "cqbygn84",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Show me one thing that was his"
+        ]
+      },
+      "command": "ask factor about salt",
+      "id": "1udvudrw",
+      "type": "turn"
+    },
+    {
+      "command": "x board",
+      "id": "xdh5kj7w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4v076u2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "i8zs9d9q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Zaynab's is there before it"
+        ]
+      },
+      "command": "drink waterskins",
+      "id": "2remffyo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "90 measures"
+        ]
+      },
+      "command": "ask zaynab about water",
+      "id": "4iegzb55",
+      "type": "turn"
+    }
+  ],
+  "id": "35kl8ali",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

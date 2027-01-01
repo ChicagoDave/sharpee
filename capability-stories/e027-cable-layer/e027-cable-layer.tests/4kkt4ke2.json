@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "there would be nothing on the sounder at all"
+        ]
+      },
+      "command": "say break",
+      "id": "3koajyxi",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "p20f5urq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A LEAK: THE CLICKS ARE FAINT"
+        ]
+      },
+      "command": "read card",
+      "id": "1lwfblun",
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "18wpc24i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is it a break, or a leak?"
+        ]
+      },
+      "command": "ask farrow about signal",
+      "id": "3lr6md65",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the story is hauled"
+        ]
+      },
+      "command": "say leak",
+      "id": "2bnv63pj",
+      "type": "turn"
+    }
+  ],
+  "id": "4kkt4ke2",
+  "ordinal": 1,
+  "parent": "66szsf6l"
+}

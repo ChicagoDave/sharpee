@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "shuts like a till"
+        ]
+      },
+      "command": "lean on curtis",
+      "id": "2fawnwvd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "will not look at you"
+        ]
+      },
+      "command": "ask curtis about shireen",
+      "id": "463p1nts",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I never touched him"
+        ]
+      },
+      "command": "accuse curtis",
+      "id": "4ifzr8zd",
+      "type": "turn"
+    }
+  ],
+  "id": "5rujydc9",
+  "ordinal": 1,
+  "parent": "1d4iyrf5"
+}

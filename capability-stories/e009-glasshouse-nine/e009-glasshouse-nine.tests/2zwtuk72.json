@@ -1,0 +1,146 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is it unlocked yet"
+        ]
+      },
+      "command": "talk to tamsin",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sweet, for shock"
+        ],
+        "states": [
+          "flask.location = harker"
+        ]
+      },
+      "command": "ask tamsin about tea",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no more where that came from"
+        ]
+      },
+      "command": "ask tamsin about tea",
+      "id": "16h2jxda",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock glass door with guard keys",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open glass door",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Warm Aisle"
+        ]
+      },
+      "command": "north",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "leaning hard towards the glass"
+        ]
+      },
+      "command": "examine vanda",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with its back to the glass"
+        ]
+      },
+      "command": "examine queen",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "clean pale ring"
+        ]
+      },
+      "command": "push vanda",
+      "id": "3egdemaf",
+      "type": "turn"
+    }
+  ],
+  "id": "2zwtuk72",
+  "ordinal": 0,
+  "parent": "oef2vupt"
+}

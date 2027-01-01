@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "writes it down"
+        ],
+        "states": [
+          "the controller is told"
+        ]
+      },
+      "command": "tell controller about colette",
+      "id": "sj3620ty",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ONE PERSON TO BE REMOVED"
+        ]
+      },
+      "command": "show order to controller",
+      "ending": "back-on-the-map-without-her",
+      "id": "a1lfgi5q",
+      "type": "turn"
+    }
+  ],
+  "id": "3bgt75ho",
+  "ordinal": 1,
+  "parent": "g66odegw"
+}

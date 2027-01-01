@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "gentleman"
+        ]
+      },
+      "command": "south",
+      "id": "1buhgolg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is it mine? How kind"
+        ]
+      },
+      "command": "greet gentleman",
+      "id": "28tiusk7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I set one of my own"
+        ]
+      },
+      "command": "ask gentleman about exam",
+      "id": "44f4jq9y",
+      "type": "turn"
+    }
+  ],
+  "id": "4c1w7qz6",
+  "ordinal": 4,
+  "parent": "3ri129n3"
+}

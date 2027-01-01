@@ -1,0 +1,125 @@
+{
+  "cards": [
+    {
+      "command": "take digging tools",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take sleeping tent",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "southeast",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tell me to go on"
+        ]
+      },
+      "command": "talk to yusuf",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "two sisters stand up in an empty place",
+          "Yusuf lifts his chin and sings."
+        ]
+      },
+      "command": "ask yusuf about the song",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Morning for the outer hand"
+        ]
+      },
+      "command": "go on",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "command": "take date baskets",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northwest",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "fills the wooden bowl"
+        ]
+      },
+      "command": "ask zaynab for water",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tastes of goat and tar"
+        ],
+        "states": [
+          "the wooden bowl is empty"
+        ]
+      },
+      "command": "drink bowl",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have had this watch's bowl"
+        ]
+      },
+      "command": "ask zaynab for water",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "command": "take waterskins",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

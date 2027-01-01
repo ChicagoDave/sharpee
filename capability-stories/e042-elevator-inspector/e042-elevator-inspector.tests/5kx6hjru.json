@@ -1,0 +1,168 @@
+{
+  "cards": [
+    {
+      "command": "sign card",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is yours"
+        ]
+      },
+      "command": "x card",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take postcard",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stay for the cake"
+        ]
+      },
+      "command": "talk to ozzie",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's one, then"
+        ]
+      },
+      "command": "yes",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Somebody noticed"
+        ],
+        "states": [
+          "Ozzie is cheered"
+        ]
+      },
+      "command": "give card to ozzie",
+      "id": "r4jvrg46",
+      "type": "turn"
+    },
+    {
+      "command": "ask ozzie for lead",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ozzie for the drop key",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ozzie about the floor",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 27",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock landing doors with drop key",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The roof of the car is below the sill"
+        ]
+      },
+      "command": "open landing doors",
+      "id": "3ltxnbie",
+      "type": "turn"
+    }
+  ],
+  "id": "5kx6hjru",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

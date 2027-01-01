@@ -1,0 +1,330 @@
+## The passages through the reef, and the transmitter island.
+
+define trait on-the-water
+  on every turn while the player is in it
+    move the canoe to it
+  end on
+end trait
+
+create the Inner Lagoon
+  a room, on-the-water
+  east to the Two Palms
+  exits, one-way: north to the Coral Heads, west to the Coral Heads, northeast to the Coral Heads, northwest to the Coral Heads, southeast to the Coral Heads, southwest to the Coral Heads
+
+  Flat, milky water, with haze lying on it. The storm has taken the channel markers, and coral shows brown on every side. Canoe Beach is south.
+
+create the Two Palms
+  a room, on-the-water
+  north to the Old Wreck
+  exits, one-way: east to the Coral Heads, south to the Coral Heads, northeast to the Coral Heads, northwest to the Coral Heads, southeast to the Coral Heads, southwest to the Coral Heads
+
+  A sandbank with two palms on it and nothing else. You came in from the west. In the haze every other way looks much alike.
+
+create the Old Wreck
+  a room, on-the-water
+  northeast to Toa Landing
+  exits, one-way: north to the Coral Heads, east to the Coral Heads, west to the Coral Heads, northwest to the Coral Heads, southeast to the Coral Heads, southwest to the Coral Heads
+
+  The ribs of a copra schooner stand out of the water, with a frigate bird on each. The two palms are south. White water breaks somewhere ahead.
+
+create the haze
+  a thing, singular, scenery
+  in the Inner Lagoon and the Two Palms
+
+  It is not thick. It is only thick enough.
+
+create the coral
+  a thing, singular, scenery
+  in the Inner Lagoon and the Two Palms
+
+  Brown where it is close, and closer than it looks.
+
+create the palms aka palm trees
+  a thing, plural of palm, scenery
+  in the Two Palms
+
+  They lean together like two people sharing a joke.
+
+create the wreck aka schooner, ribs
+  a thing, singular, scenery
+  in the Old Wreck
+
+  She was carrying copra and a piano. The copra was saved.
+
+create the white water aka breakers
+  a thing, singular, scenery
+  in the Old Wreck
+
+  It is breaking in two places, with a gap between them.
+
+create the frigate birds
+  a thing, plural of frigate bird, scenery
+  in the Old Wreck
+
+  They look down their beaks at your paddling.
+
+create the Coral Heads
+  a room
+
+  Coral, everywhere.
+
+  after the player entering
+    phrase scraped
+    move the player to the Inner Lagoon
+  end after
+
+create Toa Landing
+  a room, on-the-water
+  north to the Transmitter Hut
+
+  A shelf of black rock under ironwood trees. A path goes north to the transmitter hut. The passage back through the reef is southwest.
+
+create the Transmitter Hut
+  a room
+  east to the Mast Foot
+
+  A concrete box with a steel cabinet filling half of it: the transmitter. On its front are a heater switch, a tension lever, a tuning wheel and a meter. A card is screwed to the wall. The landing is south and the mast is east.
+
+create the transmitter aka cabinet
+  a thing, singular, scenery
+  in the Transmitter Hut
+  states, reversible: cold, warming, warm, running
+
+  on the player examining
+    select on the transmitter's state
+      when cold
+        phrase transmitter-cold
+      when warming
+        phrase transmitter-warming
+      when warm
+        phrase transmitter-warm
+      when running
+        phrase transmitter-running
+    end select
+  end on
+
+  on the player listening
+    select on the transmitter's state
+      when cold
+        phrase transmitter-silent
+      when warming
+        phrase transmitter-ticks
+      when warm
+        phrase transmitter-hums
+      when running
+        phrase transmitter-sings
+    end select
+  end on
+
+create the instruction card aka card
+  a thing, singular, scenery
+  in the Transmitter Hut
+
+  "1. HEATERS ON. 2. WAIT till she hums. 3. TENSION LEVER, one good pull. 4. TUNE for the most on the meter. If you pull before she hums, she will bang, and you will jump."
+
+create the heater switch aka heaters, heater
+  a thing, singular of heater switches, scenery, switchable
+  in the Transmitter Hut
+
+  A round switch marked HEATERS.
+
+create the tension lever aka lever
+  a thing, singular, scenery, pullable
+  in the Transmitter Hut
+
+  A red lever marked HIGH TENSION. You throw it by pulling it down.
+
+  on the player pulling
+    phrase lever-thrown
+  end on
+
+create the tuning wheel aka wheel
+  a thing, singular, scenery
+  in the Transmitter Hut
+  states, reversible: low, middling, peak, past
+
+  A bakelite wheel with a pointer. You turn it and watch the meter.
+
+  on the player turning
+    the transmitter must be running: wheel-does-nothing
+    select on the tuning wheel's state
+      when low
+        change the tuning wheel to middling
+        set signal to 60
+        phrase wheel-middling
+      when middling
+        change the tuning wheel to peak
+        set signal to 95
+        phrase wheel-peak
+      when peak
+        change the tuning wheel to past
+        set signal to 60
+        phrase wheel-past
+      when past
+        change the tuning wheel to low
+        set signal to 30
+        phrase wheel-low
+    end select
+    emit signal-changed with strength signal
+  end on
+
+create the meter aka needle
+  a thing, singular, scenery
+  in the Transmitter Hut
+
+  on the player examining
+    phrase meter-reads with amount = signal
+  end on
+
+create the Mast Foot
+  a room
+  up to the Masthead
+  up is blocked while Tomasi is not here: no-rope
+
+  The mast stands in a concrete block, with rungs up one side and a safety rope running over a wheel at the top. The hut is west.
+
+create the mast aka rungs, ladder
+  a thing, singular, scenery
+  in the Mast Foot
+
+  Ninety feet of steel. From here the top seems to lean.
+
+create the ironwood trees
+  a thing, plural of ironwood tree, scenery
+  in the Toa Landing
+
+  Toa means ironwood. The trees were here before the name.
+
+create the safety rope aka rope
+  a thing, singular, scenery
+  in the Mast Foot
+
+  It needs one person on each end.
+
+create the Masthead
+  a room
+
+  The whole chain of islands lies under you like dropped coins. The aerial feeder comes up the mast beside your elbow. The only way is down.
+
+  on the player listening
+    phrase masthead-wind
+      Wind, and under it the feeder tapping on the steel.
+  end on
+
+create the aerial feeder aka feeder
+  a supporter, singular, scenery
+  in the Masthead
+  states: loose, clamped
+  holds 1
+
+  on the player examining
+    phrase feeder-loose when the aerial feeder is loose
+    phrase feeder-clamped when the aerial feeder is clamped
+  end on
+
+  after the player putting the brass clamp
+    change the aerial feeder to clamped
+    phrase clamp-goes-on
+  end after
+
+define timer warm-up for the transmitter
+  glimmering
+    Behind the glass, one by one, the valves begin to glow.
+  glowing
+    The cabinet ticks as it warms.
+end timer
+
+define machine transmitter-works
+  role heaters is the heater switch
+  role tension is the tension lever
+  starts cold
+
+  state cold
+    when switching_on the heaters: warming
+    when pulling the tension: tripped
+
+  state warming
+    on enter
+      change the transmitter to warming
+      restart the transmitter's warm-up
+    end on
+    when the transmitter's warm-up has expired: warm
+    when pulling the tension: tripped
+
+  state warm
+    on enter
+      change the transmitter to warm
+      phrase valves-warm
+    end on
+    when pulling the tension while the aerial feeder is clamped: running
+    when pulling the tension while the aerial feeder is loose: tripped
+
+  state tripped
+    on enter
+      play sound breaker-bang
+      phrase breaker-trips
+      reset the transmitter's warm-up
+      change the heater switch to off
+      change the transmitter to cold
+    end on
+    when switching_on the heaters: warming
+    when pulling the tension: tripped
+
+  state running, terminal
+    on enter
+      change the transmitter to running
+      change the story to transmitting
+      set signal to 30
+      emit signal-changed with strength signal
+      play ambient carrier-hum in station-bed
+      phrase on-the-air
+    end on
+end machine
+
+define phrases en-US
+  scraped:
+    The hull grates on something that does not move. You back off, turn about in the haze, and drift until you know where you are again.
+  no-rope:
+    You get to the fourth rung before your hands remember that nobody is holding the other end of the rope. You climb down again.
+  transmitter-cold:
+    The big transmitter, cold and dark. Behind a glass panel the valves stand in rows like jars in a store.
+  transmitter-warming:
+    The valves are glowing a dull red. It is not humming yet.
+  transmitter-warm:
+    Every valve glows orange, and the cabinet hums.
+  transmitter-running:
+    The transmitter is on the air. The panel is almost too bright to look at.
+  transmitter-silent:
+    Nothing. A sleeping dog makes more noise.
+  transmitter-ticks:
+    It ticks, like a pan on a stove. No hum yet.
+  transmitter-hums:
+    It hums, low and steady and ready.
+  transmitter-sings:
+    It is singing one enormous note, and your fillings are joining in.
+  lever-thrown:
+    You haul the red lever down.
+  wheel-does-nothing:
+    You turn the wheel. The needle does not move. There is nothing to tune until the set is on the air.
+  wheel-low:
+    You turn the wheel all the way round. The needle sinks to 30.
+  wheel-middling:
+    You turn the wheel a notch. The needle climbs to 60.
+  wheel-peak:
+    You turn the wheel a notch. The needle swings up to 95 and stays there, trembling. She has no more to give.
+  wheel-past:
+    You turn the wheel another notch, and it is one too many. The needle falls back to 60.
+  meter-reads:
+    A round glass meter. The needle stands at {number:amount}.
+  feeder-loose:
+    A cable as thick as your wrist. The clamp that held it has sheared clean through, and every gust knocks it against the steel.
+  feeder-clamped:
+    A cable as thick as your wrist, held tight by a bright new clamp.
+  clamp-goes-on:
+    You close the clamp round the feeder and lean on the bolt until it will not turn. The next gust comes, and nothing knocks.
+  valves-warm:
+    The ticking stops, and a hum comes up through the floor.
+  breaker-trips:
+    BANG. You jump. The breaker has thrown itself out, the glow dies, and the heaters click off.
+  on-the-air:
+    There is no bang. The lights dim, the needle lifts off its stop, and a great soft hum fills the hut. Radio Lagoon is on the air, faintly.

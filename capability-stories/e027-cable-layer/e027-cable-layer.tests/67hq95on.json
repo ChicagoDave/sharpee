@@ -1,0 +1,86 @@
+{
+  "cards": [
+    {
+      "command": "take knife",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take yarn",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bright as a new penny"
+        ]
+      },
+      "command": "strip ends",
+      "id": "15qchj52",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one wire where there were two"
+        ]
+      },
+      "command": "twist ends",
+      "id": "3glo9ign",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "closes over the copper"
+        ]
+      },
+      "command": "pour compound over ends",
+      "id": "5bdw37ik",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'd put my name to that"
+        ],
+        "states": [
+          "the story is spliced"
+        ]
+      },
+      "command": "bind ends",
+      "id": "1xrhobe0",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen to sounder",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press key",
+      "ending": "cable-speaks",
+      "id": "1kdaumts",
+      "type": "turn"
+    }
+  ],
+  "id": "67hq95on",
+  "ordinal": 0,
+  "parent": "3lukissu"
+}

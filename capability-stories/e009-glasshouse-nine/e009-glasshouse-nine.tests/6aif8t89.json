@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "believed"
+        ]
+      },
+      "command": "accuse sato",
+      "ending": "wrong-name",
+      "id": "4a790pwa",
+      "type": "turn"
+    }
+  ],
+  "id": "6aif8t89",
+  "ordinal": 1,
+  "parent": "1tb60410"
+}

@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You draw, sir. I read."
+        ],
+        "states": [
+          "Professor Aldous Wick is offended"
+        ]
+      },
+      "command": "show tracing to wick",
+      "id": "4d6j2h41",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not in the humour"
+        ],
+        "states": [
+          "Professor Aldous Wick is courteous"
+        ]
+      },
+      "command": "ask wick about endings",
+      "id": "4o2q7jt7",
+      "type": "turn"
+    },
+    {
+      "command": "show tracing to wick",
+      "id": "3c7v56i7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show tracing to wick",
+      "ending": "telegram-sent",
+      "id": "1dmo979j",
+      "type": "turn"
+    }
+  ],
+  "id": "5vld150v",
+  "ordinal": 1,
+  "parent": "k6w6z3g3"
+}

@@ -1,0 +1,166 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "no shadow now"
+        ]
+      },
+      "command": "x stone",
+      "id": "68bd4qrz",
+      "type": "turn"
+    },
+    {
+      "command": "ask zaynab for water",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drink bowl",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shorter than it was"
+        ]
+      },
+      "command": "x stone",
+      "id": "1zphbu3t",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the tip of it rests on the northern sand"
+        ]
+      },
+      "command": "x stone",
+      "id": "2qko8p6j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the spade knocks on wood"
+        ],
+        "states": [
+          "the northern sand is opened"
+        ]
+      },
+      "command": "dig northern sand",
+      "id": "13g4l2n2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "black, still, and sweet"
+        ],
+        "states": [
+          "the story is watered"
+        ]
+      },
+      "command": "down",
+      "id": "zsbom16n",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no end to it"
+        ]
+      },
+      "command": "drink water",
+      "id": "4igqjft2",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x slabs",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are a clerk"
+        ]
+      },
+      "command": "take slabs",
+      "id": "5rlw5s3u",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Eighteen slabs"
+        ]
+      },
+      "command": "count slabs",
+      "ending": "salt-counted",
+      "id": "4ryevgj3",
+      "type": "turn"
+    }
+  ],
+  "id": "1sh9xli2",
+  "ordinal": 0,
+  "parent": "58e5j2de"
+}

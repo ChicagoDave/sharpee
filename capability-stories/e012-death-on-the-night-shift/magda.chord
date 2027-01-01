@@ -1,0 +1,108 @@
+## Magda wants the bread out. She does not lie, and she does not volunteer.
+
+create Magda
+  a person, proper, accusable, honest, stubborn
+  pronouns she
+  in the Oven Floor
+  mood resigned
+  temperament duty over fear
+  never lies
+  protects Old Benny
+  states: working, confessed
+
+  Sixty, small, and stronger than you. She has a clean apron on, and it is only half past two. Her eyes are on the bread.
+
+  phrase detail while Magda is confessed:
+    She looks like someone who has put down a sack.
+
+  goal see-to-the-rye, high
+    active when the dough mixer is mixing
+    move to the Mixing Room
+    act magda-tips-the-flour
+    move to the Oven Floor
+    act magda-back-at-the-oven
+  end goal
+
+  after the player accusing
+    phrase magda-deflects when not case-made
+    phrase magda-tells when case-made and not Magda is confessed
+    phrase magda-has-told when case-made and Magda is confessed
+    change Magda to confessed when case-made
+  end after
+
+  on the player talking
+    select stopping
+      phrase magda-hello
+    or
+      phrase magda-again
+    end select
+  end on
+
+  on the player asking
+    phrase magda-shrugs
+  end on
+
+define topics for Magda
+  about "len", "len garside", "the foreman", "the body", "the murder":
+    phrase magda-on-len when not Magda is confessed
+    phrase magda-has-told when Magda is confessed
+  about "the bread", "the oven", "the round", "work", "the cobs", "the tins":
+    phrase magda-on-bread
+  about "the rye", "the mixer", "the dough mixer":
+    phrase magda-on-rye when the dough mixer is jammed
+    phrase magda-rye-coming when not the dough mixer is jammed
+  about "the loft", "the flour loft", "the keys":
+    phrase magda-on-loft
+  about "benny", "old benny":
+    phrase magda-on-benny
+  about "curtis":
+    phrase magda-on-curtis
+  about "shireen", "accounts":
+    phrase magda-on-shireen
+  about "her apron", "the apron", "aprons", "magda's apron":
+    phrase magda-on-apron
+end topics
+
+define phrases en-US
+  magda-hello:
+    "You're soaked," says Magda. "Peel's by the wall. When the bell goes, draw the tins and get them on your van. Cobs want to go in straight after. They're in the proving room." She stops. "With him."
+  magda-again:
+    "Is it the bell?" says Magda.
+  magda-shrugs:
+    "I've bread on, love," says Magda.
+  magda-on-len:
+    "He'd eleven years here," says Magda. "I've tins wants drawing. What have you got to do?"
+
+    It isn't an answer. She watches you notice that.
+  magda-on-bread:
+    "Tins, cobs, rye. One in, one out, and don't stand talking when the bell's gone. Three trays on that van and you can go."
+  magda-on-rye:
+    "Mixer's jammed. I started it at one and it stopped dead. If you force it forward it takes the fuse with it." She rubs flour off one wrist. "What's wound on will wind off."
+  magda-rye-coming:
+    "It'll want twenty minutes to prove, and then it's yours to bake."
+  magda-on-loft:
+    "Kept locked, is the loft. Len had the key," says Magda, and goes back to the oven door.
+  magda-on-benny:
+    "You be kind to him. He's put his whole life in here and he can't always find it. Ask him again if you leave it a while. He'll have lost it."
+  magda-on-curtis:
+    "He's a good lad. He's not said ten words tonight. If he's hiding something, it's not his."
+  magda-on-shireen:
+    "Shireen's days," says Magda. Then she looks at the ceiling. "Is she up there now?"
+  magda-on-apron:
+    "I changed it," says Magda. "It was dirty."
+  magda-tips-the-flour:
+    Magda comes in with a sack on her shoulder, listens to the mixer, and tips the flour in without spilling any.
+  magda-back-at-the-oven:
+    Magda comes back to the oven and lays her palm on the brick.
+  magda-deflects:
+    She doesn't stop working. "Pass me that cloth," she says. When you have, she says, "If you think it, you'll have a reason. Come back when you've got all of it."
+  magda-tells:
+    Magda puts down the cloth.
+
+    "I weighed a sack," she says. "I went up with his keys while he had his tea. They were short, all of them, and Benny's name on every line. They'd have had Benny up in court, and he'd have said yes, because he'd have thought he must have done.
+
+    "Len came up. He got hold of the book and I got hold of the book. I pushed him off me, and there's no rail." She looks at her hands. "I couldn't leave him on that stone. It's cold, is that floor. So I took him where it's warm.
+
+    "I threw the keys in the mixer and I started the bread. I'd have told them at five. I'll tell them now, if you'll run me down. Only let it go out first."
+  magda-has-told:
+    "I've told you, love," says Magda. "Bread first."

@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "sooner tip himself"
+        ]
+      },
+      "command": "tip clock",
+      "id": "2t7rj7g7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The clock stays level"
+        ]
+      },
+      "command": "drop clock",
+      "id": "t3to0zii",
+      "type": "turn"
+    },
+    {
+      "command": "throw clock",
+      "id": "2e7vn2nx",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2z94igse",
+  "ordinal": 1,
+  "parent": "33asl2mn"
+}

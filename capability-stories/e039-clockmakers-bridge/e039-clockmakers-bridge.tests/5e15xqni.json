@@ -1,0 +1,147 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Every part drives the next one"
+        ]
+      },
+      "command": "ask sallow about bridge",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "gone cold"
+        ]
+      },
+      "command": "wait",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stone cold"
+        ]
+      },
+      "command": "talk to penrose",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "they have not"
+        ]
+      },
+      "command": "ask penrose about sallow",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lantern",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take small wheel",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take new brass",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "southwest",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take bucket",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "leaves a rim of salt"
+        ]
+      },
+      "command": "fill bucket",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    }
+  ],
+  "id": "5e15xqni",
+  "ordinal": 0,
+  "parent": "4h6oqlf9"
+}

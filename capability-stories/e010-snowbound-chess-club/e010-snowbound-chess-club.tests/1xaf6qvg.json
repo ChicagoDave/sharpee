@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "runs back to its mark"
+        ]
+      },
+      "command": "turn dial to g7",
+      "id": "9yo25gio",
+      "type": "turn"
+    },
+    {
+      "command": "turn dial to h5",
+      "id": "2ysqzfix",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "runs back"
+        ]
+      },
+      "command": "dial H5",
+      "id": "4t7m63ls",
+      "type": "turn"
+    },
+    {
+      "command": "open safe",
+      "id": "pkj8b8h9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read register",
+      "id": "i3j831gm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1l4rc7ut",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1xaf6qvg",
+  "ordinal": 1,
+  "parent": "wth73opi"
+}

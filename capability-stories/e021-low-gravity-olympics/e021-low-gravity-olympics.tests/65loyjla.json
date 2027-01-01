@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "take off sash",
+      "id": "4h1uyvqb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I see a visitor"
+        ]
+      },
+      "command": "give form to judge",
+      "id": "3ek23tx8",
+      "type": "turn"
+    }
+  ],
+  "id": "65loyjla",
+  "ordinal": 1,
+  "parent": "65vutxvg"
+}

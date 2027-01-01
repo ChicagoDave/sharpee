@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "command": "exit",
+      "id": "2wims7s3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3xo8u8ii",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "UNDER THE BANK"
+        ]
+      },
+      "command": "x photograph",
+      "id": "1nkcfw3m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Do I know you?\""
+        ]
+      },
+      "command": "talk to professor",
+      "id": "8zefaf4r",
+      "type": "turn"
+    },
+    {
+      "command": "ask professor about survey",
+      "id": "kupk9i5m",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "87smhj1i",
+  "ordinal": 1,
+  "parent": "2tjtw9vr"
+}

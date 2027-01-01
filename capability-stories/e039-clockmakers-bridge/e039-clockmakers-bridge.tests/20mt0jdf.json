@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "with the next word in it"
+        ]
+      },
+      "command": "x sallow",
+      "id": "316xz5og",
+      "type": "turn"
+    }
+  ],
+  "id": "20mt0jdf",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

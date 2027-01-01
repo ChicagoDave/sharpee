@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open green door",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as if nobody had drawn them"
+        ]
+      },
+      "command": "south",
+      "id": "3j0o23m1",
+      "type": "turn"
+    },
+    {
+      "command": "talk to corvin",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say yes",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5xpf7qen",
+  "ordinal": 0,
+  "parent": "4nh5uxgx"
+}

@@ -1,0 +1,65 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wired up tight"
+        ]
+      },
+      "command": "x jaw",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not a taxi"
+        ]
+      },
+      "command": "enter float",
+      "id": "zj83kvk1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something large has gone first"
+        ]
+      },
+      "command": "south",
+      "id": "3eqo81et",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "yes or no"
+        ]
+      },
+      "command": "talk to bao",
+      "id": "5j2iylzj",
+      "type": "turn"
+    }
+  ],
+  "id": "5n683zkh",
+  "ordinal": 0,
+  "parent": "3iwx547y"
+}

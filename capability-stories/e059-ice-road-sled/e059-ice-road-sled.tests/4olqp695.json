@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "5sbato6a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It's looking at me"
+        ]
+      },
+      "command": "wait",
+      "id": "4i0vt6t0",
+      "type": "turn"
+    }
+  ],
+  "id": "4olqp695",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

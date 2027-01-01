@@ -1,0 +1,157 @@
+## Mr Achterberg, Flat 2. He wants everybody out, himself included.
+
+create Mr Achterberg
+  a person, proper, very vain, stubborn
+  pronouns he
+  in the Mr Achterberg's Parlour
+  mood calm
+  carries the sale notice
+  carries the petition
+
+  A narrow man in a pressed suit. His tie is so straight that the wall behind him looks crooked.
+
+  influence disapproval, passive, room
+    phrase disapproval-felt on witnessed
+  end influence
+
+  goal attend, critical
+    active when meeting
+    move to the Common Room
+    wait for ordinary
+  end goal
+
+  goal post-the-notice, high
+    active when ordinary and Mr Achterberg has the sale notice
+    move to the Entrance Hall
+    pin the sale notice
+  end goal
+
+  goal carry-the-petition, medium
+    active when ordinary and not Mr Achterberg has the sale notice
+    move to the Second Landing
+    act achterberg-petitions
+    move to the Top Landing
+    act achterberg-petitions
+    move to Mr Achterberg's Parlour
+  end goal
+
+  when Mr Achterberg moves, while the player can see Mr Achterberg
+    phrase achterberg-straightens
+  end when
+
+  after the player praising
+    phrase achterberg-flattered when ordinary
+    phrase achterberg-for-what when meeting
+  end after
+
+  after the player threatening
+    phrase achterberg-digs-in when ordinary
+    phrase achterberg-walks-out when meeting
+    move Mr Achterberg to the Top Landing when meeting
+    change the story to ordinary when meeting
+  end after
+
+  after the player begging
+    phrase achterberg-begged
+  end after
+
+  after the player apologising
+    phrase achterberg-apologised
+  end after
+
+  on the player showing the torn packet
+    phrase achterberg-digs-in when ordinary
+    phrase achterberg-walks-out when meeting
+    move Mr Achterberg to the Top Landing when meeting
+    change the story to ordinary when meeting
+  end on
+
+define action pinning
+  grammar
+    pin the target
+  the target must be reachable
+  otherwise refuse nothing-to-pin
+
+define trait postable
+  on Mr Achterberg pinning
+    move it to the Entrance Hall
+    phrase achterberg-pins-notice
+  end on
+end trait
+
+create the sale notice aka notice
+  a thing, singular, scenery, postable, readable with text "TO ALL TENANTS. The undersigned proposes the sale of this building, vacant. A meeting will be held as soon as somebody rings for one. J. Achterberg."
+
+  A typed notice, with margins you could rule a line by.
+
+create the petition
+  a thing, singular, readable with text "We, the undersigned, wish to leave. Signed: J. Achterberg."
+
+  One sheet, on a clipboard. It has room for a great many names, and one name.
+
+define condition achterberg-can-be-turned: meeting and the Dregs is settled and the torn packet is explained
+
+define topics for Mr Achterberg
+  about "pictures", "picture", "straightening", "straightening pictures", "magic", "his magic", "neatness":
+    phrase achterberg-on-pictures when not meeting
+    phrase achterberg-not-yet when meeting and not achterberg-can-be-turned
+    win house-kept when achterberg-can-be-turned
+    change the story to kept when achterberg-can-be-turned
+  about "sale", "notice", "petition", "meeting", "offer": phrase achterberg-on-sale
+  about "dregs", "pipes": phrase achterberg-on-dregs
+  about "packet", "torn packet", "powder", "toffee": phrase achterberg-on-packet
+  about "felix", "ola", "mrs dragomir", "miss hasp", "tenants": phrase achterberg-on-tenants
+end topics
+
+define greetings for Mr Achterberg
+  first time:
+    phrase achterberg-hello
+  on return:
+    phrase achterberg-hello-again
+end greetings
+
+define phrase achterberg-straightens, cycling
+  Mr Achterberg comes past, and something that had been hanging crooked on the wall all day is suddenly straight.
+or
+  As Mr Achterberg goes by, the banister squares its shoulders.
+or
+  Mr Achterberg passes. The doormats line up behind him. He pretends not to notice.
+end phrase
+
+define phrases en-US
+  disapproval-felt:
+    Mr Achterberg looks at your shoes, and you find yourself standing straighter.
+  achterberg-hello-again:
+    "Yes?" says Mr Achterberg, and looks at a watch that is exactly right.
+  achterberg-pins-notice:
+    Mr Achterberg pins a notice to the board with four pins, one at each corner.
+  nothing-to-pin:
+    You have no pins, and nothing to say to everybody at once.
+  achterberg-petitions:
+    Mr Achterberg holds out his clipboard to the landing in general. "One signature. No? I shall note that I asked."
+  achterberg-flattered:
+    "Well," says Mr Achterberg, and touches his tie. "One does try to keep up a standard. Few people remark on it." For a moment, he almost seems to like you.
+  achterberg-for-what:
+    Mr Achterberg looks up sharply. "Praise? For what, precisely?" The room waits. He seems really to want to know. You could tell him about whatever it is he does well.
+  achterberg-digs-in:
+    "I see," says Mr Achterberg. "Unpleasantness. I shall make a note of the time." He is more certain than ever that he is right.
+  achterberg-walks-out:
+    Mr Achterberg stands up. He is quite white. "I will not be spoken to like that in front of my neighbours," he says, and he picks up his cushion and goes, with dignity. Without a proposer there is no motion, and without a motion there is no vote. The others drift away. You will have to ring again, and leave him some way to stay in the room.
+  achterberg-begged:
+    "Please don't," says Mr Achterberg, stifling a yawn. "It creases the knees."
+  achterberg-apologised:
+    "Accepted," says Mr Achterberg, and makes a small tick in a small book.
+  achterberg-on-pictures:
+    "They are hung correctly," he says, too quickly. "That is all. I do not do anything to them." Behind him, one that had slipped goes straight.
+  achterberg-not-yet:
+    "Pictures!" says Mr Achterberg, and goes pink. "We are here about drains and deeds, not pictures. There are things nobody in this room has owned up to." He is right about that, or the pipes are not yet clean, or both.
+  achterberg-on-sale:
+    "It is a good offer. Everybody will be happier somewhere with less in the pipes."
+  achterberg-on-dregs:
+    "A health hazard," says Mr Achterberg, with some satisfaction. "I have written to the council. They will condemn it, if it reaches the tank."
+  achterberg-on-packet:
+    "I know nothing about any packet." He says it to the wall, and the wall straightens.
+  achterberg-on-tenants:
+    "Theatrical people," says Mr Achterberg. "All of them doing something. One would feel quite left out, if one minded."
+  house-kept:
+    "For the pictures," you say. "They hang straight when you walk past. The banisters, too. I should think it is the neatest small magic in the building."{br}{br}Nobody breathes. "I had supposed," says Mr Achterberg at last, "that nobody had noticed. It is not much. In a house like this, one does not like to say." "It's very hard," says Ola. "I can't do straight." Felix nods. Mrs Dragomir is already crying.{br}{br}Mr Achterberg takes the motion out of his notebook, folds it exactly in half, and in half again, and puts it in his pocket. "Withdrawn," he says. "I wonder whether the caretaker would like the hall done. Those letterboxes are a disgrace."{br}{br}The taps run clear. On the fourth stair, something crooked goes straight.

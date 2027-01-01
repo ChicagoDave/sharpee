@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "put gun on hole",
+      "id": "5wg6nzsm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There's no space on the hole."
+        ]
+      },
+      "command": "put plate on hole",
+      "id": "n1106zu5",
+      "type": "turn"
+    }
+  ],
+  "id": "25fcdvb5",
+  "ordinal": 1,
+  "parent": "i1gv2oke"
+}

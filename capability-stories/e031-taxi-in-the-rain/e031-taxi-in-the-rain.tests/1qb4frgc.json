@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "stop talking and listen"
+        ]
+      },
+      "command": "north",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Do you always work nights?\""
+        ]
+      },
+      "command": "go on",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    }
+  ],
+  "id": "1qb4frgc",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

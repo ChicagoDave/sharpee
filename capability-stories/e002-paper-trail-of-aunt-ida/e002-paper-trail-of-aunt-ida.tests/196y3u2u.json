@@ -1,0 +1,166 @@
+{
+  "cards": [
+    {
+      "command": "take receipts",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Paid, B. Ashby"
+        ],
+        "states": [
+          "the red card is understood"
+        ]
+      },
+      "command": "read receipts",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Five frames"
+        ]
+      },
+      "command": "north",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "this is not the face for it",
+          "You know what the rhyme means, and this is not the face for it."
+        ],
+        "states": [
+          "the red card is understood"
+        ]
+      },
+      "command": "pin red card under black frame",
+      "id": "1127dm6x",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "made for Ida's rhymes",
+          "The clips were made for Ida's rhymes, and for nothing else."
+        ]
+      },
+      "command": "pin receipts under black frame",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "satisfied click"
+        ],
+        "states": [
+          "the red card is pinned"
+        ]
+      },
+      "command": "pin red card under oak frame",
+      "id": "1zgt0bjb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stay where it belongs"
+        ]
+      },
+      "command": "take red card",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "locked"
+        ]
+      },
+      "command": "north",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take beach snapshot",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "enormous hat"
+        ]
+      },
+      "command": "examine beach snapshot",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "1919"
+        ]
+      },
+      "command": "turn over beach snapshot",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the one Aunt Ida didn't like"
+        ]
+      },
+      "command": "talk to lottie",
+      "id": "26ga8rwx",
+      "type": "turn"
+    }
+  ],
+  "id": "196y3u2u",
+  "ordinal": 0,
+  "parent": "3jescwx7"
+}

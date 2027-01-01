@@ -1,0 +1,110 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Dropped."
+        ]
+      },
+      "command": "lay hurdle",
+      "id": "4wjwsf32",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like porridge"
+        ]
+      },
+      "command": "s",
+      "id": "f2p2xxjl",
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Heron Knoll"
+        ],
+        "states": [
+          "player.location = heron-knoll"
+        ]
+      },
+      "command": "s",
+      "id": "4w0vo1sz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "thirty-two years late"
+        ],
+        "states": [
+          "the turf is dug"
+        ]
+      },
+      "command": "dig turf with spade",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open chest",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "each still sealed",
+          "\"Get what you came for and get in,\" says Orrin."
+        ]
+      },
+      "command": "x packets",
+      "id": "2e6tp8md",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He never lost it at all"
+        ]
+      },
+      "command": "read pay book",
+      "id": "4793dhbb",
+      "type": "turn"
+    },
+    {
+      "command": "take chest",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NOT LOST. HELD UNTIL SATURDAY",
+          "You get into the rowing boat."
+        ]
+      },
+      "command": "enter boat",
+      "ending": "chest-goes-home",
+      "id": "3glo9ign",
+      "type": "turn"
+    }
+  ],
+  "id": "49xk5iwm",
+  "ordinal": 0,
+  "parent": "5xpf7qen"
+}

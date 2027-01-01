@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "unhooks an iron key"
+        ]
+      },
+      "command": "show letter to tibbet",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never been given a toy in his life"
+        ]
+      },
+      "command": "ask tibbet about jem",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Something clinks"
+        ]
+      },
+      "command": "talk to jem",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"What cogs?\" says Jem, much too quickly"
+        ]
+      },
+      "command": "ask jem about the cogs",
+      "id": "3kk05jpi",
+      "type": "turn"
+    }
+  ],
+  "id": "3fh8roe3",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

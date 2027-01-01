@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "purple flower drops"
+        ]
+      },
+      "command": "ask magpie about flower",
+      "id": "4r075u97",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a vainglory"
+        ]
+      },
+      "command": "look",
+      "id": "60pqa8jg",
+      "type": "turn"
+    }
+  ],
+  "id": "4jqfni8f",
+  "ordinal": 1,
+  "parent": "543ogd8g"
+}

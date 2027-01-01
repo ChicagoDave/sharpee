@@ -1,0 +1,194 @@
+{
+  "cards": [
+    {
+      "command": "open clock",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fit spring in clock",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put screw in clock",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The chronometer is ticking"
+        ],
+        "states": [
+          "the chronometer is running"
+        ]
+      },
+      "command": "wind clock",
+      "id": "586w2j0d",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "40 degrees exactly"
+        ],
+        "states": [
+          "the notebook is low"
+        ]
+      },
+      "command": "take sight",
+      "id": "1agp5a6p",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Monday, 16 degrees 12 south, C.R."
+        ]
+      },
+      "command": "examine slate",
+      "id": "5rlw5s3u",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "for a feeling"
+        ]
+      },
+      "command": "ask reeve about reef",
+      "id": "4ryevgj3",
+      "type": "turn"
+    },
+    {
+      "command": "ask reeve about halloran",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open door",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Great Cabin"
+        ]
+      },
+      "command": "south",
+      "id": "1fpum2e0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with my own hand"
+        ]
+      },
+      "command": "examine desk",
+      "id": "1py64r4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wants four figures"
+        ]
+      },
+      "command": "open desk",
+      "id": "4l7pxlwg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "click"
+        ]
+      },
+      "command": "set lock to 1640",
+      "id": "2tskjhcm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One, six, one, two"
+        ],
+        "states": [
+          "the brass lock is freed"
+        ]
+      },
+      "command": "set lock to 1612",
+      "id": "3e40fv1b",
+      "type": "turn"
+    },
+    {
+      "command": "open desk",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take chart",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "149 degrees west"
+        ]
+      },
+      "command": "examine chart",
+      "id": "5153rjmr",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4qzydy9c",
+  "ordinal": 0,
+  "parent": "137pkmc0"
+}

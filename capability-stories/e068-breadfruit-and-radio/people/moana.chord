@@ -1,0 +1,92 @@
+## Moana, who founded the station.
+
+define mood cool like suspicious, but darker
+
+create Moana
+  a person, proper, stubborn, honest
+  pronouns she
+  in the Studio
+  mood anxious
+  feels likes the announcer
+
+  She built the station out of a dead ship's radio and other people's plywood. She has a pencil behind each ear.
+
+  goal fetch-the-elders, high
+    active when transmitting
+    say moana-off-to-the-elders
+    move to the Meeting House
+  end goal
+
+  on every turn while Moana is here
+    change mood to cool when the player has the chrome microphone
+    change mood to anxious when silent and not the player has the chrome microphone
+    change mood to content when not silent and not the player has the chrome microphone
+  end on
+
+define greetings for Moana
+  first time:
+    phrase moana-hello
+  on return:
+    phrase moana-again
+end greetings
+
+define manner for Moana
+  when Moana is anxious:
+    beat "She takes a pencil from behind one ear and puts it behind the other."
+    beat "She looks at the receiver as if it owed her money."
+  when Moana is content:
+    beat "She pats your arm, once, like a stamp on a letter."
+    beat "She is nearly smiling."
+  when Moana is cool:
+    beat "She looks at the chrome microphone, and then at you."
+end manner
+
+define topics for Moana
+  about "the station", "the transmitter", "the hiss":
+    phrase moana-on-hiss when silent
+    phrase moana-on-air when not silent
+  about "mr sterling", "sterling", "the beaches":
+    phrase moana-on-sterling
+  about "the elders", "the meeting":
+    phrase moana-on-elders
+  about "the call", "the call card", "what to say":
+    phrase moana-on-call when not Moana is in the Meeting House
+    phrase moana-gives-card when Moana is in the Meeting House
+    move the call card to the player when Moana is in the Meeting House
+  about "the running order", "the order", "the broadcast":
+    phrase moana-on-order
+  about "the microphone", "the gift":
+    phrase moana-on-gift when the player has the chrome microphone
+    phrase moana-no-gift when not the player has the chrome microphone
+end topics
+
+create the call card
+  a thing, singular, programme
+
+  In Moana's capitals: COME TO THE WHARF NOW. BRING YOUR AUNTIES. NO PAPER LEAVES THIS ISLAND TONIGHT.
+
+define phrases en-US
+  moana-hello:
+    "There you are," says Moana. "We are off the air. Mr Sterling has three beaches in a folder, and I cannot tell one soul about it. Listen to that receiver and tell me what you hear."
+  moana-again:
+    "Yes?" says Moana.
+  moana-off-to-the-elders:
+    "We are on the air!" says Moana. "Good. I am going to the Meeting House, to put the elders on their mats before anyone else gives them roofing iron."
+  moana-on-hiss:
+    "It is the big transmitter, over on Toa," says Moana. "Listen to the receiver. Tomasi wrote down what each noise means, in his notebook. Then tell him which one it is. He is in the shed, pretending to be busy."
+  moana-on-air:
+    "You did that," says Moana. "I heard it come up through the floor."
+  moana-on-sterling:
+    "He is very nice," says Moana. "That is what is wrong with him. A beach here belongs to a family, the dead ones and the ones not born. Find out who has signed what. Then look in the Deacon's book."
+  moana-on-elders:
+    "They will sit when they have heard something worth sitting for," says Moana.
+  moana-on-call:
+    "First the air, then the elders, then we write the call," says Moana. "Find me in the Meeting House when we have a transmitter."
+  moana-gives-card:
+    "The elders have agreed the words," says Moana. "It took them some time to agree on 'now'." She gives you the call card.
+  moana-on-order:
+    "Wake them first," says Moana. "Then somebody they believe. Then the reason. Ask them to move last of all, or they will be out of the door before they know why."
+  moana-on-gift:
+    "That is a lovely microphone," says Moana. "What does he want for it? Give it back."
+  moana-no-gift:
+    "We have a microphone," says Moana. "It has a plaster on, but it is ours."

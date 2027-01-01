@@ -1,0 +1,158 @@
+## The yard and what opens off it.
+
+create the Yard Side
+  a region
+
+create the yard fog aka fog, mist
+  a thing, singular of yard fogs, scenery
+  in the Yard Side
+
+  It hangs under the lamp and will not come down.
+
+create the Yard
+  a room
+  in the Yard Side
+  north to the Wash House through the wash house door
+  west to the Coal Shed through the coal shed door
+  east to the Stable
+  northeast to the Kitchen Garden
+
+  A cobbled yard with one lamp on a bracket over the middle of it. The wash
+  house is north, the coal shed west and the stable east. A gate goes
+  northeast to the garden, and the kitchen door is south.
+
+create the yard lamp aka bracket
+  a thing, singular, scenery
+  in the Yard
+
+  It hangs seven feet up. There is a fresh dent in the shade, and a thread
+  of yellow oilskin caught in it.
+
+create the wash house door
+  a door, singular, openable, lockable with the coal shed key, starts locked
+
+  Two inches of elm with an iron lock, stamped with the Company's number.
+
+  after the player unlocking
+    change the coal shed key to proven
+    phrase two-doors-one-key
+  end after
+
+create the coal shed door
+  a door, singular, openable, lockable with the coal shed key, starts locked
+
+  A plank door with an iron lock much too good for it, stamped with the
+  Company's number.
+
+create the Wash House
+  a room
+  in the Yard Side
+
+  Brick, whitewash and a stone trough as long as a man. Edmund Vane lies
+  beside it under a sheet. The pump stands over the trough, and the way out
+  is south.
+
+create the stone trough aka trough, pump
+  a thing, singular, scenery
+  in the Wash House
+
+  Full to the lip. It takes ten minutes at the pump to fill it, and nobody
+  washes sheets at twenty past eight at night.
+
+create Edmunds body aka body, sheet, edmund's body
+  a thing, singular of bodies, proper, scenery
+  in the Wash House
+
+  He is a very small man under the sheet. He is in his shirt sleeves. There
+  is a bruise behind his ear that no trough gave him.
+
+create the Coal Shed
+  a room, dark
+  in the Yard Side
+
+  The winter's coal, heaped to the rafters. The door is east.
+
+create the coal heap aka coal, heap
+  a thing, singular, scenery
+  in the Coal Shed
+
+  Somebody has moved this about lately, and not with a shovel.
+
+create the yellow oilskin aka oilskin, coat, pocket
+  a thing, singular, wearable
+  in the Coal Shed
+  states: presumed, disowned
+
+  Edmund Vane's yellow oilskin, black down one side with coal. It would
+  reach his boots. The collar smells of violets, and something rattles in
+  the pocket.
+
+  on the player searching
+    first time
+      move the cachou tin to the player
+      phrase tin-found
+  end on
+
+create the cachou tin aka tin, cachous, violets
+  a thing, singular
+
+  VIOLET CACHOUS, FOR THE BREATH. Half full.
+
+create the Stable
+  a room
+  in the Yard Side
+  up to the Hayloft
+
+  Two stalls, and one old boat horse asleep on her feet. A ladder goes up to
+  the loft. The yard is west.
+
+create the two stalls aka stalls
+  a thing, plural, scenery
+  in the Stable
+
+  One is the horse's. The straw in the other has been sat in.
+
+create the boat horse aka horse
+  a thing, singular, scenery
+  in the Stable
+
+  She opens one eye, and closes it.
+
+create the Hayloft
+  a room
+  in the Yard Side
+
+  Hay to the eaves, and a hollow in it the size of a boy. The ladder goes
+  down.
+
+create the hay
+  a thing, singular of hays, scenery
+  in the Hayloft
+
+  Last summer's, and still sweet.
+
+create the Kitchen Garden
+  a room
+  in the Yard Side
+  north to the Drying Green
+
+  Winter cabbages in rows, each with its bead of fog. The yard is
+  southwest and the drying green is north.
+
+create the cabbages
+  a thing, plural, scenery
+  in the Kitchen Garden
+
+  Edmund's. Not one of them is out of line.
+
+create the Drying Green
+  a room
+  in the Yard Side
+
+  Two posts and a line with nothing on it. The garden is south.
+
+create the clothes line aka line, posts
+  a thing, singular, scenery
+  in the Drying Green
+
+  Bare. Whatever was washed tonight, it was not washing.

@@ -1,0 +1,154 @@
+{
+  "cards": [
+    {
+      "command": "w",
+      "id": "2ejxb6sc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You haven't said anything to them?"
+        ]
+      },
+      "command": "talk to lund",
+      "id": "zakps60t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shaking too much to hold the pen"
+        ]
+      },
+      "command": "ask lund about the ship",
+      "id": "18ju7svd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That has made it worse."
+        ],
+        "states": [
+          "Lund is frantic"
+        ]
+      },
+      "command": "hurry lund",
+      "id": "4xorg5ud",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shaking too much"
+        ]
+      },
+      "command": "ask lund for pass",
+      "id": "5boavf4o",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "5m49mvsp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "RECORD OF THE FIRST DINNER"
+        ]
+      },
+      "command": "read record",
+      "id": "5jn3w9l2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "WHAT WERE WE SAYING?"
+        ]
+      },
+      "command": "consult record about menu",
+      "id": "460hz37o",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a stain on the carpet"
+        ]
+      },
+      "command": "look up ending in record",
+      "id": "3x5u92l4",
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "3eqv7pru",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "ox293zmn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "65jsobzw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NOBODY SAID ANYTHING ABOUT IT"
+        ]
+      },
+      "command": "read logbook",
+      "id": "2mhwnjmt",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "1dqrgf4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "69b2yvqx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "3zg3rsdd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "5dcvl9fs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does not so much as rattle"
+        ]
+      },
+      "command": "n",
+      "id": "2jjyl20s",
+      "type": "turn"
+    }
+  ],
+  "id": "29re0xyw",
+  "ordinal": 1,
+  "parent": "216phe2y"
+}

@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Who still wants to go home?"
+        ],
+        "states": [
+          "the story is westering"
+        ]
+      },
+      "command": "say the green branch",
+      "id": "190j8o2y",
+      "type": "turn"
+    }
+  ],
+  "id": "2xfm8st4",
+  "ordinal": 1,
+  "parent": "4s2z29a4"
+}

@@ -1,0 +1,55 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It's moving"
+        ]
+      },
+      "command": "give box to mayor",
+      "id": "3t9kohwp",
+      "type": "turn"
+    },
+    {
+      "command": "x box",
+      "id": "3qtzleqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ne7fx00",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Yard"
+        ]
+      },
+      "command": "north",
+      "id": "634tsx4f",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5721nip3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pack in clean ice"
+        ]
+      },
+      "command": "ice box",
+      "id": "4z5ztfs3",
+      "type": "turn"
+    }
+  ],
+  "id": "o9w1sd2l",
+  "ordinal": 1,
+  "parent": "wth73opi"
+}

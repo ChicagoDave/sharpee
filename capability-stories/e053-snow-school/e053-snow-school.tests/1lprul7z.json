@@ -1,0 +1,76 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "5cz2r8qv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take dipper",
+      "id": "aus7o9x6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open front door",
+      "id": "5bdhhl3w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2uttudw3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2g5ptngw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ice before it stops moving"
+        ],
+        "states": [
+          "the coal door is frozen"
+        ]
+      },
+      "command": "pour dipper on lock",
+      "id": "2m55v4dq",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "19qvu89u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "given up the last of its heat"
+        ]
+      },
+      "command": "z",
+      "id": "muk3s1xr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as cold as the lock is"
+        ]
+      },
+      "command": "hold stone against lock",
+      "id": "ad80d34w",
+      "type": "turn"
+    }
+  ],
+  "id": "1lprul7z",
+  "ordinal": 2,
+  "parent": "1oa98mwk"
+}

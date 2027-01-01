@@ -1,0 +1,92 @@
+## The top floor: Miss Hasp, the Common Room, and the roof with its tank.
+
+create the Top Floor
+  a region
+
+create the Top Landing
+  a room
+  in the Top Floor
+  west to Miss Hasp's Workshop
+  east to the Common Room
+  up to the Roof
+
+  The last landing, under a skylight. Something ticks behind the door of Flat 5, west. The common room is east, and a short stair goes up to the roof.
+
+create the skylight
+  a thing, singular, scenery
+  in the Top Landing
+
+  It is raining on one half of it.
+
+create Miss Hasp's Workshop
+  a room
+  in the Top Floor
+
+  Locks hang on every wall, all of them faintly ticking. A lamp shines on a bench of tiny tools. The landing is east.
+
+create the locks aka lock, tools, bench
+  a thing, plural, scenery
+  in the Miss Hasp's Workshop
+
+  Padlocks, mortices, a bank vault in miniature. When you lean close, they stop talking.
+
+create the lamp
+  a thing, singular, scenery
+  in the Miss Hasp's Workshop
+
+  A green shade on a bent arm, looking over her shoulder.
+
+create the Common Room
+  a room
+  in the Top Floor
+
+  Stacking chairs, a tea urn and a long table with a handbell on it. A card on the wall says RING FOR MEETING. The landing is west.
+
+create the chairs aka chair, urn, card
+  a thing, plural, scenery
+  in the Common Room
+
+  Enough chairs for everybody, if everybody came.
+
+create the long table aka table
+  a supporter, singular, scenery
+  in the Common Room
+
+  Marked by eighty years of cups.
+
+create the handbell aka bell
+  a thing, singular, summoning
+  on the long table
+
+  A brass handbell with a wooden grip. TENANTS' ASSOCIATION is engraved round the rim.
+
+create the Roof
+  a room
+  in the Top Floor
+  north to the Tank Room
+
+  Slates, chimneys and the whole wet city. A tarred hut stands to the north, and the stair goes down.
+
+create the chimneys aka chimney, slates, city
+  a thing, plural, scenery
+  in the Roof
+
+  One of them is smoking in pale green rings.
+
+create the tarred hut aka hut
+  a thing, singular, scenery
+  in the Roof
+
+  Black boards, and a door that has never needed a lock.
+
+create the Tank Room
+  a room
+  in the Top Floor
+
+  A hut round a great lead tank. Everybody's tap water starts here. The roof is south.
+
+create the tank aka lead tank
+  a thing, singular, scenery
+  in the Tank Room
+
+  The water in it is still clear. You can hear the pipe below it breathing.

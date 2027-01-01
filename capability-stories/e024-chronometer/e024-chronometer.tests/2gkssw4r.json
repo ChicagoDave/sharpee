@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The chronometer is right",
+          "That is the hour at Greenwich"
+        ],
+        "states": [
+          "the chronometer is right"
+        ]
+      },
+      "command": "set clock to eight",
+      "id": "4opy2gau",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2gkssw4r",
+  "ordinal": 0,
+  "parent": "5xpf7qen"
+}

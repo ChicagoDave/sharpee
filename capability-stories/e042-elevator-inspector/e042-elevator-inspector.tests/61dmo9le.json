@@ -1,0 +1,94 @@
+{
+  "cards": [
+    {
+      "command": "out",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push trunk in",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with you outside it"
+        ],
+        "states": [
+          "the trunk is proven"
+        ]
+      },
+      "command": "out",
+      "id": "4u487hum",
+      "type": "turn"
+    },
+    {
+      "command": "x sheet",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to lindgren",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I get about"
+        ]
+      },
+      "command": "ask lindgren about the way out",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "command": "ask lindgren about the voice",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give postcard to lindgren",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I do not always use the lift"
+        ]
+      },
+      "command": "ask lindgren about the way out",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "command": "x raincoat",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x wardrobe",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "61dmo9le",
+  "ordinal": 0,
+  "parent": "69bckuz5"
+}

@@ -1,0 +1,270 @@
+{
+  "cards": [
+    {
+      "command": "push coats",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is the service stair"
+        ],
+        "states": [
+          "the hose cabinet is known"
+        ]
+      },
+      "command": "open cabinet",
+      "id": "2syk7ymu",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "TOO HEAVY"
+        ]
+      },
+      "command": "press call button",
+      "id": "1vttnwlv",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push trunk out",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 40",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press g",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Write it down"
+        ],
+        "states": [
+          "Ruthanne is plain"
+        ]
+      },
+      "command": "tell ruthanne about lindgren",
+      "id": "4qgi8psm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The door relay is out"
+        ]
+      },
+      "command": "sign certificate",
+      "id": "2ezgpv8x",
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 40",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the controller is sound"
+        ]
+      },
+      "command": "push relay",
+      "id": "5153rjmr",
+      "type": "turn"
+    },
+    {
+      "command": "take lead",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press g",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x sheet",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have achieved a perfect score of 50 points!"
+        ]
+      },
+      "command": "score",
+      "id": "f2p2xxjl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Floor twenty-seven and a half"
+        ]
+      },
+      "command": "sign certificate",
+      "ending": "certified",
+      "id": "21r5j4xc",
+      "type": "turn"
+    }
+  ],
+  "id": "58e5j2de",
+  "ordinal": 0,
+  "parent": "61dmo9le"
+}

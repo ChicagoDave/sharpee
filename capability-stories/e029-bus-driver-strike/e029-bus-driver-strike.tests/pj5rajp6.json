@@ -1,0 +1,105 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "size of a cartwheel"
+        ]
+      },
+      "command": "examine dashboard",
+      "id": "ppslbuum",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "HEIGHT 9 FT 11 IN"
+        ]
+      },
+      "command": "read plate",
+      "id": "5rms19cj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "has agreed"
+        ]
+      },
+      "command": "read route card",
+      "id": "6c5i8oqh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a long back seat"
+        ]
+      },
+      "command": "examine seats",
+      "id": "2osri9fz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stay on it"
+        ]
+      },
+      "command": "ask stan about detour",
+      "id": "5knyzgo3",
+      "type": "turn"
+    },
+    {
+      "command": "ask stan about the wedding",
+      "id": "36ytffqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ask Ollerton"
+        ]
+      },
+      "command": "ask stan about the way round",
+      "id": "1aoobypi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the tin says what the waybill says"
+        ]
+      },
+      "command": "ask stan about fares",
+      "id": "3ojtgoz9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "used to be soup"
+        ]
+      },
+      "command": "examine flask",
+      "id": "5g0n0gqt",
+      "type": "turn"
+    },
+    {
+      "command": "get out",
+      "id": "28uqvm25",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4bz16fdg",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "pj5rajp6",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,56 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "42lxy5tn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5n1vbyhc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "67jug6li",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter bell",
+      "id": "1dc3imki",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is nobody up there to hear it"
+        ],
+        "states": [
+          "the winch is forward"
+        ]
+      },
+      "command": "pull cord",
+      "id": "2xsun3d7",
+      "type": "turn"
+    },
+    {
+      "command": "examine bell",
+      "id": "3yp3za4e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "2xukg5pz",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "ntyifkmf",
+  "ordinal": 3,
+  "parent": "3ri129n3"
+}

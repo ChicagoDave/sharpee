@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "failed for less"
+        ]
+      },
+      "command": "drink milk",
+      "id": "64k7fj35",
+      "type": "turn"
+    }
+  ],
+  "id": "xp9rregw",
+  "ordinal": 1,
+  "parent": "26uv1y8h"
+}

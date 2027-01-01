@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "3tp9bebt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4hickbdq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'm eight"
+        ]
+      },
+      "command": "talk to joss",
+      "id": "1k2b79pg",
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "2vouvga8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "xybinfg2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3a5uk16e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1i4hs361",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "275elzxx",
+  "ordinal": 1,
+  "parent": "oyqd4tgj"
+}

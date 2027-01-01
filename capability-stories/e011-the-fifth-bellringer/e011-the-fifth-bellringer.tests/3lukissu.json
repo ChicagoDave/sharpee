@@ -1,0 +1,177 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I heard her go"
+        ],
+        "states": [
+          "Amos Fell is doubting"
+        ]
+      },
+      "command": "tell amos about violet",
+      "id": "36r8xayy",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They fit the two marks"
+        ],
+        "states": [
+          "the long ladder is raised"
+        ]
+      },
+      "command": "lean ladder against frame",
+      "id": "1hdl5h5z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a swept track"
+        ]
+      },
+      "command": "up",
+      "id": "4793dhbb",
+      "type": "turn"
+    },
+    {
+      "command": "open sack",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take chalice",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1kdaumts",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One rope each"
+        ],
+        "states": [
+          "Amos Fell is doubting"
+        ]
+      },
+      "command": "show chalice to constable",
+      "ending": "fifth-rings",
+      "id": "45jf5dg7",
+      "type": "turn"
+    }
+  ],
+  "id": "3lukissu",
+  "ordinal": 0,
+  "parent": "6rm819dc"
+}

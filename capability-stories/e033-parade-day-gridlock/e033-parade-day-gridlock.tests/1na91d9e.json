@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "command": "give box to mayor",
+      "id": "jnh46a5k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You're in the red"
+        ]
+      },
+      "command": "give box to mayor",
+      "id": "1nlik0mu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Any clean ice"
+        ]
+      },
+      "command": "ask yvette about box",
+      "id": "4fo9w4fn",
+      "type": "turn"
+    },
+    {
+      "command": "ask yvette about ice",
+      "id": "ulyy5xmt",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1na91d9e",
+  "ordinal": 2,
+  "parent": "wth73opi"
+}

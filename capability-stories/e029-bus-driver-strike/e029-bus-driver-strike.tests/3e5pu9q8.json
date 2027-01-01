@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "That was my stop!",
+          "I never ran past a bell",
+          "They rang!"
+        ]
+      },
+      "command": "north",
+      "id": "172yflwp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it's back there"
+        ]
+      },
+      "command": "ask tranter about detour",
+      "id": "1fm75iwi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ding-ding"
+        ]
+      },
+      "command": "south",
+      "id": "5lj2ntj0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ta, love"
+        ]
+      },
+      "command": "open doors",
+      "id": "2y7y3z1a",
+      "type": "turn"
+    }
+  ],
+  "id": "3e5pu9q8",
+  "ordinal": 1,
+  "parent": "4o7ao60u"
+}

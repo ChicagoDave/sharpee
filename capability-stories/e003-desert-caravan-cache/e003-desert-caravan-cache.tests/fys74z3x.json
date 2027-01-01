@@ -1,0 +1,90 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "54lmce0z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2fvh812x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2i5por8g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2ps0w7i9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3fqiwwu8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "qz0gzs9j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "7xcb5lig",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2cmi52r1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2zh2z6ec",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "67yo11iu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "38tggopa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "iir0gs94",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns the string round"
+        ]
+      },
+      "command": "z",
+      "ending": "turned-back",
+      "id": "2t7m0e45",
+      "type": "turn"
+    }
+  ],
+  "id": "fys74z3x",
+  "ordinal": 2,
+  "parent": "bhmn6z4f"
+}

@@ -1,0 +1,114 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "2jqdvkpg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "17cls5is",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4gj2vvlu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1h043v8u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "23p89fuo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "14tttuyf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "rinse glass",
+      "id": "2c00k4p5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fill glass",
+      "id": "4prmdxkp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4qdfwfuf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1tz02tnl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2lmd74ls",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "ewxldla4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "dg1til9d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5q4g85k1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "praise roland",
+      "id": "3wg8t7lj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "toast helena",
+      "id": "4ewa2ijb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is no third act"
+        ]
+      },
+      "command": "give glass to roland",
+      "ending": "house-lights",
+      "id": "7usu8j2s",
+      "type": "turn"
+    }
+  ],
+  "id": "g1wawtgi",
+  "ordinal": 1,
+  "parent": "1sds09es"
+}

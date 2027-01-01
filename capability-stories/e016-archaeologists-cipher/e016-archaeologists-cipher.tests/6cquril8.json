@@ -1,0 +1,99 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "brown with sand"
+        ]
+      },
+      "command": "fill jug from pump",
+      "id": "2oezrf6p",
+      "type": "turn"
+    },
+    {
+      "command": "x jug",
+      "id": "2bzji6ol",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "c6fdi4l5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2xcxcc73",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1kxxk0oe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "504whicp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "619wnfmn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "made gravy"
+        ],
+        "states": [
+          "the dish is spoiled"
+        ]
+      },
+      "command": "pour water into dish",
+      "id": "34muae4z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wants emptying"
+        ]
+      },
+      "command": "pour pyro",
+      "id": "5rrxp6qk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "clean"
+        ],
+        "states": [
+          "the dish is clean"
+        ]
+      },
+      "command": "empty dish",
+      "id": "ptio9fxa",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "made gravy"
+        ]
+      },
+      "command": "pour soda",
+      "id": "3t8ujqbv",
+      "type": "turn"
+    }
+  ],
+  "id": "6cquril8",
+  "ordinal": 1,
+  "parent": "53oxx7o0"
+}

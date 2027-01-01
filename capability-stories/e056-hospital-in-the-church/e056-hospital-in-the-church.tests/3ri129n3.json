@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "filled with their wounded"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is a man in nearly every one"
+        ]
+      },
+      "command": "look",
+      "id": "43hrapll",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

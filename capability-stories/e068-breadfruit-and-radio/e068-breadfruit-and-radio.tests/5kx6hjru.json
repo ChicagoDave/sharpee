@@ -1,0 +1,60 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A HISS THAT SWELLS WITH THE WIND"
+        ]
+      },
+      "command": "read notebook",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "command": "open tin",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take conch",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take recorder",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"At last,\" says Granny Fetu."
+        ],
+        "states": [
+          "the telephone is engaged"
+        ]
+      },
+      "command": "answer phone",
+      "id": "2hqwc16r",
+      "type": "turn"
+    }
+  ],
+  "id": "5kx6hjru",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

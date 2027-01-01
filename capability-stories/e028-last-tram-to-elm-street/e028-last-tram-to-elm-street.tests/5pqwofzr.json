@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "4cbqo9lh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5wdaoe29",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1enzqslg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "25egqsen",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1nstlhqa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1ql87udy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say goodbye to crabbe",
+      "id": "3oibey4g",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5pqwofzr",
+  "ordinal": 1,
+  "parent": "3mnbhhk0"
+}

@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "4ktgngxt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tarred hut"
+        ]
+      },
+      "command": "west",
+      "id": "61si88qu",
+      "type": "turn"
+    },
+    {
+      "command": "take windlass",
+      "id": "49fr0cic",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2nhugs3y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2fvs2eri",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lit windows"
+        ]
+      },
+      "command": "up",
+      "id": "2pde1to8",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2b9eqe14",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "skiff"
+        ]
+      },
+      "command": "east",
+      "id": "23qffskl",
+      "type": "turn"
+    }
+  ],
+  "id": "30wu6ijx",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

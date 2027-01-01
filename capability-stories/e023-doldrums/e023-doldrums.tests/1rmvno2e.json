@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Go and strike them again"
+        ]
+      },
+      "command": "three",
+      "id": "1iodzyaf",
+      "type": "turn"
+    }
+  ],
+  "id": "1rmvno2e",
+  "ordinal": 1,
+  "parent": "wvwj7ia6"
+}

@@ -1,0 +1,81 @@
+{
+  "cards": [
+    {
+      "command": "put gum in pot",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put gum in pot",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put gum in pot",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put tar in pot",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is the compound"
+        ],
+        "states": [
+          "the compound pot is molten"
+        ]
+      },
+      "command": "heat pot",
+      "id": "d83a5ffa",
+      "type": "turn"
+    },
+    {
+      "command": "take pot",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ne",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ten minutes"
+        ],
+        "states": [
+          "the Constant Anne is holding"
+        ]
+      },
+      "command": "ask captain about splice",
+      "id": "3thy09lw",
+      "type": "turn"
+    }
+  ],
+  "id": "3qf6m887",
+  "ordinal": 0,
+  "parent": "6rm819dc"
+}

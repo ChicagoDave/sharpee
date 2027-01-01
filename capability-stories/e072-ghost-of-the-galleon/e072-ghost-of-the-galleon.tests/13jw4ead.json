@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "command": "drop cutlass",
+      "id": "5krnmeii",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "attack vane",
+      "id": "1gzzxbr8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "attack vane",
+      "id": "57yad4cx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "attack vane",
+      "id": "2kmjfiwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "attack vane",
+      "id": "2aeyfsbj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "attack vane",
+      "id": "59tm21ro",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "has beaten the diver to the deck"
+        ]
+      },
+      "command": "attack vane",
+      "id": "1jboy7u6",
+      "type": "turn"
+    }
+  ],
+  "id": "13jw4ead",
+  "ordinal": 1,
+  "parent": "4yntdjgq"
+}

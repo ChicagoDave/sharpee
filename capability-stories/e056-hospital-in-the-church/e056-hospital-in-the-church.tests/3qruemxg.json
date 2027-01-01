@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "no stove here"
+        ]
+      },
+      "command": "boil kettle",
+      "id": "6aj87l1o",
+      "type": "turn"
+    }
+  ],
+  "id": "3qruemxg",
+  "ordinal": 2,
+  "parent": "5qk6crc0"
+}

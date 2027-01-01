@@ -1,0 +1,13 @@
+{
+  "cards": [
+    {
+      "command": "take light case",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "6rm819dc",
+  "ordinal": 0,
+  "parent": "1hl44egd"
+}

@@ -1,0 +1,102 @@
+{
+  "cards": [
+    {
+      "command": "drop spade",
+      "id": "4to3p6hz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop hurdle",
+      "id": "3rmidghz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "4h784tbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "4mnvz66x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "55q9gi8g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You need the spade to dig the turf.",
+          "Orrin Tull comes across the new water in a boat called Hope"
+        ],
+        "notContains": [
+          "spade says clang"
+        ]
+      },
+      "command": "dig turf",
+      "id": "ytaxazun",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4l1tykxm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6c0dhvyt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4sld5tj9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "672d5ute",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have one foot over the side",
+          "You have one foot over the side when you think better of it."
+        ]
+      },
+      "command": "enter boat",
+      "id": "4x2fbm4n",
+      "type": "turn"
+    },
+    {
+      "command": "take spade",
+      "id": "3b4zy3ir",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "thirty-two years late"
+        ]
+      },
+      "command": "dig turf",
+      "id": "3f1rc2mc",
+      "type": "turn"
+    }
+  ],
+  "id": "557ac4jg",
+  "ordinal": 3,
+  "parent": "5xpf7qen"
+}

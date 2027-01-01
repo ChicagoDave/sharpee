@@ -1,0 +1,89 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "5zu6j2t6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2rb14tfl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4ametupc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "33xdwgai",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "former staff"
+        ]
+      },
+      "command": "ask thorne about kesh",
+      "id": "2mc97n46",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1rzsf400",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "34pjey77",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "a0qo7kmk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "e5mtfy8c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3w5ssj61",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "14p12xnl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2m0ivx4k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "18chzxzl",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1oqv7cor",
+  "ordinal": 1,
+  "parent": "5hqswxyk"
+}

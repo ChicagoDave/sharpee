@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "still four minutes wrong"
+        ]
+      },
+      "command": "give watch to crabbe",
+      "id": "3oytrcov",
+      "type": "turn"
+    }
+  ],
+  "id": "1s21pmzs",
+  "ordinal": 1,
+  "parent": "5485uy07"
+}

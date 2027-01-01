@@ -1,0 +1,123 @@
+## Mr Sterling, who gives things away.
+
+create Mr Sterling aka Sterling, developer
+  a person, proper, very vain, cunning, patrol with route [the Rest House Veranda, the Wharf, the Rest House Veranda, Turtle Beach] and wait-turns 9 and announces-movement true
+  pronouns he
+  in the Rest House Veranda
+  mood content
+  temperament desire over honor
+  honor before anyone
+  states: charming, caught
+  carries the station paper
+
+  A big easy man in a linen suit. He looks at people as if he had just remembered it was their birthday.
+
+  influence charm, passive, proximity
+    makes mood content
+    phrase sterling-charms on witnessed
+    phrase sterling-charm-resisted on resisted
+  end influence
+
+  on the player showing the Breadfruit Beach paper
+    phrase sterling-shown-early when not case-made
+    phrase sterling-caught when case-made
+    change Mr Sterling to caught when case-made
+    change mood to angry when case-made
+  end on
+
+  on the player giving the chrome microphone
+    move the chrome microphone to Mr Sterling
+    phrase sterling-takes-back
+  end on
+
+define greetings for Mr Sterling
+  first time:
+    phrase sterling-hello
+    then asks the-gift
+  on return:
+    phrase sterling-again when Mr Sterling is charming
+    phrase sterling-cold when Mr Sterling is caught
+end greetings
+
+define exchange the-gift for Mr Sterling, passive
+  answer "yes", "thank you", "please":
+    phrase sterling-proud when the player has the chrome microphone
+    phrase sterling-gives when not the player has the chrome microphone
+    move the chrome microphone to the player
+  answer "no", "no thank you":
+    phrase sterling-shrugs
+  on silence:
+    phrase sterling-waits
+end exchange
+
+define topics for Mr Sterling
+  about "the beaches", "turtle beach", "canoe beach", "breadfruit beach":
+    phrase sterling-leans when the player has the chrome microphone
+    phrase sterling-on-beaches when not the player has the chrome microphone
+  about "the signatures", "granny fetu", "the forgery", "the papers":
+    phrase sterling-smiles when not case-made
+    phrase sterling-said-enough when case-made
+  about "the microphone", "the gift":
+    phrase sterling-offers when not the player has the chrome microphone
+    phrase sterling-proud when the player has the chrome microphone
+    then asks the-gift
+  about "the station", "the lease", "the hut":
+    phrase sterling-on-station
+    move the station paper to the player
+  about "the stakes":
+    phrase sterling-on-stakes
+  about "the weather", "the storm":
+    phrase sterling-storm
+end topics
+
+create the chrome microphone
+  a thing, singular
+
+  American, chrome, with a windshield like a honeycomb. It is far better than anything Radio Lagoon has ever owned.
+
+create the station paper aka lease
+  a thing, singular, signable
+
+  "I give the use of the hut, its plot and its mast to Sterling Coastal, for one dollar a year." There is a line at the bottom for your name.
+
+define phrases en-US
+  sterling-charms:
+    Mr Sterling asks after somebody's mother by name, and gets the name right.
+  sterling-charm-resisted:
+    Mr Sterling's smile goes out, meets nothing, and comes home again.
+  sterling-hello:
+    "The voice of the lagoon!" says Mr Sterling, getting up. "I tell everyone at home about your programme. You ought to have equipment to match it. I have a chrome microphone in my case, brand new. No strings. Will you take it?"
+  sterling-again:
+    "There's that voice," says Mr Sterling.
+  sterling-cold:
+    Mr Sterling looks at his watch and not at you.
+  sterling-gives:
+    "There," says Mr Sterling, and puts the chrome microphone into your hands. "Now we're friends."
+  sterling-shrugs:
+    "The offer keeps," says Mr Sterling, not in the least offended.
+  sterling-waits:
+    Mr Sterling waits, with the case half open and his eyebrows up.
+  sterling-takes-back:
+    Mr Sterling takes the chrome microphone back as if you had handed him a dead fish. "Your choice," he says.
+  sterling-offers:
+    "Still in its box," says Mr Sterling. "Say yes."
+  sterling-proud:
+    "Suits you," says Mr Sterling.
+  sterling-leans:
+    "Beaches!" says Mr Sterling. "Good jobs, a paved road. I thought a friend with a chrome microphone might find something kind to say about it."
+  sterling-on-beaches:
+    "Three hotels, three signatures, everybody happy," says Mr Sterling. "It's all on paper."
+  sterling-smiles:
+    Mr Sterling smiles, and waits for you to show him something. You have nothing in your hand. A man mending a net looks away, to spare you.
+  sterling-said-enough:
+    "I've nothing to say to the radio," says Mr Sterling.
+  sterling-on-station:
+    "You could be on salary," says Mr Sterling, and gives you a paper. "Sign that, and I look after the hut and the mast, and you never have to beg for a valve again."
+  sterling-on-stakes:
+    "Somebody pulls them up," says Mr Sterling. "Somebody with sandy knees." He says it lightly, but he looks at your knees.
+  sterling-storm:
+    "Marvellous storm," says Mr Sterling. "We'd build in concrete, of course."
+  sterling-shown-early:
+    "And?" says Mr Sterling pleasantly. "It's a signature. People sign things."
+  sterling-caught:
+    You read it out to him: three o'clock, at the Rest House. Then you read him the log sheet, and the family book. Mr Sterling stops smiling. It takes years off his charm. "I'll be on that boat tonight," he says, "and so will my papers."

@@ -1,0 +1,105 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "2oksyy3e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1gitxkf7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "THINK"
+        ],
+        "states": [
+          "the reactor is shut-down"
+        ]
+      },
+      "command": "push button",
+      "id": "26p9oex9",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "u4vzj75z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "10f5cpns",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the reactor is cooled"
+        ]
+      },
+      "command": "turn valve",
+      "id": "3ysk9y4p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "back at the beginning"
+        ],
+        "states": [
+          "the reactor is shut-down"
+        ]
+      },
+      "command": "turn valve",
+      "id": "1zdq4rfi",
+      "type": "turn"
+    },
+    {
+      "command": "turn valve",
+      "id": "2ic516rv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5djklty8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4f2kl554",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the reactor is contained"
+        ]
+      },
+      "command": "pull breaker",
+      "id": "xs94gm0t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the reactor is shut-down"
+        ]
+      },
+      "command": "pull breaker",
+      "id": "db20l9ws",
+      "type": "turn"
+    }
+  ],
+  "id": "4spnvuj6",
+  "ordinal": 1,
+  "parent": "m64iltbk"
+}

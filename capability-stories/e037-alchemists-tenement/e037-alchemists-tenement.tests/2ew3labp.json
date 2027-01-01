@@ -1,0 +1,98 @@
+{
+  "cards": [
+    {
+      "command": "put feather in bucket",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine bucket",
+      "id": "3ggqnnx6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see the bottom"
+        ],
+        "states": [
+          "the Dregs is settled"
+        ]
+      },
+      "command": "pour bucket into dregs",
+      "id": "1vgxqxz2",
+      "type": "turn"
+    },
+    {
+      "command": "examine dregs",
+      "id": "4xdzbeno",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "touch dregs",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5dhm15gd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2y2xbgke",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "wk33i1m9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2r469uk4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "xz3lc6sf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "qb7mplwe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "kdsq4ehf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1eq5eag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring bell",
+      "id": "56w92e0g",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2ew3labp",
+  "ordinal": 0,
+  "parent": "2uwaf1t8"
+}

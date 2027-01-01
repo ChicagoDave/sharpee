@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "command": "score",
+      "id": "18mll3c7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Here,\" says Iru"
+        ]
+      },
+      "command": "speak the names",
+      "ending": "names-spoken",
+      "id": "3jhztvcb",
+      "type": "turn"
+    }
+  ],
+  "id": "ajzztvko",
+  "ordinal": 0,
+  "parent": "kn8p6102"
+}

@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "command": "put scarab on great scale",
+      "id": "40jpqr4u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The heart starts to say something"
+        ],
+        "states": [
+          "the great scale is hushed"
+        ]
+      },
+      "command": "put heart on great scale",
+      "id": "anvlpf3h",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody ever comes to collect it"
+        ]
+      },
+      "command": "north",
+      "ending": "nobody-answers",
+      "id": "3fobmtwx",
+      "type": "turn"
+    }
+  ],
+  "id": "3a470ve3",
+  "ordinal": 1,
+  "parent": "opaoawn4"
+}

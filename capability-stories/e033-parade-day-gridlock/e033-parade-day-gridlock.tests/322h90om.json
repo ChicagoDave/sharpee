@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "folds his arms"
+        ]
+      },
+      "command": "order dunne to move the bus",
+      "id": "36q13wz3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one of the folded arms"
+        ]
+      },
+      "command": "thank dunne",
+      "id": "1dbc16nv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "once more would do it"
+        ]
+      },
+      "command": "thank dunne",
+      "id": "4zu62rbx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "out of spite"
+        ]
+      },
+      "command": "thank dunne",
+      "id": "36uairrn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "three roads start at once"
+        ]
+      },
+      "command": "thank dunne",
+      "id": "5lefpbb1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then get on that bus"
+        ]
+      },
+      "command": "ask dunne about heart",
+      "id": "1303ctjm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "folds his arms"
+        ]
+      },
+      "command": "insult dunne",
+      "id": "5fja1ydr",
+      "type": "turn"
+    }
+  ],
+  "id": "322h90om",
+  "ordinal": 1,
+  "parent": "5e15xqni"
+}

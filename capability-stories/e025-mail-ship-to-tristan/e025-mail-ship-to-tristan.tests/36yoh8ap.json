@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "worth nothing in that name"
+        ]
+      },
+      "command": "give form to penhallow",
+      "id": "3f075l31",
+      "type": "turn"
+    }
+  ],
+  "id": "36yoh8ap",
+  "ordinal": 2,
+  "parent": "54zye5e7"
+}

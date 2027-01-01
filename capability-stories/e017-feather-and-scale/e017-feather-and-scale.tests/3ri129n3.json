@@ -1,0 +1,186 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It is your heart",
+          "smaller than you paid for"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "four stones' weight of wrong"
+        ]
+      },
+      "command": "examine heart",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Its eyes are shut",
+          "Its eyes are shut."
+        ]
+      },
+      "command": "examine clay servant",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Here I am,\""
+        ],
+        "states": [
+          "the clay servant is awake"
+        ]
+      },
+      "command": "wake servant",
+      "id": "2fzydk7i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You take the scarab"
+        ]
+      },
+      "command": "take scarab",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "command": "take papyrus",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "THE GREY HERON"
+        ]
+      },
+      "command": "read papyrus",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You remember approving the design"
+        ]
+      },
+      "command": "examine paintings",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Offering Chapel",
+          "The clay servant follows you."
+        ]
+      },
+      "command": "north",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the hand goes west"
+        ]
+      },
+      "command": "examine false door",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "LONG OF KNIVES"
+        ]
+      },
+      "command": "read sign-list",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You take the true weight"
+        ]
+      },
+      "command": "take true weight",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Western Slope"
+        ]
+      },
+      "command": "open door",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dry Wadi"
+        ]
+      },
+      "command": "west",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take feather",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ferry Landing"
+        ]
+      },
+      "command": "north",
+      "id": "16h2jxda",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "polished by use"
+        ]
+      },
+      "command": "board boat",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Then ask me about crossing"
+        ]
+      },
+      "command": "talk to ferryman",
+      "id": "194feen9",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

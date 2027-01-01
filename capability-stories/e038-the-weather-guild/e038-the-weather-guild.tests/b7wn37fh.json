@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "5u0cf1gw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "28sfdm7w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to tansy",
+      "id": "32tvhw0o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tansy about cord",
+      "id": "4mjqcjws",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Tansy is trusting"
+        ]
+      },
+      "command": "yes",
+      "id": "3gr6zq7n",
+      "type": "turn"
+    }
+  ],
+  "id": "b7wn37fh",
+  "ordinal": 2,
+  "parent": "5jkby0xv"
+}

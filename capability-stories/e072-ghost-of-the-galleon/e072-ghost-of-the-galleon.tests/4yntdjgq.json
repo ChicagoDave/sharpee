@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "swings at the diver"
+        ]
+      },
+      "command": "down",
+      "id": "5daonpgc",
+      "type": "turn"
+    }
+  ],
+  "id": "4yntdjgq",
+  "ordinal": 0,
+  "parent": "1hl44egd"
+}

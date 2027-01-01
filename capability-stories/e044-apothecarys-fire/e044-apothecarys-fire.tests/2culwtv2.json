@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "command": "pour ribbed bottle into flask",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Aqua regia"
+        ],
+        "states": [
+          "the flask is regia"
+        ]
+      },
+      "command": "pour tall bottle into flask",
+      "id": "4u4kcvup",
+      "type": "turn"
+    },
+    {
+      "command": "pour filings into flask",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not before"
+        ]
+      },
+      "command": "pour copperas into flask",
+      "id": "1061ncvl",
+      "type": "turn"
+    },
+    {
+      "command": "put flask on burner",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The flame burns low and yellow."
+        ]
+      },
+      "command": "turn up burner",
+      "id": "2ai63v3g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "steady blue"
+        ]
+      },
+      "command": "turn up burner",
+      "id": "1xbscz5y",
+      "type": "turn"
+    }
+  ],
+  "id": "2culwtv2",
+  "ordinal": 0,
+  "parent": "4qzydy9c"
+}

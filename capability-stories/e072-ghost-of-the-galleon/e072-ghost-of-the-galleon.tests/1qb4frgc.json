@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "will you see him hanged for it?"
+        ]
+      },
+      "command": "talk to nell",
+      "id": "16f1ll7c",
+      "type": "turn"
+    }
+  ],
+  "id": "1qb4frgc",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

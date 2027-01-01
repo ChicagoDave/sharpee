@@ -1,0 +1,129 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Good evening, lady",
+          "Lamplight comes along the wall, and stops."
+        ]
+      },
+      "command": "wait",
+      "id": "649tdffj",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is night"
+        ],
+        "states": [
+          "the story is night"
+        ]
+      },
+      "command": "wait",
+      "id": "kzlut25g",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stone moves on stone"
+        ]
+      },
+      "command": "wait",
+      "id": "1enoj7m0",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "come out",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "z3uvbbsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4a8etlwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read names",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is a wall"
+        ]
+      },
+      "command": "examine wall",
+      "id": "48wmzzzb",
+      "type": "turn"
+    }
+  ],
+  "id": "4bm44w35",
+  "ordinal": 0,
+  "parent": "5ni7dfcv"
+}

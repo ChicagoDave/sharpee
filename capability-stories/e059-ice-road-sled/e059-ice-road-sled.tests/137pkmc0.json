@@ -1,0 +1,186 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The dogs could jump it"
+        ]
+      },
+      "command": "south",
+      "id": "2ev5h6sa",
+      "type": "turn"
+    },
+    {
+      "command": "get off sled",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sixteen feet of spruce"
+        ]
+      },
+      "command": "lay boards across crack",
+      "id": "43x3sghs",
+      "type": "turn"
+    },
+    {
+      "command": "get on sled",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is the cask"
+        ]
+      },
+      "command": "south",
+      "id": "65zow48x",
+      "type": "turn"
+    },
+    {
+      "command": "get off sled",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop peat",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take cask",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have no arm to spare"
+        ]
+      },
+      "command": "take peat",
+      "id": "1ahul0fy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have no arm to spare"
+        ]
+      },
+      "command": "open pot",
+      "id": "62bxj8h3",
+      "type": "turn"
+    },
+    {
+      "command": "drop cask",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take peat",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get on sled",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Far Lip"
+        ]
+      },
+      "command": "south",
+      "id": "1fhorg4z",
+      "type": "turn"
+    },
+    {
+      "command": "get off sled",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Two long boards lie side by side"
+        ]
+      },
+      "command": "north",
+      "id": "68bd4qrz",
+      "type": "turn"
+    },
+    {
+      "command": "take cask",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "sled.location = far-lip",
+          "oil-cask.location = sled"
+        ]
+      },
+      "command": "put cask on sled",
+      "id": "u4f1ahay",
+      "type": "turn"
+    },
+    {
+      "command": "get on sled",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is black in here"
+        ]
+      },
+      "command": "south",
+      "id": "421q0jr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a place that they have not seen"
+        ]
+      },
+      "command": "south",
+      "id": "12m04z3s",
+      "type": "turn"
+    },
+    {
+      "command": "open pot",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "137pkmc0",
+  "ordinal": 0,
+  "parent": "wth73opi"
+}

@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Sehetep is refused"
+        ]
+      },
+      "command": "no",
+      "id": "4igqjft2",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "locked"
+        ]
+      },
+      "command": "open door",
+      "id": "1a0padch",
+      "type": "turn"
+    },
+    {
+      "command": "unlock door with hook",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open door",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the seal-room door is open"
+        ]
+      },
+      "command": "take seal",
+      "id": "4oyl0dvv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "An empty report under seal is worse than none"
+        ]
+      },
+      "command": "seal papyrus",
+      "id": "1jq1sa9t",
+      "type": "turn"
+    }
+  ],
+  "id": "3963ki3f",
+  "ordinal": 0,
+  "parent": "156rjkzy"
+}

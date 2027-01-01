@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "There is no wind to steer by"
+        ]
+      },
+      "command": "port 90",
+      "id": "2fpn7np3",
+      "type": "turn"
+    }
+  ],
+  "id": "63n6vmxn",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

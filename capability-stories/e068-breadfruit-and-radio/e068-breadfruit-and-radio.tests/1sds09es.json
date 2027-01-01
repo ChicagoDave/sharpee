@@ -1,0 +1,93 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "Tomasi is eased"
+        ]
+      },
+      "command": "no",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He gave me an outboard motor"
+        ]
+      },
+      "command": "ask tomasi about canoe beach",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask listeners about the lagoon",
+      "id": "4y0qu5pi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "on the side the sun comes up"
+        ]
+      },
+      "command": "wait",
+      "id": "1ugwpm5b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the wreck right in front"
+        ]
+      },
+      "command": "wait",
+      "id": "vn2n9vrq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Exactly between the two it is smooth"
+        ]
+      },
+      "command": "wait",
+      "id": "3vdkkyrk",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1sds09es",
+  "ordinal": 0,
+  "parent": "1d4iyrf5"
+}

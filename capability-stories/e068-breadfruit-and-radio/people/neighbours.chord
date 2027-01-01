@@ -1,0 +1,79 @@
+## Ioane on the wharf and the Deacon in the vestry.
+
+create Ioane aka boy
+  a person, proper, curious
+  pronouns he
+  in the Wharf
+  mood cheerful
+
+  Ten years old, barefoot, and in charge of the wharf in every way but officially.
+
+define greetings for Ioane
+  first time:
+    phrase ioane-hello
+  on return:
+    phrase ioane-again
+end greetings
+
+define topics for Ioane
+  about "the parcels", "the gifts", "the boat", "the boats":
+    phrase ioane-parcels
+  about "mr sterling", "sterling":
+    phrase ioane-sterling
+  about "the lagoon", "the wreck":
+    phrase ioane-lagoon
+  about "the paddle", "the canoe":
+    phrase ioane-paddle
+end topics
+
+create Deacon Sione aka deacon
+  a person, proper, devout, honest
+  pronouns he
+  in the Vestry
+  mood calm
+
+  A tall man with a patient face and a bucket. He has been washing a floor.
+
+define greetings for Deacon Sione
+  first time:
+    phrase deacon-hello
+  on return:
+    phrase deacon-again
+end greetings
+
+define topics for Deacon Sione
+  about the family book:
+    phrase deacon-book
+  about "the beaches", "the land":
+    phrase deacon-land
+  about "the goat":
+    phrase deacon-goat
+  about "granny fetu", "the star":
+    phrase deacon-star
+end topics
+
+define phrases en-US
+  ioane-hello:
+    "I've counted every parcel since Monday," says Ioane. "Ask me about the parcels."
+  ioane-again:
+    "Nothing's come in," says Ioane. "I'd have seen."
+  ioane-parcels:
+    "Roofing iron for the Captain," says Ioane, on his fingers. "A motor for Tomasi. A bottle of ink for Mr Sterling. Nothing at all for Granny Fetu, and she'd have made him carry it up the hill."
+  ioane-sterling:
+    "He gave me a whistle," says Ioane. "Mum made me give it back."
+  ioane-lagoon:
+    "I can see the wreck from the end here," says Ioane. "The birds are back on it."
+  ioane-paddle:
+    "The paddle's in the Meeting House," says Ioane. "It lives there when it's stormy."
+  deacon-hello:
+    "Good morning," says Deacon Sione. "There was no goat. How can I help you?"
+  deacon-again:
+    "Peace be with you," says Deacon Sione. "Mind the bucket."
+  deacon-book:
+    "Every family, back to the first canoe," says Deacon Sione. "If you have a paper about land, lay it beside the book and compare the two."
+  deacon-land:
+    "Nobody owns a beach by himself, any more than he owns his grandmother," says Deacon Sione.
+  deacon-goat:
+    "What goat?" says Deacon Sione, wringing out his cloth.
+  deacon-star:
+    "She signs with a star," says Deacon Sione. "I have seen it at four weddings, three of them hers."

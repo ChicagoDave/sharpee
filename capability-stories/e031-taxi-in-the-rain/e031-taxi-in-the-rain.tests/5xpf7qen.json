@@ -1,0 +1,75 @@
+{
+  "cards": [
+    {
+      "command": "x clock",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "16bf4707",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the tape lets go"
+        ],
+        "states": [
+          "the story is foiled"
+        ]
+      },
+      "command": "z",
+      "ending": "no-more-fares",
+      "id": "5r44ph29",
+      "type": "turn"
+    }
+  ],
+  "id": "5xpf7qen",
+  "ordinal": 0,
+  "parent": "4ovlhb1h"
+}

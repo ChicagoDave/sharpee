@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "command": "ask halloran about clock",
+      "id": "2j6jlw0u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "puts his hand over his eyes"
+        ]
+      },
+      "command": "ask halloran about clock",
+      "id": "54rb3tzk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I dropped it"
+        ]
+      },
+      "command": "wait",
+      "id": "3fjj37fx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Reeve wants a number"
+        ]
+      },
+      "command": "ask halloran about captain",
+      "id": "66pnku8f",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5urz3s4e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4fticmx0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "49gk76tq",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4mqjkn9l",
+  "ordinal": 1,
+  "parent": "12wkn7re"
+}

@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "his face shuts like a door"
+        ]
+      },
+      "command": "threaten quarles",
+      "id": "1evc5mvl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You threatened me a moment ago"
+        ]
+      },
+      "command": "ask quarles about widow pell",
+      "id": "6969ca2r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "biscuit tin"
+        ]
+      },
+      "command": "ask quarles about widow pell",
+      "id": "1ryboodi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mr Quarles nods"
+        ]
+      },
+      "command": "ask quarles about bar",
+      "id": "58khidh6",
+      "type": "turn"
+    }
+  ],
+  "id": "5hcsaxyb",
+  "ordinal": 1,
+  "parent": "44h71ro4"
+}

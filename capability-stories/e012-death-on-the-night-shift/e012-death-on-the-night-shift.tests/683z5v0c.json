@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "accuse shireen",
+      "id": "55j70bqi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give tea to shireen",
+      "id": "4gcedzat",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Shireen is releasing"
+        ]
+      },
+      "command": "tell shireen about curtis",
+      "id": "5rdy7dce",
+      "type": "turn"
+    }
+  ],
+  "id": "683z5v0c",
+  "ordinal": 1,
+  "parent": "26ielhjl"
+}

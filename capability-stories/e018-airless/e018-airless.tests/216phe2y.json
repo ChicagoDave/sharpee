@@ -1,0 +1,46 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "claps itself over the hole"
+        ]
+      },
+      "command": "put plate on hole",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "collar of foam"
+        ],
+        "states": [
+          "the hole is sealed"
+        ]
+      },
+      "command": "seal hole with gun",
+      "id": "5cwzngqf",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "STARBOARD HOLD 8"
+        ]
+      },
+      "command": "examine gauge",
+      "id": "4egsfc9y",
+      "type": "turn"
+    }
+  ],
+  "id": "216phe2y",
+  "ordinal": 0,
+  "parent": "i1gv2oke"
+}

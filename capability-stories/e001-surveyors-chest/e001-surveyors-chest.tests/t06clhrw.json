@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "command": "e",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "looks at the yellow letters"
+        ]
+      },
+      "command": "talk to mabel",
+      "id": "5153rjmr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "looks at the yellow letters"
+        ]
+      },
+      "command": "ask mabel about house",
+      "id": "1061ncvl",
+      "type": "turn"
+    }
+  ],
+  "id": "t06clhrw",
+  "ordinal": 0,
+  "parent": "kut080jl"
+}

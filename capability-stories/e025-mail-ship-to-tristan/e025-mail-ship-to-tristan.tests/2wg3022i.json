@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "one ounce"
+        ]
+      },
+      "command": "weigh black-edged letter",
+      "id": "2qw6gske",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one ounce and not three"
+        ]
+      },
+      "command": "put black-edged letter in rack",
+      "id": "2e54dgx3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "black-edged letter"
+        ]
+      },
+      "command": "take black-edged letter",
+      "id": "5t3fmmry",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "posted at Port Elizabeth"
+        ]
+      },
+      "command": "put brown packet in rack",
+      "id": "66ataq0i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "brown packet"
+        ]
+      },
+      "command": "take brown packet",
+      "id": "1bifbiru",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "four ounces"
+        ]
+      },
+      "command": "weigh square letter",
+      "id": "6dbwptge",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in crayon"
+        ]
+      },
+      "command": "put square letter in rack",
+      "id": "2onsmu85",
+      "type": "turn"
+    }
+  ],
+  "id": "2wg3022i",
+  "ordinal": 1,
+  "parent": "1n1zj0ey"
+}

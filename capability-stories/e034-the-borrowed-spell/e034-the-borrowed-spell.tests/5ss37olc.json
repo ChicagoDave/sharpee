@@ -1,0 +1,91 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "2ssy1n9d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask threlkeld about corvin",
+      "id": "6c6ce9ev",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask threlkeld about spells",
+      "id": "2enng6ty",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask threlkeld about pim",
+      "id": "647yegp2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask threlkeld about goose",
+      "id": "1e77owa5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask threlkeld about cat",
+      "id": "2dtxojvf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask threlkeld about charter",
+      "id": "1ip2nu49",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask threlkeld about rede",
+      "id": "189t761k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask threlkeld about bonesetter",
+      "id": "542mf4ho",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask threlkeld about soup",
+      "id": "8xp48qlt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to threlkeld",
+      "id": "45uot71s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pay fine",
+      "id": "50gcmigu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x threlkeld",
+      "id": "3nm2m6pr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "thank threlkeld",
+      "id": "319lch0v",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5ss37olc",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

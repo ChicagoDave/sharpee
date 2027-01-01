@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "take jar",
+      "id": "2ooo3db8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing come out"
+        ]
+      },
+      "command": "give jar to khaemwaset",
+      "id": "5yc8w9zc",
+      "type": "turn"
+    }
+  ],
+  "id": "1a53gurz",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

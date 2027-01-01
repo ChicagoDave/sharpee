@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "command": "ask eames about the levers",
+      "id": "yzcrghsc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2qjririg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5664to9i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask eames about the bells",
+      "id": "hezjsnr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "3y5fnvxg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "5atswezk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to eames",
+      "id": "2r65jjjo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask eames about the bells",
+      "id": "3enkincn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask eames about the levers",
+      "id": "15013pqz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask eames about cabbages",
+      "id": "3kr67opa",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4g94fnkx",
+  "ordinal": 1,
+  "parent": "5e15xqni"
+}

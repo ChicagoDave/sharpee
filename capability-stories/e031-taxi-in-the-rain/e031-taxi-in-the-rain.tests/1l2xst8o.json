@@ -1,0 +1,156 @@
+{
+  "cards": [
+    {
+      "command": "exit",
+      "id": "4d7dc1o5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a path worn in it"
+        ]
+      },
+      "command": "east",
+      "id": "2drxfmwg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody signed in tonight."
+        ]
+      },
+      "command": "read book",
+      "id": "2pgt2wyg",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5y31hzny",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter cab",
+      "id": "41atqk9l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no trams come within a mile"
+        ]
+      },
+      "command": "north",
+      "id": "faje7a4e",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "ru2eujcg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1av0p6gk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "6076u3r4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2rrrbpj0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Low water at half past one"
+        ]
+      },
+      "command": "x gauge",
+      "id": "44opxe71",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1766isxf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter cab",
+      "id": "ua9g6bfm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take torch",
+      "id": "26y229ml",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "21z5zw1e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1806ufbq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "1jrwtpzl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Brick vaults"
+        ]
+      },
+      "command": "east",
+      "id": "43mphp0m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Brick vaults",
+          "The torch switches on, banishing the darkness."
+        ]
+      },
+      "command": "turn on torch",
+      "id": "143iuxnw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "gumboots"
+        ]
+      },
+      "command": "x culvert",
+      "id": "2i7ctu1d",
+      "type": "turn"
+    }
+  ],
+  "id": "1l2xst8o",
+  "ordinal": 1,
+  "parent": "bm0jg9xp"
+}

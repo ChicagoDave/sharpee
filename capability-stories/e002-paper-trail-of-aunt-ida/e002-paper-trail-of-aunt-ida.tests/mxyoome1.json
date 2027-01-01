@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "size of a ten-year-old"
+        ]
+      },
+      "command": "east",
+      "id": "zoceuu09",
+      "type": "turn"
+    },
+    {
+      "command": "examine shelves",
+      "id": "4r21pwzm",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "mxyoome1",
+  "ordinal": 1,
+  "parent": "543ogd8g"
+}

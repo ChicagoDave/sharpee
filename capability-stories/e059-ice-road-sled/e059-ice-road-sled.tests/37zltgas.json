@@ -1,0 +1,126 @@
+{
+  "cards": [
+    {
+      "command": "get off sled",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dead as nails"
+        ]
+      },
+      "command": "east",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Those stay"
+        ]
+      },
+      "command": "take boards",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "she'd have lit something"
+        ]
+      },
+      "command": "ask pell about ostrey",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pouring oil on a grave"
+        ]
+      },
+      "command": "ask marrow about ostrey",
+      "id": "5k45b8jh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Marrow's face shuts like a door"
+        ]
+      },
+      "command": "ask marrow about the money",
+      "id": "mdbyvjki",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Show it to somebody you respect"
+        ]
+      },
+      "command": "show tally to marrow",
+      "id": "2a05t3ad",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Say what you came to say"
+        ]
+      },
+      "command": "ask marrow about his trade",
+      "id": "5x7k58ff",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I was paid to bring them oil"
+        ],
+        "states": [
+          "Marrow is turned"
+        ]
+      },
+      "command": "show tally to marrow",
+      "id": "53ctp2zu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it needs to be light"
+        ]
+      },
+      "command": "ask marrow about the boards",
+      "id": "2loegx55",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "waiting since the autumn"
+        ]
+      },
+      "command": "ask marrow about ostrey",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Marrow's two long boards are lashed"
+        ]
+      },
+      "command": "west",
+      "id": "2hp20rjg",
+      "type": "turn"
+    }
+  ],
+  "id": "37zltgas",
+  "ordinal": 0,
+  "parent": "543ogd8g"
+}

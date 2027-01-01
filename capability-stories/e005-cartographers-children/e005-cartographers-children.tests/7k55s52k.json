@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "command": "ask brite about dagny",
+      "id": "5tt92nb8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to brite",
+      "id": "2rznk3pg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x brite",
+      "id": "23qp3q5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to brite",
+      "id": "1skb2fxy",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "7k55s52k",
+  "ordinal": 3,
+  "parent": "62f7z874"
+}

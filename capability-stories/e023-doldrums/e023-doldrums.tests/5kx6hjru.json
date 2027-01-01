@@ -1,0 +1,85 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Sit down, Mr Hale"
+        ],
+        "states": [
+          "Mother Okoro is trusting"
+        ]
+      },
+      "command": "no",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lantern",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "light lantern",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take log",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Wind fell away at four bells"
+        ]
+      },
+      "command": "read log",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with a small cup"
+        ],
+        "states": [
+          "Mother Okoro is unburdened"
+        ]
+      },
+      "command": "port",
+      "id": "194feen9",
+      "type": "turn"
+    }
+  ],
+  "id": "5kx6hjru",
+  "ordinal": 0,
+  "parent": "52u3upyo"
+}

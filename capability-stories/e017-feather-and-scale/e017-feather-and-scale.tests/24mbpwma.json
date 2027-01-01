@@ -1,0 +1,30 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "so you are guessing"
+        ],
+        "states": [
+          "the black gate is closed"
+        ]
+      },
+      "command": "say long of knives",
+      "id": "1bf1t0jr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It does not move at all"
+        ]
+      },
+      "command": "open gate",
+      "id": "2rfwea0g",
+      "type": "turn"
+    }
+  ],
+  "id": "24mbpwma",
+  "ordinal": 1,
+  "parent": "38nsib9l"
+}

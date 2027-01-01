@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "putting out the light"
+        ]
+      },
+      "command": "enter pod",
+      "ending": "the-watch-kept",
+      "id": "5ga9jddh",
+      "type": "turn"
+    }
+  ],
+  "id": "hj05owf2",
+  "ordinal": 0,
+  "parent": "19u7ue1n"
+}

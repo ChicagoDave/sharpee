@@ -1,0 +1,162 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nothing moves till he says it moves"
+        ]
+      },
+      "command": "enter bus",
+      "id": "8bf9480h",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it's him you want"
+        ]
+      },
+      "command": "pull cord",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "get off first"
+        ]
+      },
+      "command": "out",
+      "id": "16h2jxda",
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Striped awnings, wet stone, and long tables of fish"
+        ]
+      },
+      "command": "west",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Say it twice"
+        ]
+      },
+      "command": "ask odile about dunne",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then I give"
+        ]
+      },
+      "command": "take ice",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tips in one scoop"
+        ]
+      },
+      "command": "ask odile for ice",
+      "id": "6cq8w4dp",
+      "type": "turn"
+    },
+    {
+      "command": "thank odile",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put phone in box",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only voice in the city"
+        ]
+      },
+      "command": "give phone to odile",
+      "id": "65fxsutn",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "once more would do it"
+        ]
+      },
+      "command": "thank dunne",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "out of spite"
+        ],
+        "states": [
+          "Officer Dunne is radiant"
+        ]
+      },
+      "command": "thank dunne",
+      "id": "3b50nwek",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It's yours"
+        ]
+      },
+      "command": "ask dunne about bus",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3mnbhhk0",
+  "ordinal": 0,
+  "parent": "5e15xqni"
+}

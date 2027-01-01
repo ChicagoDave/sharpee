@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "not what the pipes say"
+        ],
+        "states": [
+          "Miss Quill is misled"
+        ]
+      },
+      "command": "no",
+      "id": "44onzhn7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I asked you a question first"
+        ]
+      },
+      "command": "ask quill about costume",
+      "id": "3bzggarf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Miss Quill is told"
+        ]
+      },
+      "command": "yes",
+      "id": "21y1cjs5",
+      "type": "turn"
+    }
+  ],
+  "id": "2klwvs44",
+  "ordinal": 1,
+  "parent": "2mm50gei"
+}

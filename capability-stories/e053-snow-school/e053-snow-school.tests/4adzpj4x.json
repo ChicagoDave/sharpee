@@ -1,0 +1,71 @@
+{
+  "cards": [
+    {
+      "command": "close front door",
+      "id": "3265xcdz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "most of the noise stays in here"
+        ]
+      },
+      "command": "pull rope",
+      "id": "4zddsah9",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "7lsiua45",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3cyiplj8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2rqq6z8e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open front door",
+      "id": "4dd6qq19",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull rope",
+      "id": "14sqeaog",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1l7fuv4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4p8wmz0y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1j813wn4",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4adzpj4x",
+  "ordinal": 1,
+  "parent": "13poufvn"
+}

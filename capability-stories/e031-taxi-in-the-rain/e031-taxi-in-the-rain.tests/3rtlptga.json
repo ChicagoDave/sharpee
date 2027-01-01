@@ -1,0 +1,72 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "g99ii52o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "m1pjfs02",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5avsy1t6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1e5ta836",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5qrk8ffx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4rg7wub0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1jbaaxlw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2uohwekf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4edgbwqb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They've taken number nine."
+        ]
+      },
+      "command": "wait",
+      "ending": "another-cab",
+      "id": "20003g3q",
+      "type": "turn"
+    }
+  ],
+  "id": "3rtlptga",
+  "ordinal": 2,
+  "parent": "4ovlhb1h"
+}

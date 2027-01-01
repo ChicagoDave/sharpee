@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "one piece of stone"
+        ]
+      },
+      "command": "push false door",
+      "id": "5hm1msrv",
+      "type": "turn"
+    },
+    {
+      "command": "open false door",
+      "id": "5ukzd8ey",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "can't go that way"
+        ]
+      },
+      "command": "west",
+      "id": "5dpukcah",
+      "type": "turn"
+    }
+  ],
+  "id": "40zojepn",
+  "ordinal": 1,
+  "parent": "4bm44w35"
+}

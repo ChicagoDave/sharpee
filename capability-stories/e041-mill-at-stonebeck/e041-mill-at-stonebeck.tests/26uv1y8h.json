@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Do you want the rest?"
+        ]
+      },
+      "command": "ask tull about the flood",
+      "id": "44up1ewv",
+      "type": "turn"
+    }
+  ],
+  "id": "26uv1y8h",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

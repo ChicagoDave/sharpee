@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "open pot",
+      "id": "5idsnsnn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "his fingers have gone"
+        ]
+      },
+      "command": "ask uluk about the fire",
+      "id": "2gp4tj3b",
+      "type": "turn"
+    }
+  ],
+  "id": "j42dtral",
+  "ordinal": 1,
+  "parent": "ys0tl5j1"
+}

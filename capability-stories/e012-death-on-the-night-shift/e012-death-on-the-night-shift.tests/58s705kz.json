@@ -1,0 +1,149 @@
+{
+  "cards": [
+    {
+      "command": "ask magda about len",
+      "id": "1sky2u6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2vuro8pj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "z3uvbbsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4a8etlwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ggqnnx6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4xdzbeno",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5dhm15gd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2y2xbgke",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "wk33i1m9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the tray of rye is baked"
+        ]
+      },
+      "command": "draw rye",
+      "id": "2r469uk4",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "xz3lc6sf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "qb7mplwe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "kdsq4ehf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drive van",
+      "id": "2aaep05w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "clicks home"
+        ],
+        "states": [
+          "the tray of rye is baked"
+        ]
+      },
+      "command": "put rye in van",
+      "id": "142wtgy3",
+      "type": "turn"
+    },
+    {
+      "command": "examine docket",
+      "id": "1eq5eag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drive van",
+      "id": "56w92e0g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "1xxhftvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The bread was on time"
+        ]
+      },
+      "command": "drive van",
+      "ending": "last-stop",
+      "id": "68x1nkx2",
+      "type": "turn"
+    }
+  ],
+  "id": "58s705kz",
+  "ordinal": 0,
+  "parent": "znm27ga6"
+}

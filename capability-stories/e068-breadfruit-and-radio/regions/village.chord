@@ -1,0 +1,216 @@
+## The road, the wharf and the village.
+
+create the Coast Road
+  a room
+  east to the Wharf
+  west to the Village Green
+
+  A white coral road, with fallen fronds across it and hens inspecting the damage. The station is north, the wharf east, the village green west.
+
+create the hens
+  a thing, plural, scenery
+  in the Coast Road
+
+  They regard the storm as a delivery of insects.
+
+create the Wharf
+  a room
+  north to the Trading Store
+  south to the Rest House Veranda
+
+  Tarred planks, a crane, and the place at the end where the evening boat ties up. The Trading Store is north, the Rest House south, and the road west.
+
+  on the player listening
+    phrase wharf-sounds
+      Water slaps the piles. Somewhere out past the reef there is an engine, or there soon will be.
+  end on
+
+create the crane
+  a thing, singular, scenery
+  in the Wharf
+
+  It lifts copra out and crates in.
+
+create the Trading Store
+  a room
+
+  Tinned fish, lamp oil, cloth by the yard, and a counter with nobody at it. A receipt book lies open on the counter. The wharf is south.
+
+create the counter
+  a thing, singular, scenery
+  in the Trading Store
+
+  A bell, a cat's hair, no cat.
+
+create the receipt book aka receipts
+  a thing, singular, scenery
+  in the Trading Store
+
+  on the player examining
+    phrase receipt-lines
+  end on
+
+create the Rest House Veranda
+  a room
+  east to the Rest House Room
+  east is blocked while Mr Sterling is in the Rest House Veranda: sterling-in-the-way
+  southwest to Turtle Beach
+
+  A long cool veranda with cane chairs. The one bedroom is east. The wharf is north, and a sandy path runs southwest to Turtle Beach.
+
+create the cane chairs
+  a thing, plural of cane chair, scenery
+  in the Rest House Veranda
+
+  The government bought six. The government has never sat in them.
+
+create the Rest House Room
+  a room
+
+  A bed with a mosquito net, a washstand, and a writing table with a bottle of ink on it. The veranda is west.
+
+create the writing table
+  a supporter, singular, scenery
+  in the Rest House Room
+
+  A small table by the window. Whoever sits here has a light hand and expensive ink.
+
+create the ink bottle aka ink, bottle
+  a thing, singular of ink bottles, scenery
+  in the Rest House Room
+
+  Blue-black, and a third gone. That is a lot of signing.
+
+create the folder aka papers
+  a container, singular, programme, openable, starts closed
+  on the writing table
+
+  A leather folder stamped STERLING COASTAL.
+
+  on the player examining
+    phrase folder-look
+  end on
+
+create the Turtle Beach paper aka turtle paper
+  a thing, singular, signed-paper
+  in the folder
+
+  An option to buy Turtle Beach. "Signed: Vili Hopoate, Captain." Pinned to it is a note: "roofing iron, 20 sheets."
+
+create the Canoe Beach paper aka canoe paper
+  a thing, singular, signed-paper
+  in the folder
+
+  An option to buy Canoe Beach. "Signed: Tomasi." Pinned to it is a note: "outboard motor."
+
+create the Breadfruit Beach paper aka breadfruit paper
+  a thing, singular, signed-paper, dated-paper
+  in the folder
+
+  An option to buy Breadfruit Beach. "Signed: Fetu, at the Rest House, 3 o'clock yesterday," in a fine sloping hand, in blue-black ink.
+
+create the Village Green
+  a room
+  north to the Meeting House
+  west to the Church
+  south to the Breadfruit Grove
+  up to the Hill Path
+
+  Cropped grass under a mango tree, with houses all round it. The Meeting House is north and the Church west. South is the breadfruit grove, and a path goes up the hill. The coast road is east.
+
+create the mango tree aka mango
+  a thing, singular of mango trees, scenery
+  in the Village Green
+
+  More has been decided under this tree than in the capital.
+
+create the Meeting House
+  a room
+
+  A great roof on posts, open to the breeze, with mats laid ready round the edge. The green is south.
+
+create the mats
+  a thing, plural, scenery
+  in the Meeting House
+
+  Each family has its own place, and everybody knows whose is whose.
+
+create the canoe paddle aka paddle
+  a thing, singular
+  in the Meeting House
+
+  A long ironwood paddle, belonging to whoever needs it.
+
+create the Church
+  a room
+  north to the Vestry
+
+  White walls, blue windows, and a square tower with one bell. The vestry is north and the green is east. There are small muddy hoofprints up the aisle.
+
+create the church tower aka tower, church bell
+  a thing, singular, scenery
+  in the Church
+
+  From the top you can see the outer reef. The Deacon goes up twice a day, and says it is for the bell.
+
+create the hoofprints
+  a thing, plural of hoofprint, scenery
+  in the Church
+
+  The goat got as far as the pulpit.
+
+create the Vestry
+  a room
+
+  Hymn books, a kettle, and a tall desk with the family book on it. The church is south.
+
+create the kettle
+  a thing, singular, scenery
+  in the Vestry
+
+  Just boiled. It usually is.
+
+create the family book
+  a thing, singular, scenery, the-family-record
+  in the Vestry
+  states: closed-mouthed, telling
+
+  on the player examining
+    phrase family-book-page
+  end on
+
+  on the player taking
+    refuse family-book-stays
+  end on
+
+create the Hill Path
+  a room
+  up to Granny Fetu's Veranda
+
+  Red earth steps, slippery after the rain. The green is below, and there is a small house above with a very large view.
+
+create Granny Fetu's Veranda
+  a room
+
+  A narrow veranda with a chair, a telephone and a pair of field glasses. The whole lagoon lies below it, and so does everybody's business. The path goes down.
+
+  phrase detail while Granny Fetu is here:
+    Granny Fetu is in the chair, with one eye on you and one on the wharf.
+
+create the field glasses
+  a thing, plural of field glass, scenery
+  in the Granny Fetu's Veranda
+
+  Strong enough to read a newspaper on the wharf.
+
+define phrases en-US
+  receipt-lines:
+    Three entries, all paid for by MR STERLING, all collected yesterday. "Roofing iron, 20 sheets, for Captain Vili. Outboard motor, for T. at the station. One bottle best ink, for self."
+  sterling-in-the-way:
+    Mr Sterling moves his chair a friendly few inches, and is now in front of the bedroom door. "Private papers," he says. "Dull ones."
+  folder-look:
+    A leather folder stamped STERLING COASTAL. It is made to hold three papers, one for each beach.
+  family-book-page:
+    Births, marriages, and who looks after what. "Turtle Beach: the Hopoate family, all branches together. Canoe Beach: the family of the canoe-builders, all together. Breadfruit Beach: the family of Fetu, all together." In red, at the foot: "No one name is enough." Beside the old lady's own entry there is no signature, only a little star.
+  family-book-stays:
+    The Deacon puts one finger on the cover. "It lives here," he says. "Read what you like. Bring your papers to it."

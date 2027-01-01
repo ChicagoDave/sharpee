@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "1f14qxit",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "kn0nnwvo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "101nglvg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "363r5zwj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2oq6b82c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2p7eb324",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bertram about receipts",
+      "id": "1ibj4ffo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bertram about red card",
+      "id": "47b91pac",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show receipts to bertram",
+      "id": "52m821dj",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1dqnn83f",
+  "ordinal": 2,
+  "parent": "2culwtv2"
+}

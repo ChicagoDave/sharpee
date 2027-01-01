@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "command": "ask curtis about football",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "have to be the one to let me off"
+        ]
+      },
+      "command": "ask curtis about shireen",
+      "id": "2noerpcx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He nods when he sees you."
+        ]
+      },
+      "command": "examine curtis",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine mixer",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "13poufvn",
+  "ordinal": 0,
+  "parent": "1d4iyrf5"
+}

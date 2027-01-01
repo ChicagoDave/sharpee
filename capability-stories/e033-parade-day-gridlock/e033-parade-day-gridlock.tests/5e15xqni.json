@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "command": "get off bicycle",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one kind word"
+        ]
+      },
+      "command": "talk to dunne",
+      "id": "2g1lud1t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't feel it"
+        ]
+      },
+      "command": "ask dunne about bus",
+      "id": "1y79amhr",
+      "type": "turn"
+    }
+  ],
+  "id": "5e15xqni",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

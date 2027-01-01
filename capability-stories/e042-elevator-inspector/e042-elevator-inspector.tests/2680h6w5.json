@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "press 31",
+      "id": "pyrjtsd4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 4",
+      "id": "qvypyp0z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "warm air and soap"
+        ]
+      },
+      "command": "press 19",
+      "id": "387h08sh",
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "4xnhr5bz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "57ofhit3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x rail",
+      "id": "24c38ali",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2680h6w5",
+  "ordinal": 1,
+  "parent": "3kfpa0r0"
+}

@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "ask finch about coach",
+      "id": "osqz9h69",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "sz8zietn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only the hot water"
+        ]
+      },
+      "command": "north",
+      "id": "t8792wey",
+      "type": "turn"
+    }
+  ],
+  "id": "2g7dxdwl",
+  "ordinal": 1,
+  "parent": "3i86qv1b"
+}

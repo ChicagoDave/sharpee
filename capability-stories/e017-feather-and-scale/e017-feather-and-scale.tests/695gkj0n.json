@@ -1,0 +1,50 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "waiting to see if anyone will tell him to go on"
+        ]
+      },
+      "command": "ask ferryman about crossing",
+      "id": "41rce58j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You had a question of your own"
+        ],
+        "states": [
+          "the ferryman is waiting"
+        ]
+      },
+      "command": "ask ferryman about cats",
+      "id": "5dv1vss9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Go on with what?\""
+        ]
+      },
+      "command": "go on",
+      "id": "41j6ayga",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I do not take fares"
+        ]
+      },
+      "command": "give scarab to ferryman",
+      "id": "2is7vncq",
+      "type": "turn"
+    }
+  ],
+  "id": "695gkj0n",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

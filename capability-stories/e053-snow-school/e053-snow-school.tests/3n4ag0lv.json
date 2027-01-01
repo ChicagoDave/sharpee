@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "says Esther out of the dark"
+        ]
+      },
+      "command": "call esther",
+      "id": "2nzcm27w",
+      "type": "turn"
+    }
+  ],
+  "id": "3n4ag0lv",
+  "ordinal": 1,
+  "parent": "3iwx547y"
+}

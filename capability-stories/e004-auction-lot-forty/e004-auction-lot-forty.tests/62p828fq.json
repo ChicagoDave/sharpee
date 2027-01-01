@@ -1,0 +1,121 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "63pgq2fk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "sit",
+      "id": "3aowu5q6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "50e7af8b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "30w8q0gu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3k0gueaq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "pilmdmzq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "18qzumee",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ufumxf8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4dw5ojs2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2j180mdj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6clg5ceo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Four, the Major"
+        ]
+      },
+      "command": "bid",
+      "id": "1n9dchwa",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Six"
+        ]
+      },
+      "command": "bid",
+      "id": "21vkyxux",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have not got it",
+          "You feel in your purse, and count"
+        ]
+      },
+      "command": "bid",
+      "id": "2mzv7re8",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "35ato6pg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "you wanted it so much"
+        ]
+      },
+      "command": "wait",
+      "ending": "outbid-by-fenella",
+      "id": "debf5znr",
+      "type": "turn"
+    }
+  ],
+  "id": "62p828fq",
+  "ordinal": 2,
+  "parent": "1sh9xli2"
+}

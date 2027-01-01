@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the coal is gone"
+        ]
+      },
+      "command": "wait",
+      "ending": "fire-lost",
+      "id": "238wgmdv",
+      "type": "turn"
+    }
+  ],
+  "id": "1aafnxq3",
+  "ordinal": 1,
+  "parent": "55br0wxh"
+}

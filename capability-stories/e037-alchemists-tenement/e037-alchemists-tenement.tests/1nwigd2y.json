@@ -1,0 +1,138 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "44orzm6i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pins a notice to the board"
+        ],
+        "notContains": [
+          "Dropped"
+        ]
+      },
+      "command": "look",
+      "id": "1jvzku5f",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "TO ALL TENANTS"
+        ]
+      },
+      "command": "read notice",
+      "id": "3uir8fbg",
+      "type": "turn"
+    },
+    {
+      "command": "examine noticeboard",
+      "id": "3pxuwyvy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "26afo7t6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3s9m8hv2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5u5wuced",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1amjgaf4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1j79fcco",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "usqd9fd0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4bun63qt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine petition",
+      "id": "4t96utck",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1zsq03p6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3nti6jjz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2hbfpamv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1c3ghi7p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "365uow2s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1dpzx7uy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5l0b93dl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "6cjwguva",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1nwigd2y",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,187 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "33lsyfg2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "xyo9vyz2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "27a5o2jq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1zzxj5zw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "46anr4v2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "51kshi0a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5gvnbvg7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4hcgznoo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "68riu6u7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1m5ielm6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1688c70l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1ixli36w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bertram about clue",
+      "id": "3kbnvrfk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "pvdow0ta",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "47lgyz0a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "fkipto4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "45m7eu9j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "53lzpplu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "43pqljl5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4j2jhqnd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "66gyq3fb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "ic0aks6u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4fv6mxup",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3yqfmtgz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4lmsulq5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2ziut1g2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "35syxaea",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1sryo5rz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2wyovoh2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2bx8tn8o",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "25wfaizj",
+  "ordinal": 1,
+  "parent": "3r6t1j37"
+}

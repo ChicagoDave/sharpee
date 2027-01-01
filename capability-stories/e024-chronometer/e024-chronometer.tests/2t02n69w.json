@@ -1,0 +1,83 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "bent itself round the reef"
+        ]
+      },
+      "command": "north",
+      "id": "1g2twkuq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It comes from the southwest"
+        ]
+      },
+      "command": "northwest",
+      "id": "1kdaumts",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing out there",
+          "There is nothing out there to step onto."
+        ]
+      },
+      "command": "exit",
+      "id": "6aq8yxmh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tired"
+        ]
+      },
+      "command": "northeast",
+      "id": "17glvrwu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is the other kind"
+        ],
+        "states": [
+          "cutter.location = Lagoon"
+        ]
+      },
+      "command": "east",
+      "id": "1u8wvrtd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only still water"
+        ]
+      },
+      "command": "west",
+      "id": "649tdffj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She comes in at first light",
+          "Mr Halloran: 3"
+        ]
+      },
+      "command": "light blue light",
+      "ending": "ship-is-safe",
+      "id": "376a4kow",
+      "type": "turn"
+    }
+  ],
+  "id": "2t02n69w",
+  "ordinal": 0,
+  "parent": "3lukissu"
+}

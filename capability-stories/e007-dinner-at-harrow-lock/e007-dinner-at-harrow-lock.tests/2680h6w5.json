@@ -1,0 +1,127 @@
+{
+  "cards": [
+    {
+      "command": "hang chair card on board",
+      "id": "pyrjtsd4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "hang yard card on board",
+      "id": "qvypyp0z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "hang tray card on board",
+      "id": "4xnhr5bz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "hang pump card on board",
+      "id": "57ofhit3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "falls over at once"
+        ],
+        "states": [
+          "the passage board is jumbled"
+        ]
+      },
+      "command": "hang supper card on board",
+      "id": "bpzuvw2z",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "24c38ali",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take supper card",
+      "id": "g0f2szyv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take chair card",
+      "id": "3mybknhg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "hang supper card on board",
+      "id": "2xbggkpj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "k7iiqbcb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take yard card",
+      "id": "2lx8n3lu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tray card",
+      "id": "4kb3um3w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take pump card",
+      "id": "34al7uuw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "second peg"
+        ]
+      },
+      "command": "put pump card on second peg",
+      "id": "65f33n9t",
+      "type": "turn"
+    },
+    {
+      "command": "hang tray card on board",
+      "id": "5joogp33",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "hang yard card on board",
+      "id": "36l74zut",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He was not in it when it mattered"
+        ],
+        "states": [
+          "the passage board is settled"
+        ]
+      },
+      "command": "hang chair card on board",
+      "id": "mf452ebq",
+      "type": "turn"
+    }
+  ],
+  "id": "2680h6w5",
+  "ordinal": 1,
+  "parent": "2a2dwmul"
+}

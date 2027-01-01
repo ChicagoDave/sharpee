@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "command": "show accident book to royd",
+      "id": "5k00vxjq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask royd about the rail",
+      "id": "2lg4bbkg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give drawing to royd",
+      "id": "3essnf82",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask royd about his father",
+      "id": "47kgc285",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask royd about crale",
+      "id": "4sr5q3w7",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2kzpxnv9",
+  "ordinal": 3,
+  "parent": "2koigwwb"
+}

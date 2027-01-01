@@ -1,0 +1,71 @@
+{
+  "cards": [
+    {
+      "command": "out",
+      "id": "5seuvsvb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter ferry",
+      "id": "4mo8xpb9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What did you forget?"
+        ]
+      },
+      "command": "talk to sitre",
+      "id": "45uogsdt",
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "1yyy073w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to sitre",
+      "id": "5jz0eah9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ioexbac",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4t2hezly",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4hnigxu4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "52hdk1vy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine stair",
+      "id": "4x4zu6vt",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5cie7gff",
+  "ordinal": 2,
+  "parent": "13poufvn"
+}

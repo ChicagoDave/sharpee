@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "rows you back"
+        ],
+        "states": [
+          "the reed boat is moored"
+        ]
+      },
+      "command": "ask ferryman about crossing",
+      "id": "4gld6pbi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ferry Landing"
+        ]
+      },
+      "command": "out",
+      "id": "5rni7oti",
+      "type": "turn"
+    },
+    {
+      "command": "board boat",
+      "id": "2zjlx115",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He rows you over without a word"
+        ],
+        "states": [
+          "the reed boat is crossed"
+        ]
+      },
+      "command": "ask ferryman about crossing",
+      "id": "ld0ancwn",
+      "type": "turn"
+    }
+  ],
+  "id": "1zcwh8a8",
+  "ordinal": 1,
+  "parent": "216phe2y"
+}

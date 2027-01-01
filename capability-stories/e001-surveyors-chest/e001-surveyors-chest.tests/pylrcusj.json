@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "letter rack"
+        ]
+      },
+      "command": "e",
+      "id": "1sd23rnm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "SMITHY LANE"
+        ]
+      },
+      "command": "read postcard",
+      "id": "1x6dhh0s",
+      "type": "turn"
+    }
+  ],
+  "id": "pylrcusj",
+  "ordinal": 1,
+  "parent": "52u3upyo"
+}

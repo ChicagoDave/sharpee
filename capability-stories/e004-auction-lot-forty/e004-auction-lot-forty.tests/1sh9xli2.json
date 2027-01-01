@@ -1,0 +1,184 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "walks it six feet sideways"
+        ],
+        "states": [
+          "the wardrobe is shifted"
+        ]
+      },
+      "command": "give sandwich to alf",
+      "id": "2gqpp6fx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It could be anything"
+        ]
+      },
+      "command": "look under desk",
+      "id": "59c4reql",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look under chair",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "under the ladder-back chair"
+        ]
+      },
+      "command": "read notebook",
+      "id": "6dceogh0",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn on torch",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A HAND SHORT"
+        ]
+      },
+      "command": "read pattern book",
+      "id": "1zphbu3t",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's Josiah Wren"
+        ],
+        "states": [
+          "Mr Pym is satisfied"
+        ]
+      },
+      "command": "show notebook to pym",
+      "id": "3h3w2krk",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Josiah Wren made this desk"
+        ],
+        "states": [
+          "the plain desk is proven"
+        ]
+      },
+      "command": "look under desk",
+      "id": "5r7de323",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1sh9xli2",
+  "ordinal": 0,
+  "parent": "3xeqkuvz"
+}

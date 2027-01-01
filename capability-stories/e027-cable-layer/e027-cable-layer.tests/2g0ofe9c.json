@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "29lixsp0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It wants a hard brake"
+        ]
+      },
+      "command": "x sea",
+      "id": "331n99bc",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3yjljyi7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Three pairs of hands snatch the lever away"
+        ]
+      },
+      "command": "z",
+      "id": "40jdr13z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have the brake"
+        ]
+      },
+      "command": "z",
+      "id": "5cf9uh24",
+      "type": "turn"
+    }
+  ],
+  "id": "2g0ofe9c",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

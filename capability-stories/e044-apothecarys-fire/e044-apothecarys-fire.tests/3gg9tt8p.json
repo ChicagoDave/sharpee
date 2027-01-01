@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Wrong way about"
+        ]
+      },
+      "command": "pour tall bottle into flask",
+      "id": "5160myfn",
+      "type": "turn"
+    },
+    {
+      "command": "examine flask",
+      "id": "25mc3vaf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is a sink in the Scullery"
+        ]
+      },
+      "command": "empty flask",
+      "id": "286q15im",
+      "type": "turn"
+    }
+  ],
+  "id": "3gg9tt8p",
+  "ordinal": 1,
+  "parent": "4qzydy9c"
+}

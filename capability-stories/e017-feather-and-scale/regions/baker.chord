@@ -1,0 +1,169 @@
+## Hepu, the baker. He is waiting in the hall like everybody else. He will
+## not hear anything from a man with a rod of office in his hand, and he
+## will not forgive a man who has not said what he did.
+
+create Hepu aka baker
+  a person, proper, stubborn, honest, remorseful, wronged-by-ankhu
+  pronouns he
+  in the Hall of Waiting
+  mood resigned
+  temperament honor over desire
+  feels despises Ankhu
+  knows the-receipt, inferred, suspects
+  knows the-hatred, witnessed, certain
+  states, reversible: bitter, cold, listening, forgiving
+
+  He is a broad man gone narrow, with old flour in the creases of his hands. He is sitting very upright.
+
+  phrase detail while Hepu feels despises Ankhu:
+    He has not once looked you in the face.
+
+  phrase detail while the player has the rod of office:
+    He is looking at your rod, and not at you.
+
+  phrase detail while Hepu is listening:
+    He is waiting for you to finish, and you have not finished.
+
+  phrase detail while Hepu is forgiving:
+    He looks as though he has put down something heavy.
+
+  on the player asking, telling
+    phrase hepu-nothing-else
+  end on
+
+  on the player giving
+    refuse hepu-wants-nothing
+  end on
+
+  on the player talking
+    phrase hepu-rod when the player has the rod of office
+    phrase hepu-listens when hepu-is-open and Hepu is listening
+    phrase hepu-says-little when hepu-is-open and hepu-is-shut
+    phrase hepu-at-peace when hepu-is-open and Hepu is forgiving
+  end on
+
+define condition hepu-is-open: not the player has the rod of office
+define condition hepu-is-shut: Hepu is bitter or Hepu is cold
+
+define manner for Hepu
+  when Hepu is resigned:
+    beat "Hepu rubs at the flour in his palm. It does not come off."
+    beat "Hepu looks along the row of the dead, and back."
+end manner
+
+define topics for Hepu
+  about "receipt", "debt", "oven", "bakery", "bread", "trough":
+    phrase hepu-on-the-debt
+  about "hatred", "hate", "himself", "waiting":
+    phrase hepu-on-hatred
+  about the rod of office:
+    phrase hepu-rod
+end topics
+
+define trait wronged-by-ankhu
+  on the player flattering
+    refuse when the player has the rod of office: hepu-rod
+    refuse when Hepu is forgiving: hepu-at-peace
+    change Hepu to cold
+    phrase hepu-flattered
+  end on
+
+  on the player threatening
+    refuse when Hepu is forgiving: hepu-at-peace
+    change Hepu to cold
+    phrase hepu-threatened
+  end on
+
+  on the player confessing
+    refuse when the player has the rod of office: hepu-rod
+    refuse when Hepu is forgiving: hepu-at-peace
+    change Hepu to listening
+    phrase hepu-hears-it
+  end on
+
+  on the player begging
+    refuse when the player has the rod of office: hepu-rod
+    refuse when Hepu is forgiving: hepu-at-peace
+    it must be listening: hepu-for-what
+    change Hepu to forgiving
+    change feeling toward Ankhu to neutral
+    lower the heart's burden by 1
+    move the loaf to the player
+    phrase hepu-forgives
+    phrase heart-lighter
+  end on
+end trait
+
+define action flattering
+  grammar
+    flatter or praise or compliment the person
+  the person must be visible
+  otherwise refuse no-use-here
+
+define action threatening
+  grammar
+    threaten or bully or menace the person
+  the person must be visible
+  otherwise refuse no-use-here
+
+define action confessing
+  grammar
+    confess to the person
+    confess
+    admit fault to the person
+    tell the person [the] truth
+  the person must be visible
+  refuse without person: confess-to-whom
+  otherwise refuse no-use-here
+
+define action begging
+  grammar
+    ask the person for forgiveness or pardon
+    beg the person for forgiveness or pardon
+    beg forgiveness or pardon from or of the person
+    apologize or apologise to the person
+    say sorry to the person
+  the person must be visible
+  otherwise refuse no-use-here
+
+create the loaf aka bread, loaf of bread
+  a thing, singular of loaves, edible
+
+  A round flat loaf, still warm. You have no idea how he did it, in here, out of nothing.
+
+  on the player eating
+    refuse loaf-not-yours
+  end on
+
+define phrases en-US
+  hepu-nothing-else:
+    Hepu shrugs. "I have been sitting here a long time," he says. "I have stopped having opinions."
+  hepu-rod:
+    Hepu looks at the rod of office, and his face shuts. "Collector," he says. That is all he says. It is the voice people use to a rod.
+  hepu-listens:
+    "Well?" says Hepu. "You have said what you did. Is that the end of it?"
+  hepu-says-little:
+    "I know you," says Hepu. "I am waiting to see whether you do."
+  hepu-at-peace:
+    "It's done," says Hepu. "Go on. You have a heart to deliver."
+  hepu-on-the-debt:
+    "I paid it," says Hepu. "I always thought that there was a receipt. I used to lie awake picturing it." He looks at his hands. "You would know better than I would."
+  hepu-on-hatred:
+    "I was never good at it," says Hepu. "I am a baker. But you have to do something, sitting here, and I have been hating you. I will not get past the scale with it either. It weighs like wet dough."
+  hepu-flattered:
+    You tell him that his was the best bread in the district. "It was," says Hepu. "You taxed it." He turns his shoulder to you.
+  hepu-threatened:
+    "With what?" says Hepu. He seems really to want to know. When you can't think of anything, he turns away.
+  hepu-hears-it:
+    You say it to the floor first and then, because that is no good, to him. The debt was paid. You found the receipt a year too late, and you put it back behind the shelf. Hepu does not say anything for a while. "So there was one," he says. He sounds almost pleased. "Well. I am listening."
+  hepu-for-what:
+    "Forgive you for what?" says Hepu. He is not being cruel. He wants to hear you say it.
+  hepu-forgives:
+    You ask him. You find that you do not have a form of words for it, and you ask him anyway.{br}
+    "I am so tired of it," says Hepu, and it takes you a moment to see that he means the hating and not you. "Yes. All right. Yes." He puts his hand inside his shawl and takes out a loaf. "I had been keeping this for somebody I liked," he says. "Take it. There is one down the way who has been hungry longer than I was."
+  no-use-here:
+    That will get you nowhere.
+  confess-to-whom:
+    You will have to say it to somebody.
+  loaf-not-yours:
+    You are dead, and you are not hungry. You used to eat other people's bread quite often without being hungry. You put it away again.

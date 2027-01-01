@@ -1,0 +1,146 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It was our whole reason."
+        ]
+      },
+      "command": "wait",
+      "id": "222tljcb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He couldn't go to the shops without leaving a note."
+        ],
+        "states": [
+          "Wen is softened"
+        ]
+      },
+      "command": "wait",
+      "id": "3iok7rs8",
+      "type": "turn"
+    },
+    {
+      "command": "ask wen about the brake",
+      "id": "62ngi4xn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She knows the ink"
+        ],
+        "states": [
+          "Wen is has-read"
+        ]
+      },
+      "command": "give letter to wen",
+      "id": "1ja0pnwk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "everybody wakes up"
+        ]
+      },
+      "command": "ask wen about the brake",
+      "id": "3v1q6ci5",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3j6babl5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one finger after another"
+        ],
+        "states": [
+          "Wen is let-go"
+        ]
+      },
+      "command": "wait",
+      "id": "3e4u9mys",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It's only a handle"
+        ]
+      },
+      "command": "ask wen about the brake",
+      "id": "66jzukwn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He sat with him?"
+        ]
+      },
+      "command": "ask wen about osei",
+      "id": "4aighpg2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I heard a lever go over"
+        ]
+      },
+      "command": "ask wen about nell",
+      "id": "3ulda4n8",
+      "type": "turn"
+    },
+    {
+      "command": "ask wen about duty",
+      "id": "33fm47vi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask wen about herself",
+      "id": "1m69l9eo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask wen about lio",
+      "id": "ynv60m7s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Her hands are in her lap, open."
+        ]
+      },
+      "command": "x wen",
+      "id": "28lnk42y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They searched us."
+        ]
+      },
+      "command": "give cutting to wen",
+      "id": "3q7vul54",
+      "type": "turn"
+    }
+  ],
+  "id": "1kqtko55",
+  "ordinal": 0,
+  "parent": "kn8p6102"
+}

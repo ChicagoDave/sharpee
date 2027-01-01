@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "4z1wptzq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Sehetep is promised"
+        ]
+      },
+      "command": "yes",
+      "id": "4g8z26ya",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4yp4kt7d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "An apology might turn it back"
+        ]
+      },
+      "command": "insult sehetep",
+      "id": "3kz6eztg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "looking at somebody else"
+        ]
+      },
+      "command": "ask sehetep about the number",
+      "id": "buiyalu5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "then nods"
+        ]
+      },
+      "command": "apologize to sehetep",
+      "id": "3i1hmszv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I will not hear a priest called a liar"
+        ]
+      },
+      "command": "ask sehetep about the number",
+      "id": "13rlbls7",
+      "type": "turn"
+    }
+  ],
+  "id": "2qoozzjf",
+  "ordinal": 1,
+  "parent": "156rjkzy"
+}

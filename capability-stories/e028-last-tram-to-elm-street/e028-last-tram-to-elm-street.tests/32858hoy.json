@@ -1,0 +1,149 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "fills a mug"
+        ]
+      },
+      "command": "put coin in honesty box",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "command": "take mug",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The black border"
+        ]
+      },
+      "command": "give handbill to rosalind",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take iron",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "plush seats"
+        ]
+      },
+      "command": "board nine",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Wilf snores"
+        ]
+      },
+      "command": "talk to wilf",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not the terminus"
+        ]
+      },
+      "command": "pull cord",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I live here"
+        ]
+      },
+      "command": "talk to wilf",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "inside the steam"
+        ]
+      },
+      "command": "give coffee to wilf",
+      "id": "5k45b8jh",
+      "type": "turn"
+    }
+  ],
+  "id": "32858hoy",
+  "ordinal": 0,
+  "parent": "44h71ro4"
+}

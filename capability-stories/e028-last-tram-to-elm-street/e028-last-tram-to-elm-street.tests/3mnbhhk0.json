@@ -1,0 +1,50 @@
+{
+  "cards": [
+    {
+      "command": "look",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Every line in the city"
+        ],
+        "states": [
+          "player.location = guildhall-square"
+        ]
+      },
+      "command": "out",
+      "id": "3zx3v6hv",
+      "type": "turn"
+    }
+  ],
+  "id": "3mnbhhk0",
+  "ordinal": 0,
+  "parent": "oef2vupt"
+}

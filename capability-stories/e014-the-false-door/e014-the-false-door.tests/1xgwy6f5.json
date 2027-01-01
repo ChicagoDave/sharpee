@@ -1,0 +1,101 @@
+{
+  "cards": [
+    {
+      "command": "take off skin",
+      "id": "4xbrhzy6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns his face to the wall"
+        ]
+      },
+      "command": "ask stranger about names",
+      "id": "12ocqz8p",
+      "type": "turn"
+    },
+    {
+      "command": "talk to stranger",
+      "id": "23kcrjcm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask stranger about himself",
+      "id": "3hd91jot",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "khenu",
+      "id": "3gpps3dd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say iru",
+      "id": "3ootg4hg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2kmtw27e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine bowls",
+      "id": "1gkifbwl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1k3zqabi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "wbck2dcf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2o1g3xe4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3big93es",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "40wona9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wake hor",
+      "id": "5g7umjj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell hor about the man",
+      "ending": "door-is-mortared",
+      "id": "393ux3s0",
+      "type": "turn"
+    }
+  ],
+  "id": "1xgwy6f5",
+  "ordinal": 1,
+  "parent": "517i7mxp"
+}

@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "right aft in the lazarette"
+        ]
+      },
+      "command": "ask hal about the bow",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "too much weight forward"
+        ]
+      },
+      "command": "x tiller",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "puts her heavy nose into a sea"
+        ]
+      },
+      "command": "come about",
+      "id": "597e8w18",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the world goes"
+        ]
+      },
+      "command": "north",
+      "id": "2yqs05pl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "School Yard"
+        ]
+      },
+      "command": "north",
+      "id": "4lu3fjlo",
+      "type": "turn"
+    }
+  ],
+  "id": "3mqutzyv",
+  "ordinal": 1,
+  "parent": "26uv1y8h"
+}

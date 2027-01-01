@@ -1,0 +1,14 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It is a quarter to eleven"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    }
+  ],
+  "id": "3ri129n3"
+}

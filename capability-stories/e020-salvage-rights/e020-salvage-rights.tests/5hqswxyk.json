@@ -1,0 +1,126 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "Kesh is doubting"
+        ]
+      },
+      "command": "show payroll to kesh",
+      "id": "49nt1msp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ask Boz about a share"
+        ]
+      },
+      "command": "offer kesh a share",
+      "id": "2csnm1ye",
+      "type": "turn"
+    },
+    {
+      "command": "read placard",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter tender",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Boz is settled"
+        ]
+      },
+      "command": "show slip to boz",
+      "id": "4ryevgj3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Boz is agreed"
+        ]
+      },
+      "command": "ask boz about share",
+      "id": "4ktg8wkq",
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I've resigned"
+        ],
+        "states": [
+          "Kesh is resigned"
+        ]
+      },
+      "command": "offer kesh a share",
+      "id": "248ya9xn",
+      "type": "turn"
+    }
+  ],
+  "id": "5hqswxyk",
+  "ordinal": 0,
+  "parent": "3xeqkuvz"
+}

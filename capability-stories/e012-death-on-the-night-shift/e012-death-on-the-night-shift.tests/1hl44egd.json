@@ -1,0 +1,70 @@
+{
+  "cards": [
+    {
+      "command": "ask benny about the thump",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask benny about the sacks",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That'll be it"
+        ]
+      },
+      "command": "tell benny about wednesday",
+      "id": "4no60sws",
+      "type": "turn"
+    },
+    {
+      "command": "ask benny about the smell",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show mug to benny",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tuesday"
+        ]
+      },
+      "command": "show bun to benny",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The thump was tonight"
+        ],
+        "states": [
+          "Old Benny is sorted"
+        ]
+      },
+      "command": "show caraway tin to benny",
+      "id": "1z9sryhs",
+      "type": "turn"
+    },
+    {
+      "command": "ask benny about the thump",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1hl44egd",
+  "ordinal": 0,
+  "parent": "4af13lva"
+}

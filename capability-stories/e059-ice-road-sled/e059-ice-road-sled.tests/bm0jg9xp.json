@@ -1,0 +1,143 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "talking to one of them"
+        ]
+      },
+      "command": "west",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They always want to hear about the ice"
+        ]
+      },
+      "command": "talk to keeper",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She could ask Tallow"
+        ]
+      },
+      "command": "ask keeper about the team",
+      "id": "42m5oesm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He stops there"
+        ]
+      },
+      "command": "ask keeper about the ice",
+      "id": "11baxt76",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "High, like a glass"
+        ]
+      },
+      "command": "tell me more",
+      "id": "4svnh2ng",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "now you sit down when you hear it"
+        ]
+      },
+      "command": "go on",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "until you have to move your feet"
+        ]
+      },
+      "command": "pat brindle",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "once, and then is somewhere else"
+        ]
+      },
+      "command": "touch smoke",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take goggles",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's manners"
+        ],
+        "states": [
+          "the sled is harnessed"
+        ]
+      },
+      "command": "ask tallow about the sled",
+      "id": "51j4ggdl",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Sledge Shed",
+          "Uluk"
+        ]
+      },
+      "command": "east",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the sled is harnessed"
+        ]
+      },
+      "command": "wait",
+      "id": "16h2jxda",
+      "type": "turn"
+    }
+  ],
+  "id": "bm0jg9xp",
+  "ordinal": 0,
+  "parent": "20hzwzyq"
+}

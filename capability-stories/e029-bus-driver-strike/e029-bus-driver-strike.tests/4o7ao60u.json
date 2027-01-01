@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "close doors",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ding-ding"
+        ]
+      },
+      "command": "north",
+      "id": "65fxsutn",
+      "type": "turn"
+    }
+  ],
+  "id": "4o7ao60u",
+  "ordinal": 0,
+  "parent": "66szsf6l"
+}

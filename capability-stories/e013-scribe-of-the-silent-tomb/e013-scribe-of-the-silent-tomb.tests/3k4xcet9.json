@@ -1,0 +1,149 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "lower the slab"
+        ],
+        "states": [
+          "Huy is named"
+        ]
+      },
+      "command": "accuse huy",
+      "id": "1saecwh1",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read offering text",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Steep steps"
+        ]
+      },
+      "command": "down",
+      "id": "4hesmjyi",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "At the first door"
+        ]
+      },
+      "command": "read gate text",
+      "id": "th3x4alt",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Three rings"
+        ],
+        "states": [
+          "the grain sack is known"
+        ]
+      },
+      "command": "examine grain sack",
+      "id": "2phu0qae",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3k4xcet9",
+  "ordinal": 0,
+  "parent": "1sl83yo3"
+}

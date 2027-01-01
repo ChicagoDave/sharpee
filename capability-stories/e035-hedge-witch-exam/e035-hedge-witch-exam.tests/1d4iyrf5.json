@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "voice like somebody turning over in bed"
+        ],
+        "states": [
+          "Bram is greeted"
+        ]
+      },
+      "command": "greet bram",
+      "id": "5me086or",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You're good to tell me"
+        ]
+      },
+      "command": "tell bram about sukey",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They call it the Nag"
+        ]
+      },
+      "command": "ask bram about wind",
+      "id": "2qz58swt",
+      "type": "turn"
+    }
+  ],
+  "id": "1d4iyrf5",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

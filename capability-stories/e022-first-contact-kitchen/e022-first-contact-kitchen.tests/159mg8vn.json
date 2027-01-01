@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "But you were, once, all of you"
+        ]
+      },
+      "command": "no",
+      "id": "4qbox0b3",
+      "type": "turn"
+    }
+  ],
+  "id": "159mg8vn",
+  "ordinal": 2,
+  "parent": "2xkvwioy"
+}

@@ -1,0 +1,159 @@
+{
+  "cards": [
+    {
+      "command": "aft",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take mallet",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take hose",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Water Tier"
+        ]
+      },
+      "command": "aft",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It thuds"
+        ]
+      },
+      "command": "strike anchor cask",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It rings",
+          "It rings, a long hollow note"
+        ]
+      },
+      "command": "strike crown cask",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It rings"
+        ]
+      },
+      "command": "strike star cask",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It thuds"
+        ]
+      },
+      "command": "strike hand cask",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It rings"
+        ]
+      },
+      "command": "strike thistle cask",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It rings"
+        ]
+      },
+      "command": "strike moon cask",
+      "id": "5k45b8jh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It thuds"
+        ]
+      },
+      "command": "strike rose cask",
+      "id": "5x7k58ff",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It rings"
+        ],
+        "states": [
+          "the bell cask is chalked"
+        ]
+      },
+      "command": "strike bell cask",
+      "id": "2loegx55",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a church candle"
+        ]
+      },
+      "command": "take wax",
+      "id": "4wwtynzv",
+      "type": "turn"
+    }
+  ],
+  "id": "2tjtw9vr",
+  "ordinal": 0,
+  "parent": "2g3sowa3"
+}

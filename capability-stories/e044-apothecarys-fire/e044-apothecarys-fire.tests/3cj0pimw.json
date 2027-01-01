@@ -1,0 +1,48 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "biscuit tin"
+        ],
+        "states": [
+          "Mr Quarles is ashamed"
+        ]
+      },
+      "command": "show certificate to quarles",
+      "id": "5995dfcn",
+      "type": "turn"
+    },
+    {
+      "command": "drop certificate",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The labels. I know."
+        ]
+      },
+      "command": "west",
+      "id": "39ynvule",
+      "type": "turn"
+    }
+  ],
+  "id": "3cj0pimw",
+  "ordinal": 0,
+  "parent": "44h71ro4"
+}

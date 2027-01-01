@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "command": "put limpets in pot",
+      "id": "1i2b5dlm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It wants to go into the pot first"
+        ]
+      },
+      "command": "cook limpets",
+      "id": "2u9e313j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "by tomorrow it would stink"
+        ],
+        "states": [
+          "the hard cakes is wanted"
+        ]
+      },
+      "command": "cook pot",
+      "id": "3npqxiy1",
+      "type": "turn"
+    },
+    {
+      "command": "take limpets",
+      "id": "5pd4ewaq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing in it to cook"
+        ]
+      },
+      "command": "cook pot",
+      "id": "3b5acr2s",
+      "type": "turn"
+    },
+    {
+      "command": "tip out pot",
+      "id": "5p14ti1x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "burning well"
+        ]
+      },
+      "command": "light hearth",
+      "id": "2gkig2jg",
+      "type": "turn"
+    }
+  ],
+  "id": "12ci9vwq",
+  "ordinal": 2,
+  "parent": "5822e9pc"
+}

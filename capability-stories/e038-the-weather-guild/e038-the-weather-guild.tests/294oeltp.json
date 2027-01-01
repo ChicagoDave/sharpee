@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "bowl is empty"
+        ]
+      },
+      "command": "light beacon",
+      "id": "4lkylg3j",
+      "type": "turn"
+    },
+    {
+      "command": "drop lantern",
+      "id": "fsmzlk02",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "need a light in your hand"
+        ]
+      },
+      "command": "down",
+      "id": "398m5y5l",
+      "type": "turn"
+    },
+    {
+      "command": "take lantern",
+      "id": "1pddx9lm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lamp Stair"
+        ]
+      },
+      "command": "down",
+      "id": "1y5y8i0x",
+      "type": "turn"
+    }
+  ],
+  "id": "294oeltp",
+  "ordinal": 1,
+  "parent": "2a2dwmul"
+}

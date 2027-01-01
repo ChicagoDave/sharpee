@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "black water"
+        ]
+      },
+      "command": "south",
+      "id": "3xc0rpr8",
+      "type": "turn"
+    }
+  ],
+  "id": "2y2bohk3",
+  "ordinal": 1,
+  "parent": "1qb4frgc"
+}

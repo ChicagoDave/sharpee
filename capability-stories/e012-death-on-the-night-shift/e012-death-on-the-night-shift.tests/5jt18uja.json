@@ -1,0 +1,121 @@
+{
+  "cards": [
+    {
+      "command": "accuse benny",
+      "id": "5jopszzu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "38k77s9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1zhhlbe7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "48gw6lro",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "58dhfikm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4yvfeudo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "20lsns5k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "40x242uh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5ws1y4fj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ziabhxs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2r06mazo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4avuotax",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "draw rye",
+      "id": "2xk6e29m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "7nxm3s6k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2cs65g99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5t9alf9k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put rye in van",
+      "id": "6auv6z2u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "29r65fee",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "start van",
+      "ending": "wrong-man",
+      "id": "3x528u92",
+      "type": "turn"
+    }
+  ],
+  "id": "5jt18uja",
+  "ordinal": 1,
+  "parent": "vtx9p81b"
+}

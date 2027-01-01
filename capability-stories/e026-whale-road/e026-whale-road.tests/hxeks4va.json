@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I see that"
+        ]
+      },
+      "command": "no",
+      "id": "tya8yqv3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I was like you"
+        ]
+      },
+      "command": "wait",
+      "id": "4dqam033",
+      "type": "turn"
+    }
+  ],
+  "id": "hxeks4va",
+  "ordinal": 1,
+  "parent": "4ovlhb1h"
+}

@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "take orders from the kitchen"
+        ],
+        "states": [
+          "Hobart is wary"
+        ]
+      },
+      "command": "tell hobart to eat broth",
+      "id": "57fnl4qw",
+      "type": "turn"
+    }
+  ],
+  "id": "5q7w0vor",
+  "ordinal": 1,
+  "parent": "1d4iyrf5"
+}

@@ -1,0 +1,104 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "That's once",
+          "A quad bike roars up out of nowhere."
+        ],
+        "states": [
+          "the yard gate is closed"
+        ]
+      },
+      "command": "east",
+      "id": "4uxaxgr9",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "zwuhxcko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open yard gate",
+      "id": "1danx22g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's twice"
+        ],
+        "states": [
+          "Tam is barring"
+        ]
+      },
+      "command": "east",
+      "id": "46lod5db",
+      "type": "turn"
+    },
+    {
+      "command": "talk to tam",
+      "id": "6chql69n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "yo9ikmtv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "reaches over"
+        ]
+      },
+      "command": "open yard gate",
+      "id": "396667vu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Once more"
+        ],
+        "states": [
+          "Tam is easy"
+        ]
+      },
+      "command": "sorry",
+      "id": "g1s00uqn",
+      "type": "turn"
+    },
+    {
+      "command": "open yard gate",
+      "id": "56ng94pm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1ngd99n2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tam does not shout"
+        ]
+      },
+      "command": "east",
+      "ending": "off-the-land",
+      "id": "57f3fy65",
+      "type": "turn"
+    }
+  ],
+  "id": "5yrnsc3h",
+  "ordinal": 1,
+  "parent": "uiu8iau3"
+}

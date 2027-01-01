@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Trim at dusk"
+        ],
+        "states": [
+          "the yellow card is understood"
+        ]
+      },
+      "command": "give trimmer to silas",
+      "id": "2ri5dhfo",
+      "type": "turn"
+    }
+  ],
+  "id": "eufw85k0",
+  "ordinal": 1,
+  "parent": "58e5j2de"
+}

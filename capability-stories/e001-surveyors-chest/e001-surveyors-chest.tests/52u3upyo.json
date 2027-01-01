@@ -1,0 +1,66 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "it's not in the village"
+        ]
+      },
+      "command": "ask orrin about chest",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He is caulking the seams",
+          "He is caulking the seams of a boat with nothing under it."
+        ]
+      },
+      "command": "x orrin",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What would I do with that?"
+        ]
+      },
+      "command": "give compass to orrin",
+      "id": "284xgbgn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She's not a bench",
+          "\"She's not a bench,\" says Orrin."
+        ]
+      },
+      "command": "enter boat",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the birdsong stops",
+          "Below the old waterline the birdsong stops."
+        ]
+      },
+      "command": "down",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    }
+  ],
+  "id": "52u3upyo",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

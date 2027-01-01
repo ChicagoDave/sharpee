@@ -1,0 +1,36 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "We go on"
+        ],
+        "states": [
+          "the factor is persuaded"
+        ]
+      },
+      "command": "thank factor",
+      "id": "5y8c6a78",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You need the digging tools"
+        ]
+      },
+      "command": "dig northern sand",
+      "id": "1fhorg4z",
+      "type": "turn"
+    },
+    {
+      "command": "take tools",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "58e5j2de",
+  "ordinal": 0,
+  "parent": "bhmn6z4f"
+}

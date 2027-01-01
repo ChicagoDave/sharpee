@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Spell my name properly"
+        ],
+        "states": [
+          "Mother Okoro is stiff"
+        ]
+      },
+      "command": "yes",
+      "id": "5lrqa5er",
+      "type": "turn"
+    }
+  ],
+  "id": "4e16444j",
+  "ordinal": 1,
+  "parent": "52u3upyo"
+}

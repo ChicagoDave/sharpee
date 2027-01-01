@@ -1,0 +1,464 @@
+## What belongs to the hunt stays with the hunter. Silas would take anything
+## that was put into his hands, and then forget that he had it.
+
+define trait hunters-own
+  on the player giving
+    refuse not-for-me
+  end on
+end trait
+
+## The rhyme cards. A card may be pinned only when its reader has learned
+## what it is talking about, and only under the frame it belongs to.
+
+define trait rhyme
+  data
+    portrait: entity
+  states: puzzling, understood, pinned
+
+  on the player taking
+    refuse when it is pinned: card-stays-pinned
+  end on
+
+  on the player pinning
+    refuse when it is pinned: card-stays-pinned
+    it must be understood: only-a-guess
+    the frame must be its portrait: clip-gapes
+    change it to pinned
+    move it to the Portrait Passage
+    phrase clip-closes with card = it
+  end on
+end trait
+
+define condition loose-rhyme: it is a rhyme and it is not pinned
+
+define action pinning
+  grammar
+    pin the card under the frame
+    pin the card to the frame
+    pin the card on the frame
+    clip the card under the frame
+    clip the card to the frame
+    put the card under the frame
+  the card must be held
+  the frame must be reachable
+  otherwise refuse only-rhymes-pin
+
+create the white card aka card, white rhyme
+  a thing, singular, hunters-own, rhyme with portrait the shell frame
+  in the envelope
+  score found worth 5
+  score placed worth 10
+
+  White, in Ida's upright hand:{br}
+  "I know the dark behind each door.{br}
+  I hide because, one day before,{br}
+  I hid, and no one came to look.{br}
+  Say who I am, and shut the book."
+
+  on every turn while the player has the white card
+    award found
+  end on
+
+  after the player pinning
+    award placed
+  end after
+
+create the red card aka card, red rhyme
+  a thing, singular, hunters-own, rhyme with portrait the oak frame
+  in the cabin trunk
+  score found worth 5
+  score placed worth 10
+
+  Red, with a thumbprint of hair oil on it:{br}
+  "He'll tell you of the cups he won.{br}
+  He'll never tell the good he's done.{br}
+  If you should catch him being kind,{br}
+  Say nothing much, and he won't mind."
+
+  on every turn while the player has the red card
+    award found
+  end on
+
+  after the player pinning
+    award placed
+  end after
+
+create the green card aka card, green rhyme
+  a thing, singular, hunters-own, rhyme with portrait the black frame
+  score found worth 5
+  score placed worth 10
+
+  Green, soft from a waistcoat pocket:{br}
+  "She keeps the rules, she keeps the keys,{br}
+  She keeps a place, if you count, please,{br}
+  For one who's late, and will be late,{br}
+  And folds a boat beside his plate."
+
+  on every turn while the player has the green card
+    award found
+  end on
+
+  after the player pinning
+    award placed
+  end after
+
+create the yellow card aka card, yellow rhyme
+  a thing, singular, hunters-own, rhyme with portrait the brass frame
+  score found worth 5
+  score placed worth 10
+
+  Yellow, and smelling faintly of nutmeg:{br}
+  "He sleeps all day. Well, let him sleep.{br}
+  He had a watch or two to keep.{br}
+  A thousand ships came safely in{br}
+  And never knew it was for him."
+
+  on every turn while the player has the yellow card
+    award found
+  end on
+
+  after the player pinning
+    award placed
+  end after
+
+create the grey card aka card, gray card, grey rhyme
+  a thing, singular, hunters-own, rhyme with portrait the looking-glass
+  in the hatbox
+  score found worth 5
+  score placed worth 10
+
+  Grey, and the ink is shaky:{br}
+  "She told me to my face I'd cheated.{br}
+  I had. I sulked. She was not seated{br}
+  Near me again for fifteen years.{br}
+  The fault was mine. I hope she hears."
+
+  on every turn while the player has the grey card
+    award found
+  end on
+
+  after the player pinning
+    award placed
+  end after
+
+## The frames.
+
+create the oak frame aka Bertram photograph, oak
+  a thing, singular, scenery
+  in the Portrait Passage
+
+  Bertram at some regatta, holding a cup up to the light. If you look closely,
+  the name on the cup is somebody else's.
+
+create the black frame aka Pell photograph, black
+  a thing, singular, scenery
+  in the Portrait Passage
+
+  Mrs Pell at the kitchen door in a clean apron, not smiling, because nobody had
+  told her to.
+
+create the shell frame aka Lottie photograph, shell
+  a thing, singular, scenery
+  in the Portrait Passage
+
+  Cockles and limpets round a photograph of an empty room. It takes you a
+  moment to find the boot sticking out from under the sofa. That is Lottie.
+
+create the brass frame aka Silas photograph, brass
+  a thing, singular, scenery
+  in the Portrait Passage
+
+  Great-Uncle Silas asleep in a deckchair with a newspaper over his face.
+
+create the looking-glass aka mirror, little mirror, looking glass, fifth frame
+  a thing, singular of looking-glasses, scenery
+  in the Portrait Passage
+
+  A small square mirror in a plain frame, hung in the row like all the others.
+  You look tired, and rather like her.
+
+  phrase detail during finishing:
+    There is a clip under this one too, and nothing in it.
+
+  after the player examining
+    second time
+      phrase glass-second
+    third time
+      phrase glass-third
+  end after
+
+create the brass clips aka clips, clip, frames
+  a thing, plural, scenery
+  in the Portrait Passage
+
+  One under each frame. PIN a card UNDER a frame, Ida's rules said, and only
+  when you know.
+
+## The envelope.
+
+create the envelope
+  a container, singular, hunters-own, openable, starts closed
+
+  Heavy cream paper, addressed to MISS W. ASHBY, WHO WILL BE LATE.
+
+  after the player opening
+    phrase envelope-opens
+    change the story to hunting when gathered
+  end after
+
+create the letter aka rules of the game, Ida's letter
+  a thing, singular, hunters-own
+  in the envelope
+
+  "Win. Five cards, five frames, upstairs. Each card is one of us. PIN it
+  UNDER the right frame. I will not have guessing: my clips do not close for
+  guessers. Go and find out who these people ARE. One card is with you. The
+  others are with whoever is least likely to mention it. If you are stuck, ring
+  the gong. I."
+
+## The gong.
+
+create the bronze gong aka gong
+  a thing, singular, scenery, ringable
+  in the Hall
+  states: waiting, answered
+  counter strokes
+
+  A dinner gong from somewhere hot, wider than a cartwheel, with a padded
+  stick on a hook.
+
+  when hush expires
+    phrase gong-wrong when the bronze gong is waiting and not rung-truly
+    phrase gong-right when rung-truly
+    move Mrs Pell here when rung-truly
+    move the yellow card to the player when rung-truly
+    change the white door to unlocked when rung-truly
+    change the bronze gong to answered when rung-truly
+    set the gong's strokes to 0
+  end when
+
+define condition rung-truly: the gong's strokes is 4 and the bronze gong is waiting
+
+define timer hush for the bronze gong
+end timer
+
+define trait ringable
+  on the player ringing, attacking
+    raise the gong's strokes by 1
+    restart the gong's hush
+    phrase stroke-one when the gong's strokes is 1
+    phrase stroke-two when the gong's strokes is 2
+    phrase stroke-three when the gong's strokes is 3
+    phrase stroke-four when the gong's strokes is 4
+    phrase stroke-more when the gong's strokes is more than 4
+  end on
+end trait
+
+define action ringing
+  grammar
+    ring or sound or beat the target
+    ring or sound or beat the target once
+  the target must be reachable
+  otherwise refuse does-not-ring
+
+create the notice aka gong notice
+  a thing, singular, scenery
+  in the Hall
+
+  "TO BE RUNG once for each country I LIVED in. Lived, mind. One ring at a
+  time, then stop and let the poor woman count. I.A."
+
+create the scrapbook
+  a thing, singular, hunters-own
+  in the Library
+
+  Ida's scrapbook, fat with tickets. LISBON, 1888: a tram ticket and a pressed
+  fig leaf, "two years, and I never once wore a hat". BERGEN, 1893: "one winter,
+  mostly indoors". SMYRNA, 1896: "till the money went". DIEPPE, 1899: a hotel
+  bill for a fortnight. After Dieppe a page has been cut out, very neatly, and
+  the stub says only ASK MY BROTHER.
+
+## Bertram's medals, his trunk, and what is in it.
+
+create the house key
+  a thing, singular
+
+  A plain steel key on a loop of kitchen string.
+
+create the medal board aka board, medals, baize, baize board
+  a supporter, singular, scenery
+  in the Parlour
+
+  Ten medals on ribbons: MARRAM REGATTA, 1909; MARRAM REGATTA, 1910; and so on,
+  in rows. The smallest hangs in the bottom corner on the best ribbon of all.
+
+  on the player touching, pushing, pulling
+    refuse when Bertram is in the Parlour: wrist-slapped
+  end on
+
+create the little medal aka medal, smallest medal, key, small key, brass key, ribbon
+  a thing, singular, hunters-own
+  on the medal board
+
+  It is not a medal. It is a small brass key on a blue ribbon, hung among the
+  rest where anybody could see it and nobody would look.
+
+  on the player taking
+    refuse when Bertram is in the Parlour: wrist-slapped
+  end on
+
+create the cabin trunk aka trunk
+  a container, singular, scenery, openable, lockable with the little medal, starts locked
+  in the Bertram's Room
+
+  A brass-bound cabin trunk with a small brass lock. Someone has stuck a label on
+  it: NOTHING IN HERE.
+
+create the receipts aka receipt, bundle, doctor's receipts
+  a thing, plural, hunters-own
+  in the cabin trunk
+  states: folded, read, admitted
+
+  A bundle of receipts from Dr Hallam in the High Street. "To attendance upon Mr
+  S. Ashby, one quarter. Paid, B. Ashby." There are twenty-four of them. That is
+  six years, and nobody has ever said a word about it.
+
+  after the player examining
+    change the receipts to read when the receipts is folded
+    change the red card to understood when the red card is puzzling
+  end after
+
+## The Lookout board and the trimmer.
+
+create the loose board aka board, boards, floorboard, floor
+  a container, singular, scenery, openable, starts closed
+  in the Lookout
+  states: ordinary, pointed-out
+
+  Narrow boards, forty or so, all painted grey.
+
+  on the player opening
+    the loose board must be pointed-out: forty-boards
+  end on
+
+  phrase detail while the loose board is pointed-out:
+    The third from the window has no nails in it.
+
+create the wick trimmer aka trimmer, scissors, brass scissors
+  a thing, singular
+  in the loose board
+  score light-kept worth 5
+
+  Brass scissors with a little box on one blade, to catch the burnt wick. The
+  finger-holes are worn thin.
+
+  on the player showing to Great-Uncle Silas
+    refuse when Great-Uncle Silas is napping: silas-snores
+    the yellow card must be puzzling: silas-already-told
+    change the yellow card to understood
+    award light-kept
+    move the green card to the player
+    phrase silas-remembers
+  end on
+
+  on the player giving to Great-Uncle Silas
+    refuse when Great-Uncle Silas is napping: silas-snores
+    the yellow card must be puzzling: silas-already-told
+    change the yellow card to understood
+    award light-kept
+    move the green card to the player
+    phrase silas-remembers
+  end on
+
+## Everything written in this house can be read by looking at it, and a
+## snapshot is turned over to see the back.
+
+extend action examining
+  grammar
+    read the target
+
+extend action turning
+  grammar
+    turn over the target
+    turn the target over
+    flip the target
+
+## The snapshots and the hatbox.
+
+create the Lisbon snapshot aka snapshot, Lisbon photograph
+  a thing, singular, hunters-own
+  in the Dressing Room
+
+  Ida, bareheaded, on the step of a tram. She is posing. There is pencil writing
+  on the back.
+
+  on the player turning
+    phrase lisbon-back
+  end on
+
+create the pier snapshot aka snapshot, pier photograph
+  a thing, singular, hunters-own
+  in the Dressing Room
+
+  Ida on the pier with a bunch of keys held up like a fish she has caught. She is
+  posing. There is pencil writing on the back.
+
+  on the player turning
+    phrase pier-back
+  end on
+
+create the camel snapshot aka snapshot, camel photograph
+  a thing, singular, hunters-own
+  in the Dressing Room
+
+  Ida beside a camel. Both are posing. There is pencil writing on the back.
+
+  on the player turning
+    phrase camel-back
+  end on
+
+create the beach snapshot aka snapshot, beach photograph
+  a thing, singular, hunters-own
+  in the Box Room
+
+  A small girl on the sand in a wet bathing dress, laughing at whoever has the
+  camera. Across the sand at her feet lies the long shadow of a woman in an
+  enormous hat. There is pencil writing on the back.
+
+  on the player turning
+    phrase beach-back
+  end on
+
+create the hatbox aka box, label
+  a container, singular of hatboxes, openable, starts closed
+  on the dressing table
+
+  Striped pasteboard over steel, which is very like her. The lid is held by a
+  four-figure brass dial. The label says: THE SUMMER I WAS HAPPIEST.
+
+  on the player opening
+    the brass dial must be aligned: hatbox-holds
+  end on
+
+  after the player opening
+    phrase hatbox-opens
+    change the story to nearly-there when hunting
+  end after
+
+create the brass dial aka dial, figures
+  a thing, singular, scenery
+  in the Dressing Room
+  states, reversible: astray, aligned
+
+  Four brass wheels, stiff with salt.
+
+define action dialling while the player is in the Dressing Room
+  grammar
+    set [the] dial to the number
+    turn [the] dial to the number
+    dial the number
+  the number takes the rest of the line
+  change the brass dial to astray
+  change the brass dial to aligned when the number is "1919"
+  phrase dial-clicks when the brass dial is astray
+  phrase dial-falls when the brass dial is aligned

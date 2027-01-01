@@ -1,0 +1,145 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "QUEEN OF THE NIGHT, ten"
+        ]
+      },
+      "command": "examine brass plate",
+      "id": "3yqcnfbe",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ten o'clock"
+        ],
+        "states": [
+          "the pressed sheet is timed"
+        ]
+      },
+      "command": "examine sheet",
+      "id": "5vlwfjor",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ten",
+          "You set the hour clock to ten."
+        ]
+      },
+      "command": "set clock to ten",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "command": "close vents",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set misters to gentle",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "drops like a stone"
+        ]
+      },
+      "command": "push button",
+      "id": "1e1zwb6f",
+      "type": "turn"
+    },
+    {
+      "command": "set misters to full",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It does not move"
+        ],
+        "states": [
+          "the chart is worthless"
+        ]
+      },
+      "command": "push button",
+      "id": "2t5id3qf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with the door wide open"
+        ]
+      },
+      "command": "examine chart",
+      "id": "2ztcb8bc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I can hear the misters running",
+          "Through the glass I can hear the misters running."
+        ]
+      },
+      "command": "east",
+      "id": "2twkgnnf",
+      "type": "turn"
+    }
+  ],
+  "id": "d4r5vyxl",
+  "ordinal": 0,
+  "parent": "1tb60410"
+}

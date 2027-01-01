@@ -1,0 +1,219 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Bakehouse That Was"
+        ]
+      },
+      "command": "west",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "behind the shelf"
+        ]
+      },
+      "command": "examine oven",
+      "id": "46a16odo",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dropped"
+        ]
+      },
+      "command": "drop rod",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Well. I am listening.\""
+        ],
+        "states": [
+          "Hepu is listening"
+        ]
+      },
+      "command": "confess to hepu",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"You have said what you did"
+        ]
+      },
+      "command": "talk to hepu",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I am so tired of it"
+        ],
+        "states": [
+          "Hepu is forgiving"
+        ]
+      },
+      "command": "ask hepu for forgiveness",
+      "id": "2nzw30wr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"It's done,\""
+        ]
+      },
+      "command": "talk to hepu",
+      "id": "35m6780m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You put it away again"
+        ]
+      },
+      "command": "eat loaf",
+      "id": "3pick602",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Street of Accusers"
+        ]
+      },
+      "command": "east",
+      "id": "26ga8rwx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Moved Field"
+        ]
+      },
+      "command": "south",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It took six men"
+        ],
+        "states": [
+          "the boundary stone is misplaced"
+        ]
+      },
+      "command": "push stone",
+      "id": "2lz9eut3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "But that is not work"
+        ]
+      },
+      "command": "tell servant to move hole",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lowers it into the socket"
+        ],
+        "states": [
+          "the boundary stone is restored"
+        ]
+      },
+      "command": "tell servant to move stone",
+      "id": "66n472jm",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Threshing Floor"
+        ]
+      },
+      "command": "east",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "command": "take false weight",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a confident little thump"
+        ],
+        "states": [
+          "the grain balance is crooked"
+        ]
+      },
+      "command": "put false weight on balance",
+      "id": "4iuk1wfs",
+      "type": "turn"
+    },
+    {
+      "command": "take false weight",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "comes level"
+        ],
+        "states": [
+          "the grain balance is honest"
+        ]
+      },
+      "command": "put true weight on balance",
+      "id": "4fya5x1r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one stone's weight"
+        ]
+      },
+      "command": "examine heart",
+      "id": "5j2iylzj",
+      "type": "turn"
+    }
+  ],
+  "id": "39klqzzq",
+  "ordinal": 0,
+  "parent": "298l66pk"
+}

@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "x case",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You take the mantel clock"
+        ]
+      },
+      "command": "take clock",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    }
+  ],
+  "id": "33asl2mn",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

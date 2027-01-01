@@ -1,0 +1,139 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "He reached into one"
+        ]
+      },
+      "command": "examine hands",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I got out five"
+        ]
+      },
+      "command": "ask maddox about fire",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "handle first"
+        ],
+        "states": [
+          "Corporal Hale is persuaded"
+        ]
+      },
+      "command": "tell hale about hands",
+      "id": "ph0kgs2a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "on top of the blanket"
+        ]
+      },
+      "command": "examine hale",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "will mend"
+        ]
+      },
+      "command": "examine dunn",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as if the rafters were moving"
+        ]
+      },
+      "command": "examine rudd",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You oughtn't to be aboard"
+        ]
+      },
+      "command": "talk to rudd",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She's rolling, Ellen"
+        ]
+      },
+      "command": "ask rudd about ship",
+      "id": "5q7zl3qd",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "down in the water with his face up"
+        ]
+      },
+      "command": "ask rudd about dunn",
+      "id": "2gxpmo21",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pat, like a boy"
+        ]
+      },
+      "command": "ask dunn about name",
+      "id": "26kw7zaa",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He cannot look at you",
+          "He cannot look at you."
+        ]
+      },
+      "command": "ask dunn about name",
+      "id": "6915amje",
+      "type": "turn"
+    }
+  ],
+  "id": "4h740cty",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It was not the right mixture"
+        ],
+        "states": [
+          "the Dregs is climbing"
+        ]
+      },
+      "command": "pour bucket into dregs",
+      "id": "5copkb3c",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1as37xbv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4ve8lvbk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "48ties0f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull cock",
+      "id": "2r1w0i5y",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "58jo6608",
+  "ordinal": 1,
+  "parent": "2uwaf1t8"
+}

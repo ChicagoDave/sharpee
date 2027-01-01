@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take jar",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "among linen"
+        ]
+      },
+      "command": "consult handbook about snow",
+      "id": "194feen9",
+      "type": "turn"
+    }
+  ],
+  "id": "3mnbhhk0",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

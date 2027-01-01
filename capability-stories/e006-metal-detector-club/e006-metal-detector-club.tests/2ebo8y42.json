@@ -1,0 +1,105 @@
+{
+  "cards": [
+    {
+      "command": "close yard gate",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "sweep",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "sweep",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A grunt is iron",
+          "A grunt is iron."
+        ]
+      },
+      "command": "sweep left furrow",
+      "id": "1fhorg4z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A chirp is a bottle top"
+        ]
+      },
+      "command": "sweep middle furrow",
+      "id": "56qr8s6t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A clear ring is silver"
+        ]
+      },
+      "command": "sweep right furrow",
+      "id": "68bd4qrz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is a silver penny"
+        ],
+        "states": [
+          "the right furrow is dug"
+        ]
+      },
+      "command": "dig right furrow",
+      "id": "3f6s0jjm",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open middle gate",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "close middle gate",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine ewes",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2ebo8y42",
+  "ordinal": 0,
+  "parent": "uiu8iau3"
+}

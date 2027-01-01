@@ -1,0 +1,139 @@
+## Mrs Dragomir, Flat 1. She likes to be useful, and she likes to be told so.
+
+create Mrs Dragomir
+  a person, proper, generous, impulsive
+  pronouns she
+  in the Mrs Dragomir's Kitchen
+  mood content
+  states, reversible: pleased, cross
+  carries the jar of honey
+
+  A broad woman with rolled sleeves and steam in her hair.
+
+  phrase detail while Mrs Dragomir is cross:
+    Her mouth has gone very straight.
+
+  on the player talking
+    phrase dragomir-hello
+  end on
+
+  after the player praising
+    phrase dragomir-forgives when Mrs Dragomir is cross
+    phrase dragomir-beams when Mrs Dragomir is pleased
+    change mood to content
+    change Mrs Dragomir to pleased
+  end after
+
+  after the player threatening
+    phrase dragomir-threatened
+    change mood to angry
+    change Mrs Dragomir to cross
+  end after
+
+  after the player begging
+    phrase dragomir-begged
+  end after
+
+  after the player apologising
+    phrase dragomir-forgives when Mrs Dragomir is cross
+    phrase dragomir-nothing-to-forgive when Mrs Dragomir is pleased
+    change mood to content
+    change Mrs Dragomir to pleased
+  end after
+
+  goal go-home, high
+    active when ordinary and Mrs Dragomir is not in Mrs Dragomir's Kitchen
+    move to Mrs Dragomir's Kitchen
+  end goal
+
+define condition cordial-is-hers: the bath is reserved
+
+define exchange who-is-it-for for Mrs Dragomir
+  answer "felix", "for felix", "the pigeon", "flat 3", "him", "the boy":
+    phrase dragomir-gives-cordial when cordial-is-hers
+    phrase dragomir-cordial-ready when not cordial-is-hers
+    change the bath to promised when cordial-is-hers
+  answer "me", "myself", "for me":
+    phrase dragomir-not-for-you
+  answer "mr achterberg", "achterberg", "ola", "miss hasp":
+    phrase dragomir-not-for-them
+end exchange
+
+define exchange what-is-it-for for Mrs Dragomir
+  answer "dregs", "pipes", "bucket", "for the dregs", "for the pipes", "the thing in the pipes":
+    phrase dragomir-gives-honey when Mrs Dragomir has the jar of honey
+    phrase dragomir-on-dregs when not Mrs Dragomir has the jar of honey
+    move the jar of honey to the player when Mrs Dragomir has the jar of honey
+  answer "tea", "toast", "me":
+    phrase dragomir-honey-for-tea
+end exchange
+
+define condition cordial-is-brewing: the bath is brewing
+
+define topics for Mrs Dragomir
+  about "cordial", "courage cordial", "bath", "courage", "potion", "brew":
+    phrase dragomir-asks-who when cordial-is-hers
+    phrase dragomir-cordial-ready when not cordial-is-hers and not cordial-is-brewing
+    phrase dragomir-cordial-brewing when not cordial-is-hers and cordial-is-brewing
+    then asks who-is-it-for
+  about "felix", "pigeon", "the boy", "flat 3":
+    phrase dragomir-gives-cordial when the bath is reserved
+    phrase dragomir-on-felix when the bath is not reserved
+    change the bath to promised when the bath is reserved
+  about "honey", "jar":
+    phrase dragomir-asks-what when Mrs Dragomir has the jar of honey
+    phrase dragomir-honey-gone when not Mrs Dragomir has the jar of honey
+    then asks what-is-it-for
+  about "dregs", "pipes", "pipe", "thing in the pipes", "bucket":
+    phrase dragomir-gives-honey when Mrs Dragomir has the jar of honey
+    phrase dragomir-on-dregs when not Mrs Dragomir has the jar of honey
+    move the jar of honey to the player when Mrs Dragomir has the jar of honey
+  about "mr achterberg", "achterberg", "sale", "notice", "petition": phrase dragomir-on-achterberg
+  about "ola": phrase dragomir-on-ola
+  about "miss hasp", "hasp": phrase dragomir-on-hasp
+  about "mr pell", "pell", "key", "master key": phrase dragomir-on-pell
+end topics
+
+define phrases en-US
+  dragomir-beams:
+    "It is nothing," says Mrs Dragomir, glowing like a stove. "It is a bath. But it is a good bath."
+  dragomir-forgives:
+    "Hm," says Mrs Dragomir. Her mouth holds out a moment longer, and then the corners go. "Well. A bath is only a bath. We say no more."
+  dragomir-nothing-to-forgive:
+    "What for? Did you break something? Then don't tell me."
+  dragomir-threatened:
+    "In my own kitchen!" says Mrs Dragomir, and bangs a lid on something that had been enjoying the conversation.
+  dragomir-begged:
+    "Stand up, stand up, the floor is sticky. Just ask me."
+  dragomir-asks-who:
+    "The courage cordial? It is a whole bath of courage," says Mrs Dragomir. "I don't pour it out for nobody. Who is it for? Tell me about him."
+  dragomir-gives-cordial:
+    "Felix! That poor boy. All day a pigeon, because somebody said good morning to him." Mrs Dragomir wipes her eyes with a sleeve. "Yes, for him. But he won't open the door to a cup, so it goes by the pipes. You set the valves in the basement for Flat 3, and then you pull the plug. In that order, please."
+  dragomir-not-for-you:
+    "You? You came to work here. You have enough courage already."
+  dragomir-not-for-them:
+    "That one needs many things. Courage is not one of them. Think who does."
+  dragomir-cordial-ready:
+    "The valves first, the plug after. Then he drinks. What is difficult?"
+  dragomir-cordial-brewing:
+    "It is coming, it is coming. A bath takes as long as a bath takes."
+  dragomir-on-felix:
+    "A lovely boy. When he is a pigeon, he eats from your hand. When he is a boy, you say his name, softly, like to a person. People forget to."
+  dragomir-asks-what:
+    "My honey?" Mrs Dragomir puts a hand over the jar. "It is not for toast. What is it for? What is the trouble?"
+  dragomir-honey-gone:
+    "You have it. Did you lose it already?"
+  dragomir-gives-honey:
+    "For that thing in the pipes? Take it, take it. It never runs out, that jar; that is the only thing wrong with it." The jar is in your hands before you have finished nodding.
+  dragomir-honey-for-tea:
+    "For tea you buy honey in a shop. This is for trouble. When you have trouble, come and tell me about it."
+  dragomir-on-dregs:
+    "Eighty years we pour things away. Now it is all down there, talking to itself. We are ashamed, a little. Ola has read about it. Ask her."
+  dragomir-on-achterberg:
+    "He was born in that flat. Now he wants to sell it from under himself. A man doesn't do that because he is happy."
+  dragomir-on-ola:
+    "Nine years old, and she corrected my recipe. She was right! Say hello to her properly. She is particular."
+  dragomir-on-hasp:
+    "She talks to locks. The locks, I think, talk more."
+  dragomir-on-pell:
+    "Always the same brown coat, winter and summer. I think it is the coat that was the caretaker. He left it downstairs in the cages."

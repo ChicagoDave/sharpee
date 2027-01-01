@@ -1,0 +1,104 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "No, I shan't"
+        ]
+      },
+      "command": "ask pike about order",
+      "id": "2ar521z7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I should hate to see it"
+        ]
+      },
+      "command": "ask pike about map",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The doorstep is the widest thing",
+          "A slate slides off something, a long way away"
+        ]
+      },
+      "command": "east",
+      "id": "16h2jxda",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as if something were cut"
+        ]
+      },
+      "command": "x doorstep",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The crust takes a nice polish",
+          "It wants a blade."
+        ]
+      },
+      "command": "scrape doorstep",
+      "id": "2bi57h2j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only move the silt about",
+          "That would only move the silt about."
+        ]
+      },
+      "command": "scrape doorstep with map",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a hoof scraper"
+        ]
+      },
+      "command": "north",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "command": "take scraper",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3mnbhhk0",
+  "ordinal": 0,
+  "parent": "49p0mviz"
+}

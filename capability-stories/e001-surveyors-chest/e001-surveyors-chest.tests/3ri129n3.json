@@ -1,0 +1,28 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the driest anybody can remember",
+          "The Surveyor's Chest",
+          "The Skelder reservoir drowned the village of Nether Skelder in 1923.",
+          "Overlook",
+          "The bus leaves you at the overlook"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A parapet, a bus stop"
+        ]
+      },
+      "command": "look",
+      "id": "43hrapll",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

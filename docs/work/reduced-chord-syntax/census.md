@@ -171,3 +171,24 @@ Each was played once on the bundle, in a story made for it, unless the row says 
 `capabilities.md` has 327 rows: 257 in part 1, and 70 in part 2. It accounts for the 201 features in force, the 39 changes, the three forms of D12, the 78 gaps, the three features of ADR-424 and the three unfinished features.
 
 **15 gaps are settled by this plan, and not 17.** G5 (asking a person to do something) and G17 (talking to somebody elsewhere) were settled by the rulings on requests and voices. Those are in ADR-424, which this plan does not build.
+
+## 8. What Phase 2 added
+
+Made 2027-01-01, session d79eb4, on top of `78aa5fe94`.
+
+**The conversion script**, `scripts/reduce-chord.mjs`. Its dry run for `end` lines finds 4,752 in the 351 Chord files of section 1, the number counted there by another pattern. It leaves none of them for a person, so no story has a line that begins with "end" and closes nothing. With the capability stories in the set it finds 8,584 in 471 files. It also finds 283 in the guide and 2,479 in tests, where section 1 had 284 and 1,588:
+
+- the guide's other line is `end if`, which is no Chord that 4.5.0 reads;
+- the script sees the lines written inside strings, and section 1 did not.
+
+It leaves 34 places for a person. 33 are in tests, and most of them say something about an `end` line. The other is the guide's `end if`.
+
+Things section 1 could not see, which the script counts in tests: 2 lines of `change feeling`, and 6 blocks with two `states` lines that have no names.
+
+**What Phase 3 compares with** is in `logs/reduced-chord-syntax/ir-before-phase-3/`, which is not committed. `node scripts/reduce-chord.mjs ir <directory>` makes it again from this commit.
+
+**The capability stories**, `capability-stories/`: the 48 stories of the examination with their imported files, sounds, pictures and test trees. 13,133 cards are played and all pass in Chord 4.5.0. Each of the 186 features that a turn shows now has its words claimed by one card: 150 claims were added, and 33 cards that claimed nothing now claim something. The 13 features that print nothing name a package test.
+
+**The finish line in Chord 4.5.0**: 199 rows pass, none fails, and 128 are not due yet. Every phase after this one keeps the 199.
+
+**89 derived rule tests fail in 26 of these stories before the build.** They are the tests `./sharpee test` works out from a story's clauses. They failed in the examination's copies too, so `check-capabilities.mjs` prints their number and does not fail on it. A later phase compares with 89.

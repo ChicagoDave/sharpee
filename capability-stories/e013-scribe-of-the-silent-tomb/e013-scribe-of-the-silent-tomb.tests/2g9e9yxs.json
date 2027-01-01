@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It has bound"
+        ],
+        "states": [
+          "the east bed is spent"
+        ]
+      },
+      "command": "tap east bed",
+      "id": "1ep3aq1t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "low side is built up"
+        ]
+      },
+      "command": "tap west bed",
+      "id": "4on2da2b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no"
+        ]
+      },
+      "command": "shovel sand into east bed",
+      "id": "4k6hr4k7",
+      "type": "turn"
+    },
+    {
+      "command": "take basket",
+      "id": "2ca2q1pz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "basket and pack it in"
+        ],
+        "states": [
+          "the east bed is half"
+        ]
+      },
+      "command": "shovel sand into east bed",
+      "id": "3zbrjl0v",
+      "type": "turn"
+    }
+  ],
+  "id": "2g9e9yxs",
+  "ordinal": 1,
+  "parent": "3i86qv1b"
+}

@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "bucks like a pony"
+        ]
+      },
+      "command": "put rain on shelf",
+      "id": "1hytx0tg",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5aqgtbhr",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "d1l0ee25",
+  "ordinal": 1,
+  "parent": "3xeqkuvz"
+}

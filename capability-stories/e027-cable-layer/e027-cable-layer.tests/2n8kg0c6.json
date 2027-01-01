@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "w",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It went at ten past nine"
+        ]
+      },
+      "command": "n",
+      "id": "2t8ydkko",
+      "type": "turn"
+    }
+  ],
+  "id": "2n8kg0c6",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

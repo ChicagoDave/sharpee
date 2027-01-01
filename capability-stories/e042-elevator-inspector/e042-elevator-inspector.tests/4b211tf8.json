@@ -1,0 +1,80 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "BANG"
+        ],
+        "states": [
+          "the controller is tripped"
+        ]
+      },
+      "command": "pull relay",
+      "id": "1lm3jex9",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "6apah3po",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "ossz70pz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The brake is down",
+          "Nothing moves. The brake is down on lift four"
+        ]
+      },
+      "command": "press 4",
+      "id": "3w5knovo",
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "4y3k3kse",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "21f8zl3m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You wind the brake off"
+        ],
+        "states": [
+          "the controller is sound"
+        ]
+      },
+      "command": "turn hand wheel",
+      "id": "spqeau7m",
+      "type": "turn"
+    },
+    {
+      "command": "x relay",
+      "id": "3piqnonq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x controller",
+      "id": "282lvslt",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4b211tf8",
+  "ordinal": 1,
+  "parent": "geh5yfxz"
+}

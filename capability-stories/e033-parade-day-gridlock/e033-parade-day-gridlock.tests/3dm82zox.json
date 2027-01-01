@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "wb5nfecz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wear lobster",
+      "id": "4xgsvgih",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3k2r23tb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I haven't asked you yet"
+        ]
+      },
+      "command": "enter float",
+      "id": "2o64rsaf",
+      "type": "turn"
+    },
+    {
+      "command": "ask bao about ride",
+      "id": "3qaam79g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "swinging himself up"
+        ]
+      },
+      "command": "yes",
+      "id": "2jasglat",
+      "type": "turn"
+    }
+  ],
+  "id": "3dm82zox",
+  "ordinal": 2,
+  "parent": "5n683zkh"
+}

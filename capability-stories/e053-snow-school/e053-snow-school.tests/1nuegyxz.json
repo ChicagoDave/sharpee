@@ -1,0 +1,57 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "turned it on, for the weather"
+        ]
+      },
+      "command": "talk to pruitt",
+      "id": "5ql7f902",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He puts it away"
+        ]
+      },
+      "command": "no",
+      "id": "50tg1nmj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I never heard any bell"
+        ]
+      },
+      "command": "ask pruitt about bell",
+      "id": "5z5xb4yw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "drops his hat"
+        ]
+      },
+      "command": "ask pruitt about oil",
+      "id": "v5b12d41",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "waits for you to be done"
+        ]
+      },
+      "command": "ask rebecca about grandmother",
+      "id": "5i4efmop",
+      "type": "turn"
+    }
+  ],
+  "id": "1nuegyxz",
+  "ordinal": 3,
+  "parent": "xz112d3e"
+}

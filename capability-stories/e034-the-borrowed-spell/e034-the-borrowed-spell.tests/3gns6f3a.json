@@ -1,0 +1,19 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "3xt1828o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "cast returning on ladder",
+      "id": "1poxx7dc",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3gns6f3a",
+  "ordinal": 1,
+  "parent": "3yg5gt2p"
+}

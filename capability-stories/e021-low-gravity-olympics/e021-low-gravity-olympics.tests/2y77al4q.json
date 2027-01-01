@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "with respect",
+      "id": "2pxt88wk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop bolt",
+      "id": "1lssct9e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Where is the thing"
+        ]
+      },
+      "command": "give form to judge",
+      "id": "9mwqx5ow",
+      "type": "turn"
+    }
+  ],
+  "id": "2y77al4q",
+  "ordinal": 1,
+  "parent": "40203oce"
+}

@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "takes up its load"
+        ]
+      },
+      "command": "use pole on carding belt",
+      "id": "6dceogh0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the mules sigh and stop"
+        ],
+        "states": [
+          "the spinning belt is idling",
+          "the weaving belt is driving"
+        ]
+      },
+      "command": "use pole on spinning belt",
+      "id": "65c013r0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "rubbed tallow into it"
+        ]
+      },
+      "command": "examine spinning belt",
+      "id": "421q0jr3",
+      "type": "turn"
+    },
+    {
+      "command": "take tallow",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "behind the frame"
+        ]
+      },
+      "command": "talk to joss",
+      "id": "13c84da9",
+      "type": "turn"
+    }
+  ],
+  "id": "oyqd4tgj",
+  "ordinal": 0,
+  "parent": "uaij8krs"
+}

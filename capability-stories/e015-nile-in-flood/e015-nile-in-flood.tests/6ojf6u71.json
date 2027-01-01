@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It is an honest old mark"
+        ],
+        "notContains": [
+          "white as salt"
+        ],
+        "states": [
+          "the lower mark is washed"
+        ]
+      },
+      "command": "wash lower mark",
+      "id": "2u1zuc43",
+      "type": "turn"
+    }
+  ],
+  "id": "6ojf6u71",
+  "ordinal": 1,
+  "parent": "1s4tu2kp"
+}

@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Or it may be the damp"
+        ]
+      },
+      "command": "wait",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns toward his office"
+        ]
+      },
+      "command": "wait",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    }
+  ],
+  "id": "4h6oqlf9",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

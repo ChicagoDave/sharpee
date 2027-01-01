@@ -1,0 +1,66 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I have read the rule."
+        ],
+        "states": [
+          "Osei is found"
+        ]
+      },
+      "command": "yes",
+      "id": "133l8uta",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He would like you to have asked him something else."
+        ]
+      },
+      "command": "ask osei about lio",
+      "id": "3y87si1i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lists are kept forward"
+        ]
+      },
+      "command": "ask osei about the list",
+      "id": "4uma79vr",
+      "type": "turn"
+    },
+    {
+      "command": "ask osei about the heat",
+      "id": "5kc4rfll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I would sooner know."
+        ]
+      },
+      "command": "ask osei about the log",
+      "id": "excfcmzs",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Osei is trusting"
+        ]
+      },
+      "command": "no",
+      "id": "570z86kk",
+      "type": "turn"
+    }
+  ],
+  "id": "11i91m8x",
+  "ordinal": 1,
+  "parent": "32juvzkg"
+}

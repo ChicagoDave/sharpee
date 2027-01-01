@@ -1,0 +1,184 @@
+## The first floor: Mrs Dragomir on the west, Mr Achterberg on the east.
+
+create the First Floor
+  a region
+
+create the First Landing
+  a room
+  in the First Floor
+  west to Mrs Dragomir's Kitchen
+  east to Mr Achterberg's Parlour
+  up to the Second Landing
+
+  A landing with a coconut mat outside each flat. Steam curls from the open door of Flat 1, west. The brass on Flat 2, east, has been polished until it is nearly gone. Stairs go up and down.
+
+create the brass aka letterplate
+  a thing, singular of brass plates, scenery
+  in the First Landing
+
+  You can see your face in it, looking untidy.
+
+create the mats aka mat, coconut mat
+  a thing, plural of bunch, scenery
+  in the First Landing
+
+  One says WELCOME. The other says WIPE.
+
+create Mrs Dragomir's Kitchen
+  a room
+  in the First Floor
+  north to Mrs Dragomir's Bathroom
+
+  Bunches of things hang from the ceiling, and jars of other things stand under them. The bathroom is north, behind a bead curtain, and the landing is east.
+
+create the bunches aka herbs, potion jars
+  a thing, plural of bunch, scenery
+  in the Mrs Dragomir's Kitchen
+
+  Labelled in a language that is mostly accents.
+
+create the bead curtain aka curtain, beads
+  a thing, singular, scenery
+  in the Mrs Dragomir's Kitchen and the Mrs Dragomir's Bathroom
+
+  Wooden beads, swollen with steam. They rattle when somebody is listening.
+
+create the jar of honey aka honey, jar
+  a thing, singular of jars of honey, tools-of-the-trade
+
+  A stone jar of dark honey. However much comes out, there is the same amount in it.
+
+  after the player inserting the bucket
+    move the jar of honey to the player
+    move the golden swirl to the bucket
+    phrase honey-goes-in
+  end after
+
+create Mrs Dragomir's Bathroom
+  a room
+  in the First Floor
+
+  A clawfoot bath takes up the whole of the room that is not Mrs Dragomir's elbow-space. A chain runs over the edge of it to the plug. The kitchen is south.
+
+create the bath aka tub, cordial, courage cordial
+  a thing, singular, scenery
+  in the Mrs Dragomir's Bathroom
+  states, reversible: reserved, promised, brewing
+
+  A clawfoot bath, with a wooden paddle across it.
+
+  phrase detail while the bath is not brewing:
+    It is full of something golden that hums in a brave sort of way.
+
+  phrase detail while the bath is brewing:
+    The next batch is coming to the boil by itself.
+
+  when rebrew expires
+    change the bath to promised
+  end when
+
+create the plug aka chain
+  a thing, singular, scenery
+  in the Mrs Dragomir's Bathroom
+
+  A rubber plug, on a chain.
+
+  on the player pulling
+    refuse when the bath is reserved: plug-not-yours
+    refuse when the bath is brewing: plug-too-soon
+    phrase plug-pulled
+    phrase cordial-to-return when goes-to-return
+    phrase cordial-to-dragomir when goes-to-dragomir
+    phrase cordial-to-achterberg when goes-to-achterberg
+    phrase cordial-to-felix when goes-to-felix
+    phrase cordial-to-ola when goes-to-ola
+    raise the Dregs's level by 1 when goes-to-return and the Dregs is climbing
+    change Felix to perched when goes-to-felix and Felix is aloft
+    change Mrs Dragomir to cross when not goes-to-felix
+    change the bath to brewing
+    restart the bath's rebrew
+  end on
+
+## Where the bath drains to, by the valves in the basement.
+
+define condition goes-to-return: the red valve is open
+
+define condition goes-to-dragomir: not goes-to-return and the lever is west and the wheel is lower
+
+define condition goes-to-achterberg: not goes-to-return and the lever is east and the wheel is lower
+
+define condition goes-to-felix: not goes-to-return and the lever is west and the wheel is upper
+
+define condition goes-to-ola: not goes-to-return and the lever is east and the wheel is upper
+
+define timer rebrew for the bath
+  filling
+    The bath fills itself with a gurgle.
+  steeping
+  humming
+    The new bath begins to hum.
+end timer
+
+create Mr Achterberg's Parlour
+  a room
+  in the First Floor
+  north to Mr Achterberg's Study through the study door
+
+  A room with a ruler's idea of comfort. Six pictures hang in a row and not one of them is a hair out of true. A panelled door leads north, and the landing is west.
+
+create the pictures aka picture
+  a thing, plural of bunch, scenery
+  in the Mr Achterberg's Parlour
+
+  Six views of canals. There are no marks on the wall round them, and no pencil lines. Nobody measured this. They simply hang straight.
+
+create the study door aka panelled door
+  a door, singular, lockable with the master key, starts locked
+
+  Dark panels, and a small card: PRIVATE.
+
+create Mr Achterberg's Study
+  a room
+  in the First Floor
+  states: private, trespassed, forgiven
+
+  A desk with everything on it at right angles. You have no business in here. The parlour is south.
+
+  after the player entering
+    change Mr Achterberg's Study to trespassed when Mr Achterberg's Study is private
+    phrase key-goes-cold
+  end after
+
+create the writing desk
+  a supporter, singular, scenery
+  in the Mr Achterberg's Study
+
+  The blotter is square to the edge, and the pens are in order of length.
+
+create the offer
+  a thing, singular, readable with text "Dear Mr Achterberg, We confirm our offer for Tansy Court, vacant. We note that you grew up there. We regret that we cannot promise to keep the pictures."
+  on the writing desk
+
+  A letter from a property company, on heavy paper.
+
+define phrases en-US
+  honey-goes-in:
+    You let a long spoonful run in, and keep the jar. It is still full.
+  plug-not-yours:
+    "Ah-ah," calls Mrs Dragomir from the kitchen. "That is a whole bath of courage. Ask me first."
+  plug-too-soon:
+    The bath is still brewing. It gives the chain a small tug back.
+  plug-pulled:
+    You pull the plug. The bath goes down with a long golden swallow, humming all the way to the basement.
+  cordial-to-return:
+    You listen for it to come up again, and it does not. Far below, something says "Mmm." The return valve must be open. The Dregs have had the lot, and they feel up to anything. Mrs Dragomir looks round the curtain. "And that was for WHO?"
+  cordial-to-dragomir:
+    A moment later it comes up again in the kitchen sink next door. Mrs Dragomir, who had no need of it, slams a cupboard with tremendous courage. "My own cordial, back in my own sink!"
+  cordial-to-achterberg:
+    It comes up across the landing, in Flat 2. There is a pause, and then Mr Achterberg can be heard singing a sea shanty with all the verses. Then he can be heard being ashamed of it. "Not HIM," says Mrs Dragomir round the curtain. "One bath, wasted!"
+  cordial-to-felix:
+    You follow the hum by ear: down, across, and up the west side to the second floor. There is a gurgle in Felix's sink, a flutter, and a small, astonished, courageous "Croo!" Mrs Dragomir claps her wet hands. "That is him!"
+  cordial-to-ola:
+    It comes up on the second floor, on the east side. "No, thank you!" calls a clear voice down the pipe. "I've got plenty!" Mrs Dragomir looks round the curtain. "That child needs LESS courage. One bath, wasted!"
+  key-goes-cold:
+    The master key goes cold in your hand. It opened the door because you asked it to. It would like you to know that it did not enjoy it.

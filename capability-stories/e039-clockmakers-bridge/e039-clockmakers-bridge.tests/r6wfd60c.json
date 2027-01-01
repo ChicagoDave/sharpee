@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "n9h9vnkn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "cvdfesxr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5lh13h0i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2jddqebi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "27s93emw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a gap in"
+        ]
+      },
+      "command": "pull lever",
+      "id": "15m15bkw",
+      "type": "turn"
+    }
+  ],
+  "id": "r6wfd60c",
+  "ordinal": 1,
+  "parent": "1uv3n0ez"
+}

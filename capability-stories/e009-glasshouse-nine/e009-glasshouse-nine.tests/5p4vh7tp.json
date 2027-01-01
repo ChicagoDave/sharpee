@@ -1,0 +1,83 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "26hy2ip1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5cktllcl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5umx2uh4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2t7g7jvv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4bot6nx3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2j2hmmtv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lionel comes"
+        ]
+      },
+      "command": "wait",
+      "id": "4osg9649",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Priya looks at Lionel"
+        ]
+      },
+      "command": "ask priya about log",
+      "id": "54m8ci3u",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Priya looks at Lionel"
+        ]
+      },
+      "command": "no",
+      "id": "5ih96dga",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Priya looks at Lionel"
+        ]
+      },
+      "command": "ask priya about promise",
+      "id": "321ym4un",
+      "type": "turn"
+    }
+  ],
+  "id": "5p4vh7tp",
+  "ordinal": 1,
+  "parent": "62mf81u7"
+}

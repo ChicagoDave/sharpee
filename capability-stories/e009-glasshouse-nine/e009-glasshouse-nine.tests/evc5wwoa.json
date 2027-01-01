@@ -1,0 +1,38 @@
+{
+  "cards": [
+    {
+      "command": "take dinner jacket",
+      "id": "3f97clfb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn off torch",
+      "id": "3sukgppx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5f9o5h1o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "L. CARROW"
+        ],
+        "notContains": [
+          "burns yellow"
+        ]
+      },
+      "command": "examine dinner jacket",
+      "id": "6hccisru",
+      "type": "turn"
+    }
+  ],
+  "id": "evc5wwoa",
+  "ordinal": 1,
+  "parent": "3qf6m887"
+}

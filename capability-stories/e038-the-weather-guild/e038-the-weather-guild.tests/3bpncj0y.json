@@ -1,0 +1,58 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "up the chimney"
+        ],
+        "states": [
+          "the rain jar is empty"
+        ]
+      },
+      "command": "put jar on range",
+      "id": "3esdg3ht",
+      "type": "turn"
+    },
+    {
+      "command": "take jar",
+      "id": "3d8b3pzo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "31wgkb05",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the rain jar is snowy"
+        ]
+      },
+      "command": "put snow in jar",
+      "id": "5hu7wnmy",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "mpqeylmf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "up the chimney"
+        ]
+      },
+      "command": "warm jar",
+      "id": "50q1hrqp",
+      "type": "turn"
+    }
+  ],
+  "id": "3bpncj0y",
+  "ordinal": 1,
+  "parent": "196y3u2u"
+}

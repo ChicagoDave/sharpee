@@ -1,0 +1,110 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The Weather Guild",
+          "LONG HALLOW",
+          "call the storm back and see it sent on."
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take lantern",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "WHATEVER YOU ORDERED"
+        ]
+      },
+      "command": "x motto",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "parish TWO"
+        ]
+      },
+      "command": "read docket",
+      "id": "1wk0anz5",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the recall form is blank"
+        ]
+      },
+      "command": "take form",
+      "id": "3sgg2q5g",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

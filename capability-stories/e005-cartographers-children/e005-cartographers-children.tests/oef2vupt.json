@@ -1,0 +1,65 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "But I shall not speak"
+        ],
+        "states": [
+          "Brite is bidden"
+        ]
+      },
+      "command": "invite brite",
+      "id": "1wbu94lz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Brite is behind",
+          "a piece of a map"
+        ]
+      },
+      "command": "look",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Blocks of pale stone",
+          "Blocks of pale stone stand about"
+        ]
+      },
+      "command": "west",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ansgar is bent over the stone",
+          "standing up straight"
+        ]
+      },
+      "command": "west",
+      "id": "25a2fwmq",
+      "type": "turn"
+    }
+  ],
+  "id": "oef2vupt",
+  "ordinal": 0,
+  "parent": "52u3upyo"
+}

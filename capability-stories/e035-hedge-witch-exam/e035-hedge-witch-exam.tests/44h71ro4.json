@@ -1,0 +1,75 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "blew a hat off a bishop"
+        ]
+      },
+      "command": "go on",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dorcas"
+        ]
+      },
+      "command": "go on",
+      "id": "1sznf8os",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She'll not hear you from down here"
+        ]
+      },
+      "command": "ask bram about wind",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Sukey"
+        ]
+      },
+      "command": "z",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do I frighten you"
+        ]
+      },
+      "command": "greet sukey",
+      "id": "2zttxvcp",
+      "type": "turn"
+    }
+  ],
+  "id": "44h71ro4",
+  "ordinal": 0,
+  "parent": "1d4iyrf5"
+}

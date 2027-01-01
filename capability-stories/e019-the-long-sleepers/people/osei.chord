@@ -1,0 +1,129 @@
+## Osei came aboard with no pod to sleep in, and has grown old by the light of one lamp.
+
+create Osei aka old man, stowaway
+  a person, proper, remorseful, slightly honest
+  pronouns he
+  in the Schoolroom
+  mood nervous
+  states: hiding, found, trusting, confessed
+  counter weight
+
+  An old man, very clean, in a coat made of carpet lining. He keeps his hands where you can see them.
+
+  goal up-to-the-lights, medium
+    active when Osei is trusting
+    say osei-sets-off to the player
+    move to the Galley
+  end goal
+
+define greetings for Osei
+  first time:
+    phrase osei-first
+    then asks the-log
+  on return: phrase osei-again
+end greetings
+
+## If you will not raise the matter, he will.
+
+define initiative for Osei
+  on silence, when Osei is found:
+    phrase osei-asks-again
+    then asks the-log
+end initiative
+
+define exchange the-log for Osei, assertive
+  answer "no", "never", "I will not":
+    change Osei to trusting
+    phrase osei-believes
+  answer "yes", "I will":
+    phrase osei-nods
+  on leaving:
+    phrase osei-calls-after
+end exchange
+
+define topics for Osei
+  about "the log", "the report", "reporting", "reporting him", "trust":
+    refuse when Osei is trusting: osei-log-settled
+    refuse when Osei is confessed: osei-log-settled
+    phrase osei-asks-again
+    then asks the-log
+  about "the list", "the passenger list", "names", "the order":
+    raise Osei's weight by 1
+    phrase osei-list-dodge when Osei is found
+    phrase osei-list-truth when not Osei is found
+  about "lio", "lio marchetti", "the dark pod", "nine years ago":
+    raise Osei's weight by 1
+    phrase osei-lio-dodge
+  about "wen": phrase osei-wen
+  about "the heat", "the heat breaker", "power":
+    phrase osei-heat-found when Osei is found
+    phrase osei-heat-yes when not Osei is found
+  about "the lamps", "the garden", "the gardener", "the gardener machine", "tomatoes": phrase osei-lamps
+  about "marguerite", "tea", "the cup": phrase osei-tea
+  about "nell", "the hum", "bay nine": phrase osei-nell
+  about "the boats", "paper boats": phrase osei-boats
+  about "himself", "osei", "stowing away": phrase osei-himself
+end topics
+
+define conversation the-weight for Osei, passive, high
+  opens when Osei's weight is at least 2 and Osei is trusting
+  beat: phrase osei-begins
+  beat: phrase osei-goes-on
+  conclusion:
+    change Osei to confessed
+    phrase osei-confesses
+end conversation
+
+define manner for Osei
+  when Osei is found:
+    beat "He squares the corner of a book against the edge of the shelf."
+    beat "He looks at the door, and then at the floor."
+end manner
+
+define phrases en-US
+  osei-first:
+    "Osei," says the old man. "Forty-one years. I did not take anybody's place. There was no place, so I could not have taken it." He looks at your hands. "Will you write me in the log?"
+  osei-again:
+    "Caretaker," says Osei.
+  osei-believes:
+    He sits down on one of the small chairs, all at once. "Nobody has said a word to me since I was thirty," he says. "I had got ready for a different one."
+  osei-nods:
+    "Yes," says Osei. "That is the rule. I have read the rule." He moves a little further away from you.
+  osei-calls-after:
+    "You did not say," says Osei to your back.
+  osei-takes-bread:
+    Osei takes the loaf in both hands. "This is yours," he says. "They count them." He breaks it, and holds out half to you, and for a while two people eat bread in a school. When it is gone he is no longer standing with his back to the wall.
+  osei-asks-again:
+    "The log," says Osei. "Yes. I would sooner know. Will you write me in it?"
+  osei-log-settled:
+    "You said, and I believed you," says Osei. "Do not let us say it twice."
+  osei-list-dodge:
+    "Lists are kept forward," says Osei. "I live down here."
+  osei-list-truth:
+    "When there is not enough power the ship puts them out from the bottom of the list," says Osei. "And who is at the bottom? The well diggers. The no trade givens. The children who came late. So I move them. Every month, somebody else has a turn at the bottom. So that it is nobody's place."
+  osei-lio-dodge:
+    Osei opens his mouth and shuts it. He knows the name. He would like you to have asked him something else.
+  osei-wen:
+    "I moved a name on the wrong line," says Osei, "and a lid went up. I heard her calling. I should have gone to her. I went and hid."
+  osei-heat-found:
+    "I am quite warm, thank you," says Osei, in case it was a threat.
+  osei-heat-yes:
+    "Turn it off," says Osei. "For the girl? Turn it off. I have a coat. I shall sit in the Galley like a person."
+  osei-lamps:
+    "I asked the machine to leave them on," says Osei. "It was selfish. I wanted there to be a day."
+  osei-tea:
+    "She left a cup out for me," says Osei. "Every night for the whole of her watch. We never met. I washed it."
+  osei-nell:
+    "Nell Achterberg. She likes boats," says Osei. "The hum began in the spring. I listened at every pod, but I am deaf on the one side. I moved her to the top of the list, and it made no difference to the pod."
+  osei-boats:
+    "One for each of them that has been at the bottom," says Osei. "So that there is something with their name on that floats."
+  osei-himself:
+    "I was a cook," says Osei. "I was carrying soup on board, and I put down the soup."
+  osei-sets-off:
+    "I should like to sit in a chair," says Osei. "In the Galley, with the light on. Would that be all right?" He does not wait to be told, in case it is not.
+  osei-begins:
+    Osei says, without your having asked: "It was nine years ago. It was a bad month. The ship was short."
+  osei-goes-on:
+    "I had moved them that week. I moved a man called Lio Marchetti down to the bottom, because he had never had a turn. I thought: it is only a month."
+  osei-confesses:
+    "And it put him out," says Osei. "One pod. I sat with him. He grew pears. If I had left the list alone it would have been somebody else, and I have never been able to make that help." He wipes his face with his sleeve. "There. I have put my own name at the bottom now. I have no pod to put out, so it is quite safe there."

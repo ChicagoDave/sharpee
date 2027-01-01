@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "outrigger"
+        ]
+      },
+      "command": "examine canoe",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "player.location = Toa Landing"
+        ]
+      },
+      "command": "northeast",
+      "id": "2g1oqawu",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "WAIT till she hums"
+        ]
+      },
+      "command": "read card",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "543ogd8g",
+  "ordinal": 0,
+  "parent": "2tjtw9vr"
+}

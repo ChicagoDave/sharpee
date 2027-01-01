@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "command": "open doors",
+      "id": "13z64nbh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "9i8n3sav",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "HEADROOM 9 FT 6 IN"
+        ]
+      },
+      "command": "north",
+      "id": "55cnb6zv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "HEADROOM"
+        ]
+      },
+      "command": "read sign",
+      "id": "4vrq47pd",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1cxfehh1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2g0v79u0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "No bus will get through that"
+        ]
+      },
+      "command": "north",
+      "id": "33rt9rdw",
+      "type": "turn"
+    },
+    {
+      "command": "look at phone box",
+      "id": "14am7kgb",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1pjmmmzl",
+  "ordinal": 1,
+  "parent": "1d4iyrf5"
+}

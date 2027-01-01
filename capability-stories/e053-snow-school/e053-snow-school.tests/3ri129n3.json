@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "No father can bring a horse through this",
+          "Schoolroom"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stove stands in the middle"
+        ]
+      },
+      "command": "look",
+      "id": "43hrapll",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

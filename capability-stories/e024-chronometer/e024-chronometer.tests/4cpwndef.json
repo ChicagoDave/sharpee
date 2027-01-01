@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A clock will believe anything"
+        ],
+        "states": [
+          "the chronometer is running"
+        ]
+      },
+      "command": "set clock to eleven",
+      "id": "52wkp4nh",
+      "type": "turn"
+    },
+    {
+      "command": "examine clock",
+      "id": "4acrd74d",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4cpwndef",
+  "ordinal": 1,
+  "parent": "5xpf7qen"
+}

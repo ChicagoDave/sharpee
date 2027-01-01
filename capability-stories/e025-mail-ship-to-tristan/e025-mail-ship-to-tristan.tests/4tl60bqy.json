@@ -1,0 +1,133 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It was the bacon"
+        ],
+        "states": [
+          "Hal is bristling"
+        ]
+      },
+      "command": "ask hal about being sick",
+      "id": "1r6c1ns0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'm not sick"
+        ]
+      },
+      "command": "ask hal about sick",
+      "id": "2bd7t385",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "civil to him"
+        ]
+      },
+      "command": "send hal forward",
+      "id": "6a29uuwr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "down",
+      "id": "4ncstysp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Galley"
+        ]
+      },
+      "command": "port",
+      "id": "1pnmwzh9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ginger biscuit"
+        ]
+      },
+      "command": "open tin",
+      "id": "67b2c59m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You take the ginger biscuit"
+        ]
+      },
+      "command": "take biscuit",
+      "id": "2o2pyn2e",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "somebody aboard needs it more"
+        ]
+      },
+      "command": "eat biscuit",
+      "id": "iqrccibo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "starboard",
+      "id": "29rwrxn4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Hal"
+        ]
+      },
+      "command": "up",
+      "id": "2nfmjhk4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I wasn't hungry"
+        ],
+        "states": [
+          "Hal is steady"
+        ]
+      },
+      "command": "give biscuit to hal",
+      "id": "2zlx53ki",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "takes the jib sheet"
+        ]
+      },
+      "command": "send hal forward",
+      "id": "2exftlat",
+      "type": "turn"
+    }
+  ],
+  "id": "4tl60bqy",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

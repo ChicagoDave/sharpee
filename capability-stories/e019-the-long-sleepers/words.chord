@@ -1,0 +1,123 @@
+## Lines the ship says for itself.
+
+define phrases en-US
+  tells-you:
+    It tells you nothing.
+  held-breath:
+    You knock. On the other side of the door somebody stops breathing. You wait, and they wait, and they are better at it than you are.
+  nobody-to-knock-for:
+    The door is open.
+  door-is-held:
+    You try the handle. It turns a little way, and then somebody on the other side turns it gently back.
+  hum-gone:
+    Nothing, and then more nothing. It is a very good sound.
+  hum-1:
+    There is a hum in the walls, thin as a thread.
+  hum-2:
+    There is a hum in the walls, like a wet finger on a glass.
+  hum-3:
+    There is a hum behind the racks, low enough to feel in your teeth.
+  hum-4:
+    The hum fills the crawlway. The frost shivers with it.
+  hum-5:
+    The hum is here. It comes from one of the three pods, but the bay throws it about so that you cannot say which. You would have to listen to each.
+  hum-louder:
+    It is louder here than where you last stopped to listen.
+  hum-fainter:
+    It is fainter here than where you last stopped to listen.
+  pod-quiet:
+    You put your ear to the panel. There is a slow tick, like a clock with all the time in the world.
+  middle-hums:
+    You put your ear to the panel, and take it away again. It is this one.
+  close-that-first:
+    There is a panel open already, and the warmth is going out of it. Close that first.
+  warmth-lost:
+    Inside, everything is as it should be, and warm air is pouring out of it over your hands. This is not the one, and you are spending somebody's winter. You had better close it.
+  warmth-kept:
+    The panel seals. The blue light blinks, and thinks about it, and stays blue.
+  nell-found:
+    Inside, one coil is blackened and singing. It is getting half the power it needs and it has been making up the rest by burning. Nell Achterberg, aged nine, has a week or so. The label on the coil says: [strong:TWO LOADS, FROM THE POWER ROOM.]
+  lids-stay-shut:
+    The lids are the ship's to open. There is no handle on your side.
+  cold-to-touch:
+    It is cold enough to hurt. You leave the print of your hand on the glass.
+  not-without-reason:
+    It is somebody's drawer. You do not go through a sleeper's things without knowing why.
+  nothing-to-join:
+    There is nothing for that to join to.
+  other-half-wanted:
+    One half of a key is a piece of metal. You need the other half.
+  halves-meet:
+    The two halves slide together and will not come apart again. You are holding a key.
+  hush:
+    You find that you cannot raise your voice in here.
+  lamps-are-guarded:
+    The breaker has a green wire seal on it, and a tag in square letters: [em:GARDEN LAMPS. DO NOT PUT OUT. ASK ME ABOUT THE LAMPS. GARDENER.]
+  garden-freed:
+    The breaker drops. One load, free. In the Garden the lamps stay up on what they have stored, waiting to see if you mean it.
+  somebody-lives-there:
+    You have your hand on it, and then you think of the empty decks, and of whoever is keeping a light on down there. It would be freezing by midnight.
+  heat-freed:
+    The breaker drops. One load, free. Far below you the pipes begin to tick as they cool.
+  not-forty-for-one:
+    Two loads, just like that. Forty people, old and ill, for one girl. Your hand will not do it. You find that you are glad.
+  which-pod:
+    A coupling to Bay Nine, which has three pods in it. You would want to know which one before you sent it anything.
+  nothing-to-send:
+    The lever moves like a spoon in soup. No breaker is off, so there is nothing to send.
+  lever-trips:
+    You lean on the lever. It goes halfway, shudders, and throws your arm back. One load is not enough. It wants two.
+  lever-down-already:
+    The lever is down, and it is holding.
+  lever-holds:
+    You lean on the lever. It goes halfway, shudders, and then goes all the way over and locks.
+  not-yours-to-open:
+    It is not addressed to you.
+  wen-hand-on-it:
+    Wen's hand is on it. She does not move over.
+  brake-warning:
+    You put your hand on the long brake. It would be easy. That is what frightens you, and you take your hand away again. If you did it a second time you would mean it.
+  voyage-ended:
+    You pull the brake. The ship stops for good, and it takes nine days to do it. All down the spine the lids go up. Nineteen hundred people wake in the dark between two stars, and one after another they come and ask you where they are.
+  cannot-sleep-hum:
+    You lie down and look at the lid. There is a hum in the ship. You get up again.
+  cannot-sleep-wen:
+    You lie down and look at the lid. At the other end of the ship a woman has her hand on the brake. You get up again.
+  the-watch-kept:
+    You write one page in the log. You write that the garden has a night now, and that Bay Nine is sound. You write that Wen Marchetti is awake, and has asked to stay so for a while, and is looking after a tree. You leave a line empty at the bottom, and somebody who has waited forty-one years for it signs his name there.{br}
+
+    Then you lie down, and the lid closes. The last thing you see is Osei, in your coat, putting out the light.
+  list-as-found:
+    You read up from the bottom. OYELARAN. BREY. ACHTERBERG. The last twenty lines have been rubbed out and written in again so often that the paper has gone soft. The hand is small and careful, and it is not the ship's.
+  list-with-osei:
+    You read up from the bottom. The last line says [strong:OSEI], with no pod number, in a small and careful hand. Nobody is below him.
+  list-hana:
+    VIRTANEN, HANA. Gallery One, by the door.
+  list-dov:
+    CASTELLAN, DOV. Gallery Three, by the door.
+  list-marchetti:
+    MARCHETTI, LIO, and a line through it nine years old. MARCHETTI, WEN, and beside it in pencil, crossed out: [em:no, no, wrong line].
+  list-nell:
+    ACHTERBERG, NELL. Bay Nine. She has been moved to the top, and then back, and then to the top.
+  list-osei:
+    There is no such name on it.
+  knock-dull:
+    You knock on it. It is not that sort of ship.
+  osei-opens:
+    You knock, and then you talk to the door. You say: you are not young. You need glasses to read, and you have mended them. You come up at night and drink tea, and you like salt on a tomato, and you are always careful to put things back.{br}
+
+    There is a long silence. Then the door opens, and an old man looks at you as if you were weather.
+  nobody-hears:
+    Your voice goes away down the ship and does not come back.
+  sung-to:
+    You sing a line of something, very low. Nobody wakes. You did not expect them to.
+
+define phrase pieces-fit, stopping
+  Tea at night, salt on a tomato, glasses mended with fuse wire. You put the three together and get a person: somebody old, who reads, who comes up when nobody is awake to hear. And the one light on the empty decks is outside the schoolroom door.
+or
+  nothing
+end phrase
+
+override message going-too-dark
+  It is dark down there, and you do not know the floor. Your own breathing comes back to you from the walls.
+end override

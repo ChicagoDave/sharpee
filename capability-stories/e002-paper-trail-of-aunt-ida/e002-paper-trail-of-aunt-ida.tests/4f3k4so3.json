@@ -1,0 +1,169 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I used to have something in my hand"
+        ]
+      },
+      "command": "ask silas about light",
+      "id": "ddk0n2hl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "kippers"
+        ]
+      },
+      "command": "ask silas about dinner",
+      "id": "3qt21d1l",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You asked me that just now"
+        ]
+      },
+      "command": "ask silas about dinner",
+      "id": "4hpkris3",
+      "type": "turn"
+    },
+    {
+      "command": "wake silas",
+      "id": "2x88burv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It will not come"
+        ]
+      },
+      "command": "ask silas about abroad",
+      "id": "3giatp7w",
+      "type": "turn"
+    },
+    {
+      "command": "ask silas about ida",
+      "id": "4hurhvak",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask silas about bertram",
+      "id": "p0rc4bvz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask silas about lottie",
+      "id": "30umxmda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wake silas",
+      "id": "7a57hkli",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask silas about pell",
+      "id": "52f5gpio",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask silas about thomas",
+      "id": "5k9agy8y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask silas about me",
+      "id": "2jwmhast",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "big stone"
+        ]
+      },
+      "command": "ask silas about memory",
+      "id": "29zv3u4u",
+      "type": "turn"
+    },
+    {
+      "command": "ask silas about doctor",
+      "id": "racah802",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "kippers"
+        ]
+      },
+      "command": "ask silas about dinner",
+      "id": "20qtylyv",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ho0mgxd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "f123ei97",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3zg5zsc5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "31hrq1s9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1ahrvtwl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "30eftpp8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "23f2qa9w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4cc0azws",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4f3k4so3",
+  "ordinal": 1,
+  "parent": "1uv3n0ez"
+}

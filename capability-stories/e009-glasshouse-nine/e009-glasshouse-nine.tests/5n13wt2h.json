@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Still short of something"
+        ]
+      },
+      "command": "accuse lionel",
+      "id": "1ritgr13",
+      "type": "turn"
+    }
+  ],
+  "id": "5n13wt2h",
+  "ordinal": 1,
+  "parent": "oef2vupt"
+}

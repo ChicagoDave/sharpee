@@ -1,0 +1,286 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Ambrose Tillick"
+        ],
+        "states": [
+          "Mr Penhallow is owned-up"
+        ]
+      },
+      "command": "ask penhallow about his name",
+      "id": "4zy40moy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Withdrawn by the sender"
+        ],
+        "states": [
+          "Mr Penhallow is relieved"
+        ]
+      },
+      "command": "give form to penhallow",
+      "id": "2xvg3fpi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is signed, Ambrose Tillick"
+        ]
+      },
+      "command": "read form",
+      "id": "3pick602",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mail Hold"
+        ]
+      },
+      "command": "fore",
+      "id": "26ga8rwx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Forepeak"
+        ]
+      },
+      "command": "fore",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "heave it up"
+        ]
+      },
+      "command": "take leather bag",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One bag at a time"
+        ]
+      },
+      "command": "take canvas bag",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mail Hold"
+        ]
+      },
+      "command": "aft",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Saloon"
+        ]
+      },
+      "command": "aft",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "aft",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cockpit"
+        ]
+      },
+      "command": "up",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lazarette"
+        ]
+      },
+      "command": "aft",
+      "id": "5k45b8jh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "feel the bow lift"
+        ]
+      },
+      "command": "drop leather bag",
+      "id": "5x7k58ff",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cockpit"
+        ]
+      },
+      "command": "fore",
+      "id": "2loegx55",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "down",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Saloon"
+        ]
+      },
+      "command": "fore",
+      "id": "2hp20rjg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mail Hold"
+        ]
+      },
+      "command": "fore",
+      "id": "3yqcnfbe",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Forepeak"
+        ]
+      },
+      "command": "fore",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "heave it up"
+        ]
+      },
+      "command": "take tarred bag",
+      "id": "3dq9oy5p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mail Hold"
+        ]
+      },
+      "command": "aft",
+      "id": "43x3sghs",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Saloon"
+        ]
+      },
+      "command": "aft",
+      "id": "1aauxu4y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "aft",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cockpit"
+        ]
+      },
+      "command": "up",
+      "id": "5t76r1ff",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lazarette"
+        ]
+      },
+      "command": "aft",
+      "id": "4xrif027",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One forward and two aft"
+        ],
+        "states": [
+          "tarred bag.location = Lazarette"
+        ]
+      },
+      "command": "drop tarred bag",
+      "id": "6i372bl8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cockpit"
+        ]
+      },
+      "command": "fore",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She is in trim"
+        ]
+      },
+      "command": "x tiller",
+      "id": "2ztcb8bc",
+      "type": "turn"
+    }
+  ],
+  "id": "4wyjzlqa",
+  "ordinal": 0,
+  "parent": "54zye5e7"
+}

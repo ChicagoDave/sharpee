@@ -1,0 +1,438 @@
+#!/usr/bin/env node
+/**
+ * reduce-chord.mjs — move the repository's Chord from one syntax to the next
+ * (ADR-423), and prove what moved.
+ *
+ * Usage:
+ *   node scripts/reduce-chord.mjs ir <out directory>
+ *       compile every Chord file of the set and write what the compiler made of
+ *       it, with the positions in the source taken out
+ *   node scripts/reduce-chord.mjs compare <before directory> <after directory>
+ *       list each file whose compiled form differs, and where
+ *   node scripts/reduce-chord.mjs rewrite <name> [--write] [<path>...]
+ *       apply one rewrite; without --write it only says what it would change
+ *   node scripts/reduce-chord.mjs census [<path>...]
+ *       count each old form in each file
+ *   Any of them takes `--root <directory>` to work on another repository, as
+ *   the script's tests do.
+ * Exit: 0 when done and nothing differs, 1 when `compare` finds a difference or
+ *   `rewrite` leaves something for a person, 2 when the script cannot run.
+ *
+ * Public interface: REWRITES, FORMS, END_WORDS, isLeftOut, kindOf,
+ * withoutPositions, compileRecord, differences, rewriteEndLines,
+ * rewriteFences, rewriteInline, countForms.
+ *
+ * Invariants:
+ *   - A rewrite never changes what Chord it does not understand: a line it
+ *     cannot place is left as it is and reported.
+ *   - The set is the tracked files less LEFT_OUT, and the same for every command.
+ *   - `ir`, `compare` and `census` write nothing in the repository's sources.
+ *
+ * Owner context: repository tooling for the ADR-423 build
+ * (docs/work/reduced-chord-syntax/plan.md). Nothing reads it after the merge.
+ */
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+/** The repository this script lives in, where the built compiler is. */
+const HOME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+/** The repository whose files are read and written: `--root <directory>`, else this one. */
+const REPO = (() => {
+  const at = process.argv.indexOf('--root');
+  return at < 0 ? HOME : path.resolve(process.argv[at + 1] ?? '');
+})();
+
+/**
+ * Tracked paths no command reads, by prefix: the Secret Letter (David,
+ * 2027-01-01), the published editions, finished plans, retired code, and the
+ * two fixtures that are not read as Chord (the plan's Rd3).
+ */
+const LEFT_OUT = [
+  'branch-stories/secret-letter/', 'docs/', 'tutorials/', 'website/public/', 'packages/_archive/', 'tools/_archive/',
+  'tools/ide/SharpeeIDE', 'tools/ide/test-fixtures/fernhill-frozen/', 'tools/ide/test-fixtures/editor-measure/',
+  'scripts/reduce-chord.mjs', 'scripts/__tests__/reduce-chord.test.ts',
+];
+
+/** The word after `end`, for every block the 4.5.0 parser closes with one. `end text` belongs to transcripts. */
+export const END_WORDS = [
+  'action', 'after', 'before', 'channel', 'chapters', 'claims', 'classes', 'code', 'conversation', 'each', 'every',
+  'exchange', 'fact', 'goal', 'greetings', 'honor', 'influence', 'initiative', 'landmarks', 'machine', 'manner', 'on',
+  'override', 'passage', 'phrase', 'phrasebook', 'position', 'profile', 'pronouns', 'pushing', 'record', 'sailing',
+  'select', 'sequence', 'sound', 'temperament', 'timer', 'topics', 'trait', 'when',
+];
+const END = `end (?:${END_WORDS.join('|')})`;
+const END_LINE = new RegExp(`^[ \\t]*${END}[ \\t]*$`);
+
+/** @typedef {{text: string, changed: number, left: {line: number, text: string}[]}} Rewritten */
+
+// ---------------------------------------------------------------- the set
+
+/** Whether a tracked path is outside the set. */
+export const isLeftOut = (file) => LEFT_OUT.some((prefix) => file.startsWith(prefix));
+
+/**
+ * What a file is to this script.
+ * @param {string} file a path from the repository root
+ * @returns {'chord'|'guide'|'inline'|'tree'|null} null when it holds no Chord this script reads
+ */
+export function kindOf(file) {
+  if (/\.(story|chord)$/.test(file)) return 'chord';
+  if (/^website\/src\/app\/chord\/.*\.mdx$/.test(file)) return 'guide';
+  if (/\.tests\/[^/]+\.json$/.test(file)) return 'tree';
+  if (/\.(ts|js|mjs|cjs|cs)$/.test(file) && /(^|\/)(tests?|__tests__|fixtures|[^/]*\.Tests)\/|\.(test|spec)\.[a-z]+$/.test(file)) return 'inline';
+  return null;
+}
+
+/**
+ * The tracked files of the set, sorted.
+ * @param {string[]} under paths to stay within; all of the set when empty
+ * @returns {string[]}
+ */
+function filesOfSet(under = []) {
+  const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n');
+  const within = under.map((one) => path.relative(REPO, path.resolve(one)));
+  const inside = (file) => !within.length || within.some((one) => one === '' || file === one || file.startsWith(`${one}/`));
+  return tracked.filter((file) => file && !isLeftOut(file) && inside(file) && kindOf(file) && existsSync(path.join(REPO, file))).sort();
+}
+
+const read = (file) => readFileSync(path.join(REPO, file), 'utf8');
+
+// ------------------------------------------------- what the compiler makes
+
+/**
+ * A copy of a compiled form with every position in the source taken out. The
+ * keys are `span` and those that end in `Span`; a thing named "spanner" stays.
+ * @param {unknown} value
+ * @returns {unknown}
+ */
+export function withoutPositions(value) {
+  if (Array.isArray(value)) return value.map(withoutPositions);
+  if (value === null || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.entries(value)
+    .filter(([key]) => key !== 'span' && !/[a-z]Span$/.test(key))
+    .map(([key, inner]) => [key, withoutPositions(inner)]));
+}
+
+/** An importer that reads beside the story, as the author tool does. */
+const importsFrom = (directory) => (name) => {
+  const file = path.join(directory, name);
+  return existsSync(file) ? readFileSync(file, 'utf8') : null;
+};
+
+/**
+ * What the compiler makes of one source: its IR, or its errors when it does not
+ * compile. An error is kept as its code and the source line it stands on, so
+ * that a line which only moved is no difference.
+ * @param {object} chord the compiler's package
+ * @param {string} source
+ * @param {{directory?: string, claims?: string}} [options] where its imports
+ *   are, and a claims file to compile against it
+ * @returns {{ir: unknown}|{errors: {code: string, at: string}[]}}
+ */
+export function compileRecord(chord, source, { directory = '.', claims } = {}) {
+  const importResolver = importsFrom(directory);
+  const result = claims === undefined
+    ? chord.compile(source, { importResolver })
+    : chord.compileClaims(source, claims, { importResolver, claimsFile: 'claims' });
+  if (result.ok) return { ir: withoutPositions(JSON.parse(JSON.stringify(claims === undefined ? result.ir : result.claims))) };
+  const own = (claims ?? source).split('\n');
+  const errors = result.diagnostics.filter((one) => one.severity === 'error').map((one) => {
+    const imported = claims === undefined && one.span.file ? importResolver(one.span.file)?.split('\n') : own;
+    return { code: one.code, at: (imported?.[one.span.line - 1] ?? '').trim() };
+  });
+  return { errors };
+}
+
+/** The story a claims file is about: the only `.story` beside it. */
+function storyOfClaims(file) {
+  const directory = path.dirname(path.join(REPO, file));
+  const stories = readdirSync(directory).filter((one) => one.endsWith('.story'));
+  return stories.length === 1 ? path.join(directory, stories[0]) : null;
+}
+
+/** Compile every Chord file of the set into a directory. */
+function writeIr(out) {
+  const chord = loadChord();
+  const count = { compiled: 0, refused: 0, claims: 0, imported: 0 };
+  for (const file of filesOfSet().filter((one) => kindOf(one) === 'chord')) {
+    const source = read(file);
+    const directory = path.dirname(path.join(REPO, file));
+    let record;
+    if (file.endsWith('.chord')) {
+      const story = /^claims\b/m.test(source) ? storyOfClaims(file) : null;
+      if (!story) { count.imported++; continue; } // read with the story that imports it
+      record = compileRecord(chord, readFileSync(story, 'utf8'), { directory, claims: source });
+      count.claims++;
+    } else record = compileRecord(chord, source, { directory });
+    count['errors' in record ? 'refused' : 'compiled']++;
+    const target = path.join(out, `${file}.json`);
+    mkdirSync(path.dirname(target), { recursive: true });
+    writeFileSync(target, `${JSON.stringify(record, null, 1)}\n`);
+  }
+  console.log(`${count.compiled + count.refused} files compiled: ${count.compiled} with no error, ${count.refused} with errors (${count.claims} of all are claims files). ${count.imported} .chord files are read with the story that imports them.`);
+}
+
+/**
+ * Where two compiled forms differ.
+ * @param {unknown} before
+ * @param {unknown} after
+ * @param {string} [at]
+ * @returns {{at: string, before: unknown, after: unknown}[]}
+ */
+export function differences(before, after, at = '') {
+  if (before === after) return [];
+  const plain = (value) => value !== null && typeof value === 'object';
+  if (!plain(before) || !plain(after) || Array.isArray(before) !== Array.isArray(after)) return [{ at: at || '(whole)', before, after }];
+  const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])];
+  return keys.flatMap((key) => differences(before[key], after[key], at ? `${at}.${key}` : key));
+}
+
+const filesUnder = (directory) => readdirSync(directory, { recursive: true }).map(String)
+  .filter((one) => one.endsWith('.json') && statSync(path.join(directory, one)).isFile()).sort();
+
+/** Compare two directories `ir` wrote. */
+function compareIr(beforeDirectory, afterDirectory) {
+  const before = new Set(filesUnder(beforeDirectory));
+  const after = new Set(filesUnder(afterDirectory));
+  let differ = 0;
+  for (const file of [...new Set([...before, ...after])].sort()) {
+    const name = file.replace(/\.json$/, '');
+    if (!after.has(file) || !before.has(file)) {
+      differ++;
+      console.log(`${name}: only ${before.has(file) ? 'before' : 'after'}`);
+      continue;
+    }
+    const found = differences(JSON.parse(readFileSync(path.join(beforeDirectory, file), 'utf8')), JSON.parse(readFileSync(path.join(afterDirectory, file), 'utf8')));
+    if (!found.length) continue;
+    differ++;
+    const short = (value) => (value === undefined ? 'nothing' : JSON.stringify(value).slice(0, 90));
+    console.log(`${name}: ${found.length} difference${found.length === 1 ? '' : 's'}`);
+    for (const one of found.slice(0, 5)) console.log(`  ${one.at}: ${short(one.before)} -> ${short(one.after)}`);
+    if (found.length > 5) console.log(`  and ${found.length - 5} more`);
+  }
+  console.log(`${new Set([...before, ...after]).size} files compared, ${differ} differ`);
+  return differ ? 1 : 0;
+}
+
+// -------------------------------------------------------------- rewrites
+
+/**
+ * Take the lines that close a block out of Chord text. Where that leaves two
+ * blank lines together, one goes. A line that starts with `end` and is not one
+ * of these is left and reported: the 4.5.0 parser stops at it, so a story that
+ * compiles has none.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteEndLines(text) {
+  const kept = [];
+  const left = [];
+  let changed = 0;
+  text.split('\n').forEach((line, index) => {
+    if (END_LINE.test(line)) { changed++; kept.push(null); return; }
+    if (/^[ \t]*end\b/.test(line)) left.push({ line: index + 1, text: line.trim() });
+    kept.push(line);
+  });
+  const out = [];
+  kept.forEach((line, index) => {
+    if (line === null) return;
+    const closedAbove = index > 0 && kept[index - 1] === null;
+    if (line.trim() === '' && closedAbove && out.length && out[out.length - 1].trim() === '') return;
+    out.push(line);
+  });
+  return { text: out.join('\n'), changed, left };
+}
+
+/**
+ * Rewrite each ```chord block of a page, and nothing outside them.
+ * @param {string} text
+ * @param {(code: string) => Rewritten} rewrite
+ * @returns {Rewritten}
+ */
+export function rewriteFences(text, rewrite) {
+  let changed = 0;
+  const left = [];
+  const out = text.replace(/^([ \t]*```chord[^\n]*\n)([\s\S]*?)(^[ \t]*```)/gm, (whole, open, code, close, offset) => {
+    const done = rewrite(code);
+    changed += done.changed;
+    const first = text.slice(0, offset).split('\n').length;
+    left.push(...done.left.map((one) => ({ line: first + one.line, text: one.text })));
+    return open + done.text + close;
+  });
+  return { text: out, changed, left };
+}
+
+/**
+ * Take block-closing lines out of the Chord inside a test's source, in the
+ * three ways it is written there: as a line of a template or raw string, as a
+ * string of its own in a list or a sum, and between two `\n` in a string.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteInline(text) {
+  let changed = 0;
+  const left = [];
+  const out = [];
+  const closing = new RegExp(`^[ \\t]*${END}[ \\t]*(\`.*|""".*)$`);
+  const alone = new RegExp(`^[ \\t]*(['"\`])[ \\t]*${END}(?:\\\\n)*\\1[ \\t]*([,+]?)[ \\t]*$`);
+  const last = new RegExp(`^[ \\t]*(['"\`])[ \\t]*${END}(?:\\\\n)*\\1[ \\t]*([;)\\]].*)$`);
+  const element = new RegExp(`(['"\`])[ \\t]*${END}\\1,[ \\t]*`, 'g');
+  const final = new RegExp(`,[ \\t]*(['"\`])[ \\t]*${END}\\1(?=[ \\t]*\\])`, 'g');
+  const between = new RegExp(`\\\\n[ \\t]*${END}(?=\\\\n|['"\`])`, 'g');
+  text.split('\n').forEach((line, index) => {
+    const note = () => left.push({ line: index + 1, text: line.trim() });
+    if (END_LINE.test(line)) { changed++; out.push(null); return; }
+    const own = line.match(alone);
+    if (own) {
+      const above = own[2] === '' ? out.findLastIndex((one) => one !== null) : -1;
+      if (above >= 0) out[above] = out[above].replace(/[ \t]*\+[ \t]*$/, ''); // the sum ends one line sooner
+      changed++;
+      out.push(null);
+      return;
+    }
+    const shut = line.match(closing) ?? line.match(last);
+    if (shut) {
+      const rest = shut[shut.length - 1];
+      const above = out.findLastIndex((one) => one !== null);
+      if (above < 0) { note(); out.push(line); return; }
+      changed++;
+      out[above] = out[above].replace(/[ \t]*\+[ \t]*$/, '') + rest;
+      out.push(null);
+      return;
+    }
+    let done = line;
+    for (const pattern of [element, final, between]) done = done.replace(pattern, () => { changed++; return ''; });
+    if (new RegExp(`(['"\`]|\\\\n)[ \\t]*${END}(\\\\n|['"\`])`).test(done)) note();
+    out.push(done);
+  });
+  return { text: out.filter((line) => line !== null).join('\n'), changed, left };
+}
+
+/**
+ * The rewrites, by name. Each says what it does to each kind of file; a kind it
+ * leaves out is not touched. A phase of the plan adds its own here.
+ * @type {Record<string, Partial<Record<'chord'|'guide'|'inline'|'tree', (text: string) => Rewritten>>>}
+ */
+export const REWRITES = {
+  'end-lines': {
+    chord: rewriteEndLines,
+    guide: (text) => rewriteFences(text, rewriteEndLines),
+    inline: rewriteInline,
+  },
+};
+
+/** Apply one rewrite to the set. */
+function applyRewrite(name, write, under) {
+  const rewrite = REWRITES[name];
+  if (!rewrite) { console.error(`no rewrite is named '${name}'. There are: ${Object.keys(REWRITES).join(', ')}`); return 2; }
+  const totals = {};
+  let forPerson = 0;
+  for (const file of filesOfSet(under)) {
+    const kind = kindOf(file);
+    if (!rewrite[kind]) continue;
+    const text = read(file);
+    const done = rewrite[kind](text);
+    const total = (totals[kind] ??= { files: 0, changed: 0 });
+    if (done.changed) { total.files++; total.changed += done.changed; }
+    for (const one of done.left) { forPerson++; console.log(`by hand: ${file}:${one.line}: ${one.text}`); }
+    if (write && done.text !== text) writeFileSync(path.join(REPO, file), done.text);
+  }
+  for (const [kind, { files, changed }] of Object.entries(totals)) console.log(`${kind}: ${changed} ${write ? 'changed' : 'to change'} in ${files} files`);
+  console.log(`${forPerson} left for a person${write ? '' : '. Nothing was written'}`);
+  return forPerson ? 1 : 0;
+}
+
+// ---------------------------------------------------------------- census
+
+/** A pattern for each old form, one line at a time, with the change of ADR-423 that removes it. */
+export const FORMS = {
+  'end line (38)': END_LINE,
+  'proper (1)': /^\s+(?:an? .*)?\bproper\b/,
+  'bracketed list (4)': /\bwith [a-z-]+ \[/,
+  'act with an underscore (6)': /^\s*(?:on|after) .*\b[a-z]+ing_[a-z]+/,
+  'must with a phrase (8)': /^\s+.*\bmust\b.*:\s*[a-z][a-z0-9-]*\s*$/,
+  'must be any (D11)': /\bmust be any\b/,
+  'refuse when (8)': /^\s*refuse when\b/,
+  'refuse without (9)': /^\s*refuse without\b/,
+  'otherwise refuse (9)': /^\s*otherwise refuse\b/,
+  'as the <role> (10)': /\banything as the\b/,
+  'otherwise in a position (19)': /^\s+otherwise: /,
+  'then asks or invites (23)': /^\s*then (?:asks|invites)\b/,
+  'bare asking or telling (29)': /^\s*(?:on|after) [A-Za-z' ]*\b(?:asking|telling)(?:(?:,| or| and) [a-z]+ing)*(?: while .*)?\s*$/,
+  'change mood, nobody named (30)': /^\s*change mood to\b/,
+  'feels (31)': /^\s+feels\b/,
+  'change feeling (31)': /^\s*change feeling\b/,
+  'profile, protects, honor (36)': /\bcognitive-profile\b|^\s*define (?:profile|honor)\b|^\s+protects\b|\bexcept to protect\b|^\s+honor before\b|\bhonor over\b|\bover honor\b/,
+};
+
+/** The Chord of a file as lines, whatever it is written inside. */
+function chordLines(text, kind) {
+  if (kind === 'guide') return [...text.matchAll(/^[ \t]*```chord[^\n]*\n([\s\S]*?)^[ \t]*```/gm)].flatMap((one) => one[1].split('\n'));
+  if (kind !== 'inline') return text.split('\n');
+  // A string that holds several lines is opened up, and the quotes around a whole line are taken off.
+  return text.split('\n').flatMap((line) => line.split('\\n')).map((line) => line.replace(/^(\s*)['"`]/, '$1').replace(/['"`][\s,;+)\]]*$/, ''));
+}
+
+/**
+ * Count each old form in one file's text. Besides the lines of FORMS it counts
+ * blocks with two `states` lines or more that have no names (change 13).
+ * @param {string} text
+ * @param {'chord'|'guide'|'inline'} kind
+ * @returns {Record<string, number>} the forms it has, and how many of each
+ */
+export function countForms(text, kind) {
+  const count = {};
+  const add = (name) => { count[name] = (count[name] ?? 0) + 1; };
+  let states = 0;
+  for (const line of chordLines(text, kind)) {
+    if (/^\S/.test(line)) states = 0;
+    if (/^\s+states(?:, reversible)?:/.test(line) && ++states === 2) add('two states lines with no name (13)');
+    for (const [name, pattern] of Object.entries(FORMS)) if (pattern.test(line)) add(name);
+  }
+  return count;
+}
+
+function census(under) {
+  const totals = {};
+  for (const file of filesOfSet(under)) {
+    const kind = kindOf(file);
+    if (kind === 'tree') continue;
+    const count = countForms(read(file), kind);
+    if (!Object.keys(count).length) continue;
+    console.log(`${file}: ${Object.entries(count).map(([name, n]) => `${name} ${n}`).join('; ')}`);
+    for (const [name, n] of Object.entries(count)) {
+      const total = (totals[name] ??= {});
+      (total[kind] ??= [0, 0])[0]++;
+      total[kind][1] += n;
+    }
+  }
+  const cell = (pair) => (pair ? `${pair[1]} in ${pair[0]}` : '0');
+  console.log('\nform: in Chord files / in the guide / in tests');
+  for (const name of [...Object.keys(FORMS), 'two states lines with no name (13)']) console.log(`${name}: ${cell(totals[name]?.chord)} / ${cell(totals[name]?.guide)} / ${cell(totals[name]?.inline)}`);
+  return 0;
+}
+
+// ------------------------------------------------------------------- main
+
+/** The compiler, from its built output. */
+function loadChord() {
+  const built = path.join(HOME, 'packages/chord/dist/index.js');
+  if (!existsSync(built)) { console.error('reduce-chord: @sharpee/chord is not built. Run ./repokit build first.'); process.exit(2); }
+  return createRequire(import.meta.url)(built);
+}
+
+function main(argv) {
+  const root = argv.indexOf('--root');
+  const [command, ...rest] = root < 0 ? argv : argv.filter((_, index) => index !== root && index !== root + 1);
+  if (command === 'ir' && rest.length === 1) { writeIr(path.resolve(rest[0])); return 0; }
+  if (command === 'compare' && rest.length === 2) return compareIr(path.resolve(rest[0]), path.resolve(rest[1]));
+  if (command === 'rewrite' && rest.length) return applyRewrite(rest[0], rest.includes('--write'), rest.slice(1).filter((one) => one !== '--write'));
+  if (command === 'census') return census(rest);
+  console.error('usage: node scripts/reduce-chord.mjs ir <out> | compare <before> <after> | rewrite <name> [--write] [<path>...] | census [<path>...]');
+  return 2;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv.slice(2));

@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "command": "ask fetu about the goat",
+      "id": "1ja9uwej",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1c6nqbpz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "26enbtwq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine telephone",
+      "id": "5rf5szes",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2paa4zbk",
+  "ordinal": 1,
+  "parent": "5kx6hjru"
+}

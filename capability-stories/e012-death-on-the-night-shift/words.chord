@@ -1,0 +1,127 @@
+## Lines that belong to the night itself, and to the work.
+
+define phrase shipping-forecast, cycling
+  The wireless, low: "...Forties, Cromarty, Forth. South-westerly gale eight, veering westerly..."
+or
+  The wireless: "...Tyne, Dogger. Severe gale nine. Rain, then squally showers..."
+or
+  The wireless: "...Humber, Thames. South-west seven, occasionally gale eight. Moderate or poor..."
+or
+  The wireless: "...Irish Sea. Westerly gale eight, decreasing five later. Good."
+end phrase
+
+define phrases en-US
+  feeling-peckish:
+    You could eat something.
+  feeling-hungry:
+    You are properly hungry now. There is a sandwich in the cab of the van.
+  feeling-shaky:
+    Your hands have started to shake. You will not be lifting any trays until you have eaten.
+  hands-shake:
+    Your hands are shaking too much to lift a full tray. You need to eat something first.
+  sandwich-eaten:
+    You eat it in four bites, standing up. You feel the better for it.
+  bun-too-hard:
+    You would lose a tooth.
+  not-your-tea:
+    Benny made it for whoever is next. You have a feeling that is not you.
+  none-ticked:
+    Nothing on the round is ticked off yet.
+  ticked-off:
+    There is a tick against {the tray}.
+  clock-face:
+    It is {number:minute} minutes past {number:hour}.
+  clock-on-the-hour:
+    It is {number:hour} o'clock.
+  half-past-two:
+    Somewhere up the hill a church clock strikes the half. Half past two.
+  three-oclock:
+    The church clock strikes three.
+  half-past-three:
+    The half strikes. Half past three.
+  four-oclock:
+    The church clock strikes four. An hour to go.
+  half-past-four:
+    The half strikes. Half past four, and the rain is easing.
+  ten-to-five:
+    You can hear an engine being started on the far side of the river. It is ten to five.
+  oven-bell:
+    The oven bell goes, all through the building. There is a batch ready to draw.
+  oven-smell:
+    There is a smell of crust going too far. Whatever is in the oven has about five minutes.
+  batch-burns:
+    Too late. You smell it from wherever you are. Magda rakes out the black loaves without a word, cuts the same again, and slides it in.
+  still-pale:
+    You look through the peephole. They are as pale as you are. They want longer.
+  need-the-peel:
+    They are at the back of a very hot oven, and you like your hands. You want the long peel for that.
+  tray-drawn:
+    You run the peel in, find the edge, and bring it out on to your arm, hot as a stove lid.
+  baked-once:
+    That has been baked. Twice would not improve it.
+  not-raw:
+    That is still dough. Nobody ordered dough.
+  oven-loaded:
+    You slide it off the peel to the back of the oven, shut the door, and wind the bell.
+  tray-on-van:
+    The tray clicks home in the racking.
+  three-notches:
+    It has three notches. You can set it to forward, middle or reverse.
+  use-the-buttons:
+    There is a green button for that, and a red one for when you wish you hadn't.
+  not-while-turning:
+    Not while it is turning. It would have your arm.
+  button-dead:
+    The button clicks. Nothing else does. There is no power to it.
+  already-turning:
+    It is already turning.
+  motor-hums:
+    The motor hums to itself. The lever is in the middle, driving nothing.
+  nothing-more:
+    There is nothing more to unwind.
+  green-pressed:
+    You press the green button.
+  red-pressed:
+    You press the red button, and the hook coasts to a stop.
+  already-stopped:
+    It is already stopped.
+  leave-it-mixing:
+    That is tonight's rye. You leave it be.
+  fuse-blows:
+    The mixer gives one grunt, strains against whatever is wound round the hook, and dies with a bang from somewhere beyond the stairs. That was the breaker.
+  keys-come-up:
+    The hook shudders and begins to walk backwards. The dough comes off it in a long grey rope, and out of the rope, one after another, come the keys. The bunch drops on the wet floor at your feet. They are Len's.
+  mixer-runs:
+    The hook takes hold and the whole machine settles to a thump you can feel in your teeth.
+  rye-begun:
+    From along the passage Magda shouts, "I'm coming. Don't touch it."
+  rye-proved:
+    Curtis puts his head round the door. "Rye's proved," he says. "It's on the rack next to him."
+  only-aprons:
+    You could compare two aprons. That would tell you something.
+  same-apron:
+    It is exactly like itself.
+  aprons-match:
+    You hold them side by side under the light. The same coarse grey flour is on both. That is rye, and rye is only kept in the loft, and the loft is locked. Either two people went up there tonight, or one of them has carried the other.
+  aprons-differ:
+    You hold them side by side. One flour is fine and white and the other is not, or they are both plain white like everything else in here. They do not tell you anything about the loft.
+  you-say-it:
+    You say it out loud.
+  cannot-accuse:
+    That did not kill anybody.
+  get-in-first:
+    You would have to be in the cab.
+  not-without-bread:
+    Not without all three trays. The bread goes out.
+  last-stop:
+    Magda comes out across the bay in her good coat, and gets up beside you without being asked. You do the whole round together. She knows every doorstep. At the last one she stands a minute with a warm loaf in her arms, and gives it to the woman, and asks after her knee.
+
+    Then you drive down to the bridge. The water has gone from it. "Here'll do," says Magda, at the police station, and she squeezes your arm with a hand that has stopped shaking. "You've a good way with a tray," she says.
+
+    The bread was on time.
+  wrong-man:
+    You take the bread out, and it is good bread, and it is on time. When you get back there is a police car in the yard. They have asked everybody what they know, and they did not like the look of the one who had been keeping something back. Curtis watches you out of the rear window as they drive him away. Magda stands at the bay door with her hands in her apron. Neither of you says anything, and then it is too late to.
+  cold-oven:
+    The third batch comes out black. Magda looks at it for a while, and then she turns off the burners. "That's the flour done," she says. You have never before heard the oven tick as it cools.
+  five-oclock:
+    The church clock strikes five. There are headlamps in the yard, and wet capes, and loud kind voices asking everybody to stay where they are. The bread is not on its way. Nobody has had time to say anything the way it ought to be said, and now it will be said in a room with a tape recorder in it.

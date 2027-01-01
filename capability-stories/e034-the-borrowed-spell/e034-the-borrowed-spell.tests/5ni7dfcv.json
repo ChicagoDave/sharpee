@@ -1,0 +1,32 @@
+{
+  "cards": [
+    {
+      "command": "inventory",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "is Steady"
+        ],
+        "states": [
+          "Steady is rebound"
+        ]
+      },
+      "command": "cast returning on glove",
+      "id": "26uqam2d",
+      "type": "turn"
+    },
+    {
+      "command": "examine steady",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5ni7dfcv",
+  "ordinal": 0,
+  "parent": "2gkssw4r"
+}

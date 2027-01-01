@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Will you write them in your book"
+        ]
+      },
+      "command": "ask okoro about jars",
+      "id": "5t82y4n7",
+      "type": "turn"
+    }
+  ],
+  "id": "52u3upyo",
+  "ordinal": 0,
+  "parent": "1qb4frgc"
+}

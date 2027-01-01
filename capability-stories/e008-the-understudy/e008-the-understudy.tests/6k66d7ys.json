@@ -1,0 +1,201 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Where's the grey silk"
+        ],
+        "states": [
+          "Vivian Lace is cleared"
+        ]
+      },
+      "command": "show gin to vivian",
+      "id": "1pdu0kzz",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "clean as a new one"
+        ],
+        "states": [
+          "the wine glass is rinsed"
+        ]
+      },
+      "command": "rinse glass",
+      "id": "ptio9fxa",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cold tea comes up the glass"
+        ],
+        "states": [
+          "the wine glass is filled"
+        ]
+      },
+      "command": "fill glass",
+      "id": "3fzlcd90",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no reason to be gracious"
+        ]
+      },
+      "command": "give glass to roland",
+      "id": "1bj22pu7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not even the time"
+        ],
+        "states": [
+          "Roland Thane is stiff"
+        ]
+      },
+      "command": "accuse roland",
+      "id": "31bp2ogi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "who take that tone"
+        ]
+      },
+      "command": "give glass to roland",
+      "id": "1ja15auz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bit through her glove"
+        ],
+        "states": [
+          "Roland Thane is flattered"
+        ]
+      },
+      "command": "praise roland",
+      "id": "2elo77la",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "what are we drinking to"
+        ]
+      },
+      "command": "give glass to roland",
+      "id": "2hj4ao1t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "from her own glass"
+        ],
+        "states": [
+          "Helena Marchant is toasted"
+        ]
+      },
+      "command": "toast helena",
+      "id": "ryp3xs7s",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody knew"
+        ],
+        "states": [
+          "the story is unmasked"
+        ]
+      },
+      "command": "give glass to roland",
+      "ending": "curtain-up",
+      "id": "43kuh1b8",
+      "type": "turn"
+    }
+  ],
+  "id": "6k66d7ys",
+  "ordinal": 0,
+  "parent": "1sds09es"
+}

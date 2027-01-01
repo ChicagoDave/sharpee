@@ -1,0 +1,193 @@
+{
+  "cards": [
+    {
+      "command": "light lantern",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A long needle"
+        ]
+      },
+      "command": "down",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the noise is enormous"
+        ]
+      },
+      "command": "look",
+      "id": "2twkgnnf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one great roar"
+        ]
+      },
+      "command": "listen",
+      "id": "1fhorg4z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Your bare ears cannot tell"
+        ]
+      },
+      "command": "listen to west bearing",
+      "id": "2h76un7h",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hangs her stethoscope round your neck"
+        ]
+      },
+      "command": "give bottle to penrose",
+      "id": "fboloztp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "my stethoscope"
+        ]
+      },
+      "command": "talk to penrose",
+      "id": "2xjv65ph",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a cat that has been fed"
+        ]
+      },
+      "command": "listen to bearing with stethoscope",
+      "id": "4igqjft2",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "squeals, high and thin"
+        ]
+      },
+      "command": "listen to middle bearing",
+      "id": "3rglqcdr",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it knocks"
+        ]
+      },
+      "command": "listen to east bearing",
+      "id": "3cr9if38",
+      "type": "turn"
+    }
+  ],
+  "id": "2ebo8y42",
+  "ordinal": 0,
+  "parent": "1uv3n0ez"
+}

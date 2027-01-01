@@ -1,0 +1,87 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "tries to be of use"
+        ]
+      },
+      "command": "no",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is full of dust"
+        ]
+      },
+      "command": "ask quarles for key",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One of many"
+        ]
+      },
+      "command": "ask quarles about widow pell",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "gives you nothing"
+        ]
+      },
+      "command": "flatter quarles",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take certificate",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "HANNAH PELL"
+        ]
+      },
+      "command": "read certificate",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "44h71ro4",
+  "ordinal": 0,
+  "parent": "j0xmm3iz"
+}

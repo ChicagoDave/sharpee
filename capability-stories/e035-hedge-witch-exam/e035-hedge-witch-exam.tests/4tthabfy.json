@@ -1,0 +1,92 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "19ventpf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask gentleman about exam",
+      "id": "49u7icg7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "4bujuq87",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is it mine? How kind"
+        ],
+        "states": [
+          "the gentleman is delighted"
+        ]
+      },
+      "command": "greet gentleman",
+      "id": "3ppuw2he",
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "anllu22f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Have you another"
+        ]
+      },
+      "command": "greet gentleman",
+      "id": "2fi81lpo",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2jxlfe17",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask beggar about exam",
+      "id": "2igmqltq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "115o67ji",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You again"
+        ]
+      },
+      "command": "greet beggar",
+      "id": "2q5f9w93",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "5 out of"
+        ]
+      },
+      "command": "score",
+      "id": "353lqmyt",
+      "type": "turn"
+    }
+  ],
+  "id": "4tthabfy",
+  "ordinal": 3,
+  "parent": "3ri129n3"
+}

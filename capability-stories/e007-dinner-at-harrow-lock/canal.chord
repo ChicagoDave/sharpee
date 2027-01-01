@@ -1,0 +1,193 @@
+## The canal: the barge, the lock and what stands beside it.
+
+create the Canal
+  a region
+
+create the river fog aka fog, mist
+  a thing, singular of fogs, scenery
+  in the Canal
+
+  It has no edge to look at. It is simply where things stop.
+
+create the Barge Cabin
+  a room
+  in the Canal
+  up to the Barge Deck
+
+  Your cabin is nine feet by seven, and every inch of it is put to use. A
+  stove ticks in the corner and the hatch above it is beaded with wet. The
+  way out is up.
+
+create the stove
+  a thing, singular, scenery
+  in the Barge Cabin
+
+  A squat iron stove. You sat beside it from seven until they knocked.
+
+create the hatch
+  a thing, singular of hatches, scenery
+  in the Barge Cabin
+
+  Shut all evening against the fog. You heard nothing through it but the
+  river.
+
+create the boat lamp aka lamp, lantern
+  a thing, singular, light-source, starts lit
+  in the Barge Cabin
+
+  A brass boat lamp with a full reservoir.
+
+create the Barge Deck
+  a room
+  in the Canal
+  east to the Mooring
+
+  Forty tons of coal lie under the sheets, and the fog lies on top of them.
+  The bank is a step to the east. The cabin is down the ladder.
+
+create the coal sheets aka sheets, tarpaulin
+  a thing, plural, scenery
+  in the Barge Deck
+
+  Tarred canvas, laced down for the night.
+
+create the ladder
+  a thing, singular, scenery
+  in the Barge Deck and the Stable and the Hayloft
+
+  Rungs worn hollow in the middle.
+
+create the Mooring
+  a room
+  in the Canal
+  north to the Lock Side
+  southwest to the West Towpath
+
+  Two iron rings and a strip of cinders. Your barge lies to the west of
+  them, black on grey. The lock is north, and the towpath runs away
+  southwest along the bank.
+
+create the Patient Annie aka barge, boat, annie
+  a thing, singular, proper, scenery
+  in the Mooring and the Barge Deck
+
+  The Patient Annie, seventy feet of Midland oak. She is older than you
+  are and she has never once hurried.
+
+create the iron rings aka rings
+  a thing, plural, scenery
+  in the Mooring
+
+  Your two lines are fast to them. You tied them at half past six.
+
+create the West Towpath
+  a room
+  in the Canal
+  west to the Blank Fog, one-way
+
+  Ten yards on, the cinders stop being a path and become a guess. The
+  mooring is back to the northeast. Westward there is only fog.
+
+create the Blank Fog
+  a room
+  in the Canal
+
+  Grey above, grey below, and no bank on either hand.
+
+  after the player entering
+    phrase fog-turns-you
+    move the player to the Mooring
+  end after
+
+create the cinders aka towpath
+  a thing, plural of cinder, scenery
+  in the West Towpath and the Mooring
+
+  Nobody but you has walked here since the damp settled.
+
+create the Lock Side
+  a room
+  in the Canal
+  north to the Hall through the front door
+  west to the Lock Hut
+  east to the Lower Gates
+  south to the Mooring
+
+  Flagstones, white-edged so that a man can find them in the dark. The
+  chamber is brim full and quite still. The keeper's house stands to the
+  north, the hut is west and the lower gates are east.
+
+create the flagstones
+  a thing, plural, scenery
+  in the Lock Side
+
+  Swept this morning, and whitened along the edge.
+
+create the lock chamber aka chamber, lock, water
+  a thing, singular, scenery
+  in the Lock Side
+
+  Fourteen feet of black water with the fog lying in it like milk.
+
+create the Lock Hut
+  a room
+  in the Canal
+
+  A tarred hut just big enough for a stool and a wall of tools. Everything
+  in it hangs where the keeper's hand would fall on it. The lock is east.
+
+create the windlass
+  a thing, singular of windlasses
+  in the Lock Hut
+
+  The crank that winds the paddles. The handle is worn to Edmund Vane's
+  grip, which was a small one.
+
+create the wall of tools aka tools, outline, stool
+  a thing, singular of walls of tools, scenery
+  in the Lock Hut
+
+  Every tool has its painted outline. He was a man who put things back.
+
+create the Lower Gates
+  a room
+  in the Canal
+  up to the Footbridge
+  east to the Boathouse
+
+  The lower gates lean together against the weight of the lock. Water
+  threads between them and falls a long way. A plank bridge goes up and
+  over, and the boathouse is east.
+
+create the oak gates aka gates, lower gates, plank bridge
+  a thing, plural, scenery
+  in the Lower Gates
+
+  Shut, and properly shut. The keeper saw to that at dusk.
+
+create the Footbridge
+  a room
+  in the Canal
+
+  From the middle of the bridge you can see the lit windows of the house,
+  and nothing else in the world. The steps go down again to the gates.
+
+create the lit windows aka windows, house
+  a thing, plural, scenery
+  in the Footbridge
+
+  The kitchen window looks into the yard. The parlour window looks at the
+  water. No window at all looks at the wash house door.
+
+create the Boathouse
+  a room
+  in the Canal
+
+  A skiff lies bottom up on trestles, and there is a dry corner behind it
+  that smells of rope. The gates are west.
+
+create the skiff
+  a thing, singular of skiffs, scenery
+  in the Boathouse
+
+  The keeper's skiff, tarred last month.

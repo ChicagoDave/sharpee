@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Then your heart stops",
+          "Infirmary"
+        ]
+      },
+      "command": "eat lume",
+      "id": "5208ib8a",
+      "type": "turn"
+    }
+  ],
+  "id": "3go838bw",
+  "ordinal": 1,
+  "parent": "2hopzti2"
+}

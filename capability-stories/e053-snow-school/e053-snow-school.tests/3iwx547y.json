@@ -1,0 +1,80 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "one great round note"
+        ]
+      },
+      "command": "pull rope",
+      "id": "1wivpy2a",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He didn't. I heard it all the way",
+          "I heard it all the way from the road."
+        ]
+      },
+      "command": "wait",
+      "id": "b4k4m9wb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pitch dark"
+        ]
+      },
+      "command": "look",
+      "id": "5r0ykvfh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can't see"
+        ]
+      },
+      "command": "take matches",
+      "id": "34sn4cl4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lose your place at seven"
+        ]
+      },
+      "command": "count children",
+      "id": "ya587l70",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I cannot see my own hand"
+        ]
+      },
+      "command": "call rebecca",
+      "id": "2fhge0ya",
+      "type": "turn"
+    }
+  ],
+  "id": "3iwx547y",
+  "ordinal": 0,
+  "parent": "13poufvn"
+}

@@ -1,0 +1,82 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "That was the breaker"
+        ],
+        "states": [
+          "the breaker is off"
+        ]
+      },
+      "command": "push green button",
+      "id": "5b46sorp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no power"
+        ]
+      },
+      "command": "push green button",
+      "id": "p6xqz7w5",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4rfq3gfo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6ao4tqjq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5o6srm5l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5xozakwq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4dql0ekw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "cwev7sqa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine breaker",
+      "id": "1x7afpdq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the breaker is on"
+        ]
+      },
+      "command": "reset breaker",
+      "id": "39q908jq",
+      "type": "turn"
+    }
+  ],
+  "id": "f0gkltza",
+  "ordinal": 2,
+  "parent": "13poufvn"
+}

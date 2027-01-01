@@ -1,0 +1,56 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "They do not stand in that order"
+        ],
+        "states": [
+          "Nebnefer is asking"
+        ]
+      },
+      "command": "name knife bearer",
+      "id": "b4g0ouzp",
+      "type": "turn"
+    },
+    {
+      "command": "name wakeful one",
+      "id": "pyrjtsd4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They do not stand in that order"
+        ]
+      },
+      "command": "name shadows",
+      "id": "qvypyp0z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They do not stand in that order"
+        ]
+      },
+      "command": "name shadows",
+      "id": "4xnhr5bz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Name them first"
+        ]
+      },
+      "command": "north",
+      "id": "57ofhit3",
+      "type": "turn"
+    }
+  ],
+  "id": "2680h6w5",
+  "ordinal": 1,
+  "parent": "1x3r5ium"
+}

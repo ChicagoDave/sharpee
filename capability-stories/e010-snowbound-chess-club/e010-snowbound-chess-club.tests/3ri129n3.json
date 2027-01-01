@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Hotel Sankt Verena"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the ticking ends"
+        ],
+        "states": [
+          "the board-one clock is halted"
+        ]
+      },
+      "command": "stop clock",
+      "id": "1btwbr4e",
+      "type": "turn"
+    },
+    {
+      "command": "stop clock",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

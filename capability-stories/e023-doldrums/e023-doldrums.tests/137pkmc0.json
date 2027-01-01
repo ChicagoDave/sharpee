@@ -1,0 +1,112 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I must hear it for myself"
+        ],
+        "states": [
+          "Mr Dace is checking"
+        ]
+      },
+      "command": "five",
+      "id": "2dznxzo7",
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"There,\" says Pratt."
+        ]
+      },
+      "command": "z",
+      "id": "68bd4qrz",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They are all only something"
+        ]
+      },
+      "command": "plead with pratt",
+      "id": "3yfpo4rm",
+      "type": "turn"
+    }
+  ],
+  "id": "137pkmc0",
+  "ordinal": 0,
+  "parent": "wvwj7ia6"
+}

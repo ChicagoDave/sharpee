@@ -1,0 +1,48 @@
+## Two kinds of flour: strong white, which is everywhere, and rye, which is
+## only in the loft.
+
+define trait floured
+end trait
+
+define trait loft-rye-on-his
+end trait
+
+define trait loft-rye-on-hers
+end trait
+
+create Len's apron
+  a thing, singular of Len's aprons, proper, floured, loft-rye-on-his
+  on the foreman
+
+  Grey all over with coarse dark flour, and torn at the pocket where the keys were.
+
+create Magda's apron
+  a thing, singular of Magda's aprons, proper, floured, loft-rye-on-hers
+  in the laundry basket
+  states: soiled, matched
+
+  M.K. in red thread. White flour down the front, as you would expect. Across the shoulder and both forearms it is grey, as if she had carried something heavy that was covered in it.
+
+create Curtis's apron
+  a thing, singular of Curtis's aprons, proper, floured
+  on the peg rail
+
+  White flour, and a drawing of a goalkeeper in biro.
+
+create Benny's apron
+  a thing, singular of Benny's aprons, proper, floured
+  on the peg rail
+
+  White flour, very old, and a great deal of floor.
+
+create the peg rail aka pegs, rail
+  a supporter, singular, scenery
+  in the Locker Room
+
+  Six pegs with names over them. Nobody has taken down the names of the ones who left.
+
+create the laundry basket aka basket, laundry
+  a container, singular, scenery
+  in the Locker Room
+
+  Wicker, on wheels.

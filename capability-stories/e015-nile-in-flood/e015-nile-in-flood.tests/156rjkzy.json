@@ -1,0 +1,82 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to khety",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is not sealed"
+        ]
+      },
+      "command": "give papyrus to khety",
+      "id": "4s9zjj07",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Show me something sealed"
+        ]
+      },
+      "command": "ask khety about the seal",
+      "id": "1zphbu3t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the seal is yours to fetch"
+        ],
+        "states": [
+          "Khety is trusting"
+        ]
+      },
+      "command": "show commission to khety",
+      "id": "14ui24py",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "156rjkzy",
+  "ordinal": 0,
+  "parent": "3x18biu6"
+}

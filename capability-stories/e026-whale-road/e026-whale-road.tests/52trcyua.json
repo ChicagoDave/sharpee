@@ -1,0 +1,62 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the keel finds something",
+          "Dead ahead there is one gap"
+        ],
+        "states": [
+          "the story is skerried"
+        ]
+      },
+      "command": "larboard",
+      "id": "40ygopbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A black rock like a tooth"
+        ]
+      },
+      "command": "call ahead",
+      "id": "uethdhyc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the keel finds something",
+          "arrives at the Gap Mouth"
+        ]
+      },
+      "command": "call larboard",
+      "id": "4aylhm8w",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Water is coming in between two planks"
+        ]
+      },
+      "command": "call back",
+      "id": "4lm9gbww",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A black rock like a tooth"
+        ]
+      },
+      "command": "call ahead",
+      "id": "3fthyrtd",
+      "type": "turn"
+    }
+  ],
+  "id": "52trcyua",
+  "ordinal": 1,
+  "parent": "1xhos7lf"
+}

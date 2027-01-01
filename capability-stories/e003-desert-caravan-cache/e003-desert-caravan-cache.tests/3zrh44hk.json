@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "This is the wrong way"
+        ]
+      },
+      "command": "east",
+      "id": "5p5cpqkx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one bent tree"
+        ]
+      },
+      "command": "up",
+      "id": "2umfgoaz",
+      "type": "turn"
+    },
+    {
+      "command": "x tree",
+      "id": "27ckuqzh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "gz3qn69k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "38s7sqiu",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3zrh44hk",
+  "ordinal": 1,
+  "parent": "3mtdwsal"
+}

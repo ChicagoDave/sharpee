@@ -1,0 +1,381 @@
+define phrases en-US
+  rank-tolerable:
+    Somewhere overhead a picture settles straighter on its nail.
+  rank-after-all:
+    The whole house seems to let its breath out.
+
+  card-stays-pinned:
+    The clip has closed on it, and it will stay where it belongs.
+  only-a-guess:
+    You could make a guess. But Ida despised a guess, and her clips do not close
+    for guessers. You had better know who this is about, and why.
+  clip-gapes:
+    You know what the rhyme means, and this is not the face for it. The clip will
+    not close, and the card slides back into your hand.
+  clip-closes:
+    The clip closes on {the card} with a small, satisfied click.
+  only-rhymes-pin:
+    The clips were made for Ida's rhymes, and for nothing else.
+  house-is-yours:
+    The last clip closes. Behind the row of frames something heavy lets go, and the
+    whole panel swings out like a page.
+
+    There is no gold. There is a deed, and a letter. "To whoever took the trouble,"
+    it says. "The house, the pier shares, and the good umbrella. I leave it all to
+    the one who knows them, because it comes with them, and they are to stay as long as
+    they like. Nobody is to be asked when they are leaving. That includes you, Win."
+
+    When you turn round they are all there on the landing: Bertram pretending he
+    was passing, Silas awake, Lottie not hiding at all. Mrs Pell wipes her hands. "Well,
+    miss," she says. "That's seven for dinner."
+
+  glass-second:
+    You have the family chin. You have been told so all your life as though it were a complaint.
+  glass-third:
+    You stop looking for what is wrong with it. It is a perfectly good face.
+
+  envelope-opens:
+    The seal cracks like a biscuit. Inside are a letter and a white card. All over
+    the house, you can hear other envelopes being opened.
+
+  gong-right:
+    The last stroke dies away. Mrs Pell comes through from the kitchen, wiping her hands
+    and counting under her breath. "Four," she says. "Lisbon, Bergen, Smyrna,
+    Valparaiso. She said nobody would find the fourth without being kind to
+    somebody." She takes a yellow card from her apron and puts it in your hand. "And her
+    door's open now. I'm to say you may."
+  gong-wrong:
+    The hum dies away. Mrs Pell's voice comes from the kitchen, patient as a clock.
+    "That's not it, miss. You start again when you're ready."
+  stroke-one:
+    You swing the padded stick. ONE. The umbrellas shiver in their stand.
+  stroke-two:
+    TWO. The sound goes up the stairs and looks into the bedrooms.
+  stroke-three:
+    THREE. Somewhere overhead a small person giggles.
+  stroke-four:
+    FOUR. You feel it in your back teeth.
+  stroke-more:
+    Again. The whole house is humming now, and not altogether kindly.
+  does-not-ring:
+    That would make a poor sort of noise.
+
+  not-for-me:
+    "Oh, I couldn't," is the general effect. "You hang on to that. It's your hunt."
+  wrist-slapped:
+    "Ah-ah." Bertram slaps your wrist, quite lightly. "Look with the eyes, Win. Those are
+    irreplaceable."
+  forty-boards:
+    There are forty boards and they all look nailed down. You would need to be told which.
+  hatbox-holds:
+    The lid will not shift. The brass wheels do not agree with it.
+  hatbox-opens:
+    The lid comes up on a breath of violets. In a nest of tissue lies one grey card.
+  dial-clicks:
+    The wheels click round, and nothing else happens.
+  dial-falls:
+    The wheels click round, and under the pasteboard something falls softly into place.
+
+  tansley-greets:
+    "Miss Ashby. You are the last, and she said you would be." He squares his papers. "Do ask me
+    about the rules."
+  tansley-hands-over:
+    The solicitor rises, and puts a cream envelope into your hand. "Miss Ashby. One for each of you, and yours was
+    to be given last." He sits again. "I may explain the rules, if you ask me about them."
+  lisbon-back:
+    In pencil: LISBON, 1888.
+  pier-back:
+    In pencil: MARRAM PIER, 1904. MY OWN FRONT DOOR AT LAST.
+  camel-back:
+    In pencil: SMYRNA, 1896. THE CAMEL DID NOT CARE FOR ME.
+  beach-back:
+    In pencil: W., HER FIRST SWIM, 1919. HELD THE CAMERA MYSELF.
+  tansley-again:
+    "Miss Ashby." He makes a small tick on a list.
+  tansley-rules:
+    "Five rhymes, each on a coloured card, and each a portrait of one of the family. You PIN each
+    card UNDER its frame, upstairs. She was very firm that one must know, and not guess."
+  tansley-will:
+    "Everything goes to whoever completes the hunt. The house, chiefly. She did not tell me what I
+    should do if nobody did. I believe she thought that unlikely."
+  tansley-ida:
+    "She paid my fee in five-shilling pieces and one of them was chocolate."
+  tansley-bertram:
+    "Mr Bertram was first through the door this morning. He was also, I think, in my papers." He
+    moves his papers an inch.
+  tansley-silas:
+    "Your great-uncle was in Government service, I understand. Something at night."
+  tansley-pell:
+    "Mrs Pell has instructions. I should not try to get round her. I tried."
+  tansley-lottie:
+    "The child has been under this table for an hour today. One pretends not to notice."
+  tansley-perry:
+    "A lodger. Thon has asked me to say 'thon', and I find one gets used to it by the second day."
+  tansley-gong:
+    "Once for each country she lived in. I believe there is a scrapbook. I also believe it is not
+    complete."
+
+  bertram-greets:
+    "Win! They let you out." He shows you all his teeth. "Come to watch? I've practically won. If you hear
+    of any good hiding places, you'll tell your old cousin, won't you?"
+  bertram-again:
+    "Still at it, old thing?"
+  bertram-pestered:
+    "Win, I am trying to think, and you know what that costs me."
+  bertram-busy:
+    "Can't stop. Private business."
+  bertram-hurries-off:
+    You watch it go in at one ear. "Is that so," says Bertram, very carelessly. "The boathouse, eh? It's always the
+    boathouse." You had not said it was. He strolls to the door, and then you hear him run.
+  bertram-digs:
+    Bertram takes a spade to the boathouse floor, whistling.
+  bertram-back:
+    Bertram stamps in, sandy to the knees. "Nothing there," he says. "Not that I looked."
+  bertram-hardest:
+    "The little one in the corner? Hardest of the lot to come by. Wouldn't part with it." He shifts so that you
+    cannot see it.
+  bertram-trunk:
+    "My trunk? Shirts. Only shirts. Why, who's been asking?"
+  bertram-red:
+    "Red card? Never saw a red card." He goes about that colour himself.
+  bertram-cracks:
+    "Oh, all right. I took it. It was in the solicitor's papers, and it had my name all over it."
+  bertram-caught:
+    He looks at the red card and then at the carpet. "I took it out of Tansley's papers," he says at last. "It was
+    about me. I didn't want everyone reading it. The cups are one thing, Win, but not the other."
+  bertram-what-doctor:
+    "Doctor? Never been ill in my life." He has gone a little pink.
+  bertram-owns-up:
+    "You've seen those." He looks properly caught, for once. "Silas thinks the doctor just likes him. You won't tell
+    him, will you? A chap has a reputation." After a moment he adds, "I never won the 1909. I held the coats."
+  bertram-ida:
+    "Adored me," says Bertram. "Hid it well."
+  bertram-silas:
+    "Asleep, mostly. Wouldn't bother him about anything. Specially not about money."
+  bertram-lottie:
+    "Small. Sticky. Always behind something."
+  bertram-pell:
+    "Makes a very fair kipper. Can't count, though. Always lays one too many."
+  bertram-win:
+    "You? She couldn't stand you, old thing. Something about croquet. Ask the cook."
+
+  silas-snores:
+    Great-Uncle Silas answers with a long, comfortable snore. You could WAKE him.
+  silas-already-told:
+    "My trimmer," he says, and pats it, and pats your hand. "Every night at two."
+  silas-remembers:
+    He takes the trimmer, and his fingers go straight to the holes. He sits up. It is like seeing a lamp lit
+    in an empty house.
+
+    "Trim at dusk, trim at two," says Silas. "Thirty-one years I had the Marram Light. Slept all day and
+    sat up all night so that other people needn't. The winter of ninety-nine I had it alone, because Ida had gone to live
+    in Valparaiso, and I wrote to her every week. She cut that page out of her book. She'd been unhappy
+    there, and she said that was nobody's business but her brother's."
+
+    He pats his waistcoat and finds a green card. "She gave me this to mind. I said I'd forget, and she said
+    that was why."
+  silas-very-nice:
+    "Very nice," says Silas kindly, holding it the wrong way up. "Was it mine?"
+  you-touch-a-sleeve:
+    You touch his sleeve.
+  not-asleep:
+    There is nobody asleep there.
+  silas-wakes:
+    He opens one eye, then the other. "I was only listening," he says.
+  silas-was-awake:
+    "I am awake," says Silas. "This is what it looks like."
+  silas-nods-off:
+    Silas's chin sinks into his cardigan. He is asleep.
+  silas-stirs:
+    Silas wakes with a snort and looks round to see who did it.
+  silas-greets:
+    "Hello, my dear. I'm to be civil to everybody today. Things go out of my head, you know, if they're not kept in
+    front of it. Who are you?"
+  silas-looks-up:
+    Silas gives you the polite smile he keeps for people he has never met.
+  silas-nods-to-you:
+    Silas lifts one finger from the rug, which is hello.
+  silas-again:
+    "Ah, Win. Come and sit in the warm."
+  silas-who-are-you:
+    He gives you a sweet, blank smile. "It's gone, my dear. It does, when people are away a while. Who are you?"
+  silas-oh-win:
+    "Win! Of course you are. The one with the opinions."
+  silas-not-you:
+    He considers you. "No," he says. "I don't think you are."
+  silas-name-later:
+    "Never mind," he calls. "Tell me next time."
+  silas-you-just-asked:
+    "You asked me that just now," says Silas. "Even I know that."
+  silas-dinner:
+    "Is it dinner? I hope it's kippers. There's always a chair for everyone, and one over."
+  silas-light-before:
+    He frowns at the sea. "There was a light. I used to have something in my hand." He looks at his hand. "No. It's gone."
+  silas-light-after:
+    "Trim at dusk, trim at two. A thousand ships, and not one of them ever knew my name. That's how you know
+    you've done it right."
+  silas-abroad-before:
+    "Ida? Oh, she was always off. I used to write to her. Now where was it I wrote to?" It will not come.
+  silas-abroad-after:
+    "Valparaiso," says Silas at once. "That's the one she cut out."
+  silas-ida:
+    "My little sister," he says. "She cheats, you know. At everything. You have to say so or she's no fun."
+  silas-bertram:
+    "Good boy. Shy." You are fairly sure he means somebody else.
+  silas-lottie:
+    "Is she lost? She isn't lost. She's behind the geraniums, or she was on Tuesday."
+  silas-pell:
+    "She lost her boy. You never want to ask why there's a chair too many. Or perhaps you do. Nobody has."
+  silas-thomas:
+    "I had the light lit," says Silas. "It wasn't the light. I'd like her to know it was lit."
+  silas-win:
+    "Win told her she'd moved the ball. In front of the vicar!" He wheezes with joy. "And so she had."
+  silas-memory:
+    "Oh, it's a sieve. The big stones stay in. If I'm shown a big stone, I know it."
+  silas-doctor:
+    "Charming man. Comes every week and never sends a bill. I think he likes the company."
+
+  lottie-appears:
+    Lottie comes out of somewhere you would have sworn was empty.
+  lottie-first:
+    She looks you over from behind her own knees. "You're the one Aunt Ida didn't like. I'm not supposed to tell anyone
+    the hiding places."
+  lottie-again:
+    "It's you!" says Lottie. "I knew it was. I know everybody's feet."
+  lottie-asks-secret:
+    Lottie looks at the door, and then under it. "Can you keep a secret?"
+  lottie-told:
+    "The third board from the window, in the Lookout," Lottie whispers. "I told you. You can
+    still keep it, can't you?"
+  lottie-tells:
+    She puts her mouth right against your ear. "In the Lookout, third board from the window, there's no nails. Aunt Ida put
+    Uncle Silas's scissors in it. She said they were what he was made of."
+  lottie-sulks:
+    "Then I shan't tell you," says Lottie, and folds up like a deckchair. "Ask me again when you can."
+  lottie-calls-after:
+    "I didn't say it yet!" Lottie calls after you.
+  lottie-why:
+    Lottie picks at her stocking. "I was hiding at the station, and Mother got on the train. She thought I was with Nurse. I was
+    very good at it. I was there till it got dark." She shrugs. "So now I practise. In case somebody comes to look.
+    If I was hiding, would you come?"
+  lottie-reads-card:
+    Lottie reads the white card twice. "That's rude," she says, "it's about someone's private business. You could
+    ask her about hiding, if you wanted. You'd have to ask nicely."
+  lottie-believes:
+    Lottie gives this some thought. Then she leans on you, all at once, like a dropped coat.
+  lottie-shrugs:
+    "That's all right," says Lottie. "People don't, mostly."
+  lottie-bertram:
+    "He goes wherever he thinks there's a clue. I told him the cellar and he dug it ALL up. You could tell him anything."
+  lottie-medals:
+    "There's ten medals and one of them isn't," says Lottie. "I'm not saying which. It's the littlest."
+  lottie-silas:
+    "He's nice. He forgets who I am, but he always asks, and most people don't."
+  lottie-pell:
+    "She lets me fold the napkins. Not the boat one. She does the boat one."
+  lottie-perry:
+    "Thon let me put a rude word in a crossword and it went in the newspaper."
+  lottie-ida:
+    "She could always find me," says Lottie. "Always."
+
+  pell-first:
+    "Miss Winifred. You'll be wanting tea, and you'll be wanting it to be answers." She gives you a look. "It's tea."
+  pell-again:
+    "Mind the floor, miss, it's wet."
+  pell-keeps-the-rule:
+    "I gave Miss Ida my word," says Mrs Pell. "Nothing about that until the gong's been rung as it should be. You may ask me ever so
+    nicely, and it'll still be my word."
+  pell-door-open:
+    "It's open, miss. I aired it on Tuesday. She'd have hated it stuffy."
+  pell-answers:
+    "You don't want the answers off me," she says. "But if there's one you can't place, look in the last glass."
+  pell-gong:
+    "One for each place she lived. Then stop, and I'll count it. She made me learn the number and not the reason."
+  pell-ida:
+    "Thirty years, and she never once said please, and never once forgot my birthday."
+  pell-bertram:
+    "Mr Bertram's all front, like a shop. There's someone in the back, mind. You'd have to go in."
+  pell-silas:
+    "He minds his manners and forgets his dinner. He was somebody, miss. He was somebody every night for thirty years."
+  pell-lottie:
+    "I leave a bun on the linen shelf of an evening. In the morning there's no bun. We don't discuss it."
+  pell-perry:
+    "Pays on the nail and washes thons own cup. I'll call thon the King of Siam for that."
+  pell-seven-for-dinner:
+    "Seven, miss. It's always seven."
+  pell-croquet:
+    Mrs Pell puts down her spoon. "You were six, and you told her to her face she'd moved the ball. Well, she had. She couldn't look at you for
+    years after. It wasn't that she didn't like you, miss. You'd caught her, and she minded that you were right."
+  pell-thomas-one:
+    "There's seven laid," says Mrs Pell, "because there's seven." She wipes a clean plate. "You can count,
+    then. Most don't."
+  pell-thomas-two:
+    "My Thomas went out on the Provider for the herring in 1911, and she never came in. He was nineteen. He'd said he'd be back
+    for his dinner."
+  pell-thomas-parting:
+    "Another time, then," says Mrs Pell, to the plate.
+  pell-thomas-resuming:
+    "I was telling you," says Mrs Pell.
+  pell-thomas-end:
+    "So I lay it. Miss Ida never said a word. She only counted seven chairs, the first night, and sent for another fork." She
+    puts the plate away. "The boat's for him to laugh at. He always said I folded like a landsman."
+
+  perry-greets:
+    "Do come in, mind the acrosses. Perry Quill. If you need a word for me it's 'thon'. It's in the dictionary, so
+    there's no use being brave about it."
+  perry-is-shown:
+    {who} holds it up to the light. Then {pronoun:subject} hands it back with {pronoun:possessive} best
+    manners. "No hidden message," says Perry. "How disappointing."
+  perry-again:
+    "Ah. Seven letters, a welcome interruption."
+  perry-thon:
+    "That one and the other, run together. Some lawyer made it up for people one didn't care to guess about.
+    I find I don't care to be guessed about."
+  perry-ida:
+    "The best mind in Marram Bay, and she used it to lose me at rummy. She liked a word that people read too quickly."
+  perry-puzzles:
+    "Ida never lied in a clue. She let you do it. If it says 'know', she meant know. If there are five frames, count five
+    faces."
+  perry-gong:
+    "'Lived', it says, not 'went'. A fortnight isn't living. And a book with a page cut out is a clue with its hat on."
+  perry-hatbox:
+    "People pose when they are being looked at. If you wanted the summer she was happiest, I should look for the picture she
+    isn't in."
+  perry-bertram:
+    "He asked me to do his rhyme for him. I said, which rhyme? He said, no rhyme."
+  perry-lottie:
+    "Lives in my wardrobe on Thursdays. I put a cushion in."
+  perry-silas:
+    "He told me a whole night's weather once, hour by hour, from 1897. Then he asked if I was the piano tuner."
+  perry-pell:
+    "Count the plates," says Perry. "I did, my first night, and I've never known how to ask."
+
+define phrase bertram-boasts, cycling
+  "Marram Regatta, 1910, and 1912, and all the rest. I was a sort of legend, you know. Ask anybody who's
+  dead."
+or
+  "People say it's all in the shoulders," says Bertram, turning sideways so that you can see his. "That little one
+  in the corner was the hardest of the lot."
+or
+  "The 1909," says Bertram, and for once does not go on.
+end phrase
+
+## The house has its own way of putting things.
+
+override messages en-US
+  going-no-exit-that-way:
+    There is only wall that way, and it looks offended.
+  going-no-exit:
+    There is only wall that way, and it looks offended.
+  parser-unknown-verb:
+    The house has heard a good many things, but never anybody "{verbatim:verb}".
+  parser-command-not-understood:
+    That is either a riddle or a mistake. Try putting it plainly.
+  parser-command-failed:
+    That is either a riddle or a mistake. Try putting it plainly.
+  parser-entity-not-found:
+    There is nothing of that sort here, or nothing anyone will admit to.
+  parser-entity-not-found-named:
+    There is no {verbatim:phrase} here, or none that anyone will admit to.
+  asking-unknown-topic:
+    {capitalize the target} would rather not say, or doesn't know.

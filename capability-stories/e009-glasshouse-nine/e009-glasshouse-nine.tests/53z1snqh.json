@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "another word to you"
+        ]
+      },
+      "command": "insult lionel",
+      "id": "68ypq4q1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing to say to me"
+        ]
+      },
+      "command": "ask lionel about key",
+      "id": "1xtxauvx",
+      "type": "turn"
+    },
+    {
+      "command": "praise lionel",
+      "id": "3bdea0b8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Even hers"
+        ]
+      },
+      "command": "ask lionel about key",
+      "id": "2r8fkzp3",
+      "type": "turn"
+    }
+  ],
+  "id": "53z1snqh",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "command": "drop box",
+      "id": "1oyigwzu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Go and get it"
+        ]
+      },
+      "command": "south",
+      "id": "15dir712",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "10pf4fyy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take box",
+      "id": "45skhfzq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You're late"
+        ]
+      },
+      "command": "south",
+      "id": "5avip1o8",
+      "type": "turn"
+    }
+  ],
+  "id": "5sqnkpvg",
+  "ordinal": 1,
+  "parent": "26ielhjl"
+}

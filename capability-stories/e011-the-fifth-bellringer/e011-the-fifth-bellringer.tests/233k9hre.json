@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You can't see any percy here"
+        ]
+      },
+      "command": "accuse percy",
+      "id": "3ky510r7",
+      "type": "turn"
+    }
+  ],
+  "id": "233k9hre",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

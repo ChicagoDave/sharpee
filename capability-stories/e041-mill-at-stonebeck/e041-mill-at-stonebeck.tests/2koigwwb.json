@@ -1,0 +1,113 @@
+{
+  "cards": [
+    {
+      "command": "go on",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask hannah about the paper",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Come to me when you've got a why"
+        ]
+      },
+      "command": "ask hannah about the belts",
+      "id": "n5sj3et6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "save the children"
+        ],
+        "states": [
+          "the story is understood"
+        ]
+      },
+      "command": "compare tally stick with accident book",
+      "id": "3ine6va0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It was me"
+        ],
+        "states": [
+          "Hannah Sykes is open-hearted"
+        ]
+      },
+      "command": "ask hannah about the belts",
+      "id": "4wjwsf32",
+      "type": "turn"
+    },
+    {
+      "command": "ask hannah about the belts",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "southwest",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Am I to say that he forgot"
+        ]
+      },
+      "command": "ask royd about the rail",
+      "id": "15qchj52",
+      "type": "turn"
+    },
+    {
+      "command": "ask royd about the wheel",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2koigwwb",
+  "ordinal": 0,
+  "parent": "5xpf7qen"
+}

@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "command": "press down",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set switch to normal",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press call button",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 4",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 31",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A relay clacks"
+        ]
+      },
+      "command": "press 19",
+      "id": "18ennjnx",
+      "type": "turn"
+    },
+    {
+      "command": "press 40",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "geh5yfxz",
+  "ordinal": 0,
+  "parent": "3iwx547y"
+}

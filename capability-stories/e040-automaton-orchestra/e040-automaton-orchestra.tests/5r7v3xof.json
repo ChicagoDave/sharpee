@@ -1,0 +1,86 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I never took nothing!"
+        ],
+        "states": [
+          "Jem is sulking"
+        ]
+      },
+      "command": "threaten jem",
+      "id": "6tgvq2ns",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Better leave him for a little while"
+        ]
+      },
+      "command": "ask jem about the cogs",
+      "id": "2xtex565",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2be5zqrh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3nqg8k4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2vzqaz4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3mnxhz8j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Better leave him"
+        ],
+        "states": [
+          "Jem is hiding"
+        ]
+      },
+      "command": "ask jem about the cogs",
+      "id": "5t354w48",
+      "type": "turn"
+    },
+    {
+      "command": "threaten jem",
+      "id": "3yv7rxe2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "S'all right"
+        ],
+        "states": [
+          "Jem is hiding"
+        ]
+      },
+      "command": "apologise to jem",
+      "id": "16kpnmes",
+      "type": "turn"
+    }
+  ],
+  "id": "5r7v3xof",
+  "ordinal": 2,
+  "parent": "3fh8roe3"
+}

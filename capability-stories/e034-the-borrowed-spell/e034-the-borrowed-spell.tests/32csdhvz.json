@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "2ozonzqb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1c9oitmx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "handed back"
+        ]
+      },
+      "command": "give daybook to berrin",
+      "id": "1wqpjlkh",
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "3m1awl06",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "32csdhvz",
+  "ordinal": 1,
+  "parent": "3hl4nfej"
+}

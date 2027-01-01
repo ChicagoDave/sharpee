@@ -1,0 +1,22 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The conch sounds from every radio"
+        ],
+        "states": [
+          "the story is heard",
+          "Breadfruit Beach is saved"
+        ]
+      },
+      "command": "broadcast",
+      "ending": "beaches-kept",
+      "id": "85cz5o28",
+      "type": "turn"
+    }
+  ],
+  "id": "yd8jpmqe",
+  "ordinal": 0,
+  "parent": "4kemg1oa"
+}

@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "command": "ask osei about the list",
+      "id": "18xr5x11",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to osei",
+      "id": "1zs9zhrt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "no",
+      "id": "5ekcrobu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Will you write me in it?"
+        ]
+      },
+      "command": "wait",
+      "id": "2q5k40pc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Osei is trusting"
+        ]
+      },
+      "command": "no",
+      "id": "1tdaa3ch",
+      "type": "turn"
+    }
+  ],
+  "id": "3p4di1fm",
+  "ordinal": 1,
+  "parent": "44h71ro4"
+}

@@ -1,0 +1,54 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "WAITING FOR ME"
+        ],
+        "states": [
+          "the storm is homesick"
+        ]
+      },
+      "command": "tell storm about long fallow",
+      "id": "389506a8",
+      "type": "turn"
+    },
+    {
+      "command": "ask storm about home",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the lantern is lit"
+        ]
+      },
+      "command": "light lantern",
+      "id": "208lm7ib",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2a2dwmul",
+  "ordinal": 0,
+  "parent": "220nn2y9"
+}

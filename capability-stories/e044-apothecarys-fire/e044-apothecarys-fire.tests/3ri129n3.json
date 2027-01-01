@@ -1,0 +1,15 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Half the town has put its savings into the Quarles mine",
+          "Laboratory"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    }
+  ],
+  "id": "3ri129n3"
+}

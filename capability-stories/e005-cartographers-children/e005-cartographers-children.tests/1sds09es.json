@@ -1,0 +1,146 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I haven't got mine"
+        ],
+        "states": [
+          "Colm is owned-up"
+        ]
+      },
+      "command": "show black piece to colm",
+      "id": "tp6fydu0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in the morning I couldn't remember"
+        ]
+      },
+      "command": "go on",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the one place I'll never look again"
+        ]
+      },
+      "command": "go on",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a fiddle"
+        ],
+        "notContains": [
+          "blue piece"
+        ]
+      },
+      "command": "open case",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "put a hand under the plush"
+        ],
+        "states": [
+          "the blue piece is found"
+        ]
+      },
+      "command": "search case",
+      "id": "4erbiuxe",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Under the lining"
+        ],
+        "states": [
+          "Colm is relieved"
+        ]
+      },
+      "command": "show blue piece to colm",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see Tilde here."
+        ]
+      },
+      "command": "up",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see Dagny here"
+        ]
+      },
+      "command": "up",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I saw the cart"
+        ]
+      },
+      "command": "talk to dagny",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tell me when they have"
+        ],
+        "states": [
+          "Dagny is watching"
+        ]
+      },
+      "command": "tell dagny about the table",
+      "id": "4eio52ej",
+      "type": "turn"
+    }
+  ],
+  "id": "1sds09es",
+  "ordinal": 0,
+  "parent": "1d4iyrf5"
+}

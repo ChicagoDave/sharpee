@@ -1,0 +1,183 @@
+## Lines that belong to no one speaker.
+
+define phrases en-US
+  handle-to-danger:
+    The handle goes over with a clunk. Somewhere down the line signal fifty-one turns red.
+  handle-to-clear:
+    You put the handle back. Signal fifty-one goes to green.
+  keep-your-lamp:
+    You are a track inspector. You do not put down your lamp.
+  two-on-the-bell:
+    You give two on the bell. The doors rumble shut.
+  not-your-tea:
+    You had yours at midnight. Someone down the line may not have.
+  barked-shins:
+    You go six steps into the black and bark both shins on a sleeper end. You feel your way back
+    to the light.
+  ferhat-will-not-stop:
+    "In the tunnel? Not without a red signal in front of me. That's the rule, and it's a good one."
+  already-moving:
+    The train is already on its way.
+  thrown-back:
+    You get one boot over the edge. The rail is singing. The wind arrives before the train does,
+    and it puts you back in the refuge with your shoulders against the wall.
+  thrown-back-up:
+    You sit down on the platform edge and the rail is singing under your boots. You pull them up.
+  rail-warns-you:
+    The rail beside your boot begins to sing. Something is coming, on this track.
+  rail-warns-you-twice:
+    The sleepers are shaking and there is a light on the tunnel wall. Get off the track, now.
+  struck:
+    You had two warnings from the rail, and you stood still for both of them. The train did not see
+    you. In the morning the report says MILE FOUR, CAUSE NONE.
+  rail-is-still:
+    You put your palm to the rail. Nothing: cold iron, and water dripping somewhere.
+  wall-rumbles:
+    You put your palm to the rail and it is dead still. The noise is in the wall: a train in the
+    next tunnel, going past.
+  rail-sings:
+    You put your palm near the rail and take it away again. The rail is singing, high and thin.
+    The wall is silent. This one is on your track, and it is coming here.
+  rail-roars:
+    You could hear this one with your hands over your ears.
+  a-train-somewhere:
+    Air stirs in the tunnel. There is a train about, somewhere.
+  a-train-goes-through:
+    A train goes through on the eastbound track, one long roar and a row of ballast wagons.
+  ask-dot-first:
+    The hooks are wired. A card says ASK DOT.
+  ledger-lost:
+    There are four hundred drawers. You would need to be Dot.
+  dot-hums:
+    Dot hums a few bars of something and turns a page.
+  dot-sees-ticket:
+    Dot stops humming. "Vesper Street," she reads, and turns it over, and turns it back. "I have a
+    gap on the shelf with that name on it. Wait there. No, sit down. No, wait there."
+    She goes off through the arch, still talking.
+  dot-has-seen-ticket:
+    "I know," says Dot. "Isn't it lovely?"
+  handed-back:
+    You get it back after a look.
+  dot-opens-drawers:
+    Dot pulls out a drawer, says "no" to it, and pulls out the one below.
+  dot-found-it:
+    "Filed under Lost Umbrellas," says Dot, pink with joy, and squares the ledger on the table.
+    "Every lock at Vesper Street, and what they renumbered it to. If you want one of the keys, ask."
+  dot-on-station:
+    "There's a gap on my shelf and nothing to put in it," says Dot. "Bring me one scrap of paper
+    with the name on, and I'll turn this place over."
+  dot-on-ledger:
+    "The renumbering ledger? If it exists, it's in the stacks. If it's in the stacks, I can find
+    it. I only need a reason."
+  dot-no-keys:
+    "Keys to where?" says Dot. "I can't lend a key to a place I've no evidence of."
+  dot-which-key:
+    "Which one?" says Dot. "They have the old numbers on. Three, seven or twelve."
+  dot-one-at-a-time:
+    "One out, one in," says Dot. "Give me back the one you have."
+  dot-takes-key-back:
+    Dot hangs it back on its own hook. She does not need to look for the hook.
+  dot-lends:
+    Dot goes to the cage and comes back with it. "Sign here. I'm joking. Sign there."
+  dot-on-controller:
+    "He's a fair man," says Dot. "Put a piece of paper in front of him and he'll do what it says.
+    He's just never been shown the right one."
+  controller-on-station:
+    "At Vesper Street," you begin, "there is a—"
+
+    "There is no such place," says the controller, before you get to the verb. "If it is not in the
+    book it is not on the railway."
+  controller-on-trains:
+    "Trains lose forty seconds at mile four. There is nothing at mile four. Find out what it is."
+  controller-on-colette:
+    "A person living on the line," says the controller, and writes it down. "Thank you, Inspector."
+  controller-on-rail:
+    "A rail cracks at a place," says the controller. "Tell me the place. In the book, Inspector."
+  controller-reads-order:
+    The controller reads the closure order twice. "Mile four, chain eleven," he says. "Then it is a
+    place. But a place is not a fault. I have a line full of trains, and nothing on this panel has
+    stopped."
+  controller-gives-way:
+    The controller reads the closure order. He looks at the panel, where one light has stopped
+    dead in the gap. Then he peels off the brown tape.
+
+    "Remains in the care of the railway," he reads out. "Then we have not been taking care of it."
+  nils-on-handle:
+    "Inspector," says Nils, all in one breath, "the only thing that stops a train down there is
+    signal fifty-one, and it's still on the old handle in the Relay Room."
+  controller-cuts-nils:
+    "Mr Torrick," says the controller to Nils, not turning round, "we do not discuss mile four."
+  controller-greets:
+    "Inspector. Trains are losing time at mile four. There is nothing at mile four. I should like
+    that in writing."
+  battery-stays:
+    The battery stays where it is. It is the only light you have been issued.
+  ferhat-excuse:
+    "The wave? Cramp," says Ferhat. "I get it in that arm. Just there, every night."
+  ferhat-confesses:
+    "So you've seen it," says Ferhat. He looks at his hands. "There's a lantern. Nine years there's
+    been a lantern, and I slow down for it, and I wave, and I never wrote it up. I thought they'd
+    take my licence. I should have written it up."
+  ferhat-knows-you-know:
+    "I'll sign whatever you write," says Ferhat. "I mean it."
+  swung-elsewhere:
+    You swing the lantern. From here there is nobody to see it but the wall.
+  swung-at-wall:
+    You swing the lantern at the dark. The rumble runs along inside the wall and dies away. That
+    train was never on this track, and nobody saw you.
+  swung-at-nothing:
+    You swing the lantern at an empty tunnel. The rail is quite still.
+  swung-too-late:
+    You swing the lantern at the side of a train that is already here. It goes over the crack with a
+    bang you feel in your teeth, and it is gone.
+  swung-in-time:
+    The rail sings. You lean out and swing the red lantern, low and wide, the way you were taught.
+    There is a scream of brakes. The headlamp grows, and slows, and stops, a carriage length short
+    of the crack.
+
+    In the quiet you can hear the driver swearing, and then, when he has looked down, not swearing.
+  swung-already:
+    It has done its work.
+  back-on-the-map:
+    The controller writes for some time. VESPER STREET, MILE FOUR, CHAIN ELEVEN. RAIL CRACKED. LINE
+    CLOSED. He blots it, and the lights on the panel go out one by one from left to right.
+
+    Ferhat signs a statement and keeps his licence. Dot fills her gap. In the spring there is a new
+    rail, and a new ganger to look after it, who knows the ground well. Nobody asks where she lived
+    before.
+  back-on-the-map-without-her:
+    The controller writes for some time. VESPER STREET, MILE FOUR, CHAIN ELEVEN. RAIL CRACKED. LINE
+    CLOSED. ONE PERSON TO BE REMOVED.
+
+    Ferhat signs a statement and keeps his licence. Dot fills her gap. The railway finds Colette a
+    room with a window, a long way from any trains, and she is polite about it.
+  colette-takes-tea:
+    Colette takes the lid off and breathes in the steam. For a while she does not say anything.
+
+    "There's a crack in that rail," she says at last. "East end. I've been slowing them down by hand
+    since before you had that coat. My arm's not what it was." She takes the red lantern off its
+    nail and gives it to you. "When the rail sings. Not the wall. The rail."
+  lantern-is-hers:
+    Colette puts her hand on it. "No," she says.
+
+define phrase ferhat-hello, stopping
+  "Inspector," says Ferhat, before you have found a seat. "Two on the bell when you want to go. And
+  no, I don't know why they slow down."
+or
+  "Two on the bell," says Ferhat.
+end phrase
+
+define phrase ferhat-fills-silence, stopping
+  "It's a straight bit of track," says Ferhat, though you have not asked. "People think there's a
+  curve. There's no curve."
+or
+  nothing
+end phrase
+
+override message going-too-dark
+  You step out of the light, and the dark closes over you.
+end override
+
+override message going-vehicle-arrived
+  {capitalize the vehicle} slows, and stops at {bare stop}.
+end override

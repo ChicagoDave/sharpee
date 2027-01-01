@@ -1,0 +1,57 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "something answers"
+        ]
+      },
+      "command": "ask pratt about luck",
+      "id": "68gut1r8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "played cards with us"
+        ]
+      },
+      "command": "z",
+      "id": "2asjumhi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "what they did with Jonah"
+        ]
+      },
+      "command": "z",
+      "id": "5qz5083c",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The men can think"
+        ]
+      },
+      "command": "z",
+      "id": "6c153c8u",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "say things twice"
+        ]
+      },
+      "command": "ask pratt about luck",
+      "id": "5giieplf",
+      "type": "turn"
+    }
+  ],
+  "id": "2y2jg4tp",
+  "ordinal": 1,
+  "parent": "2g3sowa3"
+}

@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "command": "say goodbye to moss",
+      "id": "30tz6wlm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4n35tnzu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1bx62uhc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to moss",
+      "id": "54cmnwg5",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "van2xeda",
+  "ordinal": 1,
+  "parent": "oef2vupt"
+}

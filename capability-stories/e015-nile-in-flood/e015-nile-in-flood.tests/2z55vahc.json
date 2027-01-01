@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "3439mbut",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "35qhjv4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A damp line one finger wide"
+        ]
+      },
+      "command": "examine stair",
+      "id": "3ciwibtw",
+      "type": "turn"
+    }
+  ],
+  "id": "2z55vahc",
+  "ordinal": 1,
+  "parent": "3x18biu6"
+}

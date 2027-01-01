@@ -1,0 +1,152 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Who still wants to go home?"
+        ],
+        "states": [
+          "the story is westering"
+        ]
+      },
+      "command": "show branch to ragnfrid",
+      "id": "4c9sj3px",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see Ketil and crew here"
+        ]
+      },
+      "command": "look",
+      "id": "4qgi8psm",
+      "type": "turn"
+    },
+    {
+      "command": "examine ship",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is cold"
+        ]
+      },
+      "command": "out",
+      "id": "1py64r4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The isle lies behind you"
+        ]
+      },
+      "command": "examine sea",
+      "id": "21a1j7t5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I will not row until somebody shows me"
+        ]
+      },
+      "command": "row",
+      "id": "2phu0qae",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the last land that she stood on"
+        ]
+      },
+      "command": "ask asa about old mother",
+      "id": "1061ncvl",
+      "type": "turn"
+    },
+    {
+      "command": "ask asa about hop",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask asa about glede",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "just now that is me"
+        ],
+        "states": [
+          "Glede is caged"
+        ]
+      },
+      "command": "release glede",
+      "id": "2vft2q71",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "So the other way is on"
+        ],
+        "states": [
+          "Old Mother is flown"
+        ]
+      },
+      "command": "release old mother",
+      "id": "zpv35dw7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It has to be empty sea"
+        ]
+      },
+      "command": "release hop",
+      "id": "3vgki4br",
+      "type": "turn"
+    },
+    {
+      "command": "forward",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "After that there is nothing at all"
+        ]
+      },
+      "command": "row",
+      "id": "59egrqes",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4ovlhb1h",
+  "ordinal": 0,
+  "parent": "4s2z29a4"
+}

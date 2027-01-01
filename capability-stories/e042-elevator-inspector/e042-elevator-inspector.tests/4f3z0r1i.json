@@ -1,0 +1,28 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "condemn it again"
+        ]
+      },
+      "command": "condemn certificate",
+      "id": "595mz48u",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "waits for the lift"
+        ]
+      },
+      "command": "condemn certificate",
+      "ending": "condemned",
+      "id": "4ebs0bou",
+      "type": "turn"
+    }
+  ],
+  "id": "4f3z0r1i",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

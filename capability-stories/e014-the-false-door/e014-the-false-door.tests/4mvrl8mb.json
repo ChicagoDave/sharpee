@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "asleep before he has finished"
+        ],
+        "states": [
+          "Hor is asleep"
+        ]
+      },
+      "command": "no",
+      "id": "9sbs6wn4",
+      "type": "turn"
+    },
+    {
+      "command": "ask hor about names",
+      "id": "3axhnr7y",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4mvrl8mb",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

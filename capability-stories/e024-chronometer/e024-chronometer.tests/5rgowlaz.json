@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "only the captain can order her down"
+        ]
+      },
+      "command": "over the side",
+      "id": "4g50u527",
+      "type": "turn"
+    }
+  ],
+  "id": "5rgowlaz",
+  "ordinal": 1,
+  "parent": "2gkssw4r"
+}

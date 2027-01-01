@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "shuts like a furnace door"
+        ]
+      },
+      "command": "mock percy",
+      "id": "1izq5l2q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "heard you well enough"
+        ]
+      },
+      "command": "ask percy about ear",
+      "id": "43bxhgsj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Say what you came to say"
+        ]
+      },
+      "command": "apologise to percy",
+      "id": "3nve8f3j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dead two winters"
+        ]
+      },
+      "command": "ask percy about ear",
+      "id": "1hl6pcit",
+      "type": "turn"
+    }
+  ],
+  "id": "eg3gnqqm",
+  "ordinal": 1,
+  "parent": "53oxx7o0"
+}

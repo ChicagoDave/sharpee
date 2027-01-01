@@ -1,0 +1,172 @@
+{
+  "cards": [
+    {
+      "command": "close inside door",
+      "id": "4oepikkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5vadigbg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5jxgcoag",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3zzy76nl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4ypfk9lf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4e8suodf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1sjuriec",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3lpswl0b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5w57it0a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2t0day28",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Somebody small is crying in the next room"
+        ]
+      },
+      "command": "wait",
+      "id": "36o5pk4n",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4noz81mf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5rl5phu4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "52pt3q5w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "33fsnl1g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Little Benuel"
+        ],
+        "states": [
+          "Little Benuel is lost"
+        ]
+      },
+      "command": "north",
+      "id": "n4ufbpv5",
+      "type": "turn"
+    },
+    {
+      "command": "count children",
+      "id": "5x09duxk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4w1dl54f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open inside door",
+      "id": "3yhxbjyx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "51odcgxj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull rope",
+      "id": "12ton4sm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "60s579o3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6c891nil",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I heard the bell"
+        ]
+      },
+      "command": "wait",
+      "id": "3hbsj5sw",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2ptoib3m",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4konudxj",
+  "ordinal": 6,
+  "parent": "xz112d3e"
+}

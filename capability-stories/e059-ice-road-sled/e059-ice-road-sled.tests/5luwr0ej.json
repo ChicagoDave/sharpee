@@ -1,0 +1,118 @@
+{
+  "cards": [
+    {
+      "command": "take anchor",
+      "id": "5yp5vp89",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put anchor on sled",
+      "id": "57rd8k6i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put cask on sled",
+      "id": "2lppxgc8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get on sled",
+      "id": "4i9vot1u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4sfa7nk7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5xyebgic",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2s4vqyo8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1dkm8yct",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2rtbi3tb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Stretch 3"
+        ]
+      },
+      "command": "south",
+      "id": "3jumk19f",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the wind in your own hood"
+        ]
+      },
+      "command": "listen",
+      "id": "5mr8kww7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does not turn"
+        ]
+      },
+      "command": "east",
+      "id": "5vibrndk",
+      "type": "turn"
+    },
+    {
+      "command": "get off sled",
+      "id": "5ytsfozi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the dogs would be gone"
+        ]
+      },
+      "command": "north",
+      "id": "2qba0vsp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "black water",
+          "then you are in black water with the light going up away from you"
+        ]
+      },
+      "command": "south",
+      "id": "muczypp8",
+      "type": "turn"
+    }
+  ],
+  "id": "5luwr0ej",
+  "ordinal": 1,
+  "parent": "bm0jg9xp"
+}

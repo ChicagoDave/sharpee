@@ -1,0 +1,325 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Then it can be said"
+        ]
+      },
+      "command": "yes",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "First what was. Then what is owed. Then what may be."
+        ]
+      },
+      "command": "wait",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It can be cooked again"
+        ]
+      },
+      "command": "wait",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as gently as the first time"
+        ]
+      },
+      "command": "ask amber about dinner",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is sorry"
+        ]
+      },
+      "command": "give lemon to amber",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is home"
+        ]
+      },
+      "command": "show butter to amber",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is shared"
+        ]
+      },
+      "command": "ask amber about lume",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the salt cellar: we",
+          "the lume jar: shared"
+        ]
+      },
+      "command": "read notebook",
+      "id": "46a16odo",
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a cup of camomile tea"
+        ]
+      },
+      "command": "put camomile in urn",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He needs it more than anybody"
+        ]
+      },
+      "command": "drink tea",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's what was, isn't it?"
+        ]
+      },
+      "command": "ask pim about next",
+      "id": "3pick602",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You add a little from the salt cellar"
+        ]
+      },
+      "command": "add salt to pot",
+      "id": "26ga8rwx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One word is not a sentence"
+        ]
+      },
+      "command": "cook",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Saying it twice is shouting"
+        ]
+      },
+      "command": "add salt to pot",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "command": "add butter to pot",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cook it, or scrape it out",
+          "Your stomach makes a small enquiry."
+        ]
+      },
+      "command": "add chicory to pot",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a pinch of brine and a wisp of smokiness"
+        ]
+      },
+      "command": "x pot",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The dish says this is our home"
+        ]
+      },
+      "command": "cook",
+      "id": "13c2i6od",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "this is our home"
+        ]
+      },
+      "command": "x odd plate",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "command": "add salt to pot",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "clean stock"
+        ]
+      },
+      "command": "scrape pot",
+      "id": "5k45b8jh",
+      "type": "turn"
+    },
+    {
+      "command": "add salt",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "add chicory",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "We were afraid"
+        ],
+        "states": [
+          "black broth.location = cook"
+        ]
+      },
+      "command": "cook",
+      "id": "4nyv9kec",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Officer Hobart won't let that past"
+        ]
+      },
+      "command": "ask pim about next",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nothing untested goes past me"
+        ]
+      },
+      "command": "n",
+      "id": "46lod5db",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't eat on duty"
+        ]
+      },
+      "command": "ask hobart to taste broth",
+      "id": "5nq2mi5v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "take orders from the kitchen"
+        ]
+      },
+      "command": "tell hobart to eat broth",
+      "id": "36q13wz3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody notices"
+        ],
+        "states": [
+          "Hobart is mollified"
+        ]
+      },
+      "command": "thank hobart",
+      "id": "3dq9oy5p",
+      "type": "turn"
+    }
+  ],
+  "id": "1d4iyrf5",
+  "ordinal": 0,
+  "parent": "2xkvwioy"
+}

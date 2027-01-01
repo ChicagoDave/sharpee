@@ -1,0 +1,158 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "going home"
+        ]
+      },
+      "command": "talk to boz",
+      "id": "w9euwx8e",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Give me a reason"
+        ]
+      },
+      "command": "ask boz about staying",
+      "id": "4g49kxn3",
+      "type": "turn"
+    },
+    {
+      "command": "ask boz about home",
+      "id": "3n803zrm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "be frightened with him"
+        ],
+        "states": [
+          "Boz is settled"
+        ]
+      },
+      "command": "persuade boz",
+      "id": "6583x1p4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ask me again"
+        ]
+      },
+      "command": "persuade boz",
+      "id": "6c7ro90a",
+      "type": "turn"
+    },
+    {
+      "command": "ask boz about debt",
+      "id": "3yjp5qa6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask boz about thorne",
+      "id": "2rjotx2a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask boz about robot",
+      "id": "51p4acol",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Boz is agreed"
+        ]
+      },
+      "command": "ask boz about share",
+      "id": "4adm3qec",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do the face"
+        ]
+      },
+      "command": "salute boz",
+      "id": "5l1s8iap",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Forty-one, solvent once, briefly."
+        ]
+      },
+      "command": "examine me",
+      "id": "2ouqikle",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "air"
+        ]
+      },
+      "command": "take off suit",
+      "id": "21h5q5ok",
+      "type": "turn"
+    },
+    {
+      "command": "pull clamp",
+      "id": "xk0d3owa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "49djit8h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the size of a door"
+        ]
+      },
+      "command": "east",
+      "id": "1xeoetlf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "closes on nothing"
+        ]
+      },
+      "command": "push clamp",
+      "id": "hb9enui5",
+      "type": "turn"
+    },
+    {
+      "command": "examine lettering",
+      "id": "4coal7vj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine debris",
+      "id": "4rfldmbe",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "22c2nn1c",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

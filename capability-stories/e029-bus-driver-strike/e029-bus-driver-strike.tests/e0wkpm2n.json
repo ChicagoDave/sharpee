@@ -1,0 +1,139 @@
+{
+  "cards": [
+    {
+      "command": "out",
+      "id": "4u3bdgv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "yesterday's strike notice"
+        ]
+      },
+      "command": "east",
+      "id": "283589tk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "all back in Saturday"
+        ]
+      },
+      "command": "read notice",
+      "id": "1fuhd4z3",
+      "type": "turn"
+    },
+    {
+      "command": "take sandwich",
+      "id": "7b9kv2uy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5upfnc0i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "brass-barred window"
+        ]
+      },
+      "command": "west",
+      "id": "2tg1tdhn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pay in"
+        ]
+      },
+      "command": "talk to stan",
+      "id": "2k0tdwxg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a clock in the canteen"
+        ]
+      },
+      "command": "ask stan about strike",
+      "id": "21sw03tz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "don't charge for repeats"
+        ]
+      },
+      "command": "ask stan about main",
+      "id": "2fa61c9b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I can't count what I can't see"
+        ]
+      },
+      "command": "pay in",
+      "id": "1lvrm0ex",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "yay411ls",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tin",
+      "id": "2cxt0snh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4o0k9316",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There's a Mrs Tranter"
+        ]
+      },
+      "command": "pay in",
+      "id": "3a3oi953",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1cl8o0oy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You pay in at Stan's window"
+        ]
+      },
+      "command": "pay in",
+      "id": "4wn32p6k",
+      "type": "turn"
+    }
+  ],
+  "id": "e0wkpm2n",
+  "ordinal": 3,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,132 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "4qlocv4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "44tfz1ow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "11sn803v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5p5q08pi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "wtvlvskw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4ctay5k9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5rplqqr4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring bell",
+      "id": "s3fhaaiw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give form to umber",
+      "id": "65ph23oy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5cnvgadc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4mu9cu4d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "42pzyfa5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5gqvikaq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4oqwbygj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock case with key",
+      "id": "512huc07",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open case",
+      "id": "4ju0o47y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set parish dial to two",
+      "id": "1ralxm2s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2ip4jh60",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5n4z909u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "two tiny sugar people into your hand"
+        ]
+      },
+      "command": "light beacon",
+      "ending": "storm-delivered",
+      "id": "1w2mzi19",
+      "type": "turn"
+    }
+  ],
+  "id": "2nhn5uoh",
+  "ordinal": 2,
+  "parent": "3xeqkuvz"
+}

@@ -1,0 +1,56 @@
+{
+  "cards": [
+    {
+      "command": "put large weight in pan",
+      "id": "2zmwbdpw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Twenty-one turns"
+        ],
+        "states": [
+          "the sluice gate is high"
+        ]
+      },
+      "command": "put middle weight in pan",
+      "id": "3ntujpav",
+      "type": "turn"
+    },
+    {
+      "command": "empty pan",
+      "id": "36ghggyf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take all from pan",
+      "id": "4mpxwtwp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop all",
+      "id": "3oc37779",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4dkz4bz6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3wku41ya",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "61uulsub",
+  "ordinal": 1,
+  "parent": "3294wya3"
+}

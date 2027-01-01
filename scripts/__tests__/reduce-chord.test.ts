@@ -1,0 +1,222 @@
+/**
+ * reduce-chord.test.ts — the script that moves the repository's Chord from one
+ * syntax to the next (ADR-423): what it takes out, what it leaves alone, and
+ * that its comparison reports a compiled form that changed.
+ *
+ * Public interface: none (run by `pnpm test:scripts`).
+ * Owner context: repository tooling for the ADR-423 build.
+ */
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { compileRecord, countForms, differences, isLeftOut, kindOf, rewriteEndLines, rewriteFences, rewriteInline, withoutPositions } from '../reduce-chord.mjs';
+
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
+const chord = createRequire(import.meta.url)(join(REPO, 'packages/chord/dist/index.js'));
+
+/** A story of one room whose bell is rung, with the text it prints. */
+const story = (text: string, more = ''): string => `story
+  title: Bell
+  authors:
+    Test
+  id: bell
+
+create the Porch
+  a room
+
+  A porch.
+${more}
+create the bell
+  a thing, singular
+  in the Porch
+
+  on the player pushing
+    phrase rung
+  end on
+
+create the ringer
+  a person, playable
+  in the Porch
+
+before the game starts
+  change the player to the ringer
+end before
+
+define phrase rung
+  ${text}
+end phrase
+`;
+
+describe('the rewrite for end lines', () => {
+  it('takes out each line that closes a block, and nothing else', () => {
+    const done = rewriteEndLines('create the bell\n  a thing\n\n  on the player pushing\n    select randomly\n      phrase one\n    or\n      phrase two\n    end select\n  end on\n\ncreate the rope\n  a thing\n');
+    expect(done.text).toBe('create the bell\n  a thing\n\n  on the player pushing\n    select randomly\n      phrase one\n    or\n      phrase two\n\ncreate the rope\n  a thing\n');
+    expect(done.changed).toBe(2);
+    expect(done.left).toEqual([]);
+  });
+
+  it('drops one of two blank lines it brings together', () => {
+    expect(rewriteEndLines('define phrase a\n  One.\n\nend phrase\n\ndefine phrase b\n').text).toBe('define phrase a\n  One.\n\ndefine phrase b\n');
+  });
+
+  it('leaves a prose line that begins with the word, and reports it', () => {
+    const text = 'create the lane\n  a room\n\n  The lane runs to the\n  end of the orchard.\n';
+    const done = rewriteEndLines(text);
+    expect(done.text).toBe(text);
+    expect(done.changed).toBe(0);
+    expect(done.left).toEqual([{ line: 5, text: 'end of the orchard.' }]);
+  });
+
+  it('leaves the `end text` of a transcript', () => {
+    expect(rewriteEndLines('text\nend text\n').text).toBe('text\nend text\n');
+  });
+
+  it('changes a page only inside its Chord blocks', () => {
+    const page = 'Write `end on`.\n\n```chord\n  on the player pushing\n    phrase a\n  end on\n```\n\n```text\nend on\n```\n';
+    const done = rewriteFences(page, rewriteEndLines);
+    expect(done.text).toBe('Write `end on`.\n\n```chord\n  on the player pushing\n    phrase a\n```\n\n```text\nend on\n```\n');
+    expect(done.changed).toBe(1);
+  });
+});
+
+describe('the rewrite for Chord inside a test', () => {
+  const cases: [string, string, string][] = [
+    ['a line of a template', 'const a = `\n  on the player pushing\n    phrase a\n  end on\n`;', 'const a = `\n  on the player pushing\n    phrase a\n`;'],
+    ['the last line of a template', 'const a = `define phrase a\n  One.\nend phrase`;', 'const a = `define phrase a\n  One.`;'],
+    ['a string of a list', "const a = [\n  '    phrase a',\n  '  end on',\n  '',\n];", "const a = [\n  '    phrase a',\n  '',\n];"],
+    ['the last string of a list on one line', "join(['define sound a', '  heard: A.', 'end sound'])", "join(['define sound a', '  heard: A.'])"],
+    ['the last string of a sum', "const a =\n  '    phrase a\\n' +\n  '  end on\\n';", "const a =\n  '    phrase a\\n';"],
+    ['the last string of a sum that closes on the next line', "f(\n  '    phrase a\\n' +\n  '  end on\\n'\n);", "f(\n  '    phrase a\\n'\n);"],
+    ['between two line ends in one string', "const a = '    phrase a\\n  end on\\n\\ncreate';", "const a = '    phrase a\\n\\ncreate';"],
+  ];
+  it.each(cases)('%s', (_name, before, after) => {
+    const done = rewriteInline(before);
+    expect(done.text).toBe(after);
+    expect(done.changed).toBe(1);
+    expect(done.left).toEqual([]);
+  });
+
+  it('leaves what a test says about an end line, and reports it', () => {
+    const text = "expect(message).toContain('end after');";
+    expect(rewriteInline(text)).toEqual({ text, changed: 0, left: [{ line: 1, text }] });
+  });
+});
+
+describe('the command that rewrites files', () => {
+  const root = mkdtempSync(join(tmpdir(), 'reduce-chord-root-'));
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+  const inside = 'stories/bell/bell.story';
+  const outside = 'branch-stories/secret-letter/bell.story';
+  const other = 'stories/other/other.story';
+  const text = story('It rings.');
+  const without = text.split('\n').filter((line) => !/^\s*end (on|before|phrase)$/.test(line)).join('\n');
+  const onDisk = (file: string): string => readFileSync(join(root, file), 'utf8');
+  const rewrite = (...more: string[]) => spawnSync('node', [SCRIPT, 'rewrite', 'end-lines', '--root', root, ...more], { encoding: 'utf8' });
+
+  beforeEach(() => {
+    spawnSync('git', ['init', '--quiet', root]);
+    for (const file of [inside, outside, other]) {
+      mkdirSync(dirname(join(root, file)), { recursive: true });
+      writeFileSync(join(root, file), text);
+    }
+  });
+
+  it('writes nothing without --write, and says what it would change', () => {
+    const done = rewrite();
+    expect(done.stdout).toContain('chord: 6 to change in 2 files');
+    expect(done.stdout).toContain('Nothing was written');
+    for (const file of [inside, outside, other]) expect(onDisk(file)).toBe(text);
+  });
+
+  it('writes each file of the set with --write, and never one that is left out', () => {
+    const done = rewrite('--write');
+    expect(done.status).toBe(0);
+    expect(onDisk(inside)).toBe(without);
+    expect(onDisk(other)).toBe(without);
+    expect(onDisk(outside)).toBe(text);
+  });
+
+  it('stays within the paths it is given', () => {
+    rewrite('--write', join(root, 'stories/bell'));
+    expect(onDisk(inside)).toBe(without);
+    expect(onDisk(other)).toBe(text);
+  });
+
+  it('changes nothing for a rewrite it does not have', () => {
+    const done = spawnSync('node', [SCRIPT, 'rewrite', 'no-such-rewrite', '--write', '--root', root], { encoding: 'utf8' });
+    expect(done.status).toBe(2);
+    expect(onDisk(inside)).toBe(text);
+  });
+});
+
+describe('the comparison', () => {
+  const scratch = mkdtempSync(join(tmpdir(), 'reduce-chord-'));
+  afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+  /** Compare two sources through the command, as a phase does. */
+  const compare = (name: string, before: string, after: string): { status: number | null; stdout: string } => {
+    for (const [side, source] of [['before', before], ['after', after]]) {
+      const file = join(scratch, name, side, 'bell.story.json');
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, JSON.stringify(compileRecord(chord, source)));
+    }
+    return spawnSync('node', [SCRIPT, 'compare', join(scratch, name, 'before'), join(scratch, name, 'after')], { encoding: 'utf8' });
+  };
+
+  it('passes a story whose lines only moved', () => {
+    const moved = compare('moved', story('It rings.'), story('It rings.').replace('\ncreate the bell', '\n\n\ncreate the bell'));
+    expect(moved.stdout).toContain('1 files compared, 0 differ');
+    expect(moved.status).toBe(0);
+  });
+
+  it('reports a story whose compiled form changed', () => {
+    const changed = compare('changed', story('It rings.'), story('It cracks.'));
+    expect(changed.stdout).toContain('bell.story');
+    expect(changed.stdout).toContain('It cracks.');
+    expect(changed.status).toBe(1);
+  });
+
+  it('passes a broken story whose errors only moved, and reports one whose errors changed', () => {
+    const broken = story('It rings.').replace('phrase rung\n', 'phrase missing\n');
+    expect(compileRecord(chord, broken)).toEqual({ errors: [{ code: 'analysis.missing-phrase', at: 'phrase missing' }] });
+    expect(compare('broken-moved', broken, broken.replace('\ncreate the bell', '\n\ncreate the bell')).status).toBe(0);
+    const other = compare('broken-changed', broken, broken.replace('phrase missing\n', 'phrase absent\n'));
+    expect(other.stdout).toContain('phrase absent');
+    expect(other.status).toBe(1);
+  });
+
+  it('takes positions out and keeps a thing named for one', () => {
+    expect(withoutPositions({ span: { line: 1 }, nameSpan: { line: 2 }, spanner: { id: 'spanner' } })).toEqual({ spanner: { id: 'spanner' } });
+    expect(differences({ a: [1, 2] }, { a: [1, 3] })).toEqual([{ at: 'a.1', before: 2, after: 3 }]);
+  });
+});
+
+describe('the set and the census', () => {
+  it('leaves out the Secret Letter, the published editions and finished plans', () => {
+    for (const file of ['branch-stories/secret-letter/secret-letter.story', 'docs/work/archive/a/b.story', 'website/public/chord-manual/a.story', 'tutorials/relighting/a.story']) expect(isLeftOut(file)).toBe(true);
+    for (const file of ['branch-stories/fernhill/fernhill.story', 'test-stories/lodge/lodge.story', 'website/src/app/chord/guide/a/content.mdx']) expect(isLeftOut(file)).toBe(false);
+  });
+
+  it('knows what each file is', () => {
+    expect(kindOf('a/b.chord')).toBe('chord');
+    expect(kindOf('website/src/app/chord/guide/a/content.mdx')).toBe('guide');
+    expect(kindOf('stories/a/a.tests/x.json')).toBe('tree');
+    expect(kindOf('packages/chord/tests/parser.test.ts')).toBe('inline');
+    expect(kindOf('packages/chord/src/parser.ts')).toBeNull();
+  });
+
+  it('counts each old form, in a file and inside a string', () => {
+    expect(countForms('create Ann\n  a person, proper\n  states: up, down\n  states: in, out\n\n  on the player asking while Ann is up\n    refuse when Ann is down: no\n  end on\n', 'chord')).toEqual({
+      'proper (1)': 1, 'two states lines with no name (13)': 1, 'bare asking or telling (29)': 1, 'refuse when (8)': 1, 'end line (38)': 1,
+    });
+    expect(countForms("const a = '  on the player pushing\\n    then asks why\\n  end on\\n';", 'inline')).toEqual({ 'then asks or invites (23)': 1, 'end line (38)': 1 });
+  });
+
+  it('does not count the new forms', () => {
+    expect(countForms('create Ann\n  a person\n  mood states: up, down\n  place states: in, out\n\n  on the player asking Ann about anything while Ann is up\n    refuse no\n\n  on the player asking Ann for the key\n    refuse no\n', 'chord')).toEqual({});
+  });
+});

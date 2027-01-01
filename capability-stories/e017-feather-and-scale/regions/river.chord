@@ -1,0 +1,242 @@
+## The river between the tomb and the gates, and the ferryman's story.
+## He begins when he is asked to cross. After that each part waits for
+## someone to tell him to go on, and any other remark loses the thread.
+
+create the West Bank
+  a region
+
+create the Western Slope
+  a room
+  in the West Bank
+  west to the Dry Wadi
+
+  A hillside of broken stone under a sky the colour of slate. There is no sun in it, and no sign that there was ever going to be one. Behind you, east, is the back of your own false door. A path goes down to the west.
+
+create the sky
+  a thing, singular of skies, scenery
+  in the Western Slope and the Dry Wadi and the Ferry Landing and the Far Landing
+
+  It is the colour of a slate that has been wiped.
+
+create the hillside aka slope, broken stone, stones, path, false door, back
+  a thing, singular, scenery
+  in the Western Slope
+
+  Loose stone, all sharp, as if it had been broken this morning. From this side the false door is only a square of smoother rock.
+
+create the Dry Wadi
+  a room
+  in the West Bank
+  north to the Ferry Landing
+
+  A river ran here once and thought better of it. The bed is cracked mud, printed all over with the feet of birds. The slope is east. North, you can smell water.
+
+create the footprints aka prints, print, mud, bed, feet
+  a thing, plural, scenery
+  in the Dry Wadi
+
+  Three toes forward and one back, over and over. A heron has been pacing here, like someone waiting for a decision.
+
+create the grey feather aka feather
+  a thing, singular, not-for-eating
+  in the Dry Wadi
+
+  A long grey feather with a white shaft, dropped by a heron.
+
+create the Ferry Landing
+  a room
+  in the West Bank
+  in to the Ferry while the reed boat is moored
+
+  passage to the Ferry
+    grammar
+      board or enter the reed boat
+      board or enter the boat
+      board or enter boat
+      board or enter the ferry
+      board or enter ferry
+      get in or on or into or onto boat
+      get in or on or into or onto the boat
+    while the reed boat is moored
+  end passage
+
+  Black water, perfectly still, with no far side that you can see. A flight of steps goes down into it, and a reed boat is tied at the bottom with somebody sitting in it. The wadi is south.
+
+create the river aka black water, water
+  a thing, singular, scenery
+  in the Ferry Landing and the Ferry and the Far Landing
+
+  It is so still that you look for your reflection. There isn't one.
+
+create the steps aka stairs, flight
+  a thing, plural, scenery
+  in the Ferry Landing and the Far Landing
+
+  Limestone, worn in the middle, and all of the wear is in one direction.
+
+create the far wall aka wall
+  a thing, singular, scenery
+  in the Far Landing and the First Gate and the Second Gate
+
+  Whitewashed mud brick, and it has been whitewashed lately. It goes as far as you can see to the left, and to the right it does the same.
+
+create the reed boat aka boat, ferry
+  a thing, singular, scenery
+  in the Ferry Landing and the Ferry and the Far Landing
+  states, reversible: moored, crossed
+
+  A boat of bundled reeds, with an eye painted on its prow. The ferryman sits in it with his back to where he is going.
+
+create the Ferry
+  a room
+  out to the Ferry Landing while the reed boat is moored
+  north to the Far Landing while the reed boat is crossed
+
+  passage to the Far Landing
+    grammar
+      out
+      exit
+      leave
+      go ashore
+      disembark
+    while the reed boat is crossed
+  end passage
+
+  The boat is wider than it looked. There is a bench for the dead, polished by use.
+
+  phrase detail while the reed boat is moored:
+    The steps of the west bank are alongside, and you could get out.
+
+  phrase detail while the reed boat is crossed:
+    The steps of the far bank are alongside, going up to the north, and you could get out.
+
+create the bench
+  a thing, singular of benches, scenery
+  in the Ferry
+
+  Everyone who was ever anyone has sat on it, and so has everyone else.
+
+create the pole
+  a thing, singular, scenery
+  in the Ferry
+
+  Twenty cubits of straight wood. You have seen trees like that, but only on lists.
+
+create the ferryman aka boatman
+  a person
+  pronouns he
+  in the Ferry
+  mood resigned
+  states, reversible: waiting, begun, midway, finished
+
+  on the player giving
+    refuse no-fare
+  end on
+
+  He is an old man with a pole. His body faces the bow and his head faces the stern. It does not seem to be an injury. He looks at where people have been.
+
+  on the player asking, telling
+    change the ferryman to waiting when mid-story
+    phrase ferryman-interrupted when not the ferryman is finished
+    phrase ferryman-done when the ferryman is finished
+  end on
+
+  on the player talking
+    phrase ferryman-curt when the ferryman is waiting
+    phrase ferryman-interrupted when mid-story
+    change the ferryman to waiting when mid-story
+    phrase ferryman-done when the ferryman is finished
+  end on
+
+define condition mid-story: the ferryman is begun or the ferryman is midway
+
+define topics for the ferryman
+  about "crossing", "crossing the river", "far bank", "passage", "story":
+    select on the ferryman's state
+      when waiting
+        phrase ferry-one
+        change the ferryman to begun
+      when begun
+        phrase ferry-one-again
+      when midway
+        phrase ferry-one-again
+        change the ferryman to begun
+      when finished
+        select on the reed boat's state
+          when moored
+            change the reed boat to crossed
+            phrase rows-over
+          when crossed
+            change the reed boat to moored
+            phrase rows-back
+        end select
+    end select
+end topics
+
+define manner for the ferryman
+  when the ferryman is resigned:
+    beat "He spits over the side, on the side he can see."
+    beat "He shifts the pole from one hand to the other."
+end manner
+
+remove from action talking
+  go on
+  continue
+  tell me more
+
+define action prompting
+  grammar
+    go on
+    continue
+    tell me more
+    and then
+  the player must be in the Ferry: nobody-mid-story
+  phrase nothing-to-go-on when the ferryman is waiting
+  phrase ferryman-done when the ferryman is finished
+  phrase ferry-three when the ferryman is midway
+  change the reed boat to crossed when the ferryman is midway
+  change the ferryman to finished when the ferryman is midway
+  phrase ferry-two when the ferryman is begun
+  change the ferryman to midway when the ferryman is begun
+
+define phrases en-US
+  nobody-mid-story:
+    Nobody here is in the middle of anything.
+  ferryman-curt:
+    "Crossing?" says the ferryman, to the bank behind you. "Then ask me about crossing. Otherwise mind the pole."
+  ferryman-interrupted:
+    "No," says the ferryman. "You had a question of your own. They always do." He settles his head on his shoulders, the wrong way round. "Ask me about crossing, when you would like to hear about crossing."
+  ferryman-done:
+    "I have told it," says the ferryman. "Get out, and do not count the steps. It puts her in a mood. If you have left something on the other side, ask me about crossing. People do."
+  ferry-one-again:
+    "From the beginning, then," says the ferryman, not displeased. "A woman. The second gate. Nothing in her hands." He stops, and waits to be told to go on.
+  rows-over:
+    He rows you over without a word. It is a good deal quicker than the first time.
+  rows-back:
+    "Left something behind," says the ferryman. He does not make it a question. He rows you back to the west bank, and now that he has nothing to tell you it hardly takes any time.
+  nothing-to-go-on:
+    "Go on with what?" says the ferryman. "I have not begun. Ask me about crossing."
+  ferry-one:
+    "I row when I talk and I talk when I am heard," says the ferryman. "There was a woman who came to the second gate with nothing in her hands." He stops, and the pole stops. He is waiting to see if anyone will tell him to go on.
+  ferry-two:
+    The pole goes in. "The gate asked her what she had," he says. "She said, a comb, a goat, and eleven days of fever." He stops again, in the middle of the river, and waits.
+  ferry-three:
+    "And the gate said, that is three. And it opened, because she had found out its name by it. The sign is an eye above a row of strokes. SHE WHO COUNTS." He leans on the pole, and the boat touches stone. "Far bank," he says. "Nobody ever lets me get to the end."
+
+create the Far Landing
+  a room
+  in to the Ferry, one-way
+
+  passage to the Ferry
+    grammar
+      board or enter the reed boat
+      board or enter the boat
+      board or enter boat
+      board or enter the ferry
+      board or enter ferry
+      get in or on or into or onto boat
+      get in or on or into or onto the boat
+  end passage
+  north to the First Gate
+
+  Steps go up out of the water, the twins of the steps on the other side. The boat waits below. North, a wall crosses the whole world, and there is a gate in it.

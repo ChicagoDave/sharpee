@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "come off first"
+        ]
+      },
+      "command": "remove suit",
+      "id": "3i6tekwf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "under the suit"
+        ]
+      },
+      "command": "remove liner",
+      "id": "3p39ge24",
+      "type": "turn"
+    },
+    {
+      "command": "remove helmet",
+      "id": "2s76v107",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Head"
+        ]
+      },
+      "command": "open inner door",
+      "id": "1aimf8uv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Junior grade"
+        ]
+      },
+      "command": "ask ship about me",
+      "id": "1ydn7tw1",
+      "type": "turn"
+    }
+  ],
+  "id": "250dl7j6",
+  "ordinal": 1,
+  "parent": "1sh9xli2"
+}

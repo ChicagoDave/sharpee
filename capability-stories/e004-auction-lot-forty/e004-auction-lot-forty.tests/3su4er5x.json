@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lot thirty-seven",
+          "Lot thirty-seven, stuffed pike, glazed, one eye, who'll start me at two?"
+        ]
+      },
+      "command": "sit",
+      "id": "2phu0qae",
+      "type": "turn"
+    }
+  ],
+  "id": "3su4er5x",
+  "ordinal": 0,
+  "parent": "62mf81u7"
+}

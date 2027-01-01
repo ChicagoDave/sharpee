@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "put out lantern",
+      "id": "nher7wo2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Taken"
+        ]
+      },
+      "command": "take ginger",
+      "id": "2j0ispb2",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3nhbfcmh",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4eug8x6r",
+  "ordinal": 1,
+  "parent": "1wvcvesg"
+}

@@ -1,0 +1,159 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "it was only me"
+        ]
+      },
+      "command": "yes",
+      "id": "f2p2xxjl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is easier to go on"
+        ]
+      },
+      "command": "wait",
+      "id": "3thy09lw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "from higher up than I can climb"
+        ]
+      },
+      "command": "row",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "release glede",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lands on Asa's head"
+        ],
+        "states": [
+          "Hop is flown"
+        ]
+      },
+      "command": "release hop",
+      "id": "3ihmfzyi",
+      "type": "turn"
+    },
+    {
+      "command": "forward",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A second swell is crossing the first"
+        ]
+      },
+      "command": "row",
+      "id": "4793dhbb",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "But close on which side?"
+        ]
+      },
+      "command": "row",
+      "id": "3glo9ign",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She does not come back"
+        ],
+        "states": [
+          "Glede is flown"
+        ]
+      },
+      "command": "loose glede",
+      "id": "4uv19ilu",
+      "type": "turn"
+    },
+    {
+      "command": "forward",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "go forward and call me the strokes"
+        ]
+      },
+      "command": "row",
+      "id": "5u3bhev6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "called from the stem"
+        ]
+      },
+      "command": "call ahead",
+      "id": "1g2twkuq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dead ahead there is one gap"
+        ]
+      },
+      "command": "forward",
+      "id": "1kdaumts",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dark is deep, and green is shoal"
+        ]
+      },
+      "command": "ask skorri about verse",
+      "id": "6aq8yxmh",
+      "type": "turn"
+    }
+  ],
+  "id": "1xhos7lf",
+  "ordinal": 0,
+  "parent": "4ovlhb1h"
+}

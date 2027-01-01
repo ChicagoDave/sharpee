@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "turn wheel",
+      "id": "3zmcru5u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one too many"
+        ]
+      },
+      "command": "turn wheel",
+      "id": "683ywo3n",
+      "type": "turn"
+    },
+    {
+      "command": "turn wheel",
+      "id": "5cp90kxw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "452zf1lp",
+  "ordinal": 1,
+  "parent": "uie6ob4s"
+}

@@ -1,0 +1,79 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Palm House"
+        ]
+      },
+      "command": "east",
+      "id": "2kw15q1z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "1887"
+        ]
+      },
+      "command": "read palm",
+      "id": "3yfpo4rm",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "1921"
+        ]
+      },
+      "command": "read fern",
+      "id": "2xjv65ph",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "58e5j2de",
+  "ordinal": 0,
+  "parent": "d4r5vyxl"
+}

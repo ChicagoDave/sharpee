@@ -1,0 +1,258 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "4sa3bp6x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3g4zvh3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "57lua994",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "396013qx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3r3qjutg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "556ka74z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "34u0u2a9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "gbs9kr71",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1a68znmb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4sm4hi24",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1p8wx1gz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "40gqthcy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Your tongue has begun to stick"
+        ]
+      },
+      "command": "z",
+      "id": "1hsd2rhg",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3zjmrt00",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "54jmimbo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2l8w30kc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "13vak5iu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4qponbrp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4313dshb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1tco12ps",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1pfqaqva",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2szlkbm4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Your lips have split"
+        ]
+      },
+      "command": "z",
+      "id": "2ar0aakg",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "x19fw0bf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "51g822sb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1f8dlzng",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6cfkesuz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "137hrvf3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5u8drqu0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "60xyvqn3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The ground tilts"
+        ]
+      },
+      "command": "z",
+      "id": "3a4h2n22",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "29qkrbfx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1e0haths",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5n96n9e8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1dxtmoc6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "o6y76r44",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2rieelqp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "39t9ppxp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You sit down to rest, only for a moment, and do not get up."
+        ]
+      },
+      "command": "z",
+      "ending": "thirst-kills",
+      "id": "1k0d0soc",
+      "type": "turn"
+    }
+  ],
+  "id": "1skspg6e",
+  "ordinal": 2,
+  "parent": "216phe2y"
+}

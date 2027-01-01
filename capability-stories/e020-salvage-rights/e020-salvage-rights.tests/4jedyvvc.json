@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "z3uvbbsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4a8etlwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open safe",
+      "id": "46fdzqvj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read log",
+      "id": "3ggqnnx6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4xdzbeno",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5dhm15gd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "After you, Mate"
+        ],
+        "states": [
+          "the mast hatch is open"
+        ]
+      },
+      "command": "tell four to open hatch",
+      "id": "418a37mr",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2y2xbgke",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4jedyvvc",
+  "ordinal": 0,
+  "parent": "awe8z9mw"
+}

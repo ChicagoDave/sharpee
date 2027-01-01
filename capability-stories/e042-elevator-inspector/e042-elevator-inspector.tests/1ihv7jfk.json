@@ -1,0 +1,52 @@
+{
+  "cards": [
+    {
+      "command": "press up",
+      "id": "4knz3fdh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press up",
+      "id": "4xxp7eeb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "16614ahy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press up",
+      "id": "55ddo4tw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Pushing it again would be the last thing you did"
+        ]
+      },
+      "command": "press up",
+      "id": "6nrbx9uj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The ceiling does not"
+        ]
+      },
+      "command": "press up",
+      "ending": "shaft-ceiling",
+      "id": "3d8q92z1",
+      "type": "turn"
+    }
+  ],
+  "id": "1ihv7jfk",
+  "ordinal": 1,
+  "parent": "3iwx547y"
+}

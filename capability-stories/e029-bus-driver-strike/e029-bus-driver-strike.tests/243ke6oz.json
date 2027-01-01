@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "out",
+      "id": "5kfnbqkl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a great deal of confetti"
+        ]
+      },
+      "command": "east",
+      "id": "5s7pv6qs",
+      "type": "turn"
+    },
+    {
+      "command": "look at confetti",
+      "id": "4cw7vmzl",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "243ke6oz",
+  "ordinal": 1,
+  "parent": "3ce8rpzn"
+}

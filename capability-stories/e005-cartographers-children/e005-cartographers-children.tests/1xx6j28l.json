@@ -1,0 +1,56 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Your hand is on the catch"
+        ],
+        "states": [
+          "Colm is guarded"
+        ]
+      },
+      "command": "open case",
+      "id": "2mzzllts",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one sock"
+        ]
+      },
+      "command": "search bed",
+      "id": "1wdfdw4x",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The case is shut"
+        ]
+      },
+      "command": "search case",
+      "id": "b9bopt9a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "coil of gut"
+        ]
+      },
+      "command": "open chest",
+      "id": "5bo09fuf",
+      "type": "turn"
+    },
+    {
+      "command": "take case",
+      "id": "1io2rk7l",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1xx6j28l",
+  "ordinal": 1,
+  "parent": "12wkn7re"
+}

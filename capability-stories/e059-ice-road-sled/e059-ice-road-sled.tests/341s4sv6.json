@@ -1,0 +1,38 @@
+{
+  "cards": [
+    {
+      "command": "close pot",
+      "id": "3ywkpghc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "juirdljl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open pot",
+      "id": "8edj47e6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is bright again"
+        ],
+        "states": [
+          "the fire pot is bright"
+        ]
+      },
+      "command": "put peat in pot",
+      "id": "1en95tcg",
+      "type": "turn"
+    }
+  ],
+  "id": "341s4sv6",
+  "ordinal": 0,
+  "parent": "55br0wxh"
+}

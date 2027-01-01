@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Give it here",
+          "Then don't stand there describing it. Give it here."
+        ]
+      },
+      "command": "yes",
+      "id": "56qr8s6t",
+      "type": "turn"
+    }
+  ],
+  "id": "3xeqkuvz",
+  "ordinal": 0,
+  "parent": "1qb4frgc"
+}

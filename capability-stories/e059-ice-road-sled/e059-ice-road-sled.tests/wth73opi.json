@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "get on sled",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Near Lip"
+        ]
+      },
+      "command": "south",
+      "id": "39606u5z",
+      "type": "turn"
+    }
+  ],
+  "id": "wth73opi",
+  "ordinal": 0,
+  "parent": "37zltgas"
+}

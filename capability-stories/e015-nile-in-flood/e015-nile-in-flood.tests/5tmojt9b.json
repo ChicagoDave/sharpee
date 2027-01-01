@@ -1,0 +1,95 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A seal can be broken only once"
+        ]
+      },
+      "command": "read commission",
+      "id": "6jueutlm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It was worth more closed"
+        ],
+        "states": [
+          "the commission is loose"
+        ]
+      },
+      "command": "read commission",
+      "id": "657iq72i",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4cje0joa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "wlatctxc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "443o4g28",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is a piece of papyrus"
+        ]
+      },
+      "command": "show commission to khety",
+      "id": "65dmxycg",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "290j0uve",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "51ohhnxs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "xx0pn11y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter ferry",
+      "id": "3j9u6975",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "presses her own token"
+        ],
+        "states": [
+          "the commission is sealed"
+        ]
+      },
+      "command": "ask sitre about the commission",
+      "id": "1i2zt8n3",
+      "type": "turn"
+    }
+  ],
+  "id": "5tmojt9b",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

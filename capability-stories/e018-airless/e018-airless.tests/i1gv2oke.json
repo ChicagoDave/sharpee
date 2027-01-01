@@ -1,0 +1,94 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "That makes 12"
+        ]
+      },
+      "command": "turn tap",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the bulkhead door is open"
+        ]
+      },
+      "command": "open bulkhead door",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something is whistling"
+        ]
+      },
+      "command": "aft",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You brought air"
+        ]
+      },
+      "command": "up",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sealant gun"
+        ],
+        "states": [
+          "gun.location = Nessa"
+        ]
+      },
+      "command": "wait",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "command": "take plate",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "screaming"
+        ]
+      },
+      "command": "examine hole",
+      "id": "194feen9",
+      "type": "turn"
+    }
+  ],
+  "id": "i1gv2oke",
+  "ordinal": 0,
+  "parent": "52u3upyo"
+}

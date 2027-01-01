@@ -1,0 +1,55 @@
+{
+  "cards": [
+    {
+      "command": "starboard",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "starts to move"
+        ]
+      },
+      "command": "take drum",
+      "id": "5lf1gerw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One is all you can steer"
+        ]
+      },
+      "command": "take core box",
+      "id": "33552q5x",
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "The drag"
+        ]
+      },
+      "command": "drop drum",
+      "id": "2qz58swt",
+      "type": "turn"
+    }
+  ],
+  "id": "1z9e71y6",
+  "ordinal": 0,
+  "parent": "216phe2y"
+}

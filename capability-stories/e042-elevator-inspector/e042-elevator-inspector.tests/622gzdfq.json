@@ -1,0 +1,169 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "3gh817a3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to ruthanne",
+      "id": "4pp4efqd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There are forty floors"
+        ]
+      },
+      "command": "ask ruthanne about the hidden floor",
+      "id": "572b9xik",
+      "type": "turn"
+    },
+    {
+      "command": "ask ruthanne about ozzie",
+      "id": "27oy88te",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ruthanne about lindgren",
+      "id": "2lhk720e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I won't tell you there's nothing there"
+        ]
+      },
+      "command": "ask ruthanne about the hidden floor",
+      "id": "5tf2xcar",
+      "type": "turn"
+    },
+    {
+      "command": "ask ruthanne about cheese",
+      "id": "3rvu68oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to ruthanne",
+      "id": "1w3gtb8m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2p2zfm53",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2skr7tju",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Never any other order"
+        ]
+      },
+      "command": "ask dilys about the buttons",
+      "id": "6bhja8qd",
+      "type": "turn"
+    },
+    {
+      "command": "talk to dilys",
+      "id": "1gsykfhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask dilys about the card",
+      "id": "56124c1m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1yrg7a50",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "35uy6c8f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to ozzie",
+      "id": "63ktbsxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2kt6e9y9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ozzie about ruthanne",
+      "id": "5zu9nffh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ozzie about lindgren",
+      "id": "1z34xosv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ozzie about retirement",
+      "id": "436zxqls",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ozzie about the floor",
+      "id": "5cfdoo38",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2fsg1b55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "3xmnn1k1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "p66v93x3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "no",
+      "id": "5uez3ns4",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "622gzdfq",
+  "ordinal": 3,
+  "parent": "3ri129n3"
+}

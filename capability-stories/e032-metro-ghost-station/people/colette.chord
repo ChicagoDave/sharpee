@@ -1,0 +1,66 @@
+## Colette, who lives at Vesper Street, and her lantern.
+
+create Colette
+  a person, proper
+  pronouns she
+  in the Waiting Room
+  mood suspicious
+  feels wary of Ines Tollary
+  knows the-crack, witnessed, certain
+  states, reversible: guarded, cold, warm
+
+  A woman of sixty in a ganger's jacket, buttoned to the neck.
+
+  phrase detail while Colette is guarded:
+    She has put the bench between herself and you.
+  phrase detail while Colette is cold:
+    She is looking at the door until you use it.
+  phrase detail while Colette is warm:
+    She has both hands round the tea.
+
+  after the player giving the cup of tea
+    change Colette to warm
+    move the red lantern to the player
+    phrase colette-takes-tea
+  end after
+
+define topics for Colette
+  about "the crack", "the rail", "the pencil lines", "the lines":
+    phrase colette-on-crack
+  about "the trains", "slowing", "the lantern", "ferhat", "waving":
+    phrase colette-on-trains
+  about "vesper street", "the station", "living here":
+    phrase colette-on-station
+  about "the gate", "the office", "the key", "the lock":
+    phrase colette-on-gate
+  about "the report", "reporting", "the police", "the controller":
+    change Colette to cold when Colette is guarded
+    phrase colette-on-report
+end topics
+
+create the red lantern aka lantern
+  a thing, singular, needed, light-source
+  in the Waiting Room
+
+  An oil lantern with a red glass, and a handle worn bright.
+
+  on the player taking
+    refuse when Colette is guarded: lantern-is-hers
+    refuse when Colette is cold: lantern-is-hers
+  end on
+
+  on the player waving
+    refuse when the story is halted: swung-already
+    phrase swung-elsewhere when the player is not in the Platform End
+    phrase swung-at-nothing when the player is in the Platform End and rail-quiet
+    phrase swung-at-wall when the player is in the Platform End and wall-train
+    phrase swung-too-late when the player is in the Platform End and the eastbound rail's traffic is roaring
+    phrase swung-in-time when the player is in the Platform End and rail-train
+    move the ballast train to the Platform End when the player is in the Platform End and rail-train
+    change the story to halted when the player is in the Platform End and rail-train
+    reset the eastbound rail's traffic when the story is halted
+  end on
+
+extend action waving
+  grammar
+    swing the item

@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "49iwf6i6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4vkhek6m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1yaib98y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "mkhco1w0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "15whrjwg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5943kd8t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "5jb8vab8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3ll5c2z5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "69vz3kpy",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4vfz6lwq",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

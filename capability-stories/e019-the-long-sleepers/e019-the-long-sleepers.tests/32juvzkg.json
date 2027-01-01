@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Will you write me in the log?"
+        ]
+      },
+      "command": "talk to osei",
+      "id": "xz3lc6sf",
+      "type": "turn"
+    }
+  ],
+  "id": "32juvzkg",
+  "ordinal": 0,
+  "parent": "44h71ro4"
+}

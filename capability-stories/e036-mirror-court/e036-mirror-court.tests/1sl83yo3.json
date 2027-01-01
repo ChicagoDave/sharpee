@@ -1,0 +1,112 @@
+{
+  "cards": [
+    {
+      "command": "open shutter",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine shutter",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "drop into your palm"
+        ],
+        "states": [
+          "small-bead.location = ambassador"
+        ]
+      },
+      "command": "drop promise",
+      "id": "24ehif6z",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen to jars",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to vesper",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't collect things"
+        ]
+      },
+      "command": "give casket to vesper",
+      "id": "49o2n18q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never once been said aloud"
+        ]
+      },
+      "command": "ask vesper about promises",
+      "id": "2litxg4g",
+      "type": "turn"
+    }
+  ],
+  "id": "1sl83yo3",
+  "ordinal": 0,
+  "parent": "5ealezel"
+}

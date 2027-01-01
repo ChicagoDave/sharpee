@@ -1,0 +1,208 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Saw Vane with my own eyes"
+        ],
+        "states": [
+          "Captain Rook is heard",
+          "Hester Vane is heard",
+          "Nan Tockett is heard",
+          "Dr Amory is heard"
+        ]
+      },
+      "command": "ask rook about the evening",
+      "id": "2c9rrmag",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dr Amory: heard",
+          "Hester Vane: heard."
+        ],
+        "notContains": [
+          "not yet asked"
+        ]
+      },
+      "command": "notes",
+      "id": "35m6780m",
+      "type": "turn"
+    },
+    {
+      "command": "take mug",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x hooks",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take key",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "coal dust"
+        ]
+      },
+      "command": "x key",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x yard lamp",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "doesn't fit"
+        ]
+      },
+      "command": "unlock wash house door with mug",
+      "id": "2cfb83cu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Two doors, one pattern"
+        ],
+        "states": [
+          "the coal shed key is proven"
+        ]
+      },
+      "command": "unlock wash house door with coal shed key",
+      "id": "44ux3wr1",
+      "type": "turn"
+    },
+    {
+      "command": "open wash house door",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x body",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x trough",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock coal shed door with coal shed key",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open coal shed door",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "rafters"
+        ]
+      },
+      "command": "west",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "command": "x coal",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take oilskin",
+      "id": "43x3sghs",
+      "type": "turn"
+    },
+    {
+      "command": "x oilskin",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "violet cachous"
+        ]
+      },
+      "command": "search oilskin",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4n3ste3z",
+  "ordinal": 0,
+  "parent": "32858hoy"
+}

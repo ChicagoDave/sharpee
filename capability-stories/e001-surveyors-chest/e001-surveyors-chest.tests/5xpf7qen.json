@@ -1,0 +1,63 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "looks at the yellow letters"
+        ]
+      },
+      "command": "give compass to mabel",
+      "id": "27bm8twh",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "six minutes after that"
+        ]
+      },
+      "command": "ask wren about siren",
+      "id": "59egrqes",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "slightly longer than is comfortable",
+          "the siren on the dam goes off"
+        ],
+        "states": [
+          "player.location = near-flat"
+        ]
+      },
+      "command": "s",
+      "id": "3hjvrpxu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "go in to the knee"
+        ]
+      },
+      "command": "s",
+      "id": "460x7mlw",
+      "type": "turn"
+    }
+  ],
+  "id": "5xpf7qen",
+  "ordinal": 0,
+  "parent": "t06clhrw"
+}

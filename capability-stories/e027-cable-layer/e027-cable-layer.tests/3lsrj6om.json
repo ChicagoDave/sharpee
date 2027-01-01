@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You have the brake! Come back here!"
+        ]
+      },
+      "command": "w",
+      "id": "1il9hl07",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "42bnvj8e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody wants a boat"
+        ]
+      },
+      "command": "d",
+      "id": "3j0voos2",
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "5vy6knom",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "6d59xun0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "4mkmwktr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "they want you at the drum"
+        ]
+      },
+      "command": "ask farrow about signal",
+      "id": "3zv5adu9",
+      "type": "turn"
+    }
+  ],
+  "id": "3lsrj6om",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

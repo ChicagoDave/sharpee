@@ -1,0 +1,89 @@
+{
+  "cards": [
+    {
+      "command": "ask kesh about lettuce",
+      "id": "38glaeyi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask kesh about wages",
+      "id": "1zz2c9rq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask kesh about thorne",
+      "id": "4il63gbj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask kesh about key",
+      "id": "2d86l9c5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask kesh about reactor",
+      "id": "ylfzkmcc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask kesh about share",
+      "id": "3kv0o34x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask kesh about robot",
+      "id": "619a1hc2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3l4r22zw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wants its key"
+        ]
+      },
+      "command": "turn valve",
+      "id": "y6jb679q",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "47x0zdbf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1hek9gx8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "29iuldew",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine lathes",
+      "id": "1szn3nnq",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3q8s7gul",
+  "ordinal": 1,
+  "parent": "3xeqkuvz"
+}

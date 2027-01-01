@@ -1,0 +1,139 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It is a cheese"
+        ],
+        "states": [
+          "cheese.location = Dairy"
+        ]
+      },
+      "command": "say clabber",
+      "id": "1hfrgkdh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "somebody's custard has a turn"
+        ]
+      },
+      "command": "say clabber",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "command": "take cheese",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "southwest",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stuck fast across the tor road",
+          "A cart is stuck fast across the tor road."
+        ]
+      },
+      "command": "north",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "fills the road from bank to bank"
+        ]
+      },
+      "command": "east",
+      "id": "pcvjo8jf",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take book",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "See also: crossroads"
+        ]
+      },
+      "command": "read book",
+      "id": "5k45b8jh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Never snatch"
+        ]
+      },
+      "command": "look up bird in book",
+      "id": "5x7k58ff",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Show him iron"
+        ]
+      },
+      "command": "look up crossroads in book",
+      "id": "2loegx55",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "laughs like a rattle"
+        ]
+      },
+      "command": "take vainglory",
+      "id": "48e2jhlv",
+      "type": "turn"
+    }
+  ],
+  "id": "543ogd8g",
+  "ordinal": 0,
+  "parent": "26uv1y8h"
+}

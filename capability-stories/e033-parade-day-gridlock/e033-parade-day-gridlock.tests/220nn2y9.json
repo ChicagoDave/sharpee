@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "swinging himself up"
+        ]
+      },
+      "command": "yes",
+      "id": "5k45b8jh",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take wire",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You put on the lobster costume"
+        ]
+      },
+      "command": "wear lobster",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "220nn2y9",
+  "ordinal": 0,
+  "parent": "5n683zkh"
+}

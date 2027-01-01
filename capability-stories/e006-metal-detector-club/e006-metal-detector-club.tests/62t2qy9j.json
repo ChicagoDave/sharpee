@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "command": "no",
+      "id": "fyawn29p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask gwyn about coming",
+      "id": "61hsj700",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "2kejmhkb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give iron key to gwyn",
+      "id": "a67a3xai",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine gwyn",
+      "id": "1v9syc0x",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "62t2qy9j",
+  "ordinal": 1,
+  "parent": "5tacnvr0"
+}

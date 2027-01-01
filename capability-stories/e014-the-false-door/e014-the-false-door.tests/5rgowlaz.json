@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "take off skin",
+      "id": "4g50u527",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "feel your own bare shoulders"
+        ]
+      },
+      "command": "speak the names",
+      "id": "1jn9sut6",
+      "type": "turn"
+    }
+  ],
+  "id": "5rgowlaz",
+  "ordinal": 1,
+  "parent": "kn8p6102"
+}

@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I am Nebnefer"
+        ]
+      },
+      "command": "talk to nebnefer",
+      "id": "2ai63v3g",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1x3r5ium",
+  "ordinal": 0,
+  "parent": "3k4xcet9"
+}

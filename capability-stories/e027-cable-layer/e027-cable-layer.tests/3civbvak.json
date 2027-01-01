@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "command": "put tar in pot",
+      "id": "4m3xkhrr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put tar in pot",
+      "id": "4sjqtusc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put gum in pot",
+      "id": "3tc1i36x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put gum in pot",
+      "id": "1n4fhvr4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "will not take a fifth"
+        ]
+      },
+      "command": "put gum in pot",
+      "id": "4b7uz9kt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "runs like treacle"
+        ]
+      },
+      "command": "heat pot",
+      "id": "122f68h7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tip it out"
+        ]
+      },
+      "command": "heat pot",
+      "id": "30cvdkky",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tip the pot into the slop bucket"
+        ]
+      },
+      "command": "empty pot",
+      "id": "2sfl1ii0",
+      "type": "turn"
+    },
+    {
+      "command": "add gum",
+      "id": "2c8hgl5f",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3civbvak",
+  "ordinal": 1,
+  "parent": "6rm819dc"
+}
