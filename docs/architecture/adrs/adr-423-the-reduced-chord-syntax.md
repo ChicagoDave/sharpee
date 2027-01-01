@@ -6,6 +6,8 @@
 
 **Status**: **ACCEPTED** (David, 2026-12-31, session 7a10ea: "yes", to "Do you accept ADR-423 as it stands, including those two rules?"). Nothing is built, and building it needs a plan that David approves. Drafted the same day. David asked for it: "yes, write it as one draft ADR". He approved each of the 39 changes for building that day, in seven groups (rulings R85 to R91). No question is open. Two reviews the same day found three, and David answered each. His answers are in changes 29, 31 and 36 and in D12. An earlier one, about three additions in the draft grammar, was answered: "yes, give them a separate ADR". That is ADR-424. The wording of this record is Claude's.
 
+**Note, 2027-01-01** (session d79eb4, Phase 1 of `docs/work/reduced-chord-syntax/plan.md`): the grammar this record calls for, with D12's three forms and without the bare clause on asking, is `docs/work/reduced-chord-syntax/reduced-chord.ebnf`. It is a working copy, used while this record is built (David: "proceed"). The draft in the archive is unchanged.
+
 **Date**: 2026-12-31
 
 **Kind**: technical
