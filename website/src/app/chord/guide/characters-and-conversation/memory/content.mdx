@@ -90,6 +90,27 @@ player needs does not fade. Sharpee's author puts it this way: "we'd strongly
 recommend no fading memory blocks game completion, but that's the author's
 call".
 
+### When someone has forgotten the player
+
+To have a person fail to recognise the player, ask at the moment the player
+walks in. Put the clause on the room where Hobb is:
+
+```chord
+create the Yard
+  a room
+
+  A cobbled yard behind the cooperage.
+
+  after the player entering
+    phrase hobb-stranger when the player has seen Hobb and not Hobb remembers the player
+  end after
+```
+
+Do not ask in Hobb's [greetings](/chord/guide/characters-and-conversation/greetings).
+Hobb sees the player at the end of the turn in which they walk in, and
+remembers them again. By the time the player can speak to him, `Hobb
+remembers the player` is always true.
+
 ## Changing a memory during play
 
 Five statements change what a person remembers. None of them prints
@@ -210,6 +231,10 @@ Memory is of things, people and rooms. That something *happened* is
 which is about topics. An event you raise with `emit` is not remembered by
 anyone. If Hobb should be able to talk about the accident, write `make Hobb
 know the accident`.
+
+Forgetting does not touch knowledge. After `make Hobb forget everything`,
+Hobb still knows about the accident, and `remembers for` does not make
+knowledge fade. No statement takes knowledge away.
 
 ## First visits
 

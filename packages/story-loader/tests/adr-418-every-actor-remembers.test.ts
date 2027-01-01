@@ -257,7 +257,7 @@ describe('REMEMBER in a story (Acceptance 10)', () => {
   });
 });
 
-/** The approved listing's story (docs/work/every-actor-remembers/listing.md, section 4), with things to touch that run each statement. */
+/** The approved listing's story (docs/work/archive/every-actor-remembers/listing.md, section 4), with things to touch that run each statement. */
 const FORMS = `story
   title: The Cooper's Yard
   authors:

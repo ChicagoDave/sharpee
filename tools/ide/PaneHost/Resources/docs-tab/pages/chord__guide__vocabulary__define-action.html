@@ -46,6 +46,7 @@ define action petting
   grammar
     flourish the item
   the item must be held</code></pre>
+<p><code>must be remembered</code> is the widest of them. It takes anything the player's character remembers, even in another room, so <code>fetch key</code> can name a key the player saw earlier. See <a href="/chord/guide/characters-and-conversation/memory">Memory</a>.</p>
 <p>A slot can carry a type. <code>is an instrument</code> marks the tool something is done <em>with</em>; <code>is a topic</code> marks free text the player refers to rather than an object in the world:</p>
 <pre><code class="language-chord">define action prying
   grammar
@@ -86,7 +87,7 @@ What do you want to give?
 
 &gt; unlock door with
 Unlock it where?</code></pre>
-<p>A slot's <code>must be held</code>, <code>must be reachable</code> or <code>must be visible</code> is checked while the command is read, by the same noun matcher the rest of the engine uses to decide which thing a phrase names. When the words name something the player can see but the slot's requirement excludes it, the refusal names the thing and the reason:</p>
+<p>A slot's <code>must be held</code>, <code>must be reachable</code>, <code>must be visible</code> or <code>must be remembered</code> is checked while the command is read, by the same noun matcher the rest of the engine uses to decide which thing a phrase names. When the words name something the player can see but the slot's requirement excludes it, the refusal names the thing and the reason:</p>
 <pre><code class="language-transcript">&gt; wind lantern
 You aren't holding the brass lantern.
 
