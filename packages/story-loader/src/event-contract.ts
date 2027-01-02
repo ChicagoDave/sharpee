@@ -9,7 +9,7 @@
  * tests/event-selector.test.ts and the golden transcript gates.
  *
  * Public interface: EVENT_TRIGGERS, MOVE_TRIGGERS, EVENT_PAYLOAD_FIELDS,
- * enteringDestination, movedActorId, LISTENER_EVENT_TRIGGERS, heardSound, heardLine.
+ * enteringDestination, movedActorId, moverOf, roomReached, LISTENER_EVENT_TRIGGERS, heardSound, heardLine.
  * Owner context: @sharpee/story-loader (type-only stdlib dep; erased at emit).
  */
 import type { ActorMovedEventData } from '@sharpee/stdlib';
@@ -36,7 +36,28 @@ export const MOVE_TRIGGERS: readonly string[] = [
   EVENT_TRIGGERS.entering,
   VEHICLE_EVENT_TYPES.DRIFTED,
   VEHICLE_EVENT_TYPES.WASHED_UP,
+  VEHICLE_EVENT_TYPES.ARRIVED,
 ];
+
+/**
+ * Who a move fact says moved: the vehicle of an arrival, else its actor.
+ * @param event one of MOVE_TRIGGERS' facts
+ */
+export function moverOf(event: ISemanticEvent): string | undefined {
+  if (event.type !== VEHICLE_EVENT_TYPES.ARRIVED) return movedActorId(event);
+  const vehicleId = (event.data as { vehicleId?: string } | undefined)?.vehicleId;
+  return typeof vehicleId === 'string' ? vehicleId : undefined;
+}
+
+/**
+ * The room a move fact says was reached: a vehicle's stop, or where whoever
+ * was moved now is. Undefined for a move that reached none.
+ */
+export function roomReached(event: ISemanticEvent): string | undefined {
+  if (event.type !== VEHICLE_EVENT_TYPES.ARRIVED) return enteringDestination(event.data);
+  const stopId = (event.data as { stopId?: string } | undefined)?.stopId;
+  return typeof stopId === 'string' ? stopId : undefined;
+}
 
 /**
  * Payload fields each trigger's filter reads. The mapped types are

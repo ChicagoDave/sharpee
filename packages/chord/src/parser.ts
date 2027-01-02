@@ -1847,7 +1847,8 @@ class Parser {
 
   /**
    * `define timer <name> [for <owner>] …` (ADR-325 D3a). Body
-   * lines: a state name (one turn, optional indented prose), `meanwhile[,
+   * lines: a stage's name (`for <n> turns`, or one turn; optional indented
+   * prose), `meanwhile[,
    * one chance in n]` + statements, `interrupted one chance in n`.
    */
   private parseDefineTimer(): DefineTimer | null {
@@ -1922,13 +1923,28 @@ class Parser {
         interrupted = n;
         continue;
       }
-      // A state name: one word, optionally followed by an indented prose body.
+      // A stage: one word, how long it lasts, and optionally an indented prose body.
       this.pos++;
       const stateTok = lc.next();
+      let turns = 1;
+      if (stateTok?.kind === 'word' && lc.matchWord('for')) {
+        const count = lc.next();
+        const unit = lc.next();
+        if (count?.kind !== 'number' || !/^[1-9][0-9]*$/.test(count.text) || unit?.kind !== 'word' || (unit.text !== 'turn' && unit.text !== 'turns') || !lc.atEnd()) {
+          this.diagnostics.error(
+            'parse.timer-length',
+            `A stage lasts a whole number of turns, one or more: \`${stateTok.text} for 5 turns\`.`,
+            lineSpan(line),
+          );
+          while (!lc.atEnd()) lc.next();
+        } else {
+          turns = Number(count.text);
+        }
+      }
       if (!stateTok || stateTok.kind !== 'word' || !lc.atEnd()) {
         this.diagnostics.error(
           'parse.timer-state',
-          'Expected a state name (one word), `meanwhile`, or `interrupted one chance in <n>` inside `define timer`.',
+          'Expected a stage (`waiting`, or `waiting for 5 turns`), `meanwhile`, or `interrupted one chance in <n>` inside `define timer`.',
           lineSpan(line),
         );
         while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent) this.pos++;
@@ -1941,8 +1957,17 @@ class Parser {
       const next = this.lines[this.pos];
       if (next && next.indent > line.indent) {
         text = this.parseProseParagraph(next.indent, line.indent);
+        // Read as prose, these would be printed as words (ADR-423 change 15).
+        if (/^(phrase [a-z][a-z0-9-]*|nothing)$/.test(text.text.trim())) {
+          this.diagnostics.error(
+            'parse.timer-stage-text',
+            `The line under a stage is its text, and \`${text.text.trim()}\` would be printed as it stands. Write the words themselves, or leave the line out when the stage says nothing.`,
+            text.span,
+          );
+          text = null;
+        }
       }
-      states.push({ name: stateTok.text, text, span: lineSpan(line) });
+      states.push({ name: stateTok.text, turns, text, span: lineSpan(line) });
     }
     const endSpan = this.endOfBlock(headLine);
     return { kind: 'define-timer', name: nameTok.text, owner, states, meanwhile, interrupted, span: mergeSpans(lineSpan(headLine), endSpan) };
@@ -2046,16 +2071,26 @@ class Parser {
   /** Is this line a `when <entity> moves[, while …]` clause head (ADR-325 D3h)? */
   private isMoveClauseHead(line: Line): boolean {
     if (firstWord(line) !== 'when') return false;
-    return line.tokens.some((t, i) => i > 1 && t.kind === 'word' && t.text === 'moves');
+    return line.tokens.some(
+      (t, i) => i > 1 && t.kind === 'word' && (t.text === 'moves' || (t.text === 'arrives' && line.tokens[i + 1]?.text === 'at')),
+    );
   }
 
-  /** `when <entity> moves [, while <cond>] …` (ADR-325 D3h). */
+  /** `when <entity> moves [, while <cond>] …` (ADR-325 D3h), and `when <vehicle> arrives at <place> …` (ADR-423 change 22). */
   private parseMoveClause(): MoveClause {
     const headLine = this.lines[this.pos++];
     const c = new Cursor(headLine.tokens, headLine);
     c.matchWord('when');
-    const mover = this.parseValueExpr(c, headLine, new Set(['moves']));
-    if (!c.matchWord('moves')) {
+    const mover = this.parseValueExpr(c, headLine, new Set(['moves', 'arrives']));
+    let place: NameRef | null = null;
+    if (c.isWord('arrives') && c.isWord('at', 1)) {
+      c.next();
+      c.next();
+      place = this.parseNameRef(c, (t) => t.kind === 'word' && (t.text === 'while' || t.text === 'during'));
+      if (place.words.length === 0) {
+        this.diagnostics.error('parse.move-clause', 'Expected a room after `arrives at`.', lineSpan(headLine));
+      }
+    } else if (!c.matchWord('moves')) {
       this.diagnostics.error('parse.move-clause', 'Expected `when <entity> moves`.', c.restSpan());
     }
     let condition: ConditionNode | null = null;
@@ -2064,7 +2099,7 @@ class Parser {
       if (c.isWord('during')) {
         condition = this.parseCondition(c, headLine);
       } else if (!c.matchWord('while')) {
-        this.diagnostics.error('parse.move-clause', 'Expected `, while <condition>` after `moves`.', c.restSpan());
+        this.diagnostics.error('parse.move-clause', 'Expected `while <condition>` after the comma.', c.restSpan());
       } else {
         condition = this.parseCondition(c, headLine);
       }
@@ -2072,11 +2107,11 @@ class Parser {
       condition = this.parseCondition(c, headLine);
     }
     if (!c.atEnd()) {
-      this.diagnostics.error('parse.move-clause', 'Unexpected words after the `when … moves` head.', c.restSpan());
+      this.diagnostics.error('parse.move-clause', 'Unexpected words at the end of this `when` line.', c.restSpan());
     }
     const body = this.parseStatements(headLine.indent, 'when');
     const endSpan = this.endOfBlock(headLine);
-    return { kind: 'move-clause', mover, condition, body, span: mergeSpans(lineSpan(headLine), endSpan) };
+    return { kind: 'move-clause', mover, place, condition, body, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
   /**
@@ -2276,16 +2311,14 @@ class Parser {
   }
 
   /**
-   * `position …` (ADR-366 D5a): `when <condition>: <stop>`
-   * rows, then `otherwise: <stop>`. A row of any other shape is
-   * `parse.position-row`; a row after `otherwise` is
-   * `parse.position-after-otherwise`. A missing `otherwise` is the analyzer's
-   * gate, as are the stops themselves.
+   * `position …` (ADR-366 D5a): `when <condition>: <stop>` rows, each
+   * stating its situation in full (ADR-423 change 19). A row of any other
+   * shape is `parse.position-row`, and an `otherwise` row is
+   * `parse.removed-position-otherwise`. The stops are the analyzer's gate.
    * @param headLine the `position` line, already consumed
    */
   private parsePositionBlock(headLine: Line): PositionBlockDecl {
     const rows: PositionRowDecl[] = [];
-    let otherwise: PositionBlockDecl['otherwise'] = null;
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
       if (line.indent <= headLine.indent) break;
@@ -2297,7 +2330,7 @@ class Parser {
       const colonIndex = line.tokens.map((t) => t.kind === 'colon').lastIndexOf(true);
       const first = line.tokens[0];
       if (!first || first.kind !== 'word' || colonIndex === -1 || colonIndex >= line.tokens.length - 1) {
-        this.diagnostics.error('parse.position-row', 'Expected `when <condition>: <stop>` or `otherwise: <stop>` in the `position` block.', lineSpan(line));
+        this.diagnostics.error('parse.position-row', 'Expected `when <condition>: <stop>` in the `position` block.', lineSpan(line));
         continue;
       }
       const stopCursor = new Cursor(line.tokens.slice(colonIndex + 1), line);
@@ -2306,21 +2339,21 @@ class Parser {
         this.diagnostics.error('parse.position-row', 'Expected one stop name after the colon in this `position` row.', stopCursor.restSpan());
         continue;
       }
-      if (otherwise) {
-        this.diagnostics.error('parse.position-after-otherwise', '`otherwise` is the last row of a `position` block — nothing follows it.', lineSpan(line));
-        continue;
-      }
       if (first.text === 'otherwise' && colonIndex === 1) {
-        otherwise = { stop, span: lineSpan(line) };
+        this.diagnostics.error(
+          'parse.removed-position-otherwise',
+          removedFormMessage('parse.removed-position-otherwise', line.raw.slice(line.raw.indexOf(':') + 1).trim()),
+          lineSpan(line),
+        );
       } else if (first.text === 'when' && colonIndex > 1) {
         const condition = this.parseCondition(new Cursor(line.tokens.slice(1, colonIndex), line), line);
         rows.push({ condition, stop, span: lineSpan(line) });
       } else {
-        this.diagnostics.error('parse.position-row', 'Expected `when <condition>: <stop>` or `otherwise: <stop>` in the `position` block.', lineSpan(line));
+        this.diagnostics.error('parse.position-row', 'Expected `when <condition>: <stop>` in the `position` block.', lineSpan(line));
       }
     }
     const endSpan = this.endOfBlock(headLine);
-    return { kind: 'position-block', rows, otherwise, span: mergeSpans(lineSpan(headLine), endSpan) };
+    return { kind: 'position-block', rows, span: mergeSpans(lineSpan(headLine), endSpan) };
   }
 
   /**
@@ -3346,7 +3379,7 @@ class Parser {
     let span = mergeSpans(headSpan, to.span);
     let via: NameRef | null = null;
     if (c.matchWord('through')) {
-      const doorRef = this.parseNameRef(c, () => false);
+      const doorRef = this.parseNameRef(c, endsName);
       if (doorRef.words.length === 0) {
         this.diagnostics.error(
           'parse.exit-through',
@@ -3535,7 +3568,11 @@ class Parser {
       return;
     }
     if (forms.length === 0) return; // each empty pattern is already reported
-    const key = passageKeyOfForm(forms[0]);
+    // A room's second passage of one first form is a way of its own, with its
+    // own words (ADR-423 change 20), so its key carries a number.
+    const named = passageKeyOfForm(forms[0]);
+    const earlier = decl.exits.filter((e) => e.direction === named || e.direction.startsWith(`${named}~`)).length;
+    const key = earlier === 0 ? named : `${named}~${earlier + 1}`;
     decl.exits.push({
       kind: 'exit',
       direction: key,
@@ -10456,7 +10493,8 @@ class Parser {
 
   private parseParams(c: Cursor, line: Line): ParamBinding[] {
     const params: ParamBinding[] = [];
-    while (c.matchWord('with')) {
+    if (!c.matchWord('with')) return params;
+    for (;;) {
       const start = c.peek();
       const param: string[] = [];
       while (!c.atEnd() && !(c.peek()!.kind === 'punct' && c.peek()!.text === '=')) {
@@ -10469,8 +10507,18 @@ class Parser {
       }
       // GH #335: `when` stops the value too, so `with item = it when calm`
       // reads as a binding followed by the statement's condition.
-      const value = this.parseValueExpr(c, line, new Set(['with', 'when']));
+      const value = this.parseValueExpr(c, line, new Set(['with', 'when', 'and']));
       params.push({ param, value, span: start ? mergeSpans(start.span, value.span) : value.span });
+      if (c.isWord('with')) {
+        this.diagnostics.error(
+          'parse.second-with',
+          removedFormMessage('parse.second-with'),
+          c.peek()!.span,
+        );
+        c.next();
+        continue;
+      }
+      if (!c.matchWord('and')) break;
     }
     return params;
   }

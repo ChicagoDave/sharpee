@@ -232,7 +232,9 @@ export function wireExit(story: BuildContext, world: WorldModel, irEntity: IREnt
     // room, so it cannot unwire anything.
     const targetRoomTrait = world.getEntity(toId)?.get(TraitType.ROOM) as RoomTrait | undefined;
     const reverseExit = oneWay ? undefined : targetRoomTrait?.exits?.[getOppositeDirection(direction as DirectionType)];
-    if (!oneWay && reverseExit?.via && reverseExit.destination === entity.id) {
+    // Beside a line of its own that goes through the door, a plain one is another way (ADR-423 change 20).
+    const besideDoor = irEntity.exits.some((other) => other !== exit && other.direction === exit.direction && other.via === reverseExit?.via);
+    if (!oneWay && reverseExit?.via && reverseExit.destination === entity.id && !besideDoor) {
       throw new LoadError(
         `\`${irEntity.name}\`: plain \`${exit.direction}\` exit mirrors a door-wired exit on \`${exit.to.id}\` — rogue IR (the compiler's door-plain-mirror gate refuses this).`,
         exit.span,

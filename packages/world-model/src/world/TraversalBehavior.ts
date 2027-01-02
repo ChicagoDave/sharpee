@@ -92,6 +92,11 @@ export function exitHiddenKey(roomId: string, key: ExitKey): string {
   return `exit.hidden.${roomId}.${key}`;
 }
 
+/** Derived key: which of a direction's several exits is the way now? (ADR-423 change 20; registered by the story) */
+export function exitLineKey(roomId: string, key: ExitKey): string {
+  return `exit.line.${roomId}.${key}`;
+}
+
 /** Derived key: is this way blocked now? (ADR-240; registered by the story's `is blocked` line) */
 export function exitBlockedKey(roomId: string, key: ExitKey): string {
   return `exit.blocked.${roomId}.${key}`;
@@ -117,6 +122,21 @@ export class TraversalBehavior {
   }
 
   /**
+   * The exit written for a way, hidden or not. Where a room has several in
+   * one direction (ADR-423 change 20), the story says which is the way now,
+   * with its own door and admittance; with none to say, the room's own data
+   * answers.
+   *
+   * @param world - The live world
+   * @param room - The room the way leaves
+   * @param key - The way
+   */
+  static lineOf(world: WorldModel, room: IFEntity, key: ExitKey): IExitInfo | null {
+    const chosen = world.evaluate(exitLineKey(room.id, key)) as IExitInfo | undefined;
+    return chosen ?? RoomBehavior.getExit(room, key);
+  }
+
+  /**
    * The exit for a way, or null when there is none or it is hidden (ADR-378 D3).
    *
    * @param world - The live world
@@ -125,7 +145,7 @@ export class TraversalBehavior {
    */
   static exitOf(world: WorldModel, room: IFEntity, key: ExitKey): IExitInfo | null {
     if (this.isExitHidden(world, room, key)) return null;
-    return RoomBehavior.getExit(room, key);
+    return this.lineOf(world, room, key);
   }
 
   /**
@@ -164,7 +184,7 @@ export class TraversalBehavior {
    * @param key - The way
    */
   static doorOf(world: WorldModel, room: IFEntity, key: ExitKey): IFEntity | undefined {
-    const via = RoomBehavior.getExit(room, key)?.via ?? RoomBehavior.getComputedExitDeclaration(room, key)?.declaration.via;
+    const via = this.lineOf(world, room, key)?.via ?? RoomBehavior.getComputedExitDeclaration(room, key)?.declaration.via;
     return via !== undefined ? world.getEntity(via) : undefined;
   }
 
@@ -270,7 +290,7 @@ export class TraversalBehavior {
       return { kind: 'refused', key, reason: 'blocked', message: this.blockedMessage(world, room, key) };
     }
 
-    const exit = RoomBehavior.getExit(room, key);
+    const exit = this.lineOf(world, room, key);
     const computed = RoomBehavior.getComputedExitDeclaration(room, key);
     if (!exit && !computed) return { kind: 'refused', key, reason: 'no_exit' };
 

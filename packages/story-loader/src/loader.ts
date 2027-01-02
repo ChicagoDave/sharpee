@@ -52,6 +52,7 @@ import { WORLD_BUILD_STEPS } from './build/steps.js';
 import { ENGINE_READY_STEPS } from './build/engine-ready/steps.js';
 import { phraseText, rewriteSnippetMarkers, snippetMarkersOf } from './build/snippets.js';
 import { storyOracle } from './build/characters.js';
+import { exitLinesOf, type ExitLine } from './build/exit-lines.js';
 import { ChordDetailTrait } from './build/detail-channels.js';
 import { extendGrammar } from './build/grammar.js';
 import { vehiclePositionAnswer } from './build/vehicles.js';
@@ -61,6 +62,8 @@ import { EXTENSION_REGISTRY } from './extension-registry.js';
 import { Evaluator } from './evaluator.js';
 import { ChordRuntime } from './runtime.js';
 import { phraseTemplateParams } from './runtime/phrases.js';
+import type { ExitKey } from '@sharpee/world-model';
+import { NO_WORDS_MESSAGE, isOneOfSeveral, ownTexts, textTemplate } from './text-values.js';
 import { reconcileRestoredWorld } from './restore.js';
 import { withLineBreaks } from './text.js';
 
@@ -178,10 +181,10 @@ export class ChordStory implements Story {
   /**
    * The `position` block of a `drive: state` line vehicle (ADR-366 D5a), or
    * undefined when the vehicle has none. Read by the vehicle's machine each
-   * turn; the first row whose guard holds names the stop, else the fallback.
+   * turn; the first row whose guard holds names the stop.
    * @param vehicleWorldId the vehicle's world entity id
    */
-  getVehiclePosition(vehicleWorldId: string): { rows: Array<{ guard: (world: WorldModel) => boolean; stopId: string }>; otherwise: string } | undefined {
+  getVehiclePosition(vehicleWorldId: string): { rows: Array<{ guard: (world: WorldModel) => boolean; stopId: string }> } | undefined {
     return this.build.vehiclePositions.get(vehicleWorldId);
   }
 
@@ -354,14 +357,26 @@ export class ChordStory implements Story {
     // Every described entity, room or not (GH #364): the same rewrite the
     // room path always had, matched by `compileDescriptionSnippets`.
     const descriptionKeys = new Set<string>();
+    const several = new Set<string>();
     for (const e of this.ir.entities) {
+      for (const key of Object.keys(table)) {
+        if (key.startsWith(`${e.id}.`) && isOneOfSeveral(this.ir, e.id, key.slice(e.id.length + 1))) several.add(key);
+      }
+      for (const text of ownTexts(this.ir, e.id, 'description')) descriptionKeys.add(text.key);
       if (e.descriptionKey) descriptionKeys.add(e.descriptionKey);
       if (e.initialDescriptionKey) descriptionKeys.add(e.initialDescriptionKey);
     }
     for (const [key, phrase] of Object.entries(table)) {
-      const template = templateFor(phrase);
-      registry.addMessage(key, descriptionKeys.has(key) ? rewriteSnippetMarkers(template, snippetMarkersOf(this.ir, key)) : template);
+      const described = descriptionKeys.has(key);
+      const template = described && phrase.variants.length === 1 && !phrase.verbatim ? textTemplate(phrase.variants[0], 'description') : templateFor(phrase);
+      if (several.has(key)) {
+        registry.addMessage(key, '{variants}');
+        continue;
+      }
+      registry.addMessage(key, described ? rewriteSnippetMarkers(template, snippetMarkersOf(this.ir, key)) : template);
     }
+    // A thing's words when none of them holds: nothing is printed (ADR-423 change 18).
+    registry.addMessage(NO_WORDS_MESSAGE, '');
     // A list given to a story's verb: each thing's name, then its answer.
     registry.addMessage(LIST_ITEM_MESSAGE, '{capitalize the item}:');
     // A sound says what its declaration wrote and nothing else: `heard:` in
@@ -548,6 +563,11 @@ export class ChordStory implements Story {
     return endStory(world, ending, { turn, messageId });
   }
 
+  /** The lines of a direction a room has several exits in: see `exitLinesOf` in `build/exit-lines.ts`. */
+  exitLinesOf(roomId: string, key: ExitKey): readonly ExitLine[] | undefined {
+    return exitLinesOf(this.build, roomId, key);
+  }
+
   // -------------------------------------------------------------- helpers
 
   /**
@@ -617,7 +637,7 @@ export class ChordStory implements Story {
  */
 function templateFor(phrase: IRPhrase): string {
   if (phrase.verbatim) return '{verbatim:text}';
-  if (phrase.strategy === null && phrase.variants.length === 1) return withLineBreaks(phrase.variants[0].text);
+  if (phrase.strategy === null && phrase.variants.length === 1) return textTemplate(phrase.variants[0]);
   return '{variants}';
 }
 

@@ -20994,26 +20994,16 @@
     {
       "lineNo": 101,
       "indent": 4,
-      "raw": "    otherwise: the Well Bottom",
+      "raw": "    when the bucket does not hold the water: the Well Bottom",
       "tokens": [
         {
           "kind": "word",
-          "text": "otherwise",
+          "text": "when",
           "span": {
             "line": 101,
             "column": 5,
             "endLine": 101,
-            "endColumn": 14
-          }
-        },
-        {
-          "kind": "colon",
-          "text": ":",
-          "span": {
-            "line": 101,
-            "column": 14,
-            "endLine": 101,
-            "endColumn": 15
+            "endColumn": 9
           }
         },
         {
@@ -21021,9 +21011,89 @@
           "text": "the",
           "span": {
             "line": 101,
-            "column": 16,
+            "column": 10,
             "endLine": 101,
-            "endColumn": 19
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "word",
+          "text": "bucket",
+          "span": {
+            "line": 101,
+            "column": 14,
+            "endLine": 101,
+            "endColumn": 20
+          }
+        },
+        {
+          "kind": "word",
+          "text": "does",
+          "span": {
+            "line": 101,
+            "column": 21,
+            "endLine": 101,
+            "endColumn": 25
+          }
+        },
+        {
+          "kind": "word",
+          "text": "not",
+          "span": {
+            "line": 101,
+            "column": 26,
+            "endLine": 101,
+            "endColumn": 29
+          }
+        },
+        {
+          "kind": "word",
+          "text": "hold",
+          "span": {
+            "line": 101,
+            "column": 30,
+            "endLine": 101,
+            "endColumn": 34
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 101,
+            "column": 35,
+            "endLine": 101,
+            "endColumn": 38
+          }
+        },
+        {
+          "kind": "word",
+          "text": "water",
+          "span": {
+            "line": 101,
+            "column": 39,
+            "endLine": 101,
+            "endColumn": 44
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 101,
+            "column": 44,
+            "endLine": 101,
+            "endColumn": 45
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 101,
+            "column": 46,
+            "endLine": 101,
+            "endColumn": 49
           }
         },
         {
@@ -21031,9 +21101,9 @@
           "text": "Well",
           "span": {
             "line": 101,
-            "column": 20,
+            "column": 50,
             "endLine": 101,
-            "endColumn": 24
+            "endColumn": 54
           }
         },
         {
@@ -21041,9 +21111,9 @@
           "text": "Bottom",
           "span": {
             "line": 101,
-            "column": 25,
+            "column": 55,
             "endLine": 101,
-            "endColumn": 31
+            "endColumn": 61
           }
         }
       ],

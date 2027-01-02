@@ -142,6 +142,11 @@ function edgeKey(from: string, direction: string): string {
   return `${from}|${direction}`;
 }
 
+/** One way out of a room: a direction may lead to several rooms, each by its own line (ADR-423 change 20). */
+function wayKey(edge: WiredEdge): string {
+  return `${edgeKey(edge.from, edge.direction)}\0${edge.to}`;
+}
+
 /**
  * Index every blocked-exit line by the room and direction it applies to.
  *
@@ -232,7 +237,7 @@ export function deriveReach(ir: StoryIR): ReachResult {
       if (!reached.has(edge.from) || reached.has(edge.to)) continue;
       const verdict = obstacleOn(edge, gates, containment, reached, byName, world, drivers);
       if (!verdict.open) {
-        blocks.set(edgeKey(edge.from, edge.direction), verdict.block);
+        blocks.set(wayKey(edge), verdict.block);
         continue;
       }
       // D14: an edge that took something to open is a step of the story's spine, and
@@ -240,13 +245,13 @@ export function deriveReach(ir: StoryIR): ReachResult {
       // record here and kept the reached room alone.
       if (verdict.requires.length > 0) {
         lifted.push({
-          ...(blocks.get(edgeKey(edge.from, edge.direction)) ?? openedEdge(edge)),
+          ...(blocks.get(wayKey(edge)) ?? openedEdge(edge)),
           reason: 'the player can open this before they need it',
           pass,
           requires: verdict.requires,
         });
       }
-      blocks.delete(edgeKey(edge.from, edge.direction));
+      blocks.delete(wayKey(edge));
       reached.add(edge.to);
       growing = true;
     }

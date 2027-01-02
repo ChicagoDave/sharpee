@@ -215,6 +215,19 @@ create the Cable Trench
     while the Cable Trench is not dark
 ```
 
+A room may have several exits in one direction when each has its own
+`while`. They are read from the top, and the first that holds is the way:
+
+```chord
+create the Ferry
+  a room
+  out to the Near Bank while the ferry rope is slack
+  out to the Far Bank through the iron gate while the ferry rope is hauled
+```
+
+Each keeps its own door. When none holds there is no exit that way. Two
+with no `while` on one of them is an error (`analysis.duplicate-exit`).
+
 The inferred reverse of a two-way exit carries the same condition: a way
 is there or not from both ends. For a one-sided reveal, write `, one-way`
 on each side. `while` is not allowed on an `exits:` line or in a region's

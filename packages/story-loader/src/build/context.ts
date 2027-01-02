@@ -34,6 +34,7 @@
  * - ADR-327 D10 — the start block runs against the built world.
  * - ADR-310 D17 — the character-phase registry is built at load, never serialized.
  */
+import type { ExitLine } from './exit-lines.js';
 import type { IRConfigSetting, Span, StoryIR } from '@sharpee/chord';
 import type { AppliedCharacter, CharacterPhaseRegistry } from '@sharpee/character';
 import type { WorldModel } from '@sharpee/world-model';
@@ -73,7 +74,6 @@ export interface VehiclePositionRow {
  */
 export interface VehiclePositionBlock {
   rows: VehiclePositionRow[];
-  otherwise: string;
 }
 
 /**
@@ -113,6 +113,8 @@ export class BuildContext {
   readonly deadlyExits = new Map<string, Map<string, DeadlyExitRecord>>();
   /** A `drive: state` line's `position` block (ADR-366 D5a), by world vehicle id. */
   readonly vehiclePositions = new Map<string, VehiclePositionBlock>();
+  /** The lines of each direction a room has several exits in (ADR-423 change 20), filled by `keepExitLines`. */
+  readonly exitLines = new Map<string, readonly ExitLine[]>();
   /** Per-entity NPC behavior configs, registered at engine-ready. */
   readonly npcBehaviors: PendingNpcBehavior[] = [];
   /** True once the world content is built and the start block may run. */

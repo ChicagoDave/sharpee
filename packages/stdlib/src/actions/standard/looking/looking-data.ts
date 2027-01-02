@@ -10,6 +10,7 @@ import { ActionContext } from '../../enhanced-types.js';
 import { WorldModel, TraitType, VisibilityBehavior, IdentityTrait, RoomTrait, IFEntity } from '@sharpee/world-model';
 import { captureRoomSnapshot, captureEntitySnapshots } from '../../base/snapshot-utils.js';
 import { nounPhraseFor } from '../../../utils/index.js';
+import { descriptionIdOf } from './description-registry.js';
 
 /**
  * Check if the actor's room is dark to the actor: dark, and the actor
@@ -63,7 +64,7 @@ export const buildLookingEventData: ActionDataBuilder<Record<string, unknown>> =
     locationDescription: location.description,
     // ADR-107: Message IDs for localization (take precedence over literals)
     locationNameId: identity?.nameId,
-    locationDescriptionId: identity?.descriptionId,
+    locationDescriptionId: descriptionIdOf(location),
     isDark: isDark,
     contents: visible.map(entity => ({
       id: entity.id,
@@ -110,8 +111,8 @@ export const buildRoomDescriptionData: ActionDataBuilder<Record<string, unknown>
   const useInitial = firstVisit && roomTrait
     && (roomTrait.initialDescriptionId !== undefined || roomTrait.initialDescription !== undefined);
   const roomDescriptionId = useInitial
-    ? (roomTrait.initialDescriptionId ?? identity?.descriptionId)
-    : identity?.descriptionId;
+    ? (roomTrait.initialDescriptionId ?? descriptionIdOf(location))
+    : descriptionIdOf(location);
   const roomDescription = useInitial
     ? (roomTrait.initialDescription ?? location.description)
     : location.description;

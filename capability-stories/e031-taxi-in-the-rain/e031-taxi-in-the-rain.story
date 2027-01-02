@@ -197,7 +197,7 @@ create a station clock aka big clock, clock
 
   on the player examining
     phrase clock-hour with h = hour when minute is 0
-    phrase clock-face with h = hour with m = minute when minute is at least 1
+    phrase clock-face with h = hour and m = minute when minute is at least 1
 
 create a sweeper aka man with a broom, broom, tickets, heap
   a thing, singular, scenery
@@ -748,7 +748,7 @@ create a dashboard clock aka clock, dashboard
 
   on the player examining
     phrase clock-hour with h = hour when minute is 0
-    phrase clock-face with h = hour with m = minute when minute is at least 1
+    phrase clock-face with h = hour and m = minute when minute is at least 1
 
 create a radio
   a thing, singular of radios, scenery

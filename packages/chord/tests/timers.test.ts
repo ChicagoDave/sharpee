@@ -72,7 +72,7 @@ const ok = (src: string) => {
 describe('define timer (D3a)', () => {
   it('lowers owners, turns, prose, meanwhile, and interrupted', () => {
     const ir = ok(story(TIMERS, '', ''));
-    expect(ir.timers.map((t) => [t.qualified, t.owner, t.states, t.interrupted, t.meanwhile?.chance ?? null])).toEqual([
+    expect(ir.timers.map((t) => [t.qualified, t.owner, t.stages.map((s) => s.name), t.interrupted, t.meanwhile?.chance ?? null])).toEqual([
       ['guards.search', 'guards', ['arriving', 'lingering'], 3, 5],
       ['alex.waiting', 'alex', ['pausing'], null, null],
       ['curfew', null, [], null, null],

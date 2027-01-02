@@ -70,7 +70,7 @@ describe('`define timer … for the player` is one timer per playable character'
     [3, ['alex.wound', 'brook.wound', 'casey.wound']],
   ])('%i playable: one timer each, owned by and keyed on the character', (playable, keys) => {
     const ir = ok(story(playable, ''));
-    expect(ir.timers.map((t) => [t.qualified, t.owner, t.states])).toEqual(
+    expect(ir.timers.map((t) => [t.qualified, t.owner, t.stages.map((s) => s.name)])).toEqual(
       keys.map((key) => [key, key.split('.')[0], ['bleeding', 'weak']]),
     );
     const table = ir.phrases.locales[ir.phrases.defaultLocale];

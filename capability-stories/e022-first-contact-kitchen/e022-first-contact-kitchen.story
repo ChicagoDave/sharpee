@@ -47,7 +47,7 @@ define trait flavour
 
   on the player tasting
     phrase tastes-of-nothing-yet when it is cryptic
-    phrase tastes-of-a-word with thing = it with word = its word when it is understood
+    phrase tastes-of-a-word with thing = it and word = its word when it is understood
 
   after the player giving, showing
     move it to the player
@@ -1193,7 +1193,7 @@ create a notebook aka notes
     phrase notebook-blank when no known-flavour
     phrase notebook-heading when any known-flavour
     each known-flavour
-      phrase notebook-line with thing = the match with word = the match's word
+      phrase notebook-line with thing = the match and word = the match's word
 
 ## ---- talk ----
 

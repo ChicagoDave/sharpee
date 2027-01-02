@@ -493,7 +493,7 @@ create a diving bell aka brass bell, bell
 
   position
     when the winch is aft: the After Hatch
-    otherwise: the Fore Hatch
+    when the winch is not aft: the Fore Hatch
 
 create a signal cord aka cord
   a thing, singular, scenery, pullable

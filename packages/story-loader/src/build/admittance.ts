@@ -21,6 +21,8 @@
  * - ADR-366 D6 — `admits:` on a room or a region.
  * - ADR-378 D6, D6b — an exit line's own `admits`; the `pushing` block.
  */
+import type { ExitKey, IExitInfo } from '@sharpee/world-model';
+import { exitInfoOfLine, exitLinesOf } from './exit-lines.js';
 import { ADMITS_PUSHING, type IREntity } from '@sharpee/chord';
 import {
   type Admittance,
@@ -93,13 +95,13 @@ export function stampExitAdmits(story: BuildContext, world: WorldModel): void {
       // The line decides both fields for this way: its vehicles, and
       // every pushable when it names `pushing`, else none.
       const admits = admittanceOf(world, exit.admits, irEntity);
-      const forward = RoomBehavior.getExit(entity, direction);
+      const forward = exitInfoOfLine(story, entity, direction, exit);
       if (forward) forward.admits = copyAdmittance(admits);
       if (exit.oneWay || isPassageKey(direction)) continue;
       const reverseDirection = getOppositeDirection(direction as DirectionType);
       const far = story.ir.entities.find((e) => e.id === farId);
       if (far?.exits.some((e) => toDirection(e.direction, far) === reverseDirection)) continue;
-      const reverse = RoomBehavior.getExit(requireEntity(world, farId, irEntity), reverseDirection);
+      const reverse = exitInfoOfLine(story, requireEntity(world, farId, irEntity), reverseDirection, exit);
       if (reverse && reverse.destination === entity.id) reverse.admits = copyAdmittance(admits);
     }
   }
@@ -121,7 +123,8 @@ export function stampPushingWays(story: BuildContext, world: WorldModel): void {
     for (const way of irEntity.pushing) {
       const from = requireEntity(world, way.from, irEntity);
       const toId = requireEntity(world, way.to, irEntity).id;
-      for (const [key, exit] of RoomBehavior.getAllExits(from)) {
+      const ways = [...RoomBehavior.getAllExits(from)].flatMap(([key, exit]) => exitLinesOf(story, from.id, key)?.map((line): [ExitKey, IExitInfo] => [key, line.info]) ?? [[key, exit] as [ExitKey, IExitInfo]]);
+      for (const [key, exit] of ways) {
         if (isPassageKey(key) || exit.destination !== toId) continue;
         const pushed = exit.admits?.pushed ?? world.getEntity(toId)?.get(RoomTrait)?.admits.pushed ?? [];
         if (pushed === 'any') continue;

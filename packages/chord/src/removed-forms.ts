@@ -147,6 +147,20 @@ const FORMS = {
     example: 'define phrases en-US\n  greet: "Hello."\n',
     message: () => 'Phrase text goes in an indented prose block — the same-line form was removed.',
   }),
+  // ADR-423 change 17: two passed values are joined with `and`.
+  'parse.second-with': spec({
+    form: 'a second `with` on a phrase',
+    replacement: '`and` between the values',
+    example: 'define phrase the-time\n  It is late.\n\ncreate the Hall\n  a room\n\n  after the player waiting\n    phrase the-time with hours = 3 with minutes = 4\n',
+    message: () => 'Join the values with `and`: `phrase the-time with hours = hour and minutes = minute`.',
+  }),
+  // ADR-423 change 19: each row of a `position` block states its situation.
+  'parse.removed-position-otherwise': spec({
+    form: '`otherwise` in a `position` block',
+    replacement: 'a `when` row that states its own situation',
+    example: 'create the lift\n  a vehicle, singular\n\n  position\n    otherwise: the Cellar\n',
+    message: (stop) => `Each row says when it applies, and with none holding the vehicle stays where it is. Write \`when <condition>: ${stop || '<stop>'}\`.`,
+  }),
   // ADR-211 Decision 4: the strategy adverbs were renamed.
   'parse.phrase-strategy-retired': spec({
     form: 'the phrase strategies `ordered` and `once`',

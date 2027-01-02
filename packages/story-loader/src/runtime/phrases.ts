@@ -20,6 +20,7 @@ import { nounPhraseFor } from '@sharpee/stdlib';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
 import { verbatimText } from '../text.js';
+import { NO_WORDS_MESSAGE, bindTextValues, isOneOfSeveral, ownTextKey } from '../text-values.js';
 import { ExecContext, templateChoiceOf, type RuntimeCore } from './core.js';
 
 /**
@@ -39,6 +40,7 @@ import { ExecContext, templateChoiceOf, type RuntimeCore } from './core.js';
  *   phrasebook covers (the render path's book layer supplies those params)
  * @param key the key the Choice's counter is filed under when `counter` gives none
  * @param counter a counter identity that replaces the default `('chord', key)`
+ * @param oneOfSeveral the thing has several texts of the name, so its template is `{variants}` whatever this one is
  * @returns the bindings to merge into the render params; empty when the
  *   template needs none
  */
@@ -46,16 +48,18 @@ export function phraseTemplateParams(
   phrase: IRPhrase | null,
   key: string,
   counter?: { entityId: string; messageKey: string },
-): { text?: Verbatim; variants?: TemplateChoice } {
+  oneOfSeveral = false,
+): { text?: Verbatim; variants?: TemplateChoice | Verbatim } {
   if (phrase?.verbatim) {
     // `{verbatim:text}` template (loader registration) — the atom is
     // exempt from whitespace collapse, so line structure and interior
     // spacing survive as authored (grammar log 2026-07-10), and it carries
     // the class that keeps those spaces in a browser (ADR-413 D4).
-    return { text: verbatimText(phrase.variants[0]?.text ?? '') };
+    const text = verbatimText(phrase.variants[0]?.text ?? '');
+    return oneOfSeveral ? { variants: text } : { text };
   }
   // The same test the loader registers `{variants}` by (`templateFor`).
-  if (phrase && (phrase.strategy !== null || phrase.variants.length > 1)) {
+  if (phrase && (oneOfSeveral || phrase.strategy !== null || phrase.variants.length > 1)) {
     return {
       variants: templateChoiceOf(phrase, { entityId: counter?.entityId ?? 'chord', messageKey: counter?.messageKey ?? key }),
     };
@@ -90,9 +94,10 @@ export class PhrasesSection {
   channelEvent(ownerIrId: string, channel: string, world: WorldModel): ISemanticEvent | null {
     const table = this.core.ir.phrases.locales[this.core.ir.phrases.defaultLocale] ?? {};
     if (!table[`${ownerIrId}.${channel}`]) return null;
+    if (ownTextKey(this.core.ir, ownerIrId, channel, this.core.evaluator, { world }) === null) return null;
     const ownerWorldId = worldIdOf(world, ownerIrId);
     if (ownerWorldId === undefined) return null;
-    return this.phraseEvent(`${ownerIrId}.${channel}`, { world, it: ownerIrId }, undefined, {
+    return this.phraseEvent(channel, { world, it: ownerIrId }, undefined, {
       entityId: ownerWorldId,
       messageKey: channel,
     });
@@ -112,7 +117,8 @@ export class PhrasesSection {
     counter?: { entityId: string; messageKey: string },
   ): ISemanticEvent {
     const table = this.core.ir.phrases.locales[this.core.ir.phrases.defaultLocale] ?? {};
-    const overrideKey = ctx.it && table[`${ctx.it}.${key}`] ? `${ctx.it}.${key}` : key;
+    const own = ctx.it ? ownTextKey(this.core.ir, ctx.it, key, this.core.evaluator, ctx) : undefined;
+    const overrideKey = own ?? key;
     const phrase = table[overrideKey];
     // ADR-250: a key covered only by phrasebooks has no table entry — emit
     // the bare key (the render-path book layer supplies the winning
@@ -120,20 +126,31 @@ export class PhrasesSection {
     // emit-time work.
     const bookVariants: IRPhraseVariant[] | null = phrase ? null : this.core.binding.bookEntriesFor(key).flatMap((e) => e.variants);
     if (!phrase && bookVariants!.length === 0) {
+      // The thing has words of this name, none holds, and the story has none (ADR-423 change 18).
+      if (own === null) return this.core.rawEvent('chord.phrase', { messageId: NO_WORDS_MESSAGE, params: {} });
       throw new LoadError(`Phrase \`${key}\` is missing from the IR at emit time.`);
     }
 
+    const params = this.passedParams(stmtParams ?? [], ctx);
+    // A book's text is read as it is printed; what the line passes is known only here.
+    if (!phrase) for (const entry of this.core.binding.bookEntriesFor(key)) bindTextValues(entry, params, this.core.evaluator, ctx, 'passed');
+    this.stagePhraseParams(params, overrideKey, phrase ?? null, bookVariants, ctx, counter, own ? isOneOfSeveral(this.core.ir, ctx.it!, key) : false);
+    return this.core.rawEvent('chord.phrase', { messageId: own ? `${ctx.it}.${key}` : key, params });
+  }
+
+  /**
+   * What a line's `with` passes: an entity as its noun phrase, so a proper
+   * name keeps no article whatever the template's hint; a number or a word as
+   * it is.
+   */
+  passedParams(passed: ReadonlyArray<{ param: string; value: IRValue }>, ctx: ExecContext): Record<string, unknown> {
     const params: Record<string, unknown> = {};
-    // Authored `with <param> = <value>` bindings (zoo-chain follow-up,
-    // 2026-07-12): entity values pass as their noun phrase, so a proper name
-    // keeps no article whatever the template's hint; scalars pass through.
-    for (const p of stmtParams ?? []) {
+    for (const p of passed) {
       const value = this.core.evaluator.evalValue(p.value, ctx);
       const asEntity = typeof value === 'string' ? ctx.world.getEntity(value) : undefined;
       params[p.param] = asEntity ? nounPhraseFor(asEntity) : (value as string | number | boolean);
     }
-    this.stagePhraseParams(params, overrideKey, phrase ?? null, bookVariants, ctx, counter);
-    return this.core.rawEvent('chord.phrase', { messageId: overrideKey, params });
+    return params;
   }
 
   /**
@@ -149,9 +166,17 @@ export class PhrasesSection {
     return (speakerId, messageId) => {
       const table = this.core.ir.phrases.locales[this.core.ir.phrases.defaultLocale] ?? {};
       const speaker = world.getEntity(speakerId);
+      // One of the speaker's own texts of the name, when it has several.
+      const name = messageId.startsWith(`${speakerId}.`) ? messageId.slice(speakerId.length + 1) : undefined;
+      const several = name !== undefined && isOneOfSeveral(this.core.ir, speakerId, name);
+      const chosen = several ? ownTextKey(this.core.ir, speakerId, name, this.core.evaluator, { world }) : messageId;
+      const phrase = chosen ? table[chosen] ?? null : null;
+      const values: Record<string, unknown> = {};
+      if (phrase) bindTextValues(phrase, values, this.core.evaluator, { world });
       return {
         ...(speaker ? { speaker: nounPhraseFor(speaker) } : {}),
-        ...phraseTemplateParams(table[messageId] ?? null, messageId),
+        ...values,
+        ...(several && !phrase ? { variants: { kind: 'literal', text: '' } satisfies Literal } : phraseTemplateParams(phrase, chosen ?? messageId, undefined, several)),
       };
     };
   }
@@ -176,6 +201,7 @@ export class PhrasesSection {
     bookVariants: IRPhraseVariant[] | null,
     ctx: ExecContext,
     counter?: { entityId: string; messageKey: string },
+    oneOfSeveral = false,
   ): void {
     // Grammar-slot params (`{the target}` in a dispatch-action or trait
     // clause body, zoo-chain fixes 2026-07-12): the slot entity binds as its
@@ -194,7 +220,8 @@ export class PhrasesSection {
         params[name] = slotEntity ? nounPhraseFor(slotEntity) : ({ kind: 'literal', text: worldId } satisfies Literal);
       }
     }
-    Object.assign(params, phraseTemplateParams(phrase, overrideKey, counter));
+    if (phrase) bindTextValues(phrase, params, this.core.evaluator, ctx);
+    Object.assign(params, phraseTemplateParams(phrase, overrideKey, counter, oneOfSeveral));
   }
 
   /**

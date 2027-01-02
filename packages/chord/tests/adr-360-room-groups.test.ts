@@ -114,7 +114,7 @@ describe('a group creates its rooms (D1, AC-1 compile half)', () => {
     dark
     room name while the player is in the Maze:
       A cell, in the maze
-    room name:
+    room name while the player is not in the Maze:
       A cell
 
     first time

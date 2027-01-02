@@ -1,5 +1,5 @@
 `define phrase` gives a phrase key one or more `or`-separated variants
-and a strategy for choosing between them, closing with `end phrase`. The
+and a strategy for choosing between them. The
 strategy is the same five-name set as `select <strategy>`,
 because it is the same machinery: `select` chooses between statement
 bodies, `define phrase` chooses between texts.
@@ -32,6 +32,39 @@ or
   You turn {the thing} back.
 ```
 
+## Naming a value
+
+A text can name a value where it stands. `{minute}` is the story's counter,
+and `{the purse's pence}` is a counter or a field of a thing:
+
+```chord
+define phrase pence-left
+  {the purse's pence} pence left, at {minute} minutes past.
+```
+
+In a trait's own texts the name alone is enough. `{winds-needed}` is that
+field of whatever carries the trait. A number prints as digits, and
+`{number:the purse's pence words}` writes it out. The value is read after
+the clause has made its changes.
+
+A text that several things share can be passed a value instead. Several are
+joined with `and`:
+
+```chord
+define phrase the-time
+  It is {minutes} minutes past {hours}.
+
+create a wall clock
+  a thing, singular
+  in the Hall
+
+  on the player examining
+    phrase the-time with hours = hour and minutes = minute
+```
+
+Every line that says such a phrase passes each value its text needs
+(`analysis.value-not-passed`).
+
 A phrase written with `or` and no strategy is `cycling`. A variant that
 is the one word `nothing` is empty, so the phrase prints no line on that
 pick. This phrase speaks once and is silent ever after:
@@ -45,7 +78,7 @@ or
 
 Two places speak a phrase with nothing to fill a marker in: a thing's
 `present` phrase, and a phrase set into a room's description by a marker
-such as `{weather}`. A marker that needs filling in, such as
+such as `{weather}`. A marker that a statement fills in, such as
 `{the thing}` or `{You}`, is the compile error
 `analysis.marker-unbindable` in either place. `{br}` is the one marker
 both accept.

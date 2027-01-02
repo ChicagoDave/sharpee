@@ -50,6 +50,7 @@ import {
 import { LoadError } from '../errors.js';
 import { PLATFORM_STATE_WRITES } from '../platform-state-writes.js';
 import { CHORD_IR_ID_ATTRIBUTE } from '../state-keys.js';
+import { ownTexts } from '../text-values.js';
 import { applyTraitAdjectives } from './adjectives.js';
 import type { BuildContext } from './context.js';
 
@@ -84,7 +85,9 @@ export function buildEntity(story: BuildContext, world: WorldModel, irEntity: IR
   // (ADR-107 id mode), never a copy of the text — the language provider
   // holds the one text (registered by extendLanguage), and every block
   // rendered from it names the key.
-  const descriptionId = irEntity.descriptionKey ?? undefined;
+  // With one for each situation (ADR-423 change 18) the first stands here, and
+  // the registered choice says which one holds.
+  const descriptionId = irEntity.descriptionKey ?? ownTexts(story.ir, irEntity.id, 'description')[0]?.key;
   // ADR-237 D3: direct trait composition — the loader builds on the
   // world-model surface itself; `@sharpee/helpers` is author-facing only.
   const aliases = irEntity.aka.length ? irEntity.aka : undefined;

@@ -357,7 +357,6 @@ export interface PositionRowDecl {
 export interface PositionBlockDecl {
   kind: 'position-block';
   rows: PositionRowDecl[];
-  otherwise: { stop: NameRef; span: Span } | null;
   span: Span;
 }
 
@@ -2269,9 +2268,11 @@ export interface DefineTimer {
   span: Span;
 }
 
-/** One named turn of a timer, with optional prose spoken when it is reached. */
+/** One stage of a timer: how many turns it lasts, and optional prose spoken on the first of them. */
 export interface TimerStateDecl {
   name: string;
+  /** `for <n> turns` (ADR-423 change 15); 1 when none is written. */
+  turns: number;
   text: TextValue | null;
   span: Span;
 }
@@ -2306,6 +2307,8 @@ export interface MoveClause {
   kind: 'move-clause';
   /** The mover — an entity name or `the player`. */
   mover: ValueExpr;
+  /** The room of `arrives at <room>` (ADR-423 change 22); null for `moves`. */
+  place: NameRef | null;
   condition: ConditionNode | null;
   body: Statement[];
   span: Span;

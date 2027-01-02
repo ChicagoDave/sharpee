@@ -1,5 +1,5 @@
 /**
- * present-entries.ts — the `present-entries` step: every `phrase present:` block as one slot entry.
+ * present-entries.ts — the `present-entries` step: each thing's `phrase present:` texts as one slot entry.
  *
  * Each `present` channel compiles to ONE declarative slot entry on the
  * engine — no synthesized closures; the platform's built-in contributor
@@ -22,74 +22,92 @@
  * - ADR-343 — the story-facing engine role.
  */
 import type { StoryEngine } from '@sharpee/engine';
-import type { Choice, Literal, Phrase } from '@sharpee/if-domain';
+import type { IRPhrase, IRPhraseVariant } from '@sharpee/chord';
+import { prosePhrase, type Choice, type Literal, type Phrase } from '@sharpee/if-domain';
+import type { BracketReadOptions } from '@sharpee/text-blocks';
 import { TraitType, type WorldModel } from '@sharpee/world-model';
 import { STRATEGY_SELECTOR } from '../../runtime/core.js';
 import { proseVariant, storyBrackets } from '../../text.js';
+import { ownTextKey, ownTexts, partsOf } from '../../text-values.js';
 import type { BuildContext } from '../context.js';
 
 /**
- * The `present-entries` step: one slot entry per `phrase present:` block.
+ * The `present-entries` step: one slot entry for each thing with a `phrase present:`.
  * @param story the build context
- * @param _world the built world (unused; each gate reads the live world)
+ * @param world the built world, which a value named in a text is read from
  * @param engine the story-facing engine role (ADR-343)
  */
-export function registerPresentEntries(story: BuildContext, _world: WorldModel, engine: StoryEngine): void {
-  const table = story.ir.phrases.locales[story.ir.phrases.defaultLocale] ?? {};
+export function registerPresentEntries(story: BuildContext, world: WorldModel, engine: StoryEngine): void {
   const brackets = storyBrackets(story.ir);
   let order = 0;
   for (const irEntity of story.ir.entities) {
-    const phrase = table[`${irEntity.id}.present`];
-    if (!phrase) continue;
+    const texts = ownTexts(story.ir, irEntity.id, 'present');
+    if (texts.length === 0) continue;
     const ownerWorldId = irEntity.id;
-    // ADR-414 D1: a `present` phrase's text is author prose bound as a value,
-    // so its brackets are read here. `nothing` is the empty variant.
-    const variants = phrase.variants.map(
-      (v): Phrase => (v.text === 'nothing' ? ({ kind: 'literal', text: '' } satisfies Literal) : proseVariant(v.text, brackets)),
-    );
-    const content: Phrase =
-      variants.length === 1 && !phrase.strategy
-        ? variants[0]
-        : ({
-            kind: 'choice',
-            alternatives: variants,
-            selector: STRATEGY_SELECTOR[phrase.strategy ?? 'cycling'],
-            // ADR-212 §4 caller contract: entityId = owner, messageKey =
-            // counterKey — the platform warns on a mismatch.
-            entityId: ownerWorldId,
-            messageKey: 'present',
-          } satisfies Choice);
-    const condition = phrase.condition;
+    const contents = new Map(texts.map(({ key, phrase }, index) => [key, contentOf(story, world, irEntity.id, phrase, index, brackets)]));
+    /** The first text that holds (ADR-423 change 18), or undefined when none does. */
+    const chosen = (now: WorldModel): Phrase | undefined => contents.get(ownTextKey(story.ir, irEntity.id, 'present', story.evaluator, { world: now }) ?? '');
+    // The engine holds one entry for each owner, so several texts are one
+    // entry that picks its words as it is read.
+    const content: Phrase = texts.length === 1
+      ? contents.get(texts[0].key)!
+      : { kind: 'seq', get parts(): Phrase[] { const one = chosen(world); return one ? [one] : []; } };
     engine.registerSlotEntry({
       slotKey: 'here',
       owner: ownerWorldId,
       content,
       order: order++,
       counterKey: 'present',
-      ...(condition
+      ...(texts.some(({ condition }) => condition)
         ? {
             gate: {
               kind: 'predicate' as const,
-              holds: (world: WorldModel): boolean => {
-                const playerId = world.playerCharacter.id;
-                const playerRoom = playerId ? world.getContainingRoom(playerId)?.id : undefined;
+              holds: (now: WorldModel): boolean => {
+                const playerId = now.playerCharacter.id;
+                const playerRoom = playerId ? now.getContainingRoom(playerId)?.id : undefined;
                 // ADR-289 D8 L8: `getContainingRoom` walks UPWARD, so it is
                 // undefined when the owner IS the room — and a room's own
                 // `present` entry could never pass its gate. The owner's
                 // room is itself when it is one.
-                const owner = world.getEntity(ownerWorldId);
+                const owner = now.getEntity(ownerWorldId);
                 const ownerRoom = owner?.has(TraitType.ROOM)
                   ? ownerWorldId
-                  : world.getContainingRoom(ownerWorldId)?.id;
-                return (
-                  playerRoom !== undefined &&
-                  ownerRoom === playerRoom &&
-                  story.evaluator.evalCondition(condition, { world })
-                );
+                  : now.getContainingRoom(ownerWorldId)?.id;
+                return playerRoom !== undefined && ownerRoom === playerRoom && chosen(now) !== undefined;
               },
             },
           }
         : {}),
     });
   }
+}
+
+/** One `present` text and its variants, as the phrase the slot prints. */
+function contentOf(story: BuildContext, world: WorldModel, owner: string, phrase: IRPhrase, index: number, brackets: BracketReadOptions): Phrase {
+  // ADR-414 D1: a `present` phrase's text is author prose bound as a value,
+  // so its brackets are read here. `nothing` is the empty variant.
+  const variants = phrase.variants.map(
+    (v): Phrase => (v.text === 'nothing' ? ({ kind: 'literal', text: '' } satisfies Literal) : presentText(story, world, owner, v, brackets)),
+  );
+  if (variants.length === 1 && !phrase.strategy) return variants[0];
+  return {
+    kind: 'choice',
+    alternatives: variants,
+    selector: STRATEGY_SELECTOR[phrase.strategy ?? 'cycling'],
+    // ADR-212 §4 caller contract: entityId = owner, messageKey = counterKey —
+    // the platform warns on a mismatch. A later text counts for itself.
+    entityId: owner,
+    messageKey: index === 0 ? 'present' : `present.${index + 1}`,
+  } satisfies Choice;
+}
+
+/** One `present` text. With a value in it, the words are made as they are read. */
+function presentText(story: BuildContext, world: WorldModel, owner: string, variant: IRPhraseVariant, brackets: BracketReadOptions): Phrase {
+  if (!variant.values) return proseVariant(variant.text, brackets);
+  return {
+    kind: 'seq',
+    get parts(): Phrase[] {
+      return partsOf(variant, story.evaluator, { world, it: owner }, (text) => prosePhrase(text, { brackets, whitespace: 'verbatim' }));
+    },
+  };
 }

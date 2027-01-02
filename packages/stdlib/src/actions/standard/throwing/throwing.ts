@@ -30,7 +30,7 @@ import {
   IdentityBehavior,
   BreakableBehavior,
   ActorBehavior,
-  RoomBehavior,
+  TraversalBehavior,
   OpenableBehavior,
   type DirectionType,
   isDirection,
@@ -225,7 +225,7 @@ export const throwingAction: Action & { metadata: ActionMetadata } = {
     } else if (direction) {
       const currentRoom = context.currentLocation;
       if (currentRoom.has(TraitType.ROOM)) {
-        const exit = RoomBehavior.getExit(currentRoom, direction);
+        const exit = TraversalBehavior.exitOf(context.world, currentRoom, direction);
         if (!exit) {
           return {
             valid: false,
@@ -364,7 +364,7 @@ export const throwingAction: Action & { metadata: ActionMetadata } = {
 
       const currentRoom = context.currentLocation;
       if (currentRoom.has(TraitType.ROOM)) {
-        const exit = RoomBehavior.getExit(currentRoom, throwDirection);
+        const exit = TraversalBehavior.exitOf(context.world, currentRoom, throwDirection);
         if (exit) {
           finalLocation = exit.destination;
           sharedData.messageId = 'sails_through';

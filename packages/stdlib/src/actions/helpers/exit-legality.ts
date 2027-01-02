@@ -22,6 +22,7 @@ import {
   WorldModel,
   TraitType,
   RoomBehavior,
+  TraversalBehavior,
   LockableBehavior,
   type DirectionType,
   type ExitKey,
@@ -110,7 +111,8 @@ export function hasTraversableExit(world: WorldModel, roomId: string): boolean {
         : RoomBehavior.isExitBlocked(room, direction as DirectionType);
     if (blocked) continue;
 
-    const exitConfig = RoomBehavior.getExit(room, direction as DirectionType);
+    if (TraversalBehavior.isExitHidden(world, room, direction as ExitKey)) continue;
+    const exitConfig = TraversalBehavior.exitOf(world, room, direction as ExitKey);
     if (exitConfig?.via) {
       const door = world.getEntity(exitConfig.via);
       if (door && door.has(TraitType.LOCKABLE) && LockableBehavior.isLocked(door)) continue;

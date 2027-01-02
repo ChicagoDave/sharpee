@@ -19,7 +19,7 @@
  * - Z3b / CP5' — `detail` blocks; the two shipped trait-field shapes.
  * - ADR-211, ADR-212 — the state-clause contributor lifecycle.
  */
-import type { IRCondition } from '@sharpee/chord';
+import type { IRCondition, IRPhraseVariant } from '@sharpee/chord';
 import {
   type ITrait,
   LightSourceTrait,
@@ -29,6 +29,7 @@ import {
   type WorldModel,
 } from '@sharpee/world-model';
 import { withLineBreaks } from '../text.js';
+import { filledText, hasValues } from '../text-values.js';
 import type { BuildContext } from './context.js';
 
 /**
@@ -49,7 +50,7 @@ export class ChordDetailTrait implements ITrait {
  */
 export function compileDetailChannels(story: BuildContext, world: WorldModel): void {
   const table = story.ir.phrases.locales[story.ir.phrases.defaultLocale] ?? {};
-  const providerSpecs = new Map<string, Array<{ irId: string; condition: IRCondition; text: string }>>();
+  const providerSpecs = new Map<string, Array<{ irId: string; condition: IRCondition; variant: IRPhraseVariant }>>();
 
   for (const irEntity of story.ir.entities) {
     const worldId = irEntity.id;
@@ -60,15 +61,18 @@ export function compileDetailChannels(story: BuildContext, world: WorldModel): v
       const phrase = table[key];
       if (!phrase) break;
       if (!phrase.condition) continue; // analyzer already errored (detail-unconditional)
-      const text = withLineBreaks(phrase.variants[0]?.text ?? '');
-      const shape = detailTraitShape(phrase.condition, irEntity.id);
+      const variant = phrase.variants[0];
+      if (!variant) continue;
+      const text = withLineBreaks(variant.text);
+      // A text that names a value is read live, so a trait's field cannot hold it.
+      const shape = hasValues(phrase) ? null : detailTraitShape(phrase.condition, irEntity.id);
       if (shape === 'on' && entity.has(TraitType.SWITCHABLE)) {
         (entity.get(TraitType.SWITCHABLE) as SwitchableTrait).detailWhenOn = text;
       } else if (shape === 'lit' && entity.has(TraitType.LIGHT_SOURCE)) {
         (entity.get(TraitType.LIGHT_SOURCE) as LightSourceTrait).detailWhenLit = text;
       } else {
         const specs = providerSpecs.get(worldId) ?? [];
-        specs.push({ irId: irEntity.id, condition: phrase.condition, text });
+        specs.push({ irId: irEntity.id, condition: phrase.condition, variant });
         providerSpecs.set(worldId, specs);
       }
     }
@@ -84,7 +88,7 @@ export function compileDetailChannels(story: BuildContext, world: WorldModel): v
     if (!specs) return [];
     return specs
       .filter((spec) => story.evaluator.evalCondition(spec.condition, { world, it: spec.irId }))
-      .map((spec) => spec.text);
+      .map((spec) => filledText(spec.variant, story.evaluator, { world, it: spec.irId }));
   });
 }
 

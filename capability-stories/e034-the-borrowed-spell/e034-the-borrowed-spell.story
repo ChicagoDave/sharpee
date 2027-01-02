@@ -100,7 +100,7 @@ define trait turned
   on the player returning while not (it is guarded and it is worn)
     phrase book-bites when it is worn
     change it to guarded when it is worn
-    phrase turned-back with old = it with new = its before when it is not worn
+    phrase turned-back with old = it and new = its before when it is not worn
     move its before to the player's location when it is not worn
     move its before to the player when the player has it
     remove it when it is not worn

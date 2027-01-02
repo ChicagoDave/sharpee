@@ -29,6 +29,7 @@ import { EVENT_TRIGGERS } from '../event-contract.js';
 import { translateEventId } from '../event-id-map.js';
 import { PLATFORM_STATE_WRITES, type PlatformStateWrite } from '../platform-state-writes.js';
 import { CHORD_GONE_PREFIX, CHORD_VISITED_PREFIX, counterKey, selectOccurrenceKey, stateGroupKey } from '../state-keys.js';
+import { NO_WORDS_MESSAGE, isOneOfSeveral, ownTextKey } from '../text-values.js';
 import { ExecContext, RefusalVeto, MOVE_ARRIVAL_DEPTH_CAP, type RuntimeCore } from './core.js';
 
 /** Whether a statement, or one inside it, is `change the player to`. */
@@ -965,7 +966,7 @@ export class StatementsSection {
    */
   findRefusal(body: IRStatement[], ctx: ExecContext): RefusalVeto | null {
     for (const stmt of body) {
-      if (stmt.kind === 'refuse') return this.refusalOf(stmt.phraseKey, ctx);
+      if (stmt.kind === 'refuse') return this.refusalOf(stmt.phraseKey, ctx, stmt.params);
       break; // first non-refusal statement ends the validate partition
     }
     return null;
@@ -985,14 +986,17 @@ export class StatementsSection {
    * table entry (a bare message id, or a book-covered key whose template
    * the render-path book layer supplies, ADR-250) travels alone, as before.
    */
-  refusalOf(key: string, ctx: ExecContext): RefusalVeto {
+  refusalOf(key: string, ctx: ExecContext, passed: Extract<IRStatement, { kind: 'refuse' }>['params'] = []): RefusalVeto {
     const table = this.core.ir.phrases.locales[this.core.ir.phrases.defaultLocale] ?? {};
-    const overrideKey = ctx.it && table[`${ctx.it}.${key}`] ? `${ctx.it}.${key}` : key;
+    const own = ctx.it ? ownTextKey(this.core.ir, ctx.it, key, this.core.evaluator, ctx) : undefined;
+    const overrideKey = own ?? key;
     const phrase = table[overrideKey];
-    if (!phrase) return { error: overrideKey };
-    const params: Record<string, unknown> = {};
-    this.core.phrases.stagePhraseParams(params, overrideKey, phrase, null, ctx);
-    return Object.keys(params).length > 0 ? { error: overrideKey, params } : { error: overrideKey };
+    if (!phrase && own === null && this.core.binding.bookEntriesFor(key).length === 0) return { error: NO_WORDS_MESSAGE };
+    const params = this.core.phrases.passedParams(passed, ctx);
+    if (!phrase) return Object.keys(params).length > 0 ? { error: overrideKey, params } : { error: overrideKey };
+    this.core.phrases.stagePhraseParams(params, overrideKey, phrase, null, ctx, undefined, own ? isOneOfSeveral(this.core.ir, ctx.it!, key) : false);
+    const error = own ? `${ctx.it}.${key}` : key;
+    return Object.keys(params).length > 0 ? { error, params } : { error };
   }
 
   /**

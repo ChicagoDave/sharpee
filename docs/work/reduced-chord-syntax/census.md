@@ -805,3 +805,80 @@ Made 2027-01-02, session 5aa1ed. Changes 11, 12, 13, 14, 16 and 39, as `forms-ph
 
 **The derived rule tests.** Three that failed now pass. Sixteen that fail were skipped before: 13 are a machine's transition, which can now be arranged, and 3 are a refusal in `e029-bus-driver-strike` that reads a state called `gone`. They were not looked into one by one.
 
+## 15. What Phase 9 changed
+
+Made 2027-01-02, session 8d12fd. Changes 15, 17 and 18, as `forms-phase-9.md` says, with David's 1a and 2a and his later "Yes, a".
+
+**Rewritten by the script.** `second-with` joined 14 `phrase` lines' values with `and` in 8 files. Claude changed a fifteenth, in `fish-market`, by hand.
+
+**The same meaning.** 395 files were compiled with the compiler of `5e4c82e0a` and with this one. The stages' lengths and the lists of values were left out of the comparison. 393 are the same. The other two are fixtures that held a marker the old compiler refused and this one reads as a value.
+
+**Found while building, and mended**
+
+- A review by `mutation-verification` found eleven faults in the phase's own work, each now with a test or a compile error. The worst printed the word "variants" when a thing with two `entered` texts arrived.
+- The engine holds one presence line for each thing, so a thing's several `present` texts are one entry that picks its words when it is read.
+- A thing's several texts of one name are said under one message, `<thing>.<name>`, so a pin and a derived rule test find them by name.
+
+**Readings taken**
+
+- A description is one text. `or` and a strategy are refused in one (`analysis.description-variants`).
+- A number cannot be written in words in a `detail`, a `room name` or a blocked way's line (`analysis.number-words-here`). Those places take plain characters.
+- An `override message` may not name a value of the story (`analysis.override-value`). It prints what the platform gives it.
+- A trait's text that names its carrier's own field may be said only of a carrier (`analysis.trait-text-elsewhere`).
+- The header's `prologue` and `description` may not name a phrase with a value in it.
+- When no text of a name holds and the story has none, `phrase` prints nothing, and `refuse` still refuses.
+
+**Of issue 1069**, a trait's counter can be read through `its`, and a field nobody declares is a compile error. Setting a counter through `its`, and a field read inside `define condition`, stay with the issue.
+
+**The results**, beside Phase 8's:
+
+| Floor | Phase 8 | Phase 9 |
+|---|---|---|
+| `test:ci` | 74 of 74 | 74 of 74 |
+| `test:scripts` | 263 | 264 |
+| The testing surface | 391 | 391 |
+| PaneHost.Tests | 1,446 | 1,445 of 1,446, in four parts on a toolchain staged from this tree; the one that fails reads the story in David's Documents folder, as in Phase 8 |
+| The Dungeo chain | 949 passed | 949 passed |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same, and the same failing lines |
+| The test stories with a tree | 11 pass | 12 pass |
+| The finish line | 221 rows, 13,232 cards | 226 rows, 13,259 cards |
+| Derived rule tests that fail in the capability stories | 102 | 102 |
+
+## 16. What Phase 10 changed
+
+Made 2027-01-02, session 8d12fd. Changes 19 to 22, as `forms-phase-10.md` says, with David's "b": `packages/character` is not changed, and issue 1114 holds what that leaves.
+
+**Rewritten by hand.** Two `otherwise` rows: the bucket in `stories/vehicles` and the diving bell in `e072`. The same row in four test files and one guide page.
+
+**The same meaning.** 400 files were compiled with Phase 9's compiler and this one. The two stories above, one fixture with the same bucket, and `tram-yard` differ. The other 396 do not.
+
+**Change 20 is not built as section 3 said.** A computed exit holds one door for a direction, and two lines may need two. The story tells `TraversalBehavior` which line is the way (`exit.line.<room>.<way>`), and its door, sound and admittance come with it. Nothing about it is saved.
+
+**Found while building, and mended**
+
+- The text of an arrival came before the platform's own line. It now goes after everything else the move prints.
+- A review by `mutation-verification` made seven findings. Six are mended, each with a test. Two lines to one room did not load or used the wrong door on the way back. Two rooms that make one way back led to the wrong one. A save from before a second line was added had no way back. Two passages that begin with the same words took each other's. The seventh is the last reading below.
+- The player's own `after the player entering` did not run when they drove in. It does now. When `move` moves the vehicle they are in, it still does not (issue 1115).
+
+**Readings taken**
+
+- Where several lines of other rooms make one way back, the first that holds is the way. Where none of them has a `while`, it is as it was.
+- A way out of a vehicle, `to outside`, stays one line for each direction.
+- A way back through a door needs the door named when the far room writes its own line, as before.
+- A clause that moves the vehicle on does not stop the room's own arrival clause. It runs next, once for that arrival.
+
+**Lines that may move in a story.** A wandering person and `a random adjacent room` no longer use an exit whose `while` does not hold. No card of the 52 stories moved.
+
+**The results**, beside Phase 9's:
+
+| Floor | Phase 9 | Phase 10 |
+|---|---|---|
+| `test:ci` | 74 of 74 | 74 of 74 |
+| `test:scripts` | 264 | 264 |
+| The testing surface | 391 | 391 |
+| PaneHost.Tests | 1,445 of 1,446 | 1,445 of 1,446, and the same one fails |
+| The Dungeo chain | 949 passed | 949 passed |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same, and the same failing lines |
+| The test stories with a tree | 12 pass | 12 pass |
+| The finish line | 226 rows, 13,259 cards | 233 rows, 13,287 cards |
+| Derived rule tests that fail in the capability stories | 102 | 102 |

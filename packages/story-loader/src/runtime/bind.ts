@@ -22,7 +22,8 @@ import { WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { aliasToActionMessageId } from '../message-alias-map.js';
 import { PHRASEBOOK_DATA } from '../phrasebook-data.js';
-import { verbatimText, withLineBreaks } from '../text.js';
+import { verbatimText } from '../text.js';
+import { bindTextValues, hasValues, textTemplate } from '../text-values.js';
 import { templateChoiceOf, type RuntimeCore } from './core.js';
 
 export class BindSection {
@@ -106,6 +107,7 @@ export class BindSection {
       if (!entry) continue;
       if (book.condition && !this.core.evaluator.evalCondition(book.condition, { world })) continue;
       const { template, params } = this.derivePhraseTemplate(entry, `phrasebook.${book.name}`, key);
+      bindTextValues(entry, params, this.core.evaluator, { world }, 'value');
       return { book: book.name, key, template, ...(Object.keys(params).length > 0 ? { params } : {}) };
     }
     return undefined;
@@ -130,7 +132,7 @@ export class BindSection {
       template = '{verbatim:text}';
       params.text = verbatimText(entry.variants[0]?.text ?? '');
     } else if (entry.strategy === null && entry.variants.length === 1) {
-      template = withLineBreaks(entry.variants[0].text);
+      template = textTemplate(entry.variants[0]);
     } else {
       // The variants as templates, by the one derivation a `phrase`
       // statement uses; the language provider builds the Choice at render.
@@ -158,6 +160,30 @@ export class BindSection {
         if (entry.condition && !this.core.evaluator.evalCondition(entry.condition, { world })) return undefined;
         const { template, params } = this.derivePhraseTemplate(entry, 'message-override', messageId);
         return { book: 'message-override', key: messageId, template, ...(Object.keys(params).length > 0 ? { params } : {}) };
+      });
+    }
+  }
+
+  /**
+   * The values in a line the platform says by itself (ADR-423 change 17): a
+   * deadly way, a rank, a stage of hunger. No Chord line says it, so nothing
+   * binds its values before it is printed, and they are read then.
+   */
+  registerPlatformSaidValues(world: WorldModel): void {
+    const { ir } = this.core;
+    const table = ir.phrases.locales[ir.phrases.defaultLocale] ?? {};
+    const keys = [
+      ...ir.entities.flatMap((e) => [e.deadly?.phraseKey, ...e.deadlyExits.map((exit) => exit.phraseKey)]),
+      ...(ir.ranks ?? []).map((rank) => rank.phraseKey),
+      ...(ir.hunger?.rungs ?? []).map((rung) => rung.phraseKey),
+    ];
+    for (const key of new Set(keys)) {
+      const phrase = key === undefined ? undefined : table[key];
+      if (key === undefined || !phrase || !hasValues(phrase)) continue;
+      world.registerEvaluator(phrasebookTemplateKey(key), () => {
+        const { template, params } = this.derivePhraseTemplate(phrase, 'chord', key);
+        bindTextValues(phrase, params, this.core.evaluator, { world });
+        return { book: 'story', key, template, params };
       });
     }
   }

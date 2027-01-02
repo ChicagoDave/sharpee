@@ -33,7 +33,7 @@ import { EnglishParser } from '@sharpee/parser-en-us';
 import { PerceptionService } from '@sharpee/stdlib';
 import { WorldModel } from '@sharpee/world-model';
 import { createStory } from '../src';
-import { nextNamedTurn } from '../src/runtime/timers';
+import { nextStage } from '../src/runtime/timers';
 import { IDLE_TIMER_RECORD, clauseOccurrenceKey, counterKey, landingKey, selectOccurrenceKey, timerKey, type TimerRecord } from '../src/state-keys';
 import { compileSource } from './helpers/boot-engine';
 
@@ -182,17 +182,19 @@ describe('ADR-388 AC-1 — no key builder takes a position', () => {
     expect(timerKey('guards.search')).toBe('chord.timer.guards.search');
     expect(landingKey('market')).toBe('chord.landing.market');
     const idle: TimerRecord = IDLE_TIMER_RECORD;
-    expect(idle).toEqual({ phase: 'idle', turn: null, startedTurn: -1 });
-    expect(Object.entries(idle).filter(([k, v]) => typeof v === 'number').map(([k]) => k)).toEqual(['startedTurn']);
+    expect(idle).toEqual({ phase: 'idle', turn: null, spent: 0, startedTurn: -1 });
+    // `spent` counts turns inside the named stage; it is no position in the list.
+    expect(Object.entries(idle).filter(([k, v]) => typeof v === 'number').map(([k]) => k)).toEqual(['spent', 'startedTurn']);
   });
 
   it('the next named turn is found by name, not by index; a name the definition lacks is unmappable', () => {
-    const def = { states: ['arriving', 'lingering'] };
-    expect(nextNamedTurn(def, null)).toBe('arriving');
-    expect(nextNamedTurn(def, 'arriving')).toBe('lingering');
-    expect(nextNamedTurn(def, 'lingering')).toBeNull();
-    expect(nextNamedTurn({ states: [] }, null)).toBeNull();
-    expect(nextNamedTurn(def, 'prowling')).toBeUndefined();
+    const def = { stages: [{ name: 'arriving', turns: 1 }, { name: 'lingering', turns: 3 }] };
+    expect(nextStage(def, { turn: null, spent: 0 })).toBe('arriving');
+    expect(nextStage(def, { turn: 'arriving', spent: 1 })).toBe('lingering');
+    expect(nextStage(def, { turn: 'lingering', spent: 2 })).toBe('lingering');
+    expect(nextStage(def, { turn: 'lingering', spent: 3 })).toBeNull();
+    expect(nextStage({ stages: [] }, { turn: null, spent: 0 })).toBeNull();
+    expect(nextStage(def, { turn: 'prowling', spent: 1 })).toBeUndefined();
   });
 });
 
@@ -217,7 +219,7 @@ describe('ADR-388 AC-5 — chapter and timer resume by name across a save, an ed
     const b = await boot(SOURCE({ chapter: INSERTED_CHAPTER, turn: INSERTED_TURN }));
     const rows = compileSource(SOURCE({ chapter: INSERTED_CHAPTER, turn: INSERTED_TURN }));
     expect(rows.chapters!.map((c) => [c.name, c.ordinal])).toEqual([['market', 0], ['waiting', 1], ['street', 2]]);
-    expect(rows.timers!.find((t) => t.qualified === 'guards.search')!.states).toEqual(['prowling', 'arriving', 'lingering']);
+    expect(rows.timers!.find((t) => t.qualified === 'guards.search')!.stages.map((s) => s.name)).toEqual(['prowling', 'arriving', 'lingering']);
     b.saver.loadSaveData(save);
 
     // The saved NAMES still name the same chapter and turn in B.

@@ -22,6 +22,8 @@
  * - ADR-230 D3c — references resolve once every entity exists.
  * - ADR-327 D10 — the start block runs last, against the built world.
  */
+import { clearDescriptionRegistry } from '@sharpee/stdlib';
+import { keepExitLines } from './exit-lines.js';
 import type { WorldModel } from '@sharpee/world-model';
 import { resolvePendingEntityRefs } from './adjectives.js';
 import { stampExitAdmits, stampPushingWays } from './admittance.js';
@@ -60,9 +62,13 @@ export const WORLD_BUILD_STEPS: readonly WorldBuildStep[] = [
   // an extension's vocabulary.
   { name: 'extensions', requires: [], run: registerExtensionWorlds },
   { name: 'entities', requires: ['extensions'], run: buildEntities },
-  { name: 'wiring', requires: ['entities'], run: wireEntities },
+  // ADR-423 change 18: the last story's answers must not answer for this one's things.
+  { name: 'clear-descriptions', requires: [], run: () => clearDescriptionRegistry() },
+  { name: 'wiring', requires: ['entities', 'clear-descriptions'], run: wireEntities },
+  // ADR-423 change 20: a far room's own line back is wired by now, so nothing rewrites these.
+  { name: 'exit-lines', requires: ['wiring'], run: keepExitLines },
   // ADR-378 D6: every exit is wired, so a stamp cannot be rewritten now.
-  { name: 'exit-admittance', requires: ['wiring'], run: stampExitAdmits },
+  { name: 'exit-admittance', requires: ['wiring', 'exit-lines'], run: stampExitAdmits },
   // ADR-378 D6b: after every exit is wired and every exit line stamped.
   { name: 'pushing-ways', requires: ['exit-admittance'], run: stampPushingWays },
   // World state only — the story phase, counters, the score ceiling, ranks.

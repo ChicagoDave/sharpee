@@ -170,13 +170,13 @@ export class TimersSection {
     const record = this.timerRecord(qualified, world);
     switch (verb) {
       case 'start':
-        if (record.phase === 'idle') this.writeTimer(qualified, world, { phase: 'running', turn: null, startedTurn: this.turnNow() });
+        if (record.phase === 'idle') this.writeTimer(qualified, world, { phase: 'running', turn: null, spent: 0, startedTurn: this.turnNow() });
         return [];
       case 'restart':
-        this.writeTimer(qualified, world, { phase: 'running', turn: null, startedTurn: this.turnNow() });
+        this.writeTimer(qualified, world, { phase: 'running', turn: null, spent: 0, startedTurn: this.turnNow() });
         return [];
       case 'reset':
-        this.writeTimer(qualified, world, { phase: 'idle', turn: null, startedTurn: -1 });
+        this.writeTimer(qualified, world, { phase: 'idle', turn: null, spent: 0, startedTurn: -1 });
         return [];
       case 'stop':
         if (record.phase === 'running') this.writeTimer(qualified, world, { ...record, phase: 'stopped' });
@@ -221,11 +221,11 @@ export class TimersSection {
   /**
    * ADR-325 D3f: one step for every running timer, in declaration order.
    * A timer started this turn waits for the next. Each step: the
-   * `interrupted` roll, then the next named turn (its prose spoken, owner
-   * present) or expiry; `meanwhile` only while still running afterward.
+   * `interrupted` roll, then one more turn of the stage it is in, or the
+   * next stage (its prose spoken), or expiry; `meanwhile` only while still running afterward.
    *
-   * The next turn is found by the NAME the record holds (ADR-388 D3): the
-   * turn after it in the definition, or expiry after the last. A record
+   * The next stage is found by the NAME the record holds (ADR-388 D3): the
+   * stage after it in the definition, or expiry after the last. A record
    * naming a turn the definition no longer lists is left where it is and
    * never stepped — that is the reconciler's unmappable case (ADR-388 D5),
    * reported there and never guessed at here.
@@ -245,17 +245,18 @@ export class TimersSection {
         out.push(...this.expireTimer(def.qualified, world));
         continue;
       }
-      const next = nextNamedTurn(def, record.turn);
-      if (next === undefined) continue; // unmappable: a turn the definition no longer names
+      const next = nextStage(def, record);
+      if (next === undefined) continue; // unmappable: a stage the definition no longer names
       if (next === null) {
         out.push(...this.expireTimer(def.qualified, world));
         continue;
       }
-      this.writeTimer(def.qualified, world, { ...record, turn: next });
+      const entering = next !== record.turn;
+      this.writeTimer(def.qualified, world, { ...record, turn: next, spent: entering ? 1 : record.spent + 1 });
       const state = next;
       const table = this.core.ir.phrases.locales[this.core.ir.phrases.defaultLocale] ?? {};
-      if (table[`${def.qualified}.${state}`]) {
-        // ADR-328 D3: a named turn's prose fires wherever the player is;
+      if (entering && table[`${def.qualified}.${state}`]) {
+        // ADR-328 D3: a stage's prose fires wherever the player is;
         // an entity owner's place rides the event so it is tagged, not dropped.
         // An owner with no place at all — a bookkeeping entity that was never
         // placed, or one moved offstage — has nowhere to be heard from, so its
@@ -312,20 +313,23 @@ export class TimersSection {
 }
 
 /**
- * The named turn after `current` in the definition (ADR-388 D3): the first
- * turn when `current` is null (just started), the next one otherwise, null
- * once the last is passed (expiry), and undefined when `current` names a
- * turn the definition does not list.
+ * The stage a running timer is in on its next turn (ADR-388 D3, ADR-423
+ * change 15): the first when the record names none (just started), the same
+ * one while it has turns left, the one after it otherwise, null once the last
+ * is over (expiry), and undefined when the record names a stage the
+ * definition does not list. Turns are counted as spent, so a stage made
+ * shorter since a save ends as soon as it is over its new length.
  *
  * @param def the timer's definition
- * @param current the turn the record is on, or null before the first step
- * @returns the next turn's name, null for expiry, undefined when unmappable
+ * @param record the stage the timer is on and the turns spent in it
+ * @returns the stage's name, null for expiry, undefined when unmappable
  */
-export function nextNamedTurn(def: Pick<IRTimerDef, 'states'>, current: string | null): string | null | undefined {
-  if (current === null) return def.states[0] ?? null;
-  const at = def.states.indexOf(current);
+export function nextStage(def: Pick<IRTimerDef, 'stages'>, record: Pick<TimerRecord, 'turn' | 'spent'>): string | null | undefined {
+  if (record.turn === null) return def.stages[0]?.name ?? null;
+  const at = def.stages.findIndex((stage) => stage.name === record.turn);
   if (at === -1) return undefined;
-  return def.states[at + 1] ?? null;
+  if (record.spent < def.stages[at].turns) return record.turn;
+  return def.stages[at + 1]?.name ?? null;
 }
 
 /**

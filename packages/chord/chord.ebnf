@@ -46,7 +46,11 @@
 WORD    = letter { letter | digit | "'" | "-" | "_" } ;   (* cant-leave, you'd *)
 NUMBER  = digit { digit } { "." digit { digit } } ;        (* 1, 20, 1.0.0 *)
 STRING  = '"' any-except-'"' '"' ;                         (* no escapes *)
-MARKER  = "{" content "}" ;                                (* inside prose text only *)
+MARKER  = "{" ( value-expr | content ) "}" ;               (* inside prose text only. ADR-423
+                                                              change 17: a value is named where
+                                                              it stands, `{the purse's pence}`,
+                                                              and in a trait by its own name.
+                                                              `content` is every other marker *)
 LOCALE  = WORD ;                                           (* e.g. en-US *)
 
 rest-of-line    = any-except-NL ;                          (* trimmed at both ends *)
@@ -665,16 +669,16 @@ pushing-block = "pushing" NL
                                                               any other row shape is
                                                               parse.pushing-row *)
 position-block = "position" NL
-               >>> { "when" condition ":" name NL }
-                   "otherwise" ":" name NL
+               >>> "when" condition ":" name NL
+                   { "when" condition ":" name NL }
                  ;                     (* ADR-366 D5a: a `drive:
                                                               state` line's place, read
                                                               top to bottom after each
                                                               turn; every row names a
                                                               stop (analysis.not-a-stop);
-                                                              the last row is `otherwise`
-                                                              (analysis.position-no-
-                                                              otherwise); on a one-way
+                                                              with none holding the vehicle
+                                                              stays where it is (ADR-423
+                                                              change 19); on a one-way
                                                               line no row names a stop
                                                               behind an earlier row's
                                                               (analysis.position-against-
@@ -987,7 +991,7 @@ create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet 
              | "first" "time" NL >>> prose-paragraph       (* Z1: first-visit description;
                                                               rooms only *)
              | on-clause
-             | timer-clause | move-clause                  (* ADR-325 D3e / D3h: event
+             | timer-clause | move-clause | arrive-clause  (* ADR-325 D3e / D3h: event
                                                               clause heads on the owner *)
              | mood-line | feels-line | knows-line | thinks-line
                                                            (* ADR-310 character-model
@@ -1406,10 +1410,12 @@ define-timer = "define" "timer" WORD [ "for" name ] NL     (* D3a: owned by an e
                                                               else by the story *)
                >>> { timer-line }
                ;
-timer-line   = WORD NL [ >>> prose-paragraph ]             (* one named turn; the body
-                                                              is spoken the turn it is
-                                                              reached, as a `phrase`
-                                                              body is *)
+timer-line   = WORD [ "for" duration ] NL
+               [ >>> prose-paragraph ]                     (* a stage: it lasts as long as
+                                                              it says, or one turn; the
+                                                              body is its text, spoken on
+                                                              its first turn (ADR-423
+                                                              change 15) *)
              | "meanwhile" [ "," "one" "chance" "in" NUMBER ] NL
                >>> { statement }                           (* every running turn,
                                                               occasionally with the
@@ -1419,6 +1425,8 @@ timer-line   = WORD NL [ >>> prose-paragraph ]             (* one named turn; th
                                                               chance it expires now
                                                               instead of stepping; at
                                                               most one *)
+duration     = NUMBER ( "turn" | "turns" ) ;               (* a whole number, 1 or more
+                                                              (parse.timer-length) *)
 timer-clause = "when" value-expr "expires"
                [ [ "," ] "while" condition ] NL            (* D3e: expiry is an event.
                                                               Bare name inside the
@@ -1433,6 +1441,12 @@ move-clause  = "when" value-expr "moves"
                                                               refusal (that is the
                                                               mover's own `on going`);
                                                               create blocks only *)
+               >>> { statement } ;
+arrive-clause = "when" name "arrives" "at" name
+               [ [ "," ] "while" condition ] NL            (* ADR-423 change 22: once for
+                                                              each arrival, in the block of
+                                                              the vehicle or of the room
+                                                              (analysis.arrival-elsewhere) *)
                >>> { statement } ;
 landing-line = "landing" name NL                           (* D5: where a thing put in
                                                               the region lands; the
@@ -1456,8 +1470,11 @@ phrase-override = "phrase" phrase-key
                   variant { "or" NL variant } ;
                   (* `or` stands alone at the header's indent; repeating
                      `detail` keys (`<id>.detail.2`, …) are analyzer-derived *)
-                  (* `detail` requires `while` and is single-text; `while` on
-                     lifecycle channels / ordinary overrides is an error.
+                  (* `detail` requires `while` and is single-text, and every one
+                     that holds is printed. Any other name may be written once
+                     for each situation: each then has its `while`
+                     (analysis.own-text-needs-while), and the first that holds
+                     is used (ADR-423 change 18).
                      Reserved channel keys (present, entered, exited,
                      disappeared, detail) cannot be declared bare or pushed
                      via statements — analyzer gates. *)
@@ -1591,7 +1608,12 @@ exit         = DIRECTION "to" ( name | "outside" )
                                                               lists `aboard:` (analysis.
                                                               outside-not-aboard) and
                                                               resolves on each use to
-                                                              the vehicle's current room *)
+                                                              the vehicle's current room.
+                                                              Several may share a direction
+                                                              when each has its own `while`
+                                                              (ADR-423 change 20; else
+                                                              analysis.duplicate-exit); the
+                                                              first that holds is the way *)
 
 composition  = ( ARTICLE KIND-NOUN | WORD )                (* article => kind noun;
                                                               bare => trait *)
@@ -1746,8 +1768,9 @@ placement    = ( "in" | "on" ) name
              | "in" name { "," name }
                "and" name                                  (* ADR-374 D2: a backdrop,
                                                               present in every listed
-                                                              room; scenery, rooms and
-                                                              `in` only (analysis.
+                                                              room, and in every room of a
+                                                              listed region (ADR-423 change
+                                                              21); scenery and `in` only (analysis.
                                                               backdrop-not-scenery,
                                                               -not-room, placement-list-
                                                               relation). `in the <region>`
@@ -2298,8 +2321,8 @@ step-anchor    = "at" "turn" NUMBER                        (* absolute from stor
 
 (* ---- Statements --------------------------------------------------------- *)
 
-statement    = "refuse" phrase-key { param } NL            (* not in `after` bodies *)
-             | "phrase" phrase-key { param } [ stmt-when ] NL [ inline-prose ]
+statement    = "refuse" phrase-key [ params ] NL            (* not in `after` bodies *)
+             | "phrase" phrase-key [ params ] [ stmt-when ] NL [ inline-prose ]
              | "emit" phrase-key
                [ "with" emit-field { "and" emit-field } ]
                [ stmt-when ] NL                            (* ADR-216 payloaded emit:
@@ -2533,7 +2556,9 @@ verb-words   = WORD { WORD | name } ;                      (* ADR-329 D2: `takes
                                                               direction word *)
 phrase-key   = WORD ;                                      (* single kebab word; a "." is
                                                               parse.dotted-key (ADR-254/256) *)
-param        = "with" WORD { WORD } "=" value-expr ;
+params       = "with" param { "and" param } ;              (* ADR-423 change 17: one `with`
+                                                              (parse.second-with) *)
+param        = WORD { WORD } "=" value-expr ;
 
 (* ---- ADR-216 emit payload + media sugar -------------------------------- *)
 

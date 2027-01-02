@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteRequirements, rewriteSurfacesAt, rewriteTraitStates, withoutPositions } from '../reduce-chord.mjs';
+import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteRequirements, rewriteSurfacesAt, rewriteSecondWith, rewriteTraitStates, withoutPositions } from '../reduce-chord.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
@@ -234,6 +234,15 @@ describe('the rewrite for a trait\'s states', () => {
   it('reports a trait written in a one-line string inside a test', () => {
     const source = "const line = 'define trait toy\\n  states: slack, tight\\n';";
     expect(REWRITES['trait-states'].inline!(source)).toEqual({ text: source, changed: 0, left: [{ line: 1, text: source }] });
+  });
+});
+
+describe('the rewrite for passed values', () => {
+  it('joins every value after the first with `and`, and changes nothing the second time', () => {
+    const text = '    phrase the-time with hours = hour with minutes = the minute when late\n    phrase one with a = 1\n  They went with a = b with c = d.\n';
+    const once = rewriteSecondWith(text);
+    expect(once).toEqual({ text: text.replace('hour with minutes', 'hour and minutes'), changed: 1, left: [] });
+    expect(rewriteSecondWith(once.text)).toEqual({ text: once.text, changed: 0, left: [] });
   });
 });
 

@@ -215,7 +215,7 @@ define action checking-time
     time
     check time
     what time is it
-  phrase the-time with hours = hour with minutes = minute
+  phrase the-time with hours = hour and minutes = minute
 
 extend action inserting
   grammar
@@ -1092,7 +1092,7 @@ create a wristwatch aka watch
   a thing, singular of watches, wearable
 
   on the player examining
-    phrase the-time with hours = hour with minutes = minute
+    phrase the-time with hours = hour and minutes = minute
 
 create a drop key
   a thing, singular

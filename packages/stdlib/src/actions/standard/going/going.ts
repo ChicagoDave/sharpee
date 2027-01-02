@@ -29,6 +29,7 @@ import {
   OpenableBehavior,
   VisibilityBehavior,
   TraversalBehavior,
+  VEHICLE_EVENT_TYPES,
   type ExitKey,
   type TraversalMover,
   type DirectionType,
@@ -572,6 +573,12 @@ export const goingAction: Action & { metadata: ActionMetadata } = {
         { ...enteredData, ...witnessed('if.action.going.arrives', direction ? getOppositeDirection(direction) : undefined) },
         { location: destinationRoom.id })
     ];
+
+    // The vehicle they drove arrived too (ADR-423 change 22). Nothing is
+    // printed for it: the driver reads the room.
+    if (sharedData.vehicleId) {
+      events.push(context.event(VEHICLE_EVENT_TYPES.ARRIVED, { vehicleId: sharedData.vehicleId, stopId: destinationRoom.id, aboard: true }));
+    }
 
     // Emit region boundary crossing events (ADR-149): at most one region is
     // left and one entered, since a room is in at most one region (ADR-360 D5).

@@ -12,3 +12,10 @@ export {
   clearSnippetGates,
   SnippetGate,
 } from './snippet-gate-registry.js';
+export {
+  registerDescriptionChoice,
+  registerDescriptionValue,
+  descriptionIdOf,
+  lookupDescriptionValue,
+  clearDescriptionRegistry,
+} from './description-registry.js';

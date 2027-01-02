@@ -27,14 +27,15 @@
  * - GH #364 — every described entity, room or not.
  * - ADR-415 D11 — one rule for which markers are phrases: the compiler's.
  */
-import type { IRCondition, IREntity, StoryIR } from '@sharpee/chord';
+import type { IRCondition, IREntity, IRPhrase, StoryIR } from '@sharpee/chord';
 import type { SnippetEntry, SnippetMap } from '@sharpee/if-domain';
-import { registerSnippetGate } from '@sharpee/stdlib';
+import { registerDescriptionChoice, registerDescriptionValue, registerSnippetGate } from '@sharpee/stdlib';
 import { IdentityTrait, IFEntity, RoomTrait, TraitType, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { requireEntity } from '../identity.js';
 import { STRATEGY_SELECTOR } from '../runtime.js';
 import { withLineBreaks } from '../text.js';
+import { ownTextKey, ownTexts, phraseOfValue, textTemplate } from '../text-values.js';
 import type { BuildContext } from './context.js';
 
 /**
@@ -73,12 +74,26 @@ export function compileDescriptionSnippets(story: BuildContext, world: WorldMode
   // ADR-333 D1a: the trait carries only the keys, and the marker rewrite
   // lives on the registered template (extendLanguage). This pass owns the
   // map entries and the gates.
-  const textKeys = [irEntity.descriptionKey, irEntity.initialDescriptionKey].filter((k): k is string => typeof k === 'string');
+  const own = ownTexts(story.ir, irEntity.id, 'description');
+  if (own.length > 0) {
+    // Which description holds is asked as it is read (ADR-423 change 18).
+    registerDescriptionChoice(entity.id, () => ownTextKey(story.ir, irEntity.id, 'description', story.evaluator, { world }) ?? undefined);
+  }
+  const textKeys = [irEntity.descriptionKey, irEntity.initialDescriptionKey, ...own.map((text) => text.key)].filter((k): k is string => typeof k === 'string');
 
   // Compute phase — nothing is applied until every marker compiled.
   const entries = new Map<string, SnippetEntry>();
   const gates: Array<() => void> = [];
+  // A value is read live. The map holds an empty entry for it, which tells
+  // the engine that the description has something to splice.
+  const addValues = (phrase: IRPhrase | undefined): void => {
+    for (const value of phrase?.variants.flatMap((variant) => variant.values ?? []) ?? []) {
+      entries.set(value.param, '');
+      gates.push(() => registerDescriptionValue(entity.id, value.param, () => phraseOfValue(value, story.evaluator, { world, it: irEntity.id })));
+    }
+  };
   for (const textKey of textKeys) {
+    addValues(table[textKey]);
     for (const marker of snippetMarkersOf(story.ir, textKey)) {
       if (entries.has(marker)) continue;
       const phrase = table[marker];
@@ -94,7 +109,8 @@ export function compileDescriptionSnippets(story: BuildContext, world: WorldMode
         );
       }
 
-      const variantTexts = phrase.variants.map((v) => (v.text === 'nothing' ? '' : withLineBreaks(v.text)));
+      addValues(phrase);
+      const variantTexts = phrase.variants.map((v) => (v.text === 'nothing' ? '' : textTemplate(v, 'description')));
       let mentions: string | undefined;
       if (phrase.condition) {
         const subject = roomTrait ? presenceSubject(phrase.condition, irEntity.id) : null;

@@ -7,7 +7,7 @@
 
 import { ActionDataBuilder, ActionDataConfig } from '../../data-builder-types.js';
 import { ActionContext } from '../../enhanced-types.js';
-import { WorldModel, IFEntity, RoomBehavior, type DirectionType, getOppositeDirection as getOpposite } from '@sharpee/world-model';
+import { WorldModel, IFEntity, TraversalBehavior, type DirectionType, getOppositeDirection as getOpposite } from '@sharpee/world-model';
 import { captureRoomSnapshot, captureEntitySnapshot } from '../../base/snapshot-utils.js';
 import { GoingSharedData, getGoingSharedData } from './going.js';
 
@@ -43,7 +43,7 @@ function findSourceRoomAndExit(
     return { room: currentRoom };
   }
 
-  const exitConfig = RoomBehavior.getExit(sourceRoom, direction);
+  const exitConfig = TraversalBehavior.lineOf(context.world, sourceRoom, direction);
   return { room: sourceRoom, mapHint: exitConfig?.mapHint };
 }
 
@@ -71,8 +71,8 @@ export const buildActorMovedData: ActionDataBuilder<Record<string, unknown>> = (
   }
   const oppositeDir = getOpposite(direction);
   
-  // Get actual current location after movement (not the cached one from context)
-  const currentLocationId = context.world.getLocation(actor.id);
+  // The room reached (not the cached one from context): a driver is in the vehicle, and the vehicle in the room
+  const currentLocationId = (context.world.getContainingRoom(actor.id)?.id ?? context.world.getLocation(actor.id));
   const currentRoom = context.world.getEntity(currentLocationId!)!;
 
   // Find source room and exit configuration (includes mapHint)
@@ -132,7 +132,7 @@ export const buildActorExitedData: ActionDataBuilder<Record<string, unknown>> = 
   }
   
   // Get actual current location after movement (not the cached one from context)
-  const currentLocationId = context.world.getLocation(actor.id);
+  const currentLocationId = (context.world.getContainingRoom(actor.id)?.id ?? context.world.getLocation(actor.id));
   const currentRoom = context.world.getEntity(currentLocationId!)!;
   
   return {
@@ -167,7 +167,7 @@ export const buildActorEnteredData: ActionDataBuilder<Record<string, unknown>> =
   const oppositeDir = getOpposite(direction);
   
   // Get actual current location after movement (not the cached one from context)
-  const currentLocationId = context.world.getLocation(actor.id);
+  const currentLocationId = (context.world.getContainingRoom(actor.id)?.id ?? context.world.getLocation(actor.id));
   const currentRoom = context.world.getEntity(currentLocationId!)!;
   
   // Find source room

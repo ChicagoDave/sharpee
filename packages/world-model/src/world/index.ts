@@ -57,6 +57,7 @@ export { PresenceBehavior } from './PresenceBehavior.js';
 export * from './RecallBehavior.js';
 export {
   TraversalBehavior,
+  exitLineKey,
   exitHiddenKey,
   exitBlockedKey,
   exitMessageKey,

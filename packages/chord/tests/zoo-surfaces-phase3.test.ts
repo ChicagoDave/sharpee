@@ -128,12 +128,12 @@ describe('Z3b: detail blocks', () => {
     expect(errors.map((e) => e.code)).toContain('analysis.detail-variants');
   });
 
-  it('`while` on a lifecycle channel or ordinary override is a load error (never-guess)', () => {
+  it('`while` is read on a lifecycle channel too (ADR-423 change 18)', () => {
     const errors = errorsOf(
       `${HEADER}${WORLD}create the keeper
   a thing, singular\n  in the Lab\n\n  A keeper.\n\n  phrase exited while the cat is here:\n    Sam leaves.\n`,
     );
-    expect(errors.map((e) => e.code)).toContain('analysis.override-gate');
+    expect(errors.map((e) => e.code)).not.toContain('analysis.override-gate');
   });
 });
 

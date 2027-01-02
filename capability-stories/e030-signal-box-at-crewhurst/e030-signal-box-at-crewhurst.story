@@ -556,8 +556,8 @@ create a frame aka lever frame, levers, plates
   on the player examining
     phrase frame-looks
     each frame-lever
-      phrase lever-stands-normal with plate = the match's plate with lever = the match when the match is normal
-      phrase lever-stands-reversed with plate = the match's plate with lever = the match when the match is reversed
+      phrase lever-stands-normal with plate = the match's plate and lever = the match when the match is normal
+      phrase lever-stands-reversed with plate = the match's plate and lever = the match when the match is reversed
 
 create an express lever aka lever 1, 1, lever one, express signal
   a thing, singular, scenery, pullable, pushable, lever with plate 1

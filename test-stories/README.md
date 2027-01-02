@@ -31,6 +31,7 @@ These stories exist only as test targets.
 | `tollhouse` | 1 | blocks that end where their indent does: a `select` carried on by `or`, a clause straight after it, and a line of prose that begins with "end" | `./sharpee test test-stories/tollhouse/tollhouse.story`; `node scripts/check-capabilities.mjs` |
 | `fish-market` | 1 | several clauses for one act: three reasons to refuse, read in order; two clauses that both hold, where only the first answers; none that holds, where the platform answers; and a trait's refusal that stops the thing's own clause | `./sharpee test test-stories/fish-market/fish-market.story`; `node scripts/check-capabilities.mjs` |
 | `counting-house` | 1 | conditions and states: a clerk fed and confessed at once; a story and a toy with two groups each; `are`, `has not examined`, `is on` and `is in`; and a machine asked its state, before and after an UNDO | `./sharpee test test-stories/counting-house/counting-house.story`; `node scripts/check-capabilities.mjs` |
+| `tram-yard` | 5 | time, words and places: a final call in three stages, chimes that restart themselves, texts that name a value, and a harbour, a purse and a bell with words for each situation; a ferry with two ways out, a tram placed by its points, a sky over two regions, and a tram whose arrival is told | `./sharpee test test-stories/tram-yard/tram-yard.story`; `node scripts/check-capabilities.mjs` |
 
 A test finds this directory through its package's test configuration, never by walking up from its own file, so a published package with no test stories skips those tests.
 

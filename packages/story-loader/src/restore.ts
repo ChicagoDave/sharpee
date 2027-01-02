@@ -21,6 +21,8 @@
  * - ADR-388 D5 — the reconciler; D6 — the retired-key sweep it replaces.
  * - ADR-389 D2 — the body beside `reconcile.ts`, off the facade.
  */
+import { getOppositeDirection, isPassageKey } from '@sharpee/world-model';
+import { exitLinesOf, storeFirstLines } from './build/exit-lines.js';
 import type { IREntity } from '@sharpee/chord';
 import type { IRestoreIdentity, IRestoreReconciliation } from '@sharpee/core';
 import { AuthorModel, IFEntity, RoomTrait, TraitType, WorldModel } from '@sharpee/world-model';
@@ -74,12 +76,19 @@ export function reconcileRestoredWorld(story: BuildContext, world: WorldModel, i
     for (const exit of irEntity.exits) {
       if (exit.to.kind !== 'room') continue;
       const direction = toDirection(exit.direction, irEntity);
-      if ((room.exits as Record<string, unknown>)[direction] !== undefined) continue;
+      // A direction with several lines is filled already when only one of them
+      // is new; the new one still needs its door placed and its way back made.
+      const far = requireEntity(world, exit.to.id, irEntity).get(TraitType.ROOM) as RoomTrait | undefined;
+      const unwired = exitLinesOf(story, irEntity.id, direction) !== undefined
+        && (exit.via !== null || (!exit.oneWay && !isPassageKey(direction) && far?.exits[getOppositeDirection(direction)] === undefined));
+      if ((room.exits as Record<string, unknown>)[direction] !== undefined && !unwired) continue;
       if (exit.via !== null && requireEntity(world, exit.via, irEntity).has(TraitType.DOOR)) continue;
       wireExit(story, world, irEntity, entity, exit);
       addedExits.push(`${irEntity.id} ${exit.direction} -> ${exit.to.id}`);
     }
   }
+
+  storeFirstLines(story, world);
 
   // 3. Drop what is orphaned: a key under a family the manifest knows,
   //    whose identity the manifest does not declare.

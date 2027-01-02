@@ -117,7 +117,7 @@ export function buildIdentity(ir: StoryIR): IRIdentity {
 
   const chapters = (ir.chapters ?? []).map((c) => c.name);
 
-  const timers = ir.timers.map((t) => ({ qualified: t.qualified, turns: t.states })).sort((a, b) => byText(a.qualified, b.qualified));
+  const timers = ir.timers.map((t) => ({ qualified: t.qualified, turns: t.stages.map((s) => s.name) })).sort((a, b) => byText(a.qualified, b.qualified));
 
   const landings = ir.entities
     .filter((e) => e.landing !== undefined)

@@ -32,6 +32,30 @@ key scoped to the entity (`garden-robin.robin-watched`), which is also
 how descriptions get their keys (`garden-robin.description`).
 
 The `detail` key is special: it appends a live detail sentence to the
-entity's description and requires a `while` condition. On ordinary
-overrides, `while` is not allowed (`analysis.override-gate`); use a
-strategy or variants instead.
+entity's description and requires a `while` condition. Every `detail`
+whose condition holds is printed.
+
+## Words for each situation
+
+Any other text may be written once for each situation, a description
+included:
+
+```chord
+create the Ostrey Harbour
+  a room
+
+  phrase description while the Ostrey lamp is not lit:
+    Black water, and not a light on it.
+
+  phrase description while the Ostrey lamp is lit:
+    The boats have shadows now.
+```
+
+Each of them has its `while`, the last one too
+(`analysis.own-text-needs-while`). They are read from the top, and the first
+that holds is used. When none holds, a description or a `present` line is
+what the platform prints for a thing that has none, and `phrase <key>` says
+the story's own text of that name, or nothing if there is none.
+
+A description written as a plain paragraph stands alone. It cannot stand
+beside a `phrase description` (`analysis.description-twice`).

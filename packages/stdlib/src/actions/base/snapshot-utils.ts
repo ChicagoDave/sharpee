@@ -10,6 +10,7 @@ import {
   ContainerTrait, SupporterTrait, WearableTrait, EdibleTrait,
   PushableTrait, SceneryTrait, RoomTrait, RecallBehavior, TraitType
 } from '@sharpee/world-model';
+import { descriptionIdOf } from '../standard/looking/description-registry.js';
 
 /**
  * Entity snapshot containing all relevant state
@@ -88,7 +89,7 @@ export function captureEntitySnapshot(
     shortDescription: identity?.brief,
     // Include message IDs if present (ADR-107 dual-mode)
     nameId: identity?.nameId,
-    descriptionId: identity?.descriptionId,
+    descriptionId: descriptionIdOf(entity),
     location: world.getLocation(entity.id)
   };
 
@@ -191,7 +192,7 @@ export function captureRoomSnapshot(
     description: identity?.description || (room.attributes?.description as string | undefined),
     // Include message IDs if present (ADR-107 dual-mode)
     nameId: identity?.nameId,
-    descriptionId: identity?.descriptionId
+    descriptionId: descriptionIdOf(room)
   };
 
   // Add darkness state from room trait

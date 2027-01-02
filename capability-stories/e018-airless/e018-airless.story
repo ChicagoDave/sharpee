@@ -649,7 +649,7 @@ create a balance gauge aka gauge
   A brass tilt gauge with a figure for each hold.
 
   on the player examining
-    phrase gauge-reads with port-side = port-load with starboard-side = starboard-load when tumbling
+    phrase gauge-reads with port-side = port-load and starboard-side = starboard-load when tumbling
     phrase gauge-level when steady
 
 create an aft ladder
@@ -1172,8 +1172,8 @@ define manner for the ship's voice
 
 define topics for the ship's voice
   about "air", "oxygen", "minutes":
-    phrase voice-air with left = air with rank = "Engineer" when the ship's voice is not fooled
-    phrase voice-air with left = air with rank = "Captain" when the ship's voice is fooled
+    phrase voice-air with left = air and rank = "Engineer" when the ship's voice is not fooled
+    phrase voice-air with left = air and rank = "Captain" when the ship's voice is fooled
   about "lock", "airlock", "outer door":
     phrase voice-lock when the keypad is holding
     phrase voice-lock-released when the keypad is not holding

@@ -10815,6 +10815,8 @@ export type ResolvedWay = NonNullable<ExitResolution> | {
 };
 /** Derived key: is this way hidden now? (ADR-378 D3; registered by the story's `while` on the exit line) */
 export declare function exitHiddenKey(roomId: string, key: ExitKey): string;
+/** Derived key: which of a direction's several exits is the way now? (ADR-423 change 20; registered by the story) */
+export declare function exitLineKey(roomId: string, key: ExitKey): string;
 /** Derived key: is this way blocked now? (ADR-240; registered by the story's `is blocked` line) */
 export declare function exitBlockedKey(roomId: string, key: ExitKey): string;
 /** Derived key: the blocked way's refusal message, resolved at refusal time (ADR-240). */
@@ -10829,6 +10831,17 @@ export declare class TraversalBehavior {
      * @param key - The way
      */
     static isExitHidden(world: WorldModel, room: IFEntity, key: ExitKey): boolean;
+    /**
+     * The exit written for a way, hidden or not. Where a room has several in
+     * one direction (ADR-423 change 20), the story says which is the way now,
+     * with its own door and admittance; with none to say, the room's own data
+     * answers.
+     *
+     * @param world - The live world
+     * @param room - The room the way leaves
+     * @param key - The way
+     */
+    static lineOf(world: WorldModel, room: IFEntity, key: ExitKey): IExitInfo | null;
     /**
      * The exit for a way, or null when there is none or it is hidden (ADR-378 D3).
      *

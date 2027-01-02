@@ -303,14 +303,14 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | C12 | `not` stands where English puts it | 1 | Phase 8 | card `cntbrkt1` of `counting-house`: `The clerk has never looked at it.` |
 | C13 | Each `states` line is a fact of its own | 1 | Phase 8 | card `cntclrk3` of `counting-house`: `The clerk is full, and has nothing left to hide.` |
 | C14 | What a state is called is the author's choice | 1 | Phase 8 | card `cntclrk1` of `counting-house`: `Not on an empty stomach` |
-| C15 | A stage of a timer says how long it lasts | 1 | Phase 9 | to be written |
+| C15 | A stage of a timer says how long it lasts | 1 | Phase 9 | card `trmten01` of `tram-yard`: `"Ten minutes," says the loudspeaker.` |
 | C16 | A machine can be asked its state | 1 | Phase 8 | card `cntlook1` of `counting-house`: `The presses are running.` |
-| C17 | A text names a value where it stands | 1 | Phase 9 | to be written |
-| C18 | A thing's own words may depend on its situation | 1 | Phase 9 | to be written |
-| C19 | A vehicle placed by the state of things | 1 | Phase 10 | to be written |
-| C20 | One direction, two places | 1 | Phase 10 | to be written |
-| C21 | Scenery in several regions | 1 | Phase 10 | to be written |
-| C22 | When a vehicle arrives | 1 | Phase 10 | to be written |
+| C17 | A text names a value where it stands | 1 | Phase 9 | card `trmtuch1` of `tram-yard`: `11 pence left.` |
+| C18 | A thing's own words may depend on its situation | 1 | Phase 9 | card `trmlook1` of `tram-yard`: `The boats have shadows now. By the harbour clock it is 40 past.` |
+| C19 | A vehicle placed by the state of things | 1 | Phase 10 | card `trmlevr1` of `tram-yard`: `The points clank over.` |
+| C20 | One direction, two places | 1 | Phase 10 | card `trmout03` of `tram-yard`: `Reeds, and a landing stage.` |
+| C21 | Scenery in several regions | 1 | Phase 10 | card `trmsky01` of `tram-yard`: `Low cloud, and a smell of rain.` |
+| C22 | When a vehicle arrives | 1 | Phase 10 | card `trmnine1` of `tram-yard`: `The number nine halts at the posts, its windows bright.` |
 | C23 | A question asked only when it matters | 1 | Phase 11 | to be written |
 | C24 | A piece of a tale that waits to be asked for | 1 | Phase 11 | to be written |
 | C25 | Being told, as against being asked | 1 | Phase 11 | to be written |
@@ -376,13 +376,13 @@ Seventeen were settled by a ruling. Fifteen of them are built by this plan. The 
 | G31 | A part that goes where its whole goes, and a stove that holds and supports. | 2 | waits for David's ruling | to be written |
 | G32 | How much a person can carry. | 2 | waits for David's ruling | to be written |
 | G33 | A door that two keys open. | 2 | waits for David's ruling | to be written |
-| G34 | A thing's own words for each situation. | 1 | Phase 9 | to be written |
+| G34 | A thing's own words for each situation. | 1 | Phase 9 | card `trmbell2` of `tram-yard`: `The bell swings, and the light swings with it.` |
 | G35 | How a thing is listed in a room. | 2 | waits for David's ruling | to be written |
 | G36 | A sentence that every thing of one sort adds to its description. | 2 | waits for David's ruling | to be written |
-| G37 | Scenery in several regions. | 1 | Phase 10 | to be written |
+| G37 | Scenery in several regions. | 1 | Phase 10 | card `trmsky03` of `tram-yard`: `Low cloud, and a smell of rain.` |
 | G38 | A thing called match. | 2 | waits for David's ruling | to be written |
-| G39 | One direction, two places. | 1 | Phase 10 | to be written |
-| G40 | What happens when a vehicle arrives. | 1 | Phase 10 | to be written |
+| G39 | One direction, two places. | 1 | Phase 10 | card `trmout05` of `tram-yard`: `Reeds, and a landing stage.` |
+| G40 | What happens when a vehicle arrives. | 1 | Phase 10 | card `trmnine1` of `tram-yard`: `The number nine halts at the posts, its windows bright.` |
 | G41 | Open country and open water that are more than a grid for one vehicle. | 2 | waits for David's ruling | to be written |
 | G42 | Steering by the word the player called. | 2 | waits for David's ruling | to be written |
 | G43 | A door on a passage named by a word. | 2 | waits for David's ruling | to be written |
@@ -398,7 +398,7 @@ Seventeen were settled by a ruling. Fifteen of them are built by this plan. The 
 | G53 | A refusal that also changes something. | 2 | waits for David's ruling | to be written |
 | G54 | Several lines under one situation, and a choice on the story's own state. | 1 | Phases 5 and 8 | card `cntbell2` of `counting-house`: `Three buyers look round.` |
 | G55 | Asking a machine its state. | 1 | Phase 8 | card `cntlook1` of `counting-house`: `The presses are running.` |
-| G56 | A wait of sixty turns. | 1 | Phase 9 | to be written |
+| G56 | A wait of sixty turns. | 1 | Phase 9 | card `trmlast1` of `tram-yard`: `Last call for the ferry.` |
 | G57 | Whether a thing is offstage. | 2 | waits for David's ruling | to be written |
 | G58 | Handling anything at all. | 2 | waits for David's ruling | to be written |
 | G59 | Two lines overheard, answered in two ways. | 2 | waits for David's ruling | to be written |

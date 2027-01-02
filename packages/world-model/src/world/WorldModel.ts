@@ -7,6 +7,7 @@ import { createWall as createWallImpl, createWalls as createWallsImpl } from './
 import { TraitType } from '../traits/trait-types.js';
 import { RoomTrait } from '../traits/room/index.js';
 import { RoomBehavior } from '../traits/room/roomBehavior.js';
+import { TraversalBehavior } from './TraversalBehavior.js';
 import { RegionTrait, IRegionData } from '../traits/region/regionTrait.js';
 import { SceneTrait } from '../traits/scene/sceneTrait.js';
 import { DoorTrait } from '../traits/door/index.js';
@@ -1532,7 +1533,10 @@ export class WorldModel implements IWorldModel {
       const roomTrait = room.getTrait(RoomTrait);
       const exits = roomTrait?.exits || {};
 
-      for (const [direction, exitInfo] of Object.entries(exits)) {
+      for (const [direction, stored] of Object.entries(exits)) {
+        // The way that is there now (ADR-378 D3, ADR-423 change 20).
+        const exitInfo = typeof stored === 'object' ? TraversalBehavior.exitOf(this, room, direction as ExitKey) : stored;
+        if (exitInfo === null) continue;
         let targetRoom: string | undefined;
         let pathElement: string | undefined;
 

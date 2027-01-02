@@ -52,7 +52,7 @@ export const proseBuilder: EntityLineBuilder = {
     if (!entity.kinds.some((k) => k.name === 'room')) return;
     entity.descriptionSource = textSource(decl.description !== null, origin);
     entity.roomNameSource = textSource(hasRoomName(decl), origin);
-    if (!decl.description && !origin) {
+    if (!decl.description && !decl.phraseOverrides.some((o) => o.key === 'description') && !origin) {
       context.diagnostics.warning(
         'analysis.room-no-description',
         `\`${nameInSentence(decl.name.article, decl.name.words.join(' '))}\` has no description, so LOOK there shows only its name.`,

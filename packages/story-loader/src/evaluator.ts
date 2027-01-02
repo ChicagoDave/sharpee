@@ -34,6 +34,7 @@ import {
   PresenceBehavior,
   RecallBehavior,
   RoomBehavior,
+  TraversalBehavior,
   type DirectionType,
   MOOD_AXES,
   PRESSURE_BANDS,
@@ -731,13 +732,14 @@ export class Evaluator {
       case 'machine':
         return this.machineState(value.name, ctx.world);
       case 'timer': {
-        // ADR-325 D3d: the timer's current named turn, `expired` once over,
-        // and no value (null) before it starts or after a reset.
+        // ADR-325 D3d: the timer's current stage, `expired` once over, and no
+        // value (null) before it starts or after a reset. Started and not yet
+        // counted, it is in its first stage (ADR-423 change 15).
         const qualified = this.timerKeyOf(value.name, value.owner, ctx);
         const record = this.timerRecord(qualified, ctx);
         if (record.phase === 'idle') return null;
         if (record.phase === 'expired') return 'expired';
-        return record.turn;
+        return record.turn ?? this.timerDefs.get(qualified)?.stages[0]?.name ?? null;
       }
       case 'counter': {
         // ADR-264 D3: read a counter's current value from world state. The
@@ -845,7 +847,8 @@ export class Evaluator {
       const derived = world.evaluate(exitBlockedKey(room.id, direction));
       const blocked = typeof derived === 'boolean' ? derived : RoomBehavior.isExitBlocked(room, direction);
       if (blocked) continue;
-      const staticExit = RoomBehavior.getExit(room, direction);
+      if (TraversalBehavior.isExitHidden(world, room, direction)) continue;
+      const staticExit = TraversalBehavior.exitOf(world, room, direction);
       let destination: string | undefined = staticExit?.destination;
       if (RoomBehavior.getComputedExitDeclaration(room, direction)) {
         if (!this.randomService) {

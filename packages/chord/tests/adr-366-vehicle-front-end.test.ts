@@ -71,7 +71,7 @@ create a bucket
 
   position
     when the bucket holds the water: the Top of the Well
-    otherwise: the Well Bottom
+    when the bucket does not hold the water: the Well Bottom
 `;
 
 const TRAM = `
@@ -174,8 +174,11 @@ describe('the vehicle kind (ADR-366 D1)', () => {
             condition: { kind: 'predicate', pred: 'holds', negated: false, subject: { kind: 'entity', id: 'bucket' }, object: { kind: 'entity', id: 'water' } },
             stop: 'top-of-the-well',
           },
+          {
+            condition: { kind: 'not', operand: { kind: 'predicate', pred: 'holds', negated: false, subject: { kind: 'entity', id: 'bucket' }, object: { kind: 'entity', id: 'water' } } },
+            stop: 'well-bottom',
+          },
         ],
-        otherwise: 'well-bottom',
       },
     });
   });
@@ -259,7 +262,7 @@ create a bathtub
   });
 
   it('a `position` block off a line is analysis.vehicle-line-not-for-movement', () => {
-    const src = story(BICYCLE.replace('  A bicycle.\n', '  A bicycle.\n\n  position\n    otherwise: the Well Bottom\n'));
+    const src = story(BICYCLE.replace('  A bicycle.\n', '  A bicycle.\n\n  position\n    when the story is calm: the Well Bottom\n'));
     expect(errorCodes(src)).toContain('analysis.vehicle-line-not-for-movement');
   });
 });
@@ -310,16 +313,18 @@ describe('the line (ADR-366 D5a)', () => {
   });
 
   it('a `position` block under `drive: control` is analysis.position-without-state', () => {
-    const src = story(TRAM.replace('  A tram.\n', '  A tram.\n\n  position\n    otherwise: the Well Bottom\n'));
+    const src = story(TRAM.replace('  A tram.\n', '  A tram.\n\n  position\n    when the story is calm: the Well Bottom\n'));
     expect(errorCodes(src)).toContain('analysis.position-without-state');
   });
 
   it('a row naming no stop of the line is analysis.not-a-stop', () => {
-    expect(errorCodes(story(BUCKET.replace('otherwise: the Well Bottom', 'otherwise: the Alley')))).toContain('analysis.not-a-stop');
+    expect(errorCodes(story(BUCKET.replace('when the bucket does not hold the water: the Well Bottom', 'when the story is calm: the Alley')))).toContain('analysis.not-a-stop');
   });
 
-  it('no `otherwise` row is analysis.position-no-otherwise', () => {
-    expect(errorCodes(story(BUCKET.replace('    otherwise: the Well Bottom\n', '')))).toContain('analysis.position-no-otherwise');
+  it('an `otherwise` row is parse.removed-position-otherwise, and a block with no row is analysis.position-empty', () => {
+    const bare = BUCKET.replace('    when the bucket holds the water: the Top of the Well\n', '').replace('    when the bucket does not hold the water: the Well Bottom\n', '');
+    expect(errorCodes(story(BUCKET.replace('when the bucket does not hold the water: the Well Bottom', 'otherwise: the Well Bottom')))).toContain('parse.removed-position-otherwise');
+    expect(errorCodes(story(bare))).toContain('analysis.position-empty');
   });
 
   it('a one-way line whose later row names a stop behind an earlier row is analysis.position-against-direction', () => {
@@ -328,7 +333,7 @@ describe('the line (ADR-366 D5a)', () => {
     const forward = story(
       BUCKET.replace('direction: both', 'direction: one-way')
         .replace('when the bucket holds the water: the Top of the Well', 'when the bucket holds the water: the Well Bottom')
-        .replace('otherwise: the Well Bottom', 'otherwise: the Top of the Well'),
+        .replace('when the bucket does not hold the water: the Well Bottom', 'when the bucket does not hold the water: the Top of the Well'),
     );
     expect(errorCodes(forward)).not.toContain('analysis.position-against-direction');
   });
@@ -625,9 +630,8 @@ describe('the parser (ADR-366)', () => {
     expect(errorCodes(story(TRAM.replace('movement: line', 'movement: rail')))).toContain('parse.vehicle-line');
   });
 
-  it('a malformed position row is parse.position-row, and nothing follows `otherwise`', () => {
-    expect(errorCodes(story(BUCKET.replace('otherwise: the Well Bottom', 'usually the Well Bottom')))).toContain('parse.position-row');
-    expect(errorCodes(story(BUCKET.replace('    otherwise: the Well Bottom\n', '    otherwise: the Well Bottom\n    when the story is calm: the Well Bottom\n')))).toContain('parse.position-after-otherwise');
+  it('a malformed position row is parse.position-row', () => {
+    expect(errorCodes(story(BUCKET.replace('when the bucket does not hold the water: the Well Bottom', 'usually the Well Bottom')))).toContain('parse.position-row');
   });
 
   it('`carries <thing>` without a colon is still start inventory', () => {

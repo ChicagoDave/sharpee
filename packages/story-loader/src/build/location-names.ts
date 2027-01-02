@@ -25,6 +25,7 @@
  * - ADR-349 D15, D16 contract 2 — the authored location heading, never trait data.
  */
 import { clearLocationNames, registerLocationName, type LocationNameArm, type WorldModel } from '@sharpee/world-model';
+import { filledText } from '../text-values.js';
 import type { BuildContext } from './context.js';
 
 /**
@@ -44,12 +45,14 @@ export function compileLocationNames(story: BuildContext, world: WorldModel): vo
       const key = i === 1 ? `${irEntity.id}.room-name` : `${irEntity.id}.room-name.${i}`;
       const phrase = table[key];
       if (!phrase) break;
-      const text = phrase.variants[0]?.text ?? '';
+      const variant = phrase.variants[0];
       const condition = phrase.condition;
+      // Read as the heading is, for the values it names (ADR-423 change 17).
+      const said = (): string => (variant ? filledText(variant, story.evaluator, { world }) : '');
       arms.push(
         condition
-          ? { holds: () => story.evaluator.evalCondition(condition, { world }), text }
-          : { text },
+          ? { holds: () => story.evaluator.evalCondition(condition, { world }), get text() { return said(); } }
+          : { get text() { return said(); } },
       );
     }
 

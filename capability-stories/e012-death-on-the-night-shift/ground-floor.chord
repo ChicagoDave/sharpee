@@ -132,7 +132,7 @@ create a wall clock aka clock
   A factory clock with a cracked glass.
 
   on the player examining
-    phrase clock-face with hour = the wall clock's hour with minute = the wall clock's minute when the wall clock's minute is at least 1
+    phrase clock-face with hour = the wall clock's hour and minute = the wall clock's minute when the wall clock's minute is at least 1
     phrase clock-on-the-hour with hour = the wall clock's hour when the wall clock's minute is 0
 
   on every turn

@@ -45,7 +45,7 @@ describe('the `room name` construct (ADR-349 D1/D15)', () => {
     Top of Well, the bucket gaping
   room name while the bucket is closed:
     Top of Well, the bucket shut
-  room name:
+  room name while the bucket is here:
     Top of Well
 
   A well.
@@ -71,12 +71,12 @@ create a bucket
     expect(phrases['well.room-name.3'].variants[0].text).toBe('Top of Well');
   });
 
-  it('carries each arm\'s condition, and the unconditional arm carries none', () => {
+  it('carries each arm\'s condition', () => {
     const result = compileStory(`create the Well
   a room
   room name while the bucket is open:
     Top of Well, the bucket gaping
-  room name:
+  room name while the bucket is here:
     Top of Well
 
   A well.
@@ -93,7 +93,7 @@ create a bucket
     expect(errorCodes(result)).toEqual([]);
     const phrases = phraseTable(result);
     expect(phrases['well.room-name'].condition).toBeDefined();
-    expect(phrases['well.room-name.2'].condition).toBeUndefined();
+    expect(phrases['well.room-name.2'].condition).toBeDefined();
   });
 
   it('adds no field to the entity and no shape to the phrase table', () => {
@@ -113,7 +113,7 @@ create a bucket
   });
 
   describe('the analyzer gates (D15)', () => {
-    it('rejects a second unconditional arm', () => {
+    it('rejects two arms with no `while`', () => {
       const result = compileStory(`create the Well
   a room
   room name:
@@ -125,10 +125,10 @@ create a bucket
 
 `);
 
-      expect(errorCodes(result)).toContain('analysis.room-name-duplicate-unconditional');
+      expect(errorCodes(result)).toContain('analysis.own-text-needs-while');
     });
 
-    it('rejects a conditional arm after the unconditional one', () => {
+    it('rejects an arm with no `while` beside another, in any order', () => {
       const result = compileStory(`create the Well
   a room
   room name:
@@ -147,15 +147,15 @@ create a bucket
 
 `);
 
-      expect(errorCodes(result)).toContain('analysis.room-name-dead-arm');
+      expect(errorCodes(result)).toContain('analysis.own-text-needs-while');
     });
 
-    it('accepts the arms in the legal order', () => {
+    it('accepts arms that each have their `while`', () => {
       const result = compileStory(`create the Well
   a room
   room name while the bucket is open:
     Top of Well, the bucket gaping
-  room name:
+  room name while the bucket is here:
     Top of Well
 
   A well.

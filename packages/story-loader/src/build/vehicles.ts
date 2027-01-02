@@ -101,7 +101,6 @@ export function wireVehicle(story: BuildContext, world: WorldModel, irEntity: IR
         guard: (w: WorldModel) => story.evaluator.evalCondition(row.condition, { world: w, it: irEntity.id }),
         stopId: requireEntity(world, row.stop, irEntity).id,
       })),
-      otherwise: requireEntity(world, v.position.otherwise, irEntity).id,
     });
   }
 }
@@ -174,16 +173,17 @@ export function wireOutsideExits(story: BuildContext, world: WorldModel, irEntit
 
 /**
  * The stop a `drive: state` line's `position` block names this turn
- * (ADR-366 D5a): the first row whose guard holds, else `otherwise`.
+ * (ADR-366 D5a): the first row whose guard holds. With none, the vehicle
+ * stays where it is (ADR-423 change 19).
  * The vehicle's machine moves the vehicle there when it differs from
  * where it is.
  * @param story the build context (its `vehiclePositions`)
  * @param vehicleWorldId the vehicle's world entity id
  * @param world the live world the guards read
- * @returns the stop's world id, or undefined for a vehicle with no block
+ * @returns the stop's world id, or undefined when no row holds or there is no block
  */
 export function vehiclePositionAnswer(story: BuildContext, vehicleWorldId: string, world: WorldModel): string | undefined {
   const block = story.vehiclePositions.get(vehicleWorldId);
   if (!block) return undefined;
-  return block.rows.find((row) => row.guard(world))?.stopId ?? block.otherwise;
+  return block.rows.find((row) => row.guard(world))?.stopId;
 }

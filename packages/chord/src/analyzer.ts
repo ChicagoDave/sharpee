@@ -27,6 +27,7 @@
  * - design.md §5.2/§5.3 — the two-pass shape and the AC-3 gate classes.
  * - ADR-336 D2/D3 — entity line builders; the pass list as data.
  */
+import { MESSAGE_CONTRACTS } from './message-contract-table.js';
 import {
   ActStmt,
   ActionPattern,
@@ -167,6 +168,9 @@ import {
   IRMeterRung,
   IRCounterDef,
   IRTimerDef,
+  IRTimerStage,
+  IRTextValue,
+  IRPhraseVariant,
   IRChapterDef,
   IRChapterTrigger,
   IRTimerClause,
@@ -336,6 +340,13 @@ const STATES_MODIFIER_WORD = 'reversible';
 
 
 /** The words a possessive already reads on something, so that no state group may take one as its name. */
+/** Whether two move clauses are about one mover. */
+function sameMover(a: IRMoveClause, b: IRMoveClause): boolean {
+  return a.mover.kind === 'entity' && b.mover.kind === 'entity' && a.mover.id === b.mover.id;
+}
+
+/** What a possessive may read or write that no trait or counter declares: the platform's own. */
+const PLATFORM_FIELDS: ReadonlySet<string> = new Set(['location', 'landing', 'sails', 'wind', 'visibility', 'heading', 'bearing', 'mood']);
 const RESERVED_GROUP_NAMES = new Set(['location', 'state', 'states', 'mood', 'landing', 'sails', 'wind', 'visibility']);
 
 /** A name's words in lower case, joined, without a leading article. */
@@ -690,6 +701,7 @@ interface TimerDecl {
   name: string;
   owner: string | null;
   states: string[];
+  stages: IRTimerStage[];
   decl: DefineTimer;
 }
 
@@ -1116,6 +1128,7 @@ export class Analyzer {
     // Table rows join their rooms' exits before any exit gate reads them; a row names a member.
     { name: 'applyExitTables', requires: ['collectRegionMembers'], run: (a) => a.applyExitTables(a.builtIR().entities) },
     { name: 'checkDoors', requires: ['applyExitTables'], run: (a) => a.checkDoors(a.builtIR().entities) },
+    { name: 'checkArrivals', requires: ['buildDeclarations'], run: (a) => a.checkArrivals(a.builtIR().entities) },
     { name: 'checkDuplicateExits', requires: ['applyExitTables'], run: (a) => a.checkDuplicateExits(a.builtIR().entities) },
     // A `pushing` row names a way the map already has (ADR-378 D6b), so it reads every room's exits.
     { name: 'checkPushingWays', requires: ['applyExitTables'], run: (a) => a.checkPushingWays(a.builtIR().entities) },
@@ -1125,16 +1138,22 @@ export class Analyzer {
     { name: 'emitTemperaments', requires: ['buildDeclarations'], run: (a) => a.emitTemperaments() },
     // An extension seats from its target's table, and a story action may be declared after its extension.
     { name: 'checkSeats', requires: ['buildDeclarations'], run: (a) => a.checkSeats(a.builtIR()) },
+    // The values texts name, once every line that may pass one is lowered.
+    {
+      name: 'resolveTextValues',
+      requires: ['collect', 'buildTimers', 'buildDeclarations', 'buildStartBlock', 'applyTopics', 'applyManner', 'applyGreetings', 'applyExchanges', 'applyInitiative', 'applyConversations'],
+      run: (a) => a.resolveTextValues(),
+    },
     // Bare `{…}` markers must name a declared phrase key.
-    { name: 'checkMarkers', requires: ['collect', 'buildDeclarations'], run: (a) => a.checkMarkers() },
+    { name: 'checkMarkers', requires: ['collect', 'buildDeclarations', 'resolveTextValues'], run: (a) => a.checkMarkers() },
     { name: 'checkDescriptionMarkers', requires: ['collect'], run: (a) => a.checkDescriptionMarkers() },
     // A marker where nothing can fill it in: a `present` phrase, a phrase set into a description.
-    { name: 'checkUnbindableMarkers', requires: ['collect'], run: (a) => a.checkUnbindableMarkers() },
+    { name: 'checkUnbindableMarkers', requires: ['collect', 'resolveTextValues'], run: (a) => a.checkUnbindableMarkers() },
     // A bracket in prose names a platform class or one the story registered;
     // the block may sit anywhere, so this waits for every declaration.
     { name: 'checkProseBrackets', requires: ['collect'], run: (a) => a.checkProseBrackets() },
     // Header phrase references resolve against the collected phrase table.
-    { name: 'checkHeaderFields', requires: ['collect'], run: (a) => a.checkHeaderFields() },
+    { name: 'checkHeaderFields', requires: ['collect', 'resolveTextValues'], run: (a) => a.checkHeaderFields() },
     // Return-field cross-check once every `emit` is collected.
     { name: 'checkChannelReturns', requires: ['buildDeclarations'], run: (a) => a.checkChannelReturns(a.builtIR().channels) },
     // ADR-415 D1: every phrase use, in source order — after every pass that
@@ -1611,7 +1630,15 @@ export class Analyzer {
     const header = this.ast.header;
     if (!header) return;
     for (const prose of [header.fields.prologue, header.fields.description]) {
-      if (prose?.kind === 'phrase-ref') this.requirePhrase(prose.value, prose.nameSpan ?? prose.span);
+      if (prose?.kind !== 'phrase-ref') continue;
+      this.requirePhrase(prose.value, prose.nameSpan ?? prose.span);
+      if (this.phrases.get(DEFAULT_LOCALE)?.get(prose.value)?.variants.some((variant) => variant.values)) {
+        this.diagnostics.error(
+          'analysis.header-text-value',
+          `The text of \`${prose.value}\` names a value, and the header is read before the story has any. Write the words out.`,
+          prose.nameSpan ?? prose.span,
+        );
+      }
     }
   }
 
@@ -1693,6 +1720,8 @@ export class Analyzer {
     // ADR-374 D2: a scenery thing `in the <region>` is a backdrop of the
     // region's rooms — expanded once every room has joined.
     const regionBackdrops: Array<[IREntity, IREntity]> = [];
+    // A list may name regions beside rooms (ADR-423 change 21), expanded the same way.
+    const listBackdrops: IREntity[] = [];
     for (const entity of entities) {
       const placement = entity.placement;
       if (!placement || placement.place === '') continue; // none, or unresolved (already reported)
@@ -1700,7 +1729,10 @@ export class Analyzer {
         delete placement.places;
         continue;
       }
-      if (placement.places) continue; // a backdrop's list names rooms only
+      if (placement.places) {
+        listBackdrops.push(entity);
+        continue;
+      }
       const place = byId.get(placement.place);
       if (!place) continue;
       const isRoom = isRoomEntity(entity);
@@ -1746,11 +1778,20 @@ export class Analyzer {
       if (members.length === 0 || !entity.placement) continue; // a memberless region is its own diagnostic
       entity.placement = { ...entity.placement, place: members[0], places: members };
     }
+    for (const entity of listBackdrops) {
+      const named = entity.placement!.places!;
+      const rooms = [...new Set(named.flatMap((id) => {
+        const place = byId.get(id)!;
+        return isRegionEntity(place) ? place.containing.map((m) => m.id) : [id];
+      }))];
+      if (rooms.length === 0) continue; // regions with no rooms, reported on each
+      entity.placement = { ...entity.placement!, place: rooms[0], places: rooms };
+    }
   }
 
   /**
    * ADR-374 D2: a list placement makes a backdrop — a scenery thing `in`
-   * rooms, every one of them a room. Reports each breach once.
+   * rooms or regions. Reports each breach once.
    *
    * @returns true when the list stands
    */
@@ -1777,11 +1818,11 @@ export class Analyzer {
       );
       return false;
     }
-    const notRooms = (placement.places ?? []).filter((id) => id !== '' && !isRoomEntity(byId.get(id)!));
+    const notRooms = (placement.places ?? []).filter((id) => id !== '' && !isRoomEntity(byId.get(id)!) && !byId.get(id)!.kinds.some((k) => k.name === 'region'));
     if (notRooms.length > 0) {
       this.diagnostics.error(
         'analysis.backdrop-not-room',
-        `\`${byId.get(notRooms[0])!.name}\` is not a room — a backdrop's list names the rooms it is present in.`,
+        `\`${byId.get(notRooms[0])!.name}\` is not a room or a region, and this list names the places the scenery is in.`,
         placement.span,
       );
       return false;
@@ -1995,7 +2036,8 @@ export class Analyzer {
   }
 
   /**
-   * A room has at most one exit per direction (ADR-360 D3a, GH #569).
+   * A room has one exit per direction (ADR-360 D3a, GH #569), or several that
+   * each have a `while` (ADR-423 change 20).
    * Reports `analysis.duplicate-exit` for two exit lines in one direction on
    * one room, and for an explicit exit that contradicts the reverse a plain
    * exit elsewhere infers — the loader would otherwise keep whichever it
@@ -2041,6 +2083,33 @@ export class Analyzer {
     }
   }
 
+  /**
+   * `when <vehicle> arrives at <place>` (ADR-423 change 22): the mover is a
+   * vehicle, the place a room it can arrive at, and the line stands in the
+   * block of one of the two. Two about one arrival each need a `while`.
+   */
+  private checkArrivals(entities: IREntity[]): void {
+    const byId = new Map(entities.map((e) => [e.id, e]));
+    for (const owner of entities) {
+      const arrivals = (owner.moveClauses ?? []).filter((clause) => clause.place !== undefined);
+      for (const clause of arrivals) {
+        if (clause.place === '' || clause.mover.kind === 'unresolved') continue; // already reported
+        const vehicle = clause.mover.kind === 'entity' ? byId.get(clause.mover.id) : undefined;
+        const place = byId.get(clause.place!)!;
+        const report = (code: string, message: string) => this.diagnostics.error(code, message, clause.span);
+        if (!vehicle?.vehicle) {
+          report('analysis.arrival-not-a-vehicle', '`arrives at` is for a vehicle. For a person, write `after <person> entering <room>` in the room\'s block.');
+        } else if (!place.kinds.some((k) => k.name === 'room') || vehicle.vehicle.aboard?.includes(place.id)) {
+          report('analysis.arrival-place', `\`${vehicle.name}\` arrives at a room, and \`${place.name}\` is not one it can arrive at.`);
+        } else if (owner.id !== vehicle.id && owner.id !== place.id) {
+          report('analysis.arrival-elsewhere', `This line goes in the block of \`${vehicle.name}\` or of \`${place.name}\`.`);
+        } else if (!clause.condition && arrivals.some((other) => other !== clause && other.place === clause.place && sameMover(other, clause))) {
+          report('analysis.clause-needs-while', 'Another line here answers the same arrival, so each needs its own `while`. They are read from the top, and the first that holds answers.');
+        }
+      }
+    }
+  }
+
   private checkDuplicateExits(entities: IREntity[]): void {
     const byId = new Map(entities.map((e) => [e.id, e]));
     const lineOf = (exit: IRExit): string => `line ${exit.span.line}${exit.span.file ? ` of ${exit.span.file}` : ''}`;
@@ -2049,20 +2118,21 @@ export class Analyzer {
     // (ADR-378 D1), two passage lines with a form in common: a form names
     // one way, so the key check is by every form rather than the first.
     for (const room of entities) {
-      const seen = new Map<string, IRExit>();
-      for (const exit of room.exits) {
-        const keys = exit.passage ? exit.passage.map((form) => passageKeyOfForm(form)) : [exit.direction];
-        const earlier = keys.map((k) => seen.get(k)).find((e) => e !== undefined);
-        if (!earlier) {
-          for (const k of keys) seen.set(k, exit);
-          continue;
-        }
+      for (const [index, exit] of room.exits.entries()) {
+        const formsOf = (one: IRExit): string[] => (one.passage ? one.passage.map((form) => passageKeyOfForm(form)) : [one.direction]);
+        const forms = new Set(formsOf(exit));
+        // Each with its own `while` is a way for each situation (ADR-423
+        // change 20). A way out of a vehicle is one line a direction.
+        const beside = (other: IRExit): boolean =>
+          !!exit.condition && !!other.condition && exit.to.kind !== 'outside' && other.to.kind !== 'outside';
+        const earlier = room.exits.slice(0, index).find((other) => formsOf(other).some((form) => forms.has(form)) && !beside(other));
+        if (!earlier) continue;
         const what = exit.passage
-          ? `a passage \`${exit.passage.find((form) => seen.has(passageKeyOfForm(form)))}\``
+          ? `a passage \`${exit.passage.find((form) => formsOf(earlier).includes(passageKeyOfForm(form)))}\``
           : `a \`${exit.direction}\` exit`;
         this.diagnostics.error(
           'analysis.duplicate-exit',
-          `\`${room.name}\` already has ${what} (${lineOf(earlier)}) — a room has one exit per ${exit.passage ? 'passage form' : 'direction'}. Remove one of the two lines.`,
+          `\`${room.name}\` already has ${what} (${lineOf(earlier)}) — so each of them needs its own \`while\`, as in \`out to the Near Bank while the ferry is moored\`. They are read from the top, and the first that holds is the way.`,
           exit.span,
         );
       }
@@ -2076,9 +2146,10 @@ export class Analyzer {
         const toId = exitRoomId(exit);
         const target = toId === undefined ? undefined : byId.get(toId);
         if (!reverseDirection || !target) continue;
-        const explicit = target.exits.find((e) => e.direction === reverseDirection);
-        const explicitTo = explicit ? exitRoomId(explicit) : undefined;
-        if (!explicit || explicitTo === owner.id) continue;
+        const written = target.exits.filter((e) => e.direction === reverseDirection);
+        const explicit = written[0];
+        if (!explicit || written.some((e) => exitRoomId(e) === owner.id)) continue;
+        const explicitTo = exitRoomId(explicit);
         const elsewhere = explicitTo === undefined ? 'outside' : (byId.get(explicitTo)?.name ?? explicitTo);
         this.diagnostics.error(
           'analysis.duplicate-exit',
@@ -3164,13 +3235,14 @@ export class Analyzer {
 
   // ------------------------------------------------ Phase B declarations
 
-  private buildTrait(decl: DefineTrait): IRTraitDef {
+  /** What a line, or a text, in a trait's body sees. */
+  private traitScope(decl: DefineTrait): Scope {
     const fields = new Map(decl.data.map((f) => [f.name.join(' '), f]));
     // States visible on `it`: the trait's own set plus every composer's
     // full merged set (D8 cross-trait resolution — `restless` reads
     // feedable's `hungry`).
     const visible = this.traitVisibleGroups.get(decl.name) ?? this.traitGroups.get(decl.name) ?? [];
-    const scope: Scope = {
+    return {
       owner: null,
       fields,
       slots: null,
@@ -3180,6 +3252,10 @@ export class Analyzer {
       inEach: false,
       carrierIt: true,
     };
+  }
+
+  private buildTrait(decl: DefineTrait): IRTraitDef {
+    const scope = this.traitScope(decl);
     return {
       name: decl.name,
       data: decl.data.map((f) => ({
@@ -3901,8 +3977,10 @@ export class Analyzer {
           }
         }
         for (const s of decl.scores) this.collectScore(s.name, s.worth, s.span, `trait.${decl.name}`);
-        if (decl.phrases) this.collectPhrasesBlock(decl.phrases);
-        for (const clause of decl.onClauses) this.collectInlineTexts(clause.body);
+        this.withTextScope(() => this.traitScope(decl), () => {
+          if (decl.phrases) this.collectPhrasesBlock(decl.phrases);
+          for (const clause of decl.onClauses) this.collectInlineTexts(clause.body);
+        });
       }
       else if (decl.kind === 'define-action') {
         // ADR-289 D5: the other missed construct — a second `define action
@@ -4036,6 +4114,8 @@ export class Analyzer {
 
     // Derived phrase keys: entity descriptions and per-entity overrides.
     for (const e of this.entities) {
+      // What the thing's own texts name is read as a line in its block would be.
+      this.textScope = () => entityScope(e);
       // ADR-360 D8: the rooms of a group share one description key, so the
       // group's text is registered once, by its first room.
       const keys = this.descriptionKeysOf(e);
@@ -4057,7 +4137,8 @@ export class Analyzer {
           span: e.decl.initialDescription.span,
         });
       }
-      let detailIndex = 0;
+      this.checkOwnTexts(e);
+      const written = new Map<string, number>();
       // ADR-349 D15: `room name` arms repeat under the same numbered-key
       // convention `detail` uses, and are gated as an ordered SET — at most one
       // unconditional arm, and nothing may follow it, because an arm after the
@@ -4065,19 +4146,17 @@ export class Analyzer {
       // contribute to a heading may carry one: a room and an enterable
       // enclosure (ADR-360 D6 — a region contributes no heading). A group's
       // arms are copied under each created room's own keys (ADR-360 D8).
-      let roomNameIndex = 0;
-      let unconditionalRoomName = false;
       let roomNameOwnerReported = false;
       const canCarryRoomName = isKindDecl(e.decl, 'room') || hasAdjectiveDecl(e.decl, 'enterable');
       for (const override of e.decl.phraseOverrides) {
+        // Beside a plain description it is refused above, and would only be a second text under one key.
+        if (override.key === 'description' && e.decl.description) continue;
         const isDetail = override.key === 'detail';
         const isRoomName = override.key === 'room-name';
-        if (isDetail) detailIndex++;
-        if (isRoomName) roomNameIndex++;
-        // Z3b: multiple `detail` blocks per owner are legal (the one place a
-        // key repeats) — later blocks get deterministic suffixed keys in
-        // declaration order. `room name` arms repeat the same way.
-        const repeatIndex = isDetail ? detailIndex : isRoomName ? roomNameIndex : 0;
+        // A thing's text may be written once for each situation (ADR-423
+        // change 18): later blocks get suffixed keys in the order written.
+        const repeatIndex = (written.get(override.key) ?? 0) + 1;
+        written.set(override.key, repeatIndex);
         const key =
           repeatIndex > 1 ? `${e.id}.${override.key}.${repeatIndex}` : `${e.id}.${override.key}`;
 
@@ -4089,16 +4168,6 @@ export class Analyzer {
             override.span,
           );
         }
-        if (isRoomName && unconditionalRoomName) {
-          this.diagnostics.error(
-            override.condition ? 'analysis.room-name-dead-arm' : 'analysis.room-name-duplicate-unconditional',
-            override.condition
-              ? '`room name` arms are first-match-wins, so an arm after the unconditional one can never render — put the unconditional arm last.'
-              : 'A second unconditional `room name` arm can never render — there is one fallback arm per thing.',
-            override.span,
-          );
-        }
-        if (isRoomName && !override.condition) unconditionalRoomName = true;
         if (isRoomName && (override.variants.length > 1 || override.strategy)) {
           // The projection takes one arm's prose per turn; variety across turns
           // is what the `while` arms are for.
@@ -4116,6 +4185,16 @@ export class Analyzer {
             override.span,
           );
         }
+        if (override.key === 'description') {
+          this.descriptionKeys.add(key);
+          if (override.variants.length > 1 || override.strategy) {
+            this.diagnostics.error(
+              'analysis.description-variants',
+              'A description is one text. Write another `phrase description while <condition>:`, or put the part that changes in a phrase and name it in the text, `{weather}`.',
+              override.span,
+            );
+          }
+        }
         if (isDetail && (override.variants.length > 1 || override.strategy)) {
           this.diagnostics.error(
             'analysis.detail-variants',
@@ -4123,18 +4202,6 @@ export class Analyzer {
             override.span,
           );
         }
-        // Never-guess: `while` on the lifecycle channels (entered/exited/
-        // disappeared) and on ordinary overrides has no pinned semantics;
-        // `present` gates ride the ADR-212 predicate seam, `detail` gates are
-        // Z3b's whole point.
-        if (override.condition && !isDetail && !isRoomName && override.key !== 'present') {
-          this.diagnostics.error(
-            'analysis.override-gate',
-            `\`while\` on \`phrase ${override.key}:\` has no defined semantics — only \`detail\` and \`present\` blocks take a gate.`,
-            override.span,
-          );
-        }
-
         // A block named in Chord's own words (`detail`, `present`, `room
         // name`, …) is not a phrase the author named (ADR-415 D1).
         const authored = !isDetail && !isRoomName && !RESERVED_CHANNEL_KEYS.has(override.key);
@@ -4163,6 +4230,7 @@ export class Analyzer {
       for (const clause of e.decl.timerClauses) this.collectInlineTexts(clause.body, e.id);
       for (const clause of e.decl.moveClauses) this.collectInlineTexts(clause.body, e.id);
     }
+    this.textScope = () => STORY_SCOPE;
 
     // Topic-table row bodies are entity-owned (ADR-239): their inline
     // phrases register owner-scoped like clause bodies. Owner resolution
@@ -4898,7 +4966,207 @@ export class Analyzer {
       ...(named ? { span: value.span } : {}),
     };
     this.variantMarkers.set(variant, value.markers);
+    this.variantScopes.set(variant, this.textScope);
     return variant;
+  }
+
+  /** Whose text is being collected, so that a value it names is resolved as a line there would be. Read late, once every table is built. */
+  private textScope: () => Scope = () => STORY_SCOPE;
+  private readonly variantScopes = new WeakMap<object, () => Scope>();
+
+  /** Collect texts that belong to one block. */
+  private withTextScope(scope: () => Scope, collect: () => void): void {
+    const outer = this.textScope;
+    this.textScope = scope;
+    try {
+      collect();
+    } finally {
+      this.textScope = outer;
+    }
+  }
+
+  /** What each `phrase` and `refuse` line passes, by the phrase it says. */
+  private readonly passedTo = new Map<string, PhrasePass[]>();
+
+  /**
+   * Find the values every text names (ADR-423 change 17). Runs once every
+   * statement is lowered, because a name in braces may be one a line passes.
+   */
+  private resolveTextValues(): void {
+    let count = 0;
+    const read = (key: string, phrase: IRPhrase): void => {
+      if (phrase.verbatim) return;
+      const passes = this.passedTo.get(key) ?? [];
+      const needed = new Set<string>();
+      for (const variant of phrase.variants) {
+        const scope = this.variantScopes.get(variant)?.() ?? STORY_SCOPE;
+        const values: IRTextValue[] = [];
+        for (const marker of this.variantMarkers.get(variant) ?? []) {
+          if (values.some((value) => value.marker === marker.content)) continue;
+          const found = this.valueOfMarker(marker, passes, scope);
+          if (!found) continue;
+          if (found.source.kind === 'passed') needed.add(found.source.name);
+          values.push({ marker: marker.content, param: `value-${++count}`, ...found });
+        }
+        if (values.length > 0) variant.values = values;
+      }
+      this.checkTraitTextUse(key, phrase, passes);
+      for (const pass of passes) {
+        const missing = [...needed].filter((name) => !pass.names.has(name));
+        if (missing.length === 0) continue;
+        this.diagnostics.error(
+          'analysis.value-not-passed',
+          `The text of \`${phrase.name ?? key}\` needs ${missing.map((name) => `\`{${name}}\``).join(' and ')}, and this line does not pass ${missing.length > 1 ? 'them' : 'it'}. Add \`${missing.map((name) => `${name} = <value>`).join(' and ')}\` to its \`with\`.`,
+          pass.span,
+        );
+      }
+    };
+    for (const [key, phrase] of this.phrases.get(DEFAULT_LOCALE) ?? []) read(key, phrase);
+    // An override prints what its message is given, and nothing else.
+    for (const [locale, table] of this.messageOverrides) {
+      if (locale !== DEFAULT_LOCALE) continue;
+      for (const [alias, phrase] of table) {
+        const given = this.overrideCheck.contracts?.contracts[alias] ?? MESSAGE_CONTRACTS[alias] ?? {};
+        for (const marker of phrase.variants.flatMap((variant) => this.variantMarkers.get(variant) ?? [])) {
+          const word = marker.content.replace(/^number:/, '').split(' ')[0];
+          if (word in given || !this.storyCounterNames.has(word)) continue;
+          this.diagnostics.error(
+            'analysis.override-value',
+            `\`{${marker.content}}\` is a value of the story, and \`${alias}\` prints only what the platform gives it. Answer the act with a clause of your own, and name the value in its phrase.`,
+            markerNameSpan(marker),
+          );
+        }
+      }
+    }
+    this.checkWrittenNumbers();
+    for (const book of this.phrasebookDecls) for (const [key, phrase] of Object.entries(book.entries ?? {})) read(key, phrase);
+  }
+
+  /**
+   * A trait's text may name its carrier's own fields, so only a line about a
+   * carrier can say it.
+   */
+  private checkTraitTextUse(key: string, phrase: IRPhrase, passes: readonly PhrasePass[]): void {
+    const trait = phrase.variants.map((variant) => this.variantScopes.get(variant)?.().traitName).find((name) => name !== undefined);
+    const asks = phrase.variants.some((variant) => variant.values?.some(({ source }) => source.kind === 'value' && JSON.stringify(source.value).includes('"kind":"it"')));
+    if (!trait || !asks) return;
+    for (const pass of passes) {
+      if (pass.trait === trait) continue;
+      const about = pass.trait ? this.composersOf(pass.trait) : pass.thing ? [pass.thing] : [];
+      if (about.length > 0 && about.every((e) => hasAdjectiveDecl(e.decl, trait))) continue;
+      this.diagnostics.error(
+        'analysis.trait-text-elsewhere',
+        `The text of \`${key}\` names something of whatever is \`${trait}\`, and this line is not about one. Say it in a clause of the trait, or of a thing that is \`${trait}\`.`,
+        pass.span,
+      );
+    }
+  }
+
+  /** `{number:… words}` where the text goes out as plain characters, and nothing there can write a number in words. */
+  private checkWrittenNumbers(): void {
+    const table = this.phrases.get(DEFAULT_LOCALE);
+    const plain = [
+      ...this.entities.flatMap((e) => [...this.ownTextKeys(e.id, 'detail'), ...this.ownTextKeys(e.id, 'room-name')]),
+      ...this.builtIR().entities.flatMap((e) => e.blockedExits.map((exit) => exit.phraseKey)),
+    ];
+    for (const key of new Set(plain)) {
+      for (const variant of table?.get(key)?.variants ?? []) {
+        for (const value of variant.values ?? []) {
+          if (value.format !== 'words' && value.format !== 'ordinal') continue;
+          const at = this.variantMarkers.get(variant)?.find((marker) => marker.content === value.marker);
+          this.diagnostics.error(
+            'analysis.number-words-here',
+            `A number cannot be written in words in a \`detail\`, a \`room name\` or the line of a blocked way. Write \`{${value.marker.replace(/^number:/, '').replace(/ (words|ordinal)$/, '')}}\` for its digits.`,
+            at ? markerNameSpan(at) : table!.get(key)!.span,
+          );
+        }
+      }
+    }
+  }
+
+  /** The value one marker names, or null when it is some other kind of marker. */
+  private valueOfMarker(
+    marker: TextMarker,
+    passes: ReadonlyArray<{ names: ReadonlySet<string> }>,
+    scope: Scope,
+  ): Pick<IRTextValue, 'source' | 'format' | 'capitalize'> | null {
+    const span = markerNameSpan(marker);
+    let words = marker.content.trim().split(/\s+/);
+    let format: IRTextValue['format'];
+    if (words[0].startsWith('number:')) {
+      words = [words[0].slice('number:'.length), ...words.slice(1)].filter((word) => word !== '');
+      const last = words[words.length - 1];
+      format = 'digits';
+      if (words.length > 1 && (last === 'words' || last === 'ordinal' || last === 'digits')) {
+        format = last;
+        words = words.slice(0, -1);
+      }
+    }
+    if (words.length === 0) return null;
+    const shape = { ...(format ? { format } : {}), ...(/^[A-Z]/.test(words[0]) ? { capitalize: true } : {}) };
+    const possessive = words.length > 1 && (words[0].toLowerCase() === 'its' || words.some((word) => /('s|s')$/.test(word)));
+    if (possessive) {
+      const value = this.possessiveOfMarker(words, span, scope);
+      this.checkNumberValue(value, format, marker, span, scope);
+      return { source: { kind: 'value', value }, ...shape };
+    }
+    if (words.length !== 1 || !PHRASE_NAME.test(words[0]) || words[0] === 'br') return null;
+    const word = words[0];
+    if (passes.some((pass) => pass.names.has(word))) return { source: { kind: 'passed', name: word }, ...shape };
+    const value = this.bareValueOfMarker(word, span, scope);
+    if (value === null) return null;
+    if (this.phrases.get(DEFAULT_LOCALE)?.has(word)) {
+      this.diagnostics.error('analysis.value-or-phrase', `\`{${word}}\` could be the value \`${word}\` or the phrase \`${word}\`. Give one of them another name.`, span);
+    }
+    this.checkNumberValue(value, format, marker, span, scope);
+    return { source: { kind: 'value', value }, ...shape };
+  }
+
+  /** `the purse's pence`, `its stop`: the words of a marker read as a line would read them. */
+  private possessiveOfMarker(words: string[], span: Span, scope: Scope): IRValue {
+    let base: ValueExpr;
+    let field: string[];
+    if (words[0].toLowerCase() === 'its') {
+      base = { kind: 'ref', ref: { kind: 'name', article: null, words: ['it'], span }, span };
+      field = words.slice(1);
+    } else {
+      let at = -1;
+      words.forEach((word, i) => { if (i < words.length - 1 && /('s|s')$/.test(word)) at = i; });
+      const owner = words.slice(0, at + 1);
+      owner[at] = owner[at].replace(/'s?$/, '');
+      const article = /^(the|an?|some)$/i.test(owner[0]) && owner.length > 1 ? owner[0].toLowerCase() : null;
+      base = { kind: 'ref', ref: { kind: 'name', article, words: article ? owner.slice(1) : owner, span }, span };
+      field = words.slice(at + 1);
+    }
+    return this.resolveValue({ kind: 'possessive', base, field: field.map((word) => word.toLowerCase()), span }, scope);
+  }
+
+  /** One word in braces: in a trait, the carrier's own field or counter; anywhere, the story's counter. */
+  private bareValueOfMarker(word: string, span: Span, scope: Scope): IRValue | null {
+    if (scope.traitName && (scope.fields?.has(word) || this.carriersCounter(word, scope))) {
+      return this.possessiveOfMarker(['its', word], span, scope);
+    }
+    return this.storyCounterNames.has(word) ? { kind: 'counter', name: word, owner: null } : null;
+  }
+
+  /** `{number:…}` of a word or a thing (fault 278), where the compiler can tell. */
+  private checkNumberValue(value: IRValue, format: IRTextValue['format'], marker: TextMarker, span: Span, scope: Scope): void {
+    if (!format) return;
+    const field = value.kind === 'field' && value.base.kind === 'it' ? scope.fields?.get(value.field) : undefined;
+    const word = value.kind === 'entity' || value.kind === 'state' || value.kind === 'machine' || value.kind === 'timer' || (field !== undefined && field.type !== 'number');
+    if (!word) return;
+    this.diagnostics.error('analysis.number-of-word', `\`{${marker.content}}\` is not a number. Leave out \`number:\` and it prints the word.`, span);
+  }
+
+  /** Whether the things that carry this trait have a counter of the name. */
+  private carriersCounter(counter: string, scope: Scope): boolean {
+    return scope.traitName !== undefined && this.composersOf(scope.traitName).some((e) => this.entityCounterNames.get(e.id)?.has(counter));
+  }
+
+  /** The markers of a text that name no value. */
+  private otherMarkers(variant: IRPhraseVariant): string[] {
+    const named = new Set(variant.values?.map((value) => value.marker));
+    return variant.markers.filter((marker) => !named.has(marker));
   }
 
   /**
@@ -5008,6 +5276,32 @@ export class Analyzer {
    * `buildTimers`, so `<owner>'s <timer> has started` resolves as a timer
    * read here exactly as it does on a clause head.
    */
+  /**
+   * ADR-423 D2, change 18: a thing's texts of one name stand beside each
+   * other, so each says when it applies. `detail` is not one of them: every
+   * one that holds is printed, and its own check asks for the `while`.
+   */
+  private checkOwnTexts(e: EntitySymbol): void {
+    const head = (key: string): string => (key === 'room-name' ? 'room name' : `phrase ${key}`);
+    for (const override of e.decl.phraseOverrides) {
+      if (override.key === 'detail' || override.condition) continue;
+      if (!e.decl.phraseOverrides.some((other) => other !== override && other.key === override.key)) continue;
+      this.diagnostics.error(
+        'analysis.own-text-needs-while',
+        `There is more than one \`${head(override.key)}\` here, so each says when it applies: \`${head(override.key)} while <condition>:\`. They are read from the top, and the first that holds is used.`,
+        override.span,
+      );
+    }
+    const described = e.decl.phraseOverrides.find((override) => override.key === 'description');
+    if (described && e.decl.description) {
+      this.diagnostics.error(
+        'analysis.description-twice',
+        'This has a description written as a plain paragraph, and that one stands alone. Put it in a `phrase description while <condition>:` of its own.',
+        described.span,
+      );
+    }
+  }
+
   private resolveOverrideGates(): void {
     const table = this.phrases.get(DEFAULT_LOCALE);
     for (const gate of this.deferredOverrideGates) {
@@ -6591,7 +6885,7 @@ export class Analyzer {
             stmt.span,
           );
         }
-        this.requirePhrase(stmt.phraseKey, stmt.nameSpan, clauseSite(scope));
+        this.requirePhrase(stmt.phraseKey, stmt.nameSpan, { ...clauseSite(scope), passes: stmt.params.map((p) => p.param.join(' ')) });
         const params = stmt.params.map((p) => ({
           param: p.param.join(' '),
           value: this.resolveValue(p.value, scope),
@@ -7622,6 +7916,7 @@ export class Analyzer {
     if (subject.kind === 'machine') {
       return { words: this.machineStates.get(nameWithoutArticle(subject.name.split(' ')))?.states ?? [], of: `the machine \`${subject.name}\`` };
     }
+    if (subject.kind === 'timer') return { words: this.stagesOf(subject), of: `the timer \`${subject.name}\`` };
     if (subject.kind !== 'state') return null;
     const groups = this.groupsOfBase(subject.base, scope);
     if (groups === null) return null;
@@ -7694,8 +7989,30 @@ export class Analyzer {
         if (this.ownsCounter(base, ownerId, field)) {
           return { kind: 'counter', name: field, owner: base };
         }
+        // `its chill` in a trait: a counter each carrier declares (issue 1069).
+        if (base.kind === 'it' && !scope.fields?.has(field) && this.carriersCounter(field, scope)) {
+          const lacking = this.composersOf(scope.traitName!).find((e) => !this.entityCounterNames.get(e.id)?.has(field));
+          if (lacking) {
+            this.diagnostics.error(
+              'analysis.carrier-lacks-counter',
+              `${entityDisplayName(lacking)} is \`${scope.traitName}\` and has no counter \`${field}\`, which this line reads on everything that is. Give it \`counter ${field}\`.`,
+              expr.span,
+            );
+          }
+          return { kind: 'counter', name: field, owner: base };
+        }
         const timer = this.timerRefOf(expr, scope);
         if (timer !== null) return { kind: 'timer', name: timer.name, owner: timer.owner };
+        // A field that no `data` block declares fails in play (issue 1069).
+        if (!PLATFORM_FIELDS.has(field.toLowerCase()) && base.kind !== 'unresolved' && ![...this.traitFieldNames.values()].some((names) => names.has(field.toLowerCase()))) {
+          const known = [...this.traitFieldNames.values()].flatMap((names) => [...names]);
+          this.diagnostics.error(
+            'analysis.unknown-field',
+            `Nothing in the story has \`${field}\`${this.suggestText(field, known)}. Declare it in the \`data\` of a trait, or as a \`counter\`.`,
+            expr.span,
+          );
+          return { kind: 'unresolved' };
+        }
         return { kind: 'field', base, field };
       }
       case 'ref': {
@@ -8246,7 +8563,7 @@ export class Analyzer {
       const turns: typeof decl.states = [];
       for (const st of decl.states) {
         if (states.includes(st.name)) {
-          this.diagnostics.error('analysis.duplicate-timer-state', `The timer \`${decl.name}\` already has a turn named \`${st.name}\`.`, st.span);
+          this.diagnostics.error('analysis.duplicate-timer-state', `The timer \`${decl.name}\` already has a stage named \`${st.name}\`.`, st.span);
           continue;
         }
         states.push(st.name);
@@ -8266,7 +8583,7 @@ export class Analyzer {
             this.registerPhrase(DEFAULT_LOCALE, `${qualified}.${st.name}`, { strategy: null, variants: [this.variantOf(st.text)], span: st.text.span });
           }
         }
-        this.timers.set(qualified, { name: decl.name, owner, states, decl });
+        this.timers.set(qualified, { name: decl.name, owner, states, stages: turns.map((st) => ({ name: st.name, turns: st.turns })), decl });
       }
     }
     for (const [qualified, t] of this.timers) {
@@ -8274,7 +8591,7 @@ export class Analyzer {
       const meanwhile = t.decl.meanwhile
         ? { chance: t.decl.meanwhile.chance, body: t.decl.meanwhile.body.map((st, i) => this.resolveStatement(st, scope, `timer.${qualified}.meanwhile.${i}`)) }
         : null;
-      this.timerDefs.push({ name: t.name, qualified, owner: t.owner, states: t.states, meanwhile, interrupted: t.decl.interrupted, span: t.decl.span });
+      this.timerDefs.push({ name: t.name, qualified, owner: t.owner, stages: t.stages, meanwhile, interrupted: t.decl.interrupted, span: t.decl.span });
     }
   }
 
@@ -8468,7 +8785,8 @@ export class Analyzer {
     const condition = clause.condition ? this.resolveCondition(clause.condition, scope) : null;
     const body = clause.body.map((st, i) => this.resolveStatement(st, scope, `${ownerKey}.moves-${index}.${i}`));
     this.checkPhaseOrder(clause.body, { ended: null });
-    return { mover, condition, body, span: clause.span };
+    const place = clause.place && clause.place.words.length > 0 ? this.resolveEntityId(clause.place) : null;
+    return { mover, ...(clause.place ? { place: place ?? '' } : {}), condition, body, span: clause.span };
   }
 
   /**
@@ -8511,6 +8829,12 @@ export class Analyzer {
    * one per playable character for the player's (the role may move to any of
    * them), or `player`'s own when nobody is playable.
    */
+  /** The stages every timer a value may name has: the player's may be any playable character's. */
+  private stagesOf(timer: Extract<IRValue, { kind: 'timer' }>): string[] {
+    const defs = timer.owner?.kind === 'unresolved' ? [] : this.timerDefsOf({ name: timer.name, owner: timer.owner as TimerRef['owner'] });
+    return defs.length > 0 ? defs[0].states.filter((s) => defs.every((d) => d.states.includes(s))) : [];
+  }
+
   private timerDefsOf(ref: TimerRef): TimerDecl[] {
     const owners = ref.owner === null ? [null]
       : ref.owner.kind === 'entity' ? [ref.owner.id]
@@ -9284,16 +9608,15 @@ export class Analyzer {
       // is the lifecycle's word (`has expired`), never `is expired`.
       if (subject.kind === 'timer') {
         if (word === 'expired') {
-          this.diagnostics.error('analysis.timer-is-expired', '`is expired` is not a read — write `has expired` (the lifecycle), or name one of the timer\'s turns.', span);
+          this.diagnostics.error('analysis.timer-is-expired', '`is expired` is not a read — write `has expired` (the lifecycle), or name one of the timer\'s stages.', span);
           return { kind: 'symbol', name: word };
         }
         // The player's timer may be any playable character's: the turn must be one of every one's.
-        const defs = subject.owner?.kind === 'unresolved' ? [] : this.timerDefsOf({ name: subject.name, owner: subject.owner as TimerRef['owner'] });
-        const turns = defs.length > 0 ? defs[0].states.filter((s) => defs.every((d) => d.states.includes(s))) : [];
+        const turns = this.stagesOf(subject);
         if (turns.includes(word)) return { kind: 'symbol', name: word };
         this.diagnostics.error(
           'analysis.unknown-timer-state',
-          `\`${word}\` is not a turn of the timer \`${subject.name}\`${this.suggestText(word, turns)}.`,
+          `\`${word}\` is not a stage of the timer \`${subject.name}\`${this.suggestText(word, turns)}.`,
           span,
         );
         return { kind: 'symbol', name: word };
@@ -9456,6 +9779,7 @@ export class Analyzer {
    */
   private requirePhrase(key: string, nameSpan: Span, at: PhraseSite = {}): void {
     const table = this.phrases.get(DEFAULT_LOCALE);
+    this.notePassed(key, nameSpan, at);
     const own = at.ownTextWins && at.thing ? `${at.thing.id}.${key}` : null;
     const phrase = own !== null && table?.has(own) ? own : table?.has(key) ? key : undefined;
     this.recordUse({
@@ -9488,6 +9812,28 @@ export class Analyzer {
     );
   }
 
+  /** Note what a line passes, for every text it may say: the story's of that name, the thing's own, and those of whatever carries the trait. */
+  private notePassed(key: string, span: Span, at: PhraseSite): void {
+    const pass: PhrasePass = { names: new Set(at.passes ?? []), span, thing: at.thing ?? null, ...(at.trait ? { trait: at.trait } : {}) };
+    const owners = at.trait ? this.composersOf(at.trait) : at.thing ? [at.thing] : [];
+    const keys = [key, ...owners.flatMap((owner) => this.ownTextKeys(owner.id, key))];
+    for (const one of keys) this.passedTo.set(one, [...(this.passedTo.get(one) ?? []), pass]);
+  }
+
+  /** The keys of a thing's texts of one name, in the order written. */
+  private ownTextKeys(owner: string, name: string): string[] {
+    const table = this.phrases.get(DEFAULT_LOCALE);
+    const keys: string[] = [];
+    for (let i = 1, key = `${owner}.${name}`; table?.has(key); key = `${owner}.${name}.${++i}`) keys.push(key);
+    return keys;
+  }
+
+  /** The keys of every description and first-visit text of a thing. */
+  private descriptionTextKeys(e: EntitySymbol): string[] {
+    const { description, initialDescription } = this.descriptionKeysOf(e);
+    return [...new Set([description, ...this.ownTextKeys(e.id, 'description'), initialDescription])];
+  }
+
   /** One record per place in the source: a block shared by a group of rooms is read once per room. */
   private recordUse(use: IRPhraseUse): void {
     const at = `${use.span.file ?? ''}:${use.span.line}:${use.span.column}`;
@@ -9510,8 +9856,7 @@ export class Analyzer {
     for (const e of this.entities) {
       // A group's shared keys are read once, by its first room.
       if ((this.groupOrigins.get(e.decl)?.index ?? 0) > 0) continue;
-      const keys = this.descriptionKeysOf(e);
-      for (const key of [keys.description, keys.initialDescription]) {
+      for (const key of this.descriptionTextKeys(e)) {
         const variant = table.get(key)?.variants[0];
         if (!variant) continue;
         for (const marker of this.variantMarkers.get(variant) ?? []) {
@@ -9636,11 +9981,12 @@ export class Analyzer {
       // {verb:…}) is a TEMPLATE — its bare lowercase markers are chain
       // verbs ({open}), not producer references (Phase B: §3.2 trait
       // phrases). Full chain validation lands with the AC-9 contract.
-      if (hasChainMarker(variant.markers)) continue;
+      if (hasChainMarker(this.otherMarkers(variant))) continue;
+      const named = new Set(variant.values?.map((value) => value.marker));
       const written = this.variantMarkers.get(variant);
       for (const [index, marker] of variant.markers.entries()) {
         const at = written?.[index] ? markerNameSpan(written[index]) : phrase.span;
-        if (!PHRASE_NAME.test(marker)) continue;
+        if (!PHRASE_NAME.test(marker) || named.has(marker)) continue;
         if (marker === 'br') continue; // built-in line break (grammar log 2026-07-10)
         if (this.phrases.get(DEFAULT_LOCALE)?.has(marker)) {
           // Description-derived entries are not phrase BODIES: room
@@ -9663,7 +10009,7 @@ export class Analyzer {
         if (this.bookKeys.has(marker)) continue; // book coverage counts (ADR-250 D4.6)
         this.diagnostics.error(
           'analysis.unbound-marker',
-          `\`{${marker}}\` in phrase \`${label}\` is not a declared phrase${this.suggestText(marker, [...(this.phrases.get(DEFAULT_LOCALE)?.keys() ?? [])])}.`,
+          `\`{${marker}}\` in phrase \`${label}\` is not a value or a declared phrase${this.suggestText(marker, [...this.storyCounterNames, ...(this.phrases.get(DEFAULT_LOCALE)?.keys() ?? [])])}.`,
           at,
         );
       }
@@ -9701,8 +10047,7 @@ export class Analyzer {
       if (!isKindDecl(e.decl, 'room')) continue;
       // A group's shared keys are checked once, by its first room.
       if ((this.groupOrigins.get(e.decl)?.index ?? 0) > 0) continue;
-      const keys = this.descriptionKeysOf(e);
-      for (const key of [keys.description, keys.initialDescription]) {
+      for (const key of this.descriptionTextKeys(e)) {
         const desc = table.get(key);
         if (!desc) continue;
         const written = desc.variants[0] ? this.variantMarkers.get(desc.variants[0]) ?? [] : [];
@@ -9761,16 +10106,14 @@ export class Analyzer {
     const table = this.phrases.get(DEFAULT_LOCALE);
     if (!table) return;
     for (const e of this.entities) {
-      const present = table.get(`${e.id}.present`);
-      if (present) this.refuseUnbindableMarkers(present, 'a `present` phrase');
+      for (const key of this.ownTextKeys(e.id, 'present')) this.refuseUnbindableMarkers(table.get(key)!, 'a `present` phrase');
     }
     const checked = new Set<string>();
     for (const e of this.entities) {
       if (!isKindDecl(e.decl, 'room')) continue;
       // A group's shared keys are checked once, by its first room.
       if ((this.groupOrigins.get(e.decl)?.index ?? 0) > 0) continue;
-      const keys = this.descriptionKeysOf(e);
-      for (const key of [keys.description, keys.initialDescription]) {
+      for (const key of this.descriptionTextKeys(e)) {
         const text = table.get(key)?.variants[0]?.text ?? '';
         for (const site of descriptionMarkerSites(text, (name) => this.isPhraseMarker(name))) {
           if (checked.has(site.marker)) continue;
@@ -9798,9 +10141,11 @@ export class Analyzer {
    */
   private refuseUnbindableMarkers(phrase: IRPhrase, where: string): void {
     for (const variant of phrase.variants) {
-      if (!hasChainMarker(variant.markers)) continue;
-      const named = variant.markers.filter((marker) => marker !== 'br').map((marker) => `\`{${marker}}\``);
-      const first = this.variantMarkers.get(variant)?.find((marker) => marker.content !== 'br');
+      const passed = variant.values?.filter((value) => value.source.kind === 'passed').map((value) => value.marker) ?? [];
+      const others = [...this.otherMarkers(variant), ...passed];
+      if (passed.length === 0 && !hasChainMarker(others)) continue;
+      const named = others.filter((marker) => marker !== 'br').map((marker) => `\`{${marker}}\``);
+      const first = this.variantMarkers.get(variant)?.find((marker) => marker.content !== 'br' && others.includes(marker.content));
       this.diagnostics.error(
         'analysis.marker-unbindable',
         `${named.join(', ')} cannot be filled in: nothing binds a marker in ${where}. Write the words out.`,
@@ -9874,11 +10219,23 @@ interface PhraseSite {
   /** True on a line of a clause's body, where the thing's own text under the name wins. */
   ownTextWins?: boolean;
   firedBy?: IRPhraseFiredBy;
+  /** The trait whose clause the line is in. */
+  trait?: string;
+  /** The names the line's `with` gives. */
+  passes?: string[];
+}
+
+/** One line that says a phrase: what it passes, and whose it is. */
+interface PhrasePass {
+  names: ReadonlySet<string>;
+  span: Span;
+  thing: EntitySymbol | null;
+  trait?: string;
 }
 
 /** The site of a statement in a clause body. */
 function clauseSite(scope: Scope): PhraseSite {
-  return { thing: scope.owner, ownTextWins: true, firedBy: scope.firedBy };
+  return { thing: scope.owner, ownTextWins: true, firedBy: scope.firedBy, ...(scope.traitName ? { trait: scope.traitName } : {}) };
 }
 
 /** A phrase name as written: lowercase letters, digits and hyphens, starting with a letter. */

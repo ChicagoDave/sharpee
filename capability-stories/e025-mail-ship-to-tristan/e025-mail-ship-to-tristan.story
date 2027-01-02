@@ -399,7 +399,7 @@ create a chronometer aka clock
 
   on the player examining
     phrase clock-on-the-hour when the minutes is 0
-    phrase clock-reads with minutes = the minutes with hours = the hours when the minutes is more than 0
+    phrase clock-reads with minutes = the minutes and hours = the hours when the minutes is more than 0
     phrase clock-cape-listens when not cape-deaf
 
 create a ladder aka oilskins

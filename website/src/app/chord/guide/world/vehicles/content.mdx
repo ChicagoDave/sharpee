@@ -25,7 +25,8 @@ or destinations. Moving a vehicle moves everything it holds.
 
 The bucket is wherever the world says it should be. Its `position` block
 is read after every turn, top to bottom, and the vehicle moves when the
-answer changes:
+answer changes. Each row states its situation in full. When none holds, the
+vehicle stays where it is:
 
 ```chord
 create the Well Bottom
@@ -59,7 +60,7 @@ create a bucket
 
   position
     when the bucket holds the water: the Top of the Well
-    otherwise: the Well Bottom
+    when the bucket does not hold the water: the Well Bottom
 ```
 
 ```transcript
@@ -323,6 +324,32 @@ The Shoal is not in the Open Water region and has no `admits:` line of its
 own, so the Marigold stops at the Strait. Under `drive: control` the story
 sets the heading instead, with `start <vehicle> heading <direction>`.
 `<vehicle> is heading <direction>` is the condition.
+
+## When a vehicle arrives
+
+`when <vehicle> arrives at <room>` runs once for each arrival, on that turn.
+It goes in the vehicle's block or in the room's:
+
+```chord
+create the Terminus
+  a room
+  south to the Midway Halt
+
+  The end of the line.
+
+  when the tram car arrives at the Terminus while the bell is cracked
+    phrase dull-clank
+
+  when the tram car arrives at the Terminus while the bell is not cracked
+    phrase bright-clang
+```
+
+It runs however the vehicle came: by itself, driven by the player, or by
+`move`. Its text comes after the platform's own line, and after the room's
+description when the player is driving. Two for one vehicle and one room each
+need a `while`, and the first that holds runs. Where the vehicle starts the
+game is not an arrival. `when the tram car moves` runs for every arrival,
+wherever it is.
 
 ## Flight: rooms aboard, and an exit to outside
 

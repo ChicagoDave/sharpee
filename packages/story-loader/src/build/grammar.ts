@@ -199,18 +199,21 @@ function registerPassageGrammar(story: BuildContext, grammar: GrammarBuilder): v
     }
   }
   for (const [key, forms] of formsByKey) {
-    const gate = (ctx: { world: unknown; actorId: string }): boolean => {
+    const gateOf = (form: string) => (ctx: { world: unknown; actorId: string }): boolean => {
       const world = ctx.world as WorldModel;
       const actor = world.getEntity(ctx.actorId);
       const room = world.getContainingRoom(ctx.actorId);
       if (!actor || !room) return false;
+      // Another room's passage may begin with the same words and have others this one has not.
+      const own = story.ir.entities.find((e) => e.id === room.id)?.exits;
+      if (!own?.some((e) => e.direction === key && e.passage?.some((one) => one.toLowerCase() === form))) return false;
       const way = TraversalBehavior.wayFor(world, room, key as ExitKey, { kind: 'walker', entity: actor });
       return !(way.kind === 'refused' && (way.reason === 'hidden' || way.reason === 'no_exit'));
     };
     // ADR-382 D8: each command as word parts, through the same entry.
     for (const form of forms) {
       const parts = commandParts(form);
-      grammar.rule({ action: 'if.action.going', parts, pattern: renderPattern(parts), defaults: { direction: key }, when: gate });
+      grammar.rule({ action: 'if.action.going', parts, pattern: renderPattern(parts), defaults: { direction: key }, when: gateOf(form) });
     }
   }
 }

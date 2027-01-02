@@ -444,7 +444,7 @@ function buildLine(
     if (!decl.positionBlock) {
       context.diagnostics.error(
         'analysis.state-without-position',
-        `\`${name}\` is \`drive: state\` and has no \`position\` block — add \`position … end position\` saying where it is.`,
+        `\`${name}\` is \`drive: state\` and has no \`position\` block — add a \`position\` block saying where it is.`,
         decl.span,
       );
     } else {
@@ -500,16 +500,14 @@ function buildPosition(
     const condition = context.resolveCondition(row.condition, scope);
     if (stop !== null) rows.push({ condition, stop });
   }
-  if (!block.otherwise) {
+  if (block.rows.length === 0) {
     context.diagnostics.error(
-      'analysis.position-no-otherwise',
-      `The \`position\` block of \`${name}\` has no \`otherwise: <stop>\` row — the last row says where it is when no \`when\` holds.`,
+      'analysis.position-empty',
+      `The \`position\` block of \`${name}\` has no row. Write \`when <condition>: <stop>\` for each place it can be.`,
       block.span,
     );
-    return { rows, otherwise: '' };
   }
-  const otherwise = stopOf(block.otherwise.stop, block.otherwise.span) ?? '';
-  return { rows, otherwise };
+  return { rows };
 }
 
 /**

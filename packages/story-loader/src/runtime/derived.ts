@@ -15,12 +15,14 @@
  * - ADR-335 D1 — one module per runtime section over a shared core.
  * - ADR-378 D3 — `exit.hidden.<room>.<key>`, read before blocking by the home.
  */
-import { exitRoomId, type IREntity } from '@sharpee/chord';
+import { type IREntity, type IRPhraseVariant } from '@sharpee/chord';
 import { exitBlockedKey, exitHiddenKey, exitMessageKey } from '@sharpee/stdlib';
-import { darkKey, type ExitKey, getOppositeDirection, isPassageKey, WorldModel } from '@sharpee/world-model';
+import { darkKey, exitLineKey, type ExitKey, WorldModel } from '@sharpee/world-model';
 import { exitKeyOfWord as exitKeyOf } from '../direction-words.js';
 
 import { CHORD_OCCURRENCE_PREFIX } from '../state-keys.js';
+import { waysOf, type Way } from '../build/exit-lines.js';
+import { filledText } from '../text-values.js';
 import type { RuntimeCore } from './core.js';
 
 export class DerivedSection {
@@ -45,26 +47,16 @@ export class DerivedSection {
     // ADR-378 D3: an exit that exists only while its condition holds. The
     // key answers "hidden now?", so it is the condition's negation; a
     // two-way exit's inferred reverse carries the same condition.
-    for (const irEntity of this.core.ir.entities) {
-      const worldId = irEntity.id;
-      for (const exit of irEntity.exits) {
-        const condition = exit.condition;
-        if (!condition) continue;
-        const key = exitKeyOf(exit.direction);
-        if (!key) continue;
-        const hidden = (w: WorldModel) => !this.core.evaluator.evalCondition(condition, { world: w, it: irEntity.id });
-        world.registerEvaluator(exitHiddenKey(worldId, key), (w) => hidden(w as WorldModel));
-        if (exit.oneWay || isPassageKey(key)) continue;
-        // Only an INFERRED reverse carries this condition: a far room that
-        // writes its own line back registers that line's own condition (or
-        // none), and this one must not overwrite it.
-        const reverse = getOppositeDirection(key);
-        const farId = exitRoomId(exit);
-        if (farId === undefined) continue;
-        const far = this.core.ir.entities.find((e) => e.id === farId);
-        if (far?.exits.some((e) => exitKeyOf(e.direction) === reverse)) continue;
-        world.registerEvaluator(exitHiddenKey(farId, reverse), (w) => hidden(w as WorldModel));
-      }
+    // A direction may have several lines (ADR-423 change 20): it is hidden
+    // while none of them holds, and a way back while none of the lines that
+    // make it does. The first that holds is the way.
+    for (const { room, key, ways } of waysOf(this.core.ir).values()) {
+      if (ways.every(({ exit }) => !exit.condition)) continue;
+      const holds = ({ exit, writer }: Way, w: WorldModel): boolean =>
+        !exit.condition || this.core.evaluator.evalCondition(exit.condition, { world: w, it: writer });
+      world.registerEvaluator(exitHiddenKey(room, key), (w) => !ways.some((way) => holds(way, w as WorldModel)));
+      const lines = this.core.host.exitLinesOf?.(room, key);
+      if (lines) world.registerEvaluator(exitLineKey(room, key), (w) => lines.find((line) => holds(line, w as WorldModel))?.info);
     }
 
     for (const irEntity of this.core.ir.entities) {
@@ -124,34 +116,35 @@ export class DerivedSection {
     const phrase = this.core.ir.phrases.locales[this.core.ir.phrases.defaultLocale]?.[key];
     if (!phrase) return '';
     const variants = phrase.variants;
-    if (variants.length <= 1) return variants[0]?.text ?? '';
+    const said = (variant: IRPhraseVariant): string => filledText(variant, this.core.evaluator, { world });
+    if (variants.length <= 1) return variants[0] ? said(variants[0]) : '';
 
     const stateKey = `${CHORD_OCCURRENCE_PREFIX}blocked.${key}`;
     switch (phrase.strategy) {
       case 'randomly':
-        return variants[this.core.evaluator.pickIndex(variants.length, world)].text;
+        return said(variants[this.core.evaluator.pickIndex(variants.length, world)]);
       case 'sticky': {
         const stored = world.getStateValue(stateKey);
-        if (typeof stored === 'number') return variants[stored]!.text;
+        if (typeof stored === 'number') return said(variants[stored]);
         const pick = this.core.evaluator.pickIndex(variants.length, world);
         world.setStateValue(stateKey, pick);
-        return variants[pick]!.text;
+        return said(variants[pick]);
       }
       case 'stopping': {
         const n = (world.getStateValue(stateKey) as number | undefined) ?? 0;
         world.setStateValue(stateKey, Math.min(n + 1, variants.length - 1));
-        return variants[Math.min(n, variants.length - 1)]!.text;
+        return said(variants[Math.min(n, variants.length - 1)]);
       }
       case 'first-time': {
         const n = (world.getStateValue(stateKey) as number | undefined) ?? 0;
         world.setStateValue(stateKey, n + 1);
-        return variants[n === 0 ? 0 : Math.min(1, variants.length - 1)]!.text;
+        return said(variants[n === 0 ? 0 : Math.min(1, variants.length - 1)]);
       }
       case 'cycling':
       default: {
         const n = (world.getStateValue(stateKey) as number | undefined) ?? 0;
         world.setStateValue(stateKey, n + 1);
-        return variants[n % variants.length]!.text;
+        return said(variants[n % variants.length]);
       }
     }
   }

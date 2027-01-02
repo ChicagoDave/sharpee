@@ -165,7 +165,7 @@ create a ledger
   A ledger.
 
   on the player examining
-    phrase ledger-says with pecks = the gull's pecks with cries = the gull's cries with shoves = the crate's shoves
+    phrase ledger-says with pecks = the gull's pecks and cries = the gull's cries and shoves = the crate's shoves
 
 create a crate
   a thing, singular, scenery, roped

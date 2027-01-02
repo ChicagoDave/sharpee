@@ -42,7 +42,9 @@ import { type CapabilityEffect, type CapabilityValidationResult, type Intercepto
 import { DecisionLedger } from '../decisions.js';
 import { EvalContext, Evaluator } from '../evaluator.js';
 import { worldIdOf } from '../identity.js';
-import { withLineBreaks } from '../text.js';
+import { textTemplate } from '../text-values.js';
+import type { ExitKey } from '@sharpee/world-model';
+import type { ExitLine } from '../build/exit-lines.js';
 import type { ConversationThreadsSection } from './conversation-threads.js';
 import type { DispatchVerbsSection } from './dispatch-verbs.js';
 import type { SettableSection } from './settable.js';
@@ -99,7 +101,7 @@ export function templateChoiceOf(phrase: IRPhrase, counter: { entityId: string; 
   return {
     // GH #572 (ADR-361 D5): a `nothing` variant is the explicit empty
     // variant on every path — never the word "nothing" printed to the player.
-    templates: phrase.variants.map((variant) => (variant.text === 'nothing' ? '' : withLineBreaks(variant.text))),
+    templates: phrase.variants.map((variant) => (variant.text === 'nothing' ? '' : textTemplate(variant))),
     selector: STRATEGY_SELECTOR[phrase.strategy ?? 'cycling'],
     entityId: counter.entityId,
     messageKey: counter.messageKey,
@@ -191,6 +193,8 @@ export function isPhraseKeyOf(phraseKey: string, messageId: string, ownerId: str
 
 /** Hooks the runtime needs from the story (implemented by ChordStory). */
 export interface RuntimeHost {
+  /** The lines of a direction a room has several exits in (ADR-423 change 20); undefined for any other. */
+  exitLinesOf?(roomId: string, key: ExitKey): readonly ExitLine[] | undefined;
   /**
    * Declare the story's ending; `undefined` when it had already ended
    * (first ending wins — ADR-347 D2d).

@@ -363,7 +363,13 @@ const PINNED = {
   // Re-pinned 2027-01-01 (ADR-423 changes 5, 6, 7a and 10): a clause's head is
   // the command as the player types it, `anyone` may act, and the role head is
   // gone. Breaking; the 4.5.0 pin re-recorded, as above.
-  ebnfSha256: '37cdc4d4db32a5e6fff9d755ba5f1427106710b9f39fd5aa629a9eb872cd1054',
+  // Re-pinned 2027-01-02 (ADR-423 changes 15, 17 and 18): a timer's stage says
+  // how long it lasts, a marker names a value, and two passed values are joined
+  // with `and`. Breaking; the 4.5.0 pin re-recorded, as above.
+  // Re-pinned 2027-01-02 (ADR-423 changes 19 to 22): a `position` block has no
+  // `otherwise`, several exits share a direction, a scenery list names regions,
+  // and a vehicle arrives. Breaking; the 4.5.0 pin re-recorded, as above.
+  ebnfSha256: 'f8c8b8811853ac8ff5b28b9a52d449f13a7ab0a9ba46bff988a8dc9e864c662c',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

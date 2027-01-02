@@ -53,7 +53,7 @@ const WELL_AND_BUCKET = `create the Well
   a room
   room name while the bucket is open:
     Top of Well, the bucket gaping
-  room name:
+  room name while the bucket is closed:
     Top of Well
 
   A well.
@@ -87,7 +87,7 @@ describe('compileLocationNames (ADR-349 D16 contracts 1 and 2)', () => {
     expect(arms![0].text).toBe('Top of Well, the bucket gaping');
     expect(arms![0].holds).toBeInstanceOf(Function);
     expect(arms![1].text).toBe('Top of Well');
-    expect(arms![1].holds).toBeUndefined();
+    expect(arms![1].holds).toBeInstanceOf(Function);
   });
 
   it('registers nothing for a story that declares no `room name`', () => {

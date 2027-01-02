@@ -17,7 +17,7 @@
 import { type ISemanticEvent, type EntityId, type RandomService } from '@sharpee/core';
 import type { ISound } from '@sharpee/if-domain';
 import type { Percept } from '@sharpee/if-services';
-import { IFEntity, WorldModel, TraitType, NpcTrait, HealthTrait, HealthBehavior, RoomTrait, type IExitInfo, type DirectionType } from '@sharpee/world-model';
+import { IFEntity, WorldModel, TraitType, NpcTrait, HealthTrait, HealthBehavior, RoomTrait, TraversalBehavior, type ExitKey, type DirectionType } from '@sharpee/world-model';
 import {
   type NpcBehavior,
   type NpcContext,
@@ -431,9 +431,10 @@ export class NpcService implements INpcService {
     const npcTrait = npc.get(TraitType.NPC) as NpcTrait;
     const exits: { direction: DirectionType; destination: EntityId }[] = [];
 
-    for (const [direction, exit] of Object.entries(roomTrait.exits)) {
-      const exitData = exit as IExitInfo;
-      if (exitData.destination) {
+    for (const direction of Object.keys(roomTrait.exits)) {
+      // The way that is there now: not a hidden one, and the one of several that holds.
+      const exitData = TraversalBehavior.exitOf(world, room, direction as ExitKey);
+      if (exitData?.destination) {
         // Inline canEnterRoom() — method doesn't survive loadJSON() deserialization
         const dest = exitData.destination;
         if (!npcTrait.canMove) continue;

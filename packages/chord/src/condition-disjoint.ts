@@ -136,8 +136,8 @@ function atomsDisjoint(a: IRCondition, b: IRCondition, axes: SingleValuedAxes): 
       a.object.kind === 'symbol' && b.object.kind === 'symbol' &&
       a.object.name !== b.object.name
     ) {
-      // A named group, or a machine, is in one state at a time.
-      if (a.subject.kind === 'state' || a.subject.kind === 'machine') return true;
+      // A named group, a machine or a timer is in one state at a time.
+      if (a.subject.kind === 'state' || a.subject.kind === 'machine' || a.subject.kind === 'timer') return true;
       const axis = axes.axisOf.get(a.object.name);
       if (axis !== undefined && axis === axes.axisOf.get(b.object.name)) return true;
     }

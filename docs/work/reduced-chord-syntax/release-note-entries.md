@@ -21,8 +21,28 @@ Each phase adds what an author will see. The language phase of the plan checks t
 - **Acts written with an underscore** (Phase 7). Write the act as the player types it: `switching on`, `looking under the settle`, `asking Ozzie for the key`. The compiler reports the old words as `parse.removed-act-underscore`.
 - **A head that names only the second thing** (Phase 7), such as `giving to Hale`. Name both: `giving the coin to Hale`. The compiler reports it as `analysis.removed-joining-head` and writes the line out for you.
 - **`anything as the <role>`** (Phase 7). For the one who acts, name nobody: `on taking`. For a tool, name both things: `on the player lighting anything with the fire pot`. The compiler reports it as `parse.removed-role-head`.
+- **A second `with` on a phrase** (Phase 9). Join the values with `and`: `phrase the-time with hours = hour and minutes = minute`. The compiler reports it as `parse.second-with`.
+- **`otherwise` in a `position` block** (Phase 10). Write its situation out as a `when` row: `when the bucket does not hold the water: the Well Bottom`. The compiler reports it as `parse.removed-position-otherwise`. When no row holds, the vehicle stays where it is.
 
 ## Changed
+
+- **A room may have several exits in one direction** (Phase 10), when each has its own `while`. The first that holds is the way, through its own door.
+  - An exit through a door takes a `while` too. It used to be read as part of the door's name.
+  - A character who looks for somebody does not yet use the second exit.
+- **Scenery may be in several regions** (Phase 10): `in the Riverside and the Rails and the Ferry`.
+- **`when <vehicle> arrives at <room>`** (Phase 10) runs once for each arrival, in the block of the vehicle or the room.
+- **`when <vehicle> moves` runs when a vehicle moves by itself or is driven** (Phase 10). It used to run only after a `move`. Look at any you have.
+- **A wandering person, and `a random adjacent room`, no longer use an exit whose `while` does not hold** (Phase 10).
+
+- **A stage of a timer says how long it lasts** (Phase 9): `ten-minutes for 5 turns`. Its text is printed on the first of them. A name with no `for` is one turn, as before.
+  - A timer is in its first stage as soon as it is started or restarted. It used to be in none until the next turn.
+  - A `phrase` line under a stage is an error. It used to be printed as words.
+- **A text can name a value** (Phase 9): `{minute}`, `{the purse's pence}`, and in a trait `{winds-needed}`. Nothing has to be passed. A description can name one too.
+  - A name in braces that no line passes, and no counter, field or phrase has, is an error. So is a line that does not pass what its phrase needs.
+  - `refuse <phrase> with ...` prints its values. It used to print nothing.
+- **Any of a thing's own texts may take a `while`** (Phase 9), its description too, with one for each situation. With two or more, each needs its `while`, and the first that holds is used.
+  - `room name` follows the same rule. Its last block used to stand without one.
+- **A field that no trait declares is an error** (Phase 9). It used to fail when the line ran.
 
 - **A thing answers your own verb in its own block** (Phase 7): `on the player icing` in the cold box's block. It needs no trait. The room answers a verb that names nothing.
 - **Acts are listed with commas and `or`** (Phase 7), and the things come after the last: `after the player showing or giving the waiting slip to Corvin`.

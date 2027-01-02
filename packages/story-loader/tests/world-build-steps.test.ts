@@ -98,7 +98,10 @@ describe('WORLD_BUILD_STEPS — the build order as data', () => {
     const wiring = copy.findIndex((s) => s.name === 'wiring');
     // Wire before anything exists: the wiring step's requirement is now behind it.
     [copy[entities], copy[wiring]] = [copy[wiring], copy[entities]];
-    expect(orderViolations(copy)).toEqual([{ name: 'wiring', requires: 'entities' }]);
+    expect(orderViolations(copy)).toEqual([
+      { name: 'wiring', requires: 'entities' },
+      { name: 'wiring', requires: 'clear-descriptions' },
+    ]);
     // Put them back and the fault clears.
     [copy[entities], copy[wiring]] = [copy[wiring], copy[entities]];
     expect(orderViolations(copy)).toEqual([]);

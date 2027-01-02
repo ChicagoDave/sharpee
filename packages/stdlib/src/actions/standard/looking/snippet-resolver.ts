@@ -33,6 +33,7 @@ import type {
 } from '@sharpee/if-domain';
 import { SNIPPET_MARKER_PATTERN, bracketsToPhrase, prosePhrase } from '@sharpee/if-domain';
 import { readBrackets, type BracketReadOptions } from '@sharpee/text-blocks';
+import { lookupDescriptionValue } from './description-registry.js';
 import { lookupSnippetGate } from './snippet-gate-registry.js';
 
 /**
@@ -207,7 +208,17 @@ export function resolveSnippetDescription(
 
     // A snippet text is author prose: its brackets are read as it is bound
     // (ADR-414 D1). The trait keeps the plain string (ADR-209).
-    const bound = (t: string): Phrase => (t === '' ? { kind: 'empty' } : prosePhrase(t, { brackets }));
+    // A value the text names (ADR-423 change 17) is printed where it stands.
+    const bound = (t: string): Phrase => {
+      if (t === '') return { kind: 'empty' };
+      if (!t.match(SNIPPET_MARKER_PATTERN)) return prosePhrase(t, { brackets });
+      return bracketsToPhrase(readBrackets(t, brackets), (run) => ({
+        kind: 'seq',
+        parts: run
+          .split(new RegExp(SNIPPET_MARKER_PATTERN.source))
+          .map<Phrase>((piece, i) => (i % 2 === 0 ? { kind: 'verbatim', text: piece } : lookupDescriptionValue(roomId, piece)?.() ?? { kind: 'empty' })),
+      }));
+    };
 
     // Single fixed text (string / SnippetText form): bound once, every render.
     if (norm.selector === undefined) {
@@ -249,6 +260,14 @@ export function resolveSnippetDescription(
         precedingProse += pieces[i];
       } else {
         const name = pieces[i];
+        // A value (ADR-423 change 17) is part of the sentence it stands in: it
+        // joins nothing, and the site after it reads it as a word.
+        const value = lookupDescriptionValue(roomId, name);
+        if (value !== undefined) {
+          parts.push(value());
+          precedingProse += 'x';
+          continue;
+        }
         let phrase = resolved.get(name);
         if (phrase === undefined) {
           phrase = resolveMarker(name);

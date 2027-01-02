@@ -95,7 +95,7 @@ create a bucket
 
   position
     when the bucket holds the water: the Top of the Well
-    otherwise: the Well Bottom
+    when the bucket does not hold the water: the Well Bottom
 
 create a bicycle
   a vehicle, singular
@@ -260,9 +260,9 @@ describe('the `position` block lowers to live guards (ADR-366 D5a)', () => {
     const { story, world, byName } = boot();
     const bucket = byName('bucket');
     const position = story.getVehiclePosition(bucket.id)!;
-    expect(position.rows).toHaveLength(1);
+    expect(position.rows).toHaveLength(2);
     expect(position.rows[0].stopId).toBe(byName('Top of the Well').id);
-    expect(position.otherwise).toBe(byName('Well Bottom').id);
+    expect(position.rows[1].stopId).toBe(byName('Well Bottom').id);
     expect(position.rows[0].guard(world)).toBe(false);
     world.moveEntity(byName('water').id, bucket.id);
     expect(position.rows[0].guard(world)).toBe(true);

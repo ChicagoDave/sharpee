@@ -48,7 +48,7 @@ create a bucket
 
   position
     when the bucket holds the water: the Top of the Well
-    otherwise: the Well Bottom
+    when the bucket does not hold the water: the Well Bottom
 
 ## The tram: a controlled line out and back, and a one-way funicular.
 

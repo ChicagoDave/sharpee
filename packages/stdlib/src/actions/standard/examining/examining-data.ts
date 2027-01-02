@@ -13,6 +13,7 @@ import { OpenableBehavior, SwitchableBehavior, LockableBehavior, WearableBehavio
 import { captureEntitySnapshot, captureEntitySnapshots } from '../../base/snapshot-utils.js';
 import { ExaminedEventData } from './examining-events.js';
 import { nounPhraseFor } from '../../../utils/index.js';
+import { descriptionIdOf } from '../looking/description-registry.js';
 
 /**
  * Build examining action success data
@@ -55,7 +56,7 @@ export const buildExaminingData: ActionDataBuilder<Record<string, unknown>> = (
     // Description is universal — the player carries an IdentityTrait description
     // via the `noun.description` computed getter, same as any other entity.
     // ADR-107 id mode: a `descriptionId` counts as a description.
-    eventData.hasDescription = !!noun.description || !!noun.getTrait(IdentityTrait)?.descriptionId;
+    eventData.hasDescription = !!noun.description || descriptionIdOf(noun) !== undefined;
     return eventData; // No trait checking for self-examination
   }
 
@@ -92,7 +93,7 @@ export const buildExaminingData: ActionDataBuilder<Record<string, unknown>> = (
     const identityTrait = noun.getTrait(IdentityTrait);
     if (identityTrait) {
       eventData.hasBrief = !!identityTrait.brief;
-      if (identityTrait.descriptionId) eventData.hasDescription = true;
+      if (descriptionIdOf(noun) !== undefined) eventData.hasDescription = true;
       // GH #364: a snippet-bearing description travels with its map so the
       // engine's examined handler splices it, as looking carries roomSnippets.
       if (identityTrait.snippets) eventData.snippets = identityTrait.snippets;
@@ -265,8 +266,9 @@ export function buildExaminingMessageParams(
   if (noun && eventData.hasDescription) {
     const identity = noun.getTrait(IdentityTrait);
     const stateText = noun.description;
-    if (identity?.descriptionId && (!stateText || stateText === identity.description)) {
-      params.descriptionId = identity.descriptionId;
+    const descriptionId = descriptionIdOf(noun);
+    if (descriptionId !== undefined && (!stateText || stateText === identity?.description)) {
+      params.descriptionId = descriptionId;
     }
   }
 

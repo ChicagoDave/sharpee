@@ -98,7 +98,7 @@ create a bucket
 
   position
     when the bucket holds the water: the Top of the Well
-    otherwise: the Well Bottom
+    when the bucket does not hold the water: the Well Bottom
 
 create the Cable Trench
   a room, dark

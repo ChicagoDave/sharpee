@@ -24,7 +24,7 @@
  *
  * Public interface: REWRITES, FORMS, END_WORDS, isLeftOut, kindOf,
  * withoutPositions, compileRecord, differences, rewriteEndLines,
- * rewriteFences, rewriteInline, rewriteTraitStates, rewriteSurfacesAt,
+ * rewriteFences, rewriteInline, rewriteTraitStates, rewriteSecondWith, rewriteSurfacesAt,
  * countForms.
  *
  * Invariants:
@@ -682,6 +682,24 @@ function rewriteInlineTraitStates(text) {
   return done;
 }
 
+// ---- two passed values are joined with `and` (change 17)
+
+/**
+ * Change every `with` after the first on a `phrase` line to `and`.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteSecondWith(text) {
+  let changed = 0;
+  const out = text.split('\n').map((line) => {
+    if (!/^[\s'"`]*phrase [\w-]+ with [\w -]+ = /.test(line)) return line;
+    const first = line.indexOf(' with ') + ' with '.length;
+    const rest = line.slice(first).replace(/ with (?=[\w -]+ = )/g, () => { changed++; return ' and '; });
+    return line.slice(0, first) + rest;
+  });
+  return { text: out.join('\n'), changed, left: [] };
+}
+
 // ---- a surface takes `on` (change 39)
 
 /**
@@ -769,6 +787,11 @@ export const REWRITES = {
     chord: rewriteDefaultResponses,
     guide: (text) => rewriteFences(text, rewriteDefaultResponses),
     inline: rewriteInlineDefaultResponses,
+  },
+  'second-with': {
+    chord: rewriteSecondWith,
+    guide: (text) => rewriteFences(text, rewriteSecondWith),
+    inline: rewriteSecondWith,
   },
 };
 

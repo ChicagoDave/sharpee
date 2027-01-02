@@ -1,0 +1,598 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Black water, and not a light on it."
+        ]
+      },
+      "id": "trmopen1",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "12 pence left."
+        ]
+      },
+      "command": "count purse",
+      "id": "trmcount",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A full purse."
+        ]
+      },
+      "command": "examine purse",
+      "id": "trmpurs1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "11 pence left."
+        ]
+      },
+      "command": "touch purse",
+      "id": "trmtuch1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The purse is just a purse."
+        ]
+      },
+      "command": "examine purse",
+      "id": "trmpurs2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "10 pence left."
+        ]
+      },
+      "command": "touch purse",
+      "id": "trmtuch2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A thin purse, with ten pence in it."
+        ]
+      },
+      "command": "examine purse",
+      "id": "trmpurs3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Something rings in the dark."
+        ],
+        "states": [
+          "final-call has started"
+        ]
+      },
+      "command": "push bell",
+      "id": "trmbell1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody is in a hurry."
+        ]
+      },
+      "command": "smell bell",
+      "id": "trmsmel1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Time passes"
+        ]
+      },
+      "command": "wait",
+      "id": "trmwait1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Time passes"
+        ]
+      },
+      "command": "wait",
+      "id": "trmwait2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Ten minutes,\" says the loudspeaker."
+        ]
+      },
+      "command": "wait",
+      "id": "trmten01",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Feet on the boards."
+        ]
+      },
+      "command": "smell bell",
+      "id": "trmsmel2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Last call for the ferry."
+        ]
+      },
+      "command": "wait",
+      "id": "trmlast1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Running feet.",
+          "The ferry pulls away."
+        ],
+        "states": [
+          "final-call has expired"
+        ]
+      },
+      "command": "smell bell",
+      "id": "trmsmel3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You switch on the harbour lamp."
+        ]
+      },
+      "command": "turn on lamp",
+      "id": "trmlamp1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The boats have shadows now. By the harbour clock it is 40 past.",
+          "There is light enough to count 10 pence."
+        ]
+      },
+      "command": "look",
+      "id": "trmlook1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The bell swings, and the light swings with it."
+        ]
+      },
+      "command": "push bell",
+      "id": "trmbell2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It wants 7 turns of the key, and has had two."
+        ]
+      },
+      "command": "turn clock",
+      "id": "trmturn1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is 40 minutes past 3."
+        ]
+      },
+      "command": "touch clock",
+      "id": "trmtime1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "belongs to"
+        ],
+        "states": [
+          "station clock.location = near-bank"
+        ]
+      },
+      "command": "take clock",
+      "id": "trmtake1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You touch the harbour bell."
+        ]
+      },
+      "command": "touch bell",
+      "id": "trmchim1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It hums under your hand."
+        ]
+      },
+      "command": "turn bell",
+      "id": "trmhum01",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It hums under your hand."
+        ]
+      },
+      "command": "turn bell",
+      "id": "trmhum02",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The harbour bell strikes."
+        ]
+      },
+      "command": "turn bell",
+      "id": "trmhum03",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is still ringing."
+        ]
+      },
+      "command": "turn bell",
+      "id": "trmstrk1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It hums under your hand."
+        ]
+      },
+      "command": "turn bell",
+      "id": "trmhum04",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Rails, going nowhere just now."
+        ],
+        "states": [
+          "works tram.location = yard"
+        ]
+      },
+      "command": "north",
+      "id": "trmyard1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Low cloud, and a smell of rain."
+        ]
+      },
+      "command": "examine sky",
+      "id": "trmsky01",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Time passes"
+        ],
+        "states": [
+          "points is unset",
+          "works tram.location = yard"
+        ]
+      },
+      "command": "wait",
+      "id": "trmwait3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The points clank over."
+        ],
+        "states": [
+          "works tram.location = gate"
+        ]
+      },
+      "command": "pull lever",
+      "id": "trmlevr1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Rails, going nowhere just now."
+        ],
+        "states": [
+          "works tram.location = gate"
+        ]
+      },
+      "command": "look",
+      "id": "trmlook2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The points clank over."
+        ],
+        "states": [
+          "works tram.location = yard"
+        ]
+      },
+      "command": "pull lever",
+      "id": "trmlevr2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The points clank over."
+        ],
+        "states": [
+          "points is unset",
+          "works tram.location = yard"
+        ]
+      },
+      "command": "pull lever",
+      "id": "trmlevr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The number nine hums.",
+          "The number nine halts at the posts, its windows bright."
+        ],
+        "states": [
+          "number nine.location = gate"
+        ]
+      },
+      "command": "touch nine",
+      "id": "trmnine1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Time passes"
+        ],
+        "notContains": [
+          "halts at the posts"
+        ]
+      },
+      "command": "wait",
+      "id": "trmnine2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Time passes"
+        ],
+        "notContains": [
+          "halts at the posts"
+        ]
+      },
+      "command": "wait",
+      "id": "trmnine3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Two stone posts."
+        ]
+      },
+      "command": "north",
+      "id": "trmgate1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Rails"
+        ]
+      },
+      "command": "south",
+      "id": "trmsout1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The boats have shadows now."
+        ]
+      },
+      "command": "south",
+      "id": "trmsout2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A flat deck and a rail."
+        ]
+      },
+      "command": "in",
+      "id": "trmferr1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Low cloud, and a smell of rain."
+        ]
+      },
+      "command": "examine sky",
+      "id": "trmsky02",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The boats have shadows now."
+        ]
+      },
+      "command": "out",
+      "id": "trmout01",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A flat deck and a rail."
+        ]
+      },
+      "command": "in",
+      "id": "trmferr2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The ferry grinds over to the far bank."
+        ]
+      },
+      "command": "pull rope",
+      "id": "trmrope1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The iron gate is closed."
+        ]
+      },
+      "command": "out",
+      "id": "trmout02",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You open the iron gate."
+        ]
+      },
+      "command": "open gate",
+      "id": "trmopen2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Reeds, and a landing stage."
+        ]
+      },
+      "command": "out",
+      "id": "trmout03",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Low cloud, and a smell of rain."
+        ]
+      },
+      "command": "examine sky",
+      "id": "trmsky03",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A flat deck and a rail."
+        ]
+      },
+      "command": "in",
+      "id": "trmferr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The rope slips."
+        ]
+      },
+      "command": "pull rope",
+      "id": "trmrope2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There are no obvious exits."
+        ]
+      },
+      "command": "out",
+      "id": "trmout04",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Previous turn undone."
+        ]
+      },
+      "command": "undo",
+      "id": "trmundo1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Previous turn undone."
+        ],
+        "states": [
+          "ferry rope is hauled"
+        ]
+      },
+      "command": "undo",
+      "id": "trmundo2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Reeds, and a landing stage."
+        ]
+      },
+      "command": "out",
+      "id": "trmout05",
+      "type": "turn"
+    }
+  ],
+  "id": "trmmain1"
+}

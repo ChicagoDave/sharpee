@@ -168,21 +168,24 @@ export function timerKey(qualified: string): string {
 }
 
 /**
- * A timer's position. `idle` = not started (or reset); `running` steps one
- * named turn per turn; `stopped` holds; `expired` is over. `turn` is the
- * named turn the timer is on, by the name the author wrote — `null` while
- * started and not yet stepped — so a turn inserted ahead of it in the
+ * A timer's position. `idle` = not started (or reset); `running` counts
+ * one turn per turn; `stopped` holds; `expired` is over. `turn` is the
+ * stage the timer is on, by the name the author wrote — `null` while
+ * started and not yet counted, which reads as its first stage (ADR-423
+ * change 15) — so a turn inserted ahead of it in the
  * definition moves nothing (ADR-388 D3). `startedTurn` keeps a timer
  * started on turn T from stepping before T+1.
  */
 export interface TimerRecord {
   phase: 'idle' | 'running' | 'stopped' | 'expired';
   turn: string | null;
+  /** Turns spent in the stage so far, the one it began on included; 0 before the first. */
+  spent: number;
   startedTurn: number;
 }
 
 /** A timer never started, or reset: what an absent record reads as. */
-export const IDLE_TIMER_RECORD: Readonly<TimerRecord> = { phase: 'idle', turn: null, startedTurn: -1 };
+export const IDLE_TIMER_RECORD: Readonly<TimerRecord> = { phase: 'idle', turn: null, spent: 0, startedTurn: -1 };
 
 /**
  * A region's landing (ADR-325 D5): `chord.landing.<region-ir-id>`. Absent

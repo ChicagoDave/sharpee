@@ -407,8 +407,8 @@ export interface IRVehicle {
   aboard?: string[];
   /** The boarding room (entity id), D7. */
   boardedThrough?: string;
-  /** A `drive: state` line's `position` block: rows top to bottom, then the fallback stop. */
-  position?: { rows: IRPositionRow[]; otherwise: string };
+  /** A `drive: state` line's `position` block: rows top to bottom; with none holding, the vehicle stays where it is. */
+  position?: { rows: IRPositionRow[] };
   /** An open vehicle's `stride: <n> unit[s]` (ADR-376 D3): units per step. */
   stride?: number;
   /** An open vehicle's `sight: <n>` (ADR-376 D6): how far one sees from it, in expanse units. */
@@ -1579,8 +1579,29 @@ export interface IRPhraseVariant {
    * built-in hard line break; prose paragraphs arrive as `\n\n` in `text`.
    */
   markers: string[];
+  /** The markers that name a value (ADR-423 change 17), in order. Absent when the text names none. */
+  values?: IRTextValue[];
   /** The span of this text where it is written. Present whenever the phrase has `written`, and on every text of an override. */
   span?: Span;
+}
+
+/**
+ * A value a text names where it stands (ADR-423 change 17): `{minute}`,
+ * `{the purse's pence}`, `{number:hours words}`. `text` keeps what the author
+ * wrote; whoever registers the text writes `param` in the marker's place and
+ * binds the value to it.
+ */
+export interface IRTextValue {
+  /** What stands between the braces. */
+  marker: string;
+  /** The name the value is bound under, one of its own in the whole story. */
+  param: string;
+  /** The value to read, or the name of one a `with` passes. */
+  source: { kind: 'value'; value: IRValue } | { kind: 'passed'; name: string };
+  /** How a number is written. Absent when the marker has no `number:`. */
+  format?: 'digits' | 'words' | 'ordinal';
+  /** True when the marker begins with a capital, `{The rider's stop}`. */
+  capitalize?: boolean;
 }
 
 /**
@@ -1876,13 +1897,19 @@ export interface IRTimerDef {
   qualified: string;
   /** The owning entity's IR id, or null for the story. */
   owner: string | null;
-  /** Named turns in order; `expired` follows the last and is never listed. */
-  states: string[];
+  /** The stages in order, each with the turns it lasts (1 or more); `expired` follows the last and is never listed. */
+  stages: IRTimerStage[];
   /** `meanwhile[, one chance in n]` body — each turn the timer is running. */
   meanwhile: { chance: number | null; body: IRStatement[] } | null;
   /** `interrupted one chance in n` — per-turn chance of expiring early. */
   interrupted: number | null;
   span: Span;
+}
+
+/** One stage of a timer and how many turns it lasts (ADR-423 change 15). */
+export interface IRTimerStage {
+  name: string;
+  turns: number;
 }
 
 /**
@@ -1931,6 +1958,8 @@ export interface IRTimerClause {
 export interface IRMoveClause {
   /** The mover — an entity reference or the player. */
   mover: IRValue;
+  /** `arrives at <room>` (ADR-423 change 22): the room's id, and the mover is a vehicle. Absent for `moves`. */
+  place?: string;
   condition: IRCondition | null;
   body: IRStatement[];
   span: Span;

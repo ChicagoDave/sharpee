@@ -285,4 +285,5 @@ export const RUNTIME_BIND_STEPS: readonly RuntimeBindStep[] = [
   // registered on the same seam so they beat the platform default but lose
   // to per-entity/on-clause message ids.
   { name: 'message-override-evaluators', requires: [], run: (r, w) => r.binding.registerMessageOverrideEvaluators(w) },
+  { name: 'platform-said-values', requires: [], run: (r, w) => r.binding.registerPlatformSaidValues(w) },
 ];
