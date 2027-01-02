@@ -44,6 +44,7 @@ import {
   type ConeWrite,
   type Fact,
 } from './claims-cone-rules.js';
+import { NEUTRAL } from './feelings.js';
 import type { IRCondition, IREntity, IRStateGroup, StoryIR } from './ir.js';
 import type { Span } from './span.js';
 
@@ -572,8 +573,14 @@ function conditionReads(condition: IRCondition, owner: string | null, world: Con
       return [...WILDCARD_READS];
     case 'compare':
       return [...valueReads(condition.left, { owner }, world.ir), ...valueReads(condition.right, { owner }, world.ir)];
-    case 'feels':
-      return [...resolveValue(condition.subject, { owner }), ...(condition.target.kind === 'thing' ? resolveValue(condition.target.value, { owner }) : [])].map((id) => `flag:${id}`);
+    case 'feels': {
+      const people = resolveValue(condition.subject, { owner });
+      const about = condition.target.kind === 'thing' ? resolveValue(condition.target.value, { owner }) : [];
+      return [
+        ...[...people, ...about].map((id) => `flag:${id}`),
+        ...people.flatMap((id) => givenFeelingReads(id, condition.feeling, world, depth)),
+      ];
+    }
     case 'knows-topic':
       return resolveValue(condition.subject, { owner }).map((id) => `flag:${id}`);
     case 'predicate':
@@ -581,6 +588,24 @@ function conditionReads(condition: IRCondition, owner: string | null, world: Con
     default:
       return [];
   }
+}
+
+/**
+ * What a feeling depends on besides the person: the condition of a line with a
+ * `while`, and an influence that gives it, with where the two people are
+ * (ADR-423 D12). Neutral asks about every feeling.
+ */
+function givenFeelingReads(person: string, feeling: string, world: ConeWorld, depth: number): Fact[] {
+  const isAsked = (one: { feeling: string }): boolean => feeling === NEUTRAL || one.feeling === feeling;
+  return world.ir.entities.flatMap((entity) => {
+    const own = entity.id === person || person === ANY || person === 'player'
+      ? (entity.character?.feels ?? []).filter(isAsked).flatMap((one) => (one.while ? conditionReads(one.while, entity.id, world, depth + 1) : []))
+      : [];
+    const given = (entity.character?.influences ?? []).filter((influence) => influence.feelings?.some(isAsked)).flatMap((influence) => [
+      `place:${entity.id}`, `place:${person}`, ...(influence.while ? conditionReads(influence.while, entity.id, world, depth + 1) : []),
+    ]);
+    return [...own, ...given];
+  });
 }
 
 function predicateConditionReads(condition: Extract<IRCondition, { kind: 'predicate' }>, owner: string | null, world: ConeWorld): Fact[] {

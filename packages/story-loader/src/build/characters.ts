@@ -25,17 +25,18 @@
  * - ADR-215 Q4 — `passive` is built in.
  * - GH #353 — the same-tick arrival reaction.
  */
-import type { IROnClause } from '@sharpee/chord';
+import type { IRFeelsEntry, IROnClause } from '@sharpee/chord';
 import {
   applyCompiledCharacter,
   createTraitMemoryAccess,
+  feelingTargetOf,
   loudnessOf,
   temperamentDefsFrom,
   CharacterPhaseRegistry,
   registerCharacterScenes,
   type CompiledStoryOracle,
 } from '@sharpee/character';
-import { NpcTrait, TraitType, type WorldModel } from '@sharpee/world-model';
+import { type FeelingStrength, type FeelingWord, type IFEntity, NpcTrait, TraitType, type WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { requireEntity } from '../identity.js';
 import { classifiesAs } from '../kind-classification.js';
@@ -65,6 +66,44 @@ function arrivalNarratedTopicsOf(onClauses: readonly IROnClause[]): ReadonlySet<
   return topics;
 }
 
+/** Let a person take turns, when no NPC behavior adjective already does. */
+function takesTurns(person: IFEntity): void {
+  if (!person.has(TraitType.NPC)) person.add(new NpcTrait({ behaviorId: 'passive', canMove: false }));
+}
+
+/**
+ * Give the world the feelings a person has only while a condition holds
+ * (ADR-423 D12). Each is worked out when something asks for it.
+ * @throws LoadError in play when a feeling waits on itself, which the compiler refuses
+ */
+function registerConditionalFeelings(
+  story: BuildContext,
+  world: WorldModel,
+  feels: readonly IRFeelsEntry[],
+  { irId, worldId, toWorldId }: { irId: string; worldId: string; toWorldId: (irId: string) => string },
+): void {
+  const conditional = feels.flatMap((entry) => {
+    const { while: condition } = entry;
+    if (!condition) return [];
+    let isAsking = false;
+    return [{
+      target: feelingTargetOf(entry.target, toWorldId),
+      feeling: entry.feeling as FeelingWord,
+      strength: (entry.strength ?? 'plain') as FeelingStrength,
+      holds: (): boolean => {
+        if (isAsking) throw new LoadError('Whether somebody has this feeling waits on the same feeling.', entry.span);
+        isAsking = true;
+        try {
+          return story.evaluator.evalCondition(condition, { world, it: irId });
+        } finally {
+          isAsking = false;
+        }
+      },
+    }];
+  });
+  if (conditional.length > 0) world.registerConditionalFeelings(worldId, conditional);
+}
+
 /**
  * Apply every `IREntity.character` block through the one seam
  * (`applyCompiledCharacter`, ADR-310 Phase 3): the loader supplies the
@@ -78,7 +117,11 @@ function arrivalNarratedTopicsOf(onClauses: readonly IROnClause[]): ReadonlySet<
  * @throws LoadError when conversation blocks sit on an unmodeled entity
  */
 export function applyCharacterBlocks(story: BuildContext, world: WorldModel): void {
+  if (story.runtime.seeing.hasWatchers()) world.registerActRecords();
   for (const irEntity of story.ir.entities) {
+    // ADR-423 D12: whoever answers what they see takes turns, and so has a
+    // perception queue. That alone gives them no inner life.
+    if (irEntity.onClauses.some((clause) => clause.seen)) takesTurns(requireEntity(world, irEntity.id, irEntity));
     if (irEntity.character === undefined) continue;
     const entity = requireEntity(world, irEntity.id, irEntity);
     const worldId = entity.id;
@@ -86,18 +129,18 @@ export function applyCharacterBlocks(story: BuildContext, world: WorldModel): vo
     // The PC used to be kept out of the NPC service by construction; the
     // service now skips whoever holds the role at fire time, which is what
     // lets a former PC's clauses wake when the role moves off them.
-    if (!entity.has(TraitType.NPC)) {
-      entity.add(new NpcTrait({ behaviorId: 'passive', canMove: false }));
-    }
+    takesTurns(entity);
+    const toWorldId = (irId: string): string => requireEntity(world, irId, irEntity).id;
     const applied = applyCompiledCharacter(entity, irEntity.character, {
       ...(story.ir.customMoods?.length ? { customMoods: story.ir.customMoods } : {}),
       ...(story.ir.customPersonalities?.length ? { customPersonalities: story.ir.customPersonalities } : {}),
-      resolveEntityId: (irId) => requireEntity(world, irId, irEntity).id,
+      resolveEntityId: toWorldId,
       // ADR-329 D10: the one rule `performAct` (runtime.ts) applies to the
       // acting statement — a story action is `chord.action.<name>`, a
       // standard one `if.action.<name>` — stated here for the goal step.
       resolveActionId: (name) => (story.ir.actions.some((a) => a.name === name) ? `chord.action.${name}` : `if.action.${name}`),
     });
+    registerConditionalFeelings(story, world, irEntity.character.feels, { irId: irEntity.id, worldId, toWorldId });
     story.appliedCharacters.push({
       worldId,
       applied,

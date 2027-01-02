@@ -27,7 +27,7 @@ import type {
   TemperamentDef,
 } from '@sharpee/world-model';
 import { MOOD_AXES, applyMoodModifier, eventFeelingTarget } from '@sharpee/world-model';
-import type { IRCharacter, IRGoalStep, IRMoodDef, IRWordDef, IRScopeRef, IRTemperamentDef } from '@sharpee/chord';
+import type { IRCharacter, IRFeelsEntry, IRGoalStep, IRMoodDef, IRWordDef, IRScopeRef, IRTemperamentDef } from '@sharpee/chord';
 import { conditionRequiresSelfBreaking } from '@sharpee/chord';
 import { CharacterBuilder } from './character-builder.js';
 import { applyCharacter, AppliedCharacter } from './apply.js';
@@ -186,6 +186,16 @@ function mapStepAct(step: IRGoalStep, resolve: ResolveEntityId, resolveAction: R
 }
 
 /**
+ * The key a compiled feeling's target is kept under.
+ *
+ * @param target - A person or a thing by its IR id, or an event by its topic
+ * @param resolve - IR id to world id
+ */
+export function feelingTargetOf(target: IRFeelsEntry['target'], resolve: (irId: string) => string): string {
+  return target.kind === 'event' ? eventFeelingTarget(target.topic) : resolve(target.id);
+}
+
+/**
  * Apply compiled-story character data to an entity: builds the
  * CharacterModelTrait via the normalized builder and attaches it,
  * returning the same shape applyCharacter returns (trait, service
@@ -213,10 +223,10 @@ export function applyCompiledCharacter(
   }
   if (data.mood !== undefined) builder.mood(data.mood);
   for (const f of data.feels) {
-    // Neutral is no feeling at all, so there is nothing to record.
-    if (f.feeling === 'neutral') continue;
-    const target = f.target.kind === 'event' ? eventFeelingTarget(f.target.topic) : resolve(f.target.id);
-    builder.feelsToward(target, f.feeling as FeelingWord, f.strength as FeelingStrength | undefined);
+    // Neutral is no feeling at all, so there is nothing to record. One with
+    // a `while` is never recorded: the loader gives the world its condition.
+    if (f.feeling === 'neutral' || f.while !== undefined) continue;
+    builder.feelsToward(feelingTargetOf(f.target, resolve), f.feeling as FeelingWord, f.strength as FeelingStrength | undefined);
   }
   for (const k of data.knows) {
     builder.knows(k.topic, {
@@ -294,6 +304,9 @@ export function applyCompiledCharacter(
     if (inf.resisted !== undefined) ib.resisted(inf.resisted);
     if (inf.expired !== undefined) ib.expired(inf.expired);
     if (inf.while !== undefined) ib.onlyWhile(inf.while);
+    for (const f of inf.feelings ?? []) {
+      ib.makesThemFeel(feelingTargetOf(f.target, resolve), f.feeling as FeelingWord, f.strength as FeelingStrength | undefined);
+    }
     ib.done();
   }
   for (const r of data.resists) {

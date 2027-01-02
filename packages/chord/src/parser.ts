@@ -227,6 +227,8 @@ interface SpokenHead {
   valueTail: string | null;
   acts: Array<{ text: string; span: Span }>;
   things: HeadWord[];
+  /** The head opens with `seeing`: the acts are the ones seen (ADR-423 D12). */
+  isSeeing: boolean;
 }
 
 /** The headings of `default responses`, as the cases they become. */
@@ -3992,12 +3994,13 @@ class Parser {
   private parseFeelingLine(c: Cursor, line: Line): FeelingDecl | null {
     c.matchWord('is');
     const { feeling, strength } = this.parseFeeling(c, 'says');
-    const target = this.parseFeelingTarget(c, feeling, () => false);
+    const target = this.parseFeelingTarget(c, feeling, (t) => t.kind === 'word' && t.text === 'while');
     if (!target) return null;
+    const whileCondition = c.matchWord('while') ? this.parseCondition(c, line) : null;
     if (!c.atEnd()) {
       this.diagnostics.error('parse.feeling-trailing', `Unexpected words at the end of this feeling: \`${restText(c)}\`. Write each feeling on a line of its own.`, c.restSpan());
     }
-    return { feeling, strength, target, span: lineSpan(line) };
+    return { feeling, strength, target, ...(whileCondition ? { whileCondition } : {}), span: lineSpan(line) };
   }
 
   /** The feeling statement after `make <person>` (ADR-423 change 31): one begins, or `stop` ends one. */
@@ -4699,6 +4702,24 @@ class Parser {
         decl.effects.push({ kind: 'clouds-focus', span: lineSpan(line) });
         continue;
       }
+      if (word === 'makes' && lc.isWord('them', 1)) {
+        // ADR-423 D12: `makes them dislike Hale`.
+        lc.next();
+        lc.next();
+        if (!feelingAhead(lc, 'make')) {
+          this.diagnostics.error('parse.influence-feeling', `Expected a feeling after \`makes them\`: \`makes them dislike Hale\`, \`makes them very wary of Hale\`. The verbs are ${feelingVerbs('make').join(', ')}.`, lc.restSpan());
+          continue;
+        }
+        const { feeling, strength } = this.parseFeeling(lc, 'make');
+        const target = this.parseFeelingTarget(lc, feeling, (t) => t.kind === 'word' && (t.text === 'while' || t.text === 'when'));
+        if (!target) continue;
+        if (!lc.atEnd()) {
+          this.diagnostics.error('parse.influence-feeling-trailing', `Unexpected words at the end of this feeling: \`${restText(lc)}\`. An influence says when it holds on its own line: \`influence ${decl.name}, passive, room while <condition>\`.`, lc.restSpan());
+          continue;
+        }
+        decl.effects.push({ kind: 'makes-feeling', feeling: { feeling, strength, target, span: lineSpan(line) }, span: lineSpan(line) });
+        continue;
+      }
       if (word === 'makes') {
         lc.next();
         const axis = lc.next();
@@ -4727,7 +4748,7 @@ class Parser {
       }
       this.diagnostics.error(
         'parse.influence-line',
-        `Unrecognized influence line: \`${line.raw.trim()}\` — expected \`clouds focus\`, \`makes <axis> <word>\`, or \`phrase <key> on witnessed|resisted|expired\`.`,
+        `Unrecognized influence line: \`${line.raw.trim()}\` — expected \`clouds focus\`, \`makes <axis> <word>\`, \`makes them <feeling> <target>\`, or \`phrase <key> on witnessed|resisted|expired\`.`,
         lineSpan(line),
       );
     }
@@ -8378,6 +8399,7 @@ class Parser {
     /** The words after the act that name things (ADR-423 change 5). */
     let things: HeadWord[] = [];
     let heardLine: OnClause['heardLine'] = null;
+    let isSeeing = false;
     let condition: ConditionNode | null = null;
     let once = false;
     let ordering: OnClause['ordering'] = null;
@@ -8394,7 +8416,7 @@ class Parser {
     } else {
       const spoken = this.readSpokenHead(c, headLine, clauseKind);
       if (spoken) {
-        ({ actor, binding, valueTail } = spoken);
+        ({ actor, binding, valueTail, isSeeing } = spoken);
         actionWord = spoken.acts[0].text;
         actionSpan = spoken.acts[0].span;
         moreGerunds.push(...spoken.acts.slice(1));
@@ -8494,7 +8516,9 @@ class Parser {
     return gerunds.map((g) => ({
       kind: 'on-clause' as const,
       clauseKind,
-      action: g.text,
+      // ADR-423 D12: what an `after seeing` clause is about is the act seen.
+      action: isSeeing ? 'seeing' : g.text,
+      ...(isSeeing ? { seenAct: g.text } : {}),
       actionSpan: g.span,
       actor,
       binding,
@@ -8564,8 +8588,10 @@ class Parser {
     if (tokens.some((token, at) => TAILED_EVENT_VERBS.has(token.text) && at < 3)) return null;
     for (let n = 0; n < tokens.length; n++) c.next();
 
-    const empty = { actor: null, binding: 'object' as const, valueTail: null, things: [] };
-    const head = readClauseHead(tokens);
+    // ADR-423 D12: `seeing` opens the head, and the act seen follows it.
+    const isSeeing = tokens[0]?.text === 'seeing';
+    const empty = { actor: null, binding: 'object' as const, valueTail: null, things: [], isSeeing };
+    const head = readClauseHead(isSeeing ? tokens.slice(1) : tokens);
     if (!head || head.acts[0].length === 0) {
       this.diagnostics.error('parse.on-head', `Expected \`${clauseKind} <who acts> <action>\` — e.g. \`${clauseKind} the player taking\`.`, c.restSpan());
       return { ...empty, acts: [{ text: '', span: lineSpan(headLine) }] };
@@ -8603,7 +8629,7 @@ class Parser {
       things = [];
     }
     let actor: ValueExpr | null = head.actor.length > 0 ? this.headActorExpr(head.actor) : null;
-    let binding: OnClause['binding'] = actor ? 'object' : 'self';
+    let binding: OnClause['binding'] = actor || isSeeing ? 'object' : 'self';
     if (things.length === 1 && things[0].text === 'it') {
       // The removed spelling: `on taking it`.
       const spelled = `${clauseKind} ${tokens.map((token) => token.text).join(' ')}`;
@@ -8622,7 +8648,7 @@ class Parser {
       this.diagnostics.error('parse.head-value-tail', `Expected a value after \`to\` — e.g. \`${clauseKind} the player setting to high\`.`, things[things.length - 1].span);
       things = [];
     }
-    return { actor, binding, valueTail, acts, things };
+    return { actor, binding, valueTail, acts, things, isSeeing };
   }
 
 

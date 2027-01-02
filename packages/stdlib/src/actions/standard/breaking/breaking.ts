@@ -86,6 +86,6 @@ export function runBreakingLifecycle(context: ActionContext, broken: IFEntity): 
     } satisfies BrokenEventData)
   ];
   runPostReport(context, state, events, 'if.event.broken');
-  noteConsequence(context, { descriptor: breakingLifecycle, events: [...events] });
+  noteConsequence(context, { descriptor: breakingLifecycle, thingId: broken.id, events: [...events] });
   return events;
 }

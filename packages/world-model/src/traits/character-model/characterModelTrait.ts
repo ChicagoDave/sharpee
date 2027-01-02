@@ -63,6 +63,7 @@ import {
   PerceptionFilterConfig,
   PerceivedEvent,
 } from './character-vocabulary.js';
+import type { FeelingReader } from '../../world/FeelingBehavior.js';
 import { ConversationMemory, ConversationThreadState } from './conversation-scene.js';
 
 /**
@@ -235,7 +236,7 @@ function isSameSource(a: PendingLineSource, b: PendingLineSource): boolean {
     case 'goal':
       return b.kind === 'goal' && b.goalId === a.goalId;
     case 'reaction':
-      return b.kind === 'reaction' && b.rowId === a.rowId;
+      return b.kind === 'reaction' && b.rowId === a.rowId && b.answer === a.answer;
     case 'thread':
       return b.kind === 'thread' && b.threadKey === a.threadKey && b.partnerId === a.partnerId;
   }
@@ -256,6 +257,9 @@ function copyPendingLine(line: PendingLine): PendingLine {
 // ---------------------------------------------------------------------------
 // Trait implementation
 // ---------------------------------------------------------------------------
+
+/** Who answers what a person feels now. Never saved, and dropped with the instance. */
+const FEELING_READERS = new WeakMap<CharacterModelTrait, FeelingReader>();
 
 /**
  * Transient per-instance predicate registries (ADR-310 D17). A WeakMap
@@ -494,7 +498,9 @@ export class CharacterModelTrait implements ITrait {
   }
 
   // =========================================================================
-  // Feelings
+  // Feelings: this person's own, which a plain line or a `make` gave them.
+  // `FeelingBehavior` answers what they feel now, with those a condition or an
+  // influence gives (ADR-423 D12). Ask it, and not these readers.
   // =========================================================================
 
   /**
@@ -541,7 +547,7 @@ export class CharacterModelTrait implements ITrait {
   }
 
   /**
-   * Whether this person has a feeling toward a target, at any strength.
+   * Whether this person has a feeling of their own toward a target, at any strength.
    *
    * @param target - The feeling's target, as `feel` takes it
    * @param feeling - The feeling asked about
@@ -552,7 +558,29 @@ export class CharacterModelTrait implements ITrait {
   }
 
   /**
-   * Every feeling this person has toward a target, with its strength.
+   * Say who answers what this person feels now, for a named condition that is
+   * handed the model and no world. The world calls it for whoever has a
+   * feeling with a condition, when it is registered and after each load.
+   *
+   * @param reader - `FeelingBehavior.of` the person
+   */
+  askFeelingsOf(reader: FeelingReader): void {
+    FEELING_READERS.set(this, reader);
+  }
+
+  /**
+   * Whether this person has a feeling now, from any source. Without a reader
+   * nothing of theirs has a condition, so the model has all there is.
+   */
+  private feelsNow(target: string, feeling: FeelingWord): boolean {
+    return FEELING_READERS.get(this)?.has(target, feeling)
+      ?? (this.hasFeeling(target, feeling) || this.influencesInForce.some((record) =>
+        record.target === undefined && record.status !== 'resisted'
+        && record.feelings?.some((one) => one.target === target && one.feeling === feeling)));
+  }
+
+  /**
+   * Every feeling of their own this person has toward a target, with its strength.
    *
    * @param target - The feelings' target, as `feel` takes it
    * @returns The feelings, or an empty list when they are neutral
@@ -1154,9 +1182,9 @@ export class CharacterModelTrait implements ITrait {
   /** Register all built-in predicates defined by ADR-141. */
   private registerPlatformPredicates(): void {
     // --- Feelings toward the player ---
-    this.registerPredicate('trusts player', (t) => t.hasFeeling('player', 'trusts'));
-    this.registerPredicate('dislikes player', (t) => t.hasFeeling('player', 'dislikes'));
-    this.registerPredicate('likes player', (t) => t.hasFeeling('player', 'likes'));
+    this.registerPredicate('trusts player', (t) => t.feelsNow('player', 'trusts'));
+    this.registerPredicate('dislikes player', (t) => t.feelsNow('player', 'dislikes'));
+    this.registerPredicate('likes player', (t) => t.feelsNow('player', 'likes'));
 
     // --- Threat (>= thresholds match THREAT_VALUES so word and predicate align;
     //     effective value so in-force influences are observable, ADR-310 D8) ---

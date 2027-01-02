@@ -55,6 +55,7 @@ import type { BindSection } from './bind.js';
 import type { EventClausesSection } from './event-clauses.js';
 import type { MoveClausesSection } from './move-clauses.js';
 import type { OnClausesSection } from './on-clauses.js';
+import type { SeeingSection } from './seeing.js';
 import type { SchedulerConstructsSection } from './scheduler-constructs.js';
 import type { TimersSection } from './timers.js';
 import type { DerivedSection } from './derived.js';
@@ -334,6 +335,7 @@ export class RuntimeCore {
   scheduler!: SchedulerConstructsSection;
   /** The on clauses section; assigned by the facade that constructs it. */
   onClauses!: OnClausesSection;
+  seeing!: SeeingSection;
   /** The move clauses section; assigned by the facade that constructs it. */
   moveClauses!: MoveClausesSection;
   /** The event clauses section; assigned by the facade that constructs it. */

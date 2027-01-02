@@ -435,6 +435,12 @@ class RuleExtractor {
       this.push({ kind: 'always' }, owner, guards, [], clause.body, clause.span, `the every-turn clause of ${ownerName}`);
       return;
     }
+    if (clause.seen) {
+      // It follows whatever somebody did in front of its owner, which no set verb names.
+      const places = [owner, ...clause.seen.things].flatMap((id) => (id ? [`place:${id}`] : []));
+      this.push({ kind: 'always' }, owner, guards, [...places, 'place:player'], clause.body, clause.span, `\`after seeing … ${clause.seen.act}\` of ${ownerName}`);
+      return;
+    }
     const byPlayer = clause.actor === null || clause.actor.kind === 'player' || clause.actor.kind === 'slot' || (clause.binding === 'self' && ownerEntity?.isPlayable === true);
     const actorIsOwnerNpc = clause.binding === 'self' && !ownerEntity?.isPlayable;
     const triggerOwner = clause.binding === 'self' && ownerEntity?.isPlayable ? 'player' : owner ?? ANY;

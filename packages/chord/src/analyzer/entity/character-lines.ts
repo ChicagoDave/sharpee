@@ -22,7 +22,7 @@
  */
 import { CHARACTER_MANIFEST } from '../../character-manifest.js';
 import { irStrength, NEUTRAL, writtenFeeling } from '../../feelings.js';
-import type { IRFeelsEntry, IRGoalStep, IRGoalStepAct, IRResistsEntry, IRSayEntry, IRSpreads } from '../../ir.js';
+import type { IRFeelsEntry, IRGivenFeeling, IRGoalStep, IRGoalStepAct, IRResistsEntry, IRSayEntry, IRSpreads } from '../../ir.js';
 import { factIdOf } from '../declared.js';
 import { normalizeTopic } from '../topic.js';
 import type { EntityLineBuilder } from './context.js';
@@ -61,7 +61,16 @@ export const characterLinesBuilder: EntityLineBuilder = {
         one.kind === 'event' ? `event:${one.topic}` : one.id === 'player' && playable.length === 1 ? playable[0] : one.id;
       const others = feels.filter((e) => same(e.target) === same(target));
       const name = f.target.words.join(' ');
-      if (others.some((e) => e.feeling === f.feeling)) {
+      if (f.feeling === NEUTRAL && f.whileCondition) {
+        context.diagnostics.error(
+          'analysis.neutral-while',
+          `Neutral is no feeling at all, so this line gives none while its condition holds. Write the feeling that comes and goes: \`dislikes ${name} while <condition>\`.`,
+          f.span,
+        );
+        continue;
+      }
+      // One with a `while` may stand beside the same feeling: the stronger counts (ADR-423 D12).
+      if (!f.whileCondition && others.some((e) => e.feeling === f.feeling && e.while === undefined)) {
         context.diagnostics.error('analysis.feeling-duplicate', `This block already says \`${writtenFeeling(f.feeling, name)}\`.`, f.span);
         continue;
       }
@@ -77,6 +86,7 @@ export const characterLinesBuilder: EntityLineBuilder = {
         feeling: f.feeling,
         ...irStrength(f.strength),
         target,
+        ...(f.whileCondition ? { while: context.resolveCondition(f.whileCondition, scope) } : {}),
         span: f.span,
       });
     }
@@ -318,6 +328,7 @@ export const characterLinesBuilder: EntityLineBuilder = {
       let witnessed: string | undefined;
       let resisted: string | undefined;
       let expired: string | undefined;
+      const given: IRGivenFeeling[] = [];
       for (const e of inf.effects) {
         if (e.kind === 'clouds-focus') {
           if (effect['focus'] !== undefined) {
@@ -325,12 +336,32 @@ export const characterLinesBuilder: EntityLineBuilder = {
             continue;
           }
           effect['focus'] = 'clouded';
+        } else if (e.kind === 'makes-feeling') {
+          const { feeling, strength, target: ref } = e.feeling;
+          const name = ref.words.join(' ');
+          if (feeling === NEUTRAL) {
+            context.diagnostics.error(
+              'analysis.influence-neutral',
+              'Neutral is no feeling at all, so an influence cannot give it. Write a feeling it gives: `makes them trust <target>`.',
+              e.span,
+            );
+            continue;
+          }
+          const topic = context.eventNamed(ref);
+          const id = topic === null ? context.resolveEntityId(ref) : null;
+          if (topic === null && id === null) continue; // resolveEntityId already reported
+          const target: IRGivenFeeling['target'] = topic !== null ? { kind: 'event', topic } : { kind: 'entity', id: id! };
+          if (given.some((one) => one.feeling === feeling && JSON.stringify(one.target) === JSON.stringify(target))) {
+            context.diagnostics.error('analysis.influence-effect-duplicate', `This influence already gives this feeling toward \`${name}\`.`, e.span);
+            continue;
+          }
+          given.push({ feeling, ...irStrength(strength), target, span: e.span });
         } else if (e.kind === 'makes') {
           const vocab = e.axis === 'mood' ? context.moodVocabulary() : e.axis === 'threat' ? [...CHARACTER_MANIFEST.threats] : null;
           if (vocab === null) {
             context.diagnostics.error(
               'analysis.unknown-influence-axis',
-              `\`makes ${e.axis}\` is not an influence effect — \`makes mood <word>\`, \`makes threat <word>\`, or \`clouds focus\`.`,
+              `\`makes ${e.axis}\` is not an influence effect — \`makes mood <word>\`, \`makes threat <word>\`, \`makes them <feeling> <target>\`, or \`clouds focus\`.`,
               e.span,
             );
             continue;
@@ -377,6 +408,7 @@ export const characterLinesBuilder: EntityLineBuilder = {
         range,
         ...(inf.whileCondition ? { while: context.resolveCondition(inf.whileCondition, scope) } : {}),
         effect,
+        ...(given.length > 0 ? { feelings: given } : {}),
         ...(witnessed !== undefined ? { witnessed } : {}),
         ...(resisted !== undefined ? { resisted } : {}),
         ...(expired !== undefined ? { expired } : {}),

@@ -27,6 +27,9 @@ export * from './lifecycle/registry.js';
 // same cycle reason.
 export * from './lifecycle/phase-runner.js';
 
+// The record of an act, which `after seeing` answers (ADR-423 D12).
+export * from './lifecycle/act-record.js';
+
 // Standard actions
 export * from './standard/index.js';
 

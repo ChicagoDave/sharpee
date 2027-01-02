@@ -113,3 +113,9 @@ Each phase adds what an author will see. The language phase of the plan checks t
 - **Somebody can lose face** (Phase 13): `Ansgar admits fault`, in a clause or a goal. It prints nothing, and those who see it know of it.
 - **A person `burdened by` something starts the story burdened** (Phase 13). It did nothing before. They now break after three lies where it took five, and after two where somebody `remorseful` needed three. Look at each row with `when <person> is clear`.
 - **`define profile`, `cognitive-profile`, `protects`, `except to protect`, `honor before`, `define honor` and `honor` in `temperament` are gone** (Phase 13). They did nothing in play. Take the lines out.
+
+- **A feeling may have a `while`** (Phase 14): `is wary of Hale while the kitchen lamp is not lit`. The person has it only while that is true. `make … stop` does not end it. Where the same feeling is written twice, the stronger counts.
+- **A person can answer an act they see** (Phase 14): `after seeing anyone taking the silver spoon`. `the one who acts` names whoever did it. Nobody sees an act in the dark, from another room, or by somebody hidden. The player's act is answered on the same turn, and what somebody does on their own turn on the next.
+  - It works for the character being played too.
+  - `seeing` and `hearing` cannot name an action any more.
+- **An influence can give a feeling** (Phase 14): `makes them dislike Hale`, for as long as the influence is on them.

@@ -1282,6 +1282,8 @@ export interface InfluenceDecl {
 export type InfluenceEffectDecl =
   | { kind: 'clouds-focus'; span: Span }
   | { kind: 'makes'; axis: string; value: string; span: Span }
+  /** `makes them <feeling> <target>` (ADR-423 D12). */
+  | { kind: 'makes-feeling'; feeling: FeelingDecl; span: Span }
   | { kind: 'phrase'; key: string; nameSpan: Span; on: 'witnessed' | 'resisted' | 'expired'; span: Span };
 
 /** One `resists <influence>[, except from <ref>]` line (ADR-310 D9). */
@@ -1321,6 +1323,8 @@ export interface FeelingDecl {
   /** The strength as written; null when none is. */
   strength: string | null;
   target: NameRef;
+  /** `while <condition>` (ADR-423 D12); present only when written. */
+  whileCondition?: ConditionNode;
   span: Span;
 }
 
@@ -1754,6 +1758,12 @@ export interface OnClause {
    * written, told from a sound by having no article. `action` is `hearing`.
    */
   heardLine?: { key: string; span: Span } | null;
+  /**
+   * The act of `after seeing <person> <act>` (ADR-423 D12): its name. `action`
+   * is `seeing`, `actor` is who is seen to act, null when nobody is named, and
+   * `things` are the act's. Present only on such a head.
+   */
+  seenAct?: string;
   /** `while <condition>` qualifier (all bindings since the ownership package). */
   condition: ConditionNode | null;
   /** `, once` clause modifier — one lifetime firing (ratchet D5). */

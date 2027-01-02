@@ -704,6 +704,10 @@ Two readers get the same list:
 - **An NPC behavior** reads `ctx.perceived`. `ctx.playerVisible` is separate, and asks `world.canSee(npc, player)`.
 - **The character model's observer** changes mood and threat, and records witnessed acts, for characters who perceived the event. It never changes what a character feels about somebody: a feeling changes only where the author writes it (ADR-423 change 31).
 
+**What a person feels now** is `FeelingBehavior`'s to say (`/packages/world-model/src/world/FeelingBehavior.ts`, ADR-423 D12). A feeling comes from a plain line or `make`, which `CharacterModelTrait.feelings` holds; from a line with a `while`, which is asked each time; or from an influence, for as long as it is on them. Do not read the trait: `feeling-readers.test.ts` in world-model fails when another file does.
+
+**An act seen (ADR-423 D12).** An action's own event does not say which act made it, because taking and removing share one. In a world that calls `world.registerActRecords()`, each act that succeeds makes one `if.event.acted` more, with no message (`/packages/stdlib/src/actions/lifecycle/act-record.ts`; `actedOf` reads it). Chord's `after seeing <person> <act>` runs from those in a person's queue, and the loader makes the call for a story that has such a clause. Only then does the played character have a queue too.
+
 ```typescript
 const sentry: NpcBehavior = {
   id: 'refectory.sentry',

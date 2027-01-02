@@ -10,7 +10,7 @@
  * Owner context: @sharpee/character / propagation
  */
 
-import { CharacterModelTrait } from '@sharpee/world-model';
+import { CharacterModelTrait, FeelingBehavior, type FeelingReader } from '@sharpee/world-model';
 import {
   PropagationProfile,
   PropagationTransfer,
@@ -27,8 +27,11 @@ export interface RoomOccupant {
   /** Entity ID. */
   id: string;
 
-  /** The NPC's CharacterModelTrait (for what they feel). */
+  /** The NPC's CharacterModelTrait (for what they know). */
   trait: CharacterModelTrait;
+
+  /** What they feel now (`FeelingBehavior.of`); the model's own feelings when absent. */
+  feelings?: FeelingReader;
 
   /** The NPC's propagation profile, if any. */
   profile?: PropagationProfile;
@@ -141,10 +144,10 @@ function findEligibleListeners(ctx: PropagationContext): RoomOccupant[] {
         return true;
 
       case 'trusted':
-        return speaker.trait.hasFeeling(listener.id, 'trusts');
+        return feelingsOf(speaker).has(listener.id, 'trusts');
 
       case 'allied':
-        return hasSharedAlliance(speaker.trait, listener.trait);
+        return hasSharedAlliance(feelingsOf(speaker), feelingsOf(listener));
 
       default:
         return false;
@@ -152,17 +155,22 @@ function findEligibleListeners(ctx: PropagationContext): RoomOccupant[] {
   });
 }
 
+/** What an occupant feels now. */
+function feelingsOf(occupant: RoomOccupant): FeelingReader {
+  return occupant.feelings ?? FeelingBehavior.own(occupant.trait);
+}
+
 /** Whether one person is loyal to a target: trusts it or is devoted to it, at any strength. */
-function isLoyalTo(trait: CharacterModelTrait, target: string): boolean {
-  return trait.hasFeeling(target, 'trusts') || trait.hasFeeling(target, 'devoted to');
+function isLoyalTo(feelings: FeelingReader, target: string): boolean {
+  return feelings.has(target, 'trusts') || feelings.has(target, 'devoted to');
 }
 
 /** Check if two NPCs share a loyalty: both are loyal to at least one common target. */
 function hasSharedAlliance(
-  traitA: CharacterModelTrait,
-  traitB: CharacterModelTrait,
+  one: FeelingReader,
+  other: FeelingReader,
 ): boolean {
-  return Object.keys(traitA.feelings).some((target) => isLoyalTo(traitA, target) && isLoyalTo(traitB, target));
+  return one.targets().some((target) => isLoyalTo(one, target) && isLoyalTo(other, target));
 }
 
 // ---------------------------------------------------------------------------
@@ -194,7 +202,7 @@ function findEligibleFacts(
   // `spreads nothing`, topic whitelists, `withholds`, audiences.
   for (const topic of Object.keys(knowledge)) {
     if (speaker.trait.hasTold(listener.id, topic)) continue;
-    if (!meetsAudienceRule(topic, profile, speaker.trait, listener)) continue;
+    if (!meetsAudienceRule(topic, profile, speaker, listener)) continue;
     if (!meetsTopicFilter(topic, withholds, spreadsSet)) continue;
 
     eligible.push(topic);
@@ -209,19 +217,19 @@ function findEligibleFacts(
  *
  * @param topic - The knowledge topic to check
  * @param profile - Speaker's propagation profile
- * @param speakerTrait - Speaker's character model trait
+ * @param speaker - Who would share it
  * @param listener - The potential listener
  * @returns Whether the topic passes the audience rule
  */
 function meetsAudienceRule(
   topic: string,
   profile: PropagationProfile,
-  speakerTrait: CharacterModelTrait,
+  speaker: RoomOccupant,
   listener: RoomOccupant,
 ): boolean {
   const override = profile.overrides?.[topic];
   if (!override?.to) return true;
-  return checkAudienceForListener(override.to, speakerTrait, listener);
+  return checkAudienceForListener(override.to, speaker, listener);
 }
 
 /**
@@ -248,13 +256,13 @@ function meetsTopicFilter(
  */
 function checkAudienceForListener(
   audience: 'trusted' | 'anyone' | 'allied',
-  speakerTrait: CharacterModelTrait,
+  speaker: RoomOccupant,
   listener: RoomOccupant,
 ): boolean {
   switch (audience) {
     case 'anyone': return true;
-    case 'trusted': return speakerTrait.hasFeeling(listener.id, 'trusts');
-    case 'allied': return hasSharedAlliance(speakerTrait, listener.trait);
+    case 'trusted': return feelingsOf(speaker).has(listener.id, 'trusts');
+    case 'allied': return hasSharedAlliance(feelingsOf(speaker), feelingsOf(listener));
   }
 }
 

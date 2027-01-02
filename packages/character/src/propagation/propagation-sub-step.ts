@@ -19,7 +19,7 @@
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
-import { type IFEntity, type WorldModel, TraitType, type CharacterModelTrait } from '@sharpee/world-model';
+import { FeelingBehavior, type IFEntity, type WorldModel, TraitType, type CharacterModelTrait } from '@sharpee/world-model';
 import {
   type PropagationTransfer,
   type RoomOccupant,
@@ -83,6 +83,7 @@ export function tellersByRoom(
  * @param roomNpcList - Everyone in the room who can be told, the speaker included
  * @param registry - Character phase registry for configs
  * @param turn - Current turn number
+ * @param world - The live world, for what each of them feels
  * @returns The transfers, none applied
  */
 export function transfersOf(
@@ -90,6 +91,7 @@ export function transfersOf(
   roomNpcList: IFEntity[],
   registry: CharacterPhaseRegistry,
   turn: number,
+  world: WorldModel,
 ): PropagationTransfer[] {
   const trait = speaker.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
   const profile = registry.getConfig(speaker.id)?.propagationProfile;
@@ -99,9 +101,10 @@ export function transfersOf(
     .map(n => ({
       id: n.id,
       trait: n.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait,
+      feelings: FeelingBehavior.of(n, world),
       profile: registry.getConfig(n.id)?.propagationProfile,
     }));
-  return evaluatePropagation({ speaker: { id: speaker.id, trait, profile }, listeners, turn });
+  return evaluatePropagation({ speaker: { id: speaker.id, trait, feelings: FeelingBehavior.of(speaker, world), profile }, listeners, turn });
 }
 
 /**
@@ -125,7 +128,7 @@ function handleRoomPropagation(
   for (const speaker of roomNpcList) {
     if (surface.stoppedTellers.has(speaker.id)) continue;
     const trait = speaker.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
-    for (const transfer of transfersOf(speaker, roomNpcList, registry, turn)) {
+    for (const transfer of transfersOf(speaker, roomNpcList, registry, turn, world)) {
       recordTransfer(transfer, speaker, trait, roomId, registry, world, turn, surface);
     }
   }

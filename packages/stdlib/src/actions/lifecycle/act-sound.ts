@@ -9,7 +9,8 @@
  * act, an answer or a parting word. The engine's sound stage decides who hears it.
  *
  * Public interface: `soundAct`, `soundSpokenLines`, `noteDelegatedReport`,
- * `noteConsequence`, `primaryEventType`.
+ * `noteConsequence`, `primaryEventType`, `reportsRefusal`,
+ * `delegatedReportOf`, `consequencesOf`.
  * Owner: stdlib standard-action infrastructure.
  *
  * References: ADR-401 D3 (the sound side, off by default; amended
@@ -17,7 +18,7 @@
  * spoken line's sound side).
  */
 
-import type { ISemanticEvent } from '@sharpee/core';
+import type { EntityId, ISemanticEvent } from '@sharpee/core';
 import { SPEECH_SOUND_KIND } from '@sharpee/if-domain';
 import { spokenLineOf, spokenLineSound } from '@sharpee/world-model';
 import type { ActionContext } from '../enhanced-types.js';
@@ -35,7 +36,7 @@ export function primaryEventType(descriptor: ActionLifecycleDescriptor, context:
 }
 
 /** Whether an event reports an act that was refused or came to nothing. */
-function reportsRefusal(event: ISemanticEvent): boolean {
+export function reportsRefusal(event: ISemanticEvent): boolean {
   const data = event.data as { blocked?: boolean; failed?: boolean } | undefined;
   return data?.blocked === true || data?.failed === true;
 }
@@ -75,8 +76,10 @@ function makeActSounds(
 const DELEGATED_REPORT_KEY = '_delegatedReport';
 
 /** An inner action's report, inside the action that delegated to it. */
-interface DelegatedReport {
+export interface DelegatedReport {
   descriptor: ActionLifecycleDescriptor;
+  /** The context the inner action ran in. */
+  context: ActionContext;
   /** The inner action's primary event type, for the command it was given. */
   primary: string;
   events: readonly ISemanticEvent[];
@@ -92,12 +95,19 @@ export function noteDelegatedReport(outer: ActionContext, report: DelegatedRepor
   outer.sharedData[DELEGATED_REPORT_KEY] = report;
 }
 
+/** What the action this one handed the act to reported, if it handed it over. */
+export function delegatedReportOf(context: ActionContext): DelegatedReport | undefined {
+  return context.sharedData[DELEGATED_REPORT_KEY] as DelegatedReport | undefined;
+}
+
 /** Reserved sharedData key: the acts this one caused, in order. */
 const CONSEQUENCES_KEY = '_consequences';
 
 /** An act another act caused (a blow breaks a vase), and what it reported. */
-interface Consequence {
+export interface Consequence {
   descriptor: ActionLifecycleDescriptor;
+  /** What it happened to. */
+  thingId: EntityId;
   events: readonly ISemanticEvent[];
 }
 
@@ -108,8 +118,12 @@ interface Consequence {
  * @param consequence - What was caused, and what it reported
  */
 export function noteConsequence(context: ActionContext, consequence: Consequence): void {
-  const known = context.sharedData[CONSEQUENCES_KEY] as Consequence[] | undefined;
-  context.sharedData[CONSEQUENCES_KEY] = [...(known ?? []), consequence];
+  context.sharedData[CONSEQUENCES_KEY] = [...consequencesOf(context), consequence];
+}
+
+/** The acts this one caused, in order. */
+export function consequencesOf(context: ActionContext): readonly Consequence[] {
+  return (context.sharedData[CONSEQUENCES_KEY] as Consequence[] | undefined) ?? [];
 }
 
 /**
@@ -129,8 +143,7 @@ export function soundAct(
   events: readonly ISemanticEvent[]
 ): void {
   soundOwnAct(context, own, events);
-  const consequences = context.sharedData[CONSEQUENCES_KEY] as Consequence[] | undefined;
-  for (const caused of consequences ?? []) makeActSounds(context, caused.descriptor, caused.events);
+  for (const caused of consequencesOf(context)) makeActSounds(context, caused.descriptor, caused.events);
 }
 
 /** The sound of the act itself, without what it caused. */
@@ -139,7 +152,7 @@ function soundOwnAct(
   own: ActionLifecycleDescriptor,
   events: readonly ISemanticEvent[]
 ): void {
-  const delegated = context.sharedData[DELEGATED_REPORT_KEY] as DelegatedReport | undefined;
+  const delegated = delegatedReportOf(context);
   const inner = new Set(delegated?.events.map((event) => event.id));
   if (makeActSounds(context, own, events.filter((event) => !inner.has(event.id))) || !delegated) return;
   const sameEvent = delegated.primary === primaryEventType(own, context);

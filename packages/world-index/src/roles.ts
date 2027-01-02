@@ -101,13 +101,14 @@ const AFFORDANCE_COMPOSITIONS: ReadonlySet<string> = new Set([
  *
  * Keyed on `binding`, not on the action word: `every-turn` is a daemon the world
  * fires on its own, and it is the only non-player binding the language has. A
- * reading that filtered by action name would have to enumerate them.
+ * reading that filtered by action name would have to enumerate them. A clause on
+ * an act somebody saw is not fired by a command on its owner either.
  *
  * @param clause the clause to test
  * @returns true when a player command is what fires it
  */
 function isPlayerFired(clause: IROnClause): boolean {
-  return clause.binding !== 'every-turn';
+  return clause.binding !== 'every-turn' && clause.seen === undefined;
 }
 
 /**

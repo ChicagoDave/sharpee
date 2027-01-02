@@ -1,0 +1,73 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Alex is honest."
+        ],
+        "notContains": [
+          "Do not care for Hale."
+        ]
+      },
+      "command": "examine ledger",
+      "id": "kchldgr8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Hale takes up the poker.",
+          "Backs stiffen all around the table."
+        ],
+        "states": [
+          "Hale is armed"
+        ]
+      },
+      "command": "touch poker",
+      "id": "kchpoke2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do not care for Hale."
+        ],
+        "notContains": [
+          "Backs stiffen"
+        ]
+      },
+      "command": "examine ledger",
+      "id": "kchldgr9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Hale puts the poker down."
+        ],
+        "states": [
+          "Hale is unarmed"
+        ]
+      },
+      "command": "touch poker",
+      "id": "kchpoke3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Watch Hale in this light."
+        ],
+        "notContains": [
+          "Do not care for Hale."
+        ]
+      },
+      "command": "examine ledger",
+      "id": "kchldga1",
+      "type": "turn"
+    }
+  ],
+  "id": "kchpoke1",
+  "ordinal": 7,
+  "parent": "kchmain1"
+}

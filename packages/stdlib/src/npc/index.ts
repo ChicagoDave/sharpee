@@ -19,6 +19,7 @@ export {
   type INpcService,
   type NpcTickContext,
   type NpcTickPhase,
+  type NpcTickPhaseTime,
 } from './npc-service.js';
 
 // Standard behaviors

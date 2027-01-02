@@ -15,7 +15,7 @@
  * Owner context: @sharpee/character / influence
  */
 
-import { CharacterModelTrait, InfluenceInForce } from '@sharpee/world-model';
+import { CharacterModelTrait, type GivenFeeling, InfluenceInForce } from '@sharpee/world-model';
 import { expiryTurn, hasExpired, isMomentaryExpired } from '../character-clock.js';
 import { InfluenceEffect, InfluenceDuration } from './influence-types.js';
 
@@ -33,7 +33,7 @@ import { InfluenceEffect, InfluenceDuration } from './influence-types.js';
  * @param influenceName - The influence name
  * @param influencerId - The influencer entity ID
  * @param effect - The applied effect mutations
- * @param options - Status, duration, timing, clear condition, explicit target
+ * @param options - Status, duration, timing, clear condition, explicit target, and the feelings it gives
  * @returns True when the outcome newly transitioned into force
  */
 export function trackInfluence(
@@ -50,6 +50,8 @@ export function trackInfluence(
     clearCondition?: string;
     /** Set only when the record rides the exerter's trait (player target). */
     target?: string;
+    /** The feelings it gives (ADR-423 D12). */
+    feelings?: readonly GivenFeeling[];
   },
 ): boolean {
   const { duration, turn, lingeringTurns, clearCondition, target } = options;
@@ -75,6 +77,7 @@ export function trackInfluence(
     influencerId,
     ...(target !== undefined ? { target } : {}),
     effect: { ...effect } as Record<string, string>,
+    ...(options.feelings?.length ? { feelings: options.feelings.map((one) => ({ ...one })) } : {}),
     duration,
     appliedAtTurn: turn,
     status,

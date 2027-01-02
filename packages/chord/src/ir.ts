@@ -1083,6 +1083,8 @@ export interface IRInfluenceDef {
   /** `while` on the header (ADR-423 change 33): the influence is on nobody when it does not hold. */
   while?: IRCondition;
   effect: Record<string, string>;
+  /** The feelings it gives each person it is on, for as long as it is (ADR-423 D12). */
+  feelings?: IRGivenFeeling[];
   witnessed?: string;
   resisted?: string;
   expired?: string;
@@ -1135,8 +1137,13 @@ export interface IRFeelsEntry {
   strength?: string;
   /** A person or a thing by its resolved id, or an event by the topic it is known by. */
   target: { kind: 'entity'; id: string } | { kind: 'event'; topic: string };
+  /** The person has the feeling only while this holds (ADR-423 D12). */
+  while?: IRCondition;
   span: Span;
 }
+
+/** One `makes them <feeling> <target>` line of an influence (ADR-423 D12). */
+export type IRGivenFeeling = Omit<IRFeelsEntry, 'while'>;
 
 /** What a feeling is about in a statement or a condition (ADR-423 change 31). */
 export type IRFeelingTarget = { kind: 'thing'; value: IRValue } | { kind: 'event'; topic: string };
@@ -1480,6 +1487,13 @@ export interface IROnClause {
    * said in a conversation. Never beside `sound`.
    */
   line?: string;
+  /**
+   * The act a person answers when they see it: `after seeing anyone taking the
+   * silver spoon` (ADR-423 D12). `action` is then `seeing`, `actor` is whoever
+   * is seen to act, and nothing consults the clause: it is run from what its
+   * owner perceived. Only on an `after` clause of a person's block.
+   */
+  seen?: IRSeenAct;
   /** `while` qualifier (every-turn clauses). */
   condition: IRCondition | null;
   /** Explicit `before`/`after` ordering between traits on the same action. */
@@ -1506,6 +1520,19 @@ export interface IROnClause {
    */
   body: IRStatement[];
   span: Span;
+}
+
+/** The act of an `after seeing` clause, and what it is done to (ADR-423 D12). */
+export interface IRSeenAct {
+  /** The act's name: `taking`, or a story's own. */
+  act: string;
+  /**
+   * The things the head names, in the order the player types them: an entity's
+   * id, `player`, or null for `anything`. None when it names none.
+   */
+  things: Array<string | null>;
+  /** For a story's own act with two things: the grammar slots they fill, for each pattern line that joins two with the head's word. */
+  seats?: Array<{ first: string; second: string }>;
 }
 
 // --------------------------------------------------------------------------

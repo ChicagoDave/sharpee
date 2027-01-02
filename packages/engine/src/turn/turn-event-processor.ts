@@ -89,6 +89,8 @@ export interface TurnEnrichment {
     world: WorldModel;
     /** Takes what one of the others perceived; never told of an actor's own act. */
     onPercept: (actorId: string, percept: Percept) => void;
+    /** Whether `onPercept` is told of the player too (ADR-423 D12). */
+    playerToo?: boolean;
   };
   /** Takes each event as its producer made it, before the player and their location are filled in. */
   onFact?: (event: ISemanticEvent) => void;
@@ -282,6 +284,7 @@ export function enrichTurnEvents(
     }
 
     const percept = service.perceive(fact, player, world);
+    if (enrichment.perception.playerToo && percept.perceived && fact.entities.actor !== player.id) onPercept(player.id, percept);
     const tagged = tagFamily(tagPresence(fact, () => percept.presence));
     // A producer that said the player was absent has answered already.
     const told = tagged.presence === 'absent' ? [tagged] : service.filterEvents([tagged], player, world);

@@ -1,5 +1,5 @@
 /**
- * character-phase.ts — the `character-phase` step: the character-model tick phase on the NPC service.
+ * character-phase.ts — the `character-phase` step: the tick phases of the story's people on the NPC service, `after seeing` and then the character model.
  *
  * The character-phase registry was built at world build (the start step —
  * authored configs only; every mutable runtime field rides
@@ -20,13 +20,19 @@ import type { WorldModel } from '@sharpee/world-model';
 import type { BuildContext } from '../context.js';
 
 /**
- * The `character-phase` step: register the tick phase when the story
- * models any character.
+ * The `character-phase` step: register the phase of `after seeing` when the
+ * story has such a clause, and the character model's when it models anybody.
  * @param story the build context (its `characterRegistry`)
  * @param _world the built world (unused; the registry already resolved its ids)
  * @param engine the story-facing engine role
  */
 export function registerCharacterPhase(story: BuildContext, _world: WorldModel, engine: StoryEngine): void {
+  // ADR-423 D12: before anybody takes their turn, so that somebody who walks
+  // off answers first, and goals and influences see what the clauses changed.
+  const { seeing } = story.runtime;
+  if (seeing.hasWatchers()) {
+    engine.getNpcService().registerTickPhase('chord-seeing', (npcs, ctx) => seeing.answerWhatWasSeen(npcs, ctx), 'before-turns');
+  }
   if (story.characterRegistry) {
     registerCharacterModelPhase(engine.getNpcService(), story.characterRegistry);
   }

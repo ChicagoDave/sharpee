@@ -14,7 +14,7 @@
  */
 
 import { type ISemanticEvent } from '@sharpee/core';
-import { CharacterModelTrait, type TemperamentDef } from '@sharpee/world-model';
+import { CharacterModelTrait, type FeelingReader, type TemperamentDef } from '@sharpee/world-model';
 import { createAuthorEvent } from '../conversation/author-events.js';
 import { arbitrate } from './arbiter.js';
 import type { ArbiterContext, ArbiterVerdict } from './arbiter-types.js';
@@ -27,6 +27,8 @@ export interface RevealArbitrationInput {
   trait: CharacterModelTrait;
   /** The asked NPC's entity id (author-channel attribution). */
   npcId: string;
+  /** What the asked NPC feels now (`FeelingBehavior.of`). */
+  feelings: FeelingReader;
   /** The conversing actor (the ledger audience and the act's object). */
   askerId: string;
   /** The canonical topic string being asked about. */
@@ -65,6 +67,7 @@ export function arbitrateConfidedReveal(input: RevealArbitrationInput): RevealAr
     commits: ['betray a confidence'],
     satisfies: ['answers honestly'],
     audienceId: askerId,
+    feelings: input.feelings,
     actObjectId: askerId,
     ...(input.activeStates ? { activeStates: input.activeStates } : {}),
     ...(input.temperamentDefs ? { temperamentDefs: input.temperamentDefs } : {}),

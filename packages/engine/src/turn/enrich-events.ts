@@ -53,7 +53,9 @@ export function enrichWithEngineContext(
       player: engine.player.character,
       others: engine.perceivers(),
       world: engine.world,
-      onPercept: (actorId, percept) => queuePercept(engine.world, actorId, percept)
+      onPercept: (actorId, percept) => queuePercept(engine.world, actorId, percept),
+      // ADR-423 D12: the played character can answer an act they see.
+      playerToo: engine.world.hasActRecords()
     },
     onFact: (event) => rememberPassing(engine.world, event),
     acts: {

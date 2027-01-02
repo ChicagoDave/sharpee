@@ -737,13 +737,26 @@ clause-form  = [ actor ] acts [ "to" WORD ]          (* ADR-371 D4: the value ta
                                                         removed-joining-head. *)
              | "hearing" ARTICLE WORD                (* ADR-374 D6: a declared sound *)
              | "hearing" phrase-key                  (* ADR-400 D12: a spoken line *)
+             | "seeing" actor acts                   (* ADR-423 D12: `after` only, in a
+               [ clause-thing                           person's block (analysis.seeing-
+               [ WORD { WORD } clause-thing ] ]         after-only, -not-person): what
+                                                        they do when they see it done.
+                                                        The things stand as the player
+                                                        types them. Never their own act
+                                                        (analysis.seeing-self). Two that
+                                                        can fit one act each have a
+                                                        `while`. `seeing` and `hearing`
+                                                        cannot name an action
+                                                        (analysis.action-name-
+                                                        reserved) *)
              | "every" "turn" ;                      (* `on` only *)
 actor        = "the" "player"                        (* the role, whoever holds it *)
              | "anyone"                              (* ADR-423 change 7a: whoever acts.
                                                         `the one who acts` names them in
                                                         the clause's `while` and body, and
-                                                        nowhere else (analysis.one-who-
-                                                        acts) *)
+                                                        in those of a clause on `seeing`,
+                                                        and nowhere else (analysis.one-
+                                                        who-acts) *)
              | name ;                                (* a person (analysis.head-actor).
                                                         With no actor the act is that of
                                                         the one whose block it is: a
@@ -1065,8 +1078,19 @@ mood-line    = "mood" WORD NL ;                            (* D3: a platform moo
                                                               `define mood` name;
                                                               `change <person>'s mood
                                                               to <word>` changes it *)
-feeling-line = [ STRENGTH ] FEELING name NL
-             | "is" [ STRENGTH ] ATTITUDE name NL ;        (* ADR-423 change 31: what the
+feeling-line = [ STRENGTH ] FEELING name [ "while" condition ] NL
+             | "is" [ STRENGTH ] ATTITUDE name
+               [ "while" condition ] NL ;                  (* ADR-423 D12: with a `while`
+                                                              the person has it only
+                                                              while that holds, it may
+                                                              stand beside the same
+                                                              feeling, and the stronger
+                                                              counts. Not for `neutral`
+                                                              (analysis.neutral-while),
+                                                              nor asking, in the end,
+                                                              about itself (analysis.
+                                                              feeling-circle).
+                                                              ADR-423 change 31: what the
                                                               person feels about a person,
                                                               a thing, or an event
                                                               somebody in the story knows
@@ -1161,6 +1185,13 @@ influence-block = "influence" WORD { "," WORD }
                >>> { influence-line }
                ;
 influence-line = "clouds" "focus" NL
+             | "makes" "them" [ STRENGTH ]
+               ( FEELING-VERB | ATTITUDE ) name NL         (* ADR-423 D12: each person it
+                                                              is on has the feeling for
+                                                              as long as it is, and
+                                                              nobody toward themselves.
+                                                              Not `neutral` (analysis.
+                                                              influence-neutral) *)
              | "makes" WORD WORD NL                        (* <axis> <word>: axis is
                                                               mood or threat, the word
                                                               from that axis's

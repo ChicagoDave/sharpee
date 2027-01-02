@@ -333,9 +333,9 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 
 | Id | The form | Part | Delivered by | Shown by |
 |---|---|---|---|---|
-| D12a | A feeling with a `while`, which the person has only while the condition holds | 1 | Phase 14 | to be written |
-| D12b | `after seeing <person> <act>`, in the block of a person who perceives the act | 1 | Phase 14 | to be written |
-| D12c | `makes them <feeling> <target>` in an influence, for as long as it is on them | 1 | Phase 14 | to be written |
+| D12a | A feeling with a `while`, which the person has only while the condition holds | 1 | Phase 14 | card `kchldgr2` of `kitchen`: `Hale is all right.` |
+| D12b | `after seeing <person> <act>`, in the block of a person who perceives the act | 1 | Phase 14 | card `kchldgr5` of `kitchen`: `Count the spoons after Alex.` |
+| D12c | `makes them <feeling> <target>` in an influence, for as long as it is on them | 1 | Phase 14 | card `kchldgr9` of `kitchen`: `Do not care for Hale.` |
 
 ## The 78 gaps the examination found
 

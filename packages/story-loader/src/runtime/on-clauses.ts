@@ -70,6 +70,11 @@ export class OnClausesSection {
         // floating `when` rules. A REGION owner re-homes the verb onto the
         // crossing events (ADR-236 D6): entering → region_entered, leaving
         // → region_exited.
+        // ADR-423 D12: a clause on `seeing` is run from what its owner perceived.
+        if (clause.seen) {
+          refuseUnplacedOrdering(clause);
+          return;
+        }
         const triggers = this.core.eventClauses.eventTriggersFor(entity, clause);
         if (triggers.length > 0) {
           refuseUnplacedOrdering(clause);

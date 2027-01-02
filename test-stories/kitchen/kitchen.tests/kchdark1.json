@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Dropped."
+        ]
+      },
+      "command": "drop spoon",
+      "id": "kchdark2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the kitchen is black"
+        ]
+      },
+      "command": "touch shutters",
+      "id": "kchdark3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ],
+        "notContains": [
+          "Bram frowns"
+        ],
+        "states": [
+          "silver spoon.location = Alex"
+        ]
+      },
+      "command": "take spoon",
+      "id": "kchdark4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The shutters fold back."
+        ],
+        "notContains": [
+          "Bram frowns"
+        ]
+      },
+      "command": "touch shutters",
+      "id": "kchdark5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Alex is honest."
+        ],
+        "notContains": [
+          "Count the spoons after Alex."
+        ]
+      },
+      "command": "examine ledger",
+      "id": "kchldgr7",
+      "type": "turn"
+    }
+  ],
+  "id": "kchdark1",
+  "ordinal": 6,
+  "parent": "kchmain1"
+}

@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Tansy gives the currant bun to Alex."
+        ],
+        "states": [
+          "currant bun.location = Alex"
+        ]
+      },
+      "command": "open crock",
+      "id": "kchbunn2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Likes Tansy."
+        ],
+        "notContains": [
+          "Trusts Tansy."
+        ]
+      },
+      "command": "examine slate",
+      "id": "kchslat6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Likes Tansy.",
+          "Trusts Tansy.",
+          "Wary of Tansy."
+        ]
+      },
+      "command": "examine slate",
+      "id": "kchslat7",
+      "type": "turn"
+    }
+  ],
+  "id": "kchbunn1",
+  "ordinal": 8,
+  "parent": "kchmain1"
+}

@@ -656,7 +656,7 @@ export declare function applyCharacter(entity: IFEntity, compiled: CompiledChara
  * Owner context: @sharpee/character
  */
 import type { IFEntity, TemperamentDef } from '@sharpee/world-model';
-import type { IRCharacter, IRMoodDef, IRWordDef, IRTemperamentDef } from '@sharpee/chord';
+import type { IRCharacter, IRFeelsEntry, IRMoodDef, IRWordDef, IRTemperamentDef } from '@sharpee/chord';
 import { AppliedCharacter } from './apply.js';
 /**
  * Story-level context for compiled character application: the custom
@@ -694,6 +694,13 @@ export interface CompiledCharacterContext {
  * @returns name → TemperamentDef record
  */
 export declare function temperamentDefsFrom(defs: readonly IRTemperamentDef[]): Record<string, TemperamentDef>;
+/**
+ * The key a compiled feeling's target is kept under.
+ *
+ * @param target - A person or a thing by its IR id, or an event by its topic
+ * @param resolve - IR id to world id
+ */
+export declare function feelingTargetOf(target: IRFeelsEntry['target'], resolve: (irId: string) => string): string;
 /**
  * Apply compiled-story character data to an entity: builds the
  * CharacterModelTrait via the normalized builder and attaches it,
@@ -3363,14 +3370,16 @@ export interface PropagationTransfer {
  * Public interface: evaluatePropagation, PropagationContext.
  * Owner context: @sharpee/character / propagation
  */
-import { CharacterModelTrait } from '@sharpee/world-model';
+import { CharacterModelTrait, type FeelingReader } from '@sharpee/world-model';
 import { PropagationProfile, PropagationTransfer } from './propagation-types.js';
 /** Information about an NPC in the room for propagation evaluation. */
 export interface RoomOccupant {
     /** Entity ID. */
     id: string;
-    /** The NPC's CharacterModelTrait (for what they feel). */
+    /** The NPC's CharacterModelTrait (for what they know). */
     trait: CharacterModelTrait;
+    /** What they feel now (`FeelingBehavior.of`); the model's own feelings when absent. */
+    feelings?: FeelingReader;
     /** The NPC's propagation profile, if any. */
     profile?: PropagationProfile;
 }
@@ -4376,6 +4385,7 @@ export declare class GoalBuilder<TParent extends {
  * Public interface: All exported types.
  * Owner context: @sharpee/character / influence
  */
+import type { GivenFeeling } from '@sharpee/world-model';
 import type { AuthoredCondition } from '../authored-condition.js';
 /**
  * How the influence is exerted.
@@ -4432,6 +4442,8 @@ export interface InfluenceDef {
     range: InfluenceRange;
     /** State mutations applied to affected targets. */
     effect: InfluenceEffect;
+    /** The feelings it gives everybody it is on, for as long as it is (ADR-423 D12). */
+    feelings?: GivenFeeling[];
     /** How long the effect lasts. */
     duration: InfluenceDuration;
     /** Message ID when the target is affected (player witnesses). */
@@ -4593,7 +4605,7 @@ export declare function evaluateActiveInfluence(influencer: InfluenceRoomEntity,
  *   expireInfluencesForTurn, expireInfluencesBySeparation, expireInfluencesThatCeased.
  * Owner context: @sharpee/character / influence
  */
-import { CharacterModelTrait, InfluenceInForce } from '@sharpee/world-model';
+import { CharacterModelTrait, type GivenFeeling, InfluenceInForce } from '@sharpee/world-model';
 import { InfluenceEffect, InfluenceDuration } from './influence-types.js';
 /**
  * Record an influence exertion outcome on the trait that homes it (the
@@ -4609,7 +4621,7 @@ import { InfluenceEffect, InfluenceDuration } from './influence-types.js';
  * @param influenceName - The influence name
  * @param influencerId - The influencer entity ID
  * @param effect - The applied effect mutations
- * @param options - Status, duration, timing, clear condition, explicit target
+ * @param options - Status, duration, timing, clear condition, explicit target, and the feelings it gives
  * @returns True when the outcome newly transitioned into force
  */
 export declare function trackInfluence(homeTrait: CharacterModelTrait, influenceName: string, influencerId: string, effect: InfluenceEffect, options: {
@@ -4621,6 +4633,8 @@ export declare function trackInfluence(homeTrait: CharacterModelTrait, influence
     clearCondition?: string;
     /** Set only when the record rides the exerter's trait (player target). */
     target?: string;
+    /** The feelings it gives (ADR-423 D12). */
+    feelings?: readonly GivenFeeling[];
 }): boolean;
 /**
  * Check if a trait's owner is under a specific influence. Resisted
@@ -4724,6 +4738,7 @@ export declare function evaluatePcInfluence(playerId: string, effects: Influence
  * Public interface: InfluenceBuilder.
  * Owner context: @sharpee/character / influence
  */
+import type { FeelingStrength, FeelingWord } from '@sharpee/world-model';
 import type { AuthoredCondition } from '../authored-condition.js';
 import { InfluenceMode, InfluenceRange, InfluenceDuration, InfluenceEffect, InfluenceSchedule, InfluenceDef } from './influence-types.js';
 /**
@@ -4750,6 +4765,7 @@ export declare class InfluenceBuilder<TParent extends {
     private _mode;
     private _range;
     private _effect;
+    private readonly _feelings;
     private _duration;
     private _witnessed?;
     private _resisted?;
@@ -4788,6 +4804,16 @@ export declare class InfluenceBuilder<TParent extends {
      * @returns this for chaining
      */
     effect(effect: InfluenceEffect): InfluenceBuilder<TParent>;
+    /**
+     * Give everybody the influence is on a feeling, for as long as it is
+     * (ADR-423 D12). Call it once for each feeling.
+     *
+     * @param target - Entity id, or `eventFeelingTarget(topic)` for an event
+     * @param feeling - The feeling's word
+     * @param strength - How strong it is
+     * @returns this for chaining
+     */
+    makesThemFeel(target: string, feeling: FeelingWord, strength?: FeelingStrength): InfluenceBuilder<TParent>;
     /**
      * Set the duration type.
      *
@@ -5419,7 +5445,7 @@ export declare function observeEvent(npc: IFEntity, event: ISemanticEvent, world
  *   ArbiterContext, ArbiterAct.
  * Owner context: @sharpee/character / arbiter
  */
-import type { Force, ActCategory, ObligationWord, FaceAct, TemperamentDef, ForceReading } from '@sharpee/world-model';
+import type { Force, ActCategory, ObligationWord, FaceAct, TemperamentDef, ForceReading, FeelingReader } from '@sharpee/world-model';
 export type { ForceReading } from '@sharpee/world-model';
 /** The act an arbitration decides: a dialogue act or a goal's execution. */
 export type ArbiterAct = 'comply' | 'refuse' | 'evade' | {
@@ -5486,6 +5512,8 @@ export interface ArbiterContext {
     refuseFaceActs?: readonly FaceAct[];
     /** The entity the act addresses — the target of the feelings the love feed reads. */
     audienceId?: string;
+    /** What the arbitrating person feels now (`FeelingBehavior.of`); the model's own feelings when absent. */
+    feelings?: FeelingReader;
     /** The desire feed, when an active goal bears on this act (ADR-310 D8). */
     desire?: {
         intensity: number;
@@ -5709,7 +5737,7 @@ export declare function exceptLifts(except: string, objectId: string | undefined
  * Owner context: @sharpee/character / arbiter
  */
 import { type ISemanticEvent } from '@sharpee/core';
-import { CharacterModelTrait, type TemperamentDef } from '@sharpee/world-model';
+import { CharacterModelTrait, type FeelingReader, type TemperamentDef } from '@sharpee/world-model';
 import type { ArbiterVerdict } from './arbiter-types.js';
 import type { KindMembership } from './scope.js';
 /** What the reveal gate needs from the asking site. */
@@ -5718,6 +5746,8 @@ export interface RevealArbitrationInput {
     trait: CharacterModelTrait;
     /** The asked NPC's entity id (author-channel attribution). */
     npcId: string;
+    /** What the asked NPC feels now (`FeelingBehavior.of`). */
+    feelings: FeelingReader;
     /** The conversing actor (the ledger audience and the act's object). */
     askerId: string;
     /** The canonical topic string being asked about. */

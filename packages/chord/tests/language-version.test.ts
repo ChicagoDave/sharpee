@@ -381,7 +381,7 @@ const PINNED = {
   // goal runs, its `while` and its new steps, an influence's `while`, an act of
   // losing face as a line, and the forms of three unfinished features gone.
   // Breaking; the 4.5.0 pin re-recorded, as above.
-  ebnfSha256: '1d350a7283e20520c50d0cb02fcff766330fad4b4b85c3dc2843421e12fcdccb',
+  ebnfSha256: '7e8a05a80a16f53bd1d94dd4502cb256426f61eaca79e173db87bee7084f255a',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

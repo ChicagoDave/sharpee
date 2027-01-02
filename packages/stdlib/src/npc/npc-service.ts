@@ -10,7 +10,7 @@
  * engine's); this service is what that phase calls.
  *
  * Public interface: NpcService / createNpcService, INpcService,
- * NpcTickContext, NpcTickPhase.
+ * NpcTickContext, NpcTickPhase, NpcTickPhaseTime.
  * Owner context: stdlib / npc.
  */
 
@@ -32,6 +32,9 @@ export type NpcTickPhase = (
   npcs: IFEntity[],
   context: NpcTickContext,
 ) => ISemanticEvent[];
+
+/** Whether a tick phase runs before anybody's `onTurn`, or after everybody's. */
+export type NpcTickPhaseTime = 'before-turns' | 'after-turns';
 
 /**
  * Context for one NPC tick — what the engine hands the service each turn.
@@ -80,8 +83,8 @@ export interface INpcService {
   /** Restore per-NPC behaviour state saved by `getBehaviorStates`. */
   setBehaviorStates?(states: Record<string, Record<string, unknown>>): void;
 
-  /** Register a tick phase handler (ADR-142/144/145/146) */
-  registerTickPhase(name: string, handler: NpcTickPhase): void;
+  /** Register a tick phase handler (ADR-142/144/145/146), run after everybody's `onTurn` or before it */
+  registerTickPhase(name: string, handler: NpcTickPhase, when?: NpcTickPhaseTime): void;
 
   /** The NPCs that can take a turn now: alive, conscious, and not the player. */
   getActiveNpcs(world: WorldModel): IFEntity[];
@@ -142,7 +145,7 @@ export class NpcService implements INpcService {
   private behaviors: Map<string, NpcBehavior> = new Map();
   /** Latest world seen by `tick` — serialization needs one to enumerate NPCs. */
   private lastWorld?: WorldModel;
-  private readonly tickPhases: { name: string; handler: NpcTickPhase }[] = [];
+  private readonly tickPhases: { name: string; handler: NpcTickPhase; when: NpcTickPhaseTime }[] = [];
 
   registerBehavior(behavior: NpcBehavior): void {
     this.behaviors.set(behavior.id, behavior);
@@ -158,13 +161,15 @@ export class NpcService implements INpcService {
 
   /**
    * Register a tick phase handler (ADR-142/144/145/146).
-   * Phases run in registration order after behavior onTurn processing.
+   * Phases run in registration order, after behavior onTurn processing
+   * unless they say `before-turns`.
    *
    * @param name - Phase name for debugging
    * @param handler - Function called with active NPCs and tick context
+   * @param when - Before anybody takes their turn, or after everybody has
    */
-  registerTickPhase(name: string, handler: NpcTickPhase): void {
-    this.tickPhases.push({ name, handler });
+  registerTickPhase(name: string, handler: NpcTickPhase, when: NpcTickPhaseTime = 'after-turns'): void {
+    this.tickPhases.push({ name, handler, when });
   }
 
   /**
@@ -183,6 +188,11 @@ export class NpcService implements INpcService {
 
     // Find all NPCs that can act
     const npcs = this.getActiveNpcs(world);
+    const runPhases = (when: NpcTickPhaseTime): void => {
+      for (const phase of this.tickPhases) if (phase.when === when) events.push(...phase.handler(npcs, context));
+    };
+
+    runPhases('before-turns');
 
     // Process each NPC
     for (const npc of npcs) {
@@ -210,10 +220,7 @@ export class NpcService implements INpcService {
     // the registered 'character-model' tick phase (contracts.md §2, ADR-310 D15).
 
     // Registered tick phases (ADR-142/144/145/146)
-    for (const phase of this.tickPhases) {
-      const phaseEvents = phase.handler(npcs, context);
-      events.push(...phaseEvents);
-    }
+    runPhases('after-turns');
 
     return events;
   }

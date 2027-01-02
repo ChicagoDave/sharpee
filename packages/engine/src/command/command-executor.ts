@@ -38,6 +38,7 @@ import {
   runValidatePhase,
   runExecutePhase,
   runReportPhase,
+  recordActs,
   runBlockedPhase,
   nounPhraseFor,
 } from '@sharpee/stdlib';
@@ -671,6 +672,8 @@ export class CommandExecutor {
           events = executeResult as ISemanticEvent[];
         }
       }
+      // ADR-423 D12: who did what, for those who see it, in a story that asks.
+      events = [...events, ...recordActs(action, currentContext, events)];
     } else {
       // Validation failed - use blocked() for error events
       refused = true;

@@ -18,6 +18,7 @@ import type {
   FaceAct,
   TemperamentDef,
   ForceReading,
+  FeelingReader,
 } from '@sharpee/world-model';
 
 // Declared in world-model beside `Force` since the Phase 6 amendment (the
@@ -82,6 +83,8 @@ export interface ArbiterContext {
   refuseFaceActs?: readonly FaceAct[];
   /** The entity the act addresses — the target of the feelings the love feed reads. */
   audienceId?: string;
+  /** What the arbitrating person feels now (`FeelingBehavior.of`); the model's own feelings when absent. */
+  feelings?: FeelingReader;
   /** The desire feed, when an active goal bears on this act (ADR-310 D8). */
   desire?: { intensity: number; stance: 'for' | 'against'; feed: string };
   /**

@@ -11,7 +11,9 @@
 
 import {
   CharacterModelTrait,
+  FeelingBehavior,
   valueToThreat,
+  type FeelingReader,
   type FeelingStrength,
   type FeelingWord,
   type PrincipleDecl,
@@ -61,14 +63,14 @@ interface LovePull {
 /**
  * The strongest feeling toward a person, for or against.
  *
- * @param trait - Whoever has the feelings
+ * @param feelings - What they feel now
  * @param targetId - The person they are about
  * @returns The feeling that pulls hardest; null when there is none, or when
  *   the hardest for and the hardest against pull equally
  */
-function strongestPull(trait: CharacterModelTrait, targetId: string): LovePull | null {
+function strongestPull(feelings: FeelingReader, targetId: string): LovePull | null {
   const strongest: Partial<Record<LovePull['stance'], LovePull>> = {};
-  for (const { feeling, strength } of trait.feelingsToward(targetId)) {
+  for (const { feeling, strength } of feelings.toward(targetId)) {
     const { size, stance } = LOVE_PULL[feeling];
     const intensity = Math.min(1, size * STRENGTH_FACTOR[strength]);
     if (intensity > (strongest[stance]?.intensity ?? 0)) strongest[stance] = { feeling, intensity, stance };
@@ -211,7 +213,7 @@ export function computeStancedReadings(
   }
 
   // --- love: what the character feels toward whoever is addressed (D1) ---
-  const pull = ctx.audienceId === undefined ? null : strongestPull(trait, ctx.audienceId);
+  const pull = ctx.audienceId === undefined ? null : strongestPull(ctx.feelings ?? FeelingBehavior.own(trait), ctx.audienceId);
   if (pull) {
     readings.push({
       force: 'love',

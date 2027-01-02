@@ -1087,9 +1087,9 @@ const NO_KEYS: ReadonlySet<string> = new Set();
 /**
  * Gerunds whose clauses bind to the event stream on some owner (story-loader's
  * event-contract.ts: `entering` on a room or region, `leaving` on a region,
- * `hearing` on any listener), so a clause naming one is not an action clause.
+ * `hearing` on any listener), or answer what a person perceived (`seeing`), so a clause naming one is not an action clause.
  */
-const EVENT_REACTION_GERUNDS: ReadonlySet<string> = new Set(['entering', 'leaving', 'hearing']);
+const EVENT_REACTION_GERUNDS: ReadonlySet<string> = new Set(['entering', 'leaving', 'hearing', 'seeing']);
 
 /** The fields of an entity record that are its own identity. */
 const ENTITY_IDENTITY_KEYS: ReadonlySet<string> = new Set(['id', 'name', 'article', 'aka', 'forms']);

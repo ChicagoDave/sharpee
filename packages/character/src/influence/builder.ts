@@ -9,6 +9,7 @@
  * Owner context: @sharpee/character / influence
  */
 
+import type { FeelingStrength, FeelingWord, GivenFeeling } from '@sharpee/world-model';
 import type { AuthoredCondition } from '../authored-condition.js';
 import {
   InfluenceMode,
@@ -41,6 +42,7 @@ export class InfluenceBuilder<TParent extends { compile(): unknown }> {
   private _mode: InfluenceMode = 'passive';
   private _range: InfluenceRange = 'proximity';
   private _effect: InfluenceEffect = {};
+  private readonly _feelings: GivenFeeling[] = [];
   private _duration: InfluenceDuration = 'while present';
   private _witnessed?: string;
   private _resisted?: string;
@@ -94,6 +96,20 @@ export class InfluenceBuilder<TParent extends { compile(): unknown }> {
    */
   effect(effect: InfluenceEffect): InfluenceBuilder<TParent> {
     this._effect = { ...effect };
+    return this;
+  }
+
+  /**
+   * Give everybody the influence is on a feeling, for as long as it is
+   * (ADR-423 D12). Call it once for each feeling.
+   *
+   * @param target - Entity id, or `eventFeelingTarget(topic)` for an event
+   * @param feeling - The feeling's word
+   * @param strength - How strong it is
+   * @returns this for chaining
+   */
+  makesThemFeel(target: string, feeling: FeelingWord, strength: FeelingStrength = 'plain'): InfluenceBuilder<TParent> {
+    this._feelings.push({ target, feeling, strength });
     return this;
   }
 
@@ -228,6 +244,7 @@ export class InfluenceBuilder<TParent extends { compile(): unknown }> {
       duration: this._duration,
     };
 
+    if (this._feelings.length > 0) def.feelings = this._feelings.map((one) => ({ ...one }));
     if (this._witnessed !== undefined) def.witnessed = this._witnessed;
     if (this._resisted !== undefined) def.resisted = this._resisted;
     if (this._expired !== undefined) def.expired = this._expired;

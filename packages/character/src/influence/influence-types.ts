@@ -8,6 +8,7 @@
  * Owner context: @sharpee/character / influence
  */
 
+import type { GivenFeeling } from '@sharpee/world-model';
 import type { AuthoredCondition } from '../authored-condition.js';
 
 // ---------------------------------------------------------------------------
@@ -95,6 +96,9 @@ export interface InfluenceDef {
 
   /** State mutations applied to affected targets. */
   effect: InfluenceEffect;
+
+  /** The feelings it gives everybody it is on, for as long as it is (ADR-423 D12). */
+  feelings?: GivenFeeling[];
 
   /** How long the effect lasts. */
   duration: InfluenceDuration;

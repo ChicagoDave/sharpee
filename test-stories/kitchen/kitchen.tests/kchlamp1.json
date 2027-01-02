@@ -1,0 +1,97 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Copper pans"
+        ],
+        "states": [
+          "the kitchen lamp is not lit"
+        ]
+      },
+      "command": "look",
+      "id": "kchlamp2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Watch Hale in this light.",
+          "Alex is honest."
+        ],
+        "notContains": [
+          "Hale is all right.",
+          "Do not care for Hale.",
+          "Count the spoons after Alex."
+        ]
+      },
+      "command": "examine ledger",
+      "id": "kchldgr1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You switch on the kitchen lamp."
+        ],
+        "states": [
+          "the kitchen lamp is lit"
+        ]
+      },
+      "command": "switch on lamp",
+      "id": "kchlamp3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Copper pans"
+        ]
+      },
+      "command": "look",
+      "id": "kchlamp4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Hale is all right.",
+          "Alex is honest."
+        ],
+        "notContains": [
+          "Watch Hale in this light.",
+          "Do not care for Hale."
+        ]
+      },
+      "command": "examine ledger",
+      "id": "kchldgr2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You switch off the kitchen lamp."
+        ]
+      },
+      "command": "switch off lamp",
+      "id": "kchlamp5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Watch Hale in this light."
+        ],
+        "notContains": [
+          "Hale is all right."
+        ]
+      },
+      "command": "examine ledger",
+      "id": "kchldgr3",
+      "type": "turn"
+    }
+  ],
+  "id": "kchlamp1",
+  "ordinal": 4,
+  "parent": "kchmain1"
+}

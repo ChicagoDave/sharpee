@@ -146,11 +146,12 @@ export function runInfluenceSubStep(
 
   // Add player as potential target in their room
   const playerList = roomEntities.get(playerLocation) ?? [];
+  const playerTrait = player?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
   playerList.push({
     id: playerId,
     influences: [],
-    resistances: [],
-    evaluatePredicate: () => false,
+    resistances: registry.getConfig(playerId)?.resistanceDefs ?? [],
+    evaluatePredicate: (pred: string) => playerTrait?.evaluate(pred) ?? false,
   });
   roomEntities.set(playerLocation, playerList);
 
@@ -231,6 +232,7 @@ function handleInfluenceResults(
           status: outcome.status,
           lingeringTurns: influenceDef?.lingeringTurns,
           clearCondition: influenceDef?.lingeringClearCondition,
+          feelings: influenceDef?.feelings,
           ...(targetTrait ? {} : { target: outcome.targetId }),
         });
       if (!transitioned) continue;

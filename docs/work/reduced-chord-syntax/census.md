@@ -1030,3 +1030,47 @@ Made 2027-01-02, session 07febc. Changes 32, 33, 34, 36 and 37, as `forms-phase-
 | Derived rule tests that fail in the capability check | 102 | 102 |
 
 PaneHost.Tests, UPPS and Wumpus are not among this phase's gates and were not run.
+
+## 20. What Phase 14 changed
+
+Made 2027-01-02, session eee1d1. The three forms of ADR-423 D12, as `forms-phase-14.md` says.
+
+**What moved.** Nothing. No Dungeo line, no card and no existing test changed, beside the pinned hash of `chord.ebnf`. All three forms are additions, and an act is recorded only in a story that has an `after seeing` clause.
+
+**Found by a review, and mended, each with a test**
+
+- A move stopped by its exit, as in a ship under way, was seen as an act.
+- EXIT, and climbing or pushing that hands the move to going, was not seen in the room it reached.
+- A thing taken first, for PUT SPOON IN BOX, was not seen taken.
+- Somebody who walks off on their own turn left before their clause ran. The clauses now run before anybody's turn.
+- Somebody killed or put to sleep earlier in the same turn still answered.
+- The played character got the feeling of an influence they resist. Their `resists` lines were never read before, for a mood either.
+- The three named conditions about the player, `trusts player` and its fellows, missed a feeling from a condition or an influence. Only TypeScript stories use them.
+- Two answers in one turn that both ask a question kept one line between them, and the first was lost.
+
+**Readings taken**
+
+- A clause that asks a question keeps the phrase before it for the step that decides who speaks. The two are said together. Other phrases print at once.
+- Two answers in one turn that both ask are said on two turns.
+- `world-index` was changed too, for the Tests tab. David agreed to it when the first build failed there.
+
+**Left for later**
+
+- A thing taken first and then refused, as in PUT SPOON ON LAMP, is kept and not told of, so nobody sees it (issue 1123). It is older than ADR-423.
+- A played character still learns nothing from an act they see, unless a clause of theirs says so (issue 1122).
+- The guide has nothing on the three forms yet. That is Phase 16.
+
+**The results**, beside Phase 13's:
+
+| Floor | Phase 13 | Phase 14 |
+|---|---|---|
+| `test:ci` | 74 of 74 | 74 of 74 |
+| `test:scripts` | 276 | 276 |
+| The testing surface | 392 | 392 |
+| The Dungeo chain | 949 passed | 949 passed |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same, and the same failing lines |
+| The test stories with a tree | 15 pass | 15 pass |
+| The finish line | 254 rows, 13,380 cards | 257 rows, 13,407 cards |
+| Derived rule tests that fail in the capability check | 102 | 102 |
+
+PaneHost.Tests, UPPS and Wumpus are not among this phase's gates and were not run.

@@ -57,6 +57,7 @@ export interface ClauseHeadFields {
   anyCounterpart?: true;
   sound?: string;
   line?: string;
+  seen?: { act: string; things: ReadonlyArray<string | null> };
 }
 
 /** The word the id and the spoken form use for a head's actor. */
@@ -83,14 +84,16 @@ function actorWord(actor: IRValue | null): string | undefined {
 export function clauseHeadWordsOf(clause: ClauseHeadFields): ClauseHeadWords {
   const actor = actorWord(clause.actor);
   // A sound heard and a line heard stand in the same place in a head.
-  const heard = clause.sound ?? clause.line;
+  // So does the act of a clause on `seeing`, whose things stand in the last place.
+  const heard = clause.sound ?? clause.line ?? clause.seen?.act;
+  const things = clause.seen?.things.map((thing) => thing ?? 'anything').join('-');
   return {
     clauseKind: clause.clauseKind,
     action: clause.action,
     ...(actor === undefined ? {} : { actor }),
     ...(heard === undefined ? {} : { sound: heard }),
     ...(clause.valueTail === undefined ? {} : { valueTail: clause.valueTail }),
-    ...(clause.counterpart === undefined ? (clause.anyCounterpart ? { counterpart: 'anything' } : {}) : { counterpart: clause.counterpart }),
+    ...(things ? { counterpart: things } : clause.counterpart === undefined ? (clause.anyCounterpart ? { counterpart: 'anything' } : {}) : { counterpart: clause.counterpart }),
   };
 }
 

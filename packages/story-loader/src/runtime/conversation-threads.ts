@@ -17,7 +17,7 @@ import { activeThreadFor, advanceThreadBeat, arbitrateConfidedReveal, areInSameR
 import { conditionRequiresSelfBreaking, type IRCondition, type IRConversation, type IREntity, type IROnClause, type IRStatement, type IRTopicRow } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { hasTraversableExit } from '@sharpee/stdlib';
-import { type ActionInterceptor, type CapabilityEffect, CharacterModelTrait, type ChosenPhrase, type ConversationIntent, type ConversationSceneState, type DialogueSelectionContext, type DialogueSelectionResult, IFEntity, type InitiativeSeizure, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, type PendingLine, type PendingLineSource, type SceneStrength, type SceneWireEvent, sceneWith, spokenLineEntities, TraitType, WorldModel } from '@sharpee/world-model';
+import { type ActionInterceptor, type CapabilityEffect, CharacterModelTrait, type ChosenPhrase, type ConversationIntent, type ConversationSceneState, type DialogueSelectionContext, type DialogueSelectionResult, FeelingBehavior, IFEntity, type InitiativeSeizure, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, type PendingLine, type PendingLineSource, type SceneStrength, type SceneWireEvent, sceneWith, spokenLineEntities, TraitType, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
 import { CHORD_OCCURRENCE_PREFIX, stateGroupKey } from '../state-keys.js';
@@ -1070,6 +1070,7 @@ export class ConversationThreadsSection {
         const arb = arbitrateConfidedReveal({
           trait: speaker.trait,
           npcId: speaker.worldId,
+          feelings: FeelingBehavior.of(world.getEntity(speaker.worldId)!, world),
           askerId: actorId,
           topic: confidedTopic,
           audiencePresent,

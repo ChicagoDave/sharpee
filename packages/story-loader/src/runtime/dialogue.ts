@@ -902,7 +902,11 @@ export class DialogueSection {
   /** The row or thread part a line came from; undefined for a goal's line. */
   private bodyOfLine(world: WorldModel, speakerId: string, line: PendingLine): IRStatement[] | undefined {
     const { source } = line;
-    if (source.kind === 'reaction') return this.irOwnerOf(speakerId)?.initiative?.find((r) => r.id === source.rowId)?.body;
+    if (source.kind === 'reaction') {
+      const owner = this.irOwnerOf(speakerId);
+      // A row of theirs, or a clause on something they saw (ADR-423 D12).
+      return (owner?.initiative?.find((r) => r.id === source.rowId) ?? owner?.onClauses.find((c) => c.id === source.rowId))?.body;
+    }
     return source.kind === 'thread' ? this.core.threads.partOfLine(world, speakerId, line) : undefined;
   }
 
@@ -919,6 +923,7 @@ export class DialogueSection {
       it: speakerId,
       ...(audienceId !== undefined ? { conversationPartnerId: audienceId } : {}),
       ...(deflection ? { conversationTopic: deflection.topic } : {}),
+      ...(line.actedBy !== undefined ? { actor: line.actedBy } : {}),
     };
   }
 

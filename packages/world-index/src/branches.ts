@@ -62,6 +62,7 @@ import type {
   IRCondition,
   IRMachineTransition,
   IROnClause,
+  IRSeenAct,
   IRStatement,
   IRTopicRow,
   IRValue,
@@ -117,6 +118,8 @@ export type BranchClause =
        * to (ADR-400 D12). Absent on every other clause.
        */
       line?: string;
+      /** The act `after seeing <person> <act>` answers (ADR-423 D12). Absent on every other clause. */
+      seen?: IRSeenAct;
       /** What owns the clause's list. */
       root: ClauseRoot;
       /**
@@ -726,6 +729,7 @@ function classify(
           ...(n.anyCounterpart === true ? { anyCounterpart: true as const } : {}),
           ...(n.ownerPlace === 'first' || n.ownerPlace === 'second' ? { ownerPlace: n.ownerPlace } : {}),
           ...(typeof n.sound === 'string' ? { sound: n.sound } : {}),
+          ...(isWalkable(n.seen) && !Array.isArray(n.seen) ? { seen: n.seen as unknown as IRSeenAct } : {}),
           ...(typeof n.line === 'string' ? { line: n.line } : {}),
           root,
           ...(typeof n.id === 'string' && n.id.length > 0 ? { id: n.id } : {}),
@@ -845,7 +849,10 @@ export function collectClauseBranches(ir: StoryIR): ClauseBranch[] {
   const heardBy = soundCommands(ir);
   return branches.map((branch) => {
     const c = branch.clause;
-    if (c.kind !== 'on' || c.action !== 'hearing') return branch;
+    if (c.kind !== 'on') return branch;
+    // ADR-423 D12: what a person saw is an act of anybody's, not one command.
+    if (c.seen !== undefined) return { ...branch, command: { kind: 'none', surface: `seeing ${c.seen.act}` } };
+    if (c.action !== 'hearing') return branch;
     // ADR-400 D12: a line comes out of a conversation, not one command.
     if (c.line !== undefined) return { ...branch, command: { kind: 'none', surface: `hearing ${c.line}` } };
     if (c.sound === undefined) return branch;
@@ -877,7 +884,7 @@ function soundCommands(ir: StoryIR): Map<string, BranchCommand> {
   for (const entity of ir.entities) {
     for (const clause of entity.onClauses) {
       const byPlayer = clause.actor === null ? clause.binding === 'object' : clause.actor.kind === 'player' || clause.actor.kind === 'slot';
-      if (!byPlayer || clause.binding === 'every-turn' || clause.binding === 'self') continue;
+      if (!byPlayer || clause.binding === 'every-turn' || clause.binding === 'self' || clause.seen) continue;
       const sounds = new Set<string>();
       playsIn(clause.body, sounds);
       for (const sound of sounds) {

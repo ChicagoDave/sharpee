@@ -57,7 +57,7 @@ export function runTellersSubStep(
     const aboutATeller = present.some((npc) =>
       registry.getConfig(npc.id)?.interrupts?.some((rule) => tellerIds.has(rule.target)));
     if (!aboutATeller) continue;
-    if (!roomTellers.some((teller) => transfersOf(teller, roomTellers, registry, turn).length > 0)) continue;
+    if (!roomTellers.some((teller) => transfersOf(teller, roomTellers, registry, turn, world).length > 0)) continue;
 
     const readSpeakers = (): SpeakerOnTurn[] => present.flatMap((npc) => {
       const trait = npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;

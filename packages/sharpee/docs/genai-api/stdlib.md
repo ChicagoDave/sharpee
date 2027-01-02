@@ -1679,14 +1679,15 @@ export declare function runOnBlocked(context: ActionContext, state: LifecycleSta
  * act, an answer or a parting word. The engine's sound stage decides who hears it.
  *
  * Public interface: `soundAct`, `soundSpokenLines`, `noteDelegatedReport`,
- * `noteConsequence`, `primaryEventType`.
+ * `noteConsequence`, `primaryEventType`, `reportsRefusal`,
+ * `delegatedReportOf`, `consequencesOf`.
  * Owner: stdlib standard-action infrastructure.
  *
  * References: ADR-401 D3 (the sound side, off by default; amended
  * 2026-12-24 for conversation), D4 (one side of an act per hearer), D6 (a
  * spoken line's sound side).
  */
-import type { ISemanticEvent } from '@sharpee/core';
+import type { EntityId, ISemanticEvent } from '@sharpee/core';
 import type { ActionContext } from '../enhanced-types.js';
 import type { ActionLifecycleDescriptor } from './descriptor.js';
 /**
@@ -1696,9 +1697,13 @@ import type { ActionLifecycleDescriptor } from './descriptor.js';
  * @param context - The context the act was reported in
  */
 export declare function primaryEventType(descriptor: ActionLifecycleDescriptor, context: ActionContext): string;
+/** Whether an event reports an act that was refused or came to nothing. */
+export declare function reportsRefusal(event: ISemanticEvent): boolean;
 /** An inner action's report, inside the action that delegated to it. */
-interface DelegatedReport {
+export interface DelegatedReport {
     descriptor: ActionLifecycleDescriptor;
+    /** The context the inner action ran in. */
+    context: ActionContext;
     /** The inner action's primary event type, for the command it was given. */
     primary: string;
     events: readonly ISemanticEvent[];
@@ -1710,9 +1715,13 @@ interface DelegatedReport {
  * @param report - What the inner action is and reported
  */
 export declare function noteDelegatedReport(outer: ActionContext, report: DelegatedReport): void;
+/** What the action this one handed the act to reported, if it handed it over. */
+export declare function delegatedReportOf(context: ActionContext): DelegatedReport | undefined;
 /** An act another act caused (a blow breaks a vase), and what it reported. */
-interface Consequence {
+export interface Consequence {
     descriptor: ActionLifecycleDescriptor;
+    /** What it happened to. */
+    thingId: EntityId;
     events: readonly ISemanticEvent[];
 }
 /**
@@ -1722,6 +1731,8 @@ interface Consequence {
  * @param consequence - What was caused, and what it reported
  */
 export declare function noteConsequence(context: ActionContext, consequence: Consequence): void;
+/** The acts this one caused, in order. */
+export declare function consequencesOf(context: ActionContext): readonly Consequence[];
 /**
  * Make the sound of an act that succeeded, once it is all reported, and then
  * the sounds of what it caused. An
@@ -1742,7 +1753,6 @@ export declare function soundAct(context: ActionContext, own: ActionLifecycleDes
  * @param events - Everything the act reported, refused or not
  */
 export declare function soundSpokenLines(context: ActionContext, events: readonly ISemanticEvent[]): void;
-export {};
 ```
 
 ### actions/lifecycle/multi-object-lifecycle
@@ -1988,6 +1998,65 @@ export declare function runReportPhase(action: Action, context: ActionContext): 
  * @returns the action's blocked events, decorated by the interceptors
  */
 export declare function runBlockedPhase(action: Action, context: ActionContext, result: ValidationResult): ISemanticEvent[];
+```
+
+### actions/lifecycle/act-record
+
+```typescript
+/**
+ * The record of an act: who did it, where, which act it was and to what.
+ *
+ * An action's own event does not say which act made it: taking and removing
+ * both record `if.event.taken`. In a world that asks for them, each act that
+ * succeeds makes one `if.event.acted` more, or one for each thing it was done
+ * to. It has no message, so nothing prints it, and it is perceived by the one
+ * perception service like any other event.
+ *
+ * Public interface: `ACTED_EVENT`, `ActedData`, `recordActs`, `actedOf`.
+ * Owner: stdlib standard-action infrastructure.
+ *
+ * References: ADR-423 D12 (`after seeing`), ADR-400 (perception).
+ */
+import type { EntityId, ISemanticEvent } from '@sharpee/core';
+import type { Action, ActionContext } from '../enhanced-types.js';
+/** The event that records one act. */
+export declare const ACTED_EVENT = "if.event.acted";
+/** What an act was, and what it was done to. */
+export interface ActedData {
+    /**
+     * Every action id the act answers to, the same ones the thing's own clauses
+     * answer: taking a coin from a box is `if.action.removing` and
+     * `if.action.taking`.
+     */
+    acts: readonly string[];
+    /** What the command named first. */
+    direct?: EntityId;
+    /** What it named second. */
+    indirect?: EntityId;
+    /** What it was done with. */
+    instrument?: EntityId;
+}
+/**
+ * The records of an act that has just been reported, in a world that keeps
+ * them. A story's own action done to a list records each thing itself,
+ * because only it knows which of them answered.
+ *
+ * @param action - The action that acted
+ * @param context - Its context
+ * @param events - Everything it reported
+ * @returns the records, where the act was done and where a move arrived; none
+ *   when the act came to nothing or the world keeps no records
+ */
+export declare function recordActs(action: Action, context: ActionContext, events: readonly ISemanticEvent[]): ISemanticEvent[];
+/**
+ * Who did what, when an event is the record of an act.
+ *
+ * @param event any event
+ * @returns whoever acted and what the act was, or undefined when it is none
+ */
+export declare function actedOf(event: ISemanticEvent): (ActedData & {
+    actorId: EntityId;
+}) | undefined;
 ```
 
 ### actions/standard
@@ -3622,7 +3691,7 @@ export type CharacterMessageId = (typeof CharacterMessages)[keyof typeof Charact
  * engine's); this service is what that phase calls.
  *
  * Public interface: NpcService / createNpcService, INpcService,
- * NpcTickContext, NpcTickPhase.
+ * NpcTickContext, NpcTickPhase, NpcTickPhaseTime.
  * Owner context: stdlib / npc.
  */
 import { type ISemanticEvent, type EntityId, type RandomService } from '@sharpee/core';
@@ -3635,6 +3704,8 @@ import { type NpcBehavior, type ExecutionEntry } from './types.js';
  * Registered by higher-level packages (e.g., @sharpee/character).
  */
 export type NpcTickPhase = (npcs: IFEntity[], context: NpcTickContext) => ISemanticEvent[];
+/** Whether a tick phase runs before anybody's `onTurn`, or after everybody's. */
+export type NpcTickPhaseTime = 'before-turns' | 'after-turns';
 /**
  * Context for one NPC tick — what the engine hands the service each turn.
  */
@@ -3677,8 +3748,8 @@ export interface INpcService {
     getBehaviorStates?(): Record<string, Record<string, unknown>>;
     /** Restore per-NPC behaviour state saved by `getBehaviorStates`. */
     setBehaviorStates?(states: Record<string, Record<string, unknown>>): void;
-    /** Register a tick phase handler (ADR-142/144/145/146) */
-    registerTickPhase(name: string, handler: NpcTickPhase): void;
+    /** Register a tick phase handler (ADR-142/144/145/146), run after everybody's `onTurn` or before it */
+    registerTickPhase(name: string, handler: NpcTickPhase, when?: NpcTickPhaseTime): void;
     /** The NPCs that can take a turn now: alive, conscious, and not the player. */
     getActiveNpcs(world: WorldModel): IFEntity[];
     /** Run the NPC turn: every eligible NPC's `onTurn`, then the tick phases */
@@ -3701,12 +3772,14 @@ export declare class NpcService implements INpcService {
     getBehavior(id: string): NpcBehavior | undefined;
     /**
      * Register a tick phase handler (ADR-142/144/145/146).
-     * Phases run in registration order after behavior onTurn processing.
+     * Phases run in registration order, after behavior onTurn processing
+     * unless they say `before-turns`.
      *
      * @param name - Phase name for debugging
      * @param handler - Function called with active NPCs and tick context
+     * @param when - Before anybody takes their turn, or after everybody has
      */
-    registerTickPhase(name: string, handler: NpcTickPhase): void;
+    registerTickPhase(name: string, handler: NpcTickPhase, when?: NpcTickPhaseTime): void;
     /**
      * Run the NPC turn. Each eligible NPC's behavior decides through its
      * context; the acts it chooses have already run, and their events sit

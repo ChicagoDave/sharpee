@@ -94,7 +94,7 @@ export function delegateReport(delegation: Delegation): ISemanticEvent[] {
   const state = getLifecycleState(context);
   const primary = typeof lifecycle.reportEventType === 'function' ? lifecycle.reportEventType(context) : lifecycle.reportEventType;
   if (state) runPostReport(context, state, events, primary);
-  noteDelegatedReport(outer, { descriptor: lifecycle, primary, events: [...events] });
+  noteDelegatedReport(outer, { descriptor: lifecycle, context, primary, events: [...events] });
   return events;
 }
 

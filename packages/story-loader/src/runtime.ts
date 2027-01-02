@@ -40,6 +40,7 @@ import { MoveClausesSection } from './runtime/move-clauses.js';
 import { OnClausesSection } from './runtime/on-clauses.js';
 import { PhrasesSection } from './runtime/phrases.js';
 import { SchedulerConstructsSection } from './runtime/scheduler-constructs.js';
+import { SeeingSection } from './runtime/seeing.js';
 import { SettableSection } from './runtime/settable.js';
 import { PurchasableSection } from './runtime/purchasable.js';
 import { StatementsSection } from './runtime/statements.js';
@@ -56,6 +57,7 @@ export class ChordRuntime extends RuntimeCore {
     this.eventClauses = new EventClausesSection(this);
     this.moveClauses = new MoveClausesSection(this);
     this.onClauses = new OnClausesSection(this);
+    this.seeing = new SeeingSection(this);
     this.topicTables = new TopicTablesSection(this);
     this.dialogue = new DialogueSection(this);
     this.threads = new ConversationThreadsSection(this);

@@ -15,7 +15,7 @@
  */
 import { type IRActionDef, type IRDefaultResponse, type IROnClause, type IRTopicRow, type IRTraitDef, type Span } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import { type Action, type ActionLine, type ActionMetadata, actorConsultationId, nounPhraseFor } from '@sharpee/stdlib';
+import { ACTED_EVENT, type ActedData, type Action, type ActionLine, type ActionMetadata, actorConsultationId, nounPhraseFor } from '@sharpee/stdlib';
 import type { Choice } from '@sharpee/if-domain';
 import { type ActionInterceptor, type CapabilityBehavior, type CapabilityEffect, type CapabilitySharedData, type CapabilityValidationResult, Direction, IFEntity, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, ScopeLevel, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
@@ -625,6 +625,19 @@ export class DispatchVerbsSection {
       return context.event(event.type, (event.data ?? {}) as Record<string, unknown>);
     };
 
+    /** The record of the act done to one thing of a list (ADR-423 D12); the platform records any other command. */
+    const recordOne = (context: DispatchContext, entity: IFEntity): ISemanticEvent[] => {
+      if (!context.world.hasActRecords()) return [];
+      const { indirectObject, instrument } = context.command;
+      const acted: ActedData = {
+        acts: [actionId],
+        direct: entity.id,
+        ...(indirectObject?.entity ? { indirect: indirectObject.entity.id } : {}),
+        ...(instrument?.entity ? { instrument: instrument.entity.id } : {}),
+      };
+      return [context.event(ACTED_EVENT, { ...acted })];
+    };
+
     /** The things of a list, `box and crate`; undefined for any other command. */
     const listOf = (context: DispatchContext): IFEntity[] | undefined =>
       context.command.parsed?.structure?.directObject?.isList ? (context.command.directObjects ?? []).flatMap((one) => (one.entity ? [one.entity] : [])) : undefined;
@@ -663,7 +676,7 @@ export class DispatchVerbsSection {
         if (!list) return tell(context, context.sharedData.chordAnswers as Answers);
         return list.flatMap(({ entity, answers }) => [
           context.event('chord.phrase', { messageId: LIST_ITEM_MESSAGE, params: { item: nounPhraseFor(entity) } }),
-          ...('error' in answers ? [refusalEvent(context, answers.error, bindings(entity, context))] : tell(context, answers)),
+          ...('error' in answers ? [refusalEvent(context, answers.error, bindings(entity, context))] : [...tell(context, answers), ...recordOne(context, entity)]),
         ]);
       },
       blocked(context: DispatchContext, result: { error?: string }): ISemanticEvent[] {

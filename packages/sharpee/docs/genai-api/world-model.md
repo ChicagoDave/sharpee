@@ -6561,6 +6561,7 @@ export declare class StoryInfoTrait implements ITrait {
  */
 import { ITrait } from '../trait.js';
 import { PersonalityTrait, PersonalityExpr, FeelingWord, FeelingStrength, FeelingsTowardOne, FeelingChange, Mood, ThreatLevel, CognitiveProfile, ConfidenceWord, Fact, FactSource, ValuedBelief, ResistanceMode, Goal, GoalRuntimeState, PendingLine, PendingLineSource, InfluenceInForce, TemperamentBinding, PrincipleDecl, ObligationDecl, HonorDecl, PressureState, PressureBand, LedgerEntry, LucidityConfig, PerceptionFilterConfig, PerceivedEvent } from './character-vocabulary.js';
+import type { FeelingReader } from '../../world/FeelingBehavior.js';
 import { ConversationMemory, ConversationThreadState } from './conversation-scene.js';
 /**
  * Current serialized shape version (ADR-310 D17 format discipline).
@@ -6755,7 +6756,7 @@ export declare class CharacterModelTrait implements ITrait {
      */
     stopAllFeelings(target: string): FeelingChange[];
     /**
-     * Whether this person has a feeling toward a target, at any strength.
+     * Whether this person has a feeling of their own toward a target, at any strength.
      *
      * @param target - The feeling's target, as `feel` takes it
      * @param feeling - The feeling asked about
@@ -6763,7 +6764,20 @@ export declare class CharacterModelTrait implements ITrait {
      */
     hasFeeling(target: string, feeling: FeelingWord): boolean;
     /**
-     * Every feeling this person has toward a target, with its strength.
+     * Say who answers what this person feels now, for a named condition that is
+     * handed the model and no world. The world calls it for whoever has a
+     * feeling with a condition, when it is registered and after each load.
+     *
+     * @param reader - `FeelingBehavior.of` the person
+     */
+    askFeelingsOf(reader: FeelingReader): void;
+    /**
+     * Whether this person has a feeling now, from any source. Without a reader
+     * nothing of theirs has a condition, so the model has all there is.
+     */
+    private feelsNow;
+    /**
+     * Every feeling of their own this person has toward a target, with its strength.
      *
      * @param target - The feelings' target, as `feel` takes it
      * @returns The feelings, or an empty list when they are neutral
@@ -7150,6 +7164,13 @@ export type FeelingStrength = 'slightly' | 'somewhat' | 'plain' | 'very' | 'extr
 export declare const FEELING_STRENGTHS: readonly FeelingStrength[];
 /** What one person feels toward one target: each feeling held, and its strength. */
 export type FeelingsTowardOne = Partial<Record<FeelingWord, FeelingStrength>>;
+/** A feeling an influence gives everybody it is on (ADR-423 D12). */
+export interface GivenFeeling {
+    /** An entity id, or `eventFeelingTarget(topic)` for an event. */
+    target: string;
+    feeling: FeelingWord;
+    strength: FeelingStrength;
+}
 /** One feeling that began, ended or changed its strength. */
 export interface FeelingChange {
     target: string;
@@ -7355,10 +7376,11 @@ export type PendingLineSource =
     kind: 'goal';
     goalId: string;
 }
-/** A reaction row, by the id the compiler gave it. */
+/** A reaction row, or a clause on something they saw, by the id the compiler gave it. */
  | {
     kind: 'reaction';
-    rowId: string;
+    rowId: string; /** Which answer of a clause it is, counted from 1; each has a line of its own. */
+    answer?: number;
 }
 /** A conversation thread with one partner, which stays on its current beat. */
  | {
@@ -7396,6 +7418,8 @@ export interface PendingLine {
     priority: 'critical' | 'high' | 'medium' | 'low';
     /** The exchange a `then asks` opens after the line. */
     question?: string;
+    /** Who did what the line answers, for a clause on something seen: what `the one who acts` names in it. */
+    actedBy?: string;
     /**
      * Set when a `deflect to` gave the line: the topic row that says it, by its
      * canonical key, and whom the speaker is steering. `say` is read in that row.
@@ -7434,6 +7458,8 @@ export interface InfluenceInForce {
     target?: string;
     /** Vocabulary-word state mutations in effect (mood, threat, focus, ...). */
     effect: Record<string, string>;
+    /** The feelings the influence gives for as long as it is in force (ADR-423 D12). */
+    feelings?: GivenFeeling[];
     /**
      * Whether the target resists this exertion. Absent means 'applied'
      * (pre-status records deserialize as applied). Resisted records exist so
@@ -9175,6 +9201,7 @@ import type { TraitInterceptorBinding, InterceptorRegistrationOptions, Intercept
 import type { ExitResolver } from '../capabilities/exit-resolver-binding.js';
 import type { DialogueSelectorRegistration } from '../capabilities/dialogue-selector-binding.js';
 import type { SceneRuntimeBinding } from '../capabilities/scene-runtime-binding.js';
+import { type ConditionalFeeling } from './FeelingBehavior.js';
 import { type WorldState, type WorldConfig, type ContentsOptions, type WorldChange, type IGrammarVocabularyProvider, type IEventProcessorWiring, type GamePrompt, type IStoryEnding, type LanguageWords } from '@sharpee/if-domain';
 import { ScopeRegistry } from '../scope/scope-registry.js';
 import { IScopeRule } from '../scope/scope-rule.js';
@@ -9649,6 +9676,10 @@ export declare class WorldModel implements IWorldModel {
      * binding maps above: never serialized, re-registered on story load.
      */
     private sceneRuntime?;
+    /** Whether each act that succeeds is recorded (ADR-423 D12). */
+    private actRecords;
+    /** Feelings that hold while a condition does, by who has them (ADR-423 D12). */
+    private readonly conditionalFeelings;
     /**
      * ADR-401 D3: whether the story gave its acts a sound side. Same lifecycle
      * as the bindings above: never serialized, registered again on story load.
@@ -9742,6 +9773,28 @@ export declare class WorldModel implements IWorldModel {
     registerActionSounds(): void;
     /** Whether the acts of this world have a sound side. */
     hasActionSounds(): boolean;
+    /**
+     * Have each act that succeeds recorded as an `if.event.acted`, which says
+     * who did what to what (ADR-423 D12), so that those who perceive it can
+     * answer it. The loader makes this call for a story with an `after seeing`
+     * clause, and so may a TypeScript story, on every load.
+     */
+    registerActRecords(): void;
+    /** Whether the acts of this world are recorded. */
+    hasActRecords(): boolean;
+    /**
+     * Give a person the feelings that hold only while a condition does (ADR-423
+     * D12), once they have their character model. The list replaces the one they
+     * had; register it on every load.
+     *
+     * @param personId - Who feels them
+     * @param feelings - Each feeling, with what answers its condition
+     */
+    registerConditionalFeelings(personId: string, feelings: readonly ConditionalFeeling[]): void;
+    /** Have a person's model ask the world what they feel, for its named conditions. */
+    private answerForFeelings;
+    /** The feelings a person has only while a condition holds; `FeelingBehavior` asks. */
+    getConditionalFeelings(personId: string): readonly ConditionalFeeling[];
     getExitResolver(traitType: string): ExitResolver | undefined;
     getAllExitResolvers(): ReadonlyMap<string, ExitResolver>;
     private generateId;
@@ -10751,6 +10804,89 @@ export declare class RecallBehavior {
      */
     static heldBy(actor: IFEntity, world: WorldModel): readonly RecalledMemory[];
     private static isHeld;
+}
+```
+
+### world/FeelingBehavior
+
+```typescript
+/**
+ * FeelingBehavior: what does this person feel toward that, now? (ADR-423 D12)
+ *
+ * The one home for that question, a system under ADR-379. A feeling comes from
+ * one of three places: a plain line or `make`, which the character model
+ * keeps; a line with a `while`, which holds while its condition does; and an
+ * influence, which gives it for as long as it is on the person. This puts the
+ * three together, and where two give the same feeling the stronger counts. It
+ * changes nothing: the model's own `feel` and `stopFeeling` change the first,
+ * and nothing can end the other two but their cause.
+ *
+ * Public interface: FeelingBehavior, FeelingReader, HeldFeeling,
+ * ConditionalFeeling.
+ * Owner context: `@sharpee/world-model`, the character model.
+ */
+import type { IFEntity } from '../entities/if-entity.js';
+import { type FeelingStrength, type FeelingWord } from '../traits/character-model/character-vocabulary.js';
+import type { CharacterModelTrait } from '../traits/character-model/characterModelTrait.js';
+import type { WorldModel } from './WorldModel.js';
+/** One feeling a person has toward a target, and its strength. */
+export interface HeldFeeling {
+    readonly feeling: FeelingWord;
+    readonly strength: FeelingStrength;
+}
+/** A feeling a person has only while its condition holds. */
+export interface ConditionalFeeling extends HeldFeeling {
+    /** An entity id, or `eventFeelingTarget(topic)` for an event. */
+    readonly target: string;
+    /** Whether the condition holds now. It is asked each time, and never kept. */
+    readonly holds: () => boolean;
+}
+/** One person's feelings, for a reader that has no world. */
+export interface FeelingReader {
+    /** Whether they have a feeling toward a target, at any strength. */
+    has(target: string, feeling: FeelingWord): boolean;
+    /** Every feeling toward a target; empty when they are neutral. */
+    toward(target: string): readonly HeldFeeling[];
+    /** Everything they have a feeling about. */
+    targets(): readonly string[];
+}
+export declare class FeelingBehavior {
+    /**
+     * Every feeling a person has toward a target now.
+     *
+     * @param person who feels it
+     * @param target an entity id, or `eventFeelingTarget(topic)` for an event
+     * @param world the world
+     * @returns each feeling once, at its strongest; empty when they are neutral
+     *   or have no character model
+     */
+    static toward(person: IFEntity, target: string, world: WorldModel): HeldFeeling[];
+    /**
+     * Whether a person has a feeling toward a target now, at any strength.
+     *
+     * @param person who is asked about
+     * @param target as `toward` takes it
+     * @param feeling the feeling asked about
+     * @param world the world
+     */
+    static has(person: IFEntity, target: string, feeling: FeelingWord, world: WorldModel): boolean;
+    /**
+     * One person's feelings, for a reader that is handed no world.
+     *
+     * @param person who is asked about
+     * @param world the world
+     * @returns a reader that answers from the world as it is when asked
+     */
+    static of(person: IFEntity, world: WorldModel): FeelingReader;
+    /**
+     * Only what a plain line or a `make` gave, for a model that stands in no
+     * world: a builder's output, or a test's.
+     *
+     * @param trait the model
+     */
+    static own(trait: CharacterModelTrait): FeelingReader;
+    /** Everything that gives a person a feeling, whether or not it holds now. */
+    private static given;
 }
 ```
 

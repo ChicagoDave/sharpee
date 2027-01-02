@@ -101,6 +101,14 @@ export const FEELING_STRENGTHS: readonly FeelingStrength[] = [
 /** What one person feels toward one target: each feeling held, and its strength. */
 export type FeelingsTowardOne = Partial<Record<FeelingWord, FeelingStrength>>;
 
+/** A feeling an influence gives everybody it is on (ADR-423 D12). */
+export interface GivenFeeling {
+  /** An entity id, or `eventFeelingTarget(topic)` for an event. */
+  target: string;
+  feeling: FeelingWord;
+  strength: FeelingStrength;
+}
+
 /** One feeling that began, ended or changed its strength. */
 export interface FeelingChange {
   target: string;
@@ -456,8 +464,8 @@ export interface GoalRuntimeState {
 export type PendingLineSource =
   /** A goal, which stays on its current step until the line is said. */
   | { kind: 'goal'; goalId: string }
-  /** A reaction row, by the id the compiler gave it. */
-  | { kind: 'reaction'; rowId: string }
+  /** A reaction row, or a clause on something they saw, by the id the compiler gave it. */
+  | { kind: 'reaction'; rowId: string; /** Which answer of a clause it is, counted from 1; each has a line of its own. */ answer?: number }
   /** A conversation thread with one partner, which stays on its current beat. */
   | { kind: 'thread'; threadKey: string; partnerId: string };
 
@@ -483,6 +491,8 @@ export interface PendingLine {
   priority: 'critical' | 'high' | 'medium' | 'low';
   /** The exchange a `then asks` opens after the line. */
   question?: string;
+  /** Who did what the line answers, for a clause on something seen: what `the one who acts` names in it. */
+  actedBy?: string;
   /**
    * Set when a `deflect to` gave the line: the topic row that says it, by its
    * canonical key, and whom the speaker is steering. `say` is read in that row.
@@ -522,6 +532,8 @@ export interface InfluenceInForce {
   target?: string;
   /** Vocabulary-word state mutations in effect (mood, threat, focus, ...). */
   effect: Record<string, string>;
+  /** The feelings the influence gives for as long as it is in force (ADR-423 D12). */
+  feelings?: GivenFeeling[];
   /**
    * Whether the target resists this exertion. Absent means 'applied'
    * (pre-status records deserialize as applied). Resisted records exist so

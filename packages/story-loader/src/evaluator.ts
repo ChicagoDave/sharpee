@@ -44,6 +44,7 @@ import {
   WearableTrait,
   WorldModel,
   applyMoodModifier,
+  FeelingBehavior,
   type FeelingWord,
   type Mood,
   type MoodModifier,
@@ -318,10 +319,13 @@ export class Evaluator {
         // ADR-423 change 31: the subject has the feeling, at any strength, or
         // is neutral and has none. No character model = the predicate simply
         // does not hold (ADR-310 D7: no model, no change).
-        const trait = this.characterTrait(this.entityValue(cond.subject, ctx), ctx);
-        if (!trait) return false;
+        const subjectId = this.entityValue(cond.subject, ctx);
+        const person = ctx.world.getEntity(subjectId);
+        if (!person || !this.characterTrait(subjectId, ctx)) return false;
         const target = this.feelingTarget(cond.target, ctx);
-        return cond.feeling === 'neutral' ? trait.feelingsToward(target).length === 0 : trait.hasFeeling(target, cond.feeling as FeelingWord);
+        return cond.feeling === 'neutral'
+          ? FeelingBehavior.toward(person, target, ctx.world).length === 0
+          : FeelingBehavior.has(person, target, cond.feeling as FeelingWord, ctx.world);
       }
       case 'knows-topic': {
         // ADR-310 D13: the subject holds the topic (valueless knowledge).

@@ -125,6 +125,7 @@ import { windToIR } from './analyzer/sailing.js';
 import { ENTITY_LINE_BUILDERS, assembleEntity, isPersonDecl, isPlayableDecl, lowerExit, newEntityDraft, passageKeyOfForm } from './analyzer/entity/index.js';
 import type { EntityBuildContext } from './analyzer/entity/context.js';
 import { expandRoomGroups, type RoomGroupOrigin } from './analyzer/room-groups.js';
+import { feelingsInCircles } from './analyzer/feeling-circles.js';
 import { collectVehicles, MOVEMENT_TABLE, placeIdsOf, type VehicleDecl, vehicleLineOf } from './analyzer/vehicles.js';
 
 export { normalizeTopic };
@@ -184,6 +185,7 @@ import {
   IRGrammarExtension,
   IRGrammarRemoval,
   IRScoreDef,
+  IRSeenAct,
   IRStatement,
   IROpeningRoutine,
   IRFactDef,
@@ -1157,6 +1159,8 @@ export class Analyzer {
     // A `pushing` row names a way the map already has (ADR-378 D6b), so it reads every room's exits.
     { name: 'checkPushingWays', requires: ['applyExitTables'], run: (a) => a.checkPushingWays(a.builtIR().entities) },
     // The influencer may be declared after the resister.
+    // A feeling's condition may ask about one of somebody declared later.
+    { name: 'checkFeelingCircles', requires: ['buildDeclarations'], run: (a) => a.checkFeelingCircles(a.builtIR()) },
     { name: 'checkInfluenceReferences', requires: ['buildDeclarations'], run: (a) => a.checkInfluenceReferences(a.builtIR()) },
     // Inline and override bindings synthesize temperament defs during entity build.
     { name: 'emitTemperaments', requires: ['buildDeclarations'], run: (a) => a.emitTemperaments() },
@@ -3365,7 +3369,7 @@ export class Analyzer {
       if (!clause.condition) {
         this.diagnostics.error(
           'analysis.clause-needs-while',
-          `This clause and the one at line ${others[0].span.line} both answer \`${clause.action}\`, so each needs its own \`while\`. They are read from the top, and the first that holds answers. Write \`while <condition>\` on this line.`,
+          `This clause and the one at line ${others[0].span.line} ${clause.seen ? `can both answer one act of \`${actInWords(clause.seen.act)}\`` : `both answer \`${clause.action}\``}, so each needs its own \`while\`. They are read from the top, and the first that holds answers. Write \`while <condition>\` on this line.`,
           clause.actionSpan ?? clause.span,
         );
       }
@@ -3587,6 +3591,14 @@ export class Analyzer {
   }
 
   private buildAction(decl: DefineAction): IRActionDef {
+    // ADR-423 D12: both are words of a clause, so an act by that name could not be written in one.
+    if (decl.name === 'seeing' || decl.name === 'hearing') {
+      this.diagnostics.error(
+        'analysis.action-name-reserved',
+        `\`${decl.name}\` cannot name an action: \`after ${decl.name} …\` is how a person answers what they ${decl.name === 'seeing' ? 'see' : 'hear'}. Choose another word for the action. The player's words for it can stay as they are.`,
+        decl.span,
+      );
+    }
     const slots = this.actionSlots.get(decl.name) ?? new Set<string>();
 
     // ADR-275 D2/D5: semantic keys (`means` keys; `direction` under a
@@ -5576,6 +5588,18 @@ export class Analyzer {
     }
   }
 
+  /** ADR-423 D12: feelings whose conditions ask about each other could not be worked out. */
+  private checkFeelingCircles(ir: StoryIR): void {
+    for (const { person, entry } of feelingsInCircles(ir, this.playableIds())) {
+      const who = this.byId.get(person);
+      this.diagnostics.error(
+        'analysis.feeling-circle',
+        `Whether ${who ? entityDisplayName(who) : person} has this feeling waits on a condition that asks, in the end, about this same feeling, so it could never be worked out. Ask about something else in its \`while\`.`,
+        entry.span,
+      );
+    }
+  }
+
   /**
    * ADR-318 D3: resolve `<force> over <force>` pairs against the closed
    * force vocabulary. A pair repeated in either order is refused — the
@@ -6295,6 +6319,112 @@ export class Analyzer {
   }
 
 
+  /**
+   * Who is seen to act in `after seeing <person> <act>` (ADR-423 D12), and
+   * whether the clause can stand where it does. Reports each breach once.
+   *
+   * @returns the player, a person, or the slot `actor` for `anyone`; null when reported
+   */
+  private resolveSeenActor(clause: OnClause, act: string, scope: Scope): IRValue | null {
+    const example = `after seeing anyone ${actInWords(act)}`;
+    const refuse = (code: string, message: string): null => {
+      this.diagnostics.error(code, message, clause.span);
+      return null;
+    };
+    if (clause.clauseKind === 'on') {
+      return refuse('analysis.seeing-after-only', `\`on seeing\` would refuse an act that is already done. React with \`${example}\`, or refuse the act in a clause of its own.`);
+    }
+    const { owner } = scope;
+    if (!owner || !isActorSymbol(owner)) {
+      return refuse('analysis.seeing-not-person', `Only a person answers an act they see, so \`after seeing\` stands in a person's block. ${scope.traitName !== undefined ? 'A trait cannot hold it.' : 'Move the clause to the block of whoever sees it.'}`);
+    }
+    if (clause.ordering) {
+      return refuse('analysis.seeing-order', `A clause on \`seeing\` is asked after the act is over, so it has no place among the block's traits. Take \`, ${clause.ordering.relation} ${clause.ordering.trait}\` off.`);
+    }
+    if (clause.actor === null) return refuse('analysis.seeing-needs-actor', `Say who is seen to act: \`${example}\`, or a person's name in place of \`anyone\`.`);
+
+    const actorText = valueExprText(clause.actor);
+    const ref = clause.actor.kind === 'ref' ? clause.actor.ref : null;
+    const words = ref ? ref.words.map((word) => word.toLowerCase()) : [];
+    const ownAct = (): null =>
+      refuse('analysis.seeing-self', `A person does not see their own acts this way. What ${entityDisplayName(owner)} does is \`after ${actInWords(act)}\`, in this same block.`);
+    if (words.length === 1 && PLAYER_WORDS.has(words[0])) {
+      const playable = this.playableIds();
+      return owner.id === 'player' || (playable.length === 1 && playable[0] === owner.id) ? ownAct() : { kind: 'player' };
+    }
+    if (words.length === 1 && words[0] === 'anyone') return { kind: 'slot', name: 'actor' };
+    const who = ref ? this.findEntitySilent(ref) : null;
+    if (who?.id === owner.id) return ownAct();
+    if (who && isActorSymbol(who)) return { kind: 'entity', id: who.id };
+    return refuse('analysis.head-actor', `\`${actorText}\` is not the player or a person, so nobody can see it act. The head is \`after seeing <who acts> <action>\`: \`${example}\`.`);
+  }
+
+  /**
+   * The act of `after seeing <person> <act>` and the things it is done to
+   * (ADR-423 D12), which are written as the player types them.
+   */
+  private resolveSeenAct(clause: OnClause, written: string, scope: Scope): IRSeenAct | undefined {
+    let act = written;
+    let words: readonly HeadWord[] = clause.things ?? [];
+    if (words.length > 0 && this.actionSlots.has(`${act}_${words[0].text}`)) {
+      // A story act of two words that another file of the story defines.
+      act = `${act}_${words[0].text}`;
+      words = words.slice(1);
+    }
+    const spoken = actInWords(act);
+    const isStoryAct = this.actionSlots.has(act);
+    if (!isStoryAct && !STDLIB_MANIFEST.actionIds.has(`if.action.${act}`)) {
+      const names = [...this.actionSlots.keys(), ...[...STDLIB_MANIFEST.actionIds].map((id) => id.replace(/^if\.action\./, ''))];
+      this.diagnostics.error('analysis.seeing-unknown-act', `\`${spoken}\` is not an action of this story or of the platform${this.suggestText(act, names)}.`, clause.actionSpan);
+      return undefined;
+    }
+    if (clause.valueTail) {
+      this.diagnostics.error('analysis.seeing-value', `What a thing is set to is not part of what is seen. Leave \`to ${clause.valueTail}\` out, and ask about it with \`while <thing> is ${clause.valueTail}\`.`, clause.actionSpan);
+      return undefined;
+    }
+    if (words.length === 0) return { act, things: [] };
+
+    const named = (part: readonly HeadWord[]): string | null | undefined => {
+      const texts = part.map((word) => word.text);
+      if (texts.length === 1 && texts[0] === 'anything') return null;
+      const article = ['the', 'a', 'an', 'some'].includes(texts[0]) && texts.length > 1 ? texts[0] : null;
+      const name = article ? texts.slice(1) : texts;
+      if (name.length === 1 && PLAYER_WORDS.has(name[0].toLowerCase())) return 'player';
+      return part.length === 0 ? undefined : this.findEntitySilent({ kind: 'name', article, words: name, span: part[0].span })?.id;
+    };
+    const span = mergeSpans(words[0].span, words[words.length - 1].span);
+    const text = words.map((word) => word.text).join(' ');
+    const whole = named(words);
+    if (whole !== undefined) return { act, things: [whole] };
+
+    const who = clause.actor ? valueExprText(clause.actor) : 'anyone';
+    if ((act === 'asking' || act === 'telling') && words.some((word) => word.text === 'about')) {
+      this.diagnostics.error('analysis.seeing-subject', `What is said is not part of what is seen. Leave the subject out: \`after seeing ${who} ${spoken} <person>\`.`, span);
+      return undefined;
+    }
+    const joining = new Set([...this.joiningWordsOf(act), ...(isStoryAct ? [] : platformJoiningWords(act))]);
+    for (let at = 1; at < words.length - 1; at++) {
+      if (!joining.has(words[at].text)) continue;
+      let after = at + 1;
+      while (after < words.length - 1 && joining.has(words[after].text)) after++;
+      const first = named(words.slice(0, at));
+      const second = named(words.slice(after));
+      if (first === undefined || second === undefined) continue;
+      const settled = act === 'putting' && ['in', 'into', 'inside'].includes(words[at].text) ? 'inserting' : act;
+      return {
+        act: settled,
+        things: [first, second],
+        ...(isStoryAct ? { seats: this.seatsOf(act, words[at].text, true).map((seat) => ({ first: seat.owner, second: seat.other })) } : {}),
+      };
+    }
+    this.diagnostics.error(
+      'analysis.seeing-unknown-thing',
+      `\`${text}\` is not a thing of this story, or two of them joined by a word \`${spoken}\` takes${joining.size > 0 ? ` (${[...joining].join(', ')})` : ''}. Name them as the player types them: \`after seeing ${who} giving the coin to Hale\`.`,
+      span,
+    );
+    return undefined;
+  }
+
   private resolveHeadActor(clause: OnClause, scope: Scope): IRValue | null {
     if (clause.binding === 'every-turn') return null;
     // ADR-374 D6: the hearer is the block's owner, whatever it is — a person
@@ -6368,7 +6498,9 @@ export class Analyzer {
    * @param ownerKey the compile-time owner — an entity IR id, `trait.<name>`, or `story`
    */
   private buildOnClause(written: OnClause, scope: Scope, ownerKey: string): IROnClause {
-    const { clause, things } = this.resolveHeadThings(written, scope, ownerKey);
+    const isSeeing = written.seenAct !== undefined;
+    const { clause, things } = isSeeing ? { clause: written, things: {} } : this.resolveHeadThings(written, scope, ownerKey);
+    const seen = isSeeing ? this.resolveSeenAct(clause, written.seenAct!, scope) : undefined;
     // §5.4 compiler rule, both halves: clauses on dispatch verbs (`define
     // action` names) compile to CapabilityBehaviors; clauses on standard-
     // semantics actions compile to ActionInterceptors (the Phase A path).
@@ -6382,7 +6514,7 @@ export class Analyzer {
       );
     }
     let routing: IROnClause['routing'] = null;
-    if (clause.binding !== 'every-turn') {
+    if (clause.binding !== 'every-turn' && !isSeeing) {
       routing = this.actionSlots.has(clause.action) ? 'capability' : 'interceptor';
     }
 
@@ -6390,9 +6522,9 @@ export class Analyzer {
     // (`the animal`).
     const extraSlots = new Set<string>(scope.slots ?? []);
     for (const slot of this.actionSlots.get(clause.action) ?? []) extraSlots.add(slot);
-    const actor = this.resolveHeadActor(clause, scope);
+    const actor = isSeeing ? this.resolveSeenActor(clause, written.seenAct!, scope) : this.resolveHeadActor(clause, scope);
     const ownAct: IRValue = scope.owner ? { kind: 'entity', id: scope.owner.id } : { kind: 'it' };
-    const acting: IRValue | null = clause.binding === 'self' && (scope.owner || scope.traitName !== undefined) ? ownAct : actor;
+    const acting: IRValue | null = clause.binding === 'self' && (scope.owner || scope.traitName !== undefined) ? ownAct : isSeeing ? { kind: 'slot', name: 'actor' } : actor;
     const clauseScope: Scope = {
       ...scope,
       slots: extraSlots.size ? extraSlots : scope.slots,
@@ -6412,7 +6544,7 @@ export class Analyzer {
 
     // ADR-371 D4: the `to <value>` tail belongs to a `setting` head on a
     // thing's own block, and names one of that thing's states.
-    if (valueTail) {
+    if (valueTail && !isSeeing) {
       const ownerSym = this.entities.find((e) => e.id === ownerKey);
       if (clause.action !== 'setting' || !ownerSym) {
         this.diagnostics.error(
@@ -6449,6 +6581,7 @@ export class Analyzer {
       ...(sound ? { sound } : {}),
       // Kept on a refused head too, so no later check takes it for a sound's.
       ...(clause.heardLine ? { line: clause.heardLine.key } : {}),
+      ...(seen ? { seen } : {}),
       condition,
       ordering: clause.ordering,
       routing,
@@ -8553,7 +8686,7 @@ export class Analyzer {
       if (scope.actor?.kind === 'slot') return scope.actor;
       this.diagnostics.error(
         'analysis.one-who-acts',
-        '`the one who acts` is a name only in a clause about `anyone`. This one says who acts, so use that name.',
+        '`the one who acts` is a name only in a clause about `anyone`, or one on `seeing`. This one says who acts, so use that name.',
         ref.span,
       );
       return { kind: 'unresolved' };

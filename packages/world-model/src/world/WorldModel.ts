@@ -57,6 +57,8 @@ import { interceptorBindingKey } from '../capabilities/interceptor-binding.js';
 import type { ExitResolver } from '../capabilities/exit-resolver-binding.js';
 import type { DialogueSelectorRegistration } from '../capabilities/dialogue-selector-binding.js';
 import type { SceneRuntimeBinding } from '../capabilities/scene-runtime-binding.js';
+import { FeelingBehavior, type ConditionalFeeling } from './FeelingBehavior.js';
+import type { CharacterModelTrait } from '../traits/character-model/characterModelTrait.js';
 import {
   type WorldState,
   type WorldConfig,
@@ -696,6 +698,12 @@ export class WorldModel implements IWorldModel {
    */
   private sceneRuntime?: SceneRuntimeBinding;
 
+  /** Whether each act that succeeds is recorded (ADR-423 D12). */
+  private actRecords = false;
+
+  /** Feelings that hold while a condition does, by who has them (ADR-423 D12). */
+  private readonly conditionalFeelings = new Map<string, readonly ConditionalFeeling[]>();
+
   /**
    * ADR-401 D3: whether the story gave its acts a sound side. Same lifecycle
    * as the bindings above: never serialized, registered again on story load.
@@ -1071,6 +1079,46 @@ export class WorldModel implements IWorldModel {
   /** Whether the acts of this world have a sound side. */
   hasActionSounds(): boolean {
     return this.actionSounds;
+  }
+
+  /**
+   * Have each act that succeeds recorded as an `if.event.acted`, which says
+   * who did what to what (ADR-423 D12), so that those who perceive it can
+   * answer it. The loader makes this call for a story with an `after seeing`
+   * clause, and so may a TypeScript story, on every load.
+   */
+  registerActRecords(): void {
+    this.actRecords = true;
+  }
+
+  /** Whether the acts of this world are recorded. */
+  hasActRecords(): boolean {
+    return this.actRecords;
+  }
+
+  /**
+   * Give a person the feelings that hold only while a condition does (ADR-423
+   * D12), once they have their character model. The list replaces the one they
+   * had; register it on every load.
+   *
+   * @param personId - Who feels them
+   * @param feelings - Each feeling, with what answers its condition
+   */
+  registerConditionalFeelings(personId: string, feelings: readonly ConditionalFeeling[]): void {
+    this.conditionalFeelings.set(personId, feelings);
+    this.answerForFeelings(personId);
+  }
+
+  /** Have a person's model ask the world what they feel, for its named conditions. */
+  private answerForFeelings(personId: string): void {
+    const person = this.getEntity(personId);
+    const trait = person?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+    if (person && trait) trait.askFeelingsOf(FeelingBehavior.of(person, this));
+  }
+
+  /** The feelings a person has only while a condition holds; `FeelingBehavior` asks. */
+  getConditionalFeelings(personId: string): readonly ConditionalFeeling[] {
+    return this.conditionalFeelings.get(personId) ?? [];
   }
 
   getExitResolver(traitType: string): ExitResolver | undefined {
@@ -1817,6 +1865,9 @@ export class WorldModel implements IWorldModel {
 
     // Sync primitives back (objects are shared by reference)
     this.storyEnding = serializableState.ending;
+
+    // The load made new models.
+    for (const personId of this.conditionalFeelings.keys()) this.answerForFeelings(personId);
   }
 
   private getSerializableState() {
