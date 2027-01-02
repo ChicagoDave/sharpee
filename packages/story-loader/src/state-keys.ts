@@ -21,7 +21,12 @@
  * - ADR-289 D2 — the select id is compiler-assigned and never bare digits.
  */
 
-/** `states:` — current state per entity: `chord.state.<ir-entity-id>`. */
+/**
+ * The state of a `states` line: `chord.state.<ir-entity-id>` for a line with
+ * no name, `chord.state.<ir-entity-id>.<group>` for a named one. Each group
+ * has a key of its own, so a thing is in one state of each at once (ADR-423
+ * change 13).
+ */
 export const CHORD_STATE_PREFIX = 'chord.state.';
 
 /**
@@ -68,8 +73,31 @@ export const CHORD_RNG_KEY = 'chord.rng';
 /** `define trait` runtime trait types: `chord.trait.<name>` (Phase B). */
 export const CHORD_TRAIT_PREFIX = 'chord.trait.';
 
-/** The story object's current phase (`states:` on the story header, D2). */
+/** The story object's current phase (`states:` on the story header, D2); a named group's is `chord.story.state.<group>`. */
 export const CHORD_STORY_STATE_KEY = 'chord.story.state';
+
+/**
+ * The world-state key of one state group.
+ *
+ * @param owner an IR entity id, or `story`
+ * @param group the group's name, or null for a line with none
+ * @returns the key
+ */
+export function stateGroupKey(owner: string, group: string | null): string {
+  const base = owner === 'story' ? CHORD_STORY_STATE_KEY : CHORD_STATE_PREFIX + owner;
+  return group === null ? base : `${base}.${group}`;
+}
+
+/**
+ * The world-state key of a `define machine`'s state, which is also the id
+ * the machine is registered under (ADR-423 change 16).
+ *
+ * @param name the machine's name
+ * @returns the key
+ */
+export function machineKey(name: string): string {
+  return `chord.machine.${name.replace(/\s+/g, '-')}`;
+}
 
 /**
  * `chord.gone.<ir-id>` → `true` while a Chord `remove` has taken the entity

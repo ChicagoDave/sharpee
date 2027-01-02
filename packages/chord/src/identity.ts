@@ -92,7 +92,7 @@ function* selectIds(body: IRStatement[]): Generator<string> {
  */
 export function buildIdentity(ir: StoryIR): IRIdentity {
   const entities = ir.entities
-    .map((e) => ({ id: e.id, kind: kindOf(e), states: e.states, startsIn: e.placement?.place ?? null }))
+    .map((e) => ({ id: e.id, kind: kindOf(e), stateGroups: e.stateGroups.map((g) => ({ name: g.name, states: g.states })), startsIn: e.placement?.place ?? null }))
     .sort((a, b) => byText(a.id, b.id));
 
   const exits = ir.entities

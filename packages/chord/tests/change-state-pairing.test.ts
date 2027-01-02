@@ -137,7 +137,7 @@ create a hand lamp
 
   it('a state the trait itself declares wins the word on every composer', () => {
     const source = story(`define trait wick
-  states: cold, lit
+  wick states: cold, lit
 
   on the player touching
     change it to lit
@@ -204,7 +204,7 @@ describe('a thing may not declare a word of a state trait it carries (GH #707)',
 
   it('refuses a word that reaches the thing from a trait it composes', () => {
     const source = story(`define trait banked
-  states: cold, lit
+  banked states: cold, lit
 
 create a hand lamp
   a thing, singular, light-source, banked

@@ -145,7 +145,7 @@ describe('ADR-249 parser: comment position (AC group 2)', () => {
   });
 
   it('an indented `##` line in a code position (trait body) raises parse.comment-inside-block', () => {
-    const src = story('define trait glowy\n  ## brightness lives here\n  states: dim, bright\n\n');
+    const src = story('define trait glowy\n  ## brightness lives here\n  glowy states: dim, bright\n\n');
     expect(errorCodes(src)).toContain('parse.comment-inside-block');
   });
 

@@ -208,7 +208,7 @@ ${PHRASES}`;
 
 describe('D10 — an unbound `it` validates against the union of declared states (Acceptance 17, 18)', () => {
   const TRAIT = `define trait feedable
-  states: hungry, fed
+  feedable states: hungry, fed
 
 `;
 
@@ -257,7 +257,7 @@ create a cat
 
   it('a bound `it` keeps the narrow closure — a trait clause sees its own states, not the union', () => {
     const source = `${HEADER}${TRAIT}define trait skittish
-  states: calm, spooked
+  skittish states: calm, spooked
 
   on the player prodding while it is hungry
     phrase fine

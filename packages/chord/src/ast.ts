@@ -124,10 +124,9 @@ export interface StoryHeader {
   /**
    * `states: a, b` — the story's phases (ownership package D2). The story
    * starts in the first declared state; bare state names are condition refs.
+   * Each line is a fact of its own (ADR-423 change 13).
    */
-  states: StateName[];
-  /** `states, reversible:` — declared back-transitions allowed (D4). */
-  statesReversible: boolean;
+  stateGroups: StatesLine[];
   /** `score <name> worth N` lines — story-owned score identities (D12). */
   scores: ScoreDecl[];
   /**
@@ -1049,10 +1048,8 @@ export interface CreateDecl {
   deadlyExits: DeadlyExitDecl[];
   /** `deadly: <phrase>` no-escape room marker (ADR-227); null = not deadly. */
   deadly: DeadlyRoomDecl | null;
-  /** `states: a, b, c` — ordered. */
-  states: StateName[];
-  /** `states, reversible:` — declared back-transitions allowed (D4). */
-  statesReversible: boolean;
+  /** `[<name>] states: a, b, c` lines, each a fact of its own (ADR-423 change 13). */
+  stateGroups: StatesLine[];
   /** `score <name> worth N` lines — entity-owned scores (D12). */
   scores: ScoreDecl[];
   /** `counter <name> …` lines — per-entity numeric counters (ADR-264 D1). */
@@ -1688,6 +1685,17 @@ export interface StateName {
   span: Span;
 }
 
+/** One `[<name>] states[, reversible]: a, b` line: a fact of its own (ADR-423 change 13). */
+export interface StatesLine {
+  /** The group's name, or null for a line that gives none. */
+  name: { name: string; span: Span } | null;
+  /** The states, in order. The group starts in the first. */
+  states: StateName[];
+  /** `, reversible` — back-transitions allowed (ratchet D4). */
+  reversible: boolean;
+  span: Span;
+}
+
 /** `phrase <key>: <text>` inside a create block (entity-scoped override). */
 export interface PhraseOverride {
   kind: 'phrase-override';
@@ -1958,12 +1966,12 @@ export interface DefineTrait {
   name: string;
   data: TraitField[];
   /**
-   * `states[, reversible]: a, b` — trait-declared states (ratchet D8):
-   * every composer gets the set; resolution is across the composer's full
-   * trait set. Replaces the removed `flag` field type.
+   * `<name> states[, reversible]: a, b` — trait-declared states (ratchet D8):
+   * every composer gets each group; resolution is across the composer's full
+   * trait set. Replaces the removed `flag` field type. A trait's line always
+   * has a name (ADR-423 change 13).
    */
-  states: StateName[];
-  statesReversible: boolean;
+  stateGroups: StatesLine[];
   /** `score <name> worth N` lines — trait-owned scores (D12). */
   scores: ScoreDecl[];
   /** Embedded `phrases <locale>` block, if any. */
@@ -2981,6 +2989,8 @@ export interface PredicateNode {
   kind: 'predicate';
   subject: ValueExpr;
   predicate: Predicate;
+  /** Where a plural thing's word stands, `are` or `do` (ADR-423 change 11). The analyzer checks that the subject is plural. */
+  plural?: { word: 'are' | 'do'; span: Span };
   span: Span;
 }
 
@@ -2994,6 +3004,8 @@ export type Predicate =
   | { kind: 'compare'; op: 'gte' | 'gt' | 'lte' | 'lt' | 'eq'; value: ValueExpr; span: Span }
   | { kind: 'is-a'; negated: boolean; classifier: string[]; span: Span }
   | { kind: 'is-in'; negated: boolean; place: PlaceExpr; span: Span }
+  /** `<subject> is on <surface>` (ADR-423 change 39) — the word a thing on a surface was placed with. */
+  | { kind: 'is-on'; negated: boolean; place: PlaceExpr; span: Span }
   /** `<subject> is here` — the Z4 deictic: subject shares the player's location. */
   | { kind: 'is-here'; negated: boolean; span: Span }
   | { kind: 'holds'; thing: NameRef; span: Span }

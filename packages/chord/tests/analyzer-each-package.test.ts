@@ -116,7 +116,7 @@ describe('each-compile.story — E1/E2/E3 IR (each package P3)', () => {
       stmtWhen: {
         kind: 'predicate',
         pred: 'is',
-        subject: { kind: 'entity', id: 'no-smoking-sign' },
+        subject: { kind: 'state', base: { kind: 'entity', id: 'no-smoking-sign' }, group: 'skittish' },
         object: { kind: 'symbol', name: 'spooked' },
       },
     });

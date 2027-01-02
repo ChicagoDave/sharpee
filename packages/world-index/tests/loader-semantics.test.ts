@@ -87,10 +87,10 @@ create a boiler
   A boiler.
 `);
     const boiler = ir.entities.find((e) => e.id === 'boiler');
-    expect(boiler?.states).toEqual(['cold', 'filled', 'running']);
-    expect(initialStateOf(boiler?.states)).toBe('cold');
-    expect(isInitialState(boiler?.states, 'cold')).toBe(true);
-    expect(isInitialState(boiler?.states, 'running')).toBe(false);
+    expect(boiler?.stateGroups[0].states).toEqual(['cold', 'filled', 'running']);
+    expect(initialStateOf(boiler?.stateGroups[0].states)).toBe('cold');
+    expect(isInitialState(boiler?.stateGroups[0].states, 'cold')).toBe(true);
+    expect(isInitialState(boiler?.stateGroups[0].states, 'running')).toBe(false);
   });
 
   it('has no initial state for an empty group', () => {

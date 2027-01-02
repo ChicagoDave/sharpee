@@ -244,22 +244,6 @@ export interface EffectResult {
 /** Maps role names (e.g. `$door`) to concrete entity ids for one machine instance. */
 export type EntityBindings = Record<string, EntityId>;
 
-/** The saveable state of a single running machine. */
-export interface StateMachineInstanceState {
-  /** The machine's id. */
-  id: string;
-  /** The state it is currently in. */
-  currentState: string;
-  /** The ordered list of states it has occupied. */
-  history: string[];
-}
-
-/** The saveable state of the whole registry (all machine instances). */
-export interface StateMachineRegistryState {
-  /** One entry per registered machine. */
-  instances: StateMachineInstanceState[];
-}
-
 // ─── Evaluation Context ─────────────────────────────────────────────────────
 
 /** Per-turn context handed to the runtime when evaluating transitions. */

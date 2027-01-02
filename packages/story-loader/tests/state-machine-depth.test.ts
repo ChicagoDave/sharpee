@@ -77,18 +77,18 @@ describe('define machine through the real loader (ADR-119 depth, core under ADR-
   });
 
   it('registers the machine and stays quiet until a trigger fires', () => {
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('raised');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('raised');
     expect(tick()).toEqual([]); // no trigger, no transition
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('raised');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('raised');
   });
 
   it('a role-bound action trigger transitions and runs the onEnter body (real events)', () => {
     const winchId = 'rusty-winch';
     const fired = tick({ actionId: 'if.action.turning', targetId: winchId });
     expect(fired).toContain('chains-groan');
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('lowering');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('lowering');
     // The wrong target does NOT fire it (role binding is real).
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('lowering');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('lowering');
   });
 
   it('a story-state condition trigger fires on the tick where it holds; terminal states stop', () => {
@@ -97,7 +97,7 @@ describe('define machine through the real loader (ADR-119 depth, core under ADR-
     world.setStateValue(CHORD_STORY_STATE_KEY, 'stormy');
     const fired = tick();
     expect(fired).toContain('bridge-thuds');
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('lowered');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('lowered');
     // Terminal: still stormy, but nothing more ever fires.
     expect(tick()).toEqual([]);
     expect(tick()).toEqual([]);
@@ -106,7 +106,7 @@ describe('define machine through the real loader (ADR-119 depth, core under ADR-
   it('an action on a non-role target does not transition', () => {
     const doorId = 'gatehouse';
     expect(tick({ actionId: 'if.action.turning', targetId: doorId })).toEqual([]);
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('raised');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('raised');
   });
 
   it('a REFUSED action does not transition; the same action succeeding then does (Phase 7)', () => {
@@ -115,12 +115,12 @@ describe('define machine through the real loader (ADR-119 depth, core under ADR-
     // Refused attempt: right action, right target, but the action was blocked
     // (e.g. an interceptor veto) — the machine must NOT advance.
     expect(tick({ actionId: 'if.action.turning', targetId: winchId, success: false })).toEqual([]);
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('raised');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('raised');
 
     // Genuine success advances it.
     const fired = tick({ actionId: 'if.action.turning', targetId: winchId });
     expect(fired).toContain('chains-groan');
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('lowering');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('lowering');
   });
 
   it('an absent success flag is not vouched-for success — no transition (Phase 7 strict gate)', () => {
@@ -137,7 +137,7 @@ describe('define machine through the real loader (ADR-119 depth, core under ADR-
       actionEvents: [],
     } as never);
     expect(messageIdsOf(events)).toEqual([]);
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('raised');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('raised');
   });
 
   it('event triggers skip blocked/failed events reusing the primary type (Phase 7)', () => {
@@ -170,15 +170,15 @@ describe('define machine through the real loader (ADR-119 depth, core under ADR-
 
     // Blocked refusal reusing the primary type: no transition.
     evalWith({ blocked: true, messageId: 'x.cant_push' });
-    expect(registry.getMachineState('test.machine.bell')).toBe('silent');
+    expect(registry.getMachineState('test.machine.bell', world)).toBe('silent');
 
     // Failed variant: no transition.
     evalWith({ failed: true });
-    expect(registry.getMachineState('test.machine.bell')).toBe('silent');
+    expect(registry.getMachineState('test.machine.bell', world)).toBe('silent');
 
     // Genuine event: transition fires.
     evalWith({ target: 'bell' });
-    expect(registry.getMachineState('test.machine.bell')).toBe('rung');
+    expect(registry.getMachineState('test.machine.bell', world)).toBe('rung');
   });
 
   it('a story that writes no `use` line at all still gets its machine (ADR-377 D1, D2)', () => {
@@ -193,7 +193,7 @@ describe('define machine through the real loader (ADR-119 depth, core under ADR-
     w.setPlayer(p.id);
     bare.onEngineReady(stubStoryEngine({ getPluginRegistry: () => recordingPluginRegistry(plugins) }));
     const plugin = plugins.find((x): x is StateMachinePlugin => x instanceof StateMachinePlugin)!;
-    expect(plugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('raised');
+    expect(plugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('raised');
   });
 
   it('a role naming an entity that was never built is a LoadError at engine-ready', () => {

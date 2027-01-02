@@ -532,15 +532,15 @@ define trait overlaid
     under: entity
 
   after the player putting
-    phrase lines-cross when it is in the tracing lamp and its under is not in the tracing lamp
+    phrase lines-cross when it is on the tracing lamp and its under is not on the tracing lamp
     each laid-piece
-      move the match to the player when its under is not in the tracing lamp
+      move the match to the player when its under is not on the tracing lamp
 
 define trait map-piece
 
-define condition laid-piece: it is a map-piece and it is in the tracing lamp
+define condition laid-piece: it is a map-piece and it is on the tracing lamp
 
-define condition four-are-laid: the red piece is in the tracing lamp and the green piece is in the tracing lamp and the blue piece is in the tracing lamp and the brown piece is in the tracing lamp
+define condition four-are-laid: the red piece is on the tracing lamp and the green piece is on the tracing lamp and the blue piece is on the tracing lamp and the brown piece is on the tracing lamp
 
 create a tracing lamp aka lamp, glass
   a supporter, singular, scenery

@@ -104,8 +104,8 @@ describe('generate, on the shipped sources', () => {
     const lines = written('D').split('\n');
     expect(lines).toContain('"win" [ WORD ] [ stmt-when ] NL');
     expect(lines).toContain('"hide" "image" [ stmt-when ] NL');
-    expect(lines).toContain('"is" [ "not" ] "here"');
-    expect(lines).toContain('"can" ( "see" | "reach" | "hear" ) name');
+    expect(lines).toContain('( "is" | "are" ) [ "not" ] "here"');
+    expect(lines).toContain('( "can" [ "not" ] | "cannot" ) ( "see" | "reach" | "hear" ) name');
     expect(lines).not.toContain('media-statement');
 
     // E: every word of every character list is printed.

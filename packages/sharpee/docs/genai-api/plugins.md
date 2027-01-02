@@ -828,20 +828,6 @@ export interface EffectResult {
 }
 /** Maps role names (e.g. `$door`) to concrete entity ids for one machine instance. */
 export type EntityBindings = Record<string, EntityId>;
-/** The saveable state of a single running machine. */
-export interface StateMachineInstanceState {
-    /** The machine's id. */
-    id: string;
-    /** The state it is currently in. */
-    currentState: string;
-    /** The ordered list of states it has occupied. */
-    history: string[];
-}
-/** The saveable state of the whole registry (all machine instances). */
-export interface StateMachineRegistryState {
-    /** One entry per registered machine. */
-    instances: StateMachineInstanceState[];
-}
 /** Per-turn context handed to the runtime when evaluating transitions. */
 export interface EvaluationContext {
     /** The live world model. */
@@ -921,10 +907,6 @@ export declare class StateMachinePlugin implements TurnPlugin {
      * vehicle's machine, and return the events of both in that order.
      */
     onAfterAction(ctx: TurnPluginContext): ISemanticEvent[];
-    /** Serialize all machine instances for saving. */
-    getState(): unknown;
-    /** Restore machine instances from a prior {@link getState} result on load. */
-    setState(state: unknown): void;
     /** The registry where stories add and inspect their state machines. */
     getRegistry(): StateMachineRegistry;
 }
@@ -937,9 +919,18 @@ export declare class StateMachinePlugin implements TurnPlugin {
  * State Machine Runtime (ADR-119)
  *
  * Manages registered state machines and evaluates transitions each turn.
+ *
+ * Invariant: the state a machine is in lives in the world and nowhere else,
+ * under the machine's id, so that a save, a restore and an undo all carry
+ * it and whatever can read the world can ask it (ADR-423 change 16). A
+ * machine's id is therefore a world-state key, and no other value may use it.
+ *
+ * Public interface: `StateMachineRegistry`.
+ * Owner context: plugin-state-machine.
  */
 import { type ISemanticEvent } from '@sharpee/core';
-import { StateMachineDefinition, EntityBindings, EvaluationContext, StateMachineRegistryState } from './types.js';
+import type { WorldModel } from '@sharpee/world-model';
+import { StateMachineDefinition, EntityBindings, EvaluationContext } from './types.js';
 /**
  * Holds the running state machines for a story and advances them each turn
  * (ADR-119). Stories obtain the registry from
@@ -948,7 +939,7 @@ import { StateMachineDefinition, EntityBindings, EvaluationContext, StateMachine
 export declare class StateMachineRegistry {
     private machines;
     /**
-     * Register a machine and start it in its initial state.
+     * Register a machine. It is in its initial state until it moves.
      * @param definition The machine to add.
      * @param bindings Role-to-entity bindings (e.g. `{ $door: doorId }`).
      * @throws if the id is already registered or the initial state is missing.
@@ -956,10 +947,16 @@ export declare class StateMachineRegistry {
     register(definition: StateMachineDefinition, bindings?: EntityBindings): void;
     /** Remove a machine by id; a no-op if absent. */
     unregister(id: string): void;
-    /** The current state name of a machine, or `undefined` if not registered. */
-    getMachineState(id: string): string | undefined;
-    /** The ordered state history of a machine, or `undefined` if not registered. */
-    getMachineHistory(id: string): string[] | undefined;
+    /**
+     * The state a machine is in.
+     *
+     * @param id the machine's id
+     * @param world the world that holds the state
+     * @returns the state's name, or `undefined` if the machine is not registered
+     */
+    getMachineState(id: string, world: WorldModel): string | undefined;
+    /** The stored state, or the initial one for a machine that has not moved or whose stored state the story no longer has. */
+    private stateOf;
     /**
      * Evaluate every non-terminal machine for this turn, firing at most one
      * transition per machine (highest-priority matching trigger whose guard
@@ -969,10 +966,6 @@ export declare class StateMachineRegistry {
     private findMatchingTransition;
     private triggerMatches;
     private executeTransition;
-    /** Serialize every machine instance (current state + history) for saving. */
-    getState(): StateMachineRegistryState;
-    /** Restore machine instances from a prior {@link getState} result on load. */
-    setState(state: StateMachineRegistryState): void;
 }
 ```
 

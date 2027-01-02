@@ -255,7 +255,7 @@ before the game starts
   change the player to the porter
 
 define trait roped
-  states: tied, loose
+  roped states: tied, loose
 
   on the player icing, opening or pushing while it is tied
     refuse roped-down

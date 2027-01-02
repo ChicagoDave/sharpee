@@ -73,6 +73,7 @@ import type {
   IRTextSource,
   IRTemperamentBinding,
   IRTemperamentDef,
+  IRStateGroup,
   IRThinksEntry,
   IRTimerClause,
   IRVehicle,
@@ -104,7 +105,6 @@ export interface EntityDraft {
   readonly article: string | null;
   readonly aka: string[];
   readonly isPlayable: boolean;
-  readonly statesReversible: boolean;
   readonly span: Span;
 
   pronouns?: string;
@@ -140,7 +140,7 @@ export interface EntityDraft {
   blockedExits: IRBlockedExit[];
   deadlyExits: IRDeadlyExit[];
   deadly: IRDeadlyRoom | null;
-  states: string[];
+  stateGroups: IRStateGroup[];
   counters: IRCounterDecl[];
   /** `holds <n>` (ADR-369 D2); undefined when the block has no line. */
   holds?: number;
@@ -294,7 +294,6 @@ export function newEntityDraft(decl: CreateDecl, sym: EntitySymbol | null, scope
     article: decl.name.article,
     aka: decl.aka,
     isPlayable: isPlayableDecl(decl),
-    statesReversible: decl.statesReversible,
     span: decl.span,
     kinds: [],
     traits: [],
@@ -319,7 +318,7 @@ export function newEntityDraft(decl: CreateDecl, sym: EntitySymbol | null, scope
     blockedExits: [],
     deadlyExits: [],
     deadly: null,
-    states: [],
+    stateGroups: [],
     counters: [],
     descriptionKey: null,
     initialDescriptionKey: null,

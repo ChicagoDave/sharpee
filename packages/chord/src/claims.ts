@@ -34,14 +34,15 @@
  * Owner context: Chord language frontend. Browser-safe, filesystem-free.
  */
 
-import type { ClaimDecl, ClaimNeedsLine, ClaimPredicateNode, ClaimsDecl, ConditionNode, NameRef, StoryFile, ValueExpr } from './ast.js';
+import type { ClaimDecl, ClaimNeedsLine, ClaimPredicateNode, ClaimsDecl, ConditionNode, NameRef, PredicateNode, StoryFile, ValueExpr } from './ast.js';
 import { CHARACTER_MANIFEST } from './character-manifest.js';
 import { claimCone } from './claims-cone.js';
 import { Diagnostic, DiagnosticBag } from './diagnostics.js';
-import type { IREntity, StoryIR } from './ir.js';
+import type { IREntity, IRStateGroup, StoryIR } from './ir.js';
 import { parseStory } from './parser.js';
 import type { Span } from './span.js';
 import { compile, type CompileOptions } from './index.js';
+import { groupNamed, groupsHolding, wordsOf } from './state-groups.js';
 import { HELD_LINE_WORDS } from './who-speaks-words.js';
 
 /** A claim's own needs: a key present replaces the block's key of that name. */
@@ -58,7 +59,8 @@ export interface IRClaim {
   ending?: { kind?: string };
   room?: string;
   placement?: { thing: string; in?: string; notIn?: string };
-  state?: { entity: string; value: string };
+  /** `group` is the state group the value belongs to, when it has a name (ADR-423 change 13). */
+  state?: { entity: string; value: string; group?: string };
   flag?: { thing: string; trait: string; field: string; value?: boolean };
   /** A character's word that holds of a person: a mood, a threat, a pressure band, or `interrupted`. */
   character?: { person: string; word: string };
@@ -334,7 +336,42 @@ class ClaimsLowering {
     return {};
   }
 
+  /** A claim that an owner is in a state, by the bare word: the one group that has it, or an error naming both. */
+  private stateClaim(entity: string, owner: string, groups: readonly IRStateGroup[], value: string, claim: ClaimDecl, span: Span): Partial<IRClaim> {
+    const holding = groupsHolding(groups, value);
+    if (holding.length > 1) {
+      this.error('claims.state-ambiguous', `\`${claim.name}\`: \`${value}\` is a state in more than one group of ${owner}. Say which: ${holding.map((g) => `\`${owner}'s ${g.name} is ${value}\``).join(' or ')}.`, span);
+      return {};
+    }
+    const group = holding[0]?.name ?? undefined;
+    return { state: { entity, value, ...(group === undefined ? {} : { group }) } };
+  }
+
+  /** `<owner>'s <group> is <state>` (ADR-423 change 13). */
+  private lowerGroupState(condition: PredicateNode, claim: ClaimDecl): Partial<IRClaim> {
+    const { subject, predicate } = condition;
+    const value = predicate.kind === 'is' && !predicate.negated ? valueWord(predicate.value) : null;
+    if (subject.kind !== 'possessive' || subject.base.kind !== 'ref' || value === null) {
+      this.error('claims.predicate-unsupported', `\`${claim.name}\`: a claim states one of ${SUPPORTED_FORMS}.`, condition.span);
+      return {};
+    }
+    const ref = subject.base.ref;
+    const isStory = ref.words.length === 1 && ref.words[0].toLowerCase() === 'story';
+    const owner = isStory ? null : this.resolve(ref);
+    if (!isStory && !owner) return {};
+    const groups = owner ? owner.entity.stateGroups : this.ir.story.stateGroups;
+    const name = subject.field.join(' ').toLowerCase();
+    const group = groupNamed(groups, name);
+    const written = ref.words.join(' ');
+    if (!group || !group.states.includes(value)) {
+      this.error('claims.state-unknown', group ? `\`${claim.name}\`: \`${written}'s ${name}\` is never \`${value}\`. Its states are ${group.states.map((s) => `\`${s}\``).join(', ')}.` : `\`${claim.name}\`: \`${written}\` has no \`${name} states\` line.`, condition.span);
+      return {};
+    }
+    return { state: { entity: owner?.id ?? 'story', value, group: name } };
+  }
+
   private lowerCondition(condition: ConditionNode, claim: ClaimDecl): Partial<IRClaim> {
+    if (condition.kind === 'predicate' && condition.subject.kind === 'possessive') return this.lowerGroupState(condition, claim);
     if (condition.kind !== 'predicate' || condition.subject.kind !== 'ref') {
       this.error('claims.predicate-unsupported', `\`${claim.name}\`: a claim states one of ${SUPPORTED_FORMS}.`, condition.span);
       return {};
@@ -353,23 +390,25 @@ class ClaimsLowering {
         this.error('claims.predicate-unsupported', `\`${claim.name}\`: expected a state word after \`is\`.`, predicate.span);
         return {};
       }
-      if (isStory) return { state: { entity: 'story', value } };
+      if (isStory) return this.stateClaim('story', 'the story', this.ir.story.stateGroups, value, claim, predicate.span);
       const subject = this.resolve(subjectRef);
       if (!subject) return {};
       if (subject.id === 'player') {
         this.error('claims.predicate-unsupported', `\`${claim.name}\`: the player has no states to claim — claim the player's room or what the player has.`, predicate.span);
         return {};
       }
-      if (subject.entity.states.includes(value)) return { state: { entity: subject.id, value } };
+      const groups = subject.entity.stateGroups;
+      const known = wordsOf(groups);
+      if (known.includes(value)) return this.stateClaim(subject.id, subjectRef.words.join(' '), groups, value, claim, predicate.span);
       const flag = FLAG_WORDS[value];
       if (flag) return { flag: { thing: subject.id, trait: flag.trait, field: flag.field, value: flag.value } };
       if (this.isCharacterWord(value)) return this.lowerCharacterWord(subject, subjectRef, value, claim, predicate.span);
-      const states = subject.entity.states.length ? ` Its states are ${subject.entity.states.map((s) => `\`${s}\``).join(', ')}.` : ' It declares no states.';
+      const states = known.length ? ` Its states are ${known.map((s) => `\`${s}\``).join(', ')}.` : ' It declares no states.';
       this.error('claims.state-unknown', `\`${claim.name}\`: \`${subjectRef.words.join(' ')}\` is never \`${value}\`.${states} The platform's words are ${Object.keys(FLAG_WORDS).map((w) => `\`${w}\``).join(', ')}.${isPerson(subject.entity) ? ' A person can also be `interrupted`, or have a mood, a threat or a pressure word, such as `angry`, `wary` or `burdened`.' : ''}`, predicate.span);
       return {};
     }
 
-    if (predicate.kind === 'is-in') {
+    if (predicate.kind === 'is-in' || predicate.kind === 'is-on') {
       if (predicate.place.kind !== 'name') {
         this.error('claims.predicate-unsupported', `\`${claim.name}\`: a claim's place is a named room or container.`, predicate.span);
         return {};
@@ -377,6 +416,16 @@ class ClaimsLowering {
       const subject = this.resolve(subjectRef);
       const place = this.resolve(predicate.place.ref);
       if (!subject || !place) return {};
+      // ADR-423 change 39: a place takes the word things were put there with.
+      const is = (word: string) => [...place.entity.kinds, ...place.entity.traits].some((c) => c.name === word);
+      const carries = place.entity.vehicle?.carries;
+      const surface = carries === 'on' || is('supporter');
+      const inside = carries === 'in' || place.isRoom || is('region') || is('container');
+      if (predicate.kind === 'is-on' ? !surface : surface && !inside) {
+        const other = predicate.kind === 'is-on' ? 'in' : 'on';
+        this.error('claims.place-word', `\`${claim.name}\`: write \`is ${predicate.negated ? 'not ' : ''}${other} ${predicate.place.ref.words.join(' ')}\`, the word a thing is put there with.`, predicate.span);
+        return {};
+      }
       if (subject.id === 'player') {
         if (predicate.negated) {
           this.error('claims.predicate-negated', `\`${claim.name}\`: a claim states what holds — claim the room the player reaches.`, predicate.span);
@@ -437,7 +486,7 @@ class ClaimsLowering {
 }
 
 /** The role's stand-in where an entity record is expected; never read for states or clauses. */
-const PLAYER_ENTITY = { id: 'player', name: 'player', aka: [], kinds: [], states: [], onClauses: [] } as unknown as IREntity;
+const PLAYER_ENTITY = { id: 'player', name: 'player', aka: [], kinds: [], traits: [], stateGroups: [], onClauses: [] } as unknown as IREntity;
 
 /** The word after `is`, lowercased, when the value is a bare word or a name. */
 function valueWord(value: ValueExpr): string | null {

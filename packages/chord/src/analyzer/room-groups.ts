@@ -96,7 +96,7 @@ function refusedBodyLines(body: CreateDecl): Array<{ what: string; span: Span }>
   add('a blocked exit', body.blockedExits);
   add('a deadly exit', body.deadlyExits);
   if (body.deadly) add('a `deadly:` marker', [body.deadly]);
-  add('a `states` line', body.states);
+  add('a `states` line', body.stateGroups);
   add('a score', body.scores);
   add('a counter', body.counters);
   add('a phrase override', body.phraseOverrides.filter((o) => o.key !== 'room-name'));
@@ -191,7 +191,7 @@ function createdRoom(region: CreateDecl, group: RoomGroupDecl, n: number): Creat
     blockedExits: [],
     deadlyExits: [],
     deadly: null,
-    states: [],
+    stateGroups: [],
     scores: [],
     counters: [],
     // ADR-366 D6: a group's `admits:` reaches every room it creates.

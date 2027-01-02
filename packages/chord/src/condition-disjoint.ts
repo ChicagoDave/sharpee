@@ -136,6 +136,8 @@ function atomsDisjoint(a: IRCondition, b: IRCondition, axes: SingleValuedAxes): 
       a.object.kind === 'symbol' && b.object.kind === 'symbol' &&
       a.object.name !== b.object.name
     ) {
+      // A named group, or a machine, is in one state at a time.
+      if (a.subject.kind === 'state' || a.subject.kind === 'machine') return true;
       const axis = axes.axisOf.get(a.object.name);
       if (axis !== undefined && axis === axes.axisOf.get(b.object.name)) return true;
     }
@@ -153,7 +155,8 @@ function atomsDisjoint(a: IRCondition, b: IRCondition, axes: SingleValuedAxes): 
 
   // The story is in one phase at a time.
   if (a.kind === 'story-state' && b.kind === 'story-state') {
-    return a.state !== b.state;
+    // Two groups of the story can be in any two states at once (ADR-423 change 13).
+    return a.state !== b.state && a.group === b.group;
   }
 
   // A topic's recency reads as exactly one word at a time (ADR-320 D6).

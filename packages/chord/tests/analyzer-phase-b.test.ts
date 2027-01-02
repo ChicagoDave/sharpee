@@ -81,8 +81,7 @@ describe('zoo-actions IR (§3.4 + ownership package)', () => {
 
   it('compiles trait states and each reason feeding fails on feedable (D8)', () => {
     const feedable = ir.traits.find((t) => t.name === 'feedable')!;
-    expect(feedable.states).toEqual(['hungry', 'content']);
-    expect(feedable.statesReversible).toBe(true);
+    expect(feedable.stateGroups).toEqual([{ name: 'feedable', states: ['hungry', 'content'], reversible: true }]);
     const [noFood, alreadyFed, feeds] = feedable.onClauses;
     expect(noFood).toMatchObject({
       body: [{ kind: 'refuse', phraseKey: 'no-food' }],
@@ -96,7 +95,7 @@ describe('zoo-actions IR (§3.4 + ownership package)', () => {
         },
       },
     });
-    const hungry = { kind: 'predicate', pred: 'is', subject: { kind: 'it' }, object: { kind: 'symbol', name: 'hungry' } };
+    const hungry = { kind: 'predicate', pred: 'is', subject: { kind: 'state', base: { kind: 'it' }, group: 'feedable' }, object: { kind: 'symbol', name: 'hungry' } };
     expect(alreadyFed).toMatchObject({ body: [{ kind: 'refuse', phraseKey: 'already-fed' }], condition: { ...hungry, negated: true } });
     expect(feeds.condition).toMatchObject({ ...hungry, negated: false });
     expect(feeds.body[0]).toMatchObject({ kind: 'change', entity: { kind: 'it' }, state: 'content' });
@@ -137,7 +136,7 @@ describe('zoo-timeline IR (§3.3 + ownership package)', () => {
   });
 
   it('carries story states and resolves them in composition conditions (D2)', () => {
-    expect(ir.story).toEqual({ states: ['open', 'after-hours'], reversible: false, onClauses: [] });
+    expect(ir.story).toEqual({ stateGroups: [{ name: null, states: ['open', 'after-hours'], reversible: false }], onClauses: [] });
     const parrot = ir.entities.find((e) => e.id === 'parrot')!;
     expect(parrot.traits.map((t) => t.name)).toEqual(['chatty', 'candid']);
     expect(parrot.traits[0].condition).toEqual({ kind: 'not', operand: { kind: 'story-state', state: 'after-hours' } });
@@ -179,8 +178,7 @@ describe('traits-basic IR (§2.2/§3.2 + ownership package)', () => {
   it('routes standard-semantics trait clauses to ActionInterceptors', () => {
     const sealable = ir.traits.find((t) => t.name === 'sealable')!;
     expect(sealable.onClauses[0].routing).toBe('interceptor');
-    expect(sealable.states).toEqual(['sealed', 'ajar']);
-    expect(sealable.statesReversible).toBe(true);
+    expect(sealable.stateGroups).toEqual([{ name: 'sealable', states: ['sealed', 'ajar'], reversible: true }]);
     expect(sealable.onClauses.map((c) => c.body.map((s) => s.kind))).toEqual([['refuse'], ['change', 'emit', 'phrase']]);
   });
 
@@ -224,7 +222,7 @@ describe('ownership-package additions — inline sources', () => {
 
   it('merges trait-declared states into composer entities for state checks (D8)', () => {
     const errors = errorsOf(
-      `${HEADER}define trait sleepy\n  states: dozing, awake\n\ncreate the Hall\n  a room\n\n  A hall.\n\n  after the player entering\n    change the cat to awake\n\ncreate a cat\n  a thing, singular, sleepy\n  in the Hall\n\n  A cat.\n\ncreate Alex\n  a person\n  playable\n  starts in the Hall\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`,
+      `${HEADER}define trait sleepy\n  sleepy states: dozing, awake\n\ncreate the Hall\n  a room\n\n  A hall.\n\n  after the player entering\n    change the cat to awake\n\ncreate a cat\n  a thing, singular, sleepy\n  in the Hall\n\n  A cat.\n\ncreate Alex\n  a person\n  playable\n  starts in the Hall\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`,
     );
     expect(errors).toEqual([]);
   });

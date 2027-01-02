@@ -1,7 +1,7 @@
 ## The grove and the three beaches.
 
 define trait beachfront
-  states, reversible: free, staked, saved
+  beachfront states, reversible: free, staked, saved
 
 create the Breadfruit Grove
   a room

@@ -477,7 +477,7 @@ create a furnace poker aka poker
 define trait feedable
   data
     food: entity
-  states: peckish, fed
+  feedable states: peckish, fed
 
   phrases en-US
     no-morsel:

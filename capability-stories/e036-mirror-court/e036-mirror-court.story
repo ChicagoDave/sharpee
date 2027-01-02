@@ -47,7 +47,7 @@ define condition bell-answered: not the player is in the Moth Gallery and not th
 ## A room that holds on to what is said in it.
 
 define trait resonant
-  states, reversible: hushed, voiced
+  resonant states, reversible: hushed, voiced
 
   on the player listening
     phrase hanging-echo

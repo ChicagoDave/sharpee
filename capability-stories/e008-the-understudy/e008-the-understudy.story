@@ -57,7 +57,7 @@ define trait cue-slip
     phrase slip-pinned
     phrase board-complete when running-order
 
-  on the player taking while it is in the cue board
+  on the player taking while it is on the cue board
     refuse leave-it-pinned
 
 ## Both halves of the maid's costume belong to Miss Quill until she lends them.
@@ -73,7 +73,7 @@ define trait borrowed
     refuse not-out-here
 
 define trait drinking-glass
-  states: tainted, rinsed, filled
+  drinking-glass states: tainted, rinsed, filled
 
   on the player comparing while it is rinsed
     refuse print-has-gone
@@ -140,7 +140,7 @@ define trait evidence
 ## Praise warms him, accusation hardens him, and he can always be warmed again.
 
 define trait grand-manner
-  states, reversible: cool, flattered, stiff
+  grand-manner states, reversible: cool, flattered, stiff
 
   on the player flattering
     phrase roland-already-warm when it is flattered
@@ -156,7 +156,7 @@ define trait grand-manner
     phrase roland-past-comfort when it is stiff
 
 define trait heavy-conscience
-  states: denying, confessed, cleared
+  heavy-conscience states: denying, confessed, cleared
 
   on the player comforting
     raise Vivian Lace's qualms by 2
@@ -172,7 +172,7 @@ define trait heavy-conscience
     phrase vivian-flattered
 
 define trait late-lamented
-  states: mourned, toasted
+  late-lamented states: mourned, toasted
 
   on the player toasting while the story is not gathered
     refuse nobody-to-drink-with

@@ -310,11 +310,11 @@ describe('a story event still reaches what listens for it', () => {
       .getAll()
       .find((p): p is StateMachinePlugin => p instanceof StateMachinePlugin);
     if (!plugin) throw new Error('no StateMachinePlugin registered');
-    expect(plugin.getRegistry().getMachineState('chord.machine.gate')).toBe('shut');
+    expect(plugin.getRegistry().getMachineState('chord.machine.gate', booted.world)).toBe('shut');
 
     await booted.turn('push bell');
 
-    expect(plugin.getRegistry().getMachineState('chord.machine.gate')).toBe('open');
+    expect(plugin.getRegistry().getMachineState('chord.machine.gate', booted.world)).toBe('open');
   });
 });
 

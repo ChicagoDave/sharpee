@@ -54,7 +54,7 @@ define condition frame-lever: it is a lever
 define trait lever
   data
     plate: number
-  states, reversible: normal, reversed
+  lever states, reversible: normal, reversed
 
   after the player pulling
     change it to reversed
@@ -240,7 +240,7 @@ define action oiling
     refuse nothing-to-oil-with
 
 define trait bearing
-  states: dry, oiled
+  bearing states: dry, oiled
 
   on the player oiling while it is oiled
     refuse oiled-already
@@ -294,7 +294,7 @@ extend action attacking
     snip the target
 
 define trait sealed
-  states: intact, parted
+  sealed states: intact, parted
 
   on the player attacking while it is parted
     refuse seal-gone
@@ -501,7 +501,7 @@ create the Quarry Siding
   admits: the trolley
   north to the Sand Drag
   east to the Viaduct
-  east is blocked while the player is not in the trolley: no-footway
+  east is blocked while the player is not on the trolley: no-footway
 
   The place where the quarry line comes in. A dead-end track goes off
   north into a bed of sand, through a set of points. East, the line runs
@@ -532,7 +532,7 @@ create the Cutting
   in the Lineside
   admits: the trolley
   north to the Platelayers' Hut
-  west is blocked while the player is not in the trolley: no-footway
+  west is blocked while the player is not on the trolley: no-footway
 
   The line goes east between chalk walls towards the quarry. A path of
   old sleepers leads north to a hut with a stovepipe. The viaduct is west.

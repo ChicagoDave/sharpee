@@ -65,7 +65,7 @@ describe('D5 — one duplicate-name gate, citing the first span (Acceptance 14)'
 
   it('a second `define trait` is a duplicate-name error naming the first line', () => {
     const trait = `define trait sentry
-  states: alert, dozing
+  sentry states: alert, dozing
 
 `;
     const errors = errorsOf(`${HEADER}${trait}${trait}${WORLD}`);
@@ -92,7 +92,7 @@ describe('D5 — one duplicate-name gate, citing the first span (Acceptance 14)'
 
   it('namespaces do not collide — an action and a trait may share a name', () => {
     const source = `${HEADER}define trait petting
-  states: calm, spooked
+  petting states: calm, spooked
 
 define action petting
   grammar
@@ -111,10 +111,10 @@ ${WORLD}`;
 
   it('two distinct names in one namespace are both fine', () => {
     const source = `${HEADER}define trait sentry
-  states: alert, dozing
+  sentry states: alert, dozing
 
 define trait skittish
-  states: calm, spooked
+  skittish states: calm, spooked
 
 ${WORLD}`;
     expect(errorsOf(source)).toEqual([]);

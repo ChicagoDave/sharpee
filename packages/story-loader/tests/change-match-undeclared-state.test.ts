@@ -9,7 +9,7 @@
  * Owner context: @sharpee/story-loader, statement execution.
  */
 import { describe, expect, it } from 'vitest';
-import { CHORD_STATE_PREFIX } from '../src/state-keys';
+import { stateGroupKey } from '../src/state-keys';
 import { bootTurns, eventsOfType } from './helpers/boot-turns';
 
 const story = (animal: string) => `story
@@ -22,7 +22,7 @@ const story = (animal: string) => `story
 define condition hungry-neighbor: it is hungry
 
 define trait skittish
-  states: calm, spooked
+  skittish states: calm, spooked
 
 create the Barn
   a room
@@ -59,30 +59,30 @@ define phrase rung
 const CAT = `create a barn cat aka cat
   a thing, singular, skittish
   in the Barn
-  states: hungry, content
+  hunger states: hungry, content
 
   A cat.`;
 
 const GOAT = `create a pygmy goat aka goat
   a thing, singular
   in the Barn
-  states: hungry, content
+  hunger states: hungry, content
 
   A goat.`;
 
 describe('change the match to a state (GH #709)', () => {
   it('writes the state on a match that declares it', async () => {
     const b = await bootTurns(story(CAT));
-    const key = CHORD_STATE_PREFIX + 'barn-cat';
-    b.world.setStateValue(key, 'hungry');
     await b.turn('touch bell');
-    expect(b.world.getStateValue(key)).toBe('spooked');
+    expect(b.world.getStateValue(stateGroupKey('barn-cat', 'skittish'))).toBe('spooked');
+    // The cat's hunger is a fact of its own (ADR-423 change 13).
+    expect(b.world.getStateValue(stateGroupKey('barn-cat', 'hunger'))).toBe('hungry');
   });
 
   it('refuses a match that does not declare it, naming the thing, and writes nothing', async () => {
     const b = await bootTurns(story(`${CAT}\n\n${GOAT}`));
-    const cat = CHORD_STATE_PREFIX + 'barn-cat';
-    const goat = CHORD_STATE_PREFIX + 'pygmy-goat';
+    const cat = stateGroupKey('barn-cat', 'hunger');
+    const goat = stateGroupKey('pygmy-goat', 'hunger');
     b.world.setStateValue(cat, 'content');
     b.world.setStateValue(goat, 'hungry');
     // The engine reports a story rule that failed in play as `command.failed`

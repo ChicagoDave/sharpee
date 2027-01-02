@@ -83,7 +83,7 @@ describe('planBranch — the refused leaf', () => {
   it('claims the refusal and reads the negative space of every sibling body', () => {
     expect(plan.kind === 'run' && plan.claims).toEqual([{ kind: 'pin', expression: 'emitted need-shears' }]);
     expect(plan.kind === 'run' && plan.negativeSpace).toEqual([
-      { kind: 'state', entity: 'vine' },
+      { kind: 'state', entity: 'vine', group: null },
       { kind: 'location', entity: 'silver-locket' },
     ]);
   });

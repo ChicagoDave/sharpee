@@ -189,7 +189,7 @@ create a ballast belt aka belt
 
 define trait slug
   after the player putting
-    phrase scale-reading when it is in the scales
+    phrase scale-reading when it is on the scales
 
 ## Each slug tells the scales its own weight.
 
@@ -1043,7 +1043,7 @@ create Judge Prewitt aka prewitt, judge
   on the player giving the protest form while not the player wears the green sash
     refuse rule-sash
 
-  on the player giving the protest form while the player is not in the white line
+  on the player giving the protest form while the player is not on the white line
     refuse rule-line
 
   on the player giving the protest form while the judge is not addressed

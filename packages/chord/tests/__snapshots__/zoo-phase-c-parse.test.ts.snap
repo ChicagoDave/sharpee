@@ -379,8 +379,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 11,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -498,8 +497,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 20,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -593,8 +591,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 32,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -778,8 +775,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 43,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -912,8 +908,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 65,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -1008,8 +1003,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 79,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -1115,8 +1109,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 91,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -1164,8 +1157,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 102,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -1216,8 +1208,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 107,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -1296,8 +1287,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 114,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -1472,8 +1462,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 121,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -1588,8 +1577,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 135,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -1676,8 +1664,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 141,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -1769,8 +1756,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 147,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -1862,8 +1848,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 153,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -1950,8 +1935,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 159,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -2043,8 +2027,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 165,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -2131,8 +2114,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 171,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -2224,8 +2206,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 177,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -2313,8 +2294,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 183,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -2403,8 +2383,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 189,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -2497,8 +2476,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 195,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -2585,8 +2563,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 201,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -2679,8 +2656,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 207,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -2828,8 +2804,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 213,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -2917,8 +2892,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 230,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -3006,8 +2980,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 236,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -3092,8 +3065,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 242,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -3185,8 +3157,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 249,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -3319,8 +3290,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 256,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -3459,8 +3429,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 270,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -3604,8 +3573,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 284,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -3768,8 +3736,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 296,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -3904,8 +3871,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 307,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -3986,8 +3952,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 317,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -4074,8 +4039,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 323,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -4162,8 +4126,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 329,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -4246,8 +4209,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 335,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -4339,8 +4301,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 342,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -4432,8 +4393,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 348,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -4509,8 +4469,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 354,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -4618,8 +4577,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 361,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -4716,8 +4674,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 369,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -4810,8 +4767,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 375,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -4915,8 +4871,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 383,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -5056,8 +5011,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 491,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -5231,8 +5185,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 511,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -5433,11 +5386,17 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 544,
       },
       "startsStates": [],
-      "states": [
-        "hungry",
-        "content",
+      "stateGroups": [
+        {
+          "name": "feedable",
+          "reversible": true,
+          "states": [
+            "hungry",
+            "content",
+          ],
+          "trait": "feedable",
+        },
       ],
-      "statesReversible": false,
       "topics": [],
       "traits": [
         {
@@ -5657,11 +5616,17 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 576,
       },
       "startsStates": [],
-      "states": [
-        "hungry",
-        "content",
+      "stateGroups": [
+        {
+          "name": "feedable",
+          "reversible": true,
+          "states": [
+            "hungry",
+            "content",
+          ],
+          "trait": "feedable",
+        },
       ],
-      "statesReversible": false,
       "topics": [],
       "traits": [
         {
@@ -5781,8 +5746,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "line": 607,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -5956,307 +5920,317 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "id": "alex",
         "kind": "person",
         "startsIn": "zoo-entrance",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "aviary",
         "kind": "room",
         "startsIn": null,
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "aviary-plaque",
         "kind": "thing",
         "startsIn": "aviary",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "backpack",
         "kind": "container",
         "startsIn": "zoo-entrance",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "bag-of-animal-feed",
         "kind": "thing",
         "startsIn": "petting-zoo",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "barn-owl",
         "kind": "thing",
         "startsIn": "nocturnal-animals-exhibit",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "bush-babies",
         "kind": "thing",
         "startsIn": "nocturnal-animals-exhibit",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "cork-board",
         "kind": "thing",
         "startsIn": "supply-room",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "direction-signs",
         "kind": "thing",
         "startsIn": "main-path",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "disposable-camera",
         "kind": "thing",
         "startsIn": "gift-shop",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "enamel-pins",
         "kind": "thing",
         "startsIn": "gift-shop",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "feed-dispenser",
         "kind": "container",
         "startsIn": "petting-zoo",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "flashlight",
         "kind": "thing",
         "startsIn": "supply-room",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "flower-beds",
         "kind": "thing",
         "startsIn": "main-path",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "gift-shop",
         "kind": "room",
         "startsIn": null,
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "hay-bale",
         "kind": "thing",
         "startsIn": "petting-zoo",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "info-plaque",
         "kind": "thing",
         "startsIn": "petting-zoo",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "iron-fence",
         "kind": "thing",
         "startsIn": "zoo-entrance",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "juice-box",
         "kind": "thing",
         "startsIn": "lunchbox",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "lunchbox",
         "kind": "container",
         "startsIn": "main-path",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "main-path",
         "kind": "room",
         "startsIn": null,
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "metal-shelves",
         "kind": "thing",
         "startsIn": "supply-room",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "nocturnal-animals-exhibit",
         "kind": "room",
         "startsIn": null,
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "park-bench",
         "kind": "supporter",
         "startsIn": "main-path",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "parrot",
         "kind": "person",
         "startsIn": "aviary",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "parrots",
         "kind": "thing",
         "startsIn": "aviary",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "petting-zoo",
         "kind": "room",
         "startsIn": null,
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "postcards",
         "kind": "thing",
         "startsIn": "gift-shop",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "pygmy-goats",
         "kind": "thing",
         "startsIn": "petting-zoo",
-        "states": [
-          "hungry",
-          "content",
+        "stateGroups": [
+          {
+            "name": "feedable",
+            "states": [
+              "hungry",
+              "content",
+            ],
+          },
         ],
       },
       {
         "id": "rabbits",
         "kind": "thing",
         "startsIn": "petting-zoo",
-        "states": [
-          "hungry",
-          "content",
+        "stateGroups": [
+          {
+            "name": "feedable",
+            "states": [
+              "hungry",
+              "content",
+            ],
+          },
         ],
       },
       {
         "id": "radio",
         "kind": "thing",
         "startsIn": "supply-room",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "rope-perches",
         "kind": "thing",
         "startsIn": "aviary",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "snake",
         "kind": "thing",
         "startsIn": "nocturnal-animals-exhibit",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "souvenir-penny",
         "kind": "thing",
         "startsIn": "main-path",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "souvenir-press",
         "kind": "container",
         "startsIn": "gift-shop",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "staff-gate",
         "kind": "thing",
         "startsIn": "main-path",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "staff-keycard",
         "kind": "thing",
         "startsIn": "zoo-entrance",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "staff-parking-lot",
         "kind": "room",
         "startsIn": null,
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "stuffed-animals",
         "kind": "thing",
         "startsIn": "gift-shop",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "sugar-gliders",
         "kind": "thing",
         "startsIn": "nocturnal-animals-exhibit",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "supply-room",
         "kind": "room",
         "startsIn": null,
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "ticket-booth",
         "kind": "thing",
         "startsIn": "zoo-entrance",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "toucan",
         "kind": "thing",
         "startsIn": "aviary",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "warning-sign",
         "kind": "thing",
         "startsIn": "supply-room",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "waterfall",
         "kind": "thing",
         "startsIn": "aviary",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "welcome-sign",
         "kind": "thing",
         "startsIn": "zoo-entrance",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "zoo-brochure",
         "kind": "thing",
         "startsIn": "zoo-entrance",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "zoo-entrance",
         "kind": "room",
         "startsIn": null,
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "zoo-map",
         "kind": "thing",
         "startsIn": "zoo-entrance",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "zookeeper",
         "kind": "person",
         "startsIn": "main-path",
-        "states": [],
+        "stateGroups": [],
       },
     ],
     "exits": [
@@ -6293,7 +6267,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
     ],
     "landings": [],
     "selects": [],
-    "stamp": "735b030b6fdca477af585d3730d4d7335d50d93af7ba73f01a04694b64b34ce3",
+    "stamp": "cd4e93b2eb0f8aba83dec1b53d16f16d4cde57e16af2e4b77f1a423a24af43cc",
     "timers": [],
   },
   "languageVersion": "4.5.0",
@@ -9385,6 +9359,7 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
                 "id": "pygmy-goats",
                 "kind": "entity",
               },
+              "group": "feedable",
               "kind": "change",
               "span": {
                 "column": 5,
@@ -9425,6 +9400,7 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
                 "id": "pygmy-goats",
                 "kind": "entity",
               },
+              "group": "feedable",
               "kind": "change",
               "span": {
                 "column": 5,
@@ -9465,6 +9441,7 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
                 "id": "pygmy-goats",
                 "kind": "entity",
               },
+              "group": "feedable",
               "kind": "change",
               "span": {
                 "column": 5,
@@ -9505,6 +9482,7 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
                 "id": "pygmy-goats",
                 "kind": "entity",
               },
+              "group": "feedable",
               "kind": "change",
               "span": {
                 "column": 5,
@@ -9566,10 +9544,15 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
   },
   "story": {
     "onClauses": [],
-    "reversible": false,
-    "states": [
-      "open",
-      "after-hours",
+    "stateGroups": [
+      {
+        "name": null,
+        "reversible": false,
+        "states": [
+          "open",
+          "after-hours",
+        ],
+      },
     ],
   },
   "storyEvents": [
@@ -9641,8 +9624,7 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
         "endLine": 396,
         "line": 389,
       },
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
     },
     {
       "data": [
@@ -9748,7 +9730,11 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             },
             "pred": "is",
             "subject": {
-              "kind": "it",
+              "base": {
+                "kind": "it",
+              },
+              "group": "feedable",
+              "kind": "state",
             },
           },
           "id": "trait.feedable.on-feeding-by-player#2",
@@ -9824,7 +9810,11 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             },
             "pred": "is",
             "subject": {
-              "kind": "it",
+              "base": {
+                "kind": "it",
+              },
+              "group": "feedable",
+              "kind": "state",
             },
           },
           "id": "trait.feedable.on-feeding-by-player#3",
@@ -9847,11 +9837,16 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
         "endLine": 420,
         "line": 398,
       },
-      "states": [
-        "hungry",
-        "content",
+      "stateGroups": [
+        {
+          "name": "feedable",
+          "reversible": true,
+          "states": [
+            "hungry",
+            "content",
+          ],
+        },
       ],
-      "statesReversible": true,
     },
     {
       "data": [],
@@ -9906,8 +9901,7 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
         "endLine": 424,
         "line": 422,
       },
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
     },
     {
       "data": [],
@@ -9962,8 +9956,7 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
         "endLine": 428,
         "line": 426,
       },
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
     },
     {
       "data": [],
@@ -10003,7 +9996,11 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             },
             "pred": "is",
             "subject": {
-              "kind": "it",
+              "base": {
+                "kind": "it",
+              },
+              "group": "feedable",
+              "kind": "state",
             },
           },
           "id": "trait.restless.on-every-turn",
@@ -10026,8 +10023,7 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
         "endLine": 437,
         "line": 430,
       },
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
     },
   ],
   "uses": [

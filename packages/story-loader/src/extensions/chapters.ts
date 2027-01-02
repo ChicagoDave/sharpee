@@ -33,7 +33,7 @@ import type { IChannelRegistry } from '@sharpee/if-domain';
 import { readBrackets } from '@sharpee/text-blocks';
 import type { ExtensionRegistration } from '../extension-registry.js';
 import { storyBrackets } from '../text.js';
-import { CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, CHORD_VISITED_PREFIX, timerKey } from '../state-keys.js';
+import { CHORD_VISITED_PREFIX, stateGroupKey, timerKey } from '../state-keys.js';
 
 export const CHAPTERS_EXTENSION: ExtensionRegistration = {
   registerChannels: (registry) => registerChaptersChannels(registry as IChannelRegistry),
@@ -59,7 +59,7 @@ export const CHAPTERS_EXTENSION: ExtensionRegistration = {
         case 'timer-expires':
           return { kind: 'timer-expires', stateKey: timerKey(t.timer) };
         case 'becomes':
-          return { kind: 'becomes', stateKey: t.owner === 'story' ? CHORD_STORY_STATE_KEY : CHORD_STATE_PREFIX + t.owner, state: t.state };
+          return { kind: 'becomes', stateKey: stateGroupKey(t.owner, t.group ?? null), state: t.state };
       }
     };
     // ADR-414 D1, D9: a chapter's title and description are author prose, so

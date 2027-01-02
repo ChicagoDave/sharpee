@@ -20,7 +20,7 @@ import { hasTraversableExit } from '@sharpee/stdlib';
 import { type ActionInterceptor, type CapabilityEffect, CharacterModelTrait, type ChosenPhrase, type ConversationIntent, type ConversationSceneState, type DialogueSelectionContext, type DialogueSelectionResult, IFEntity, type InitiativeSeizure, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, type PendingLine, type PendingLineSource, type SceneStrength, type SceneWireEvent, sceneWith, spokenLineEntities, TraitType, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
-import { CHORD_OCCURRENCE_PREFIX, CHORD_STATE_PREFIX } from '../state-keys.js';
+import { CHORD_OCCURRENCE_PREFIX, stateGroupKey } from '../state-keys.js';
 import { ExecContext, isPhraseKeyOf, priorityOf, toEffect, type RuntimeCore } from './core.js';
 
 export class ConversationThreadsSection {
@@ -940,7 +940,7 @@ export class ConversationThreadsSection {
         const confidedTopic = topicCandidatesOf(row).find((t) => speaker.trait.getFact(t)?.confided);
         if (confidedTopic === undefined) return null;
         const story = runtime.core.host.characterStoryData?.();
-        const state = world.getStateValue(CHORD_STATE_PREFIX + entity.id);
+        const states = entity.stateGroups.map((group) => world.getStateValue(stateGroupKey(entity.id, group.name))).filter((state): state is string => typeof state === 'string');
         const room = world.getLocation(speaker.worldId);
         const audiencePresent = room
           ? world.getContents(room).filter((e) => e.has(TraitType.ACTOR) && e.id !== speaker.worldId).map((e) => e.id)
@@ -951,7 +951,7 @@ export class ConversationThreadsSection {
           askerId: actorId,
           topic: confidedTopic,
           audiencePresent,
-          ...(typeof state === 'string' ? { activeStates: [state] } : {}),
+          ...(states.length > 0 ? { activeStates: states } : {}),
           ...(story?.temperamentDefs ? { temperamentDefs: story.temperamentDefs } : {}),
           ...(story ? { isKindMember: story.isKindMember } : {}),
         });

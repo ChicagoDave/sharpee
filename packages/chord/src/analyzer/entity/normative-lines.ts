@@ -23,6 +23,7 @@
 import { CHARACTER_MANIFEST } from '../../character-manifest.js';
 import type { IRHonorDecl, IRObligationEntry, IRPrincipleEntry } from '../../ir.js';
 import type { Span } from '../../span.js';
+import { groupsHolding } from '../../state-groups.js';
 import { normalizeTopic } from '../topic.js';
 import type { EntityLineBuilder } from './context.js';
 
@@ -69,11 +70,13 @@ export const normativeLinesBuilder: EntityLineBuilder = {
         context.temperamentDefs.set(defName, { name: defName, pairs, span: t.span });
       }
       if (t.while) {
-        const states = context.byId.get(id)?.states ?? [];
-        if (!states.includes(t.while.word)) {
+        const holding = groupsHolding(context.byId.get(id)?.groups ?? [], t.while.word).length;
+        if (holding !== 1) {
           context.diagnostics.error(
             'analysis.temperament-unknown-state',
-            `\`${t.while.word}\` is not a declared state of \`${decl.name.words.join(' ')}\` — a temperament binds to a word from the entity's \`states:\` line.`,
+            holding > 1
+              ? `\`${t.while.word}\` is a state in more than one group of \`${decl.name.words.join(' ')}\`, and a temperament cannot say which. Give it a word of its own.`
+              : `\`${t.while.word}\` is not a declared state of \`${decl.name.words.join(' ')}\` — a temperament binds to a word from the entity's \`states:\` line.`,
             t.while.span,
           );
           continue;

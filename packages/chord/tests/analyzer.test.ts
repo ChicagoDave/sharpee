@@ -40,7 +40,7 @@ describe('cloak.story IR', () => {
         description: { kind: 'literal', value: 'A basic IF demonstration - hang up your cloak!' },
       },
     });
-    expect(ir.story).toEqual({ states: [], reversible: false, onClauses: [] });
+    expect(ir.story).toEqual({ stateGroups: [], onClauses: [] });
   });
 
   it('resolves entities to canonical IDs', () => {
@@ -136,7 +136,7 @@ describe('cloak.story IR', () => {
     const select = message.onClauses[0].body[0];
     expect(select).toMatchObject({
       kind: 'select-on',
-      subject: { kind: 'field', base: { kind: 'entity', id: 'message-in-the-sawdust' }, field: 'state' },
+      subject: { kind: 'state', base: { kind: 'entity', id: 'message-in-the-sawdust' }, group: null },
     });
   });
 

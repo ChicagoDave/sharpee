@@ -11,7 +11,7 @@ define trait hunters-own
 define trait rhyme
   data
     portrait: entity
-  states: puzzling, understood, pinned
+  rhyme states: puzzling, understood, pinned
 
   on the player taking while it is pinned
     refuse card-stays-pinned

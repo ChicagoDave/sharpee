@@ -24,7 +24,7 @@ import type { StoryStateKeys } from './types.js';
 export type CharacterWordOf = NonNullable<StoryStateKeys['characterWord']>;
 
 /** A story that answers for its characters: a compiled Chord story. */
-type AnsweringStory = Pick<ChordStory, 'readCharacterWord'>;
+type AnsweringStory = Pick<ChordStory, 'readCharacterWord' | 'readStatePin'>;
 
 /** The parts of a game read here. Bootstrap's `LoadedGame` has them; a stub or a TypeScript story may not. */
 interface GameWithStory {
@@ -66,11 +66,26 @@ export function characterWordOf(game: object): CharacterWordOf {
 }
 
 /**
+ * The reader of state pins for one game, as `characterWordOf` is of
+ * characters' words: only the story knows which group a word belongs to.
+ *
+ * @param game the booted game
+ * @returns the reader; it answers undefined when the game's story is not a compiled one
+ */
+export function statePinOf(game: object): NonNullable<StoryStateKeys['statePin']> {
+  const running = game as GameWithStory;
+  return (owner, group, word) => {
+    const story = running.engine?.getStory?.();
+    return answers(story) && running.world ? story.readStatePin(running.world, owner, group, word) : undefined;
+  };
+}
+
+/**
  * What the state evaluator reads a game's story by.
  *
  * @param game the booted game
  * @returns the loader's keys, and the reader of characters' words
  */
 export function storyStateKeysOf(game: object): StoryStateKeys {
-  return { ...CHORD_STORY_STATE_KEYS, characterWord: characterWordOf(game) };
+  return { ...CHORD_STORY_STATE_KEYS, characterWord: characterWordOf(game), statePin: statePinOf(game) };
 }

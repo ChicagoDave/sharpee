@@ -68,6 +68,19 @@ function entityIdOf(node) {
  * @param node any IR node
  * @param refs accumulator from {@link emptyRefs}
  */
+/**
+ * The thing a state question is about: the value itself, or the owner of
+ * `<owner>'s <group>` (ADR-423 change 13).
+ */
+function askedOf(value) {
+  return value && value.kind === 'state' ? value.base : value;
+}
+
+/** An owner's state groups, each a fact of its own. */
+function stateGroupsOf(owner) {
+  return (owner && owner.stateGroups) || [];
+}
+
 function harvest(node, refs) {
   if (node === null || typeof node !== 'object') return;
   if (Array.isArray(node)) {
@@ -78,7 +91,7 @@ function harvest(node, refs) {
   if (node.kind === 'story-state') refs.storyStateRead = true;
 
   if (node.kind === 'predicate' && typeof node.pred === 'string') {
-    const subject = entityIdOf(node.subject);
+    const subject = entityIdOf(askedOf(node.subject));
     const object = entityIdOf(node.object);
     if (node.pred === 'is') {
       // Reading an entity's state symbol.
@@ -170,34 +183,38 @@ function deriveDimensions(ir) {
 
   const declared = [];
   for (const entity of ir.entities || []) {
-    if (!Array.isArray(entity.states) || entity.states.length < 2) continue;
-    declared.push({
-      id: entity.id,
-      name: entity.name,
-      values: entity.states.length,
-      // Load-bearing ONLY when some rule reads this entity's state. Written
-      // but never read is inert: nothing can branch on it.
-      referenced: refs.stateRead.has(entity.id),
-      writtenOnly: refs.stateWritten.has(entity.id) && !refs.stateRead.has(entity.id),
-    });
+    for (const group of stateGroupsOf(entity)) {
+      if (group.states.length < 2) continue;
+      declared.push({
+        id: entity.id,
+        name: group.name === null ? entity.name : `${entity.name}'s ${group.name}`,
+        values: group.states.length,
+        // Load-bearing ONLY when some rule reads this entity's state. Written
+        // but never read is inert: nothing can branch on it. Asked of the
+        // entity, not the group: a spurious read only costs states.
+        referenced: refs.stateRead.has(entity.id),
+        writtenOnly: refs.stateWritten.has(entity.id) && !refs.stateRead.has(entity.id),
+      });
+    }
   }
 
-  const storyStates = (ir.story && ir.story.states) || [];
+  // One value for each way the story's groups can stand together.
+  const storyValues = stateGroupsOf(ir.story).reduce((n, group) => n * group.states.length, 1);
   const loadBearing = declared.filter((d) => d.referenced);
   const product = (rows) => rows.reduce((acc, d) => acc * d.values, 1);
-  const storyFactor = refs.storyStateRead ? Math.max(storyStates.length, 1) : 1;
+  const storyFactor = refs.storyStateRead ? storyValues : 1;
 
   return {
     entitiesTotal: (ir.entities || []).length,
     conditionsDeclared: (ir.conditions || []).length,
-    storyStates: storyStates.length,
+    storyStates: stateGroupsOf(ir.story).length > 0 ? storyValues : 0,
     storyStateRead: refs.storyStateRead,
     dimensionsDeclared: declared.length,
     dimensionsLoadBearing: loadBearing.length,
     placementLoadBearing: refs.placementRead.size,
     gatingDoors: [...refs.gatingDoors].sort(),
     requiredInstruments: [...refs.requiredInstruments].sort(),
-    fullProduct: product(declared) * Math.max(storyStates.length, 1),
+    fullProduct: product(declared) * storyValues,
     loadBearingProduct: product(loadBearing) * storyFactor,
     loadBearingDimensions: loadBearing,
     placementEntityIds: [...refs.placementRead].sort(),
@@ -205,7 +222,7 @@ function deriveDimensions(ir) {
   };
 }
 
-module.exports = { loadStoryIR, deriveDimensions };
+module.exports = { stateGroupsOf, loadStoryIR, deriveDimensions };
 
 if (require.main === module) {
   const target = process.argv[2];

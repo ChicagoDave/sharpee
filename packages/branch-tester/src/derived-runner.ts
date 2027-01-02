@@ -88,9 +88,9 @@
 
 import { typesUndo, type GameLoadRequest } from './game-load-request.js';
 import { captureForkSave, restoreForkSave, type ForkSave, type ForkSaveEngine } from './fork-save.js';
-import { clauseHeadWordsOf, clausesBeside, clauseOrdinalOf, expandReadings, lowerParts, samePatternShape, spokenClauseHead, timerKeysFor, type IRCondition, type IRStatement, type IRValue, type Span, type StoryIR } from '@sharpee/chord';
+import { clauseHeadWordsOf, clausesBeside, clauseOrdinalOf, dialOf, expandReadings, groupsHolding, lowerParts, samePatternShape, spokenClauseHead, timerKeysFor, type IRCondition, type IRStateGroup, type IRStatement, type IRValue, type Span, type StoryIR } from '@sharpee/chord';
 import { collectClauseBranches, type BranchClause, type BranchPrecondition, type ClauseBranch } from '@sharpee/world-index';
-import { arrange, CHORD_GONE_PREFIX, CHORD_IR_ID_ATTRIBUTE, CHORD_STATE_PREFIX, counterKey, parsePin, PLATFORM_STATE_READS } from '@sharpee/story-loader';
+import { arrange, CHORD_GONE_PREFIX, CHORD_IR_ID_ATTRIBUTE, counterKey, parsePin, PLATFORM_STATE_READS, stateGroupKey } from '@sharpee/story-loader';
 import { evaluateStateExpression, runCommand, type AssertionResult, type TestEventInfo, type TranscriptCommand } from '@sharpee/transcript-tester';
 import { lifecycleDescriptorFor, SOUND_EVENT_TYPES } from '@sharpee/stdlib';
 import type { ToolRequirement } from '@sharpee/world-model';
@@ -169,7 +169,7 @@ export type ClaimPlan =
 
 /** A value a refused body would have changed, read before and after to prove it did not. */
 export type NegativeRead =
-  | { kind: 'state'; entity: string }
+  | { kind: 'state'; entity: string; group: string | null }
   | { kind: 'location'; entity: string }
   | { kind: 'gone'; entity: string }
   | { kind: 'score' }
@@ -449,11 +449,11 @@ export function planBranch(
     // the last write is a claim; an earlier one is neither claimed nor unmapped.
     const lastWriter = new Map<string, IRStatement>();
     for (const effect of branch.effects) {
-      const fact = writtenFact(effect, branch.subject);
+      const fact = writtenFact(effect, branch.subject, ir);
       if (fact !== null) lastWriter.set(fact, effect);
     }
     for (const effect of branch.effects) {
-      const fact = writtenFact(effect, branch.subject);
+      const fact = writtenFact(effect, branch.subject, ir);
       if (fact !== null && lastWriter.get(fact) !== effect) continue;
       if (!MAPPED_EFFECTS.has(effect.kind)) {
         unmapped.push(effect.kind);
@@ -491,7 +491,8 @@ export function planBranch(
   const reachTarget =
     command.kind !== 'typed' ? null
     : branch.command.kind === 'ask' ? branch.command.owner
-    : branch.command.kind === 'action' && branch.command.object !== null ? branch.subject
+    // A machine's transition is about no thing of its own: what must be reached is what the command acts on.
+    : branch.command.kind === 'action' && branch.command.object !== null ? (branch.clause.kind === 'machine-transition' ? branch.command.object : branch.subject)
     : null;
   if (reachTarget !== null) {
     terms.push({ kind: 'reach-subject', subject: reachTarget });
@@ -726,9 +727,9 @@ function preconditionTerms(
     case 'condition':
       return conditionTerms(precondition.condition, precondition.holds, scope);
     case 'state':
-      return { terms: [{ kind: 'pin', expression: `${precondition.entity} is ${precondition.state}`, mustHold: true }] };
+      return { terms: [{ kind: 'pin', expression: statePin(scope.ir, precondition.entity, precondition.state, precondition.group), mustHold: true }] };
     case 'story-state':
-      return { terms: [{ kind: 'pin', expression: `story.state = ${precondition.state}`, mustHold: true }] };
+      return { terms: [{ kind: 'pin', expression: statePin(scope.ir, 'story', precondition.state, precondition.group), mustHold: true }] };
     case 'value':
       return { shape: 'select-value', detail: 'a `select on` over something other than a state' };
     case 'ordinal': {
@@ -753,7 +754,7 @@ function preconditionTerms(
     case 'alternative':
       return { shape: 'select-alternative', detail: `alternative ${precondition.index} of select ${precondition.id}` };
     case 'machine-state':
-      return { shape: 'machine-state', detail: `${precondition.machine} in ${precondition.state}` };
+      return { terms: [{ kind: 'pin', expression: `machine ${precondition.machine} is ${precondition.state}`, mustHold: true }] };
   }
 }
 
@@ -831,7 +832,7 @@ function conditionTerms(
       return conditionTerms(named.condition, holds, { ...scope, expanding: [...scope.expanding, condition.name] });
     }
     case 'story-state':
-      return { terms: [{ kind: 'pin', expression: `story.state = ${condition.state}`, mustHold: holds }] };
+      return { terms: [{ kind: 'pin', expression: statePin(scope.ir, 'story', condition.state, condition.group), mustHold: holds }] };
     case 'predicate': {
       const effective = condition.negated ? !holds : holds;
       const left = valueName(condition.subject, scope.subject);
@@ -841,8 +842,9 @@ function conditionTerms(
       }
       switch (condition.pred) {
         case 'is':
-          return { terms: [{ kind: 'pin', expression: `${left} is ${right}`, mustHold: effective }] };
+          return { terms: [{ kind: 'pin', expression: condition.subject.kind === 'state' || condition.subject.kind === 'machine' ? `${left} is ${right}` : statePin(scope.ir, left, right), mustHold: effective }] };
         case 'is-in':
+        case 'is-on':
           return { terms: [{ kind: 'pin', expression: `${left}.location = ${right}`, mustHold: effective }] };
         case 'holds':
         case 'has':
@@ -891,11 +893,34 @@ function valueName(value: IRValue, subject: string | null): string | null {
       return 'story';
     case 'symbol':
       return value.name;
+    case 'machine':
+      // Said to be a machine, since a thing may have the same name.
+      return `machine ${value.name}`;
+    case 'state': {
+      const owner = valueName(value.base, subject);
+      return owner === null || value.group === null ? owner : `${owner}'s ${value.group}`;
+    }
     case 'literal':
       return value.value;
     default:
       return null;
   }
+}
+
+/** The state groups of an owner named in a pin: a thing's by its id, or the story's. */
+function groupsOf(ir: StoryIR, owner: string): readonly IRStateGroup[] {
+  return owner === 'story' ? ir.story.stateGroups : (ir.entities.find((entity) => entity.id === owner)?.stateGroups ?? []);
+}
+
+/**
+ * The pin for an owner in a state. The group is named where it has a name
+ * (ADR-423 change 13), so that the pin never rests on the word being in one
+ * group only.
+ */
+function statePin(ir: StoryIR, owner: string, state: string, group?: string): string {
+  const name = group ?? groupsHolding(groupsOf(ir, owner), state)[0]?.name ?? null;
+  if (name !== null) return `${owner}'s ${name} is ${state}`;
+  return owner === 'story' ? `story.state = ${state}` : `${owner} is ${state}`;
 }
 
 /** The command that fires the branch, or the named reason none can be typed. */
@@ -912,7 +937,7 @@ function valueName(value: IRValue, subject: string | null): string | null {
 function settingValue(branch: ClauseBranch, ir: StoryIR, branches: ClauseBranch[]): string | undefined {
   if (branch.clause.kind !== 'on' || branch.clause.action !== 'setting') return undefined;
   if (branch.clause.valueTail !== undefined) return branch.clause.valueTail;
-  const states = ir.entities.find((entity) => entity.id === branch.subject)?.states ?? [];
+  const states = dialOf(ir.entities.find((entity) => entity.id === branch.subject)?.stateGroups ?? [])?.states ?? [];
   const tailed = new Set(
     branches
       .filter((candidate) => candidate.subject === branch.subject && candidate.clause.kind === 'on' && candidate.clause.action === 'setting')
@@ -1084,11 +1109,11 @@ function commandPlan(
  * state — or null for anything else (a conditional write may not happen, so
  * it supersedes nothing).
  */
-function writtenFact(effect: IRStatement, subject: string | null): string | null {
+function writtenFact(effect: IRStatement, subject: string | null, ir: StoryIR): string | null {
   if ('stmtWhen' in effect && effect.stmtWhen) return null;
   if (effect.kind === 'change') {
     const entity = valueName(effect.entity, subject);
-    return entity ? `state:${entity}` : null;
+    return entity ? `state:${entity}/${effect.group ?? groupsHolding(groupsOf(ir, entity), effect.state)[0]?.name ?? ''}` : null;
   }
   if (effect.kind === 'move' || effect.kind === 'remove') {
     const entity = valueName(effect.entity, subject);
@@ -1102,7 +1127,7 @@ function effectClaim(effect: IRStatement, subject: string | null, ir: StoryIR): 
   switch (effect.kind) {
     case 'change': {
       const entity = valueName(effect.entity, subject);
-      return entity ? { kind: 'pin', expression: `${entity} is ${effect.state}` } : null;
+      return entity ? { kind: 'pin', expression: statePin(ir, entity, effect.state, effect.group) } : null;
     }
     case 'move': {
       const entity = valueName(effect.entity, subject);
@@ -1160,7 +1185,8 @@ function negativeRead(effect: IRStatement, subject: string | null, ir: StoryIR):
   switch (claim.kind) {
     case 'pin': {
       const pin = parsePin(claim.expression);
-      if (pin.kind === 'declared-state') return { kind: 'state', entity: pin.name };
+      if (pin.kind === 'declared-state') return pin.group ? { kind: 'state', entity: pin.group.owner, group: pin.group.name } : { kind: 'state', entity: pin.name, group: null };
+      if (pin.kind === 'story-state') return { kind: 'state', entity: 'story', group: null };
       if (pin.kind === 'location') return { kind: 'location', entity: pin.entity };
       if (pin.kind === 'contains') return { kind: 'location', entity: pin.item };
       if (pin.kind === 'gone') return { kind: 'gone', entity: pin.name };
@@ -1441,7 +1467,7 @@ export async function runDerivedBranch(
     // unless the same state is pinned to hold elsewhere in the plan.
     const complement = term.kind === 'pin' && !term.mustHold && !pinnedToHold(term.expression) ? pinComplement(term.expression, world, ir) : undefined;
     if (complement !== undefined) {
-      const result = arrange(world as never, complement, { turn: game.engine?.getContext?.().currentTurn });
+      const result = arrange(world as never, complement, { turn: game.engine?.getContext?.().currentTurn, ir });
       if (!result.arranged) return { ...base, status: 'skipped', shape: result.shape, detail: result.detail ?? complement, arranged };
       arranged.push(complement);
       continue;
@@ -1456,7 +1482,7 @@ export async function runDerivedBranch(
     for (const expression of resolved.expressions) {
       // A timer started here is stamped with the engine's turn, as a story
       // `start` would be, so it first steps on the turn after the command.
-      const result = arrange(world as never, expression, { turn: game.engine?.getContext?.().currentTurn });
+      const result = arrange(world as never, expression, { turn: game.engine?.getContext?.().currentTurn, ir });
       if (!result.arranged) {
         return { ...base, status: 'skipped', shape: result.shape, detail: result.detail ?? expression, arranged };
       }
@@ -1486,7 +1512,7 @@ export async function runDerivedBranch(
           )
           .find((complement) => complement !== undefined);
         if (witness !== undefined) {
-          const result = arrange(world as never, witness, { turn: game.engine?.getContext?.().currentTurn });
+          const result = arrange(world as never, witness, { turn: game.engine?.getContext?.().currentTurn, ir });
           if (!result.arranged) return { ...base, status: 'skipped', shape: result.shape, detail: result.detail ?? witness, arranged };
           arranged.push(witness);
           held = termHolds(check, world, keys);
@@ -1538,7 +1564,7 @@ export async function runDerivedBranch(
         continue;
       }
       for (const expression of chosen.expressions) {
-        const result = arrange(world as never, expression, { turn: game.engine?.getContext?.().currentTurn });
+        const result = arrange(world as never, expression, { turn: game.engine?.getContext?.().currentTurn, ir });
         if (!result.arranged) {
           return { ...base, status: 'skipped', shape: result.shape, detail: result.detail ?? expression, arranged };
         }
@@ -1820,20 +1846,23 @@ function pinComplement(expression: string, world: DerivedWorld, ir: StoryIR): st
   const pin = parsePin(expression);
   if (pin.kind === 'story-state') {
     if (pin.operator !== '=') return undefined;
-    const other = ir.story.states.length === 2 ? ir.story.states.find((state) => state !== pin.state) : undefined;
-    return other === undefined ? undefined : `story.state = ${other}`;
+    return otherState(ir, 'story', undefined, pin.state);
   }
   if (pin.kind !== 'declared-state' || pin.negated || pin.name === 'story') return undefined;
+  if (pin.group) return otherState(ir, pin.group.owner, pin.group.name, pin.state);
   const adjective = PLATFORM_STATE_READS.get(pin.state);
   const entityId = worldIdOf(world, pin.name);
   if (adjective && entityId && world.getEntity(entityId)?.get(adjective.traitType) !== undefined) {
     return `${pin.name} is ${adjective.complement}`;
   }
-  const declared = ir.entities.find((entity) => entity.id === pin.name)?.states ?? [];
-  if (declared.length === 2 && declared.includes(pin.state)) {
-    return `${pin.name} is ${declared.find((state) => state !== pin.state)}`;
-  }
-  return undefined;
+  return otherState(ir, pin.name, undefined, pin.state);
+}
+
+/** The pin for the other state of a group of exactly two; undefined for any other group. */
+function otherState(ir: StoryIR, owner: string, name: string | undefined, state: string): string | undefined {
+  const group = groupsHolding(groupsOf(ir, owner), state).find((g) => name === undefined || g.name === name);
+  const other = group?.states.length === 2 ? group.states.find((s) => s !== state) : undefined;
+  return other === undefined ? undefined : statePin(ir, owner, other, group?.name ?? undefined);
 }
 
 /** Whether an actor other than `playerId` holds the entity, anywhere up its holder chain. */
@@ -2070,9 +2099,10 @@ function worldIdOf(world: DerivedWorld, irId: string): string | undefined {
 function readNegative(read: NegativeRead, world: DerivedWorld): unknown {
   switch (read.kind) {
     case 'state': {
+      if (read.entity === 'story') return world.getStateValue(stateGroupKey('story', read.group));
       const id = worldIdOf(world, read.entity);
       const irId = id ? world.getEntity(id)?.attributes[CHORD_IR_ID_ATTRIBUTE] : undefined;
-      return typeof irId === 'string' ? world.getStateValue(CHORD_STATE_PREFIX + irId) : undefined;
+      return typeof irId === 'string' ? world.getStateValue(stateGroupKey(irId, read.group)) : undefined;
     }
     case 'location': {
       const id = worldIdOf(world, read.entity);

@@ -47,7 +47,7 @@ define counter slips between 0 and 9
 ## Three strangers mind their manners, and mine. The rule is the same for all of them.
 
 define trait mannerly
-  states: slighted, greeted
+  mannerly states: slighted, greeted
 
   after the player talking
     play sound pen-scratch when it is slighted

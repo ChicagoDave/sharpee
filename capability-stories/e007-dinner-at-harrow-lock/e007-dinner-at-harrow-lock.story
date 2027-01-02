@@ -33,7 +33,7 @@ define condition waiting-witness: it is a witness and it is waiting
 define condition heard-witness: it is a witness and it is heard
 
 define trait witness
-  states: waiting, heard
+  witness states: waiting, heard
 
 define action reviewing
   grammar
@@ -54,14 +54,14 @@ define action reviewing
 ## Each card tells one thing that happened. The board is right when the cards
 ## hang from the first peg to the fifth in the order things happened.
 
-define condition on-first: it is a passage-card and it is in the first peg
-define condition on-second: it is a passage-card and it is in the second peg
-define condition on-third: it is a passage-card and it is in the third peg
-define condition on-fourth: it is a passage-card and it is in the fourth peg
-define condition on-fifth: it is a passage-card and it is in the fifth peg
+define condition on-first: it is a passage-card and it is on the first peg
+define condition on-second: it is a passage-card and it is on the second peg
+define condition on-third: it is a passage-card and it is on the third peg
+define condition on-fourth: it is a passage-card and it is on the fourth peg
+define condition on-fifth: it is a passage-card and it is on the fifth peg
 
 define condition board-full: any on-first and any on-second and any on-third and any on-fourth and any on-fifth
-define condition board-right: the supper card is in the first peg and the pump card is in the second peg and the tray card is in the third peg and the yard card is in the fourth peg and the chair card is in the fifth peg
+define condition board-right: the supper card is on the first peg and the pump card is on the second peg and the tray card is on the third peg and the yard card is on the fourth peg and the chair card is on the fifth peg
 define condition board-wrong: board-full and not board-right
 define condition board-gap: not board-full
 
@@ -83,10 +83,10 @@ define machine the-verdict
 
   state muddled
     on enter
-      phrase muddle-supper when the supper card is not in the first peg
-      phrase muddle-pump when the supper card is in the first peg and the pump card is not in the second peg
-      phrase muddle-tray when the supper card is in the first peg and the pump card is in the second peg and the tray card is not in the third peg
-      phrase muddle-yard when the supper card is in the first peg and the pump card is in the second peg and the tray card is in the third peg
+      phrase muddle-supper when the supper card is not on the first peg
+      phrase muddle-pump when the supper card is on the first peg and the pump card is not on the second peg
+      phrase muddle-tray when the supper card is on the first peg and the pump card is on the second peg and the tray card is not on the third peg
+      phrase muddle-yard when the supper card is on the first peg and the pump card is on the second peg and the tray card is on the third peg
     when board-gap: reading
 
   state settled, terminal
@@ -369,7 +369,7 @@ create a last sighting
   a thing, singular, scenery, concealed
 
 define trait skittish
-  states: frightened, warmed, heartened, calm
+  skittish states: frightened, warmed, heartened, calm
 
   on the player reassuring while it is calm
     refuse jory-is-calm

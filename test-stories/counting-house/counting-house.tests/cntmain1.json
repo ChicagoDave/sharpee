@@ -1,0 +1,357 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A narrow office with one high window."
+        ],
+        "states": [
+          "clerk's comfort is unfed",
+          "clerk's honesty is silent",
+          "the start sequence is idle",
+          "the story's hour is morning"
+        ]
+      },
+      "id": "cntopen1",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not on an empty stomach"
+        ]
+      },
+      "command": "touch clerk",
+      "id": "cntclrk1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take biscuit",
+      "id": "cnttake1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The clerk eats it all."
+        ],
+        "states": [
+          "clerk's comfort is fed",
+          "clerk's honesty is silent"
+        ]
+      },
+      "command": "give biscuit to clerk",
+      "id": "cntgive1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It was me"
+        ],
+        "states": [
+          "clerk's honesty is confessed",
+          "clerk's comfort is fed",
+          "clerk is fed",
+          "clerk is not silent"
+        ]
+      },
+      "command": "touch clerk",
+      "id": "cntclrk2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The clerk is full, and has nothing left to hide."
+        ]
+      },
+      "command": "touch clerk",
+      "id": "cntclrk3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The bell rings.",
+          "Nobody comes."
+        ],
+        "states": [
+          "the story's trade is quiet"
+        ]
+      },
+      "command": "touch bell",
+      "id": "cntbell1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You count forty-one ledgers."
+        ],
+        "states": [
+          "ledgers are counted",
+          "the story's trade is brisk",
+          "the story's hour is morning"
+        ]
+      },
+      "command": "count the ledgers",
+      "id": "cntldgr1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Forty-one, as before."
+        ]
+      },
+      "command": "count ledgers",
+      "id": "cntldgr2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The bell rings.",
+          "Three buyers look round."
+        ],
+        "states": [
+          "the story's trade is brisk"
+        ]
+      },
+      "command": "touch bell",
+      "id": "cntbell2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The clerk has never looked at it."
+        ]
+      },
+      "command": "examine bracket",
+      "id": "cntbrkt1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It hangs over the desk."
+        ]
+      },
+      "command": "examine lantern",
+      "id": "cntlntn1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The button clicks."
+        ],
+        "states": [
+          "the start sequence is flowing"
+        ]
+      },
+      "command": "push starter",
+      "id": "cntpush1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The presses are running."
+        ]
+      },
+      "command": "look",
+      "id": "cntlook1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the start sequence is idle"
+        ]
+      },
+      "command": "undo",
+      "id": "cntundo1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Counting House"
+        ],
+        "states": [
+          "the start sequence is idle"
+        ]
+      },
+      "command": "look",
+      "id": "cntlook2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The button clicks."
+        ],
+        "states": [
+          "the start sequence is flowing"
+        ]
+      },
+      "command": "push starter",
+      "id": "cntpush2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The button clicks."
+        ],
+        "states": [
+          "the start sequence is idle"
+        ]
+      },
+      "command": "push starter",
+      "id": "cntpush3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You take the lantern from the wall bracket."
+        ]
+      },
+      "command": "take lantern",
+      "id": "cntlntn2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It looks smaller down here."
+        ]
+      },
+      "command": "examine lantern",
+      "id": "cntlntn3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It stands on the floor."
+        ]
+      },
+      "command": "examine lamp",
+      "id": "cntlamp1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take lamp",
+      "id": "cntlamp2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is warm in your hand."
+        ]
+      },
+      "command": "examine lamp",
+      "id": "cntlamp3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "lamp.location = drawer"
+        ]
+      },
+      "command": "put lamp in drawer",
+      "id": "cntlamp4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It lies in the drawer."
+        ]
+      },
+      "command": "examine lamp",
+      "id": "cntlamp5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A flake of paint comes off."
+        ],
+        "states": [
+          "tin mouse's paint is chipped",
+          "tin mouse's spring is slack"
+        ]
+      },
+      "command": "touch mouse",
+      "id": "cntmous1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It does not move."
+        ]
+      },
+      "command": "touch mouse",
+      "id": "cntmous2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You wind it tight."
+        ],
+        "states": [
+          "tin mouse's spring is tight",
+          "tin mouse's paint is chipped"
+        ]
+      },
+      "command": "turn mouse",
+      "id": "cntmous3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It whirrs under your finger."
+        ]
+      },
+      "command": "touch mouse",
+      "id": "cntmous4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The spring runs down."
+        ],
+        "states": [
+          "tin mouse is slack",
+          "tin mouse is chipped"
+        ]
+      },
+      "command": "turn mouse",
+      "id": "cntmous5",
+      "type": "turn"
+    }
+  ],
+  "id": "cntmain1"
+}

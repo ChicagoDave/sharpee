@@ -30,7 +30,7 @@ import { buildEntity } from './build/entity.js';
 import { toDirection, wireEntity, wireExit } from './build/wiring.js';
 import { requireEntity } from './identity.js';
 import { orphanedKeys, reseedLandingRecord, unmappableValues } from './reconcile.js';
-import { landingKey, type LandingRecord } from './state-keys.js';
+import { landingKey, stateGroupKey, type LandingRecord } from './state-keys.js';
 
 /**
  * Reconcile a restored world against this compile's identity manifest
@@ -90,6 +90,15 @@ export function reconcileRestoredWorld(story: BuildContext, world: WorldModel, i
     world.setState(state);
   }
 
+  // A state group the save has no value for, one named or added since, starts
+  // in its first state, as it does in a new game.
+  for (const owner of [{ id: 'story', stateGroups: story.ir.story.stateGroups }, ...manifest.entities]) {
+    for (const group of owner.stateGroups) {
+      const key = stateGroupKey(owner.id, group.name);
+      if (world.getStateValue(key) === undefined && group.states.length > 0) world.setStateValue(key, group.states[0]);
+    }
+  }
+
   // 4. Re-seed landings the author never `set`, from the current list.
   const reseededLandings: string[] = [];
   for (const landing of manifest.landings) {
@@ -103,7 +112,7 @@ export function reconcileRestoredWorld(story: BuildContext, world: WorldModel, i
   }
 
   // 5. Report what cannot be mapped, and leave it.
-  const unmappable = unmappableValues(manifest, story.ir.story.states, (key) => world.getStateValue(key));
+  const unmappable = unmappableValues(manifest, story.ir.story.stateGroups, (key) => world.getStateValue(key));
 
   return {
     savedStamp: identity.savedStamp,

@@ -268,7 +268,7 @@ describe('D6 — removed spellings are named errors with fix-its, one per line',
 
 describe('D8 — inside `define trait`, `it`/`its` are the carrier in every position', () => {
   const TRAIT = `define trait kick-escape
-  states, reversible: oblivious, aggressive
+  temper states, reversible: oblivious, aggressive
 
   on the player kicking while it is oblivious
     refuse nope
@@ -288,9 +288,9 @@ describe('D8 — inside `define trait`, `it`/`its` are the carrier in every posi
     const trait = ir.traits.find((t) => t.name === 'kick-escape')!;
     const body = trait.onClauses[1].body;
     expect(trait.onClauses[0]).toMatchObject({ action: 'kicking', binding: 'object', actor: { kind: 'player' } });
-    expect(trait.onClauses[0].condition).toMatchObject({ kind: 'predicate', subject: { kind: 'it' } });
+    expect(trait.onClauses[0].condition).toMatchObject({ kind: 'predicate', subject: { kind: 'state', base: { kind: 'it' }, group: 'temper' } });
     expect(body[1]).toMatchObject({ kind: 'change', entity: { kind: 'it' } });
-    expect(body[2]).toMatchObject({ kind: 'select-on', subject: { kind: 'field', base: { kind: 'it' }, field: 'state' } });
+    expect(body[2]).toMatchObject({ kind: 'select-on', subject: { kind: 'state', base: { kind: 'it' }, group: 'temper' } });
   });
 
   it('the identical lines one block out are analysis.it-removed', () => {

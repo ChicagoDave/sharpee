@@ -44,7 +44,7 @@ import type { IRestoreIdentity, IRestoreReconciliation, ISemanticEvent } from '@
 import type { LanguageProvider, StoryEndingKind } from '@sharpee/if-domain';
 import type { Story, StoryConfig, StoryEngine } from '@sharpee/engine';
 import { IFEntity, type TemperamentDef, WorldModel } from '@sharpee/world-model';
-import type { CharacterWordRead } from './pin-grammar.js';
+import type { CharacterWordRead, StatePinRead } from './pin-grammar.js';
 import { LoadError } from './errors.js';
 import { ChordDataTrait } from './chord-data-trait.js';
 import { BuildContext } from './build/context.js';
@@ -211,6 +211,11 @@ export class ChordStory implements Story {
    */
   readCharacterWord(world: WorldModel, entityId: string, word: string): CharacterWordRead | undefined {
     return this.evaluator.readCharacterWord(world, entityId, word);
+  }
+
+  /** The state an owner is in, in the group a pin means; see `Evaluator.readStatePin`. */
+  readStatePin(world: WorldModel, owner: string, group: string | null, word: string): StatePinRead | undefined {
+    return this.evaluator.readStatePin(world, owner, group, word);
   }
 
   private world: WorldModel | null = null;

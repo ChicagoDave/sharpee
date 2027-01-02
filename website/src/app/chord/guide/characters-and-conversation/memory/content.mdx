@@ -16,7 +16,7 @@ create a gate
   An iron gate.
 
   on the player examining
-    phrase gate-plain when not the player has seen the brass key
+    phrase gate-plain when the player has not seen the brass key
     phrase gate-keyhole when the player has seen the brass key
     phrase hobb-winks when Hobb remembers the brass key
 ```
@@ -29,9 +29,9 @@ create a gate
 - **`<person> has examined <subject>`** is true when they remember it and
   have examined it.
 
-The subject is a thing, a person or a room. To ask the opposite, put `not`
-in front of the whole condition, as the first line of the clause does. `the
-player has not seen the brass key` is an error (`parse.has-not-seen`).
+The subject is a thing, a person or a room. To ask the opposite, write `has
+not seen`, `has not examined` or `does not remember`, as the first line of the
+clause does. `not` in front of the whole condition means the same.
 
 A memory forms at the end of the turn. So in the turn the player first walks
 into a room, `has seen` is still false for the things in it.
@@ -209,7 +209,7 @@ create a brass key
   A brass key with a worn bow.
 
   on the player remembering
-    phrase key-unseen when not the player has seen the brass key
+    phrase key-unseen when the player has not seen the brass key
     phrase key-seen when the player has seen the brass key
 ```
 

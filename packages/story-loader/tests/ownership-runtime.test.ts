@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
 import { compile, StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { IFEntity, OpenableTrait, TraitType, WorldModel, ActorTrait } from '@sharpee/world-model';
-import { CHORD_STATE_PREFIX, ChordStory, createStory, LoadError, SchedulerDaemon } from '../src';
+import { CHORD_STATE_PREFIX, ChordStory, createStory, LoadError, SchedulerDaemon, stateGroupKey } from '../src';
 import { runValidatePhase, runExecutePhase, runReportPhase, runBlockedPhase } from '@sharpee/stdlib';
 
 /** The story object's phase key (D2) — not exported via the package index. */
@@ -65,7 +65,7 @@ const MARCH_STORY = `story
   states: dawn, noon, dusk
 
 define trait ripenable
-  states: green, ripe, rotten
+  ripenable states: green, ripe, rotten
 
 create the Orchard
   a room
@@ -105,31 +105,31 @@ before the game starts
 describe('D4 forward-march at runtime (non-reversible sets)', () => {
   it('a forward `change` writes the entity state slot', () => {
     const { story, world, playerId } = load(MARCH_STORY);
-    expect(world.getStateValue(CHORD_STATE_PREFIX + 'plum')).toBe('green');
+    expect(world.getStateValue(stateGroupKey('plum', 'ripenable'))).toBe('green');
     enterRoom(story, world, playerId, 'orchard');
-    expect(world.getStateValue(CHORD_STATE_PREFIX + 'plum')).toBe('ripe');
+    expect(world.getStateValue(stateGroupKey('plum', 'ripenable'))).toBe('ripe');
   });
 
   it('a backward `change` against the live state throws (past the static gate)', () => {
     const { story, world, playerId } = load(MARCH_STORY);
     // `change the plum to ripe` passes analysis (ripe is not the initial
     // state) — but from `rotten` it is a back-transition at runtime.
-    world.setStateValue(CHORD_STATE_PREFIX + 'plum', 'rotten');
+    world.setStateValue(stateGroupKey('plum', 'ripenable'), 'rotten');
     expect(() => enterRoom(story, world, playerId, 'orchard')).toThrow(LoadError);
     expect(() => enterRoom(story, world, playerId, 'orchard')).toThrow(/forward-only/);
-    expect(world.getStateValue(CHORD_STATE_PREFIX + 'plum')).toBe('rotten'); // unwritten
+    expect(world.getStateValue(stateGroupKey('plum', 'ripenable'))).toBe('rotten'); // unwritten
   });
 
   it('the refusal spells the whole corrected `states` line, not a word to add to it (GH #709)', () => {
     const { story, world, playerId } = load(MARCH_STORY);
-    world.setStateValue(CHORD_STATE_PREFIX + 'plum', 'rotten');
+    world.setStateValue(stateGroupKey('plum', 'ripenable'), 'rotten');
     let message = '';
     try {
       enterRoom(story, world, playerId, 'orchard');
     } catch (error) {
       message = (error as Error).message;
     }
-    expect(message).toContain('`states, reversible: green, ripe, rotten`');
+    expect(message).toContain('`ripenable states, reversible: green, ripe, rotten`');
     expect(message).not.toContain('add `, reversible`');
     expect(message).not.toContain('(D4)');
   });
@@ -386,7 +386,7 @@ define action poking
       Best not.
 
 define trait pokeable
-  states, reversible: calm, angry
+  pokeable states, reversible: calm, angry
 
   phrases en-US
     too-angry:
@@ -477,7 +477,7 @@ describe('body-level `must` and statement `when` suffix (Finding 8)', () => {
     const badger = world.getEntity('badger')!;
     const result = run(actions.get('chord.action.poking')!, badger);
     expect(result.validation.valid).toBe(true);
-    expect(world.getStateValue(CHORD_STATE_PREFIX + 'badger')).toBe('angry');
+    expect(world.getStateValue(stateGroupKey('badger', 'pokeable'))).toBe('angry');
     expect(messageIdsOf(result.events)).toContain('poked');
   });
 
@@ -488,7 +488,7 @@ describe('body-level `must` and statement `when` suffix (Finding 8)', () => {
     const second = run(actions.get('chord.action.poking')!, badger);
     expect(second.validation.valid).toBe(false);
     expect(messageIdsOf(second.events)).toContain('too-angry');
-    expect(world.getStateValue(CHORD_STATE_PREFIX + 'badger')).toBe('angry'); // unchanged
+    expect(world.getStateValue(stateGroupKey('badger', 'pokeable'))).toBe('angry'); // unchanged
   });
 
   it('a statement `when` suffix gates emission per execution', () => {
@@ -506,9 +506,9 @@ describe('body-level `must` and statement `when` suffix (Finding 8)', () => {
     first.run(first.actions.get('chord.action.poking')!, badger); // calm → angry
 
     // A save carries the namespaced state; a fresh world replays it.
-    const saved = first.world.getStateValue(CHORD_STATE_PREFIX + 'badger');
+    const saved = first.world.getStateValue(stateGroupKey('badger', 'pokeable'));
     const second = loadMusts();
-    second.world.setStateValue(CHORD_STATE_PREFIX + 'badger', saved);
+    second.world.setStateValue(stateGroupKey('badger', 'pokeable'), saved);
     const badger2 = second.world.getEntity('badger')!;
     const result = second.run(second.actions.get('chord.action.poking')!, badger2);
     // The restored `angry` still refuses — behavior resumed, not just data.

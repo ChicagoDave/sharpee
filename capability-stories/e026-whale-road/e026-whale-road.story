@@ -525,7 +525,7 @@ define trait ingredient
     refuse cook-in-the-pot
 
 define trait cookpot
-  states, reversible: clean, spoiled
+  cookpot states, reversible: clean, spoiled
   score made-the-cakes worth 10
 
   on the player cooking while it is spoiled and any in-the-pot
@@ -573,7 +573,7 @@ define condition way-on-unknown: the sea is crossing and Glede is caged
 define trait raven
   data
     moment: one of astern, empty, crossing
-  states: caged, flown
+  raven states: caged, flown
 
   on the player taking
     refuse raven-pecks
@@ -844,7 +844,7 @@ define phrasebook at-rest
 ## What Ragnfrid may be told, and when.
 
 define condition hearth-unseen: not the rower has seen the hearthstones
-define condition basket-home: the mended basket is in the drying rack or the mended basket is in the Warm Hearth
+define condition basket-home: the mended basket is on the drying rack or the mended basket is in the Warm Hearth
 define condition basket-stolen: the player has the mended basket or not basket-home
 
 ## The council.
@@ -1056,7 +1056,7 @@ define action pointing
       phrase nothing-to-point-at
 
 define trait cloudbank
-  states: looming, parted
+  cloudbank states: looming, parted
 
   on the player pointing while it is parted
     refuse bank-gone

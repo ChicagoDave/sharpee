@@ -66,7 +66,7 @@ create a chandelier
     const chandelier = result.ir!.entities.find((e) => e.id === 'chandelier')!;
     expect(chandelier.onClauses[0].body[0]).toMatchObject({
       kind: 'select-on',
-      subject: { kind: 'field', base: { kind: 'entity', id: 'chandelier' }, field: 'state' },
+      subject: { kind: 'state', base: { kind: 'entity', id: 'chandelier' }, group: null },
       arms: [{ value: 'raised' }, { value: 'lowered' }],
     });
   });
@@ -97,7 +97,7 @@ create a chandelier
     const trait = result.ir!.traits.find((t) => t.name === 'crank')!;
     expect(trait.onClauses[0].body[0]).toMatchObject({
       kind: 'select-on',
-      subject: { kind: 'field', base: { kind: 'it' }, field: 'state' },
+      subject: { kind: 'state', base: { kind: 'it' }, group: null },
     });
   });
 

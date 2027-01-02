@@ -25,7 +25,9 @@ import {
   WorldModel
 } from '@sharpee/world-model';
 import { nounPhraseFor } from '@sharpee/stdlib';
-import { CHORD_STATE_PREFIX } from '../state-keys.js';
+import { dialOf, type IRStateGroup } from '@sharpee/chord';
+import { LoadError } from '../errors.js';
+import { stateGroupKey } from '../state-keys.js';
 import type { RuntimeCore } from './core.js';
 
 /** The setting action's id, as the platform declares it. */
@@ -72,17 +74,18 @@ export class SettableSection {
     world.registerCapabilityBehavior(ChordSettableTrait.type, SETTING_ACTION_ID, this.buildBehavior());
   }
 
-  /** The thing's own states (the IR merges trait states after them; `settable` reads the own line). */
-  private statesOf(entity: IFEntity): string[] {
-    const irEntity = this.core.ir.entities.find((e) => e.id === entity.id);
-    return irEntity?.states ?? [];
+  /** The thing's dial: its own reversible group, which the compiler makes sure is there. */
+  private dialOf(entity: IFEntity): IRStateGroup {
+    const dial = dialOf(this.core.ir.entities.find((e) => e.id === entity.id)?.stateGroups ?? []);
+    if (!dial) throw new LoadError(`\`${entity.name}\` is settable and has no reversible \`states\` line of its own.`);
+    return dial;
   }
 
   private buildBehavior(): CapabilityBehavior {
     const section = this;
     return {
       validate(entity: IFEntity, _world: WorldModel, _actorId: string, shared: CapabilitySharedData): CapabilityValidationResult {
-        const states = section.statesOf(entity);
+        const { states } = section.dialOf(entity);
         // The setting action seeds the typed value (ADR-371 D3).
         const typed = shared.value;
         if (typed === undefined) {
@@ -104,7 +107,7 @@ export class SettableSection {
         if (typeof shared.resolvedValue === 'string') {
           // The same entry `change <thing> to <state>` writes; `settable`
           // requires a reversible set, so no forward-march check applies.
-          world.setStateValue(CHORD_STATE_PREFIX + entity.id, shared.resolvedValue);
+          world.setStateValue(stateGroupKey(entity.id, section.dialOf(entity).name), shared.resolvedValue);
         }
       },
 
@@ -127,7 +130,7 @@ export class SettableSection {
           type: 'if.event.set_blocked',
           payload: {
             messageId: error,
-            params: { target: section.nounPhrase(entity), values: valuesPhrase(section.statesOf(entity)), value: shared.value },
+            params: { target: section.nounPhrase(entity), values: valuesPhrase(section.dialOf(entity).states), value: shared.value },
             targetId: entity.id,
             targetName: entity.name,
             reason: error,

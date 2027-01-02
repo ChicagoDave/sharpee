@@ -74,6 +74,8 @@ export interface StateWriter {
   target: string;
   /** State it writes. */
   state: string;
+  /** The state group it writes, where the statement says (ADR-423 change 13). */
+  group?: string;
   /** What must be reachable for the statement to fire. */
   owner: WriterOwner;
   /** Source line, for a finding that points at the author's own text. */
@@ -89,6 +91,8 @@ export interface StateReader {
   target: string;
   /** State it tests for. */
   state: string;
+  /** The state group it asks about, where the test says (ADR-423 change 13). */
+  group?: string;
   /** What must be reachable for the test to be evaluated. */
   owner: WriterOwner;
   /** Source line, for a finding that points at the author's own text. */
@@ -124,6 +128,18 @@ export function targetOf(entityValue: unknown, itBinding: string | undefined): s
 }
 
 /**
+ * Whose state a value asks about, and in which group: the value itself for a
+ * plain name, and the owner for `<owner>'s <group>`.
+ *
+ * @param value the subject of an `is` test or of a `select on`
+ * @returns the owner's value, and the group where one is named
+ */
+export function stateAsked(value: unknown): { base: unknown; group: { group?: string } } {
+  if (!isWalkable(value) || Array.isArray(value) || value.kind !== 'state') return { base: value, group: {} };
+  return { base: value.base, group: typeof value.group === 'string' ? { group: value.group } : {} };
+}
+
+/**
  * Collect every `change` statement in a subtree, with its firing context.
  *
  * @param root the subtree to walk
@@ -147,7 +163,7 @@ function walkForWriters(
     const target = targetOf(node.entity, itBinding);
     if (target !== undefined) {
       const span = node.span as { line?: number } | undefined;
-      into.push({ target, state: node.state, owner, line: span?.line ?? null });
+      into.push({ target, state: node.state, ...(typeof node.group === 'string' ? { group: node.group } : {}), owner, line: span?.line ?? null });
     }
   }
   for (const key of Object.keys(node)) walkForWriters(node[key], owner, itBinding, into);
@@ -185,24 +201,24 @@ function walkForReaders(
   }
   const node = root as IRNode;
   if (node.kind === 'predicate' && node.pred === 'is') {
-    const target = targetOf(node.subject, itBinding);
+    const asked = stateAsked(node.subject);
+    const target = targetOf(asked.base, itBinding);
     const object = node.object as IRNode | undefined;
     if (target !== undefined && isWalkable(object) && object.kind === 'symbol' && typeof object.name === 'string') {
-      into.push({ target, state: object.name, owner, line: lineOf(node), via: 'is' });
+      into.push({ target, state: object.name, ...asked.group, owner, line: lineOf(node), via: 'is' });
     }
   } else if (node.kind === 'select-on') {
-    const subject = node.subject as IRNode | undefined;
-    const base = isWalkable(subject) && subject.kind === 'field' && subject.field === 'state' ? subject.base : undefined;
-    const target = targetOf(base, itBinding);
+    const asked = stateAsked(node.subject);
+    const target = targetOf(asked.base, itBinding);
     if (target !== undefined) {
       for (const arm of (node.arms as IRNode[] | undefined) ?? []) {
         if (typeof arm.value === 'string') {
-          into.push({ target, state: arm.value, owner, line: lineOf(arm) ?? lineOf(node), via: 'select-on' });
+          into.push({ target, state: arm.value, ...asked.group, owner, line: lineOf(arm) ?? lineOf(node), via: 'select-on' });
         }
       }
     }
   } else if (node.kind === 'story-state' && typeof node.state === 'string') {
-    into.push({ target: STORY_TARGET, state: node.state, owner, line: lineOf(node), via: 'story-state' });
+    into.push({ target: STORY_TARGET, state: node.state, ...(typeof node.group === 'string' ? { group: node.group } : {}), owner, line: lineOf(node), via: 'story-state' });
   }
   for (const key of Object.keys(node)) walkForReaders(node[key], owner, itBinding, into);
 }
@@ -251,9 +267,9 @@ export function forEachStatementRoot(
   visit: (root: unknown, owner: WriterOwner, itBinding: string | undefined) => void,
 ): void {
   for (const entity of ir.entities) {
-    // `states` holds declared state names, never statement nodes — excluded
+    // `stateGroups` holds declared state names, never statement nodes — excluded
     // so the walk cannot mistake a value word for a target it never wrote.
-    const { states: _states, ...rest } = entity;
+    const { stateGroups: _stateGroups, ...rest } = entity;
     visit(rest, { kind: 'entity', id: entity.id }, entity.id);
   }
 

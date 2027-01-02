@@ -135,7 +135,7 @@ create the Forecourt
   in the North Bank
   admits: the bicycle
   south to the Viaduct Road
-  south is blocked while the player is not in the bicycle: too-far-to-walk
+  south is blocked while the player is not on the bicycle: too-far-to-walk
 
   A wide half-moon of paving where the ambulance ought to be. A rack stands by the station wall. The Viaduct Road strides off to the south on forty brick arches, closed to motors and empty to the horizon.
 
@@ -248,7 +248,7 @@ create a city bus aka bus, number 9, number 9 bus
 
 define condition dunne-is-pleased: Officer Dunne is radiant
 
-define condition on-foot: the player is not in the bicycle and the player is not in the city bus and the player is not in the dragon float
+define condition on-foot: the player is not on the bicycle and the player is not in the city bus and the player is not in the dragon float
 
 define condition bus-may-go: dunne-is-pleased and has-box and the city bus is at the Linden Road Stop
 
@@ -430,7 +430,7 @@ create Yvette aka surgeon, doctor
 
   on every turn
     move Yvette here when on-foot
-    move Yvette to the bicycle when the player is in the bicycle
+    move Yvette to the bicycle when the player is on the bicycle
     move Yvette to the city bus when the player is in the city bus
     move Yvette to the dragon float when the player is in the dragon float
 

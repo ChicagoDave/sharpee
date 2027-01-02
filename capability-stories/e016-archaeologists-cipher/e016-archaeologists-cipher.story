@@ -333,7 +333,7 @@ create a study desk aka desk, broad desk
 
   Leather-topped, and clear except for the telegram. The Professor keeps the middle of it empty for whatever he is thinking about.
 
-  phrase detail while the print is in the study desk:
+  phrase detail while the print is on the study desk:
     Miss Hart's print lies in the middle of it now.
 
 create a telegram
@@ -593,7 +593,7 @@ create a lantern
 
   A tin lantern with a clean glass.
 
-define condition raking-light: the lantern is lit and the lantern is in the low ledge and the iron door is closed
+define condition raking-light: the lantern is lit and the lantern is on the low ledge and the iron door is closed
 define condition daylight: the iron door is open
 define condition flat-light: the iron door is closed and not raking-light
 
@@ -997,7 +997,7 @@ create Professor Aldous Wick aka professor, wick, aldous
   on the player asking
     phrase wick-no-answer
 
-define condition print-to-hand: the print is in the study desk
+define condition print-to-hand: the print is on the study desk
 
 define topics for Professor Aldous Wick
   about "the endings", "feminine endings", "words for women", "the loaf", "grammar", "the feminine", "agreement" while Professor Aldous Wick is doubting:

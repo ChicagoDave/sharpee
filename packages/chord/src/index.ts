@@ -32,6 +32,7 @@ export { clausesBeside, clausesAbove } from './clauses-beside.js';
 export type { BesideFields } from './clauses-beside.js';
 export { buildIdentity } from './identity.js';
 export { validateIR } from './validate-ir.js';
+export { dialOf, groupNamed, groupsHolding, wordsOf } from './state-groups.js';
 export { sha256Hex } from './sha256.js';
 // The compass words' bearings: Chord's side of a table world-model also
 // keeps (Chord depends on nothing), pinned equal by a story-loader test.

@@ -18,7 +18,7 @@
  *   backwards reported both of Fernhill's gates as permanently sealed
  */
 
-import type { IRCondition, IREntity, IRValue } from '@sharpee/chord';
+import { groupsHolding, type IRCondition, type IREntity, type IRStateGroup, type IRValue } from '@sharpee/chord';
 import { initialStateOf, platformStateHoldsAtStart } from './loader-semantics.js';
 
 /** A three-valued answer: `unknown` means the analyzer declines to guess. */
@@ -37,10 +37,11 @@ export interface ConditionWorld {
    *
    * @param entityId the entity whose state would change
    * @param state the state word in question
+   * @param group the state group asked about, or undefined when only the word is given
    * @param into true to ask whether something writes it *into* that state,
    *   false to ask whether something writes it *out*
    */
-  canWriteState(entityId: string, state: string, into: boolean): boolean;
+  canWriteState(entityId: string, state: string, group: IRStateGroup, into: boolean): boolean;
   /** A named condition's body, or undefined when the name resolves to nothing. */
   namedCondition(name: string): IRCondition | undefined;
 }
@@ -65,7 +66,14 @@ function stateWordOf(value: IRValue): string | undefined {
  * @returns the entity id, or undefined when the subject is not a fixed entity
  */
 function subjectIdOf(value: IRValue): string | undefined {
-  return value.kind === 'entity' ? value.id : undefined;
+  const base = value.kind === 'state' ? value.base : value;
+  return base.kind === 'entity' ? base.id : undefined;
+}
+
+/** The group a state test is about: the one its subject names, or the one that has the word. */
+function groupAsked(entity: IREntity, subject: IRValue, word: string): IRStateGroup | undefined {
+  const name = subject.kind === 'state' ? subject.group : null;
+  return groupsHolding(entity.stateGroups, word).find((group) => name === null || group.name === name);
 }
 
 /** Flip a truth value, leaving `unknown` alone. */
@@ -96,16 +104,16 @@ function any(truths: Truth[]): Truth {
  * @returns whether the entity starts in that state, or unknown when neither a
  *   composed trait nor the entity's own state set owns the word
  */
-function stateHoldsAtStart(entityId: string, word: string, world: ConditionWorld): Truth {
+function stateHoldsAtStart(entityId: string, subject: IRValue, word: string, world: ConditionWorld): Truth {
   const entity = world.entity(entityId);
   if (entity === undefined) return 'unknown';
 
   const platform = platformStateHoldsAtStart(entity, word, world.isDoor(entityId));
   if (platform !== undefined) return platform ? 'true' : 'false';
 
-  const states = entity.states ?? [];
-  if (!states.includes(word)) return 'unknown';
-  return initialStateOf(states) === word ? 'true' : 'false';
+  const group = groupAsked(entity, subject, word);
+  if (group === undefined) return 'unknown';
+  return initialStateOf(group.states) === word ? 'true' : 'false';
 }
 
 /**
@@ -125,6 +133,7 @@ function stateHoldsAtStart(entityId: string, word: string, world: ConditionWorld
  */
 function stateCanBecome(
   entityId: string,
+  subject: IRValue,
   word: string,
   wantTrue: boolean,
   world: ConditionWorld,
@@ -136,9 +145,9 @@ function stateCanBecome(
     return world.canAct(entityId) ? 'true' : 'false';
   }
 
-  const states = entity.states ?? [];
-  if (!states.includes(word)) return 'unknown';
-  return world.canWriteState(entityId, word, wantTrue) ? 'true' : 'false';
+  const group = groupAsked(entity, subject, word);
+  if (group === undefined) return 'unknown';
+  return world.canWriteState(entityId, word, group, wantTrue) ? 'true' : 'false';
 }
 
 /**
@@ -172,7 +181,7 @@ export function holdsAtStart(
       const subject = subjectIdOf(condition.subject);
       const word = stateWordOf(condition.object);
       if (subject === undefined || word === undefined) return 'unknown';
-      const holds = stateHoldsAtStart(subject, word, world);
+      const holds = stateHoldsAtStart(subject, condition.subject, word, world);
       return condition.negated ? negate(holds) : holds;
     }
     default:
@@ -240,7 +249,7 @@ function canBecome(
       const subject = subjectIdOf(condition.subject);
       const word = stateWordOf(condition.object);
       if (subject === undefined || word === undefined) return 'unknown';
-      return stateCanBecome(subject, word, condition.negated ? !wantTrue : wantTrue, world);
+      return stateCanBecome(subject, condition.subject, word, condition.negated ? !wantTrue : wantTrue, world);
     }
     default:
       return 'unknown';

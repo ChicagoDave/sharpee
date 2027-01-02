@@ -1,5 +1,7 @@
 # Conditions and states: the forms and how they are kept (Phase 8)
 
+**Answered**: David, 2027-01-02, "a": all of it. Two counts below were by pattern and came out otherwise: the script named 66 lines in 43 files, 156 conditions changed to `on` in 21 files, and only the typesetter's roller needed a name by hand. Census section 14 has the results.
+
 Made 2027-01-02, session 5aa1ed, before any code. Nothing here was played. What is said about the code now was read, not run. Changes 11, 12, 13, 14, 16 and 39 of ADR-423.
 
 ## The story

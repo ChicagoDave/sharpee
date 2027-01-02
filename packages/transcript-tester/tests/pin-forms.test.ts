@@ -333,3 +333,46 @@ describe('a location pin over a region reads membership, not containment (GH #54
     expect(evaluateStateExpression(`player.location = ${grounds.id}`, w).matches).toBe(true);
   });
 });
+
+describe('a state pin asked of the story (ADR-423 changes 13 and 16)', () => {
+  const groups: Record<string, Record<string, string>> = { 'brass-lamp': { light: 'dim', wear: 'dented' }, story: { hour: 'dawn' } };
+  const words: Record<string, string[]> = { light: ['dim', 'bright', 'dull'], wear: ['new', 'dented', 'dull'], hour: ['dawn', 'dusk'] };
+  const ASKED: StoryStateKeys = {
+    ...KEYS,
+    statePin: (owner, group, word) => {
+      if (owner === 'start sequence') return { kind: 'state', actual: 'idle' };
+      const own = groups[owner];
+      if (!own) return undefined;
+      const meant = Object.keys(own).filter((name) => (group === null ? words[name].includes(word) : name === group));
+      if (meant.length > 1) return { kind: 'ambiguous', groups: meant };
+      return meant.length === 1 ? { kind: 'state', actual: own[meant[0]] } : { kind: 'no-state' };
+    },
+  };
+  const read = (pin: string) => evaluateStateExpression(pin, hall().w, ASKED);
+
+  it('reads the group named, and the bare word that one group has', () => {
+    expect(read("the brass lamp's wear is dented")).toEqual({ matches: true, details: undefined });
+    expect(read("the lamp's wear is new")).toEqual({ matches: false, details: `the lamp's wear is "dented", expected "new"` });
+    expect(read("the lamp's wear is not dented")).toEqual({ matches: false, details: `the lamp's wear should not be "dented"` });
+    expect(read('the lamp is dim').matches).toBe(true);
+    expect(read('the lamp is bright')).toEqual({ matches: false, details: 'the lamp is "dim", expected "bright"' });
+  });
+
+  it('a bare word in two groups fails both ways and names them', () => {
+    for (const pin of ['the lamp is dull', 'the lamp is not dull']) {
+      expect(read(pin)).toEqual({ matches: false, details: `the lamp: "dull" is a state in more than one group, so name one: the lamp's light or the lamp's wear` });
+    }
+  });
+
+  it('a group that is not there fails both ways', () => {
+    expect(read("the lamp's temper is calm")).toEqual({ matches: false, details: `the lamp's temper: has no state "calm"` });
+    expect(read("the lamp's temper is not calm").matches).toBe(false);
+  });
+
+  it('reads the story\'s groups, and a machine by its name', () => {
+    expect(read("the story's hour is dawn").matches).toBe(true);
+    expect(read('story.state = dusk').details).toBe('story.state is "dawn", expected "dusk"');
+    expect(read('the start sequence is idle').matches).toBe(true);
+    expect(read('the start sequence is flowing').matches).toBe(false);
+  });
+});

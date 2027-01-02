@@ -428,7 +428,7 @@ define trait pettable
 define trait feedable
   data
     food: entity
-  states, reversible: hungry, content
+  feedable states, reversible: hungry, content
 
   phrases en-US
     no-feed:

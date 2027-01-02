@@ -53,7 +53,7 @@ const machineState = (booted: BootedTurns): string | undefined => {
     .getAll()
     .find((p): p is StateMachinePlugin => p instanceof StateMachinePlugin);
   if (!plugin) throw new Error('no StateMachinePlugin registered');
-  return plugin.getRegistry().getMachineState('chord.machine.drawbridge');
+  return plugin.getRegistry().getMachineState('chord.machine.drawbridge', booted.world);
 };
 
 describe('a machine action trigger and the verb it names (GH #712)', () => {

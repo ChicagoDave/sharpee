@@ -27,7 +27,7 @@ define trait gauge
   data
     unit: one of cubits, palms, fingers
     script: one of plain, carved
-  states: unread, taken
+  gauge states: unread, taken
 
   on the player measuring while its script is carved and Henu is unlettered
     refuse only-strokes
@@ -68,7 +68,7 @@ define action measuring
 define trait cut-mark
   data
     age: one of fresh, old
-  states: grimed, washed, matched
+  cut-mark states: grimed, washed, matched
 
   on the player washing while it is not grimed
     refuse already-washed
@@ -149,7 +149,7 @@ define action filling
 ## The report
 
 define trait clay-sealed
-  states, reversible: loose, sealed
+  clay-sealed states, reversible: loose, sealed
 
   on the player sealing while it is sealed
     refuse sealed-already

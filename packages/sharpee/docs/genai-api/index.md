@@ -33,7 +33,7 @@ Generated for Sharpee 5.8.4
 | [stdlib.md](stdlib.md) | @sharpee/stdlib | All 43 standard actions, validation, scope builders, NPC support, combat, action chains. (50 files, ~4932 lines) |
 | [parser.md](parser.md) | @sharpee/parser-en-us | English parser, grammar patterns, story grammar extension API. (6 files, ~640 lines) |
 | [lang.md](lang.md) | @sharpee/lang-en-us | English language provider, message resolution, formatters. (16 files, ~1439 lines) |
-| [plugins.md](plugins.md) | Plugins | Plugin system, scheduler (daemons/fuses), state machine. (14 files, ~1107 lines) |
+| [plugins.md](plugins.md) | Plugins | Plugin system, scheduler (daemons/fuses), state machine. (14 files, ~1100 lines) |
 | [text.md](text.md) | Text System | Text blocks, decorations, rendering. (9 files, ~678 lines) |
 | [if-services.md](if-services.md) | @sharpee/if-services | Runtime service interfaces (perception). (1 files, ~165 lines) |
 | [event-processor.md](event-processor.md) | @sharpee/event-processor | Event sequencing and effect processing. (5 files, ~362 lines) |
@@ -41,4 +41,4 @@ Generated for Sharpee 5.8.4
 | [character.md](character.md) | @sharpee/character | NPC/character authoring — builders, applyCharacter, character model. (58 files, ~5720 lines) |
 | [authoring.md](authoring.md) | Authoring Helpers | Fluent entity-builder DSL (helpers) and the EntityQuery API (queries). (7 files, ~805 lines) |
 | [presentation.md](presentation.md) | Presentation | Browser web client, channel renderers, and media/audio. (27 files, ~3068 lines) |
-| [tooling.md](tooling.md) | Tooling | Build/CLI orchestration (devkit) and the transcript test engine. (21 files, ~2820 lines) |
+| [tooling.md](tooling.md) | Tooling | Build/CLI orchestration (devkit) and the transcript test engine. (21 files, ~2827 lines) |

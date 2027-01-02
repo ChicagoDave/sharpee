@@ -407,8 +407,20 @@ import-phrasebook   = "import" "phrasebook" STRING NL ;    (* top level; STRING 
 
 (* ---- Ownership lines (D2/D4/D8/D12) ------------------------------------ *)
 
-states-line  = "states" [ "," "reversible" ] ":" WORD { "," WORD } NL ;
-               (* legal in story header, create blocks, define trait blocks *)
+states-line  = [ WORD ] "states" [ "," "reversible" ] ":" WORD { "," WORD } NL ;
+               (* legal in story header, create blocks, define trait blocks.
+                  Each line is a fact of its own, and the first word names it
+                  (ADR-423 change 13). One line needs no name; two or more
+                  each do, a trait's always does, and a thing's own line does
+                  beside a trait that has one (analysis.states-unnamed). Two
+                  of one name on one owner are analysis.state-group-collision,
+                  and a name that reads something else there is analysis.
+                  state-group-name. `true`, `false`, `yes`, `no` and the
+                  platform's pairs are refused as states; any other word is
+                  the author's to choose (change 14) *)
+state-owner  = name [ "'s" WORD ] | "its" WORD ;
+               (* an owner, or one named group of its states. A bare word that
+                  two groups have is analysis.ambiguous-state *)
 score-line   = "score" WORD "worth" NUMBER NL ;
                (* legal in story header, create, define trait, define action *)
 holds-line   = "holds" NUMBER NL ;                         (* ADR-369 D2: the item
@@ -1375,7 +1387,7 @@ chapter-trigger = "the" "game" "starts"                    (* the ADR-327 D10 st
                                                               possessive from the story
                                                               level (analysis.unknown-
                                                               timer) *)
-             | name "becomes" WORD ;                       (* an entity, or `the story`,
+             | state-owner "becomes" WORD ;                       (* an entity, or `the story`,
                                                               reaching a declared state
                                                               (analysis.undeclared-
                                                               state). `<entity> moves`
@@ -2270,7 +2282,7 @@ PRONOUN-CASE    = "subject" | "object" | "possessive"
 sequence-step  = step-anchor NL >>> { statement } ;
 step-anchor    = "at" "turn" NUMBER                        (* absolute from story start *)
                | NUMBER "turns" "later"                    (* relative to previous step *)
-               | "when" name "becomes" ( WORD | "under" "way" )
+               | "when" state-owner "becomes" ( WORD | "under" "way" )
                | "when" name "comes" "into" "sight" ;      (* state anchor, D10; `under
                                                               way` is a vehicle's own
                                                               transition (ADR-366 D5e),
@@ -2329,7 +2341,7 @@ statement    = "refuse" phrase-key { param } NL            (* not in `after` bod
                                                               assignment inside the start
                                                               block, a switch request on any
                                                               turn after that *)
-             | "change" name "to" WORD [ stmt-when ] NL    (* name may be `the story`
+             | "change" state-owner "to" WORD [ stmt-when ] NL  (* name may be `the story`
                                                               or any entity *)
              | "move" name ( "to" place | "here" | "offstage" )
                [ stmt-when ] NL                            (* ADR-325 D1/D2: `here` is
@@ -2629,7 +2641,10 @@ unary        = "not" unary
                                                               or thread read of a topic
                                                               called `story` *)
              | value-expr predicate ;
-predicate    = "is" [ "not" ] ( ( "a" | "an" ) WORD { WORD }   (* is-a: the classifier is a
+predicate    = ( "is" | "are" ) [ "not" ]                     (* `are` is for a thing marked
+                                                                 `plural` (ADR-423 change 11;
+                                                                 analysis.plural-word) *)
+                              ( ( "a" | "an" ) WORD { WORD }   (* is-a: the classifier is a
                                                                   kind noun (catalog or a
                                                                   used extension's) or a
                                                                   story `define trait` name,
@@ -2643,7 +2658,15 @@ predicate    = "is" [ "not" ] ( ( "a" | "an" ) WORD { WORD }   (* is-a: the clas
                                                                   scope's `a <word>` in the
                                                                   character lines is held to
                                                                   the same set *)
-                              | "in" name                      (* is-in *)
+                              | "in" name                      (* is-in: a room, a region or
+                                                                  a container, and a vehicle
+                                                                  that `carries: in` *)
+                              | "on" name                      (* ADR-423 change 39: a
+                                                                  surface, and a vehicle that
+                                                                  `carries: on`. Each word is
+                                                                  refused for the other kind
+                                                                  of place (analysis.place-
+                                                                  word) *)
                               | "here"                         (* Z4 deictic: subject shares
                                                                   the player's location;
                                                                   entity subjects only *)
@@ -2708,7 +2731,12 @@ predicate    = "is" [ "not" ] ( ( "a" | "an" ) WORD { WORD }   (* is-a: the clas
                                                                   movement *)
                               | word-compare NUMBER            (* ADR-264 D3 word form *)
                               | value-expr )                   (* is: a one-word value is a
-                                                                  declared state, `dark`, a
+                                                                  declared state of a thing,
+                                                                  of one of its groups
+                                                                  (`the clerk's honesty is
+                                                                  confessed`) or of a machine
+                                                                  by its name (ADR-423
+                                                                  changes 13, 16), `dark`, a
                                                                   state adjective (read live),
                                                                   a trait adjective (read from
                                                                   the composition: `the sword
@@ -2738,13 +2766,10 @@ predicate    = "is" [ "not" ] ( ( "a" | "an" ) WORD { WORD }   (* is-a: the clas
                                                                   reads its named turn;
                                                                   `is expired` is analysis.
                                                                   timer-is-expired *)
-             | "has" ( "seen" | "examined" ) name             (* ADR-418: the subject is a
+             | "has" [ "not" ] ( "seen" | "examined" ) name             (* ADR-418: the subject is a
                                                                   person who remembers it, and
                                                                   saw or examined it. Tried
-                                                                  before `has` name. `has not
-                                                                  seen` is parse.has-not-seen:
-                                                                  `not` goes in front of the
-                                                                  condition *)
+                                                                  before `has` name *)
              | "remembers" name                               (* ADR-418: the memory is held
                                                                   now *)
              | ( "has" | "holds" | "wears" ) name
@@ -2759,7 +2784,13 @@ predicate    = "is" [ "not" ] ( ( "a" | "an" ) WORD { WORD }   (* is-a: the clas
              | "was" "discussed"                              (* ADR-320 D9: the subject
                                                                   is a TOPIC; per-pair
                                                                   discussed-ness *)
-             | "can" ( "see" | "reach" | "hear" ) name        (* hear: ADR-401 D5 — the
+             | ( "does" | "do" ) "not"
+               ( "have" | "hold" | "wear" | "know" | "remember" ) name
+                                                              (* ADR-423 change 12: the same
+                                                                 as `not` before the whole
+                                                                 condition; `do` for a plural
+                                                                 thing *)
+             | ( "can" [ "not" ] | "cannot" ) ( "see" | "reach" | "hear" ) name  (* hear: ADR-401 D5 — the
                                                                   subject is a hearer and
                                                                   the thing's sound, at its
                                                                   own loudness, reaches
@@ -2792,6 +2823,6 @@ ARTICLE      = "the" | "a" | "an" | "some" ;               (* on a `create` line
                                                               is a warning, analysis.
                                                               person-created-with-the *)
 
-(* Noun phrases stop at: is has holds wears can feels knows remembers was and or then to while with.
+(* Noun phrases stop at: is are has holds wears does do can cannot feels knows remembers was and or then to while with.
    State adjectives (open, closed, locked, unlocked, on, off, worn, lit) are
    the plain `is <value>` predicate — a closed analyzer catalog, not syntax. *)

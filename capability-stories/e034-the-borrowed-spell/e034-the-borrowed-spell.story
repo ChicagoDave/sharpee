@@ -28,8 +28,8 @@ story
     phrase loose-spells-heard
 
 define condition wordless: not Tibb knows returning
-define condition shelved-spell: it is a loose-spell and it is in the quiet shelf
-define condition unshelved-spell: it is a loose-spell and it is not in the quiet shelf
+define condition shelved-spell: it is a loose-spell and it is on the quiet shelf
+define condition unshelved-spell: it is a loose-spell and it is not on the quiet shelf
 define condition persuaded: the waiting slip is shown and the old chart is remembered
 
 ## A spell waiting to be shelved. Each names the book it will stand beside.
@@ -59,10 +59,10 @@ define trait loose-spell
     refuse spell-asleep
 
   after the player putting
-    phrase shelf-throws with item = it when it is in the quiet shelf and not its neighbour is in the quiet shelf
-    phrase spell-settled with item = it when it is in the quiet shelf and its neighbour is in the quiet shelf and any unshelved-spell
+    phrase shelf-throws with item = it when it is on the quiet shelf and not its neighbour is on the quiet shelf
+    phrase spell-settled with item = it when it is on the quiet shelf and its neighbour is on the quiet shelf and any unshelved-spell
     each shelved-spell
-      move the match to the Quiet Bay when not its neighbour is in the quiet shelf
+      move the match to the Quiet Bay when not its neighbour is on the quiet shelf
     phrase all-five-calm when no unshelved-spell
     award five-shelved when no unshelved-spell
     change the story to quiet when no unshelved-spell
@@ -73,7 +73,7 @@ define trait loose-spell
 define trait turned
   data
     before: entity
-  states: trusted, guarded
+  turned states: trusted, guarded
 
   phrases en-US
     only-a-word:
@@ -108,7 +108,7 @@ define trait turned
 ## Pim's accidents land on the nearest small thing.
 
 define trait jinxed
-  states, reversible: gluey, toadlike, frilled
+  jinxed states, reversible: gluey, toadlike, frilled
 
   phrases en-US
     pot-as-ever:

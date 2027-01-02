@@ -65,11 +65,11 @@ define condition in-place: the player is in the cab and the cab is in Exchange S
 
 define condition wrong-case: not swapped
 
-define condition swapped: the taped case is in the trolley and the luggage label is in the taped case
+define condition swapped: the taped case is on the trolley and the luggage label is on the taped case
 
-define condition clue-laid-out: it is a clue and it is in the trestle table
+define condition clue-laid-out: it is a clue and it is on the trestle table
 
-define condition whole-story: the stopwatch is in the trestle table and the survey is in the trestle table and the matchbook is in the trestle table
+define condition whole-story: the stopwatch is on the trestle table and the survey is on the trestle table and the matchbook is on the trestle table
 
 define condition fare-waiting: green-fare or professor-fare or cello-fare
 
@@ -406,9 +406,9 @@ create a trolley aka luggage trolley
   COLLECTION.
 
   after the player putting
-    phrase trolley-heavy when the heavy case is in the trolley
-    phrase trolley-light when the light case is in the trolley
-    phrase trolley-no-label when the taped case is in the trolley and the luggage label is not in the taped case
+    phrase trolley-heavy when the heavy case is on the trolley
+    phrase trolley-light when the light case is on the trolley
+    phrase trolley-no-label when the taped case is on the trolley and the luggage label is not on the taped case
     phrase trolley-swapped when swapped
 
 create a heavy case aka cello case, heavy cello case

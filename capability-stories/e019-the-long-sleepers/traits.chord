@@ -1,7 +1,7 @@
 ## A trace is something left behind by whoever is awake. Each tells you one thing about them.
 
 define trait trace
-  states: overlooked, noticed
+  trace states: overlooked, noticed
 
   after the player examining
     change it to noticed

@@ -591,7 +591,7 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
       // ADR-371 D3: `settable` reads the thing's own `states, reversible:`
       // line — a dial goes anywhere; a forward-only set is a phase, not a dial.
       if (comp.name === 'settable') {
-        if (entity.states.length === 0) {
+        if (entity.stateGroups.length === 0) {
           diagnostics.error(
             'analysis.settable-states',
             `\`settable\` needs the values to set \`${entity.name}\` to — add a \`states, reversible: <first>, <second>, …\` line to its block.`,
@@ -599,7 +599,16 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
           );
           continue;
         }
-        if (!entity.statesReversible) {
+        const dials = entity.stateGroups.filter((group) => group.reversible && group.trait === undefined);
+        if (dials.length > 1) {
+          diagnostics.error(
+            'analysis.settable-two-dials',
+            `\`${entity.name}\` is settable, so one reversible \`states\` line is its dial, and it has ${dials.length}: ${dials.map((g) => `\`${g.name ?? 'states'}\``).join(', ')}. Leave \`reversible\` on one of them.`,
+            comp.span,
+          );
+          continue;
+        }
+        if (dials.length === 0) {
           diagnostics.error(
             'analysis.settable-irreversible',
             `\`${entity.name}\` is settable but its states march forward only — a dial goes anywhere, so write \`states, reversible: …\`.`,
@@ -1016,7 +1025,9 @@ function entityReferences(ir: StoryIR): Map<string, EntityReferences> {
   const visit = (node: object, skip: ReadonlySet<string>): void => {
     const kind = stringField(node, 'kind');
     const stateKey = kind === 'change' ? 'entity' : kind === 'predicate' && stringField(node, 'pred') === 'is' ? 'subject' : undefined;
-    const stateTarget = stateKey !== undefined ? objectField(node, stateKey) : undefined;
+    const asked = stateKey !== undefined ? objectField(node, stateKey) : undefined;
+    // `<owner>'s <group>` is a question about the owner's state too.
+    const stateTarget = asked !== undefined && stringField(asked, 'kind') === 'state' ? objectField(asked, 'base') : asked;
     const stateOwner = stateTarget !== undefined && stringField(stateTarget, 'kind') === 'entity' ? stringField(stateTarget, 'id') : undefined;
     if (stateKey !== undefined && stateOwner !== undefined) count(stateOwner, 'stateOnly');
     const valueKind = stringField(node, 'valueKind');
@@ -1077,7 +1088,7 @@ function isFlagEntity(
   if (references === undefined || references.stateOnly === 0 || references.other > 0) return false;
   const kind = entity.kinds[0]?.name ?? 'thing';
   if (kind === 'room' || kind === 'region' || entity.expanse !== undefined) return false;
-  if (entity.states.length === 0 || entity.placement !== null || entity.isPlayable) return false;
+  if (entity.stateGroups.length === 0 || entity.placement !== null || entity.isPlayable) return false;
   if (entity.descriptionKey !== null || entity.initialDescriptionKey !== null) return false;
   if (entity.wears.length > 0 || entity.carries.length > 0) return false;
   const ownClauses = [

@@ -76,7 +76,7 @@ define timer the-catch
 ## ---- Traits and verbs ----
 
 define trait belt
-  states, reversible: driving, idling
+  belt states, reversible: driving, idling
 
   on the player examining
     phrase belt-driving when it is driving
@@ -121,7 +121,7 @@ define trait meeting-record
 ## ground was not aboard, and moves nothing.
 
 define trait iron-weight
-  states, reversible: aside, aboard
+  iron-weight states, reversible: aside, aboard
 
   on the player taking while Old Tull is minding
     refuse tull-minds

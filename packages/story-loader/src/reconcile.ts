@@ -18,7 +18,7 @@
  * Public interface: orphanedKeys, unmappableValues, reseedLandingRecord.
  * Owner context: @sharpee/story-loader.
  */
-import type { IRIdentity } from '@sharpee/chord';
+import type { IRIdentity, IRStateGroup } from '@sharpee/chord';
 import type { IRestoreReconciliation } from '@sharpee/core';
 import { CHAPTER_CURRENT_KEY, CHAPTER_FIRED_PREFIX } from '@sharpee/ext-chapters';
 import {
@@ -29,6 +29,7 @@ import {
   CHORD_SELECT_PREFIX,
   CHORD_STATE_PREFIX,
   CHORD_STORY_STATE_KEY,
+  stateGroupKey,
   CHORD_TIMER_PREFIX,
   timerKey,
   type LandingRecord,
@@ -42,6 +43,7 @@ export type Unmappable = IRestoreReconciliation['unmappable'][number];
 function families(identity: IRIdentity) {
   return {
     entities: new Set(identity.entities.map((e) => e.id)),
+    states: new Set(identity.entities.flatMap((e) => e.stateGroups.map((g) => stateGroupKey(e.id, g.name)))),
     clauses: identity.clauses.map((c) => c.id),
     selects: identity.selects,
     counters: new Set(identity.counters.map((c) => (c.owner === null ? c.name : `${c.owner}.${c.name}`))),
@@ -80,7 +82,7 @@ export function orphanedKeys(identity: IRIdentity, keys: readonly string[]): str
   const orphaned: string[] = [];
   for (const key of keys) {
     let keep = true;
-    if (key.startsWith(CHORD_STATE_PREFIX)) keep = f.entities.has(key.slice(CHORD_STATE_PREFIX.length));
+    if (key.startsWith(CHORD_STATE_PREFIX)) keep = f.states.has(key);
     else if (key.startsWith(CHORD_CLAUSE_OCCURRENCE_PREFIX)) keep = isOwnedId(key.slice(CHORD_CLAUSE_OCCURRENCE_PREFIX.length), f.clauses, f.entities, true);
     else if (key.startsWith(CHORD_SELECT_PREFIX)) keep = isOwnedId(key.slice(CHORD_SELECT_PREFIX.length), f.selects, f.entities, false);
     else if (key.startsWith(CHORD_COUNTER_PREFIX)) keep = f.counters.has(key.slice(CHORD_COUNTER_PREFIX.length));
@@ -100,25 +102,21 @@ export function orphanedKeys(identity: IRIdentity, keys: readonly string[]): str
  * declares, and left exactly as it was (D5 rule 4).
  *
  * @param identity the current story's manifest
- * @param storyStates the story object's declared states, in order
+ * @param storyGroups the story object's state groups, in order
  * @param read the world-state reader
  * @returns the unmappable values, in manifest order
  */
-export function unmappableValues(identity: IRIdentity, storyStates: readonly string[], read: (key: string) => unknown): Unmappable[] {
+export function unmappableValues(identity: IRIdentity, storyGroups: readonly IRStateGroup[], read: (key: string) => unknown): Unmappable[] {
   const out: Unmappable[] = [];
   const chapter = read(CHAPTER_CURRENT_KEY);
   if (typeof chapter === 'string' && !identity.chapters.includes(chapter)) {
     out.push({ key: CHAPTER_CURRENT_KEY, saved: chapter, declared: [...identity.chapters] });
   }
-  const storyState = read(CHORD_STORY_STATE_KEY);
-  if (typeof storyState === 'string' && !storyStates.includes(storyState)) {
-    out.push({ key: CHORD_STORY_STATE_KEY, saved: storyState, declared: [...storyStates] });
-  }
-  for (const entity of identity.entities) {
-    const key = CHORD_STATE_PREFIX + entity.id;
-    const state = read(key);
-    if (typeof state === 'string' && !entity.states.includes(state)) {
-      out.push({ key, saved: state, declared: [...entity.states] });
+  for (const owner of [{ id: 'story', stateGroups: storyGroups }, ...identity.entities]) {
+    for (const group of owner.stateGroups) {
+      const key = stateGroupKey(owner.id, group.name);
+      const state = read(key);
+      if (typeof state === 'string' && !group.states.includes(state)) out.push({ key, saved: state, declared: [...group.states] });
     }
   }
   for (const timer of identity.timers) {

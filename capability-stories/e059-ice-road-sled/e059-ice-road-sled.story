@@ -35,13 +35,13 @@ story
 
 ## The state of the load. The iron anchor is the weight that matters.
 
-define condition sled-heavy: the net anchor is in the sled or the player has the net anchor
+define condition sled-heavy: the net anchor is on the sled or the player has the net anchor
 define condition sled-light: not sled-heavy
-define condition cask-aboard: the oil cask is in the sled or the player has the oil cask
-define condition cask-crossing: cask-aboard and the player is in the sled and the long boards is laid
+define condition cask-aboard: the oil cask is on the sled or the player has the oil cask
+define condition cask-crossing: cask-aboard and the player is on the sled and the long boards is laid
 
 define condition open-pan: the sled is in the Long Pan and the sled is not in the Stretch 3
-define condition sled-too-heavy: sled-heavy and the player is in the sled
+define condition sled-too-heavy: sled-heavy and the player is on the sled
 
 ## Marrow comes for the oil when it passes his camp and nobody has turned him.
 
@@ -193,7 +193,7 @@ create the Sledge Shed
   phrase detail while the sled is resting:
     Your sled lies along the middle of the floor with nothing in front of it.
 
-  on the player going while the player is in the sled and the sled is resting
+  on the player going while the player is on the sled and the sled is resting
     refuse no-dogs
 
 create a sled aka sledge
@@ -208,16 +208,16 @@ create a sled aka sledge
   Birch runners shod with bone, twelve feet long, lashed and not nailed so
   that it can bend.
 
-  phrase present while the long boards is in the sled:
+  phrase present while the long boards is on the sled:
     Marrow's two long boards are lashed along the side of the sled.
 
-  phrase detail while the oil cask is in the sled:
+  phrase detail while the oil cask is on the sled:
     The oil cask is roped down amidships.
 
-  phrase detail while the net anchor is in the sled:
+  phrase detail while the net anchor is on the sled:
     The iron anchor sits over the back runners.
 
-  phrase detail while the long boards is in the sled:
+  phrase detail while the long boards is on the sled:
     Marrow's boards are lashed along the side.
 
 
@@ -234,7 +234,7 @@ create an oil cask aka cask, oil, barrel
 
   Seal oil, enough to keep a lamp until spring. It takes both arms.
 
-  phrase present while the oil cask is in the sled:
+  phrase present while the oil cask is on the sled:
     The oil cask is roped down amidships.
 
 create a net anchor aka anchor, iron
@@ -248,7 +248,7 @@ create a net anchor aka anchor, iron
     move the net anchor here
     phrase iron-or-oil
 
-  phrase present while the net anchor is in the sled:
+  phrase present while the net anchor is on the sled:
     The iron anchor sits over the back runners and presses them into the snow.
 
 create a dried fish aka fish
@@ -324,7 +324,7 @@ create some team aka dogs, eight dogs, tallow, lead dog
   on the player taking
     refuse dogs-stay-hitched
 
-  phrase present while the team is in the sled:
+  phrase present while the team is on the sled:
     The dogs stand steaming in the traces of your sled.
 
   phrase dog-patted:
@@ -334,7 +334,7 @@ create the Slipway
   a room
   in the Hallin
   south to Shore Ice
-  south is blocked while Uluk is not in the sled: no-fire-aboard
+  south is blocked while Uluk is not on the sled: no-fire-aboard
 
   Planks, then ribs of ice, then no land at all. The town is behind you to
   the north. The frozen sea begins to the south.
@@ -343,7 +343,7 @@ create Shore Ice
   a room
   admits: the sled
   south to the Stretch 1
-  south is blocked while the player is not in the sled: too-far-on-foot
+  south is blocked while the player is not on the sled: too-far-on-foot
 
   Grey ice, heaped where the tide has worked it. A line of flags starts here
   and goes south across the Long Pan until the eye gives out.
@@ -382,12 +382,12 @@ create the Stretch 3
   a room
   in the Long Pan
   south is deadly: through-the-ice
-  south is blocked while the player is in the sled: dogs-sit-down
+  south is blocked while the player is on the sled: dogs-sit-down
   east is blocked while the Long Pan is unsounded: dogs-hold-to-the-flags
 
   {pan-ice}
 
-  on the player going while the player is not in the sled
+  on the player going while the player is not on the sled
     refuse dogs-would-go
 
 create a white ice aka ice
@@ -795,12 +795,12 @@ create Uluk aka fire carrier
   phrase detail while Uluk has the fire pot:
     He is holding a clay pot away from his body, as you would hold something that might bite.
 
-  phrase present while Uluk is in the sled:
+  phrase present while Uluk is on the sled:
     Uluk sits up behind with the pot held out over the snow.
 
 
 
-  on every turn while Uluk is in the sled and the fire pot is open and one chance in 3
+  on every turn while Uluk is on the sled and the fire pot is open and one chance in 3
     select cycling
       phrase uluk-frightened
         "It moved," says Uluk behind you. "The coal. It moved."

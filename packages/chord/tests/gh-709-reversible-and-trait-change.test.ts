@@ -85,7 +85,7 @@ describe('`reversible` is not a state name (GH #709)', () => {
   });
 
   it('is refused in a trait\'s list', () => {
-    const source = story(`${hushable('phrase done', '\n  states: silent, tolling, reversible\n')}
+    const source = story(`${hushable('phrase done', '\n  hush states: silent, tolling, reversible\n')}
 ${bell('', ', hushable')}`);
     expect(errorCodes(source)).toEqual(['analysis.reversible-state']);
   });
@@ -188,13 +188,13 @@ create a gong
   });
 
   it('a forward-only set the trait itself declares is still refused, with composers', () => {
-    const source = story(`${hushable('change it to silent', '\n  states: silent, tolling\n')}
+    const source = story(`${hushable('change it to silent', '\n  hush states: silent, tolling\n')}
 ${bell('', ', hushable')}`);
     expect(errorCodes(source)).toEqual(['analysis.irreversible-state']);
   });
 
   it('a forward-only set the trait itself declares is still refused, with no composer', () => {
-    const source = story(`${hushable('change it to silent', '\n  states: silent, tolling\n')}
+    const source = story(`${hushable('change it to silent', '\n  hush states: silent, tolling\n')}
 ${bell('')}`);
     expect(errorCodes(source)).toEqual(['analysis.irreversible-state']);
   });

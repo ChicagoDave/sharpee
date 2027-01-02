@@ -84,6 +84,7 @@ import {
   LandingDecl,
   PatternPart,
   StateName,
+  StatesLine,
   Statement,
   WearStmt,
   KnowStmt,
@@ -132,6 +133,7 @@ import { DiagnosticBag } from './diagnostics.js';
 import { buildIdentity, emptyIdentity } from './identity.js';
 import { collectStoryEvents } from './story-events.js';
 import { validateIR } from './validate-ir.js';
+import { dialOf, groupNamed, groupsHolding, wordsOf } from './state-groups.js';
 import { CHORD_LANGUAGE_VERSION } from './version.js';
 import { checkBrowserClassNames, PLATFORM_VOCABULARY_NAMES } from '@sharpee/text-blocks';
 import type { MessageContractTables } from './message-contract.js';
@@ -204,6 +206,7 @@ import {
   IRInitiativeRow,
   IRConversation,
   IRConversationBeat,
+  IRStateGroup,
   IRTraitDef,
   IRValue,
   IRCoordinates,
@@ -332,23 +335,14 @@ const BOOLEAN_STATE_WORDS = new Set(['true', 'false', 'yes', 'no']);
 const STATES_MODIFIER_WORD = 'reversible';
 
 
-/**
- * Negation prefixes/suffix for ring 3 of the boolean-state gate (D9):
- * `not-`/`un-`/`non-` (hyphenated or fused), `no-` (hyphenated only — bare
- * `no` false-positives on words like `noon`), shared-stem prefixes
- * (`active`/`inactive`), and the `-less` suffix.
- */
-const NEGATION_PREFIXES = ['not-', 'not', 'un-', 'un', 'non-', 'non', 'no-', 'in', 'im', 'dis'];
+/** The words a possessive already reads on something, so that no state group may take one as its name. */
+const RESERVED_GROUP_NAMES = new Set(['location', 'state', 'states', 'mood', 'landing', 'sails', 'wind', 'visibility']);
 
-/** True when `candidate` is a negation-shaped form of `base` (D9 ring 3). */
-function isNegationOf(candidate: string, base: string): boolean {
-  if (base.length < 2) return false;
-  for (const prefix of NEGATION_PREFIXES) {
-    if (candidate === prefix + base) return true;
-  }
-  return candidate === `${base}-less` || candidate === `${base}less`;
+/** A name's words in lower case, joined, without a leading article. */
+function nameWithoutArticle(words: readonly string[]): string {
+  const lower = words.map((w) => w.toLowerCase());
+  return (lower.length > 1 && ['the', 'a', 'an', 'some'].includes(lower[0]) ? lower.slice(1) : lower).join(' ');
 }
-
 
 /**
  * Reference scope for statement/condition resolution. `owner` binds `it`
@@ -359,8 +353,8 @@ export interface Scope {
   owner: EntitySymbol | null;
   fields: Map<string, TraitField> | null;
   slots: Set<string> | null;
-  /** Trait-declared states visible on `it` in trait scope (ratchet D8). */
-  ownStates: string[] | null;
+  /** The state groups visible on `it` in trait scope (ratchet D8). */
+  ownGroups: IRStateGroup[] | null;
   /** The `define trait` whose body this is, so a statement on `it` can ask what its composers carry. */
   traitName?: string;
   /**
@@ -408,13 +402,13 @@ export interface Scope {
   heldLineSpeaker?: EntitySymbol | null;
 }
 
-const TOP_SCOPE: Scope = { owner: null, fields: null, slots: null, ownStates: null, scoreOwner: null, inEach: false };
+const TOP_SCOPE: Scope = { owner: null, fields: null, slots: null, ownGroups: null, scoreOwner: null, inEach: false };
 
 /** Scope of a story-owned clause (ADR-236 D7): no owner, `it` unbound. */
 const STORY_SCOPE: Scope = { ...TOP_SCOPE, storyOwned: true };
 
 function entityScope(owner: EntitySymbol | null): Scope {
-  return { owner, fields: null, slots: null, ownStates: null, scoreOwner: owner?.id ?? null, inEach: false };
+  return { owner, fields: null, slots: null, ownGroups: null, scoreOwner: owner?.id ?? null, inEach: false };
 }
 
 /** True when the scope binds `it` (entity clause or trait clause). */
@@ -546,6 +540,7 @@ function conditionReferencesIt(cond: ConditionNode): boolean {
         case 'compare':
           return visitValue(p.value);
         case 'is-in':
+        case 'is-on':
           return p.place.kind === 'name' ? nameIsIt(p.place.ref)
             : p.place.kind === 'location' ? visitValue(p.place.owner)
             : false;
@@ -622,18 +617,11 @@ export interface EntitySymbol {
   nameLower: string;
   nameWords: string[];
   aka: string[];
+  /** The thing's own groups, then each composed trait's (ADR-423 change 13). */
+  groups: IRStateGroup[];
+  /** Every word of `groups`, each once. */
   states: string[];
-  /** Where each merged state was declared: 'own' or the composing trait's name (D8 collision gate). */
-  stateSource: Map<string, string>;
-  /** The entity's own `states:` line permits back-transitions (D4). */
-  ownReversible: boolean;
   decl: CreateDecl;
-}
-
-/** A declared state set with its forward-march policy (D4). */
-interface StateSetInfo {
-  states: string[];
-  reversible: boolean;
 }
 
 /**
@@ -877,20 +865,24 @@ export class Analyzer {
   /** Spans already reported as `analysis.it-removed` (ADR-327 D2) — one per source position. */
   private itRemovedSpans = new Set<string>();
   // Ownership package (Phase C):
-  /** Story-declared phases (ratchet D2); bare names are condition refs. */
+  /** The story's state groups (ratchet D2); bare state names are condition refs. */
+  private storyGroups: IRStateGroup[] = [];
+  /** Every word of `storyGroups`, each once. */
   private storyStates: string[] = [];
-  /** trait name → trait-declared states (ratchet D8). */
-  private traitStates = new Map<string, string[]>();
+  /** trait name → its state groups (ratchet D8). */
+  private traitGroups = new Map<string, IRStateGroup[]>();
+  /** Each declared trait's field names, every kind of field. */
+  private traitFieldNames = new Map<string, Set<string>>();
+  /** Each machine's states, by its name in lower case without an article (ADR-423 change 16). */
+  private machineStates = new Map<string, { name: string; states: string[] }>();
   /** Each declared trait's fields that hold a thing, as the words of their names (ADR-423 change 3). */
   private traitNameFields = new Map<string, string[][]>();
-  /** trait name → its `states:` line permits back-transitions (D4). */
-  private traitReversible = new Map<string, boolean>();
   /**
-   * trait name → states visible on `it` inside the trait's clauses: its own
-   * set plus every composer's full merged set (D8: `restless` reads
-   * feedable's `hungry` — resolution is across the composer's trait set).
+   * trait name → groups visible on `it` inside the trait's clauses: its own
+   * plus every composer's (D8: `restless` reads feedable's `hungry` —
+   * resolution is across the composer's trait set).
    */
-  private traitVisibleStates = new Map<string, string[]>();
+  private traitVisibleGroups = new Map<string, IRStateGroup[]>();
   /**
    * `define pronouns` sets by name (ADR-242 D7), collected in pass 1 so a
    * `pronouns <word>` line resolves against sets declared later in the
@@ -1297,8 +1289,7 @@ export class Analyzer {
       uses: [...this.usedExtensions],
       announceModes: this.announceModes,
       story: {
-        states: this.storyStates,
-        reversible: this.ast.header?.statesReversible ?? false,
+        stateGroups: this.storyGroups,
         // Story-owned every-turn clauses (ADR-236 D7): built in STORY_SCOPE
         // so `it` reports the unbound-referent gate; narration broadcasts
         // (the story is everywhere — D11 satisfied trivially).
@@ -2924,18 +2915,23 @@ export class Analyzer {
    * mood word is reachable through both reads — the builder drops any
    * cross-axis collision, and we pre-filter the platform adjectives.
    */
-  private phraseAxesFor(owner: Pick<IREntity, 'states'>): SingleValuedAxes {
+  private phraseAxesFor(owner: Pick<IREntity, 'stateGroups'>): SingleValuedAxes {
+    const states = wordsOf(owner.stateGroups);
     const platformAdjectives = new Set<string>([...STATE_ADJECTIVES, 'dark']);
     const axes = buildSingleValuedAxes({
       mood: [...CHARACTER_MANIFEST.moods, ...this.customMoods.keys()],
       band: CHARACTER_MANIFEST.pressureBands,
       threat: CHARACTER_MANIFEST.threats,
-      'entity-state': owner.states.filter((s) => !platformAdjectives.has(s)),
+      // One axis for each group: two words of one group never both hold, and
+      // two words of two groups can (ADR-423 change 13).
+      ...Object.fromEntries(
+        owner.stateGroups.map((group, i) => [`entity-state-${i}`, group.states.filter((s) => !platformAdjectives.has(s))]),
+      ),
     });
     // ADR-421 D4: whoever is asked for a held line is interrupted. A state
     // the person declares under either word is that state, and says nothing
     // about the other.
-    const declaresEither = owner.states.some((s) => HELD_LINE_WORDS.has(s));
+    const declaresEither = states.some((s) => HELD_LINE_WORDS.has(s));
     return declaresEither ? axes : { ...axes, implies: new Map([['asked', 'interrupted']]) };
   }
 
@@ -2978,7 +2974,7 @@ export class Analyzer {
   private checkSayList(entries: readonly IRSayEntry[], speaker: EntitySymbol): void {
     this.reportChoiceOverlaps(
       entries.map((e) => ({ name: e.kind === 'phrase' ? `\`${e.phraseKey}\`` : '`hold their tongue`', condition: e.condition, span: e.span })),
-      this.phraseAxesFor(speaker),
+      this.phraseAxesFor({ stateGroups: speaker.groups }),
       {
         secondDefault: (first, second) =>
           `This list already has an entry with no \`when\`: ${first.name}, at line ${first.span.line}. Give ${second.name} a \`when\`, or remove one of them.`,
@@ -3124,22 +3120,22 @@ export class Analyzer {
   }
 
   /** Resolve a `when <owner> becomes <state>` step anchor (ratchet D10). */
-  private resolveStepAnchor(step: { timing: string; owner: NameRef | null; state: string | null; span: Span }): { owner: string; state: string } | null {
+  private resolveStepAnchor(step: { timing: string; owner: NameRef | null; state: string | null; span: Span }): { owner: string; state: string; group?: string } | null {
     if (step.timing !== 'becomes' || !step.owner || !step.state) return null;
-    const words = step.owner.words.map((w) => w.toLowerCase());
+    const split = this.splitGroupRef(step.owner);
+    const owner = split?.owner ?? step.owner;
+    const words = owner.words.map((w) => w.toLowerCase());
     if (words.length === 1 && words[0] === 'story') {
-      if (!this.storyStates.includes(step.state)) {
-        this.diagnostics.error(
-          'analysis.undeclared-state',
-          `\`${step.state}\` is not a declared state of the story${this.suggestText(step.state, this.storyStates)}.`,
-          step.span,
-        );
-      }
-      return { owner: 'story', state: step.state };
+      const group = this.resolveGroup('the story', this.storyGroups, split?.group ?? null, step.state, step.span);
+      return { owner: 'story', state: step.state, ...(group?.name ? { group: group.name } : {}) };
     }
-    const id = this.resolveEntityId(step.owner);
+    const id = this.resolveEntityId(owner);
     if (id === null) return null; // already reported
     const sym = this.byId.get(id);
+    if (split && sym) {
+      const group = this.resolveGroup(sym.nameLower, sym.groups, split.group, step.state, step.span);
+      return { owner: id, state: step.state, ...(group?.name ? { group: group.name } : {}) };
+    }
     if (step.state === 'in sight') {
       // ADR-376 D7: `when <thing> comes into sight` — the first step that
       // brings it within the looker's sight; any named entity may anchor it.
@@ -3162,14 +3158,8 @@ export class Analyzer {
       }
       return { owner: id, state: 'under way' };
     }
-    if (sym && !sym.states.includes(step.state)) {
-      this.diagnostics.error(
-        'analysis.undeclared-state',
-        `\`${step.state}\` is not a declared state of ${sym.nameLower}${this.suggestText(step.state, sym.states)}.`,
-        step.span,
-      );
-    }
-    return { owner: id, state: step.state };
+    const group = sym ? this.resolveGroup(sym.nameLower, sym.groups, null, step.state, step.span) : undefined;
+    return { owner: id, state: step.state, ...(group?.name ? { group: group.name } : {}) };
   }
 
   // ------------------------------------------------ Phase B declarations
@@ -3179,12 +3169,12 @@ export class Analyzer {
     // States visible on `it`: the trait's own set plus every composer's
     // full merged set (D8 cross-trait resolution — `restless` reads
     // feedable's `hungry`).
-    const visible = this.traitVisibleStates.get(decl.name) ?? decl.states.map((s) => s.name);
+    const visible = this.traitVisibleGroups.get(decl.name) ?? this.traitGroups.get(decl.name) ?? [];
     const scope: Scope = {
       owner: null,
       fields,
       slots: null,
-      ownStates: visible.length ? visible : null,
+      ownGroups: visible.length ? visible : null,
       traitName: decl.name,
       scoreOwner: `trait.${decl.name}`,
       inEach: false,
@@ -3199,8 +3189,7 @@ export class Analyzer {
         initial: f.initial,
         oneOf: f.oneOf,
       })),
-      states: decl.states.map((s) => s.name),
-      statesReversible: decl.statesReversible,
+      stateGroups: this.traitGroups.get(decl.name) ?? [],
       scores: decl.scores.map((s) => ({ name: `trait.${decl.name}.${s.name}`, worth: s.worth, span: s.span })),
       onClauses: assignClauseIds(
         this.checkClausesBeside(decl.onClauses.map((c) => this.buildOnClause(c, scope, `trait.${decl.name}`))),
@@ -3489,7 +3478,7 @@ export class Analyzer {
         semanticValues.set(m.key, list);
       }
     }
-    const scope: Scope = { owner: null, fields: null, slots: scopeSlots, ownStates: null, scoreOwner: `action.${decl.name}`, inEach: false, semanticValues, firedBy: { kind: 'action', name: decl.name } };
+    const scope: Scope = { owner: null, fields: null, slots: scopeSlots, ownGroups: null, scoreOwner: `action.${decl.name}`, inEach: false, semanticValues, firedBy: { kind: 'action', name: decl.name } };
 
     this.checkGrammarSurfaceLines(decl.name, decl, slots);
 
@@ -3506,7 +3495,7 @@ export class Analyzer {
     // ADR-378 D5: the head's `while` is read by the grammar gate before any
     // slot binds, so it resolves in a scope with no slots — a slot named
     // there is the ordinary unknown reference.
-    const headScope: Scope = { owner: null, fields: null, slots: new Set(), ownStates: null, scoreOwner: `action.${decl.name}`, inEach: false, semanticValues: new Map() };
+    const headScope: Scope = { owner: null, fields: null, slots: new Set(), ownGroups: null, scoreOwner: `action.${decl.name}`, inEach: false, semanticValues: new Map() };
 
     const body = decl.body.map((s, i) => this.resolveStatement(s, scope, `action.${decl.name}.body.${i}`));
     // ADR-394 D5 (ADR-289 D3 reaching the action block): a bare refusal
@@ -3692,8 +3681,8 @@ export class Analyzer {
   private collect(): void {
     // Story header: declared phases + story-owned scores (ratchet D2/D12).
     if (this.ast.header) {
-      this.checkStateSet(this.ast.header.states, 'the story');
-      this.storyStates = this.ast.header.states.map((s) => s.name);
+      this.storyGroups = this.collectStateGroups(this.ast.header.stateGroups, 'the story', false);
+      this.storyStates = wordsOf(this.storyGroups);
       for (const s of this.ast.header.scores) this.collectScore(s.name, s.worth, s.span, null);
       // Header `on every turn` clause bodies host inline phrase prose like
       // every other body context (platform-issue-sweep Phase 8 #14): story-
@@ -3895,6 +3884,7 @@ export class Analyzer {
         // silently winning wherever the two disagreed.
         this.registerUnique('trait', decl.name, decl.span, 'analysis.duplicate-trait');
         this.traitNameFields.set(decl.name.toLowerCase(), decl.data.filter((f) => f.type === 'entity').map((f) => f.name));
+        this.traitFieldNames.set(decl.name.toLowerCase(), new Set(decl.data.map((f) => f.name.join(' ').toLowerCase())));
         this.traitNames.add(decl.name);
         for (const field of decl.data) {
           // Trait data fields resolve in value positions — the reserved-
@@ -3903,10 +3893,12 @@ export class Analyzer {
             this.diagnostics.error('analysis.reserved-name', RESERVED_MATCH_MESSAGE, field.span);
           }
         }
-        if (decl.states.length) {
-          this.checkStateSet(decl.states, `trait \`${decl.name}\``);
-          this.traitStates.set(decl.name, decl.states.map((s) => s.name));
-          this.traitReversible.set(decl.name, decl.statesReversible);
+        if (decl.stateGroups.length) {
+          this.traitGroups.set(decl.name, this.collectStateGroups(decl.stateGroups, `trait \`${decl.name}\``, true));
+          for (const line of decl.stateGroups) {
+            const field = line.name && decl.data.find((f) => f.name.join(' ').toLowerCase() === line.name!.name);
+            if (field) this.reportGroupNameTaken(line.name!, `trait \`${decl.name}\``, 'a field');
+          }
         }
         for (const s of decl.scores) this.collectScore(s.name, s.worth, s.span, `trait.${decl.name}`);
         if (decl.phrases) this.collectPhrasesBlock(decl.phrases);
@@ -3949,6 +3941,8 @@ export class Analyzer {
         // Machine state bodies (`on enter` / `on exit`) host inline phrase
         // prose like every other body context (platform-issue-sweep Phase 8
         // #14) — ownerless/bare-key scope, matching the header clauses.
+        const machineName = decl.name.join(' ');
+        this.machineStates.set(nameWithoutArticle(decl.name), { name: machineName, states: decl.states.map((s) => s.name) });
         for (const state of decl.states) {
           this.collectInlineTexts(state.onEnter);
           this.collectInlineTexts(state.onExit);
@@ -3956,32 +3950,50 @@ export class Analyzer {
       }
     }
 
-    // Trait-declared states reach every composer (ratchet D8): merge each
-    // trait's state set into the composing entity's, in composition order.
-    // The same state name arriving from two sources is the D8 collision
-    // gate — states are one namespace per entity.
+    // Trait-declared states reach every composer (ratchet D8): each trait's
+    // groups join the composing entity's own, in composition order. Each
+    // stays a fact of its own (ADR-423 change 13), so two groups may share a
+    // word, and may not share a name.
     for (const e of this.entities) {
       for (const comp of e.decl.compositions) {
         if (comp.article) continue; // kind noun, not a trait
         const traitName = comp.words.join(' ').toLowerCase();
-        const states = this.traitStates.get(traitName);
-        if (!states) continue;
-        for (const s of states) {
-          const existing = e.stateSource.get(s);
-          if (existing !== undefined && existing !== traitName) {
-            const from = existing === 'own' ? `its own \`states:\` line` : `\`${existing}\``;
+        for (const group of this.traitGroups.get(traitName) ?? []) {
+          const same = group.name === null ? undefined : groupNamed(e.groups, group.name);
+          if (same?.trait === traitName) continue; // the trait is composed twice
+          if (same) {
+            const from = same.trait === undefined ? 'its own block' : `\`${same.trait}\``;
             this.diagnostics.error(
-              'analysis.state-collision',
-              `State \`${s}\` reaches ${e.nameLower} from both ${from} and \`${traitName}\` — states are one namespace per entity; rename one.`,
+              'analysis.state-group-collision',
+              `\`${group.name} states\` reaches ${e.nameLower} from both ${from} and \`${traitName}\`. Give one of them another name.`,
               comp.span,
             );
             continue;
           }
-          if (existing === undefined) {
-            e.states.push(s);
-            e.stateSource.set(s, traitName);
-          }
+          e.groups.push({ ...group, trait: traitName });
         }
+      }
+      e.states = wordsOf(e.groups);
+      const unnamed = e.groups.length > 1 ? e.decl.stateGroups.find((line) => line.name === null) : undefined;
+      if (unnamed && e.decl.stateGroups.length === 1) {
+        const trait = e.groups.find((group) => group.trait !== undefined)!.trait!;
+        this.diagnostics.error(
+          'analysis.states-unnamed',
+          `${e.nameLower} composes \`${trait}\`, which has states of its own, so this line needs a name: \`<name> states: ${unnamed.states.map((s) => s.name).join(', ')}\`.`,
+          unnamed.span,
+        );
+      }
+      for (const group of e.groups) {
+        if (group.name === null) continue;
+        const name = group.name;
+        const what = this.entityCounterNames.get(e.id)?.has(name)
+          ? 'a counter'
+          : [...this.traitFieldNames].some(([trait, fields]) => trait !== group.trait && fields.has(name) && hasAdjectiveDecl(e.decl, trait))
+            ? 'a field of a trait'
+            : null;
+        if (what === null) continue;
+        const line = e.decl.stateGroups.find((l) => l.name?.name === name);
+        this.reportGroupNameTaken(line?.name ?? { name, span: e.decl.name.span }, e.nameLower, what);
       }
     }
 
@@ -3995,7 +4007,7 @@ export class Analyzer {
         if (!this.carriesPlatformTrait(e, trait)) continue;
         const word = pair.find((w) => e.states.includes(w));
         if (word === undefined) continue;
-        const at = e.decl.states.find((st) => st.name === word)?.span ?? e.decl.name.span;
+        const at = e.decl.stateGroups.flatMap((line) => line.states).find((st) => st.name === word)?.span ?? e.decl.name.span;
         this.diagnostics.error(
           'analysis.shadow-state',
           `\`${word}\` is a word of \`${trait}\`, which ${e.nameLower} carries — a state of that name would answer \`is ${word}\` in place of the trait. Rename the state, or read and change the trait's own (\`is ${word}\`, \`change … to ${word}\`).`,
@@ -4007,18 +4019,18 @@ export class Analyzer {
     // Cross-trait visibility (D8): inside a trait's clauses, `it` may
     // reference any state on any composer's full merged set — `restless`
     // reads feedable's `hungry` without declaring it.
-    for (const [t, own] of this.traitStates) this.traitVisibleStates.set(t, [...own]);
+    for (const [t, own] of this.traitGroups) this.traitVisibleGroups.set(t, [...own]);
     for (const e of this.entities) {
       for (const comp of e.decl.compositions) {
         if (comp.article) continue;
         const t = comp.words.join(' ').toLowerCase();
         if (!this.traitNames.has(t)) continue;
-        let vis = this.traitVisibleStates.get(t);
+        let vis = this.traitVisibleGroups.get(t);
         if (!vis) {
           vis = [];
-          this.traitVisibleStates.set(t, vis);
+          this.traitVisibleGroups.set(t, vis);
         }
-        for (const s of e.states) if (!vis.includes(s)) vis.push(s);
+        for (const g of e.groups) if (!vis.some((v) => v.name === g.name && wordsOf([v]).join() === wordsOf([g]).join())) vis.push(g);
       }
     }
 
@@ -4349,41 +4361,112 @@ export class Analyzer {
         );
       }
     }
-    for (const a of states) {
-      for (const b of states) {
-        if (a === b) continue;
-        if (isNegationOf(b.name, a.name)) {
-          this.diagnostics.error(
-            'analysis.negated-state',
-            `\`${b.name}\` names the absence of \`${a.name}\`, not a condition of ${ownerDesc}. Name what it IS when not ${a.name} — feedable's answer was \`hungry\`/\`content\`. A state names what the thing IS, never the absence of another state.`,
-            b.span,
-          );
-        }
-      }
-    }
   }
 
   /**
-   * The declared set a state belongs to on an entity, with its
-   * forward-march policy (D4) — null when undeterminable.
+   * The groups one owner's `states` lines declare (ADR-423 change 13). One
+   * line needs no name; two or more each need one, and a trait's always does.
+   *
+   * @param lines the owner's `states` lines
+   * @param ownerDesc how a message names the owner
+   * @param alwaysNamed true for a trait
+   * @returns the groups, in order, those with a repeated name left out
    */
-  private stateSetOf(sym: EntitySymbol | null, state: string): StateSetInfo | null {
-    if (sym) {
-      const source = sym.stateSource.get(state);
-      if (source === 'own') {
-        return { states: sym.decl.states.map((s) => s.name), reversible: sym.ownReversible };
+  private collectStateGroups(lines: readonly StatesLine[], ownerDesc: string, alwaysNamed: boolean): IRStateGroup[] {
+    const groups: IRStateGroup[] = [];
+    for (const line of lines) {
+      const words = line.states.map((s) => s.name);
+      this.checkStateSet(line.states, ownerDesc);
+      if (line.name === null && (alwaysNamed || lines.length > 1)) {
+        this.diagnostics.error(
+          'analysis.states-unnamed',
+          `${alwaysNamed ? `A trait's \`states\` line always has a name` : `Each \`states\` line of ${ownerDesc} is a fact of its own, and with two or more each needs a name`}: \`<name> states${line.reversible ? ', reversible' : ''}: ${words.join(', ')}\`.`,
+          line.span,
+        );
       }
-      if (source) {
-        const states = this.traitStates.get(source);
-        return states ? { states, reversible: this.traitReversible.get(source) ?? false } : null;
+      if (line.name !== null) {
+        if (RESERVED_GROUP_NAMES.has(line.name.name)) this.reportGroupNameTaken(line.name, ownerDesc, 'a word of the platform');
+        if (groupNamed(groups, line.name.name)) {
+          this.diagnostics.error('analysis.state-group-collision', `${ownerDesc} already has \`${line.name.name} states\`. Give this line another name.`, line.name.span);
+          continue;
+        }
       }
-      return null;
+      groups.push({ name: line.name?.name ?? null, states: [...new Set(words)], reversible: line.reversible });
     }
-    // Trait scope (`it` with no concrete owner): the declaring trait's set.
-    for (const [t, states] of this.traitStates) {
-      if (states.includes(state)) return { states, reversible: this.traitReversible.get(t) ?? false };
+    return groups;
+  }
+
+  /** A group whose name already reads something else on its owner. */
+  private reportGroupNameTaken(name: { name: string; span: Span }, ownerDesc: string, what: string): void {
+    this.diagnostics.error('analysis.state-group-name', `\`${name.name}\` is already ${what} of ${ownerDesc}, so \`'s ${name.name}\` would not say which is meant. Give the \`states\` line another name.`, name.span);
+  }
+
+  /**
+   * The group a state word belongs to on one owner. Reports
+   * `analysis.undeclared-state` when no group has the word,
+   * `analysis.unknown-state-group` when the named group does not exist, and
+   * `analysis.ambiguous-state` when the bare word is in two groups.
+   *
+   * @param ownerDesc how a message names the owner
+   * @param groups the owner's groups
+   * @param named the group the author wrote, or null for the bare word
+   * @param state the state word
+   * @param span where it is written
+   * @returns the group, or undefined after an error
+   */
+  private resolveGroup(ownerDesc: string, groups: readonly IRStateGroup[], named: string | null, state: string, span: Span): IRStateGroup | undefined {
+    if (named !== null) {
+      const group = groupNamed(groups, named);
+      if (!group) {
+        const names = groups.flatMap((g) => (g.name === null ? [] : [g.name]));
+        this.diagnostics.error('analysis.unknown-state-group', `${ownerDesc} has no \`${named} states\` line${this.suggestText(named, names)}.`, span);
+        return undefined;
+      }
+      if (group.states.includes(state)) return group;
+      this.diagnostics.error('analysis.undeclared-state', `\`${state}\` is not a state of ${ownerDesc}'s ${named}${this.suggestText(state, group.states)}.`, span);
+      return undefined;
     }
-    return null;
+    const holding = groupsHolding(groups, state);
+    if (holding.length === 1) return holding[0];
+    if (holding.length === 0) {
+      this.diagnostics.error('analysis.undeclared-state', `\`${state}\` is not a declared state of ${ownerDesc}${this.suggestText(state, wordsOf(groups))}.`, span);
+      return undefined;
+    }
+    this.reportAmbiguousState(ownerDesc, holding, state, span);
+    return undefined;
+  }
+
+  /** A bare state word that two groups of one owner have. */
+  private reportAmbiguousState(ownerDesc: string, holding: readonly IRStateGroup[], state: string, span: Span): void {
+    const forms = holding.map((g) => `\`${ownerDesc}'s ${g.name ?? '<name>'}\``).join(' or ');
+    this.diagnostics.error('analysis.ambiguous-state', `\`${state}\` is a state in more than one group of ${ownerDesc}. Say which: ${forms}.`, span);
+  }
+
+  /**
+   * A name written as `<owner>'s <group>` or `its <group>`, in the places
+   * that take a name and not a value (`change …`, `… becomes`). A thing
+   * whose own name has an `'s` in it is that thing.
+   *
+   * @param ref the name as written
+   * @param scope the scope it stands in, whose fields are names and not groups
+   * @returns the owner and the group, or null when it is a plain name
+   */
+  private splitGroupRef(ref: NameRef, scope?: Scope): { owner: NameRef; group: string } | null {
+    if (ref.words.length < 2) return null;
+    const lower = ref.words.join(' ').toLowerCase();
+    if (this.entities.some((e) => e.nameLower === lower || e.aka.includes(lower))) return null;
+    const group = ref.words[ref.words.length - 1].toLowerCase();
+    const before = ref.words.slice(0, -1);
+    // `its gate`, where the trait has a field that holds a thing, is that thing.
+    if (scope?.fields?.has(ref.words[ref.words.length - 1])) return null;
+    if (before.length === 1 && before[0].toLowerCase() === 'its') return { owner: { ...ref, article: null, words: ['it'] }, group };
+    const possessive = /^(.*)'s$/.exec(before[before.length - 1]) ?? /^(.*s)'$/.exec(before[before.length - 1]);
+    if (!possessive) return null;
+    const owner = { ...ref, words: [...before.slice(0, -1), possessive[1]] };
+    // `the clerk's hat`, short for the clerk's felt hat, is that thing, unless the clerk has a group of the name.
+    const ownerSym = this.findEntitySilent(owner);
+    if (!(ownerSym && groupNamed(ownerSym.groups, group)) && this.findEntitySilent(ref)) return null;
+    return { owner, group };
   }
 
   /**
@@ -4394,21 +4477,21 @@ export class Analyzer {
    * `states` line: "add `, reversible`" read literally declares a state
    * named `reversible` (GH #709).
    *
-   * @param info the set the state belongs to, or null when undeterminable
+   * @param info the group the state belongs to
    * @param on the composer the set is on, when a trait body's `it` reached it
    * @returns whether the change was refused
    */
   private checkChangeLegality(
-    info: StateSetInfo | null,
+    info: IRStateGroup,
     state: string,
     span: Span,
     on?: { name: string; viaTrait: string | undefined },
   ): boolean {
-    if (!info || info.reversible || info.states.length === 0 || info.states[0] !== state) return false;
+    if (info.reversible || info.states.length === 0 || info.states[0] !== state) return false;
     const where = on ? ` on ${on.name}${on.viaTrait ? ` (it composes \`${on.viaTrait}\`)` : ''}` : '';
     this.diagnostics.error(
       'analysis.irreversible-state',
-      `\`${state}\` is the initial state of a forward-only set${where} — \`change\` cannot go back. Declare the set as \`states, reversible: ${info.states.join(', ')}\` to permit back-transitions.`,
+      `\`${state}\` is the initial state of a forward-only set${where} — \`change\` cannot go back. Declare the set as \`${info.name === null ? '' : `${info.name} `}states, reversible: ${info.states.join(', ')}\` to permit back-transitions.`,
       span,
     );
     return true;
@@ -4469,11 +4552,11 @@ export class Analyzer {
     if (!this.registerUnique('entity', nameWords.join(' ').toLowerCase(), decl.name.span, 'analysis.duplicate-entity')) {
       return;
     }
-    this.checkStateSet(decl.states, nameWords.join(' ').toLowerCase());
+    const groups = this.collectStateGroups(decl.stateGroups, nameWords.join(' ').toLowerCase(), false);
     // ADR-374 D8 (GH #537): `<thing> is dark` reads room darkness, so a
     // declared state named `dark` off a room could never be read.
     const isRoomDecl = isKindDecl(decl, 'room');
-    const darkState = isRoomDecl ? undefined : decl.states.find((st) => st.name === 'dark');
+    const darkState = isRoomDecl ? undefined : decl.stateGroups.flatMap((line) => line.states).find((st) => st.name === 'dark');
     if (darkState) {
       this.diagnostics.error(
         'analysis.dark-state-reserved',
@@ -4486,9 +4569,8 @@ export class Analyzer {
       nameLower: nameWords.join(' ').toLowerCase(),
       nameWords: nameWords.map((w) => w.toLowerCase()),
       aka: decl.aka.map((a) => a.toLowerCase()),
-      states: decl.states.map((s) => s.name),
-      stateSource: new Map(decl.states.map((s) => [s.name, 'own'])),
-      ownReversible: decl.statesReversible,
+      groups,
+      states: wordsOf(groups),
       decl,
     };
     this.entities.push(sym);
@@ -6099,10 +6181,12 @@ export class Analyzer {
           `\`to ${valueTail}\` on a \`${clause.action}\` head — only \`setting\` takes a value, and only in the thing's own block. To fire on a state, write \`while <thing> is ${valueTail}\`.`,
           clause.actionSpan,
         );
-      } else if (!ownerSym.states.includes(valueTail)) {
+      } else if (!(dialOf(ownerSym.groups)?.states ?? ownerSym.states).includes(valueTail)) {
+        // A `settable` thing is set by its one reversible group (ADR-423 change 13).
+        const settings = dialOf(ownerSym.groups)?.states ?? ownerSym.states;
         this.diagnostics.error(
           'analysis.setting-tail-unknown',
-          `\`to ${valueTail}\` — ${entityDisplayName(ownerSym)} has no state \`${valueTail}\`; its states are ${ownerSym.states.join(', ') || '(none)'}.`,
+          `\`to ${valueTail}\` — ${entityDisplayName(ownerSym)} has no state \`${valueTail}\` to be set to; its settings are ${settings.join(', ') || '(none)'}.`,
           clause.actionSpan,
         );
       }
@@ -6629,78 +6713,66 @@ export class Analyzer {
         };
       }
       case 'change': {
+        // `change the clerk's honesty to confessed` names the group (ADR-423 change 13).
+        const split = this.splitGroupRef(stmt.entity, scope);
+        const target = split?.owner ?? stmt.entity;
+        const named = split?.group ?? null;
+        const stmtWhen = this.resolveStmtWhen(stmt.stmtWhen, scope);
+        const changeOf = (entity: IRValue, group: IRStateGroup | undefined): IRStatement => {
+          const name = named ?? group?.name ?? null;
+          return { kind: 'change', entity, state: stmt.state, ...(name === null ? {} : { group: name }), stmtWhen, span: stmt.span };
+        };
         // `change the story to <state>` targets the story object (D2).
-        const targetWords = stmt.entity.words.map((w) => w.toLowerCase());
+        const targetWords = target.words.map((w) => w.toLowerCase());
         if (targetWords.length === 1 && targetWords[0] === 'story') {
-          if (!this.storyStates.includes(stmt.state)) {
-            this.diagnostics.error(
-              'analysis.undeclared-state',
-              `\`${stmt.state}\` is not a declared state of the story${this.suggestText(stmt.state, this.storyStates)}.`,
-              stmt.span,
-            );
-          } else {
-            this.checkChangeLegality(
-              { states: this.storyStates, reversible: this.ast.header?.statesReversible ?? false },
-              stmt.state,
-              stmt.span,
-            );
-          }
-          return { kind: 'change', entity: { kind: 'story' }, state: stmt.state, stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope), span: stmt.span };
+          const group = this.resolveGroup('the story', this.storyGroups, named, stmt.state, stmt.span);
+          if (group) this.checkChangeLegality(group, stmt.state, stmt.span);
+          return changeOf({ kind: 'story' }, group);
         }
-        const entity = this.resolveEntityValue(stmt.entity, scope);
+        const entity = this.resolveEntityValue(target, scope);
         const sym = entity.kind === 'entity' ? this.byId.get(entity.id) : entity.kind === 'it' ? scope.owner : null;
-        const validStates = sym ? sym.states : entity.kind === 'it' ? scope.ownStates : null;
-        const pairedTrait = CHANGE_STATE_PAIRINGS.get(stmt.state);
+        const pairedTrait = named === null ? CHANGE_STATE_PAIRINGS.get(stmt.state) : undefined;
         // The things this statement can reach: the named one, or every
         // composer of the trait whose body says `it`. `the match` and a slot
         // name no thing here; the runtime checks those.
         const reached = sym ? [sym] : entity.kind === 'it' && scope.traitName ? this.composersOf(scope.traitName) : [];
         const undeclaredOn = reached.filter((e) => !e.states.includes(stmt.state));
+        const visible = sym ? sym.groups : entity.kind === 'it' ? scope.ownGroups : null;
         const writesTrait =
-          pairedTrait !== undefined && (reached.length ? undeclaredOn.length > 0 : !validStates?.includes(stmt.state));
+          pairedTrait !== undefined && (reached.length ? undeclaredOn.length > 0 : !wordsOf(visible ?? []).includes(stmt.state));
         if (pairedTrait !== undefined && writesTrait) {
           // A platform state word a thing did not declare as a state writes
           // the paired trait, so that thing must carry it (GH #707).
           this.checkChangePairing(undeclaredOn, sym ? undefined : scope.traitName, stmt.state, pairedTrait, stmt.span);
-        } else if (!sym && reached.length) {
+          return changeOf(entity, undefined);
+        }
+        if (sym) {
+          const group = this.resolveGroup(sym.nameLower, sym.groups, named, stmt.state, stmt.span);
+          if (group) this.checkChangeLegality(group, stmt.state, stmt.span);
+          return changeOf(entity, group);
+        }
+        if (reached.length) {
           // A trait body's `it` is each composer in turn, so the statement
           // must hold on every one of them: the state declared there, and
-          // not the initial state of a forward-only set there (GH #709).
-          // The union of the composers' states would pass a composer that
-          // lacks the state, and the trait's own sets say nothing about a
-          // set a composer declares.
+          // not the initial state of a forward-only group there (GH #709).
           const viaTrait = scope.traitName;
-          const lacking = undeclaredOn[0];
-          if (lacking) {
-            this.diagnostics.error(
-              'analysis.undeclared-state',
-              `\`${stmt.state}\` is not a declared state of ${lacking.nameLower} (it composes \`${viaTrait}\`)${this.suggestText(stmt.state, lacking.states)}.`,
-              stmt.span,
-            );
-          } else {
-            for (const composer of reached) {
-              const refused = this.checkChangeLegality(this.stateSetOf(composer, stmt.state), stmt.state, stmt.span, {
-                name: composer.nameLower,
-                viaTrait,
-              });
-              if (refused) break;
-            }
+          for (const composer of reached) {
+            const group = this.resolveGroup(`${composer.nameLower} (it composes \`${viaTrait}\`)`, composer.groups, named, stmt.state, stmt.span);
+            if (!group || this.checkChangeLegality(group, stmt.state, stmt.span, { name: composer.nameLower, viaTrait })) break;
           }
-        } else if (validStates && !validStates.includes(stmt.state)) {
-          this.diagnostics.error(
-            'analysis.undeclared-state',
-            `\`${stmt.state}\` is not a declared state of ${sym?.nameLower ?? 'it'}${this.suggestText(stmt.state, validStates)}.`,
-            stmt.span,
-          );
-        } else if (validStates) {
-          this.checkChangeLegality(this.stateSetOf(sym ?? null, stmt.state), stmt.state, stmt.span);
+        } else if (visible) {
+          const group = this.resolveGroup('it', visible, named, stmt.state, stmt.span);
+          if (group) this.checkChangeLegality(group, stmt.state, stmt.span);
         } else if (entity.kind !== 'unresolved' && pairedTrait === undefined) {
           // `the match`, a slot, or an `it` nothing composes: which thing it
           // is is known only in play, where the loader refuses one that
           // lacks the state. What is provable here is that the word is a
           // state of something; a word nothing declares is a misspelling.
           const declared = this.declaredStateUnion();
-          if (!declared.includes(stmt.state)) {
+          const twice = named === null ? this.entities.find((e) => groupsHolding(e.groups, stmt.state).length > 1) : undefined;
+          if (twice) {
+            this.reportAmbiguousState(twice.nameLower, groupsHolding(twice.groups, stmt.state), stmt.state, stmt.span);
+          } else if (!declared.includes(stmt.state)) {
             this.diagnostics.error(
               'analysis.undeclared-state',
               `\`${stmt.state}\` is not a state any thing or trait in the story declares${this.suggestText(stmt.state, declared)}.`,
@@ -6708,7 +6780,7 @@ export class Analyzer {
             );
           }
         }
-        return { kind: 'change', entity, state: stmt.state, stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope), span: stmt.span };
+        return changeOf(entity, undefined);
       }
       case 'change-player': {
         // ADR-327 D9/D10: the role moves to a named character. Eligibility is
@@ -7027,34 +7099,22 @@ export class Analyzer {
       case 'hold-tongue':
         return { kind: 'hold-tongue', span: stmt.span };
       case 'select-on': {
-        let subject = this.resolveValue(stmt.subject, scope);
+        const onStory = stmt.subject.kind === 'ref' && stmt.subject.ref.words.join(' ').toLowerCase() === 'story';
+        let subject: IRValue = onStory ? { kind: 'story' } : this.resolveValue(stmt.subject, scope);
         // GH #370: `select on <entity>` / `select on it` selects on the
         // entity's declared state — the one thing an entity subject can
-        // yield an arm word from. Lowered to the `state` field read, so the
-        // arms validate against the declared states below and the runtime
-        // reads the state. `the player` is a role, not a state owner.
-        if ((subject.kind === 'entity' && subject.id !== 'player') || subject.kind === 'it') {
-          subject = { kind: 'field', base: subject, field: 'state' };
+        // yield an arm word from. With two or more groups the author says
+        // which (ADR-423 change 13). `the player` is a role, not a state owner.
+        if ((subject.kind === 'entity' && subject.id !== 'player') || subject.kind === 'it' || subject.kind === 'story') {
+          subject = this.onlyGroupOf(subject, scope, stmt.subject.span);
         }
-        const stateOwner = this.stateOwnerOf(subject, scope);
-        // Trait scope: `select on its state` validates against the visible
-        // state set (own + cross-trait, D8) with no concrete owner entity.
-        const traitStates =
-          !stateOwner && subject.kind === 'field' && subject.field === 'state' && subject.base.kind === 'it'
-            ? scope.ownStates
-            : null;
+        const states = this.statesOfValue(subject, scope);
         const fieldValues = this.fieldValueSet(subject, scope);
         for (const arm of stmt.arms) {
-          if (stateOwner && !stateOwner.states.includes(arm.value)) {
+          if (states && !states.words.includes(arm.value)) {
             this.diagnostics.error(
               'analysis.undeclared-state',
-              `\`${arm.value}\` is not a declared state of ${stateOwner.nameLower}${this.suggestText(arm.value, stateOwner.states)}.`,
-              arm.span,
-            );
-          } else if (traitStates && !traitStates.includes(arm.value)) {
-            this.diagnostics.error(
-              'analysis.undeclared-state',
-              `\`${arm.value}\` is not a declared state of \`it\` here${this.suggestText(arm.value, traitStates)}.`,
+              `\`${arm.value}\` is not a declared state of ${states.of}${this.suggestText(arm.value, states.words)}.`,
               arm.span,
             );
           } else if (fieldValues && !fieldValues.includes(arm.value)) {
@@ -7517,7 +7577,7 @@ export class Analyzer {
     if (subject.kind !== 'ref' || subject.ref.kind !== 'name') return false;
     if (nameIsIt(subject.ref)) {
       if (scope.owner) return scope.owner.states.includes(word);
-      return scope.ownStates?.includes(word) ?? false;
+      return wordsOf(scope.ownGroups ?? []).includes(word);
     }
     const lower = subject.ref.words.join(' ').toLowerCase();
     const exact = this.entities.filter((e) => e.nameLower === lower);
@@ -7525,12 +7585,85 @@ export class Analyzer {
     return owner?.states.includes(word) ?? false;
   }
 
-  private stateOwnerOf(subject: IRValue, scope: Scope): EntitySymbol | null {
-    if (subject.kind === 'field' && subject.field === 'state') {
-      if (subject.base.kind === 'it') return scope.owner;
-      if (subject.base.kind === 'entity') return this.byId.get(subject.base.id) ?? null;
-    }
+  /** What a name in messages calls the base of a state read. */
+  private describeBase(base: IRValue): string {
+    if (base.kind === 'story') return 'the story';
+    if (base.kind === 'entity') return this.byId.get(base.id)?.nameLower ?? base.id;
+    return '`it`';
+  }
+
+  /** The groups a base may be asked about: a thing's, the story's, or those visible on a trait's `it`. Null when nothing is known of it here. */
+  private groupsOfBase(base: IRValue, scope: Scope): readonly IRStateGroup[] | null {
+    if (base.kind === 'story') return this.storyGroups;
+    if (base.kind === 'entity') return this.byId.get(base.id)?.groups ?? null;
+    if (base.kind === 'it' && (scope.owner || scope.ownGroups)) return scope.owner?.groups ?? scope.ownGroups;
+    // A thing known only in play may be any of them.
+    if (base.kind === 'it' || base.kind === 'match' || base.kind === 'slot') return this.entities.flatMap((e) => e.groups);
     return null;
+  }
+
+  /** A thing read as its state, which it has in one group only; two or more are refused, and the author names one. */
+  private onlyGroupOf(base: IRValue, scope: Scope, span: Span): IRValue {
+    const known = base.kind === 'story' || base.kind === 'entity' || (base.kind === 'it' && (scope.owner !== null || scope.ownGroups !== null));
+    const groups = known ? (this.groupsOfBase(base, scope) ?? []) : [];
+    if (groups.length > 1) {
+      const owner = this.describeBase(base);
+      this.diagnostics.error(
+        'analysis.ambiguous-state',
+        `${owner} has more than one group of states. Say which: ${groups.map((g) => (base.kind === 'it' ? `\`its ${g.name ?? '<name>'}\`` : `\`${owner}'s ${g.name ?? '<name>'}\``)).join(' or ')}.`,
+        span,
+      );
+    }
+    return { kind: 'state', base, group: groups.length === 1 ? groups[0].name : null };
+  }
+
+  /** The words a state or machine value can be, and whose they are; null for any other value, or an owner nothing is known of. */
+  private statesOfValue(subject: IRValue, scope: Scope): { words: string[]; of: string } | null {
+    if (subject.kind === 'machine') {
+      return { words: this.machineStates.get(nameWithoutArticle(subject.name.split(' ')))?.states ?? [], of: `the machine \`${subject.name}\`` };
+    }
+    if (subject.kind !== 'state') return null;
+    const groups = this.groupsOfBase(subject.base, scope);
+    if (groups === null) return null;
+    // On a trait's `it`, things that carry it may each have a group of the name with words of their own.
+    const named = subject.group === null ? groups : groups.filter((g) => g.name === subject.group);
+    const owner = this.describeBase(subject.base);
+    return { words: wordsOf(named), of: subject.group === null ? owner : `${owner}'s ${subject.group}` };
+  }
+
+  /** `its <group>` in a trait: each thing that carries the trait needs the group, since the line is asked of every one. */
+  private checkCarriersHave(group: string, scope: Scope, span: Span): void {
+    if (scope.owner || !scope.traitName) return;
+    const lacking = this.composersOf(scope.traitName).find((e) => !groupNamed(e.groups, group));
+    if (!lacking) return;
+    this.diagnostics.error(
+      'analysis.unknown-state-group',
+      `${lacking.nameLower} composes \`${scope.traitName}\` and has no \`${group} states\` line, so \`its ${group}\` would be nothing there.`,
+      span,
+    );
+  }
+
+  /** The named group a bare state word belongs to on the thing asked about, or null when there is none, or not one only. */
+  private groupOfWord(subject: IRValue, word: string, scope: Scope): string | null {
+    if (subject.kind !== 'entity' && subject.kind !== 'it') return null;
+    const holding = groupsHolding(this.groupsOfBase(subject, scope) ?? [], word);
+    return holding.length === 1 ? holding[0].name : null;
+  }
+
+  /** The story in a state, by the bare word: the group that has it, or an error when two do. */
+  private storyStateOf(state: string, span: Span): IRCondition {
+    const group = this.resolveGroup('the story', this.storyGroups, null, state, span)?.name ?? null;
+    return { kind: 'story-state', state, ...(group === null ? {} : { group }) };
+  }
+
+  /** The machine a value names, when no thing has the name (ADR-423 change 16). */
+  private machineOf(expr: ValueExpr): IRValue | null {
+    const words = expr.kind === 'ref' && expr.ref.kind === 'name' ? expr.ref.words : expr.kind === 'bare' ? expr.words : null;
+    if (words === null || words.length === 0) return null;
+    const name = nameWithoutArticle(words);
+    const machine = this.machineStates.get(name);
+    if (!machine || this.entities.some((e) => e.nameLower === name || e.aka.includes(name))) return null;
+    return { kind: 'machine', name: machine.name };
   }
 
   // ------------------------------------------------------------- values
@@ -7550,7 +7683,13 @@ export class Analyzer {
         // counter when the field names one; otherwise it is a trait field.
         // ADR-325 D3d: `<owner>'s <timer>` reads the timer's state word.
         const field = expr.field.join(' ');
+        // ADR-423 change 13: `the story's tone`, `the clerk's honesty`, `its spring`.
+        if (expr.base.kind === 'ref' && expr.base.ref.words.join(' ').toLowerCase() === 'story' && groupNamed(this.storyGroups, field.toLowerCase())) {
+          return { kind: 'state', base: { kind: 'story' }, group: field.toLowerCase() };
+        }
         const base = this.possessiveBase(expr, scope);
+        if (field === 'state') return this.onlyGroupOf(base, scope, expr.span);
+        if (groupNamed(this.groupsOfBase(base, scope) ?? [], field.toLowerCase())) return { kind: 'state', base, group: field.toLowerCase() };
         const ownerId = base.kind === 'entity' ? base.id : base.kind === 'it' ? scope.owner?.id ?? null : null;
         if (this.ownsCounter(base, ownerId, field)) {
           return { kind: 'counter', name: field, owner: base };
@@ -7567,9 +7706,11 @@ export class Analyzer {
         // ADR-325 D3d: a bare timer name, owner-first then story.
         const timer = this.timerRefOf(expr, scope);
         if (timer !== null) return { kind: 'timer', name: timer.name, owner: timer.owner };
-        return this.resolveRefValue(expr.ref, scope);
+        return this.machineOf(expr) ?? this.resolveRefValue(expr.ref, scope);
       }
       case 'bare': {
+        const machine = this.machineOf(expr);
+        if (machine !== null) return machine;
         const scoped = this.resolveScopedWords(expr.words, scope, expr.span);
         return scoped ?? { kind: 'symbol', name: expr.words.join(' ') };
       }
@@ -8212,7 +8353,7 @@ export class Analyzer {
       case 'becomes': {
         const anchor = this.resolveStepAnchor({ timing: 'becomes', owner: t.owner, state: t.state, span: t.span });
         if (!anchor) return null;
-        return { kind: 'becomes', owner: anchor.owner, state: anchor.state };
+        return { kind: 'becomes', owner: anchor.owner, state: anchor.state, ...(anchor.group === undefined ? {} : { group: anchor.group }) };
       }
     }
   }
@@ -8573,9 +8714,7 @@ export class Analyzer {
           return { kind: 'condition', name: cond.name };
         }
         // A story state reads as a phase test (`while after-hours`, D2).
-        if (this.storyStates.includes(cond.name)) {
-          return { kind: 'story-state', state: cond.name };
-        }
+        if (this.storyStates.includes(cond.name)) return this.storyStateOf(cond.name, cond.span);
         this.diagnostics.error(
           'analysis.unknown-condition',
           `\`${cond.name}\` is not a declared condition or story state${this.suggestText(cond.name, [...this.conditionNames, ...this.storyStates])}.`,
@@ -8697,9 +8836,18 @@ export class Analyzer {
           return cond.predicate.negated ? { kind: 'not', operand: node } : node;
         }
         const subject = this.resolveValue(cond.subject, scope);
+        if (cond.plural) this.checkPluralWord(cond.plural, subject, cond.predicate);
         switch (cond.predicate.kind) {
           case 'is': {
             const object = this.resolveIsObject(cond.predicate.value, subject, scope, cond.predicate.span);
+            // The bare word of a named group is that group, so that two ways of
+            // writing one test are one test.
+            const group = object.kind === 'symbol' ? this.groupOfWord(subject, object.name, scope) : null;
+            if (group !== null) return { kind: 'predicate', pred: 'is', negated: cond.predicate.negated, subject: { kind: 'state', base: subject, group }, object };
+            if (subject.kind === 'state' && subject.base.kind === 'story' && object.kind === 'symbol') {
+              const node: IRCondition = { kind: 'story-state', state: object.name, ...(subject.group === null ? {} : { group: subject.group }) };
+              return cond.predicate.negated ? { kind: 'not', operand: node } : node;
+            }
             return { kind: 'predicate', pred: 'is', negated: cond.predicate.negated, subject, object };
           }
           case 'compare': {
@@ -8724,13 +8872,11 @@ export class Analyzer {
               object: { kind: 'symbol', name: cond.predicate.classifier.join(' ') },
             };
           case 'is-in':
-            return {
-              kind: 'predicate',
-              pred: 'is-in',
-              negated: cond.predicate.negated,
-              subject,
-              object: this.resolvePlace(cond.predicate.place, scope, 'membership'),
-            };
+          case 'is-on': {
+            const object = this.resolvePlace(cond.predicate.place, scope, 'membership');
+            this.checkPlaceWord(cond.predicate.kind === 'is-in' ? 'in' : 'on', object, cond.predicate.span);
+            return { kind: 'predicate', pred: cond.predicate.kind, negated: cond.predicate.negated, subject, object };
+          }
           case 'timer-has': {
             // ADR-325 D3d: `has started` / `has expired` read a timer's lifecycle.
             if (subject.kind !== 'timer') {
@@ -9045,7 +9191,7 @@ export class Analyzer {
    */
   private resolveStoryPredicate(predicate: Predicate): IRCondition | null {
     const read = (state: string, negated: boolean): IRCondition => {
-      const node: IRCondition = { kind: 'story-state', state };
+      const node = this.storyStateOf(state, predicate.span);
       return negated ? { kind: 'not', operand: node } : node;
     };
     if (predicate.kind === 'recency') {
@@ -9080,6 +9226,49 @@ export class Analyzer {
   }
 
   /**
+   * `are` and `do` are for a plural thing (ADR-423 change 11). A subject
+   * known only in play may be plural, so it passes.
+   */
+  private checkPluralWord(plural: { word: 'are' | 'do'; span: Span }, subject: IRValue, predicate: Predicate): void {
+    const base = subject.kind === 'state' ? null : subject;
+    const sym = base?.kind === 'entity' ? this.byId.get(base.id) : undefined;
+    const singular = sym ? !hasAdjectiveDecl(sym.decl, 'plural') : subject.kind === 'state' || subject.kind === 'machine' || subject.kind === 'player' || subject.kind === 'story';
+    if (!singular) return;
+    const instead = plural.word === 'are' ? 'is' : 'does';
+    this.diagnostics.error(
+      'analysis.plural-word',
+      `\`${plural.word}\` is for a thing marked \`plural\`${sym ? `, and ${sym.nameLower} is not` : ''}. Write \`${instead}\`.`,
+      plural.span.line === predicate.span.line ? plural.span : predicate.span,
+    );
+  }
+
+  /**
+   * A thing is asked about with the word it was placed with (ADR-423 change
+   * 39): `on` for a surface, `in` for a room, a region or a container, and
+   * a vehicle's own word. A place known only in play takes either.
+   */
+  private checkPlaceWord(word: 'in' | 'on', place: IRValue, span: Span): void {
+    const sym = place.kind === 'entity' ? this.byId.get(place.id) : undefined;
+    if (!sym) return;
+    const is = (kind: string) => isKindDecl(sym.decl, kind) || hasAdjectiveDecl(sym.decl, kind);
+    const carriesLine = sym.decl.vehicleLines.find((line) => line.key === 'carries');
+    const carries = carriesLine?.key === 'carries' ? carriesLine.value : undefined;
+    const surface = carries === 'on' || is('supporter');
+    const inside = carries === 'in' || is('room') || is('region') || is('container');
+    // A thing that is neither keeps `is in`, which asks who or what holds something.
+    if (word === 'on' ? surface : inside || !surface) return;
+    const name = sym.nameLower;
+    const other = word === 'in' ? 'on' : 'in';
+    this.diagnostics.error(
+      'analysis.place-word',
+      word === 'in'
+        ? `Things are put on ${name}, not in it. Write \`is ${other} ${name}\`.`
+        : `${name} is not a surface. Write \`is ${other} ${name}\`.`,
+      span,
+    );
+  }
+
+  /**
    * The object of `is` may be a state of the subject entity, a trait
    * adjective, a literal, or an entity. A bare word that is none of these
    * is the unknown-value gate (with nearest-valid suggestions).
@@ -9107,6 +9296,15 @@ export class Analyzer {
           `\`${word}\` is not a turn of the timer \`${subject.name}\`${this.suggestText(word, turns)}.`,
           span,
         );
+        return { kind: 'symbol', name: word };
+      }
+      // ADR-423 changes 13 and 16: a named group, or a machine, reads only its own states.
+      const states = this.statesOfValue(subject, scope);
+      if (states !== null) {
+        if (subject.kind === 'state' && subject.base.kind === 'it' && subject.group !== null) this.checkCarriersHave(subject.group, scope, span);
+        if (!states.words.includes(word)) {
+          this.diagnostics.error('analysis.undeclared-state', `\`${word}\` is not a state of ${states.of}${this.suggestText(word, states.words)}.`, span);
+        }
         return { kind: 'symbol', name: word };
       }
       // Trait-field subjects validate against the field's own value set
@@ -9149,8 +9347,20 @@ export class Analyzer {
       const validStates =
         subject.kind === 'match'
           ? this.declaredStateUnion()
-          : subjectEntity?.states ?? (subject.kind === 'it' ? scope.ownStates ?? this.declaredStateUnion() : []);
-      if (validStates.includes(word)) return { kind: 'symbol', name: word };
+          : subjectEntity?.states ?? (subject.kind === 'it' ? (scope.ownGroups ? wordsOf(scope.ownGroups) : this.declaredStateUnion()) : []);
+      if (validStates.includes(word)) {
+        // ADR-423 change 13: the bare word works where one group has it. In a
+        // trait, that is asked of each thing that carries the trait.
+        // A thing known only in play may be any thing, so none may have it twice.
+        const asked = subjectEntity ? [subjectEntity] : subject.kind === 'it' && scope.traitName ? this.composersOf(scope.traitName) : this.entities;
+        for (const owner of asked) {
+          const holding = groupsHolding(owner.groups, word);
+          if (holding.length < 2) continue;
+          this.reportAmbiguousState(owner.nameLower, holding, word, span);
+          break;
+        }
+        return { kind: 'symbol', name: word };
+      }
       // ADR-421 D4/D6: whether a person's line is held, and whether the
       // player has just asked for it.
       if (HELD_LINE_WORDS.has(word)) {
@@ -9220,7 +9430,7 @@ export class Analyzer {
   private declaredStateUnion(): string[] {
     const union = new Set<string>();
     for (const entity of this.entities) for (const state of entity.states) union.add(state);
-    for (const states of this.traitStates.values()) for (const state of states) union.add(state);
+    for (const groups of this.traitGroups.values()) for (const state of wordsOf(groups)) union.add(state);
     return [...union];
   }
 

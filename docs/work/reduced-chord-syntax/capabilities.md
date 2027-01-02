@@ -299,12 +299,12 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | C8 | Each reason is a clause of its own | 1 | Phase 5 | card `fshpour2` of `fish-market`: `There is no rain in the jar.` |
 | C9 | What a story's own action needs, and what it says by default | 1 | Phase 6 | card `fshmend3` of `fish-market`: `You can't quite reach the far net.` |
 | C10 | A trait may answer for the person who acts | 1 | Phase 7 | card `fshrope1` of `fish-market`: `Not with the cask in your arms.` |
-| C11 | A plural thing takes `are` | 1 | Phase 8 | to be written |
-| C12 | `not` stands where English puts it | 1 | Phase 8 | to be written |
-| C13 | Each `states` line is a fact of its own | 1 | Phase 8 | to be written |
-| C14 | What a state is called is the author's choice | 1 | Phase 8 | to be written |
+| C11 | A plural thing takes `are` | 1 | Phase 8 | card `cntldgr1` of `counting-house`: `You count forty-one ledgers.` |
+| C12 | `not` stands where English puts it | 1 | Phase 8 | card `cntbrkt1` of `counting-house`: `The clerk has never looked at it.` |
+| C13 | Each `states` line is a fact of its own | 1 | Phase 8 | card `cntclrk3` of `counting-house`: `The clerk is full, and has nothing left to hide.` |
+| C14 | What a state is called is the author's choice | 1 | Phase 8 | card `cntclrk1` of `counting-house`: `Not on an empty stomach` |
 | C15 | A stage of a timer says how long it lasts | 1 | Phase 9 | to be written |
-| C16 | A machine can be asked its state | 1 | Phase 8 | to be written |
+| C16 | A machine can be asked its state | 1 | Phase 8 | card `cntlook1` of `counting-house`: `The presses are running.` |
 | C17 | A text names a value where it stands | 1 | Phase 9 | to be written |
 | C18 | A thing's own words may depend on its situation | 1 | Phase 9 | to be written |
 | C19 | A vehicle placed by the state of things | 1 | Phase 10 | to be written |
@@ -327,7 +327,7 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | C36 | No profile, no `protects`, no `honor` | 1 | Phase 13 | to be written |
 | C37 | A burden from before the story | 1 | Phase 13 | to be written |
 | C38 | No block has an `end` line | 1 | Phase 3 | card `tllbell2` of `tollhouse`: `The bell rings once.`, after `touch bell`. |
-| C39 | A thing is asked about where it was put | 1 | Phase 8 | to be written |
+| C39 | A thing is asked about where it was put | 1 | Phase 8 | card `cntlntn1` of `counting-house`: `It hangs over the desk.` |
 
 ## The three forms of ADR-423 D12
 
@@ -396,8 +396,8 @@ Seventeen were settled by a ruling. Fifteen of them are built by this plan. The 
 | G51 | What sort of thing was given, shown or put in. | 2 | waits for David's ruling | to be written |
 | G52 | Whether the two things named are one and the same. | 2 | waits for David's ruling | to be written |
 | G53 | A refusal that also changes something. | 2 | waits for David's ruling | to be written |
-| G54 | Several lines under one situation, and a choice on the story's own state. | 1 | Phases 5 and 8 | to be written |
-| G55 | Asking a machine its state. | 1 | Phase 8 | to be written |
+| G54 | Several lines under one situation, and a choice on the story's own state. | 1 | Phases 5 and 8 | card `cntbell2` of `counting-house`: `Three buyers look round.` |
+| G55 | Asking a machine its state. | 1 | Phase 8 | card `cntlook1` of `counting-house`: `The presses are running.` |
 | G56 | A wait of sixty turns. | 1 | Phase 9 | to be written |
 | G57 | Whether a thing is offstage. | 2 | waits for David's ruling | to be written |
 | G58 | Handling anything at all. | 2 | waits for David's ruling | to be written |

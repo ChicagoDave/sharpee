@@ -163,10 +163,10 @@ define action broadcasting
     win beaches-kept when order-right
 
 define condition beachfront-place: it is a beachfront
-define condition conch-first: the conch recording is in the first peg
-define condition call-last: the call card is in the last peg
-define condition granny-second: the veranda tape is in the second peg
-define condition order-right: conch-first and granny-second and the folder is in the third peg and call-last
+define condition conch-first: the conch recording is on the first peg
+define condition call-last: the call card is on the last peg
+define condition granny-second: the veranda tape is on the second peg
+define condition order-right: conch-first and granny-second and the folder is on the third peg and call-last
 
 extend action examining
   grammar
@@ -244,6 +244,6 @@ define phrases en-US
 
 define condition case-unproved: the family book is closed-mouthed or the log sheet is unread
 define condition papers-missing: not the Breadfruit Beach paper is in the folder
-define condition peg-still-bare: it is a programme and not it is in the first peg and not it is in the second peg and not it is in the third peg and not it is in the last peg
+define condition peg-still-bare: it is a programme and not it is on the first peg and not it is on the second peg and not it is on the third peg and not it is on the last peg
 
 define trait programme

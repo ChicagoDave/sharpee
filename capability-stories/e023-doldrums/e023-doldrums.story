@@ -450,7 +450,7 @@ define trait hollow-cask
 ## A cask is counted the first time it is struck and never again.
 
 define trait water-cask
-  states: plain, chalked
+  water-cask states: plain, chalked
 
   on the player attacking, sounding while not the player has the mallet
     refuse knuckles
@@ -518,7 +518,7 @@ create a bell cask
   A water cask with a bell burned into the head.
 
 define trait signable
-  states: doubtful, signed
+  signable states: doubtful, signed
 
   on Mr Dace signing
     change it to signed
@@ -664,7 +664,7 @@ define action knocking
       phrase nobody-answers
 
 define trait door-of-the-captain
-  states, reversible: quiet, knocked-upon
+  door-of-the-captain states, reversible: quiet, knocked-upon
 
   on the player knocking
     change it to knocked-upon when Captain Isaksen is in the Captain's Cabin
@@ -1020,7 +1020,7 @@ define action rigging
       phrase nothing-to-rig
 
 define trait riggable
-  states: salty, spread, rinsed
+  riggable states: salty, spread, rinsed
 
   on the player rigging while the player is not in the Waist
     refuse rig-in-the-waist
@@ -1078,7 +1078,7 @@ define action tipping-out
       phrase nothing-to-tip-out
 
 define trait tippable
-  states, reversible: dry, brackish
+  tippable states, reversible: dry, brackish
 
   on the player tipping-out while it is not brackish
     refuse breaker-is-dry

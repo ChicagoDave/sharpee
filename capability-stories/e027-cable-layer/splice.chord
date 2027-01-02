@@ -190,7 +190,7 @@ define timer holding
     Nine. "Now or not at all," somebody calls down the hatch.
 
 define trait jointed
-  states, reversible: raw-ended, stripped, twisted, sealed, bound
+  jointed states, reversible: raw-ended, stripped, twisted, sealed, bound
 
   on the player stripping while it is stripped
     refuse step-done

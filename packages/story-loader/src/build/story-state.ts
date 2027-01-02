@@ -17,7 +17,7 @@
  * - ADR-260 D2, D5; ADR-261 D7 — ranks lower onto the world's seam, name-agnostic.
  */
 import type { WorldModel } from '@sharpee/world-model';
-import { CHORD_STORY_STATE_KEY, counterKey } from '../state-keys.js';
+import { counterKey, machineKey, stateGroupKey } from '../state-keys.js';
 import type { BuildContext } from './context.js';
 
 /**
@@ -26,9 +26,14 @@ import type { BuildContext } from './context.js';
  * @param world the world being built
  */
 export function seedStoryState(story: BuildContext, world: WorldModel): void {
-  // The story object starts in its first declared phase (ratchet D2).
-  if (story.ir.story.states.length > 0) {
-    world.setStateValue(CHORD_STORY_STATE_KEY, story.ir.story.states[0]);
+  // The story object starts in the first state of each group (ratchet D2).
+  for (const group of story.ir.story.stateGroups) {
+    world.setStateValue(stateGroupKey('story', group.name), group.states[0]);
+  }
+  // A machine is in its first state from the start, so a condition asked
+  // before the first turn has an answer (ADR-423 change 16).
+  for (const machine of story.ir.machines) {
+    world.setStateValue(machineKey(machine.name), machine.initialState);
   }
 
   // ADR-264 D1/D5: seed each story-global counter's initial value into world

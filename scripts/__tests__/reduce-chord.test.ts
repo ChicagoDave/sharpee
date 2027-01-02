@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteRequirements, withoutPositions } from '../reduce-chord.mjs';
+import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteRequirements, rewriteSurfacesAt, rewriteTraitStates, withoutPositions } from '../reduce-chord.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
@@ -215,6 +215,37 @@ describe('the rewrite for default responses', () => {
   it('reports a line written in a one-line string inside a test', () => {
     const source = "const line = '  otherwise refuse no-toll\\n';";
     expect(REWRITES['default-responses'].inline!(source)).toEqual({ text: source, changed: 0, left: [{ line: 1, text: source }] });
+  });
+});
+
+describe('the rewrite for a trait\'s states', () => {
+  it('gives the line the trait\'s own name, and leaves a thing\'s line alone', () => {
+    const text = 'define trait wound-up\n  states, reversible: slack, tight\n\ncreate a toy\n  a thing, singular, wound-up\n  states: whole, dented\n';
+    expect(rewriteTraitStates(text)).toEqual({ text: text.replace('  states, reversible', '  wound-up states, reversible'), changed: 1, left: [] });
+  });
+
+  it('leaves a second line of one trait to a person, and changes nothing the second time', () => {
+    const two = rewriteTraitStates('define trait toy\n  states: slack, tight\n  states: whole, dented\n');
+    expect(two).toMatchObject({ changed: 1, left: [{ line: 3, text: 'states: whole, dented' }] });
+    const once = rewriteTraitStates('define trait toy\n  states: slack, tight\n').text;
+    expect(rewriteTraitStates(once)).toEqual({ text: once, changed: 0, left: [] });
+  });
+
+  it('reports a trait written in a one-line string inside a test', () => {
+    const source = "const line = 'define trait toy\\n  states: slack, tight\\n';";
+    expect(REWRITES['trait-states'].inline!(source)).toEqual({ text: source, changed: 0, left: [{ line: 1, text: source }] });
+  });
+});
+
+describe('the rewrite for surfaces', () => {
+  it('changes the word before each name the compiler points at, and no other', () => {
+    const text = 'phrase a when the lamp is in the shelf and the coin is not in shelf and the cup is in the box';
+    const at = [{ line: 1, column: text.indexOf('shelf') + 1 }, { line: 1, column: text.lastIndexOf('shelf') + 1 }];
+    expect(rewriteSurfacesAt(text, at)).toEqual({ text: 'phrase a when the lamp is on the shelf and the coin is not on shelf and the cup is in the box', changed: 2, left: [] });
+  });
+
+  it('leaves a place it cannot find the word before to a person', () => {
+    expect(rewriteSurfacesAt('the shelf', [{ line: 1, column: 5 }])).toEqual({ text: 'the shelf', changed: 0, left: [{ line: 1, text: 'the shelf' }] });
   });
 });
 

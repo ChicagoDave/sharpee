@@ -74,3 +74,11 @@ Found by running the script on the committed files and comparing the result with
 **A planted mistake that stopped being one.** `branch-stories/upps/seeded/room-04/TEST-004-M.story` had `switching on` written as two words. It now has the underscore, which is the mistake today.
 
 **Fixtures**: `traits-basic.story` in `packages/chord/tests/fixtures/` has `on taking while holding the flimsy basket` in place of a role head. `no-vocabulary.story` in branch-tester and `derived-no-vocabulary.story` in devkit write `entering room`.
+
+## Phase 8: conditions and states
+
+**The name of a trait's `states` line.** The script gives each trait's line the trait's own name. In David's stories that is `feedable`, in `familyzoo`, `familyzoo-v13` to `v16`, `friendly-zoo` and Fernhill (David, 2027-01-02: "a"). Their conditions use the bare word, so nothing else changed.
+
+| File | What is written now |
+|---|---|
+| `typesetter.story` of `test-stories/typesetter/`, and its four seeded copies | the roller's own line is `motion states: idle, turning`, since its trait `inked` has states |

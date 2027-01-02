@@ -68,7 +68,7 @@ create a heart
     change the great scale to hushed when heart-keeps-quiet
     lose heart-eaten when the heart's burden is more than 0 and not heart-keeps-quiet
 
-define condition heart-keeps-quiet: the heart's burden is more than 0 and the scarab is in the great scale
+define condition heart-keeps-quiet: the heart's burden is more than 0 and the scarab is on the great scale
 
 define phrases en-US
   far-sharpening:

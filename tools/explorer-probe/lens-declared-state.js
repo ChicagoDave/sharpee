@@ -112,7 +112,7 @@
 const path = require('node:path');
 
 const REPO = path.resolve(__dirname, '..', '..');
-const { loadStoryIR } = require('./dimensions.js');
+const { loadStoryIR, stateGroupsOf } = require('./dimensions.js');
 const { collectStateWriters, collectStateReaders } = require(path.join(REPO, 'packages/world-index/dist/index.js'));
 
 /**
@@ -247,7 +247,7 @@ function byTargetAndValue(rows) {
     if (!values) { values = new Map(); out.set(r.target, values); }
     let sources = values.get(r.state);
     if (!sources) { sources = []; values.set(r.state, sources); }
-    sources.push({ owner: ownerLabel(r.owner), line: r.line });
+    sources.push({ owner: ownerLabel(r.owner), line: r.line, ...(r.group === undefined ? {} : { group: r.group }) });
   }
   return out;
 }
@@ -274,15 +274,16 @@ function classify(ir) {
   // story's own state when it declares any.
   const declared = [];
   for (const e of ir.entities || []) {
-    if (Array.isArray(e.states) && e.states.length >= 2) declared.push({ entity: e.id, name: e.name, states: e.states });
+    for (const g of stateGroupsOf(e)) if (g.states.length >= 2) declared.push({ entity: e.id, name: g.name === null ? e.name : `${e.name}'s ${g.name}`, states: g.states, group: g.name });
   }
-  const storyStates = (ir.story && ir.story.states) || [];
-  if (storyStates.length >= 2) declared.push({ entity: STORY, name: 'the story', states: storyStates });
+  for (const g of stateGroupsOf(ir.story)) if (g.states.length >= 2) declared.push({ entity: STORY, name: g.name === null ? 'the story' : `the story's ${g.name}`, states: g.states, group: g.name });
   const findings = [];
   const dimensions = [];
   for (const d of declared) {
-    const w = written.get(d.entity) || new Map();
-    const r = read.get(d.entity) || new Map();
+    // A row that names no group is the group that has its word.
+    const own = (rows) => new Map([...(rows.get(d.entity) || new Map())].map(([state, from]) => [state, from.filter((s) => s.group === undefined || s.group === d.group)]).filter(([state, from]) => d.states.includes(state) && from.length > 0).map(([state, from]) => [state, from.map(({ owner, line }) => ({ owner, line }))]));
+    const w = own(written);
+    const r = own(read);
     dimensions.push({ entity: d.entity, name: d.name, declared: d.states, initial: d.states[0], written: toObject(w), read: toObject(r) });
 
     for (const value of d.states.slice(1)) {

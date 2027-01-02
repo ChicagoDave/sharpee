@@ -30,6 +30,10 @@
  *   emitted <message-id>                                   → emitted
  *   [the] <name> is gone / is not gone                     → gone
  *   [the] <name> is <state> / [the] <name> is not <state>  → declared-state
+ *   [the] <owner>'s <group> is [not] <state>               → declared-state, with `group`
+ *     (`are` is read as `is` in both, for a plural thing)
+ *   machine <name> is [not] <state>                        → declared-state; the word
+ *     `machine` says it is the machine, where a thing has the name too
  *   anything else                                          → unrecognized
  *
  * An entity head in the dotted forms is any text up to the LAST dot before
@@ -59,7 +63,7 @@
  * as this file — for the assertion core to read an `emitted` claim with
  * (GH #714). It is the one relative import here.
  *
- * Public interface: parsePin(), ParsedPin, CharacterWordRead, PinClauseHead, PinOperator,
+ * Public interface: parsePin(), ParsedPin, CharacterWordRead, StatePinRead, PinClauseHead, PinOperator,
  * PinShape; translateEventId() (re-exported).
  * Owner context: @sharpee/story-loader — the loader owns the state this
  * grammar addresses, so it owns the grammar.
@@ -87,6 +91,18 @@ export type CharacterWordRead =
   /** `asked`, which holds only while a character's line is being chosen. */
   | { kind: 'only-while-choosing' };
 
+/**
+ * What the story answers when a pin asks which state an owner is in: the
+ * state of the group the pin means, or why no one group is meant (ADR-423
+ * change 13).
+ */
+export type StatePinRead =
+  | { kind: 'state'; actual: string }
+  /** The bare word is a state in more than one group; the pin has to name one. */
+  | { kind: 'ambiguous'; groups: string[] }
+  /** The owner has no group of that name, or several groups and the word is in none. */
+  | { kind: 'no-state' };
+
 /** The equality operators the dotted forms take. */
 export type PinOperator = '=' | '!=';
 
@@ -103,12 +119,18 @@ export type ParsedPin =
   | { kind: 'property'; entity: string; property: string; operator: PinOperator; value: string }
   /** `<entity>.<collection> contains <item>` — inventory or contents. */
   | { kind: 'contains'; entity: string; collection: string; operator: 'contains' | 'not-contains'; item: string }
-  /** `[the] <name> is [not] <state>` — a Chord entity's declared state, or `the story is <state>`. */
-  | { kind: 'declared-state'; name: string; negated: boolean; state: string }
+  /**
+   * `[the] <name> is [not] <state>` — a Chord entity's declared state, a
+   * machine's, or `the story is <state>`. `group` is there when the name
+   * reads as `<owner>'s <group>` (ADR-423 change 13). A thing may have such
+   * a name itself (`Walter's hat`), and only the story can say, so `name` is
+   * always the whole text: a consumer tries it first, then `group`.
+   */
+  | { kind: 'declared-state'; name: string; negated: boolean; state: string; group?: { owner: string; name: string } }
   /** `emitted <message-id>` — the turn emitted this phrase, refusal or event (ADR-356 D3). Read, not written. */
   | { kind: 'emitted'; messageId: string }
-  /** `[the] <name> is [not] gone` — a Chord `remove` has taken the entity out of play (ADR-356 D3). Read, not written. */
-  | { kind: 'gone'; name: string; negated: boolean }
+  /** `[the] <name> is [not] gone` — a Chord `remove` has taken the entity out of play (ADR-356 D3). Read, not written. `group` as in `declared-state`: a group may have a state called `gone`. */
+  | { kind: 'gone'; name: string; negated: boolean; group?: { owner: string; name: string } }
   /**
    * `[the] <owner> [trait <trait>] <head> [#<n>] occurrence = <k>` — a clause's
    * firing counter (ordinals). A floor form since 2026-10-11; the head
@@ -150,7 +172,25 @@ const EMITTED = /^emitted\s+(\S+)$/;
 const GONE = /^(?:the\s+)?(.+?)\s+is\s+(not\s+)?gone$/;
 const DOTTED_EQUALITY = /^(.+)\.([\w-]+)\s*(=|!=)\s*(.+)$/;
 const DOTTED_CONTAINS = /^(.+)\.([\w-]+)\s+(contains|not-contains)\s+(.+)$/;
-const DECLARED_STATE = /^(?:the\s+)?(.+?)\s+is\s+(not\s+)?(\S+)$/;
+const DECLARED_STATE = /^(?:the\s+)?(.+?)\s+(?:is|are)\s+(not\s+)?(\S+)$/;
+const GROUP_OF = /^(?:the\s+)?(.+?)(?:'s|(?<=s)')\s+([\w-]+)$/;
+
+/**
+ * A machine's name as a pin or a story may write it: with or without its
+ * article, and with or without the word `machine` in front.
+ *
+ * @param name the name as written
+ * @returns the name to compare, in lower case
+ */
+export function machineNameOf(name: string): string {
+  return name.toLowerCase().replace(/^machine\s+/, '').replace(/^(?:the|a|an|some)\s+/, '');
+}
+
+/** The owner and the group a name reads as, `<owner>'s <group>`; empty for any other name. */
+function groupIn(name: string): { group?: { owner: string; name: string } } {
+  const of = name.match(GROUP_OF);
+  return of ? { group: { owner: of[1], name: of[2].toLowerCase() } } : {};
+}
 
 /**
  * Parse one pin expression.
@@ -228,7 +268,7 @@ export function parsePin(expression: string): ParsedPin {
   // declared state spelled "gone".
   const gone = expression.match(GONE);
   if (gone) {
-    return { kind: 'gone', name: gone[1].trim(), negated: gone[2] !== undefined };
+    return { kind: 'gone', name: gone[1].trim(), negated: gone[2] !== undefined, ...groupIn(gone[1].trim()) };
   }
 
   // Tried after the dotted forms so those keep their exact behaviour; the
@@ -236,7 +276,13 @@ export function parsePin(expression: string): ParsedPin {
   const declared = expression.match(DECLARED_STATE);
   if (declared) {
     const [, name, negation, state] = declared;
-    return { kind: 'declared-state', name: name.trim(), negated: negation !== undefined, state };
+    return {
+      kind: 'declared-state',
+      name: name.trim(),
+      negated: negation !== undefined,
+      state,
+      ...groupIn(name.trim()),
+    };
   }
 
   // Last, so a declared-state pin whose name contains "at" is never read

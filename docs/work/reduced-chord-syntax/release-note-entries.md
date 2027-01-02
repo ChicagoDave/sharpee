@@ -44,6 +44,14 @@ Each phase adds what an author will see. The language phase of the plan checks t
 - **The reasons an action gives for refusing are asked in the order you write them** (Phase 5). `refuse when` lines used to be asked before `must` lines, wherever they stood.
 - **A refusal uses up a clause marked `, once`** (Phase 5). The next time, that clause is passed over. A topic row that refuses is counted too, so `first time` in the row moves on.
 - **`holding` and `wearing`** (Phase 5) ask about whoever the clause says is acting: `on the player pouring while not holding the jar`.
+- **Each `states` line is a fact of its own** (Phase 8). A clerk can be fed and confessed at once. Two lines used to become one list.
+  - With two or more lines, name each: `comfort states: unfed, fed`. Ask and change a group by its name, `the clerk's honesty is silent`, `change the clerk's honesty to confessed`, or by a word that only one group has.
+  - A trait's `states` line always needs a name: `spring states: slack, tight`. So does a thing's own line, where the thing has such a trait. The compiler reports a missing one as `analysis.states-unnamed`.
+- **A thing on a surface is asked about with `on`** (Phase 8): `the lantern is on the low ledge`. `is in` is for a room, a region or a container. The compiler refuses the wrong one and says what to write.
+- **A state may be called what you like** (Phase 8), `unmatched` included. `true`, `false`, `yes`, `no` and the platform's own pairs are still refused.
+- **`are` for a plural thing** (Phase 8): `while the ledgers are counted`. `is` still works.
+- **`not` where English puts it** (Phase 8): `has not seen`, `has not examined`, `does not have`, `cannot reach`. `not` before the whole condition still works.
+- **A machine can be asked its state** (Phase 8): `while the start sequence is flowing`. UNDO now puts a machine back. It used to leave it where it was.
 - **`define action` holds clauses** (Phase 5), headed by its own act: `on the player tolling while the bell is cracked`. They are asked before any thing's clauses.
   - A `while` that reads a slot the command left empty does not hold, so that clause is passed over. The old `must` refused.
   - A clause headed `the player` does not answer when another character does the act.

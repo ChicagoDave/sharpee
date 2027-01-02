@@ -22,7 +22,7 @@ describe('zoo-phase-c.story (migrated Zoo, ownership package)', () => {
   });
 
   it('carries the story states and no removed forms', () => {
-    expect(result.ast.header?.states.map((s) => s.name)).toEqual(['open', 'after-hours']);
+    expect(result.ast.header?.stateGroups[0].states.map((s) => s.name)).toEqual(['open', 'after-hours']);
     const kinds = new Set(result.ast.declarations.map((d) => d.kind));
     expect(kinds.has('create')).toBe(true);
     expect(kinds.has('define-trait')).toBe(true);

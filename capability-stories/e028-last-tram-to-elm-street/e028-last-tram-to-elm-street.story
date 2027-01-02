@@ -482,10 +482,10 @@ create a spirit level aka level
   Two feet of boxwood with a bubble in a glass at the middle.
 
   on the player examining
-    phrase bubble-idle when the carrying case is not in the strap rail
-    phrase bubble-level when the carrying case is in the strap rail and case-level
-    phrase bubble-left when the carrying case is in the strap rail and case-light
-    phrase bubble-right when the carrying case is in the strap rail and case-heavy
+    phrase bubble-idle when the carrying case is not on the strap rail
+    phrase bubble-level when the carrying case is on the strap rail and case-level
+    phrase bubble-left when the carrying case is on the strap rail and case-light
+    phrase bubble-right when the carrying case is on the strap rail and case-heavy
 
 ## At the University the number nine stands for three turns, and then goes on
 ## the way it was going.
@@ -971,14 +971,14 @@ create the Lower Saloon
   west to the Rear Platform
   east to the Front Platform
   east is blocked while the player has the mantel clock: shouldered-back
-  east is blocked while the carrying case is not in the strap rail: not-without-the-clock
+  east is blocked while the carrying case is not on the strap rail: not-without-the-clock
   east is blocked while not case-level: case-swings
 
   Half the city has come to ride the last tram. They stand three deep down
   the whole length of the saloon, singing. A strap rail runs above their
   heads from one end to the other. The front platform is east, somewhere.
 
-  on every turn while the carrying case is in the strap rail and case-level and the number twelve is called
+  on every turn while the carrying case is on the strap rail and case-level and the number twelve is called
     phrase moss-rings-off
     change the number twelve to crossing
     start the number twelve
@@ -1007,7 +1007,7 @@ create the Front Platform
   The front platform is narrow and nearly empty. The driver's back is on
   the other side of a sheet of glass. The step down is east.
 
-  after the player entering while the carrying case is in the strap rail
+  after the player entering while the carrying case is on the strap rail
     move the carrying case to the player
     phrase case-slides
 

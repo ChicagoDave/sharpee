@@ -53,7 +53,7 @@ import {
 import { exitKeyOfWord } from '../direction-words.js';
 import { LoadError } from '../errors.js';
 import { requireEntity } from '../identity.js';
-import { CHORD_STATE_PREFIX, counterKey } from '../state-keys.js';
+import { counterKey, stateGroupKey } from '../state-keys.js';
 import { wireAdmits } from './admittance.js';
 import type { BuildContext, DeadlyExitRecord } from './context.js';
 import { wireMemory } from './memory.js';
@@ -183,8 +183,8 @@ export function wireEntity(story: BuildContext, world: WorldModel, author: Autho
     byRoom.set(direction, { cause: deadly.phraseKey, messageId: deadly.phraseKey });
     story.deadlyExits.set(entity.id, byRoom);
   }
-  if (irEntity.states.length > 0) {
-    world.setStateValue(CHORD_STATE_PREFIX + irEntity.id, irEntity.states[0]);
+  for (const group of irEntity.stateGroups) {
+    world.setStateValue(stateGroupKey(irEntity.id, group.name), group.states[0]);
   }
   // ADR-264 D1/D5: seed each per-entity counter's initial value; the state
   // bag serializes per key, so each instance round-trips independently.

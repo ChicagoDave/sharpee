@@ -11,7 +11,7 @@ define condition stray-treasure: it is a treasure and it is not in the Trophy Ba
 define condition alarm-trigger: it is a treasure and the player holds it
 
 define trait skittish
-  states: calm, spooked
+  skittish states: calm, spooked
 
   phrases en-US
     all-clear:

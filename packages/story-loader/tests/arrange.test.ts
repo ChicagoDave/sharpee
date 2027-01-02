@@ -14,9 +14,9 @@
  */
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BreakableTrait, LightSourceTrait, LockableTrait, OpenableTrait, SwitchableTrait, TraitType, type IFEntity, type WorldModel } from '@sharpee/world-model';
-import { arrange } from '../src/arrange';
+import { arrange as arrangeIn, type ArrangeContext } from '../src/arrange';
 import { CHORD_GONE_PREFIX, CHORD_IR_ID_ATTRIBUTE, CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, clauseOccurrenceKey, timerKey } from '../src/state-keys';
-import { bootEngine } from './helpers/boot-engine';
+import { bootEngine as boot, compileSource, type Booted } from './helpers/boot-engine';
 
 const STORY = `story
   title: Arrange Fixture
@@ -103,6 +103,17 @@ create Alex
 before the game starts
   change the player to Alex
 `;
+
+/** The story each world was built from: only it says which states a thing may be in (issue 1037). */
+const storyOf = new WeakMap<WorldModel, ReturnType<typeof compileSource>>();
+
+function bootEngine(source: string, seed: number): Booted {
+  const booted = boot(source, seed);
+  storyOf.set(booted.world, compileSource(source));
+  return booted;
+}
+
+const arrange = (on: WorldModel, expression: string, context: ArrangeContext = {}) => arrangeIn(on, expression, { ir: storyOf.get(on), ...context });
 
 let world: WorldModel;
 let player: IFEntity;
@@ -328,6 +339,11 @@ describe('arrange — what it refuses, by name, without throwing', () => {
     expect(world.getStateValue(CHORD_STATE_PREFIX + 'pebble')).toBeUndefined();
   });
 
+  it('a state the thing does not have, even where it has others (issue 1037)', () => {
+    expect(arrange(world, 'the vine is withered')).toEqual({ arranged: false, shape: 'unrecognized', detail: '"vine" has no state "withered"' });
+    expect(world.getStateValue(CHORD_STATE_PREFIX + 'vine')).toBe('flowering');
+  });
+
   it('a flag the entity has no trait for, a property that is not a flag, a value that is not a flag value', () => {
     expect(arrange(world, 'pebble.isOpen = true')).toEqual({
       arranged: false,
@@ -445,9 +461,9 @@ before the game starts
     expect(stoveWorld.getStateValue(CHORD_STATE_PREFIX + 'lantern')).toBe('dusty');
   });
 
-  it('an adjective of a trait the entity lacks is a declared state as before', () => {
-    expect(arrange(stoveWorld, 'the lantern is locked')).toEqual({ arranged: true });
-    expect(stoveWorld.getStateValue(CHORD_STATE_PREFIX + 'lantern')).toBe('locked');
+  it('an adjective of a trait the entity lacks is a state it does not have (issue 1037)', () => {
+    expect(arrange(stoveWorld, 'the lantern is locked')).toEqual({ arranged: false, shape: 'unrecognized', detail: '"lantern" has no state "locked"' });
+    expect(stoveWorld.getStateValue(CHORD_STATE_PREFIX + 'lantern')).toBe('dusty');
   });
 });
 

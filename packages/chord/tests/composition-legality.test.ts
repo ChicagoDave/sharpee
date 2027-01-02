@@ -108,7 +108,7 @@ before the game starts
 
 describe('census 13 — tool-gated gerunds register exactly one implementation (analysis.gerund-implementation)', () => {
   const rope = (traits: string, clauses = '') =>
-    story(`create a rope\n  a thing, singular, ${traits}\n  in the Vault\n  states: whole, cut\n\n  A rope.\n${clauses}`);
+    story(`create a rope\n  a thing, singular, ${traits}\n  in the Vault\n  rope states: whole, cut\n\n  A rope.\n${clauses}`);
 
   it('reports a cuttable with no cutting implementation', () => {
     const found = errors(rope('cuttable'));
@@ -123,7 +123,7 @@ describe('census 13 — tool-gated gerunds register exactly one implementation (
   it('reports two implementations (entity clause + composed trait clause)', () => {
     const src =
       rope('cuttable, sharp', '\n  on the player cutting\n    change the rope to cut\n') +
-      '\ndefine trait sharp\n  states, reversible: keen, dull\n\n  on the player cutting\n    change it to dull\n';
+      '\ndefine trait sharp\n  sharp states, reversible: keen, dull\n\n  on the player cutting\n    change it to dull\n';
     const found = errors(src);
     expect(found.map((d) => d.code)).toEqual(['analysis.gerund-implementation']);
     expect(found[0].message).toContain('has 2 cutting implementations');
@@ -203,7 +203,7 @@ describe('census 15 — traits must be declared or v1 vocabulary (analysis.trait
   it('accepts a declared define trait', () => {
     const src =
       story('create a box\n  a thing, singular, glowy\n  in the Vault\n\n  A box.') +
-      '\ndefine trait glowy\n  states, reversible: dim, bright\n';
+      '\ndefine trait glowy\n  glowy states, reversible: dim, bright\n';
     expect(errorCodes(src)).toEqual([]);
   });
 });

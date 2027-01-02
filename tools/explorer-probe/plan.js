@@ -35,7 +35,7 @@
  */
 
 const path = require('node:path');
-const { loadStoryIR, deriveDimensions } = require('./dimensions.js');
+const { loadStoryIR, deriveDimensions, stateGroupsOf } = require('./dimensions.js');
 
 const REPO = path.resolve(__dirname, '..', '..');
 
@@ -56,7 +56,7 @@ function stateKey(s) {
     [...s.open].sort().join(','),
     [...s.est.entries()].sort().map(([k, v]) => k + '=' + v).join(','),
     [...s.machine.entries()].sort().map(([k, v]) => k + '=' + v).join(','),
-    s.story || '',
+    JSON.stringify(s.story),
   ].join('|');
 }
 
@@ -93,7 +93,7 @@ function holds(c, s, self) {
     case 'and': return (c.operands || []).every((o) => holds(o, s, self));
     case 'or': return (c.operands || []).some((o) => holds(o, s, self));
     case 'not': return !holds(c.operand, s, self);
-    case 'story-state': return s.story === c.state;
+    case 'story-state': return Object.values(s.story).includes(c.state);
     case 'predicate': {
       const subj = c.subject || {};
       const obj = c.object || {};
@@ -101,8 +101,10 @@ function holds(c, s, self) {
       if (c.pred === 'is') {
         // `<entity> is <symbol>` — a declared-state test. `it` is the entity
         // the clause is bound to (trait clauses are written against `it`).
-        const id = subj.kind === 'it' ? self : (subj.kind === 'entity' ? subj.id : null);
-        value = id != null && s.est.get(id) === obj.name;
+        const asked = subj.kind === 'state' ? subj.base : subj;
+        if (subj.kind === 'machine') return s.machine.get(subj.name) === obj.name ? !c.negated : !!c.negated;
+        const id = asked.kind === 'it' ? self : (asked.kind === 'entity' ? asked.id : null);
+        value = id != null && inState(s, id, subj.kind === 'state' ? subj.group : null, obj.name);
       } else if (c.pred === 'has' || c.pred === 'holds') {
         // `the player must hold the garden shears` — the precondition that
         // makes an instrument load-bearing, stated outright.
@@ -121,6 +123,23 @@ function holds(c, s, self) {
   }
 }
 
+/** The key of one state group in `est`: the thing, and the group's name when it has one (ADR-423 change 13). */
+const groupKey = (id, group) => (group ? id + '/' + group : id);
+
+/** The keys of every group of a thing that the planning state holds. */
+const groupKeysOf = (s, id) => [...s.est.keys()].filter((k) => k === id || k.startsWith(id + '/'));
+
+/** Whether a thing is in a state, in the group named or in any when none is. */
+function inState(s, id, group, state) {
+  return group ? s.est.get(groupKey(id, group)) === state : groupKeysOf(s, id).some((k) => s.est.get(k) === state);
+}
+
+/** Put a thing in a state. A bare word on a thing with one group is that group. */
+function setState(s, id, group, state) {
+  const keys = groupKeysOf(s, id);
+  s.est.set(group ? groupKey(id, group) : keys.length === 1 ? keys[0] : id, state);
+}
+
 /**
  * Apply a rule body's state effects to a planning state, in place.
  *
@@ -135,9 +154,9 @@ function applyBody(body, s, self) {
     if (!st) continue;
     if (st.kind === 'change') {
       const target = st.entity || {};
-      if (target.kind === 'story') s.story = st.state;
-      else if (target.kind === 'it' && self) s.est.set(self, st.state);
-      else if (target.kind === 'entity') s.est.set(target.id, st.state);
+      if (target.kind === 'story') s.story = { ...s.story, [st.group || '']: st.state };
+      else if (target.kind === 'it' && self) setState(s, self, st.group, st.state);
+      else if (target.kind === 'entity') setState(s, target.id, st.group, st.state);
     } else if (st.kind === 'move' && st.entity) {
       // `move the silver locket to the Greenhouse` names its destination;
       // without a named place, the player's room is the only destination the
@@ -153,8 +172,8 @@ function applyBody(body, s, self) {
     } else if (st.kind === 'select-on') {
       // `select on its state` — dispatch on the bound entity's declared
       // state, running only the matching arm.
-      const current = s.est.get(self);
-      const arm = (st.arms || []).find((a) => a && a.value === current);
+      const group = st.subject && st.subject.kind === 'state' ? st.subject.group : null;
+      const arm = (st.arms || []).find((a) => a && inState(s, self, group, a.value));
       if (arm) applyBody(arm.body, s, self);
     }
   }
@@ -543,15 +562,14 @@ function plan(model, limit = 200000) {
     open: new Set(),
     est: new Map(),
     machine: new Map(model.machines.map((m) => [m.name, m.initial])),
-    story: ((model.ir.story || {}).states || [])[0],
+    story: Object.fromEntries(stateGroupsOf(model.ir.story).map((g) => [g.name || '', g.states[0]])),
     where: new Map(model.initialWhere),
   };
   for (const e of model.ir.entities || []) {
     if (Array.isArray(e.startsStates) && e.startsStates.length) {
       start.est.set(e.id, e.startsStates[0]);
-    } else if (Array.isArray(e.states) && e.states.length) {
-      start.est.set(e.id, e.states[0]);
     }
+    for (const g of stateGroupsOf(e)) start.est.set(groupKey(e.id, g.name), g.states[0]);
     if (e.isPlayable) {
       start.at = start.where.get(e.id) || start.at;
       start.where.delete(e.id);

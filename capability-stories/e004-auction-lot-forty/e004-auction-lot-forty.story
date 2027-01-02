@@ -210,7 +210,7 @@ extend action looking under
 ## Things sold for coins stay on the counter until they are paid for.
 
 define trait for-sale
-  states: on-offer, paid-for
+  for-sale states: on-offer, paid-for
 
   on the player taking while it is on-offer
     refuse pay-first
@@ -221,7 +221,7 @@ define trait for-sale
 ## The four pieces with a wren under them.
 
 define trait wren-marked
-  states: unread, copied
+  wren-marked states: unread, copied
   score found-the-wrens worth 12
 
   on the player looking under
@@ -236,7 +236,7 @@ define condition wren-to-find: it is a wren-marked and it is unread
 ## The two desks that are not the desk. Fenella wants what you say you do not.
 
 define trait decoy
-  states, reversible: overlooked, noticed, coveted
+  decoy states, reversible: overlooked, noticed, coveted
 
   after the player examining while viewing and Fenella Voss is here
     phrase fenella-asks when it is overlooked

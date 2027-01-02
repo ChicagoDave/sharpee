@@ -25,9 +25,9 @@ import { CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, clauseOccurrenceKey, counter
 const MANIFEST: IRIdentity = {
   stamp: 'abc',
   entities: [
-    { id: 'hall', kind: 'room', states: [], startsIn: null },
-    { id: 'lamp', kind: 'thing', states: ['dull', 'bright'], startsIn: 'hall' },
-    { id: 'bell', kind: 'thing', states: [], startsIn: 'hall' },
+    { id: 'hall', kind: 'room', stateGroups: [], startsIn: null },
+    { id: 'lamp', kind: 'thing', stateGroups: [{ name: null, states: ['dull', 'bright'] }], startsIn: 'hall' },
+    { id: 'bell', kind: 'thing', stateGroups: [], startsIn: 'hall' },
   ],
   exits: [],
   clauses: [
@@ -90,7 +90,7 @@ describe('unmappableValues — a stored value the manifest does not declare is r
   it('reports a chapter, a story state, an entity state and a timer turn the story no longer declares', () => {
     const found = unmappableValues(
       MANIFEST,
-      ['dawn', 'dusk'],
+      [{ name: null, states: ['dawn', 'dusk'], reversible: false }],
       reader({
         [CHAPTER_CURRENT_KEY]: 'market',
         [CHORD_STORY_STATE_KEY]: 'noon',

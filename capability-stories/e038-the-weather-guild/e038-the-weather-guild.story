@@ -381,11 +381,11 @@ create a rain jar aka jar
   phrase detail while the rain jar is rainy:
     It is raining in there, finely and steadily, from the stopper to the base.
 
-  on every turn while the rain jar is snowy and the rain jar is in the iron range
+  on every turn while the rain jar is snowy and the rain jar is on the iron range
     change the rain jar to empty
     phrase jar-boils
 
-  on every turn while the rain jar is snowy and the rain jar is in the slatted rack
+  on every turn while the rain jar is snowy and the rain jar is on the slatted rack
     change the rain jar to rainy
     phrase jar-rains
 

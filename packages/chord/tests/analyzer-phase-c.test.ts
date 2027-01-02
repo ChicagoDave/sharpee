@@ -42,23 +42,17 @@ describe('three-ring boolean-state gate (D9)', () => {
     expect(errors[0].message).toContain('compose `openable`');
   });
 
-  it('ring 3: negation-shaped pairs, with the encouraging fix-it', () => {
-    const errors = gateErrors('negated-state.story');
-    expect(errors).toHaveLength(1);
-    expect(errors[0].code).toBe('analysis.negated-state');
-    expect(errors[0].span.line).toBe(10);
-    expect(errors[0].message).toContain('names the absence of `fed`');
-    expect(errors[0].message).toContain('never the absence of another state');
+  it('a word and its opposite are the author\'s to choose (ADR-423 change 14)', () => {
+    expect(gateErrors('negated-state.story')).toEqual([]);
   });
 
-  it('ring 3 catches shared-stem pairs (active/inactive) on the story set', () => {
+  it('a shared-stem pair (active/inactive) is allowed on the story set too', () => {
     const errors = errorsOf('story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n  states: active, inactive\n' + ROLE);
-    expect(errors).toHaveLength(1);
-    expect(errors[0].code).toBe('analysis.negated-state');
+    expect(errors).toEqual([]);
   });
 
   it('rings check every scope: trait state sets too', () => {
-    const errors = errorsOf(`${HEADER}define trait togglish\n  states: on, off\n${ROLE}`);
+    const errors = errorsOf(`${HEADER}define trait togglish\n  togglish states: on, off\n${ROLE}`);
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.shadow-state');
     expect(errors[0].message).toContain('compose `switchable`');
@@ -101,19 +95,14 @@ describe('clauses beside each other each have a `while` (ADR-423 D2)', () => {
   });
 });
 
-describe('trait states: cross-trait resolution and the D8 collision gate', () => {
-  it('two composed traits declaring the same state collide', () => {
-    const errors = gateErrors('state-collision.story');
-    expect(errors).toHaveLength(1);
-    expect(errors[0].code).toBe('analysis.state-collision');
-    expect(errors[0].span.line).toBe(17);
-    expect(errors[0].message).toContain('`content`');
-    expect(errors[0].message).toContain('rename');
+describe('trait states: cross-trait resolution', () => {
+  it('two composed traits may each have a state of one name, since each line is a fact of its own (ADR-423 change 13)', () => {
+    expect(gateErrors('state-collision.story')).toEqual([]);
   });
 
   it("a trait clause reads a state declared on a co-composed trait (restless reads feedable's hungry)", () => {
     const errors = errorsOf(
-      `${HEADER}define trait feedable\n  states, reversible: hungry, content\n\n` +
+      `${HEADER}define trait feedable\n  feedable states, reversible: hungry, content\n\n` +
         `define trait restless\n  phrases en-US\n    paces:\n      It paces.\n\n` +
         `  on every turn while it is hungry\n    phrase paces\n\n` +
         `create a llama\n  a thing, singular, scenery\n  feedable\n  restless\n\ncreate Alex\n  a person\n  playable\n\n  You.\n\nbefore the game starts\n  change the player to Alex\n`,

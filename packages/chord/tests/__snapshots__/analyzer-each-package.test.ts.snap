@@ -278,7 +278,11 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
             },
             "pred": "is",
             "subject": {
-              "kind": "it",
+              "base": {
+                "kind": "it",
+              },
+              "group": "skittish",
+              "kind": "state",
             },
           },
           {
@@ -365,8 +369,7 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
         "line": 52,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -417,8 +420,7 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
         "line": 58,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -475,11 +477,17 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
         "line": 63,
       },
       "startsStates": [],
-      "states": [
-        "calm",
-        "spooked",
+      "stateGroups": [
+        {
+          "name": "skittish",
+          "reversible": false,
+          "states": [
+            "calm",
+            "spooked",
+          ],
+          "trait": "skittish",
+        },
       ],
-      "statesReversible": false,
       "topics": [],
       "traits": [
         {
@@ -680,11 +688,16 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
         "line": 67,
       },
       "startsStates": [],
-      "states": [
-        "hungry",
-        "content",
+      "stateGroups": [
+        {
+          "name": null,
+          "reversible": false,
+          "states": [
+            "hungry",
+            "content",
+          ],
+        },
       ],
-      "statesReversible": false,
       "topics": [],
       "traits": [
         {
@@ -729,37 +742,47 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
         "id": "alex",
         "kind": "person",
         "startsIn": "trophy-barn",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "no-smoking-sign",
         "kind": "thing",
         "startsIn": "trophy-barn",
-        "states": [
-          "calm",
-          "spooked",
+        "stateGroups": [
+          {
+            "name": "skittish",
+            "states": [
+              "calm",
+              "spooked",
+            ],
+          },
         ],
       },
       {
         "id": "pygmy-goat",
         "kind": "thing",
         "startsIn": "trophy-barn",
-        "states": [
-          "hungry",
-          "content",
+        "stateGroups": [
+          {
+            "name": null,
+            "states": [
+              "hungry",
+              "content",
+            ],
+          },
         ],
       },
       {
         "id": "trophy-barn",
         "kind": "room",
         "startsIn": null,
-        "states": [],
+        "stateGroups": [],
       },
     ],
     "exits": [],
     "landings": [],
     "selects": [],
-    "stamp": "3cd00775da2660b6ad315b8f336de3f31bda52d300fc10b6e0cd7a60492a3745",
+    "stamp": "de158a363bc671227078c4b2303dcb2a33d70ee3a5c4855c1936b658cb310622",
     "timers": [],
   },
   "languageVersion": "4.5.0",
@@ -1208,8 +1231,12 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
                 },
                 "pred": "is",
                 "subject": {
-                  "id": "no-smoking-sign",
-                  "kind": "entity",
+                  "base": {
+                    "id": "no-smoking-sign",
+                    "kind": "entity",
+                  },
+                  "group": "skittish",
+                  "kind": "state",
                 },
               },
             },
@@ -1278,8 +1305,7 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
   },
   "story": {
     "onClauses": [],
-    "reversible": false,
-    "states": [],
+    "stateGroups": [],
   },
   "storyEvents": [],
   "timers": [],
@@ -1484,11 +1510,16 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
         "endLine": 32,
         "line": 14,
       },
-      "states": [
-        "calm",
-        "spooked",
+      "stateGroups": [
+        {
+          "name": "skittish",
+          "reversible": false,
+          "states": [
+            "calm",
+            "spooked",
+          ],
+        },
       ],
-      "statesReversible": false,
     },
     {
       "data": [],
@@ -1501,8 +1532,7 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
         "endLine": 98,
         "line": 98,
       },
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
     },
   ],
   "uses": [],

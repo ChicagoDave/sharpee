@@ -58,8 +58,7 @@ describe('zoo-actions.story (design.md §3.4 + ownership package)', () => {
   it('parses entity data fields and trait states with reversible', () => {
     const feedable = decls.find((d): d is DefineTrait => d.kind === 'define-trait' && d.name === 'feedable')!;
     expect(feedable.data).toMatchObject([{ name: ['food'], type: 'entity', initial: null }]);
-    expect(feedable.states.map((s) => s.name)).toEqual(['hungry', 'content']);
-    expect(feedable.statesReversible).toBe(true);
+    expect(feedable.stateGroups).toMatchObject([{ name: { name: 'feedable' }, states: [{ name: 'hungry' }, { name: 'content' }], reversible: true }]);
   });
 
   it('parses each reason an act fails as a clause of its own, in source order', () => {
@@ -100,8 +99,7 @@ describe('zoo-timeline.story (design.md §3.3 + ownership package)', () => {
   const sequences = decls.filter((d): d is DefineSequence => d.kind === 'define-sequence');
 
   it('parses the story header states line', () => {
-    expect(ast.header?.states.map((s) => s.name)).toEqual(['open', 'after-hours']);
-    expect(ast.header?.statesReversible).toBe(false);
+    expect(ast.header?.stateGroups).toMatchObject([{ name: null, states: [{ name: 'open' }, { name: 'after-hours' }], reversible: false }]);
   });
 
   it('parses every-turn trait clauses with can-see + chance conditions', () => {
@@ -187,8 +185,7 @@ describe('traits-basic.story (design.md §2.2/§3.2 + ownership package)', () =>
 
   it('parses trait states with reversible, a refusing clause, and change/when-suffix statements', () => {
     const sealable = decls.find((d): d is DefineTrait => d.kind === 'define-trait' && d.name === 'sealable')!;
-    expect(sealable.states.map((s) => s.name)).toEqual(['sealed', 'ajar']);
-    expect(sealable.statesReversible).toBe(true);
+    expect(sealable.stateGroups).toMatchObject([{ name: { name: 'sealable' }, states: [{ name: 'sealed' }, { name: 'ajar' }], reversible: true }]);
     expect(sealable.onClauses[0]).toMatchObject({ body: [{ kind: 'refuse', phraseKey: 'already-ajar' }], condition: { predicate: { kind: 'is', negated: true } } });
     const body = sealable.onClauses[1].body;
     expect(body.map((s) => s.kind)).toEqual(['change', 'emit', 'phrase']);

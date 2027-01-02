@@ -90,13 +90,13 @@ describe('ADR-256 machine `when event` seam translates the Chord event id (REAL-
   });
 
   it('transitions on the DOTTED platform event `media.sound.play` (the translated id)', () => {
-    expect(smPlugin.getRegistry().getMachineState(MACHINE_ID)).toBe('waiting');
+    expect(smPlugin.getRegistry().getMachineState(MACHINE_ID, world)).toBe('waiting');
     fire('media.sound.play');
-    expect(smPlugin.getRegistry().getMachineState(MACHINE_ID)).toBe('heard');
+    expect(smPlugin.getRegistry().getMachineState(MACHINE_ID, world)).toBe('heard');
   });
 
   it('does NOT transition on the dotless Chord id `media-sound-play` (proves the seam translated)', () => {
     fire('media-sound-play');
-    expect(smPlugin.getRegistry().getMachineState(MACHINE_ID)).toBe('waiting');
+    expect(smPlugin.getRegistry().getMachineState(MACHINE_ID, world)).toBe('waiting');
   });
 });

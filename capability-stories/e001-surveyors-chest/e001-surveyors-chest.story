@@ -787,7 +787,7 @@ define trait unwanted
 define trait blade
 
 define trait silted
-  states: crusted, scraped
+  silted states: crusted, scraped
   score first-bearing worth 10
 
   on the player scraping, scraping-with while it is not crusted

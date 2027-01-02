@@ -34,6 +34,7 @@ import {
   OFFSTAGE,
   extractRules,
   resolveValue,
+  stateFacts,
   timerKeysOf,
   valueReads,
   type ConeRule,
@@ -43,7 +44,7 @@ import {
   type ConeWrite,
   type Fact,
 } from './claims-cone-rules.js';
-import type { IRCondition, IREntity, StoryIR } from './ir.js';
+import type { IRCondition, IREntity, IRStateGroup, StoryIR } from './ir.js';
 import type { Span } from './span.js';
 
 /** The set a claim is checked against: resolved ids and lowercase verbs. */
@@ -89,7 +90,7 @@ export function claimCone(ir: StoryIR, claim: IRClaim, set: ClaimConeSet): Claim
   const rules = extractRules(ir, set);
   const world = new ConeWorld(ir, set);
   const live = world.fire(rules);
-  const relevant = closure(predicateReads(claim), live, world);
+  const relevant = closure(predicateReads(claim, world.ir), live, world);
   return report(set, relevant);
 }
 
@@ -119,26 +120,24 @@ class ConeWorld {
 
   constructor(readonly ir: StoryIR, set: ClaimConeSet) {
     this.setThings = new Set(set.things);
-    const traitStates = new Map<string, string[]>((ir.traits ?? []).map((t) => [t.name, t.states ?? []]));
+    const declare = (owner: string, groups: readonly IRStateGroup[]): void => {
+      for (const group of groups) {
+        const [fact] = stateFacts(ir, owner, group.name, group.states[0]);
+        this.declaredStates.set(fact.slice('state:'.length), new Set(group.states));
+        this.mayStates.set(fact.slice('state:'.length), new Set(group.states.slice(0, 1)));
+      }
+    };
     for (const entity of ir.entities) {
       this.entityById.set(entity.id, entity);
       if (entity.kinds.some((k) => k.name === 'room')) this.roomIds.add(entity.id);
       if (entity.initiative?.length) this.initiative.add(entity.id);
-      const states = [...(entity.states ?? [])];
-      for (const t of entity.traits) states.push(...(traitStates.get(t.name) ?? []));
-      if (states.length) {
-        this.declaredStates.set(entity.id, new Set(states));
-        this.mayStates.set(entity.id, new Set([states[0]]));
-      }
+      declare(entity.id, entity.stateGroups);
       if (entity.placement) this.addPlace(entity.id, entity.placement.place);
       for (const member of entity.containing ?? []) this.addPlace(member.id, entity.id);
       for (const id of entity.carries ?? []) this.addPlace(id, entity.id);
       for (const id of entity.wears ?? []) this.addPlace(id, entity.id);
     }
-    if (ir.story.states.length) {
-      this.declaredStates.set('story', new Set(ir.story.states));
-      this.mayStates.set('story', new Set([ir.story.states[0]]));
-    }
+    declare('story', ir.story.stateGroups);
     this.mayPlaces.set('player', new Set(set.rooms));
   }
 
@@ -174,7 +173,7 @@ class ConeWorld {
 
   /** Whether `word` is one of the entity's declared states (its own or a composed trait's). */
   hasDeclaredState(id: string, word: string): boolean {
-    return this.declaredStates.get(id)?.has(word) ?? false;
+    return stateFacts(this.ir, id, null, word).some((fact) => this.declaredStates.get(fact.slice('state:'.length))?.has(word));
   }
 
   /** The facts every chapter trigger reads — what a `chapter` condition depends on. */
@@ -184,7 +183,7 @@ class ConeWorld {
       const t = chapter.trigger;
       if (t.kind === 'first-visit') reads.push('place:player');
       else if (t.kind === 'timer-expires') reads.push(`timer:${t.timer}`);
-      else if (t.kind === 'becomes') reads.push(`state:${t.owner}`);
+      else if (t.kind === 'becomes') reads.push(...stateFacts(this.ir, t.owner, t.group ?? null, t.state));
     }
     return reads;
   }
@@ -236,7 +235,7 @@ class ConeWorld {
       case 'moves':
         return trigger.mover === 'player' || trigger.mover === ANY || this.placeChanged.has(trigger.mover);
       case 'becomes':
-        return this.mayHaveState(trigger.owner, trigger.state) !== 'false';
+        return this.mayHaveState(trigger.owner, trigger.group, trigger.state) !== 'false';
       case 'converse':
         return this.setThings.has(trigger.owner) || this.initiative.has(trigger.owner);
     }
@@ -356,7 +355,7 @@ class ConeWorld {
       case 'not':
         return negate(this.evaluate(condition.operand, owner, depth + 1));
       case 'story-state':
-        return this.mayHaveState('story', condition.state);
+        return this.mayHaveState('story', condition.group ?? null, condition.state);
       case 'timer-has':
         return timerKeysOf(this.ir, condition.name, condition.owner, { owner }).some((key) => this.startedTimers.has(key)) ? 'maybe' : 'false';
       case 'condition': {
@@ -381,10 +380,11 @@ class ConeWorld {
         if (condition.object.kind !== 'symbol') break;
         const word = condition.object.name;
         if (!this.hasDeclaredState(subject, word)) break;
-        truth = this.mayHaveState(subject, word);
+        truth = this.mayHaveState(subject, condition.subject.kind === 'state' ? condition.subject.group : null, word);
         break;
       }
-      case 'is-in': {
+      case 'is-in':
+      case 'is-on': {
         const places = resolveValue(condition.object, { owner });
         if (places.length !== 1 || places[0] === ANY) break;
         truth = this.mayBeIn(subject, places[0]);
@@ -408,8 +408,9 @@ class ConeWorld {
     return condition.negated ? negate(truth) : truth;
   }
 
-  private mayHaveState(id: string, state: string): Truth {
-    const states = this.mayStates.get(id);
+  private mayHaveState(id: string, group: string | null, state: string): Truth {
+    const facts = stateFacts(this.ir, id, group, state);
+    const states = facts.length === 1 ? this.mayStates.get(facts[0].slice('state:'.length)) : undefined;
     if (!states) return 'maybe';
     if (!states.has(state)) return 'false';
     return states.size === 1 ? 'true' : 'maybe';
@@ -481,10 +482,10 @@ function overlap(a: ReadonlySet<string>, b: ReadonlySet<string>): Truth {
  * and so does one about a character's word: what moves a threat, a pressure
  * band or a held line is not among the writes the cone tracks.
  */
-function predicateReads(claim: IRClaim): Fact[] {
+function predicateReads(claim: IRClaim, ir: StoryIR): Fact[] {
   if (claim.room !== undefined) return ['place:player', 'ending'];
   if (claim.placement) return [`place:${claim.placement.thing}`, 'ending'];
-  if (claim.state) return [`state:${claim.state.entity}`, 'ending'];
+  if (claim.state) return [...stateFacts(ir, claim.state.entity, claim.state.group ?? null, claim.state.value), 'ending'];
   if (claim.flag) return [`flag:${claim.flag.thing}`, 'ending'];
   if (claim.fired !== undefined) return [`fired:${claim.fired}`, 'ending'];
   if (claim.event) return claim.event.target ? [`event:${claim.event.type}`, `place:${claim.event.target}`, 'ending'] : [`event:${claim.event.type}`, 'ending'];
@@ -555,7 +556,7 @@ function conditionReads(condition: IRCondition, owner: string | null, world: Con
     case 'not':
       return conditionReads(condition.operand, owner, world, depth + 1);
     case 'story-state':
-      return ['state:story'];
+      return stateFacts(world.ir, 'story', condition.group ?? null, condition.state);
     case 'timer-has':
       return timerKeysOf(world.ir, condition.name, condition.owner, { owner }).map((key) => `timer:${key}`);
     case 'chapter':
@@ -585,16 +586,20 @@ function conditionReads(condition: IRCondition, owner: string | null, world: Con
 function predicateConditionReads(condition: Extract<IRCondition, { kind: 'predicate' }>, owner: string | null, world: ConeWorld): Fact[] {
   const subjects = resolveValue(condition.subject, { owner });
   const objects = resolveValue(condition.object, { owner });
+  // A machine moves on what the player does and where things are, which the cone does not follow.
+  if (condition.subject.kind === 'machine') return [...WILDCARD_READS];
+  const group = condition.subject.kind === 'state' ? condition.subject.group : null;
   switch (condition.pred) {
     case 'is':
       if (condition.object.kind === 'symbol') {
         const word = condition.object.name;
-        return subjects.map((id) => (id === ANY || world.hasDeclaredState(id, word) ? `state:${id}` : `flag:${id}`));
+        return subjects.flatMap((id) => (id === ANY || world.hasDeclaredState(id, word) ? stateFacts(world.ir, id, group, word) : [`flag:${id}`]));
       }
-      return subjects.flatMap((id) => [`state:${id}`, `flag:${id}`]);
+      return subjects.flatMap((id) => [...stateFacts(world.ir, id, group), `flag:${id}`]);
     case 'is-a':
       return [];
     case 'is-in':
+    case 'is-on':
       return subjects.map((id) => `place:${id}`);
     case 'is-here': {
       const reads = subjects.map((id) => `place:${id}`);
@@ -629,7 +634,7 @@ function report(set: ClaimConeSet, relevant: ReadonlyMap<Fact, Reason>): ClaimCo
   const inert: string[] = [];
   const isWildcard = (key: Fact) => key === ANY || WILDCARD_READS.includes(key);
   for (const thing of set.things) {
-    const isOwn = (key: Fact) => key === `state:${thing}` || key === `place:${thing}` || key === `flag:${thing}` || key.startsWith(`counter:${thing}.`) || key.startsWith(`fired:${thing}.`);
+    const isOwn = (key: Fact) => key === `state:${thing}` || key.startsWith(`state:${thing}/`) || key === `place:${thing}` || key === `flag:${thing}` || key.startsWith(`counter:${thing}.`) || key.startsWith(`fired:${thing}.`);
     // The earliest recorded reason wins: a wildcard that came first is what made the thing's own facts relevant.
     const first = firstOf(relevant, (key) => isOwn(key) || isWildcard(key));
     if (!first) {

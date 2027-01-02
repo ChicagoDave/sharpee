@@ -12,7 +12,7 @@ define condition barn-occupant: it is in the Trophy Barn
 define condition calm-occupant: it is calm and it is in the Trophy Barn
 
 define trait skittish
-  states: calm, spooked
+  skittish states: calm, spooked
 
   phrases en-US
     all-clear:

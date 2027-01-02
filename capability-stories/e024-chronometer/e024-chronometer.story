@@ -83,7 +83,7 @@ define trait instrument
 define trait spare
   data
     part: entity
-  states: complete, robbed
+  spare states: complete, robbed
 
   on the player stripping while not the player holds the turnscrew
     refuse need-turnscrew

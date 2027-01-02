@@ -46,7 +46,7 @@ import { checkChannelAssertion, proseTextOf } from './channel-assert.js';
 // loader's `arrange()` writes one, and neither carries a regex of its own.
 // The subpath is pure and dependency-free, so the browser bundle stays
 // runtime-free (the barrel would drag the whole loader in).
-import { type CharacterWordRead, parsePin, translateEventId } from '@sharpee/story-loader/pin-grammar';
+import { type CharacterWordRead, type ParsedPin, type StatePinRead, parsePin, translateEventId } from '@sharpee/story-loader/pin-grammar';
 // The platform state words as trait fields, by the loader's one table of
 // them and its pure subpath, for the same reason.
 import { spelledPlatformState, type PlatformStateFields } from '@sharpee/story-loader/platform-state-reads';
@@ -477,7 +477,9 @@ export function evaluateStateExpression(
   // moved by `change the story to`). It is a world-state value, not an
   // entity property, so it cannot ride the entity form below.
   if (pin.kind === 'story-state' && storyStateKeys) {
-    const actual = world.getStateValue?.(storyStateKeys.storyState);
+    const read = storyStateKeys.statePin?.('story', null, pin.state);
+    if (read && read.kind !== 'state') return statePinRefusal('story.state', pin.state, read);
+    const actual = read ? read.actual : world.getStateValue?.(storyStateKeys.storyState);
     if (actual === undefined) {
       return { matches: false, details: 'story.state: this story declares no states' };
     }
@@ -579,7 +581,7 @@ export function evaluateStateExpression(
   // carry spaces (`first partner`) and resolves through the same lookup as
   // the dotted head: name, id, IdentityTrait name, alias.
   if (pin.kind === 'declared-state' && storyStateKeys) {
-    return evaluateChordStateClaim(pin.name, pin.negated, pin.state, world, storyStateKeys);
+    return evaluateChordStateClaim(pin, world, storyStateKeys);
   }
 
   // "[the] <name> is gone" (ADR-356 D3): the loader's gone flag under the
@@ -587,6 +589,8 @@ export function evaluateStateExpression(
   // in the world, so its location alone cannot answer this.
   if (pin.kind === 'gone' && storyStateKeys?.entityGonePrefix) {
     const entity = findEntity(pin.name, world, idAttribute);
+    // A group's own state may be called `gone`.
+    if (!entity && pin.group) return evaluateChordStateClaim({ ...pin, kind: 'declared-state', state: 'gone' }, world, storyStateKeys);
     if (!entity) {
       return { matches: false, details: `Entity "${pin.name}" not found` };
     }
@@ -599,7 +603,7 @@ export function evaluateStateExpression(
     // one claim, since the sentence is the same.
     const gone =
       world.getStateValue?.(storyStateKeys.entityGonePrefix + irId) === true ||
-      world.getStateValue?.(storyStateKeys.entityStatePrefix + irId) === 'gone';
+      stateNamed(irId, 'gone', world, storyStateKeys);
     if (!pin.negated) {
       return { matches: gone, details: gone ? undefined : `the ${pin.name} is not gone` };
     }
@@ -658,21 +662,34 @@ export function evaluateStateExpression(
  * prefix `keys` names.
  */
 function evaluateChordStateClaim(
-  name: string,
-  negated: boolean,
-  expected: string,
+  pin: Extract<ParsedPin, { kind: 'declared-state' }>,
   world: WorldModel,
   keys: StoryStateKeys
 ): { matches: boolean; details?: string } {
+  const { name, negated, state: expected } = pin;
   const label = `the ${name}`;
   let actual: unknown;
+  const named = name === 'story' ? undefined : findEntity(name, world, keys.entityIdAttribute);
+  if (name !== 'story' && !named && keys.statePin) {
+    // `<owner>'s <group>`, or a machine, neither of which is an entity.
+    const ofGroup = pin.group && pin.group.owner !== 'story' ? findEntity(pin.group.owner, world, keys.entityIdAttribute)?.attributes?.[keys.entityIdAttribute] : pin.group?.owner;
+    const read = pin.group ? (typeof ofGroup === 'string' ? keys.statePin(ofGroup, pin.group.name, expected) : undefined) : keys.statePin(name, null, expected);
+    if (read && read.kind !== 'state') return statePinRefusal(label, expected, read);
+    if (read) {
+      const isEqual = read.actual === expected;
+      if (!negated) return { matches: isEqual, details: isEqual ? undefined : `${label} is "${read.actual}", expected "${expected}"` };
+      return { matches: !isEqual, details: isEqual ? `${label} should not be "${expected}"` : undefined };
+    }
+  }
   if (name === 'story') {
-    actual = world.getStateValue?.(keys.storyState);
+    const read = keys.statePin?.('story', null, expected);
+    if (read && read.kind !== 'state') return statePinRefusal(label, expected, read);
+    actual = read ? read.actual : world.getStateValue?.(keys.storyState);
     if (actual === undefined) {
       return { matches: false, details: `${label}: this story declares no states` };
     }
   } else {
-    const entity = findEntity(name, world, keys.entityIdAttribute);
+    const entity = named;
     if (!entity) {
       return { matches: false, details: `Entity "${name}" not found` };
     }
@@ -680,7 +697,9 @@ function evaluateChordStateClaim(
     if (typeof irId !== 'string') {
       return { matches: false, details: `${label}: not a Chord entity (no IR id), so it has no states` };
     }
-    actual = world.getStateValue?.(keys.entityStatePrefix + irId);
+    const stated = keys.statePin?.(irId, null, expected);
+    if (stated?.kind === 'ambiguous') return statePinRefusal(label, expected, stated);
+    actual = stated?.kind === 'state' ? stated.actual : keys.statePin ? undefined : world.getStateValue?.(keys.entityStatePrefix + irId);
     // A platform state word (open/closed, locked/unlocked, on/off,
     // lit/unlit, broken/whole) is read off the trait's field, where the
     // story's `change` writes it, unless the declared state itself is that
@@ -692,6 +711,7 @@ function evaluateChordStateClaim(
     const read = actual === expected || adjective !== undefined ? undefined : keys.characterWord?.(irId, expected);
     if (read) return characterWordClaim(label, negated, expected, read);
     if (actual === undefined) {
+      if (stated) return statePinRefusal(label, expected, stated);
       return { matches: false, details: `${label}: declares no states` };
     }
   }
@@ -700,6 +720,21 @@ function evaluateChordStateClaim(
     return { matches: isEqual, details: isEqual ? undefined : `${label} is "${actual}", expected "${expected}"` };
   }
   return { matches: !isEqual, details: !isEqual ? undefined : `${label} should not be "${expected}"` };
+}
+
+/** A state pin that means no one group: why, in the card's words. It fails whether or not it is negated. */
+function statePinRefusal(label: string, expected: string, read: StatePinRead): { matches: boolean; details: string } {
+  if (read.kind === 'ambiguous') {
+    return { matches: false, details: `${label}: "${expected}" is a state in more than one group, so name one: ${read.groups.map((group) => `${label}'s ${group}`).join(' or ')}` };
+  }
+  return { matches: false, details: `${label}: has no state "${expected}"` };
+}
+
+/** Whether a thing is in a declared state of this name. */
+function stateNamed(irId: string, word: string, world: WorldModel, keys: StoryStateKeys): boolean {
+  if (!keys.statePin) return world.getStateValue?.(keys.entityStatePrefix + irId) === word;
+  const read = keys.statePin(irId, null, word);
+  return read?.kind === 'state' && read.actual === word;
 }
 
 /**

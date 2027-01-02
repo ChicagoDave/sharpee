@@ -444,7 +444,7 @@ export declare function loadAuthorGame(target: string, opts?: {
  * Public interface: every exported type. Owner context: transcript-tester
  * (testing tooling).
  */
-import type { CharacterWordRead } from '@sharpee/story-loader/pin-grammar';
+import type { CharacterWordRead, StatePinRead } from '@sharpee/story-loader/pin-grammar';
 import type { RandomForceSpec } from '@sharpee/core';
 import type { CommandCause } from '@sharpee/ide-protocol';
 import type { CoverageTracker } from './coverage.js';
@@ -966,6 +966,13 @@ export interface StoryStateKeys {
      * character word is recognized.
      */
     characterWord?: (entityId: string, word: string) => CharacterWordRead | undefined;
+    /**
+     * The state an owner is in, in the group a pin means, asked of the story
+     * that is running (ADR-423 change 13). The owner is an entity's runtime
+     * id, `story`, or a machine's name. Undefined for an owner that declares
+     * no states. Absent → the keys above are read, which know no groups.
+     */
+    statePin?: (owner: string, group: string | null, word: string) => StatePinRead | undefined;
 }
 /**
  * Result of a single assertion check

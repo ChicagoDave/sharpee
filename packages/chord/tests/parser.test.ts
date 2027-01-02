@@ -130,7 +130,7 @@ describe('cloak.story (design.md §3.1, ownership grammar)', () => {
   it('parses the message: states, on-reading select with win and lose', () => {
     const message = creates[6];
     expect(message.name.words).toEqual(['message', 'in', 'the', 'sawdust']);
-    expect(message.states.map((s) => s.name)).toEqual(['intact', 'trampled', 'obliterated']);
+    expect(message.stateGroups[0].states.map((s) => s.name)).toEqual(['intact', 'trampled', 'obliterated']);
     expect(message.onClauses).toHaveLength(1);
     const on = message.onClauses[0];
     expect(on.clauseKind).toBe('on');

@@ -109,7 +109,7 @@ describe('`use scoring` rank ladder (ADR-261 D2)', () => {
     expect(h.ranks).toHaveLength(1);
     expect(h.uses.map((u) => u.name)).toEqual(['scoring', 'combat']);
     expect(h.scores.map((s) => s.name)).toEqual(['lamp']);
-    expect(h.states.map((s) => s.name)).toEqual(['quiet', 'busy']);
+    expect(h.stateGroups[0].states.map((s) => s.name)).toEqual(['quiet', 'busy']);
   });
 });
 

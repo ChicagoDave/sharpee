@@ -170,10 +170,10 @@ describe('ADR-388 D4 — the manifest enumerates every persistable identity', ()
   });
 
   it('entities carry id, first kind, declared states and start place; rooms and regions start nowhere', () => {
-    expect(identity.entities).toContainEqual({ id: 'lamp', kind: 'thing', states: ['dull', 'bright'], startsIn: 'stall' });
-    expect(identity.entities).toContainEqual({ id: 'alex', kind: 'person', states: [], startsIn: 'alley' });
-    expect(identity.entities).toContainEqual({ id: 'stall', kind: 'room', states: [], startsIn: null });
-    expect(identity.entities).toContainEqual({ id: 'market', kind: 'region', states: [], startsIn: null });
+    expect(identity.entities).toContainEqual({ id: 'lamp', kind: 'thing', stateGroups: [{ name: null, states: ['dull', 'bright'] }], startsIn: 'stall' });
+    expect(identity.entities).toContainEqual({ id: 'alex', kind: 'person', stateGroups: [], startsIn: 'alley' });
+    expect(identity.entities).toContainEqual({ id: 'stall', kind: 'room', stateGroups: [], startsIn: null });
+    expect(identity.entities).toContainEqual({ id: 'market', kind: 'region', stateGroups: [], startsIn: null });
   });
 
   it('exits carry room, direction and destination', () => {

@@ -36,6 +36,7 @@ import {
   type StoryIR,
 } from './ir.js';
 import type { Span } from './span.js';
+import { groupsHolding } from './state-groups.js';
 import { STDLIB_MANIFEST } from './stdlib-manifest.js';
 import type { PatternElement } from '@sharpee/if-domain';
 
@@ -68,7 +69,7 @@ export type ConeTrigger =
   /** `when <mover> moves`: runs only if the mover's place can change. */
   | { kind: 'moves'; mover: string }
   /** A `becomes` anchor: runs only if `owner` can reach `state`. */
-  | { kind: 'becomes'; owner: string; state: string }
+  | { kind: 'becomes'; owner: string; group: string | null; state: string }
   /** A conversation body: topics, exchanges, scenes of `owner`. */
   | { kind: 'converse'; owner: string };
 
@@ -230,15 +231,36 @@ export function resolveValue(value: IRValue, binding: ValueBinding): string[] {
       return bound ? [...bound] : [ANY];
     }
     case 'field':
+    case 'state':
       return resolveValue(value.base, binding);
     case 'counter':
       return value.owner ? resolveValue(value.owner, binding) : ['story'];
     case 'literal':
     case 'symbol':
     case 'timer':
+    case 'machine':
     case 'unresolved':
       return [];
   }
+}
+
+/**
+ * The fact of one state group: `state:<owner>` for a line with no name, and
+ * `state:<owner>/<group>` for a named one (ADR-423 change 13), so that a
+ * rule about one group says nothing of another.
+ *
+ * @param ir the compiled story
+ * @param owner an entity id, `story`, or `*`
+ * @param group the group named, or null for the one that has `word`
+ * @param word the state word, when there is one
+ * @returns the facts: one, or every group of the owner that may be meant
+ */
+export function stateFacts(ir: StoryIR, owner: string, group: string | null, word?: string): Fact[] {
+  if (owner === ANY) return [`state:${ANY}`];
+  const groups = owner === 'story' ? ir.story.stateGroups : (ir.entities.find((e) => e.id === owner)?.stateGroups ?? []);
+  const meant = group !== null ? groups.filter((g) => g.name === group) : word === undefined ? groups : groupsHolding(groups, word);
+  if (meant.length === 0) return [`state:${owner}`];
+  return meant.map((g) => (g.name === null ? `state:${owner}` : `state:${owner}/${g.name}`));
 }
 
 /**
@@ -450,8 +472,8 @@ class RuleExtractor {
   private sequenceRules(): void {
     for (const sequence of this.ir.sequences ?? []) {
       for (const step of sequence.steps) {
-        const trigger: ConeTrigger = step.timing === 'becomes' && step.anchor ? { kind: 'becomes', owner: step.anchor.owner, state: step.anchor.state } : { kind: 'always' };
-        const reads = trigger.kind === 'becomes' ? [`state:${trigger.owner}`] : [];
+        const trigger: ConeTrigger = step.timing === 'becomes' && step.anchor ? { kind: 'becomes', owner: step.anchor.owner, group: step.anchor.group ?? null, state: step.anchor.state } : { kind: 'always' };
+        const reads = trigger.kind === 'becomes' ? stateFacts(this.ir, trigger.owner, step.anchor?.group ?? null, trigger.state) : [];
         this.push(trigger, null, [], reads, step.body, step.span, `a step of sequence \`${sequence.name}\``);
       }
     }
@@ -624,7 +646,8 @@ class RuleExtractor {
     for (const stmt of body) {
       switch (stmt.kind) {
         case 'select-on': {
-          const reads = resolveValue(stmt.subject, binding).map((id) => `state:${id}`);
+          const group = stmt.subject.kind === 'state' ? stmt.subject.group : null;
+          const reads = stmt.subject.kind === 'machine' ? ['state:*', 'place:*', 'flag:*'] : resolveValue(stmt.subject, binding).flatMap((id) => stateFacts(this.ir, id, group));
           for (const arm of stmt.arms) {
             const before = out.length;
             this.flatten(arm.body, whens, binding, out, label);
@@ -657,7 +680,7 @@ class RuleExtractor {
   private leaf(stmt: IRStatement, binding: ValueBinding): { writes: ConeWrite[]; reads: Fact[] } | null {
     switch (stmt.kind) {
       case 'change':
-        return { writes: resolveValue(stmt.entity, binding).map((id) => ({ fact: `state:${id}`, value: stmt.state })), reads: [] };
+        return { writes: resolveValue(stmt.entity, binding).flatMap((id) => stateFacts(this.ir, id, stmt.group ?? null, stmt.state)).map((fact) => ({ fact, value: stmt.state })), reads: [] };
       case 'change-player': {
         // The player is now wherever the new role holder stands.
         const holders = resolveValue(stmt.entity, binding);
@@ -793,6 +816,10 @@ export function valueReads(value: IRValue, binding: ValueBinding, ir: StoryIR): 
       const owners = value.owner ? resolveValue(value.owner, binding) : ['story'];
       return owners.map((id) => `counter:${id}.${value.name}`);
     }
+    case 'state':
+      return resolveValue(value.base, binding).flatMap((id) => stateFacts(ir, id, value.group));
+    case 'machine':
+      return ['state:*', 'place:*', 'flag:*'];
     case 'timer':
       return timerKeysOf(ir, value.name, value.owner, binding).map((key) => `timer:${key}`);
     default:

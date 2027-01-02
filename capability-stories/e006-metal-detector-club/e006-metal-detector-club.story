@@ -99,7 +99,7 @@ define sound tone-sings
 ## Things that are the same wherever they are met.
 
 define trait farm-gate
-  states, reversible: untried, shut-behind
+  farm-gate states, reversible: untried, shut-behind
 
   on the player opening while Tam is barring
     refuse tam-reaches-over
@@ -114,7 +114,7 @@ define trait porch-boots
 define trait buried-signal
   data
     find: entity
-  states: loaded, dug
+  buried-signal states: loaded, dug
 
   on the player digging while it is dug
     refuse already-dug

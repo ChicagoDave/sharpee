@@ -105,7 +105,7 @@ define trait patient
     phrase whole-measured
 
 define trait medicine-cup
-  states, reversible: undosed, half-dosed, whole-dosed
+  medicine-cup states, reversible: undosed, half-dosed, whole-dosed
 
 define trait whole-owed
 

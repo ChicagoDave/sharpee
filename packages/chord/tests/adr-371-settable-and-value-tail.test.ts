@@ -115,8 +115,7 @@ describe('settable (ADR-371 D3)', () => {
   A dial.
 `));
     const dial = compiled.entities.find((e) => e.id === 'dial')!;
-    expect(dial.states).toEqual(['low', 'medium', 'high']);
-    expect(dial.statesReversible).toBe(true);
+    expect(dial.stateGroups).toEqual([{ name: null, states: ['low', 'medium', 'high'], reversible: true }]);
     expect(dial.traits.map((t) => t.name)).toContain('settable');
   });
 });

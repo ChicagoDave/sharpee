@@ -68,7 +68,7 @@ import type {
   Span,
   StoryIR,
 } from '@sharpee/chord';
-import { forEachStatementRoot, targetOf, type WriterOwner } from './statements.js';
+import { forEachStatementRoot, stateAsked, targetOf, type WriterOwner } from './statements.js';
 
 // ---------------------------------------------------------------------------
 // Records
@@ -166,9 +166,9 @@ export type BranchPrecondition =
   /** A guard on the way to the leaf, and whether it must hold or fail. */
   | { kind: 'condition'; condition: IRCondition; holds: boolean }
   /** A `select on <entity>.state` arm — the entity is in this state. */
-  | { kind: 'state'; entity: string; state: string }
+  | { kind: 'state'; entity: string; state: string; group?: string }
   /** A `select on the story.state` arm — the story is in this phase. */
-  | { kind: 'story-state'; state: string }
+  | { kind: 'story-state'; state: string; group?: string }
   /** A `select on` arm over something other than a resolvable state. */
   | { kind: 'value'; subject: IRValue; value: string }
   /** An ordinal body — this is the n-th firing. */
@@ -284,11 +284,14 @@ interface Leaf {
  *   state, else an opaque value term
  */
 function armTerm(subject: unknown, value: string, itBinding: string | undefined): BranchPrecondition {
-  if (isWalkable(subject) && !Array.isArray(subject) && subject.kind === 'field' && subject.field === 'state') {
-    const base = subject.base as IRNode | undefined;
-    if (base?.kind === 'story') return { kind: 'story-state', state: value };
+  if (isWalkable(subject) && !Array.isArray(subject) && subject.kind === 'machine') {
+    return { kind: 'machine-state', machine: String(subject.name), state: value };
+  }
+  if (isWalkable(subject) && !Array.isArray(subject) && subject.kind === 'state') {
+    const { base, group } = stateAsked(subject);
+    if (isWalkable(base) && !Array.isArray(base) && base.kind === 'story') return { kind: 'story-state', state: value, ...group };
     const entity = targetOf(base, itBinding);
-    if (entity !== undefined) return { kind: 'state', entity, state: value };
+    if (entity !== undefined) return { kind: 'state', entity, state: value, ...group };
   }
   return { kind: 'value', subject: subject as IRValue, value };
 }
@@ -618,10 +621,11 @@ function emitSequenceDef(node: IRNode, owner: WriterOwner, into: ClauseBranch[])
   for (const step of node.steps as IRNode[]) {
     const timing = step.timing as 'at-turn' | 'later' | 'becomes';
     const turns = Number(step.turns);
-    const anchor = (step.anchor as { owner: string; state: string } | null | undefined) ?? null;
+    const anchor = (step.anchor as { owner: string; state: string; group?: string } | null | undefined) ?? null;
     const pre: BranchPrecondition[] = [];
     if (anchor) {
-      pre.push(anchor.owner === 'story' ? { kind: 'story-state', state: anchor.state } : { kind: 'state', entity: anchor.owner, state: anchor.state });
+      const group = anchor.group === undefined ? {} : { group: anchor.group };
+      pre.push(anchor.owner === 'story' ? { kind: 'story-state', state: anchor.state, ...group } : { kind: 'state', entity: anchor.owner, state: anchor.state, ...group });
     }
     emitClause(
       {

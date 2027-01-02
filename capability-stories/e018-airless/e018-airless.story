@@ -172,10 +172,10 @@ define trait leaky
   on the player sealing while it is not whistling
     refuse already-sealed
 
-  on the player sealing while the patch plate is not in the hole
+  on the player sealing while the patch plate is not on the hole
     refuse sealant-sucked-out
 
-  on the player sealing while the patch plate is in the hole
+  on the player sealing while the patch plate is on the hole
     change it to sealed
     phrase hole-is-sealed
 
@@ -980,9 +980,9 @@ create a tank valve aka valve, stub
     phrase handle-fits
 
   on the player turning
-    phrase stub-skins-gloves when the tank handle is not in the tank valve
-    change the tank valve to open-wide when the tank handle is in the tank valve
-    win tank-opened when the tank handle is in the tank valve
+    phrase stub-skins-gloves when the tank handle is not on the tank valve
+    change the tank valve to open-wide when the tank handle is on the tank valve
+    win tank-opened when the tank handle is on the tank valve
 
 create Captain Ruiz aka captain
   a person, very stubborn

@@ -155,7 +155,7 @@ define condition slab-tilted: (the east bed is full and the west bed is spent) o
 define condition slab-seated: the east bed is spent and the west bed is spent
 
 define trait sand-bed
-  states, reversible: full, half, spent
+  sand-bed states, reversible: full, half, spent
 
   on the player tapping while not the player has the mallet
     refuse no-mallet

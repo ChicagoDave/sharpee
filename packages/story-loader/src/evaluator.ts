@@ -17,13 +17,13 @@
  * - Unknown constructs throw LoadError: the compiler gates should make
  *   these unreachable; reaching one is a loader bug, not author error.
  */
-import { qualifiedTimerKey, type IRCondition, type IREntity, type IRTimerDef, type IRValue, type StoryIR } from '@sharpee/chord';
+import { groupNamed, groupsHolding, qualifiedTimerKey, type IRCondition, type IREntity, type IRStateGroup, type IRTimerDef, type IRValue, type StoryIR } from '@sharpee/chord';
 import { createSeededRandom, type RandomService, type SeededRandom } from '@sharpee/core';
 import type { ClientCapabilities } from '@sharpee/if-domain';
 import { exitBlockedKey } from '@sharpee/stdlib';
 import { classifiesAs, composesAdjective } from './kind-classification.js';
 import { HELD_LINE_READS, isWordReader, STATE_ADJECTIVE_READS } from './is-word-readers.js';
-import type { CharacterWordRead } from './pin-grammar.js';
+import { machineNameOf, type CharacterWordRead, type StatePinRead } from './pin-grammar.js';
 import { PLATFORM_STATE_READS, platformStateHolds, type PlatformStateFields } from './platform-state-reads.js';
 import {
   AttachedBehavior,
@@ -53,7 +53,7 @@ import { askedWordFor, dialogueTurn, isInterrupted, recencyWordFor } from '@shar
 import { CHAPTER_CURRENT_KEY } from '@sharpee/ext-chapters';
 import { LoadError } from './errors.js';
 import { worldIdOf } from './identity.js';
-import { CHORD_RNG_KEY, CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, CHORD_TRAIT_PREFIX, IDLE_TIMER_RECORD, adjacentKey, counterKey, landingKey, timerKey, type AdjacentRecord, type LandingRecord, type TimerRecord } from './state-keys.js';
+import { CHORD_RNG_KEY, CHORD_TRAIT_PREFIX, IDLE_TIMER_RECORD, adjacentKey, counterKey, landingKey, machineKey, stateGroupKey, timerKey, type AdjacentRecord, type LandingRecord, type TimerRecord } from './state-keys.js';
 
 export interface EvalContext {
   world: WorldModel;
@@ -155,9 +155,16 @@ export class Evaluator {
   /** The mood words in force (platform + story customs), for the `is <word>` reader table. */
   private readonly moodWords: ReadonlySet<string>;
 
+  /** The story's own state groups. */
+  private readonly storyGroups: readonly IRStateGroup[];
+  /** Every `define machine`. */
+  private readonly machines: StoryIR['machines'];
+
   constructor(ir: StoryIR, seed?: number) {
     for (const c of ir.conditions) this.conditions.set(c.name, c.condition);
     this.irEntities = ir.entities;
+    this.storyGroups = ir.story.stateGroups;
+    this.machines = ir.machines;
     for (const e of ir.entities) this.irEntityById.set(e.id, e);
     this.storyTraitNames = new Set(ir.traits.map((t) => t.name));
     for (const t of ir.timers ?? []) this.timerDefs.set(t.qualified, t);
@@ -218,7 +225,7 @@ export class Evaluator {
       }
       case 'story-state':
         // The story object's phase (`while after-hours`, ratchet D2).
-        return ctx.world.getStateValue(CHORD_STORY_STATE_KEY) === cond.state;
+        return this.groupsMeant(this.storyGroups, cond.group ?? null, cond.state).some((group) => ctx.world.getStateValue(stateGroupKey('story', group.name)) === cond.state);
       case 'timer-has': {
         // ADR-325 D3d: `has started` = running, stopped, or expired; `has
         // expired` = over. Idle (never started, or reset) answers no to both.
@@ -426,6 +433,8 @@ export class Evaluator {
       case 'is': {
         const subject = this.evalValue(cond.subject, ctx);
         if (cond.object.kind === 'symbol') {
+          // A state read is a word already, never the id of a thing.
+          if (cond.subject.kind === 'state' || cond.subject.kind === 'machine') return raw(subject === cond.object.name);
           return raw(this.symbolHolds(subject, cond.object.name, ctx));
         }
         return raw(String(subject) === String(this.evalValue(cond.object, ctx)));
@@ -442,7 +451,9 @@ export class Evaluator {
           cond.object.kind === 'symbol' ? cond.object.name : String(this.evalValue(cond.object, ctx));
         return raw(classifiesAs(irEntity, classifier, this.storyTraitNames));
       }
-      case 'is-in': {
+      // `is on` is the same question with a surface's word (ADR-423 change 39): the compiler checks the word.
+      case 'is-in':
+      case 'is-on': {
         // ADR-325 D1: the place may be `<owner>'s location`; an offstage
         // owner has none, and `is in` nothing is false, never an error.
         const subjectId = this.entityValue(cond.subject, ctx);
@@ -536,8 +547,8 @@ export class Evaluator {
           // for a carried lit light source — never the raw `requiresLight` field.
           return VisibilityBehavior.isDark(entity, ctx.world);
         }
-        const state = ctx.world.getStateValue(CHORD_STATE_PREFIX + subject);
-        if (state !== undefined && state === symbol) return true;
+        const held = groupsHolding(this.irEntityById.get(subject)?.stateGroups ?? [], symbol);
+        if (held.some((group) => ctx.world.getStateValue(stateGroupKey(subject, group.name)) === symbol)) return true;
         switch (reader) {
           case 'state-adjective':
             return this.stateAdjectiveHolds(entity, symbol, ctx.world) ?? false;
@@ -565,6 +576,46 @@ export class Evaluator {
   }
 
   /**
+   * The state an owner is in, in the group a pin means (ADR-423 changes 13
+   * and 16). It changes nothing.
+   *
+   * @param world the live world
+   * @param owner an IR entity id, `story`, or a machine's name
+   * @param group the group the pin names, or null for the bare word
+   * @param word the state the pin claims, which says the group when none is named
+   * @returns the reading, or undefined for an owner that declares no states
+   */
+  readStatePin(world: WorldModel, owner: string, group: string | null, word: string): StatePinRead | undefined {
+    const inState = (key: string): StatePinRead => {
+      const actual = world.getStateValue(key);
+      return typeof actual === 'string' ? { kind: 'state', actual } : { kind: 'no-state' };
+    };
+    const groups = owner === 'story' ? this.storyGroups : this.irEntityById.get(owner)?.stateGroups;
+    if (groups === undefined) {
+      const machine = group === null ? this.machines.find(({ name }) => machineNameOf(name) === machineNameOf(owner)) : undefined;
+      return machine === undefined ? undefined : { kind: 'state', actual: this.machineState(machine.name, world) };
+    }
+    if (groups.length === 0) return undefined;
+    const meant = this.groupsMeant(groups, group, word);
+    if (meant.length > 1) return { kind: 'ambiguous', groups: meant.map((g) => g.name ?? '') };
+    const one = meant[0] ?? (group === null && groups.length === 1 ? groups[0] : undefined);
+    return one === undefined ? { kind: 'no-state' } : inState(stateGroupKey(owner, one.name));
+  }
+
+  /** The state a machine is in, as its registry reads it: the first one when none is stored, or when the story no longer has the stored one. */
+  private machineState(name: string, world: WorldModel): string {
+    const machine = this.machines.find((m) => m.name === name);
+    if (!machine) throw new LoadError(`No machine is named \`${name}\`.`);
+    const stored = world.getStateValue(machineKey(name));
+    return typeof stored === 'string' && machine.states.some((state) => state.name === stored) ? stored : machine.initialState;
+  }
+
+  /** The groups a state word may belong to: the named one, or each that has the word. */
+  private groupsMeant(groups: readonly IRStateGroup[], name: string | null, word: string): readonly IRStateGroup[] {
+    return name === null ? groupsHolding(groups, word) : groups.filter((group) => group.name === name);
+  }
+
+  /**
    * Whether a character's word holds of someone now, and what holds instead
    * (ADR-310 D16, ADR-318 D8, ADR-421 D6). Mood words, the story's own among
    * them, classify by nearest coordinates; threat words read the threat
@@ -579,7 +630,7 @@ export class Evaluator {
    */
   readCharacterWord(world: WorldModel, entityId: string, word: string): CharacterWordRead | undefined {
     if (isWordReader(word, this.moodWords) !== 'character-model') return undefined;
-    if (this.irEntityById.get(entityId)?.states.includes(word)) return undefined;
+    if (groupsHolding(this.irEntityById.get(entityId)?.stateGroups ?? [], word).length > 0) return undefined;
     if (word === 'asked') return { kind: 'only-while-choosing' };
     const trait = world.getEntity(entityId)?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
     if (!trait) return { kind: 'no-character' };
@@ -670,6 +721,15 @@ export class Evaluator {
         }
         return this.readField(base, value.field, ctx);
       }
+      case 'state': {
+        const owner = value.base.kind === 'story' ? 'story' : this.ownerIrId(value.base, ctx);
+        const groups = owner === 'story' ? this.storyGroups : (this.irEntityById.get(owner)?.stateGroups ?? []);
+        const group = value.group === null ? (groups.length === 1 ? groups[0] : undefined) : groupNamed(groups, value.group);
+        // `the match` and a slot are known only here, and may have no such group: then they are in none of its states.
+        return group === undefined ? null : ctx.world.getStateValue(stateGroupKey(owner, group.name));
+      }
+      case 'machine':
+        return this.machineState(value.name, ctx.world);
       case 'timer': {
         // ADR-325 D3d: the timer's current named turn, `expired` once over,
         // and no value (null) before it starts or after a reset.
@@ -948,10 +1008,6 @@ export class Evaluator {
         const landing = this.drawLanding(worldId, ctx.world);
         if (landing !== undefined) return landing;
         return ctx.world.getContainingRoom(worldId)?.id ?? ctx.world.getLocation(worldId);
-      }
-      case 'state': {
-        if (!this.irEntityById.has(worldId)) throw new LoadError('Cannot read `state` of a non-story entity.');
-        return ctx.world.getStateValue(CHORD_STATE_PREFIX + worldId);
       }
       default: {
         // Chord trait data fields (Phase B): stored as own properties on

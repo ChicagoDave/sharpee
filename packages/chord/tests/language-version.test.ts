@@ -363,7 +363,7 @@ const PINNED = {
   // Re-pinned 2027-01-01 (ADR-423 changes 5, 6, 7a and 10): a clause's head is
   // the command as the player types it, `anyone` may act, and the role head is
   // gone. Breaking; the 4.5.0 pin re-recorded, as above.
-  ebnfSha256: '80939b899dcfe86506f8d251c580c08809230f99c8df634d113ddcdf9dda1ee6',
+  ebnfSha256: '37cdc4d4db32a5e6fff9d755ba5f1427106710b9f39fd5aa629a9eb872cd1054',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

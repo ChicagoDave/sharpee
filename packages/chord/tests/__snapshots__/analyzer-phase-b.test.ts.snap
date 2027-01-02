@@ -175,8 +175,7 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "line": 10,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -227,8 +226,7 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "line": 15,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [],
       "wears": [],
@@ -335,11 +333,17 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "line": 108,
       },
       "startsStates": [],
-      "states": [
-        "hungry",
-        "content",
+      "stateGroups": [
+        {
+          "name": "feedable",
+          "reversible": true,
+          "states": [
+            "hungry",
+            "content",
+          ],
+          "trait": "feedable",
+        },
       ],
-      "statesReversible": false,
       "topics": [],
       "traits": [
         {
@@ -449,8 +453,7 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "line": 120,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -532,8 +535,7 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "line": 126,
       },
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "topics": [],
       "traits": [
         {
@@ -603,40 +605,45 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "id": "alex",
         "kind": "person",
         "startsIn": "petting-zoo",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "garden-snake",
         "kind": "thing",
         "startsIn": "petting-zoo",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "handful-of-feed",
         "kind": "thing",
         "startsIn": "petting-zoo",
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "petting-zoo",
         "kind": "room",
         "startsIn": null,
-        "states": [],
+        "stateGroups": [],
       },
       {
         "id": "pygmy-goats",
         "kind": "thing",
         "startsIn": "petting-zoo",
-        "states": [
-          "hungry",
-          "content",
+        "stateGroups": [
+          {
+            "name": "feedable",
+            "states": [
+              "hungry",
+              "content",
+            ],
+          },
         ],
       },
     ],
     "exits": [],
     "landings": [],
     "selects": [],
-    "stamp": "dcf7c4cbca7f72f0c0959fd9dbccda3b3f697fa25e1c1ef8d789335380c37f38",
+    "stamp": "8496bcf0d4e53615d73d4b6478374106484a60014b4f40ed927c3a1bba98ec8e",
     "timers": [],
   },
   "languageVersion": "4.5.0",
@@ -1310,8 +1317,7 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
   },
   "story": {
     "onClauses": [],
-    "reversible": false,
-    "states": [],
+    "stateGroups": [],
   },
   "storyEvents": [
     "fed",
@@ -1564,8 +1570,7 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "endLine": 82,
         "line": 55,
       },
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
     },
     {
       "data": [
@@ -1671,7 +1676,11 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
             },
             "pred": "is",
             "subject": {
-              "kind": "it",
+              "base": {
+                "kind": "it",
+              },
+              "group": "feedable",
+              "kind": "state",
             },
           },
           "id": "trait.feedable.on-feeding-by-player#2",
@@ -1747,7 +1756,11 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
             },
             "pred": "is",
             "subject": {
-              "kind": "it",
+              "base": {
+                "kind": "it",
+              },
+              "group": "feedable",
+              "kind": "state",
             },
           },
           "id": "trait.feedable.on-feeding-by-player#3",
@@ -1770,11 +1783,16 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "endLine": 106,
         "line": 84,
       },
-      "states": [
-        "hungry",
-        "content",
+      "stateGroups": [
+        {
+          "name": "feedable",
+          "reversible": true,
+          "states": [
+            "hungry",
+            "content",
+          ],
+        },
       ],
-      "statesReversible": true,
     },
   ],
   "uses": [

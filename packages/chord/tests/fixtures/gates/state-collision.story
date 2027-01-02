@@ -6,10 +6,10 @@ story
   story-version: 0.0.1
 
 define trait feedable
-  states, reversible: hungry, content
+  feedable states, reversible: hungry, content
 
 define trait moody
-  states, reversible: content, grumpy
+  moody states, reversible: content, grumpy
 
 create a llama
   a thing, singular, scenery

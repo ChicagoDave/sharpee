@@ -35,7 +35,7 @@ define condition tin-is-short: the fare tin's takings is less than 25 or (the fa
 ## Anybody who rides the bus. The driver opens the doors and they do the rest.
 
 define trait passenger
-  states, reversible: waiting, aboard, agreed, gone
+  passenger states, reversible: waiting, aboard, agreed, gone
 
   on every turn while it is waiting and the player is in the bus and the doors is open and the bus is in its location
     change it to aboard

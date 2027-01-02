@@ -24,7 +24,7 @@ import {
   WorldModel,
 } from '@sharpee/world-model';
 import { PLATFORM_STATE_WRITES } from '../src/platform-state-writes';
-import { CHORD_STATE_PREFIX } from '../src/state-keys';
+import { CHORD_STATE_PREFIX, stateGroupKey } from '../src/state-keys';
 import { bootTurns } from './helpers/boot-turns';
 
 const SOURCE = `story
@@ -49,7 +49,7 @@ define action kindling
       It catches.
 
 define trait banked
-  states: cold, lit
+  banked states: cold, lit
 
   on the player pushing
     change it to lit
@@ -307,10 +307,10 @@ describe('change on a slot, and on a state a trait declares (GH #707)', () => {
     await b.turn('touch lamp');
     const brazier = b.world.getEntity(b.id('brazier'))!;
     expect(brazier.has(TraitType.LIGHT_SOURCE)).toBe(false);
-    expect(b.world.getStateValue(CHORD_STATE_PREFIX + 'brazier')).not.toBe('lit');
+    expect(b.world.getStateValue(stateGroupKey('brazier', 'banked'))).not.toBe('lit');
 
     await b.turn('push brazier');
-    expect(b.world.getStateValue(CHORD_STATE_PREFIX + 'brazier')).toBe('lit');
+    expect(b.world.getStateValue(stateGroupKey('brazier', 'banked'))).toBe('lit');
   });
 });
 

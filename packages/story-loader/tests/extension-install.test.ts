@@ -76,7 +76,7 @@ function bootHeadless(source: string, uses?: string[]) {
   world.setPlayer(player.id);
   const plugins: TurnPlugin[] = [];
   const engine = stubStoryEngine({ getPluginRegistry: () => recordingPluginRegistry(plugins) });
-  return { story, engine, plugins };
+  return { story, engine, plugins, world };
 }
 
 const NO_MACHINE_STORY = `story
@@ -104,23 +104,23 @@ before the game starts
 
 describe('state machines are core (ADR-377 D2) — the loader installs the plugin for every story', () => {
   it('`define machine` with no `use` line is lowered into a registered state-machine plugin', () => {
-    const { story, engine, plugins } = bootHeadless(MACHINE_STORY);
+    const { story, engine, plugins, world } = bootHeadless(MACHINE_STORY);
     story.onEngineReady(engine);
     const sm = plugins.find((p) => p.id === 'sharpee.plugin.state-machine') as
-      | { getRegistry(): { getMachineState(id: string): string | undefined } }
+      | { getRegistry(): { getMachineState(id: string, world: WorldModel): string | undefined } }
       | undefined;
     expect(sm).toBeDefined();
-    expect(sm!.getRegistry().getMachineState('chord.machine.the-watch')).toBe('waiting');
+    expect(sm!.getRegistry().getMachineState('chord.machine.the-watch', world)).toBe('waiting');
   });
 
   it('a story with no machine still registers the plugin, empty (AC-1)', () => {
-    const { story, engine, plugins } = bootHeadless(NO_MACHINE_STORY);
+    const { story, engine, plugins, world } = bootHeadless(NO_MACHINE_STORY);
     story.onEngineReady(engine);
     const sm = plugins.find((p) => p.id === 'sharpee.plugin.state-machine') as
-      | { getRegistry(): { getState(): { instances: unknown[] } } }
+      | { getRegistry(): { getMachineState(id: string, world: WorldModel): string | undefined } }
       | undefined;
     expect(sm).toBeDefined();
-    expect(sm!.getRegistry().getState().instances).toEqual([]);
+    expect(sm!.getRegistry().getMachineState('chord.machine.the-watch', world)).toBeUndefined();
   });
 
   it('the registry carries no state-machines entry', () => {

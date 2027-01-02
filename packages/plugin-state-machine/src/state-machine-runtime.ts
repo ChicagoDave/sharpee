@@ -2,17 +2,24 @@
  * State Machine Runtime (ADR-119)
  *
  * Manages registered state machines and evaluates transitions each turn.
+ *
+ * Invariant: the state a machine is in lives in the world and nowhere else,
+ * under the machine's id, so that a save, a restore and an undo all carry
+ * it and whatever can read the world can ask it (ADR-423 change 16). A
+ * machine's id is therefore a world-state key, and no other value may use it.
+ *
+ * Public interface: `StateMachineRegistry`.
+ * Owner context: plugin-state-machine.
  */
 
 import { type ISemanticEvent } from '@sharpee/core';
+import type { WorldModel } from '@sharpee/world-model';
 import {
   StateMachineDefinition,
   EntityBindings,
   EvaluationContext,
   TransitionDefinition,
   TransitionTrigger,
-  StateMachineInstanceState,
-  StateMachineRegistryState,
 } from './types.js';
 import { evaluateGuard } from './guard-evaluator.js';
 import { executeEffects } from './effect-executor.js';
@@ -20,8 +27,6 @@ import { executeEffects } from './effect-executor.js';
 interface RegisteredMachine {
   definition: StateMachineDefinition;
   bindings: EntityBindings;
-  currentState: string;
-  history: string[];
 }
 
 /**
@@ -33,7 +38,7 @@ export class StateMachineRegistry {
   private machines = new Map<string, RegisteredMachine>();
 
   /**
-   * Register a machine and start it in its initial state.
+   * Register a machine. It is in its initial state until it moves.
    * @param definition The machine to add.
    * @param bindings Role-to-entity bindings (e.g. `{ $door: doorId }`).
    * @throws if the id is already registered or the initial state is missing.
@@ -49,8 +54,6 @@ export class StateMachineRegistry {
     this.machines.set(definition.id, {
       definition,
       bindings: { ...bindings },
-      currentState: definition.initialState,
-      history: [definition.initialState],
     });
   }
 
@@ -59,14 +62,23 @@ export class StateMachineRegistry {
     this.machines.delete(id);
   }
 
-  /** The current state name of a machine, or `undefined` if not registered. */
-  getMachineState(id: string): string | undefined {
-    return this.machines.get(id)?.currentState;
+  /**
+   * The state a machine is in.
+   *
+   * @param id the machine's id
+   * @param world the world that holds the state
+   * @returns the state's name, or `undefined` if the machine is not registered
+   */
+  getMachineState(id: string, world: WorldModel): string | undefined {
+    const machine = this.machines.get(id);
+    return machine && this.stateOf(machine, world);
   }
 
-  /** The ordered state history of a machine, or `undefined` if not registered. */
-  getMachineHistory(id: string): string[] | undefined {
-    return this.machines.get(id)?.history;
+  /** The stored state, or the initial one for a machine that has not moved or whose stored state the story no longer has. */
+  private stateOf(machine: RegisteredMachine, world: WorldModel): string {
+    const { definition } = machine;
+    const stored = world.getStateValue(definition.id);
+    return typeof stored === 'string' && definition.states[stored] ? stored : definition.initialState;
   }
 
   /**
@@ -78,7 +90,7 @@ export class StateMachineRegistry {
     const allEvents: ISemanticEvent[] = [];
 
     for (const machine of this.machines.values()) {
-      const stateDef = machine.definition.states[machine.currentState];
+      const stateDef = machine.definition.states[this.stateOf(machine, ctx.world)];
       if (!stateDef || stateDef.terminal || !stateDef.transitions?.length) continue;
 
       const transition = this.findMatchingTransition(
@@ -169,7 +181,8 @@ export class StateMachineRegistry {
     ctx: EvaluationContext
   ): ISemanticEvent[] {
     const events: ISemanticEvent[] = [];
-    const currentStateDef = machine.definition.states[machine.currentState];
+    const from = this.stateOf(machine, ctx.world);
+    const currentStateDef = machine.definition.states[from];
     const targetStateDef = machine.definition.states[transition.target];
 
     if (!targetStateDef) {
@@ -193,8 +206,7 @@ export class StateMachineRegistry {
     }
 
     // 3. Move to target state
-    machine.currentState = transition.target;
-    machine.history.push(transition.target);
+    ctx.world.setStateValue(machine.definition.id, transition.target);
 
     // 4. Execute onEnter effects of target state
     if (targetStateDef.onEnter) {
@@ -211,38 +223,12 @@ export class StateMachineRegistry {
       entities: {},
       data: {
         machineId: machine.definition.id,
-        from: machine.history[machine.history.length - 2],
+        from,
         to: transition.target,
       },
       tags: ['state-machine', machine.definition.id],
     });
 
     return events;
-  }
-
-  // ─── Serialization ──────────────────────────────────────────────────────
-
-  /** Serialize every machine instance (current state + history) for saving. */
-  getState(): StateMachineRegistryState {
-    const instances: StateMachineInstanceState[] = [];
-    for (const machine of this.machines.values()) {
-      instances.push({
-        id: machine.definition.id,
-        currentState: machine.currentState,
-        history: [...machine.history],
-      });
-    }
-    return { instances };
-  }
-
-  /** Restore machine instances from a prior {@link getState} result on load. */
-  setState(state: StateMachineRegistryState): void {
-    for (const instanceState of state.instances) {
-      const machine = this.machines.get(instanceState.id);
-      if (machine) {
-        machine.currentState = instanceState.currentState;
-        machine.history = [...instanceState.history];
-      }
-    }
   }
 }

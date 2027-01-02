@@ -188,7 +188,7 @@ describe('the story, a card and a claim', () => {
     const words = [...CHARACTER_MANIFEST.moods, ...CHARACTER_MANIFEST.threats, ...CHARACTER_MANIFEST.pressureBands, 'brooding', 'interrupted'];
     let held = 0;
     for (const id of ['alice', 'bea', 'porter', 'lamp', 'alex']) {
-      const declared = IR.entities.find((entity) => entity.id === id)!.states;
+      const declared = IR.entities.find((entity) => entity.id === id)!.stateGroups.flatMap((group) => group.states);
       for (const word of words) {
         const answer = story(id, word);
         if (answer) held++;

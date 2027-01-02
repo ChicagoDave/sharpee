@@ -4,7 +4,7 @@
 
 define condition key-is-at-ease: the master key is yours or the player wears the brown coat
 
-define condition key-is-astray: not key-is-at-ease and the master key is not in the key hook
+define condition key-is-astray: not key-is-at-ease and the master key is not on the key hook
 
 create the Ground Floor
   a region

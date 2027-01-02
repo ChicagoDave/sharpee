@@ -172,7 +172,7 @@ define condition fire-will-last: the stove is coaled and the armful of firewood 
 
 define condition fire-too-small: not fire-will-last
 
-define condition light-will-last: the lamp is in the window sill and the lamp is lit and the lamp is brimming
+define condition light-will-last: the lamp is on the window sill and the lamp is lit and the lamp is brimming
 
 define condition light-too-weak: not light-will-last
 
@@ -591,15 +591,15 @@ create a soapstone aka stone, foot warmer
     restart cooling
     phrase stone-in-hand
 
-  on every turn while the soapstone is in the stove top and the soapstone is cold
+  on every turn while the soapstone is on the stove top and the soapstone is cold
     start heating
 
   when heating expires
-    change the soapstone to hot when the soapstone is in the stove top
+    change the soapstone to hot when the soapstone is on the stove top
     reset heating
 
   when cooling expires
-    change the soapstone to cold when the soapstone is not in the stove top
+    change the soapstone to cold when the soapstone is not on the stove top
     phrase stone-cold when the player has the soapstone
 
   A slab of gray soapstone with a wire handle. On a sleigh ride it goes under the lap robe to keep your feet warm.
@@ -937,7 +937,7 @@ create a soup pot aka pot
   in the Cloakroom
   states: cold, steaming
 
-  on every turn while the soup pot is in the stove top and the soup pot is cold
+  on every turn while the soup pot is on the stove top and the soup pot is cold
     start simmering
 
   when simmering expires

@@ -31,9 +31,9 @@ define sound ship-whistle from "audio/ship-whistle.wav"
 ## What the machine is doing. Each part asks about the part that drives it.
 
 define condition engine-turning: the steam valve is open
-define condition train-right: the brass wheel is in the gear frame and the small iron wheel is in the gear frame
-define condition train-backward: the big iron wheel is in the gear frame
-define condition train-short: (the brass wheel is in the gear frame or the small iron wheel is in the gear frame) and not train-right
+define condition train-right: the brass wheel is on the gear frame and the small iron wheel is on the gear frame
+define condition train-backward: the big iron wheel is on the gear frame
+define condition train-short: (the brass wheel is on the gear frame or the small iron wheel is on the gear frame) and not train-right
 define condition train-empty: not train-right and not train-backward and not train-short
 define condition train-gapped: train-short or train-empty
 define condition bearing-mended: the new brass is in the east bearing
@@ -415,7 +415,7 @@ create a brass wheel aka brass gear, clock weight
   on the player putting the gear frame while engine-turning
     refuse wheels-moving
 
-  on the player putting the gear frame while the big iron wheel is in the gear frame
+  on the player putting the gear frame while the big iron wheel is on the gear frame
     refuse no-room-for-small
 
   after the player putting the gear frame
@@ -704,7 +704,7 @@ create a small iron wheel aka small wheel, iron gear
   on the player putting the gear frame while engine-turning
     refuse wheels-moving
 
-  on the player putting the gear frame while the big iron wheel is in the gear frame
+  on the player putting the gear frame while the big iron wheel is on the gear frame
     refuse no-room-for-small
 
   after the player putting the gear frame

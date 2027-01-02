@@ -14,7 +14,7 @@ story
 define condition idle-neighbor: it is idle
 
 define trait inked
-  states: dry, wet
+  inked states: dry, wet
 
 create the Press Room
   a room
@@ -60,7 +60,7 @@ create a cap
 create a roller
   a thing, singular, inked
   in the Press Room
-  states: idle, turning
+  motion states: idle, turning
 
   A roller.
 

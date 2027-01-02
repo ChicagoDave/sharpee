@@ -39,6 +39,8 @@ export interface PlacementClaim {
 export interface StateClaim {
   entity: string;
   value: string;
+  /** The state group the value belongs to, when it has a name (ADR-423 change 13). */
+  group?: string;
 }
 /** `flag` — a trait field such as the readable trait's `hasBeenRead`; `value` defaults to true. */
 export interface FlagClaim {

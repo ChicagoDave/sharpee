@@ -13,7 +13,7 @@
 import { describe, expect, it } from 'vitest';
 import { compile } from '@sharpee/chord';
 import { IFEntity, WorldModel, ActorTrait } from '@sharpee/world-model';
-import { ChordStory, CHORD_STATE_PREFIX, createStory, Evaluator } from '../src';
+import { ChordStory, createStory, Evaluator, stateGroupKey } from '../src';
 
 const SOURCE = `story
   title: Feeding Time
@@ -25,7 +25,7 @@ const SOURCE = `story
 define condition hungry-one: it is hungry
 
 define trait feedable
-  states: hungry, fed
+  feedable states: hungry, fed
 
 create the Barn
   a room
@@ -91,15 +91,15 @@ describe('D10 — an open condition over a union state selects per candidate', (
 
   it('matches only the entities currently in the state', () => {
     const l = load();
-    l.world.setStateValue(CHORD_STATE_PREFIX + 'sheep', 'fed');
+    l.world.setStateValue(stateGroupKey('sheep', 'feedable'), 'fed');
     expect(l.ev.matchesOf('hungry-one', { world: l.world })).toEqual(['goat']);
     expect(l.ev.evalCondition({ kind: 'any-of', condition: 'hungry-one' }, { world: l.world })).toBe(true);
   });
 
   it('feeding both empties the match set — the existential goes false, the negated one true', () => {
     const l = load();
-    l.world.setStateValue(CHORD_STATE_PREFIX + 'goat', 'fed');
-    l.world.setStateValue(CHORD_STATE_PREFIX + 'sheep', 'fed');
+    l.world.setStateValue(stateGroupKey('goat', 'feedable'), 'fed');
+    l.world.setStateValue(stateGroupKey('sheep', 'feedable'), 'fed');
     expect(l.ev.matchesOf('hungry-one', { world: l.world })).toEqual([]);
     expect(l.ev.evalCondition({ kind: 'any-of', condition: 'hungry-one' }, { world: l.world })).toBe(false);
     expect(l.ev.evalCondition({ kind: 'none-of', condition: 'hungry-one' }, { world: l.world })).toBe(true);

@@ -26,7 +26,7 @@ define trait flavour
   data
     pinch: entity
     word: name
-  states: cryptic, understood
+  flavour states: cryptic, understood
 
   on the player adding while it is not understood
     refuse word-not-known

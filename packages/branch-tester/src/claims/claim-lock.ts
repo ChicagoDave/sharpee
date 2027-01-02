@@ -24,7 +24,7 @@
  */
 
 import { characterWordOf } from '../story-words.js';
-import { claimCone, renderClaimBlock, type ClaimsCompileResult, type IREntity, type StoryIR } from '@sharpee/chord';
+import { claimCone, groupsHolding, renderClaimBlock, type ClaimsCompileResult, type IREntity, type StoryIR } from '@sharpee/chord';
 import { CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY } from '@sharpee/story-loader';
 import { normalizeClaimSet, type Claim } from './claim-set.js';
 import { claimHolds, clauseKeysByFiredOf, entityIdByIrOf } from './claim-predicates.js';
@@ -128,10 +128,10 @@ interface TurnRecord {
 /** The per-entity facts a snapshot carries, for diffing two of them. */
 interface SnapshotFacts {
   readonly place: ReadonlyMap<string, string>;
+  /** By `<owner>` for a line with no name, and `<owner>.<group>` for a named one; the owner is an IR id or `story`. */
   readonly states: ReadonlyMap<string, unknown>;
   readonly flags: ReadonlyMap<string, string>;
   readonly counters: ReadonlyMap<string, number>;
-  readonly storyState: unknown;
 }
 
 function factsOf(snapshot: WorldSnapshot, irById: ReadonlyMap<string, string>): SnapshotFacts {
@@ -141,9 +141,8 @@ function factsOf(snapshot: WorldSnapshot, irById: ReadonlyMap<string, string>): 
   }
   const states = new Map<string, unknown>();
   const counters = new Map<string, number>();
-  let storyState: unknown;
   for (const [key, value] of Object.entries(snapshot.state ?? {})) {
-    if (key === CHORD_STORY_STATE_KEY) storyState = value;
+    if (key === CHORD_STORY_STATE_KEY || key.startsWith(`${CHORD_STORY_STATE_KEY}.`)) states.set(`story${key.slice(CHORD_STORY_STATE_KEY.length)}`, value);
     else if (key.startsWith(CHORD_STATE_PREFIX)) states.set(key.slice(CHORD_STATE_PREFIX.length), value);
     else if (typeof value === 'number') counters.set(key, value);
   }
@@ -156,7 +155,7 @@ function factsOf(snapshot: WorldSnapshot, irById: ReadonlyMap<string, string>): 
     }
     if (keep.length) flags.set(row.id, keep.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).join(','));
   }
-  return { place, states, flags, counters, storyState };
+  return { place, states, flags, counters };
 }
 
 /** Runtime ids whose place, Chord state, or stateful flags differ between two snapshots. */
@@ -168,9 +167,9 @@ function changedBetween(before: SnapshotFacts, after: SnapshotFacts, irById: Rea
   // Chord states are keyed by IR id; map back to runtime ids for one vocabulary.
   const runtimeByIr = new Map<string, string>();
   for (const [runtime, ir] of irById) runtimeByIr.set(ir, runtime);
-  for (const [irId, value] of after.states) {
-    if (before.states.get(irId) !== value) {
-      const runtime = runtimeByIr.get(irId);
+  for (const [stateOf, value] of after.states) {
+    if (before.states.get(stateOf) !== value) {
+      const runtime = runtimeByIr.get(stateOf.split('.')[0]);
       if (runtime !== undefined) out.add(runtime);
     }
   }
@@ -379,6 +378,7 @@ function offerOf(
     const entity = entityById.get(irId);
     return entity ? writtenName(entity) : undefined;
   };
+  const groupsOf = (owner: string) => (owner === 'story' ? ir.story.stateGroups : (entityById.get(owner)?.stateGroups ?? []));
   const ending = world.getEnding();
   if (ending && (ending.kind === 'victory' || ending.kind === 'defeat')) out.push({ sentence: `the story ends in ${ending.kind}` });
   if (cardRoom !== undefined && cardRoom !== bootRoom) {
@@ -394,11 +394,14 @@ function offerOf(
       if (name) out.push({ sentence: `the player has ${name}` });
     }
   }
-  if (card.storyState !== boot.storyState && typeof card.storyState === 'string') out.push({ sentence: `the story is ${card.storyState}` });
-  for (const [irId, value] of card.states) {
-    if (boot.states.get(irId) === value || typeof value !== 'string') continue;
-    const name = nameOf(irId);
-    if (name) out.push({ sentence: `${name} is ${value}` });
+  for (const [stateOf, value] of card.states) {
+    if (boot.states.get(stateOf) === value || typeof value !== 'string') continue;
+    const [owner, group] = stateOf.split('.');
+    const name = owner === 'story' ? 'the story' : nameOf(owner);
+    if (!name) continue;
+    // The bare word, unless another group of the same owner has it too (ADR-423 change 13).
+    const unclear = group !== undefined && groupsHolding(groupsOf(owner), value).length > 1;
+    out.push({ sentence: unclear ? `${name}'s ${group} is ${value}` : `${name} is ${value}` });
   }
   for (const [id, flags] of card.flags) {
     if (boot.flags.get(id) === flags) continue;

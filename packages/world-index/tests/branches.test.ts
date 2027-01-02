@@ -56,7 +56,7 @@ define phrases en-US
     Idle.
 
 define trait prunable
-  states: seedling, flowering, fruiting
+  prunable states: seedling, flowering, fruiting
   on the player pruning while not the player holds the shears
     refuse need-shears
 
@@ -303,7 +303,7 @@ describe('`select on` — one leaf per arm, no through-leaf', () => {
     expect(flowering?.precondition).toEqual([
       { kind: 'condition', condition: { kind: 'not', operand: expect.objectContaining({ pred: 'holds' }) }, holds: false },
       { kind: 'condition', condition: expect.objectContaining({ pred: 'holds' }), holds: true },
-      { kind: 'state', entity: 'vine', state: 'flowering' },
+      { kind: 'state', entity: 'vine', state: 'flowering', group: 'prunable' },
     ]);
   });
 
@@ -332,7 +332,7 @@ describe('`select on` — one leaf per arm, no through-leaf', () => {
     expect(onClause('pruning', 'vine')).toHaveLength(4);
     expect(onClause('pruning', 'rose')).toHaveLength(4);
     const roseArm = onClause('pruning', 'rose').find((b) => b.leaf.kind === 'arm' && b.leaf.value === 'flowering');
-    expect(roseArm?.precondition).toContainEqual({ kind: 'state', entity: 'rose', state: 'flowering' });
+    expect(roseArm?.precondition).toContainEqual({ kind: 'state', entity: 'rose', state: 'flowering', group: 'prunable' });
     expect(roseArm?.command).toEqual({ kind: 'action', actor: 'player', action: 'pruning', object: 'rose', role: null });
     expect(roseArm?.owner).toEqual({ kind: 'entity', id: 'rose' });
   });

@@ -16,7 +16,7 @@ import type { IREntity, IROnClause, IRStatement } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { HealthTrait, type IFEntity, inSight, isUnderWay, TraitType, WorldModel } from '@sharpee/world-model';
 import { worldIdOf } from '../identity.js';
-import { CHORD_OCCURRENCE_PREFIX, CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, CHORD_TRAIT_PREFIX, clauseOccurrenceKey } from '../state-keys.js';
+import { CHORD_OCCURRENCE_PREFIX, CHORD_TRAIT_PREFIX, clauseOccurrenceKey, stateGroupKey } from '../state-keys.js';
 import { ExecContext, SchedulerDaemon, knownTopicsIn, type RuntimeCore } from './core.js';
 
 export class SchedulerConstructsSection {
@@ -69,9 +69,6 @@ export class SchedulerConstructsSection {
           }
           case 'becomes': {
             if (!step.anchor) return false;
-            if (step.anchor.owner === 'story') {
-              return world.getStateValue(CHORD_STORY_STATE_KEY) === step.anchor.state;
-            }
             // ADR-366 D5e, D9: `becomes under way` is the vehicle's machine,
             // read off the trait — never a second record in Chord state.
             const vehicle = step.anchor.state === 'under way' ? this.vehicleOf(step.anchor.owner, world) : undefined;
@@ -86,7 +83,7 @@ export class SchedulerConstructsSection {
               const player = world.playerCharacter;
               return thing !== undefined && player !== undefined && inSight(world, player, thing);
             }
-            return world.getStateValue(CHORD_STATE_PREFIX + step.anchor.owner) === step.anchor.state;
+            return world.getStateValue(stateGroupKey(step.anchor.owner, step.anchor.group ?? null)) === step.anchor.state;
           }
         }
       };

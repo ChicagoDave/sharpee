@@ -261,6 +261,6 @@ describe('`can hear`', () => {
   it('leaves another word after `can` refused, and names the three it takes', () => {
     const errors = compile(when('the monk can smell the clock')).diagnostics.filter((d) => d.severity === 'error');
     expect(errors[0].code).toBe('parse.predicate-can');
-    expect(errors[0].message).toBe('Expected `see`, `reach` or `hear` after `can`.');
+    expect(errors[0].message).toBe('Expected `see`, `reach` or `hear` after `can` or `cannot`.');
   });
 });

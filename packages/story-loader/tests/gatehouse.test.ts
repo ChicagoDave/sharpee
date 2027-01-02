@@ -52,7 +52,7 @@ describe('the gatehouse — full S3 stack in one story (elegance parity)', () =>
     // State-machines auto-registered its real plugin on the engine's registry.
     const smPlugin = engine.getPluginRegistry().getById('sharpee.plugin.state-machine') as StateMachinePlugin;
     expect(smPlugin).toBeDefined();
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('raised');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('raised');
 
     // The patrol keeper actually walks (the engine's actor phase, the real going action).
     const keeperStart = world.getLocation('keeper');
@@ -76,7 +76,7 @@ describe('the gatehouse — full S3 stack in one story (elegance parity)', () =>
       actionResult: { actionId: 'if.action.turning', success: true, targetId: 'rusty-winch' },
       actionEvents: [],
     } as never);
-    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge')).toBe('lowering');
+    expect(smPlugin.getRegistry().getMachineState('chord.machine.drawbridge', world)).toBe('lowering');
     expect(fired.some((e) => e.type === 'media.sound.play')).toBe(true); // client has sound
 
     // The story daemon's payloaded emit feeds the declared channel.

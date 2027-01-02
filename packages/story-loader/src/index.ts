@@ -48,6 +48,8 @@ export {
   CHORD_STORY_STATE_KEY,
   CHORD_TIMER_PREFIX,
   CHORD_TRAIT_PREFIX,
+  machineKey,
+  stateGroupKey,
   PLAYER_SENTINEL,
   clauseOccurrenceKey,
   counterKey,

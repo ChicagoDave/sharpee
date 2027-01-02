@@ -762,3 +762,46 @@ Made 2027-01-01, session 609358, on top of `974f6e845`. The order of asking was 
 | The test stories with a tree | 10 pass | 10 pass |
 | The finish line | 207 rows, 13,183 cards | 213 rows, 13,202 cards |
 | Derived rule tests that fail in the capability stories | 89 | 89 |
+
+## 14. What Phase 8 changed
+
+Made 2027-01-02, session 5aa1ed. Changes 11, 12, 13, 14, 16 and 39, as `forms-phase-8.md` says.
+
+**Rewritten by the script.** `trait-states` gave 81 traits' lines a name: 66 in 43 Chord files, 11 in 8 test files and 4 on 4 pages of the website. `surfaces`, which asks the compiler, changed 156 conditions in 21 files from `in` to `on`. By hand: the typesetter's roller, in five copies, and the traits in tests written as one-line strings.
+
+**The same meaning.** The 398 files were compiled with the compiler of `abdb13211` and with this one, and the new groups were put back into the old list for the comparison. No story differs. Three fixtures do: two held a form that is now allowed (`negated-state`, `state-collision`), and one that never compiled reports another error.
+
+**Found while building, and mended**
+
+- An undo did not put a machine back, because its state was in the plugin. It is in the world now, and so are its first state and a save.
+- A review by `mutation-verification` found nine faults, each now with a test. The worst compiled and then did nothing: a chapter that waits for a named group never began, and a dial's clause could name a word that is not on the dial.
+- `tools/explorer-probe` read the old list and would have reported every story clean.
+
+**Readings taken**
+
+- A bare word that one named group has is compiled as that group, so `the clerk is silent` and `the clerk's honesty is silent` are one test.
+- A thing known only in play (`the match`, a slot, an open condition's `it`) may not be asked or changed by a bare word that any thing has in two groups. The author names the group.
+- `its <group>` in a trait needs the group on every thing that carries the trait.
+- A thing that is neither a surface nor a container keeps `is in`.
+- Where a thing and a machine have one name, a condition means the thing. A pin may write `machine <name> is <state>`.
+- A group may not be called `location`, `state`, `states`, `mood`, `landing`, `sails`, `wind` or `visibility`.
+- After a restore into an edited story, a group the save has no value for starts in its first state.
+
+**Outside the packages first named**: `packages/transcript-tester` reads a pin, and David agreed to it on 2027-01-02. `tools/explorer-probe` was changed without asking.
+
+**The results**, beside Phase 7's:
+
+| Floor | Phase 7 | Phase 8 |
+|---|---|---|
+| `test:ci` | 74 of 74 | 74 of 74. One run beside other suites had a timeout in channel-service's search of the repository; it passes alone |
+| `test:scripts` | 258 tests | 263 |
+| The testing surface | 391 | 391 |
+| PaneHost.Tests | 1,446 | 1,446, in five parts. 1,445 passed in the whole run. The other reads the story in David's Documents folder, and its class passes on a converted copy, as in Phase 3 |
+| The Dungeo chain | 949 passed | 949 passed |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same, and the same failing lines |
+| The test stories with a tree | 10 pass | 11 pass |
+| The finish line | 213 rows, 13,202 cards | 221 rows, 13,232 cards |
+| Derived rule tests that fail in the capability stories | 89 | 102 |
+
+**The derived rule tests.** Three that failed now pass. Sixteen that fail were skipped before: 13 are a machine's transition, which can now be arranged, and 3 are a refusal in `e029-bus-driver-strike` that reads a state called `gone`. They were not looked into one by one.
+

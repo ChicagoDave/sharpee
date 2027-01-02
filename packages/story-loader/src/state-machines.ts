@@ -22,6 +22,7 @@
  * - ADR-256 — event ids translate to the platform runtime type at the seam.
  */
 import type { IRCondition, IRStatement, StoryIR } from '@sharpee/chord';
+import { machineKey } from './state-keys.js';
 import {
   StateMachinePlugin,
   type EntityBindings,
@@ -118,7 +119,7 @@ function buildMachineDefinition(
 
   return {
     definition: {
-      id: `chord.machine.${machine.name.replace(/\s+/g, '-')}`,
+      id: machineKey(machine.name),
       initialState: machine.initialState,
       states,
     },

@@ -61,6 +61,17 @@ describe('parsePin — the five floor forms', () => {
     expect(parsePin('the story is alarmed')).toEqual({ kind: 'declared-state', name: 'story', negated: false, state: 'alarmed' });
   });
 
+  it('<owner>\'s <group> is <state> keeps the whole name and offers the group (ADR-423 change 13)', () => {
+    expect(parsePin("the clerk's honesty is confessed")).toEqual({ kind: 'declared-state', name: "clerk's honesty", negated: false, state: 'confessed', group: { owner: 'clerk', name: 'honesty' } });
+    expect(parsePin("the story's trade is not brisk")).toEqual({ kind: 'declared-state', name: "story's trade", negated: true, state: 'brisk', group: { owner: 'story', name: 'trade' } });
+    expect(parsePin("the guards' watch is over")).toMatchObject({ group: { owner: 'guards', name: 'watch' } });
+  });
+
+  it('`are` reads as `is`, for a plural thing (ADR-423 change 11)', () => {
+    expect(parsePin('the ledgers are counted')).toEqual(parsePin('the ledgers is counted'));
+    expect(parsePin('ledgers are not counted')).toEqual(parsePin('ledgers is not counted'));
+  });
+
   it('<entity>.<property> = <value> — the trait flags ride the property form', () => {
     expect(parsePin('chest.isOpen = true')).toEqual({ kind: 'property', entity: 'chest', property: 'isOpen', operator: '=', value: 'true' });
     expect(parsePin('lantern.isOn != false')).toEqual({ kind: 'property', entity: 'lantern', property: 'isOn', operator: '!=', value: 'false' });

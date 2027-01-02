@@ -19,6 +19,8 @@
  *                                               entity has the trait (those words are read
  *                                               off the trait, so the write goes there too,
  *                                               as `change` writes it)
+ *   [the] <owner>'s <group> is <state>        → the key of that state group (ADR-423 change 13)
+ *   [machine] <machine> is <state>            → the machine's key (ADR-423 change 16)
  *   the story is <state>                      → the story-phase key
  *   <entity>.location = <place>               → a placement — into the place, or, when
  *                                               the place is a region, into the first
@@ -95,17 +97,17 @@ import {
   type IFEntity,
   type WorldModel,
 } from '@sharpee/world-model';
-import { clauseHeadId } from '@sharpee/chord';
-import { parsePin, type ParsedPin } from './pin-grammar.js';
+import { clauseHeadId, groupsHolding, type IRStateGroup, type StoryIR } from '@sharpee/chord';
+import { machineNameOf, parsePin, type ParsedPin } from './pin-grammar.js';
 import { PLATFORM_STATE_WRITES } from './platform-state-writes.js';
 import {
   CHORD_GONE_PREFIX,
   CHORD_IR_ID_ATTRIBUTE,
-  CHORD_STATE_PREFIX,
-  CHORD_STORY_STATE_KEY,
   CHORD_TRAIT_PREFIX,
   IDLE_TIMER_RECORD,
   clauseOccurrenceKey,
+  machineKey,
+  stateGroupKey,
   timerKey,
   type TimerRecord,
 } from './state-keys.js';
@@ -129,6 +131,12 @@ export type ArrangeResult =
 export interface ArrangeContext {
   /** The engine's current turn: a timer started now is stamped with it and steps first on the turn after. */
   turn?: number;
+  /**
+   * The story the world was built from. A state write needs it: the world
+   * holds the state a thing is in, and only the story says which states it
+   * may be in, and in which group (issue 1037).
+   */
+  ir?: Pick<StoryIR, 'entities' | 'story' | 'machines'>;
 }
 
 /** The three trait flags the floor writes, by the pin property that names each. */
@@ -173,17 +181,20 @@ export function arrange(world: WorldModel, expression: string, context: ArrangeC
       return arrangeTimerPhase(world, pin, context);
     case 'occurrence':
       return arrangeOccurrence(world, pin);
-    case 'emitted':
     case 'gone':
-      // Claims the assertion core reads (ADR-356 D3); nothing arranges them.
+      // A group's own state called `gone` is a state like any other.
+      if (pin.group && !pin.negated && !resolveEntity(world, pin.name)) return arrangeDeclaredState(world, { ...pin, kind: 'declared-state', state: 'gone' }, context);
+      return { arranged: false, shape: pin.kind, detail: `"${expression}" is a claim, not a state to arrange` };
+    case 'emitted':
+      // A claim the assertion core reads (ADR-356 D3); nothing arranges it.
       return { arranged: false, shape: pin.kind, detail: `"${expression}" is a claim, not a state to arrange` };
     case 'story-state':
       if (pin.operator === '!=') return negation(expression);
-      return arrangeStoryState(world, pin.state);
+      return arrangeGroup(world, 'story', context.ir?.story.stateGroups, undefined, pin.state);
     case 'declared-state':
       if (pin.negated) return negation(expression);
-      if (pin.name === 'story') return arrangeStoryState(world, pin.state);
-      return arrangeDeclaredState(world, pin.name, pin.state);
+      if (pin.name === 'story') return arrangeGroup(world, 'story', context.ir?.story.stateGroups, undefined, pin.state);
+      return arrangeDeclaredState(world, pin, context);
     case 'location':
       if (pin.operator === '!=') return negation(expression);
       return arrangePlacement(world, pin.entity, pin.place);
@@ -207,12 +218,18 @@ function unrecognized(detail: string): ArrangeResult {
   return { arranged: false, shape: 'unrecognized', detail };
 }
 
-/** `story.state = <phase>` — only for a story that declares phases. */
-function arrangeStoryState(world: WorldModel, state: string): ArrangeResult {
-  if (world.getStateValue(CHORD_STORY_STATE_KEY) === undefined) {
-    return unrecognized('this story declares no states');
-  }
-  world.setStateValue(CHORD_STORY_STATE_KEY, state);
+/**
+ * Put one state group of an owner in a state. Refused when the owner has no
+ * such group, when the group does not have the word, and when the bare word
+ * is in two groups.
+ */
+function arrangeGroup(world: WorldModel, owner: string, groups: readonly IRStateGroup[] | undefined, named: string | undefined, state: string): ArrangeResult {
+  if (groups === undefined) return unrecognized(`no story was given, so what states "${owner}" has is not known`);
+  if (groups.length === 0) return unrecognized(owner === 'story' ? 'this story declares no states' : `"${owner}" declares no states`);
+  const meant = named === undefined ? groupsHolding(groups, state) : groups.filter((g) => g.name === named && g.states.includes(state));
+  if (meant.length === 0) return unrecognized(`"${owner}${named === undefined ? '' : `'s ${named}`}" has no state "${state}"`);
+  if (meant.length > 1) return unrecognized(`"${state}" is a state in more than one group of "${owner}": ${meant.map((g) => `"${owner}'s ${g.name}"`).join(', ')}`);
+  world.setStateValue(stateGroupKey(owner, meant[0].name), state);
   return { arranged: true };
 }
 
@@ -228,8 +245,22 @@ function arrangeStoryState(world: WorldModel, state: string): ArrangeResult {
  * `lit` is the `lit` a story's clause would have written: the switch and
  * the flame of a switchable light move together.
  */
-function arrangeDeclaredState(world: WorldModel, name: string, state: string): ArrangeResult {
-  const entity = resolveEntity(world, name);
+function arrangeDeclaredState(world: WorldModel, pin: Extract<ParsedPin, { kind: 'declared-state' }>, context: ArrangeContext): ArrangeResult {
+  const { name, state } = pin;
+  const whole = resolveEntity(world, name);
+  if (!whole && pin.group) {
+    if (pin.group.owner === 'story') return arrangeGroup(world, 'story', context.ir?.story.stateGroups, pin.group.name, state);
+    const owner = resolveEntity(world, pin.group.owner)?.attributes[CHORD_IR_ID_ATTRIBUTE];
+    if (typeof owner !== 'string') return unrecognized(`entity "${pin.group.owner}" not found`);
+    return arrangeGroup(world, owner, groupsOf(context, owner), pin.group.name, state);
+  }
+  const machine = whole ? undefined : context.ir?.machines.find((m) => machineNameOf(m.name) === machineNameOf(name));
+  if (machine) {
+    if (!machine.states.some((s) => s.name === state)) return unrecognized(`the machine "${machine.name}" has no state "${state}"`);
+    world.setStateValue(machineKey(machine.name), state);
+    return { arranged: true };
+  }
+  const entity = whole;
   if (!entity) return unrecognized(`entity "${name}" not found`);
   const platformWrite = PLATFORM_STATE_WRITES.get(state);
   if (platformWrite && entity.has(platformWrite.traitType)) {
@@ -240,11 +271,12 @@ function arrangeDeclaredState(world: WorldModel, name: string, state: string): A
   if (typeof irId !== 'string') {
     return unrecognized(`"${name}" is not a Chord entity (no IR id), so it has no states`);
   }
-  if (world.getStateValue(CHORD_STATE_PREFIX + irId) === undefined) {
-    return unrecognized(`"${name}" declares no states`);
-  }
-  world.setStateValue(CHORD_STATE_PREFIX + irId, state);
-  return { arranged: true };
+  return arrangeGroup(world, irId, groupsOf(context, irId), undefined, state);
+}
+
+/** A thing's state groups, as the story declares them. */
+function groupsOf(context: ArrangeContext, irId: string): readonly IRStateGroup[] | undefined {
+  return context.ir?.entities.find((e) => e.id === irId)?.stateGroups;
 }
 
 /**

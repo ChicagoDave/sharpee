@@ -341,10 +341,13 @@ function conditionWorld(
       return entity !== undefined && isDoor(entity);
     },
     canAct,
-    canWriteState: (entityId, state, into) =>
+    canWriteState: (entityId, state, group, into) =>
       writers.some(
         (writer) =>
           writer.target === entityId &&
+          (writer.group === undefined || writer.group === group.name) &&
+          // A change in another group leaves this one as it is.
+          group.states.includes(writer.state) &&
           (into ? writer.state === state : writer.state !== state) &&
           triggerable(writer.owner),
       ),

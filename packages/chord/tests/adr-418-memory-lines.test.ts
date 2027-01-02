@@ -166,6 +166,14 @@ describe('the memory conditions', () => {
     expect(when(`not ${condition}`)).toMatchObject({ kind: 'not', operand: { pred } });
   });
 
+  it.each([
+    ['Ann has not seen the brass key', 'has-seen'],
+    ['Ann has not examined the brass key', 'has-examined'],
+    ['Ann does not remember the brass key', 'remembers'],
+  ])('`%s` is the same as `not` before the whole condition', (condition, pred) => {
+    expect(when(condition)).toEqual({ kind: 'not', operand: { kind: 'predicate', pred, negated: false, subject: ANN, object: KEY } });
+  });
+
   it('leave `has <thing>` as it was, and join with `and`', () => {
     expect(when('Ann has the brass key and Ann remembers the Yard')).toMatchObject({ kind: 'and', operands: [{ pred: 'has' }, { pred: 'remembers' }] });
   });
@@ -176,7 +184,6 @@ describe('the memory conditions', () => {
   });
 
   it.each([
-    ['Ann has not seen the brass key', 'parse.has-not-seen', 'has not seen'],
     ['Ann has seen', 'parse.memory-subject', undefined],
     ['the brass key has examined Ann', 'analysis.memory-not-person', 'the brass key'],
     ['the player remembers the Old Town', 'analysis.memory-subject', 'the Old Town'],

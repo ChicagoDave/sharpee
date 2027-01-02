@@ -9,7 +9,7 @@ story
   use scoring
 
 define trait sealable
-  states, reversible: sealed, ajar
+  sealable states, reversible: sealed, ajar
 
   phrases en-US
     already-ajar:

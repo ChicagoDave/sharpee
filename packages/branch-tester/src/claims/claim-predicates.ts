@@ -22,7 +22,7 @@
  */
 
 import type { StoryIR } from '@sharpee/chord';
-import { CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, clauseOccurrenceKey } from '@sharpee/story-loader';
+import { clauseOccurrenceKey, stateGroupKey } from '@sharpee/story-loader';
 import type { CharacterWordOf } from '../story-words.js';
 import type { Claim } from './claim-set.js';
 import type { ClaimsEntity, ClaimsTurnEvent, ClaimsWorld, WorldSnapshot } from './claims-game.js';
@@ -137,7 +137,7 @@ export function claimHolds(claim: Claim, ctx: ClaimContext): boolean {
     }
     case 'state': {
       const want = predicate.state;
-      const key = want.entity === 'story' ? CHORD_STORY_STATE_KEY : CHORD_STATE_PREFIX + want.entity;
+      const key = stateGroupKey(want.entity, want.group ?? null);
       return (snapshot.state ?? {})[key] === want.value;
     }
     case 'flag': {
@@ -234,9 +234,10 @@ export function describeClaimMiss(claim: Claim, ctx: ClaimContext, names: ClaimN
     }
     case 'state': {
       const want = predicate.state;
-      const key = want.entity === 'story' ? CHORD_STORY_STATE_KEY : CHORD_STATE_PREFIX + want.entity;
+      const key = stateGroupKey(want.entity, want.group ?? null);
       const actual = (snapshot.state ?? {})[key];
-      const subject = want.entity === 'story' ? 'the story' : thingName(want.entity);
+      const owner = want.entity === 'story' ? 'the story' : thingName(want.entity);
+      const subject = want.group === undefined ? owner : `${owner}'s ${want.group}`;
       return typeof actual === 'string' ? `${subject} is ${actual}` : `${subject} has no state`;
     }
     case 'flag': {

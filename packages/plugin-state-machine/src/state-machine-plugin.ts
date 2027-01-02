@@ -11,7 +11,7 @@
 import { type ISemanticEvent } from '@sharpee/core';
 import { TURN_BANDS, type TurnPlugin, type TurnPluginContext } from '@sharpee/plugins';
 import { StateMachineRegistry } from './state-machine-runtime.js';
-import { EvaluationContext, StateMachineRegistryState } from './types.js';
+import { EvaluationContext } from './types.js';
 import { tickVehicles, type VehiclePositionResolver } from './vehicle-machine.js';
 
 /** What the host lends the plugin's vehicle phase. */
@@ -74,16 +74,6 @@ export class StateMachinePlugin implements TurnPlugin {
       ...this.registry.evaluate(evalCtx),
       ...tickVehicles(ctx.world, ctx.playerId, ctx.random, { positionOf: this.vehiclePosition }),
     ];
-  }
-
-  /** Serialize all machine instances for saving. */
-  getState(): unknown {
-    return this.registry.getState();
-  }
-
-  /** Restore machine instances from a prior {@link getState} result on load. */
-  setState(state: unknown): void {
-    this.registry.setState(state as StateMachineRegistryState);
   }
 
   /** The registry where stories add and inspect their state machines. */

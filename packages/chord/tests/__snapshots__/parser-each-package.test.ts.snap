@@ -624,27 +624,46 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "endLine": 28,
         "line": 13,
       },
-      "states": [
+      "stateGroups": [
         {
-          "name": "calm",
+          "name": {
+            "name": "skittish",
+            "span": {
+              "column": 3,
+              "endColumn": 11,
+              "endLine": 14,
+              "line": 14,
+            },
+          },
+          "reversible": false,
           "span": {
-            "column": 11,
-            "endColumn": 15,
+            "column": 3,
+            "endColumn": 33,
             "endLine": 14,
             "line": 14,
           },
-        },
-        {
-          "name": "spooked",
-          "span": {
-            "column": 17,
-            "endColumn": 24,
-            "endLine": 14,
-            "line": 14,
-          },
+          "states": [
+            {
+              "name": "calm",
+              "span": {
+                "column": 20,
+                "endColumn": 24,
+                "endLine": 14,
+                "line": 14,
+              },
+            },
+            {
+              "name": "spooked",
+              "span": {
+                "column": 26,
+                "endColumn": 33,
+                "endLine": 14,
+                "line": 14,
+              },
+            },
+          ],
         },
       ],
-      "statesReversible": false,
     },
     {
       "body": [],
@@ -1088,8 +1107,7 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       },
       "spreads": [],
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "temperaments": [],
       "thinks": [],
       "timerClauses": [],
@@ -1240,8 +1258,7 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       },
       "spreads": [],
       "startsStates": [],
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
       "temperaments": [],
       "thinks": [],
       "timerClauses": [],
@@ -1665,27 +1682,38 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       },
       "spreads": [],
       "startsStates": [],
-      "states": [
+      "stateGroups": [
         {
-          "name": "hungry",
+          "name": null,
+          "reversible": false,
           "span": {
-            "column": 11,
-            "endColumn": 17,
-            "endLine": 62,
-            "line": 62,
-          },
-        },
-        {
-          "name": "content",
-          "span": {
-            "column": 19,
+            "column": 3,
             "endColumn": 26,
             "endLine": 62,
             "line": 62,
           },
+          "states": [
+            {
+              "name": "hungry",
+              "span": {
+                "column": 11,
+                "endColumn": 17,
+                "endLine": 62,
+                "line": 62,
+              },
+            },
+            {
+              "name": "content",
+              "span": {
+                "column": 19,
+                "endColumn": 26,
+                "endLine": 62,
+                "line": 62,
+              },
+            },
+          ],
         },
       ],
-      "statesReversible": false,
       "temperaments": [],
       "thinks": [],
       "timerClauses": [],
@@ -2073,8 +2101,7 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "endLine": 94,
         "line": 94,
       },
-      "states": [],
-      "statesReversible": false,
+      "stateGroups": [],
     },
   ],
   "grammarHeader": null,
@@ -2108,8 +2135,7 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "endLine": 7,
       "line": 1,
     },
-    "states": [],
-    "statesReversible": false,
+    "stateGroups": [],
     "timerClauses": [],
     "title": "Each Package Parse Fixture",
     "usePhrasebooks": [],

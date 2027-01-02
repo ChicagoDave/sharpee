@@ -16,7 +16,7 @@
  */
 import { worldIdOf } from '../identity.js';
 import { authoredInitiativeFor } from '@sharpee/character';
-import type { IRCondition, IRStatement, IRValue, Span } from '@sharpee/chord';
+import { groupsHolding, type IRCondition, type IRStateGroup, type IRStatement, type IRValue, type Span } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { SOUND_EVENT_TYPES, type Choice, type ISound } from '@sharpee/if-domain';
 import { killPlayer } from '@sharpee/stdlib';
@@ -28,7 +28,7 @@ import { LoadError } from '../errors.js';
 import { EVENT_TRIGGERS } from '../event-contract.js';
 import { translateEventId } from '../event-id-map.js';
 import { PLATFORM_STATE_WRITES, type PlatformStateWrite } from '../platform-state-writes.js';
-import { CHORD_GONE_PREFIX, CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, CHORD_VISITED_PREFIX, counterKey, selectOccurrenceKey } from '../state-keys.js';
+import { CHORD_GONE_PREFIX, CHORD_VISITED_PREFIX, counterKey, selectOccurrenceKey, stateGroupKey } from '../state-keys.js';
 import { ExecContext, RefusalVeto, MOVE_ARRIVAL_DEPTH_CAP, type RuntimeCore } from './core.js';
 
 /** Whether a statement, or one inside it, is `change the player to`. */
@@ -189,23 +189,19 @@ export class StatementsSection {
           if (phase !== 'reports' && holds) {
             if (stmt.entity.kind === 'story') {
               // `change the story to <state>` — the story object's phase (D2).
-              this.checkForwardMarch(
-                this.core.ir.story.states,
-                this.core.ir.story.reversible,
-                ctx.world.getStateValue(CHORD_STORY_STATE_KEY),
-                stmt.state,
-                'the story',
-                stmt.span,
-              );
-              ctx.world.setStateValue(CHORD_STORY_STATE_KEY, stmt.state);
+              const set = this.groupToChange(this.core.ir.story.stateGroups, stmt.group, stmt.state, 'the story', stmt.span);
+              if (!set) throw new LoadError(`\`${stmt.state}\` is not a state of the story.`, stmt.span);
+              const key = stateGroupKey('story', set.name);
+              this.checkForwardMarch(set, ctx.world.getStateValue(key), stmt.state, 'the story', stmt.span);
+              ctx.world.setStateValue(key, stmt.state);
             } else {
               const irId = this.core.evaluator.ownerIrId(stmt.entity, ctx);
-              const set = this.stateSetOf(irId, stmt.state);
+              const groups = this.core.ir.entities.find((e) => e.id === irId)?.stateGroups ?? [];
+              const set = this.groupToChange(groups, stmt.group, stmt.state, ctx.world.getEntity(irId)?.name ?? irId, stmt.span);
               if (set) {
                 this.checkForwardMarch(
-                  set.states,
-                  set.reversible,
-                  ctx.world.getStateValue(CHORD_STATE_PREFIX + irId),
+                  set,
+                  ctx.world.getStateValue(stateGroupKey(irId, set.name)),
                   stmt.state,
                   irId,
                   stmt.span,
@@ -214,7 +210,7 @@ export class StatementsSection {
               // A declared state wins the word. Otherwise a platform state
               // word is the paired trait's field, never a stored story state
               // that would answer `is <word>` for a trait nothing wrote.
-              const platformWrite = set ? undefined : PLATFORM_STATE_WRITES.get(stmt.state);
+              const platformWrite = set || stmt.group !== undefined ? undefined : PLATFORM_STATE_WRITES.get(stmt.state);
               if (platformWrite) {
                 this.writePlatformState(ctx.world, irId, stmt.state, platformWrite, stmt.span);
               } else if (!set) {
@@ -227,7 +223,7 @@ export class StatementsSection {
                   stmt.span,
                 );
               } else {
-                ctx.world.setStateValue(CHORD_STATE_PREFIX + irId, stmt.state);
+                ctx.world.setStateValue(stateGroupKey(irId, set.name), stmt.state);
               }
             }
           }
@@ -897,25 +893,19 @@ export class StatementsSection {
   }
 
   /**
-   * The declared set a `change` target state belongs to on an entity, with
-   * its D4 policy — a composed trait's set, or the entity's own `states:`
-   * line (merged list minus trait states). Null when the state is unknown
-   * (the analyzer gates that; being lenient here keeps the check pure).
+   * The group a `change` writes: the one the statement names, or the one
+   * that has the word. Undefined when the owner has no such state.
+   *
+   * @throws LoadError when the bare word is in two groups of the owner. The
+   *   compiler refuses that for a thing it knows; `the match` and a slot are
+   *   known only here.
    */
-  private stateSetOf(irId: string, state: string): { states: string[]; reversible: boolean } | null {
-    const irEntity = this.core.ir.entities.find((e) => e.id === irId);
-    if (!irEntity) return null;
-    const traitStates = new Set<string>();
-    for (const comp of irEntity.traits) {
-      const trait = this.core.ir.traits.find((t) => t.name === comp.name);
-      if (!trait) continue;
-      if (trait.states.includes(state)) {
-        return { states: trait.states, reversible: trait.statesReversible };
-      }
-      for (const s of trait.states) traitStates.add(s);
+  private groupToChange(groups: readonly IRStateGroup[], named: string | undefined, state: string, owner: string, span: Span): IRStateGroup | undefined {
+    const meant = named === undefined ? groupsHolding(groups, state) : groups.filter((g) => g.name === named && g.states.includes(state));
+    if (meant.length > 1) {
+      throw new LoadError(`\`${state}\` is a state in more than one group of ${owner} (${meant.map((g) => g.name).join(', ')}): name the group in the \`change\`.`, span);
     }
-    const own = irEntity.states.filter((s) => !traitStates.has(s));
-    return own.includes(state) ? { states: own, reversible: irEntity.statesReversible } : null;
+    return meant[0];
   }
 
   /**
@@ -950,8 +940,7 @@ export class StatementsSection {
    * no-ops pass.
    */
   private checkForwardMarch(
-    states: string[],
-    reversible: boolean,
+    { name, states, reversible }: IRStateGroup,
     current: unknown,
     target: string,
     ownerDesc: string,
@@ -962,7 +951,7 @@ export class StatementsSection {
     const to = states.indexOf(target);
     if (from >= 0 && to >= 0 && to < from) {
       throw new LoadError(
-        `\`change\` to \`${target}\` moves ${ownerDesc} backward in a forward-only set (currently \`${current}\`) — declare the set as \`states, reversible: ${states.join(', ')}\` to permit back-transitions.`,
+        `\`change\` to \`${target}\` moves ${ownerDesc} backward in a forward-only set (currently \`${current}\`) — declare the set as \`${name === null ? '' : `${name} `}states, reversible: ${states.join(', ')}\` to permit back-transitions.`,
         span,
       );
     }

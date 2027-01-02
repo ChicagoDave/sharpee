@@ -11,6 +11,10 @@
  *       list each file whose compiled form differs, and where
  *   node scripts/reduce-chord.mjs rewrite <name> [--write] [<path>...]
  *       apply one rewrite; without --write it only says what it would change
+ *   node scripts/reduce-chord.mjs surfaces [--write]
+ *       change `is in` to `is on` where the compiler says things are put on the
+ *       place (change 39); it compiles each story, since only the kind of the
+ *       place says which word it takes
  *   node scripts/reduce-chord.mjs census [<path>...]
  *       count each old form in each file
  *   Any of them takes `--root <directory>` to work on another repository, as
@@ -20,7 +24,8 @@
  *
  * Public interface: REWRITES, FORMS, END_WORDS, isLeftOut, kindOf,
  * withoutPositions, compileRecord, differences, rewriteEndLines,
- * rewriteFences, rewriteInline, countForms.
+ * rewriteFences, rewriteInline, rewriteTraitStates, rewriteSurfacesAt,
+ * countForms.
  *
  * Invariants:
  *   - A rewrite never changes what Chord it does not understand: a line it
@@ -642,6 +647,93 @@ function rewriteInlineRequirements(text) {
   return done;
 }
 
+// ---- a trait's states line has a name (change 13)
+
+/**
+ * Give the `states` line of each trait the trait's own name. A trait with two
+ * such lines is left for a person, since each needs a name of its own.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteTraitStates(text) {
+  const left = [];
+  let changed = 0;
+  let trait = null;
+  let seen = 0;
+  const out = text.split('\n').map((line, at) => {
+    const head = line.match(/^[\s'"`]*define trait ([a-z][\w-]*)/);
+    if (head) { trait = head[1]; seen = 0; return line; }
+    if (/^(?:\S|\s*['"`]?(?:create|define|story)\b)/.test(line) && !/^['"`]\s/.test(line)) trait = null;
+    const states = trait && line.match(/^([\s'"`]+)states((?:, reversible)?:.*)$/);
+    if (!states) return line;
+    if (++seen > 1) { left.push({ line: at + 1, text: line.trim() }); return line; }
+    changed++;
+    return `${states[1]}${trait} states${states[2]}`;
+  });
+  return { text: out.join('\n'), changed, left };
+}
+
+/** The same for a test's source, where a trait written inside a one-line string is left for a person. */
+function rewriteInlineTraitStates(text) {
+  const done = rewriteTraitStates(text);
+  done.text.split('\n').forEach((line, index) => {
+    if (/define trait [\w-]+(?:(?!\\n\S).)*\\n\s+states(?:, reversible)?:/.test(line)) done.left.push({ line: index + 1, text: line.trim().slice(0, 140) });
+  });
+  return done;
+}
+
+// ---- a surface takes `on` (change 39)
+
+/**
+ * Change `in` to `on` at each place the compiler reports. The report points at
+ * the place's name, so the word before it is the one that changes.
+ * @param {string} text
+ * @param {{line: number, column: number}[]} at where each name starts, counted from 1
+ * @returns {Rewritten}
+ */
+export function rewriteSurfacesAt(text, at) {
+  const lines = text.split('\n');
+  const left = [];
+  let changed = 0;
+  const seen = new Set();
+  for (const { line, column } of [...at].sort((a, b) => b.line - a.line || b.column - a.column)) {
+    if (seen.has(`${line}:${column}`)) continue;
+    seen.add(`${line}:${column}`);
+    const whole = lines[line - 1] ?? '';
+    const before = whole.slice(0, column - 1);
+    const put = before.replace(/\bin (the |an? |some )?$/, (_, article) => `on ${article ?? ''}`);
+    if (put === before) { left.push({ line, text: whole.trim() }); continue; }
+    lines[line - 1] = put + whole.slice(column - 1);
+    changed++;
+  }
+  return { text: lines.join('\n'), changed, left };
+}
+
+/** Run the surfaces rewrite over every story, by compiling it. */
+function applySurfaces(write) {
+  const chord = loadChord();
+  const spots = new Map();
+  for (const file of filesOfSet().filter((one) => one.endsWith('.story'))) {
+    const directory = path.dirname(path.join(REPO, file));
+    const result = chord.compile(read(file), { importResolver: importsFrom(directory) });
+    for (const one of result.diagnostics.filter((d) => d.code === 'analysis.place-word' && /^Things are put on/.test(d.message))) {
+      const at = one.span.file ? path.relative(REPO, path.join(directory, one.span.file)) : file;
+      spots.set(at, [...(spots.get(at) ?? []), one.span]);
+    }
+  }
+  let changed = 0;
+  let forPerson = 0;
+  for (const [file, at] of spots) {
+    const text = read(file);
+    const done = rewriteSurfacesAt(text, at);
+    changed += done.changed;
+    for (const one of done.left) { forPerson++; console.log(`by hand: ${file}:${one.line}: ${one.text}`); }
+    if (write && done.text !== text) writeFileSync(path.join(REPO, file), done.text);
+  }
+  console.log(`chord: ${changed} ${write ? 'changed' : 'to change'} in ${spots.size} files\n${forPerson} left for a person${write ? '' : '. Nothing was written'}`);
+  return forPerson ? 1 : 0;
+}
+
 /**
  * The rewrites, by name. Each says what it does to each kind of file; a kind it
  * leaves out is not touched. A phase of the plan adds its own here.
@@ -667,6 +759,11 @@ export const REWRITES = {
     chord: rewriteActs,
     guide: (text) => rewriteFences(text, rewriteActs),
     inline: rewriteInlineActs,
+  },
+  'trait-states': {
+    chord: rewriteTraitStates,
+    guide: (text) => rewriteFences(text, rewriteTraitStates),
+    inline: rewriteInlineTraitStates,
   },
   'default-responses': {
     chord: rewriteDefaultResponses,
@@ -781,8 +878,9 @@ function main(argv) {
   if (command === 'ir' && rest.length === 1) { writeIr(path.resolve(rest[0])); return 0; }
   if (command === 'compare' && rest.length === 2) return compareIr(path.resolve(rest[0]), path.resolve(rest[1]));
   if (command === 'rewrite' && rest.length) return applyRewrite(rest[0], rest.includes('--write'), rest.slice(1).filter((one) => one !== '--write'));
+  if (command === 'surfaces') return applySurfaces(rest.includes('--write'));
   if (command === 'census') return census(rest);
-  console.error('usage: node scripts/reduce-chord.mjs ir <out> | compare <before> <after> | rewrite <name> [--write] [<path>...] | census [<path>...]');
+  console.error('usage: node scripts/reduce-chord.mjs ir <out> | compare <before> <after> | rewrite <name> [--write] [<path>...] | surfaces [--write] | census [<path>...]');
   return 2;
 }
 

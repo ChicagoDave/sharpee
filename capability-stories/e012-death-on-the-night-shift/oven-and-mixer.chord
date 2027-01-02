@@ -2,7 +2,7 @@
 ## not turn.
 
 define trait batch
-  states: dough, baked
+  batch states: dough, baked
 
   on the player taking while it is in the oven and the oven is baking
     refuse still-pale

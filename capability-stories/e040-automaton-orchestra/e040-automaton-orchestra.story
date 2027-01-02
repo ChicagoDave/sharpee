@@ -22,7 +22,7 @@ story
 ## created below, and each is driven by the one created before it.
 
 define trait bandsman
-  states: bare, slipped, coupled
+  bandsman states: bare, slipped, coupled
 
   on every turn while the test crank is driving
     phrase motion-stops with stopper = it when it is not coupled
@@ -474,7 +474,7 @@ create the Pipe Loft aka loft
 ## inwards, so that one tap moves the collar once.
 
 define trait tunable
-  states, reversible: low, flat, in-tune, sharp
+  tunable states, reversible: low, flat, in-tune, sharp
 
   on the player sounding
     phrase pipe-alone when not fork-rings

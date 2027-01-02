@@ -16,7 +16,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { compile, StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { IFEntity, WorldModel, ActorTrait } from '@sharpee/world-model';
-import { CHORD_STATE_PREFIX, ChordStory, createStory } from '../src';
+import { ChordStory, createStory, stateGroupKey } from '../src';
 import { runValidatePhase, runExecutePhase, runReportPhase, runBlockedPhase } from '@sharpee/stdlib';
 
 const CHORD_FIXTURES = join(__dirname, '..', '..', 'chord', 'tests', 'fixtures');
@@ -151,12 +151,12 @@ describe('zoo-actions dispatch (petting/feeding)', () => {
     const goats = entity('pygmy-goats');
 
     // Composer entities START in the first declared trait state (D8).
-    expect(world.getStateValue(CHORD_STATE_PREFIX + 'pygmy-goats')).toBe('hungry');
+    expect(world.getStateValue(stateGroupKey('pygmy-goats', 'feedable'))).toBe('hungry');
 
     // The player does not hold the feed yet: `the actor must have its food`.
     const first = run(feeding, goats);
     expect(first.validation).toEqual({ valid: false, error: 'no-food' });
-    expect(world.getStateValue(CHORD_STATE_PREFIX + 'pygmy-goats')).toBe('hungry');
+    expect(world.getStateValue(stateGroupKey('pygmy-goats', 'feedable'))).toBe('hungry');
 
     // Pick up the feed: the feedable clause's `must` requirements hold.
     world.moveEntity('handful-of-feed', player.id);
@@ -166,7 +166,7 @@ describe('zoo-actions dispatch (petting/feeding)', () => {
     // State assertions: `change it to content` mutated world state; the
     // goats' `after the player feeding / award fed` reaction awarded the
     // owner-qualified `pygmy-goats.fed` (worth 10) in the report phase.
-    expect(world.getStateValue(CHORD_STATE_PREFIX + 'pygmy-goats')).toBe('content');
+    expect(world.getStateValue(stateGroupKey('pygmy-goats', 'feedable'))).toBe('content');
     expect(world.getScore()).toBe(10);
     // Per-entity override: the goats' own `phrase fed:` wins over the trait's.
     const phrase = second.events.find((e) => (e.data as { messageId?: string })?.messageId === 'pygmy-goats.fed');

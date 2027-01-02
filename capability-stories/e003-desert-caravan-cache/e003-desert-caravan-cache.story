@@ -64,26 +64,26 @@ story
 
   on every turn while the player is in the Camel Ground
     set the grey camel's burden to 0
-    raise the grey camel's burden by 5 when the waterskins is in the grey camel
-    raise the grey camel's burden by 5 when the sleeping tent is in the grey camel
-    raise the grey camel's burden by 5 when the bales of cloth is in the grey camel
-    raise the grey camel's burden by 4 when the grain sacks is in the grey camel
-    raise the grey camel's burden by 2 when the digging tools is in the grey camel
-    raise the grey camel's burden by 2 when the date baskets is in the grey camel
+    raise the grey camel's burden by 5 when the waterskins is on the grey camel
+    raise the grey camel's burden by 5 when the sleeping tent is on the grey camel
+    raise the grey camel's burden by 5 when the bales of cloth is on the grey camel
+    raise the grey camel's burden by 4 when the grain sacks is on the grey camel
+    raise the grey camel's burden by 2 when the digging tools is on the grey camel
+    raise the grey camel's burden by 2 when the date baskets is on the grey camel
     set the tall camel's burden to 0
-    raise the tall camel's burden by 5 when the waterskins is in the tall camel
-    raise the tall camel's burden by 5 when the sleeping tent is in the tall camel
-    raise the tall camel's burden by 5 when the bales of cloth is in the tall camel
-    raise the tall camel's burden by 4 when the grain sacks is in the tall camel
-    raise the tall camel's burden by 2 when the digging tools is in the tall camel
-    raise the tall camel's burden by 2 when the date baskets is in the tall camel
+    raise the tall camel's burden by 5 when the waterskins is on the tall camel
+    raise the tall camel's burden by 5 when the sleeping tent is on the tall camel
+    raise the tall camel's burden by 5 when the bales of cloth is on the tall camel
+    raise the tall camel's burden by 4 when the grain sacks is on the tall camel
+    raise the tall camel's burden by 2 when the digging tools is on the tall camel
+    raise the tall camel's burden by 2 when the date baskets is on the tall camel
     set the black camel's burden to 0
-    raise the black camel's burden by 5 when the waterskins is in the black camel
-    raise the black camel's burden by 5 when the sleeping tent is in the black camel
-    raise the black camel's burden by 5 when the bales of cloth is in the black camel
-    raise the black camel's burden by 4 when the grain sacks is in the black camel
-    raise the black camel's burden by 2 when the digging tools is in the black camel
-    raise the black camel's burden by 2 when the date baskets is in the black camel
+    raise the black camel's burden by 5 when the waterskins is on the black camel
+    raise the black camel's burden by 5 when the sleeping tent is on the black camel
+    raise the black camel's burden by 5 when the bales of cloth is on the black camel
+    raise the black camel's burden by 4 when the grain sacks is on the black camel
+    raise the black camel's burden by 2 when the digging tools is on the black camel
+    raise the black camel's burden by 2 when the date baskets is on the black camel
     phrase grey-bellows when the grey camel's burden is more than 4
     phrase tall-bellows when the tall camel's burden is more than 7
     phrase black-bellows when the black camel's burden is more than 7
@@ -96,9 +96,9 @@ define counter thirst between 0 and 60
 
 define condition caravan-walks: seeking and the player is in the Desert
 define condition overburdened: the grey camel's burden is more than 4 or the tall camel's burden is more than 7 or the black camel's burden is more than 7
-define condition water-loaded: the waterskins is in the grey camel or the waterskins is in the tall camel or the waterskins is in the black camel
-define condition grain-loaded: the grain sacks is in the grey camel or the grain sacks is in the tall camel or the grain sacks is in the black camel
-define condition tools-loaded: the digging tools is in the grey camel or the digging tools is in the tall camel or the digging tools is in the black camel
+define condition water-loaded: the waterskins is on the grey camel or the waterskins is on the tall camel or the waterskins is on the black camel
+define condition grain-loaded: the grain sacks is on the grey camel or the grain sacks is on the tall camel or the grain sacks is on the black camel
+define condition tools-loaded: the digging tools is on the grey camel or the digging tools is on the tall camel or the digging tools is on the black camel
 define condition provisioned: water-loaded and grain-loaded and tools-loaded
 define condition ready-to-march: provisioned and not overburdened
 define condition bales-left: the bales of cloth is in the Factor's Awning or the bales of cloth is in the Camel Ground

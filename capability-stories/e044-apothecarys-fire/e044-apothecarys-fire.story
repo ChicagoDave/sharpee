@@ -141,7 +141,7 @@ define trait printed-label
     change Dr Roth to satisfied when the slate bench's wrong is 0
 
 define condition misplaced-label: it is a printed-label and it is not in its home
-define condition loose-label: it is a printed-label and it is not in the square bottle and it is not in the round bottle and it is not in the tall bottle and it is not in the ribbed bottle and it is not in the squat bottle
+define condition loose-label: it is a printed-label and it is not on the square bottle and it is not on the round bottle and it is not on the tall bottle and it is not on the ribbed bottle and it is not on the squat bottle
 
 create the Laboratory
   a room
@@ -158,16 +158,16 @@ create the Laboratory
 define trait grain-weight
   data
     grains: number
-  states, reversible: racked, counted
+  grain-weight states, reversible: racked, counted
 
   after the player putting
-    raise the balance's load by 50 when its grains is 50 and it is in the right pan
-    raise the balance's load by 20 when its grains is 20 and it is in the right pan
-    raise the balance's load by 10 when its grains is 10 and it is in the right pan
-    raise the balance's load by 5 when its grains is 5 and it is in the right pan
-    raise the balance's load by 2 when its grains is 2 and it is in the right pan
-    raise the balance's load by 1 when its grains is 1 and it is in the right pan
-    change it to counted when it is in the right pan
+    raise the balance's load by 50 when its grains is 50 and it is on the right pan
+    raise the balance's load by 20 when its grains is 20 and it is on the right pan
+    raise the balance's load by 10 when its grains is 10 and it is on the right pan
+    raise the balance's load by 5 when its grains is 5 and it is on the right pan
+    raise the balance's load by 2 when its grains is 2 and it is on the right pan
+    raise the balance's load by 1 when its grains is 1 and it is on the right pan
+    change it to counted when it is on the right pan
     phrase dips-left when it is counted and thing-heavier
     phrase dips-right when it is counted and weights-heavier
     phrase lies-level when it is counted and beam-is-level
@@ -189,13 +189,13 @@ define trait grain-weight
       change the match to weighed when beam-is-level
 
 define trait sample
-  states, reversible: uncut, loose, weighed
+  sample states, reversible: uncut, loose, weighed
 
   after the player putting
-    phrase dips-left when it is in the left pan and thing-heavier
-    phrase dips-right when it is in the left pan and weights-heavier
-    phrase lies-level when it is in the left pan and beam-is-level
-    change it to weighed when it is in the left pan and beam-is-level
+    phrase dips-left when it is on the left pan and thing-heavier
+    phrase dips-right when it is on the left pan and weights-heavier
+    phrase lies-level when it is on the left pan and beam-is-level
+    change it to weighed when it is on the left pan and beam-is-level
 
   on the player pouring while it is not weighed
     refuse weigh-first
@@ -213,20 +213,20 @@ define trait sample
     move it offstage
     phrase filings-in
 
-define condition sample-on-pan: it is a sample and it is in the left pan
+define condition sample-on-pan: it is a sample and it is on the left pan
 define condition big-on-pan: the left pan holds the brass filings or the left pan holds the packet filings or the left pan holds the brown heap
 define condition small-on-pan: the left pan holds the brown powder
 define condition thing-heavier: (big-on-pan and the balance's load is less than 75) or (small-on-pan and the balance's load is less than 3)
 define condition weights-heavier: (big-on-pan and the balance's load is more than 75) or (small-on-pan and the balance's load is more than 3)
 define condition beam-is-level: (big-on-pan and the balance's load is 75) or (small-on-pan and the balance's load is 3)
 define condition proof-weighed: the brown powder is weighed or the brown heap is weighed
-define condition flask-at-blue: the flask is in the burner and the burner is blue
-define condition flask-at-roar: the flask is in the burner and the burner is roaring
+define condition flask-at-blue: the flask is on the burner and the burner is blue
+define condition flask-at-roar: the flask is on the burner and the burner is roaring
 
 ## The flask holds one thing at a time, and most things spoil it.
 
 define trait reaction-vessel
-  states, reversible: empty, salted, regia, charged, dissolved, spoiled
+  reaction-vessel states, reversible: empty, salted, regia, charged, dissolved, spoiled
 
   on the player draining while it is empty
     refuse flask-is-empty

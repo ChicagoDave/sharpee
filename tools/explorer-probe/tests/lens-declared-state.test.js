@@ -50,19 +50,19 @@ const change = (entity, state, line) => ({ kind: 'change', entity, state, stmtWh
 /** A story with a lamp, a bell, and a trait two fruits compose. */
 function fragmentIR() {
   return {
-    story: { states: ['dawn', 'dusk'], onClauses: [{ condition: { kind: 'story-state', state: 'dusk' }, body: [] }] },
+    story: { stateGroups: [{ name: null, states: ['dawn', 'dusk'], reversible: false }], onClauses: [{ condition: { kind: 'story-state', state: 'dusk' }, body: [] }] },
     entities: [
-      { id: 'lamp', name: 'lamp', states: ['dim', 'bright', 'broken'], traits: [],
+      { id: 'lamp', name: 'lamp', stateGroups: [{ name: null, states: ['dim', 'bright', 'broken'], reversible: false }], traits: [],
         onClauses: [{ condition: isPred(entityRef('lamp'), 'dim', 10), body: [change(entityRef('lamp'), 'bright', 11)] }] },
-      { id: 'bell', name: 'bell', states: ['silent', 'rung'], traits: [], onClauses: [],
+      { id: 'bell', name: 'bell', stateGroups: [{ name: null, states: ['silent', 'rung'], reversible: false }], traits: [], onClauses: [],
         topics: [{ body: [change(IT, 'rung', 20)] }] },
-      { id: 'lone', name: 'lone', states: ['only'], traits: [], onClauses: [] },
-      { id: 'apple', name: 'apple', states: ['green', 'ripe'], traits: [{ name: 'ripenable' }], onClauses: [] },
-      { id: 'pear', name: 'pear', states: ['green', 'ripe'], traits: [{ name: 'ripenable' }], onClauses: [] },
-      { id: 'guard', name: 'guard', states: ['calm', 'angry'], traits: [], onClauses: [] },
+      { id: 'lone', name: 'lone', stateGroups: [{ name: null, states: ['only'], reversible: false }], traits: [], onClauses: [] },
+      { id: 'apple', name: 'apple', stateGroups: [{ name: null, states: ['green', 'ripe'], reversible: false }], traits: [{ name: 'ripenable' }], onClauses: [] },
+      { id: 'pear', name: 'pear', stateGroups: [{ name: null, states: ['green', 'ripe'], reversible: false }], traits: [{ name: 'ripenable' }], onClauses: [] },
+      { id: 'guard', name: 'guard', stateGroups: [{ name: null, states: ['calm', 'angry'], reversible: false }], traits: [], onClauses: [] },
     ],
     traits: [{ name: 'ripenable', onClauses: [{ body: [{
-      kind: 'select-on', subject: { kind: 'field', base: IT, field: 'state' },
+      kind: 'select-on', subject: { kind: 'state', base: IT, group: null },
       arms: [{ value: 'green', body: [change(IT, 'ripe', 31)], span: span(31) }, { value: 'ripe', body: [], span: span(33) }],
       span: span(30),
     }] }] }],

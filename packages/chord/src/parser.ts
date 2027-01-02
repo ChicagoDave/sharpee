@@ -187,6 +187,7 @@ import {
   SetStmt,
   Statement,
   StateName,
+  StatesLine,
   StartsStateDecl,
   TraitField,
   ImportDecl,
@@ -234,7 +235,7 @@ const ARTICLES = new Set(['the', 'a', 'an', 'some']);
 /** ADR-423 change 4: the lines that open a section naming one room to a line. */
 const ROOM_LIST_WORDS = new Set(['route', 'allowed-rooms', 'forbidden-rooms']);
 /** Words that make a machine's trigger a condition and not an act on a thing. */
-const CONDITION_VERBS = new Set(['is', 'are', 'has', 'have', 'can', 'cannot', 'knows', 'remembers', 'chance', 'not', 'and', 'or', 'in', 'on']);
+const CONDITION_VERBS = new Set(['is', 'are', 'has', 'have', 'does', 'do', 'can', 'cannot', 'knows', 'remembers', 'chance', 'not', 'and', 'or', 'in', 'on']);
 
 /**
  * The inflections a written verb may stand for (ADR-329 D1/Q-1: the author
@@ -307,12 +308,21 @@ const ORDINALS: Record<string, number> = {
   first: 1, second: 2, third: 3, fourth: 4, fifth: 5,
   sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10,
 };
+/** The verbs of `does not <verb>` (ADR-423 change 12), each with the predicate it negates. */
+const DOES_NOT_VERBS: ReadonlyMap<string, 'has' | 'holds' | 'wears' | 'knows' | 'remembers'> = new Map([
+  ['have', 'has'],
+  ['hold', 'holds'],
+  ['wear', 'wears'],
+  ['know', 'knows'],
+  ['remember', 'remembers'],
+]);
+
 /** Words that terminate a noun phrase in condition/statement positions. */
 // `feels`/`knows` joined for the ADR-310 D13 interior-state predicates;
 // `was` joined for the ADR-320 D9 `was discussed` predicate (frozen 2026-08-17).
 // `remembers` joined for ADR-418's memory condition.
 // `are` joins the stops for ADR-375 D7's `<vehicle>'s sails are <setting>`: a name read as a condition's subject ends at it.
-const PHRASE_STOPS = new Set(['is', 'are', 'has', 'holds', 'wears', 'can', 'feels', 'knows', 'remembers', 'was', 'and', 'or', 'then', 'to', 'while', 'with']);
+const PHRASE_STOPS = new Set(['is', 'are', 'has', 'holds', 'wears', 'does', 'do', 'can', 'cannot', 'feels', 'knows', 'remembers', 'was', 'and', 'or', 'then', 'to', 'while', 'with']);
 /** Stop words ending an emit-payload value expression (ADR-216). */
 const EMIT_VALUE_STOPS = new Set(['and', 'when']);
 /**
@@ -451,6 +461,19 @@ function isReactionBlock(blockKeyword: string): boolean {
 function firstWord(line: Line): string | null {
   const t = line.tokens[0];
   return t && t.kind === 'word' ? t.text : null;
+}
+
+/**
+ * Whether a line declares states: `states:`, `states, reversible:`, or
+ * either after a group's name (`temper states:`, ADR-423 change 13). The
+ * name is one word in lower case, so that a sentence of prose such as
+ * `Two states: war and peace.` stays prose.
+ */
+function isStatesLine(line: Line): boolean {
+  const named = line.tokens[0]?.kind === 'word' && line.tokens[1]?.kind === 'word' && line.tokens[1].text === 'states';
+  if (named ? !/^[a-z]/.test(line.tokens[0].text) : firstWord(line) !== 'states') return false;
+  const next = line.tokens[named ? 2 : 1]?.kind;
+  return next === 'colon' || next === 'comma';
 }
 
 /** The word after `end` in every line that closed a block before blocks ended where their indent does. */
@@ -603,8 +626,7 @@ function newCreateDecl(name: NameRef, span: Span): CreateDecl {
     blockedExits: [],
     deadlyExits: [],
     deadly: null,
-    states: [],
-    statesReversible: false,
+    stateGroups: [],
     scores: [],
     counters: [],
     holds: [],
@@ -1002,8 +1024,7 @@ class Parser {
     // missing `authors:` field from one whose form was rejected above, so a
     // single mistake never earns two diagnostics.
     let sawAuthors = false;
-    const states: StateName[] = [];
-    let statesReversible = false;
+    const stateGroups: StatesLine[] = [];
     const scores: ScoreDecl[] = [];
     const onClauses: OnClause[] = [];
     const timerClauses: TimerClause[] = [];
@@ -1134,15 +1155,10 @@ class Parser {
       const fieldLine = this.lines[this.pos++];
       span = mergeSpans(span, lineSpan(fieldLine));
       const key = firstWord(fieldLine);
-      // `states[, reversible]: a, b` — story phases (ratchet D2/D4).
-      if (key === 'states') {
-        const sc = new Cursor(fieldLine.tokens, fieldLine);
-        sc.next();
-        const parsed = this.parseStatesTail(sc, fieldLine);
-        if (parsed) {
-          states.push(...parsed.states);
-          statesReversible = parsed.reversible;
-        }
+      // `[<name>] states[, reversible]: a, b` — story phases (ratchet D2/D4).
+      if (key === 'states' || isStatesLine(fieldLine)) {
+        const parsed = this.parseStatesLine(fieldLine);
+        if (parsed) stateGroups.push(parsed);
         continue;
       }
       // `score <name> worth N` — story-owned score identity (ratchet D12).
@@ -1374,7 +1390,7 @@ class Parser {
       );
     }
 
-    return { kind: 'story-header', title, fields, states, statesReversible, scores, onClauses, timerClauses, uses, usePhrasebooks, ranks, ...(hunger !== undefined ? { hunger } : {}), span };
+    return { kind: 'story-header', title, fields, stateGroups, scores, onClauses, timerClauses, uses, usePhrasebooks, ranks, ...(hunger !== undefined ? { hunger } : {}), span };
   }
 
   /**
@@ -1525,11 +1541,19 @@ class Parser {
   }
 
   /**
-   * Parse the tail of a `states` line after the `states` word:
-   * `[, reversible] : <name>, <name>…` (ratchet D2/D4/D8). Shared by the
-   * story header, create blocks, and trait blocks.
+   * Parse a `states` line, `[<name>] states[, reversible]: <state>, <state>…`
+   * (ratchet D2/D4/D8; the name is ADR-423 change 13). Shared by the story
+   * header, create blocks, and trait blocks. Whether the name is needed is
+   * the analyzer's question, since it depends on the other lines.
+   *
+   * @param line a line `isStatesLine` accepted
+   * @returns the group, or null after an error
    */
-  private parseStatesTail(c: Cursor, line: Line): { states: StateName[]; reversible: boolean } | null {
+  private parseStatesLine(line: Line): StatesLine | null {
+    const c = new Cursor(line.tokens, line);
+    const first = c.next()!;
+    const name = first.text === 'states' ? null : { name: first.text.toLowerCase(), span: first.span };
+    if (name !== null) c.next(); // states
     let reversible = false;
     if (c.peek()?.kind === 'comma') {
       c.next();
@@ -1545,7 +1569,7 @@ class Parser {
       this.diagnostics.error('parse.states', 'Expected `:` after `states`.', c.restSpan());
       return null;
     }
-    return { states: this.parseStateList(c), reversible };
+    return { name, states: this.parseStateList(c), reversible, span: lineSpan(line) };
   }
 
   /** `score <name> worth <n>` — owner-attached score line (ratchet D12). */
@@ -2809,7 +2833,11 @@ class Parser {
       const word = firstWord(line);
       const cur = new Cursor(line.tokens, line);
 
-      if (isOpeningRoutineName(word) && !sawBlank) {
+      if (isStatesLine(line)) {
+        this.pos++;
+        const parsed = this.parseStatesLine(line);
+        if (parsed) decl.stateGroups.push(parsed);
+      } else if (isOpeningRoutineName(word) && !sawBlank) {
         // ADR-404 decision 6: a routine name is not a line of a create
         // block either. After the first blank line the block is prose, and
         // prose may say anything.
@@ -2958,14 +2986,6 @@ class Parser {
           this.diagnostics.error('parse.code-ref', 'Expected one code name after `code` (e.g. `code servants-code`).', cur.restSpan());
         } else {
           decl.codes.push({ name: nameTok.text.toLowerCase(), span: lineSpan(line) });
-        }
-      } else if (word === 'states' && (line.tokens[1]?.kind === 'colon' || line.tokens[1]?.kind === 'comma')) {
-        this.pos++;
-        cur.next();
-        const parsed = this.parseStatesTail(cur, line);
-        if (parsed) {
-          decl.states.push(...parsed.states);
-          decl.statesReversible = parsed.reversible;
         }
       } else if (word === 'score') {
         this.pos++;
@@ -6391,14 +6411,13 @@ class Parser {
     }
 
     const data: TraitField[] = [];
-    const states: StateName[] = [];
-    let statesReversible = false;
+    const stateGroups: StatesLine[] = [];
     const scores: ScoreDecl[] = [];
     let phrases: DefinePhrases | null = null;
     const onClauses: OnClause[] = [];
 
     const build = (span: Span): DefineTrait => ({
-      kind: 'define-trait', name: nameTok.text, data, states, statesReversible, scores, phrases, onClauses, span,
+      kind: 'define-trait', name: nameTok.text, data, stateGroups, scores, phrases, onClauses, span,
     });
 
     while (this.pos < this.lines.length) {
@@ -6412,16 +6431,11 @@ class Parser {
       if (word === 'data' && line.tokens.length === 1) {
         this.pos++;
         data.push(...this.parseTraitFields(line));
-      } else if (word === 'states') {
-        // Trait-declared states (ratchet D8) — every composer gets the set.
+      } else if (word === 'states' || isStatesLine(line)) {
+        // Trait-declared states (ratchet D8) — every composer gets the group.
         this.pos++;
-        const sc = new Cursor(line.tokens, line);
-        sc.next();
-        const parsed = this.parseStatesTail(sc, line);
-        if (parsed) {
-          states.push(...parsed.states);
-          statesReversible = parsed.reversible;
-        }
+        const parsed = this.parseStatesLine(line);
+        if (parsed) stateGroups.push(parsed);
       } else if (word === 'score') {
         this.pos++;
         const s = this.parseScoreLine(line);
@@ -11014,7 +11028,49 @@ class Parser {
     return after.kind === 'word' && (after.text === 'and' || after.text === 'or' || after.text === 'then');
   }
 
+  /**
+   * The predicate after a condition's subject. `are` and `do` are `is` and
+   * `does` for a plural thing (ADR-423 change 11), so the word is noted and
+   * the predicate reads the same.
+   */
   private parsePredicate(c: Cursor, line: Line, subject: ValueExpr): ConditionNode {
+    const t = c.peek();
+    const isSails = subject.kind === 'possessive' && subject.field.length === 1 && subject.field[0] === 'sails';
+    const node = this.parsePredicateBody(c, line, subject);
+    if (t?.kind !== 'word' || (t.text !== 'are' && t.text !== 'do') || isSails) return node;
+    const inner = node.kind === 'not' ? node.operand : node;
+    if (inner.kind === 'predicate') inner.plural = { word: t.text, span: t.span };
+    return node;
+  }
+
+  /**
+   * `does not <verb> <name>` and `do not …` (ADR-423 change 12): the verb
+   * without its ending, read as `not` before the whole condition.
+   */
+  private parseDoesNot(c: Cursor, subject: ValueExpr, word: Token): ConditionNode {
+    c.next(); // does | do
+    const verb = c.matchWord('not') ? c.next() : undefined;
+    const kind = verb?.kind === 'word' ? DOES_NOT_VERBS.get(verb.text) : undefined;
+    if (!verb || kind === undefined) {
+      this.diagnostics.error(
+        'parse.predicate-does-not',
+        `Expected \`not\` and one of ${[...DOES_NOT_VERBS.keys()].map((v) => `\`${v}\``).join(', ')} after \`${word.text}\` (\`the clerk does not have the lantern\`).`,
+        verb?.span ?? word.span,
+      );
+      return { kind: 'condition-ref', name: word.text, span: word.span };
+    }
+    const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
+    if (thing.words.length === 0) {
+      this.diagnostics.error('parse.predicate-does-not', `Expected a name after \`${word.text} not ${verb.text}\`.`, verb.span);
+      return { kind: 'condition-ref', name: word.text, span: word.span };
+    }
+    const span = mergeSpans(word.span, thing.span);
+    const predicate: Predicate = kind === 'knows' ? { kind, topic: thing, span } : { kind, thing, span };
+    const whole = mergeSpans(subject.span, span);
+    return { kind: 'not', operand: { kind: 'predicate', subject, predicate, span: whole }, span: whole };
+  }
+
+  private parsePredicateBody(c: Cursor, line: Line, subject: ValueExpr): ConditionNode {
     const t = c.peek();
     // ADR-264 D3: symbolic comparison `<subject> >=|>|<=|< <n>`.
     if (t && t.kind === 'compare') {
@@ -11033,7 +11089,10 @@ class Parser {
       return { kind: 'predicate', subject, predicate: { kind: 'is', negated: false, value: { kind: 'bare', words: [], span: subject.span }, span: subject.span }, span: subject.span };
     }
 
-    if (t.text === 'is') {
+    if (t.text === 'does' || t.text === 'do') return this.parseDoesNot(c, subject, t);
+
+    const sailsAre = t.text === 'are' && subject.kind === 'possessive' && subject.field.length === 1 && subject.field[0] === 'sails';
+    if (t.text === 'is' || (t.text === 'are' && !sailsAre)) {
       c.next();
       const negated = !!c.matchWord('not');
       if (c.isWord('a') || c.isWord('an')) {
@@ -11110,6 +11169,18 @@ class Parser {
           kind: 'predicate',
           subject,
           predicate: { kind: 'is-in', negated, place, span: place.span },
+          span: mergeSpans(subject.span, place.span),
+        };
+      }
+      if (c.isWord('on') && !this.isBareConditionRef(c)) {
+        // ADR-423 change 39: `is on <surface>`. `is on` with nothing after
+        // it is the state of a switch.
+        c.next();
+        const place = this.parsePlace(c, line, new Set());
+        return {
+          kind: 'predicate',
+          subject,
+          predicate: { kind: 'is-on', negated, place, span: place.span },
           span: mergeSpans(subject.span, place.span),
         };
       }
@@ -11224,7 +11295,7 @@ class Parser {
       };
     }
 
-    if (t.text === 'are' && subject.kind === 'possessive' && subject.field.length === 1 && subject.field[0] === 'sails') {
+    if (sailsAre) {
       // ADR-375 D7: `<vehicle>'s sails are [not] <setting>`.
       c.next();
       const negated = !!c.matchWord('not');
@@ -11251,15 +11322,9 @@ class Parser {
 
     // ADR-418 A2: `<person> remembers <subject>`, `has seen` and `has
     // examined`, tried before `has <name>`.
-    if (t.text === 'has' && c.isWord('not', 1) && (c.isWord('seen', 2) || c.isWord('examined', 2))) {
-      const seen = c.peek(2)!;
-      this.diagnostics.error(
-        'parse.has-not-seen',
-        `Put \`not\` in front of the whole condition: \`not <person> has ${seen.text} <subject>\`.`,
-        mergeSpans(t.span, seen.span),
-      );
-      c.next(); // read on as the condition without its `not`
-    }
+    // `has not seen` is the same with `not` where English puts it (ADR-423 change 12).
+    const hasNot = t.text === 'has' && c.isWord('not', 1) && (c.isWord('seen', 2) || c.isWord('examined', 2));
+    if (hasNot) c.next();
     const mark = t.text === 'has' && c.isWord('seen', 1) ? 'has-seen' : t.text === 'has' && c.isWord('examined', 1) ? 'has-examined' : null;
     if (mark !== null || t.text === 'remembers') {
       c.next();
@@ -11268,7 +11333,9 @@ class Parser {
       const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
       if (thing.words.length === 0) this.reportMemorySubject(written, c);
       const span = mergeSpans(t.span, thing.words.length === 0 ? last.span : thing.span);
-      return { kind: 'predicate', subject, predicate: { kind: mark ?? 'remembers', thing, span }, span: mergeSpans(subject.span, span) };
+      const whole = mergeSpans(subject.span, span);
+      const node: ConditionNode = { kind: 'predicate', subject, predicate: { kind: mark ?? 'remembers', thing, span }, span: whole };
+      return hasNot ? { kind: 'not', operand: node, span: whole } : node;
     }
     if (t.text === 'has' || t.text === 'holds' || t.text === 'wears') {
       c.next();
@@ -11351,25 +11418,28 @@ class Parser {
       };
     }
 
-    if (t.text === 'can') {
+    if (t.text === 'can' || t.text === 'cannot') {
       // `can see <thing>` / `can reach <thing>` (design.md §2.7, Phase B),
-      // and `can hear <thing>` (ADR-401 D5).
+      // and `can hear <thing>` (ADR-401 D5). `cannot` is ADR-423 change 12.
       c.next();
+      const negated = t.text === 'cannot' || !!c.matchWord('not');
       const ability = c.next();
       if (!ability || ability.kind !== 'word' || (ability.text !== 'see' && ability.text !== 'reach' && ability.text !== 'hear')) {
-        this.diagnostics.error('parse.predicate-can', 'Expected `see`, `reach` or `hear` after `can`.', ability?.span ?? c.restSpan());
+        this.diagnostics.error('parse.predicate-can', 'Expected `see`, `reach` or `hear` after `can` or `cannot`.', ability?.span ?? c.restSpan());
         return { kind: 'condition-ref', name: 'can', span: t.span };
       }
       const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
-      return {
+      const whole = mergeSpans(subject.span, thing.span);
+      const node: ConditionNode = {
         kind: 'predicate',
         subject,
         predicate: { kind: 'can', ability: ability.text, thing, span: mergeSpans(ability.span, thing.span) },
-        span: mergeSpans(subject.span, thing.span),
+        span: whole,
       };
+      return negated ? { kind: 'not', operand: node, span: whole } : node;
     }
 
-    this.diagnostics.error('parse.predicate', `Unknown predicate \`${t.text}\` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.`, t.span);
+    this.diagnostics.error('parse.predicate', `Unknown predicate \`${t.text}\` — expected is or are, is a, is in, is on, has, does not, holds, wears, feels, knows, remembers, or can/cannot see/reach/hear.`, t.span);
     c.next();
     return { kind: 'condition-ref', name: t.text, span: t.span };
   }

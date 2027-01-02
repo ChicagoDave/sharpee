@@ -79,8 +79,8 @@ export const ADMITS_PUSHING = 'pushing';
 export interface IRIdentity {
   /** SHA-256, hex, over the JSON of every other field in this order. */
   stamp: string;
-  /** Every entity: its id, first kind, declared states, and start place (null = offstage). */
-  entities: { id: string; kind: string; states: string[]; startsIn: string | null }[];
+  /** Every entity: its id, first kind, its state groups by name and words, and start place (null = offstage). */
+  entities: { id: string; kind: string; stateGroups: { name: string | null; states: string[] }[]; startsIn: string | null }[];
   /** Every resolved exit; `destination` is a room id or `outside` (ADR-366 D7). */
   exits: { room: string; direction: string; destination: string }[];
   /** Every `on`/`after` clause id (D2), with its `, once`; a trait's clause once, under its `trait.` prefix. */
@@ -151,7 +151,7 @@ export interface StoryIR {
    * NO presence gate; `it` is unbound (compile-gated), narration
    * broadcasts.
    */
-  story: { states: string[]; reversible: boolean; onClauses: IROnClause[]; timerClauses?: IRTimerClause[] };
+  story: { stateGroups: IRStateGroup[]; onClauses: IROnClause[]; timerClauses?: IRTimerClause[] };
   /**
    * `use <extension>` names (ADR-215), validated against the manifest
    * registry — the loader registers each against its trusted runtime
@@ -573,17 +573,10 @@ export interface IREntity {
   /** `deadly: <phrase>` no-escape room marker (ADR-227); null = not deadly. */
   deadly: IRDeadlyRoom | null;
   /**
-   * Ordered state names — the entity's own `states:` line first, then every
-   * composed trait's declared set in composition order (D8 merge; one
-   * namespace per entity, collisions are load errors).
+   * The thing's state groups, each a fact of its own (ADR-423 change 13):
+   * its own lines first, then every composed trait's in composition order.
    */
-  states: string[];
-  /**
-   * The entity's OWN `states:` line permits back-transitions (D4). Trait
-   * sets carry their own flag on IRTraitDef — the runtime resolves a
-   * `change` target's declaring set for the forward-march check.
-   */
-  statesReversible: boolean;
+  stateGroups: IRStateGroup[];
   /** The person's `remembers` lines (ADR-418 A2). Present only when one is written. */
   memory?: IRMemory;
   /** Per-entity numeric counters (ADR-264 D1) — one value per instance. */
@@ -1646,13 +1639,24 @@ export type IRPatternPart =
 // Phase B declarations
 // --------------------------------------------------------------------------
 
+/** One `states` line: the states a thing is in one of at a time (ADR-423 change 13). */
+export interface IRStateGroup {
+  /** The line's name, or null for a line that gives none. */
+  name: string | null;
+  /** The states in order. The group starts in the first. */
+  states: string[];
+  /** `, reversible` — back-transitions allowed (D4). */
+  reversible: boolean;
+  /** On an entity, the composed trait that declared the group. Absent for the thing's own line. */
+  trait?: string;
+}
+
 /** `define trait` — data fields, trait-declared states, behavior clauses. */
 export interface IRTraitDef {
   name: string;
   data: IRTraitField[];
-  /** Trait-declared states (ratchet D8) — every composer gets the set. */
-  states: string[];
-  statesReversible: boolean;
+  /** Trait-declared states (ratchet D8) — every composer gets each group. Always named. */
+  stateGroups: IRStateGroup[];
   /** Trait-owned scores (D12); names owner-qualified (`trait.<name>.<score>`). */
   scores: IRScoreDef[];
   onClauses: IROnClause[];
@@ -1842,7 +1846,7 @@ export type IRChapterTrigger =
   | { kind: 'game-starts' }
   | { kind: 'first-visit'; room: string }
   | { kind: 'timer-expires'; timer: string }
-  | { kind: 'becomes'; owner: string; state: string };
+  | { kind: 'becomes'; owner: string; state: string; group?: string };
 
 /**
  * One chapter (ADR-330 D1/D4): `name` is what conditions say and never
@@ -1960,7 +1964,7 @@ export interface IRSequenceStep {
   /** Turn count for at-turn/later; 0 for becomes. */
   turns: number;
   /** State anchor for `becomes` steps: owner is `story` or an entity id. */
-  anchor?: { owner: string; state: string } | null;
+  anchor?: { owner: string; state: string; group?: string } | null;
   body: IRStatement[];
   span: Span;
 }
@@ -2112,7 +2116,8 @@ export type IRStatement =
    */
   | { kind: 'play-sound'; sound: string; src?: string; stmtWhen?: IRCondition | null; span: Span }
   | { kind: 'set'; target: IRValue; value: IRValue; stmtWhen?: IRCondition | null; span: Span }
-  | { kind: 'change'; entity: IRValue; state: string; stmtWhen?: IRCondition | null; span: Span }
+  /** `group` is the state group written, or the one the word belongs to where the compiler knows the thing. Absent: the one group that has the word. */
+  | { kind: 'change'; entity: IRValue; state: string; group?: string; stmtWhen?: IRCondition | null; span: Span }
   /**
    * `change the player to <entity>` (ADR-327 D9/D10). Read two ways by the
    * loader, discriminated on whether the world has a player character yet: none (inside the
@@ -2305,6 +2310,13 @@ export type IRValue =
    *  counter names its owner: `the player's` is the role's holder at run time. Reads
    *  as the state word while running/stopped, `expired` after, nothing before start. */
   | { kind: 'timer'; name: string; owner: IRValue | null }
+  /**
+   * The state a thing or the story is in, in one group (ADR-423 change 13).
+   * `group` is null for a thing with one `states` line, whatever its name.
+   */
+  | { kind: 'state'; base: IRValue; group: string | null }
+  /** The state a `define machine` is in, by the machine's name (ADR-423 change 16). */
+  | { kind: 'machine'; name: string }
   /** A grammar-slot / role context value inside an action's clause (`the animal`, `the actor`). */
   | { kind: 'slot'; name: string }
   /** The `each`-block binder `the match` (ratchet E3) — parallel to `it`. */
@@ -2324,7 +2336,7 @@ export type IRCondition =
   | { kind: 'timer-has'; name: string; owner: IRValue | null; what: 'started' | 'expired' }
   | { kind: 'condition'; name: string }
   /** The story is in the named phase (`while after-hours`, ratchet D2). */
-  | { kind: 'story-state'; state: string }
+  | { kind: 'story-state'; state: string; group?: string }
   /**
    * `any <open-condition>` (ratchet E1, 2026-07-12): true iff some world
    * entity satisfies the named open condition; false over the empty set.
@@ -2344,7 +2356,7 @@ export type IRCondition =
   | {
       kind: 'predicate';
       /** 'can-see'/'can-reach' land with Phase B (design.md §2.7); 'can-hear' is ADR-401 D5; 'remembers', 'has-seen' and 'has-examined' are ADR-418 A2. */
-      pred: 'is' | 'is-a' | 'is-in' | 'is-here' | 'has' | 'holds' | 'wears' | 'can-see' | 'can-reach' | 'can-hear' | 'remembers' | 'has-seen' | 'has-examined';
+      pred: 'is' | 'is-a' | 'is-in' | 'is-on' | 'is-here' | 'has' | 'holds' | 'wears' | 'can-see' | 'can-reach' | 'can-hear' | 'remembers' | 'has-seen' | 'has-examined';
       negated: boolean;
       subject: IRValue;
       object: IRValue;

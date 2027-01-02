@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { compile, StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { IFEntity, WorldModel, ActorTrait } from '@sharpee/world-model';
-import { CHORD_STATE_PREFIX, ChordStory, clauseOccurrenceKey, createStory } from '../src';
+import { ChordStory, clauseOccurrenceKey, createStory, stateGroupKey } from '../src';
 import { runValidatePhase, runExecutePhase, runReportPhase, runBlockedPhase } from '@sharpee/stdlib';
 
 /** The story-level state key (not exported via the package index). */
@@ -73,7 +73,7 @@ define action prodding
       Best not.
 
 define trait skittish
-  states, reversible: tame, feral
+  skittish states, reversible: tame, feral
 
   on the player taking while wild-day and it is tame
     refuse taboo
@@ -87,7 +87,7 @@ define trait shy
     phrase taken-wild
 
 define trait poddable
-  states, reversible: tame, feral
+  poddable states, reversible: tame, feral
 
   on the player prodding while wild-day and it is tame
     refuse taboo
@@ -97,7 +97,7 @@ define trait poddable
     phrase taken-wild
 
 define trait prickly
-  states, reversible: tame, feral
+  prickly states, reversible: tame, feral
 
   on the player prodding, once
     change it to feral
@@ -257,8 +257,10 @@ function dispatch(loaded: Loaded, verb: string, irId: string) {
   return { validation, events: runReportPhase(action, ctx) };
 }
 
+/** The name of each thing's `states` line: its trait's, or none for the badger's own. */
+const GROUP_OF: Record<string, string | null> = { badger: null, ferret: 'poddable', shrew: 'poddable', marten: 'prickly' };
 const stateOf = (loaded: Loaded, irId: string) =>
-  loaded.world.getStateValue(CHORD_STATE_PREFIX + irId);
+  loaded.world.getStateValue(stateGroupKey(irId, irId in GROUP_OF ? GROUP_OF[irId] : 'skittish'));
 
 describe('D8: while-false gates out the leading refusal (entity route)', () => {
   it('sits the whole clause out when the gate is false — no refusal, no mutation, no report', () => {
@@ -345,7 +347,7 @@ describe('D8/R5: while/once on the capability route (dispatch verb, trait clause
     expect(refused.validation).toEqual({ valid: false, error: 'taboo' });
     expect(stateOf(loaded, 'ferret')).toBe('tame');
 
-    loaded.world.setStateValue(CHORD_STATE_PREFIX + 'ferret', 'feral');
+    loaded.world.setStateValue(stateGroupKey('ferret', 'poddable'), 'feral');
     const allowed = dispatch(loaded, 'prodding', 'ferret');
     expect(allowed.validation.valid).toBe(true);
     expect(messageIdsOf(allowed.events)).toContain('taken-wild');
@@ -362,7 +364,7 @@ describe('D8/R5: while/once on the capability route (dispatch verb, trait clause
     expect(messageIdsOf(first.events)).toContain('taken-wild');
     expect(loaded.world.getStateValue(counterKey)).toBe(1);
 
-    loaded.world.setStateValue(CHORD_STATE_PREFIX + 'marten', 'tame');
+    loaded.world.setStateValue(stateGroupKey('marten', 'prickly'), 'tame');
     const second = dispatch(loaded, 'prodding', 'marten');
     expect(second.validation).toEqual({ valid: false, error: 'cant-prod' });
     expect(messageIdsOf(second.events)).toContain('cant-prod');
