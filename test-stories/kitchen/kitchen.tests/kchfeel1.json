@@ -1,0 +1,155 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Hale only sighs."
+        ]
+      },
+      "command": "touch hale",
+      "id": "kchsigh1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Wary of Tansy.",
+          "Likes Tansy.",
+          "Dislikes the broth.",
+          "Hates the fire."
+        ],
+        "notContains": [
+          "Trusts Tansy.",
+          "Nothing about Tansy."
+        ]
+      },
+      "command": "examine slate",
+      "id": "kchslat1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He watches the door.",
+          "Hale begins to whistle."
+        ],
+        "notContains": [
+          "kept a chair free"
+        ]
+      },
+      "command": "examine bram",
+      "id": "kchbram1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bram has heard."
+        ]
+      },
+      "command": "touch tansy",
+      "id": "kchtrst1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Wary of Tansy.",
+          "Likes Tansy.",
+          "Trusts Tansy."
+        ]
+      },
+      "command": "examine slate",
+      "id": "kchslat2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bram has heard."
+        ]
+      },
+      "command": "touch tansy",
+      "id": "kchtrst2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He has kept a chair free beside him."
+        ],
+        "notContains": [
+          "He watches the door."
+        ]
+      },
+      "command": "examine bram",
+      "id": "kchbram2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "now it smells of dinner"
+        ]
+      },
+      "command": "touch broth",
+      "id": "kchbrth1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Likes Tansy.",
+          "Trusts Tansy.",
+          "Hates the fire."
+        ],
+        "notContains": [
+          "Wary of Tansy.",
+          "Dislikes the broth."
+        ]
+      },
+      "command": "examine slate",
+      "id": "kchslat3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They hardly know each other now"
+        ]
+      },
+      "command": "touch hale",
+      "id": "kchgoss1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nothing about Tansy.",
+          "Hates the fire."
+        ],
+        "notContains": [
+          "Wary of Tansy.",
+          "Likes Tansy.",
+          "Trusts Tansy."
+        ]
+      },
+      "command": "examine slate",
+      "id": "kchslat4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He watches the door."
+        ]
+      },
+      "command": "examine bram",
+      "id": "kchbram3",
+      "type": "turn"
+    }
+  ],
+  "id": "kchfeel1",
+  "ordinal": 1,
+  "parent": "kchmain1"
+}

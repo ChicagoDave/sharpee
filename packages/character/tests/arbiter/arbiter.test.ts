@@ -8,8 +8,9 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { CharacterModelTrait, type TemperamentDef } from '@sharpee/world-model';
+import { CharacterModelTrait, type FeelingsTowardOne, type TemperamentDef } from '@sharpee/world-model';
 import { arbitrate, type ActCandidate, type ArbiterContext } from '../../src/arbiter';
+import { computeStancedReadings } from '../../src/arbiter/force-feeds';
 
 const STEADFAST: TemperamentDef = {
   name: 'steadfast',
@@ -234,23 +235,22 @@ describe('arbitrate — D2 texture', () => {
     expect(verdict.act).toBe('comply');
   });
 
-  it('love: hostile disposition toward the asker argues against', () => {
+  it('love: disliking the asker argues against', () => {
     const trait = new CharacterModelTrait({
       threat: 'safe',
-      dispositions: { inspector: -60 },
+      feelings: { inspector: { dislikes: 'plain' } },
     });
     const verdict = arbitrate(trait, demand, { audienceId: 'inspector' });
 
     expect(verdict.act).toBe('refuse');
     expect(verdict.winner).toBe('love');
-    expect(verdict.readings.find(r => r.force === 'love')?.feed).toBe('disposition:dislikes');
+    expect(verdict.readings.find(r => r.force === 'love')?.feed).toBe('feeling:dislikes');
   });
 
   it('exact tie holds the line (deterministic refusal on equal heat)', () => {
     const trait = new CharacterModelTrait({
-      threat: 'safe',
       principles: [{ category: 'lie' }],
-      dispositions: { friend: 70 },   // 'trusts' → love 0.7 for complying
+      threatValue: 70,                // fear 0.7 for complying, in dialogue
     });
     const verdict = arbitrate(trait, {
       kind: 'dialogue', act: 'comply', audiencePresent: [],
@@ -258,10 +258,36 @@ describe('arbitrate — D2 texture', () => {
       commits: ['lie'],
       audienceId: 'friend',
     });
-    // love 0.7 for vs principle 0.7 against, no temperament: the tie goes
+    // fear 0.7 for vs principle 0.7 against, no temperament: the tie goes
     // to the against side — the character does not move on equal heat
     expect(verdict.act).toBe('refuse');
     expect(verdict.winner).toBe('duty');
     expect(verdict.defeats).toEqual([]);
+  });
+});
+
+describe('the love force reads feelings by name (ADR-423 change 31)', () => {
+  /** The love reading for one person's feelings toward whoever asks. */
+  const loveOf = (feelings: FeelingsTowardOne) =>
+    computeStancedReadings(new CharacterModelTrait({ threat: 'safe', feelings: { asker: feelings } }), demand, { audienceId: 'asker' })
+      .find((reading) => reading.force === 'love');
+
+  it('a feeling with no strength pulls as the old number did, and a strength moves it', () => {
+    expect(loveOf({ 'wary of': 'plain' })).toMatchObject({ intensity: 0.3, stance: 'against', live: true });
+    expect(loveOf({ likes: 'plain' })).toMatchObject({ intensity: 0.4, stance: 'for' });
+    expect(loveOf({ likes: 'very' })!.intensity).toBeCloseTo(0.5);
+    expect(loveOf({ 'wary of': 'slightly' })).toMatchObject({ intensity: 0.15, live: false });
+    expect(loveOf({ 'devoted to': 'extremely' })!.intensity).toBe(1);
+  });
+
+  it('the strongest feeling pulls, for or against', () => {
+    expect(loveOf({ trusts: 'plain', 'wary of': 'plain' })).toMatchObject({ stance: 'for', feed: 'feeling:trusts' });
+    expect(loveOf({ likes: 'slightly', 'wary of': 'plain' })).toMatchObject({ stance: 'against', feed: 'feeling:wary-of' });
+  });
+
+  it('an equal pull both ways is no pull, and neither is having no feeling', () => {
+    expect(loveOf({ trusts: 'plain', dislikes: 'plain' })).toBeUndefined();
+    expect(loveOf({ trusts: 'somewhat', dislikes: 'somewhat' })).toBeUndefined();
+    expect(loveOf({})).toBeUndefined();
   });
 });

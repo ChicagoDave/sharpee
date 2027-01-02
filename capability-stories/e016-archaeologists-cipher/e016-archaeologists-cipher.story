@@ -1168,7 +1168,7 @@ create Yusra
   pronouns she
   in the Copy Shop
   mood calm
-  feels wary of Professor Aldous Wick
+  is wary of Professor Aldous Wick
   knows the-commission, witnessed, certain
   states, reversible: neutral, wary, at-ease
 

@@ -12,8 +12,8 @@ npm install @sharpee/character
 
 A fluent builder API for defining NPCs with rich internal state. Authors describe a character in words; the builder compiles to `CharacterModelTrait` data consumed by `@sharpee/world-model`:
 
-- **`CharacterBuilder`** - Personality, mood, threat level, dispositions, knowledge/beliefs, cognitive profile, and custom predicates.
-- **Triggers** - `.on(event)` chains (`TriggerBuilder`) compile to state mutations like mood shifts and disposition changes.
+- **`CharacterBuilder`** - Personality, mood, threat level, feelings (several toward one target, each with a strength), knowledge/beliefs, cognitive profile, and custom predicates.
+- **Triggers** - `.on(event)` chains (`TriggerBuilder`) compile to state mutations like mood shifts and feelings that begin.
 - **Cognitive presets** - `COGNITIVE_PRESETS` and `VocabularyExtension` for custom moods and personalities.
 - **`applyCharacter()`** - Attaches the compiled character to an entity and returns the trait plus behavior config.
 - **Behavior systems** - Conversation (ADR-142), information propagation (ADR-144), goal pursuit (ADR-145), and influence (ADR-146), each with its own builder; propagation, goal pursuit, and influence also run as tick-phase handlers.

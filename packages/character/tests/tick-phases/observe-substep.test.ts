@@ -173,7 +173,7 @@ describe('the observe sub-step over what each NPC perceived', () => {
 
     const trait = ghost.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
     expect(trait.knowledge['Thief stole']).toMatchObject({ source: 'witnessed' });
-    expect(trait.getDispositionValue(thief.id)).toBeLessThan(0);
+    expect(trait.feelings).toEqual({});
     expect(surface.acts).toEqual([
       { actorId: thief.id, action: 'steal', eventId: 'e4', roomId: cellar.id, perceiverIds: [ghost.id] },
     ]);

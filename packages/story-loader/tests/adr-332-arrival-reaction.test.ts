@@ -69,7 +69,7 @@ create Kemp
   A clown.
 
   on every turn while Kemp knows the-blow-up, once
-    change mood to angry
+    change Kemp's mood to angry
     phrase kemp-storms-off
       Kemp bows and walks out toward the tavern.
     move Kemp to the Tavern

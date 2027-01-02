@@ -206,6 +206,8 @@ export interface EntityBuildContext {
   resolveEntityId(ref: NameRef): string | null;
   /** Resolve a name without reporting — for a check whose owner reports the name itself. */
   resolveEntityIdSilent(ref: NameRef): string | null;
+  /** The topic a name means as a feeling's target; null when it is a thing's name, or nobody knows of it. */
+  eventNamed(ref: NameRef): string | null;
   /** Every `vehicle` block's declaration, by entity id (ADR-366). */
   readonly vehicles: ReadonlyMap<string, VehicleDecl>;
   /** Every `expanse` block's declaration, by entity id (ADR-376). */

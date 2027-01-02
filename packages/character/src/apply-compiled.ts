@@ -15,7 +15,8 @@
 import type {
   IFEntity,
   CognitiveProfile,
-  DispositionWord,
+  FeelingStrength,
+  FeelingWord,
   FactSource,
   ConfidenceWord,
   MoodModifier,
@@ -25,7 +26,7 @@ import type {
   LineAddressee,
   TemperamentDef,
 } from '@sharpee/world-model';
-import { MOOD_AXES, applyMoodModifier } from '@sharpee/world-model';
+import { MOOD_AXES, applyMoodModifier, eventFeelingTarget } from '@sharpee/world-model';
 import type { IRCharacter, IRGoalStep, IRMoodDef, IRWordDef, IRScopeRef, IRTemperamentDef } from '@sharpee/chord';
 import { conditionRequiresSelfBreaking } from '@sharpee/chord';
 import { CharacterBuilder } from './character-builder.js';
@@ -200,7 +201,10 @@ export function applyCompiledCharacter(
   }
   if (data.mood !== undefined) builder.mood(data.mood);
   for (const f of data.feels) {
-    builder.dispositionToward(resolve(f.target), f.disposition as DispositionWord);
+    // Neutral is no feeling at all, so there is nothing to record.
+    if (f.feeling === 'neutral') continue;
+    const target = f.target.kind === 'event' ? eventFeelingTarget(f.target.topic) : resolve(f.target.id);
+    builder.feelsToward(target, f.feeling as FeelingWord, f.strength as FeelingStrength | undefined);
   }
   for (const k of data.knows) {
     builder.knows(k.topic, {

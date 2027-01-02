@@ -31,9 +31,9 @@ function makeOccupant(
   id: string,
   profile?: PropagationProfile,
   knowledge?: Record<string, any>,
-  dispositions?: Record<string, number>,
+  feelings?: ICharacterModelData['feelings'],
 ): RoomOccupant {
-  const trait = makeTrait({ knowledge, dispositions });
+  const trait = makeTrait({ knowledge, feelings });
   return { id, trait, profile };
 }
 
@@ -93,9 +93,9 @@ describe('Propagation — chatty tendency', () => {
         murder: { source: 'witnessed', confidence: 'certain', turnLearned: 0 },
         weapon: { source: 'witnessed', confidence: 'certain', turnLearned: 1 },
       },
-      { cook: 40 }, // likes cook → trusted
+      { cook: { trusts: 'plain' } },
     );
-    const listener = makeOccupant('cook', undefined, {}, { maid: 30 });
+    const listener = makeOccupant('cook', undefined, {}, { maid: { likes: 'plain' } });
 
     const transfers = evaluatePropagation(makeContext({
       speaker,
@@ -132,7 +132,7 @@ describe('Propagation — chatty tendency', () => {
       'maid',
       { tendency: 'chatty', audience: 'trusted' },
       { murder: { source: 'witnessed', confidence: 'certain', turnLearned: 0 } },
-      { cook: -30 }, // dislikes cook → not trusted
+      { cook: { likes: 'very' } }, // likes the cook, and does not trust them
     );
     const listener = makeOccupant('cook');
 
@@ -144,12 +144,24 @@ describe('Propagation — chatty tendency', () => {
     expect(transfers).toHaveLength(0);
   });
 
+  it('should share with an ally: both trust or are devoted to one target, at any strength', () => {
+    const shared = (speaks: ICharacterModelData['feelings'], hears: ICharacterModelData['feelings']) =>
+      evaluatePropagation(makeContext({
+        speaker: makeOccupant('maid', { tendency: 'chatty', audience: 'allied' }, { murder: { source: 'witnessed', confidence: 'certain', turnLearned: 0 } }, speaks),
+        listeners: [makeOccupant('cook', undefined, {}, hears)],
+      })).length;
+
+    expect(shared({ duke: { trusts: 'slightly' } }, { duke: { 'devoted to': 'plain', 'wary of': 'plain' } })).toBe(1);
+    expect(shared({ duke: { trusts: 'plain' } }, { duke: { likes: 'extremely' } })).toBe(0);
+    expect(shared({ duke: { trusts: 'plain' } }, { earl: { trusts: 'plain' } })).toBe(0);
+  });
+
   it('should share with anyone when audience is anyone', () => {
     const speaker = makeOccupant(
       'maid',
       { tendency: 'chatty', audience: 'anyone' },
       { murder: { source: 'witnessed', confidence: 'certain', turnLearned: 0 } },
-      { cook: -30 }, // dislikes cook — but audience is 'anyone'
+      { cook: { dislikes: 'plain' } }, // dislikes cook — but audience is 'anyone'
     );
     const listener = makeOccupant('cook');
 

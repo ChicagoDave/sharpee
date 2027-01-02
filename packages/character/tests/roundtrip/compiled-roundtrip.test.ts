@@ -49,8 +49,8 @@ const SOURCE =
   'create Colonel\n' +
   '  a person, very watchful, cruel\n' +
   '  mood haunted\n' +
-  '  feels wary of the player\n' +
-  '  feels devoted to Greta\n' +
+  '  is wary of the player\n' +
+  '  is devoted to Greta\n' +
   '  knows the murder, told, suspects\n' +
   '  thinks the killer is Greta, certain, witnessed\n' +
   '  cognitive-profile braced with coherence focused\n' +
@@ -133,11 +133,11 @@ describe('ADR-310 Acceptance 1 — round-trip per construct', () => {
     expect(trait.moodArousal).toBeCloseTo(built.trait.moodArousal);
   });
 
-  it('D3: feels lines become the dispositions record, word midpoints intact', () => {
-    const built = applyBuilt((b) => b.dispositionToward('player', 'wary of').dispositionToward('greta', 'devoted to'));
-    expect(trait.dispositions).toEqual(built.trait.dispositions);
-    expect(trait.dispositions['player']).toBe(-30);
-    expect(trait.dispositions['greta']).toBe(90);
+  it('feeling lines become the feelings record', () => {
+    const built = applyBuilt((b) => b.feelsToward('player', 'wary of').feelsToward('greta', 'devoted to'));
+    expect(trait.feelings).toEqual(built.trait.feelings);
+    expect(trait.feelings['player']).toEqual({ 'wary of': 'plain' });
+    expect(trait.feelings['greta']).toEqual({ 'devoted to': 'plain' });
   });
 
   it('D3: knows carries the real source and confidence (not the witnessed-boolean collapse)', () => {

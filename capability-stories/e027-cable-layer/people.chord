@@ -43,13 +43,13 @@ create Miss Farrow aka farrow
   pronouns she
   in the Testing Room
   mood calm
-  feels wary of the junior electrician
+  is wary of the junior electrician
   knows the-reading-of-the-line, witnessed, certain
   answers honestly
 
   She sits very straight, with a pencil, and her eyes on the spot of light. She was the quickest hand in a shore office of forty before she came to sea.
 
-  phrase detail while Miss Farrow feels likes the junior electrician:
+  phrase detail while Miss Farrow likes the junior electrician:
     She has put your name in the log beside hers.
 
 define conversation the-dead-line for Miss Farrow
@@ -64,12 +64,13 @@ define conversation the-dead-line for Miss Farrow
 
 define exchange the-reading for Miss Farrow, assertive
   answer "leak", "it is a leak", "it's a leak":
-    change feeling toward the junior electrician to likes
+    make Miss Farrow like the junior electrician
+    make Miss Farrow stop being wary of the junior electrician
     change the story to hauled
     move the faulty length to the Joint Shop
     phrase farrow-right
   answer "break", "it is a break", "it's a break":
-    change feeling toward the junior electrician to wary of
+    make Miss Farrow wary of the junior electrician
     phrase farrow-wrong
     Miss Farrow asks the-reading
 

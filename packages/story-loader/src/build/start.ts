@@ -41,8 +41,25 @@ export function startBlock(story: BuildContext, world: WorldModel): void {
   // character already exists — and its `change the player to` assignment is
   // what `createPlayer` then returns. Nothing is read statically: the
   // assignment may carry a `when` tail and pick a different opening PC.
-  story.runtime.runStartBlock(world);
+  // The character models are built as soon as the block has settled the role,
+  // so the rest of it finds people as their blocks describe them.
+  story.runtime.runStartBlock(world, () => applyCharactersOfRole(story, world));
   finalizeRoleHolder(story, world);
+}
+
+/**
+ * Apply the compiled character blocks (ADR-310/318 Phase 5), and then the mood
+ * and feeling changes the start block wrote before this. Runs once the role is
+ * settled, because a block's refs (`trusts the player`) resolve through the
+ * `player` sentinel, which `worldIdOf` reads from the world (ADR-390 D3). With
+ * no role holder it does nothing: `createPlayer` reports that story.
+ * @param story the build context
+ * @param world the built world
+ */
+function applyCharactersOfRole(story: BuildContext, world: WorldModel): void {
+  if (!world.hasPlayerCharacter) return;
+  applyCharacterBlocks(story, world);
+  story.runtime.applyHeldTransitions();
 }
 
 /**
@@ -52,8 +69,7 @@ export function startBlock(story: BuildContext, world: WorldModel): void {
  * Placement, state seeding, trait composition and character blocks are no
  * longer this method's business — the role-holder is an ordinary entity, so
  * passes 0-2 already did all of that. What remains is what only the ROLE
- * needs: the character blocks whose refs name the role, and the extension
- * state the story's rows seed before the first turn.
+ * needs: the extension state the story's rows seed before the first turn.
  *
  * Runs exactly once. A story whose start block assigned nothing has no
  * role holder and is reported by `createPlayer`, not here — the world is
@@ -76,12 +92,6 @@ export function finalizeRoleHolder(story: BuildContext, world: WorldModel): void
   //
   // Carried and worn items were placed in pass 2 with every other
   // entity's — the role-holder's inventory is not a role fact.
-
-  // ADR-310/318 Phase 5: apply compiled character blocks. Runs here, after
-  // the role is settled, because a block's refs (`feels … toward the
-  // player`) resolve through the `player` sentinel, which `worldIdOf` reads
-  // from the world now that the role is assigned (ADR-390 D3).
-  applyCharacterBlocks(story, world);
 
   // Extension state the story's rows seed before the first turn (the
   // opening chapter is current while turn 1 renders). Each `use`d

@@ -58,6 +58,19 @@
 import type { IRStatement } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 
+/** One change a mood or feeling statement made to a person (ADR-423 changes 30 and 31). */
+export interface CharacterTransition {
+  type: 'npc.character.mood_changed' | 'npc.character.disposition_changed';
+  /** The person, by world id. */
+  actor: string;
+  /**
+   * The event's data. A mood has `from` and `to`. A feeling has the
+   * `feeling`, what it is about (`toward` a world id, or an `event` by its
+   * topic), and its strengths: no `from` when it began, no `to` when it ended.
+   */
+  data: { from?: string; to?: string; feeling?: string; toward?: string; event?: string };
+}
+
 /**
  * One statement's routing. Fields are populated only for the construct that
  * applies; `when` may co-occur with any of them, since a `when` suffix is a
@@ -74,8 +87,8 @@ export interface RoutingDecision {
   matches?: string[];
   /** Statement `when` suffix — the condition's truth at this position. */
   when?: boolean;
-  /** D3 `change mood`/`change feeling` — the from→to record the reports pass replays. */
-  transition?: { type: string; actor: string; from: string; to: string; target?: string };
+  /** A mood or feeling statement: what changed, for the reports pass to replay. */
+  transition?: CharacterTransition[];
   /** ADR-325 `interrupt` — the expiry clauses' events, fired once, replayed to reports. */
   expiry?: ISemanticEvent[];
 }
@@ -115,6 +128,16 @@ export class DecisionLedger {
   /** Single-pass contexts and `each` bodies — decide live, remember nothing. */
   static live(): DecisionLedger {
     return new DecisionLedger('live', new Map());
+  }
+
+  /** Whether nothing is remembered from one pass to the next: an `each` body, or a single pass. */
+  get isLive(): boolean {
+    return this.mode === 'live';
+  }
+
+  /** What the mutations pass remembered for `stmt`; undefined when it remembered nothing. Never decides. */
+  remembered<K extends keyof RoutingDecision>(stmt: IRStatement, field: K): RoutingDecision[K] | undefined {
+    return this.entries.get(stmt)?.[field];
   }
 
   /**

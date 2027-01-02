@@ -1,11 +1,11 @@
 /**
  * character-transitions.test.ts — ADR-310 D3 transition statements through
- * the real load-and-dispatch path: `change mood to <word>` and `change
- * feeling toward <target> to <word>` in an entity on-clause mutate the
- * owner's CharacterModelTrait (axes and disposition — asserted on trait
- * state, not events alone) and replay the from→to record as
- * `npc.character.*` author-channel transition events. A transition on a
- * person without the model is a loud LoadError, never a silent no-op.
+ * the real load-and-dispatch path: `change <person>'s mood to <word>` and
+ * `make <person> <feeling> <target>` in an entity on-clause change that
+ * person's CharacterModelTrait (asserted on trait state, not events alone)
+ * and replay what changed as `npc.character.*` author-channel events. A transition on a
+ * person without the model is a compile error, or a loud LoadError where
+ * only play can tell, never a silent no-op.
  * (The statements compiled and silently dropped until 2026-08-15 — found
  * by the character-acceptance fixture story.)
  */
@@ -28,8 +28,8 @@ const STORY =
   '  knows the-routine, witnessed, certain\n' +
   '\n' +
   '  on the player attacking\n' +
-  '    change mood to panicked\n' +
-  '    change feeling toward the player to wary of\n' +
+  "    change the Guard's mood to panicked\n" +
+  '    make the Guard wary of the player\n' +
   '\n' +
   '  A guard.\n';
 
@@ -77,7 +77,7 @@ function attack(world: WorldModel, player: IFEntity, target: IFEntity): ISemanti
 }
 
 describe('D3 transitions through the real attack dispatch', () => {
-  it('change mood / change feeling mutate the owner trait and replay author transition rows', () => {
+  it('a mood and a feeling change on the person named, and replay author transition rows', () => {
     const { world, player, guard } = load(STORY);
     const trait = guard.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
     expect(trait.getMood()).toBe('calm');
@@ -85,10 +85,10 @@ describe('D3 transitions through the real attack dispatch', () => {
     const events = attack(world, player, guard);
 
     // The mutation, on the trait: exactly the panicked axes and the
-    // authored disposition word.
+    // feeling the author wrote.
     expect(trait.moodValence).toBe(MOOD_AXES.panicked.valence);
     expect(trait.moodArousal).toBe(MOOD_AXES.panicked.arousal);
-    expect(trait.getDispositionWord(player.id)).toBe('wary of');
+    expect(trait.feelings).toEqual({ [player.id]: { 'wary of': 'plain' } });
 
     // The reports pass replays the recorded from→to as author rows.
     const mood = events.find((e) => e.type === 'npc.character.mood_changed')!;
@@ -98,12 +98,17 @@ describe('D3 transitions through the real attack dispatch', () => {
     expect(mood.data).toMatchObject({ from: 'calm', to: 'panicked' });
     const feeling = events.find((e) => e.type === 'npc.character.disposition_changed')!;
     expect(feeling).toBeDefined();
-    expect(feeling.data).toMatchObject({ to: 'wary of', target: player.id });
+    expect(feeling.data).toMatchObject({ feeling: 'wary of', to: 'plain', toward: player.id });
   });
 
-  it('a transition on a person without the character model throws loudly', () => {
-    const { world, player, guard } = load(PLAIN_STORY);
-    expect(guard.get(TraitType.CHARACTER_MODEL)).toBeUndefined();
+  it('a transition on a person without the character model is refused when the story compiles', () => {
+    const codes = compile(PLAIN_STORY).diagnostics.filter((d) => d.severity === 'error').map((d) => d.code);
+    expect(codes).toEqual(['analysis.feeler-not-character', 'analysis.feeler-not-character']);
+  });
+
+  it('one that turns out in play to be on such a person throws loudly', () => {
+    const { world, player, guard } = load(STORY);
+    guard.remove(TraitType.CHARACTER_MODEL);
 
     expect(() => attack(world, player, guard)).toThrow(LoadError);
   });

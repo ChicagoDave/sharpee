@@ -7,7 +7,7 @@ create Moana
   pronouns she
   in the Studio
   mood anxious
-  feels likes the announcer
+  likes the announcer
 
   She built the station out of a dead ship's radio and other people's plywood. She has a pencil behind each ear.
 
@@ -17,9 +17,9 @@ create Moana
     move to the Meeting House
 
   on every turn while Moana is here
-    change mood to cool when the player has the chrome microphone
-    change mood to anxious when silent and not the player has the chrome microphone
-    change mood to content when not silent and not the player has the chrome microphone
+    change Moana's mood to cool when the player has the chrome microphone
+    change Moana's mood to anxious when silent and not the player has the chrome microphone
+    change Moana's mood to content when not silent and not the player has the chrome microphone
 
 define greetings for Moana
   first time:

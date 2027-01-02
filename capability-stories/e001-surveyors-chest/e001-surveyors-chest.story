@@ -521,7 +521,7 @@ create Mabel Crane aka mabel, farmer
   in the Crane's Farmyard
   states: guarded, kindly
   mood suspicious
-  feels wary of the museum clerk
+  is wary of the museum clerk
   knows frays-lodging, witnessed, certain
   carries the tobacco tin
   score brought-the-dog-home worth 5

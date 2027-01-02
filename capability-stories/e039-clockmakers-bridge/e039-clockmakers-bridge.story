@@ -1325,7 +1325,7 @@ create Edie Crank aka edie, crank, stoker
   pronouns she
   in the Boiler Room
   mood calm
-  feels wary of the player
+  is wary of the player
   states, reversible: doubting, trusting
 
   A broad woman with soot to the elbows and a rake over her shoulder. She is

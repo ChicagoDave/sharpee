@@ -17,7 +17,7 @@
  * - Unknown constructs throw LoadError: the compiler gates should make
  *   these unreachable; reaching one is a loader bug, not author error.
  */
-import { groupNamed, groupsHolding, qualifiedTimerKey, type IRCondition, type IREntity, type IRStateGroup, type IRTimerDef, type IRValue, type StoryIR } from '@sharpee/chord';
+import { groupNamed, groupsHolding, qualifiedTimerKey, type IRCondition, type IREntity, type IRFeelingTarget, type IRStateGroup, type IRTimerDef, type IRValue, type StoryIR } from '@sharpee/chord';
 import { createSeededRandom, type RandomService, type SeededRandom } from '@sharpee/core';
 import type { ClientCapabilities } from '@sharpee/if-domain';
 import { exitBlockedKey } from '@sharpee/stdlib';
@@ -44,8 +44,10 @@ import {
   WearableTrait,
   WorldModel,
   applyMoodModifier,
+  type FeelingWord,
   type Mood,
   type MoodModifier,
+  eventFeelingTarget,
 } from '@sharpee/world-model';
 import { sceneWith } from '@sharpee/world-model';
 import { bearingOf, distance, type IFEntity, inSight, isUnderWay, landmarkCellOf, lookoutOf, placeOf, sightingOf, VehicleTrait } from '@sharpee/world-model';
@@ -313,13 +315,13 @@ export class Evaluator {
       case 'predicate':
         return this.evalPredicate(cond, ctx);
       case 'feels': {
-        // ADR-310 D13: the subject's disposition toward the target reads
-        // as the named word band. No character model = the predicate
-        // simply does not hold (D7: no model, no change).
+        // ADR-423 change 31: the subject has the feeling, at any strength, or
+        // is neutral and has none. No character model = the predicate simply
+        // does not hold (ADR-310 D7: no model, no change).
         const trait = this.characterTrait(this.entityValue(cond.subject, ctx), ctx);
         if (!trait) return false;
-        const targetId = this.entityValue(cond.target, ctx);
-        return trait.getDispositionWord(targetId) === cond.disposition;
+        const target = this.feelingTarget(cond.target, ctx);
+        return cond.feeling === 'neutral' ? trait.feelingsToward(target).length === 0 : trait.hasFeeling(target, cond.feeling as FeelingWord);
       }
       case 'knows-topic': {
         // ADR-310 D13: the subject holds the topic (valueless knowledge).
@@ -989,6 +991,11 @@ export class Evaluator {
     const irId = this.entityValue(value, ctx);
     if (!this.irEntityById.has(irId)) throw new LoadError('Only a story entity owns state.');
     return irId;
+  }
+
+  /** The key the character model keeps a feeling's target under: a world id, or an event's topic. */
+  feelingTarget(target: IRFeelingTarget, ctx: EvalContext): string {
+    return target.kind === 'event' ? eventFeelingTarget(target.topic) : this.entityValue(target.value, ctx);
   }
 
   /** Evaluate a value that must be an entity (world id). */

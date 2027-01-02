@@ -13,8 +13,9 @@ import {
   type PersonalityExpr,
   type PersonalityTrait,
   parsePersonalityExpr,
-  type DispositionWord,
-  dispositionToValue,
+  type FeelingWord,
+  type FeelingStrength,
+  type FeelingsTowardOne,
   type Mood,
   MOOD_AXES,
   type ThreatLevel,
@@ -62,7 +63,7 @@ export interface CompiledTrigger {
 /** A single mutation within a trigger. */
 export type TriggerMutation =
   | { type: 'setMood'; mood: Mood | string }
-  | { type: 'setDisposition'; entityId: string; word: DispositionWord }
+  | { type: 'feel'; entityId: string; word: FeelingWord }
   | { type: 'setThreat'; level: ThreatLevel }
   | { type: 'adjustThreat'; delta: number }
   | { type: 'becomesLucid' };
@@ -104,14 +105,14 @@ export class TriggerBuilder {
   }
 
   /**
-   * Set the NPC's disposition toward an entity when this trigger fires.
+   * Begin one feeling toward an entity when this trigger fires. The others stay.
    *
    * @param entityId - Target entity
-   * @param word - Disposition word
+   * @param word - Feeling word
    * @returns this for chaining
    */
-  feelsAbout(entityId: string, word: DispositionWord): TriggerBuilder {
-    this.trigger.mutations.push({ type: 'setDisposition', entityId, word });
+  feelsAbout(entityId: string, word: FeelingWord): TriggerBuilder {
+    this.trigger.mutations.push({ type: 'feel', entityId, word });
     return this;
   }
 
@@ -187,7 +188,7 @@ export class TriggerBuilder {
 export class CharacterBuilder {
   private _id: string;
   private _personality: Map<PersonalityTrait | string, number> = new Map();
-  private _dispositions: Map<string, number> = new Map();
+  private _feelings: Map<string, FeelingsTowardOne> = new Map();
   private _mood: Mood | string = 'calm';
   private _threat: ThreatLevel = 'safe';
   private _cognitiveProfile: CognitiveProfile = { ...STABLE_COGNITIVE_PROFILE };
@@ -248,44 +249,46 @@ export class CharacterBuilder {
   }
 
   // =========================================================================
-  // Disposition shortcuts
+  // Feelings
   // =========================================================================
 
   /**
-   * Set disposition toward an entity using a word.
+   * Add one feeling toward a target. Calls for other feelings toward the same
+   * target add to it; the same feeling again sets its strength.
    *
-   * @param entityId - Target entity
-   * @param word - Disposition word
+   * @param target - Target entity, or `eventFeelingTarget(topic)` for an event
+   * @param word - Feeling word
+   * @param strength - How strong it is; `plain` when none is given
    * @returns this for chaining
    */
-  dispositionToward(entityId: string, word: DispositionWord): CharacterBuilder {
-    this._dispositions.set(entityId, dispositionToValue(word));
+  feelsToward(target: string, word: FeelingWord, strength: FeelingStrength = 'plain'): CharacterBuilder {
+    this._feelings.set(target, { ...this._feelings.get(target), [word]: strength });
     return this;
   }
 
-  /** Shorthand: set disposition toward entity to 'devoted to'. */
+  /** Shorthand: add the feeling 'devoted to'. */
   loyalTo(entityId: string): CharacterBuilder {
-    return this.dispositionToward(entityId, 'devoted to');
+    return this.feelsToward(entityId, 'devoted to');
   }
 
-  /** Shorthand: set disposition toward entity to 'likes'. */
+  /** Shorthand: add the feeling 'likes'. */
   likes(entityId: string): CharacterBuilder {
-    return this.dispositionToward(entityId, 'likes');
+    return this.feelsToward(entityId, 'likes');
   }
 
-  /** Shorthand: set disposition toward entity to 'trusts'. */
+  /** Shorthand: add the feeling 'trusts'. */
   trusts(entityId: string): CharacterBuilder {
-    return this.dispositionToward(entityId, 'trusts');
+    return this.feelsToward(entityId, 'trusts');
   }
 
-  /** Shorthand: set disposition toward entity to 'dislikes'. */
+  /** Shorthand: add the feeling 'dislikes'. */
   dislikes(entityId: string): CharacterBuilder {
-    return this.dispositionToward(entityId, 'dislikes');
+    return this.feelsToward(entityId, 'dislikes');
   }
 
-  /** Shorthand: set disposition toward entity to 'wary of'. */
+  /** Shorthand: add the feeling 'wary of'. */
   distrusts(entityId: string): CharacterBuilder {
-    return this.dispositionToward(entityId, 'wary of');
+    return this.feelsToward(entityId, 'wary of');
   }
 
   // =========================================================================
@@ -776,11 +779,8 @@ export class CharacterBuilder {
       personality[trait] = value;
     }
 
-    // Build dispositions record
-    const dispositions: Record<string, number> = {};
-    for (const [entityId, value] of this._dispositions) {
-      dispositions[entityId] = value;
-    }
+    // Build feelings record
+    const feelings: Record<string, FeelingsTowardOne> = Object.fromEntries(this._feelings);
 
     // Resolve mood — check custom vocabulary if not a platform mood
     let moodWord = this._mood as Mood;
@@ -826,7 +826,7 @@ export class CharacterBuilder {
     // Assemble trait data
     const traitData: ICharacterModelData = {
       personality: personality as Record<PersonalityTrait, number>,
-      dispositions,
+      feelings,
       ...(moodValence !== undefined
         ? { moodValence, moodArousal: moodArousal! }
         : { mood: moodWord }),

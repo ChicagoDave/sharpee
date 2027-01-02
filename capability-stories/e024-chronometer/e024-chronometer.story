@@ -894,7 +894,7 @@ create Tama aka pilot, pilot tama, navigator
   pronouns he
   in the Forecastle
   counter standing starts 3
-  feels wary of the player
+  is wary of the player
   knows the-longitude, inferred, certain
   score swell-learned worth 5
 
@@ -902,13 +902,14 @@ create Tama aka pilot, pilot tama, navigator
 
 define topics for Tama
   about "swell", "sea", "deck", "waves", "passage", "rules":
-    change feeling toward the player to trusts when the deck planks is felt
+    make Tama trust the player when the deck planks is felt
+    make Tama stop being wary of the player when the deck planks is felt
     phrase tama-put-your-hand when the deck planks is untried
     phrase tama-teaches when the deck planks is not untried
     award swell-learned when the deck planks is felt
   about "longitude", "reef", "reefs", "our position", "where we are", "ship":
-    phrase tama-said-once when Tama feels wary of the player
-    phrase tama-east when Tama feels trusts toward the player
+    phrase tama-said-once when Tama does not trust the player
+    phrase tama-east when Tama trusts the player
   about "captain", "captain reeve", "reeve":
     phrase tama-on-reeve
   about "clock", "chronometer":
@@ -1148,7 +1149,7 @@ create a cutter aka boat
     45 to 180 degrees: 1 turn
     calm: 1 turn
 
-  on the player entering while Tama feels wary of the player
+  on the player entering while Tama is wary of the player
     refuse no-pilot
 
   after the player entering

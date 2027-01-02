@@ -16,7 +16,7 @@ create Shireen
   pronouns she
   in the Accounts Office
   mood nervous
-  feels wary of the driver
+  is wary of the driver
   states: guarded, trusting, releasing
 
   She keeps the books, and she keeps them in the daytime. She has her coat on and a biro in her fist.
@@ -28,11 +28,13 @@ create Shireen
 
   after the player giving
     change Shireen to trusting when Shireen is guarded and Shireen has the mug of tea
-    change feeling toward the driver to trusts when Shireen has the mug of tea
+    make Shireen trust the driver when Shireen has the mug of tea
+    make Shireen stop being wary of the driver when Shireen has the mug of tea
     phrase shireen-takes-tea when Shireen has the mug of tea
 
   after the player accusing
-    change feeling toward the driver to dislikes
+    make Shireen dislike the driver
+    make Shireen stop trusting the driver
     phrase shireen-accused
 
   on the player talking

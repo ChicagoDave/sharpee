@@ -84,9 +84,14 @@ export class ChordRuntime extends RuntimeCore {
     return this.phrases.channelEvent(ownerIrId, channel, world);
   }
 
+  /** Facade: see `StatementsSection.applyHeldTransitions`. */
+  applyHeldTransitions(): void {
+    return this.statements.applyHeldTransitions();
+  }
+
   /** Facade: see `StatementsSection.runStartBlock`. */
-  runStartBlock(world: WorldModel): ISemanticEvent[] {
-    return this.statements.runStartBlock(world);
+  runStartBlock(world: WorldModel, onSettled?: () => void): ISemanticEvent[] {
+    return this.statements.runStartBlock(world, onSettled);
   }
 
   /** Facade: see `StatementsSection.isGone`. */

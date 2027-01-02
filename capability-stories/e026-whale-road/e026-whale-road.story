@@ -851,7 +851,7 @@ define condition basket-stolen: the player has the mended basket or not basket-h
 
 define condition council-met: the crew is gathered and Ragnfrid is in the Council Stone and the player is in the Council Stone
 define condition ketil-stands: Ketil is merry and Ketil is in the Council Stone
-define condition skorri-stands: Skorri feels trusts the rower and Skorri is in the Council Stone
+define condition skorri-stands: Skorri trusts the rower and Skorri is in the Council Stone
 
 define condition no-council: not council-met
 define condition stood-by-nobody: not ketil-stands and not skorri-stands
@@ -1254,21 +1254,22 @@ create Skorri aka hunter
   pronouns he
   in the Stem
   mood suspicious
-  feels dislikes the rower
+  dislikes the rower
   knows the bird sign, witnessed, certain
   knows the swell sign, witnessed, certain
 
   A narrow man wrapped in sealskin, watching the sea as if it owed him something.
 
   on every turn while the story is ashore, once
-    change feeling toward the rower to neutral
+    make Skorri neutral toward the rower
 
   goal answer-the-horn, high
     active when the crew is gathered
     move to the Council Stone
 
   on the player showing the green branch
-    change feeling toward the rower to trusts
+    make Skorri trust the rower
+    make Skorri stop disliking the rower
     phrase skorri-sees-branch
 
 create Asa aka raven keeper
@@ -1437,8 +1438,8 @@ define manner for Ketil
 
 define topics for Skorri
   about "land", "cloud", "clouds", "signs", "banks":
-    phrase skorri-land-short when Skorri feels dislikes the rower
-    phrase skorri-land-long when not Skorri feels dislikes the rower
+    phrase skorri-land-short when Skorri dislikes the rower
+    phrase skorri-land-long when not Skorri dislikes the rower
   about "birds", "auks":
     phrase skorri-birds
     make the rower know the bird sign, told, certain
@@ -1457,10 +1458,10 @@ define greetings for Skorri
     phrase skorri-again
 
 define manner for Skorri
-  when Skorri feels dislikes the rower:
+  when Skorri dislikes the rower:
     beat "He does not take his eyes off the water."
     beat "He spits over the side."
-  when Skorri feels trusts the rower:
+  when Skorri trusts the rower:
     beat "He makes room for you beside him."
 
 define topics for Asa

@@ -37,7 +37,7 @@ story
 define condition ashore: the player is in the Shore
 define condition below-decks: the player is in the Fore Decks or the player is in the After Decks
 define condition nell-away: Nell Tregear is not in the Barge Deck
-define condition salazar-ready: Salazar feels trusts toward the diver and Old Tregear is confessed
+define condition salazar-ready: Salazar trusts the diver and Old Tregear is confessed
 
 ## What the dead have in common, and what can be struck, wound or relieved.
 
@@ -629,7 +629,7 @@ create Salazar
   pronouns he
   in the Gun Deck
   mood suspicious
-  feels wary of the player
+  is wary of the player
   knows second-light, witnessed, certain
   burdened by second-light
   never lies
@@ -943,11 +943,11 @@ define greetings for Nell Tregear
 define exchange the-gallows for Nell Tregear
   answer "no", "never":
     change Nell Tregear to willing
-    change mood to content
+    change Nell Tregear's mood to content
     phrase nell-willing
   answer "yes", "aye":
     change Nell Tregear to cold
-    change mood to angry
+    change Nell Tregear's mood to angry
     phrase nell-cold
 
 define topics for Old Tregear
@@ -1012,7 +1012,8 @@ define topics for Salazar
     Salazar goes north when Salazar is in the Gun Deck
     Salazar goes east when Salazar is in the Forecastle
   about "the ship", "the wreck", "the truth", "the names":
-    change feeling toward the diver to trusts
+    make Salazar trust the diver
+    make Salazar stop being wary of the diver
     phrase salazar-truth
   about "the false light", "the second light":
     select on Salazar's state

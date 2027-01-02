@@ -936,7 +936,7 @@ create Osk aka boy, page
   pronouns he
   in the Guildmaster's Study
   mood nervous
-  feels wary of Hale
+  is wary of Hale
 
   Osk is the page, about eleven, holding an inkwell in both hands because he was told to at breakfast.
 
@@ -962,7 +962,7 @@ create Tansy
   pronouns she
   in the Knot Room
   mood nervous
-  feels wary of the player
+  is wary of the player
   knows the-wrong-dial, witnessed, certain
   never betrays a confidence
   states: doubtful, trusting

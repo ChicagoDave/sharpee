@@ -688,9 +688,14 @@ class RuleExtractor {
         return { writes: [{ fact: 'place:player', value: holders.length === 1 ? holders[0] : ANY }], reads: [] };
       }
       case 'change-mood':
-        return { writes: [{ fact: `flag:${binding.owner ?? ANY}`, value: null }], reads: [] };
-      case 'change-feeling':
-        return { writes: [{ fact: `flag:${binding.owner ?? ANY}`, value: null }], reads: resolveValue(stmt.target, binding).map((id) => `place:${id}`) };
+      case 'make-feeling': {
+        const people = resolveValue(stmt.person, binding);
+        const about = stmt.kind === 'make-feeling' && stmt.target.kind === 'thing' ? resolveValue(stmt.target.value, binding) : [];
+        return {
+          writes: (people.length > 0 ? people : [ANY]).map((id) => ({ fact: `flag:${id}`, value: null })),
+          reads: about.map((id) => `place:${id}`),
+        };
+      }
       case 'set': {
         const target = stmt.target;
         if (target.kind === 'counter') {

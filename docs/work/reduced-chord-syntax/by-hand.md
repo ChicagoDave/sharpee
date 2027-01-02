@@ -100,3 +100,18 @@ Found by running the script on the committed files and comparing the result with
 **One test tree has another command.** In `e023-doldrums.tests/137pkmc0.json` a waiting turn is now `ask tolly about the calm`. His nerves restart after every answer now, so he whistled four turns early, before Pratt was there to hear him. What the card after it claims is the same.
 
 **Fixtures**: `topic-basic.story` in `packages/chord/tests/fixtures/` had one clause for ASK and one for TELL. It has one `no answer:`.
+
+## Phase 12: feelings
+
+**What the script did.** It took `feels` off each feeling, wrote the person's name into `change mood to`, and turned each `change feeling toward` into `make`. A change of feeling used to end the old one, and `make` does not, so each was read by a person.
+
+| File | What is written now |
+|---|---|
+| `curtis.chord` and `shireen.chord` of `e012` | `make Curtis stop liking the driver` beside the dislike, and `stop disliking` beside the liking; `make Shireen stop being wary of the driver` beside the trust, and `stop trusting` beside the dislike |
+| `e024-chronometer.story` | `make Tama stop being wary of the player` beside the trust. `tama-said-once` is said `when Tama does not trust the player`, since being wary and trusting can both hold |
+| `e026-whale-road.story` | `make Skorri stop disliking the rower` beside the trust |
+| `people.chord` of `e027` | `make Miss Farrow stop being wary of the junior electrician` beside the liking |
+| `e036-mirror-court.story`, `e072-ghost-of-the-galleon.story` | `make Ninian stop being wary of the player`, `make Salazar stop being wary of the diver`, beside the trust |
+| `baker.chord` of `e017` | the trait names Hepu: `make Hepu neutral toward Ankhu` |
+| `e023`, `e030`, `e036` and The Alderman, in a trait | `change its mood to …` |
+| The Alderman | Chelsea `trusts Catherine Shelby`. She `likes` her, and `spreads … to trusted` asks for trust |

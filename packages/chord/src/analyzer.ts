@@ -89,6 +89,7 @@ import {
   Statement,
   WearStmt,
   KnowStmt,
+  MakeFeelingStmt,
   RememberStmt,
   SetRememberingStmt,
   StoryFile,
@@ -114,6 +115,7 @@ import { memoryNotPersonMessage, memorySubjectMessage } from './memory-words.js'
 import { HELD_LINE_WORDS } from './who-speaks-words.js';
 import { nearest } from './edit-distance.js';
 import { nameInSentence } from './name-in-sentence.js';
+import { irStrength, NEUTRAL, writtenMake } from './feelings.js';
 import { removedFormMessage } from './removed-forms.js';
 import { assignClauseIds, assignRowIds } from './clause-ids.js';
 import { clausesAbove, clausesBeside } from './clauses-beside.js';
@@ -185,7 +187,7 @@ import {
   IRStatement,
   IROpeningRoutine,
   IRFactDef,
-  IRFeelsEntry,
+  IRFeelingTarget,
   IRGoalDef,
   IRGoalStep,
   IRSayEntry,
@@ -571,7 +573,7 @@ function conditionReferencesIt(cond: ConditionNode): boolean {
         case 'has-examined':
           return nameIsIt(p.thing);
         case 'feels':
-          // D13: the target can be `it` (`the Colonel feels wary of it`).
+          // D13: the target can be `it` (`the Colonel is wary of it`).
           return nameIsIt(p.target);
         case 'knows':
           return nameIsIt(p.topic);
@@ -808,8 +810,23 @@ function matchShapeWords(words: string[], parts: readonly PatternElement[]): Arr
   return i === words.length ? slots : null;
 }
 
+/** Every topic the source's `knows` lines and `make … know` statements name. */
+function knownTopicsOf(source: object): Set<string> {
+  const topics = new Set<string>();
+  const add = (topic: NameRef): void => {
+    topics.add(normalizeTopic(topic.words.join(' ')));
+  };
+  const visit = (node: object): void => {
+    if ('kind' in node && node.kind === 'know') add((node as KnowStmt).topic);
+    if ('knows' in node && Array.isArray(node.knows)) (node as CreateDecl).knows.forEach((line) => add(line.topic));
+    for (const child of Object.values(node)) if (typeof child === 'object' && child !== null) visit(child);
+  };
+  visit(source);
+  return topics;
+}
+
 function statementWord(stmt: Statement): string {
-  if (stmt.kind === 'remember' || stmt.kind === 'forget' || stmt.kind === 'set-remembering') return 'make';
+  if (stmt.kind === 'remember' || stmt.kind === 'forget' || stmt.kind === 'set-remembering' || stmt.kind === 'make-feeling') return 'make';
   return stmt.kind === 'media' ? stmt.form : stmt.kind === 'timer-verb' ? stmt.verb : stmt.kind;
 }
 
@@ -2982,7 +2999,7 @@ export class Analyzer {
             case 'change':
             case 'change-player':
             case 'change-mood':
-            case 'change-feeling':
+            case 'make-feeling':
             case 'move':
             case 'wear':
             case 'take-off':
@@ -4421,7 +4438,7 @@ export class Analyzer {
         case 'change':
         case 'change-player':
         case 'change-mood':
-        case 'change-feeling':
+        case 'make-feeling':
         case 'move':
         case 'wear':
         case 'take-off':
@@ -5469,7 +5486,7 @@ export class Analyzer {
     if (comp.condition) {
       this.diagnostics.error(
         'analysis.personality-conditional',
-        `Personality is fixed at creation — \`${trait} while …\` is not supported (the transient thing is mood: \`change mood to …\`).`,
+        `Personality is fixed at creation — \`${trait} while …\` is not supported (the transient thing is mood: \`change <person>'s mood to …\`).`,
         comp.span,
       );
       return true;
@@ -6151,6 +6168,7 @@ export class Analyzer {
         nameSettingsOf: (word) => this.nameSettingsOf(word),
         resolveEntityId: (ref) => this.resolveEntityId(ref),
         resolveEntityIdSilent: (ref) => this.findEntitySilent(ref)?.id ?? null,
+        eventNamed: (ref) => this.eventNamed(ref),
         vehicles: this.vehicles,
         expanses: this.expanses,
         resolveCondition: (cond, scope) => this.resolveCondition(cond, scope),
@@ -6627,7 +6645,7 @@ export class Analyzer {
         case 'change':
         case 'change-player':
         case 'change-mood':
-        case 'change-feeling':
+        case 'make-feeling':
         case 'move':
         case 'wear':
         case 'take-off':
@@ -6923,6 +6941,79 @@ export class Analyzer {
     };
   }
 
+  /** Reports `analysis.unknown-mood-word` for a word that is neither a platform mood nor one the story defines. */
+  private checkMoodWord(word: string, span: Span): void {
+    if (this.isMoodWord(word)) return;
+    this.diagnostics.error(
+      'analysis.unknown-mood-word',
+      `\`${word}\` is not a mood word — the vocabulary: ${this.moodVocabulary().join(', ')}${this.suggestText(word, this.moodVocabulary())}.`,
+      span,
+    );
+  }
+
+  /**
+   * Whose mood or feeling a statement changes. Reports
+   * `analysis.feeling-not-person` for anything that can be told not to be a
+   * person. That the person has a character model is `validateIR`'s.
+   */
+  private resolveFeeler(ref: NameRef, scope: Scope): IRValue {
+    const person = this.resolveEntityValue(ref, scope);
+    const sym = person.kind === 'entity' ? this.byId.get(person.id) : undefined;
+    if (person.kind === 'story' || (sym && !isActorSymbol(sym))) {
+      this.diagnostics.error('analysis.feeling-not-person', `\`${writtenName(ref)}\` is not a person. Only a person has a mood or a feeling.`, ref.span);
+    }
+    return person;
+  }
+
+  /** ADR-423 change 31: `make <person> <feeling> <target>` and `make <person> stop …`. */
+  private resolveMakeFeeling(stmt: MakeFeelingStmt, scope: Scope): IRStatement {
+    if (!stmt.person) {
+      const person = scope.owner ? entityDisplayName(scope.owner) : scope.carrierIt ? 'it' : '<person>';
+      const written = writtenMake(person, stmt.feeling, writtenName(stmt.target));
+      this.diagnostics.error('analysis.removed-change-feeling', removedFormMessage('analysis.removed-change-feeling', written, person), stmt.span);
+    }
+    return {
+      kind: 'make-feeling',
+      person: stmt.person ? this.resolveFeeler(stmt.person, scope) : { kind: 'unresolved' },
+      // `make Bram neutral toward Hale` ends every feeling he has toward him.
+      act: stmt.feeling === NEUTRAL ? 'end' : stmt.act,
+      feeling: stmt.feeling,
+      ...irStrength(stmt.strength),
+      target: this.resolveFeelingTarget(stmt.target, scope),
+      stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope),
+      span: stmt.span,
+    };
+  }
+
+  /**
+   * What a feeling is about: a person, a thing, or an event somebody in the
+   * story knows of, by its `knows` name. A name that is both is the thing's.
+   */
+  private resolveFeelingTarget(ref: NameRef, scope: Scope): IRFeelingTarget {
+    const topic = this.eventNamed(ref, scope);
+    return topic === null ? { kind: 'thing', value: this.resolveEntityValue(ref, scope) } : { kind: 'event', topic };
+  }
+
+  /**
+   * The topic a name means as a feeling's target, or null when the name means
+   * a person, a thing or a word of its scope (`the player`, `the match`, a
+   * slot), or nobody knows of it. A short name that could be several things is
+   * theirs too, and is reported as ambiguous where it resolves.
+   */
+  private eventNamed(ref: NameRef, scope?: Scope): string | null {
+    const words = ref.words.map((w) => w.toLowerCase());
+    const joined = words.join(' ');
+    if (words.length === 1 && (PLAYER_WORDS.has(joined) || joined === 'it' || joined === 'match')) return null;
+    if (words[0] === 'its' || joined === 'one who acts' || (scope && this.resolveScopedWords(ref.words, scope))) return null;
+    if (this.entities.some((e) => e.nameLower === joined || e.aka.includes(joined) || isInOrderSubset(words, e.nameWords))) return null;
+    const topic = normalizeTopic(joined);
+    this.knownTopicsMemo ??= knownTopicsOf(this.ast);
+    return this.knownTopicsMemo.has(topic) ? topic : null;
+  }
+
+  /** Every topic a `knows` line or a `make … know` names, once a feeling has asked for them. */
+  private knownTopicsMemo: ReadonlySet<string> | null = null;
+
   /**
    * ADR-418 A2: the five memory statements. A person is named, and a
    * subject that someone can have perceived.
@@ -7121,6 +7212,11 @@ export class Analyzer {
         const target = split?.owner ?? stmt.entity;
         const named = split?.group ?? null;
         const stmtWhen = this.resolveStmtWhen(stmt.stmtWhen, scope);
+        // `change Merneb's mood to angry` (ADR-423 change 30). No group of states may be called `mood`.
+        if (named === 'mood') {
+          this.checkMoodWord(stmt.state, stmt.span);
+          return { kind: 'change-mood', person: this.resolveFeeler(target, scope), mood: stmt.state, stmtWhen, span: stmt.span };
+        }
         const changeOf = (entity: IRValue, group: IRStateGroup | undefined): IRStatement => {
           const name = named ?? group?.name ?? null;
           return { kind: 'change', entity, state: stmt.state, ...(name === null ? {} : { group: name }), stmtWhen, span: stmt.span };
@@ -7216,38 +7312,13 @@ export class Analyzer {
         };
       }
       case 'change-mood': {
-        // ADR-310 D3: the mood word resolves against the character
-        // manifest (plus this story's `define mood` words) here; whether
-        // the bound `it` actually carries a character model is the
-        // loader's gate (the binding is dynamic).
-        if (!this.isMoodWord(stmt.mood)) {
-          this.diagnostics.error(
-            'analysis.unknown-mood-word',
-            `\`${stmt.mood}\` is not a mood word — the vocabulary: ${this.moodVocabulary().join(', ')}${this.suggestText(stmt.mood, this.moodVocabulary())}.`,
-            stmt.span,
-          );
-        }
-        return { kind: 'change-mood', mood: stmt.mood, stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope), span: stmt.span };
+        // ADR-423 change 30: `change mood to` names nobody, and was removed.
+        const whose = scope.owner ? `${entityDisplayName(scope.owner)}'s` : scope.carrierIt ? 'its' : "<person>'s";
+        this.diagnostics.error('analysis.removed-change-mood', removedFormMessage('analysis.removed-change-mood', whose, stmt.mood), stmt.span);
+        return { kind: 'change-mood', person: { kind: 'unresolved' }, mood: stmt.mood, stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope), span: stmt.span };
       }
-      case 'change-feeling': {
-        // ADR-310 D3: same split — disposition word compile-gated here,
-        // the has-model check is the loader's.
-        if (!CHARACTER_MANIFEST.dispositions.includes(stmt.disposition)) {
-          this.diagnostics.error(
-            'analysis.unknown-disposition-word',
-            `\`${stmt.disposition}\` is not a disposition word — the vocabulary: ${CHARACTER_MANIFEST.dispositions.join(', ')}.`,
-            stmt.span,
-          );
-        }
-        const target = this.resolveEntityValue(stmt.target, scope);
-        return {
-          kind: 'change-feeling',
-          target,
-          disposition: stmt.disposition,
-          stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope),
-          span: stmt.span,
-        };
-      }
+      case 'make-feeling':
+        return this.resolveMakeFeeling(stmt, scope);
       case 'remove': {
         // Z6 (ADR-213 Q3): entity references resolve as `move`'s do; the
         // player is never removable (`analysis.remove-player` — the platform
@@ -9367,23 +9438,8 @@ export class Analyzer {
             this.checkRememberer(subject, name, cond.subject.span);
             return { kind: 'predicate', pred: cond.predicate.kind, negated: false, subject, object: this.resolveMemorySubject(cond.predicate.thing, scope) };
           }
-          case 'feels': {
-            // ADR-310 D13: interior-state predicate — the word gate is the
-            // same vocabulary the `feels` declaration line uses.
-            if (!CHARACTER_MANIFEST.dispositions.includes(cond.predicate.disposition)) {
-              this.diagnostics.error(
-                'analysis.unknown-disposition-word',
-                `\`${cond.predicate.disposition}\` is not a disposition word — the vocabulary: ${CHARACTER_MANIFEST.dispositions.join(', ')}.`,
-                cond.predicate.span,
-              );
-            }
-            return {
-              kind: 'feels',
-              subject,
-              disposition: cond.predicate.disposition,
-              target: this.resolveEntityValue(cond.predicate.target, scope),
-            };
-          }
+          case 'feels':
+            return { kind: 'feels', subject, feeling: cond.predicate.feeling, target: this.resolveFeelingTarget(cond.predicate.target, scope) };
           case 'knows':
             // ADR-310 D13: held-topic predicate; topics normalize exactly
             // as the `knows` declaration line's do.

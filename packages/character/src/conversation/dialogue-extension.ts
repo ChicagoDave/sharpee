@@ -324,7 +324,7 @@ export class CharacterModelDialogue implements DialogueExtension {
    * Evaluates constraints across all authored responses, picks the best
    * match, and records the interaction. The lie ledger is consulted
    * before scoring (ADR-318 D9 / contracts.md §4): a pinned claim to this
-   * audience filters out contradicting lines — mood and disposition drift
+   * audience filters out contradicting lines — moods and feelings drift
    * cannot evaporate a maintained lie — and the selection's own claim
    * mints or maintains ledger entries afterward.
    *
@@ -412,9 +412,9 @@ export class CharacterModelDialogue implements DialogueExtension {
     if (mutations.mood !== undefined) {
       trait.setMood(mutations.mood);
     }
-    if (mutations.disposition) {
-      for (const [entityId, word] of Object.entries(mutations.disposition)) {
-        trait.setDisposition(entityId, word);
+    if (mutations.feelings) {
+      for (const [entityId, word] of Object.entries(mutations.feelings)) {
+        trait.feel(entityId, word);
       }
     }
   }

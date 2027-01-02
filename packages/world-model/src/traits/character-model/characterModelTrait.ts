@@ -1,7 +1,7 @@
 /**
  * Character model trait (ADR-141, ADR-310, ADR-318)
  *
- * Rich internal state for NPCs: personality, disposition, mood, threat,
+ * Rich internal state for NPCs: personality, feelings, mood, threat,
  * cognitive profile, knowledge, valued beliefs, goals, and the normative
  * layer (temperaments, principles, obligations, honor, conscience pressure,
  * the lie ledger). Opt-in — only NPCs that need behavioral depth carry this
@@ -30,9 +30,10 @@ import {
   PersonalityTrait,
   PersonalityExpr,
   parsePersonalityExpr,
-  DispositionWord,
-  dispositionToValue,
-  valueToDisposition,
+  FeelingWord,
+  FeelingStrength,
+  FeelingsTowardOne,
+  FeelingChange,
   Mood,
   MOOD_AXES,
   nearestMood,
@@ -72,8 +73,9 @@ import { ConversationMemory, ConversationThreadState } from './conversation-scen
  * v3 (ADR-320 D14, Phase 10.2): `conversationThreads` added — the same
  * discipline: pre-v3 data (field absent) reads as an empty record, every
  * reader tolerates the absence, no migration pass.
+ * v4 (ADR-423 change 31): `feelings` in place of one number for each target.
  */
-export const CHARACTER_MODEL_SCHEMA_VERSION = 3;
+export const CHARACTER_MODEL_SCHEMA_VERSION = 4;
 
 // ---------------------------------------------------------------------------
 // Data interface
@@ -87,8 +89,8 @@ export interface ICharacterModelData {
   /** Personality traits with intensity values (0-1). */
   personality?: Record<PersonalityTrait, number>;
 
-  /** Disposition toward specific entities (numeric, -100 to 100). */
-  dispositions?: Record<string, number>;
+  /** Feelings: target -> each feeling held and its strength (ADR-423 change 31). */
+  feelings?: Record<string, FeelingsTowardOne>;
 
   /** Current mood (valence-arousal stored internally). */
   mood?: Mood;
@@ -282,8 +284,8 @@ export class CharacterModelTrait implements ITrait {
   // -- Personality (fixed at creation) --
   personality: Record<string, number>;
 
-  // -- Disposition (per-entity, directed) --
-  dispositions: Record<string, number>;
+  // -- Feelings (per target, several at once) --
+  feelings: Record<string, FeelingsTowardOne>;
 
   // -- Mood (transient, undirected, valence-arousal internally) --
   moodValence: number;
@@ -359,8 +361,8 @@ export class CharacterModelTrait implements ITrait {
     // Personality
     this.personality = data.personality ? { ...data.personality } : {};
 
-    // Dispositions
-    this.dispositions = data.dispositions ? { ...data.dispositions } : {};
+    // Feelings
+    this.feelings = Object.fromEntries(Object.entries(data.feelings ?? {}).map(([target, held]) => [target, { ...held }]));
 
     // Mood — accept either word or raw axes
     if (data.moodValence !== undefined && data.moodArousal !== undefined) {
@@ -492,49 +494,74 @@ export class CharacterModelTrait implements ITrait {
   }
 
   // =========================================================================
-  // Disposition
+  // Feelings
   // =========================================================================
 
   /**
-   * Set disposition toward an entity using a word.
+   * Give this person one feeling toward a target, or set its strength when
+   * they have it already. Their other feelings toward the target stay.
    *
-   * @param entityId - The entity this disposition is directed at
-   * @param word - A disposition word like 'trusts' or 'wary of'
+   * @param target - An entity id, or `eventFeelingTarget(topic)` for an event
+   * @param feeling - A feeling word like 'trusts' or 'wary of'
+   * @param strength - How strong it is; `plain` when none is given
+   * @returns What changed, or null when they had it at that strength
    */
-  setDisposition(entityId: string, word: DispositionWord): void {
-    this.dispositions[entityId] = dispositionToValue(word);
+  feel(target: string, feeling: FeelingWord, strength: FeelingStrength = 'plain'): FeelingChange | null {
+    const held = this.feelings[target] ?? (this.feelings[target] = {});
+    const from = held[feeling];
+    if (from === strength) return null;
+    held[feeling] = strength;
+    return { target, feeling, ...(from !== undefined ? { from } : {}), to: strength };
   }
 
   /**
-   * Adjust disposition toward an entity by a numeric delta.
-   * Clamps to -100..100.
+   * End one feeling toward a target. The others stay.
    *
-   * @param entityId - The entity to adjust disposition for
-   * @param delta - Amount to add (positive = warmer, negative = colder)
+   * @param target - The feeling's target, as `feel` takes it
+   * @param feeling - The feeling to end
+   * @returns What changed, or null when they did not have it
    */
-  adjustDisposition(entityId: string, delta: number): void {
-    const current = this.dispositions[entityId] ?? 0;
-    this.dispositions[entityId] = Math.max(-100, Math.min(100, current + delta));
+  stopFeeling(target: string, feeling: FeelingWord): FeelingChange | null {
+    const held = this.feelings[target];
+    const from = held?.[feeling];
+    if (held === undefined || from === undefined) return null;
+    delete held[feeling];
+    if (Object.keys(held).length === 0) delete this.feelings[target];
+    return { target, feeling, from };
   }
 
   /**
-   * Get the numeric disposition value toward an entity.
+   * End every feeling toward a target, which leaves this person neutral.
    *
-   * @param entityId - The entity to query
-   * @returns Numeric disposition (-100 to 100), defaults to 0 (neutral)
+   * @param target - The feelings' target, as `feel` takes it
+   * @returns One change for each feeling that ended
    */
-  getDispositionValue(entityId: string): number {
-    return this.dispositions[entityId] ?? 0;
+  stopAllFeelings(target: string): FeelingChange[] {
+    return this.feelingsToward(target).flatMap(({ feeling }) => this.stopFeeling(target, feeling) ?? []);
   }
 
   /**
-   * Get the disposition word toward an entity.
+   * Whether this person has a feeling toward a target, at any strength.
    *
-   * @param entityId - The entity to query
-   * @returns The disposition word
+   * @param target - The feeling's target, as `feel` takes it
+   * @param feeling - The feeling asked about
+   * @returns True when they have it
    */
-  getDispositionWord(entityId: string): DispositionWord {
-    return valueToDisposition(this.getDispositionValue(entityId));
+  hasFeeling(target: string, feeling: FeelingWord): boolean {
+    return this.feelings[target]?.[feeling] !== undefined;
+  }
+
+  /**
+   * Every feeling this person has toward a target, with its strength.
+   *
+   * @param target - The feelings' target, as `feel` takes it
+   * @returns The feelings, or an empty list when they are neutral
+   */
+  feelingsToward(target: string): { feeling: FeelingWord; strength: FeelingStrength }[] {
+    return Object.entries(this.feelings[target] ?? {}).map(([feeling, strength]) => ({
+      feeling: feeling as FeelingWord,
+      strength,
+    }));
   }
 
   // =========================================================================
@@ -1126,10 +1153,10 @@ export class CharacterModelTrait implements ITrait {
 
   /** Register all built-in predicates defined by ADR-141. */
   private registerPlatformPredicates(): void {
-    // --- Disposition (parameterized) ---
-    this.registerPredicate('trusts player', (t) => t.getDispositionValue('player') > 50);
-    this.registerPredicate('dislikes player', (t) => t.getDispositionValue('player') < -30);
-    this.registerPredicate('likes player', (t) => t.getDispositionValue('player') > 30);
+    // --- Feelings toward the player ---
+    this.registerPredicate('trusts player', (t) => t.hasFeeling('player', 'trusts'));
+    this.registerPredicate('dislikes player', (t) => t.hasFeeling('player', 'dislikes'));
+    this.registerPredicate('likes player', (t) => t.hasFeeling('player', 'likes'));
 
     // --- Threat (>= thresholds match THREAT_VALUES so word and predicate align;
     //     effective value so in-force influences are observable, ADR-310 D8) ---

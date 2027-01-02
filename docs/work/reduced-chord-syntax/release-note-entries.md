@@ -97,3 +97,12 @@ Each phase adds what an author will see. The language phase of the plan checks t
 
 - **A line of prose may begin with the word "end"** (Phase 3). It used to stop the compiler. In Chord Ava, a phrase may begin with it too. A line that is only `end` and the name of a block, such as `end phrase`, is still refused, except in a `verbatim` text.
 - **A `##` comment may stand straight after a phrase, a topic table or any other top-level block** (Phase 3), with a blank line on each side of it.
+
+- **A feeling is written by itself** (Phase 12): `dislikes the rower`, `is wary of Hale`. `feels` is gone.
+  - It may have a strength: `slightly`, `somewhat`, `very` or `strongly`, `extremely`. `strongly` goes before a verb.
+  - A person may have several toward one target, and a target may be an event somebody knows of.
+  - `make Bram trust Tansy` begins one and leaves the others. `make Bram stop trusting Tansy` ends one, and `make Bram neutral toward Tansy` ends them all. `change feeling` ended the old feeling, so look at each one you rewrite: you may want a `stop` line too.
+  - Two lines that stood on two feelings, such as `when Ann likes Bob` and `when Ann is wary of Bob`, can both hold now. The compiler reports them, and `does not like` is one way to keep them apart.
+- **Seeing somebody give or take a thing no longer changes a feeling** (Phase 12). A feeling changes only where you write it. Mood and threat still move by themselves.
+- **`spreads … to trusted` tells those the person `trusts`** (Phase 12). It used to tell anyone they liked.
+- **A mood is changed by naming whose it is** (Phase 12): `change Merneb's mood to angry`, in any block.

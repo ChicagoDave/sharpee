@@ -15,8 +15,9 @@
 import type { IREmitField, IREmitValue, IRPhrase, IRPhraseVariant, IRStatement, IRValue } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { Literal, TemplateChoice, Verbatim } from '@sharpee/if-domain';
-import { CharacterModelTrait, type DispositionWord, TraitType, WorldModel } from '@sharpee/world-model';
+import { CharacterModelTrait, type FeelingStrength, type FeelingWord, TraitType, WorldModel } from '@sharpee/world-model';
 import { nounPhraseFor } from '@sharpee/stdlib';
+import type { CharacterTransition } from '../decisions.js';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
 import { verbatimText } from '../text.js';
@@ -273,46 +274,53 @@ export class PhrasesSection {
   }
 
   /**
-   * ADR-310 D3 transition statements (`change mood to <word>`, `change
-   * feeling toward <target> to <word>`): mutate the clause owner's
-   * character model and return the from→to record the reports pass
-   * replays as the author-channel transition row.
+   * Change a named person's mood or one of their feelings (ADR-423 changes 30
+   * and 31).
    *
-   * @param stmt - The transition statement
-   * @param ctx - The executing clause's context (`it` is the owner)
-   * @returns The transition record, for the reports pass to emit
-   * @throws LoadError when the owner carries no character model or the
-   *   mood word is unknown to the manifest + custom-mood table
+   * @param stmt - The statement
+   * @param ctx - The executing clause's context
+   * @returns One record for each thing that changed, for the reports pass to
+   *   emit; none when the person was so already
+   * @throws LoadError when the person carries no character model or the mood
+   *   word is unknown to the manifest + custom-mood table
    */
   execCharacterTransition(
-    stmt: Extract<IRStatement, { kind: 'change-mood' } | { kind: 'change-feeling' }>,
+    stmt: Extract<IRStatement, { kind: 'change-mood' } | { kind: 'make-feeling' }>,
     ctx: ExecContext,
-  ): { type: string; actor: string; from: string; to: string; target?: string } {
-    const ownerWorldId = ctx.it !== undefined ? worldIdOf(ctx.world, ctx.it) : undefined;
-    const owner = ownerWorldId !== undefined ? ctx.world.getEntity(ownerWorldId) : undefined;
-    const trait = owner?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
-    if (ownerWorldId === undefined || !trait) {
+  ): CharacterTransition[] {
+    const actor = this.core.evaluator.entityValue(stmt.person, ctx);
+    const trait = ctx.world.getEntity(actor)?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+    if (!trait) {
       // A transition on a person without the model is an authoring error,
       // not a silent no-op (the loader's loud-wiring rule).
-      throw new LoadError('`change mood`/`change feeling` targets a character-model person.', stmt.span);
+      throw new LoadError('A mood or a feeling belongs to a person with a line about their inner life, such as `mood calm`.', stmt.span);
     }
     if (stmt.kind === 'change-mood') {
       const axes = this.core.evaluator.moodAxesFor(stmt.mood);
       if (!axes) throw new LoadError(`Unknown mood \`${stmt.mood}\`.`, stmt.span);
       const from = trait.getMood();
+      // A mood the story defines reads back as a platform word, so the axes say whether it is the same.
+      const isSame = from === stmt.mood || (trait.moodValence === axes.valence && trait.moodArousal === axes.arousal);
       trait.moodValence = axes.valence;
       trait.moodArousal = axes.arousal;
-      return { type: 'npc.character.mood_changed', actor: ownerWorldId, from, to: stmt.mood };
+      return isSame ? [] : [{ type: 'npc.character.mood_changed', actor, data: { from, to: stmt.mood } }];
     }
-    const targetWorldId = this.core.evaluator.entityValue(stmt.target, ctx);
-    const from = trait.getDispositionWord(targetWorldId);
-    trait.setDisposition(targetWorldId, stmt.disposition as DispositionWord);
-    return {
-      type: 'npc.character.disposition_changed',
-      actor: ownerWorldId,
-      from,
-      to: stmt.disposition,
-      target: targetWorldId,
-    };
+    const target = this.core.evaluator.feelingTarget(stmt.target, ctx);
+    const about = stmt.target.kind === 'event' ? { event: stmt.target.topic } : { toward: target };
+    const changes = stmt.feeling === 'neutral'
+      ? trait.stopAllFeelings(target)
+      : [stmt.act === 'end'
+        ? trait.stopFeeling(target, stmt.feeling as FeelingWord)
+        : trait.feel(target, stmt.feeling as FeelingWord, stmt.strength as FeelingStrength | undefined)];
+    return changes.flatMap((change) => change === null ? [] : [{
+      type: 'npc.character.disposition_changed' as const,
+      actor,
+      data: {
+        ...about,
+        feeling: change.feeling,
+        ...(change.from !== undefined ? { from: change.from } : {}),
+        ...(change.to !== undefined ? { to: change.to } : {}),
+      },
+    }]);
   }
 }

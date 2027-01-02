@@ -8,8 +8,8 @@
  * two conditions can NEVER both hold" when it holds a witness:
  * - different words of one single-valued state axis on the same subject
  *   (mood, conscience band, threat — one word at a time by construction);
- * - `feels` toward the same target reading as two different words (the
- *   disposition scale reads as exactly one word);
+ * - being neutral toward a target and having any feeling toward it (two
+ *   different feelings can both hold, ADR-423 change 31);
  * - two different story phases (the story is in one phase at a time);
  * - an atom against its own negation (structural equality);
  * - someone who is asked against the same person not interrupted (ADR-421
@@ -25,6 +25,7 @@
  * Owner context: @sharpee/chord / analysis
  */
 
+import { NEUTRAL } from './feelings.js';
 import type { IRCondition, IRValue } from './ir.js';
 
 /** Word → axis id for every word of every single-valued state axis. */
@@ -148,12 +149,12 @@ function atomsDisjoint(a: IRCondition, b: IRCondition, axes: SingleValuedAxes): 
     return false;
   }
 
-  // The disposition scale reads as exactly one word per (subject, target).
+  // Neutral is no feeling at all. Any two feelings toward one target can both hold.
   if (a.kind === 'feels' && b.kind === 'feels') {
     return (
-      valueEquals(a.subject, b.subject) &&
-      valueEquals(a.target, b.target) &&
-      a.disposition !== b.disposition
+      canon(a.subject) === canon(b.subject) &&
+      canon(a.target) === canon(b.target) &&
+      (a.feeling === NEUTRAL) !== (b.feeling === NEUTRAL)
     );
   }
 

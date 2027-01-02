@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Copper pans"
+        ],
+        "states": [
+          "Hale is sad",
+          "Merneb is calm"
+        ]
+      },
+      "id": "kchopen1",
+      "type": "opening"
+    }
+  ],
+  "id": "kchmain1"
+}

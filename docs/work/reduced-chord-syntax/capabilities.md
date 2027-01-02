@@ -318,8 +318,8 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | C27 | What a person says when no topic covers it | 1 | Phase 11 | card `lftweat2` of `lift-lobby`: `Couldn't say.` |
 | C28 | An answer or a greeting that depends on the situation | 1 | Phase 11 | card `lftgrnd5` of `lift-lobby`: `"Going down," says the voice.` |
 | C29 | One situation for all of a person's topics | 1 | Phase 11 | card `lftaslp1` of `lift-lobby`: `Ozzie grunts, and sleeps on.` |
-| C30 | Whose mood it is | 1 | Phase 12 | to be written |
-| C31 | What a feeling can say | 1 | Phase 12 | to be written |
+| C30 | Whose mood it is | 1 | Phase 12 | card `kchbell1` of `kitchen`: `Merneb sits up and swears.` |
+| C31 | What a feeling can say | 1 | Phase 12 | card `kchslat2` of `kitchen`: `Trusts Tansy.` |
 | C32 | Goals that change something, come round again, or stop | 1 | Phase 13 | to be written |
 | C33 | An influence that holds only while something is so | 1 | Phase 13 | to be written |
 | C34 | Losing face is a line | 1 | Phase 13 | to be written |
@@ -344,7 +344,7 @@ Seventeen were settled by a ruling. Fifteen of them are built by this plan. The 
 | Id | The gap | Part | Delivered by | Shown by |
 |---|---|---|---|---|
 | G1 | Somebody is seen to lose face, or to own up. | 1 | Phase 13 | to be written |
-| G2 | A feeling or a mood changes during play. | 1 | Phase 12 | to be written |
+| G2 | A feeling or a mood changes during play. | 1 | Phase 12 | card `kchslat3` of `kitchen`: `Likes Tansy.` |
 | G3 | A goal comes round again, stops, or changes something. | 1 | Phase 13 | to be written |
 | G4 | An influence holds only while something is so. | 1 | Phase 13 | to be written |
 | G5 | The player asks a person to do something. | 2 | waits for ADR-424, requests | to be written |

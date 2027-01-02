@@ -573,7 +573,7 @@ function conditionReads(condition: IRCondition, owner: string | null, world: Con
     case 'compare':
       return [...valueReads(condition.left, { owner }, world.ir), ...valueReads(condition.right, { owner }, world.ir)];
     case 'feels':
-      return [...resolveValue(condition.subject, { owner }), ...resolveValue(condition.target, { owner })].map((id) => `flag:${id}`);
+      return [...resolveValue(condition.subject, { owner }), ...(condition.target.kind === 'thing' ? resolveValue(condition.target.value, { owner }) : [])].map((id) => `flag:${id}`);
     case 'knows-topic':
       return resolveValue(condition.subject, { owner }).map((id) => `flag:${id}`);
     case 'predicate':

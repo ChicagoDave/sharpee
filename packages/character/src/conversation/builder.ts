@@ -10,7 +10,7 @@
  * Owner context: @sharpee/character / conversation
  */
 
-import { type Mood, type DispositionWord } from '@sharpee/world-model';
+import { type Mood, type FeelingWord } from '@sharpee/world-model';
 import { CharacterBuilder } from '../character-builder.js';
 import { TopicDef } from './topic-registry.js';
 import {
@@ -31,7 +31,8 @@ import {
 export interface ResponseStateMutation {
   threat?: number;
   mood?: Mood;
-  disposition?: Record<string, DispositionWord>;
+  /** One feeling to begin toward each target; the speaker's others stay. */
+  feelings?: Record<string, FeelingWord>;
 }
 
 /** Context settings attached to a response. */
@@ -297,7 +298,7 @@ export class ResponseChainBuilder {
   /**
    * Apply state mutations after this response.
    *
-   * @param mutations - State changes (threat, mood, disposition)
+   * @param mutations - State changes (threat, mood, feelings)
    * @returns this for chaining
    */
   updatesState(mutations: ResponseStateMutation): ResponseChainBuilder {

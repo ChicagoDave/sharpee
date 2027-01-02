@@ -368,7 +368,7 @@ describe('`is interrupted` and `is asked` (criterion 9)', () => {
       "[analysis.asked-outside-line] `is asked` can be used only where a character's line is chosen: in a list under `say`, or on a `phrase` line of a `define initiative` row or of a conversation's `beat:` or `conclusion:`.";
     expect(errors(clause('Alice is asked'))).toEqual([message]);
     expect(errors({ after: row('on taking, when William is asked:') })).toEqual([message]);
-    expect(errors({ after: row('on taking:', 'change mood to calm when William is asked') })).toEqual([message]);
+    expect(errors({ after: row('on taking:', 'change Alice\'s mood to calm when William is asked') })).toEqual([message]);
   });
   it('21: `is asked` about someone else', () => {
     expect(errors({ alice: 'say to Cara:\n  phrase one when William is asked\n  phrase two when William is not asked' })).toEqual(
@@ -433,7 +433,7 @@ describe('priority words', () => {
     expect(person({ after: row('on taking, Critical:') }, 'william').initiative![0].priority).toBe('critical');
   });
   it('24: on a row with no `phrase` line', () => {
-    for (const body of ['hold their tongue', 'change mood to calm', 'first time\n      change mood to calm']) {
+    for (const body of ['hold their tongue', 'change William\'s mood to calm', 'first time\n      change William\'s mood to calm']) {
       expect(errors({ after: row('on taking, critical:', body) })).toEqual([
         '[analysis.initiative-priority-silent] This row says nothing, so a priority has no effect on it. Remove `critical`.',
       ]);

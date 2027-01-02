@@ -103,14 +103,14 @@ describe('D2 — diagnostics', () => {
   });
 });
 
-describe('D3 — mood, feels, knows declarations', () => {
+describe('D3 — mood, feeling and knows declarations', () => {
   const TOBIAS =
     'create Robin\n  a person\n  playable\n\n  Me.\n\n' +
     'create Tobias\n' +
     '  a person, very honest, cowardly\n' +
     '  mood nervous\n' +
-    '  feels wary of the player\n' +
-    '  feels devoted to Greta\n' +
+    '  is wary of the player\n' +
+    '  is devoted to Greta\n' +
     '  knows the murder, witnessed\n' +
     '  knows the hidden will, told, suspects\n' +
     '\n' +
@@ -126,9 +126,9 @@ describe('D3 — mood, feels, knows declarations', () => {
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const tobias = result.ir.entities.find((e) => e.id === 'tobias')!;
     expect(tobias.character?.mood).toBe('nervous');
-    expect(tobias.character?.feels.map((f) => ({ disposition: f.disposition, target: f.target }))).toEqual([
-      { disposition: 'wary of', target: 'player' },
-      { disposition: 'devoted to', target: 'greta' },
+    expect(tobias.character?.feels.map((f) => ({ feeling: f.feeling, target: f.target }))).toEqual([
+      { feeling: 'wary of', target: { kind: 'entity', id: 'player' } },
+      { feeling: 'devoted to', target: { kind: 'entity', id: 'greta' } },
     ]);
     expect(tobias.character?.knows.map((k) => ({ topic: k.topic, source: k.source, confidence: k.confidence }))).toEqual([
       { topic: 'murder', source: 'witnessed', confidence: undefined },
@@ -143,23 +143,23 @@ describe('D3 — mood, feels, knows declarations', () => {
     expect(tobias.character?.personality).toEqual([]);
   });
 
-  it('`feels neutral toward Tobias` reaches a bare proper-name target', () => {
+  it('`is neutral toward Tobias` reaches a bare proper-name target', () => {
     const result = compileStory(
-      'create Tobias\n  a person\n\n  A man.\n\ncreate Greta\n  a person\n  feels neutral toward Tobias\n\n  A woman.\n',
+      'create Tobias\n  a person\n\n  A man.\n\ncreate Greta\n  a person\n  is neutral toward Tobias\n\n  A woman.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const greta = result.ir.entities.find((e) => e.id === 'greta')!;
-    expect(greta.character?.feels).toMatchObject([{ disposition: 'neutral', target: 'tobias' }]);
+    expect(greta.character?.feels).toMatchObject([{ feeling: 'neutral', target: { kind: 'entity', id: 'tobias' } }]);
   });
 
-  it('unknown mood and disposition words name the vocabulary', () => {
+  it('an unknown mood word names the vocabulary, and `feels` with an unknown word says how a feeling is written', () => {
     const errors = errorsOf(
       'create Tobias\n  a person\n  mood grumpy\n  feels smitten toward the player\n\n  A man.\n',
     );
     const moodErr = errors.filter((e) => e.code === 'analysis.unknown-mood-word');
     expect(moodErr).toHaveLength(1);
     expect(moodErr[0].message).toContain('nervous');
-    expect(errors.filter((e) => e.code === 'analysis.unknown-disposition-word')).toHaveLength(1);
+    expect(errors.filter((e) => e.code === 'parse.removed-feels')).toHaveLength(1);
   });
 
   it('knows slots classify order-free; unknown and duplicate slots error', () => {
@@ -184,12 +184,12 @@ describe('D3 — mood, feels, knows declarations', () => {
     expect(errors.filter((e) => e.code === 'analysis.knows-missing-source')).toHaveLength(1);
   });
 
-  it('duplicate mood line, feels target, and knows topic each error once', () => {
+  it('a duplicate mood line, feeling and knows topic each error once', () => {
     const errors = errorsOf(
-      'create Robin\n  a person\n  playable\n\n  Me.\n\ncreate Tobias\n  a person\n  mood calm\n  mood nervous\n  feels wary of the player\n  feels trusts toward the player\n  knows the murder, witnessed\n  knows the murder, told\n\n  A man.\n',
+      'create Robin\n  a person\n  playable\n\n  Me.\n\ncreate Tobias\n  a person\n  mood calm\n  mood nervous\n  is wary of the player\n  is very wary of the player\n  knows the murder, witnessed\n  knows the murder, told\n\n  A man.\n',
     );
     expect(errors.filter((e) => e.code === 'analysis.mood-duplicate')).toHaveLength(1);
-    expect(errors.filter((e) => e.code === 'analysis.feels-duplicate')).toHaveLength(1);
+    expect(errors.filter((e) => e.code === 'analysis.feeling-duplicate')).toHaveLength(1);
     expect(errors.filter((e) => e.code === 'analysis.knows-duplicate')).toHaveLength(1);
   });
 
@@ -206,7 +206,7 @@ describe('D3 — mood, feels, knows declarations', () => {
   });
 });
 
-describe('D3 — change mood / change feeling transitions', () => {
+describe('a mood and a feeling changed by a statement', () => {
   const STORY =
     'create the Hall\n  a room\n\n  A hall.\n\n' +
     'create Tobias\n' +
@@ -215,8 +215,8 @@ describe('D3 — change mood / change feeling transitions', () => {
     '  mood calm\n' +
     '\n' +
     '  on the player attacking\n' +
-    '    change mood to panicked\n' +
-    '    change feeling toward the player to wary of\n' +
+    "    change Tobias's mood to panicked\n" +
+    '    make Tobias wary of the player\n' +
     '\n' +
     '  A man.\n';
 
@@ -225,21 +225,23 @@ describe('D3 — change mood / change feeling transitions', () => {
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const tobias = result.ir.entities.find((e) => e.id === 'tobias')!;
     const body = tobias.onClauses[0].body;
-    expect(body[0]).toMatchObject({ kind: 'change-mood', mood: 'panicked' });
+    expect(body[0]).toMatchObject({ kind: 'change-mood', person: { kind: 'entity', id: 'tobias' }, mood: 'panicked' });
     // `the player` resolves to the IRValue player kind, like every other
     // statement site (`move it to the player`).
     expect(body[1]).toMatchObject({
-      kind: 'change-feeling',
-      target: { kind: 'player' },
-      disposition: 'wary of',
+      kind: 'make-feeling',
+      person: { kind: 'entity', id: 'tobias' },
+      act: 'begin',
+      feeling: 'wary of',
+      target: { kind: 'thing', value: { kind: 'player' } },
     });
   });
 
   it('unknown words in transitions are compile errors', () => {
-    const bad = STORY.replace('to panicked', 'to jubilant').replace('to wary of', 'to smitten with');
+    const bad = STORY.replace('to panicked', 'to jubilant').replace('make Tobias wary of', 'make Tobias smitten with');
     const errors = errorsOf(bad);
-    expect(errors.some((e) => e.code === 'analysis.unknown-mood-word')).toBe(true);
-    expect(errors.some((e) => e.code === 'analysis.unknown-disposition-word')).toBe(true);
+    expect(errors.some((e) => e.code === 'parse.make-actor' || e.code === 'parse.make-verb')).toBe(true);
+    expect(errorsOf(STORY.replace('to panicked', 'to jubilant')).some((e) => e.code === 'analysis.unknown-mood-word')).toBe(true);
   });
 
   it('`change the Kettle to <state>` keeps its state reading', () => {
@@ -347,20 +349,20 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
     'create Robin\n  a person\n  playable\n\n  Me.\n\n' +
     'create Colonel\n  a person\n  mood calm\n  knows the murder, witnessed\n\n  Him.\n\n';
 
-  it('mood words, feels, and knows all gate a per-line `when`', () => {
+  it('mood words, feelings and knows all gate a per-line `when`', () => {
     const result = compileStory(
       WORLD +
         'define phrase colonel-terse when the Colonel is panicked\n  "What."\n\n' +
-        'define phrase colonel-warm when the Colonel feels trusts toward the player\n  He smiles.\n\n' +
+        'define phrase colonel-warm when the Colonel trusts the player\n  He smiles.\n\n' +
         'define phrase colonel-knowing when the Colonel knows the murder\n  He looks away.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
   });
 
-  it('feels and knows predicates lower to their IR condition kinds', () => {
+  it('feeling and knows predicates lower to their IR condition kinds', () => {
     const result = compileStory(
       WORLD +
-        'define condition colonel-trusting: the Colonel feels trusts toward the player\n' +
+        'define condition colonel-trusting: the Colonel trusts the player\n' +
         'define condition colonel-aware: the Colonel knows the murder\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -368,8 +370,8 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
     expect(byName['colonel-trusting']).toMatchObject({
       kind: 'feels',
       subject: { kind: 'entity', id: 'colonel' },
-      disposition: 'trusts',
-      target: { kind: 'player' },
+      feeling: 'trusts',
+      target: { kind: 'thing', value: { kind: 'player' } },
     });
     expect(byName['colonel-aware']).toMatchObject({
       kind: 'knows-topic',
@@ -395,7 +397,7 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
     const errors = errorsOf(
       WORLD +
         'define phrasebook cornered while the Colonel is panicked\n  greeting:\n    "What."\n\n' +
-        'define phrasebook warm while the Colonel feels trusts toward the player\n  greeting:\n    He smiles.\n',
+        'define phrasebook warm while the Colonel trusts the player\n  greeting:\n    He smiles.\n',
     );
     expect(errors.filter((e) => e.code === 'analysis.phrasebook-tie')).toHaveLength(1);
   });
@@ -496,7 +498,7 @@ describe('D5 — custom vocabulary (Option 2)', () => {
         '  mood haunted\n' +
         '\n' +
         '  on the player attacking\n' +
-        '    change mood to haunted\n' +
+        "    change Iris's mood to haunted\n" +
         '\n' +
         '  Her.\n\n' +
         'define phrasebook iris-haunted while Iris is haunted\n  greeting:\n    She stares.\n',

@@ -185,7 +185,7 @@ create Will Kemp aka kemp, will, the clown
   mood cheerful
   temperament desire over fear
   states: settled, sworn
-  feels devoted to the yard
+  is devoted to the yard
   knows the-parting, witnessed, certain
   knows norwich-men, witnessed, certain
   spreads the-parting to anyone
@@ -194,7 +194,7 @@ create Will Kemp aka kemp, will, the clown
   the least easy. He watches the galleries as if counting friends.
 
   on every turn while second-day and Will Kemp knows the-blow-up, once
-    change mood to stung
+    change Will Kemp's mood to stung
     phrase kemp-storms-off
       Burbage plants himself in front of Kemp, courteous as a
       headsman. "The Caesar jig is cut, Will. And the clowning within
@@ -355,9 +355,9 @@ create Richard Burbage aka burbage, richard, the tragedian
   in the Stage
   mood calm
   temperament duty over desire
-  feels devoted to the Stage
-  feels trusts toward Will Kemp
-  feels trusts toward William Shakespeare
+  is devoted to the Stage
+  trusts Will Kemp
+  trusts William Shakespeare
   knows the-parting, witnessed, certain
   knows the-blow-up, witnessed, certain
   spreads the-blow-up and norwich to trusted
@@ -498,7 +498,7 @@ create William Shakespeare aka shakespeare, will shakespeare, the poet
   in the Tiring-House
   mood calm
   temperament duty over fear
-  feels trusts toward Richard Burbage
+  trusts Richard Burbage
   knows the-parting, witnessed, certain
   knows no-clown-part, witnessed, certain
   thinks the stranger is henslowes, suspects, inferred

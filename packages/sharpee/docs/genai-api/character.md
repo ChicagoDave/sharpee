@@ -17,7 +17,7 @@ NPC/character authoring — builders, applyCharacter, character model.
  * Public interface: CharacterBuilder, TriggerBuilder.
  * Owner context: @sharpee/character
  */
-import { type PersonalityExpr, type DispositionWord, type Mood, type ThreatLevel, type CognitiveProfile, type ConfidenceWord, type FactSource, type ResistanceMode, type LucidityConfig, type PerceptionFilterConfig, type PerceivedEvent, type CharacterPredicate, type ICharacterModelData, type ActCategory, type FaceAct } from '@sharpee/world-model';
+import { type PersonalityExpr, type FeelingWord, type FeelingStrength, type Mood, type ThreatLevel, type CognitiveProfile, type ConfidenceWord, type FactSource, type ResistanceMode, type LucidityConfig, type PerceptionFilterConfig, type PerceivedEvent, type CharacterPredicate, type ICharacterModelData, type ActCategory, type FaceAct } from '@sharpee/world-model';
 import { CognitivePresetName } from './cognitive-presets.js';
 import { VocabularyExtension } from './vocabulary-extension.js';
 import { PropagationProfile } from './propagation/propagation-types.js';
@@ -38,9 +38,9 @@ export type TriggerMutation = {
     type: 'setMood';
     mood: Mood | string;
 } | {
-    type: 'setDisposition';
+    type: 'feel';
     entityId: string;
-    word: DispositionWord;
+    word: FeelingWord;
 } | {
     type: 'setThreat';
     level: ThreatLevel;
@@ -74,13 +74,13 @@ export declare class TriggerBuilder {
      */
     becomes(mood: Mood | string): TriggerBuilder;
     /**
-     * Set the NPC's disposition toward an entity when this trigger fires.
+     * Begin one feeling toward an entity when this trigger fires. The others stay.
      *
      * @param entityId - Target entity
-     * @param word - Disposition word
+     * @param word - Feeling word
      * @returns this for chaining
      */
-    feelsAbout(entityId: string, word: DispositionWord): TriggerBuilder;
+    feelsAbout(entityId: string, word: FeelingWord): TriggerBuilder;
     /**
      * Set the NPC's threat level when this trigger fires.
      *
@@ -128,7 +128,7 @@ export declare class TriggerBuilder {
 export declare class CharacterBuilder {
     private _id;
     private _personality;
-    private _dispositions;
+    private _feelings;
     private _mood;
     private _threat;
     private _cognitiveProfile;
@@ -171,22 +171,24 @@ export declare class CharacterBuilder {
      */
     personality(...traits: (PersonalityExpr | string)[]): CharacterBuilder;
     /**
-     * Set disposition toward an entity using a word.
+     * Add one feeling toward a target. Calls for other feelings toward the same
+     * target add to it; the same feeling again sets its strength.
      *
-     * @param entityId - Target entity
-     * @param word - Disposition word
+     * @param target - Target entity, or `eventFeelingTarget(topic)` for an event
+     * @param word - Feeling word
+     * @param strength - How strong it is; `plain` when none is given
      * @returns this for chaining
      */
-    dispositionToward(entityId: string, word: DispositionWord): CharacterBuilder;
-    /** Shorthand: set disposition toward entity to 'devoted to'. */
+    feelsToward(target: string, word: FeelingWord, strength?: FeelingStrength): CharacterBuilder;
+    /** Shorthand: add the feeling 'devoted to'. */
     loyalTo(entityId: string): CharacterBuilder;
-    /** Shorthand: set disposition toward entity to 'likes'. */
+    /** Shorthand: add the feeling 'likes'. */
     likes(entityId: string): CharacterBuilder;
-    /** Shorthand: set disposition toward entity to 'trusts'. */
+    /** Shorthand: add the feeling 'trusts'. */
     trusts(entityId: string): CharacterBuilder;
-    /** Shorthand: set disposition toward entity to 'dislikes'. */
+    /** Shorthand: add the feeling 'dislikes'. */
     dislikes(entityId: string): CharacterBuilder;
-    /** Shorthand: set disposition toward entity to 'wary of'. */
+    /** Shorthand: add the feeling 'wary of'. */
     distrusts(entityId: string): CharacterBuilder;
     /**
      * Set the starting mood.
@@ -1638,7 +1640,7 @@ export interface DialogueExtension {
  *   ConversationData, OffscreenScene, WitnessedScene, DialogueLine.
  * Owner context: @sharpee/character / conversation
  */
-import { type Mood, type DispositionWord } from '@sharpee/world-model';
+import { type Mood, type FeelingWord } from '@sharpee/world-model';
 import { CharacterBuilder } from '../character-builder.js';
 import { TopicDef } from './topic-registry.js';
 import { ResponseCandidate } from './response-types.js';
@@ -1647,7 +1649,8 @@ import { ContinuationIntent, ConversationStrength, InitiativeTrigger } from './l
 export interface ResponseStateMutation {
     threat?: number;
     mood?: Mood;
-    disposition?: Record<string, DispositionWord>;
+    /** One feeling to begin toward each target; the speaker's others stay. */
+    feelings?: Record<string, FeelingWord>;
 }
 /** Context settings attached to a response. */
 export interface ResponseContextSettings {
@@ -1794,7 +1797,7 @@ export declare class ResponseChainBuilder {
     /**
      * Apply state mutations after this response.
      *
-     * @param mutations - State changes (threat, mood, disposition)
+     * @param mutations - State changes (threat, mood, feelings)
      * @returns this for chaining
      */
     updatesState(mutations: ResponseStateMutation): ResponseChainBuilder;
@@ -1955,7 +1958,7 @@ export declare class CharacterModelDialogue implements DialogueExtension {
      * Evaluates constraints across all authored responses, picks the best
      * match, and records the interaction. The lie ledger is consulted
      * before scoring (ADR-318 D9 / contracts.md §4): a pinned claim to this
-     * audience filters out contradicting lines — mood and disposition drift
+     * audience filters out contradicting lines — moods and feelings drift
      * cannot evaporate a maintained lie — and the selection's own claim
      * mints or maintains ledger entries afterward.
      *
@@ -3366,7 +3369,7 @@ import { PropagationProfile, PropagationTransfer } from './propagation-types.js'
 export interface RoomOccupant {
     /** Entity ID. */
     id: string;
-    /** The NPC's CharacterModelTrait (for disposition checks). */
+    /** The NPC's CharacterModelTrait (for what they feel). */
     trait: CharacterModelTrait;
     /** The NPC's propagation profile, if any. */
     profile?: PropagationProfile;
@@ -5176,7 +5179,8 @@ export declare function witnessActs(acts: readonly DetectedAct[], observers: rea
 /**
  * The character observer: an event an NPC witnesses passes through the
  * cognitive profile's perception filter, may become a witnessed fact, and
- * may move mood, threat, disposition, or lucidity by the transition rules.
+ * may move mood, threat, or lucidity by the transition rules. What a
+ * character feels changes only where the author writes it (ADR-423 change 31).
  * A hallucinating character also invents events of its own.
  *
  * Public interface: observeEvent, filterPerception, injectHallucinations,
@@ -5199,18 +5203,13 @@ export interface StateTransitionRule {
     moodValenceDelta?: number;
     /** Mood arousal delta. */
     moodArousalDelta?: number;
-    /**
-     * Disposition delta toward the event's actor.
-     * Only applied when the event has an actor entity.
-     */
-    dispositionDelta?: number;
 }
 /**
  * Default state transition rules.
  *
  * Stories can override by providing their own rules array
  * to observeEvent(). These are sensible defaults per ADR-141:
- * violence increases threat, gifts improve disposition, etc.
+ * violence increases threat, gifts lift the mood, etc.
  */
 export declare const DefaultStateTransitions: StateTransitionRule[];
 /**
@@ -5339,7 +5338,7 @@ export interface ArbiterContext {
     complyFaceActs?: readonly FaceAct[];
     /** Face-acts refusing would perform before the declared audience (D7). */
     refuseFaceActs?: readonly FaceAct[];
-    /** The entity the act addresses — the love feed's disposition target. */
+    /** The entity the act addresses — the target of the feelings the love feed reads. */
     audienceId?: string;
     /** The desire feed, when an active goal bears on this act (ADR-310 D8). */
     desire?: {

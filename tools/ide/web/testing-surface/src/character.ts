@@ -159,8 +159,14 @@ const DESCRIBERS: Record<string, (data: Record<string, unknown>, who: Who) => st
   },
   'npc.character.mood_changed': (d) => `mood ${arrow(d) || text(d.to)}`,
   'npc.character.threat_changed': (d) => `threat ${arrow(d) || text(d.to)}`,
-  'npc.character.disposition_changed': (d, who) =>
-    `disposition${d.toward !== undefined ? ` toward ${who(d.toward)}` : ''} ${arrow(d) || text(d.to)}`,
+  'npc.character.disposition_changed': (d, who) => {
+    const feeling = `${text(d.feeling)} ${d.event !== undefined ? text(d.event) : who(d.toward)}`;
+    // A strength is `plain` where the author wrote none, and then it goes without saying.
+    const strong = (strength: unknown): string => (strength === 'plain' ? '' : ` (${text(strength)})`);
+    if (d.from === undefined) return `feeling began — ${feeling}${strong(d.to)}`;
+    if (d.to === undefined) return `feeling ended — ${feeling}${strong(d.from)}`;
+    return `feeling changed — ${feeling}, ${arrow(d)}`;
+  },
   'npc.character.fact_learned': (d) => `learned — ${text(d.topic ?? d.factId)}`,
   'npc.character.lucidity_shift': (d) => `lucidity ${arrow(d) || text(d.to)}`,
   'npc.character.lucidity_baseline_restored': () => 'lucidity restored to baseline',
@@ -190,7 +196,7 @@ const FRAGMENT_FIELDS: Record<string, string[]> = {
   'character.author.act_witnessed': ['act', 'topic'],
   'npc.character.mood_changed': ['to'],
   'npc.character.threat_changed': ['to'],
-  'npc.character.disposition_changed': ['toward', 'to'],
+  'npc.character.disposition_changed': ['toward', 'event', 'feeling', 'to'],
   'npc.character.fact_learned': ['topic', 'factId'],
   'npc.character.lucidity_shift': ['to'],
 };
@@ -238,7 +244,7 @@ export function explainGroups(
   rows: CharacterRow[],
   nameOf: (npcId: string) => string | undefined,
 ): ExplainGroup[] {
-  // Party fields (audience, witnessed actorId, disposition toward) resolve
+  // Party fields (audience, witnessed actorId, a feeling's target) resolve
   // through the digest like the group headers do — but the digest excludes
   // the player by design, so an unresolvable entity id IS the player (every
   // non-player entity with a location is listed). The literal token 'player'

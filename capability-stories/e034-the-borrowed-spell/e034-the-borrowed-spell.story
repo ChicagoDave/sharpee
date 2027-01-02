@@ -676,7 +676,7 @@ create Pim aka apprentice
       phrase pim-sneezes-pot
 
   on every turn while Pim is settled, once
-    change mood to calm
+    change Pim's mood to calm
 
   after the player thanking
     award pim-thanked

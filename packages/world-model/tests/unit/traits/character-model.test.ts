@@ -7,19 +7,18 @@
 import { CharacterModelTrait, ICharacterModelData, CHARACTER_MODEL_SCHEMA_VERSION } from '../../../src/traits/character-model/characterModelTrait';
 import {
   parsePersonalityExpr,
-  dispositionToValue,
-  valueToDisposition,
   nearestMood,
   valueToThreat,
   INTENSITY_VALUES,
-  DISPOSITION_RANGES,
   MOOD_AXES,
   THREAT_VALUES,
   CONFIDENCE_VALUES,
   STABLE_COGNITIVE_PROFILE,
   PERSONALITY_TRAITS,
   INTENSITY_WORDS,
-  DISPOSITION_WORDS,
+  FEELING_STRENGTHS,
+  FEELING_WORDS,
+  eventFeelingTarget,
   MOODS,
   THREAT_LEVELS,
   FACT_SOURCES,
@@ -63,30 +62,6 @@ describe('character-vocabulary', () => {
     });
   });
 
-  describe('dispositionToValue / valueToDisposition', () => {
-    it('should resolve each word to its midpoint', () => {
-      expect(dispositionToValue('neutral')).toBe(0);
-      expect(dispositionToValue('trusts')).toBe(60);
-      expect(dispositionToValue('hates')).toBe(-80);
-      expect(dispositionToValue('devoted to')).toBe(90);
-    });
-
-    it('should resolve numeric values back to words', () => {
-      expect(valueToDisposition(0)).toBe('neutral');
-      expect(valueToDisposition(60)).toBe('trusts');
-      expect(valueToDisposition(-80)).toBe('hates');
-      expect(valueToDisposition(90)).toBe('devoted to');
-    });
-
-    it('should handle boundary values', () => {
-      expect(valueToDisposition(-100)).toBe('despises');
-      expect(valueToDisposition(100)).toBe('devoted to');
-      expect(valueToDisposition(-90)).toBe('despises');
-      expect(valueToDisposition(10)).toBe('neutral');
-      expect(valueToDisposition(11)).toBe('likes');
-    });
-  });
-
   describe('nearestMood', () => {
     it('should return exact mood when coordinates match', () => {
       const { valence, arousal } = MOOD_AXES.panicked;
@@ -125,8 +100,9 @@ describe('character-vocabulary', () => {
       );
     });
 
-    it('DISPOSITION_WORDS matches DISPOSITION_RANGES keys', () => {
-      expect([...DISPOSITION_WORDS].sort()).toEqual(Object.keys(DISPOSITION_RANGES).sort());
+    it('FEELING_WORDS has no neutral, and FEELING_STRENGTHS runs weakest first', () => {
+      expect(FEELING_WORDS).toEqual(['despises', 'hates', 'dislikes', 'wary of', 'likes', 'trusts', 'devoted to']);
+      expect(FEELING_STRENGTHS).toEqual(['slightly', 'somewhat', 'plain', 'very', 'extremely']);
     });
 
     it('MOODS matches MOOD_AXES keys', () => {
@@ -197,7 +173,7 @@ describe('CharacterModelTrait', () => {
       const trait = new CharacterModelTrait();
       expect(trait.schemaVersion).toBe(CHARACTER_MODEL_SCHEMA_VERSION);
       expect(trait.personality).toEqual({});
-      expect(trait.dispositions).toEqual({});
+      expect(trait.feelings).toEqual({});
       expect(trait.getMood()).toBe('calm');
       expect(trait.getThreat()).toBe('safe');
       expect(trait.cognitiveProfile).toEqual(STABLE_COGNITIVE_PROFILE);
@@ -221,7 +197,7 @@ describe('CharacterModelTrait', () => {
     it('should accept full initialization data', () => {
       const data: ICharacterModelData = {
         personality: { honest: 0.8, loyal: 0.6 },
-        dispositions: { player: 40 },
+        feelings: { player: { likes: 'plain' } },
         mood: 'nervous',
         threat: 'wary',
         cognitiveProfile: { perception: 'filtered', coherence: 'drifting' },
@@ -238,7 +214,7 @@ describe('CharacterModelTrait', () => {
 
       expect(trait.getPersonality('honest')).toBe(0.8);
       expect(trait.getPersonality('loyal')).toBe(0.6);
-      expect(trait.getDispositionValue('player')).toBe(40);
+      expect(trait.feelings).toEqual({ player: { likes: 'plain' } });
       expect(trait.getMood()).toBe('nervous');
       expect(trait.getThreat()).toBe('wary');
       expect(trait.cognitiveProfile.perception).toBe('filtered');
@@ -285,42 +261,56 @@ describe('CharacterModelTrait', () => {
   });
 
   // =========================================================================
-  // Disposition
+  // Feelings (ADR-423 change 31)
   // =========================================================================
 
-  describe('disposition', () => {
-    it('should set disposition by word', () => {
+  describe('feelings', () => {
+    it('holds several feelings toward one target, each with its strength', () => {
       const trait = new CharacterModelTrait();
-      trait.setDisposition('player', 'trusts');
+      expect(trait.feel('tansy', 'wary of', 'very')).toEqual({ target: 'tansy', feeling: 'wary of', to: 'very' });
+      expect(trait.feel('tansy', 'trusts')).toEqual({ target: 'tansy', feeling: 'trusts', to: 'plain' });
 
-      expect(trait.getDispositionValue('player')).toBe(60);
-      expect(trait.getDispositionWord('player')).toBe('trusts');
+      expect(trait.feelings).toEqual({ tansy: { 'wary of': 'very', trusts: 'plain' } });
+      expect(trait.hasFeeling('tansy', 'wary of')).toBe(true);
+      expect(trait.hasFeeling('tansy', 'likes')).toBe(false);
+      expect(trait.hasFeeling('hale', 'trusts')).toBe(false);
     });
 
-    it('should adjust disposition by delta', () => {
-      const trait = new CharacterModelTrait();
-      trait.setDisposition('player', 'neutral');
-      trait.adjustDisposition('player', 30);
-
-      expect(trait.getDispositionValue('player')).toBe(30);
-      expect(trait.getDispositionWord('player')).toBe('likes');
+    it('takes the strength written last, a weaker one too, and the same again changes nothing', () => {
+      const trait = new CharacterModelTrait({ feelings: { tansy: { trusts: 'very', likes: 'plain' } } });
+      expect(trait.feel('tansy', 'trusts', 'slightly')).toEqual({ target: 'tansy', feeling: 'trusts', from: 'very', to: 'slightly' });
+      expect(trait.feel('tansy', 'trusts', 'slightly')).toBeNull();
+      expect(trait.feelings).toEqual({ tansy: { trusts: 'slightly', likes: 'plain' } });
     });
 
-    it('should clamp disposition to -100..100', () => {
-      const trait = new CharacterModelTrait();
-      trait.setDisposition('player', 'devoted to');
-      trait.adjustDisposition('player', 50);
-      expect(trait.getDispositionValue('player')).toBe(100);
-
-      trait.setDisposition('villain', 'despises');
-      trait.adjustDisposition('villain', -50);
-      expect(trait.getDispositionValue('villain')).toBe(-100);
+    it('ends one feeling and leaves the others', () => {
+      const trait = new CharacterModelTrait({ feelings: { tansy: { trusts: 'plain', 'wary of': 'plain' } } });
+      expect(trait.stopFeeling('tansy', 'wary of')).toEqual({ target: 'tansy', feeling: 'wary of', from: 'plain' });
+      expect(trait.feelings).toEqual({ tansy: { trusts: 'plain' } });
+      expect(trait.stopFeeling('tansy', 'wary of')).toBeNull();
+      expect(trait.stopFeeling('hale', 'likes')).toBeNull();
+      expect(trait.feelings).toEqual({ tansy: { trusts: 'plain' } });
     });
 
-    it('should default to neutral (0) for unknown entities', () => {
+    it('ends every feeling toward one target, and keeps those toward another', () => {
+      const trait = new CharacterModelTrait({ feelings: { tansy: { trusts: 'plain', 'wary of': 'very' }, hale: { hates: 'plain' } } });
+      expect(trait.stopAllFeelings('tansy').map((change) => change.feeling)).toEqual(['trusts', 'wary of']);
+      expect(trait.feelings).toEqual({ hale: { hates: 'plain' } });
+      expect(trait.feelingsToward('tansy')).toEqual([]);
+      expect(trait.stopAllFeelings('tansy')).toEqual([]);
+    });
+
+    it('keeps a feeling about an event apart from one about a thing of the same name', () => {
       const trait = new CharacterModelTrait();
-      expect(trait.getDispositionValue('stranger')).toBe(0);
-      expect(trait.getDispositionWord('stranger')).toBe('neutral');
+      trait.feel(eventFeelingTarget('fire'), 'hates');
+      expect(trait.hasFeeling(eventFeelingTarget('fire'), 'hates')).toBe(true);
+      expect(trait.hasFeeling('fire', 'hates')).toBe(false);
+    });
+
+    it('copies the data it is made from', () => {
+      const data: ICharacterModelData = { feelings: { tansy: { trusts: 'plain' } } };
+      new CharacterModelTrait(data).stopFeeling('tansy', 'trusts');
+      expect(data.feelings).toEqual({ tansy: { trusts: 'plain' } });
     });
   });
 
@@ -1103,13 +1093,13 @@ describe('CharacterModelTrait', () => {
 
   describe('predicates', () => {
     describe('platform predicates', () => {
-      it('should evaluate disposition predicates', () => {
+      it('should evaluate the predicates about the player', () => {
         const trait = new CharacterModelTrait();
-        trait.setDisposition('player', 'trusts');
+        trait.feel('player', 'trusts');
 
         expect(trait.evaluate('trusts player')).toBe(true);
         expect(trait.evaluate('dislikes player')).toBe(false);
-        expect(trait.evaluate('likes player')).toBe(true);
+        expect(trait.evaluate('likes player')).toBe(false);
       });
 
       it('should evaluate threat predicates', () => {
@@ -1286,9 +1276,9 @@ describe('CharacterModelTrait', () => {
       expect(trait.evaluate('threatened')).toBe(true);
       expect(trait.getMood()).toBe('anxious');
 
-      // Player is kind — disposition improves
-      trait.adjustDisposition('player', 40);
-      expect(trait.getDispositionWord('player')).toBe('likes');
+      // Player is kind, and the author writes what comes of it
+      trait.feel('player', 'likes');
+      expect(trait.hasFeeling('player', 'likes')).toBe(true);
 
       // Player comforts — threat decreases, mood calms
       trait.adjustThreat(-50);

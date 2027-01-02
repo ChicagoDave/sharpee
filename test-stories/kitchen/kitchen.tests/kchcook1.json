@@ -1,0 +1,62 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The cook keeps the knives on her side",
+          "She has no opinion of Tansy."
+        ],
+        "notContains": [
+          "pats your hand"
+        ]
+      },
+      "command": "touch cook",
+      "id": "kchcook2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "silver spoon.location = Tansy"
+        ]
+      },
+      "command": "give spoon to tansy",
+      "id": "kchgive1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The cook keeps the knives on her side",
+          "She has no opinion of Tansy."
+        ],
+        "notContains": [
+          "pats your hand"
+        ]
+      },
+      "command": "touch cook",
+      "id": "kchcook3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Merneb sits up and swears."
+        ],
+        "notContains": [
+          "Merneb sleeps on."
+        ],
+        "states": [
+          "Merneb is not calm",
+          "Tansy is calm"
+        ]
+      },
+      "command": "touch bell",
+      "id": "kchbell1",
+      "type": "turn"
+    }
+  ],
+  "id": "kchcook1",
+  "ordinal": 3,
+  "parent": "kchmain1"
+}

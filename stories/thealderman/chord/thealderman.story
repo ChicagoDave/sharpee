@@ -244,9 +244,9 @@ create Ross Bielack aka ross, ballplayer
   accusable with verdict wrong-ross
   in the Bar
   mood anxious
-  feels devoted to Stephanie Bordeau
-  feels dislikes toward Jack Margolin
-  feels wary of John Barber
+  is devoted to Stephanie Bordeau
+  dislikes Jack Margolin
+  is wary of John Barber
   knows stephanie-death, told, certain
   knows gambling-debts, witnessed, certain
   knows stephanie-lover, witnessed, certain
@@ -273,7 +273,7 @@ define topics for Ross Bielack
     phrase ross-relationship-admits when Ross Bielack is not threatened
     phrase ross-relationship-deflect
   about "gambling", "the gambling debts", "gambling-debts", "the money":
-    phrase ross-gambling-truth when Ross Bielack feels trusts toward the player
+    phrase ross-gambling-truth when Ross Bielack trusts the player
     phrase ross-gambling-denies
   about "the alibi", "last night", "the evening":
     phrase ross-alibi-bar
@@ -288,9 +288,9 @@ create Viola Wainright aka viola, actress
   in the Ballroom
   mood composed
   states: denying, confessed
-  feels devoted to Viola Wainright
-  feels dislikes toward Stephanie Bordeau
-  feels wary of Catherine Shelby
+  is devoted to Viola Wainright
+  dislikes Stephanie Bordeau
+  is wary of Catherine Shelby
   knows stephanie-death, told, certain
   knows half-sister, witnessed, certain
   knows inheritance-cut-out, witnessed, certain
@@ -322,7 +322,7 @@ define topics for Viola Wainright
   about "the inheritance", "the fortune":
     phrase viola-inheritance-cool
   about "the program", "the theatre program":
-    change mood to fearful
+    change Viola Wainright's mood to fearful
     phrase viola-program-caught
   about "the killer", "the murder":
     phrase viola-killer-confessed when Viola Wainright is confessed
@@ -340,9 +340,9 @@ create John Barber aka john, enforcer
   accusable with verdict wrong-john
   in the Bar
   mood calm
-  feels wary of the player
-  feels dislikes toward Jack Margolin
-  feels devoted to Stephanie Bordeau
+  is wary of the player
+  dislikes Jack Margolin
+  is devoted to Stephanie Bordeau
   knows stephanie-death, told, certain
   knows business-arrangement, witnessed, certain, confided
   knows enforcement-work, witnessed, certain
@@ -384,11 +384,11 @@ create Catherine Shelby aka catherine, hostess
   accusable with verdict wrong-catherine
   in the Restaurant
   mood concerned
-  feels devoted to Stephanie Bordeau
-  feels likes toward Chelsea Sumner
-  feels likes toward the player
-  feels wary of Jack Margolin
-  feels wary of John Barber
+  is devoted to Stephanie Bordeau
+  likes Chelsea Sumner
+  likes the player
+  is wary of Jack Margolin
+  is wary of John Barber
   knows stephanie-death, told, certain
   knows executor-of-will, witnessed, certain
   knows viola-secret, witnessed, certain, confided
@@ -434,9 +434,9 @@ create Jack Margolin aka jack, mogul
   accusable with verdict wrong-jack
   starts in Room Three-Oh-Eight
   mood agitated
-  feels dislikes toward the player
-  feels dislikes toward John Barber
-  feels wary of Stephanie Bordeau
+  dislikes the player
+  dislikes John Barber
+  is wary of Stephanie Bordeau
   knows stephanie-death, told, certain
   knows property-debt, witnessed, certain
   knows hotel-deed, witnessed, certain
@@ -472,10 +472,11 @@ create Chelsea Sumner aka chelsea, cigarette girl
   accusable with verdict wrong-chelsea
   in the Foyer
   mood fearful
-  feels likes toward Catherine Shelby
-  feels likes toward the player
-  feels wary of John Barber
-  feels wary of Jack Margolin
+  likes Catherine Shelby
+  trusts Catherine Shelby
+  likes the player
+  is wary of John Barber
+  is wary of Jack Margolin
   knows stephanie-death, told, certain
   knows locket-photo, witnessed, certain
   knows possible-daughter, told, suspects
@@ -495,7 +496,7 @@ create Chelsea Sumner aka chelsea, cigarette girl
 
 define topics for Chelsea Sumner
   about "the locket", "the locket photo", "locket-photo":
-    phrase chelsea-locket-admits when Chelsea Sumner feels likes toward the player
+    phrase chelsea-locket-admits when Chelsea Sumner likes the player
     phrase chelsea-locket-clutch
   about "the mother", "the daughter":
     phrase chelsea-mother-evades
@@ -535,7 +536,7 @@ define trait accusable
     select on verdict
       when wrong-ross
         raise accusations by 1
-        change mood to furious
+        change its mood to furious
         phrase accuse-ross-wrong
         lose case-collapsed when accusations is at least 3
       when wrong-john
@@ -548,7 +549,7 @@ define trait accusable
         lose case-collapsed when accusations is at least 3
       when wrong-jack
         raise accusations by 1
-        change mood to furious
+        change its mood to furious
         phrase accuse-jack-wrong
         lose case-collapsed when accusations is at least 3
       when wrong-chelsea

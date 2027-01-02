@@ -326,28 +326,17 @@ describe('observeEvent', () => {
     expect(events.some(e => e.type === CharacterMessages.FACT_LEARNED)).toBe(false);
   });
 
-  it('should adjust disposition toward event actor on giving', () => {
+  it('changes no feeling for a gift or a taking, and a gift still lifts the mood (ADR-423 change 31)', () => {
     const { npc, trait } = createNpcWithCharacter();
-    const event = createTestEvent('if.event.given', 'player');
+    trait.feel('player', 'wary of');
+    const valence = trait.moodValence;
 
-    observeEvent(npc, event, world, 1);
+    observeEvent(npc, createTestEvent('if.event.given', 'player'), world, 1);
+    expect(trait.moodValence).toBeGreaterThan(valence);
+    observeEvent(npc, createTestEvent('if.event.taken', 'player'), world, 1);
 
-    // Default rule: giving adds +10 disposition
-    expect(trait.getDispositionValue('player')).toBe(10);
+    expect(trait.feelings).toEqual({ player: { 'wary of': 'plain' } });
   });
-
-  it('should lower disposition toward event actor on a witnessed take', () => {
-    const { npc, trait } = createNpcWithCharacter();
-    const event = createTestEvent('if.event.taken', 'player');
-
-    observeEvent(npc, event, world, 1);
-
-    // Default rule: a witnessed take costs -5 disposition — keyed to the
-    // event type the taking action actually emits (rekeyed 2026-08-15;
-    // the old `if.action.taking` key matched nothing on the wire).
-    expect(trait.getDispositionValue('player')).toBe(-5);
-  });
-
   it('should raise threat and darken mood on a witnessed attack', () => {
     const { npc, trait } = createNpcWithCharacter();
     const before = { valence: trait.moodValence, arousal: trait.moodArousal };

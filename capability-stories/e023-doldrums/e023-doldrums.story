@@ -769,7 +769,7 @@ define trait confessor
     phrase isaksen-confesses when captain-will-answer
     phrase isaksen-no-proof when in-private and not captain-will-answer
     phrase isaksen-denies when not in-private
-    change mood to cold when not in-private
+    change its mood to cold when not in-private
     move the brass key to the player when captain-will-answer
     change the story to confessed when captain-will-answer
 
@@ -778,7 +778,7 @@ create Tolly aka boy, ship's boy
   pronouns he
   in the Waist
   mood nervous
-  feels likes the player
+  likes the player
   states: loose, held, safe
 
   A boy of twelve or so, sunburned to the colour of the camwood, who cannot keep still.
@@ -808,7 +808,7 @@ create Bosun Pratt aka bosun
   pronouns he
   in the Forecastle
   mood resigned
-  feels dislikes toward the player
+  dislikes the player
   knows the-whistling, witnessed, certain
 
   A wide man with a tarred pigtail, and a voice for being heard over gales that has had nothing to shout over for nine days.
@@ -819,7 +819,7 @@ create Bosun Pratt aka bosun
     phrase pratt-shrugged-off on resisted
 
   after hearing the whistling
-    change mood to angry
+    change Bosun Pratt's mood to angry
     phrase pratt-growls when Bosun Pratt is here
 
   on the player showing the tally book
@@ -970,8 +970,8 @@ create Captain Isaksen aka captain
   on every turn while Captain Isaksen is praying and the player is in the Captain's Cabin and Captain Isaksen is in the Captain's Cabin
     phrase isaksen-ready when the cabin door is knocked-upon
     phrase isaksen-caught when not the cabin door is knocked-upon
-    change mood to warm when the cabin door is knocked-upon
-    change mood to cold when not the cabin door is knocked-upon
+    change Captain Isaksen's mood to warm when the cabin door is knocked-upon
+    change Captain Isaksen's mood to cold when not the cabin door is knocked-upon
     change Captain Isaksen to standing
     change the cabin door to quiet
 
@@ -981,7 +981,7 @@ define topics for Captain Isaksen
     phrase isaksen-calm-cold when Captain Isaksen is cold
     phrase isaksen-calm-warm when not Captain Isaksen is cold
   about "praying", "prayer", "god":
-    change mood to cold
+    change Captain Isaksen's mood to cold
     phrase isaksen-not-praying
   about "the casks", "the water":
     phrase isaksen-water-cold when Captain Isaksen is cold

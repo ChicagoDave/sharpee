@@ -38,7 +38,7 @@ create the Witness aka witness, clerk
   temperament duty over fear
 
   on the player attacking
-    change mood to panicked
+    change the Witness's mood to panicked
 
   A thin clerk who saw everything and wishes he had not.
 

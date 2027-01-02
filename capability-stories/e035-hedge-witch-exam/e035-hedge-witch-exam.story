@@ -599,7 +599,7 @@ create Bram aka hedge, bush
   pronouns he
   in the Hollow Lane
   mood nervous
-  feels neutral Tansy
+  is neutral toward Tansy
   score courtesy worth 5
   knows the-winds-name, witnessed, certain
 
@@ -609,7 +609,7 @@ create Bram aka hedge, bush
     refuse bram-rustles
 
   on the player telling Bram about anything while Bram is not slighted
-    change feeling toward Tansy to trusts
+    make Bram trust Tansy
     phrase bram-gossip
 
 define phrases en-US
@@ -640,7 +640,7 @@ define greetings for Bram
   first time:
     phrase bram-first
     award courtesy
-    change feeling toward Tansy to likes
+    make Bram like Tansy
   on return:
     award courtesy
     phrase bram-again
@@ -656,7 +656,7 @@ define topics for Bram
 
 define conversation the-winds-tale for Bram
   about "the wind", "the nag", "the tor"
-  beat, when Bram feels trusts Tansy:
+  beat, when Bram trusts Tansy:
     phrase bram-tale-one
   beat:
     phrase bram-tale-two

@@ -66,7 +66,7 @@ describe('probeDistModules — the dist gate', () => {
     // The 2026-08-14 world-model dist: everything before ADR-318, nothing after.
     const vocab = 'packages/world-model/dist/traits/character-model/character-vocabulary.js';
     writeModule(root, vocab, [
-      'PERSONALITY_TRAITS', 'INTENSITY_WORDS', 'MOODS', 'MOOD_MODIFIERS', 'DISPOSITION_WORDS',
+      'PERSONALITY_TRAITS', 'INTENSITY_WORDS', 'MOODS', 'MOOD_MODIFIERS', 'FEELING_WORDS', 'FEELING_STRENGTHS',
       'THREAT_LEVELS', 'CONFIDENCE_WORDS', 'FACT_SOURCES', 'RESISTANCE_MODES', 'COGNITIVE_DIMENSIONS',
     ]);
     const reason = probeDistModules(root);

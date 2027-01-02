@@ -963,7 +963,7 @@ create Pauline aka chair, chairwoman
   mood calm
   never lies
   temperament duty over fear
-  feels dislikes toward Gwyn
+  dislikes Gwyn
   states: brisk, impressed
 
   Pauline Croft, in the chair for nineteen years. She has a clipboard, and
@@ -1084,8 +1084,8 @@ create Gwyn
   pronouns he
   in the Bus Shelter
   mood sad
-  feels wary of Pauline
-  feels trusts toward Reverend Oduya
+  is wary of Pauline
+  trusts Reverend Oduya
   states, reversible: glum, hurt, cheered, owned-up, coming, proud
 
   Thirty-one years a member. He has a flat cap, a good coat, and the face of
@@ -1158,7 +1158,7 @@ create Reverend Oduya aka vicar, rev, oduya
   mood anxious
   temperament duty over fear
   never betrays a confidence
-  feels likes Gwyn
+  likes Gwyn
   knows the-confession, told, certain
   burdened by the-confession
   states: troubled, trusting, unburdened

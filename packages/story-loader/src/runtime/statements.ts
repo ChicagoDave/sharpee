@@ -23,7 +23,7 @@ import { killPlayer } from '@sharpee/stdlib';
 import { directionOfWord } from '../direction-words.js';
 import { type CharacterModelTrait, type ConfidenceWord, type FactSource, type IFEntity, isAboardVehicle, MemoryBehavior, sendVehicle, setExpanseVisibility, setExpanseWind, setSails, startVehicle, stopVehicle, TraitType, VEHICLE_EVENT_TYPES, VEHICLE_REPORT_MESSAGES, VehicleTrait, WearableBehavior, type WearableTrait, WorldModel } from '@sharpee/world-model';
 import { wireMemoryOfPlayer } from '../build/memory.js';
-import { DecisionLedger } from '../decisions.js';
+import { DecisionLedger, type CharacterTransition } from '../decisions.js';
 import { LoadError } from '../errors.js';
 import { EVENT_TRIGGERS } from '../event-contract.js';
 import { translateEventId } from '../event-id-map.js';
@@ -51,13 +51,19 @@ export class StatementsSection {
    * world (ADR-327 D10).
    *
    * @param world the world every entity has already been built into
+   * @param onSettled called once, when the block has said who the player is:
+   *   the character models are built then, so the rest of the block can ask
+   *   about a mood, a feeling or what somebody knows
    * @returns the events the block's effects produced — ordinarily none, since
    *   the block takes effect statements only (`analysis.start-block-narration`)
    */
-  runStartBlock(world: WorldModel): ISemanticEvent[] {
+  runStartBlock(world: WorldModel, onSettled: () => void = () => undefined): ISemanticEvent[] {
     this.core.assertBetweenTurns('runStartBlock');
     const block = this.core.ir.startBlock;
-    if (!block) return [];
+    if (!block) {
+      onSettled();
+      return [];
+    }
     this.core.inStartBlock = true;
     try {
       // A story-owned context: no owner entity, so `it` is unbound — the same
@@ -68,10 +74,38 @@ export class StatementsSection {
       const settled = block.body.map(saysWhoThePlayerIs).lastIndexOf(true) + 1;
       const events = this.execStatements(block.body.slice(0, settled), { world });
       if (world.hasPlayerCharacter) wireMemoryOfPlayer(this.core.ir, world);
+      onSettled();
       return [...events, ...this.execStatements(block.body.slice(settled), { world })];
     } finally {
       this.core.inStartBlock = false;
     }
+  }
+
+  /**
+   * Make one mood or feeling change, or hold it when the start block writes it
+   * before anyone has a character model. What the start block changes is how
+   * people are when the story begins, so it is no change to report.
+   */
+  private transitionNow(
+    stmt: Extract<IRStatement, { kind: 'change-mood' } | { kind: 'make-feeling' }>,
+    ctx: ExecContext,
+    ledger: DecisionLedger,
+  ): CharacterTransition[] {
+    if (!this.core.inStartBlock) return ledger.resolve(stmt, 'transition', () => this.core.phrases.execCharacterTransition(stmt, ctx));
+    if (this.core.charactersBuilt) this.core.phrases.execCharacterTransition(stmt, ctx);
+    else this.core.heldTransitions.push(() => void this.core.phrases.execCharacterTransition(stmt, ctx));
+    return [];
+  }
+
+  /**
+   * Make the mood and feeling changes the start block held, in the order it
+   * wrote them. Called once the character models are built.
+   *
+   * @throws LoadError as `execCharacterTransition` does
+   */
+  applyHeldTransitions(): void {
+    this.core.charactersBuilt = true;
+    for (const change of this.core.heldTransitions.splice(0)) change();
   }
 
   /**
@@ -461,26 +495,23 @@ export class StatementsSection {
           // phase); nothing to do in execute/report passes.
           break;
         case 'change-mood':
-        case 'change-feeling': {
-          // ADR-310 D3 transitions: the clause owner's character model
-          // mutates in the mutations pass; the from→to record replays to
-          // the reports pass, which emits the author-channel transition
-          // row (D11) — never player prose (D12).
-          if (!holds) break;
-          const record = ledger.resolve(stmt, 'transition', () => this.core.phrases.execCharacterTransition(stmt, ctx));
-          if (phase !== 'mutations' && record && record.from !== record.to) {
-            events.push({
-              id: `chord-${record.type}-${this.core.eventSeq++}`,
-              type: record.type,
-              timestamp: Date.now(),
-              entities: { actor: record.actor },
-              data: {
-                from: record.from,
-                to: record.to,
-                ...(record.target !== undefined ? { target: record.target } : {}),
-              },
-            });
-          }
+        case 'make-feeling': {
+          // The person's character model changes once, in the mutations pass.
+          // What changed is an author-channel row for each change (ADR-310
+          // D11), never player prose (D12), and the reports pass emits it. An
+          // `each` body remembers nothing between the passes, so its rows wait
+          // in the act buffer, as a memory's do.
+          const changes = phase === 'reports' ? ledger.remembered(stmt, 'transition') ?? []
+            : holds ? this.transitionNow(stmt, ctx, ledger) : [];
+          const rows = changes.map((change): ISemanticEvent => ({
+            id: `chord-${change.type}-${this.core.eventSeq++}`,
+            type: change.type,
+            timestamp: Date.now(),
+            entities: { actor: change.actor },
+            data: { ...change.data },
+          }));
+          if (phase !== 'mutations') events.push(...rows);
+          else if (ledger.isLive) this.core.pendingActEvents.push(...rows);
           break;
         }
         case 'select-on': {

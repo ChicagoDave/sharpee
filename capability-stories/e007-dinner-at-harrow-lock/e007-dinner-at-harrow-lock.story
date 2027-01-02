@@ -177,7 +177,7 @@ create Hester Vane aka hester, mrs vane, widow
   raised her voice.
 
   on the player showing the wedding photograph
-    change mood to grieving
+    change Hester Vane's mood to grieving
     change the wedding photograph to shared
     phrase hester-grieves
 
@@ -331,8 +331,8 @@ create Captain Rook aka rook, captain
   pronouns he
   in the Kitchen
   mood calm
-  feels devoted to Hester Vane
-  feels dislikes toward Dr Amory
+  is devoted to Hester Vane
+  dislikes Dr Amory
 
   A coasting captain, retired, planted at the window with a cold pipe.
 
@@ -348,7 +348,7 @@ create Captain Rook aka rook, captain
     phrase rook-photo-alone when not Captain Rook has seen the yellow oilskin
     phrase rook-corrected when Captain Rook has seen the yellow oilskin
     change the yellow oilskin to disowned when Captain Rook has seen the yellow oilskin
-    change feeling toward the pilot to trusts when the yellow oilskin is disowned
+    make Captain Rook trust the pilot when the yellow oilskin is disowned
 
 define topics for Captain Rook
   about "the evening", "tonight", "dinner", "supper":
@@ -362,8 +362,8 @@ define topics for Captain Rook
   about "hester", "hester vane", "mrs vane", "the widow": phrase rook-hester
   about "edmund", "mr vane", "vane": phrase rook-edmund
   about "dr amory", "amory", "the doctor", "lyle amory":
-    phrase rook-doctor when not Captain Rook feels trusts toward the pilot
-    phrase rook-doctor-free when Captain Rook feels trusts toward the pilot
+    phrase rook-doctor when not Captain Rook trusts the pilot
+    phrase rook-doctor-free when Captain Rook trusts the pilot
 
 ## ---- Jory ----
 

@@ -113,7 +113,7 @@ define trait sovereign
 
   on the player ordering while the queen is not coming
     change the queen to offended
-    change mood to angry
+    change its mood to angry
     phrase queen-affronted
 
   on the player inviting while the queen is coming
@@ -817,7 +817,7 @@ create an oath aka rod, glass rod
     phrase oath-taken-up
 
   after the player giving the oath to the queen
-    phrase ninian-own-words when Ninian feels trusts toward the player
+    phrase ninian-own-words when Ninian trusts the player
     win oath-spoken
 
   on the player throwing
@@ -892,8 +892,8 @@ create the queen aka her majesty, majesty
   mood sad
   temperament duty over fear
   states, reversible: withdrawn, warmed, offended, coming
-  feels likes Ninian
-  feels wary of Lord Vesper
+  likes Ninian
+  is wary of Lord Vesper
 
   About sixty, very upright, with ink on her fingers. Her mouth opens, and
   closes, and she looks away.
@@ -917,7 +917,7 @@ create the queen aka her majesty, majesty
 
   after the player giving the wooden top
     change the queen to warmed
-    change mood to content
+    change the queen's mood to content
     play sound court-breath
 
   phrase present:
@@ -1013,38 +1013,39 @@ create Ninian aka page, boy
   pronouns he
   in the Petitioners' Hall
   mood nervous
-  feels devoted to the queen
-  feels dislikes toward Lord Vesper
+  is devoted to the queen
+  dislikes Lord Vesper
   knows the-theft, witnessed, certain
-  feels wary of the player
+  is wary of the player
 
   A page of eleven or twelve in a coat with too many buttons. He listens
   before he speaks, as if choosing from a shelf.
 
   goal follow-her, medium
-    active when the queen is coming and Ninian feels trusts toward the player
+    active when the queen is coming and Ninian trusts the player
     move to the Moth Gallery
 
   on the player giving the honey cake
     phrase ninian-eats
 
   after the player giving the honey cake
-    change feeling toward the player to trusts
-    change mood to content
+    make Ninian trust the player
+    make Ninian stop being wary of the player
+    change Ninian's mood to content
 
   on the player talking
-    phrase ninian-greets-warily when not Ninian feels trusts toward the player
-    phrase ninian-greets-warmly when Ninian feels trusts toward the player
+    phrase ninian-greets-warily when not Ninian trusts the player
+    phrase ninian-greets-warmly when Ninian trusts the player
 
   default responses
     no answer:
       phrase ninian-shrugs
 
 define manner for Ninian
-  when not Ninian feels trusts toward the player:
+  when not Ninian trusts the player:
     beat "He says it to his buttons."
     beat "He glances at the ceiling first."
-  when Ninian feels trusts toward the player:
+  when Ninian trusts the player:
     beat "He licks honey off his thumb."
     beat "He does the voice, too, and does it well."
 
@@ -1052,18 +1053,18 @@ define topics for Ninian
   about "queen":
     phrase ninian-on-queen
   about "vesper", "lord vesper", "promises", "words", "thief":
-    phrase ninian-holds-back when not Ninian feels trusts toward the player
-    phrase ninian-on-vesper when Ninian feels trusts toward the player
+    phrase ninian-holds-back when not Ninian trusts the player
+    phrase ninian-on-vesper when Ninian trusts the player
   about "door", "listening door", "sentence":
     phrase ninian-on-door
   about "echoes", "echo", "voices", "palace":
     phrase ninian-on-echoes
   about "secret", "secrets", "price":
-    phrase ninian-holds-back when not Ninian feels trusts toward the player
-    phrase ninian-on-secrets when Ninian feels trusts toward the player
+    phrase ninian-holds-back when not Ninian trusts the player
+    phrase ninian-on-secrets when Ninian trusts the player
   about "nursery", "top", "child", "childhood":
-    phrase ninian-holds-back when not Ninian feels trusts toward the player
-    phrase ninian-on-nursery when Ninian feels trusts toward the player
+    phrase ninian-holds-back when not Ninian trusts the player
+    phrase ninian-on-nursery when Ninian trusts the player
   about "ice", "cellar", "glass", "beads", "shutter":
     phrase ninian-on-ice
   about "himself", "ninian", "his voice":

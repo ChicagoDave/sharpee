@@ -877,7 +877,7 @@ create Colm
   pronouns he
   in the Plumb Line
   mood nervous
-  feels devoted to Elin
+  is devoted to Elin
   knows the-lost-piece, witnessed, certain
   burdened by the-lost-piece
   states: guarded, owned-up, relieved

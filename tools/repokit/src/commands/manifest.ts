@@ -21,7 +21,7 @@
  *
  * Second module (ADR-310 Phase 3): `packages/chord/src/character-manifest.ts`
  * — the descriptive character vocabulary (personality, intensities, moods,
- * dispositions, threats, confidences, fact sources, resistance modes,
+ * feelings and their strengths, threats, confidences, fact sources, resistance modes,
  * cognitive dimensions) from world-model's built
  * `character-vocabulary.js`, plus the profile presets from character's built
  * `cognitive-presets.js`. Same generate-and-gate lifecycle as the stdlib
@@ -322,7 +322,8 @@ export function generateCharacterManifestModule(root: string): { source: string;
     INTENSITY_WORDS: readonly string[];
     MOODS: readonly string[];
     MOOD_MODIFIERS: readonly string[];
-    DISPOSITION_WORDS: readonly string[];
+    FEELING_WORDS: readonly string[];
+    FEELING_STRENGTHS: readonly string[];
     THREAT_LEVELS: readonly string[];
     CONFIDENCE_WORDS: readonly string[];
     FACT_SOURCES: readonly string[];
@@ -357,7 +358,8 @@ export function generateCharacterManifestModule(root: string): { source: string;
     ['intensities', 'Intensity modifiers a personality adjective may carry (`very honest`).', vocab.INTENSITY_WORDS],
     ['moods', 'Platform mood words (`mood nervous`, ADR-310 D3).', vocab.MOODS],
     ['moodModifiers', 'Custom-mood nudge words (`define mood … like <mood>, but <modifier>`, ADR-310 D5).', vocab.MOOD_MODIFIERS],
-    ['dispositions', 'Disposition words (`feels wary of …`, ADR-310 D3) — some are two words.', vocab.DISPOSITION_WORDS],
+    ['feelings', 'Feeling words (`dislikes the rower`, `is wary of Hale`, ADR-423 change 31) — some are two words.', vocab.FEELING_WORDS],
+    ['feelingStrengths', 'Feeling strengths, weakest first; `plain` is a feeling written with none (ADR-423 change 31).', vocab.FEELING_STRENGTHS],
     ['threats', 'Threat words (runtime state; predicate vocabulary, never declared).', vocab.THREAT_LEVELS],
     ['confidences', 'Confidence words in ascending order (`knows`/`thinks` comma slot, ADR-310 D14).', vocab.CONFIDENCE_WORDS],
     ['factSources', 'Fact sources (`knows the murder, witnessed`, ADR-310 D3).', vocab.FACT_SOURCES],
@@ -448,7 +450,8 @@ export const DIST_MODULES: ReadonlyArray<[path: string, exports: readonly string
       'INTENSITY_WORDS',
       'MOODS',
       'MOOD_MODIFIERS',
-      'DISPOSITION_WORDS',
+      'FEELING_WORDS',
+      'FEELING_STRENGTHS',
       'THREAT_LEVELS',
       'CONFIDENCE_WORDS',
       'FACT_SOURCES',

@@ -31,7 +31,7 @@ const SOURCE =
   '  a person\n' +
   '  in the Parlor\n' +
   '  mood nervous\n' +
-  '  feels wary of the Duke\n' +
+  '  is wary of the Duke\n' +
   '  knows the secret, witnessed, confided\n' +
   '  thinks the killer is the Duke, suspects\n' +
   // The trailing player-in-Cellar wait never completes, so goal progress
@@ -86,8 +86,7 @@ describe('Phase 5 — character blocks through the real loader', () => {
     expect(trait).toBeDefined();
     expect(trait.getMood()).toBe('nervous');
     // feels target keyed by the DUKE's WORLD id, not the IR id `duke`
-    expect(trait.getDispositionWord(duke().id)).toBe('wary of');
-    expect(Object.keys(trait.dispositions)).toEqual([duke().id]);
+    expect(trait.feelings).toEqual({ [duke().id]: { 'wary of': 'plain' } });
     // knowledge and valued belief land as authored
     expect(trait.knowledge['secret']).toMatchObject({ source: 'witnessed', confided: true });
     expect(trait.factBeliefs['killer']).toMatchObject({ value: 'duke', confidence: 'suspects' });
@@ -179,7 +178,7 @@ describe('Phase 5 — character blocks through the real loader', () => {
       // And the restored trait evaluates predicates — the rehydrated
       // instance rebuilds its transient predicate registry.
       expect(restored.evaluate('not threatened')).toBe(true);
-      expect(Object.keys(restored.dispositions)).toEqual([duke().id]);
+      expect(restored.feelings).toEqual({ [duke().id]: { 'wary of': 'plain' } });
     });
   });
 });

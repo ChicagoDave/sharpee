@@ -373,7 +373,11 @@ const PINNED = {
   // it, a beat waits to be asked for, `told about` and `asked about`, a `while`
   // on an answer and a greeting, a person's `default responses`, and a clause
   // about every question. Breaking; the 4.5.0 pin re-recorded, as above.
-  ebnfSha256: '61ef1412bf9b3f26f3fc8cad787668e7fcac518d4d86ad94039bbdee7ac60be3',
+  // Re-pinned 2027-01-02 (ADR-423 changes 30 and 31): a mood is changed by
+  // naming whose it is, and a feeling is a sentence about the person, with a
+  // strength, several toward one target. Breaking; the 4.5.0 pin re-recorded,
+  // as above.
+  ebnfSha256: '36961518a1fd71abc938c3019c995335be2859c0fc035b5859cd58fce27e637f',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

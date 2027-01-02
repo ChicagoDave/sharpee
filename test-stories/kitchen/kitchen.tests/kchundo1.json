@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Bram has heard."
+        ]
+      },
+      "command": "touch tansy",
+      "id": "kchtrst3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "silver spoon.location = Alex"
+        ]
+      },
+      "command": "undo",
+      "id": "kchundo2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Wary of Tansy.",
+          "Likes Tansy."
+        ],
+        "notContains": [
+          "Trusts Tansy."
+        ]
+      },
+      "command": "examine slate",
+      "id": "kchslat5",
+      "type": "turn"
+    }
+  ],
+  "id": "kchundo1",
+  "ordinal": 2,
+  "parent": "kchmain1"
+}

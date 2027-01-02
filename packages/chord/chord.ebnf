@@ -1010,7 +1010,7 @@ create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet 
              | on-clause
              | timer-clause | move-clause | arrive-clause  (* ADR-325 D3e / D3h: event
                                                               clause heads on the owner *)
-             | mood-line | feels-line | knows-line | thinks-line
+             | mood-line | feeling-line | knows-line | thinks-line
                                                            (* ADR-310 character-model
                                                               lines: person blocks only
                                                               (analysis.character-line-
@@ -1068,22 +1068,33 @@ create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet 
 
 mood-line    = "mood" WORD NL ;                            (* D3: a platform mood or a
                                                               `define mood` name;
-                                                              `change mood to <word>`
-                                                              is the transition *)
-feels-line   = "feels" disposition [ "toward" ] name NL ;  (* D3: longest-matched
-                                                              against the manifest —
-                                                              `wary of` / `devoted to`
-                                                              are two words; a bare
-                                                              proper name after the
-                                                              disposition needs
-                                                              `toward` (parse.feels-
-                                                              target). Any entity may
-                                                              stand where the player
-                                                              does (D14) *)
-disposition  = WORD [ WORD ] ;                             (* despises | hates |
-                                                              dislikes | wary of |
-                                                              neutral | likes | trusts
-                                                              | devoted to *)
+                                                              `change <person>'s mood
+                                                              to <word>` changes it *)
+feeling-line = [ STRENGTH ] FEELING name NL
+             | "is" [ STRENGTH ] ATTITUDE name NL ;        (* ADR-423 change 31: what the
+                                                              person feels about a person,
+                                                              a thing, or an event
+                                                              somebody in the story knows
+                                                              of, by its `knows` name.
+                                                              Several toward one target
+                                                              may stand; the same one
+                                                              twice is analysis.feeling-
+                                                              duplicate. `feels` is
+                                                              parse.removed-feels *)
+FEELING      = "despises" | "hates" | "dislikes" | "likes" | "trusts" ;
+ATTITUDE     = "wary" "of" | "devoted" "to" | "neutral" "toward" ;
+                                                           (* neutral is no feeling at
+                                                              all: no strength, and not
+                                                              beside a feeling toward the
+                                                              same target (analysis.
+                                                              neutral-beside-feeling) *)
+STRENGTH     = "slightly" | "somewhat" | "very" | "strongly" | "extremely" ;
+                                                           (* weakest first, and none
+                                                              written stands between
+                                                              `somewhat` and `very`.
+                                                              `strongly` is `very` before
+                                                              a verb (parse.feeling-
+                                                              strength) *)
 knows-line   = "knows" name { "," WORD } NL ;              (* D3: a valueless topic,
                                                               then order-free one-word
                                                               slots — at most one
@@ -2375,13 +2386,6 @@ statement    = "refuse" phrase-key [ params ] NL            (* not in `after` bo
                                                               landing (ADR-325 D5), or
                                                               a tally's absolute value
                                                               (ADR-325 D4, clamped) *)
-             | "change" "mood" "to" WORD [ stmt-when ] NL  (* ADR-310 D3: the clause
-                                                              owner's mood; the word
-                                                              is analyzer-resolved *)
-             | "change" "feeling" "toward" name "to" disposition
-               [ stmt-when ] NL                            (* ADR-310 D3: the owner's
-                                                              disposition toward one
-                                                              entity *)
              | "change" "the" "player" "to" name [ stmt-when ] NL
                                                            (* ADR-327 D9/D10: the role moves
                                                               to a named `playable` person
@@ -2392,7 +2396,11 @@ statement    = "refuse" phrase-key [ params ] NL            (* not in `after` bo
                                                               block, a switch request on any
                                                               turn after that *)
              | "change" state-owner "to" WORD [ stmt-when ] NL  (* name may be `the story`
-                                                              or any entity *)
+                                                              or any entity. `<person>'s
+                                                              mood` takes a mood (ADR-423
+                                                              change 30); `change mood to`
+                                                              names nobody and is analysis.
+                                                              removed-change-mood *)
              | "move" name ( "to" place | "here" | "offstage" )
                [ stmt-when ] NL                            (* ADR-325 D1/D2: `here` is
                                                               the player's location;
@@ -2417,6 +2425,21 @@ statement    = "refuse" phrase-key [ params ] NL            (* not in `after` bo
                                                               `believes`). Narrates
                                                               nothing. analysis.know-
                                                               not-character *)
+             | "make" name [ STRENGTH ] ( FEELING-VERB | ATTITUDE ) name
+               [ stmt-when ] NL                            (* ADR-423 change 31: one
+                                                              feeling begins, or takes the
+                                                              strength written; the others
+                                                              stay. `neutral toward` ends
+                                                              them all. Narrates nothing.
+                                                              analysis.feeling-not-person,
+                                                              analysis.feeler-not-
+                                                              character. `change feeling`
+                                                              is analysis.removed-change-
+                                                              feeling *)
+             | "make" name "stop" ( FEELING-ENDING | "being" ATTITUDE ) name
+               [ stmt-when ] NL                            (* one feeling ends; neutral
+                                                              has none to stop (parse.
+                                                              stop-neutral) *)
              | "make" name ( "remember" | "forget" )
                ( "everything" | name ) [ stmt-when ] NL    (* ADR-418: gives a memory or
                                                               brings it back; or sets it
@@ -2830,9 +2853,13 @@ predicate    = ( "is" | "are" ) [ "not" ]                     (* `are` is for a 
              | "remembers" name                               (* ADR-418: the memory is held
                                                                   now *)
              | ( "has" | "holds" | "wears" ) name
-             | "feels" disposition [ "toward" ] name           (* ADR-310 D13: the subject's
-                                                                  disposition toward an
-                                                                  entity *)
+             | FEELING name                                   (* ADR-423 change 31: the subject
+                                                                  has the feeling, at any
+                                                                  strength; one written here is
+                                                                  parse.feeling-condition-
+                                                                  strength *)
+             | ( "is" | "are" ) [ "not" ] ATTITUDE name       (* the same; `neutral toward`
+                                                                  holds when they have none *)
              | "knows" name                                   (* ADR-310 D13: the subject
                                                                   holds the topic — a
                                                                   `knows` line, propagation,
@@ -2842,7 +2869,7 @@ predicate    = ( "is" | "are" ) [ "not" ]                     (* `are` is for a 
                                                                   is a TOPIC; per-pair
                                                                   discussed-ness *)
              | ( "does" | "do" ) "not"
-               ( "have" | "hold" | "wear" | "know" | "remember" ) name
+               ( "have" | "hold" | "wear" | "know" | "remember" | FEELING-VERB ) name
                                                               (* ADR-423 change 12: the same
                                                                  as `not` before the whole
                                                                  condition; `do` for a plural
@@ -2853,6 +2880,8 @@ predicate    = ( "is" | "are" ) [ "not" ]                     (* `are` is for a 
                                                                   own loudness, reaches
                                                                   them *)
              | compare-op NUMBER ;                            (* ADR-264 D3 symbolic form *)
+FEELING-VERB = "despise" | "hate" | "dislike" | "like" | "trust" ;
+FEELING-ENDING = "despising" | "hating" | "disliking" | "liking" | "trusting" ;
 recency-word = "fresh" | "recent" | "stale" ;                 (* frozen 2026-08-17 *)
 word-compare = "at" "least" | "more" "than" | "at" "most" | "less" "than" ;
 compare-op   = ">=" | ">" | "<=" | "<" ;                      (* ADR-264: lexed as one token *)
@@ -2880,6 +2909,6 @@ ARTICLE      = "the" | "a" | "an" | "some" ;               (* on a `create` line
                                                               is a warning, analysis.
                                                               person-created-with-the *)
 
-(* Noun phrases stop at: is are has holds wears does do can cannot feels knows remembers was and or then to while with.
+(* Noun phrases stop at: is are has holds wears does do can cannot despises hates dislikes likes trusts knows remembers was and or then to while with.
    State adjectives (open, closed, locked, unlocked, on, off, worn, lit) are
    the plain `is <value>` predicate — a closed analyzer catalog, not syntax. *)

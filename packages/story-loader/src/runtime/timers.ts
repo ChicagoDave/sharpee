@@ -47,16 +47,18 @@ export class TimersSection {
    * statement (ADR-329 D4) or a `move` statement — an authorial move of the
    * player describes the destination through the same queue (GH #331).
    * Which entity a `move` moves is a runtime fact, so any `move` counts.
-   * A memory statement's event (ADR-418) waits in the same queue.
+   * A memory statement's event (ADR-418) waits in the same queue, and so does
+   * that of a mood or a feeling changed inside `each` (ADR-423 change 31).
    */
   hasDeferredNarration(): boolean {
     return this.hasActingStatements()
       || this.irCarries((rec) => rec.kind === 'move' && 'entity' in rec && 'place' in rec)
-      || this.irCarries((rec) => (rec.kind === 'remember' || rec.kind === 'forget' || rec.kind === 'set-remembering') && 'person' in rec);
+      || this.irCarries((rec) => (rec.kind === 'remember' || rec.kind === 'forget' || rec.kind === 'set-remembering') && 'person' in rec)
+      || this.irCarries((rec) => rec.kind === 'each' && this.irCarries((inner) => inner.kind === 'change-mood' || inner.kind === 'make-feeling', rec.body));
   }
 
-  /** Walk the IR for any object node the predicate accepts. */
-  private irCarries(predicate: (rec: Record<string, unknown>) => boolean): boolean {
+  /** Walk the IR, or one part of it, for any object node the predicate accepts. */
+  private irCarries(predicate: (rec: Record<string, unknown>) => boolean, from: unknown = this.core.ir): boolean {
     const visit = (node: unknown): boolean => {
       if (Array.isArray(node)) return node.some(visit);
       if (node && typeof node === 'object') {
@@ -66,7 +68,7 @@ export class TimersSection {
       }
       return false;
     };
-    return visit(this.core.ir);
+    return visit(from);
   }
 
   /**

@@ -715,7 +715,7 @@ create Rebecca
   pronouns she
   in the Schoolroom
   mood calm
-  feels likes the player
+  likes the player
   knows the-big-snow, told, certain
 
   default responses
@@ -737,7 +737,7 @@ define conversation the-snow-of-ninety-nine for Rebecca, passive
   on resuming:
     phrase rebecca-takes-up
   conclusion:
-    change feeling toward the player to devoted to
+    make Rebecca devoted to the player
     phrase rebecca-ends
 
 define greetings for Rebecca
@@ -748,8 +748,8 @@ define greetings for Rebecca
 
 define topics for Rebecca
   about "benuel", "kitten", "hamper", "dinner hamper":
-    phrase rebecca-tells when Rebecca feels devoted to the player
-    phrase rebecca-holds-back when not Rebecca feels devoted to the player
+    phrase rebecca-tells when Rebecca is devoted to the player
+    phrase rebecca-holds-back when not Rebecca is devoted to the player
 
 create Amos
   a person, scholar, night-vision, barn-eyed

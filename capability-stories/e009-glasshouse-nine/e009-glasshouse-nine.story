@@ -848,7 +848,7 @@ create Dr Imre Sato aka sato, imre, dr sato
   pronouns he
   in the Guest Cottage
   mood calm
-  feels dislikes toward Lionel
+  dislikes Lionel
   knows the-light-in-nine, witnessed, certain
   states: guarded, thawed
 

@@ -1,6 +1,6 @@
 /**
  * character-lines.ts — the character model a person declares in words:
- * `mood`, `feels`, `knows`, `thinks`, `spreads`, `goal`, `influence`, and
+ * `mood`, feelings, `knows`, `thinks`, `spreads`, `goal`, `influence`, and
  * `resists`.
  *
  * Words resolve against the character manifest's closed vocabularies;
@@ -14,13 +14,15 @@
  * Owner context: @sharpee/chord analyzer (language frontend; browser-safe).
  *
  * References:
- * - ADR-310 D3/D14 — `mood`, `feels`, `knows`, `thinks`; the one-level-of-belief rule.
+ * - ADR-310 D3/D14 — `mood`, `knows`, `thinks`; the one-level-of-belief rule.
+ * - ADR-423 change 31 — feelings: several toward one target, each with a strength.
  * - ADR-310 D8 — goal blocks; D9 — influence blocks and `resists`; D10 — `spreads`.
  * - ADR-421 D4 — a `say` step's list of phrases, chosen when the line is said.
  * - ADR-329 D10 — the `perform` goal step lowers through the acting grammar.
  */
 import { CHARACTER_MANIFEST } from '../../character-manifest.js';
-import type { IRGoalStep, IRResistsEntry, IRSayEntry, IRSpreads } from '../../ir.js';
+import { irStrength, NEUTRAL, writtenFeeling } from '../../feelings.js';
+import type { IRFeelsEntry, IRGoalStep, IRResistsEntry, IRSayEntry, IRSpreads } from '../../ir.js';
 import { factIdOf } from '../declared.js';
 import { normalizeTopic } from '../topic.js';
 import type { EntityLineBuilder } from './context.js';
@@ -49,25 +51,34 @@ export const characterLinesBuilder: EntityLineBuilder = {
       }
     }
     for (const f of decl.feels) {
-      if (!CHARACTER_MANIFEST.dispositions.includes(f.disposition)) {
+      const topic = context.eventNamed(f.target);
+      const id = topic === null ? context.resolveEntityId(f.target) : null;
+      if (topic === null && id === null) continue; // resolveEntityId already reported
+      const target: IRFeelsEntry['target'] = topic !== null ? { kind: 'event', topic } : { kind: 'entity', id: id! };
+      // With one person who can be the player, their name and `the player` are one target.
+      const playable = context.playableIds();
+      const same = (one: IRFeelsEntry['target']): string =>
+        one.kind === 'event' ? `event:${one.topic}` : one.id === 'player' && playable.length === 1 ? playable[0] : one.id;
+      const others = feels.filter((e) => same(e.target) === same(target));
+      const name = f.target.words.join(' ');
+      if (others.some((e) => e.feeling === f.feeling)) {
+        context.diagnostics.error('analysis.feeling-duplicate', `This block already says \`${writtenFeeling(f.feeling, name)}\`.`, f.span);
+        continue;
+      }
+      if (others.some((e) => (e.feeling === NEUTRAL) !== (f.feeling === NEUTRAL))) {
         context.diagnostics.error(
-          'analysis.unknown-disposition-word',
-          `\`${f.disposition}\` is not a disposition word — the vocabulary: ${CHARACTER_MANIFEST.dispositions.join(', ')}.`,
+          'analysis.neutral-beside-feeling',
+          `Neutral is no feeling at all, and this block has a feeling toward \`${name}\` too. Take one of the lines out.`,
           f.span,
         );
         continue;
       }
-      const target = context.resolveEntityId(f.target);
-      if (target === null) continue; // resolveEntityId already reported
-      if (feels.some((e) => e.target === target)) {
-        context.diagnostics.error(
-          'analysis.feels-duplicate',
-          `This block already declares a feeling toward \`${f.target.words.join(' ')}\`.`,
-          f.span,
-        );
-        continue;
-      }
-      feels.push({ disposition: f.disposition, target, span: f.span });
+      feels.push({
+        feeling: f.feeling,
+        ...irStrength(f.strength),
+        target,
+        span: f.span,
+      });
     }
     for (const k of decl.knows) {
       if (context.checkTheoryOfMind(k.topic, 'knows')) continue;

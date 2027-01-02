@@ -910,7 +910,33 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
       'analysis.know-not-character',
       named === undefined
         ? '`make … know` names who learns — a character declared in this story, or `the player`.'
-        : `\`${named}\` cannot know a topic: only a person with a character line (\`mood\`, \`knows\`, \`feels\`, a goal) keeps knowledge. Add one to that block, e.g. \`mood calm\`.`,
+        : `\`${named}\` cannot know a topic: only a person with a character line (\`mood\`, \`knows\`, a feeling, a goal) keeps knowledge. Add one to that block, e.g. \`mood calm\`.`,
+      stmt.span,
+    );
+  }
+
+  // ADR-423 changes 30 and 31: a mood and a feeling live there too. `it`, a
+  // slot and the match are people known only in play, where the loader asks.
+  const feelers = (from: object) => [...collectStatements(from, 'change-mood'), ...collectStatements(from, 'make-feeling')];
+  for (const trait of ir.traits) {
+    const own = feelers(trait).find((stmt) => stmt.person.kind === 'it');
+    const carrier = own && ir.entities.find((e) => e.character === undefined && e.traits.some((one) => one.name === trait.name));
+    if (!carrier) continue;
+    diagnostics.error(
+      'analysis.feeler-not-character',
+      `\`${trait.name}\` changes a mood or a feeling of whoever carries it, and \`${carrier.name}\` carries it with no line about an inner life. ${personIds.has(carrier.id) ? 'Add one to that block, e.g. `mood calm`.' : 'Only a person has one.'}`,
+      own.span,
+    );
+  }
+  for (const stmt of feelers(ir)) {
+    const who = stmt.person;
+    const people = who.kind === 'player' ? ir.entities.filter((e) => e.isPlayable)
+      : who.kind === 'entity' ? ir.entities.filter((e) => e.id === who.id && personIds.has(e.id)) : [];
+    const named = people.find((e) => e.character === undefined)?.name;
+    if (named === undefined) continue;
+    diagnostics.error(
+      'analysis.feeler-not-character',
+      `\`${named}\` has no line about their inner life, so there is no mood or feeling to change. Add one to that block, e.g. \`mood calm\`.`,
       stmt.span,
     );
   }

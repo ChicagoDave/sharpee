@@ -249,7 +249,7 @@ create the recorder aka ibis, scribe, clerk
   states: explaining, explained
   never lies
   answers honestly
-  feels neutral Ankhu
+  is neutral toward Ankhu
   knows the-open-wrongs, witnessed, certain
 
   A tall person in a plain kilt, with the head of an ibis, sitting cross-legged with a sheet on one knee. The pen does not stop.
@@ -275,7 +275,7 @@ define conversation court-rules for the recorder, passive
     phrase rules-three
     change the recorder to explained
 
-define phrasebook stiff-recorder while the recorder feels dislikes toward Ankhu
+define phrasebook stiff-recorder while the recorder dislikes Ankhu
   recorder-writes:
     The recorder writes it down. They do not look up. "Also noted," they say.
   recorder-heart:
@@ -291,7 +291,7 @@ define topics for the recorder
   about "wrongs", "heart", "my heart", "roll":
     phrase recorder-heart
   about "changing the record", "lying", "changing roll", "a lie", "mercy":
-    change feeling toward Ankhu to dislikes
+    make the recorder dislike Ankhu
     phrase recorder-will-not
 
 create the Recorder's Alcove

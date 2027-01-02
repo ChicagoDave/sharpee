@@ -27,7 +27,7 @@ export interface RoomOccupant {
   /** Entity ID. */
   id: string;
 
-  /** The NPC's CharacterModelTrait (for disposition checks). */
+  /** The NPC's CharacterModelTrait (for what they feel). */
   trait: CharacterModelTrait;
 
   /** The NPC's propagation profile, if any. */
@@ -141,12 +141,9 @@ function findEligibleListeners(ctx: PropagationContext): RoomOccupant[] {
         return true;
 
       case 'trusted':
-        // Speaker has positive disposition toward listener
-        return speaker.trait.getDispositionValue(listener.id) > 0;
+        return speaker.trait.hasFeeling(listener.id, 'trusts');
 
       case 'allied':
-        // Both share a loyalty — check if any disposition targets overlap
-        // with positive values on both sides
         return hasSharedAlliance(speaker.trait, listener.trait);
 
       default:
@@ -155,20 +152,17 @@ function findEligibleListeners(ctx: PropagationContext): RoomOccupant[] {
   });
 }
 
-/**
- * Check if two NPCs share a loyalty (both have positive disposition
- * toward at least one common entity).
- */
+/** Whether one person is loyal to a target: trusts it or is devoted to it, at any strength. */
+function isLoyalTo(trait: CharacterModelTrait, target: string): boolean {
+  return trait.hasFeeling(target, 'trusts') || trait.hasFeeling(target, 'devoted to');
+}
+
+/** Check if two NPCs share a loyalty: both are loyal to at least one common target. */
 function hasSharedAlliance(
   traitA: CharacterModelTrait,
   traitB: CharacterModelTrait,
 ): boolean {
-  for (const [entityId, valueA] of Object.entries(traitA.dispositions)) {
-    if (valueA > 50 && (traitB.dispositions[entityId] ?? 0) > 50) {
-      return true;
-    }
-  }
-  return false;
+  return Object.keys(traitA.feelings).some((target) => isLoyalTo(traitA, target) && isLoyalTo(traitB, target));
 }
 
 // ---------------------------------------------------------------------------
@@ -259,7 +253,7 @@ function checkAudienceForListener(
 ): boolean {
   switch (audience) {
     case 'anyone': return true;
-    case 'trusted': return speakerTrait.getDispositionValue(listener.id) > 0;
+    case 'trusted': return speakerTrait.hasFeeling(listener.id, 'trusts');
     case 'allied': return hasSharedAlliance(speakerTrait, listener.trait);
   }
 }

@@ -42,7 +42,7 @@ describe('evaluateConstraints', () => {
     });
 
     const candidates: ResponseCandidate[] = [
-      // First: requires trusts player — will fail (default disposition is neutral)
+      // First: requires trusts player — will fail (they have no feeling toward the player)
       candidate('tell', 'murder-truth', ['trusts player', 'not threatened']),
       // Second: requires threatened and cowardly — threatened yes, cowardly no
       candidate('confess', 'murder-breaks-down', ['threatened', 'cowardly']),

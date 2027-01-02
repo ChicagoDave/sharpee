@@ -6536,7 +6536,7 @@ export declare class StoryInfoTrait implements ITrait {
 /**
  * Character model trait (ADR-141, ADR-310, ADR-318)
  *
- * Rich internal state for NPCs: personality, disposition, mood, threat,
+ * Rich internal state for NPCs: personality, feelings, mood, threat,
  * cognitive profile, knowledge, valued beliefs, goals, and the normative
  * layer (temperaments, principles, obligations, honor, conscience pressure,
  * the lie ledger). Opt-in — only NPCs that need behavioral depth carry this
@@ -6560,7 +6560,7 @@ export declare class StoryInfoTrait implements ITrait {
  * Owner context: world-model / character-model trait
  */
 import { ITrait } from '../trait.js';
-import { PersonalityTrait, PersonalityExpr, DispositionWord, Mood, ThreatLevel, CognitiveProfile, ConfidenceWord, Fact, FactSource, ValuedBelief, ResistanceMode, Goal, GoalRuntimeState, PendingLine, PendingLineSource, InfluenceInForce, TemperamentBinding, PrincipleDecl, ObligationDecl, HonorDecl, PressureState, PressureBand, LedgerEntry, LucidityConfig, PerceptionFilterConfig, PerceivedEvent } from './character-vocabulary.js';
+import { PersonalityTrait, PersonalityExpr, FeelingWord, FeelingStrength, FeelingsTowardOne, FeelingChange, Mood, ThreatLevel, CognitiveProfile, ConfidenceWord, Fact, FactSource, ValuedBelief, ResistanceMode, Goal, GoalRuntimeState, PendingLine, PendingLineSource, InfluenceInForce, TemperamentBinding, PrincipleDecl, ObligationDecl, HonorDecl, PressureState, PressureBand, LedgerEntry, LucidityConfig, PerceptionFilterConfig, PerceivedEvent } from './character-vocabulary.js';
 import { ConversationMemory, ConversationThreadState } from './conversation-scene.js';
 /**
  * Current serialized shape version (ADR-310 D17 format discipline).
@@ -6570,16 +6570,17 @@ import { ConversationMemory, ConversationThreadState } from './conversation-scen
  * v3 (ADR-320 D14, Phase 10.2): `conversationThreads` added — the same
  * discipline: pre-v3 data (field absent) reads as an empty record, every
  * reader tolerates the absence, no migration pass.
+ * v4 (ADR-423 change 31): `feelings` in place of one number for each target.
  */
-export declare const CHARACTER_MODEL_SCHEMA_VERSION = 3;
+export declare const CHARACTER_MODEL_SCHEMA_VERSION = 4;
 /** Serializable data for constructing a CharacterModelTrait. */
 export interface ICharacterModelData {
     /** Serialized shape version. Absent means pre-versioning data (treated as current). */
     schemaVersion?: number;
     /** Personality traits with intensity values (0-1). */
     personality?: Record<PersonalityTrait, number>;
-    /** Disposition toward specific entities (numeric, -100 to 100). */
-    dispositions?: Record<string, number>;
+    /** Feelings: target -> each feeling held and its strength (ADR-423 change 31). */
+    feelings?: Record<string, FeelingsTowardOne>;
     /** Current mood (valence-arousal stored internally). */
     mood?: Mood;
     moodValence?: number;
@@ -6686,7 +6687,7 @@ export declare class CharacterModelTrait implements ITrait {
     readonly type: 'characterModel';
     schemaVersion: number;
     personality: Record<string, number>;
-    dispositions: Record<string, number>;
+    feelings: Record<string, FeelingsTowardOne>;
     moodValence: number;
     moodArousal: number;
     threatValue: number;
@@ -6729,34 +6730,48 @@ export declare class CharacterModelTrait implements ITrait {
      */
     getPersonality(trait: PersonalityTrait): number;
     /**
-     * Set disposition toward an entity using a word.
+     * Give this person one feeling toward a target, or set its strength when
+     * they have it already. Their other feelings toward the target stay.
      *
-     * @param entityId - The entity this disposition is directed at
-     * @param word - A disposition word like 'trusts' or 'wary of'
+     * @param target - An entity id, or `eventFeelingTarget(topic)` for an event
+     * @param feeling - A feeling word like 'trusts' or 'wary of'
+     * @param strength - How strong it is; `plain` when none is given
+     * @returns What changed, or null when they had it at that strength
      */
-    setDisposition(entityId: string, word: DispositionWord): void;
+    feel(target: string, feeling: FeelingWord, strength?: FeelingStrength): FeelingChange | null;
     /**
-     * Adjust disposition toward an entity by a numeric delta.
-     * Clamps to -100..100.
+     * End one feeling toward a target. The others stay.
      *
-     * @param entityId - The entity to adjust disposition for
-     * @param delta - Amount to add (positive = warmer, negative = colder)
+     * @param target - The feeling's target, as `feel` takes it
+     * @param feeling - The feeling to end
+     * @returns What changed, or null when they did not have it
      */
-    adjustDisposition(entityId: string, delta: number): void;
+    stopFeeling(target: string, feeling: FeelingWord): FeelingChange | null;
     /**
-     * Get the numeric disposition value toward an entity.
+     * End every feeling toward a target, which leaves this person neutral.
      *
-     * @param entityId - The entity to query
-     * @returns Numeric disposition (-100 to 100), defaults to 0 (neutral)
+     * @param target - The feelings' target, as `feel` takes it
+     * @returns One change for each feeling that ended
      */
-    getDispositionValue(entityId: string): number;
+    stopAllFeelings(target: string): FeelingChange[];
     /**
-     * Get the disposition word toward an entity.
+     * Whether this person has a feeling toward a target, at any strength.
      *
-     * @param entityId - The entity to query
-     * @returns The disposition word
+     * @param target - The feeling's target, as `feel` takes it
+     * @param feeling - The feeling asked about
+     * @returns True when they have it
      */
-    getDispositionWord(entityId: string): DispositionWord;
+    hasFeeling(target: string, feeling: FeelingWord): boolean;
+    /**
+     * Every feeling this person has toward a target, with its strength.
+     *
+     * @param target - The feelings' target, as `feel` takes it
+     * @returns The feelings, or an empty list when they are neutral
+     */
+    feelingsToward(target: string): {
+        feeling: FeelingWord;
+        strength: FeelingStrength;
+    }[];
     /**
      * Set mood by word. Translates to internal valence-arousal axes.
      *
@@ -7122,33 +7137,36 @@ export declare const INTENSITY_VALUES: Record<Intensity | 'bare', number>;
  */
 export declare function parsePersonalityExpr(expr: PersonalityExpr): [PersonalityTrait, number];
 /**
- * Disposition words — how the NPC feels about a specific entity.
- * Directed and persistent. Distinct from mood (transient, undirected)
- * and threat (situational).
+ * Feeling words: what a person feels about one person, thing or event.
+ * Directed and lasting, unlike mood (which has no target) and threat (which
+ * belongs to a situation). A person may hold several toward one target.
  */
-export type DispositionWord = 'despises' | 'hates' | 'dislikes' | 'wary of' | 'neutral' | 'likes' | 'trusts' | 'devoted to';
-/** All disposition words, for vocabulary export and iteration (ADR-310 D3). */
-export declare const DISPOSITION_WORDS: readonly DispositionWord[];
-/** Internal numeric ranges for each disposition word. */
-export declare const DISPOSITION_RANGES: Record<DispositionWord, {
-    min: number;
-    max: number;
-    midpoint: number;
-}>;
+export type FeelingWord = 'despises' | 'hates' | 'dislikes' | 'wary of' | 'likes' | 'trusts' | 'devoted to';
+/** All feeling words, for vocabulary export and iteration (ADR-310 D3, ADR-423 change 31). */
+export declare const FEELING_WORDS: readonly FeelingWord[];
+/** How strong a feeling is. `plain` is a feeling written with no strength. */
+export type FeelingStrength = 'slightly' | 'somewhat' | 'plain' | 'very' | 'extremely';
+/** The strengths, weakest first. */
+export declare const FEELING_STRENGTHS: readonly FeelingStrength[];
+/** What one person feels toward one target: each feeling held, and its strength. */
+export type FeelingsTowardOne = Partial<Record<FeelingWord, FeelingStrength>>;
+/** One feeling that began, ended or changed its strength. */
+export interface FeelingChange {
+    target: string;
+    feeling: FeelingWord;
+    /** The strength before; absent when the feeling began. */
+    from?: FeelingStrength;
+    /** The strength after; absent when the feeling ended. */
+    to?: FeelingStrength;
+}
 /**
- * Resolve a disposition word to its midpoint numeric value.
+ * The key a feeling about an event is kept under. A person or a thing is
+ * kept under its entity id, and this cannot be mistaken for one.
  *
- * @param word - A disposition word
- * @returns The midpoint of the disposition range
+ * @param topic - The event, by the name it is known by
+ * @returns The key for a feeling's target
  */
-export declare function dispositionToValue(word: DispositionWord): number;
-/**
- * Resolve a numeric disposition value back to the nearest word.
- *
- * @param value - A numeric disposition value (-100 to 100)
- * @returns The disposition word whose range contains the value
- */
-export declare function valueToDisposition(value: number): DispositionWord;
+export declare function eventFeelingTarget(topic: string): string;
 /**
  * Mood words — the NPC's current transient emotional state.
  * Undirected (not about anyone in particular). Changes frequently
@@ -7200,7 +7218,7 @@ export declare function applyMoodModifier(axes: {
 export declare function nearestMood(valence: number, arousal: number): Mood;
 /**
  * Threat level — how endangered the NPC feels.
- * Situational and distinct from mood and disposition.
+ * Situational and distinct from mood and feelings.
  */
 export type ThreatLevel = 'safe' | 'uneasy' | 'wary' | 'threatened' | 'cornered' | 'desperate';
 /** All threat words, for vocabulary export and iteration. */

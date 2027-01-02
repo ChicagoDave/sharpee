@@ -208,7 +208,7 @@ create Corporal Hale aka hale
   mood angry
   states: bitter, persuaded
   thinks the brushfire is set, certain, told
-  feels hates Sergeant Maddox
+  hates Sergeant Maddox
   carries the scalpel
 
   A Union corporal with a splinted shin. The bone is set and will mend.
@@ -681,7 +681,7 @@ create Reverend Poole aka poole, reverend, minister
 
   on every turn while Reverend Poole knows the-ambulances and Reverend Poole is dreading
     change Reverend Poole to assured
-    change mood to calm
+    change Reverend Poole's mood to calm
 
 create the Burying Ground
   a room

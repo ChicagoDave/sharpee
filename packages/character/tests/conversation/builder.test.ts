@@ -239,7 +239,7 @@ describe('ConversationBuilder — NPC-to-NPC scenes', () => {
       conditions: ['player absent', 'margaret knows murder'],
       mutations: {
         margaret: { threat: 30, mood: 'panicked' },
-        butler: { disposition: { margaret: 'wary of' } },
+        butler: { feelings: { margaret: 'wary of' } },
       },
       topicUnlocks: {
         margaret: ['butler-confrontation'],

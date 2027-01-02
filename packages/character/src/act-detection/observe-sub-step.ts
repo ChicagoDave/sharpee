@@ -1,6 +1,6 @@
 /**
  * The observe sub-step: each event reaches the modeled NPCs who perceived
- * it. The observer moves their mood, threat and disposition and records
+ * it. The observer moves their mood and threat and records
  * what they learned; acts are detected and their derived topics land as
  * witnessed knowledge, and a TELL lands as a witnessed claim. Detected acts
  * go on the surface for the scenes sub-step.
@@ -88,8 +88,8 @@ function roomOfEvent(event: ISemanticEvent, world: WorldModel): string | undefin
 
 /**
  * Hand each event to the modeled NPCs who perceived it since their last
- * turn, through `observeEvent` (perception filter, mood, threat and
- * disposition transitions, lucidity triggers), and classify it through act
+ * turn, through `observeEvent` (perception filter, mood and
+ * threat transitions, lucidity triggers), and classify it through act
  * detection (ADR-318 D4/D12a): a detected act's derived topic, aliased when
  * the story says `witnessed as`, lands as witnessed knowledge on the same
  * NPCs, so reputation travels by propagation. NPCs without a character

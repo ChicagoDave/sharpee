@@ -19,12 +19,12 @@ create Mrs Dragomir
   after the player praising
     phrase dragomir-forgives when Mrs Dragomir is cross
     phrase dragomir-beams when Mrs Dragomir is pleased
-    change mood to content
+    change Mrs Dragomir's mood to content
     change Mrs Dragomir to pleased
 
   after the player threatening
     phrase dragomir-threatened
-    change mood to angry
+    change Mrs Dragomir's mood to angry
     change Mrs Dragomir to cross
 
   after the player begging
@@ -33,7 +33,7 @@ create Mrs Dragomir
   after the player apologising
     phrase dragomir-forgives when Mrs Dragomir is cross
     phrase dragomir-nothing-to-forgive when Mrs Dragomir is pleased
-    change mood to content
+    change Mrs Dragomir's mood to content
     change Mrs Dragomir to pleased
 
   goal go-home, high

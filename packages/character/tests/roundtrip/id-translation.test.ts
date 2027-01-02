@@ -1,7 +1,7 @@
 /**
  * id-translation.test.ts — ADR-310/318 Phase 5: the loader's IR→world
  * entity-id mapping flows through applyCompiledCharacter into every
- * ref-bearing trait field (dispositions, goal-step targets, principle
+ * ref-bearing trait field (feelings, goal-step targets, principle
  * excepts, honor scope, propagation excludes), while the identity
  * default keeps direct seam callers untouched. Real compile, real seam.
  */
@@ -19,7 +19,7 @@ const SOURCE =
   'create the Duke\n  a person\n\n  Him.\n\n' +
   'create the Maid\n' +
   '  a person\n' +
-  '  feels wary of the Duke\n' +
+  '  is wary of the Duke\n' +
   '  spreads gossip chatty to trusted, except the Duke\n' +
   '  never steals, except the Duke\n' +
   '  honor before the Duke\n' +
@@ -59,8 +59,8 @@ describe('Phase 5 — IR→world id translation through the one seam', () => {
       return worldId;
     });
 
-    // feels target → disposition keyed by WORLD id
-    expect(Object.keys(applied.trait.dispositions)).toEqual(['w-duke']);
+    // a feeling is kept under its target's WORLD id
+    expect(Object.keys(applied.trait.feelings)).toEqual(['w-duke']);
     // principle object carve-out → world id in the canonical string
     expect(applied.trait.principles).toEqual([{ category: 'steal', except: 'w-duke' }]);
     // honor scope → world id
@@ -105,7 +105,7 @@ describe('Phase 5 — IR→world id translation through the one seam', () => {
 
   it('identity default: without a resolver, IR ids pass through unchanged', () => {
     const applied = applyMaid();
-    expect(Object.keys(applied.trait.dispositions)).toEqual(['duke']);
+    expect(Object.keys(applied.trait.feelings)).toEqual(['duke']);
     expect(applied.trait.honor?.scope).toBe('duke');
     expect(applied.goalDefs?.[0].steps[0]).toMatchObject({ type: 'seek', target: 'kitchen-knife', from: 'kitchen' });
   });

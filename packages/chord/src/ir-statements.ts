@@ -18,10 +18,10 @@ function isStatementOf<K extends StatementKind>(node: object, kind: K): node is 
 /**
  * Every statement of `kind` in the story, in document order.
  *
- * @param ir the compiled Story IR
+ * @param ir the compiled Story IR, or one part of it
  * @param kind a statement kind that no other IR node uses
  */
-export function collectStatements<K extends StatementKind>(ir: StoryIR, kind: K): Extract<IRStatement, { kind: K }>[] {
+export function collectStatements<K extends StatementKind>(ir: object, kind: K): Extract<IRStatement, { kind: K }>[] {
   const found: Extract<IRStatement, { kind: K }>[] = [];
   const visit = (node: object): void => {
     if (isStatementOf(node, kind)) found.push(node);

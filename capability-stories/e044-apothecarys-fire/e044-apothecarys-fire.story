@@ -1287,7 +1287,7 @@ create Magistrate Finch aka Finch, magistrate
   pronouns he
   in the Waiting Room
   mood nervous
-  feels neutral toward Nora Vance
+  is neutral toward Nora Vance
   states, reversible: polite, muddled, eased, following, convinced
   knows the-coach, told, certain
 
@@ -1296,7 +1296,7 @@ create Magistrate Finch aka Finch, magistrate
   phrase detail while Magistrate Finch is confused:
     Just now it is a lost look.
 
-  phrase detail while Magistrate Finch feels likes toward Nora Vance:
+  phrase detail while Magistrate Finch likes Nora Vance:
     He looks at you as a man looks at whoever brought the tea.
 
   phrase detail while Magistrate Finch is uneasy:
@@ -1314,14 +1314,14 @@ create Magistrate Finch aka Finch, magistrate
   after the player giving the teacup
     change the teacup to drained
     move the teacup to the player
-    change mood to content
+    change Magistrate Finch's mood to content
     change Magistrate Finch to eased
-    change feeling toward Nora Vance to likes
+    make Magistrate Finch like Nora Vance
     phrase finch-tea
 
 define topics for Magistrate Finch
   about "the acid", "aqua regia", "chemistry", "the gold", "the test":
-    change mood to confused
+    change Magistrate Finch's mood to confused
     change Magistrate Finch to muddled
     phrase finch-muddled
   about "tea", "tea leaves", "leaves", "teacup":

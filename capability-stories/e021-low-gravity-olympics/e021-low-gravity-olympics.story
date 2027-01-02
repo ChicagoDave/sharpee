@@ -919,7 +919,7 @@ create Lio
   carries the champion's key
   knows the-loosening, witnessed, certain
   burdened by the-loosening
-  feels likes the player
+  likes the player
   states: chummy, forgiven, stung, confessed
   counter pangs
 
@@ -981,7 +981,7 @@ create Mags
   pronouns she
   in the Gear Cage
   mood nervous
-  feels wary of the player
+  is wary of the player
   knows lio-at-the-hurdles, witnessed, certain
   states: wary, trusting, signed
 

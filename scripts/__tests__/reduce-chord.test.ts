@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteQuestions, rewriteBareAsking, rewriteRequirements, rewriteSurfacesAt, rewriteSecondWith, rewriteTraitStates, withoutPositions } from '../reduce-chord.mjs';
+import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteFeelings, rewriteQuestions, rewriteBareAsking, rewriteRequirements, rewriteSurfacesAt, rewriteSecondWith, rewriteTraitStates, withoutPositions } from '../reduce-chord.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
@@ -262,6 +262,28 @@ describe('the rewrite for questions', () => {
   it('leaves a line in no such block, and one inside a one-line string, to a person', () => {
     expect(rewriteQuestions('create Ann\n  a person\n    then asks why\n').left).toEqual([{ line: 3, text: 'then asks why' }]);
     expect(rewriteQuestions("const a = '    phrase b\\n    then asks why\\n';\n")).toMatchObject({ changed: 0, left: [{ line: 1 }] });
+  });
+});
+
+describe('the rewrite for feelings', () => {
+  it('takes `feels` off a line and a condition', () => {
+    const text = 'create Ann\n  a person\n  feels wary of Bob\n  feels likes toward the cat\n  feels neutral toward Cy\n\n  phrase detail while Ann feels trusts toward Bob:\n    It feels likely.\n';
+    const done = rewriteFeelings(text);
+    expect(done.text).toBe('create Ann\n  a person\n  is wary of Bob\n  likes the cat\n  is neutral toward Cy\n\n  phrase detail while Ann trusts Bob:\n    It feels likely.\n');
+    expect(done).toMatchObject({ changed: 4, left: [] });
+    expect(rewriteFeelings(done.text).changed).toBe(0);
+  });
+
+  it('names whoever the block is for, and lists each changed feeling for a person', () => {
+    const text = 'create the old porter aka porter\n  a person\n\n  after the player waiting\n    change mood to angry\n\ndefine topics for Ann\n  about "x":\n    change feeling toward the cat to wary of when it is late\n';
+    const done = rewriteFeelings(text);
+    expect(done.text).toContain("    change the old porter's mood to angry\n");
+    expect(done.text).toContain('    make Ann wary of the cat when it is late\n');
+    expect(done.left).toEqual([{ line: 9, text: 'does the old feeling end? change feeling toward the cat to wary of when it is late' }]);
+  });
+
+  it('leaves a mood in no person\'s block to a person', () => {
+    expect(rewriteFeelings('define trait moody\n  on every turn\n    change mood to sad\n')).toMatchObject({ changed: 0, left: [{ line: 3 }] });
   });
 });
 

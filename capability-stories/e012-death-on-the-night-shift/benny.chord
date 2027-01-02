@@ -28,7 +28,7 @@ create Old Benny aka benny
     phrase benny-other-story
 
   after the player accusing
-    change feeling toward the driver to neutral
+    make Old Benny neutral toward the driver
     phrase benny-accused
 
   on every turn

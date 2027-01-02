@@ -51,6 +51,20 @@ describe('explainGroups', () => {
       .toBe('pin held — maintains the-killer is nobody to the player');
   });
 
+  it('says which feeling began, ended or changed, toward whom, and how strong it is', () => {
+    const [group] = explainGroups([
+      row('npc.character.disposition_changed', { toward: 'a2', feeling: 'trusts', to: 'plain' }, 'a1'),
+      row('npc.character.disposition_changed', { toward: 'a2', feeling: 'wary of', from: 'very' }, 'a1'),
+      row('npc.character.disposition_changed', { event: 'the-fire', feeling: 'hates', from: 'plain', to: 'extremely' }, 'a1'),
+    ], (id) => (id === 'a2' ? 'Tansy' : 'Bram'));
+    expect(group.lines.map((l) => l.text)).toEqual([
+      'feeling began — trusts Tansy',
+      'feeling ended — wary of Tansy (very)',
+      'feeling changed — hates the-fire, plain → extremely',
+    ]);
+    expect(group.lines[2].fragments).toContain('"event":"the-fire"');
+  });
+
   it('renders the ledger and pressure describers from their real payloads', () => {
     const [group] = explainGroups([
       row('character.author.ledger_mint',

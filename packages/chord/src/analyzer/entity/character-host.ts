@@ -1,7 +1,7 @@
 /**
  * character-host.ts — character lines compose only on a person.
  *
- * The fourteen character line kinds (mood, feels, knows, thinks, spreads,
+ * The fourteen character line kinds (mood, feelings, knows, thinks, spreads,
  * goal, influence, resists, temperament, never, protects, answers, code,
  * honor, burdened by) describe someone with an inner life; on a thing or a
  * place they would compile to nothing. The first such line on a non-person
@@ -41,7 +41,7 @@ export const characterHostBuilder: EntityLineBuilder = {
     if (firstCharacterLine && !isPerson) {
       context.diagnostics.error(
         'analysis.character-line-person-only',
-        `Character declaration lines (mood, feels, knows, thinks, spreads, goal, influence, resists, temperament, never, protects, answers, code, honor, burdened by) compose only on a person — \`${decl.name.words.join(' ')}\` is not a person.`,
+        `Character declaration lines (mood, feelings, knows, thinks, spreads, goal, influence, resists, temperament, never, protects, answers, code, honor, burdened by) compose only on a person — \`${decl.name.words.join(' ')}\` is not a person.`,
         firstCharacterLine.span,
       );
     }

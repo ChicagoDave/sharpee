@@ -986,7 +986,7 @@ create Percy Gant aka smith
   pronouns he
   in the Forge
   mood calm
-  feels wary of Ellis Ward
+  is wary of Ellis Ward
   knows the-ear, witnessed, certain
   states, reversible: guarded, sullen, trusting
 

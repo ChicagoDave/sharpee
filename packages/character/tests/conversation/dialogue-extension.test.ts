@@ -66,7 +66,7 @@ function buildMargaret(): {
       .tell('bloodstain-shocked')
 
       .if('threatened')
-      .updatesState({ threat: 30 })
+      .updatesState({ threat: 30, feelings: { player: 'wary of' } })
       .confess('murder-caught-by-evidence')
     .done();
 
@@ -121,6 +121,17 @@ describe('CharacterModelDialogue — handleAsk', () => {
 
     expect(result.responseIntent!.action).toBe('confess');
     expect(result.responseIntent!.messageId).toContain('murder-breaks-down');
+  });
+
+  it('a response that changes a feeling begins it and leaves the others', () => {
+    const { builder, trait } = buildMargaret();
+    trait.setThreat('threatened');
+    trait.feel('player', 'likes');
+    builder.topic('bloodstain', { keywords: ['bloodstain'] });
+
+    createDialogue(builder, trait).handleTell('margaret', 'bloodstain');
+
+    expect(trait.feelings.player).toEqual({ likes: 'plain', 'wary of': 'plain' });
   });
 
   it('should set conversation context when response specifies it', () => {

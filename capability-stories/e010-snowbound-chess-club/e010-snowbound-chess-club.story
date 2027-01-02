@@ -908,7 +908,7 @@ create Lena Roth aka Lena, pianist, daughter
   pronouns she
   in the Salon
   mood resigned
-  feels devoted to Casimir Roth
+  is devoted to Casimir Roth
   carries the carbon copy
   states, reversible: numb, open-hearted, shut-away
 

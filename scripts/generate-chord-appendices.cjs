@@ -434,7 +434,7 @@ function buildAppendixD(ebnf, pin) {
   const predicates = alternativesOf(rules, 'predicate');
   const supporting = [
     'stmt-when', 'timer-verb', 'place', 'verb-words', 'phrase-key', 'param',
-    'emit-field', 'emit-value', 'disposition', 'repetition-words', 'recency-word', 'word-compare', 'compare-op',
+    'emit-field', 'emit-value', 'FEELING', 'FEELING-VERB', 'FEELING-ENDING', 'ATTITUDE', 'STRENGTH', 'repetition-words', 'recency-word', 'word-compare', 'compare-op',
     'counter-ref', 'value-expr', 'name', 'inline-prose', 'prose-paragraph', 'STRATEGY', 'ORDINAL', 'DIRECTION',
   ].map(asWritten);
 
@@ -479,7 +479,8 @@ function buildAppendixE(chord, pin) {
     intensities: 'Intensity words',
     moods: 'Moods',
     moodModifiers: 'Mood modifiers',
-    dispositions: 'Dispositions',
+    feelings: 'Feelings',
+    feelingStrengths: 'Feeling strengths, weakest first; `plain` is a feeling written with none',
     threats: 'Threat words',
     confidences: 'Confidence words, weakest first',
     factSources: 'Fact sources',

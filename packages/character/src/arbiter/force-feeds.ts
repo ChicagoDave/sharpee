@@ -12,7 +12,8 @@
 import {
   CharacterModelTrait,
   valueToThreat,
-  valueToDisposition,
+  type FeelingStrength,
+  type FeelingWord,
   type PrincipleDecl,
 } from '@sharpee/world-model';
 import type { ActCandidate, ArbiterContext, StancedReading } from './arbiter-types.js';
@@ -31,8 +32,53 @@ export const HONOR_INTENSITY = 0.7;
 /** Fear's live threshold — the 'uneasy' boundary on the 0..1 scale. */
 const FEAR_LIVE_THRESHOLD = 0.2;
 
-/** Love's live threshold — the 'wary of'/'likes' boundary magnitude on 0..1. */
+/** Love's live threshold: a plain `wary of` is live, and a slight one is not. */
 const LOVE_LIVE_THRESHOLD = 0.2;
+
+/** How hard each feeling pulls when written with no strength, and which way (ADR-423 change 31). */
+const LOVE_PULL: Readonly<Record<FeelingWord, { size: number; stance: 'for' | 'against' }>> = {
+  'despises': { size: 0.95, stance: 'against' },
+  'hates': { size: 0.8, stance: 'against' },
+  'dislikes': { size: 0.6, stance: 'against' },
+  'wary of': { size: 0.3, stance: 'against' },
+  'likes': { size: 0.4, stance: 'for' },
+  'trusts': { size: 0.6, stance: 'for' },
+  'devoted to': { size: 0.9, stance: 'for' },
+};
+
+/** What a strength multiplies a feeling's pull by. */
+const STRENGTH_FACTOR: Readonly<Record<FeelingStrength, number>> = {
+  slightly: 0.5, somewhat: 0.75, plain: 1, very: 1.25, extremely: 1.5,
+};
+
+/** The feeling that pulls hardest toward one person, for or against. */
+interface LovePull {
+  feeling: FeelingWord;
+  intensity: number;
+  stance: 'for' | 'against';
+}
+
+/**
+ * The strongest feeling toward a person, for or against.
+ *
+ * @param trait - Whoever has the feelings
+ * @param targetId - The person they are about
+ * @returns The feeling that pulls hardest; null when there is none, or when
+ *   the hardest for and the hardest against pull equally
+ */
+function strongestPull(trait: CharacterModelTrait, targetId: string): LovePull | null {
+  const strongest: Partial<Record<LovePull['stance'], LovePull>> = {};
+  for (const { feeling, strength } of trait.feelingsToward(targetId)) {
+    const { size, stance } = LOVE_PULL[feeling];
+    const intensity = Math.min(1, size * STRENGTH_FACTOR[strength]);
+    if (intensity > (strongest[stance]?.intensity ?? 0)) strongest[stance] = { feeling, intensity, stance };
+  }
+  const { for: toward, against } = strongest;
+  if (!toward || !against) return toward ?? against ?? null;
+  // Products of decimals: two that are meant to be equal may differ in the last place.
+  if (Math.abs(toward.intensity - against.intensity) < 1e-9) return null;
+  return toward.intensity > against.intensity ? toward : against;
+}
 
 /**
  * Whether a principle applies: its category is among the committed ones,
@@ -164,19 +210,16 @@ export function computeStancedReadings(
     }
   }
 
-  // --- love: disposition toward the entities in play (D1) ---
-  if (ctx.audienceId !== undefined) {
-    const disposition = trait.dispositions[ctx.audienceId] ?? 0;
-    const loveIntensity = Math.abs(disposition) / 100;
-    if (loveIntensity > 0) {
-      readings.push({
-        force: 'love',
-        intensity: loveIntensity,
-        live: loveIntensity >= LOVE_LIVE_THRESHOLD,
-        feed: `disposition:${valueToDisposition(disposition).replace(/ /g, '-')}`,
-        stance: disposition > 0 ? 'for' : 'against',
-      });
-    }
+  // --- love: what the character feels toward whoever is addressed (D1) ---
+  const pull = ctx.audienceId === undefined ? null : strongestPull(trait, ctx.audienceId);
+  if (pull) {
+    readings.push({
+      force: 'love',
+      intensity: pull.intensity,
+      live: pull.intensity >= LOVE_LIVE_THRESHOLD,
+      feed: `feeling:${pull.feeling.replace(/ /g, '-')}`,
+      stance: pull.stance,
+    });
   }
 
   return readings;

@@ -254,7 +254,7 @@ create Pike aka driver
 
 define topics for Conductor Moss
   about "the old days", "the trams":
-    change mood to cheerful
+    change Conductor Moss's mood to cheerful
     phrase moss-old-days
   about "his last shift", "last shift", "tonight", "elm street":
     make Harrow know the-elm-street-wish, told
@@ -526,7 +526,7 @@ create Rosalind aka student
   pronouns she
   in the Guildhall Square
   mood calm
-  feels neutral Emil Harrow
+  is neutral toward Emil Harrow
   knows the-elm-street-wish, told, certain
   carries the pocket timetable
 
@@ -534,7 +534,7 @@ create Rosalind aka student
   pencil behind each ear.
 
   after the player giving the handbill
-    change feeling toward Emil Harrow to likes
+    make Rosalind like Emil Harrow
     phrase rosalind-thanks
 
 create a pocket timetable aka book, rosalind's timetable
@@ -544,8 +544,8 @@ create a pocket timetable aka book, rosalind's timetable
 
 define topics for Rosalind
   about "the twelve", "the number twelve", "the last tram", "elm street":
-    phrase rosalind-tests when not Rosalind feels likes Emil Harrow
-    phrase rosalind-tells when Rosalind feels likes Emil Harrow
+    phrase rosalind-tests when not Rosalind likes Emil Harrow
+    phrase rosalind-tells when Rosalind likes Emil Harrow
     Rosalind asks which-car
   about "the board", "the notice board":
     phrase rosalind-on-the-board
@@ -561,12 +561,12 @@ define greetings for Rosalind
 
 define exchange which-car for Rosalind, assertive
   answer "the last car that gets there", "the last one that gets there", "the one that gets there", "gets there":
-    change feeling toward Emil Harrow to likes
+    make Rosalind like Emil Harrow
     phrase rosalind-tells
   answer "the last car", "the last one", "last":
     phrase rosalind-sniffs
   on silence:
-    phrase rosalind-waits when not Rosalind feels likes Emil Harrow
+    phrase rosalind-waits when not Rosalind likes Emil Harrow
 
 create Inspector Crabbe aka inspector
   a person
@@ -860,7 +860,7 @@ define topics for Dispatcher Oyelaran
     phrase oyelaran-what-about-him when not Emil Harrow knows the-elm-street-wish
     phrase oyelaran-holds-it when Emil Harrow knows the-elm-street-wish and Dispatcher Oyelaran is unmoved
     phrase oyelaran-has-agreed when Emil Harrow knows the-elm-street-wish and Dispatcher Oyelaran is persuaded
-    change mood to content when Emil Harrow knows the-elm-street-wish
+    change Dispatcher Oyelaran's mood to content when Emil Harrow knows the-elm-street-wish
     start the calling-out when Emil Harrow knows the-elm-street-wish and Dispatcher Oyelaran is unmoved
     change Dispatcher Oyelaran to persuaded when Emil Harrow knows the-elm-street-wish
   about "the bridge":

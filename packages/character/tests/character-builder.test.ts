@@ -63,35 +63,30 @@ describe('CharacterBuilder', () => {
   });
 
   // =========================================================================
-  // Disposition
+  // Feelings
   // =========================================================================
 
-  describe('disposition', () => {
-    it('should compile disposition shortcuts to numeric values', () => {
+  describe('feelings', () => {
+    it('should compile each shortcut to its feeling', () => {
       const compiled = new CharacterBuilder('margaret')
-        .loyalTo('lady-grey')
-        .likes('player')
-        .dislikes('villain')
+        .loyalTo('lady-grey').likes('player').dislikes('villain').trusts('ally').distrusts('stranger')
         .compile();
 
-      // 'devoted to' midpoint = 90
-      expect(compiled.traitData.dispositions?.['lady-grey']).toBe(90);
-      // 'likes' midpoint = 40
-      expect(compiled.traitData.dispositions?.['player']).toBe(40);
-      // 'dislikes' midpoint = -60
-      expect(compiled.traitData.dispositions?.['villain']).toBe(-60);
+      expect(compiled.traitData.feelings).toEqual({
+        'lady-grey': { 'devoted to': 'plain' },
+        player: { likes: 'plain' },
+        villain: { dislikes: 'plain' },
+        ally: { trusts: 'plain' },
+        stranger: { 'wary of': 'plain' },
+      });
     });
 
-    it('should compile trusts and distrusts', () => {
-      const compiled = new CharacterBuilder('james')
-        .trusts('ally')
-        .distrusts('stranger')
+    it('should add several feelings toward one target, each with its strength', () => {
+      const compiled = new CharacterBuilder('bram')
+        .feelsToward('tansy', 'wary of', 'very').likes('tansy').feelsToward('tansy', 'likes', 'somewhat')
         .compile();
 
-      // 'trusts' midpoint = 60
-      expect(compiled.traitData.dispositions?.['ally']).toBe(60);
-      // 'wary of' midpoint = -30
-      expect(compiled.traitData.dispositions?.['stranger']).toBe(-30);
+      expect(compiled.traitData.feelings).toEqual({ tansy: { 'wary of': 'very', likes: 'somewhat' } });
     });
   });
 
@@ -297,7 +292,7 @@ describe('CharacterBuilder', () => {
       expect(compiled.triggers[0].triggerName).toBe('player threatens');
       expect(compiled.triggers[0].mutations).toEqual([
         { type: 'setMood', mood: 'panicked' },
-        { type: 'setDisposition', entityId: 'player', word: 'wary of' },
+        { type: 'feel', entityId: 'player', word: 'wary of' },
       ]);
     });
 
@@ -408,9 +403,9 @@ describe('CharacterBuilder', () => {
       // Knowledge
       expect(compiled.traitData.knowledge?.['murder']?.source).toBe('witnessed');
 
-      // Dispositions
-      expect(compiled.traitData.dispositions?.['lady-grey']).toBe(90);
-      expect(compiled.traitData.dispositions?.['player']).toBe(40);
+      // Feelings
+      expect(compiled.traitData.feelings?.['lady-grey']).toEqual({ 'devoted to': 'plain' });
+      expect(compiled.traitData.feelings?.['player']).toEqual({ likes: 'plain' });
 
       // Mood
       expect(compiled.traitData.mood).toBe('nervous');
@@ -672,8 +667,8 @@ describe('compilation roundtrip', () => {
     expect(trait.getPersonality('cowardly')).toBe(0.6);
     expect(trait.knows('murder')).toBe(true);
     expect(trait.getFact('murder')?.source).toBe('witnessed');
-    expect(trait.getDispositionWord('lady-grey')).toBe('devoted to');
-    expect(trait.getDispositionWord('player')).toBe('likes');
+    expect(trait.hasFeeling('lady-grey', 'devoted to')).toBe(true);
+    expect(trait.hasFeeling('player', 'likes')).toBe(true);
     expect(trait.getMood()).toBe('nervous');
     expect(trait.getThreat()).toBe('uneasy');
     expect(trait.getTopGoal()?.id).toBe('protect-lady-grey');

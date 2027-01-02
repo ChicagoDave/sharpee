@@ -1104,8 +1104,8 @@ export interface CreateDecl {
    * Person-only; word resolution is the analyzer's gate.
    */
   moods: MoodDecl[];
-  /** `feels <disposition> [toward] <entity>` lines (ADR-310 D3). */
-  feels: FeelsDecl[];
+  /** Feeling lines (ADR-423 change 31). */
+  feels: FeelingDecl[];
   /** `knows <topic>, <source>[, …]` lines (ADR-310 D3). */
   knows: KnowsDecl[];
   /** `thinks <fact> is <value>[, …]` lines (ADR-310 D14). */
@@ -1322,10 +1322,12 @@ export interface MoodDecl {
   span: Span;
 }
 
-/** One `feels <disposition> [toward] <entity>` line (ADR-310 D3). */
-export interface FeelsDecl {
-  /** The matched disposition word, as spelled in the vocabulary (`wary of`). */
-  disposition: string;
+/** One feeling line: `dislikes the rower`, `is very wary of Hale` (ADR-423 change 31). */
+export interface FeelingDecl {
+  /** The feeling's word, as the vocabulary spells it (`wary of`), or `neutral`. */
+  feeling: string;
+  /** The strength as written; null when none is. */
+  strength: string | null;
   target: NameRef;
   span: Span;
 }
@@ -2376,7 +2378,7 @@ export type Statement =
   | ChangeStmt
   | ChangePlayerStmt
   | ChangeMoodStmt
-  | ChangeFeelingStmt
+  | MakeFeelingStmt
   | MoveStmt
   | WearStmt
   | KnowStmt
@@ -2584,8 +2586,10 @@ export interface ChangePlayerStmt {
 }
 
 /**
- * `change mood to <word> [when <cond>]` (ADR-310 D3) — the clause's `it`
- * takes the mood. Word resolution is the analyzer's gate.
+ * `change mood to <word>`, which names nobody and was removed (ADR-423 change
+ * 30). Still read, so that the analyzer can write the line out with the name
+ * of whoever's block it stands in. `change Merneb's mood to <word>` is a
+ * `ChangeStmt`, told apart where names resolve.
  */
 export interface ChangeMoodStmt {
   kind: 'change-mood';
@@ -2595,14 +2599,18 @@ export interface ChangeMoodStmt {
 }
 
 /**
- * `change feeling toward <entity> to <disposition> [when <cond>]`
- * (ADR-310 D3) — the clause's `it` feels differently about the target.
- * Disposition-word resolution is the analyzer's gate.
+ * `make <person> [<strength>] <feeling> <target>` and `make <person> stop
+ * <feeling> <target>` (ADR-423 change 31).
  */
-export interface ChangeFeelingStmt {
-  kind: 'change-feeling';
+export interface MakeFeelingStmt {
+  kind: 'make-feeling';
+  /** Null for the removed `change feeling toward …`, which names nobody. */
+  person: NameRef | null;
+  act: 'begin' | 'end';
+  /** The feeling's word, or `neutral`. */
+  feeling: string;
+  strength: string | null;
   target: NameRef;
-  disposition: string;
   stmtWhen: ConditionNode | null;
   span: Span;
 }
@@ -3031,8 +3039,8 @@ export type Predicate =
   | { kind: 'wears'; thing: NameRef; span: Span }
   /** `can see <thing>` / `can reach <thing>` (design.md §2.7; Phase B) / `can hear <thing>` (ADR-401 D5). */
   | { kind: 'can'; ability: 'see' | 'reach' | 'hear'; thing: NameRef; span: Span }
-  /** `<subject> feels <disposition> toward <entity>` (ADR-310 D13) — interior-state predicate. */
-  | { kind: 'feels'; disposition: string; target: NameRef; span: Span }
+  /** `<subject> dislikes <target>`, `<subject> is wary of <target>` (ADR-423 change 31): at any strength. */
+  | { kind: 'feels'; feeling: string; target: NameRef; span: Span }
   /** `<subject> knows <topic>` (ADR-310 D13) — held-topic predicate. */
   | { kind: 'knows'; topic: NameRef; span: Span }
   /** `<person> remembers|has seen|has examined <subject>` (ADR-418 A2): the memory is held now, and came about that way. */

@@ -262,7 +262,7 @@ create Sessa aka lead driver
   pronouns she
   in the Sledge Shed
   mood calm
-  feels likes the driver
+  likes the driver
   knows the-pan, witnessed, certain
   states: proud, ashamed, trusting
   carries the sounding staff

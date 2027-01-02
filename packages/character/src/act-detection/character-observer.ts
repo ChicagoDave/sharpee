@@ -1,7 +1,8 @@
 /**
  * The character observer: an event an NPC witnesses passes through the
  * cognitive profile's perception filter, may become a witnessed fact, and
- * may move mood, threat, disposition, or lucidity by the transition rules.
+ * may move mood, threat, or lucidity by the transition rules. What a
+ * character feels changes only where the author writes it (ADR-423 change 31).
  * A hallucinating character also invents events of its own.
  *
  * Public interface: observeEvent, filterPerception, injectHallucinations,
@@ -38,11 +39,6 @@ export interface StateTransitionRule {
   moodValenceDelta?: number;
   /** Mood arousal delta. */
   moodArousalDelta?: number;
-  /**
-   * Disposition delta toward the event's actor.
-   * Only applied when the event has an actor entity.
-   */
-  dispositionDelta?: number;
 }
 
 /**
@@ -50,7 +46,7 @@ export interface StateTransitionRule {
  *
  * Stories can override by providing their own rules array
  * to observeEvent(). These are sensible defaults per ADR-141:
- * violence increases threat, gifts improve disposition, etc.
+ * violence increases threat, gifts lift the mood, etc.
  */
 export const DefaultStateTransitions: StateTransitionRule[] = [
   // Violence — `npc.*` types come from the NPC combat path;
@@ -62,10 +58,7 @@ export const DefaultStateTransitions: StateTransitionRule[] = [
   { eventType: 'npc.killed', threatDelta: 40, moodValenceDelta: -0.5, moodArousalDelta: 0.4 },
 
   // Kindness
-  { eventType: 'if.event.given', dispositionDelta: 10, moodValenceDelta: 0.1 },
-
-  // Theft
-  { eventType: 'if.event.taken', dispositionDelta: -5 },
+  { eventType: 'if.event.given', moodValenceDelta: 0.1 },
 
   // Speech
   { eventType: 'npc.spoke', moodArousalDelta: 0.05 },
@@ -236,9 +229,6 @@ export function observeEvent(
     }
     if (rule.moodArousalDelta) {
       trait.adjustMood(0, rule.moodArousalDelta * amplify);
-    }
-    if (rule.dispositionDelta && event.entities.actor) {
-      trait.adjustDisposition(event.entities.actor, rule.dispositionDelta * amplify);
     }
   }
 

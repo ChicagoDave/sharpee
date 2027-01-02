@@ -80,7 +80,7 @@ export interface ArbiterContext {
   complyFaceActs?: readonly FaceAct[];
   /** Face-acts refusing would perform before the declared audience (D7). */
   refuseFaceActs?: readonly FaceAct[];
-  /** The entity the act addresses — the love feed's disposition target. */
+  /** The entity the act addresses — the target of the feelings the love feed reads. */
   audienceId?: string;
   /** The desire feed, when an active goal bears on this act (ADR-310 D8). */
   desire?: { intensity: number; stance: 'for' | 'against'; feed: string };

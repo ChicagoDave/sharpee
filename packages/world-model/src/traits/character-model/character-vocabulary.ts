@@ -72,61 +72,54 @@ export function parsePersonalityExpr(expr: PersonalityExpr): [PersonalityTrait, 
 }
 
 // ---------------------------------------------------------------------------
-// Disposition
+// Feelings
 // ---------------------------------------------------------------------------
 
 /**
- * Disposition words — how the NPC feels about a specific entity.
- * Directed and persistent. Distinct from mood (transient, undirected)
- * and threat (situational).
+ * Feeling words: what a person feels about one person, thing or event.
+ * Directed and lasting, unlike mood (which has no target) and threat (which
+ * belongs to a situation). A person may hold several toward one target.
  */
-export type DispositionWord =
+export type FeelingWord =
   | 'despises' | 'hates' | 'dislikes' | 'wary of'
-  | 'neutral' | 'likes' | 'trusts' | 'devoted to';
+  | 'likes' | 'trusts' | 'devoted to';
 
-/** All disposition words, for vocabulary export and iteration (ADR-310 D3). */
-export const DISPOSITION_WORDS: readonly DispositionWord[] = [
+/** All feeling words, for vocabulary export and iteration (ADR-310 D3, ADR-423 change 31). */
+export const FEELING_WORDS: readonly FeelingWord[] = [
   'despises', 'hates', 'dislikes', 'wary of',
-  'neutral', 'likes', 'trusts', 'devoted to',
+  'likes', 'trusts', 'devoted to',
 ];
 
-/** Internal numeric ranges for each disposition word. */
-export const DISPOSITION_RANGES: Record<DispositionWord, { min: number; max: number; midpoint: number }> = {
-  'despises':    { min: -100, max: -90,  midpoint: -95 },
-  'hates':       { min:  -90, max: -70,  midpoint: -80 },
-  'dislikes':    { min:  -70, max: -50,  midpoint: -60 },
-  'wary of':     { min:  -40, max: -20,  midpoint: -30 },
-  'neutral':     { min:  -10, max:  10,  midpoint:   0 },
-  'likes':       { min:   30, max:  50,  midpoint:  40 },
-  'trusts':      { min:   50, max:  70,  midpoint:  60 },
-  'devoted to':  { min:   80, max: 100,  midpoint:  90 },
-};
+/** How strong a feeling is. `plain` is a feeling written with no strength. */
+export type FeelingStrength = 'slightly' | 'somewhat' | 'plain' | 'very' | 'extremely';
 
-/**
- * Resolve a disposition word to its midpoint numeric value.
- *
- * @param word - A disposition word
- * @returns The midpoint of the disposition range
- */
-export function dispositionToValue(word: DispositionWord): number {
-  return DISPOSITION_RANGES[word].midpoint;
+/** The strengths, weakest first. */
+export const FEELING_STRENGTHS: readonly FeelingStrength[] = [
+  'slightly', 'somewhat', 'plain', 'very', 'extremely',
+];
+
+/** What one person feels toward one target: each feeling held, and its strength. */
+export type FeelingsTowardOne = Partial<Record<FeelingWord, FeelingStrength>>;
+
+/** One feeling that began, ended or changed its strength. */
+export interface FeelingChange {
+  target: string;
+  feeling: FeelingWord;
+  /** The strength before; absent when the feeling began. */
+  from?: FeelingStrength;
+  /** The strength after; absent when the feeling ended. */
+  to?: FeelingStrength;
 }
 
 /**
- * Resolve a numeric disposition value back to the nearest word.
+ * The key a feeling about an event is kept under. A person or a thing is
+ * kept under its entity id, and this cannot be mistaken for one.
  *
- * @param value - A numeric disposition value (-100 to 100)
- * @returns The disposition word whose range contains the value
+ * @param topic - The event, by the name it is known by
+ * @returns The key for a feeling's target
  */
-export function valueToDisposition(value: number): DispositionWord {
-  if (value <= -90)  return 'despises';
-  if (value <= -70)  return 'hates';
-  if (value <= -50)  return 'dislikes';
-  if (value <= -20)  return 'wary of';
-  if (value <= 10)   return 'neutral';
-  if (value <= 50)   return 'likes';
-  if (value <= 70)   return 'trusts';
-  return 'devoted to';
+export function eventFeelingTarget(topic: string): string {
+  return `event:${topic}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -237,7 +230,7 @@ export function nearestMood(valence: number, arousal: number): Mood {
 
 /**
  * Threat level — how endangered the NPC feels.
- * Situational and distinct from mood and disposition.
+ * Situational and distinct from mood and feelings.
  */
 export type ThreatLevel =
   | 'safe' | 'uneasy' | 'wary' | 'threatened' | 'cornered' | 'desperate';

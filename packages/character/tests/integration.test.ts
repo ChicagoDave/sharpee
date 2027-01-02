@@ -140,8 +140,8 @@ describe('ADR-141 end-to-end integration', () => {
     expect(trait.getPersonality('honest')).toBe(0.8);
     expect(trait.getPersonality('loyal')).toBe(0.8);
     expect(trait.getPersonality('cowardly')).toBe(0.6);
-    expect(trait.getDispositionWord('lady-grey')).toBe('devoted to');
-    expect(trait.getDispositionWord('player')).toBe('likes');
+    expect(trait.hasFeeling('lady-grey', 'devoted to')).toBe(true);
+    expect(trait.hasFeeling('player', 'likes')).toBe(true);
     expect(trait.getMood()).toBe('nervous');
     expect(trait.getThreat()).toBe('safe');
     expect(trait.knows('murder')).toBe(true);
@@ -195,17 +195,11 @@ describe('ADR-141 end-to-end integration', () => {
     expect(decayEvents[0].type).toBe(CharacterMessages.LUCIDITY_BASELINE_RESTORED);
     expect(trait.currentLucidityState).toBe('drifting');
 
-    // ----- Kindness: disposition improves -----
+    // ----- Kindness: the mood lifts, and no feeling changes by itself -----
+    const before = structuredClone(trait.feelings);
     const giveEvent = createGivingEvent(player.id);
     observeEvent(margaret, giveEvent, world, 4);
-
-    // Disposition adjusts toward the event actor's entity ID.
-    // Builder used the string 'player'; the event actor is player.id.
-    // Both exist as separate disposition keys — matching story code
-    // where authors would use the actual entity ID or a known alias.
-    expect(trait.getDispositionValue(player.id)).toBe(10);
-    // Original builder-set disposition is unchanged
-    expect(trait.getDispositionValue('player')).toBe(40);
+    expect(trait.feelings).toEqual(before);
   });
 
   it('should handle NPC with unquiet profile and hallucinations', () => {

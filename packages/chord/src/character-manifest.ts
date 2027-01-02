@@ -25,8 +25,10 @@ export interface CharacterManifest {
   moods: readonly string[];
   /** Custom-mood nudge words (`define mood … like <mood>, but <modifier>`, ADR-310 D5). */
   moodModifiers: readonly string[];
-  /** Disposition words (`feels wary of …`, ADR-310 D3) — some are two words. */
-  dispositions: readonly string[];
+  /** Feeling words (`dislikes the rower`, `is wary of Hale`, ADR-423 change 31) — some are two words. */
+  feelings: readonly string[];
+  /** Feeling strengths, weakest first; `plain` is a feeling written with none (ADR-423 change 31). */
+  feelingStrengths: readonly string[];
   /** Threat words (runtime state; predicate vocabulary, never declared). */
   threats: readonly string[];
   /** Confidence words in ascending order (`knows`/`thinks` comma slot, ADR-310 D14). */
@@ -64,7 +66,8 @@ export const CHARACTER_MANIFEST: CharacterManifest = {
   intensities: ["slightly", "somewhat", "very", "extremely"],
   moods: ["calm", "content", "cheerful", "nervous", "anxious", "panicked", "angry", "furious", "sad", "grieving", "suspicious", "confused", "resigned"],
   moodModifiers: ["restless", "stiller", "darker", "brighter"],
-  dispositions: ["despises", "hates", "dislikes", "wary of", "neutral", "likes", "trusts", "devoted to"],
+  feelings: ["despises", "hates", "dislikes", "wary of", "likes", "trusts", "devoted to"],
+  feelingStrengths: ["slightly", "somewhat", "plain", "very", "extremely"],
   threats: ["safe", "uneasy", "wary", "threatened", "cornered", "desperate"],
   confidences: ["uncertain", "suspects", "believes", "certain"],
   factSources: ["witnessed", "told", "inferred", "assumed", "hallucinated"],

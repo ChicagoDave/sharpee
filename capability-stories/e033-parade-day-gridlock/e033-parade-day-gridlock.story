@@ -312,12 +312,12 @@ create Officer Dunne aka dunne, officer, policeman, constable
     phrase dunne-wavers when Officer Dunne's goodwill is at least 2 and Officer Dunne's goodwill is less than 3
     phrase dunne-admits when Officer Dunne's goodwill is at least 3 and not dunne-is-pleased
     award won-over-dunne when Officer Dunne's goodwill is at least 3
-    change mood to beaming when Officer Dunne's goodwill is at least 3
+    change Officer Dunne's mood to beaming when Officer Dunne's goodwill is at least 3
     change Officer Dunne to radiant when Officer Dunne's goodwill is at least 3
 
   after the player scolding
     lower Officer Dunne's goodwill by 1
-    change mood to sulking
+    change Officer Dunne's mood to sulking
     change Officer Dunne to grudging
     phrase dunne-folds-arms
 
@@ -436,7 +436,7 @@ create Yvette aka surgeon, doctor
 
   on every turn while box-cold and Yvette is not unworried
     change Yvette to unworried
-    change mood to calm
+    change Yvette's mood to calm
 
   on every turn while box-cool and Yvette is unworried
     change Yvette to warned
@@ -444,7 +444,7 @@ create Yvette aka surgeon, doctor
 
   on every turn while box-warm and Yvette is not alarmed
     change Yvette to alarmed
-    change mood to frightened
+    change Yvette's mood to frightened
     phrase yvette-nearly-gone
 
   after the player thanking

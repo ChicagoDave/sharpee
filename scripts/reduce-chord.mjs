@@ -732,6 +732,46 @@ export function rewriteQuestions(text) {
   return { text: out.join('\n'), changed, left };
 }
 
+// ---- a feeling, and whose mood it is (changes 30 and 31)
+
+const FEELING_MAKES = { despises: 'despise', hates: 'hate', dislikes: 'dislike', likes: 'like', trusts: 'trust', 'wary of': 'wary of', 'devoted to': 'devoted to', neutral: 'neutral toward' };
+const FEELING = '(despises|hates|dislikes|wary of|neutral|likes|trusts|devoted to)';
+const FEELS = new RegExp(`\\bfeels ${FEELING}(?: toward)? (?=\\S)`, 'g');
+const CHANGE_FEELING = new RegExp(`\\bchange feeling toward (.+?) to ${FEELING}(?![\\w-])`);
+const CHANGE_MOOD = /\bchange mood to (?=[a-z])/;
+const OWNER_HEAD = /(?:^\s*|['"`]|\\n)create ((?:the |an? |some )?[^,\n'"`\\]+?)(?: aka [^\n'"`\\]*)?\s*(?=$|['"`\\])/;
+
+/**
+ * Take `feels` off each feeling, and name the person whose mood or feeling a
+ * statement changes: whoever's `create` block or block of talk it stands in.
+ * A statement in no such block is left for a person. `change feeling` ended
+ * the feeling it took the place of, and `make` does not, so each one
+ * rewritten is listed for a person too.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteFeelings(text) {
+  const left = [];
+  let changed = 0;
+  let person = null;
+  const out = text.split('\n').map((line, at) => {
+    const head = line.match(OWNER_HEAD) ?? line.match(TALK_HEAD);
+    if (head) person = head[1].trim();
+    else if (/(?:^|['"`])define /.test(line)) person = null;
+    let now = line.replace(FEELS, (_, word) => `${/ of$| to$|^neutral$/.test(word) ? 'is ' : ''}${word === 'neutral' ? 'neutral toward' : word} `);
+    if (CHANGE_MOOD.test(now) || CHANGE_FEELING.test(now)) {
+      if (!person) left.push({ line: at + 1, text: line.trim().slice(0, 140) });
+      else {
+        if (CHANGE_FEELING.test(now)) left.push({ line: at + 1, text: `does the old feeling end? ${line.trim().slice(0, 120)}` });
+        now = now.replace(CHANGE_MOOD, () => `change ${person}'s mood to `).replace(CHANGE_FEELING, (_, target, word) => `make ${person} ${FEELING_MAKES[word]} ${target}`);
+      }
+    }
+    if (now !== line) changed++;
+    return now;
+  });
+  return { text: out.join('\n'), changed, left };
+}
+
 // ---- a clause on asking or telling with nothing after it (change 29)
 
 const BARE_ASKING = /^(\s*)on (?:the player|anyone) (?:asking|telling)(?:(?: or|,) (?:asking|telling))?\s*$/;
@@ -875,6 +915,11 @@ export const REWRITES = {
     chord: rewriteQuestions,
     guide: (text) => rewriteFences(text, rewriteQuestions),
     inline: rewriteQuestions,
+  },
+  feelings: {
+    chord: rewriteFeelings,
+    guide: (text) => rewriteFences(text, rewriteFeelings),
+    inline: rewriteFeelings,
   },
   'bare-asking': {
     chord: rewriteBareAsking,

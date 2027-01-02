@@ -285,7 +285,7 @@ define trait touchy
 
   on the player apologising while it is offended
     change it to distant
-    change mood to calm
+    change its mood to calm
     phrase trask-forgives
 
 extend action attacking
@@ -1391,7 +1391,7 @@ define topics for Lady Trask
     phrase trask-cold when Lady Trask is offended
     phrase trask-on-the-mare when Lady Trask is distant
     phrase trask-still-on-the-mare when Lady Trask is civil or Lady Trask is satisfied
-    change mood to cheerful when Lady Trask is distant
+    change Lady Trask's mood to cheerful when Lady Trask is distant
     change Lady Trask to civil when Lady Trask is distant
   about "branch train", "horse box", "label", "consignment label":
     phrase trask-cold when Lady Trask is offended
@@ -1399,7 +1399,7 @@ define topics for Lady Trask
     phrase trask-gives-way when Lady Trask is civil
     phrase trask-has-given when Lady Trask is satisfied
     move the consignment label to the player when Lady Trask is civil
-    change mood to angry when Lady Trask is distant
+    change Lady Trask's mood to angry when Lady Trask is distant
     change Lady Trask to satisfied when Lady Trask is civil
     change Lady Trask to offended when Lady Trask is distant
   about "express":

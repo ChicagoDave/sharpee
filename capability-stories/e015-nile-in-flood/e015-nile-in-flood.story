@@ -997,7 +997,7 @@ create Khety aka scribe
   in the Grain Office
   states: doubting, trusting
   mood calm
-  feels neutral Henu
+  is neutral toward Henu
   carries the bolt-hook
 
   A thin, upright man with ink on one thumb and nowhere else. A bronze hook hangs from his belt.
@@ -1015,7 +1015,7 @@ create Khety aka scribe
     phrase khety-unbends when the commission is sealed and Khety is doubting
     phrase khety-seen-it when the commission is sealed and Khety is trusting
     Khety gives the bolt-hook to the player when the commission is sealed and Khety is doubting
-    change feeling toward Henu to trusts when the commission is sealed and Khety is doubting
+    make Khety trust Henu when the commission is sealed and Khety is doubting
     change Khety to trusting when the commission is sealed
 
   on the player giving the papyrus while the papyrus is not sealed

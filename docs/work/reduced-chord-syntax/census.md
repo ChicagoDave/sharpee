@@ -932,3 +932,50 @@ No Dungeo line moved.
 | Derived rule tests that fail in the capability check | 102 | 102, the two above among them |
 
 Two of David's stories fail cards that are not about talking: UPPS 20 and Wumpus 7. Both compile to the same form as at Phase 10. They were not run on an earlier build, so when they began to fail is not known.
+
+## 18. What Phase 12 changed
+
+Made 2027-01-02, session 1c35f8. Changes 30 and 31, as `forms-phase-12.md` says.
+
+**The same meaning.** 401 files were compiled with Phase 11's compiler and this one. With the old shapes written as the new ones, and the `stop` lines of `by-hand.md` set aside, 399 are the same. The others are `e024` (Tama's line) and The Alderman (Chelsea's trust).
+
+**The proposal counted too few.** It said that `feels` stood in four places and `change feeling` on two lines in `e027`. The listing it was counted from had been cut short. 168 lines in 46 Chord files changed, and about 20 of them were `change feeling`, in some fifteen capability stories.
+
+**Two phrases about one target.** One story stood on two feelings excluding each other: `e024`.
+
+**What moved.** No Dungeo line, and no card of a test story or a capability story.
+
+**Found by a review, and mended, each with a test**
+
+- A mood or a feeling changed inside `each` was changed twice, so a line could see its own effect, and its event was lost. The mood half was so before.
+- `before the game starts` runs before anybody has a character model. Changes written before the player is named wait for it, in order. The models are built as soon as the player is named, so the rest of the block can ask about a mood, a feeling or what somebody knows. `make … know` works there too, and did not.
+- A topic somebody knows took the place of the player, the match, or a thing named in short.
+- A trait that changes `its` mood or feeling is refused on a carrier with no inner life. It failed in play.
+- A mood the story defines raised an event when the person was in it already.
+
+**Readings taken**
+
+- The love force: the numbers are the old ones, and the strengths multiply them by 0.5, 0.75, 1, 1.25 and 1.5. An equal pull for and against is none.
+- A condition on a line above `change the player to` cannot ask about a mood or a feeling.
+- With one playable person, their name and `the player` are one target.
+
+**Left for later**
+
+- A mood drifts back from the turn it is set (issue 777, as before), so a card reads the word in the same turn.
+- A test card cannot claim a feeling. The Kitchen prints them on a slate.
+- The Tests tab's built bundle, `tools/ide/PaneHost/Resources/testing-surface/surface.js`, is from 25 December and has the old line. Its source is right.
+
+**The results**, beside Phase 11's:
+
+| Floor | Phase 11 | Phase 12 |
+|---|---|---|
+| `test:ci` | 74 of 74 | 74 of 74 |
+| `test:scripts` | 270 | 273 |
+| The testing surface | 391 | 392 |
+| The Dungeo chain | 949 passed | 949 passed |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same, and the same failing lines |
+| The test stories with a tree | 13 pass | 14 pass |
+| The finish line | 243 rows, 13,321 cards | 246 rows, 13,341 cards |
+| Derived rule tests that fail in the capability check | 102 | 102 |
+
+PaneHost.Tests are not among this phase's gates and were not run. UPPS fails 20 cards and Wumpus 7, as at Phase 11.

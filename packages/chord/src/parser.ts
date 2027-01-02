@@ -36,7 +36,7 @@ import {
   ChangeStmt,
   ChangePlayerStmt,
   ChangeMoodStmt,
-  ChangeFeelingStmt,
+  MakeFeelingStmt,
   ClaimDecl,
   ClaimNeedsLine,
   ClaimPredicateNode,
@@ -138,7 +138,7 @@ import {
   DefineMood,
   DefinePersonality,
   DefineProfile,
-  FeelsDecl,
+  FeelingDecl,
   GoalDecl,
   GoalStepDecl,
   InfluenceDecl,
@@ -215,6 +215,9 @@ import type { Remembering } from './memory-words.js';
 import { PRIORITIES_SENTENCE, interruptsOnePersonMessage, isEveryoneWord, isPriorityWord } from './who-speaks-words.js';
 import { levenshtein } from './edit-distance.js';
 import { lex, Line, Token } from './lexer.js';
+import {
+  ATTITUDES, feelingOfVerb, feelingVerbs, NEUTRAL, STRENGTH_WORDS, writtenFeeling, type FeelingForm,
+} from './feelings.js';
 import { proseLine, recordProseRuns, type ProseLine, type ProseRun } from './prose-brackets.js';
 import { mergeSpans, Span, spanOf } from './span.js';
 
@@ -235,7 +238,7 @@ const ARTICLES = new Set(['the', 'a', 'an', 'some']);
 /** ADR-423 change 4: the lines that open a section naming one room to a line. */
 const ROOM_LIST_WORDS = new Set(['route', 'allowed-rooms', 'forbidden-rooms']);
 /** Words that make a machine's trigger a condition and not an act on a thing. */
-const CONDITION_VERBS = new Set(['is', 'are', 'has', 'have', 'does', 'do', 'can', 'cannot', 'knows', 'remembers', 'chance', 'not', 'and', 'or', 'in', 'on']);
+const CONDITION_VERBS = new Set(['is', 'are', 'has', 'have', 'does', 'do', 'can', 'cannot', 'knows', 'remembers', ...feelingVerbs('says'), 'chance', 'not', 'and', 'or', 'in', 'on']);
 
 /**
  * The inflections a written verb may stand for (ADR-329 D1/Q-1: the author
@@ -322,7 +325,7 @@ const DOES_NOT_VERBS: ReadonlyMap<string, 'has' | 'holds' | 'wears' | 'knows' | 
 // `was` joined for the ADR-320 D9 `was discussed` predicate (frozen 2026-08-17).
 // `remembers` joined for ADR-418's memory condition.
 // `are` joins the stops for ADR-375 D7's `<vehicle>'s sails are <setting>`: a name read as a condition's subject ends at it.
-const PHRASE_STOPS = new Set(['is', 'are', 'has', 'holds', 'wears', 'does', 'do', 'can', 'cannot', 'feels', 'knows', 'remembers', 'was', 'and', 'or', 'then', 'to', 'while', 'with']);
+const PHRASE_STOPS = new Set(['is', 'are', 'has', 'holds', 'wears', 'does', 'do', 'can', 'cannot', 'feels', ...feelingVerbs('says'), 'knows', 'remembers', 'was', 'and', 'or', 'then', 'to', 'while', 'with']);
 /** Stop words ending an emit-payload value expression (ADR-216). */
 const EMIT_VALUE_STOPS = new Set(['and', 'when']);
 /**
@@ -685,6 +688,25 @@ const STATEMENT_OPENERS = new Set([
   // ADR-320 conversation-row statements (frozen 2026-08-17):
   'then', 'deflect', 'leave', 'hold',
 ]);
+
+/**
+ * Whether a feeling starts where the cursor stands, or `offset` words on: an
+ * optional strength, then a verb in the form asked for or an attitude.
+ * @param form the verb's form; `attitude` reads `wary of` and its fellows only
+ */
+function feelingAhead(c: Cursor, form: FeelingForm | 'attitude', offset = 0): boolean {
+  const at = offset + (STRENGTH_WORDS.has(c.peek(offset)?.text ?? '') ? 1 : 0);
+  // In a block an attitude follows `is` and a verb does not.
+  const verb = form !== 'attitude' && offset === 0 ? feelingOfVerb(c.peek(at)?.text ?? '', form) : null;
+  const attitude = form === 'says' && offset === 0 ? undefined : ATTITUDES.find((one) => c.isWord(one.words[0], at) && c.isWord(one.words[1], at + 1));
+  return verb !== null || attitude !== undefined;
+}
+
+/** Whether a feeling statement starts where the cursor stands, after `make <person>`. */
+function makesFeeling(c: Cursor): boolean {
+  if (!c.isWord('stop')) return feelingAhead(c, 'make');
+  return feelingOfVerb(c.peek(1)?.text ?? '', 'stop') !== null || (c.isWord('being', 1) && ATTITUDES.some((one) => c.isWord(one.words[0], 2) && c.isWord(one.words[1], 3)));
+}
 
 /** The name a person's own text under `no answer:` is kept by. */
 const NO_ANSWER_TEXT = 'no-answer-text';
@@ -2922,10 +2944,15 @@ class Parser {
           decl.moods.push({ word: moodTok.text.toLowerCase(), span: lineSpan(line) });
         }
       } else if (word === 'feels') {
-        // ADR-310 D3: `feels <disposition> [toward] <entity>`.
+        // `feels <feeling> [toward] <entity>` was removed (ADR-423 change 31).
         this.pos++;
         cur.matchWord('feels');
-        const f = this.parseFeelsTail(cur, line);
+        const f = this.parseRemovedFeels(cur, () => false);
+        if (f) decl.feels.push({ ...f, strength: null, span: lineSpan(line) });
+      } else if (feelingAhead(cur, 'says', word === 'is' ? 1 : 0)) {
+        // ADR-423 change 31: `dislikes the rower`, `is very wary of Hale`.
+        this.pos++;
+        const f = this.parseFeelingLine(cur, line);
         if (f) decl.feels.push(f);
       } else if (word === 'knows') {
         // ADR-310 D3: `knows <topic>, <source>[, <slot>]…`.
@@ -3918,61 +3945,80 @@ class Parser {
   }
 
   /**
-   * Tail of a `feels` line (ADR-310 D3): `<disposition> [toward] <entity>`.
-   * The disposition is longest-matched against the character manifest —
-   * two-word dispositions (`devoted to Greta`) followed by a bare proper
-   * name are structurally ambiguous, so this is a real vocabulary branch
-   * (the `starts <state>` precedent), not hint text. An unmatched word
-   * falls back to structural collection (until `toward` or the target's
-   * article) so the analyzer still names the vocabulary on a miss.
+   * The words after the removed `feels` (ADR-423 change 31), still read so that
+   * the error can write the new form out: `<feeling> [toward] <target>`.
+   * @param c the cursor, after `feels`
+   * @param stop where the target's name ends
+   * @returns the feeling and its target; null when the words make neither
    */
-  private parseFeelsTail(c: Cursor, line: Line): FeelsDecl | null {
-    const dispositionWords: string[] = [];
-    let sawToward = false;
-    const w1 = c.peek();
-    const w2 = c.peek(1);
-    const two = w1?.kind === 'word' && w2?.kind === 'word' ? `${w1.text.toLowerCase()} ${w2.text.toLowerCase()}` : null;
-    if (two !== null && CHARACTER_MANIFEST.dispositions.includes(two)) {
-      c.next();
-      c.next();
-      dispositionWords.push(...two.split(' '));
-    } else if (w1?.kind === 'word' && CHARACTER_MANIFEST.dispositions.includes(w1.text.toLowerCase())) {
-      c.next();
-      dispositionWords.push(w1.text.toLowerCase());
-    } else {
-      while (!c.atEnd()) {
-        const t = c.peek()!;
-        if (t.kind !== 'word' || t.text === 'toward' || ARTICLES.has(t.text)) break;
-        dispositionWords.push(c.next()!.text.toLowerCase());
-      }
-    }
-    if (c.isWord('toward')) {
-      sawToward = true;
-      c.next();
-    }
-    if (dispositionWords.length === 0) {
-      this.diagnostics.error(
-        'parse.feels-disposition',
-        'Expected a disposition word after `feels` (e.g. `feels wary of the player`).',
-        c.restSpan(),
-      );
-      return null;
-    }
-    const target = this.parseNameRef(c, () => false);
-    if (target.words.length === 0) {
-      this.diagnostics.error(
-        'parse.feels-target',
-        sawToward
-          ? 'Expected an entity name after `toward`.'
-          : 'Expected an entity after the disposition — a bare name needs `toward` (`feels neutral toward Tobias`).',
-        c.restSpan(),
-      );
-      return null;
-    }
+  private parseRemovedFeels(c: Cursor, stop: (t: Token) => boolean): { feeling: string; target: NameRef } | null {
+    const from = c.restSpan();
+    const attitude = ATTITUDES.find((one) => c.isWord(one.words[0]));
+    const feeling = attitude?.feeling ?? feelingOfVerb(c.peek()?.text ?? '', 'says');
+    if (feeling !== null) c.next();
+    if (attitude) c.matchWord(attitude.words[1]);
+    c.matchWord('toward');
+    const target = this.parseNameRef(c, stop);
+    const isWhole = feeling !== null && target.words.length > 0;
+    this.diagnostics.error(
+      'parse.removed-feels',
+      removedFormMessage('parse.removed-feels', isWhole ? writtenFeeling(feeling, nameText(target)) : 'dislikes <target>'),
+      from,
+    );
+    return isWhole ? { feeling, target } : null;
+  }
+
+  /**
+   * One feeling where the cursor stands: an optional strength, then a verb in
+   * the form asked for or an attitude. `feelingAhead` has said there is one.
+   * A strength before the wrong kind of word is `parse.feeling-strength`.
+   */
+  private parseFeeling(c: Cursor, form: FeelingForm): { feeling: string; strength: string | null } {
+    const strength = STRENGTH_WORDS.has(c.peek()?.text ?? '') ? c.next()! : null;
+    const word = c.next()!;
+    const verb = feelingOfVerb(word.text, form);
+    const attitude = verb === null ? ATTITUDES.find((one) => one.words[0] === word.text)! : null;
+    if (attitude) c.next();
+    const report = (text: string): void => this.diagnostics.error('parse.feeling-strength', text, strength!.span);
+    if (attitude?.feeling === NEUTRAL && strength) report('`neutral toward` is no feeling at all, so it takes no strength. Leave the word out.');
+    else if (attitude && strength?.text === 'strongly') report(`Write \`very ${attitude.words.join(' ')}\`. \`strongly\` goes before a verb, as in \`strongly dislikes\`.`);
+    else if (verb !== null && strength?.text === 'very') report(`Write \`strongly ${word.text}\`. \`very\` goes before \`wary of\` and \`devoted to\`.`);
+    return { feeling: verb ?? attitude!.feeling, strength: strength?.text ?? null };
+  }
+
+  /** What a feeling is about, to where `stop` says. Reports `parse.feeling-target` and returns null when nothing is named. */
+  private parseFeelingTarget(c: Cursor, feeling: string, stop: (t: Token) => boolean): NameRef | null {
+    const target = this.parseNameRef(c, stop);
+    if (target.words.length > 0) return target;
+    this.diagnostics.error('parse.feeling-target', `Say what the feeling is about: \`${writtenFeeling(feeling, '<person, thing or event>')}\`.`, c.restSpan());
+    return null;
+  }
+
+  /** A feeling line of a person's block (ADR-423 change 31). */
+  private parseFeelingLine(c: Cursor, line: Line): FeelingDecl | null {
+    c.matchWord('is');
+    const { feeling, strength } = this.parseFeeling(c, 'says');
+    const target = this.parseFeelingTarget(c, feeling, () => false);
+    if (!target) return null;
     if (!c.atEnd()) {
-      this.diagnostics.error('parse.feels-trailing', `Unexpected trailing text in the \`feels\` line: \`${c.peek()!.text}\`.`, c.restSpan());
+      this.diagnostics.error('parse.feeling-trailing', `Unexpected words at the end of this feeling: \`${restText(c)}\`. Write each feeling on a line of its own.`, c.restSpan());
     }
-    return { disposition: dispositionWords.join(' '), target, span: lineSpan(line) };
+    return { feeling, strength, target, span: lineSpan(line) };
+  }
+
+  /** The feeling statement after `make <person>` (ADR-423 change 31): one begins, or `stop` ends one. */
+  private parseMakeFeeling(c: Cursor, line: Line, person: NameRef): MakeFeelingStmt | null {
+    const isEnd = c.matchWord('stop') !== null;
+    if (isEnd) c.matchWord('being');
+    const { feeling, strength } = this.parseFeeling(c, isEnd ? 'stop' : 'make');
+    if (isEnd && feeling === NEUTRAL) {
+      this.diagnostics.error('parse.stop-neutral', 'Being neutral is having no feeling, so there is none to stop. Write the feeling that begins: `make <person> like <target>`.', lineSpan(line));
+      return null;
+    }
+    const target = this.parseFeelingTarget(c, feeling, (t) => t.kind === 'word' && t.text === 'when');
+    if (!target) return null;
+    const stmtWhen = this.parseStatementWhen(c, line);
+    return { kind: 'make-feeling', person, act: isEnd ? 'end' : 'begin', feeling, strength, target, stmtWhen, span: lineSpan(line) };
   }
 
   /**
@@ -10034,10 +10080,10 @@ class Parser {
       case 'change': {
         this.pos++;
         c.next();
-        // ADR-310 D3: `change mood to <word>` and `change feeling toward
-        // <entity> to <disposition>` — the same verb Chord uses for states,
-        // extended to the two mutable character axes. The subject is the
-        // clause's `it`; word resolution is the analyzer's gate.
+        // `change mood to <word>` and `change feeling toward <entity> to
+        // <feeling>` name nobody, and were removed (ADR-423 changes 30 and
+        // 31). Both are read so that the analyzer can write the line out
+        // with the name of whoever's block it stands in.
         if (c.isWord('mood') && c.isWord('to', 1)) {
           c.next();
           c.next();
@@ -10056,26 +10102,19 @@ class Parser {
             return null;
           }
           const target = this.parseNameRef(c, (t) => t.kind === 'word' && t.text === 'to');
-          if (target.words.length === 0 || !c.matchWord('to')) {
-            this.diagnostics.error('parse.change-feeling', 'Expected `change feeling toward <entity> to <disposition>`.', c.restSpan());
+          const word = c.matchWord('to') ? c.next() : null;
+          const attitude = ATTITUDES.find((one) => one.words[0] === word?.text);
+          const feeling = attitude?.feeling ?? feelingOfVerb(word?.text ?? '', 'says');
+          if (target.words.length === 0 || feeling === null) {
+            this.diagnostics.error('parse.change-feeling', 'A feeling is changed with `make`: `make <person> trust <target>`.', lineSpan(line));
             return null;
           }
-          const dispositionWords: string[] = [];
-          while (!c.atEnd() && c.peek()!.kind === 'word' && c.peek()!.text !== 'when') {
-            dispositionWords.push(c.next()!.text.toLowerCase());
-          }
-          if (dispositionWords.length === 0) {
-            this.diagnostics.error('parse.change-feeling', 'Expected a disposition word after `to` (e.g. `to wary of`).', c.restSpan());
-            return null;
-          }
+          if (attitude) c.matchWord(attitude.words[1]);
           const stmtWhen = this.parseStatementWhen(c, line);
-          return {
-            kind: 'change-feeling',
-            target,
-            disposition: dispositionWords.join(' '),
-            stmtWhen,
-            span: lineSpan(line),
-          } as ChangeFeelingStmt;
+          const removed: MakeFeelingStmt = {
+            kind: 'make-feeling', person: null, act: 'begin', feeling, strength: null, target, stmtWhen, span: lineSpan(line),
+          };
+          return removed;
         }
         // ADR-327 D9/D10: `change the player to <entity>` — the role moves to
         // a named character. The tail is a name ref, not the single state word
@@ -10139,6 +10178,7 @@ class Parser {
         // `off`); the item's name runs to `when` or the end of the line.
         // ADR-400 D12: `make <character> know <topic>[, <slot>]…`.
         // ADR-418 A2: `remember`, `forget`, `stop remembering`, `start remembering`.
+        // ADR-423 change 31: a feeling, or `stop` and one.
         this.pos++;
         c.next();
         const actor = this.parseNameRef(
@@ -10147,7 +10187,8 @@ class Parser {
             t.kind === 'word' &&
             (['wear', 'know', 'remember', 'forget'].includes(t.text) ||
               (t.text === 'take' && c.isWord('off', 1)) ||
-              ((t.text === 'stop' || t.text === 'start') && c.isWord('remembering', 1))),
+              ((t.text === 'stop' || t.text === 'start') && c.isWord('remembering', 1)) ||
+              makesFeeling(c)),
         );
         if (actor.words.length === 0) {
           this.diagnostics.error('parse.make-actor', 'Expected an actor after `make` — `make <actor> wear <item>`, `make <actor> take off <item>` or `make <character> know <topic>`.', c.restSpan());
@@ -10165,6 +10206,7 @@ class Parser {
           const known: KnowStmt = { kind: 'know', character: actor, topic, slots, stmtWhen, span: lineSpan(line) };
           return known;
         }
+        if (makesFeeling(c)) return this.parseMakeFeeling(c, line, actor);
         if (['remember', 'forget', 'stop', 'start'].some((verb) => c.isWord(verb))) return this.parseMemoryStatement(c, line, actor);
         let verb: 'wear' | 'take-off';
         if (c.matchWord('wear')) {
@@ -10174,7 +10216,7 @@ class Parser {
           c.next();
           verb = 'take-off';
         } else {
-          this.diagnostics.error('parse.make-verb', `Expected \`wear\`, \`take off\`, \`know\`, \`remember\`, \`forget\`, \`stop remembering\` or \`start remembering\` after the actor in the \`make\` statement.${this.misparseHint(line)}`, c.restSpan());
+          this.diagnostics.error('parse.make-verb', `Expected \`wear\`, \`take off\`, \`know\`, \`remember\`, \`forget\`, \`stop remembering\`, \`start remembering\` or a feeling (\`trust\`, \`wary of\`, \`stop trusting\`) after the actor in the \`make\` statement.${this.misparseHint(line)}`, c.restSpan());
           return null;
         }
         const item = this.parseNameRef(c, (t) => t.kind === 'word' && t.text === 'when');
@@ -11184,10 +11226,11 @@ class Parser {
     c.next(); // does | do
     const verb = c.matchWord('not') ? c.next() : undefined;
     const kind = verb?.kind === 'word' ? DOES_NOT_VERBS.get(verb.text) : undefined;
-    if (!verb || kind === undefined) {
+    const feeling = verb?.kind === 'word' ? feelingOfVerb(verb.text, 'make') : null;
+    if (!verb || (kind === undefined && feeling === null)) {
       this.diagnostics.error(
         'parse.predicate-does-not',
-        `Expected \`not\` and one of ${[...DOES_NOT_VERBS.keys()].map((v) => `\`${v}\``).join(', ')} after \`${word.text}\` (\`the clerk does not have the lantern\`).`,
+        `Expected \`not\` and one of ${[...DOES_NOT_VERBS.keys(), ...feelingVerbs('make')].map((v) => `\`${v}\``).join(', ')} after \`${word.text}\` (\`the clerk does not have the lantern\`).`,
         verb?.span ?? word.span,
       );
       return { kind: 'condition-ref', name: word.text, span: word.span };
@@ -11198,9 +11241,31 @@ class Parser {
       return { kind: 'condition-ref', name: word.text, span: word.span };
     }
     const span = mergeSpans(word.span, thing.span);
-    const predicate: Predicate = kind === 'knows' ? { kind, topic: thing, span } : { kind, thing, span };
+    const predicate: Predicate = kind === undefined ? { kind: 'feels', feeling: feeling!, target: thing, span }
+      : kind === 'knows' ? { kind, topic: thing, span } : { kind, thing, span };
     const whole = mergeSpans(subject.span, span);
     return { kind: 'not', operand: { kind: 'predicate', subject, predicate, span: whole }, span: whole };
+  }
+
+  /**
+   * A feeling in a condition (ADR-423 change 31), which holds at any strength:
+   * a strength written there is `parse.feeling-condition-strength`.
+   * @param c the cursor, at the verb or after `is`
+   * @param subject who is asked about
+   * @param first the predicate's first word, where its span begins
+   */
+  private parseFeelsPredicate(c: Cursor, subject: ValueExpr, first: Token): ConditionNode {
+    const inName = subject.kind === 'ref' && STRENGTH_WORDS.has(subject.ref.words[subject.ref.words.length - 1]);
+    const { feeling, strength } = this.parseFeeling(c, 'says');
+    if (inName || strength) {
+      const word = strength ?? (subject.kind === 'ref' ? subject.ref.words[subject.ref.words.length - 1] : '');
+      this.diagnostics.error('parse.feeling-condition-strength', `A condition holds at any strength. Leave out \`${word}\`.`, first.span);
+    }
+    const target = this.parseFeelingTarget(c, feeling, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
+    if (!target) return { kind: 'condition-ref', name: first.text, span: first.span };
+    const asked = inName && subject.kind === 'ref' ? { ...subject, ref: { ...subject.ref, words: subject.ref.words.slice(0, -1) } } : subject;
+    const span = mergeSpans(first.span, target.span);
+    return { kind: 'predicate', subject: asked, predicate: { kind: 'feels', feeling, target, span }, span: mergeSpans(subject.span, span) };
   }
 
   private parsePredicateBody(c: Cursor, line: Line, subject: ValueExpr): ConditionNode {
@@ -11228,6 +11293,10 @@ class Parser {
     if (t.text === 'is' || (t.text === 'are' && !sailsAre)) {
       c.next();
       const negated = !!c.matchWord('not');
+      if (feelingAhead(c, 'attitude')) {
+        const node = this.parseFeelsPredicate(c, subject, t);
+        return negated ? { kind: 'not', operand: node, span: node.span } : node;
+      }
       if (c.isWord('a') || c.isWord('an')) {
         c.next();
         const cls = this.collectWords(c, new Set());
@@ -11481,45 +11550,15 @@ class Parser {
       };
     }
 
+    if (feelingOfVerb(t.text, 'says') !== null) return this.parseFeelsPredicate(c, subject, t);
+
     if (t.text === 'feels') {
-      // ADR-310 D13: `<subject> feels <disposition> toward <entity>` — the
-      // same longest-match rule as the create-block `feels` line (two-word
-      // dispositions before a bare proper-name target need the vocabulary).
+      // `<subject> feels <feeling> toward <entity>` was removed (ADR-423 change 31).
       c.next();
-      const dispositionWords: string[] = [];
-      const w1 = c.peek();
-      const w2 = c.peek(1);
-      const two = w1?.kind === 'word' && w2?.kind === 'word' ? `${w1.text.toLowerCase()} ${w2.text.toLowerCase()}` : null;
-      if (two !== null && CHARACTER_MANIFEST.dispositions.includes(two)) {
-        c.next();
-        c.next();
-        dispositionWords.push(...two.split(' '));
-      } else if (w1?.kind === 'word' && CHARACTER_MANIFEST.dispositions.includes(w1.text.toLowerCase())) {
-        c.next();
-        dispositionWords.push(w1.text.toLowerCase());
-      } else {
-        while (!c.atEnd()) {
-          const tok = c.peek()!;
-          if (tok.kind !== 'word' || tok.text === 'toward' || ARTICLES.has(tok.text)) break;
-          dispositionWords.push(c.next()!.text.toLowerCase());
-        }
-      }
-      c.matchWord('toward');
-      const target = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
-      if (dispositionWords.length === 0 || target.words.length === 0) {
-        this.diagnostics.error(
-          'parse.feels-predicate',
-          'Expected `feels <disposition> toward <entity>` (e.g. `it feels trusts toward the player`).',
-          c.restSpan(),
-        );
-        return { kind: 'condition-ref', name: 'feels', span: t.span };
-      }
-      return {
-        kind: 'predicate',
-        subject,
-        predicate: { kind: 'feels', disposition: dispositionWords.join(' '), target, span: mergeSpans(t.span, target.span) },
-        span: mergeSpans(subject.span, target.span),
-      };
+      const read = this.parseRemovedFeels(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
+      if (!read) return { kind: 'condition-ref', name: 'feels', span: t.span };
+      const span = mergeSpans(t.span, read.target.span);
+      return { kind: 'predicate', subject, predicate: { kind: 'feels', ...read, span }, span: mergeSpans(subject.span, span) };
     }
 
     if (t.text === 'was' && c.isWord('discussed', 1)) {
@@ -11572,7 +11611,7 @@ class Parser {
       return negated ? { kind: 'not', operand: node, span: whole } : node;
     }
 
-    this.diagnostics.error('parse.predicate', `Unknown predicate \`${t.text}\` — expected is or are, is a, is in, is on, has, does not, holds, wears, feels, knows, remembers, or can/cannot see/reach/hear.`, t.span);
+    this.diagnostics.error('parse.predicate', `Unknown predicate \`${t.text}\` — expected is or are, is a, is in, is on, has, does not, holds, wears, a feeling (likes, is wary of), knows, remembers, or can/cannot see/reach/hear.`, t.span);
     c.next();
     return { kind: 'condition-ref', name: t.text, span: t.span };
   }

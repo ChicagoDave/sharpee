@@ -23,7 +23,7 @@ create Curtis
     He has stopped shaping anything. He is just holding on to the table.
   phrase detail while Curtis is spoken:
     He is working fast now, and well.
-  phrase detail while Curtis feels likes toward the driver:
+  phrase detail while Curtis likes the driver:
     He nods when he sees you.
 
   on every turn
@@ -36,7 +36,8 @@ create Curtis
 
   after the player accusing
     set Curtis's wariness to 8
-    change feeling toward the driver to dislikes
+    make Curtis dislike the driver
+    make Curtis stop liking the driver
     phrase curtis-accused
 
   on the player talking
@@ -70,7 +71,8 @@ define topics for Curtis
   about "football", "the match", "goalkeeper", "work", "bread" while Curtis's wariness is at least 1:
     refuse curtis-silent
   about "football", "the match", "goalkeeper", "work", "bread" while not Curtis's wariness is at least 1:
-    change feeling toward the driver to likes
+    make Curtis like the driver
+    make Curtis stop disliking the driver
     phrase curtis-on-football
   about "benny", "old benny" while Curtis's wariness is at least 1:
     refuse curtis-silent

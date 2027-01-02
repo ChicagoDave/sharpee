@@ -800,7 +800,7 @@ create Ankhu aka father, priest
   pronouns he
   in the Courtyard
   mood calm
-  feels likes the player
+  likes the player
   thinks the list-of-names is unchanged, certain, assumed
   states: guarded, frightened
 
@@ -829,7 +829,7 @@ define topics for Ankhu
   about "hotepib", "the king", "the ring", "the name ring", "the old king":
     phrase ankhu-which-king when not king-is-named
     phrase ankhu-remembers when king-is-named
-    change feeling toward the player to trusts when the strange ring is known
+    make Ankhu trust the player when the strange ring is known
     change the clothes chest to released when the strange ring is known
   about "the skin", "the leopard skin", "the chest", "the seal":
     phrase ankhu-skin-no when not chest-is-free
@@ -849,7 +849,7 @@ define condition king-is-named: the strange ring is known
 
 define condition chest-is-free: the clothes chest is released
 
-define condition ankhu-trusts: Ankhu feels trusts toward the player
+define condition ankhu-trusts: Ankhu trusts the player
 
 define condition told-of-names: Ankhu knows new-names
 

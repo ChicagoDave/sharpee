@@ -403,3 +403,203 @@ import sys,json; sys.path.insert(
 [12:34:16] EDIT: File written — docs/work/reduced-chord-syntax/forms-phase-11.md
 [12:34:16] EDIT: File changed via Bash — docs/work/reduced-chord-syntax/forms-phase-11.md
 ```
+
+## Activity Log (auto-captured)
+```
+[12:38:33] EDIT: File changed via Bash — docs/context/session-20270102-0426-reduced-chord-syntax.md
+[12:39:17] EDIT: File changed via Bash — packages/chord/src/analyzer/room-groups.ts
+[12:39:17] EDIT: File changed via Bash — packages/chord/src/ast.ts
+[12:39:17] EDIT: File changed via Bash — packages/chord/src/condition-disjoint.ts
+[12:39:17] EDIT: File changed via Bash — packages/chord/src/ir.ts
+[12:39:17] EDIT: File changed via Bash — packages/chord/src/parser.ts
+[12:40:10] BUILD: Build passed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/649287402984/scra
+[12:40:18] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+p='/private/tmp/claude-501/s/6492
+[12:40:18] EDIT: File changed via Bash — packages/chord/src/analyzer.ts
+[12:40:18] EDIT: File changed via Bash — packages/chord/src/claims-cone-rules.ts
+[12:40:18] EDIT: File changed via Bash — packages/chord/src/identity.ts
+[12:40:18] EDIT: File changed via Bash — packages/chord/src/removed-forms.ts
+[12:40:18] EDIT: File changed via Bash — packages/chord/src/validate-ir.ts
+[12:40:18] EDIT: File changed via Bash — packages/story-loader/src/select-ids.ts
+[12:40:27] BUILD: Build passed — cd /Users/david/repos/sharpee; C=packages/chord/src; grep -n "  TopicRow,\|Excha
+[12:40:44] BUILD: Build passed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/649287402984/scra
+[12:41:25] EDIT: File changed via Bash — scripts/reduce-chord.mjs
+[12:41:56] EDIT: File changed via Bash — branch-stories/fernhill/fernhill.story
+[12:41:56] EDIT: File changed via Bash — branch-stories/ides-of-march/ides-of-march.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e001-surveyors-chest/e001-surveyors-chest.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e002-paper-trail-of-aunt-ida/people.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e004-auction-lot-forty/e004-auction-lot-forty.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e005-cartographers-children/e005-cartographers-children.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e006-metal-detector-club/e006-metal-detector-club.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e007-dinner-at-harrow-lock/e007-dinner-at-harrow-lock.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e008-the-understudy/e008-the-understudy.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e009-glasshouse-nine/e009-glasshouse-nine.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e010-snowbound-chess-club/e010-snowbound-chess-club.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e011-the-fifth-bellringer/e011-the-fifth-bellringer.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e012-death-on-the-night-shift/benny.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e012-death-on-the-night-shift/curtis.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e012-death-on-the-night-shift/magda.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e012-death-on-the-night-shift/shireen.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e013-scribe-of-the-silent-tomb/e013-scribe-of-the-silent-tomb.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e014-the-false-door/e014-the-false-door.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e015-nile-in-flood/e015-nile-in-flood.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e016-archaeologists-cipher/e016-archaeologists-cipher.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e017-feather-and-scale/regions/baker.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e017-feather-and-scale/regions/court.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e017-feather-and-scale/regions/river.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e019-the-long-sleepers/people/gardener.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e019-the-long-sleepers/people/marguerite.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e019-the-long-sleepers/people/osei.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e020-salvage-rights/e020-salvage-rights.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e021-low-gravity-olympics/e021-low-gravity-olympics.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e022-first-contact-kitchen/e022-first-contact-kitchen.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e023-doldrums/e023-doldrums.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e024-chronometer/e024-chronometer.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e026-whale-road/e026-whale-road.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e027-cable-layer/people.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e028-last-tram-to-elm-street/e028-last-tram-to-elm-street.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e029-bus-driver-strike/e029-bus-driver-strike.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e030-signal-box-at-crewhurst/e030-signal-box-at-crewhurst.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e031-taxi-in-the-rain/e031-taxi-in-the-rain.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e032-metro-ghost-station/places/archive.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e033-parade-day-gridlock/e033-parade-day-gridlock.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e034-the-borrowed-spell/e034-the-borrowed-spell.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e035-hedge-witch-exam/e035-hedge-witch-exam.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e036-mirror-court/e036-mirror-court.story
+[12:41:56] EDIT: File changed via Bash — capability-stories/e037-alchemists-tenement/tenants/dragomir.chord
+[12:41:56] EDIT: File changed via Bash — capability-stories/e038-the-weather-guild/e038-the-weather-guild.story
+[12:41:57] EDIT: File changed via Bash — capability-stories/e039-clockmakers-bridge/e039-clockmakers-bridge.story
+[12:41:57] EDIT: File changed via Bash — capability-stories/e040-automaton-orchestra/e040-automaton-orchestra.story
+[12:41:57] EDIT: File changed via Bash — capability-stories/e041-mill-at-stonebeck/e041-mill-at-stonebeck.story
+[12:41:57] EDIT: File changed via Bash — capability-stories/e042-elevator-inspector/e042-elevator-inspector.story
+[12:41:57] EDIT: File changed via Bash — capability-stories/e044-apothecarys-fire/e044-apothecarys-fire.story
+[12:41:57] EDIT: File changed via Bash — capability-stories/e053-snow-school/e053-snow-school.story
+[12:41:57] EDIT: File changed via Bash — capability-stories/e056-hospital-in-the-church/e056-hospital-in-the-church.story
+[12:41:57] EDIT: File changed via Bash — capability-stories/e068-breadfruit-and-radio/people/sterling.chord
+[12:41:57] EDIT: File changed via Bash — capability-stories/e068-breadfruit-and-radio/people/tomasi.chord
+[12:41:57] EDIT: File changed via Bash — capability-stories/e072-ghost-of-the-galleon/e072-ghost-of-the-galleon.story
+[12:41:57] EDIT: File changed via Bash — packages/chord/tests/adr-320-phase4.test.ts
+[12:41:57] EDIT: File changed via Bash — packages/chord/tests/adr-320-threads.test.ts
+[12:41:57] EDIT: File changed via Bash — packages/chord/tests/fixtures/lexer-golden/conversation-surface.story
+[12:41:57] EDIT: File changed via Bash — packages/chord/tests/fixtures/topic-vignette.story
+[12:41:57] EDIT: File changed via Bash — packages/story-loader/tests/adr-320-phase7.test.ts
+[12:41:57] EDIT: File changed via Bash — packages/story-loader/tests/adr-320-phase8.test.ts
+[12:41:57] EDIT: File changed via Bash — packages/story-loader/tests/adr-320-phase9.test.ts
+[12:41:57] EDIT: File changed via Bash — packages/story-loader/tests/adr-421-who-speaks.test.ts
+[12:41:57] EDIT: File changed via Bash — packages/story-loader/tests/manner-beat-renders.test.ts
+[12:41:57] EDIT: File changed via Bash — packages/story-loader/tests/publish-readiness-phase11.test.ts
+[12:41:57] EDIT: File changed via Bash — stories/character-acceptance/chord/phase8-scenes.story
+[12:41:57] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/conversation-threads/content.mdx
+[12:41:57] EDIT: File changed via Bash — website/src/app/chord/stdlib/npcs/talking-asking-telling/content.mdx
+[12:42:07] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+p='scripts/reduce-chord.mjs'; s=o
+[12:42:18] EDIT: File changed via Bash — packages/chord/tests/fixtures/topic-basic.story
+[12:42:18] EDIT: File changed via Bash — packages/chord/tests/lexer-golden.test.ts
+[12:42:18] EDIT: File changed via Bash — packages/story-loader/tests/adr-320-phase10-threads.test.ts
+[12:42:18] EDIT: File changed via Bash — packages/story-loader/tests/composed-clause-order.test.ts
+[12:42:18] EDIT: File changed via Bash — packages/story-loader/tests/gh-1039-deflect-in-a-row.test.ts
+[12:43:00] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+import sys; sys.path.insert(0,'/p
+[12:43:43] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/parser-each-package.test.ts.snap
+[12:43:43] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/parser-phase-b.test.ts.snap
+[12:43:43] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/parser.test.ts.snap
+[12:43:43] EDIT: File changed via Bash — packages/chord/tests/adr-320-phase3.test.ts
+[12:43:43] EDIT: File changed via Bash — packages/chord/tests/adr-423-talking.test.ts
+[12:43:43] EDIT: File changed via Bash — packages/chord/tests/fixtures/lexer-golden/lexer-golden.json
+[12:46:59] EDIT: File changed via Bash — packages/character/src/conversation/thread-runtime.ts
+[12:46:59] EDIT: File changed via Bash — packages/lang-en-us/src/actions/asking.ts
+[12:46:59] EDIT: File changed via Bash — packages/lang-en-us/src/message-contract.ts
+[12:46:59] EDIT: File changed via Bash — packages/stdlib/src/actions/helpers/dialogue-selector.ts
+[12:46:59] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/asking/asking.ts
+[12:46:59] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/telling/telling.ts
+[12:46:59] EDIT: File changed via Bash — packages/story-loader/src/runtime/core.ts
+[12:46:59] EDIT: File changed via Bash — packages/story-loader/src/runtime/dispatch-verbs.ts
+[12:46:59] EDIT: File changed via Bash — packages/story-loader/src/runtime/on-clauses.ts
+[12:46:59] EDIT: File changed via Bash — packages/story-loader/src/runtime/statements.ts
+[12:48:18] EDIT: File changed via Bash — packages/story-loader/src/runtime/conversation-threads.ts
+[12:48:18] EDIT: File changed via Bash — packages/story-loader/src/runtime/dialogue.ts
+[12:48:28] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+import sys; sys.path.insert(0,'/p
+[12:48:35] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+import sys; sys.path.insert(0,'/p
+[12:48:35] EDIT: File changed via Bash — packages/stdlib/src/actions/index.ts
+[12:49:06] BUILD: Build failed — cd /Users/david/repos/sharpee; S=/private/tmp/claude-501/s/649287402984/scratchp
+[12:49:06] EDIT: File changed via Bash — packages/chord/src/message-contract-table.ts
+[12:49:41] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+import sys; sys.path.insert(0,'/p
+[12:49:41] EDIT: File changed via Bash — packages/character/src/conversation/index.ts
+[12:49:41] EDIT: File changed via Bash — packages/character/src/index.ts
+[12:49:41] EDIT: File changed via Bash — packages/lang-en-us/src/message-preview.ts
+[12:49:41] EDIT: File changed via Bash — packages/lang-en-us/tests/dialogue-attribution.test.ts
+[12:49:41] EDIT: File changed via Bash — packages/stdlib/tests/unit/actions/dialogue-selector-socket.test.ts
+[12:49:41] EDIT: File changed via Bash — packages/stdlib/tests/unit/validation/adr-231-d4-topic.test.ts
+[12:49:41] EDIT: File changed via Bash — packages/story-loader/tests/adr-333-source-facts.test.ts
+[12:49:41] EDIT: File changed via Bash — packages/story-loader/tests/topic-dispatch.test.ts
+[12:50:33] BUILD: Build failed — cd /Users/david/repos/sharpee; python3 - <<'E'
+for p in ('packages/stdlib/tests/
+[12:50:33] EDIT: File changed via Bash — packages/platform-browser/tests/channels/prose.test.ts
+[12:50:33] EDIT: File changed via Bash — packages/stdlib/tests/channels/standard.test.ts
+[12:50:33] EDIT: File changed via Bash — packages/story-loader/tests/adr-423-talking.test.ts
+[12:50:43] TEST: Tests failed — cd /Users/david/repos/sharpee; grep -rnE "^  (a|an) (person|thing).*animal|  an 
+[12:51:18] BUILD: Build failed — cd /Users/david/repos/sharpee; python3 - <<'E'
+import sys; sys.path.insert(0,'/p
+[12:51:30] BUILD: Build failed — cd /Users/david/repos/sharpee; python3 - <<'E'
+p='packages/chord/src/analyzer.ts
+[12:51:58] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+import sys; sys.path.insert(0,'/p
+[12:52:31] TEST: Tests failed — 1 failed 2208 passed 2084 passed 716 passed 610 passed 2471 passed
+[12:52:38] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[12:53:16] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/character.md
+[12:53:16] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/index.md
+[12:53:16] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/stdlib.md
+[12:53:16] EDIT: File changed via Bash — test-stories/lift-lobby/lift-lobby.story
+[12:53:25] TEST: Tests passed — 1 passed 1 passed
+[12:54:18] TEST: Tests passed — 1 passed 1 passed
+[12:54:56] EDIT: File changed via Bash — test-stories/lift-lobby/lift-lobby.tests/lftdown1.json
+[12:54:56] EDIT: File changed via Bash — test-stories/lift-lobby/lift-lobby.tests/lftmain1.json
+[12:54:56] EDIT: File changed via Bash — test-stories/lift-lobby/lift-lobby.tests/lftruns1.json
+[12:54:56] EDIT: File changed via Bash — test-stories/lift-lobby/lift-lobby.tests/lftwick1.json
+[12:54:56] EDIT: File changed via Bash — test-stories/lift-lobby/lift-lobby.tests/manifest.json
+[12:56:45] TEST: Tests failed — 1 failed 1 failed 1 failed
+[12:56:57] EDIT: File changed via Bash — capability-stories/e023-doldrums/e023-doldrums.tests/137pkmc0.json
+[13:03:14] EDIT: File changed via Bash — branch-stories/upps/upps.tests/a370cont.json
+[13:03:14] EDIT: File changed via Bash — stories/character-acceptance/tests/transcripts/b1-no-temperament.transcript
+[13:03:14] EDIT: File changed via Bash — stories/character-acceptance/tests/transcripts/b1-witness.transcript
+[13:09:08] EDIT: File changed via Bash — packages/chord/chord.ebnf
+[13:09:23] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+p='packages/chord/src/parser.ts';
+[13:09:30] EDIT: File changed via Bash — packages/chord/tests/language-version.test.ts
+[13:09:58] EDIT: File changed via Bash — website/src/app/chord/cookbook/social/asking-and-telling/content.mdx
+[13:09:58] EDIT: File changed via Bash — website/src/app/chord/guide/behavior/topic-tables/content.mdx
+[13:09:58] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/exchanges/content.mdx
+[13:09:58] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/greetings/content.mdx
+[13:09:58] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/initiative/content.mdx
+[13:09:58] EDIT: File changed via Bash — website/src/app/learn/fernhill/people/content.mdx
+[13:10:34] EDIT: File changed via Bash — docs/architecture/chord-grammar-changes.md
+[13:10:34] EDIT: File changed via Bash — docs/work/reduced-chord-syntax/capabilities.md
+[13:10:34] EDIT: File changed via Bash — test-stories/README.md
+[13:10:34] EDIT: File changed via Bash — test-stories/lift-lobby/lift-lobby.test-set.md
+[13:10:56] TEST: Tests passed — 1 passed 27 passed
+[13:10:56] EDIT: File changed via Bash — packages/story-loader/tests/zz-probe.test.ts
+[13:11:04] EDIT: File changed via Bash — docs/work/reduced-chord-syntax/by-hand.md
+[13:11:04] EDIT: File changed via Bash — docs/work/reduced-chord-syntax/release-note-entries.md
+[13:11:04] EDIT: File changed via Bash — scripts/__tests__/reduce-chord.test.ts
+[13:11:18] TEST: Tests passed — 25 passed 20 passed
+[13:11:18] EDIT: File changed via Bash — packages/character/tests/conversation/thread-runtime.test.ts
+[13:11:25] TEST: Tests passed — 1 passed 17 passed
+[13:11:39] TEST: Tests passed — 1 passed 2 passed
+[13:12:44] BUILD: Build passed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/649287402984/scra
+[13:13:12] TEST: Tests passed — 35 passed
+[13:16:57] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee; S=/private/tmp/claude-501/s/649287402984/scratchp
+[13:17:38] EDIT: File changed via Bash — docs/work/reduced-chord-syntax/census.md
+[13:24:33] BUILD: Build passed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/649287402984/scra
+[13:24:33] EDIT: File changed via Bash — packages/branch-tester/src/claims/claim-candidates.ts
+[13:24:33] EDIT: File changed via Bash — packages/branch-tester/src/derived-runner.ts
+[13:24:33] EDIT: File changed via Bash — packages/world-index/src/branches.ts
+[13:24:56] EDIT: File changed via Bash — packages/branch-tester/tests/derived-talking.test.ts
+[13:24:56] EDIT: File changed via Bash — packages/world-index/tests/branches.test.ts
+[13:27:33] TEST: Tests passed — 270 passed 391 passed
+[13:36:07] TEST: Tests passed — 270 passed 391 passed
+[13:37:31] TEST: Tests passed — 14 passed 167 passed
+[13:37:49] GIT: Git operation — printf '%s\n' branch-stories capability-stories docs packages scripts stories te
+```

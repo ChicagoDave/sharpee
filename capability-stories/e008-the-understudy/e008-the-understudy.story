@@ -993,8 +993,8 @@ create Miss Quill aka wardrobe mistress
   in the Wardrobe
   mood calm
   states: curious-still, misled, told
-  feels dislikes toward Roland Thane
-  feels likes toward Vivian Lace
+  dislikes Roland Thane
+  likes Vivian Lace
   knows the-row, witnessed, certain
   knows the-drops, told, suspects
   spreads the-row to anyone

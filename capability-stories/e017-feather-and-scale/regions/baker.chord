@@ -8,14 +8,14 @@ create Hepu aka baker
   in the Hall of Waiting
   mood resigned
   temperament honor over desire
-  feels despises Ankhu
+  despises Ankhu
   knows the-receipt, inferred, suspects
   knows the-hatred, witnessed, certain
   states, reversible: bitter, cold, listening, forgiving
 
   He is a broad man gone narrow, with old flour in the creases of his hands. He is sitting very upright.
 
-  phrase detail while Hepu feels despises Ankhu:
+  phrase detail while Hepu despises Ankhu:
     He has not once looked you in the face.
 
   phrase detail while the player has the rod of office:
@@ -95,7 +95,7 @@ define trait wronged-by-ankhu
 
   on the player begging while it is listening
     change Hepu to forgiving
-    change feeling toward Ankhu to neutral
+    make Hepu neutral toward Ankhu
     lower the heart's burden by 1
     move the loaf to the player
     phrase hepu-forgives

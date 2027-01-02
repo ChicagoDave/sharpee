@@ -705,7 +705,7 @@ create Meryet aka painter
   she is thinking, and she is thinking now.
 
   on every turn while the Descending Stair is smudged, once
-    change mood to angry
+    change Meryet's mood to angry
     phrase meryet-smells-smoke
 
   goal confide, high
@@ -773,7 +773,7 @@ or
 define topics for Merneb
   about "the grain", "barley", "sacks", "stolen grain":
     change Merneb to insulted
-    change mood to angry
+    change Merneb's mood to angry
     phrase merneb-insulted
   about "salt", "the grain store", "store":
     phrase merneb-lets-in when Merneb is softened

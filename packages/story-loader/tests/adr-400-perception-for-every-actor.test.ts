@@ -1,12 +1,12 @@
 /**
  * What an NPC of a Chord story perceives: nothing of an event in another
  * room, and a played sound when the story marks it a `listener`. A character
- * with a mood thinks less of someone it sees take a thing, and one that
- * perceives a line learns from it.
+ * with a mood is alarmed by a blow it sees struck, and one that perceives a
+ * line learns from it.
  *
  * REAL-PATH: real chord compile, the loader's real binding and
  * `GameEngine.executeTurn`. The tests add only behaviors: one writes down
- * what its NPC perceived, one takes the bell.
+ * what its NPC perceived, one strikes the bell.
  *
  * Public interface: none (test module).
  * Owner context: story-loader tests
@@ -156,48 +156,43 @@ create Alex
   You.
 `;
 
-/** Vey takes the bell on the first turn, with the player next door. */
-async function veyTakesTheBell(arrange: (booted: Awaited<ReturnType<typeof bootTurns>>) => void = () => undefined) {
+/** Vey strikes the bell on every turn, with the player next door. */
+async function veyStrikesTheBell(arrange: (booted: Awaited<ReturnType<typeof bootTurns>>) => void = () => undefined) {
   const booted = await bootTurns(REFECTORY);
-  const { world, engine, id } = booted;
+  const { world, engine, stream, id } = booted;
   engine.getNpcService().registerBehavior({
-    id: 'test-taker',
-    onTurn: (context) => {
-      const bell = world.getEntity(id('bell'))!;
-      if (world.getLocation(bell.id) !== context.npc.id) context.act(IFActions.TAKING, { directObject: bell });
-    },
+    id: 'test-striker',
+    onTurn: (context) => void context.act(IFActions.ATTACKING, { directObject: world.getEntity(id('bell'))! }),
   });
-  world.getEntity(id('vey'))!.get(NpcTrait)!.behaviorId = 'test-taker';
+  world.getEntity(id('vey'))!.get(NpcTrait)!.behaviorId = 'test-striker';
   arrange(booted);
-  const feelingForVey = (): number =>
-    world.getEntity(id('orrin'))!.get(CharacterModelTrait)!.getDispositionValue(id('vey'));
-  return { ...booted, feelingForVey };
+  const alarmOfOrrin = (): number => world.getEntity(id('orrin'))!.get(CharacterModelTrait)!.threatValue;
+  const strikes = (): number => eventsOfType(stream, 'if.event.attacked').length;
+  return { ...booted, alarmOfOrrin, strikes };
 }
 
 describe('a character answers what another character does (ADR-400 D5)', () => {
-  it('Orrin sees Vey take the bell, and thinks less of Vey on his next turn', async () => {
-    const { world, turn, id, feelingForVey } = await veyTakesTheBell();
+  it('Orrin sees Vey strike the bell, and is alarmed on his next turn', async () => {
+    const { world, turn, id, alarmOfOrrin, strikes } = await veyStrikesTheBell();
     await turn('wait');
-    expect(world.getLocation(id('bell'))).toBe(id('vey'));
-    expect(feelingForVey()).toBe(0);
+    expect(strikes()).toBe(1);
+    expect(alarmOfOrrin()).toBe(0);
 
     await turn('wait');
-    expect(feelingForVey()).toBe(-5);
-
-    await turn('wait');
-    expect(feelingForVey()).toBe(-5);
+    expect(alarmOfOrrin()).toBeGreaterThan(0);
+    expect(world.getEntity(id('orrin'))!.get(CharacterModelTrait)!.feelings).toEqual({});
   });
 
-  it('thinks no less of Vey when he cannot see who took it', async () => {
-    const { world, turn, id, feelingForVey } = await veyTakesTheBell(({ world, id }) => {
+  it('is not alarmed when he cannot see who struck it', async () => {
+    const { turn, alarmOfOrrin, strikes } = await veyStrikesTheBell(({ world, id }) => {
       world.getEntity(id('vey'))!.add(
         new ConcealedStateTrait({ targetId: id('refectory'), position: 'behind', quality: 'good' }),
       );
     });
     await turn('wait');
     await turn('wait');
-    expect(world.getLocation(id('bell'))).toBe(id('vey'));
-    expect(feelingForVey()).toBe(0);
+    expect(strikes()).toBeGreaterThan(0);
+    expect(alarmOfOrrin()).toBe(0);
   });
 });
 

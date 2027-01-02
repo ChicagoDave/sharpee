@@ -168,6 +168,26 @@ const FORMS = {
     example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n\ndefine exchange which-floor for Ozzie\n  answer "one":\n    phrase up\n\ndefine topics for Ozzie\n  about "the lift":\n    phrase up\n    then asks which-floor\n\ndefine phrase up\n  Up.\n',
     message: (word, person, question) => `Name who asks: \`${person} ${word} ${question}\`. It may end in \`when <condition>\`.`,
   }),
+  // ADR-423 change 31: a feeling is written as a sentence about the person.
+  'parse.removed-feels': spec({
+    form: '`feels`, in a person\'s block and in a condition',
+    replacement: 'the feeling by itself: `dislikes the rower`, `is wary of Hale`',
+    example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n  feels likes toward the Hall\n',
+    message: (written) => `Write the feeling without \`feels\`: \`${written}\`.`,
+  }),
+  'analysis.removed-change-feeling': spec({
+    form: '`change feeling toward`',
+    replacement: '`make <person> <feeling> <target>`',
+    example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n  mood calm\n\n  after the player entering the Hall\n    change feeling toward the player to likes\n',
+    message: (written, person) => `Name whose feeling it is: \`${written}\`. Any other feeling stays. To end one, write \`make ${person} stop liking\`, or whichever feeling it is, and then what it is about.`,
+  }),
+  // ADR-423 change 30: a mood is changed by naming whose it is.
+  'analysis.removed-change-mood': spec({
+    form: '`change mood to` with nobody named',
+    replacement: '`change <person>\'s mood to <mood>`',
+    example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n  mood calm\n\n  after the player entering the Hall\n    change mood to angry\n',
+    message: (whose, mood) => `Name whose mood it is: \`change ${whose} mood to ${mood}\`.`,
+  }),
   // ADR-423 change 29: a clause on asking says what it is about.
   'analysis.removed-bare-asking': spec({
     form: 'a clause on asking or telling that does not say what it is about',

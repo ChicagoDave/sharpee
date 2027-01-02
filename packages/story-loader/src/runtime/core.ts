@@ -479,6 +479,16 @@ export class RuntimeCore {
    */
   inStartBlock = false;
 
+  /** Whether the people of the story have their character models. They are built in the middle of the start block. */
+  charactersBuilt = false;
+
+  /**
+   * The mood and feeling changes the start block wrote before it said who the
+   * player is, in order. Nobody has a character model until then, so each
+   * waits here for `applyHeldTransitions` (ADR-423 changes 30 and 31).
+   */
+  heldTransitions: (() => void)[] = [];
+
   /** Nesting depth of move-arrival firings in flight (ADR-327 D5's re-entry cap). */
   moveArrivalDepth = 0;
 

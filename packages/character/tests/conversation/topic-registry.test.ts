@@ -258,7 +258,7 @@ describe('TopicRegistry — availability gating', () => {
 
     const trait = makeTraitWithKnowledge(['murder']);
     trait.registerPredicate('knows murder', (t) => t.knows('murder'));
-    // 'trusts player' is a platform predicate already registered — default disposition is 0 (neutral)
+    // 'trusts player' is a platform predicate already registered, and there is no feeling toward the player
     // So 'trusts player' will be false
 
     expect(registry.isAvailable('secret', trait)).toBe(false);

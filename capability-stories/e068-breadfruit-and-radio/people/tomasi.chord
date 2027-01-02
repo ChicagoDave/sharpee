@@ -20,7 +20,7 @@ create Tomasi
     He is whistling through his teeth.
 
   on every turn while not silent and not Tomasi is confessed
-    change mood to cheerful
+    change Tomasi's mood to cheerful
 
   on the player asking Tomasi for the brass clamp
     move the brass clamp to the player when Tomasi has the brass clamp
@@ -29,13 +29,13 @@ create Tomasi
   on the player showing the Canoe Beach paper
     phrase tomasi-confesses
     change Tomasi to confessed
-    change mood to sad
+    change Tomasi's mood to sad
 
   on the player showing the Breadfruit Beach paper
     phrase tomasi-sees-forgery when not Tomasi is confessed
     phrase tomasi-sees-it-again when Tomasi is confessed
     change Tomasi to confessed
-    change mood to sad
+    change Tomasi's mood to sad
 
 define condition tomasi-comes-along: the hiss is explained and not the player is in the Masthead and not heard
 
@@ -59,7 +59,7 @@ define greetings for Tomasi
 define exchange think-less-of-me for Tomasi, passive
   answer "no", "of course not", "never":
     change Tomasi to eased
-    change mood to calm
+    change Tomasi's mood to calm
     phrase tomasi-eased
   answer "yes", "a little":
     phrase tomasi-stung

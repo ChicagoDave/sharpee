@@ -702,7 +702,7 @@ Each NPC that takes turns has a perception queue. Every event it perceives joins
 Two readers get the same list:
 
 - **An NPC behavior** reads `ctx.perceived`. `ctx.playerVisible` is separate, and asks `world.canSee(npc, player)`.
-- **The character model's observer** changes mood, threat and disposition, and records witnessed acts, for characters who perceived the event.
+- **The character model's observer** changes mood and threat, and records witnessed acts, for characters who perceived the event. It never changes what a character feels about somebody: a feeling changes only where the author writes it (ADR-423 change 31).
 
 ```typescript
 const sentry: NpcBehavior = {

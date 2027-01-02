@@ -872,7 +872,7 @@ export interface IRCharacter {
   personality: IRPersonalityEntry[];
   /** Starting mood word (`mood nervous`, D3); absent = runtime default. */
   mood?: string;
-  /** `feels <disposition> toward <entity>` lines (D3; any entity — NPC-to-NPC included, D14). */
+  /** Feeling lines (ADR-423 change 31), about any person, thing or known event. */
   feels: IRFeelsEntry[];
   /** `knows <topic>, <source>` valueless held topics (D3). */
   knows: IRKnowsEntry[];
@@ -1109,14 +1109,19 @@ export interface IRPersonalityEntry {
   span: Span;
 }
 
-/** One `feels <disposition> toward <entity>` line (D3). */
+/** One feeling line of a person's block (ADR-423 change 31). */
 export interface IRFeelsEntry {
-  /** Disposition word — may be two words (`wary of`, `devoted to`). */
-  disposition: string;
-  /** Resolved entity ID of the disposition's object. */
-  target: string;
+  /** The feeling's word (`dislikes`, `wary of`), or `neutral`, which gives the person no feeling. */
+  feeling: string;
+  /** `slightly`, `somewhat`, `very` or `extremely`; absent when none is written. `strongly` is `very`. */
+  strength?: string;
+  /** A person or a thing by its resolved id, or an event by the topic it is known by. */
+  target: { kind: 'entity'; id: string } | { kind: 'event'; topic: string };
   span: Span;
 }
+
+/** What a feeling is about in a statement or a condition (ADR-423 change 31). */
+export type IRFeelingTarget = { kind: 'thing'; value: IRValue } | { kind: 'event'; topic: string };
 
 /** One `knows <topic>, <source>` line (D3) — a valueless held topic. */
 export interface IRKnowsEntry {
@@ -2165,10 +2170,25 @@ export type IRStatement =
    * engine to drain at turn end.
    */
   | { kind: 'change-player'; entity: IRValue; stmtWhen?: IRCondition | null; span: Span }
-  /** `change mood to <word>` (ADR-310 D3) — the clause's `it` takes the mood. */
-  | { kind: 'change-mood'; mood: string; stmtWhen?: IRCondition | null; span: Span }
-  /** `change feeling toward <entity> to <disposition>` (ADR-310 D3) — `it` feels differently about the target. */
-  | { kind: 'change-feeling'; target: IRValue; disposition: string; stmtWhen?: IRCondition | null; span: Span }
+  /** `change <person>'s mood to <word>` (ADR-423 change 30). */
+  | { kind: 'change-mood'; person: IRValue; mood: string; stmtWhen?: IRCondition | null; span: Span }
+  /**
+   * `make <person> <feeling> <target>` and `make <person> stop …` (ADR-423
+   * change 31). One feeling begins, or takes the strength written, or ends,
+   * and the person's others stay. `make <person> neutral toward <target>` is
+   * an `end` with the feeling `neutral`: every feeling toward the target ends.
+   * `strength` is as in IRFeelsEntry. Narrates nothing.
+   */
+  | {
+      kind: 'make-feeling';
+      person: IRValue;
+      act: 'begin' | 'end';
+      feeling: string;
+      strength?: string;
+      target: IRFeelingTarget;
+      stmtWhen?: IRCondition | null;
+      span: Span;
+    }
   | { kind: 'move'; entity: IRValue; place: IRValue; stmtWhen?: IRCondition | null; span: Span }
   /**
    * `make <actor> wear <item>` / `make <actor> take off <item>` (ADR-325
@@ -2408,10 +2428,10 @@ export type IRCondition =
       right: IRValue;
     }
   /**
-   * `<subject> feels <disposition> toward <entity>` (ADR-310 D13) — the
-   * subject's disposition toward the target reads as the named word band.
+   * `<subject> dislikes <target>` (ADR-423 change 31): the subject has the
+   * feeling, at any strength. `neutral` holds when they have none of them.
    */
-  | { kind: 'feels'; subject: IRValue; disposition: string; target: IRValue }
+  | { kind: 'feels'; subject: IRValue; feeling: string; target: IRFeelingTarget }
   /** `<subject> knows <topic>` (ADR-310 D13) — the subject holds the topic. */
   | { kind: 'knows-topic'; subject: IRValue; topic: string }
   /**
