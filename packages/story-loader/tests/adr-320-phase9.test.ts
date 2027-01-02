@@ -55,7 +55,7 @@ const SOURCE =
   'define topics for Aemilia\n' +
   '  about "the tour":\n' +
   '    phrase aemilia-tour\n' +
-  '    then asks the-offer\n' +
+  '    Aemilia asks the-offer\n' +
   'define exchange the-offer for Aemilia\n' +
   '  answer "yes", "aye":\n' +
   '    phrase aemilia-offer-yes\n' +

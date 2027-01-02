@@ -59,7 +59,15 @@ define trait resonant
 ## of whatever echo you were holding.
 
 define trait courtier
-  after the player asking, telling, talking
+  after the player asking or telling it about anything
+    each player-room
+      change the match to voiced
+    each held-echo
+      phrase echo-slips
+    move the passing sentence to the Robing Room when the player has the passing sentence
+    move the small promise to the Nursery when the player has the small promise
+
+  after the player talking
     each player-room
       change the match to voiced
     each held-echo
@@ -894,8 +902,9 @@ create the queen aka her majesty, majesty
     makes mood calm
     phrase majesty-felt on witnessed
 
-  on the player asking
-    phrase queen-no-words
+  default responses
+    no answer:
+      phrase queen-no-words
 
   on the player talking
     phrase queen-no-words
@@ -956,15 +965,16 @@ create Lord Vesper aka vesper, lord
   on the player talking
     phrase vesper-greets
 
-  on the player asking
-    phrase vesper-tastes
+  default responses
+    no answer:
+      phrase vesper-tastes
 
 define topics for Lord Vesper
   about "promises", "promise", "queen's promises", "bead", "beads", "price", "trade", "jars", "gates" while Lord Vesper is paid:
     refuse vesper-paid-already
   about "promises", "promise", "queen's promises", "bead", "beads", "price", "trade", "jars", "gates" while Lord Vesper is not paid:
     phrase vesper-names-price
-    then asks the-price
+    Lord Vesper asks the-price
   about "secret", "secrets", "my secret", "instructions", "army", "no army":
     phrase vesper-had-it when Lord Vesper is paid
     phrase vesper-laughs when Lord Vesper is bargaining and not secret-ready
@@ -980,7 +990,7 @@ define topics for Lord Vesper
     refuse vesper-no-oath
   about "oath", "sale", "terms" while the player has the oath:
     phrase vesper-bids
-    then asks the-sale
+    Lord Vesper asks the-sale
 
 define exchange the-price for Lord Vesper
   answer "secret", "my secret", "yes", "army", "no army":
@@ -1026,8 +1036,9 @@ create Ninian aka page, boy
     phrase ninian-greets-warily when not Ninian feels trusts toward the player
     phrase ninian-greets-warmly when Ninian feels trusts toward the player
 
-  on the player asking
-    phrase ninian-shrugs
+  default responses
+    no answer:
+      phrase ninian-shrugs
 
 define manner for Ninian
   when not Ninian feels trusts toward the player:
@@ -1090,8 +1101,9 @@ create the echo keeper aka keeper, sweeper
   on the player talking
     phrase keeper-greets
 
-  on the player asking
-    phrase keeper-sweeps-on
+  default responses
+    no answer:
+      phrase keeper-sweeps-on
 
   after hearing the bell-note
     phrase keeper-cocks-head when the echo keeper is here

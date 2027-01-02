@@ -194,7 +194,7 @@ export {
 } from './who-speaks.js';
 
 // Whether someone's line is held, and what a `say` list comes to (ADR-421 D4, D6)
-export { isInterrupted } from './ready-lines.js';
+export { areInSameRoom, isInterrupted } from './ready-lines.js';
 export { chooseEntry } from './choose-line.js';
 export { giveChosenLine, perceivesLineOf } from './give-line.js';
 

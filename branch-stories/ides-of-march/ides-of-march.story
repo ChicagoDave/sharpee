@@ -311,7 +311,7 @@ define conversation the-defection for Will Kemp, blocking
     phrase kemp-names-his-price
   beat:
     phrase kemp-bids-the-question
-    then asks the-offer
+    Will Kemp asks the-offer
   on refusing:
     phrase kemp-holds-the-thread
   on resuming:
@@ -433,7 +433,7 @@ define greetings for Richard Burbage
       The tragedian stops mid-thought and turns the whole of his
       attention on you, which is like standing where the light falls.
       "I do not know your face."
-    then asks who-are-you
+    Richard Burbage asks who-are-you
   on return:
     phrase burbage-return
       Burbage gives you a spare nod, a man with a play to carry.
@@ -564,7 +564,7 @@ define conversation the-suspicion for William Shakespeare, passive
       stolen out of men's mouths line by line, badly. Whole, and
       fair, and cued, it need only be carried." He looks at you for
       slightly too long. "So it is not carried."
-    then asks the-plain-question
+    William Shakespeare asks the-plain-question
   beat:
     phrase shakespeare-reads-you
   beat:

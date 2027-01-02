@@ -605,10 +605,10 @@ create Bram aka hedge, bush
 
   Hawthorn, holly, and a hundred years of listening. If I look at it sideways it has something like a face, and the face looks shy.
 
-  on the player telling while Bram is slighted
+  on the player telling Bram about anything while Bram is slighted
     refuse bram-rustles
 
-  on the player telling while Bram is not slighted
+  on the player telling Bram about anything while Bram is not slighted
     change feeling toward Tansy to trusts
     phrase bram-gossip
 
@@ -1394,12 +1394,12 @@ define greetings for Sukey Marl
   first time:
     phrase sukey-first
     change Sukey Marl to asking
-    then asks frightened
+    Sukey Marl asks frightened
   on return:
     phrase sukey-return-friendly when Sukey Marl is friendly
     phrase sukey-return-prim when Sukey Marl is not friendly
     change Sukey Marl to asking when Sukey Marl is not friendly
-    then asks frightened
+    Sukey Marl asks frightened
 
 define manner for Sukey Marl
   when Sukey Marl is friendly:

@@ -311,13 +311,13 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | C20 | One direction, two places | 1 | Phase 10 | card `trmout03` of `tram-yard`: `Reeds, and a landing stage.` |
 | C21 | Scenery in several regions | 1 | Phase 10 | card `trmsky01` of `tram-yard`: `Low cloud, and a smell of rain.` |
 | C22 | When a vehicle arrives | 1 | Phase 10 | card `trmnine1` of `tram-yard`: `The number nine halts at the posts, its windows bright.` |
-| C23 | A question asked only when it matters | 1 | Phase 11 | to be written |
-| C24 | A piece of a tale that waits to be asked for | 1 | Phase 11 | to be written |
-| C25 | Being told, as against being asked | 1 | Phase 11 | to be written |
-| C26 | A topic refused only some of the time | 1 | Phase 11 | to be written |
-| C27 | What a person says when no topic covers it | 1 | Phase 11 | to be written |
-| C28 | An answer or a greeting that depends on the situation | 1 | Phase 11 | to be written |
-| C29 | One situation for all of a person's topics | 1 | Phase 11 | to be written |
+| C23 | A question asked only when it matters | 1 | Phase 11 | card `lftgrnd4` of `lift-lobby`: `Ozzie rings twice for the ground floor.` |
+| C24 | A piece of a tale that waits to be asked for | 1 | Phase 11 | card `lftgoon1` of `lift-lobby`: `Then they put in the buttons` |
+| C25 | Being told, as against being asked | 1 | Phase 11 | card `lftwckt1` of `lift-lobby`: `Professor Wick writes down every word.` |
+| C26 | A topic refused only some of the time | 1 | Phase 11 | card `lftboss2` of `lift-lobby`: `"He takes the stairs," says Ozzie` |
+| C27 | What a person says when no topic covers it | 1 | Phase 11 | card `lftweat2` of `lift-lobby`: `Couldn't say.` |
+| C28 | An answer or a greeting that depends on the situation | 1 | Phase 11 | card `lftgrnd5` of `lift-lobby`: `"Going down," says the voice.` |
+| C29 | One situation for all of a person's topics | 1 | Phase 11 | card `lftaslp1` of `lift-lobby`: `Ozzie grunts, and sleeps on.` |
 | C30 | Whose mood it is | 1 | Phase 12 | to be written |
 | C31 | What a feeling can say | 1 | Phase 12 | to be written |
 | C32 | Goals that change something, come round again, or stop | 1 | Phase 13 | to be written |
@@ -356,9 +356,9 @@ Seventeen were settled by a ruling. Fifteen of them are built by this plan. The 
 | G11 | A follower only while willing. | 2 | waits for David's ruling | to be written |
 | G12 | A person who is dead when the story starts, or is beaten during it. | 2 | waits for David's ruling | to be written |
 | G13 | Lines of character that compile and do nothing. | 2 | a fault, filed as an issue | to be written |
-| G14 | A question asked only when it matters, or after an act. | 1 | Phase 11 | to be written |
-| G15 | A tale that waits to be asked for its next piece. | 1 | Phase 11 | to be written |
-| G16 | Being told, as against being asked. | 1 | Phase 11 | to be written |
+| G14 | A question asked only when it matters, or after an act. | 1 | Phase 11 | card `lftgrnd1` of `lift-lobby`: `and she's not going anywhere.` |
+| G15 | A tale that waits to be asked for its next piece. | 1 | Phase 11 | card `lftdays2` of `lift-lobby`: `And then there was me` |
+| G16 | Being told, as against being asked. | 1 | Phase 11 | card `lftwcka1` of `lift-lobby`: `It winters in Africa` |
 | G17 | Talking to somebody who is elsewhere. | 2 | waits for ADR-424, voices | to be written |
 | G18 | An answer the author did not list. | 2 | waits for David's ruling | to be written |
 | G19 | Breaking in on the player's own talk. | 2 | waits for David's ruling | to be written |

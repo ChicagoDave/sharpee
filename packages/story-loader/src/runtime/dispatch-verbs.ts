@@ -113,7 +113,8 @@ export class DispatchVerbsSection {
             // The count is per carrier: the trait clause's id, keyed under the target.
             carrierId: target.id,
             fits: (clause) =>
-              (clause.binding === 'self' ? actorId === target.id : this.core.moveClauses.actorMatches(clause.actor, actorId, world)) && namedThingsFit(clause, target.id, data, world),
+              (clause.binding === 'self' ? actorId === target.id : this.core.moveClauses.actorMatches(clause.actor, actorId, world)) && namedThingsFit(clause, target.id, data, world) &&
+              !this.core.threads.isAnswered(clause, target, world, actorId, data),
           })),
           { priority: traitClausePriority(this.core.ir, trait.name, actionClauses[0].action) },
         );

@@ -346,12 +346,13 @@ class RuleExtractor {
     for (const row of entity.topics ?? []) {
       this.push({ kind: 'converse', owner }, owner, guardsOf(row.condition ?? null, row.span), [reach], row.body, row.span, `a topic of ${entity.name}`, [{ fact: 'event:if.event.asked', value: null }]);
     }
+    if (entity.noAnswer) this.push({ kind: 'converse', owner }, owner, [], [reach], entity.noAnswer.body, entity.noAnswer.span, `what ${entity.name} says when no topic covers it`);
     for (const row of entity.greetings ?? []) {
-      this.push({ kind: 'always' }, owner, [], [reach], row.body, row.span, `a greeting of ${entity.name}`);
+      this.push({ kind: 'always' }, owner, guardsOf(row.condition ?? null, row.span), [reach], row.body, row.span, `a greeting of ${entity.name}`);
     }
     for (const exchange of entity.exchanges ?? []) {
       for (const row of exchange.rows) {
-        this.push({ kind: 'converse', owner }, owner, [], [reach], row.body, row.span, `the exchange \`${exchange.name}\` of ${entity.name}`, [{ fact: 'event:if.event.asked', value: null }]);
+        this.push({ kind: 'converse', owner }, owner, guardsOf(row.condition ?? null, row.span), [reach], row.body, row.span, `the exchange \`${exchange.name}\` of ${entity.name}`, [{ fact: 'event:if.event.asked', value: null }]);
       }
     }
     for (const row of entity.initiative ?? []) {

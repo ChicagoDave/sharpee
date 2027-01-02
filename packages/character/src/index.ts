@@ -159,6 +159,7 @@ export {
   conversationSuppressesGoals,
   loudnessOf,
   // Whether someone's line is held, and what a `say` list comes to (ADR-421)
+  areInSameRoom,
   isInterrupted,
   chooseEntry,
   giveChosenLine,

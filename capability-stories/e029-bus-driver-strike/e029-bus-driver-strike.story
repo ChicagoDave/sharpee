@@ -954,7 +954,7 @@ define conversation the-fare for Kit
   about "fare", "his fare", "ticket", "money", "lie", "purse"
   beat:
     phrase kit-lies
-    then asks put-off
+    Kit asks put-off
   beat, when kit-is-riding:
     phrase kit-shuffles
   conclusion:

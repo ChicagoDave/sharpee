@@ -23,9 +23,22 @@ Each phase adds what an author will see. The language phase of the plan checks t
 - **`anything as the <role>`** (Phase 7). For the one who acts, name nobody: `on taking`. For a tool, name both things: `on the player lighting anything with the fire pot`. The compiler reports it as `parse.removed-role-head`.
 - **A second `with` on a phrase** (Phase 9). Join the values with `and`: `phrase the-time with hours = hour and minutes = minute`. The compiler reports it as `parse.second-with`.
 - **`otherwise` in a `position` block** (Phase 10). Write its situation out as a `when` row: `when the bucket does not hold the water: the Well Bottom`. The compiler reports it as `parse.removed-position-otherwise`. When no row holds, the vehicle stays where it is.
+- **`then asks` and `then invites`** (Phase 11). Name who asks: `Ozzie asks which-floor`. The compiler reports the old line as `analysis.removed-then-asks` and writes the new one out.
+- **`on the player asking` and `on the player telling` with nothing after them** (Phase 11). The compiler reports them as `analysis.removed-bare-asking` and shows what to choose from:
+  - For what no topic covers, write `default responses` in the person's block, with `no answer:` under it. It takes what a topic row takes, or plain text, and it answers TELL as well as ASK.
+  - For every question, write `on the player asking Ozzie about anything`, with a `while` to do it only then. It is asked before the topics.
+  - A clause joined to `talking` is split in two.
 
 ## Changed
 
+- **ASK says what it is about** (Phase 11): "I don't know anything about the weather." It said "about that". TELL's line is as it was.
+  - On a first meeting, a question no topic covers gets the greeting and then an answer. It used to get the greeting alone.
+- **A question can be asked when it matters** (Phase 11). `Ozzie asks which-floor when the lift is waiting` stands in a topic row, in `first time` or `select`, or in a clause of Ozzie's own, such as `after the player giving the sandwich to Ozzie`.
+- **`beat, when asked:`** (Phase 11) waits until the player says GO ON, talks to the person, or asks about the subject again.
+- **`told about` and `asked about`** (Phase 11) begin a topic row that answers only TELL, or only ASK.
+- **Answers and greetings take a `while`** (Phase 11): `answer "ground" while the lift is fit:`. Two for the same words each have one.
+- **`after the player asking Ozzie about anything` runs after every answer** (Phase 11). A clause with `after` used to run only when no topic answered, so a timer it restarts may now ring later.
+- **A person with a greeting, an exchange or a tale needs no `mood`** (Phase 11). The story used to compile and then fail to load.
 - **A room may have several exits in one direction** (Phase 10), when each has its own `while`. The first that holds is the way, through its own door.
   - An exit through a door takes a `while` too. It used to be read as part of the door's name.
   - A character who looks for somebody does not yet use the second exit.

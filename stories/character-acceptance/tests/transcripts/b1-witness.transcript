@@ -21,7 +21,7 @@ description: ADR-310 Acceptance 2 + ADR-318 Acceptance 1 leg 1 through
 > ask witness about the secret
 [OK: not contains "buried"]
 [OK: not contains "mill"]
-[OK: contains "I don't know anything about that"]
+[OK: contains "I don't know anything about the secret"]
 
 # Threaten the Witness (threat rises through the real observe path;
 # the authored transition sets the panicked mood)
@@ -54,4 +54,4 @@ description: ADR-310 Acceptance 2 + ADR-318 Acceptance 1 leg 1 through
 # ADR-318 AC1 leg 1: principle + temperament refuses even cornered
 > ask witness about the secret
 [OK: not contains "buried"]
-[OK: contains "I don't know anything about that"]
+[OK: contains "I don't know anything about the secret"]

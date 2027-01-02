@@ -18,7 +18,7 @@ create Osei aka old man, stowaway
 define greetings for Osei
   first time:
     phrase osei-first
-    then asks the-log
+    Osei asks the-log
   on return: phrase osei-again
 
 ## If you will not raise the matter, he will.
@@ -26,7 +26,7 @@ define greetings for Osei
 define initiative for Osei
   on silence, when Osei is found:
     phrase osei-asks-again
-    then asks the-log
+    Osei asks the-log
 
 define exchange the-log for Osei, assertive
   answer "no", "never", "I will not":
@@ -44,7 +44,7 @@ define topics for Osei
     refuse osei-log-settled
   about "the log", "the report", "reporting", "reporting him", "trust" while Osei is not confessed:
     phrase osei-asks-again
-    then asks the-log
+    Osei asks the-log
   about "the list", "the passenger list", "names", "the order":
     raise Osei's weight by 1
     phrase osei-list-dodge when Osei is found

@@ -81,10 +81,11 @@ create the Devourer aka beast, monster, crocodile
     phrase she-nods when the Devourer is amused
     phrase she-digests when the Devourer is fed
 
-  on the player asking, telling
-    phrase she-yawns when the Devourer is bored
-    phrase she-chats when the Devourer is amused
-    phrase she-digests when the Devourer is fed
+  default responses
+    no answer:
+      phrase she-yawns when the Devourer is bored
+      phrase she-chats when the Devourer is amused
+      phrase she-digests when the Devourer is fed
 
 define greetings for the Devourer
   first time:
@@ -253,8 +254,9 @@ create the recorder aka ibis, scribe, clerk
 
   A tall person in a plain kilt, with the head of an ibis, sitting cross-legged with a sheet on one knee. The pen does not stop.
 
-  on the player asking, telling
-    phrase recorder-writes
+  default responses
+    no answer:
+      phrase recorder-writes
 
   on the player giving
     refuse no-bribes

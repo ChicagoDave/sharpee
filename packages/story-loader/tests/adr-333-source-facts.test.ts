@@ -55,7 +55,7 @@ describe('ADR-333 D1 as amended — the facts beside the stamp, real path', () =
 
     const events = await booted.turn('ask stallkeeper about gems');
 
-    const reply = blocks.find((b) => textOf(b).includes("I don't know anything about that"));
+    const reply = blocks.find((b) => textOf(b).includes("I don't know anything about the gems stallkeeper"));
     expect(reply, 'the platform default replied').toBeDefined();
     expect(reply!.source).toMatchObject({
       messageId: 'if.action.asking.unknown_topic',

@@ -284,7 +284,7 @@ define conversation the-defection for Will Kemp
   beat:
     phrase kemp-names-it
       "Here is the shape of it."
-    then asks the-offer
+    Will Kemp asks the-offer
   conclusion:
     phrase kemp-settles-it
       "Settled."
@@ -305,7 +305,7 @@ define conversation the-defection for Will Kemp
   beat:
     phrase kemp-names-it
       "Here is the shape of it."
-    then asks burbage-question
+    Will Kemp asks burbage-question
   conclusion:
     phrase kemp-settles-it
       "Settled."

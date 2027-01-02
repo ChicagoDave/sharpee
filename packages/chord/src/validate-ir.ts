@@ -1094,6 +1094,7 @@ function isFlagEntity(
   const ownClauses = [
     entity.onClauses,
     entity.topics,
+    entity.noAnswer ? [entity.noAnswer] : [],
     entity.timerClauses ?? [],
     entity.moveClauses ?? [],
     entity.manner ?? [],

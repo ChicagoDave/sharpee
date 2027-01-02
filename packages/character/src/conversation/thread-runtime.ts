@@ -439,8 +439,9 @@ export type ThreadMove =
   | { kind: 'open'; thread: IRConversation };
 
 /**
- * The pair's ready thread move, if any: the ACTIVE thread's next advance
- * when it is not held; otherwise the first declared thread whose `opens
+ * The pair's ready thread move on the owner's own turn, if any: the ACTIVE
+ * thread's next advance when it is not held and does not wait to be asked for
+ * (ADR-423 change 24); otherwise the first declared thread whose `opens
  * when` holds — unopened opens fresh, parked resumes (a concluded thread
  * never re-engages).
  *
@@ -461,7 +462,7 @@ export function readyThreadMove(
   const active = activeThreadFor(world, ownerId, partnerId);
   if (active) {
     const thread = conversations.find((c) => c.name === active.threadKey);
-    if (thread && nextBeatReady(world, ownerId, active.state, thread, evalCondition)) {
+    if (thread && !waitsToBeAsked(thread, active.state.beatCursor) && nextBeatReady(world, ownerId, active.state, thread, evalCondition)) {
       return { kind: 'advance', thread };
     }
     return undefined; // an active-but-held thread claims no other move
@@ -470,11 +471,18 @@ export function readyThreadMove(
   for (const thread of conversations) {
     if (!thread.opensWhen || !evalCondition(thread.opensWhen)) continue;
     const state = threadStateFor(world, ownerId, partnerId, thread.name);
+    // `on resuming` is the owner's to say; the beat behind it still waits.
+    if (waitsToBeAsked(thread, state?.beatCursor ?? 0) && !(state?.status === 'parked' && thread.onResuming)) continue;
     if (state === undefined) return { kind: 'open', thread };
     if (state.status === 'parked') return { kind: 'resume', thread };
     // concluded: terminal — never re-engages.
   }
   return undefined;
+}
+
+/** Whether the beat at a place is a `beat, when asked`, which only the player brings. */
+function waitsToBeAsked(thread: IRConversation, beatCursor: number): boolean {
+  return thread.beats[beatCursor]?.asked === true;
 }
 
 /** Whether the thread's next advance would serve (gate met, no open exchange). */

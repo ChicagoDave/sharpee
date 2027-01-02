@@ -32075,16 +32075,26 @@
     {
       "lineNo": 111,
       "indent": 4,
-      "raw": "    then invites the-second-question",
+      "raw": "    William Shakespeare invites the-second-question",
       "tokens": [
         {
           "kind": "word",
-          "text": "then",
+          "text": "William",
           "span": {
             "line": 111,
             "column": 5,
             "endLine": 111,
-            "endColumn": 9
+            "endColumn": 12
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Shakespeare",
+          "span": {
+            "line": 111,
+            "column": 13,
+            "endLine": 111,
+            "endColumn": 24
           }
         },
         {
@@ -32092,9 +32102,9 @@
           "text": "invites",
           "span": {
             "line": 111,
-            "column": 10,
+            "column": 25,
             "endLine": 111,
-            "endColumn": 17
+            "endColumn": 32
           }
         },
         {
@@ -32102,9 +32112,9 @@
           "text": "the-second-question",
           "span": {
             "line": 111,
-            "column": 18,
+            "column": 33,
             "endLine": 111,
-            "endColumn": 37
+            "endColumn": 52
           }
         }
       ],
@@ -32870,11 +32880,11 @@
     {
       "lineNo": 128,
       "indent": 4,
-      "raw": "    then asks the-offer",
+      "raw": "    Will Kemp asks the-offer",
       "tokens": [
         {
           "kind": "word",
-          "text": "then",
+          "text": "Will",
           "span": {
             "line": 128,
             "column": 5,
@@ -32884,7 +32894,7 @@
         },
         {
           "kind": "word",
-          "text": "asks",
+          "text": "Kemp",
           "span": {
             "line": 128,
             "column": 10,
@@ -32894,12 +32904,22 @@
         },
         {
           "kind": "word",
-          "text": "the-offer",
+          "text": "asks",
           "span": {
             "line": 128,
             "column": 15,
             "endLine": 128,
-            "endColumn": 24
+            "endColumn": 19
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the-offer",
+          "span": {
+            "line": 128,
+            "column": 20,
+            "endLine": 128,
+            "endColumn": 29
           }
         }
       ],
@@ -33378,16 +33398,26 @@
     {
       "lineNo": 141,
       "indent": 4,
-      "raw": "    then asks the-plain-question",
+      "raw": "    William Shakespeare asks the-plain-question",
       "tokens": [
         {
           "kind": "word",
-          "text": "then",
+          "text": "William",
           "span": {
             "line": 141,
             "column": 5,
             "endLine": 141,
-            "endColumn": 9
+            "endColumn": 12
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Shakespeare",
+          "span": {
+            "line": 141,
+            "column": 13,
+            "endLine": 141,
+            "endColumn": 24
           }
         },
         {
@@ -33395,9 +33425,9 @@
           "text": "asks",
           "span": {
             "line": 141,
-            "column": 10,
+            "column": 25,
             "endLine": 141,
-            "endColumn": 14
+            "endColumn": 29
           }
         },
         {
@@ -33405,9 +33435,9 @@
           "text": "the-plain-question",
           "span": {
             "line": 141,
-            "column": 15,
+            "column": 30,
             "endLine": 141,
-            "endColumn": 33
+            "endColumn": 48
           }
         }
       ],

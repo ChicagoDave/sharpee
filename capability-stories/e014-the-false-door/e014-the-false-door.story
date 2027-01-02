@@ -763,7 +763,7 @@ define conversation the-long-watch for Hor
     phrase hor-watch-first
   beat, when Hor is awake:
     phrase hor-watch-second
-    then asks hear-more
+    Hor asks hear-more
   conclusion:
     phrase hor-watch-last
 
@@ -824,7 +824,7 @@ define topics for Ankhu
     phrase ankhu-form
   about "the names", "the door", "the false door", "the new names":
     phrase ankhu-names-same when not told-of-names
-    then asks has-it-changed
+    Ankhu asks has-it-changed
     phrase ankhu-names-known when told-of-names
   about "hotepib", "the king", "the ring", "the name ring", "the old king":
     phrase ankhu-which-king when not king-is-named
@@ -958,7 +958,7 @@ define topics for the stranger
     phrase stranger-turns-away when not robed
     phrase stranger-title when robed
     change the stranger to met when robed and the stranger is aloof
-    then asks who-sends-you
+    the stranger asks who-sends-you
   about "the bread", "the offerings":
     phrase stranger-turns-away when not robed
     phrase stranger-on-bread when robed

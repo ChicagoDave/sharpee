@@ -1073,7 +1073,7 @@ define topics for Nesta
   about "tea", "mug":
     phrase nesta-tea-offer when Nesta is offering
     phrase nesta-tea-done when Nesta is brewing
-    then asks tea-offer
+    Nesta asks tea-offer
   about "cup", "silver cup", "thief": phrase nesta-cup
   about "boots", "her boots", "mud", "blue clay", "clay": phrase nesta-boots
   about "gwyn": phrase nesta-gwyn
@@ -1127,7 +1127,7 @@ define exchange come-along for Gwyn
 define greetings for Gwyn
   first time:
     phrase gwyn-hello
-    then asks bottle-tops
+    Gwyn asks bottle-tops
   on return: phrase gwyn-again
 
 define topics for Gwyn
@@ -1146,7 +1146,7 @@ define topics for Gwyn
   about "coming", "coming along", "withy bottom":
     phrase gwyn-asks when Gwyn is owned-up
     phrase gwyn-withy when not Gwyn is owned-up
-    then asks come-along
+    Gwyn asks come-along
   about "pauline": phrase gwyn-pauline
 
 define condition gwyn-low: Gwyn is glum or Gwyn is hurt
@@ -1193,7 +1193,7 @@ define topics for Reverend Oduya
     phrase reverend-asks when Reverend Oduya is troubled
     phrase reverend-will-not when Reverend Oduya is trusting
     phrase reverend-free when Reverend Oduya is unburdened
-    then asks break-his-word
+    Reverend Oduya asks break-his-word
   about "key", "keys", "tin key", "cupboard":
     phrase reverend-key
   about "gwyn": phrase reverend-gwyn

@@ -138,7 +138,7 @@ define exchange loyalty-question for Richard Burbage
   answer "aye", "yes":
     phrase b-key
       Y.
-`).some((d) => d.code === 'analysis.duplicate-answer')).toBe(true);
+`).some((d) => d.code === 'analysis.row-needs-while')).toBe(true);
     expect(errorsOf(`define exchange e-two for Will Kemp
   on leaving:
     phrase a-key
@@ -146,7 +146,7 @@ define exchange loyalty-question for Richard Burbage
   on leaving:
     phrase b-key
       Y.
-`).some((d) => d.code === 'analysis.duplicate-answer')).toBe(true);
+`).some((d) => d.code === 'analysis.row-needs-while')).toBe(true);
     expect(errorsOf(`define exchange e-three for Will Kemp
   on silence:
     phrase a-key
@@ -154,7 +154,7 @@ define exchange loyalty-question for Richard Burbage
   on silence:
     phrase b-key
       Y.
-`).some((d) => d.code === 'analysis.duplicate-answer')).toBe(true);
+`).some((d) => d.code === 'analysis.row-needs-while')).toBe(true);
   });
 
   it('rejects a quoted answer colliding with an entity-tier answer', () => {
@@ -193,11 +193,11 @@ describe('then asks / then invites — opening an exchange from a row', () => {
   about "the tour":
     phrase kemp-complains-tour
       "Nothing but rain and fleas."
-    then asks loyalty-question
+    Will Kemp asks loyalty-question
   about "the money":
     phrase kemp-eyes-narrow
       His eyes narrow.
-    then invites loyalty-question
+    Will Kemp invites loyalty-question
 
 ` + EXCHANGE;
 
@@ -221,7 +221,7 @@ define exchange why-the-change for Will Kemp
   answer "why":
     phrase kemp-why
       "Why indeed."
-    then asks loyalty-question
+    Will Kemp asks loyalty-question
 `);
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const chained = kemp(result).exchanges!.find((x) => x.name === 'why-the-change')!;
@@ -237,7 +237,7 @@ define exchange why-the-change for Will Kemp
   about "the tour":
     phrase kemp-complains-tour
       "Rain."
-    then asks burbage-question
+    Will Kemp asks burbage-question
 
 define exchange burbage-question for Richard Burbage
   answer "yes":
@@ -247,7 +247,7 @@ define exchange burbage-question for Richard Burbage
     expect(errors.some((d) => d.code === 'analysis.then-target')).toBe(true);
   });
 
-  it('rejects the statement outside conversation rows', () => {
+  it('rejects a question in the block of anything but the person who asks it', () => {
     const errors = errorsOf(`create a playbill
   a thing, singular
   in the Hall
@@ -255,10 +255,10 @@ define exchange burbage-question for Richard Burbage
   A playbill.
 
   on the player reading
-    then asks loyalty-question
+    Richard Burbage asks loyalty-question
 
 ` + EXCHANGE);
-    expect(errors.some((d) => d.code === 'parse.then-context')).toBe(true);
+    expect(errors.some((d) => d.code === 'analysis.question-not-own')).toBe(true);
   });
 
   it('rejects a malformed form by name', () => {

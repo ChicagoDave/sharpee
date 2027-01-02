@@ -15,7 +15,7 @@ description: ADR-318 Acceptance 1 legs 3-4 — delete only the temperament
 # Leg 4: no fear, the principle's duty feed refuses unopposed
 > ask witness about the secret
 [OK: not contains "buried"]
-[OK: contains "I don't know anything about that"]
+[OK: contains "I don't know anything about the secret"]
 
 # Drive threat to cornered through the real observe path
 > attack witness

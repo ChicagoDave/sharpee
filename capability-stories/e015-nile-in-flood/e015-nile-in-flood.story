@@ -842,7 +842,7 @@ create Sitre aka ferrywoman
 define greetings for Sitre
   first time:
     phrase sitre-first
-    then asks her-question
+    Sitre asks her-question
   on return, again so soon:
     phrase sitre-so-soon
   on return:
@@ -863,7 +863,7 @@ define topics for Sitre
   about "the river", "the flood", "the water", "the height", "the number":
     phrase sitre-asks when Sitre is guarded
     phrase sitre-river when Sitre is frank
-    then asks her-question
+    Sitre asks her-question
   about "the pole", "the sounding pole":
     phrase sitre-pole-no when Sitre is guarded
     phrase sitre-pole-yes when Sitre is frank
@@ -1150,7 +1150,7 @@ define conversation the-request for Sehetep, assertive
     phrase sehetep-flatters
   beat:
     phrase sehetep-leans
-    then asks write-sixteen
+    Sehetep asks write-sixteen
   conclusion:
     phrase sehetep-ends
 

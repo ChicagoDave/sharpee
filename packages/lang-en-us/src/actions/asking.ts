@@ -22,7 +22,7 @@ export const askingLanguage = {
     // NPCs render without article ("Floyd", not "The Floyd").
 
     // Success messages - unknown topic
-    'unknown_topic': "{capitalize the target} {verb:says target}, \"I don't know anything about that.\"",
+    'unknown_topic': "{capitalize the target} {verb:says target}, \"I don't know anything about {the topic}.\"",
   },
   
   help: {

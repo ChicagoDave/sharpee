@@ -17,8 +17,9 @@ create the gamekeeper
 
   Weathered, watchful, in no hurry to help.
 
-  on the player asking
-    phrase keeper-shrug
+  default responses
+    no answer:
+      phrase keeper-shrug
 
 create a locket
   a thing, singular

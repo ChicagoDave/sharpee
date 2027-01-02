@@ -646,6 +646,8 @@ export interface IREntity {
   timerClauses?: IRTimerClause[];
   /** `when <entity> moves` clauses on this owner (ADR-325 D3h). */
   moveClauses?: IRMoveClause[];
+  /** What a person says to ASK or TELL when no topic covers it (ADR-423 change 27). */
+  noAnswer?: { body: IRStatement[]; span: Span };
   /** Phrase key of the description in the phrase table, or null. */
   descriptionKey: string | null;
   /**
@@ -737,6 +739,8 @@ export interface IRGreetingRow {
     | { kind: 'return'; absence: 'again-so-soon' | 'after-a-while' | 'after-days' | null }
     | { kind: 'asked'; word: 'once' | 'again' | 'many-times' }
     | { kind: 'leaving' };
+  /** The row's `while`; rows of one head are read from the top. Present only when written. */
+  condition?: IRCondition;
   body: IRStatement[];
   span: Span;
 }
@@ -771,6 +775,8 @@ export interface IRExchangeRow {
     | { kind: 'answer'; filter: { kind: 'entity'; id: string } | { kind: 'text'; primary: string; aliases: string[] } }
     | { kind: 'act'; action: string }
     | { kind: 'silence' };
+  /** The row's `while`; rows for one answer are read from the top. Present only when written. */
+  condition?: IRCondition;
   body: IRStatement[];
   span: Span;
 }
@@ -819,6 +825,8 @@ export interface IRConversation {
  * advances.
  */
 export interface IRConversationBeat {
+  /** True for `beat, when asked`: never said on the owner's own turn (ADR-423 change 24). */
+  asked?: true;
   /** The `beat, when <condition>` hold-gate; null = always ready. */
   condition: IRCondition | null;
   body: IRStatement[];
@@ -1163,6 +1171,8 @@ export interface IRFactDef {
  * the normalized asked text). The body executes with `it` = the owner.
  */
 export interface IRTopicRow {
+  /** The act the row answers, TELL or ASK alone (ADR-423 change 25). Absent when it answers both. */
+  by?: 'told' | 'asked';
   filter:
     | { kind: 'entity'; id: string }
     | { kind: 'text'; primary: string; aliases: string[] };
@@ -2267,11 +2277,11 @@ export type IRStatement =
    */
   | { kind: 'each'; condition: string; body: IRStatement[]; span: Span }
   /**
-   * `then asks|invites <exchange-key>` (ADR-320 D4/D8): open the owner's
+   * `<person> asks|invites <exchange-key>` (ADR-423 change 23, ADR-320 D4/D8): open the owner's
    * named exchange. The word is data — the wire may render an invitation
    * differently from a question. Conversation bodies only.
    */
-  | { kind: 'then-open'; word: 'asks' | 'invites'; exchange: string; span: Span }
+  | { kind: 'then-open'; word: 'asks' | 'invites'; exchange: string; stmtWhen?: IRCondition | null; span: Span }
   /**
    * `deflect to <topic>` (ADR-320 D8): the owner redirects to a row of
    * their own topic table — resolved entity id, or the normalized quoted

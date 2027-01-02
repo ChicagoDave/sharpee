@@ -72,7 +72,7 @@ describe('conversation actions × the dialogue-selector socket (ADR-310 D15)', (
     expect((asked.data as any).messageId).toBe('character.conversation.hermit-answers');
     expect((asked.data as any).params.flavor).toBe('gruff');
     // Default params survive the merge
-    expect((asked.data as any).params.topic).toBe('the weather');
+    expect((asked.data as any).params.topic).toMatchObject({ name: 'the weather', articleType: 'none' });
     expect(seen).toHaveLength(1);
     expect(seen[0].npc).toBe(hermit.id);
     expect(seen[0].intent).toEqual({ type: 'ask', text: 'the weather', topicEntityId: undefined });

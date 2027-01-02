@@ -315,7 +315,7 @@ describe('the order clauses are consulted in', () => {
 });
 
 const DANCE = `${HEAD}define trait hand-of-the-dance
-  on the player asking while it is waiting
+  on the player asking it about anything while it is waiting
     refuse not-your-hand
 
 create the Bell Room
@@ -441,7 +441,7 @@ define topics for Mara`,
       '  A dancer.\n',
       `  A dancer.
 
-  on the player asking, after hand-of-the-dance
+  on the player asking Mara about anything, after hand-of-the-dance
     phrase mara-shrugs
 `,
     );

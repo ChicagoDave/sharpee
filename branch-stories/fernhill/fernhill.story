@@ -650,8 +650,9 @@ create Tobias aka groundskeeper, groundskeepers
   lantern swinging at his knee. Weathered, watchful, in no hurry to
   help.
 
-  on the player asking
-    phrase tobias-shrug
+  default responses
+    no answer:
+      phrase tobias-shrug
 
 create a silver locket aka locket
   a thing, singular

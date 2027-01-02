@@ -199,6 +199,7 @@ function createdRoom(region: CreateDecl, group: RoomGroupDecl, n: number): Creat
     positionBlock: null,
     phraseOverrides: body.phraseOverrides.filter((o) => o.key === 'room-name'),
     onClauses: [],
+    noAnswer: null,
     timerClauses: [],
     moveClauses: [],
     roomGroups: [],

@@ -29,7 +29,7 @@
           "I don't know any Vance."
         ],
         "notContains": [
-          "I don't know anything about that."
+          "I don't know anything about"
         ]
       },
       "command": "ask quint about vance",

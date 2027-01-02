@@ -204,7 +204,7 @@ describe('asking/telling report the first-class topic (ADR-231 D4)', () => {
     expect(asked).toBeDefined();
     expect((asked.data as any).messageId).toBe('if.action.asking.unknown_topic');
     // Verbatim topic text renders through params.
-    expect((asked.data as any).params.topic).toBe('the weather');
+    expect((asked.data as any).params.topic).toMatchObject({ name: 'the weather', articleType: 'none' });
     expect((asked.data as any).topicEntityId).toBeUndefined();
   });
 
@@ -223,7 +223,7 @@ describe('asking/telling report the first-class topic (ADR-231 D4)', () => {
     const events = runReportPhase(askingAction, context);
     const asked = events.find(e => e.type === 'if.event.asked')!;
     expect((asked.data as any).topicEntityId).toBe(lantern.id);
-    expect((asked.data as any).params.topic).toBe('lantern');
+    expect((asked.data as any).params.topic).toMatchObject({ name: 'lantern', articleType: 'indefinite' });
   });
 
   test('TELLING: an entity-resolved topic surfaces topicEntityId for interceptors', () => {
@@ -241,7 +241,7 @@ describe('asking/telling report the first-class topic (ADR-231 D4)', () => {
     const events = runReportPhase(tellingAction, context);
     const told = events.find(e => e.type === 'if.event.told')!;
     expect((told.data as any).topicEntityId).toBe(lantern.id);
-    expect((told.data as any).params.topic).toBe('lantern');
+    expect((told.data as any).params.topic).toMatchObject({ name: 'lantern', articleType: 'indefinite' });
   });
 
   test('TELLING: free-text topic produces the normal not_interested response with verbatim text', () => {
@@ -259,7 +259,7 @@ describe('asking/telling report the first-class topic (ADR-231 D4)', () => {
     const told = events.find(e => e.type === 'if.event.told')!;
     expect(told).toBeDefined();
     expect((told.data as any).messageId).toBe('if.action.telling.not_interested');
-    expect((told.data as any).params.topic).toBe('the ancient stone door');
+    expect((told.data as any).params.topic).toMatchObject({ name: 'the ancient stone door', articleType: 'none' });
     expect((told.data as any).topicEntityId).toBeUndefined();
   });
 });

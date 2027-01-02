@@ -24,7 +24,8 @@
  *
  * Public interface: REWRITES, FORMS, END_WORDS, isLeftOut, kindOf,
  * withoutPositions, compileRecord, differences, rewriteEndLines,
- * rewriteFences, rewriteInline, rewriteTraitStates, rewriteSecondWith, rewriteSurfacesAt,
+ * rewriteFences, rewriteInline, rewriteTraitStates, rewriteSecondWith, rewriteQuestions,
+ * rewriteBareAsking, rewriteSurfacesAt,
  * countForms.
  *
  * Invariants:
@@ -700,6 +701,83 @@ export function rewriteSecondWith(text) {
   return { text: out.join('\n'), changed, left: [] };
 }
 
+// ---- a question names who asks it (change 23)
+
+const TALK_HEAD = /(?:^\s*|['"`])define (?:topics|greetings|exchange [\w-]+|conversation [\w-]+|initiative) for ([^,\n'"`\\]+)/;
+const THEN_ASKS = /^([\s'"`]*(?:about .*: |answer .*: |on [\w-]+: |first time: |beat: )?)then (asks|invites)\b/;
+
+/**
+ * Write the person's name for the `then` of `then asks` and `then invites`. The
+ * name is that of the block of talk the line stands in; a line in no such
+ * block is left for a person.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteQuestions(text) {
+  const left = [];
+  let changed = 0;
+  let person = null;
+  const out = text.split('\n').map((line, at) => {
+    const head = line.match(TALK_HEAD);
+    if (head) person = head[1].trim();
+    else if (/(?:^\s*|['"`])(?:create|define) /.test(line)) person = null;
+    if (!THEN_ASKS.test(line)) {
+      if (/\bthen (?:asks|invites) [a-z][\w-]*(?:\\n|['"`]|$)/.test(line)) left.push({ line: at + 1, text: line.trim().slice(0, 140) });
+      return line;
+    }
+    if (!person) { left.push({ line: at + 1, text: line.trim() }); return line; }
+    changed++;
+    return line.replace(THEN_ASKS, (_, before, word) => `${before}${person} ${word}`);
+  });
+  return { text: out.join('\n'), changed, left };
+}
+
+// ---- a clause on asking or telling with nothing after it (change 29)
+
+const BARE_ASKING = /^(\s*)on (?:the player|anyone) (?:asking|telling)(?:(?: or|,) (?:asking|telling))?\s*$/;
+const ABOUT_ASKING = /^\s*(?:on|after) (?!.* while .*(?:asking|telling))[A-Za-z' ]*\b(?:asking|telling)(?:(?:,| or| and) [a-z]+ing)*(?: while .*)?\s*$/;
+
+/**
+ * Turn a person's bare clause on asking or telling into `default responses`
+ * with `no answer:`. It does so only where the clause is one `phrase` line, is
+ * the only such clause of its block, and the person has topics in the file, so
+ * that the clause was what answered when no topic did. Every other is left for
+ * a person.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteBareAsking(text) {
+  const lines = text.split('\n');
+  const left = [];
+  let changed = 0;
+  const withTopics = new Set([...text.matchAll(/^\s*define topics for (.+?)\s*$/gm)].map((one) => one[1].replace(/^(?:the|an?) /i, '').toLowerCase()));
+  const starts = lines.flatMap((line, at) => (/^\S/.test(line) ? [at] : []));
+  const ownerAt = (at) => {
+    const start = starts.findLast((one) => one <= at) ?? -1;
+    const end = starts.find((one) => one > at) ?? lines.length;
+    return { name: lines[start]?.match(/^create (?:(?:the|an?) )?(.+?)(?: aka .*)?\s*$/i)?.[1].toLowerCase(), start, end };
+  };
+  for (let at = 0; at < lines.length; at++) {
+    if (!ABOUT_ASKING.test(lines[at])) continue;
+    const { name, start, end } = ownerAt(at);
+    const indent = lines[at].match(/^\s*/)[0].length;
+    const body = [];
+    for (let next = at + 1; next < end && (lines[next].trim() === '' || lines[next].match(/^\s*/)[0].length > indent); next++) if (lines[next].trim()) body.push(lines[next]);
+    const block = lines.slice(Math.max(start, 0), end);
+    const alone = block.filter((line) => ABOUT_ASKING.test(line)).length === 1 && !block.some((line) => /^\s*default responses\s*$/.test(line));
+    if (!BARE_ASKING.test(lines[at]) || body.length !== 1 || !/^\s*phrase [\w-]+(?: with .*)?\s*$/.test(body[0]) || !alone || !withTopics.has(name)) {
+      left.push({ line: at + 1, text: lines[at].trim() });
+      continue;
+    }
+    const pad = ' '.repeat(indent);
+    lines[at] = `${pad}default responses\n${pad}  no answer:`;
+    const phrase = lines.indexOf(body[0], at);
+    lines[phrase] = `${pad}    ${body[0].trim()}`;
+    changed++;
+  }
+  return { text: lines.join('\n'), changed, left };
+}
+
 // ---- a surface takes `on` (change 39)
 
 /**
@@ -793,6 +871,16 @@ export const REWRITES = {
     guide: (text) => rewriteFences(text, rewriteSecondWith),
     inline: rewriteSecondWith,
   },
+  questions: {
+    chord: rewriteQuestions,
+    guide: (text) => rewriteFences(text, rewriteQuestions),
+    inline: rewriteQuestions,
+  },
+  'bare-asking': {
+    chord: rewriteBareAsking,
+    guide: (text) => rewriteFences(text, rewriteBareAsking),
+    inline: rewriteBareAsking,
+  },
 };
 
 /** Apply one rewrite to the set. */
@@ -832,7 +920,7 @@ export const FORMS = {
   'as the <role> (10)': /\banything as the\b/,
   'otherwise in a position (19)': /^\s+otherwise: /,
   'then asks or invites (23)': /^\s*then (?:asks|invites)\b/,
-  'bare asking or telling (29)': /^\s*(?:on|after) [A-Za-z' ]*\b(?:asking|telling)(?:(?:,| or| and) [a-z]+ing)*(?: while .*)?\s*$/,
+  'bare asking or telling (29)': /^\s*(?:on|after) (?!.* while .*(?:asking|telling))[A-Za-z' ]*\b(?:asking|telling)(?:(?:,| or| and) [a-z]+ing)*(?: while .*)?\s*$/,
   'change mood, nobody named (30)': /^\s*change mood to\b/,
   'feels (31)': /^\s+feels\b/,
   'change feeling (31)': /^\s*change feeling\b/,

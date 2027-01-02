@@ -720,7 +720,7 @@ define conversation the-empty-sea for Ketil
   opens when the sea is empty and not home was discussed
   beat:
     phrase ketil-asks-you
-    then asks would-you-turn
+    Ketil asks would-you-turn
   conclusion:
     phrase ketil-comforted when Ketil knows the homesickness
     phrase ketil-thoughtful when Ketil knows the stubbornness and not Ketil knows the homesickness
@@ -1351,7 +1351,7 @@ define topics for Ragnfrid
     refuse no-food-no-road
   about "geese", "my sign", "going on", "going west" while the hard cakes is not wanted:
     phrase ragnfrid-asks-for-proof
-    then asks the-proof
+    Ragnfrid asks the-proof
   about "clouds", "bank", "banks", "low bank", "tall bank", "white bank" while Ragnfrid is hard:
     refuse ragnfrid-is-hard
   about "clouds", "bank", "banks", "low bank", "tall bank", "white bank" while Ragnfrid is not hard:
@@ -1416,7 +1416,7 @@ define topics for Ketil
     refuse ketil-on-the-beach
   about "home", "his daughters", "turning home", "my answer" while not during the-land:
     phrase ketil-asks-you
-    then asks would-you-turn
+    Ketil asks would-you-turn
 
 define greetings for Ketil
   first time:

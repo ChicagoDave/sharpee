@@ -380,7 +380,23 @@ describe('clause kinds beyond `on`', () => {
   it('a topic row is a topic branch driven by asking its owner', () => {
     const [clause] = of('topic', 'tom');
     expect(clause.clause).toEqual({ kind: 'topic', filter: { kind: 'entity', id: 'locket' } });
-    expect(clause.command).toEqual({ kind: 'ask', owner: 'tom', filter: { kind: 'entity', id: 'locket' } });
+    expect(clause.command).toEqual({ kind: 'ask', act: 'ask', owner: 'tom', filter: { kind: 'entity', id: 'locket' } });
+  });
+
+  it('a `told about` row is driven by telling, does not wait on an `asked about` row, and `no answer:` has a command (ADR-423)', () => {
+    const talk = collectClauseBranches(compileSource(FIXTURE.replace('define topics for Tom\n', `define topics for Tom
+  asked about "rain" while Tom is alert:
+    phrase hush
+  told about "rain":
+    phrase hush
+`).replace('define phrases en-US\n', `define phrases en-US
+  hush:
+    Hush.
+`).replace('create Tom\n  a person\n', 'create Tom\n  a person\n\n  default responses\n    no answer:\n      phrase hush\n\n')));
+    const told = talk.filter((one) => one.clause.kind === 'topic' && one.clause.by === 'told');
+    expect(told.map((one) => [one.command, one.precondition])).toEqual([[{ kind: 'ask', act: 'tell', owner: 'tom', filter: { kind: 'text', primary: 'rain', aliases: [] } }, []]]);
+    const none = talk.filter((one) => one.clause.kind === 'no-answer');
+    expect(none.map((one) => [one.command, one.effects.map((effect) => effect.kind)])).toEqual([[{ kind: 'ask', act: 'ask', owner: 'tom', filter: null }, ['phrase']]]);
   });
 
   it('a statement-bearing row no shape names is a surface branch labelled by its key path, with no command', () => {

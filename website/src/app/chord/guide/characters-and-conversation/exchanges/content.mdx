@@ -1,7 +1,10 @@
 An **exchange** is a question the other person asks *you*. `define
 exchange <key> for <person>` lists the replies that are available while
-it is open, and it is opened from a row with `then asks <key>` (or `then
-invites <key>`, which offers rather than presses).
+it is open. `Will Kemp asks <key>` opens it (or `Will Kemp invites <key>`,
+which offers rather than presses). The line stands in a row of his own
+talk, or in a clause of his own block, such as `after the player giving the
+letter to Will Kemp`, and it may end in `when <condition>`. From a clause
+the question is put to the player, if the player is there.
 
 Rows come in three kinds. `answer "yes", "aye":` matches what the player
 says, with aliases; `answer the <entity>:` matches naming a thing rather
@@ -9,6 +12,11 @@ than a phrase. An act row such as `on leaving:` fires when the player
 does something instead of replying. `on silence:` fires when they say
 nothing at all — and silence is always available, so an exchange can
 never trap a player who simply will not answer.
+
+A row may have a `while` before its colon: `answer "yes" while Will Kemp is
+cheerful:`. Two rows for the same words each have one, and the first that
+holds is used. When none holds, the question stays open and the words are
+tried as an ordinary question.
 
 The header takes an optional strength: `passive`, `assertive`, or
 `blocking`. A blocking exchange holds the floor — other subjects are

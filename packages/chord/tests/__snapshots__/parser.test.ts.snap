@@ -97,6 +97,7 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [
         {
@@ -288,6 +289,7 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [
         {
@@ -495,6 +497,7 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [],
       "openableActs": [],
@@ -986,6 +989,7 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [],
       "openableActs": [],
@@ -1087,6 +1091,7 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [],
       "openableActs": [],
@@ -1257,6 +1262,7 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [
         {
@@ -1519,6 +1525,7 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [],
       "openableActs": [],
@@ -1720,6 +1727,7 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [],
       "openableActs": [],
@@ -1864,6 +1872,7 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [],
       "openableActs": [],
@@ -2050,6 +2059,7 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [
         {

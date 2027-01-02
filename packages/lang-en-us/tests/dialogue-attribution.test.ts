@@ -60,7 +60,7 @@ describe('dialogue attribution agreement (ADR-201 §6, AC-3/AC-7)', () => {
   /** Register a real catalog string under a test id and render it. */
   function render(template: string, target: NounPhrase, narrative?: NarrativeAgreement): string {
     provider.addMessage('test.attr', template);
-    const params = { target };
+    const params = { target, topic: speaker('weather') };
     return text(provider.renderMessage('test.attr', params, makeCtx(params, narrative)));
   }
 
@@ -91,12 +91,12 @@ describe('dialogue attribution agreement (ADR-201 §6, AC-3/AC-7)', () => {
   describe('asking catalog — "says" agrees with the speaker (AC-3, AC-7)', () => {
     it('unknown_topic: plural speaker → "say"', () => {
       expect(render(askingLanguage.messages.unknown_topic, speaker('elders', { number: 'plural' })))
-        .toBe('The elders say, "I don\'t know anything about that."');
+        .toBe('The elders say, "I don\'t know anything about the weather."');
     });
 
     it('unknown_topic: singular speaker → "says"', () => {
       expect(render(askingLanguage.messages.unknown_topic, speaker('sage')))
-        .toBe('The sage says, "I don\'t know anything about that."');
+        .toBe('The sage says, "I don\'t know anything about the weather."');
     });
   });
 });

@@ -181,8 +181,9 @@ create Hester Vane aka hester, mrs vane, widow
     change the wedding photograph to shared
     phrase hester-grieves
 
-  on the player asking
-    phrase hester-did-not-see
+  default responses
+    no answer:
+      phrase hester-did-not-see
 
 define greetings for Hester Vane
   first time: phrase hester-greets
@@ -226,8 +227,9 @@ create Dr Amory aka amory, doctor, lyle, lyle amory
     say amory-on-himself to the player
     say amory-on-patients to the player
 
-  on the player asking
-    phrase amory-changes-subject
+  default responses
+    no answer:
+      phrase amory-changes-subject
 
   on the player showing the cachou tin
     phrase amory-tin
@@ -261,8 +263,9 @@ create Nan Tockett aka nan, maid
 
   Twenty, quick, and never without something in her hands.
 
-  on the player asking
-    phrase nan-did-not-see
+  default responses
+    no answer:
+      phrase nan-did-not-see
 
   on the player showing the cachou tin
     phrase nan-tin
@@ -333,8 +336,9 @@ create Captain Rook aka rook, captain
 
   A coasting captain, retired, planted at the window with a cold pipe.
 
-  on the player asking
-    phrase rook-did-not-see
+  default responses
+    no answer:
+      phrase rook-did-not-see
 
   on the player showing the yellow oilskin
     phrase rook-coat when the yellow oilskin is not disowned
@@ -400,15 +404,16 @@ create Jory aka boy, lad, lock boy
 
   About fourteen, all wrists, in a man's cut-down jacket.
 
-  on the player asking
-    phrase jory-bolts when Jory is not calm
-    select cycling
-      move Jory to the Hayloft when Jory is not calm
-    or
-      move Jory to the Boathouse when Jory is not calm
-    or
-      move Jory to the Stable when Jory is not calm
-    phrase jory-said-it when Jory is calm
+  default responses
+    no answer:
+      phrase jory-bolts when Jory is not calm
+      select cycling
+        move Jory to the Hayloft when Jory is not calm
+      or
+        move Jory to the Boathouse when Jory is not calm
+      or
+        move Jory to the Stable when Jory is not calm
+      phrase jory-said-it when Jory is calm
 
   on the player giving the tin mug while the tin mug is not filled
     refuse jory-empty-mug

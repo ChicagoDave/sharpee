@@ -472,7 +472,7 @@ create the tabby cat aka index, cat, tabby
 define topics for the tabby cat
   about "key", "gate key", "gate", "iron gate":
     phrase index-key-question
-    then asks looking-or-finding
+    the tabby cat asks looking-or-finding
   about "rede", "rede of returning", "returning", "learning returning":
     phrase index-rede when wordless
     phrase index-rede-read when not wordless
@@ -1106,7 +1106,7 @@ define topics for Corvin
 define greetings for Corvin
   first time:
     phrase corvin-hello
-    then asks from-the-library
+    Corvin asks from-the-library
   on return: phrase corvin-again
 
 define exchange from-the-library for Corvin

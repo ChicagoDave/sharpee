@@ -546,7 +546,7 @@ define topics for Rosalind
   about "the twelve", "the number twelve", "the last tram", "elm street":
     phrase rosalind-tests when not Rosalind feels likes Emil Harrow
     phrase rosalind-tells when Rosalind feels likes Emil Harrow
-    then asks which-car
+    Rosalind asks which-car
   about "the board", "the notice board":
     phrase rosalind-on-the-board
   about "moss", "the conductor":
@@ -621,7 +621,7 @@ define topics for Inspector Crabbe
     phrase crabbe-ashamed-asks when watch-shames-him
     phrase crabbe-right-by-the-watch when not watch-shames-him and Inspector Crabbe has the pocket watch
     phrase crabbe-well when not watch-shames-him and not Inspector Crabbe has the pocket watch
-    then asks can-you-mend-it
+    Inspector Crabbe asks can-you-mend-it
   about "the ticket", "the transfer", "zone three", "a stamp":
     phrase crabbe-on-tickets
 
@@ -679,7 +679,7 @@ create Wilf aka sleeper, old man
   on the player talking while Wilf is asleep
     refuse wilf-snores
 
-  on the player asking while Wilf is asleep
+  on the player asking Wilf about anything while Wilf is asleep
     refuse wilf-snores
 
   after hearing the car-bell

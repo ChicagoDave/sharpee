@@ -51,7 +51,7 @@ create Piers
 define topics for Nell
   about "the tour":
     phrase nell-tour
-    then asks the-offer
+    Nell asks the-offer
 
 define exchange the-offer for Nell
   answer "yes":

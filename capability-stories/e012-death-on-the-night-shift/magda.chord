@@ -34,8 +34,9 @@ create Magda
     or
       phrase magda-again
 
-  on the player asking
-    phrase magda-shrugs
+  default responses
+    no answer:
+      phrase magda-shrugs
 
 define topics for Magda
   about "len", "len garside", "the foreman", "the body", "the murder":

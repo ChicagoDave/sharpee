@@ -635,6 +635,8 @@ export interface DefineTopics {
  */
 export interface TopicRow {
   kind: 'topic-row';
+  /** `told about` answers TELL alone, `asked about` ASK alone (ADR-423 change 25); null for `about`, which answers both. */
+  by: 'told' | 'asked' | null;
   filter:
     | { kind: 'entity'; ref: NameRef }
     | { kind: 'text'; primary: string; aliases: string[]; span: Span };
@@ -699,6 +701,8 @@ export interface DefineGreetings {
 export interface GreetingRow {
   kind: 'greeting-row';
   head: GreetingHead;
+  /** The row's `while` (ADR-423 change 28). */
+  condition: ConditionNode | null;
   body: Statement[];
   span: Span;
 }
@@ -731,7 +735,7 @@ export type StrengthWord = 'passive' | 'assertive' | 'blocking';
  * (ADR-320 D4, vocabulary frozen 2026-08-17) — a named exchange point:
  * the response set that overlays the owner's topic table while open. The
  * block holds responses only — the opening line lives in the calling row
- * (`then asks <key>`), so one exchange can be opened with different
+ * (`<person> asks <key>`), so one exchange can be opened with different
  * openings. Person-kind owners; one definition per (owner, key); at
  * least one row. Input matching no row falls through to the topic table
  * (D16 innermost-wins) — there is no `otherwise` row to author.
@@ -757,6 +761,8 @@ export interface DefineExchange {
 export interface ExchangeRow {
   kind: 'exchange-row';
   head: ExchangeHead;
+  /** The row's `while` (ADR-423 change 28). */
+  condition: ConditionNode | null;
   body: Statement[];
   span: Span;
 }
@@ -819,6 +825,8 @@ export interface ConversationBeat {
   kind: 'conversation-beat';
   /** The `beat, when <condition>:` hold-gate; null = the beat is always ready. */
   condition: ConditionNode | null;
+  /** `beat, when asked:` (ADR-423 change 24): it waits until the player asks for it. */
+  asked: boolean;
   body: Statement[];
   span: Span;
 }
@@ -1088,6 +1096,8 @@ export interface CreateDecl {
   timerClauses: TimerClause[];
   /** `when <entity> moves` clauses (ADR-325 D3h). */
   moveClauses: MoveClause[];
+  /** A person's `default responses`, `no answer:` (ADR-423 change 27); null when none is written. */
+  noAnswer: { body: Statement[]; span: Span } | null;
   /**
    * `mood <word>` lines (ADR-310 D3) — collected in order so the analyzer
    * can reject duplicates with the second line's span (the pronouns idiom).
@@ -2393,7 +2403,7 @@ export type Statement =
   | SendStmt;
 
 /**
- * `then asks <exchange-key>` / `then invites <exchange-key>` (ADR-320
+ * `<person> asks <exchange-key>` / `<person> invites <exchange-key>` (ADR-423 change 23, ADR-320
  * D4/D8) — open the named exchange, which must belong to the same owner
  * (analyzer gate). One mechanism; the word is carried as data to the
  * wire — a chat client may render an invitation differently from a
@@ -2404,6 +2414,9 @@ export type Statement =
 export interface ThenOpenStmt {
   kind: 'then-open';
   word: 'asks' | 'invites';
+  /** Who asks (ADR-423 change 23); null for the removed `then asks`, which the analyzer reports. */
+  asker: NameRef | null;
+  stmtWhen: ConditionNode | null;
   /** The target exchange key (single kebab word). */
   exchange: string;
   span: Span;

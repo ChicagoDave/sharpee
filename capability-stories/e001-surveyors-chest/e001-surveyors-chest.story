@@ -528,7 +528,10 @@ create Mabel Crane aka mabel, farmer
 
   A broad woman of sixty in a flowered apron and wellingtons, holding a broom as if it had been issued to her.
 
-  on the player asking, telling, talking while dressed-as-the-board
+  on the player asking or telling Mabel Crane about anything while dressed-as-the-board
+    refuse mabel-not-to-the-board
+
+  on the player talking while dressed-as-the-board
     refuse mabel-not-to-the-board
 
   on the player giving the china dog while not dressed-as-the-board
@@ -959,7 +962,7 @@ define topics for Orrin Tull
   about "bearing", "bearings", "second bearing", "fray", "mr fray", "ansel fray", "surveyor":
     phrase orrin-names-his-price when Orrin Tull is caulking
     phrase orrin-bearing-again when Orrin Tull is smoking
-    then asks the-swap
+    Orrin Tull asks the-swap
   about "chest", "pay chest", "wages", "money":
     phrase orrin-chest
   about "tobacco", "price":

@@ -161,6 +161,20 @@ const FORMS = {
     example: 'create the lift\n  a vehicle, singular\n\n  position\n    otherwise: the Cellar\n',
     message: (stop) => `Each row says when it applies, and with none holding the vehicle stays where it is. Write \`when <condition>: ${stop || '<stop>'}\`.`,
   }),
+  // ADR-423 change 23: a question names who asks it.
+  'analysis.removed-then-asks': spec({
+    form: '`then asks` and `then invites`',
+    replacement: 'the person\'s name before the verb',
+    example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n\ndefine exchange which-floor for Ozzie\n  answer "one":\n    phrase up\n\ndefine topics for Ozzie\n  about "the lift":\n    phrase up\n    then asks which-floor\n\ndefine phrase up\n  Up.\n',
+    message: (word, person, question) => `Name who asks: \`${person} ${word} ${question}\`. It may end in \`when <condition>\`.`,
+  }),
+  // ADR-423 change 29: a clause on asking says what it is about.
+  'analysis.removed-bare-asking': spec({
+    form: 'a clause on asking or telling that does not say what it is about',
+    replacement: '`about anything`, or `default responses`',
+    example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n\n  on the player asking\n    phrase up\n\ndefine phrase up\n  Up.\n',
+    message: (act, head) => `This does not say what the ${act} is about. To answer every question, write \`${head}\`, and add \`while <condition>\` to do it only then. To answer what no topic covers, write \`default responses\` with \`no answer:\` under it.`,
+  }),
   // ADR-211 Decision 4: the strategy adverbs were renamed.
   'parse.phrase-strategy-retired': spec({
     form: 'the phrase strategies `ordered` and `once`',

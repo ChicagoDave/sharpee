@@ -72,7 +72,7 @@ const SOURCE =
   'define topics for Aemilia\n' +
   '  about "the tour":\n' +
   '    phrase aemilia-tour\n' +
-  '    then asks the-offer\n' +
+  '    Aemilia asks the-offer\n' +
   'define exchange the-offer for Aemilia\n' +
   '  answer "yes":\n' +
   '    phrase aemilia-offer-yes\n' +
@@ -287,11 +287,11 @@ describe('Phase 8 initiative runner — a forcing `on <act>` row seizes a witnes
   });
 });
 
-describe('#273 — an initiative-row `then asks` opens its exchange in a player scene (Phase 10.3)', () => {
+describe('#273 — an initiative-row question opens its exchange in a player scene (Phase 10.3)', () => {
   const SOURCE_273 =
     SOURCE.replace(
       'define initiative for Bram\n  on harm:\n    phrase bram-condemns\n',
-      'define initiative for Bram\n  on harm:\n    phrase bram-condemns\n    then asks bram-question\n\n' +
+      'define initiative for Bram\n  on harm:\n    phrase bram-condemns\n    Bram asks bram-question\n\n' +
         'define exchange bram-question for Bram\n  answer "yes":\n    phrase bram-yes\n\n',
     ) + 'define phrase bram-yes\n  "Good."\n';
 

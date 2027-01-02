@@ -41,9 +41,10 @@ create Shireen
     or
       phrase shireen-again
 
-  on the player asking
-    phrase shireen-brief when Shireen is guarded
-    phrase shireen-shrugs when not Shireen is guarded
+  default responses
+    no answer:
+      phrase shireen-brief when Shireen is guarded
+      phrase shireen-shrugs when not Shireen is guarded
 
 define manner for Shireen
   when Shireen is guarded:

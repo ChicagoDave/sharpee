@@ -975,7 +975,7 @@ create Tansy
 define greetings for Tansy
   first time:
     phrase tansy-hello
-    then asks wind-question
+    Tansy asks wind-question
   on return:
     phrase tansy-again
 
@@ -983,7 +983,7 @@ define topics for Tansy
   about "cord", "knots", "knotted cord", "winds", "wind", "borrowing a wind", "road":
     phrase tansy-asks when Tansy is doubtful
     phrase tansy-on-knots when Tansy is trusting
-    then asks wind-question
+    Tansy asks wind-question
   about "hale", "guildmaster", "dials", "mistake", "who set the dials":
     phrase tansy-will-not-say when Tansy is doubtful
     phrase tansy-tells when Tansy is trusting

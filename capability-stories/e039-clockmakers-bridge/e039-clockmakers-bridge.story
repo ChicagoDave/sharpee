@@ -1293,7 +1293,7 @@ define topics for Mr Sallow
     phrase sallow-pit-lie when Mr Sallow is guarded
     phrase sallow-pit-soft when Mr Sallow is softened
     phrase sallow-pit-truth when Mr Sallow is confessed
-    then asks the-report
+    Mr Sallow asks the-report
   about "wheel", "brass wheel", "gear train", "train", "wheels", "gears":
     raise Mr Sallow's lies by 1 when Mr Sallow is not confessed
     phrase sallow-stiff when Mr Sallow is stiff
@@ -1308,7 +1308,7 @@ define topics for Mr Sallow
     phrase sallow-edie
   about "report":
     phrase sallow-report
-    then asks the-report
+    Mr Sallow asks the-report
 
 define exchange the-report for Mr Sallow
   answer "truth", "what i find", "everything":
@@ -1345,7 +1345,7 @@ define topics for Edie Crank
     phrase edie-boiler-up when Edie Crank is trusting
   about "bearing", "bearings", "noise", "noises", "knock", "shaft", "engine":
     phrase edie-noises
-    then asks heard-or-guessed
+    Edie Crank asks heard-or-guessed
   about "clock", "wheel", "brass wheel", "train", "gear train":
     phrase edie-clock-doubt when Edie Crank is doubting
     phrase edie-clock when Edie Crank is trusting

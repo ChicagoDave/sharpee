@@ -37,6 +37,7 @@
  *   heldLineReady, giveHeldLine, resolveImplicitPartner,
  *   resolveOpenExchangeSpeaker, roomOf,
  *   runConversationScene, placeMannerBeats, MANNER_BEAT_EVENT,
+ *   placeGreeting, GREETING_EVENT, topicPhrase,
  *   closeConversationScene, resolveSceneIntrusion,
  *   isExchangeGripped, markExchangeGripped, isThreadGripped,
  *   markThreadGripped, isHeldLineGripped, markHeldLineGripped.
@@ -59,6 +60,8 @@ import {
 } from '@sharpee/world-model';
 import { ActionContext } from '../enhanced-types.js';
 import { canActorLeave } from './exit-legality.js';
+import { nounPhraseFor } from '../../utils/index.js';
+import type { NounPhrase } from '@sharpee/if-domain';
 
 /** The sharedData slots marking a firing as gripped (D16/D14). */
 interface GripSharedData {
@@ -320,6 +323,39 @@ function toSceneEvent(context: ActionContext, wire: SceneWireEvent): ISemanticEv
   return { ...event, entities: spokenLineEntities(context.world, wire) ?? event.entities };
 }
 
+/** The event type of a greeting said before the answer to a first question (ADR-423 change 27). */
+export const GREETING_EVENT = 'character.greeting';
+
+/**
+ * Put a greeting before the answer it comes with. The selector returns it as an
+ * event of its own when a first question has no row to answer it, and the
+ * action's line follows it. Called before `placeMannerBeats`, whose beat leads
+ * into the greeting.
+ *
+ * @param events - The action's finished report; mutated in place
+ * @param answerEventType - The action's answer event
+ */
+export function placeGreeting(events: ISemanticEvent[], answerEventType: string): void {
+  const from = events.findIndex((event) => event.type === GREETING_EVENT);
+  const to = events.findIndex((event) => event.type === answerEventType);
+  if (from > to && to >= 0) events.splice(to, 0, ...events.splice(from, 1));
+}
+
+/**
+ * What a question is about, for a line that names it (ADR-423 change 27): the
+ * thing, with its article, or else the player's own words as typed. Undefined
+ * when the command has no topic.
+ *
+ * @param context - The action context
+ */
+export function topicPhrase(context: ActionContext): NounPhrase | undefined {
+  const { topic } = context.command;
+  if (!topic) return undefined;
+  const thing = topic.entity === undefined ? undefined : context.world.getEntity(topic.entity);
+  if (thing) return nounPhraseFor(thing);
+  return { kind: 'noun', name: topic.text, number: 'singular', articleType: 'none', properName: true };
+}
+
 /** The event type of a manner beat's prose event (GH #710). */
 export const MANNER_BEAT_EVENT = 'character.manner.beat';
 
@@ -367,7 +403,7 @@ export function placeMannerBeats(
     }
   }
   if (beats.length === 0) return;
-  const answerAt = events.findIndex((event) => event.type === answerEventType);
+  const answerAt = events.findIndex((event) => event.type === answerEventType || event.type === GREETING_EVENT);
   events.splice(answerAt < 0 ? 0 : answerAt, 0, ...beats);
 }
 

@@ -882,3 +882,53 @@ Made 2027-01-02, session 8d12fd. Changes 19 to 22, as `forms-phase-10.md` says, 
 | The test stories with a tree | 12 pass | 12 pass |
 | The finish line | 226 rows, 13,259 cards | 233 rows, 13,287 cards |
 | Derived rule tests that fail in the capability stories | 102 | 102 |
+
+## 17. What Phase 11 changed
+
+Made 2027-01-02, session 8d12fd. Changes 23 to 29 and issue 1085, as `forms-phase-11.md` says, with David's "a,a".
+
+**The same meaning.** 400 files were compiled with Phase 10's compiler and this one. Apart from the clauses on asking and telling, and the list of clause names they stand in, 399 are the same. The other is a fixture that lost one phrase. 49 bodies that were a clause are now a `no answer:`, word for word.
+
+**What the player reads that was different**
+
+- ASK names the subject. Two transcripts of `character-acceptance` claimed the old words, and claim "about the secret" now. A card of UPPS that claims the line is not said has the new words.
+- TELL gets the person's own line, for the 41 people whose clause became `no answer:`.
+- A first question no topic covers gets the greeting and then an answer.
+- `after the player asking …` runs after every answer. In `e023` Tolly's nerves restart when a topic answers, so one line of play moved by four turns. One waiting turn of that test tree became a question to him, and its claims are the same.
+
+No Dungeo line moved.
+
+**Found while building, and mended**
+
+- A person with a greeting, an exchange or a tale and no line such as `mood` compiled and did not load (issue 768). The story David approved was one.
+- A review by `mutation-verification` made six findings, and all are mended, each with a test. The answer to an open question, and a tale, were chosen again after the command had changed the world, so both could answer, or a beat could be spent unseen. An `after` clause and a `no answer:` changed things before the greeting or beat was said. `asked once` under `no answer:` failed in play. A person's own `on asking` did not run once they had topics. Of two questions in one body, a different one stayed open on a person's own turn.
+
+**Readings taken**
+
+- From a clause, a question ends any talk either of the two is having with somebody else.
+- `no answer:` says every `phrase` line that applies, as the clauses it takes the place of did. A topic row says one.
+- `no answer:` is a line of the person's like any other, so a manner beat may come before it.
+- A book's own clause is asked as before, when its table has no row.
+
+**Left for later**
+
+- A first greeting is said again on each question while the player is talking with somebody else (issue 1116). It was so before.
+- `{the topic}` in an author's own line compiles and prints the wrong words (issue 1117).
+
+**The tests `sharpee test` derives.** They type TELL for a `told about` row, and ask about a word no row has for a `no answer:` (David, 2027-01-02: "yes, fix both packages and close the phase"; `packages/world-index` and `packages/branch-tester`). Of those for `no answer:` in the capability stories, 39 pass, 7 are skipped as other rules of their kind are, and 2 fail: Boz in `e020` and Sal in `e031` are not in the player's room when they are asked.
+
+**The results**, beside Phase 10's:
+
+| Floor | Phase 10 | Phase 11 |
+|---|---|---|
+| `test:ci` | 74 of 74 | 74 of 74 |
+| `test:scripts` | 264 | 270 |
+| The testing surface | 391 | 391 |
+| PaneHost.Tests | 1,445 of 1,446 | 1,445 of 1,446, and the same one fails |
+| The Dungeo chain | 949 passed | 949 passed |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same, and the same failing lines |
+| The test stories with a tree | 12 pass | 13 pass |
+| The finish line | 233 rows, 13,287 cards | 243 rows, 13,321 cards |
+| Derived rule tests that fail in the capability check | 102 | 102, the two above among them |
+
+Two of David's stories fail cards that are not about talking: UPPS 20 and Wumpus 7. Both compile to the same form as at Phase 10. They were not run on an earlier build, so when they began to fail is not known.

@@ -13,15 +13,33 @@
  * References:
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
-import { activeThreadFor, advanceThreadBeat, arbitrateConfidedReveal, type ConversationMemoryAccess, createTraitMemoryAccess, dialogueTurn, drainPressure, giveChosenLine, markConversationTurn, openThread, parkThread, pinAllowsClaim, readyThreadMove, recordAsked, recordClaimDelivery, resumeThread, revealConfidedTopic, selectMannerBeat, stampThreadContinuability, threadContinuabilityFor, type ThreadMove, threadStateFor, witnessActs } from '@sharpee/character';
-import { conditionRequiresSelfBreaking, type IRCondition, type IRConversation, type IREntity, type IRStatement, type IRTopicRow } from '@sharpee/chord';
+import { activeThreadFor, advanceThreadBeat, arbitrateConfidedReveal, areInSameRoom, type ConversationMemoryAccess, createTraitMemoryAccess, dialogueTurn, drainPressure, giveChosenLine, markConversationTurn, openThread, parkThread, pinAllowsClaim, readyThreadMove, recordAsked, recordClaimDelivery, resumeThread, revealConfidedTopic, selectMannerBeat, stampThreadContinuability, threadContinuabilityFor, type ThreadMove, threadStateFor, witnessActs } from '@sharpee/character';
+import { conditionRequiresSelfBreaking, type IRCondition, type IRConversation, type IREntity, type IROnClause, type IRStatement, type IRTopicRow } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { hasTraversableExit } from '@sharpee/stdlib';
 import { type ActionInterceptor, type CapabilityEffect, CharacterModelTrait, type ChosenPhrase, type ConversationIntent, type ConversationSceneState, type DialogueSelectionContext, type DialogueSelectionResult, IFEntity, type InitiativeSeizure, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, type PendingLine, type PendingLineSource, type SceneStrength, type SceneWireEvent, sceneWith, spokenLineEntities, TraitType, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
 import { CHORD_OCCURRENCE_PREFIX, stateGroupKey } from '../state-keys.js';
-import { ExecContext, isPhraseKeyOf, priorityOf, toEffect, type RuntimeCore } from './core.js';
+import { ExecContext, isPhraseKeyOf, priorityOf, type QuestionStatement, toEffect, type RuntimeCore } from './core.js';
+
+/** A row's statements: those the walker runs, and `deflect to` and `leave`, which follow them. */
+interface RowParts { plain: IRStatement[]; convo: IRStatement[] }
+
+/** A topic row, or a person's `no answer:`, which is on no subject. */
+interface ArmRow { filter: IRTopicRow['filter'] | null; body: IRStatement[] }
+
+/** What the player says to somebody, from the data an act gives its clauses. */
+function intentOf(act: 'asking' | 'telling', data: InterceptorSharedData): ConversationIntent {
+  return {
+    type: act === 'asking' ? 'ask' : 'tell',
+    ...(typeof data.topic === 'string' ? { text: data.topic } : {}),
+    ...(typeof data.topicEntityId === 'string' ? { topicEntityId: data.topicEntityId } : {}),
+  };
+}
+
+/** What tells one question from the next in a turn. */
+const topicKeyOf = (intent: ConversationIntent): string => `${intent.topicEntityId ?? ''}|${intent.text ?? ''}`;
 
 export class ConversationThreadsSection {
   constructor(private readonly core: RuntimeCore) {}
@@ -344,10 +362,14 @@ export class ConversationThreadsSection {
   probeThreadClaims(npc: IFEntity, intent: ConversationIntent, ctx: DialogueSelectionContext): boolean {
     const owner = this.core.dialogue.irOwnerOf(npc.id);
     const threads = owner?.conversations ?? [];
-    if (!owner || threads.length === 0 || intent.type === 'say') return false;
-    if (ctx.scene?.openExchange) return false;
+    if (!owner) return false;
     const world = ctx.world;
     const actorId = ctx.speakerId;
+    // Nothing has changed yet, so this is where the command is decided.
+    if ((intent.type === 'ask' || intent.type === 'tell') &&
+      this.core.onClauses.decideEveryQuestion(owner, intent.type === 'ask' ? 'asking' : 'telling', world, actorId, topicKeyOf(intent))) return false;
+    if (threads.length === 0 || intent.type === 'say') return false;
+    if (ctx.scene?.openExchange) return false;
     const evalFor = this.threadEval(world, owner.id, actorId);
 
     const active = activeThreadFor(world, npc.id, actorId);
@@ -678,10 +700,11 @@ export class ConversationThreadsSection {
    */
   private execTopicDeflects(
     entity: IREntity,
-    rowParts: Array<{ plain: IRStatement[]; convo: IRStatement[] }>,
+    rowParts: RowParts[],
     rowIndex: number,
     world: WorldModel,
     actorId: string,
+    questions: QuestionStatement[],
     depth: number = 0,
   ): ISemanticEvent[] {
     if (depth > 8) {
@@ -691,9 +714,10 @@ export class ConversationThreadsSection {
     const events: ISemanticEvent[] = [];
     for (const stmt of rowParts[rowIndex].convo) {
       if (stmt.kind !== 'deflect') continue;
+      const from = rows[rowIndex]?.filter;
       const frame = {
         conversationPartnerId: actorId,
-        conversationTopic: this.core.dialogue.canonicalTopic(rows[rowIndex].filter),
+        ...(from ? { conversationTopic: this.core.dialogue.canonicalTopic(from) } : {}),
       };
       const when = (stmt as IRStatement & { stmtWhen?: IRCondition | null }).stmtWhen;
       if (when && !this.core.evaluator.evalCondition(when, { world, it: entity.id, ...frame })) continue;
@@ -709,19 +733,20 @@ export class ConversationThreadsSection {
             world,
             it: entity.id,
             occurrence,
+            questions,
             conversationPartnerId: actorId,
             conversationTopic: this.core.dialogue.canonicalTopic(rows[index].filter),
           },
           'all',
         ),
-        ...this.execTopicDeflects(entity, rowParts, index, world, actorId, depth + 1),
+        ...this.execTopicDeflects(entity, rowParts, index, world, actorId, questions, depth + 1),
       );
     }
     return events;
   }
 
   /**
-   * `then asks`/`then invites` and `leave` after a delivered table row
+   * The questions a table row asked, and its `leave`, after it is delivered
    * (ADR-320 D4/D8; Phase 7): directives apply through the world's
    * registered scene runtime against the pair's live scene — opened by
    * `runConversationScene` before the interceptor's postReport runs. An
@@ -733,8 +758,9 @@ export class ConversationThreadsSection {
    */
   private applyTopicSceneStatements(
     entity: IREntity,
-    rowParts: Array<{ plain: IRStatement[]; convo: IRStatement[] }>,
-    rowIndex: number,
+    { convo }: RowParts,
+    questions: readonly QuestionStatement[],
+    frame: Pick<ExecContext, 'conversationPartnerId' | 'conversationTopic'>,
     world: WorldModel,
     actorId: string,
   ): ISemanticEvent[] {
@@ -744,44 +770,24 @@ export class ConversationThreadsSection {
     const scene = sceneWith(world, npcWorldId);
     if (!scene || !scene.participantIds.includes(actorId)) return [];
 
-    const frame = {
-      conversationPartnerId: actorId,
-      conversationTopic: this.core.dialogue.canonicalTopic((entity.topics ?? [])[rowIndex].filter),
-    };
     const events: ISemanticEvent[] = [];
     const wire: SceneWireEvent[] = [];
-    for (const stmt of rowParts[rowIndex].convo) {
+    for (const question of questions) {
+      const exchange = this.core.dialogue.exchangeStateOf(world, entity, npcWorldId, question);
+      wire.push(...runtime.applyDirectives(scene.id, [{ kind: 'open-exchange', exchange }]));
+      events.push(this.core.rawEvent('character.exchange.opened', { exchangeId: exchange.exchangeId, word: question.word }));
+    }
+    for (const stmt of convo) {
       if (stmt.kind === 'deflect') continue; // execTopicDeflects handled it
       const when = (stmt as IRStatement & { stmtWhen?: IRCondition | null }).stmtWhen;
       if (when && !this.core.evaluator.evalCondition(when, { world, it: entity.id, ...frame })) continue;
-      if (stmt.kind === 'then-open') {
-        const target = (entity.exchanges ?? []).find((e) => e.name === stmt.exchange);
-        if (!target) {
-          throw new LoadError(`\`then ${stmt.word}\` names an unknown exchange \`${stmt.exchange}\` on \`${entity.id}\`.`, stmt.span);
-        }
-        const exchangeId = `${entity.id}.${target.name}`;
-        wire.push(
-          ...runtime.applyDirectives(scene.id, [
-            {
-              kind: 'open-exchange',
-              exchange: {
-                exchangeId,
-                speakerId: npcWorldId,
-                ...(target.strength ? { strength: target.strength } : {}),
-                openedTurn: this.core.dialogueTurn(world),
-                responses: this.core.dialogue.exchangeResponses(exchangeId, target, world),
-              },
-            },
-          ]),
-        );
-        events.push(this.core.rawEvent('character.exchange.opened', { exchangeId, word: stmt.word }));
-      } else if (stmt.kind === 'leave') {
+      if (stmt.kind === 'leave') {
         const room = world.getContainingRoom(npcWorldId)?.id ?? world.getLocation(npcWorldId);
         if (!room || !hasTraversableExit(world, room)) {
           events.push(this.core.rawEvent('character.scene.exit_refused', { sceneId: scene.id, leaverId: npcWorldId }));
           continue;
         }
-        const leaving = (entity.greetings ?? []).find((r) => r.head.kind === 'leaving');
+        const leaving = this.core.dialogue.leavingRow(entity, world, actorId);
         if (leaving) {
           events.push(...this.core.statements.execStatements(leaving.body, { world, it: entity.id, ...frame }, 'all'));
         }
@@ -839,9 +845,121 @@ export class ConversationThreadsSection {
    * table is Chord's one dialogue path; the selector socket stays the
    * TS-API surface.
    */
-  buildTopicArm(entity: IREntity, catchAll: ActionInterceptor | undefined, gerund: string): ActionInterceptor {
+  buildTopicArm(entity: IREntity, catchAll: ActionInterceptor | undefined, afterwards: ActionInterceptor | undefined, gerund: string): ActionInterceptor {
+    if (gerund === 'consulting') return this.buildRowArm(entity, catchAll, gerund);
+    // ADR-423 change 29: a clause about every question is asked before the
+    // rows, and a clause that comes after runs after whatever answered.
     const runtime = this;
-    const rows = entity.topics ?? [];
+    const act = gerund === 'telling' ? 'telling' : 'asking';
+    const rowArm = this.buildRowArm(entity, undefined, gerund);
+    /** What answers, decided before anything changes and kept for the command. */
+    const answeredBy = (target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): 'clause' | 'elsewhere' | 'row' => {
+      const kept = data.chordAnsweredBy as 'clause' | 'elsewhere' | 'row' | undefined;
+      if (kept) return kept;
+      const intent = intentOf(act, data);
+      const every = runtime.core.onClauses.decideEveryQuestion(entity, act, world, actorId, topicKeyOf(intent));
+      const scene = sceneWith(world, entity.id);
+      const tale = () => target.has(TraitType.CHARACTER_MODEL) && runtime.core.evaluator.withDrawsPutBack(world, () =>
+        runtime.probeThreadClaims(target, intent, { world, speakerId: actorId, ...(scene?.participantIds.includes(actorId) ? { scene } : {}) }));
+      const by = every === 'own' ? 'clause' : every === 'trait' || tale() ? 'elsewhere' : 'row';
+      data.chordAnsweredBy = by;
+      return by;
+    };
+    return {
+      preValidate(target, world, actorId, data) {
+        // The answer to an open question is none of this arm's.
+        if (runtime.core.dialogue.answersOpenQuestion(entity, intentOf(act, data), world, actorId)) return null;
+        const by = answeredBy(target, world, actorId, data);
+        if (by === 'clause') return catchAll?.preValidate?.(target, world, actorId, data) ?? null;
+        return by === 'row' ? rowArm.preValidate?.(target, world, actorId, data) ?? null : null;
+      },
+      postValidate(target, world, actorId, data) {
+        const by = answeredBy(target, world, actorId, data);
+        if (by === 'clause') return catchAll?.postValidate?.(target, world, actorId, data) ?? null;
+        const veto = by === 'row' ? rowArm.postValidate?.(target, world, actorId, data) : null;
+        return veto ?? afterwards?.postValidate?.(target, world, actorId, data) ?? null;
+      },
+      postExecute(target, world, actorId, data) {
+        const by = answeredBy(target, world, actorId, data);
+        if (by === 'clause') return catchAll?.postExecute?.(target, world, actorId, data);
+        if (by === 'row') rowArm.postExecute?.(target, world, actorId, data);
+        afterwards?.postExecute?.(target, world, actorId, data);
+      },
+      postReport(target, world, actorId, data) {
+        const by = answeredBy(target, world, actorId, data);
+        if (by === 'clause') {
+          runtime.markTalking(entity, world, actorId);
+          return catchAll?.postReport?.(target, world, actorId, data) ?? {};
+        }
+        const answer = by === 'row' ? rowArm.postReport?.(target, world, actorId, data) ?? {} : {};
+        const after = afterwards?.postReport?.(target, world, actorId, data) ?? {};
+        const emit = [...(answer.emit ?? []), ...(after.emit ?? [])];
+        return { ...answer, ...(emit.length ? { emit } : {}) };
+      },
+    };
+  }
+
+  /** ASK and TELL to someone with a character model keep the two of them talking (ADR-310 D16). */
+  private markTalking(owner: IREntity, world: WorldModel, actorId: string): void {
+    const trait = world.getEntity(owner.id)?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+    if (trait) markConversationTurn(trait, actorId, this.core.dialogueTurn(world), 'during-command');
+  }
+
+  /** Whether a clause about every question answers this one (ADR-423 change 29). */
+  isEveryQuestion(owner: IREntity, intent: ConversationIntent, world: WorldModel, actorId: string): boolean {
+    if (intent.type !== 'ask' && intent.type !== 'tell') return false;
+    return this.core.onClauses.everyQuestionOf(owner, intent.type === 'ask' ? 'asking' : 'telling', world, actorId, topicKeyOf(intent)) !== undefined;
+  }
+
+  /** Whether the words a clause on asking or telling would answer are the answer to a question its person has open. */
+  isAnswered(clause: Pick<IROnClause, 'action' | 'binding'>, target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): boolean {
+    if ((clause.action !== 'asking' && clause.action !== 'telling') || clause.binding === 'self') return false;
+    const owner = this.core.dialogue.irOwnerOf(target.id);
+    return owner !== undefined && this.core.dialogue.answersOpenQuestion(owner, intentOf(clause.action, data), world, actorId);
+  }
+
+  /**
+   * A question a person asks in a clause of their own (ADR-423 change 23): it
+   * is put to the player, and they begin to talk when they were not. A talk
+   * that either is having with somebody else ends. Nothing is asked when the
+   * player is somewhere else.
+   *
+   * @param question The statement
+   * @param ctx The clause's context; `it` is the one who asks
+   * @returns The events of the talk that began or ended, and of the question
+   */
+  askPlayer(question: QuestionStatement, { world, it }: ExecContext): ISemanticEvent[] {
+    const runtime = world.getSceneRuntime();
+    const owner = it === undefined ? undefined : this.core.dialogue.irOwnerOf(it);
+    if (!runtime || !owner || !world.hasPlayerCharacter) return [];
+    const player = world.playerCharacter.id;
+    if (player === owner.id || !areInSameRoom(world, player, owner.id)) return [];
+    const wire: SceneWireEvent[] = [];
+    for (const id of [owner.id, player]) {
+      const other = sceneWith(world, id);
+      if (other && !(other.participantIds.includes(owner.id) && other.participantIds.includes(player))) {
+        wire.push(...runtime.applyDirectives(other.id, [{ kind: 'close-scene', boundary: 'exit', leaverId: id }]));
+      }
+    }
+    let scene = sceneWith(world, owner.id);
+    if (!scene) {
+      const opened = runtime.openScene([player, owner.id], { kind: 'address', openerId: owner.id });
+      scene = opened.scene;
+      wire.push(...opened.wireEvents);
+    }
+    const exchange = this.core.dialogue.exchangeStateOf(world, owner, owner.id, question);
+    wire.push(...runtime.applyDirectives(scene.id, [{ kind: 'open-exchange', exchange }]));
+    return [...this.wireToEvents(world, wire), this.core.rawEvent('character.exchange.opened', { exchangeId: exchange.exchangeId, word: question.word })];
+  }
+
+  /**
+   * The rows themselves: the table, and for a person their `no answer:` behind
+   * it, which answers what no row does and may do all a row does (ADR-423
+   * change 27).
+   */
+  private buildRowArm(entity: IREntity, catchAll: ActionInterceptor | undefined, gerund: string): ActionInterceptor {
+    const runtime = this;
+    const rows: ArmRow[] = [...entity.topics, ...(entity.noAnswer && gerund !== 'consulting' ? [{ filter: null, body: entity.noAnswer.body }] : [])];
 
     // ADR-320 Phase 7: conversation statements (`then asks`, `deflect to`,
     // `leave`) are extracted from row bodies at build — the exec walker
@@ -851,7 +969,7 @@ export class ConversationThreadsSection {
       const plain: IRStatement[] = [];
       const convo: IRStatement[] = [];
       for (const stmt of row.body) {
-        if (stmt.kind === 'then-open' || stmt.kind === 'deflect' || stmt.kind === 'leave') convo.push(stmt);
+        if (stmt.kind === 'deflect' || stmt.kind === 'leave') convo.push(stmt);
         else plain.push(stmt);
       }
       return { plain, convo };
@@ -887,19 +1005,22 @@ export class ConversationThreadsSection {
       const index = runtime.core.dialogue.decideTopicRow(
         entity,
         {
+          ...(gerund === 'asking' ? { type: 'ask' as const } : gerund === 'telling' ? { type: 'tell' as const } : {}),
           ...(typeof data.topic === 'string' ? { text: data.topic } : {}),
           ...(typeof data.topicEntityId === 'string' ? { topicEntityId: data.topicEntityId } : {}),
         },
         world,
         actorId,
       );
-      data.chordTopicRow = index;
-      return index;
+      data.chordTopicRow = index < 0 && rows.length > entity.topics.length ? entity.topics.length : index;
+      return data.chordTopicRow as number;
     };
     // One occurrence namespace per ROW, shared across ask and tell (D1 —
     // one table serves both): a row-body `first time` ordinal counts
     // deliveries of that response, however it was reached.
-    const occurrenceKeyOf = (rowIndex: number) => `${CHORD_OCCURRENCE_PREFIX}topic.${entity.id}.${rowIndex}`;
+    const occurrenceKeyOf = (rowIndex: number) => rowIndex < entity.topics.length
+      ? `${CHORD_OCCURRENCE_PREFIX}topic.${entity.id}.${rowIndex}`
+      : `${CHORD_OCCURRENCE_PREFIX}no-answer.${entity.id}`;
 
     /** The owner's character-model trait, when it carries one (ADR-310 D7: none → no consultation). */
     const speakerOf = (world: WorldModel): { worldId: string; trait: CharacterModelTrait } | null => {
@@ -909,12 +1030,13 @@ export class ConversationThreadsSection {
     };
 
     /** The row's canonical topic candidates for held-knowledge lookups. */
-    const topicCandidatesOf = (row: IRTopicRow): string[] => runtime.core.dialogue.topicCandidates(row.filter);
+    const topicCandidatesOf = ({ filter }: ArmRow): string[] => (filter ? runtime.core.dialogue.topicCandidates(filter) : []);
 
     /** The conversation frame the row's conditions evaluate under (ADR-320 Phase 7). */
-    const frameOf = (row: IRTopicRow, actorId: string): Pick<ExecContext, 'conversationPartnerId' | 'conversationTopic'> => ({
+    const frameOf = (row: ArmRow, actorId: string, world: WorldModel, data: InterceptorSharedData): Pick<ExecContext, 'conversationPartnerId' | 'conversationTopic'> => ({
       conversationPartnerId: actorId,
-      conversationTopic: topicCandidatesOf(row)[0],
+      // `no answer:` is about what the player named.
+      conversationTopic: topicCandidatesOf(row)[0] ?? runtime.core.dialogue.askedTopicKey(entity, intentOf(gerund === 'telling' ? 'telling' : 'asking', data), world),
     });
 
     interface CharacterGate {
@@ -963,12 +1085,28 @@ export class ConversationThreadsSection {
       return gate;
     };
 
+    /** Run the changes of the row that answers. */
+    const runRow = (target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData, reporting: boolean): void => {
+      const index = rowIndexFor(world, actorId, data);
+      const row = rows[index];
+      if (!row) {
+        catchAll?.postExecute?.(target, world, actorId, data);
+        return;
+      }
+      // `no answer:` follows a greeting, which is said as the command is
+      // reported, so what it changes waits until then.
+      if (!row.filter && !reporting) return;
+      if (characterGate(world, actorId, data)?.suppress) return;
+      const ctx = { ...runtime.core.onClauses.restoreCtx(world, entity.id, runtime.core.onClauses.clauseBag(data, `topic.${entity.id}`), 'mutations'), ...frameOf(row, actorId, world, data) };
+      runtime.core.statements.execStatements(rowParts[index].plain, ctx, 'mutations');
+    };
+
     return {
       preValidate(target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): InterceptorResult | null {
         const index = rowIndexFor(world, actorId, data);
         const row = rows[index];
         if (!row) return catchAll?.preValidate?.(target, world, actorId, data) ?? null;
-        const ctx: ExecContext = { world, it: entity.id, ...frameOf(row, actorId) };
+        const ctx: ExecContext = { world, it: entity.id, ...frameOf(row, actorId, world, data) };
         const refusal = runtime.core.statements.findRefusal(rowParts[index].plain, ctx);
         if (!refusal) return null;
         // A refusal is the row's answer, and counts as a clause's does.
@@ -987,7 +1125,7 @@ export class ConversationThreadsSection {
         // default reply stands as the evasion).
         if (characterGate(world, actorId, data)?.suppress) return null;
         const bag = runtime.core.onClauses.clauseBag(data, `topic.${entity.id}`);
-        const ctx: ExecContext = { world, it: entity.id, ...frameOf(row, actorId) };
+        const ctx: ExecContext = { world, it: entity.id, ...frameOf(row, actorId, world, data) };
         const key = occurrenceKeyOf(index);
         const occurrence = ((world.getStateValue(key) as number | undefined) ?? 0) + 1;
         world.setStateValue(key, occurrence);
@@ -996,7 +1134,8 @@ export class ConversationThreadsSection {
         // Thread stamp and ask count BEFORE the mutations pass decides
         // row conditions, so `the subject changes` and `asked once` hold
         // on the very firing they describe (ADR-320 Phase 7 design §5-§6).
-        {
+        // `no answer:` is on no subject, so it moves nothing and ends nothing.
+        if (row.filter) {
           const npcWorldId = entity.id;
           runtime.core.dialogue.stampSceneThread(world, npcWorldId, actorId, topicCandidatesOf(row)[0]);
           if (gerund === 'asking') {
@@ -1038,15 +1177,7 @@ export class ConversationThreadsSection {
       },
 
       postExecute(target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): void {
-        const index = rowIndexFor(world, actorId, data);
-        const row = rows[index];
-        if (!row) {
-          catchAll?.postExecute?.(target, world, actorId, data);
-          return;
-        }
-        if (characterGate(world, actorId, data)?.suppress) return;
-        const ctx = { ...runtime.core.onClauses.restoreCtx(world, entity.id, runtime.core.onClauses.clauseBag(data, `topic.${entity.id}`), 'mutations'), ...frameOf(row, actorId) };
-        runtime.core.statements.execStatements(rowParts[index].plain, ctx, 'mutations');
+        runRow(target, world, actorId, data, false);
       },
 
       postReport(target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): InterceptorReportResult {
@@ -1068,13 +1199,15 @@ export class ConversationThreadsSection {
           // arbitration rides the author channel.
           return authorEmit.length ? { emit: authorEmit } : {};
         }
-        const ctx = { ...runtime.core.onClauses.restoreCtx(world, entity.id, runtime.core.onClauses.clauseBag(data, `topic.${entity.id}`), 'reports'), ...frameOf(row, actorId) };
+        if (!row.filter) runRow(target, world, actorId, data, true);
+        const questions: QuestionStatement[] = [];
+        const ctx = { ...runtime.core.onClauses.restoreCtx(world, entity.id, runtime.core.onClauses.clauseBag(data, `topic.${entity.id}`), 'reports'), ...frameOf(row, actorId, world, data), questions };
         let reports = runtime.core.statements.execStatements(rowParts[rowIndex].plain, ctx, 'reports');
 
         // Conversation statements (ADR-320 Phase 7): a deflect serves the
         // owner's own target row IN PLACE of (or before) this row's own
         // phrases — processed here so its phrases join the override loop.
-        reports = reports.concat(runtime.execTopicDeflects(entity, rowParts, rowIndex, world, actorId));
+        reports = reports.concat(runtime.execTopicDeflects(entity, rowParts, rowIndex, world, actorId, questions));
 
         // The lie-ledger pin (ADR-318 D9 / contracts.md §4): a delivered
         // line may never contradict a claim pinned to this audience —
@@ -1113,6 +1246,10 @@ export class ConversationThreadsSection {
                 messageId: String(payload.messageId),
                 params: (payload.params as Record<string, unknown>) ?? {},
               };
+            } else if (!row.filter) {
+              // The compiler does not ask the lines of `no answer:` to
+              // exclude each other, so each that applies is said.
+              emit.push(toEffect(event));
             }
           } else {
             emit.push(toEffect(event));
@@ -1127,7 +1264,7 @@ export class ConversationThreadsSection {
           const scene = sceneWith(world, speaker.worldId);
           if (scene?.participantIds.includes(actorId)) {
             const beat = selectMannerBeat(world, speaker.worldId, entity.manner ?? [], (mannerRow) =>
-              runtime.core.evaluator.evalCondition(mannerRow.condition, { world, it: entity.id, ...frameOf(row, actorId) }),
+              runtime.core.evaluator.evalCondition(mannerRow.condition, { world, it: entity.id, ...frameOf(row, actorId, world, data) }),
             );
             const utterance: SceneWireEvent = {
               kind: 'utterance',
@@ -1189,10 +1326,10 @@ export class ConversationThreadsSection {
           }
         }
 
-        // `then asks`/`leave` after the delivered row (ADR-320 Phase 7):
+        // The questions and `leave` after the delivered row (ADR-320 Phase 7):
         // scene directives through the registered runtime, appended to
         // the emit stream (wire events, exchange-opened, exit_refused).
-        for (const event of runtime.applyTopicSceneStatements(entity, rowParts, rowIndex, world, actorId)) {
+        for (const event of runtime.applyTopicSceneStatements(entity, rowParts[rowIndex], questions, frameOf(row, actorId, world, data), world, actorId)) {
           emit.push(toEffect(event));
         }
 

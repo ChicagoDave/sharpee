@@ -35,7 +35,7 @@ create Mr Sterling aka Sterling, developer
 define greetings for Mr Sterling
   first time:
     phrase sterling-hello
-    then asks the-gift
+    Mr Sterling asks the-gift
   on return:
     phrase sterling-again when Mr Sterling is charming
     phrase sterling-cold when Mr Sterling is caught
@@ -60,7 +60,7 @@ define topics for Mr Sterling
   about "the microphone", "the gift":
     phrase sterling-offers when not the player has the chrome microphone
     phrase sterling-proud when the player has the chrome microphone
-    then asks the-gift
+    Mr Sterling asks the-gift
   about "the station", "the lease", "the hut":
     phrase sterling-on-station
     move the station paper to the player

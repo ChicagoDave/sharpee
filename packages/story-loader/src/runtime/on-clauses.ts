@@ -24,9 +24,10 @@ import { DecisionLedger, type DecisionRecord } from '../decisions.js';
 import { LoadError } from '../errors.js';
 import { EVENT_TRIGGERS, REGION_EVENT_TRIGGERS } from '../event-contract.js';
 import { worldIdOf } from '../identity.js';
+import { CHORD_TRAIT_PREFIX } from '../state-keys.js';
 import { type ChosenClause, chooseClause, type ClauseSite, clausesOfKind, recordAnswer } from './clause-choice.js';
 import { ChordLateBehaviorTrait, LATE_OWN_CLAUSE_PRIORITY, OWN_CLAUSE_PRIORITY, assertOrderingTrait, refuseUnplacedOrdering } from '../clause-order.js';
-import { ExecContext, ChordBehaviorTrait, TOPIC_GERUNDS, namedThingsFit, topicGerundServes, toEffect, type RuntimeCore } from './core.js';
+import { ExecContext, ChordBehaviorTrait, TOPIC_GERUNDS, hasTopicArm, namedThingsFit, topicGerundServes, toEffect, type RuntimeCore } from './core.js';
 
 /** A typed setting value in the state register: lowercased, spaces as hyphens (ADR-371 D3). */
 function normalizeTailValue(value: unknown): string | undefined {
@@ -102,10 +103,9 @@ export class OnClausesSection {
         // is consulted as the actor); explicit heads under the action's own
         // id (the owner is consulted as the target).
         const late = clause.ordering?.relation === 'after';
-        // A table owner's own clause for a topic gerund is the table's
-        // catch-all (ADR-239 D5): it fires only on a miss, inside the
+        // A table owner's own clause for a topic gerund is asked inside the
         // table's arm, and cannot be moved behind the traits without it.
-        if (late && (TOPIC_GERUNDS as readonly string[]).includes(clause.action) && (entity.topics ?? []).length && topicGerundServes(clause.action, entity)) {
+        if (late && (TOPIC_GERUNDS as readonly string[]).includes(clause.action) && hasTopicArm(entity) && topicGerundServes(clause.action, entity)) {
           throw new LoadError(
             `\`, after ${clause.ordering!.trait}\` cannot move \`${entity.name}\`'s \`${clause.action}\` clause: it answers what the topic table does not, and the table answers in front of the traits. Remove the order.`,
             clause.span,
@@ -124,7 +124,7 @@ export class OnClausesSection {
     // unconditional unknown_topic/not_interested default stands).
     for (const gerund of TOPIC_GERUNDS) {
       for (const entity of this.core.ir.entities) {
-        if (!(entity.topics ?? []).length || !topicGerundServes(gerund, entity)) continue;
+        if (!hasTopicArm(entity) || !topicGerundServes(gerund, entity)) continue;
         const list = byAction.get(gerund) ?? [];
         if (!list.some((c) => c.entity.id === entity.id)) {
           this.markArmOwner(world, entity);
@@ -156,7 +156,8 @@ export class OnClausesSection {
       world.registerActionInterceptor(ChordBehaviorTrait.type, `if.action.${action}`, interceptor, { priority: OWN_CLAUSE_PRIORITY });
     }
     for (const [action, clauses] of byActorAction) {
-      const interceptor = this.buildDispatchingInterceptor(action, clauses);
+      // Whoever acts is not the one asked, so their own topics answer nothing.
+      const interceptor = this.buildDispatchingInterceptor(action, clauses, false);
       world.registerActionInterceptor(ChordBehaviorTrait.type, actorConsultationId(`if.action.${action}`), interceptor, { priority: OWN_CLAUSE_PRIORITY });
     }
     for (const [action, clauses] of byLateAction) {
@@ -257,6 +258,9 @@ export class OnClausesSection {
    * clause's first phrase takes the place of the platform's line; an `after`
    * clause's phrases are added to it.
    *
+   * ASK and TELL are answered as they are reported, by a tale or a greeting
+   * among others, so what an `after` clause on them changes waits until then.
+   *
    * @param clauses the block's clauses for the action, in source order
    * @param ns names the block's part of the shared data
    * @param siteOf what the clauses are asked against, for one consultation
@@ -269,6 +273,7 @@ export class OnClausesSection {
     const runtime = this;
     const ofKind = { on: clausesOfKind(clauses, 'on'), after: clausesOfKind(clauses, 'after') };
     type Kind = keyof typeof ofKind;
+    const answersLate = clauses.some((clause) => clause.action === 'asking' || clause.action === 'telling');
     const bagOf = (data: InterceptorSharedData, kind: Kind) => runtime.clauseBag(data, `${ns}.${kind}`);
     const choose = (kind: Kind, target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): ChosenClause | undefined => {
       const bag = bagOf(data, kind);
@@ -306,7 +311,7 @@ export class OnClausesSection {
         // so both are chosen before either changes anything.
         const answers = (['on', 'after'] as const).map((kind) => ({ kind, chosen: answer(kind, target, world, actorId, data) }));
         for (const { kind, chosen } of answers) {
-          if (!chosen) continue;
+          if (!chosen || (answersLate && kind === 'after')) continue;
           runtime.core.statements.execStatements(chosen.clause.body, runtime.restoreCtx(world, target.id, bagOf(data, kind), 'mutations', actorId), 'mutations');
         }
       },
@@ -317,6 +322,9 @@ export class OnClausesSection {
         for (const kind of ['on', 'after'] as const) {
           const chosen = answer(kind, target, world, actorId, data);
           if (!chosen) continue;
+          if (answersLate && kind === 'after') {
+            runtime.core.statements.execStatements(chosen.clause.body, runtime.restoreCtx(world, target.id, bagOf(data, kind), 'mutations', actorId), 'mutations');
+          }
           const reports = runtime.core.statements.execStatements(chosen.clause.body, runtime.restoreCtx(world, target.id, bagOf(data, kind), 'reports', actorId), 'reports');
           for (const event of reports) {
             const payload = (event.data ?? {}) as Record<string, unknown>;
@@ -344,8 +352,9 @@ export class OnClausesSection {
    * topic table first; the clauses serve as the
    * catch-all, firing only on a table miss (D5).
    *
-   * @param servesTopics false for the late binding, whose arms are clauses
-   *   only: the owner's table belongs to its front binding
+   * @param servesTopics false for the late binding and for the one who acts,
+   *   whose arms are clauses only: the owner's table belongs to the front
+   *   binding of the one asked
    */
   private buildDispatchingInterceptor(
     action: string,
@@ -361,11 +370,12 @@ export class OnClausesSection {
       byEntity.set(entity.id, group);
     }
     const arms = [...byEntity.values()].map(({ entity, entityClauses }) => {
-      const catchAll = entityClauses.length
-        ? this.buildBlockInterceptor(entityClauses, `${entity.id}.${action}`, (target, world, actorId, data) => this.ownSite(entity, target, world, actorId, data))
+      const armOf = (some: readonly IROnClause[]) => some.length
+        ? this.buildBlockInterceptor(some, `${entity.id}.${action}`, (target, world, actorId, data) => this.ownSite(entity, target, world, actorId, data))
         : undefined;
-      const interceptor = isTopicAction && (entity.topics ?? []).length && topicGerundServes(action, entity)
-        ? this.core.threads.buildTopicArm(entity, catchAll, action)
+      const catchAll = armOf(entityClauses);
+      const interceptor = isTopicAction && hasTopicArm(entity) && topicGerundServes(action, entity)
+        ? this.core.threads.buildTopicArm(entity, catchAll, armOf(clausesOfKind(entityClauses, 'after')), action)
         : catchAll ?? {};
       return { entity, interceptor };
     });
@@ -411,9 +421,52 @@ export class OnClausesSection {
         target.id === entity.id &&
         (clause.binding === 'self' ? actorId === target.id : this.core.moveClauses.actorMatches(clause.actor, actorId, world)) &&
         (clause.valueTail === undefined || normalizeTailValue(data.value) === clause.valueTail) &&
-        namedThingsFit(clause, target.id, data, world),
+        namedThingsFit(clause, target.id, data, world) &&
+        !this.core.threads.isAnswered(clause, target, world, actorId, data),
     };
   }
+
+  /**
+   * Who has an `on` clause about every question that holds now (ADR-423 change
+   * 29): the person's own block, a trait they have, or nobody. Kept for
+   * everyQuestionOf, because the clause's own changes may make its `while`
+   * false before the answer is put together.
+   *
+   * @param owner the person asked or told
+   * @param act which of the two
+   * @param topic the words, which tell one command from the next
+   */
+  decideEveryQuestion(owner: IREntity, act: 'asking' | 'telling', world: WorldModel, actorId: string, topic: string): 'own' | 'trait' | undefined {
+    const person = world.getEntity(owner.id);
+    const holds = (clauses: readonly IROnClause[], carrierId?: string) => chooseClause(
+      this.core,
+      clausesOfKind(clauses, 'on').filter((clause) => clause.action === act && clause.binding !== 'self'),
+      {
+        ctx: { world, it: owner.id, actor: actorId },
+        ...(carrierId === undefined ? {} : { carrierId }),
+        fits: (clause) => this.core.moveClauses.actorMatches(clause.actor, actorId, world),
+      },
+    ) !== undefined;
+    const of = this.core.evaluator.withDrawsPutBack(world, () => {
+      if (holds(owner.onClauses)) return 'own' as const;
+      return this.core.ir.traits.some((trait) => person?.has(CHORD_TRAIT_PREFIX + trait.name) && holds(trait.onClauses, owner.id)) ? 'trait' as const : undefined;
+    });
+    this.everyQuestion = { key: this.questionKey(owner, act, world, actorId, topic), of };
+    return of;
+  }
+
+  /** What decideEveryQuestion said of this command as it was checked, or what holds now when it was not asked. */
+  everyQuestionOf(owner: IREntity, act: 'asking' | 'telling', world: WorldModel, actorId: string, topic: string): 'own' | 'trait' | undefined {
+    if (this.everyQuestion?.key === this.questionKey(owner, act, world, actorId, topic)) return this.everyQuestion.of;
+    return this.decideEveryQuestion(owner, act, world, actorId, topic);
+  }
+
+  private questionKey(owner: IREntity, act: string, world: WorldModel, actorId: string, topic: string): string {
+    return [this.core.dialogueTurn(world), owner.id, act, actorId, topic].join('|');
+  }
+
+  /** The last decision, and the command it was for. */
+  private everyQuestion: { key: string; of: 'own' | 'trait' | undefined } | undefined;
 
   /**
    * Rebuild the exec context for one pass of a two-pass clause body.

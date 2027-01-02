@@ -153,7 +153,7 @@ describe('createProseChannelRenderers', () => {
       {
         'action-result': [
           {
-            content: ['The gems stallkeeper says, "I don\'t know anything about that."'],
+            content: ['The gems stallkeeper says, "I don\'t know anything about gems."'],
             source: { messageId: 'if.action.asking.unknown_topic', facts: { targetName: 'gems stallkeeper', topic: 'gems', nested: { no: 1 } } },
           },
           { content: ['Taken.'], source: { messageId: 'if.action.taking.taken' } },

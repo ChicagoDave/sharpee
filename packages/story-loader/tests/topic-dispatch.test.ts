@@ -26,14 +26,15 @@ import { runValidatePhase, runExecutePhase, runReportPhase } from '@sharpee/stdl
 const CHORD_FIXTURES = join(__dirname, '..', '..', 'chord', 'tests', 'fixtures');
 const FIXTURE = readFileSync(join(CHORD_FIXTURES, 'topic-basic.story'), 'utf8');
 
-/** The fixture without its catch-all clauses (AC-4's default branch). */
-const NO_CATCH_ALL = FIXTURE
-  .replace(/ {2}on the player asking\n {4}phrase shrug-reply\n\n/, '')
-  .replace(/ {2}on the player telling\n {4}phrase nod-reply\n\n/, '');
+const NO_ANSWER = '  default responses\n    no answer:\n      phrase shrug-reply\n\n';
 
-/** A porter with ONLY a catch-all clause and no table — the pre-ADR-239
- *  shape, pinning the seedData addition's non-effect on plain clauses. */
-const CLAUSE_ONLY = FIXTURE.replace(/define topics for the porter\n(?: .*\n)+\n/, '');
+/** The fixture without its default response (AC-4's default branch). */
+const NO_CATCH_ALL = FIXTURE.replace(NO_ANSWER, '');
+
+/** A porter with ONLY a clause about every question and no table. */
+const CLAUSE_ONLY = FIXTURE
+  .replace(/define topics for the porter\n(?: .*\n)+\n/, '')
+  .replace(NO_ANSWER, '  on the player asking or telling the porter about anything\n    phrase shrug-reply\n\n');
 
 function compileSource(source: string): StoryIR {
   const result = compile(source);
@@ -146,8 +147,8 @@ describe('AC-2: aliases are declared, never inferred (lookup, not search)', () =
   });
 });
 
-describe('AC-4: catch-all fires only on a miss; a hit suppresses it entirely', () => {
-  it('a miss fires the declared catch-all (`on the player asking`)', () => {
+describe('AC-4: `no answer:` is said only on a miss; a hit suppresses it entirely', () => {
+  it('a miss gives the person\'s `no answer:`', () => {
     const l = load(FIXTURE);
     const r = ask(l, { text: 'the weather' });
     expect(messageId(r)).toBe('shrug-reply');
@@ -162,7 +163,7 @@ describe('AC-4: catch-all fires only on a miss; a hit suppresses it entirely', (
     expect(asText).not.toContain('shrug-reply');
   });
 
-  it('with NO catch-all declared, a miss leaves the stdlib unknown_topic default standing', () => {
+  it('with no `no answer:`, a miss leaves the stdlib unknown_topic default standing', () => {
     const l = load(NO_CATCH_ALL);
     const r = ask(l, { text: 'the weather' });
     expect(messageId(r)).toBe('if.action.asking.unknown_topic');
@@ -184,19 +185,19 @@ describe('AC-5: `tell … about` is symmetric — the SAME table serves both ger
     expect(messageId(tell(l, { text: 'the hoard' }))).toBe('treasure-reply');
   });
 
-  it('a telling miss fires the telling catch-all; with none, the not_interested default', () => {
+  it('a telling miss gives `no answer:` too (fault 119); with none, the not_interested default', () => {
     const l = load(FIXTURE);
-    expect(messageId(tell(l, { text: 'the weather' }))).toBe('nod-reply');
+    expect(messageId(tell(l, { text: 'the weather' }))).toBe('shrug-reply');
     const bare = load(NO_CATCH_ALL);
     expect(messageId(tell(bare, { text: 'the weather' }))).toBe('if.action.telling.not_interested');
   });
 });
 
 describe('seedData non-effect: plain clauses behave exactly as before ADR-239', () => {
-  it('an owner with ONLY a catch-all clause (no table) answers every ask with it', () => {
+  it('an owner with ONLY a clause about every question (no table) answers each with it', () => {
     const l = load(CLAUSE_ONLY);
     expect(messageId(ask(l, { text: 'sword', entity: entity(l, 'sword').id }))).toBe('shrug-reply');
     expect(messageId(ask(l, { text: 'treasure' }))).toBe('shrug-reply');
-    expect(messageId(tell(l, { text: 'anything' }))).toBe('nod-reply');
+    expect(messageId(tell(l, { text: 'anything' }))).toBe('shrug-reply');
   });
 });

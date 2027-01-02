@@ -835,7 +835,10 @@ create Teodor Vas aka Vas, Teodor
   phrase detail while Teodor Vas is thinking:
     It is his move, and he has not looked up.
 
-  on the player asking, telling, talking while Teodor Vas is thinking
+  on the player asking or telling Teodor Vas about anything while Teodor Vas is thinking
+    refuse teodor-will-not-speak
+
+  on the player talking while Teodor Vas is thinking
     refuse teodor-will-not-speak
 
 define topics for Teodor Vas
@@ -877,7 +880,7 @@ define conversation gossip for Mr Okafor, assertive
   opens when Mr Okafor is hungry
   beat:
     phrase okafor-offers
-    then asks a-trade
+    Mr Okafor asks a-trade
   conclusion:
     phrase okafor-done when Mr Okafor is fed
     phrase okafor-gives-up when Mr Okafor is hungry

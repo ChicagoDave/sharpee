@@ -959,7 +959,7 @@ define topics for Bligh-Cole
     phrase surgeon-too-sick when Bligh-Cole is queasy
     phrase surgeon-asks-pledge when Bligh-Cole is settled and Bligh-Cole has the silver watch
     phrase surgeon-has-lent when Bligh-Cole is settled and not Bligh-Cole has the silver watch
-    then asks the-pledge
+    Bligh-Cole asks the-pledge
   about "his stomach", "stomach", "seasickness", "sickness", "health", "ginger", "sea", "bucket":
     phrase surgeon-on-stomach when Bligh-Cole is queasy
     phrase surgeon-on-ginger when Bligh-Cole is settled

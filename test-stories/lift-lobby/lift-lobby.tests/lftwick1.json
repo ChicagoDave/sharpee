@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"It is stuck again,\" says Professor Wick.",
+          "Professor Wick says, \"I don't know anything about the weather.\""
+        ]
+      },
+      "command": "ask wick about the weather",
+      "id": "lftwckw1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Professor Wick writes down every word."
+        ],
+        "notContains": [
+          "It winters in Africa"
+        ]
+      },
+      "command": "tell wick about the swallow",
+      "id": "lftwckt1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It winters in Africa"
+        ],
+        "notContains": [
+          "writes down every word"
+        ]
+      },
+      "command": "ask wick about the swallow",
+      "id": "lftwcka1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't know anything about the sandwich."
+        ],
+        "notContains": [
+          "It is stuck again"
+        ]
+      },
+      "command": "ask wick about sandwich",
+      "id": "lftwcks1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Professor Wick doesn't seem interested."
+        ]
+      },
+      "command": "tell wick about the weather",
+      "id": "lftwckw2",
+      "type": "turn"
+    }
+  ],
+  "id": "lftwick1",
+  "ordinal": 1,
+  "parent": "lftmain1"
+}

@@ -14,14 +14,14 @@
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
 import { absenceWordFor, askedWordFor, authoredInitiativeFor, boundaryKindOnOpen, type ConversationMemoryAccess, createTraitMemoryAccess, dialogueTurn, markConversationTurn, noteSaidDuringCommand, noteTopicMove, perceivesLineOf, pinAllowsClaim, recordAsked, recordClaimDelivery, recordTopicDiscussed, renderSilence, selectMannerBeat } from '@sharpee/character';
-import { type IRCondition, type IREntity, type IRExchange, type IRGreetingRow, type IRStatement, normalizeTopic } from '@sharpee/chord';
+import { type IRCondition, type IREntity, type IRExchange, type IRGreetingRow, type IRStatement, type IRTopicRow, normalizeTopic } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import { hasTraversableExit } from '@sharpee/stdlib';
+import { GREETING_EVENT, hasTraversableExit } from '@sharpee/stdlib';
 import { CharacterModelTrait, type ChosenPhrase, type ConversationIntent, type ConversationSceneState, type DialogueSelectionResult, type DialogueSelectorRegistration, type ExchangeState, IFEntity, type InitiativeSeizure, type LineChoice, type PendingLine, type PendingLineSource, type ResponseAffordance, type SaidPendingLine, type SceneDirective, type SceneOccasion, type SceneOpeningUtterance, type SceneWireEvent, sceneWith, TraitType, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
 import { CHORD_OCCURRENCE_PREFIX } from '../state-keys.js';
-import { ExecContext, isPhraseKeyOf, priorityOf, type RuntimeCore } from './core.js';
+import { ExecContext, isPhraseKeyOf, priorityOf, type QuestionStatement, type RuntimeCore } from './core.js';
 
 export class DialogueSection {
   constructor(private readonly core: RuntimeCore) {}
@@ -104,15 +104,15 @@ export class DialogueSection {
    * @param actorId who is asking
    * @returns the row's index, or -1 when no row on the topic holds
    */
-  decideTopicRow(owner: IREntity, intent: Pick<ConversationIntent, 'text' | 'topicEntityId'>, world: WorldModel, actorId: string): number {
+  decideTopicRow(owner: IREntity, intent: TopicQuestion, world: WorldModel, actorId: string): number {
     const rows = owner.topics ?? [];
-    const index = this.matchTopicFilters(rows.map((row) => row.filter), intent, world, (at) => this.topicRowHolds(owner, at, world, actorId));
+    const index = this.matchTopicFilters(rows.map((row) => row.filter), intent, world, (at) => answersAct(rows[at], intent.type) && this.topicRowHolds(owner, at, world, actorId));
     this.decidedRow = { key: this.topicCommandKey(owner, intent, world, actorId), index };
     return index;
   }
 
   /** The row decideTopicRow chose for this command, or the one that holds now when it was not asked. */
-  topicRowFor(owner: IREntity, intent: Pick<ConversationIntent, 'text' | 'topicEntityId'>, world: WorldModel, actorId: string): number {
+  topicRowFor(owner: IREntity, intent: TopicQuestion, world: WorldModel, actorId: string): number {
     if (this.decidedRow?.key === this.topicCommandKey(owner, intent, world, actorId)) return this.decidedRow.index;
     return this.decideTopicRow(owner, intent, world, actorId);
   }
@@ -120,8 +120,8 @@ export class DialogueSection {
   /** The last topic row decided, and the command it was decided for. */
   private decidedRow: { key: string; index: number } | undefined;
 
-  private topicCommandKey(owner: IREntity, intent: Pick<ConversationIntent, 'text' | 'topicEntityId'>, world: WorldModel, actorId: string): string {
-    return [this.core.dialogueTurn(world), owner.id, actorId, intent.topicEntityId ?? '', normalizeTopic(intent.text ?? '')].join('|');
+  private topicCommandKey(owner: IREntity, intent: TopicQuestion, world: WorldModel, actorId: string): string {
+    return [this.core.dialogueTurn(world), owner.id, actorId, intent.type ?? '', intent.topicEntityId ?? '', normalizeTopic(intent.text ?? '')].join('|');
   }
 
   /** Whether a topic row has no `while`, or one that is true as the owner talks with `partnerId`. */
@@ -136,13 +136,49 @@ export class DialogueSection {
     });
   }
 
-  /** The matched `answer`-row index of an open exchange for typed input. */
-  private matchExchangeRow(exchange: IRExchange, intent: ConversationIntent, world: WorldModel): number {
+  /**
+   * The matched `answer`-row index of an open exchange for typed input: of the
+   * rows for those words, the first whose `while` is true (ADR-423 change 28).
+   */
+  private matchExchangeRow(owner: IREntity, exchange: IRExchange, intent: ConversationIntent, world: WorldModel, actorId: string): number {
     return this.matchTopicFilters(
       exchange.rows.map((r) => (r.head.kind === 'answer' ? r.head.filter : null)),
       intent,
       world,
+      (at) => this.conversationRowHolds(owner, exchange.rows[at], world, actorId),
     );
+  }
+
+  /** Whether an answer or a greeting has no `while`, or one that is true as its owner talks with `partnerId`. */
+  private conversationRowHolds(owner: IREntity, { condition }: { condition?: IRCondition }, world: WorldModel, partnerId: string): boolean {
+    return !condition || this.core.evaluator.evalCondition(condition, { world, it: owner.id, conversationPartnerId: partnerId });
+  }
+
+  /** What someone says as they go: the first `on leaving` that holds. */
+  leavingRow(owner: IREntity, world: WorldModel, partnerId: string): IRGreetingRow | undefined {
+    return (owner.greetings ?? []).find((row) => row.head.kind === 'leaving' && this.conversationRowHolds(owner, row, world, partnerId));
+  }
+
+  /**
+   * What the checks decided of a command, for `select`, which runs when the
+   * command's changes are made and could decide otherwise.
+   */
+  private decided: { key: string; answerRow?: number; tale?: boolean } | undefined;
+
+  /** Keep part of a decision: the first for a command begins a new one. */
+  private decide(owner: IREntity, intent: ConversationIntent, world: WorldModel, actorId: string, part: { answerRow: number } | { tale: boolean }): void {
+    const key = this.topicCommandKey(owner, intent, world, actorId);
+    this.decided = { ...(this.decided?.key === key ? this.decided : {}), key, ...part };
+  }
+
+  /**
+   * Whether the words answer a question the person has open with the one who
+   * says them, so that they are no question themselves (ADR-320 D16).
+   */
+  answersOpenQuestion(owner: IREntity, intent: ConversationIntent, world: WorldModel, actorId: string): boolean {
+    const scene = sceneWith(world, owner.id);
+    const open = scene?.participantIds.includes(actorId) ? this.openExchangeOf(owner, scene) : undefined;
+    return open !== undefined && this.core.evaluator.withDrawsPutBack(world, () => this.matchExchangeRow(owner, open.exchange, intent, world, actorId)) >= 0;
   }
 
   /**
@@ -194,7 +230,9 @@ export class DialogueSection {
    * design §4): first-meeting rows on a blank pair; on return, the
    * absence-refined row, then the repetition (`asked`) row over the
    * pair's total ask count, then the bare `on return` row —
-   * most-specific-wins, refinement before declaration order.
+   * most-specific-wins, refinement before declaration order. Of the rows
+   * of one kind the first that holds is the one, and when none of a kind
+   * holds the next kind is tried (ADR-423 change 28).
    */
   private pickGreetingRow(
     owner: IREntity,
@@ -203,7 +241,7 @@ export class DialogueSection {
     npcId: string,
     actorId: string,
   ): IRGreetingRow | undefined {
-    const rows = owner.greetings ?? [];
+    const rows = (owner.greetings ?? []).filter((row) => this.conversationRowHolds(owner, row, world, actorId));
     if (rows.length === 0) return undefined;
     if (boundaryKindOnOpen(memory, npcId, actorId) === 'first-meeting') {
       return rows.find((r) => r.head.kind === 'first-time');
@@ -220,9 +258,9 @@ export class DialogueSection {
   }
 
   /** The per-pair key an unmatched or matched ask counts under (Phase 7 design §5). */
-  private askedTopicKey(owner: IREntity, intent: ConversationIntent, world: WorldModel): string | undefined {
+  askedTopicKey(owner: IREntity, intent: ConversationIntent, world: WorldModel): string | undefined {
     const rows = owner.topics ?? [];
-    const index = this.matchTopicFilters(rows.map((r) => r.filter), intent, world);
+    const index = this.matchTopicFilters(rows.map((r) => r.filter), intent, world, (at) => answersAct(rows[at], intent.type));
     if (index >= 0) return this.canonicalTopic(rows[index].filter);
     if (intent.topicEntityId !== undefined) return intent.topicEntityId;
     const text = intent.text !== undefined ? normalizeTopic(intent.text) : '';
@@ -241,10 +279,10 @@ export class DialogueSection {
    * @throws LoadError when the table has no such row, which the compiler refuses
    */
   deflectedRow(owner: IREntity, { target, span }: DeflectStatement, world: WorldModel, partnerId: string | undefined): number | undefined {
-    const onTopic = (owner.topics ?? []).flatMap(({ filter }, index) => {
-      const named = target.kind === 'entity'
+    const onTopic = (owner.topics ?? []).flatMap(({ filter, by }, index) => {
+      const named = by !== 'told' && (target.kind === 'entity'
         ? filter.kind === 'entity' && filter.id === target.id
-        : filter.kind === 'text' && this.topicCandidates(filter).includes(normalizeTopic(target.primary));
+        : filter.kind === 'text' && this.topicCandidates(filter).includes(normalizeTopic(target.primary)));
       return named ? [index] : [];
     });
     if (onTopic.length === 0) throw new LoadError(`\`deflect to\` names no row of \`${owner.id}\`'s own table.`, span);
@@ -404,7 +442,7 @@ export class DialogueSection {
       const plain: IRStatement[] = [];
       const convo: IRStatement[] = [];
       for (const stmt of body) {
-        if (stmt.kind === 'then-open' || stmt.kind === 'deflect' || stmt.kind === 'leave') convo.push(stmt);
+        if (stmt.kind === 'deflect' || stmt.kind === 'leave') convo.push(stmt);
         else plain.push(stmt);
       }
       const occurrence = bump(occurrenceKey);
@@ -413,32 +451,21 @@ export class DialogueSection {
         it: owner.id,
         occurrence,
         conversationPartnerId: actorId,
+        questions: [],
         ...(topicKey !== undefined ? { conversationTopic: topicKey } : {}),
       };
       reports.push(...this.core.statements.execStatements(plain, ctx, 'all'));
+      for (const question of ctx.questions ?? []) {
+        const exchange = this.exchangeStateOf(world, owner, npc.id, question);
+        directives.push({ kind: 'open-exchange', exchange });
+        // The `asks`/`invites` word rides the author channel (Phase 9's feed).
+        authorEvents.push(this.core.rawEvent('character.exchange.opened', { exchangeId: exchange.exchangeId, word: question.word }));
+        openedAnother = true;
+      }
 
       for (const stmt of convo) {
         if (!evalWhen((stmt as IRStatement & { stmtWhen?: IRCondition | null }).stmtWhen)) continue;
-        if (stmt.kind === 'then-open') {
-          const target = (owner.exchanges ?? []).find((e) => e.name === stmt.exchange);
-          if (!target) {
-            throw new LoadError(`\`then ${stmt.word}\` names an unknown exchange \`${stmt.exchange}\` on \`${owner.id}\`.`, stmt.span);
-          }
-          const exchangeId = `${owner.id}.${target.name}`;
-          directives.push({
-            kind: 'open-exchange',
-            exchange: {
-              exchangeId,
-              speakerId: npc.id,
-              ...(target.strength ? { strength: target.strength } : {}),
-              openedTurn: this.core.dialogueTurn(world),
-              responses: this.exchangeResponses(exchangeId, target, world),
-            },
-          });
-          // The `asks`/`invites` word rides the author channel (Phase 9's feed).
-          authorEvents.push(this.core.rawEvent('character.exchange.opened', { exchangeId, word: stmt.word }));
-          openedAnother = true;
-        } else if (stmt.kind === 'deflect') {
+        if (stmt.kind === 'deflect') {
           const rows = owner.topics ?? [];
           const index = this.deflectedRow(owner, stmt, world, actorId);
           if (index === undefined) continue;
@@ -453,7 +480,7 @@ export class DialogueSection {
         } else {
           // `leave` (legality already held above): the scene closes on the
           // exit boundary; an `on leaving` greeting row speaks alongside.
-          const leaving = (owner.greetings ?? []).find((r) => r.head.kind === 'leaving');
+          const leaving = this.leavingRow(owner, world, actorId);
           if (leaving) {
             reports.push(...this.core.statements.execStatements(leaving.body, { world, it: owner.id, ...frame }, 'all'));
           }
@@ -546,11 +573,17 @@ export class DialogueSection {
         if (!owner) return false;
         const open = runtime.openExchangeOf(owner, ctx.scene);
         if (!open) return false;
-        return runtime.matchExchangeRow(open.exchange, intent, ctx.world) >= 0;
+        const row = runtime.core.evaluator.withDrawsPutBack(ctx.world, () => runtime.matchExchangeRow(owner, open.exchange, intent, ctx.world, ctx.speakerId));
+        runtime.decide(owner, intent, ctx.world, ctx.speakerId, { answerRow: row });
+        return row >= 0;
       },
 
-      threadClaims: (npc, intent, ctx): boolean =>
-        runtime.core.evaluator.withDrawsPutBack(ctx.world, () => runtime.core.threads.probeThreadClaims(npc, intent, ctx)),
+      threadClaims: (npc, intent, ctx): boolean => {
+        const tale = runtime.core.evaluator.withDrawsPutBack(ctx.world, () => runtime.core.threads.probeThreadClaims(npc, intent, ctx));
+        const owner = runtime.irOwnerOf(npc.id);
+        if (owner) runtime.decide(owner, intent, ctx.world, ctx.speakerId, { tale });
+        return tale;
+      },
 
       select: (npc, intent, ctx): DialogueSelectionResult | undefined => {
         const world = ctx.world;
@@ -559,7 +592,11 @@ export class DialogueSection {
         if (!owner) return undefined;
         const memory = createTraitMemoryAccess(world);
         const open = runtime.openExchangeOf(owner, ctx.scene);
-        const grippedRow = open ? runtime.matchExchangeRow(open.exchange, intent, world) : -1;
+        const decided = runtime.decided?.key === runtime.topicCommandKey(owner, intent, world, actorId) ? runtime.decided : undefined;
+        runtime.decided = undefined;
+        const grippedRow = open ? decided?.answerRow ?? runtime.matchExchangeRow(owner, open.exchange, intent, world, actorId) : -1;
+
+        const everyQuestion = grippedRow < 0 && runtime.core.threads.isEveryQuestion(owner, intent, world, actorId);
 
         // Every ask with a topic counts, matched or not (design §5) — on
         // both modeled sides; the access ignores unmodeled holders. The
@@ -570,7 +607,7 @@ export class DialogueSection {
         if (intent.type === 'ask') {
           const tableMatched =
             runtime.topicRowFor(owner, intent, world, actorId) >= 0;
-          if (grippedRow >= 0 || !tableMatched) {
+          if (grippedRow >= 0 || !tableMatched || everyQuestion) {
             const topicKey = runtime.askedTopicKey(owner, intent, world);
             if (topicKey !== undefined) {
               recordAsked(memory, npc.id, actorId, topicKey);
@@ -604,12 +641,16 @@ export class DialogueSection {
           });
         }
 
+        // A clause about every question is asked before the tale, the topics
+        // and the greeting (ADR-423 change 29), and it says its own words.
+        if (everyQuestion) return undefined;
+
         // 1.5) Conversation threads (ADR-320 D14): between the exchange
         // and the boundary/table paths — active-thread advance, blocking
         // refusal, assertive protest, parked resume, and activation all
         // serve HERE; the passive transition falls through and the topic
         // arm parks as it serves.
-        {
+        if (decided?.tale !== false) {
           const threadServe = runtime.core.threads.serveThreadDispatch({ world, owner, npc, intent, ctx, memory });
           if (threadServe) {
             // A thread-served ask still counts against the pair's asked
@@ -640,7 +681,7 @@ export class DialogueSection {
           }
           const row = runtime.pickGreetingRow(owner, memory, world, npc.id, actorId);
           if (!row) return undefined;
-          return runtime.serveConversationBody({
+          const greeted = runtime.serveConversationBody({
             world,
             owner,
             npc,
@@ -651,6 +692,12 @@ export class DialogueSection {
             occurrenceKey: `${CHORD_OCCURRENCE_PREFIX}greeting.${owner.id}.${(owner.greetings ?? []).indexOf(row)}`,
             closesExchange: false,
           });
+          if (intent.type !== 'ask' && intent.type !== 'tell') return greeted;
+          // The question has no answer of its own, so the greeting is said and
+          // the line for that follows it (ADR-423 change 27).
+          const { messageId, params, ...rest } = greeted;
+          if (messageId === undefined) return greeted;
+          return { ...rest, authorEvents: [runtime.core.rawEvent(GREETING_EVENT, { messageId, params: params ?? {} }), ...(rest.authorEvents ?? [])] };
         }
 
         return undefined;
@@ -830,7 +877,7 @@ export class DialogueSection {
 
       const row = steered && owner.topics.find(({ filter }) => this.canonicalTopic(filter) === steered.topic);
       const opening = line.question !== undefined
-        ? bodies.flat().find((s): s is Extract<IRStatement, { kind: 'then-open' }> => s.kind === 'then-open' && s.exchange === line.question)
+        ? bodies.flatMap(questionsIn).find((question) => question.exchange === line.question)
         : undefined;
       return {
         ...said,
@@ -883,16 +930,16 @@ export class DialogueSection {
     return recordClaimDelivery(trait, speakerId, audienceId, claims, this.core.dialogueTurn(world));
   }
 
-  /** The live exchange a `then asks`/`then invites` statement opens. */
-  private exchangeStateOf(
+  /** The live exchange a `<person> asks`/`<person> invites` statement opens. */
+  exchangeStateOf(
     world: WorldModel,
     owner: IREntity,
     speakerId: string,
-    stmt: Extract<IRStatement, { kind: 'then-open' }>,
+    stmt: QuestionStatement,
   ): ExchangeState {
     const target = (owner.exchanges ?? []).find((e) => e.name === stmt.exchange);
     if (!target) {
-      throw new LoadError(`\`then ${stmt.word}\` names an unknown exchange \`${stmt.exchange}\` on \`${owner.id}\`.`, stmt.span);
+      throw new LoadError(`\`${stmt.word}\` names an unknown exchange \`${stmt.exchange}\` on \`${owner.id}\`.`, stmt.span);
     }
     const exchangeId = `${owner.id}.${target.name}`;
     return {
@@ -918,7 +965,7 @@ export class DialogueSection {
    * occurrence is counted, its statements run from top to bottom, and each
    * `when` is read where it stands (ADR-289 D1). Nothing is said: the first
    * phrase that applies, and that no kept claim forbids, comes back as the
-   * pick; any other goes to the author channel. `then asks` (#273) and
+   * pick; any other goes to the author channel. A question (#273) and
    * `leave` (GH #349) are read but not run, because they are the
    * conversation's.
    *
@@ -947,7 +994,7 @@ export class DialogueSection {
     const occurrence = ((world.getStateValue(occurrenceKey) as number | undefined) ?? 0) + 1;
     world.setStateValue(occurrenceKey, occurrence);
     const frame: ExecContext = {
-      world, it: owner.id, occurrence, ...(audienceId !== undefined ? { conversationPartnerId: audienceId } : {}),
+      world, it: owner.id, occurrence, questions: [], ...(audienceId !== undefined ? { conversationPartnerId: audienceId } : {}),
       ...(deflected ? { conversationTopic: deflected.topic } : {}),
     };
     let leaves = this.leavesAfter(body, frame);
@@ -961,7 +1008,7 @@ export class DialogueSection {
     let openingAfter: RanBody['opening'];
     let wordless: RanBody['wordless'];
     for (const stmt of body) {
-      if (stmt.kind === 'hold-tongue' || stmt.kind === 'then-open' || stmt.kind === 'leave') continue;
+      if (stmt.kind === 'hold-tongue' || stmt.kind === 'leave') continue;
       if (stmt.kind === 'deflect') {
         const ran = this.runDeflection(world, owner, stmt, partnerId, deflected?.depth ?? 0);
         if (!ran) continue;
@@ -992,13 +1039,8 @@ export class DialogueSection {
       }
     }
 
-    // At most one open exchange (D4): the first one that applies.
-    const opening = body.find((s): s is Extract<IRStatement, { kind: 'then-open' }> => {
-      if (s.kind !== 'then-open') return false;
-      const when = (s as IRStatement & { stmtWhen?: IRCondition | null }).stmtWhen;
-      return !when || this.core.evaluator.evalCondition(when, frame);
-    });
-    const opens = opening ?? openingAfter;
+    // At most one open exchange (D4): a new question takes the place of the old.
+    const opens = frame.questions?.at(-1) ?? openingAfter;
     if (pick && !pick.deflection && wordless) pick.deflection = wordless;
     return { events, ...(pick ? { pick } : {}), ...(opens ? { opening: opens } : {}), leaves, ...(wordless ? { wordless } : {}) };
   }
@@ -1093,11 +1135,28 @@ export interface RanBody {
   events: ISemanticEvent[];
   /** The phrase it picked as it ran, whether a block inside the body reached it, and the deflection that gave it. */
   pick?: ChosenPhrase & { inBlock: boolean; deflection?: PendingLine['deflection'] };
-  /** The `then asks`/`then invites` that applies. */
-  opening?: Extract<IRStatement, { kind: 'then-open' }>;
+  /** The question it asks. */
+  opening?: QuestionStatement;
   leaves: boolean;
   /** A topic row it steered to that has no line, and still asks or leaves. */
   wordless?: PendingLine['deflection'];
+}
+
+/** A question or a statement to somebody: its subject, and which of the two it is when that is known. */
+type TopicQuestion = Pick<ConversationIntent, 'text' | 'topicEntityId'> & { type?: ConversationIntent['type'] };
+
+/** Whether a topic row answers this act: `told about` TELL alone, `asked about` ASK alone (ADR-423 change 25). */
+const answersAct = ({ by }: Pick<IRTopicRow, 'by'>, act: ConversationIntent['type'] | undefined): boolean =>
+  by === undefined || act === undefined || act === (by === 'told' ? 'tell' : 'ask');
+
+/** Every question a body asks, in order, inside its blocks too. */
+function questionsIn(body: readonly IRStatement[]): QuestionStatement[] {
+  return body.flatMap((stmt) => {
+    if (stmt.kind === 'then-open') return [stmt];
+    if (stmt.kind === 'select-strategy') return stmt.alternatives.flatMap(questionsIn);
+    if (stmt.kind === 'select-on') return stmt.arms.flatMap((arm) => questionsIn(arm.body));
+    return stmt.kind === 'ordinal' || stmt.kind === 'each' ? questionsIn(stmt.body) : [];
+  });
 }
 
 type PhraseStatement = Extract<IRStatement, { kind: 'phrase' }>;

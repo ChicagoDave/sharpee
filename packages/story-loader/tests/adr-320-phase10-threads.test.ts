@@ -438,7 +438,7 @@ describe("AC14 — the owner's own floor turns (the tick path)", () => {
   it("a thread beat's `then asks` opens its exchange from the owner's own turn", () => {
     const l = load(
       storySource(
-        threadBlock({ opensWhen: 'Kemp is cheerful', beatOneExtra: 'then asks the-offer' }),
+        threadBlock({ opensWhen: 'Kemp is cheerful', beatOneExtra: 'Kemp asks the-offer' }),
         'define exchange the-offer for Kemp\n  answer "aye":\n    phrase offer-aye\n\n' +
           'define phrase offer-aye\n  "Good."\n',
       ),
@@ -602,7 +602,7 @@ describe('AC14 — continuation prompts (Phase 10.5: the targetless advance)', (
   it('does not advance past an open exchange (innermost wins on this path too)', () => {
     const l = load(
       storySource(
-        threadBlock({ beatOneExtra: 'then asks the-offer' }),
+        threadBlock({ beatOneExtra: 'Kemp asks the-offer' }),
         'define exchange the-offer for Kemp\n  answer "aye":\n    phrase offer-aye\n\n' +
           'define phrase offer-aye\n  "Good."\n',
       ),
@@ -622,7 +622,7 @@ describe('AC14 — precedence: an open exchange holds the thread (innermost wins
   it('a `then asks` beat waits for its exchange; the answered exchange releases the advance', () => {
     const l = load(
       storySource(
-        threadBlock({ beatOneExtra: 'then asks the-offer' }),
+        threadBlock({ beatOneExtra: 'Kemp asks the-offer' }),
         'define exchange the-offer for Kemp\n  answer "aye":\n    phrase offer-aye\n\n' +
           'define phrase offer-aye\n  "Good."\n',
       ),

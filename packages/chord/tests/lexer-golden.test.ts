@@ -119,7 +119,7 @@ describe('ADR-258 D7 — lexer golden conformance pin', () => {
       'exchange silence head': /^ {2}on silence:$/m,
       'define initiative': /^define initiative for /m,
       'initiative occasion refinement': /^ {2}on an open floor, when /m,
-      'then asks / then invites': /^ {4}then (asks|invites) /m,
+      'a person asks / invites': /^ {4}[A-Z][\w ]* (asks|invites) /m,
       'deflect to': /^ {4}deflect to /m,
       'hold their tongue': /^ {4}hold their tongue$/m,
       leave: /^ {4}leave$/m,

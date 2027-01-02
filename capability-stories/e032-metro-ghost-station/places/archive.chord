@@ -156,7 +156,7 @@ define topics for Dot
     refuse dot-no-keys
   about "the keys", "the key", "keys to vesper street", "the lock" while Dot is not searching:
     phrase dot-which-key
-    then asks which-key
+    Dot asks which-key
   about "the controller":
     phrase dot-on-controller
 

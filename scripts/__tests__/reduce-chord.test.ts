@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteRequirements, rewriteSurfacesAt, rewriteSecondWith, rewriteTraitStates, withoutPositions } from '../reduce-chord.mjs';
+import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteQuestions, rewriteBareAsking, rewriteRequirements, rewriteSurfacesAt, rewriteSecondWith, rewriteTraitStates, withoutPositions } from '../reduce-chord.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
@@ -243,6 +243,48 @@ describe('the rewrite for passed values', () => {
     const once = rewriteSecondWith(text);
     expect(once).toEqual({ text: text.replace('hour with minutes', 'hour and minutes'), changed: 1, left: [] });
     expect(rewriteSecondWith(once.text)).toEqual({ text: once.text, changed: 0, left: [] });
+  });
+});
+
+describe('the rewrite for questions', () => {
+  it('writes the name of whoever the block is for, and keeps the rest of the line', () => {
+    const text = 'define topics for the old porter\n  about "x":\n    then asks why when it is late\n\ndefine conversation tale for Ann, passive\n  beat:\n    then invites more\n';
+    const done = rewriteQuestions(text);
+    expect(done).toEqual({ text: text.replace('then asks why', 'the old porter asks why').replace('then invites', 'Ann invites'), changed: 2, left: [] });
+    expect(rewriteQuestions(done.text).changed).toBe(0);
+  });
+
+  it('reads the block from a string that begins in the middle of a line', () => {
+    const text = "const A = `define exchange a for Ann\n  answer \"b\":\n    phrase c\n`;\nconst B = `define topics for Bob\n  about \"x\":\n    then asks why\n`;\n";
+    expect(rewriteQuestions(text).text).toContain('    Bob asks why');
+  });
+
+  it('leaves a line in no such block, and one inside a one-line string, to a person', () => {
+    expect(rewriteQuestions('create Ann\n  a person\n    then asks why\n').left).toEqual([{ line: 3, text: 'then asks why' }]);
+    expect(rewriteQuestions("const a = '    phrase b\\n    then asks why\\n';\n")).toMatchObject({ changed: 0, left: [{ line: 1 }] });
+  });
+});
+
+describe('the rewrite for a bare clause on asking', () => {
+  const ann = (clause: string, more = ''): string => `create Ann aka old Ann\n  a person\n\n${clause}\n${more}\ndefine topics for Ann\n  about "x": phrase b\n`;
+
+  it('makes one phrase line the person\'s `no answer:`', () => {
+    for (const head of ['on the player asking', 'on the player telling', 'on the player asking, telling']) {
+      const done = rewriteBareAsking(ann(`  ${head}\n    phrase shrugs`));
+      expect(done).toEqual({ text: ann('  default responses\n    no answer:\n      phrase shrugs'), changed: 1, left: [] });
+    }
+  });
+
+  it('leaves every other to a person: a `while`, two lines, `after`, two clauses, no topics', () => {
+    for (const clause of ['  on the player asking while Ann is up\n    phrase a', '  on the player asking\n    phrase a\n    move Ann to the Hall', '  after the player asking\n    phrase a', '  on the player asking, telling, talking\n    phrase a']) {
+      expect(rewriteBareAsking(ann(clause))).toMatchObject({ text: ann(clause), changed: 0, left: [{ line: 4 }] });
+    }
+    expect(rewriteBareAsking(ann('  on the player asking\n    phrase a\n\n  on the player telling\n    phrase b'))).toMatchObject({ changed: 0, left: [{ line: 4 }, { line: 7 }] });
+    expect(rewriteBareAsking('create Ann\n  a person\n\n  on the player asking\n    phrase a\n')).toMatchObject({ changed: 0, left: [{ line: 4 }] });
+  });
+
+  it('does not take a state that is called asking for the act', () => {
+    expect(rewriteBareAsking(ann('  on the player opening while Ann is asking\n    phrase a'))).toMatchObject({ changed: 0, left: [] });
   });
 });
 

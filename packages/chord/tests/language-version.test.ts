@@ -369,7 +369,11 @@ const PINNED = {
   // Re-pinned 2027-01-02 (ADR-423 changes 19 to 22): a `position` block has no
   // `otherwise`, several exits share a direction, a scenery list names regions,
   // and a vehicle arrives. Breaking; the 4.5.0 pin re-recorded, as above.
-  ebnfSha256: 'f8c8b8811853ac8ff5b28b9a52d449f13a7ab0a9ba46bff988a8dc9e864c662c',
+  // Re-pinned 2027-01-02 (ADR-423 changes 23 to 29): a question names who asks
+  // it, a beat waits to be asked for, `told about` and `asked about`, a `while`
+  // on an answer and a greeting, a person's `default responses`, and a clause
+  // about every question. Breaking; the 4.5.0 pin re-recorded, as above.
+  ebnfSha256: '61ef1412bf9b3f26f3fc8cad787668e7fcac518d4d86ad94039bbdee7ac60be3',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

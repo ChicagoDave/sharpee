@@ -85,7 +85,7 @@ const SAMPLES: { readonly [K in MessageVariableKind]: Readonly<Record<string, st
     actor: GARDENER, anchor: WALL, blocking: thing('heavy coat'), container: thing('wicker basket'), destination: GARDEN,
     door: thing('cellar door'), entity: LAMP, item: LAMP, key: KEY, object: LAMP, obstacle: WALL, part: thing('handle'),
     place: GARDEN, recipient: GARDENER, source: thing('garden tap'), speaker: thing('Alice', { properName: true, articleType: 'none', pronounSet: 'she' }),
-    spot: GARDEN, stop: thing('jetty'), supporter: TABLE, surface: TABLE, target: thing('wooden chest'), thing: LAMP, tool: KNIFE,
+    spot: GARDEN, stop: thing('jetty'), supporter: TABLE, surface: TABLE, target: thing('wooden chest'), thing: LAMP, tool: KNIFE, topic: thing('harvest', { articleType: 'definite' }),
     vehicle: thing('rowing boat'), viewer: GARDENER, weapon: KNIFE,
   },
   list: {

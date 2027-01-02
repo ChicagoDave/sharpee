@@ -858,7 +858,7 @@ create Brite aka shopkeeper, sister
 define topics for Brite
   about "the map", "her piece", "the green piece", "the frame":
     phrase brite-asks-manners
-    then asks the-manners
+    Brite asks the-manners
   about "the theodolite", "money", "father": phrase brite-theodolite
   about "ansgar": phrase brite-ansgar
   about "colm", "the fiddle": phrase brite-colm

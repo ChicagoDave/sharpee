@@ -59,7 +59,7 @@ const SOURCE =
   'define topics for Kemp\n' +
   '  about "the tour":\n' +
   '    phrase kemp-tour\n' +
-  '    then asks the-offer\n' +
+  '    Kemp asks the-offer\n' +
   '  about "the weather":\n' +
   '    phrase kemp-weather-first when asked once\n' +
   '    phrase kemp-weather\n' +
@@ -104,7 +104,7 @@ const SOURCE =
   'define topics for the Warden\n' +
   '  about "escape":\n' +
   '    phrase warden-escape\n' +
-  '    then asks lock-question\n' +
+  '    the Warden asks lock-question\n' +
   'define exchange lock-question for the Warden\n' +
   '  answer "open it":\n' +
   '    phrase warden-storms-out\n' +
@@ -220,9 +220,14 @@ describe('load-time registration (Phase 7 design §3)', () => {
     expect(typeof registration!.exchangeClaims).toBe('function');
   });
 
-  it('conversation blocks without a character model are a LoadError, never silently inert', () => {
+  it('conversation blocks give their person a character model; an IR without one is a LoadError, never silently inert', () => {
     const source = SOURCE.replace('  mood cheerful\n  knows the falling-out, witnessed\n', '');
     const ir = compileSource(source);
+    for (const entity of ir.entities) {
+      if (!entity.greetings?.length) continue;
+      expect(entity.character).toMatchObject({ feels: [], knows: [], goals: [] });
+      delete entity.character;
+    }
     const story = createStory(ir, { seed: 7 });
     const world = new WorldModel();
     expect(() => {

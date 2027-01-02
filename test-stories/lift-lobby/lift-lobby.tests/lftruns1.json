@@ -1,0 +1,100 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Behind the doors something begins to hum."
+        ]
+      },
+      "command": "pull lever",
+      "id": "lftpull1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"It is working!\" says Professor Wick."
+        ],
+        "notContains": [
+          "It is stuck again"
+        ]
+      },
+      "command": "talk to wick",
+      "id": "lftwckg1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"He takes the stairs,\" says Ozzie",
+          "He looks at his watch."
+        ],
+        "notContains": [
+          "Not now"
+        ]
+      },
+      "command": "ask ozzie about the boss",
+      "id": "lftboss2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ask me once we're moving."
+        ],
+        "notContains": [
+          "Couldn't say."
+        ]
+      },
+      "command": "ask ozzie about the weather",
+      "id": "lftweat3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Cheese,\" says Ozzie."
+        ]
+      },
+      "command": "give sandwich to ozzie",
+      "id": "lftgive1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ozzie rings twice for the ground floor."
+        ]
+      },
+      "command": "answer g",
+      "id": "lftgrnd4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Which floor, please?"
+        ]
+      },
+      "command": "talk to voice",
+      "id": "lftvoic2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Going down,\" says the voice."
+        ],
+        "notContains": [
+          "We regret"
+        ]
+      },
+      "command": "ground",
+      "id": "lftgrnd5",
+      "type": "turn"
+    }
+  ],
+  "id": "lftruns1",
+  "ordinal": 2,
+  "parent": "lftmain1"
+}

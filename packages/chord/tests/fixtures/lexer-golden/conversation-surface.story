@@ -108,7 +108,7 @@ define exchange the-offer for Will Kemp, blocking
 define exchange the-plain-question for William Shakespeare
   answer "a hired man":
     phrase shakespeare-takes-it
-    then invites the-second-question
+    William Shakespeare invites the-second-question
   on silence:
     phrase shakespeare-reads-silence
 
@@ -125,7 +125,7 @@ define conversation the-defection for Will Kemp, blocking
     phrase kemp-hears-the-rose
   beat:
     phrase kemp-names-his-price
-    then asks the-offer
+    Will Kemp asks the-offer
   on refusing:
     phrase kemp-holds-the-thread
   on resuming:
@@ -138,7 +138,7 @@ define conversation the-suspicion for William Shakespeare, passive
   about "the book", "the papers"
   beat:
     phrase shakespeare-on-the-book
-    then asks the-plain-question
+    William Shakespeare asks the-plain-question
   beat:
     phrase shakespeare-reads-you
   on parting:

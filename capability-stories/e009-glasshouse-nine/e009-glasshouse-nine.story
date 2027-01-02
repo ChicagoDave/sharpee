@@ -1002,7 +1002,7 @@ define topics for Priya
     phrase priya-hushed when overheard
     phrase priya-asks when not overheard and Priya is not trusting
     phrase priya-asks-again when not overheard and Priya is trusting
-    then asks did-i-do-it
+    Priya asks did-i-do-it
   about "promise", "lionel", "lionel carrow", "sunday", "sunday night":
     raise Priya's pressings by 1
     phrase priya-hushed when overheard

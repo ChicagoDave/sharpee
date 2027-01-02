@@ -191,7 +191,10 @@ create the harpist aka thon
   phrase detail while the harpist is coupled:
     The middle cog turns sweetly in the harpist's back.
 
-  on the player asking, telling, talking
+  on the player asking or telling the harpist about anything
+    phrase harpist-is-tin
+
+  on the player talking
     phrase harpist-is-tin
 
 create a cellist
@@ -1411,7 +1414,7 @@ define topics for Jem
     refuse jem-all-given
   about "a swap", "a trade", "a bargain", "the top", "the spinning top" while Jem is not honest:
     phrase jem-might-swap
-    then asks jem-bargain
+    Jem asks jem-bargain
   about "miss lark", "lark": phrase jem-lark
   about "madame orsini", "orsini": phrase jem-orsini
   about "mr tibbet", "tibbet": phrase jem-tibbet
@@ -1490,7 +1493,7 @@ define topics for Madame Orsini
     refuse orsini-lent-it
   about "the fork", "the tuning fork", "her fork" while not the player has the tuning fork:
     phrase orsini-what-for
-    then asks what-for
+    Madame Orsini asks what-for
   about "singing", "tonight", "the show", "the song", "the waltz":
     phrase orsini-refuses when not pipes-true
     phrase orsini-pleased when pipes-true

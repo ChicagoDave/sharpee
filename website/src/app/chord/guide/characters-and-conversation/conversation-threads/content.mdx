@@ -8,7 +8,9 @@ to, and picks up there next time.
 and `opens when <condition>` gates it from starting at all — so a thread
 can wait for a grievance to be aired, or for a night to pass. A beat can
 carry its own gate too (`beat, when <condition>:`), which holds that step
-until its moment comes rather than skipping it.
+until its moment comes rather than skipping it. `beat, when asked:` waits for
+the player: the character does not say it on their own turn, and `go on`,
+`talk to`, or asking about the subject again brings it.
 
 The transition rows say what happens at the edges. `on parting:` is the
 line when the talk drifts away and the thread parks; `on resuming:` is
@@ -47,7 +49,7 @@ define conversation the-defection for Will Kemp, blocking
     phrase kemp-hears-the-rose
   beat:
     phrase kemp-names-his-price
-    then asks the-offer
+    Will Kemp asks the-offer
   on refusing:
     phrase kemp-holds-the-thread
   on resuming:

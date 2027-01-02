@@ -101,7 +101,10 @@ create Great-Uncle Silas aka Silas, uncle, great uncle
   phrase detail while Great-Uncle Silas is awake:
     He is awake, more or less.
 
-  on the player asking, telling, talking while Great-Uncle Silas is napping
+  on the player asking or telling Great-Uncle Silas about anything while Great-Uncle Silas is napping
+    refuse silas-snores
+
+  on the player talking while Great-Uncle Silas is napping
     refuse silas-snores
 
   on the player showing while Great-Uncle Silas is napping
@@ -237,21 +240,21 @@ define topics for Cousin Bertram
 define greetings for Great-Uncle Silas
   first time:
     phrase silas-greets
-    then asks your-name
+    Great-Uncle Silas asks your-name
   on return: phrase silas-again
   on return, after a while:
     phrase silas-who-are-you
-    then asks your-name
+    Great-Uncle Silas asks your-name
   on return, after days:
     phrase silas-who-are-you
-    then asks your-name
+    Great-Uncle Silas asks your-name
 
 define exchange your-name for Great-Uncle Silas
   answer "win", "winifred", "winifred ashby", "win ashby", "i am win":
     phrase silas-oh-win
   answer "bertram", "lottie", "ida":
     phrase silas-not-you
-    then asks your-name
+    Great-Uncle Silas asks your-name
   on leaving:
     phrase silas-name-later
 
@@ -283,11 +286,11 @@ define topics for Lottie
   about "hiding places", "hiding place", "hiding places in the house", "secret", "secrets", "lookout":
     phrase lottie-told when Lottie is trusting
     phrase lottie-asks-secret when Lottie is guarded
-    then asks can-you-keep-a-secret
+    Lottie asks can-you-keep-a-secret
   about "hiding", "why you hide", "hide and seek", "why she hides", "herself", "white card":
     change the white card to understood when the white card is puzzling
     phrase lottie-why
-    then asks will-you-look
+    Lottie asks will-you-look
   about "bertram", "cousin bertram": phrase lottie-bertram
   about "medals": phrase lottie-medals
   about "silas", "great-uncle silas": phrase lottie-silas

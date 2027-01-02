@@ -58,7 +58,7 @@ define conversation the-dead-line for Miss Farrow
     phrase farrow-begins
   beat, when the sounder is heard:
     phrase farrow-asks
-    then asks the-reading
+    Miss Farrow asks the-reading
   conclusion:
     phrase farrow-waits
 
@@ -71,7 +71,7 @@ define exchange the-reading for Miss Farrow, assertive
   answer "break", "it is a break", "it's a break":
     change feeling toward the junior electrician to wary of
     phrase farrow-wrong
-    then asks the-reading
+    Miss Farrow asks the-reading
 
 define condition line-not-dead: not silent
 define condition chief-listening: Chief Whitlock is here and Chief Whitlock is not convinced
@@ -91,7 +91,7 @@ define topics for Miss Farrow
     refuse farrow-listen-first
   about "the signal", "the line", "the reading", "the clicks", "the fault" while the sounder is not unread:
     phrase farrow-asks
-    then asks the-reading
+    Miss Farrow asks the-reading
   about "the makers", "cable makers", "the cable", "the chief", "whitlock":
     phrase farrow-hedges when chief-listening
     phrase farrow-frank when not chief-listening

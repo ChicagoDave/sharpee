@@ -901,8 +901,9 @@ create Ned Tull aka sexton
 
   The sexton, built low, with clay to the knee.
 
-  on the player asking
-    phrase ned-shrugs
+  default responses
+    no answer:
+      phrase ned-shrugs
 
 define topics for Ned Tull
   about "the ladder", "his ladder", "hooks":
@@ -921,8 +922,9 @@ create Lettie Orme aka landlady
 
   Forearms like a carter and black ribbon on her sleeve.
 
-  on the player asking
-    phrase lettie-shrugs
+  default responses
+    no answer:
+      phrase lettie-shrugs
 
 define topics for Lettie Orme
   about "violet", "violet marsh", "chalk":
@@ -951,8 +953,9 @@ create Violet Marsh aka schoolmistress
   phrase detail while Violet Marsh is denying:
     She has rubbed her right palm raw.
 
-  on the player asking
-    phrase violet-shrugs
+  default responses
+    no answer:
+      phrase violet-shrugs
 
   on the player showing the chalky fibres
     change Violet Marsh to confessed when Violet Marsh is denying
@@ -989,9 +992,10 @@ create Percy Gant aka smith
 
   Big, scorched and slow to turn round. He keeps his left side toward you.
 
-  on the player asking
-    phrase percy-sullen when Percy Gant is sullen
-    phrase percy-shrugs when Percy Gant is not sullen
+  default responses
+    no answer:
+      phrase percy-sullen when Percy Gant is sullen
+      phrase percy-shrugs when Percy Gant is not sullen
 
 define topics for Percy Gant
   about "josiah", "josiah crane" while Percy Gant is sullen:
@@ -1097,8 +1101,9 @@ create Mr Lorimer aka curate
     seek the player
     move to the Parsonage Parlour
 
-  on the player asking
-    phrase lorimer-shrugs
+  default responses
+    no answer:
+      phrase lorimer-shrugs
 
 define topics for Mr Lorimer
   about "josiah", "josiah crane", "body", "friday":
@@ -1128,8 +1133,9 @@ create Constable Hobday aka constable, policeman
 
   A wide man on a narrow ledge, with his helmet beside him and a notebook on his knee. The word misadventure is already written in it.
 
-  on the player asking
-    phrase hobday-shrugs
+  default responses
+    no answer:
+      phrase hobday-shrugs
 
   on the player showing the chalice
     phrase hobday-theft when Amos Fell is not doubting
@@ -1193,8 +1199,9 @@ create Amos Fell aka captain
   phrase detail while Amos Fell is doubting:
     He is looking at his own hands.
 
-  on the player asking
-    phrase amos-shrugs
+  default responses
+    no answer:
+      phrase amos-shrugs
 
   on the player showing the chalky fibres
     raise Amos Fell's doubts by 1 when the chalky fibres is unremarked
@@ -1214,7 +1221,7 @@ define topics for Amos Fell
   about "the ropes", "ringing", "the test", "ear", "ringer" while Amos Fell is unconvinced:
     phrase amos-offers-test
     Ned Tull pulls the fourth rope
-    then asks first-bell
+    Amos Fell asks first-bell
   about "dead stroke", "stroke", "the fifth", "fifth bell", "muffled":
     phrase amos-sure when not stroke-known
     raise Amos Fell's doubts by 1 when the fifth bell is dead-stroked
@@ -1266,21 +1273,21 @@ define exchange first-bell for Amos Fell, blocking
   answer "fourth":
     phrase ear-one
     Ned Tull pulls the treble rope
-    then asks second-bell
+    Amos Fell asks second-bell
   answer "treble", "second", "third", "fifth", "tenor":
     phrase ear-wrong
     Ned Tull pulls the fourth rope
-    then asks first-bell
+    Amos Fell asks first-bell
 
 define exchange second-bell for Amos Fell, blocking
   answer "treble":
     phrase ear-two
     Ned Tull pulls the fifth rope
-    then asks third-bell
+    Amos Fell asks third-bell
   answer "second", "third", "fourth", "fifth", "tenor":
     phrase ear-wrong
     Ned Tull pulls the fourth rope
-    then asks first-bell
+    Amos Fell asks first-bell
 
 define exchange third-bell for Amos Fell, blocking
   answer "fifth":
@@ -1291,7 +1298,7 @@ define exchange third-bell for Amos Fell, blocking
   answer "treble", "second", "third", "fourth", "tenor":
     phrase ear-wrong
     Ned Tull pulls the fourth rope
-    then asks first-bell
+    Amos Fell asks first-bell
 
 define phrases en-US
   amos-offers-test:

@@ -639,14 +639,14 @@ define topics for Khaemwaset
     refuse sign-already-taught
   about the leaf sign while the leaf sign is not in the potsherd:
     phrase leaf-asked-again
-    then asks the-leaf-question
+    Khaemwaset asks the-leaf-question
   about the arms sign while the pattern ostracon is not in Khaemwaset:
     refuse sign-not-earned
   about the arms sign while the arms sign is in the potsherd:
     refuse sign-already-taught
   about the arms sign while the arms sign is not in the potsherd:
     phrase arms-asked-again
-    then asks the-arms-question
+    Khaemwaset asks the-arms-question
   about the balance sign while the lamp is not lit:
     refuse sign-not-earned
   about the balance sign while the linen strip is not in the lamp:
@@ -657,7 +657,7 @@ define topics for Khaemwaset
     refuse sign-already-taught
   about the balance sign while the balance sign is not in the potsherd:
     phrase balance-asked-again
-    then asks the-balance-question
+    Khaemwaset asks the-balance-question
   about "the tasks", "task", "work", "signs":
     phrase master-names-tasks
   about "huy", "ipy", "qen", "the false signs", "the carver":
@@ -670,7 +670,7 @@ define conversation the-leaf-lesson for Khaemwaset, blocking
   opens when Khaemwaset has the water jar
   beat:
     phrase jar-welcome
-    then asks the-leaf-question
+    Khaemwaset asks the-leaf-question
   conclusion:
     phrase leaf-closing when the leaf sign is in the potsherd
     phrase left-unanswered when not the leaf sign is in the potsherd
@@ -681,7 +681,7 @@ define exchange the-leaf-question for Khaemwaset, blocking
     phrase leaf-learned
   answer "boats", "boat", "among boats":
     phrase leaf-wrong
-    then asks the-leaf-question
+    Khaemwaset asks the-leaf-question
 
 create a firepot aka coal, cup, cord
   a thing, singular
@@ -1162,7 +1162,7 @@ define conversation the-arms-lesson for Khaemwaset, blocking
   opens when Khaemwaset has the pattern ostracon
   beat:
     phrase pattern-welcome
-    then asks the-arms-question
+    Khaemwaset asks the-arms-question
   conclusion:
     phrase arms-closing when the arms sign is in the potsherd
     phrase left-unanswered when not the arms sign is in the potsherd
@@ -1173,7 +1173,7 @@ define exchange the-arms-question for Khaemwaset, blocking
     phrase arms-learned
   answer "give", "they give", "giving":
     phrase arms-wrong
-    then asks the-arms-question
+    Khaemwaset asks the-arms-question
 
 ## The third task: a flame that does not smoke. Only salted linen burns clear.
 
@@ -1276,7 +1276,7 @@ define conversation the-balance-lesson for Khaemwaset, blocking
   opens when burning-clear and the player has the lamp
   beat:
     phrase lamp-welcome
-    then asks the-balance-question
+    Khaemwaset asks the-balance-question
   conclusion:
     phrase balance-closing when the balance sign is in the potsherd
     phrase left-unanswered when not the balance sign is in the potsherd
@@ -1287,7 +1287,7 @@ define exchange the-balance-question for Khaemwaset, blocking
     phrase balance-learned
   answer "low", "one low", "when one is low":
     phrase balance-wrong
-    then asks the-balance-question
+    Khaemwaset asks the-balance-question
 
 define phrases en-US
   pattern-welcome:

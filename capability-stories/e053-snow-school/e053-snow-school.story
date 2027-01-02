@@ -718,8 +718,9 @@ create Rebecca
   feels likes the player
   knows the-big-snow, told, certain
 
-  on the player asking
-    phrase rebecca-waits
+  default responses
+    no answer:
+      phrase rebecca-waits
 
   Rebecca Lapp, twelve, with her chin on her knees and her eyes on the window.
 
@@ -886,7 +887,7 @@ create Walter Pruitt aka stranger, salesman, man, mr pruitt
 define greetings for Walter Pruitt
   first time:
     phrase pruitt-hello
-    then asks the-weather-report
+    Walter Pruitt asks the-weather-report
   on return:
     phrase pruitt-nods
 

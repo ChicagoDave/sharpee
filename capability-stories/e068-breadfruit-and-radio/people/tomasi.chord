@@ -82,7 +82,7 @@ define topics for Tomasi
     phrase tomasi-on-air when not silent
   about "the mast", "heights", "climbing", "the masthead":
     phrase tomasi-wont-climb
-    then asks think-less-of-me
+    Tomasi asks think-less-of-me
   about "canoe beach", "the outboard motor", "the motor", "the signature", "the beaches":
     phrase tomasi-confesses when tomasi-ready-to-tell
     phrase tomasi-dodges when not tomasi-ready-to-tell

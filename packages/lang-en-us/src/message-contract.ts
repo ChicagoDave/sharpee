@@ -506,7 +506,7 @@ export const ENGLISH_MESSAGE_CONTRACT: Readonly<Record<string, MessageContractEn
   'if.action.asking.not_visible': { target: 'optional' },
   'if.action.asking.too_far': { target: 'optional' },
   'if.action.asking.not_actor': {},
-  'if.action.asking.unknown_topic': { target: 'optional' },
+  'if.action.asking.unknown_topic': { target: 'optional', topic: 'optional' },
 
   // if.action.telling
   'if.action.telling.no_target': {},

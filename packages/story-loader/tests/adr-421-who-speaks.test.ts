@@ -170,7 +170,7 @@ define initiative for Alice
   it('a line that waits behind the person\'s own keeps its question, which opens when it is said', async () => {
     const game = await bootTurns(parlor(
       person('Alice', goal('alice-speaks', 'high', 'the player')) + person('Cara')
-      + objects('Alice', '    then asks the-question\n') + QUESTION,
+      + objects('Alice', '    Alice asks the-question\n') + QUESTION,
     ));
     const alice = game.world.getEntity(game.id('alice'))!.get(CharacterModelTrait)!;
 
@@ -430,7 +430,7 @@ define exchange the-question for Alice
   const BODY = `    phrase alice-one
     change Alice to shaken
     raise Alice's tally by 1
-    then asks the-question
+    Alice asks the-question
 `;
   const ALICE = someone('Alice', { lines: '  states: steady, shaken\n  counter tally starts 0\n' });
   const tally = (game: BootedTurns) => game.world.getStateValue(counterKey('tally', 'alice')) ?? 0;
@@ -634,7 +634,7 @@ ${body}` + ASKS + WORDS;
   beat:
     phrase alice-two
     change Alice to shaken
-    then asks the-question
+    Alice asks the-question
   conclusion:
     phrase alice-again
 `, ALICE);
@@ -686,7 +686,7 @@ define initiative for William
   beat:
     phrase alice-one when Alice is shaken
     raise Alice's tally by 1
-    then asks the-question
+    Alice asks the-question
   conclusion:
     phrase alice-late
 `));
@@ -938,7 +938,7 @@ define exchange the-question for Alice
     phrase alice-one when Alice is not interrupted
     change Alice to shaken
     raise Alice's tally by 1
-    then asks the-question
+    Alice asks the-question
 `;
     const tally = (game: BootedTurns) => game.world.getStateValue(counterKey('tally', 'alice')) ?? 0;
     const ROW = `\ndefine initiative for Alice\n  on harm:\n${BODY}`;

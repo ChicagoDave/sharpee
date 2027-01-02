@@ -870,8 +870,9 @@ create Coach Adeyemi aka coach, adeyemi
     phrase coach-card-not-yet when Coach Adeyemi is waiting
     phrase coach-card-given when Coach Adeyemi is satisfied
 
-  on the player asking
-    phrase coach-shrugs
+  default responses
+    no answer:
+      phrase coach-shrugs
 
 define greetings for Coach Adeyemi
   first time:
@@ -937,8 +938,9 @@ create Lio
     phrase lio-confesses when the player has the champion's key
     change Lio to confessed when the player has the champion's key
 
-  on the player asking
-    phrase lio-anything
+  default responses
+    no answer:
+      phrase lio-anything
 
 define topics for Lio
   about "last night", "the night", "the hurdles", "hurdle":
@@ -949,7 +951,7 @@ define topics for Lio
     change Lio to confessed when at-breaking-point
   about "hard feelings", "the fall", "the practice fall":
     phrase lio-hello-again
-    then asks hard-feelings
+    Lio asks hard-feelings
   about "the posters", "poster", "winning": phrase lio-posters
   about "the key": phrase lio-key
   about "mags": phrase lio-mags
@@ -958,7 +960,7 @@ define conversation the-greeting for Lio, assertive
   opens when Lio is here
   beat, when Lio is here:
     phrase lio-hello
-    then asks hard-feelings
+    Lio asks hard-feelings
   conclusion:
     phrase lio-relieved when Lio is forgiven
     phrase lio-wilts when Lio is stung
@@ -997,8 +999,9 @@ create Mags
     phrase mags-signs
     move the protest form to the player
 
-  on the player asking
-    phrase mags-gear
+  default responses
+    no answer:
+      phrase mags-gear
 
   goal tell-what-she-saw, high
     active when Mags is trusting
@@ -1072,8 +1075,9 @@ create Judge Prewitt aka prewitt, judge
     each gift-to-the-bench
       move the match to the player
 
-  on the player asking
-    phrase prewitt-no-rule
+  default responses
+    no answer:
+      phrase prewitt-no-rule
 
 define greetings for Judge Prewitt
   first time:
@@ -1110,8 +1114,9 @@ create Tansy aka steward
 
   Tansy is a steward. Her tabard says ASK ME, and she means it.
 
-  on the player asking
-    phrase tansy-shrugs
+  default responses
+    no answer:
+      phrase tansy-shrugs
 
 define greetings for Tansy
   first time:

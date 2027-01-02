@@ -858,7 +858,7 @@ define topics for Mr Royd
     phrase royd-drawing-ask
   about "hannah", "hannah sykes", "the name", "the culprit", "who":
     phrase royd-the-name
-    then asks the-name
+    Mr Royd asks the-name
   about "crale", "amos crale", "the overlooker":
     phrase royd-crale
 
@@ -995,7 +995,7 @@ define greetings for Old Tull
 define topics for Old Tull
   about "the flood", "the great flood", "floods":
     phrase flood-one
-    then asks flood-rest-one
+    Old Tull asks flood-rest-one
   about "the tally", "tally stick", "the stick":
     phrase tull-hands-stick when Old Tull has the tally stick
     phrase tull-stick-gone when not Old Tull has the tally stick
@@ -1013,7 +1013,7 @@ define topics for Old Tull
 define exchange flood-rest-one for Old Tull, passive
   answer "yes", "more", "the rest", "go on", "continue":
     phrase flood-two
-    then asks flood-rest-two
+    Old Tull asks flood-rest-two
   answer "no":
     phrase flood-no
 

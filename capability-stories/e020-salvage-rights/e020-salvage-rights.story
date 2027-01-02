@@ -944,8 +944,9 @@ create Boz aka partner
     active when Boz is restless
     say boz-wants-home to the player
 
-  on the player asking
-    phrase boz-shrugs
+  default responses
+    no answer:
+      phrase boz-shrugs
 
   on the player showing the assay slip while Boz is agreed
     refuse boz-seen-slip
@@ -986,8 +987,9 @@ create Unit Four aka robot, four, unit
   answers honestly
   states, reversible: waiting, following
 
-  on the player asking
-    phrase four-shrugs
+  default responses
+    no answer:
+      phrase four-shrugs
 
   A bow-legged steel robot with a 4 on its chest and carpet fluff in its treads. It has been standing here for eleven years and its posture is excellent.
 
@@ -1039,8 +1041,9 @@ create Captain Thorne aka thorne, captain
 
   score passage-won worth 10
 
-  on the player asking
-    phrase thorne-shrugs
+  default responses
+    no answer:
+      phrase thorne-shrugs
 
   after hearing kesh-tells-thorne
     change Captain Thorne to bereft
@@ -1050,7 +1053,7 @@ define conversation the-proceedings for Captain Thorne, high
   opens when the player is in the Aft Hold
   beat:
     phrase thorne-opens
-    then asks will-you-withdraw
+    Captain Thorne asks will-you-withdraw
   on parting:
     phrase thorne-hears-nothing
   conclusion:
@@ -1100,8 +1103,9 @@ create Kesh aka engineer
     move to the Reactor Hall
     act kesh-arrives
 
-  on the player asking
-    phrase kesh-shrugs
+  default responses
+    no answer:
+      phrase kesh-shrugs
 
   on the player giving the coffee flask
     change the coffee flask to shared

@@ -1,14 +1,27 @@
 Conversation is a declared table per person: one `define topics for
-<person> … end topics` block serving both ASK and TELL. Entity rows
+<person>` block serving both ASK and TELL. Entity rows
 (`about the silver locket:`) resolve like any noun and are checked
 first. Quoted rows declare a topic plus comma-separated aliases. Each
 alias is matched by normalized whole-topic equality, which is a direct
 lookup and never a fuzzy guess. A
 row's body is ordinary statements (`it` binds the owner), so a
-conversation can change state anywhere in the world. A miss falls to
-the owner's plain `on the player asking` catch-all if it has one; on a hit the
-row fully owns the response. Overlaps are compile errors, never runtime
-tie-breaks.
+conversation can change state anywhere in the world. On a hit the row
+fully owns the response. Two rows on one topic each have a `while`, and
+the first that holds answers.
+
+A row that begins `told about` answers only TELL, and one that begins
+`asked about` only ASK, so a person can take news in one way and questions
+in another.
+
+When no row covers a topic, the person says what stands under `no answer:`
+in their own block's `default responses`. It takes the lines a row takes,
+or plain text. Without it ASK gets "I don't know anything about the
+weather", and TELL a line that says they are not interested.
+
+To answer every question in one way for a while, write a clause:
+`on the player asking or telling tobias about anything while tobias is
+asleep`. It is asked before the table. With `after` in place of `on`, it
+runs after whatever answered.
 
 ```chord
 define topics for tobias
@@ -42,5 +55,5 @@ define topics for the flight manual
   about "the airlock", "the outer hatch": phrase manual-airlock
 ```
 
-`on the player consulting` in the source's block is consulted first, as
-`on the player asking` is for a person.
+`on the player consulting` in the source's block answers what the table
+does not.

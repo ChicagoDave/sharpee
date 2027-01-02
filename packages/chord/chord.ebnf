@@ -762,7 +762,15 @@ gerund       = WORD { WORD } ;                       (* the longest name of an a
                                                         underscore; `<gerund> it` is
                                                         parse.removed-head-it *)
 clause-thing = "anything" | name ;                   (* `anything`: some other thing has to
-                                                        be named *)
+                                                        be named. A clause on `asking` or
+                                                        `telling` is about `about anything`,
+                                                        and is asked before the person's
+                                                        topics and tales (ADR-423 change 29).
+                                                        With no `about` it is analysis.
+                                                        removed-bare-asking; with a subject,
+                                                        analysis.asking-names-subject;
+                                                        joined to `talking`, analysis.
+                                                        talking-names-subject *)
 clause-modifier = "once"                          (* D5: one lifetime firing *)
              | ( "before" | "after" ) WORD ;      (* trait ordering *)
 
@@ -985,6 +993,15 @@ create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet 
                                                               `while` form is parsed and
                                                               refused (analysis.deadly-
                                                               while-unsupported) *)
+             | "default" "responses" NL
+                 >>> { "no" "answer" ":" NL
+                       >>> ( prose-paragraph | { statement } ) }
+                                                           (* ADR-423 change 27: what a person
+                                                              says or does when ASK or TELL
+                                                              names what no topic covers. One
+                                                              heading, once (parse.person-
+                                                              default-responses), and a person
+                                                              only (analysis.no-answer-host) *)
              | phrase-override                             (* per-entity override, CP3/Z3b *)
              | room-name-block                             (* the authored location
                                                               heading *)
@@ -2077,7 +2094,12 @@ define-topics  = "define" "topics" "for" name NL           (* ADR-239 D3 as amen
                                                               (parse.topics-empty) *)
                  >>> { topic-row }
                  ;
-topic-row      = "about" topic-key [ "while" condition ] ":"
+topic-row      = [ "told" | "asked" ] "about" topic-key
+                 [ "while" condition ] ":"                 (* ADR-423 change 25: `told` answers
+                                                              TELL alone, `asked` ASK alone, and
+                                                              neither stands beside the other.
+                                                              In a person's table only
+                                                              (analysis.topic-act-word) *)
                  ( statement                               (* one-line response *)
                  | NL >>> { statement } ) ;                (* rows on one subject each
                                                               have a `while` (analysis.
@@ -2131,14 +2153,14 @@ define-greetings = "define" "greetings" "for" name NL      (* ADR-320 D4 (spelli
                                                               2026-08-17): scene boundary
                                                               rows. Person-kind owners
                                                               (analysis.greetings-host);
-                                                              one block per entity; a
-                                                              boundary answers in one
-                                                              place (analysis.duplicate-
-                                                              greeting) *)
+                                                              one block per entity *)
                    >>> { greeting-row }
                    ;
-greeting-row   = greeting-head ":" ( statement            (* one-line response *)
-                                   | NL >>> { statement } ) ;
+greeting-row   = greeting-head [ "while" condition ] ":"
+                 ( statement | NL >>> { statement } ) ;    (* ADR-423 change 28: rows with one
+                                                              head each have a `while` (analysis.
+                                                              row-needs-while), and the first
+                                                              that holds is said *)
 greeting-head  = "first" "time"
                | "on" "return" [ "," absence-words ]      (* absence ages off the pair's
                                                               last scene close, through
@@ -2159,7 +2181,7 @@ define-exchange = "define" "exchange" WORD "for" name      (* ADR-320 D4 (frozen
                                                               owner's topic table while
                                                               open. Responses only: the
                                                               opening line lives in the
-                                                              calling row's `then asks`.
+                                                              `<person> asks` line.
                                                               Person-kind owners
                                                               (analysis.exchange-host);
                                                               one definition per
@@ -2175,15 +2197,17 @@ define-exchange = "define" "exchange" WORD "for" name      (* ADR-320 D4 (frozen
                                                               intent *)
                   >>> { exchange-row }
                   ;
-exchange-row   = exchange-head ":" ( statement             (* one-line response *)
-                                   | NL >>> { statement } ) ;
+exchange-row   = exchange-head [ "while" condition ] ":"
+                 ( statement | NL >>> { statement } ) ;    (* ADR-423 change 28, as a greeting.
+                                                              With no answer that holds the
+                                                              question stays open *)
 exchange-head  = "answer" topic-key                        (* what the responder says —
                                                               the topic-key grammar
-                                                              reused whole; duplicates
-                                                              and cross-tier collisions
-                                                              gate (analysis.duplicate-
-                                                              answer / analysis.answer-
-                                                              entity-collision) *)
+                                                              reused whole; a word twice in
+                                                              one row and cross-tier
+                                                              collisions gate (analysis.
+                                                              duplicate-answer / analysis.
+                                                              answer-entity-collision) *)
                | "on" "silence"                            (* the responder says nothing
                                                               — rendered like any
                                                               response (D8) *)
@@ -2272,9 +2296,12 @@ conversation-row = "about" topic-key NL                    (* the thread's topic
                                                               duplicate-row) *)
                  | "opens" "when" condition NL             (* the NPC-opened entry gate;
                                                               at most one *)
-                 | "beat" [ "," "when" condition ] ":"     (* 1..n ordered beats; the
+                 | "beat" [ "," "when" ( condition | "asked" ) ] ":"
+                                                           (* 1..n ordered beats; the
                                                               hold-gate composes like the
-                                                              initiative refinement *)
+                                                              initiative refinement. `when
+                                                              asked` waits for the player
+                                                              (ADR-423 change 24) *)
                    ( statement | NL >>> { statement } )
                  | "on" transition-word ":"                (* at most one of each *)
                    ( statement | NL >>> { statement } )
@@ -2494,13 +2521,18 @@ statement    = "refuse" phrase-key [ params ] NL            (* not in `after` bo
                                                               counter mutation, clamped *)
              | "win" [ WORD ] [ stmt-when ] NL
              | "lose" [ WORD ] [ stmt-when ] NL
-             | "then" ( "asks" | "invites" ) WORD NL       (* ADR-320 D4/D8 (frozen
-                                                              2026-08-17): open the named
-                                                              exchange — same-owner
-                                                              (analysis.then-target); the
-                                                              word is carried as wire
-                                                              data. Conversation rows
-                                                              only (parse.then-context) *)
+             | name ( "asks" | "invites" ) WORD [ stmt-when ] NL
+                                                           (* ADR-423 change 23: open the
+                                                              named exchange. The person is
+                                                              the one whose row or block it
+                                                              stands in (analysis.question-
+                                                              not-own), and has the exchange
+                                                              (analysis.then-target). From a
+                                                              clause it is put to the player.
+                                                              Refused where the talk is over
+                                                              (analysis.question-at-the-end).
+                                                              `then asks` is analysis.
+                                                              removed-then-asks *)
              | "deflect" "to" ( name | STRING ) NL         (* ADR-320 D8: redirect to a
                                                               row of the owner's OWN
                                                               topic table (analysis.

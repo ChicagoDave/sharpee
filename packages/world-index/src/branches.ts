@@ -129,7 +129,9 @@ export type BranchClause =
     }
   | { kind: 'timer-clause'; timer: string }
   | { kind: 'move-clause'; mover: IRValue }
-  | { kind: 'topic'; filter: IRTopicRow['filter'] }
+  | { kind: 'topic'; filter: IRTopicRow['filter']; by?: IRTopicRow['by'] }
+  /** A person's `no answer:`: what they say or do when no topic row covers the question. */
+  | { kind: 'no-answer' }
   | { kind: 'action'; action: string }
   | {
       kind: 'machine-transition';
@@ -192,7 +194,8 @@ export type BranchCommand =
   | { kind: 'any-turn' }
   | { kind: 'timer-expires'; timer: string }
   | { kind: 'entity-moves'; mover: IRValue }
-  | { kind: 'ask'; owner: string; filter: IRTopicRow['filter'] }
+  /** Asked or told about a topic; `filter` is null for a topic that no row covers. */
+  | { kind: 'ask'; act: 'ask' | 'tell'; owner: string; filter: IRTopicRow['filter'] | null }
   | { kind: 'event'; event: string }
   | { kind: 'schedule'; timing: 'at-turn' | 'later' | 'becomes'; turns: number; anchor: { owner: string; state: string } | null }
   | { kind: 'timer-running'; timer: string }
@@ -484,7 +487,9 @@ function ownTerms(clauses: readonly IROnClause[], index: number): BranchPrecondi
 function rowTerms(rows: readonly IRTopicRow[], index: number): BranchPrecondition[] {
   const wordsOf = ({ filter }: IRTopicRow) => (filter.kind === 'entity' ? [`#${filter.id}`] : [filter.primary, ...filter.aliases].map(normalizeTopic));
   const own = wordsOf(rows[index]);
-  const above = rows.slice(0, index).filter((row) => wordsOf(row).some((word) => own.includes(word)));
+  const { by } = rows[index];
+  // A row that answers only TELL and one that answers only ASK never compete.
+  const above = rows.slice(0, index).filter((row) => !(row.by && by && row.by !== by) && wordsOf(row).some((word) => own.includes(word)));
   return [
     ...above.flatMap((row): BranchPrecondition[] => (row.condition ? [{ kind: 'condition', condition: row.condition, holds: false }] : [])),
     ...guardTerms(rows[index].condition),
@@ -754,8 +759,9 @@ function classify(
   }
   if (isTopicRow(n) && subject !== null) {
     const filter = n.filter as IRTopicRow['filter'];
+    const by = n.by as IRTopicRow['by'];
     emitClause(
-      { clause: { kind: 'topic', filter }, owner, subject, command: { kind: 'ask', owner: subject, filter }, pre: terms ?? guardTerms(n.condition), body: n.body as IRStatement[], span },
+      { clause: { kind: 'topic', filter, ...(by ? { by } : {}) }, owner, subject, command: { kind: 'ask', act: by === 'told' ? 'tell' : 'ask', owner: subject, filter }, pre: terms ?? guardTerms(n.condition), body: n.body as IRStatement[], span },
       into,
     );
     return;
@@ -783,7 +789,12 @@ function classify(
     // rule, and no command of the player's reaches one.
     if (n.kind === 'say' && key === 'phrases') continue;
     const value = n[key];
-    if (isStatementList(value)) {
+    if (key === 'noAnswer' && subject !== null && isWalkable(value) && !Array.isArray(value)) {
+      emitClause(
+        { clause: { kind: 'no-answer' }, owner, subject, command: { kind: 'ask', act: 'ask', owner: subject, filter: null }, pre: [], body: value.body as IRStatement[], span: spanOf(value) },
+        into,
+      );
+    } else if (isStatementList(value)) {
       const surface = `${path}.${key}`;
       emitClause(
         { clause: { kind: 'surface', surface }, owner, subject, command: { kind: 'none', surface }, pre: guardTerms(n.condition), body: value, span },

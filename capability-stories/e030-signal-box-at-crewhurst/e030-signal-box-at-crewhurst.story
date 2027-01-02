@@ -1232,12 +1232,13 @@ create Signaller Eames aka eames, signaller
     There is some colour in his face, and both his hands are round the
     warm place where the mug was.
 
-  on the player asking
-    phrase eames-not-twice
-    phrase eames-told-frame when the frame is explained
-    phrase eames-told-bells when the block bell is explained
-    phrase eames-told-card when the old register is spoken-of
-    phrase eames-told-seal when the slides is explained
+  default responses
+    no answer:
+      phrase eames-not-twice
+      phrase eames-told-frame when the frame is explained
+      phrase eames-told-bells when the block bell is explained
+      phrase eames-told-card when the old register is spoken-of
+      phrase eames-told-seal when the slides is explained
 
 create Jessop aka porter
   a person

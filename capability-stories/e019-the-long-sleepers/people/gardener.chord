@@ -9,8 +9,9 @@ create the gardener machine aka gardener, machine
 
   A squat machine on soft wheels, with four arms and a watering can. Its paint has been touched up by hand, in three slightly different greens.
 
-  on the player asking
-    phrase only-plants
+  default responses
+    no answer:
+      phrase only-plants
 
   on every turn while the gardener machine is not here and one chance in 2
     select cycling

@@ -67,7 +67,7 @@ define topics for Mrs Dragomir
     phrase dragomir-asks-who when cordial-is-hers
     phrase dragomir-cordial-ready when not cordial-is-hers and not cordial-is-brewing
     phrase dragomir-cordial-brewing when not cordial-is-hers and cordial-is-brewing
-    then asks who-is-it-for
+    Mrs Dragomir asks who-is-it-for
   about "felix", "pigeon", "the boy", "flat 3":
     phrase dragomir-gives-cordial when the bath is reserved
     phrase dragomir-on-felix when the bath is not reserved
@@ -75,7 +75,7 @@ define topics for Mrs Dragomir
   about "honey", "jar":
     phrase dragomir-asks-what when Mrs Dragomir has the jar of honey
     phrase dragomir-honey-gone when not Mrs Dragomir has the jar of honey
-    then asks what-is-it-for
+    Mrs Dragomir asks what-is-it-for
   about "dregs", "pipes", "pipe", "thing in the pipes", "bucket":
     phrase dragomir-gives-honey when Mrs Dragomir has the jar of honey
     phrase dragomir-on-dregs when not Mrs Dragomir has the jar of honey

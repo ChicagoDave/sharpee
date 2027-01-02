@@ -1241,7 +1241,7 @@ define conversation the-first-dinner for Amber
     phrase dinner-one
   beat:
     phrase dinner-two
-    then asks are-you-afraid
+    Amber asks are-you-afraid
   beat:
     phrase dinner-three
   conclusion:

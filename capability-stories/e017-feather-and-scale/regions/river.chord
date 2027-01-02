@@ -132,10 +132,11 @@ create the ferryman aka boatman
 
   He is an old man with a pole. His body faces the bow and his head faces the stern. It does not seem to be an injury. He looks at where people have been.
 
-  on the player asking, telling
-    change the ferryman to waiting when mid-story
-    phrase ferryman-interrupted when not the ferryman is finished
-    phrase ferryman-done when the ferryman is finished
+  default responses
+    no answer:
+      change the ferryman to waiting when mid-story
+      phrase ferryman-interrupted when not the ferryman is finished
+      phrase ferryman-done when the ferryman is finished
 
   on the player talking
     phrase ferryman-curt when the ferryman is waiting

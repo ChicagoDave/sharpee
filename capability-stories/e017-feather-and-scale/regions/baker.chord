@@ -27,8 +27,9 @@ create Hepu aka baker
   phrase detail while Hepu is forgiving:
     He looks as though he has put down something heavy.
 
-  on the player asking, telling
-    phrase hepu-nothing-else
+  default responses
+    no answer:
+      phrase hepu-nothing-else
 
   on the player giving
     refuse hepu-wants-nothing

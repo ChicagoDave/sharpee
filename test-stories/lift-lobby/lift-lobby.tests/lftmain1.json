@@ -1,0 +1,14 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Brass doors, a brass lever beside them, and a stool."
+        ]
+      },
+      "id": "lftopen1",
+      "type": "opening"
+    }
+  ],
+  "id": "lftmain1"
+}

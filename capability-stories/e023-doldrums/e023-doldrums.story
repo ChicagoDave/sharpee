@@ -586,7 +586,7 @@ define topics for Mr Dace
   about "the casks", "the water", "the count" while Mr Dace is not agreed:
     phrase dace-by-the-book when casks-struck is 0
     phrase dace-asks when not casks-struck is 0
-    then asks how-many
+    Mr Dace asks how-many
   about the tally book: phrase dace-will-not-sign
   about the wheel: phrase dace-wheel
   about "signing", "signing the book": phrase dace-will-not-sign
@@ -790,7 +790,7 @@ create Tolly aka boy, ship's boy
     play sound whistling when becalmed
     restart nerves
 
-  after the player asking, telling
+  after the player asking or telling Tolly about anything
     restart nerves
 
   phrase denies-it:
@@ -911,10 +911,10 @@ define exchange write-the-jars for Mother Okoro, assertive
 define topics for Mother Okoro
   about the water jars:
     phrase okoro-asks
-    then asks write-the-jars
+    Mother Okoro asks write-the-jars
   about "water", "the casks":
     phrase okoro-asks
-    then asks write-the-jars
+    Mother Okoro asks write-the-jars
   about "the captain", "captain isaksen", "the cup":
     phrase okoro-not-yet when Mother Okoro is guarded or Mother Okoro is stiff
     phrase okoro-soon when Mother Okoro is trusting

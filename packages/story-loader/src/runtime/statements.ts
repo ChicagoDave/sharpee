@@ -551,6 +551,11 @@ export class StatementsSection {
           break;
         }
         case 'then-open':
+          // The words come first, so the question waits for the reports.
+          if (!holds || phase === 'mutations') break;
+          if (ctx.questions) ctx.questions.push(stmt);
+          else events.push(...this.core.threads.askPlayer(stmt, ctx));
+          break;
         case 'deflect':
         case 'leave':
         case 'hold-tongue':

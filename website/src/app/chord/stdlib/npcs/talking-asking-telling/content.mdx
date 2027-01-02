@@ -19,16 +19,19 @@ entity along, any other wording flows through as plain text, and a topic
 is never scope-rejected. Bare, both actions validate the social
 preconditions, mutate nothing, and report a default: asking's
 `unknown_topic` and telling's `not_interested`. Real per-topic dialogue is
-a declared Chord table (ADR-239): `define topics for <person> … end
-topics`, one block per person, one table serving ask AND tell. Entity
+a declared Chord table (ADR-239): `define topics for <person>`, one block
+per person, one table serving ask AND tell. A row that begins `told
+about` answers only TELL, and one that begins `asked about` only ASK. Entity
 rows (`about the great lamp:`) ride the platform's quiet topic-entity
 resolution and are checked first; quoted rows (`about "the storm", "the
 weather":`) match free text, with comma-separated aliases; a response is
 a one-line statement or an indented body (`it` binds the person).
 Matching is normalized whole-topic lookup: case-insensitive,
 article-stripped, and never fuzzy. On a hit the row fully owns the reply;
-the person's `on the player asking` / `on the player telling` clause is the catch-all,
-firing only on a miss; with neither, the stdlib defaults speak.
+a miss gets the person's `default responses`, under `no answer:`; with
+neither, the stdlib defaults speak. A clause on `the player asking or
+telling <person> about anything` is asked before the table, for as long
+as its `while` holds.
 
 The author writes:
 
@@ -50,8 +53,9 @@ create the keeper
 
   The keeper polishes the lens without looking up.
 
-  on the player asking
-    phrase keeper-shrug
+  default responses
+    no answer:
+      phrase keeper-shrug
 
 define topics for the keeper
   about the great lamp: phrase keeper-lamp
@@ -102,7 +106,7 @@ The keeper shrugs. "Lamp and weather. That's all I know."
 The whole dispatch order in one scene: `not_actor` for a non-person, the
 honest `no_response` on bare talk, the entity row riding scope
 resolution, the quoted row answering either alias for ask and tell
-alike, and the `on the player asking` catch-all speaking only on a miss.
+alike, and the keeper's `no answer:` speaking only on a miss.
 
 | | talk (`talking-*`) | ask / tell (`asking-*` / `telling-*`) |
 |---|---|---|

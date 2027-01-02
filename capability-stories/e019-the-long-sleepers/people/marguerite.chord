@@ -9,13 +9,14 @@ create Marguerite aka recording, recordings, voice
 
   A voice in a brass grille, dry and unhurried, with a chair creaking behind it.
 
-  on the player asking
-    phrase tape-hiss
+  default responses
+    no answer:
+      phrase tape-hiss
 
 define greetings for Marguerite
   first time:
     phrase marguerite-greets
-    then asks the-question
+    Marguerite asks the-question
   on return: phrase marguerite-again
 
 define exchange the-question for Marguerite, passive

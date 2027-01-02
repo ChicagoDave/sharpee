@@ -25,7 +25,7 @@ export const MESSAGE_CONTRACTS: Readonly<Record<string, MessageContractEntry>> =
   'asking-not-actor': {},
   'asking-not-visible': { target: 'noun optional' },
   'asking-too-far': { target: 'noun optional' },
-  'asking-unknown-topic': { target: 'noun optional' },
+  'asking-unknown-topic': { target: 'noun optional', topic: 'noun optional' },
   'asking-for-already-have': { item: 'noun optional', recipient: 'noun optional' },
   'asking-for-no-item': { recipient: 'noun optional' },
   'asking-for-no-target': {},

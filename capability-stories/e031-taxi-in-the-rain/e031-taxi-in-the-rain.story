@@ -831,8 +831,9 @@ create Sal
   drives number twelve. In four years you have never seen her get out
   of it.
 
-  on the player asking
-    phrase sal-shrugs
+  default responses
+    no answer:
+      phrase sal-shrugs
 
   goal traffic-report, medium
     active when Exchange Street's rounds is 1
@@ -965,8 +966,9 @@ create Dot
   Small, square, and wrapped in two cardigans. Dot does the crossword in
   ink. People tell her things because she never looks up.
 
-  on the player asking
-    phrase dot-shrugs
+  default responses
+    no answer:
+      phrase dot-shrugs
 
 create Constable Pugh aka pugh, constable, policeman
   a person
@@ -998,8 +1000,9 @@ create Constable Pugh aka pugh, constable, policeman
   on every turn while not in-place
     set Constable Pugh's patience to 0
 
-  on the player asking
-    phrase pugh-shrugs
+  default responses
+    no answer:
+      phrase pugh-shrugs
 
   on the player showing
     phrase pugh-doubts when Dot is not certain
@@ -1073,10 +1076,10 @@ define conversation the-ride for the woman in green
     phrase green-wants-twice
   beat:
     phrase green-asks-nights
-    then asks always-nights
+    the woman in green asks always-nights
   beat:
     phrase green-asks-faces
-    then asks faces
+    the woman in green asks faces
   conclusion:
     phrase green-settles
 
@@ -1110,13 +1113,13 @@ define conversation the-way-home for Professor Lindqvist
   opens when Professor Lindqvist is in the cab and the player is in the cab
   beat:
     phrase light-begins
-    then asks the-light
+    Professor Lindqvist asks the-light
   beat:
     phrase bell-begins
-    then asks the-sound
+    Professor Lindqvist asks the-sound
   beat:
     phrase door-begins
-    then asks the-door
+    Professor Lindqvist asks the-door
   conclusion:
     phrase professor-that-is-all
 

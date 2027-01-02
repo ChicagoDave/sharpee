@@ -755,19 +755,19 @@ define greetings for Bao
     phrase bao-busy when Bao is busy
     phrase bao-asks when Bao is ready
     phrase bao-is-driving when Bao is willing
-    then asks ride-offer
+    Bao asks ride-offer
   on return:
     phrase bao-busy when Bao is busy
     phrase bao-asks when Bao is ready
     phrase bao-is-driving when Bao is willing
-    then asks ride-offer
+    Bao asks ride-offer
 
 define topics for Bao
   about "ride", "lift", "seat", "parade", "float", "dragon", "dragon float":
     phrase bao-busy when Bao is busy
     phrase bao-asks when Bao is ready
     phrase bao-is-driving when Bao is willing
-    then asks ride-offer
+    Bao asks ride-offer
   about "jaw", "wire":
     phrase bao-on-the-jaw
   about "costume", "lobster":

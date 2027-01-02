@@ -4,7 +4,7 @@
  *
  * ASK is a core IF verb players constantly try. This action validates the
  * social preconditions and reports a helpful default ("I don't know
- * anything about that") that per-entity interceptors override — or, for
+ * anything about the weather") that per-entity interceptors override — or, for
  * character-modeled NPCs, the world's dialogue selector answers (ADR-310
  * D15). The stdlib layer itself never mutates world state; the character
  * package's selector callback may mutate the NPC's trait (ledger, pressure)
@@ -25,12 +25,13 @@ import {
   consultDialogueSelector,
   exchangeGrips,
   isExchangeGripped,
-  isThreadGripped,
   markExchangeGripped,
   markThreadGripped,
   threadGrips,
   runConversationScene,
   placeMannerBeats,
+  placeGreeting,
+  topicPhrase,
   resolveSceneIntrusion
 } from '../../helpers/dialogue-selector.js';
 import {
@@ -114,9 +115,12 @@ export const askingAction: Action & { metadata: ActionMetadata } = {
       // firing the same way — the precedence extends innermost-wins:
       // open exchange > active thread > parked resume > topic table.
       markThreadGripped(context);
-    } else {
-      // Not gripped: the topic table's postValidate runs here, never for a
-      // gripped input (ADR-320 D16) — declared in contracts.runsOwnHooks.
+    }
+    if (!isExchangeGripped(context)) {
+      // Run here, and never for an answer to an open question (ADR-320 D16) —
+      // declared in contracts.runsOwnHooks. A thread's turn runs them too: the
+      // topic table stands aside for it, and a clause that comes after
+      // whatever answered does not (ADR-423 change 29).
       const state = getLifecycleState(context);
       const postVeto = state ? runPostValidate(context, state) : null;
       if (postVeto) return postVeto;
@@ -128,7 +132,7 @@ export const askingAction: Action & { metadata: ActionMetadata } = {
   execute(context: ActionContext): void {
     // No world mutation — asking is pure conversation surface.
     const state = getLifecycleState(context);
-    if (state && !isExchangeGripped(context) && !isThreadGripped(context)) runPostExecute(context, state);
+    if (state && !isExchangeGripped(context)) runPostExecute(context, state);
   },
 
   blocked(context: ActionContext, result: ValidationResult): ISemanticEvent[] {
@@ -177,7 +181,7 @@ export const askingAction: Action & { metadata: ActionMetadata } = {
       ...intrusion.events,
       context.event('if.event.asked', {
         messageId: selection?.messageId ?? `${context.action.id}.unknown_topic`,
-        params: { target: nounPhraseFor(target), topic, ...selection?.params },
+        params: { target: nounPhraseFor(target), topic: topicPhrase(context), ...selection?.params },
         targetId: target.id,
         targetName: target.name,
         topic,
@@ -190,7 +194,8 @@ export const askingAction: Action & { metadata: ActionMetadata } = {
     ];
 
     const state = getLifecycleState(context);
-    if (state && !isExchangeGripped(context) && !isThreadGripped(context)) runPostReport(context, state, events, 'if.event.asked');
+    if (state && !isExchangeGripped(context)) runPostReport(context, state, events, 'if.event.asked');
+    placeGreeting(events, 'if.event.asked');
     // A manner beat leads into the answer it colors (GH #710).
     placeMannerBeats(context, events, 'if.event.asked');
     return events;

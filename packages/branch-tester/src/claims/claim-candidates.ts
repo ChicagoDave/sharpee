@@ -30,7 +30,7 @@ export interface CommandVocabulary {
   /** Declared actions with exactly one slot: the slot takes an entity name. */
   readonly actions: ReadonlyArray<{ readonly name: string; readonly parts: readonly IRPatternPart[] }>;
   /** Per-entity conversation topics, by IR id. */
-  readonly topics: ReadonlyMap<string, ReadonlyArray<{ kind: 'entity'; id: string } | { kind: 'text'; text: string }>>;
+  readonly topics: ReadonlyMap<string, ReadonlyArray<({ kind: 'entity'; id: string } | { kind: 'text'; text: string }) & { act: 'ask' | 'tell' }>>;
   /** The actions each entity's `on` clauses say it answers to, by IR id. */
   readonly entityActions: ReadonlyMap<string, readonly string[]>;
   /** Trait configs naming an instrument (`cuttable "garden shears"`), by IR id. */
@@ -62,15 +62,16 @@ export function deriveCommandVocabulary(ir: StoryIR, engine: ClaimsEngine): Comm
     }
   }
 
-  const topics = new Map<string, Array<{ kind: 'entity'; id: string } | { kind: 'text'; text: string }>>();
+  const topics = new Map<string, Array<({ kind: 'entity'; id: string } | { kind: 'text'; text: string }) & { act: 'ask' | 'tell' }>>();
   const entityActions = new Map<string, string[]>();
   const instruments = new Map<string, Array<{ trait: string; instrument: string }>>();
   const actionNames = new Set<string>();
   for (const entity of ir.entities ?? []) {
-    const list: Array<{ kind: 'entity'; id: string } | { kind: 'text'; text: string }> = [];
+    const list: Array<({ kind: 'entity'; id: string } | { kind: 'text'; text: string }) & { act: 'ask' | 'tell' }> = [];
     for (const row of entity.topics ?? []) {
-      if (row.filter.kind === 'entity') list.push({ kind: 'entity', id: row.filter.id });
-      else list.push({ kind: 'text', text: row.filter.primary });
+      const act = row.by === 'told' ? 'tell' as const : 'ask' as const;
+      if (row.filter.kind === 'entity') list.push({ kind: 'entity', id: row.filter.id, act });
+      else list.push({ kind: 'text', text: row.filter.primary, act });
     }
     if (list.length) topics.set(entity.id, list);
 
@@ -195,7 +196,7 @@ export function candidateCommands(
     const irId = irIdOf(entity);
     for (const topic of (irId && vocabulary.topics.get(irId)) || []) {
       const about = topic.kind === 'text' ? topic.text : nameByIrId.get(topic.id);
-      if (about) emit(`ask ${n} about ${about}`, entity);
+      if (about) emit(`${topic.act} ${n} about ${about}`, entity);
     }
     for (const action of vocabulary.actions) {
       emit(action.parts.map((part) => (part.kind === 'word' ? part.word : part.kind === 'alt' ? part.words[0] : n)).join(' '), entity);

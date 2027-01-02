@@ -2165,6 +2165,251 @@ export declare function canActorLeave(world: WorldModel, actor: IFEntity, player
 export declare function hasTraversableExit(world: WorldModel, roomId: string): boolean;
 ```
 
+### actions/helpers/dialogue-selector
+
+```typescript
+/**
+ * Shared helpers for the conversation actions' dialogue dispatch
+ * (ADR-310 D15; ADR-320 D4/D8/D16; adr-320 contracts.md §4 and the
+ * Phase 6 design, docs/work/archive/adr-320-conversation/phase6-dispatch-design.md).
+ *
+ * ASK/TELL/SAY/TALK TO consult the registered selection surface when the
+ * addressed NPC carries a `CharacterModelTrait`; an unhandled or absent
+ * selection falls through to the action's default (ADR-310 D7: no model,
+ * no change). Two ADR-320 extensions ride the same call sites:
+ *
+ * - The PURE exchange probe (D16): when the NPC's open exchange claims
+ *   the input, the firing is exchange-gripped — the innermost active
+ *   context wins outright, so the actions skip the remaining interceptor
+ *   phases (the topic table's dispatch path) for that firing.
+ * - Scene lifecycle (D4): a conversational address to a modeled NPC
+ *   opens a scene through the world's registered scene runtime, every
+ *   firing stamps the move clock, and a handled selection's directives
+ *   are applied — with `leave` checked against real exit legality (D8)
+ *   before the scene may close on an `exit` boundary.
+ *
+ * - PC intrusion (D10, Phase 8): addressing an NPC seated in a scene the
+ *   player is NOT part of challenges that scene's grip first — `yields`/
+ *   `protests` close it (the address then proceeds normally), `blocks`
+ *   refuses the consult and the action's default response stands.
+ *
+ * - Continuation prompts (D14, Phase 10.5): a targetless talking firing
+ *   ("tell me more" / "continue" / "go on" / "and?") resolves its
+ *   conversation partner implicitly — `resolveImplicitPartner` names the
+ *   person whose thread claims a `talk-to` intent, or else the one who holds
+ *   the line to be given first (ADR-421 D5); with neither, the action's
+ *   default no-target path stands.
+ *
+ * - Held lines (ADR-421 D5): `talk to` asks the scene runtime whether the
+ *   person holds a line for the player, and gives it.
+ *
+ * Public interface: consultDialogueSelector, exchangeGrips, threadGrips,
+ *   heldLineReady, giveHeldLine, resolveImplicitPartner,
+ *   resolveOpenExchangeSpeaker, roomOf,
+ *   runConversationScene, placeMannerBeats, MANNER_BEAT_EVENT,
+ *   placeGreeting, GREETING_EVENT, topicPhrase,
+ *   closeConversationScene, resolveSceneIntrusion,
+ *   isExchangeGripped, markExchangeGripped, isThreadGripped,
+ *   markThreadGripped, isHeldLineGripped, markHeldLineGripped.
+ * Owner context: stdlib / actions / helpers
+ */
+import { type ISemanticEvent } from '@sharpee/core';
+import { IFEntity, type ConversationIntent, type DialogueSelectionResult, type PendingLine, type WorldModel } from '@sharpee/world-model';
+import { ActionContext } from '../enhanced-types.js';
+import type { NounPhrase } from '@sharpee/if-domain';
+/** Whether this firing was marked exchange-gripped during validation. */
+export declare function isExchangeGripped(context: ActionContext): boolean;
+/** Mark this firing exchange-gripped (validation-time, probe-confirmed). */
+export declare function markExchangeGripped(context: ActionContext): void;
+/** Whether this firing was marked thread-gripped during validation (D14). */
+export declare function isThreadGripped(context: ActionContext): boolean;
+/** Mark this firing thread-gripped (validation-time, probe-confirmed). */
+export declare function markThreadGripped(context: ActionContext): void;
+/** Whether this firing gives a held line (ADR-421 D5). */
+export declare function isHeldLineGripped(context: ActionContext): boolean;
+/** Mark this firing as one that gives a held line. */
+export declare function markHeldLineGripped(context: ActionContext): void;
+/** The room someone is in, through whatever holds them. */
+export declare function roomOf(world: WorldModel, entityId: string): string | undefined;
+/**
+ * The PURE exchange probe (ADR-320 D16): does the addressed NPC's open
+ * exchange claim this input? Consulted during validation — it must not
+ * mutate (only `select` runs in the mutating report phase). True exactly
+ * when the NPC is modeled, in a scene with an open exchange, and the
+ * registered probe claims the input.
+ *
+ * @param context - The action context (provides world and player)
+ * @param target - The addressed NPC
+ * @param intent - What the player is conversationally doing
+ * @returns True when the firing is exchange-gripped
+ */
+export declare function exchangeGrips(context: ActionContext, target: IFEntity, intent: ConversationIntent): boolean;
+/**
+ * The PURE thread probe (ADR-320 D14): does a conversation thread claim
+ * this input? Consulted during validation AFTER the exchange probe (the
+ * precedence: open exchange > active thread > parked-thread resume >
+ * topic table) — a thread-gripped firing skips the interceptor phases
+ * exactly as an exchange-gripped one does, so no table bookkeeping runs
+ * for an input the thread will serve (an on-filter advance, a blocking
+ * refusal, an assertive protest, a resume, or an activation).
+ *
+ * @param context - The action context (provides world and player)
+ * @param target - The addressed NPC
+ * @param intent - What the player is conversationally doing
+ * @returns True when the firing is thread-gripped
+ */
+export declare function threadGrips(context: ActionContext, target: IFEntity, intent: ConversationIntent): boolean;
+/**
+ * Whether the person addressed holds a line the actor would be given by
+ * asking now (ADR-421 D5). Pure; consulted during validation.
+ *
+ * @param context - The action context
+ * @param target - The person addressed
+ * @returns The line's priority, or undefined when there is none to give
+ */
+export declare function heldLineReady(context: ActionContext, target: IFEntity): PendingLine['priority'] | undefined;
+/**
+ * Give the actor the held line they asked for (ADR-421 D5).
+ *
+ * @param context - The action context
+ * @param target - The person addressed
+ * @returns What is said; `handled: false` when lines were let go and none
+ *   given; undefined when there was nothing to give
+ */
+export declare function giveHeldLine(context: ActionContext, target: IFEntity): DialogueSelectionResult | undefined;
+/**
+ * Resolve the implicit conversation partner for a targetless continuation
+ * prompt (ADR-320 D14 frozen list: "tell me more" / "continue" / "go on" /
+ * "and?"). It goes to someone whose thread with the actor is running and has a
+ * beat to give, and otherwise to whoever holds the line with the highest
+ * priority, the earlier in the file between equals (ADR-421 D5). In practice
+ * at most one thread can claim it, because a player is in one conversation.
+ *
+ * @param context - The action context (provides world and player)
+ * @param canTalkTo - Whether `talk to` would reach a person; the rest are passed over
+ * @returns The implicit partner, or `undefined` when nobody has more to say
+ */
+export declare function resolveImplicitPartner(context: ActionContext, canTalkTo: (person: IFEntity) => boolean): IFEntity | undefined;
+/**
+ * The questioner of the open exchange in the actor's live scene (GH #346):
+ * an exchange targets the player, so the player holds at most one, and an
+ * `answer`/`say` with no addressee goes to its speaker.
+ *
+ * @param context - The action context (provides world and actor)
+ * @returns The exchange's speaker, or `undefined` when no exchange is open
+ */
+export declare function resolveOpenExchangeSpeaker(context: ActionContext): IFEntity | undefined;
+/**
+ * Close the actor's live scene on the actor's own initiative (GH #300):
+ * the `exit` boundary with the actor as leaver, through the registered
+ * runtime — parked threads render their `on parting` line exactly as on
+ * every other close path (ADR-320 D10a). No runtime, no scene: nothing.
+ *
+ * @param context - The action context
+ * @param sceneId - The scene to close
+ * @param leaverId - Who is leaving it
+ * @returns Semantic events for the close, parting lines included
+ */
+export declare function closeConversationScene(context: ActionContext, sceneId: string, leaverId: string): ISemanticEvent[];
+/**
+ * Close the scene an actor has just walked out of (GH #711): when the
+ * actor is seated in a scene and no longer shares a room with every other
+ * participant, the scene closes on the `exit` boundary with the actor as
+ * leaver, and a parked thread's `on parting` line is in the returned
+ * events. An actor with no scene, or one whose partners came along, closes
+ * nothing.
+ *
+ * @param context - The action context; the actor has already moved
+ * @param leaverId - The actor who moved
+ * @returns Semantic events for the close, or none when nothing closed
+ */
+export declare function closeSceneLeftBehind(context: ActionContext, leaverId: string): ISemanticEvent[];
+/**
+ * Consult the world's dialogue selector for a conversation act.
+ *
+ * @param context - The action context (provides world and player)
+ * @param target - The addressed NPC
+ * @param intent - What the player is conversationally doing
+ * @returns A handled selection, or `undefined` to use the action's default
+ */
+export declare function consultDialogueSelector(context: ActionContext, target: IFEntity, intent: ConversationIntent): DialogueSelectionResult | undefined;
+/** The event type of a greeting said before the answer to a first question (ADR-423 change 27). */
+export declare const GREETING_EVENT = "character.greeting";
+/**
+ * Put a greeting before the answer it comes with. The selector returns it as an
+ * event of its own when a first question has no row to answer it, and the
+ * action's line follows it. Called before `placeMannerBeats`, whose beat leads
+ * into the greeting.
+ *
+ * @param events - The action's finished report; mutated in place
+ * @param answerEventType - The action's answer event
+ */
+export declare function placeGreeting(events: ISemanticEvent[], answerEventType: string): void;
+/**
+ * What a question is about, for a line that names it (ADR-423 change 27): the
+ * thing, with its article, or else the player's own words as typed. Undefined
+ * when the command has no topic.
+ *
+ * @param context - The action context
+ */
+export declare function topicPhrase(context: ActionContext): NounPhrase | undefined;
+/** The event type of a manner beat's prose event (GH #710). */
+export declare const MANNER_BEAT_EVENT = "character.manner.beat";
+/**
+ * Print the manner beats a firing's report carries (ADR-320 D5; GH #710).
+ * A `character.scene.utterance` or `character.scene.rendered-silence`
+ * event is wire data the prose pipeline never renders, so each beat key on
+ * one becomes a `character.manner.beat` event whose `messageId` is the
+ * beat's phrase key: the same split `thread-parting` uses. A beat prints
+ * only when its wire event is in the report, so the two cannot disagree.
+ *
+ * The beat events are inserted AHEAD of the action's answer event: a beat
+ * is stage business that leads into the line it colors. The conversation
+ * actions call this last, after the interceptor hooks, because a topic
+ * table answers through an interceptor and its utterance joins the report
+ * only then.
+ *
+ * @param context - The action context (stamps the events)
+ * @param events - The action's finished report; mutated in place
+ * @param answerEventType - The action's answer event (`if.event.asked` and its kin)
+ */
+export declare function placeMannerBeats(context: ActionContext, events: ISemanticEvent[], answerEventType: string): void;
+/**
+ * Resolve the PC's intrusion into a foreign scene (ADR-320 D10; Phase 8):
+ * when the addressed NPC is seated in a scene the player is not part of,
+ * the scene's grip answers through the registered runtime — `yields` and
+ * `protests` close it (the interruption wire carries the protest for
+ * rendering and authored reactions), `blocks` refuses: the caller skips
+ * the selector consult and the action's default response stands, with
+ * `character.scene.intrusion_blocked` on the author channel.
+ *
+ * @param context - The action context
+ * @param target - The addressed NPC
+ * @returns Whether the address is blocked, plus the challenge's events
+ */
+export declare function resolveSceneIntrusion(context: ActionContext, target: IFEntity): {
+    blocks: boolean;
+    events: ISemanticEvent[];
+};
+/**
+ * Drive scene lifecycle for one conversational firing (ADR-320 D4/D8):
+ * opens a scene on first address, stamps the move clock, and applies the
+ * selection's directives through the world's registered scene runtime —
+ * with `close-scene`/`exit` checked against real exit legality first
+ * (D8: leaving is movement and obeys the world; an illegal exit leaves
+ * the scene live and surfaces as an author-channel refusal event).
+ *
+ * No registered runtime or unmodeled target: no scenes, no change.
+ *
+ * @param context - The action context
+ * @param target - The addressed NPC
+ * @param selection - The handled selection, if any (its directives and
+ *   wire events are processed)
+ * @returns Semantic events for everything that happened, in order
+ */
+export declare function runConversationScene(context: ActionContext, target: IFEntity, selection: DialogueSelectionResult | undefined): ISemanticEvent[];
+```
+
 ### events/action-events
 
 ```typescript

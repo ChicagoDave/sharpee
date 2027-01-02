@@ -924,7 +924,7 @@ create the diver
 define topics for Nell Tregear
   about "her father", "your father", "old tregear":
     phrase nell-father
-    then asks the-gallows
+    Nell Tregear asks the-gallows
   about "the light", "the false light", "the beacon":
     phrase nell-not-before-him when Old Tregear is here
     phrase nell-light when Old Tregear is not here
@@ -936,7 +936,7 @@ define topics for Nell Tregear
 define greetings for Nell Tregear
   first time:
     phrase nell-hello
-    then asks the-gallows
+    Nell Tregear asks the-gallows
   on return:
     phrase nell-again
 
@@ -1040,7 +1040,7 @@ define topics for Boatswain Creed
     phrase creed-watch when Boatswain Creed is not shutting-out
   about "the word", "the watchword":
     phrase creed-challenge
-    then asks the-word
+    Boatswain Creed asks the-word
   about "the light", "the pencarrow light":
     phrase creed-light when the great lamp is lit
     phrase creed-no-light when the great lamp is not lit
@@ -1048,10 +1048,10 @@ define topics for Boatswain Creed
 define greetings for Boatswain Creed
   first time:
     phrase creed-challenge
-    then asks the-word
+    Boatswain Creed asks the-word
   on return:
     phrase creed-challenge
-    then asks the-word
+    Boatswain Creed asks the-word
 
 define exchange the-word for Boatswain Creed
   answer "candlemas":

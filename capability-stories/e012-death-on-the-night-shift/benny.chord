@@ -40,8 +40,9 @@ create Old Benny aka benny
     or
       phrase benny-knows-you
 
-  on the player asking
-    phrase benny-shrugs
+  default responses
+    no answer:
+      phrase benny-shrugs
 
 define topics for Old Benny
   about "the thump", "the noise", "the sack bay", "len", "len garside", "the foreman":

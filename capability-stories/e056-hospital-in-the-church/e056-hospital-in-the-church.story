@@ -1478,7 +1478,7 @@ define topics for Reverend Poole
     phrase poole-on-gallery
   about "sunday":
     phrase poole-asks
-    then asks clear-the-pews
+    Reverend Poole asks clear-the-pews
 
 define exchange clear-the-pews for Reverend Poole
   answer "yes":

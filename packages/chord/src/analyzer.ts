@@ -101,6 +101,8 @@ import {
   TimerVerbStmt,
   CoordinatesExpr,
   TopicRow,
+  GreetingRow,
+  ExchangeRow,
 } from './ast.js';
 import { capabilityKeyOf, CHANGE_STATE_PAIRINGS, CLIENT_CAPABILITY_FLAGS, EVENT_VERBS, MESSAGE_OVERRIDE_ALIASES, PLATFORM_STATE_PAIRS, PRONOUN_CASES, PRONOUN_WORDS, SCOPE_REQUIREMENT_PREDICATES, STARTS_STATE_PAIRINGS, STATE_ADJECTIVES, TRAIT_ADJECTIVES } from './catalog.js';
 import { STDLIB_MANIFEST } from './stdlib-manifest.js';
@@ -347,6 +349,11 @@ function sameMover(a: IRMoveClause, b: IRMoveClause): boolean {
 
 /** What a possessive may read or write that no trait or counter declares: the platform's own. */
 const PLATFORM_FIELDS: ReadonlySet<string> = new Set(['location', 'landing', 'sails', 'wind', 'visibility', 'heading', 'bearing', 'mood']);
+/** The head of a greeting as it is written, by the key its rows are told apart by. */
+const GREETING_HEADS: Readonly<Record<string, string>> = {
+  'first-time': 'first time', 'return:plain': 'on return', 'return:again-so-soon': 'on return, again so soon', 'return:after-a-while': 'on return, after a while',
+  'return:after-days': 'on return, after days', 'asked:once': 'asked once', 'asked:again': 'asked again', 'asked:many-times': 'asked many times', leaving: 'on leaving',
+};
 const RESERVED_GROUP_NAMES = new Set(['location', 'state', 'states', 'mood', 'landing', 'sails', 'wind', 'visibility']);
 
 /** A name's words in lower case, joined, without a leading article. */
@@ -1109,16 +1116,18 @@ export class Analyzer {
     { name: 'emitPhraseTables', requires: ['buildDeclarations', 'resolveOverrideGates'], run: (a) => a.emitPhraseTables() },
     // The `define` tables fold onto their owner entities after every entity is built.
     { name: 'applyTopics', requires: ['buildDeclarations'], run: (a) => a.applyTopics(a.builtIR().entities) },
+    { name: 'applyNoAnswers', requires: ['applyTopics'], run: (a) => a.applyNoAnswers(a.builtIR().entities) },
     { name: 'applyManner', requires: ['buildDeclarations'], run: (a) => a.applyManner(a.builtIR().entities) },
     { name: 'applyGreetings', requires: ['buildDeclarations'], run: (a) => a.applyGreetings(a.builtIR().entities) },
     { name: 'applyExchanges', requires: ['buildDeclarations'], run: (a) => a.applyExchanges(a.builtIR().entities) },
     { name: 'applyInitiative', requires: ['buildDeclarations'], run: (a) => a.applyInitiative(a.builtIR().entities) },
     { name: 'applyConversations', requires: ['buildDeclarations'], run: (a) => a.applyConversations(a.builtIR().entities) },
+    { name: 'modelTalkers', requires: ['applyManner', 'applyGreetings', 'applyExchanges', 'applyInitiative', 'applyConversations'], run: (a) => a.modelTalkers(a.builtIR().entities) },
     // Conversation targets validate after every fold: an opened exchange and
     // a deflect row must both be the owner's own.
     {
       name: 'checkConversationTargets',
-      requires: ['applyTopics', 'applyManner', 'applyGreetings', 'applyExchanges', 'applyInitiative', 'applyConversations'],
+      requires: ['applyTopics', 'applyNoAnswers', 'modelTalkers', 'applyManner', 'applyGreetings', 'applyExchanges', 'applyInitiative', 'applyConversations'],
       run: (a) => a.checkConversationTargets(a.builtIR().entities),
     },
     // Whole-graph gates: cross-entity lookups need every entity built.
@@ -2211,11 +2220,12 @@ export class Analyzer {
       if (!isPerson) {
         // A book has no memory of being asked: its rows are plain responses.
         for (const row of decl.rows) {
+          this.refuseActWords(row, `\`${owner.name}\` is read, not asked or told`);
           for (const stmt of row.body) {
             if (stmt.kind === 'then-open' || stmt.kind === 'deflect' || stmt.kind === 'leave') {
               this.diagnostics.error(
                 'analysis.topics-readable-conversation',
-                `\`${owner.name}\` is a readable thing, not a person — its topic rows answer \`consult\` with plain lines; conversation statements (\`then asks\`, \`deflect to\`, \`leave\`) belong in a person's table.`,
+                `\`${owner.name}\` is a readable thing, not a person — its topic rows answer \`consult\` with plain lines; conversation statements (\`<person> asks\`, \`deflect to\`, \`leave\`) belong in a person's table.`,
                 stmt.span,
               );
             }
@@ -2265,18 +2275,22 @@ export class Analyzer {
 
     const rows: IRTopicRow[] = [];
     /** The first row on each topic: rows beside it are on the same one (ADR-423 D2). */
-    const seenEntities = new Map<string, TopicRow>();
-    const seenTexts = new Map<string, TopicRow>();
+    const seenEntities = new Map<string, TopicRow[]>();
+    const seenTexts = new Map<string, TopicRow[]>();
+    /** Rows that one command can reach: TELL alone and ASK alone are not beside each other (ADR-423 change 25). */
+    const besides = (rows: readonly TopicRow[] | undefined, row: TopicRow): TopicRow | undefined =>
+      rows?.find((other) => other === row || !(other.by && row.by && other.by !== row.by));
 
     for (let i = 0; i < source.length; i++) {
       const row = source[i];
       if (row.filter.kind === 'entity') {
         const id = resolvedRefs[i];
         if (!id) continue; // unresolved — already reported
-        const above = seenEntities.get(id);
+        const above = besides(seenEntities.get(id), row);
         if (above) this.requireRowWhiles(this.byId.get(id)?.nameLower ?? id, above, row);
-        else seenEntities.set(id, row);
+        seenEntities.set(id, [...(seenEntities.get(id) ?? []), row]);
         rows.push({
+          ...(row.by ? { by: row.by } : {}),
           filter: { kind: 'entity', id },
           ...(row.condition ? { condition: this.resolveCondition(row.condition, scope) } : {}),
           // Keyed on the IR row index — the same index the runtime's topic
@@ -2291,14 +2305,15 @@ export class Analyzer {
         let rejected = false;
         for (const text of texts) {
           const norm = normalizeTopic(text);
-          const above = seenTexts.get(norm);
+          const written = seenTexts.get(norm) ?? [];
+          const above = written.includes(row) ? row : besides(written, row);
           if (above === row) {
             this.diagnostics.error('analysis.duplicate-topic', `"${text}" is written twice in this row.`, row.filter.span);
             rejected = true;
             continue;
           }
           if (above) this.requireRowWhiles(text, above, row);
-          else seenTexts.set(norm, row);
+          seenTexts.set(norm, [...written, row]);
           const collidesWith = entityTierNames.get(norm);
           if (collidesWith) {
             this.diagnostics.error(
@@ -2311,6 +2326,7 @@ export class Analyzer {
         }
         if (rejected) continue;
         rows.push({
+          ...(row.by ? { by: row.by } : {}),
           filter: { kind: 'text', primary: row.filter.primary, aliases: row.filter.aliases },
           ...(row.condition ? { condition: this.resolveCondition(row.condition, scope) } : {}),
           body: row.body.map((s, i) =>
@@ -2322,6 +2338,12 @@ export class Analyzer {
       this.checkPhaseOrder(row.body, { ended: null });
     }
     return rows;
+  }
+
+  /** `told about` and `asked about` are for a person (ADR-423 change 25). */
+  private refuseActWords(row: TopicRow, why: string): void {
+    if (!row.by) return;
+    this.diagnostics.error('analysis.topic-act-word', `${why}, so its rows begin with \`about\`. Take \`${row.by}\` out.`, row.span);
   }
 
   /** Two rows of one table on the same topic each have a `while` (ADR-423 D2); each that lacks one is reported once. */
@@ -2337,8 +2359,68 @@ export class Analyzer {
     }
   }
 
-  /** The topic rows requireRowWhiles has reported. */
-  private readonly rowsWithoutWhile = new Set<TopicRow>();
+  /** The rows a missing `while` has been reported on. */
+  private readonly rowsWithoutWhile = new Set<TopicRow | GreetingRow | ExchangeRow>();
+
+  /** The same for answers and greetings (ADR-423 change 28): rows for the same words each have a `while`. */
+  private requireWhilesBeside(head: string, above: readonly (GreetingRow | ExchangeRow)[] | undefined, row: GreetingRow | ExchangeRow): void {
+    if (!above?.length) return;
+    for (const one of [...above, row]) {
+      if (one.condition || this.rowsWithoutWhile.has(one)) continue;
+      this.rowsWithoutWhile.add(one);
+      this.diagnostics.error(
+        'analysis.row-needs-while',
+        `There is more than one \`${head}\` here, so each needs its own \`while\`: \`${head} while <condition>:\`. They are read from the top, and the first that holds is used.`,
+        one.span,
+      );
+    }
+  }
+
+  /** A question where the talk is over (fault 265) could not be answered. */
+  private refuseQuestions(body: readonly Statement[], where: string): void {
+    for (const stmt of body) {
+      if (stmt.kind === 'then-open') {
+        this.diagnostics.error('analysis.question-at-the-end', `The talk is over in ${where}, so nobody can answer a question asked there. Ask it in a row that comes before.`, stmt.span);
+      } else if (stmt.kind === 'select-on') stmt.arms.forEach((arm) => this.refuseQuestions(arm.body, where));
+      else if (stmt.kind === 'select-strategy') stmt.alternatives.forEach((alt) => this.refuseQuestions(alt, where));
+      else if (stmt.kind === 'ordinal' || stmt.kind === 'each') this.refuseQuestions(stmt.body, where);
+    }
+  }
+
+  /**
+   * A conversation is kept on the character model, so whoever has one written
+   * gets a model, with nothing in it, when no line of theirs gives them one.
+   */
+  private modelTalkers(entities: IREntity[]): void {
+    for (const entity of entities) {
+      const talks = [entity.greetings, entity.exchanges, entity.conversations, entity.manner, entity.initiative].some((blocks) => blocks?.length);
+      if (!talks || entity.character) continue;
+      entity.character = {
+        personality: [], feels: [], knows: [], thinks: [], goals: [], influences: [], resists: [],
+        interrupts: [], temperaments: [], principles: [], obligations: [], burdenedBy: [],
+      };
+    }
+  }
+
+  /**
+   * A person's `no answer:` (ADR-423 change 27): what they say or do when ASK or
+   * TELL names a subject no topic covers. Its phrases are all said, so they
+   * need not exclude each other as a topic row's do.
+   */
+  private applyNoAnswers(entities: IREntity[]): void {
+    for (const entity of entities) {
+      const sym = this.byId.get(entity.id);
+      const written = sym?.decl.noAnswer;
+      if (!sym || !written) continue;
+      if (!entity.kinds.some((k) => k.name === 'person')) {
+        this.diagnostics.error('analysis.no-answer-host', `Only a person is asked and told things, and \`${entity.name}\` is not one. Take the \`default responses\` out.`, written.span);
+        continue;
+      }
+      const scope: Scope = { ...entityScope(sym), dialogue: true, firedBy: { kind: 'topic' } };
+      entity.noAnswer = { body: written.body.map((stmt, i) => this.resolveStatement(stmt, scope, `no-answer.${entity.id}.${i}`)), span: written.span };
+      this.checkPhaseOrder(written.body, { ended: null });
+    }
+  }
 
   /**
    * ADR-320 D5 (vocabulary frozen 2026-08-17): fold each `define manner`
@@ -2458,22 +2540,16 @@ export class Analyzer {
 
       const scope: Scope = { ...entityScope(sym), dialogue: true };
       const rows: IRGreetingRow[] = [];
-      const seenHeads = new Map<string, Span>();
+      const seenHeads = new Map<string, GreetingRow[]>();
       for (const row of decl.rows) {
         const headKey =
           row.head.kind === 'return' ? `return:${row.head.absence ?? 'plain'}`
           : row.head.kind === 'asked' ? `asked:${row.head.word}`
           : row.head.kind;
-        const dup = seenHeads.get(headKey);
-        if (dup) {
-          this.diagnostics.error(
-            'analysis.duplicate-greeting',
-            `This boundary is already declared in this block (line ${dup.line}) — a boundary answers in one place; merge the rows.`,
-            row.span,
-          );
-          continue;
-        }
-        seenHeads.set(headKey, row.span);
+        const beside = seenHeads.get(headKey) ?? [];
+        this.requireWhilesBeside(GREETING_HEADS[headKey] ?? headKey, beside, row);
+        seenHeads.set(headKey, [...beside, row]);
+        if (row.head.kind === 'leaving') this.refuseQuestions(row.body, '`on leaving`');
 
         const head: IRGreetingRow['head'] =
           row.head.kind === 'first-time' ? { kind: 'first-time' }
@@ -2482,6 +2558,7 @@ export class Analyzer {
           : { kind: 'leaving' };
         rows.push({
           head,
+          ...(row.condition ? { condition: this.resolveCondition(row.condition, scope) } : {}),
           body: row.body.map((s, i) =>
             this.resolveStatement(s, scope, `greeting.${ownerId}.row-${rows.length}.${i}`),
           ),
@@ -2563,10 +2640,10 @@ export class Analyzer {
 
       const scope: Scope = { ...entityScope(sym), dialogue: true };
       const rows: IRExchangeRow[] = [];
-      const seenEntities = new Map<string, Span>();
-      const seenTexts = new Map<string, Span>();
-      const seenActs = new Map<string, Span>();
-      let seenSilence: Span | null = null;
+      const seenEntities = new Map<string, ExchangeRow[]>();
+      const seenTexts = new Map<string, ExchangeRow[]>();
+      const seenActs = new Map<string, ExchangeRow[]>();
+      const seenSilence: ExchangeRow[] = [];
 
       for (let i = 0; i < decl.rows.length; i++) {
         const row = decl.rows[i];
@@ -2575,33 +2652,22 @@ export class Analyzer {
           if (row.head.filter.kind === 'entity') {
             const id = resolvedRefs[i];
             if (!id) continue; // unresolved — already reported
-            const dup = seenEntities.get(id);
-            if (dup) {
-              this.diagnostics.error(
-                'analysis.duplicate-answer',
-                `\`${this.byId.get(id)?.nameLower ?? id}\` is already an answer of this exchange (line ${dup.line}) — an answer answers in one place; merge the rows.`,
-                row.span,
-              );
-              continue;
-            }
-            seenEntities.set(id, row.span);
+            this.requireWhilesBeside(`answer ${this.byId.get(id)?.nameLower ?? id}`, seenEntities.get(id), row);
+            seenEntities.set(id, [...(seenEntities.get(id) ?? []), row]);
             head = { kind: 'answer', filter: { kind: 'entity', id } };
           } else {
             const texts = [row.head.filter.primary, ...row.head.filter.aliases];
             let rejected = false;
             for (const text of texts) {
               const norm = normalizeTopic(text);
-              const dup = seenTexts.get(norm);
-              if (dup) {
-                this.diagnostics.error(
-                  'analysis.duplicate-answer',
-                  `"${text}" is already declared in this exchange (line ${dup.line}) — aliases included, an answer answers in one place.`,
-                  row.head.filter.span,
-                );
+              const beside = seenTexts.get(norm) ?? [];
+              if (beside.includes(row)) {
+                this.diagnostics.error('analysis.duplicate-answer', `"${text}" is written twice in this answer.`, row.head.filter.span);
                 rejected = true;
                 continue;
               }
-              seenTexts.set(norm, row.span);
+              this.requireWhilesBeside(`answer "${text}"`, beside, row);
+              seenTexts.set(norm, [...beside, row]);
               const collidesWith = entityTierNames.get(norm);
               if (collidesWith) {
                 this.diagnostics.error(
@@ -2616,32 +2682,18 @@ export class Analyzer {
             head = { kind: 'answer', filter: { kind: 'text', primary: row.head.filter.primary, aliases: row.head.filter.aliases } };
           }
         } else if (row.head.kind === 'act') {
-          const dup = seenActs.get(row.head.action);
-          if (dup) {
-            this.diagnostics.error(
-              'analysis.duplicate-answer',
-              `\`on ${row.head.action}\` is already a row of this exchange (line ${dup.line}) — a response answers in one place; merge the rows.`,
-              row.span,
-            );
-            continue;
-          }
-          seenActs.set(row.head.action, row.span);
+          this.requireWhilesBeside(`on ${row.head.action}`, seenActs.get(row.head.action), row);
+          seenActs.set(row.head.action, [...(seenActs.get(row.head.action) ?? []), row]);
           head = { kind: 'act', action: row.head.action };
         } else {
-          if (seenSilence) {
-            this.diagnostics.error(
-              'analysis.duplicate-answer',
-              `\`on silence\` is already a row of this exchange (line ${seenSilence.line}) — a response answers in one place; merge the rows.`,
-              row.span,
-            );
-            continue;
-          }
-          seenSilence = row.span;
+          this.requireWhilesBeside('on silence', seenSilence, row);
+          seenSilence.push(row);
           head = { kind: 'silence' };
         }
 
         rows.push({
           head,
+          ...(row.condition ? { condition: this.resolveCondition(row.condition, scope) } : {}),
           body: row.body.map((s, j) =>
             this.resolveStatement(s, scope, `exchange.${ownerId}.${decl.name}.row-${rows.length}.${j}`),
           ),
@@ -2756,7 +2808,7 @@ export class Analyzer {
    * duplicate (owner, key) pair, a non-person host. The parser already
    * gated the block shape (at least one beat, exactly one conclusion,
    * one-per-block rows); bodies lower through the same statement
-   * resolution as every conversation row, so `then asks` targets join
+   * resolution as every conversation row, so a question's target joins
    * `checkConversationTargets`'s walk.
    */
   private applyConversations(entities: IREntity[]): void {
@@ -2824,6 +2876,7 @@ export class Analyzer {
         this.checkPhaseOrder(beat.body, { ended: null });
         return {
           condition: beat.condition ? this.resolveCondition(beat.condition, scope) : null,
+          ...(beat.asked ? { asked: true as const } : {}),
           body: lowerSpokenBody(beat.body, `beat-${i}`),
           span: beat.span,
         };
@@ -2842,6 +2895,7 @@ export class Analyzer {
         conclusion: lowerSpokenBody(decl.conclusion ?? [], 'conclusion'),
         span: decl.span,
       };
+      if (decl.onParting) this.refuseQuestions(decl.onParting, '`on parting`');
       for (const body of [decl.onParting, decl.onResuming, decl.onRefusing, decl.conclusion]) {
         if (body) this.checkPhaseOrder(body, { ended: null });
       }
@@ -2856,7 +2910,7 @@ export class Analyzer {
 
   /**
    * ADR-320 D4/D8 target validation, after every conversation fold: a
-   * `then asks`/`then invites` must name an exchange of the SAME owner
+   * `<person> asks` or `invites` must name an exchange of the SAME owner
    * (a cross-owner open makes no sense — the exchange is the speaker's
    * own moment), and a `deflect to` must name a row of the owner's OWN
    * topic table. Walks every conversation body recursively (select
@@ -2870,6 +2924,7 @@ export class Analyzer {
       const topicEntityIds = new Set<string>();
       const topicTexts = new Set<string>();
       for (const row of e.topics) {
+        if (row.by === 'told') continue; // a deflection leads to what they say when asked
         if (row.filter.kind === 'entity') topicEntityIds.add(row.filter.id);
         else {
           topicTexts.add(normalizeTopic(row.filter.primary));
@@ -2881,10 +2936,10 @@ export class Analyzer {
         for (const stmt of stmts) {
           switch (stmt.kind) {
             case 'then-open':
-              if (!exchangeNames.has(stmt.exchange)) {
+              if (!exchangeNames.has(stmt.exchange) && !this.questionsReported.has(stmt.span)) {
                 this.diagnostics.error(
                   'analysis.then-target',
-                  `\`${stmt.exchange}\` is not an exchange of \`${e.name}\` — \`then ${stmt.word}\` opens one of the speaker's own \`define exchange\` blocks${this.suggestText(stmt.exchange, [...exchangeNames])}.`,
+                  `\`${stmt.exchange}\` is not an exchange of \`${e.name}\` — \`${stmt.word}\` opens one of the speaker's own \`define exchange\` blocks${this.suggestText(stmt.exchange, [...exchangeNames])}.`,
                   stmt.span,
                 );
               }
@@ -2963,6 +3018,8 @@ export class Analyzer {
       };
 
       for (const row of e.topics) visit(row.body);
+      visit(e.noAnswer?.body ?? []);
+      for (const clause of [...e.onClauses, ...(e.timerClauses ?? []), ...(e.moveClauses ?? [])]) visit(clause.body);
       for (const row of e.greetings ?? []) visit(row.body);
       for (const x of e.exchanges ?? []) for (const row of x.rows) visit(row.body);
       for (const row of e.initiative ?? []) visit(row.body);
@@ -3003,7 +3060,11 @@ export class Analyzer {
     // the person declares under either word is that state, and says nothing
     // about the other.
     const declaresEither = states.some((s) => HELD_LINE_WORDS.has(s));
-    return declaresEither ? axes : { ...axes, implies: new Map([['asked', 'interrupted']]) };
+    // Whoever else the line is about is in one state of each group too (issue 1085).
+    const sameGroup = (entityId: string, a: string, b: string): boolean =>
+      !platformAdjectives.has(a) && !platformAdjectives.has(b) &&
+      (this.byId.get(entityId)?.groups.some((group) => group.states.includes(a) && group.states.includes(b)) ?? false);
+    return { ...axes, sameGroup, ...(declaresEither ? {} : { implies: new Map([['asked', 'interrupted']]) }) };
   }
 
   /**
@@ -4229,6 +4290,7 @@ export class Analyzer {
       // Event clause bodies (ADR-325 D3e/D3h) are owner-scoped the same way.
       for (const clause of e.decl.timerClauses) this.collectInlineTexts(clause.body, e.id);
       for (const clause of e.decl.moveClauses) this.collectInlineTexts(clause.body, e.id);
+      if (e.decl.noAnswer) this.collectInlineTexts(e.decl.noAnswer.body, e.id);
     }
     this.textScope = () => STORY_SCOPE;
 
@@ -6151,7 +6213,32 @@ export class Analyzer {
       words = words.slice(1);
     }
     const none = { clause, things: {} };
+    // ADR-423 change 29: a clause on asking or telling says what it is about.
+    const aboutTalk = (clause.action === 'asking' || clause.action === 'telling') && clause.binding !== 'self' && (scope.owner !== null || scope.traitName !== undefined);
+    if (aboutTalk && !words.some((word) => word.text === 'about' || word.text === 'for')) {
+      const owner = scope.owner ? entityDisplayName(scope.owner) : 'it';
+      const head = `${clause.clauseKind} ${clause.actor ? valueExprText(clause.actor) : 'anyone'} ${clause.action} ${owner} about anything`;
+      this.diagnostics.error('analysis.removed-bare-asking', removedFormMessage('analysis.removed-bare-asking', clause.action, head), clause.actionSpan ?? clause.span);
+      return none;
+    }
     if (words.length === 0) return none;
+    if (clause.action === 'talking' && words.some((word) => word.text === 'about')) {
+      this.diagnostics.error('analysis.talking-names-subject', 'Talking names no subject, so it is not joined with `about anything`. Give it a clause of its own: `on the player talking`.', mergeSpans(words[0].span, words[words.length - 1].span));
+      return none;
+    }
+    if (aboutTalk) {
+      const about = words.findIndex((word) => word.text === 'about');
+      const subject = about < 0 ? '' : words.slice(about + 1).map((word) => word.text).join(' ');
+      if (about > 0 && subject !== 'anything') {
+        this.diagnostics.error(
+          'analysis.asking-names-subject',
+          `A clause on ${clause.action} is about \`anything\`. One subject is a row of the person's topics: \`about ${subject || '"the lift"'}:\` in \`define topics\`.`,
+          mergeSpans(words[0].span, words[words.length - 1].span),
+        );
+        return none;
+      }
+      if (about > 0) words = words.slice(0, about);
+    }
 
     type Named = { what: 'owner' } | { what: 'anything' } | { what: 'other'; id: string };
     const named = (part: readonly HeadWord[]): Named | null => {
@@ -6872,6 +6959,28 @@ export class Analyzer {
     return value;
   }
 
+  /** The questions checkAsker has reported, by where they stand, so that each has one error. */
+  private readonly questionsReported = new Set<Span>();
+
+  /** A question is asked by the person whose row or block it stands in (ADR-423 change 23). */
+  private checkAsker(stmt: Extract<Statement, { kind: 'then-open' }>, scope: Scope): void {
+    const speaker = scope.owner ? entityDisplayName(scope.owner) : null;
+    if (!stmt.asker) {
+      this.questionsReported.add(stmt.span);
+      this.diagnostics.error('analysis.removed-then-asks', removedFormMessage('analysis.removed-then-asks', stmt.word, speaker ?? '<person>', stmt.exchange), stmt.span);
+      return;
+    }
+    const asker = this.resolveEntityId(stmt.asker);
+    if (asker === null) this.questionsReported.add(stmt.span);
+    if (asker === null || (scope.owner && asker === scope.owner.id && isPersonDecl(scope.owner.decl))) return;
+    this.questionsReported.add(stmt.span);
+    this.diagnostics.error(
+      'analysis.question-not-own',
+      `A question is asked by the person whose block or row it stands in${speaker ? `, and this one is ${speaker}'s` : ''}. Move the line to a clause of \`${stmt.asker.words.join(' ')}\`.`,
+      stmt.span,
+    );
+  }
+
   private resolveStatement(stmt: Statement, scope: Scope, path: string): IRStatement {
     switch (stmt.kind) {
       case 'refuse':
@@ -7375,7 +7484,8 @@ export class Analyzer {
         // ADR-320 D4/D8: the word is data (a chat client may render an
         // invitation differently); same-owner existence is
         // checkConversationTargets' gate, after every exchange has folded.
-        return { kind: 'then-open', word: stmt.word, exchange: stmt.exchange, span: stmt.span };
+        this.checkAsker(stmt, scope);
+        return { kind: 'then-open', word: stmt.word, exchange: stmt.exchange, ...(stmt.stmtWhen ? { stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope) } : {}), span: stmt.span };
       case 'deflect': {
         // ADR-320 D8: entity tier resolves here; membership in the
         // owner's own topic table is checkConversationTargets' gate. An

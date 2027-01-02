@@ -77,7 +77,7 @@ create Kemp
 define topics for Kemp
   about "the offer":
     phrase kemp-offers
-    then asks the-offer
+    Kemp asks the-offer
 
 define exchange the-offer for Kemp
   answer "yes", "aye":

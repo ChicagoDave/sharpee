@@ -52,7 +52,7 @@ define topics for Hobb
     phrase hobb-bread
   about "the cellar":
     phrase hobb-cellar
-    then asks the-dare
+    Hobb asks the-dare
 
 define exchange the-dare for Hobb
   answer "yes":

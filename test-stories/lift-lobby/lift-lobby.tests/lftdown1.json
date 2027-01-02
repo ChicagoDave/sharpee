@@ -1,0 +1,237 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "His chin drops."
+        ]
+      },
+      "command": "touch ozzie",
+      "id": "lftdoze1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ozzie grunts, and sleeps on."
+        ],
+        "notContains": [
+          "Forty years I've run her"
+        ]
+      },
+      "command": "ask ozzie about the lift",
+      "id": "lftaslp1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ozzie grunts, and sleeps on."
+        ],
+        "notContains": [
+          "Couldn't say."
+        ]
+      },
+      "command": "tell ozzie about the weather",
+      "id": "lftaslp2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ozzie grunts, and sleeps on."
+        ],
+        "notContains": [
+          "There were six of us"
+        ]
+      },
+      "command": "ask ozzie about the old days",
+      "id": "lftaslp3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ozzie opens one eye, and then the other."
+        ]
+      },
+      "command": "touch ozzie",
+      "id": "lftwake1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Not now,\" says Ozzie."
+        ],
+        "notContains": [
+          "He looks at his watch."
+        ]
+      },
+      "command": "ask ozzie about the boss",
+      "id": "lftboss1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Couldn't say.",
+          "He looks at his watch."
+        ],
+        "notContains": [
+          "know anything"
+        ]
+      },
+      "command": "ask ozzie about the weather",
+      "id": "lftweat1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Couldn't say."
+        ],
+        "notContains": [
+          "interested"
+        ]
+      },
+      "command": "tell ozzie about the weather",
+      "id": "lftweat2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Forty years I've run her",
+          "He looks at his watch."
+        ]
+      },
+      "command": "ask ozzie about the lift",
+      "id": "lftlift1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "and she's not going anywhere."
+        ],
+        "notContains": [
+          "He looks at his watch."
+        ]
+      },
+      "command": "ground",
+      "id": "lftgrnd1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Forty years I've run her"
+        ]
+      },
+      "command": "ask ozzie about the lift",
+      "id": "lftlift2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "No one has asked you anything."
+        ]
+      },
+      "command": "say ground",
+      "id": "lftgrnd2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There were six of us on the lifts",
+          "He looks at his watch."
+        ]
+      },
+      "command": "ask ozzie about the old days",
+      "id": "lftdays1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Time passes..."
+        ],
+        "notContains": [
+          "Then they put in the buttons"
+        ]
+      },
+      "command": "wait",
+      "id": "lftwait1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then they put in the buttons"
+        ]
+      },
+      "command": "go on",
+      "id": "lftgoon1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Time passes..."
+        ],
+        "notContains": [
+          "And then there was me"
+        ]
+      },
+      "command": "wait",
+      "id": "lftwait2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "And then there was me"
+        ]
+      },
+      "command": "ask ozzie about the old days",
+      "id": "lftdays2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ozzie looks at the lever for a while."
+        ]
+      },
+      "command": "wait",
+      "id": "lftwait3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Which floor, please?"
+        ]
+      },
+      "command": "talk to voice",
+      "id": "lftvoic1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"We regret,\" says the voice"
+        ]
+      },
+      "command": "ground",
+      "id": "lftgrnd3",
+      "type": "turn"
+    }
+  ],
+  "id": "lftdown1",
+  "ordinal": 0,
+  "parent": "lftmain1"
+}

@@ -642,6 +642,7 @@ function newCreateDecl(name: NameRef, span: Span): CreateDecl {
     initialDescription: null,
     phraseOverrides: [],
     onClauses: [],
+    noAnswer: null,
     timerClauses: [],
     moveClauses: [],
     moods: [],
@@ -685,10 +686,13 @@ const STATEMENT_OPENERS = new Set([
   'then', 'deflect', 'leave', 'hold',
 ]);
 
+/** The name a person's own text under `no answer:` is kept by. */
+const NO_ANSWER_TEXT = 'no-answer-text';
+
 /**
  * Host block keywords whose statement bodies are conversation rows — the
- * only positions where the ADR-320 agency statements (`then asks`/`then
- * invites`, `deflect to`, `leave`) are legal. Greeting rows share the
+ * only positions where the ADR-320 agency statements `deflect to` and
+ * `leave` are legal. Greeting rows share the
  * `topics` keyword; `initiative` additionally hosts `hold their tongue`.
  */
 const CONVERSATION_BLOCKS = new Set(['topics', 'exchange', 'initiative', 'conversation']);
@@ -717,6 +721,15 @@ function lineHasMust(line: Line): boolean {
   const word = firstWord(line);
   return (word === 'the' || word === 'it' || word === 'its')
     && line.tokens.some((t) => t.kind === 'word' && t.text === 'must');
+}
+
+/** Where the verb of a `<person> asks <question>` line stands, or -1 when the line is not one. */
+function questionVerbAt(line: Line): number {
+  const at = line.tokens.findIndex((t) => t.kind === 'word' && (t.text === 'asks' || t.text === 'invites'));
+  const question = line.tokens[at + 1];
+  const after = line.tokens[at + 2];
+  if (at < 1 || firstWord(line) === 'then' || question?.kind !== 'word' || !/^[a-z]/.test(question.text)) return -1;
+  return !after || (after.kind === 'word' && after.text === 'when') ? at : -1;
 }
 
 class Parser {
@@ -3132,6 +3145,9 @@ class Parser {
           removedFormMessage('parse.removed-containing'),
           lineSpan(line),
         );
+      } else if (word === 'default' && cur.isWord('responses', 1)) {
+        this.pos++;
+        this.parseNoAnswer(line, decl);
       } else if (word === 'landing') {
         // ADR-325 D5: `landing <room>` or `landing, <strategy>: <rooms>`.
         this.pos++;
@@ -7085,6 +7101,44 @@ class Parser {
     return responses;
   }
 
+  /**
+   * A person's `default responses` (ADR-423 change 27). `no answer:` is its one
+   * heading, and holds the lines a topic row holds, or the text itself.
+   */
+  private parseNoAnswer(headLine: Line, decl: CreateDecl): void {
+    const report = (line: Line) =>
+      this.diagnostics.error('parse.person-default-responses', "A person's `default responses` has one heading, `no answer:`, alone on its line. What they say or do when no topic covers it stands under it.", lineSpan(line));
+    if (headLine.tokens.length > 2) report(headLine);
+    let found = false;
+    while (this.pos < this.lines.length && this.lines[this.pos].indent > headLine.indent) {
+      const line = this.lines[this.pos];
+      if (looksLikeComment(line)) {
+        this.skipCommentInsideBlock(line);
+        continue;
+      }
+      this.pos++;
+      const heads = line.tokens.length === 3 && line.tokens[0].text === 'no' && line.tokens[1].text === 'answer' && line.tokens[2].kind === 'colon';
+      const under = this.lines[this.pos];
+      if (!heads || found || decl.noAnswer || !under || under.indent <= line.indent) {
+        report(line);
+        while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent) this.pos++;
+        found = true;
+        continue;
+      }
+      found = true;
+      if (isStatementLine(under) || questionVerbAt(under) >= 1) {
+        decl.noAnswer = { body: this.parseStatements(line.indent, 'topics'), span: lineSpan(line) };
+      } else {
+        const inlineText = this.parseProseParagraph(line.indent + 1, line.indent);
+        decl.noAnswer = {
+          body: [{ kind: 'phrase', phraseKey: NO_ANSWER_TEXT, nameSpan: inlineText.span, params: [], inlineText, stmtWhen: null, span: inlineText.span }],
+          span: lineSpan(line),
+        };
+      }
+    }
+    if (!found) report(headLine);
+  }
+
   /** One heading and what stands under it. Null after reporting. */
   private parseDefaultResponse(line: Line): DefaultResponse | null {
     const words = line.tokens.filter((t) => t.kind === 'word').map((t) => t.text).join('-');
@@ -7229,7 +7283,7 @@ class Parser {
       }
       if (line.indent === 0) break;
       decl.span = mergeSpans(decl.span, lineSpan(line));
-      if (word === 'about') {
+      if (word === 'about' || ((word === 'told' || word === 'asked') && lc.isWord('about', 1))) {
         const row = this.parseTopicRow(line);
         if (row) {
           decl.rows.push(row);
@@ -7239,7 +7293,7 @@ class Parser {
       }
       this.diagnostics.error(
         'parse.topics-row',
-        `Unrecognized line in \`define topics\`: \`${line.raw.trim()}\` — expected an \`about …: <response>\` row.`,
+        `Unrecognized line in \`define topics\`: \`${line.raw.trim()}\` — expected an \`about …: <response>\` row, or one that begins \`told about\` or \`asked about\`.`,
         lineSpan(line),
       );
       this.pos++;
@@ -7263,6 +7317,7 @@ class Parser {
    */
   private parseTopicRow(headLine: Line, blockKeyword: 'topics' | 'action' = 'topics'): TopicRow | null {
     const c = new Cursor(headLine.tokens, headLine);
+    const by: TopicRow['by'] = c.matchWord('told') ? 'told' : c.matchWord('asked') ? 'asked' : null;
     c.next(); // about
     let filter: TopicRow['filter'];
     const first = c.peek();
@@ -7303,12 +7358,7 @@ class Parser {
 
     // The row's `while` runs to the colon, and is read on its own so that its
     // last word ends the condition.
-    let condition: ConditionNode | null = null;
-    if (c.matchWord('while')) {
-      const end = headLine.tokens.findIndex((t, at) => at >= c.i && t.kind === 'colon');
-      condition = this.parseCondition(new Cursor(headLine.tokens.slice(c.i, end < 0 ? undefined : end), headLine), headLine);
-      c.i = end < 0 ? headLine.tokens.length : end;
-    }
+    const condition = this.parseRowWhile(c, headLine);
     const colon = c.next();
     if (!colon || colon.kind !== 'colon') {
       this.diagnostics.error('parse.topics-colon', 'Expected `:` after the topic key.', colon?.span ?? c.restSpan());
@@ -7335,7 +7385,16 @@ class Parser {
       this.diagnostics.error('parse.topics-response', 'Expected a response — a one-line statement after the `:`, or an indented statement body.', lineSpan(headLine));
       return null;
     }
-    return { kind: 'topic-row', filter, condition, body, span };
+    return { kind: 'topic-row', by, filter, condition, body, span };
+  }
+
+  /** The `while <condition>` before the colon of a topic row, an answer or a greeting; null when there is none. */
+  private parseRowWhile(c: Cursor, headLine: Line): ConditionNode | null {
+    if (!c.matchWord('while')) return null;
+    const end = headLine.tokens.findIndex((t, at) => at >= c.i && t.kind === 'colon');
+    const condition = this.parseCondition(new Cursor(headLine.tokens.slice(c.i, end < 0 ? undefined : end), headLine), headLine);
+    c.i = end < 0 ? headLine.tokens.length : end;
+    return condition;
   }
 
   /**
@@ -7564,6 +7623,7 @@ class Parser {
       return null;
     }
 
+    const condition = this.parseRowWhile(c, headLine);
     const colon = c.next();
     if (!colon || colon.kind !== 'colon') {
       this.diagnostics.error('parse.greetings-colon', 'Expected `:` after the boundary head.', colon?.span ?? c.restSpan());
@@ -7587,13 +7647,13 @@ class Parser {
       this.diagnostics.error('parse.greetings-response', 'Expected a response — a one-line statement after the `:`, or an indented statement body.', lineSpan(headLine));
       return null;
     }
-    return { kind: 'greeting-row', head, body, span };
+    return { kind: 'greeting-row', head, condition, body, span };
   }
 
   /**
    * `define exchange <key> for <entity>[, <strength>] …`
    * (ADR-320 D4). The block holds response rows only — the opening line
-   * lives in the calling row's `then asks`/`then invites` statement.
+   * lives in the calling row's `<person> asks` statement.
    */
   private parseDefineExchange(): DefineExchange {
     const headLine = this.lines[this.pos++];
@@ -7693,7 +7753,7 @@ class Parser {
         }
         head = { kind: 'answer', filter: { kind: 'text', primary: first.text, aliases, span }, span: headStart };
       } else {
-        const ref = this.parseNameRef(c, () => false);
+        const ref = this.parseNameRef(c, (t) => t.kind === 'word' && t.text === 'while');
         if (ref.words.length === 0) {
           this.diagnostics.error('parse.exchange-answer', 'Expected an entity name or a quoted answer after `answer`.', c.restSpan());
           this.pos++;
@@ -7725,6 +7785,7 @@ class Parser {
       return null;
     }
 
+    const condition = this.parseRowWhile(c, headLine);
     const colon = c.next();
     if (!colon || colon.kind !== 'colon') {
       this.diagnostics.error('parse.exchange-colon', 'Expected `:` after the response head.', colon?.span ?? c.restSpan());
@@ -7748,7 +7809,7 @@ class Parser {
       this.diagnostics.error('parse.exchange-response', 'Expected a response — a one-line statement after the `:`, or an indented statement body.', lineSpan(headLine));
       return null;
     }
-    return { kind: 'exchange-row', head, body, span };
+    return { kind: 'exchange-row', head, condition, body, span };
   }
 
   /**
@@ -8146,14 +8207,20 @@ class Parser {
     if (word === 'beat') {
       c.next();
       let condition: ConditionNode | null = null;
+      let asked = false;
       if (c.peek()?.kind === 'comma') {
         c.next();
-        if (!c.matchWord('when')) {
+        if (c.isWord('when') && c.isWord('asked', 1) && c.peek(2) === null) {
+          // ADR-423 change 24: it waits until the player asks for it.
+          c.next();
+          c.next();
+          asked = true;
+        } else if (!c.matchWord('when')) {
           this.diagnostics.error('parse.conversation-beat', 'Expected `when <condition>` after the comma — the hold-gate composes like `beat, when Will Kemp is sworn:`.', c.restSpan());
           this.pos++;
           return;
         }
-        condition = this.parseCondition(c, headLine);
+        if (!asked) condition = this.parseCondition(c, headLine);
         if (!c.atEnd()) {
           this.diagnostics.error('parse.conversation-beat', 'Expected the hold-gate condition to run to the `:`.', c.restSpan());
           this.pos++;
@@ -8167,7 +8234,7 @@ class Parser {
       const body = parseBody('the beat');
       if (!body) return;
       const span = body.length > 0 ? mergeSpans(lineSpan(headLine), body[body.length - 1].span) : lineSpan(headLine);
-      decl.beats.push({ kind: 'conversation-beat', condition, body, span });
+      decl.beats.push({ kind: 'conversation-beat', condition, asked, body, span });
       return;
     }
 
@@ -9687,6 +9754,24 @@ class Parser {
     return body;
   }
 
+  /**
+   * `<person> asks <question> [when <condition>]`, or `invites` (ADR-423 change
+   * 23): one word after the verb, which names a `define exchange`. Any other
+   * line with those words is a person's act or a mistake, and is not taken.
+   */
+  private parseQuestionLine(line: Line): ThenOpenStmt | null {
+    const at = questionVerbAt(line);
+    if (at < 1) return null;
+    const question = line.tokens[at + 1];
+    const c = new Cursor(line.tokens, line);
+    const asker = this.parseNameRef(c, (t) => t === line.tokens[at]);
+    if (asker.words.length === 0 || c.i !== at) return null;
+    this.pos++;
+    c.i = at + 2;
+    const stmtWhen = this.parseStatementWhen(c, line);
+    return { kind: 'then-open', word: line.tokens[at].text as 'asks' | 'invites', asker, exchange: question.text, stmtWhen, span: lineSpan(line) };
+  }
+
   private parseStatement(line: Line, blockKeyword: string, blockName: string = blockKeyword): Statement | null {
     const word = firstWord(line);
     const c = new Cursor(line.tokens, line);
@@ -9707,6 +9792,9 @@ class Parser {
       this.reportRemovedMust(line);
       return null;
     }
+
+    const question = this.parseQuestionLine(line);
+    if (question) return question;
 
     switch (word) {
       case 'refuse':
@@ -10182,14 +10270,11 @@ class Parser {
         return { kind: 'kill', phraseKey, nameSpan, inlineText, stmtWhen, span } as KillStmt;
       }
       case 'then': {
-        // ADR-320 D4/D8: `then asks|invites <exchange-key>` — open the
-        // owner's named exchange. Conversation rows only.
+        // `then asks|invites <question>` was removed (ADR-423 change 23). It is
+        // still read, so that the analyzer can write the line out with the
+        // name of whoever speaks here.
         this.pos++;
         c.next();
-        if (!CONVERSATION_BLOCKS.has(blockKeyword)) {
-          this.diagnostics.error('parse.then-context', '`then asks`/`then invites` belongs to conversation rows — topic, greetings, exchange, and initiative bodies only.', lineSpan(line));
-          return null;
-        }
         let thenWord: 'asks' | 'invites' | null = null;
         if (c.matchWord('asks')) thenWord = 'asks';
         else if (c.matchWord('invites')) thenWord = 'invites';
@@ -10202,7 +10287,7 @@ class Parser {
           this.diagnostics.error('parse.then-exchange', `Expected an exchange key after \`then ${thenWord}\` — a single kebab-case word naming a \`define exchange\` of the same owner.`, c.restSpan());
           return null;
         }
-        return { kind: 'then-open', word: thenWord, exchange, span: lineSpan(line) } as ThenOpenStmt;
+        return { kind: 'then-open', word: thenWord, asker: null, exchange, stmtWhen: null, span: lineSpan(line) };
       }
       case 'deflect': {
         // ADR-320 D8: `deflect to <topic>` — redirect to a row of the

@@ -184,7 +184,7 @@ describe('`deflect to` in an `initiative` row', () => {
 
   it('a `then asks` in the topic row follows the line, and can be answered', async () => {
     const game = await bootTurns(tavern({
-      offer: '    phrase offer\n    then asks the-price\n',
+      offer: '    phrase offer\n    Will Kemp asks the-price\n',
       after: PRICE,
     }));
     await play(game, 'talk to will', 'ask will about the weather', 'ask will about the offer', 'yes', 'ask will about the weather');
@@ -227,7 +227,7 @@ describe('`deflect to` in an `initiative` row', () => {
 
   it('a topic row with no line of its own still asks its question after the row\'s phrase', async () => {
     const game = await bootTurns(tavern({
-      topics: '  about "the price":\n    then asks the-price\n',
+      topics: '  about "the price":\n    Will Kemp asks the-price\n',
       rows: '  when the subject changes:\n    deflect to "the price"\n    phrase own\n',
       after: PRICE,
     }));

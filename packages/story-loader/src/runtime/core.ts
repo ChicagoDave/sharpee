@@ -34,7 +34,7 @@
  * - ADR-207/208 — per-world, keyed registration.
  */
 import { dialogueTurn, GOAL_PRIORITIES, type GoalPriority, type KindMembership } from '@sharpee/character';
-import { actionRoles, type ActionRoles, type IRCondition, type IREntity, type IROnClause, type IRPhrase, type IRTimerClause, type IRTimerDef, type StoryIR } from '@sharpee/chord';
+import { actionRoles, type ActionRoles, type IRCondition, type IREntity, type IROnClause, type IRPhrase, type IRStatement, type IRTimerClause, type IRTimerDef, type StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { Choice, StoryEndingKind, TemplateChoice } from '@sharpee/if-domain';
 import type { ActResult, ActSlots, IPerceptionService } from '@sharpee/stdlib';
@@ -136,6 +136,11 @@ export function topicGerundServes(gerund: string, entity: IREntity): boolean {
   return entity.kinds.some((k) => k.name === 'person');
 }
 
+/** Whether someone has rows to answer a topic from: a table, or a person's `no answer:` (ADR-423 change 27). */
+export function hasTopicArm(entity: IREntity): boolean {
+  return entity.topics.length > 0 || entity.noAnswer !== undefined;
+}
+
 /**
  * Flatten a semantic event into the interceptor effect envelope,
  * carrying its actor attribution through (D9): character-model events
@@ -234,7 +239,16 @@ export interface ExecContext extends EvalContext {
    * for entity-owned bodies, whose id already names the owner.
    */
   owner?: string;
+  /**
+   * Where a body of someone's talk puts the questions it asks (ADR-423 change
+   * 23), for its caller to open after the words. Absent in a clause, where the
+   * question is put to the player at once.
+   */
+  questions?: QuestionStatement[];
 }
+
+/** A `<person> asks <question>` or `invites` statement. */
+export type QuestionStatement = Extract<IRStatement, { kind: 'then-open' }>;
 
 /**
  * Whether the things a clause's head names are those of a platform verb's

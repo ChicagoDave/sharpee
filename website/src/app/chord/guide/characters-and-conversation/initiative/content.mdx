@@ -32,7 +32,7 @@ write that in the conditions.
 Bodies use the conversation statements. `hold their tongue` is the
 explicit choice to say nothing, which is how you stop a normally talkative
 character from filling every silence. `phrase <key>` speaks a
-line, and `then asks <exchange>` opens an
+line, and `<person> asks <exchange>` opens an
 [exchange](/chord/guide/characters-and-conversation/exchanges).
 
 `deflect to "<topic>"` brings the talk back to one of the person's own
@@ -41,14 +41,14 @@ subject again. It counts as discussed, but not as asked. When the two are
 already on that topic, the person says nothing. To have them speak about it
 again, for example on a silence, write a `phrase` line.
 
-Write `deflect to`, `then asks` and `leave` as lines of the row itself. They
-do not work yet inside a block such as `first time` or `select`.
+Write `deflect to` and `leave` as lines of the row itself. They do not work
+yet inside a block such as `first time` or `select`. A question does.
 
 A row's line does not always come on the turn the row runs. The person may
 have a more urgent line of their own, or have just answered the player, or
 be [interrupted](/chord/guide/characters-and-conversation/interruptions).
 The row's other statements still run at once, and only once. The line
-waits, with the question of a `then asks` after it. So do not write a
+waits, with the question the row asks after it. So do not write a
 statement that depends on the line having been heard, even below the
 `phrase` line.
 

@@ -1158,7 +1158,7 @@ define topics for Vivian Lace
 define greetings for Miss Quill
   first time:
     phrase quill-hello
-    then asks is-she-dead
+    Miss Quill asks is-she-dead
   on return:
     phrase quill-again when Miss Quill is told
     phrase quill-waits when Miss Quill is not told
@@ -1176,7 +1176,7 @@ define topics for Miss Quill
     refuse quill-on-helena
   about "the costume", "the dress", "the cap", "the maid", "helena", "helena marchant", "the murder" while Miss Quill is not told:
     phrase quill-asks-again
-    then asks is-she-dead
+    Miss Quill asks is-she-dead
   about "roland", "roland thane": phrase quill-roland
   about "vivian", "vivian lace": phrase quill-vivian
   about "archie", "archie dell": phrase quill-archie

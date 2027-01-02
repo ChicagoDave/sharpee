@@ -82,3 +82,21 @@ Found by running the script on the committed files and comparing the result with
 | File | What is written now |
 |---|---|
 | `typesetter.story` of `test-stories/typesetter/`, and its four seeded copies | the roller's own line is `motion states: idle, turning`, since its trait `inked` has states |
+
+## Phase 11: talking
+
+**What the script did.** 110 `then asks` lines in stories have the name of the person whose block they stand in. 41 clauses of one `phrase` line, on people with topics, became `default responses` with `no answer:`. One is Tobias in Fernhill, and his words are the same. TELL gets those words too, where it had the platform's line.
+
+| File | What is written now |
+|---|---|
+| `e001-surveyors-chest.story`, `people.chord` of `e002`, `e010-snowbound-chess-club.story` | the clause on asking, telling and talking is two: `asking or telling <person> about anything while …`, and `talking while …` |
+| `e040-automaton-orchestra.story` | the same for the harpist, with no `while` |
+| `e036-mirror-court.story` | the same in the trait `courtier`, with `after` and `it` |
+| `e028-last-tram-to-elm-street.story` | `asking Wilf about anything while Wilf is asleep` |
+| `e035-hedge-witch-exam.story` | `telling Bram about anything while …`, twice |
+| `e023-doldrums.story` | `after the player asking or telling Tolly about anything` |
+| `e007` (Jory), `e011` (Percy Gant), `shireen.chord` of `e012`, `court.chord` (the Devourer) and `river.chord` (the ferryman) of `e017`, `e030` (Eames) | the lines of the clause stand under `no answer:`, unchanged |
+
+**One test tree has another command.** In `e023-doldrums.tests/137pkmc0.json` a waiting turn is now `ask tolly about the calm`. His nerves restart after every answer now, so he whistled four turns early, before Pratt was there to hear him. What the card after it claims is the same.
+
+**Fixtures**: `topic-basic.story` in `packages/chord/tests/fixtures/` had one clause for ASK and one for TELL. It has one `no answer:`.

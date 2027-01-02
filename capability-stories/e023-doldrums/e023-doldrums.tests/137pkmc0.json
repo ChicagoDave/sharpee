@@ -32,7 +32,7 @@
       "type": "turn"
     },
     {
-      "command": "z",
+      "command": "ask tolly about the calm",
       "id": "6a9ov30q",
       "skip": true,
       "type": "turn"

@@ -29,6 +29,8 @@ import type { IRCondition, IRValue } from './ir.js';
 
 /** Word → axis id for every word of every single-valued state axis. */
 export interface SingleValuedAxes {
+  /** Whether two words are states of one group of a thing, so never both true of it. */
+  readonly sameGroup?: (entityId: string, a: string, b: string) => boolean;
   readonly axisOf: ReadonlyMap<string, string>;
   /** Word → a word that is also true of the same subject whenever it is (`asked` → `interrupted`). */
   readonly implies?: ReadonlyMap<string, string>;
@@ -138,6 +140,8 @@ function atomsDisjoint(a: IRCondition, b: IRCondition, axes: SingleValuedAxes): 
     ) {
       // A named group, a machine or a timer is in one state at a time.
       if (a.subject.kind === 'state' || a.subject.kind === 'machine' || a.subject.kind === 'timer') return true;
+      // Two words of one group of states, whoever the thing is (issue 1085).
+      if (a.subject.kind === 'entity' && axes.sameGroup?.(a.subject.id, a.object.name, b.object.name)) return true;
       const axis = axes.axisOf.get(a.object.name);
       if (axis !== undefined && axis === axes.axisOf.get(b.object.name)) return true;
     }

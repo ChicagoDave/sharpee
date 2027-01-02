@@ -762,7 +762,7 @@ define topics for Alf
   about "wardrobe", "lot forty", "lot 40", "desk", "moving", "favour":
     phrase alf-names-price when wardrobe-in-the-way
     phrase alf-done when not wardrobe-in-the-way
-    then asks a-favour
+    Alf asks a-favour
   about "supper", "sandwich", "bacon", "food": phrase alf-supper
   about "mr lusk", "lusk": phrase alf-lusk
   about "fenella", "fenella voss", "miss voss": phrase alf-fenella

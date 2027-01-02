@@ -44,7 +44,7 @@ function phrase(key: string): IRStatement {
 function thread(
   name: string,
   opts: {
-    beats?: Array<{ condition: IRCondition | null; body: IRStatement[] }>;
+    beats?: Array<{ condition: IRCondition | null; asked?: true; body: IRStatement[] }>;
     filter?: IRConversation['filter'];
     opensWhen?: IRCondition;
     strength?: IRConversation['strength'];
@@ -303,6 +303,24 @@ describe('thread runtime (ADR-320 D14)', () => {
 
       // Gate unmet: the active thread is held and nothing else may claim the floor.
       expect(readyThreadMove(world, kempId, pcId, threads, (c) => c !== GATE)).toBeUndefined();
+    });
+
+    it('a beat that waits to be asked for is no move of the owner\'s, and the player still gets it (ADR-423 change 24)', () => {
+      const waiting = { condition: null, asked: true as const, body: [phrase('b1')] };
+      const active = thread('the-defection', { beats: [waiting] });
+      openThread(world, sceneId, kempId, pcId, 'the-defection');
+      expect(readyThreadMove(world, kempId, pcId, [active], () => true)).toBeUndefined();
+      expect(advanceThreadBeat(world, sceneId, kempId, pcId, active, () => true, createTraitMemoryAccess(world))).toMatchObject({ kind: 'beat', body: waiting.body });
+      // Past it the conclusion is the owner's again.
+      expect(readyThreadMove(world, kempId, pcId, [active], () => true)).toEqual({ kind: 'advance', thread: active });
+    });
+
+    it('a thread whose first beat waits is not opened by its owner, and the next one that can be is', () => {
+      const threads = [
+        thread('the-defection', { opensWhen: OPENS, beats: [{ condition: null, asked: true, body: [phrase('b1')] }] }),
+        thread('the-jig', { opensWhen: OPENS }),
+      ];
+      expect(readyThreadMove(world, kempId, pcId, threads, () => true)).toEqual({ kind: 'open', thread: threads[1] });
     });
 
     it('with no active thread, the first declared opens-when candidate opens fresh', () => {

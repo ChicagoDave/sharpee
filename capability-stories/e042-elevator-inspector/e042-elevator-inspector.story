@@ -1162,8 +1162,9 @@ create the lift voice aka voice
   It comes from a grille over the door. It has a pleasant manner and one
   subject.
 
-  on the player asking
-    phrase voice-anything
+  default responses
+    no answer:
+      phrase voice-anything
 
 create Mr Lindgren aka lindgren, tenant
   a person
@@ -1280,7 +1281,7 @@ define topics for Ozzie
 define greetings for Ozzie
   first time:
     phrase ozzie-hello
-    then asks the-cake
+    Ozzie asks the-cake
   on return: phrase ozzie-again
 
 define exchange the-cake for Ozzie
@@ -1325,10 +1326,10 @@ define topics for the lift voice
 define greetings for the lift voice
   first time:
     phrase voice-which
-    then asks which-floor
+    the lift voice asks which-floor
   on return:
     phrase voice-which
-    then asks which-floor
+    the lift voice asks which-floor
 
 define exchange which-floor for the lift voice
   answer "ground", "g", "ground floor":

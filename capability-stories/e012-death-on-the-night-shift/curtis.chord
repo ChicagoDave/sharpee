@@ -45,8 +45,9 @@ create Curtis
     or
       phrase curtis-again
 
-  on the player asking
-    phrase curtis-shrugs
+  default responses
+    no answer:
+      phrase curtis-shrugs
 
 define topics for Curtis
   about "len", "len garside", "the foreman", "the murder", "the body" while Curtis's wariness is at least 1:

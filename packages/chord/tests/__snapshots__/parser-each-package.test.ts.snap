@@ -1082,6 +1082,7 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [],
       "openableActs": [],
@@ -1185,6 +1186,7 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [],
       "openableActs": [],
@@ -1352,6 +1354,7 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         ],
       },
       "nevers": [],
+      "noAnswer": null,
       "obligations": [],
       "onClauses": [
         {

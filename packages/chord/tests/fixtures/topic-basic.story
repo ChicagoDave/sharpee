@@ -17,11 +17,9 @@ create the porter
 
   A stooped porter in a moth-eaten coat.
 
-  on the player asking
-    phrase shrug-reply
-
-  on the player telling
-    phrase nod-reply
+  default responses
+    no answer:
+      phrase shrug-reply
 
 create a sword
   a thing, singular
@@ -40,9 +38,6 @@ define phrase folly-reply
 
 define phrase shrug-reply
   The porter shrugs. "Couldn't say."
-
-define phrase nod-reply
-  The porter nods along politely.
 
 define topics for the porter
   about the sword: phrase sword-reply

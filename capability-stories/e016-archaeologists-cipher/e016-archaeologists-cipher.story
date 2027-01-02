@@ -994,8 +994,9 @@ create Professor Aldous Wick aka professor, wick, aldous
     change Professor Aldous Wick to courteous when Professor Aldous Wick is offended
     phrase wick-soothed
 
-  on the player asking
-    phrase wick-no-answer
+  default responses
+    no answer:
+      phrase wick-no-answer
 
 define condition print-to-hand: the print is on the study desk
 
@@ -1063,8 +1064,9 @@ create Reis Mahmoud aka reis, foreman
   on the player asking Reis Mahmoud for the magazine key
     refuse reis-keeps-key
 
-  on the player asking
-    phrase reis-courteous
+  default responses
+    no answer:
+      phrase reis-courteous
 
 create a magazine key aka key
   a thing, singular, keepsake
@@ -1124,13 +1126,14 @@ create Clemence Hart aka clemence, miss hart, hart
   when Clemence Hart moves
     phrase clemence-comes when Clemence Hart is here
 
-  on the player asking
-    phrase clemence-shrugs
+  default responses
+    no answer:
+      phrase clemence-shrugs
 
 define greetings for Clemence Hart
   first time:
     phrase clemence-hello
-    then asks hurry-question
+    Clemence Hart asks hurry-question
   on return:
     phrase clemence-nods
 
@@ -1175,8 +1178,9 @@ create Yusra
     change Yusra to at-ease
     phrase yusra-pleased
 
-  on the player asking
-    phrase yusra-no-answer
+  default responses
+    no answer:
+      phrase yusra-no-answer
 
 define manner for Yusra
   when Yusra is wary:
@@ -1216,8 +1220,9 @@ create Girgis aka rider, post rider
   on every turn while Girgis is here and one chance in 2
     phrase girgis-fidgets
 
-  on the player asking
-    phrase girgis-shrugs
+  default responses
+    no answer:
+      phrase girgis-shrugs
 
 define topics for Girgis
   about "the telegram", "london":

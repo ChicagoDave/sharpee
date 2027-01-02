@@ -1268,7 +1268,7 @@ define conversation quarles-helping for Mr Quarles, passive
   opens when the player is in the Front Hall
   beat:
     phrase quarles-offers
-    then asks the-packet
+    Mr Quarles asks the-packet
   conclusion:
     phrase quarles-smiles
 
@@ -1342,10 +1342,10 @@ define conversation tea-lesson for Magistrate Finch
   opens when Magistrate Finch is following
   beat:
     phrase finch-one
-    then asks shall-i-go-on
+    Magistrate Finch asks shall-i-go-on
   beat:
     phrase finch-two
-    then asks shall-i-go-on
+    Magistrate Finch asks shall-i-go-on
   conclusion:
     phrase finch-three
     change Magistrate Finch to convinced
@@ -1405,14 +1405,14 @@ define topics for Dr Roth
   about "using them unlabelled", "unlabelled bottles": phrase roth-not-yet
   about "question", "your question":
     phrase roth-asks-again
-    then asks which-first
+    Dr Roth asks which-first
   about "quarles", "mr quarles", "mine": phrase roth-on-quarles
 
 define conversation examination for Dr Roth, blocking
   opens when Dr Roth is satisfied
   beat:
     phrase roth-examines
-    then asks which-first
+    Dr Roth asks which-first
   conclusion:
     phrase roth-gives-leave when Dr Roth is content-with-method
 
@@ -1422,7 +1422,7 @@ define exchange which-first for Dr Roth, blocking
     phrase roth-right
   answer "nitre", "aqua fortis":
     phrase roth-wrong
-    then asks which-first
+    Dr Roth asks which-first
   on silence:
     phrase roth-waits
 

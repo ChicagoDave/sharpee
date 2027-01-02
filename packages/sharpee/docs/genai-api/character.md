@@ -2678,8 +2678,9 @@ export type ThreadMove = {
     thread: IRConversation;
 };
 /**
- * The pair's ready thread move, if any: the ACTIVE thread's next advance
- * when it is not held; otherwise the first declared thread whose `opens
+ * The pair's ready thread move on the owner's own turn, if any: the ACTIVE
+ * thread's next advance when it is not held and does not wait to be asked for
+ * (ADR-423 change 24); otherwise the first declared thread whose `opens
  * when` holds — unopened opens fresh, parked resumes (a concluded thread
  * never re-engages).
  *

@@ -502,7 +502,7 @@ export function planBranch(
     // An entity-keyed topic is asked about the thing itself, and the parser
     // resolves "the boiler" against what the player can see — so the thing
     // stands in the room with the speaker, unless a term already places it.
-    if (branch.command.kind === 'ask' && branch.command.filter.kind === 'entity') {
+    if (branch.command.kind === 'ask' && branch.command.filter?.kind === 'entity') {
       const topicEntity = branch.command.filter.id;
       const placed = new RegExp(`^(${topicEntity}\\.location\\s*=|player\\.inventory contains ${topicEntity}$)`);
       if (!terms.some((term) => term.kind === 'pin' && term.mustHold && placed.test(term.expression))) {
@@ -961,10 +961,11 @@ function commandPlan(
       return { kind: 'typed', input: 'wait' };
     case 'ask': {
       const owner = entityName(ir, command.owner) ?? command.owner;
-      const topic = command.filter.kind === 'text' ? command.filter.primary : entityName(ir, command.filter.id) ?? command.filter.id;
+      const { filter } = command;
+      const topic = filter === null ? UNCOVERED_TOPIC : filter.kind === 'text' ? filter.primary : entityName(ir, filter.id) ?? filter.id;
       // ADR-372 D4: a readable thing's topics answer consulting; asking is
       // a person's verb and refuses a book as no one to talk to.
-      return { kind: 'typed', input: isPerson(ir, command.owner) ? `ask ${owner} about ${topic}` : `consult ${owner} about ${topic}` };
+      return { kind: 'typed', input: isPerson(ir, command.owner) ? `${command.act} ${owner} about ${topic}` : `consult ${owner} about ${topic}` };
     }
     case 'action': {
       if (command.actor !== 'player') {
@@ -1232,6 +1233,9 @@ function entityName(ir: StoryIR, irId: string): string | undefined {
   return ir.entities.find((entity) => entity.id === irId)?.name;
 }
 
+/** A word no story has a topic row for, typed to reach a person's `no answer:`. */
+const UNCOVERED_TOPIC = 'xyzzy';
+
 /** A one-line label for a branch: subject, clause, leaf. */
 export function derivedBranchLabel(branch: ClauseBranch, ir: StoryIR): string {
   const owner = branch.owner;
@@ -1250,7 +1254,10 @@ export function derivedBranchLabel(branch: ClauseBranch, ir: StoryIR): string {
       clauseText = 'when it moves';
       break;
     case 'topic':
-      clauseText = `topic ${clause.filter.kind === 'text' ? clause.filter.primary : clause.filter.id}`;
+      clauseText = `${clause.by ? `${clause.by} about` : 'topic'} ${clause.filter.kind === 'text' ? clause.filter.primary : clause.filter.id}`;
+      break;
+    case 'no-answer':
+      clauseText = 'no answer';
       break;
     case 'action':
       clauseText = `define action ${clause.action}`;

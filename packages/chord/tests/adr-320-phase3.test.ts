@@ -159,7 +159,7 @@ describe('define greetings — boundary rows', () => {
     phrase b-key
       Two.
 `);
-    expect(errors.some((d) => d.code === 'analysis.duplicate-greeting')).toBe(true);
+    expect(errors.some((d) => d.code === 'analysis.row-needs-while')).toBe(true);
   });
 
   it('rejects unknown absence and repetition words by naming the vocabulary', () => {
