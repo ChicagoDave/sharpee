@@ -254,9 +254,9 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | L203 | **What a person believes.** Say what a person takes to be true, right or wrong, out of a fact's possible values. | 1 | 4.5.0 | card `203428ge` of `e056-hospital-in-the-church`: `It's Laird. Jesse Laird`, after `ask dunn about name`. |
 | L227 | **A line that states a fact.** Say what a spoken line claims to be true, so that a person can lie and the lie can weigh on them. | 1 | 4.5.0 | card `6915amje` of `e056-hospital-in-the-church`: `He cannot look at you.`, after `ask dunn about name`. |
 | L204 | **Gossip.** Say what a person passes on, and to whom. | 1 | 4.5.0 | card `42ycdgfn` of `e056-hospital-in-the-church`: `Your orderly tells me it is to be left standing`, after `ask poole about army`. |
-| L205 | **How a person's mind works.** Describe a way of perceiving and believing, and give it to a person. | 2 | waits to be finished (R58, R96) | to be written. In 4.5.0 it changes nothing in play, and Phase 13 takes its forms out of Chord |
-| L206 | **What a person will not do.** Say what a person never does and whom they protect. | 1 | 4.5.0 | card `47hfswm9` of `e056-hospital-in-the-church`: `Hester Cole gives a small shake of the head`, after `ask hester about secret`. Phase 13 takes out `protects` and `except to protect` (R59), which did nothing. The rest of the row stays. |
-| L207 | **Codes and honor.** Name a set of principles, or a set of loyalties, and hold a person to it. | 1 | 4.5.0 | card `1yoinnzb` of `e056-hospital-in-the-church`: `Sister Agathe gives a small shake of the head`, after `ask agathe about dunn's secret`. Phase 13 takes out `honor` (R60), which did nothing. The rest of the row stays. |
+| L205 | **How a person's mind works.** Describe a way of perceiving and believing, and give it to a person. | 2 | waits to be finished (R58, R96) | to be written. In 4.5.0 it changed nothing in play, and Phase 13 took its forms out of Chord |
+| L206 | **What a person will not do.** Say what a person never does and whom they protect. | 1 | 4.5.0 | card `47hfswm9` of `e056-hospital-in-the-church`: `Hester Cole gives a small shake of the head`, after `ask hester about secret`. Phase 13 took out `protects` and `except to protect` (R59), which did nothing. The rest of the row stays. |
+| L207 | **Codes and honor.** Name a set of principles, or a set of loyalties, and hold a person to it. | 1 | 4.5.0 | card `1yoinnzb` of `e056-hospital-in-the-church`: `Sister Agathe gives a small shake of the head`, after `ask agathe about dunn's secret`. Phase 13 took out `honor` (R60), which did nothing. The rest of the row stays. |
 | L208 | **Conscience.** Have a secret weigh on a person until they break. | 1 | 4.5.0 | card `203428ge` of `e056-hospital-in-the-church`: `and stops. It will not come out again.`, after `ask dunn about name`. |
 | L209 | **Influence.** Have a person's presence change another's mood or attention, and let some resist it. | 1 | 4.5.0 | card `16h2jxda` of `e008-the-understudy`: `You can feel Vivian Lace being unhappy from the far side of`, after `west`. |
 | L210 | **Goals.** Give a person something to do, step by step, and how much it matters. | 1 | 4.5.0 | card `2e6tp8md` of `e001-surveyors-chest`: `"Get what you came for and get in," says Orrin.`, after `x packets`. |
@@ -320,12 +320,12 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | C29 | One situation for all of a person's topics | 1 | Phase 11 | card `lftaslp1` of `lift-lobby`: `Ozzie grunts, and sleeps on.` |
 | C30 | Whose mood it is | 1 | Phase 12 | card `kchbell1` of `kitchen`: `Merneb sits up and swears.` |
 | C31 | What a feeling can say | 1 | Phase 12 | card `kchslat2` of `kitchen`: `Trusts Tansy.` |
-| C32 | Goals that change something, come round again, or stop | 1 | Phase 13 | to be written |
-| C33 | An influence that holds only while something is so | 1 | Phase 13 | to be written |
-| C34 | Losing face is a line | 1 | Phase 13 | to be written |
+| C32 | Goals that change something, come round again, or stop | 1 | Phase 13 | card `gldgong3` of `guild-hall`: `"We have to turn back," the factor tells Zaynab.` |
+| C33 | An influence that holds only while something is so | 1 | Phase 13 | card `gldlttr3` of `guild-hall`: `The air in the hall is lighter.` |
+| C34 | Losing face is a line | 1 | Phase 13 | card `gldbrit2` of `guild-hall`: `She has not taken her eyes off him since.` |
 | C35 | The plain name of a score | 1 | Phase 7 | card `fshscor1` of `fish-market`: `a perfect score of 15 points` |
-| C36 | No profile, no `protects`, no `honor` | 1 | Phase 13 | to be written |
-| C37 | A burden from before the story | 1 | Phase 13 | to be written |
+| C36 | No profile, no `protects`, no `honor` | 1 | Phase 13 | test `packages/chord/tests/adr-423-goals.test.ts`: `each says what to write` |
+| C37 | A burden from before the story | 1 | Phase 13 | card `glddunn4` of `guild-hall`: `"It's Laird."` |
 | C38 | No block has an `end` line | 1 | Phase 3 | card `tllbell2` of `tollhouse`: `The bell rings once.`, after `touch bell`. |
 | C39 | A thing is asked about where it was put | 1 | Phase 8 | card `cntlntn1` of `counting-house`: `It hangs over the desk.` |
 
@@ -343,10 +343,10 @@ Seventeen were settled by a ruling. Fifteen of them are built by this plan. The 
 
 | Id | The gap | Part | Delivered by | Shown by |
 |---|---|---|---|---|
-| G1 | Somebody is seen to lose face, or to own up. | 1 | Phase 13 | to be written |
+| G1 | Somebody is seen to lose face, or to own up. | 1 | Phase 13 | card `gldbrit3` of `guild-hall`: `She saw him step back.` |
 | G2 | A feeling or a mood changes during play. | 1 | Phase 12 | card `kchslat3` of `kitchen`: `Likes Tansy.` |
-| G3 | A goal comes round again, stops, or changes something. | 1 | Phase 13 | to be written |
-| G4 | An influence holds only while something is so. | 1 | Phase 13 | to be written |
+| G3 | A goal comes round again, stops, or changes something. | 1 | Phase 13 | card `gldprya1` of `guild-hall`: `Lionel sighs at the back of her head.` |
+| G4 | An influence holds only while something is so. | 1 | Phase 13 | card `gldlttr5` of `guild-hall`: `Vivian's misery fills the hall.` |
 | G5 | The player asks a person to do something. | 2 | waits for ADR-424, requests | to be written |
 | G6 | A principle of the author's own. | 2 | waits for David's ruling | to be written |
 | G7 | What a person believes, or is like, can be asked about and changed. | 2 | waits for David's ruling | to be written |

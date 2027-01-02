@@ -127,7 +127,6 @@ function refusedBodyLines(body: CreateDecl): Array<{ what: string; span: Span }>
     ...body.nevers,
     ...body.obligations,
     ...body.codes,
-    ...body.honors,
     ...body.burdens,
   ]);
   return out.sort((a, b) => a.span.line - b.span.line || a.span.column - b.span.column);
@@ -222,7 +221,6 @@ function createdRoom(region: CreateDecl, group: RoomGroupDecl, n: number): Creat
     nevers: [],
     obligations: [],
     codes: [],
-    honors: [],
     burdens: [],
     span: group.span,
   };

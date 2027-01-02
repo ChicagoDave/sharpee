@@ -1,0 +1,91 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Lionel leans on the back of Priya's chair."
+        ]
+      },
+      "command": "touch fan",
+      "id": "gldfan01",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lionel straightens his cuffs."
+        ],
+        "notContains": [
+          "Lionel sighs"
+        ]
+      },
+      "command": "wait",
+      "id": "gldfan02",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lionel leans on the back of Priya's chair."
+        ]
+      },
+      "command": "wait",
+      "id": "gldfan03",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Priya stiffens.",
+          "Lionel sighs at the back of her head."
+        ],
+        "notContains": [
+          "straightens"
+        ]
+      },
+      "command": "touch priya",
+      "id": "gldprya1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "smiles at Lionel"
+        ],
+        "notContains": [
+          "Lionel straightens",
+          "Lionel leans"
+        ]
+      },
+      "command": "touch ribbon",
+      "id": "gldrbbn1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Lionel straightens",
+          "Lionel leans",
+          "Lionel sighs"
+        ]
+      },
+      "command": "wait",
+      "id": "gldfan04",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "takes the ribbon off",
+          "Lionel leans on the back of Priya's chair."
+        ]
+      },
+      "command": "touch ribbon",
+      "id": "gldrbbn2",
+      "type": "turn"
+    }
+  ],
+  "id": "gldlion1",
+  "ordinal": 2,
+  "parent": "gldmain1"
+}

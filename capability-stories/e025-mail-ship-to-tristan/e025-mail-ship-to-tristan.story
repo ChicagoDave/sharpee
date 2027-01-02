@@ -889,7 +889,6 @@ create Agnes Rook aka miss rook, agnes, rook
   pronouns she
   in the Saloon
   mood sad
-  temperament love over honor
   states, reversible: guarded, offended, softened
 
   Fifty or so, in a good coat that has never been to sea.

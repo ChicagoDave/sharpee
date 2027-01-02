@@ -57,18 +57,16 @@ import {
   NeverDecl,
   ObligationLineDecl,
   ScopeRefDecl,
-  DefineHonor,
   ClaimsTagDecl,
   DefineWitnessedTopic,
   DefineMood,
   DefinePersonality,
-  DefineProfile,
   DefinePronouns,
   DefineTrait,
   EmitField,
   EmitValue,
   ExtendAction,
-  GoalStepDecl,
+  GoalStepAct,
   RemoveFromAction,
   MachineTransition,
   MediaStmt,
@@ -116,6 +114,8 @@ import { HELD_LINE_WORDS } from './who-speaks-words.js';
 import { nearest } from './edit-distance.js';
 import { nameInSentence } from './name-in-sentence.js';
 import { irStrength, NEUTRAL, writtenMake } from './feelings.js';
+import { storyActsWithTheseWords, writtenFaceAct } from './face-acts.js';
+import { collectStatements } from './ir-statements.js';
 import { removedFormMessage } from './removed-forms.js';
 import { assignClauseIds, assignRowIds } from './clause-ids.js';
 import { clausesAbove, clausesBeside } from './clauses-beside.js';
@@ -189,7 +189,7 @@ import {
   IRFactDef,
   IRFeelingTarget,
   IRGoalDef,
-  IRGoalStep,
+  IRGoalStepAct,
   IRSayEntry,
   IRPerformSlots,
   IRInfluenceDef,
@@ -203,7 +203,6 @@ import {
   IRPrincipleEntry,
   IRObligationEntry,
   IRScopeRef,
-  IRHonorDecl,
   IRWitnessedTopicDef,
   IRThinksEntry,
   IRTopicRow,
@@ -628,6 +627,7 @@ export function analyze(ast: StoryFile, diagnostics: DiagnosticBag, overrideChec
   // analyzer is given; without this a story with a `rooms` group would have
   // no prose to check.
   if (expansion.ast !== ast) recordProseRuns(expansion.ast, proseRunsOf(ast));
+  storyActsWithTheseWords(expansion.ast);
   return new Analyzer(expansion.ast, diagnostics, expansion.origins, overrideCheck).run();
 }
 
@@ -664,13 +664,11 @@ const UNIQUE_NAMESPACES = [
   'counter',
   'entity',
   'fact',
-  'honor bundle',
   'image layer',
   'machine',
   'mood',
   'personality adjective',
   'phrasebook',
-  'profile',
   'pronoun set',
   'temperament',
   'trait',
@@ -686,6 +684,12 @@ type UniqueNamespace = (typeof UNIQUE_NAMESPACES)[number];
 interface PhaseOrderState {
   ended: { kind: 'mutation' | 'statement'; what: string } | null;
 }
+
+/** The platform's force that no `temperament` line names any more. */
+const HONOR = 'honor';
+
+/** The forces a `temperament` line weighs. */
+const FORCE_WORDS: readonly string[] = CHARACTER_MANIFEST.forces.filter((force) => force !== HONOR);
 
 /** The source keyword a statement was written with, for phase-order messages. */
 /** Leading articles an acting statement's names may carry (ADR-329 D1). */
@@ -826,6 +830,7 @@ function knownTopicsOf(source: object): Set<string> {
 }
 
 function statementWord(stmt: Statement): string {
+  if (stmt.kind === 'lose-face') return writtenFaceAct(stmt.act);
   if (stmt.kind === 'remember' || stmt.kind === 'forget' || stmt.kind === 'set-remembering' || stmt.kind === 'make-feeling') return 'make';
   return stmt.kind === 'media' ? stmt.form : stmt.kind === 'timer-verb' ? stmt.verb : stmt.kind;
 }
@@ -947,16 +952,11 @@ export class Analyzer {
   private codeDecls: DefineCode[] = [];
   /** `define code` bundles resolved to IR entries (ADR-318 D4) — flattened into entities, never on the wire. */
   private codes = new Map<string, { principles: IRPrincipleEntry[]; obligations: IRObligationEntry[] }>();
-  /** `define honor` selective face-act bundles (ADR-318 D7) — inlined into entities, never on the wire. */
-  private honorDefs = new Map<string, string[]>();
   /** `claims` tags awaiting the fact table (ADR-318 D9) — resolveClaims stamps each phrase after buildFacts. */
   private pendingClaims: Array<{ claims: ClaimsTagDecl; phrase: IRPhrase }> = [];
   private witnessedTopicDecls: DefineWitnessedTopic[] = [];
   /** Resolved `define topic … as …` aliases (ADR-318 D12a). */
   private witnessedTopics: IRWitnessedTopicDef[] = [];
-  /** `define profile` declarations (ADR-310 D4) and their completed dimension maps. */
-  private profileDecls: DefineProfile[] = [];
-  private profiles = new Map<string, Record<string, string>>();
   /** Custom vocabulary (ADR-310 D5): `define mood` / `define personality` by word. */
   private customMoods = new Map<string, DefineMood>();
 
@@ -1098,10 +1098,8 @@ export class Analyzer {
     // Built before the IR because it emits diagnostics; createIR spreads the
     // result in only when present.
     { name: 'buildHunger', requires: ['collect'], run: (a) => { a.hungerDef = a.buildHunger(); } },
-    // Fact-value sets and named profiles build before entities: `thinks` and
-    // `cognitive-profile` lines resolve against them.
+    // Fact-value sets build before entities: `thinks` lines resolve against them.
     { name: 'buildFacts', requires: ['collect'], run: (a) => a.buildFacts() },
-    { name: 'buildProfiles', requires: [], run: (a) => a.buildProfiles() },
     // Code bundles resolve once, before entities flatten them; a scope may name an entity.
     { name: 'buildCodes', requires: ['collect'], run: (a) => a.buildCodes() },
     // Claims tags check against the built fact table.
@@ -1121,7 +1119,7 @@ export class Analyzer {
       run: (a) => a.createIR(),
     },
     // Pass 2 over the declarations: entities, and every `define` that emits.
-    { name: 'buildDeclarations', requires: ['createIR', 'buildFacts', 'buildProfiles', 'buildCodes', 'buildTimers'], run: (a) => a.buildDeclarations() },
+    { name: 'buildDeclarations', requires: ['createIR', 'buildFacts', 'buildCodes', 'buildTimers'], run: (a) => a.buildDeclarations() },
     // After every entity: `change the player to <name>` may name a character declared anywhere.
     { name: 'buildStartBlock', requires: ['buildDeclarations'], run: (a) => { a.builtIR().startBlock = a.buildStartBlock(); } },
     // The opening block reads the header's `prologue:` and nothing else.
@@ -1525,14 +1523,12 @@ export class Analyzer {
         case 'define-fact':
         case 'define-temperament':
         case 'define-code':
-        case 'define-honor':
         case 'define-witnessed-topic':
-        case 'define-profile':
         case 'define-mood':
         case 'define-personality':
         case 'define-chapters':
         case 'define-browser-classes':
-          break; // collected in pass 1; built before entities (buildFacts/buildProfiles/custom vocabulary)
+          break; // collected in pass 1; built before entities (buildFacts/custom vocabulary)
         case 'define-topics':
           break; // applied onto owners after all entities are built (applyTopics)
         case 'claims':
@@ -3000,6 +2996,7 @@ export class Analyzer {
             case 'change-player':
             case 'change-mood':
             case 'make-feeling':
+            case 'lose-face':
             case 'move':
             case 'wear':
             case 'take-off':
@@ -3929,30 +3926,6 @@ export class Analyzer {
         // ADR-318 D12a: resolution needs the entity table — buildWitnessedTopics.
         this.witnessedTopicDecls.push(decl);
       }
-      else if (decl.kind === 'define-honor') {
-        // ADR-318 D7: honor bundle names are unique; face-acts resolve
-        // here — the vocabulary is closed, no entity resolution needed.
-        if (this.registerUnique('honor bundle', decl.name, decl.span, 'analysis.duplicate-honor')) {
-          const acts: string[] = [];
-          for (const line of decl.faceActs) {
-            const surface = line.words.map((w) => w.word).join(' ');
-            if (!CHARACTER_MANIFEST.faceActs.includes(surface)) {
-              this.diagnostics.error(
-                'analysis.unknown-face-act',
-                `\`${surface}\` is not a face-act — the vocabulary: ${CHARACTER_MANIFEST.faceActs.join(', ')}${this.suggestText(surface, [...CHARACTER_MANIFEST.faceActs])}.`,
-                line.span,
-              );
-              continue;
-            }
-            if (acts.includes(surface)) {
-              this.diagnostics.error('analysis.face-act-duplicate', `\`${decl.name}\` already lists \`${surface}\`.`, line.span);
-              continue;
-            }
-            acts.push(surface);
-          }
-          this.honorDefs.set(decl.name, acts);
-        }
-      }
       else if (decl.kind === 'define-mood') {
         // ADR-310 D5 (Option 2): a custom mood joins the same compile-time
         // vocabulary checks as platform words. The anchor must be a
@@ -4017,19 +3990,6 @@ export class Analyzer {
           );
         } else if (this.registerUnique('personality adjective', decl.name, decl.span, 'analysis.duplicate-personality-word')) {
           this.customPersonalities.set(decl.name, decl);
-        }
-      }
-      else if (decl.kind === 'define-profile') {
-        // ADR-310 D4/D5: story profiles share a namespace with the eight
-        // platform presets (the pronoun-set-shadows precedent).
-        if (CHARACTER_MANIFEST.profilePresets[decl.name]) {
-          this.diagnostics.error(
-            'analysis.profile-shadows-preset',
-            `\`${decl.name}\` is a platform profile preset — \`define profile\` names a new profile; pick another name.`,
-            decl.span,
-          );
-        } else if (this.registerUnique('profile', decl.name, decl.span, 'analysis.duplicate-profile')) {
-          this.profileDecls.push(decl);
         }
       }
       else if (decl.kind === 'define-trait') {
@@ -4439,6 +4399,7 @@ export class Analyzer {
         case 'change-player':
         case 'change-mood':
         case 'make-feeling':
+        case 'lose-face':
         case 'move':
         case 'wear':
         case 'take-off':
@@ -5626,10 +5587,14 @@ export class Analyzer {
     for (const p of pairs) {
       let ok = true;
       for (const side of [p.first, p.second]) {
-        if (!CHARACTER_MANIFEST.forces.includes(side.word)) {
+        if (side.word === HONOR) {
+          // The platform still has the force; Chord does not write it (ADR-423 change 36).
+          this.diagnostics.error('analysis.removed-honor-force', removedFormMessage('analysis.removed-honor-force'), side.span);
+          ok = false;
+        } else if (!FORCE_WORDS.includes(side.word)) {
           this.diagnostics.error(
             'analysis.unknown-force',
-            `\`${side.word}\` is not a force — ${CHARACTER_MANIFEST.forces.join(', ')}${this.suggestText(side.word, [...CHARACTER_MANIFEST.forces])}.`,
+            `\`${side.word}\` is not a force — ${FORCE_WORDS.join(', ')}${this.suggestText(side.word, [...FORCE_WORDS])}.`,
             side.span,
           );
           ok = false;
@@ -5713,17 +5678,14 @@ export class Analyzer {
     if (n.except) {
       const s = this.resolveScopeRefDecl(n.except.scope);
       if (s === null) return null;
-      except = { kind: n.except.protect ? 'protect' : 'object', scope: s };
+      except = { kind: 'object', scope: s };
     }
     return { category: match.category, ...(scope ? { scope } : {}), ...(except ? { except } : {}), span: n.span };
   }
 
   /** Resolve one obligation line (ADR-318 D4/D5). */
-  private resolveObligationLine(o: ObligationLineDecl): IRObligationEntry | null {
-    if (o.kind === 'answers-honestly') return { kind: 'answers honestly', span: o.span };
-    const scope = o.scope ? this.resolveScopeRefDecl(o.scope) : null;
-    if (scope === null) return null;
-    return { kind: 'protects', scope, span: o.span };
+  private resolveObligationLine(o: ObligationLineDecl): IRObligationEntry {
+    return { kind: 'answers honestly', span: o.span };
   }
 
   /** A parsed scope ref (ADR-310 D9/D10 grammar) — classifier by article, entity otherwise. */
@@ -5772,8 +5734,7 @@ export class Analyzer {
         if (p) principles.push(p);
       }
       for (const o of decl.obligations) {
-        const r = this.resolveObligationLine(o);
-        if (r) obligations.push(r);
+        obligations.push(this.resolveObligationLine(o));
       }
       this.codes.set(decl.name, { principles, obligations });
     }
@@ -5789,6 +5750,8 @@ export class Analyzer {
   private buildWitnessedTopics(): void {
     const surfaces: Array<{ surface: string[]; act: string }> = [
       ...CHARACTER_MANIFEST.faceActs.map((f) => ({ surface: f.split(' '), act: f })),
+      // `define topic Mr Sallow is caught lying as …`, as the line that makes it happen is written.
+      ...CHARACTER_MANIFEST.faceActs.filter((f) => writtenFaceAct(f) !== f).map((f) => ({ surface: writtenFaceAct(f).split(' '), act: f })),
       ...CHARACTER_MANIFEST.actCategories.map((cat) => ({ surface: this.categorySurface(cat).split(' '), act: cat })),
     ];
     const seenAlias = new Set<string>();
@@ -5930,127 +5893,6 @@ export class Analyzer {
   }
 
   /**
-   * ADR-310 D4: complete each `define profile` at compile time — declared
-   * rows overlay `clear-headed`, so a profile is never partial on the wire
-   * and an author never writes five lines to change one.
-   */
-  private buildProfiles(): void {
-    for (const decl of this.profileDecls) {
-      const dims: Record<string, string> = { ...CHARACTER_MANIFEST.profilePresets['clear-headed'] };
-      const seen = new Set<string>();
-      for (const row of decl.rows) {
-        const values = CHARACTER_MANIFEST.cognitiveDimensions[row.dimension];
-        if (!values) {
-          this.diagnostics.error(
-            'analysis.unknown-dimension',
-            `\`${row.dimension}\` is not a cognitive dimension — ${Object.keys(CHARACTER_MANIFEST.cognitiveDimensions).join(', ')}.`,
-            row.span,
-          );
-          continue;
-        }
-        if (seen.has(row.dimension)) {
-          this.diagnostics.error('analysis.profile-row-duplicate', `This profile already sets \`${row.dimension}\`.`, row.span);
-          continue;
-        }
-        seen.add(row.dimension);
-        if (!values.includes(row.value)) {
-          this.diagnostics.error(
-            'analysis.unknown-dimension-value',
-            `\`${row.value}\` is not a \`${row.dimension}\` value — ${values.join(', ')}.`,
-            row.span,
-          );
-          continue;
-        }
-        dims[row.dimension] = row.value;
-      }
-      this.profiles.set(decl.name, dims);
-    }
-  }
-
-  /**
-   * ADR-310 D4: route a `cognitive-profile <name> [with <dimension>
-   * <value> and …]` composition into character data. The named base (a
-   * story profile or a platform preset) is completed with the overrides at
-   * compile time. Returns the completed dimension map, or null when the
-   * line was consumed by a diagnostic instead.
-   */
-  private routeProfileComposition(
-    comp: CompositionItem,
-    isPerson: boolean,
-    entityName: string,
-    isDuplicate: boolean,
-  ): Record<string, string> | null {
-    if (!isPerson) {
-      this.diagnostics.error(
-        'analysis.character-line-person-only',
-        `\`cognitive-profile\` composes only on a person — \`${entityName}\` is not a person.`,
-        comp.span,
-      );
-      return null;
-    }
-    if (isDuplicate) {
-      this.diagnostics.error('analysis.profile-duplicate', 'This block already has a `cognitive-profile` line.', comp.span);
-      return null;
-    }
-    if (comp.condition) {
-      this.diagnostics.error(
-        'analysis.profile-conditional',
-        '`cognitive-profile while …` is not supported — fluctuation is the runtime\'s (the `lucidity` dimension), not a condition.',
-        comp.span,
-      );
-      return null;
-    }
-    const name = comp.words[1]?.toLowerCase();
-    const known = [...Object.keys(CHARACTER_MANIFEST.profilePresets), ...this.profiles.keys()];
-    if (name === undefined || comp.words.length > 2) {
-      this.diagnostics.error(
-        'analysis.profile-missing-name',
-        `Expected one profile name after \`cognitive-profile\` — a preset (${Object.keys(CHARACTER_MANIFEST.profilePresets).join(', ')}) or a \`define profile\` name.`,
-        comp.span,
-      );
-      return null;
-    }
-    const base = this.profiles.get(name) ?? CHARACTER_MANIFEST.profilePresets[name];
-    if (!base) {
-      this.diagnostics.error(
-        'analysis.unknown-profile',
-        `\`${name}\` is not a profile — the presets: ${Object.keys(CHARACTER_MANIFEST.profilePresets).join(', ')}, plus any \`define profile\` name${this.suggestText(name, known)}.`,
-        comp.span,
-      );
-      return null;
-    }
-    const dims: Record<string, string> = { ...base };
-    const seen = new Set<string>();
-    for (const cfg of comp.config) {
-      const dimension = cfg.key.join(' ').toLowerCase();
-      const values = CHARACTER_MANIFEST.cognitiveDimensions[dimension];
-      if (!values) {
-        this.diagnostics.error(
-          'analysis.unknown-dimension',
-          `\`${dimension || cfg.value}\` is not a cognitive dimension — ${Object.keys(CHARACTER_MANIFEST.cognitiveDimensions).join(', ')}.`,
-          cfg.span,
-        );
-        continue;
-      }
-      if (seen.has(dimension)) {
-        this.diagnostics.error('analysis.profile-row-duplicate', `This line already sets \`${dimension}\`.`, cfg.span);
-        continue;
-      }
-      seen.add(dimension);
-      if (cfg.valueKind !== 'word' || !values.includes(cfg.value.toLowerCase())) {
-        this.diagnostics.error(
-          'analysis.unknown-dimension-value',
-          `\`${cfg.value}\` is not a \`${dimension}\` value — ${values.join(', ')}.`,
-          cfg.span,
-        );
-        continue;
-      }
-      dims[dimension] = cfg.value.toLowerCase();
-    }
-    return dims;
-  }
-
-  /**
    * Canonicalize a fact value or `thinks` value (ADR-310 D14): the resolved
    * entity ID when the name matches an entity; a bare unmatched single word
    * stays the literal word; an article-led or multi-word miss reports the
@@ -6159,7 +6001,6 @@ export class Analyzer {
         factById: this.factById,
         temperamentDefs: this.temperamentDefs,
         codes: this.codes,
-        honorDefs: this.honorDefs,
         groupOrigins: this.groupOrigins,
         singularPluralFacts: {
           formRules: STDLIB_MANIFEST.locales[DEFAULT_LOCALE].formRules,
@@ -6176,8 +6017,6 @@ export class Analyzer {
         checkSayList: (entries, speaker) => this.checkSayList(entries, speaker),
         suggestText: (input, candidates) => this.suggestText(input, candidates),
         requirePhrase: (key, nameSpan, thing) => this.requirePhrase(key, nameSpan, { thing }),
-        routeProfileComposition: (comp, isPerson, entityName, isDuplicate) =>
-          this.routeProfileComposition(comp, isPerson, entityName, isDuplicate),
         routeCharacterComposition: (comp, isPerson, entityName, out) => this.routeCharacterComposition(comp, isPerson, entityName, out),
         isMoodWord: (word) => this.isMoodWord(word),
         moodVocabulary: () => this.moodVocabulary(),
@@ -6185,6 +6024,7 @@ export class Analyzer {
         classifyKnowledgeSlots: (slots, construct) => this.classifyKnowledgeSlots(slots, construct),
         canonicalFactValue: (v) => this.canonicalFactValue(v),
         lowerPerformStep: (step) => this.lowerPerformStep(step),
+        resolveGoalStatement: (stmt, scope, key) => this.resolveStatement(stmt, scope, key),
         resolveForcePairs: (pairs, owner) => this.resolveForcePairs(pairs, owner),
         categorySurface: (category) => this.categorySurface(category),
         resolveNeverLine: (n) => this.resolveNeverLine(n),
@@ -6715,6 +6555,7 @@ export class Analyzer {
         // the partition it falls on.
         case 'phrase':
         case 'emit':
+        case 'lose-face':
         case 'media':
         case 'win':
         case 'lose':
@@ -6819,6 +6660,14 @@ export class Analyzer {
         'analysis.start-block-no-role',
         'This `before the game starts` block never assigns the player role — add `change the player to <character>`.',
         decl.span,
+      );
+    }
+    // Anywhere in the block, an `each` and a `select` included.
+    for (const stmt of collectStatements(body, 'lose-face')) {
+      this.diagnostics.error(
+        'analysis.start-block-face',
+        `Nobody sees \`${writtenFaceAct(stmt.act)}\` before the game starts, so nobody would know of it. To have somebody know of it when the story begins, name it with \`define topic\` and give them a \`knows\` line.`,
+        stmt.span,
       );
     }
     return { body, span: decl.span };
@@ -7319,6 +7168,19 @@ export class Analyzer {
       }
       case 'make-feeling':
         return this.resolveMakeFeeling(stmt, scope);
+      case 'lose-face': {
+        // ADR-423 change 34.
+        const person = this.resolveEntityValue(stmt.person, scope);
+        const sym = person.kind === 'entity' ? this.byId.get(person.id) : undefined;
+        if (person.kind === 'story' || (sym && !isActorSymbol(sym))) {
+          this.diagnostics.error(
+            'analysis.face-not-person',
+            `\`${writtenName(stmt.person)}\` is not a person. Only a person ${writtenFaceAct(stmt.act)}.`,
+            stmt.person.span,
+          );
+        }
+        return { kind: 'lose-face', person, act: stmt.act, stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope), span: stmt.span };
+      }
       case 'remove': {
         // Z6 (ADR-213 Q3): entity references resolve as `move`'s do; the
         // player is never removable (`analysis.remove-player` — the platform
@@ -7854,7 +7716,7 @@ export class Analyzer {
    *
    * @returns the lowered step, or null after a reported diagnostic
    */
-  private lowerPerformStep(step: Extract<GoalStepDecl, { kind: 'perform' }>): IRGoalStep | null {
+  private lowerPerformStep(step: Extract<GoalStepAct, { kind: 'perform' }>): IRGoalStepAct | null {
     const words = step.words;
     const line = words.map((w) => w.text).join(' ');
     const match = this.matchActShape(words.map((w) => w.text));

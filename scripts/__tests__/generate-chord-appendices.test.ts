@@ -108,10 +108,16 @@ describe('generate, on the shipped sources', () => {
     expect(lines).toContain('( "can" [ "not" ] | "cannot" ) ( "see" | "reach" | "hear" ) name');
     expect(lines).not.toContain('media-statement');
 
-    // E: every word of every character list is printed.
+    // E: every word of every character list is printed, but for the two the
+    // platform has and no Chord line writes (ADR-423 change 36).
+    const unwritten = ['forces: honor', 'obligationWords: protects'];
     for (const [list, words] of Object.entries(registry.CHARACTER_MANIFEST)) {
       if (!Array.isArray(words)) continue;
-      for (const word of words) expect(written('E'), `${list}: ${word}`).toContain(`\`${word}\``);
+      for (const word of words) {
+        const entry = expect(written('E'), `${list}: ${word}`);
+        if (unwritten.includes(`${list}: ${word}`)) entry.not.toContain(`\`${word}\``);
+        else entry.toContain(`\`${word}\``);
+      }
     }
 
     const formHeadings = [...written('G').matchAll(/^## `([a-z.-]+)` \{\.unnumbered \.unlisted\}$/gm)].map((m) => m[1]);

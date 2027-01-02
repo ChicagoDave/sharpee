@@ -32,11 +32,11 @@ story
 ## - "The family secret eats at her" (Viola) -> `burdened by half-sister`.
 ## - "Cold, calculating, professional" (John) -> named temperament
 ##   `professional` (duty over fear and desire).
-## - "Fiercely protective" (Catherine) -> inline `duty over fear`;
-##   protects Chelsea (maternal + the locket suspicion).
+## - "Fiercely protective" (Catherine) -> inline `duty over fear`. That she
+##   protects Chelsea has no line of its own.
 ## - "Loud, brash, dominates every room / underneath the bluster,
-##   genuinely terrified" (Jack) -> `honor before anyone` + inline
-##   `honor over fear` (D7's brazen-it-out shape).
+##   genuinely terrified" (Jack) -> no line of its own: Chord does not
+##   weigh honor.
 ## - "Practiced liar... charm and wit as armor" (Viola) -> inline
 ##   `desire over fear`.
 ## - "Omits information out of fear, not malice" + honest (Chelsea) ->
@@ -48,7 +48,7 @@ story
 ## Translation rules (Phase 3):
 ## - `witnessed: true` knowledge -> `witnessed`; non-witnessed -> `told`
 ##   (suspicions from the retired believes() map -> `inferred, suspects`).
-## - `cognitiveProfile('stable')` -> `clear-headed` (ADR-310 D5 rename).
+## - `cognitiveProfile('stable')` -> no line: it is how everybody is.
 ## - loyalTo -> devoted to; distrusts -> wary of.
 ## - Non-platform personality/mood words become `define` custom vocabulary
 ##   (Option 2, David 2026-08-15) rather than being silently re-mapped.
@@ -252,7 +252,6 @@ create Ross Bielack aka ross, ballplayer
   knows stephanie-lover, witnessed, certain
   knows jack-shady, inferred, suspects
   thinks the debts is owed, certain, witnessed
-  cognitive-profile clear-headed
   spreads stephanie-death to anyone
 
   influence intimidation, active, proximity
@@ -297,7 +296,6 @@ create Viola Wainright aka viola, actress
   knows catherine-knows-secret, inferred, suspects
   thinks the killer is Viola Wainright, certain, witnessed
   thinks the whereabouts is ballroom, certain, witnessed
-  cognitive-profile clear-headed
   spreads stephanie-death and hotel-gossip to trusted
   temperament desire over fear
   burdened by half-sister
@@ -346,7 +344,6 @@ create John Barber aka john, enforcer
   knows stephanie-death, told, certain
   knows business-arrangement, witnessed, certain, confided
   knows enforcement-work, witnessed, certain
-  cognitive-profile clear-headed
   spreads nothing
   never betrays a confidence
   temperament professional
@@ -396,10 +393,8 @@ create Catherine Shelby aka catherine, hostess
   knows jack-debts, told, suspects
   knows chelsea-locket, witnessed, suspects
   knows john-business, told, suspects
-  cognitive-profile clear-headed
   spreads stephanie-death and ross-at-bar and jack-debts and chelsea-locket and john-business to anyone
   never betrays a confidence
-  protects Chelsea Sumner
   temperament duty over fear
 
   A handsome woman in her fifties with sharp eyes behind wire-rimmed spectacles. She moves through the restaurant like she owns it.
@@ -441,10 +436,7 @@ create Jack Margolin aka jack, mogul
   knows property-debt, witnessed, certain
   knows hotel-deed, witnessed, certain
   thinks the solvency is ruined, certain, witnessed
-  cognitive-profile clear-headed
   spreads stephanie-death to anyone
-  honor before anyone
-  temperament honor over fear
 
   influence bullying, active, targeted
     makes mood nervous
@@ -481,7 +473,6 @@ create Chelsea Sumner aka chelsea, cigarette girl
   knows locket-photo, witnessed, certain
   knows possible-daughter, told, suspects
   knows catherine-knows-truth, inferred, suspects
-  cognitive-profile clear-headed
   spreads stephanie-death to trusted
   never lies
 

@@ -850,7 +850,6 @@ create Hobart aka officer, officer hobart
   mood suspicious
   temperament duty over fear
   never breaks a promise
-  protects Lund
   states, reversible: wary, mollified, satisfied
   interrupts Amber:
     phrase hobart-cuts-in
@@ -903,7 +902,6 @@ create Slate
   pronouns they
   in the Banquet Hall
   mood calm
-  honor before anyone
   states, reversible: composed, stiff, offended
 
   Slate is taller than Amber, grey as rain, and sits as if sitting were a treaty. Courses are to be served here.

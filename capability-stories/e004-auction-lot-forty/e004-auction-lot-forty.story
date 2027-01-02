@@ -969,7 +969,6 @@ define topics for Major Tuffnell
 
 create Fenella Voss aka fenella, dealer
   a person, cunning, very vain, hears-your-answer
-  temperament desire over honor
   pronouns she
   mood content
   in the Furniture Room
@@ -1001,7 +1000,6 @@ define topics for Mr Pym
 
 create Dora Kemp aka dora
   a person, honest, remorseful
-  temperament fear over honor
   pronouns she
   mood nervous
   in the Valuation Room

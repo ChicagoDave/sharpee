@@ -135,6 +135,7 @@ export function applyCharacterBlocks(story: BuildContext, world: WorldModel): vo
       })));
     }
     registry.setOracle(storyOracle(story));
+    registry.setStatementRunner((statement, npcId, world) => story.runtime.runGoalStatement(statement, npcId, world));
     // GH #353: the same-tick half of `arrivalNarratedTopics` — the tick
     // hands a newly landed fact back, and the owner's gated every-turn
     // clause runs on that tick rather than on the scheduler's next pass.

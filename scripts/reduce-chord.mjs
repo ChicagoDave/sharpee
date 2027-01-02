@@ -772,6 +772,51 @@ export function rewriteFeelings(text) {
   return { text: out.join('\n'), changed, left };
 }
 
+// ---- three unfinished features (change 36)
+
+const UNFINISHED_BLOCK = /^define (?:profile|honor) [\w-]+\s*$/;
+const UNFINISHED_LINE = /^\s+(?:cognitive-profile\b|protects\s|honor\s(?:[\w-]+\s)?before\b)/;
+const EXCEPT_TO_PROTECT = /^(\s+never .*?), except to protect .*$/;
+const TEMPERAMENT = /^(\s+temperament )(.*)$/;
+const FORCES = '(?:fear|desire|duty|honor|love)';
+
+/**
+ * Take out `define profile`, `cognitive-profile`, `protects`, `except to
+ * protect`, `honor before`, `define honor`, and each pair of a `temperament`
+ * that weighs honor. A temperament that weighed nothing else goes. One that
+ * names a `define temperament` keeps its name.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteUnfinished(text) {
+  const left = [];
+  let changed = 0;
+  let inBlock = false;
+  const out = [];
+  text.split('\n').forEach((line, at) => {
+    if (/^\S/.test(line)) inBlock = UNFINISHED_BLOCK.test(line);
+    if (inBlock || UNFINISHED_LINE.test(line)) {
+      changed++;
+      return;
+    }
+    let now = line.replace(EXCEPT_TO_PROTECT, '$1');
+    const temperament = now.match(TEMPERAMENT);
+    if (temperament && /\bhonor over\b|\bover honor\b/.test(now)) {
+      const [, head, rest] = temperament;
+      const [, name, pairs, whilst] = rest.match(new RegExp(`^(?:([\\w-]+) with )?(${FORCES} over ${FORCES}(?: and ${FORCES} over ${FORCES})*)( while [\\w-]+)?\\s*$`)) ?? [];
+      const kept = pairs?.split(' and ').filter((pair) => !/\bhonor\b/.test(pair));
+      if (!kept) left.push({ line: at + 1, text: line.trim() });
+      else {
+        changed++;
+        if (!kept.length && !name) return;
+        now = `${head}${name ? `${name}${kept.length ? ' with ' : ''}` : ''}${kept.join(' and ')}${whilst ?? ''}`;
+      }
+    } else if (now !== line) changed++;
+    out.push(now);
+  });
+  return { text: out.join('\n'), changed, left };
+}
+
 // ---- a clause on asking or telling with nothing after it (change 29)
 
 const BARE_ASKING = /^(\s*)on (?:the player|anyone) (?:asking|telling)(?:(?: or|,) (?:asking|telling))?\s*$/;
@@ -925,6 +970,10 @@ export const REWRITES = {
     chord: rewriteBareAsking,
     guide: (text) => rewriteFences(text, rewriteBareAsking),
     inline: rewriteBareAsking,
+  },
+  unfinished: {
+    chord: rewriteUnfinished,
+    guide: (text) => rewriteFences(text, rewriteUnfinished),
   },
 };
 

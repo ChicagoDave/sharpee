@@ -992,7 +992,6 @@ create Captain Ruiz aka captain
   mood confused
   temperament duty over fear
   never abandons
-  protects Nessa
   remembers for 12 turns
 
   He is propped on two pillows, with a dressing over one eye. The other eye

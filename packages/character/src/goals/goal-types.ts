@@ -8,8 +8,9 @@
  * Owner context: @sharpee/character / goals
  */
 
+import type { AuthoredCondition } from '../authored-condition.js';
 import type { GoalRuntimeState, LineAddressee } from '@sharpee/world-model';
-import type { IRCondition } from '@sharpee/chord';
+import type { IRCondition, IRStatement } from '@sharpee/chord';
 
 // ---------------------------------------------------------------------------
 // Priority
@@ -49,6 +50,11 @@ export type PursuitMode = 'sequential' | 'opportunistic' | 'prepared';
 interface StepBase {
   /** Message ID when player witnesses this step. */
   witnessed?: string;
+  /**
+   * Asked once, when the goal reaches the step (ADR-423 change 32). When it
+   * does not hold the step is passed over and takes no turn.
+   */
+  when?: AuthoredCondition;
 }
 
 /** Move toward a location or entity. */
@@ -147,6 +153,17 @@ export interface PerformStep extends StepBase {
   slots: PerformSlots;
 }
 
+/**
+ * Do one thing the story's own statements do (ADR-423 changes 32 and 34):
+ * change a state, a mood or a feeling, put somebody in a room, or lose face.
+ * The story runs it, through the registry's statement runner. Only a `move`
+ * takes the person's turn.
+ */
+export interface StatementStep extends StepBase {
+  type: 'statement';
+  statement: IRStatement;
+}
+
 /** Union of all goal step types. */
 export type GoalStep =
   | SeekStep
@@ -157,7 +174,13 @@ export type GoalStep =
   | SayStep
   | GiveStep
   | DropStep
-  | PerformStep;
+  | PerformStep
+  | StatementStep;
+
+/** Whether a step is done at once, with the goal going straight on to the next. */
+export function takesNoTurn(step: GoalStep): step is StatementStep {
+  return step.type === 'statement' && step.statement.kind !== 'move';
+}
 
 // ---------------------------------------------------------------------------
 // Goal definition
@@ -178,6 +201,20 @@ export interface GoalDef {
    * the Phase 5 loader wiring.
    */
   activeWhenCompiled?: IRCondition;
+
+  /**
+   * How often the goal runs (ADR-423 change 32). `repeating` starts another
+   * round whenever its activation condition holds; `once` never starts again
+   * after it has finished. Absent: once each time the condition becomes true.
+   */
+  repeat?: 'repeating' | 'once';
+
+  /**
+   * The goal lasts only while this holds (ADR-423 change 32). It stops
+   * partway when it does not, and starts from its first step when it does
+   * again.
+   */
+  while?: AuthoredCondition;
 
   /**
    * This goal is a conscience outlet (ADR-318 D8; seam-2 ruling
@@ -263,7 +300,8 @@ export type StepMutation =
   | { kind: 'take'; itemId: string }
   | { kind: 'give'; itemId: string; toId: string }
   | { kind: 'drop'; itemId: string }
-  | { kind: 'perform'; actionId: string; slots: PerformSlots };
+  | { kind: 'perform'; actionId: string; slots: PerformSlots }
+  | { kind: 'statement'; statement: IRStatement };
 
 /** Result of evaluating a single goal step. */
 export type StepResult =

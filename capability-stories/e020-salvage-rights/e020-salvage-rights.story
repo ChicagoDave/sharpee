@@ -1022,7 +1022,6 @@ create Captain Thorne aka thorne, captain
   a person, vain, stubborn, cunning, unmoved-by-salutes
   pronouns she
   in the Aft Hold
-  temperament honor over desire
   mood calm
   states: confident, yielding, bereft
 
@@ -1087,7 +1086,6 @@ create Kesh aka engineer
   a person, listener, honest, stubborn, hireable
   pronouns she
   in the Engine Control
-  temperament honor over desire
   never steals
   never lies
   mood sad

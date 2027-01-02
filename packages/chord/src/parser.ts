@@ -22,6 +22,7 @@
 import { SCOPE_REQUIREMENT_PREDICATES } from './catalog.js';
 import { MOVEMENT_TYPES, passageKeyOfForm } from './ir.js';
 import { CHARACTER_MANIFEST } from './character-manifest.js';
+import { writtenFaceAct } from './face-acts.js';
 import { STDLIB_MANIFEST } from './stdlib-manifest.js';
 import { expandCommands, lowerParts } from './patterns.js';
 import {
@@ -37,6 +38,8 @@ import {
   ChangePlayerStmt,
   ChangeMoodStmt,
   MakeFeelingStmt,
+  LoseFaceStmt,
+  GoalStepAct,
   ClaimDecl,
   ClaimNeedsLine,
   ClaimPredicateNode,
@@ -125,7 +128,6 @@ import {
   DefineFact,
   DefineTemperament,
   DefineCode,
-  DefineHonor,
   DefineWitnessedTopic,
   ClaimsTagDecl,
   TemperamentDecl,
@@ -134,13 +136,10 @@ import {
   ObligationLineDecl,
   ExceptClauseDecl,
   ScopeRefDecl,
-  HonorLineDecl,
   DefineMood,
   DefinePersonality,
-  DefineProfile,
   FeelingDecl,
   GoalDecl,
-  GoalStepDecl,
   InfluenceDecl,
   KnowsDecl,
   ResistsDecl,
@@ -663,7 +662,6 @@ function newCreateDecl(name: NameRef, span: Span): CreateDecl {
     nevers: [],
     obligations: [],
     codes: [],
-    honors: [],
     burdens: [],
     span,
   };
@@ -3014,11 +3012,10 @@ class Parser {
         const n = this.parseNeverTail(cur, line);
         if (n) decl.nevers.push(n);
       } else if (word === 'protects') {
-        // ADR-318 D4/D5: a scoped obligation — compiles to a standing goal.
         this.pos++;
         cur.matchWord('protects');
-        const o = this.parseProtectsTail(cur, line);
-        if (o) decl.obligations.push(o);
+        const protectedPerson = restText(cur);
+        this.diagnostics.error('parse.removed-protects', removedFormMessage('parse.removed-protects', protectedPerson || '<person>', nameText(decl.name)), lineSpan(line));
       } else if (word === 'answers') {
         // ADR-318 D4: `answers honestly` — the obligation dual of `lie`.
         this.pos++;
@@ -3026,14 +3023,11 @@ class Parser {
         if (!cur.matchWord('honestly') || !cur.atEnd()) {
           this.diagnostics.error('parse.answers-honestly', 'Expected `answers honestly` — the one `answers` obligation.', cur.restSpan());
         } else {
-          decl.obligations.push({ kind: 'answers-honestly', scope: null, span: lineSpan(line) });
+          decl.obligations.push({ kind: 'answers-honestly', span: lineSpan(line) });
         }
       } else if (word === 'honor') {
-        // ADR-318 D7: `honor [<name>] before <scope>[, except <entities>]`.
         this.pos++;
-        cur.matchWord('honor');
-        const h = this.parseHonorTail(cur, line);
-        if (h) decl.honors.push(h);
+        this.diagnostics.error('parse.removed-honor', removedFormMessage('parse.removed-honor', nameText(decl.name)), lineSpan(line));
       } else if (word === 'burdened') {
         // ADR-318 D8: `burdened by <topic>` — pre-story guilt is initial
         // state; the held-topic check is the analyzer's.
@@ -4218,18 +4212,33 @@ class Parser {
       const p = c.next();
       if (p && p.kind === 'word') priority = { word: p.text.toLowerCase(), span: p.span };
     }
-    if (!priority || !c.atEnd()) {
+    if (!priority) {
       this.diagnostics.error(
         'parse.goal-priority',
         'Expected `, <priority>` on the goal header (critical, high, medium, low).',
         lineSpan(headLine),
       );
-      priority = null;
+    }
+    // ADR-423 change 32: `, repeating` or `, once`, then `while <condition>`.
+    let repeat: GoalDecl['repeat'] = null;
+    if (priority && c.peek()?.kind === 'comma' && (c.isWord('repeating', 1) || c.isWord('once', 1))) {
+      c.next();
+      repeat = c.next()!.text as 'repeating' | 'once';
+    }
+    const whileCondition = priority && c.matchWord('while') ? this.parseCondition(c, headLine) : null;
+    if (priority && !c.atEnd()) {
+      this.diagnostics.error(
+        'parse.goal-header',
+        `Expected \`goal ${nameTok.text}, ${priority.word}\`, then \`, repeating\` or \`, once\` if it is one of those, then \`while <condition>\` if it lasts only while that is true. This is none of them: \`${restText(c)}\`.`,
+        c.restSpan(),
+      );
     }
     const decl: GoalDecl = {
       kind: 'goal',
       name: nameTok.text.toLowerCase(),
       priority,
+      repeat,
+      whileCondition,
       activeWhen: null,
       steps: [],
       span: lineSpan(headLine),
@@ -4257,6 +4266,13 @@ class Parser {
     const stepError = (message: string): void => {
       this.diagnostics.error('parse.goal-step', message, lineSpan(line));
     };
+    const isWhen = (t: Token): boolean => t.kind === 'word' && t.text === 'when';
+    /** Add a step with the `when` after it (ADR-423 change 32), which ends the line. */
+    const addStep = (step: GoalStepAct): void => {
+      const when = this.parseStatementWhen(lc, line);
+      if (lc.atEnd()) decl.steps.push({ ...step, when });
+      else stepError(`Unexpected words after the goal step: \`${restText(lc)}\`.`);
+    };
     if (word === 'active' && lc.isWord('when', 1)) {
       lc.next();
       lc.next();
@@ -4269,42 +4285,48 @@ class Parser {
     }
     if (word === 'seek') {
       lc.next();
-      const target = this.parseNameRef(lc, (t) => t.kind === 'word' && t.text === 'in');
+      const target = this.parseNameRef(lc, (t) => t.kind === 'word' && (t.text === 'in' || t.text === 'when'));
       if (target.words.length === 0) return stepError('Expected a target after `seek` (e.g. `seek the knife in the Kitchen`).');
       let inRef: NameRef | null = null;
       if (lc.matchWord('in')) {
-        inRef = this.parseNameRef(lc, () => false);
+        inRef = this.parseNameRef(lc, isWhen);
         if (inRef.words.length === 0) return stepError('Expected a place after `in`.');
       }
-      decl.steps.push({ kind: 'seek', target, in: inRef, span: lineSpan(line) });
+      addStep({ kind: 'seek', target, in: inRef, span: lineSpan(line) });
       return;
     }
     if (word === 'acquire') {
       lc.next();
-      const target = this.parseNameRef(lc, () => false);
+      const target = this.parseNameRef(lc, isWhen);
       if (target.words.length === 0) return stepError('Expected a target after `acquire`.');
-      decl.steps.push({ kind: 'acquire', target, span: lineSpan(line) });
+      addStep({ kind: 'acquire', target, span: lineSpan(line) });
       return;
     }
     if (word === 'wait' && lc.isWord('for', 1)) {
       lc.next();
       lc.next();
-      decl.steps.push({ kind: 'wait-for', condition: this.parseCondition(lc, line), span: lineSpan(line) });
+      // A condition has no `when` in it, so the first one is the step's.
+      const whenAt = line.tokens.findIndex((t, i) => i > 1 && isWhen(t));
+      const awaited = new Cursor(whenAt === -1 ? line.tokens : line.tokens.slice(0, whenAt), line);
+      awaited.i = lc.i;
+      const condition = this.parseCondition(awaited, line);
+      lc.i = awaited.i;
+      addStep({ kind: 'wait-for', condition, span: lineSpan(line) });
       return;
     }
     if (word === 'move' && lc.isWord('to', 1)) {
       lc.next();
       lc.next();
-      const target = this.parseNameRef(lc, () => false);
+      const target = this.parseNameRef(lc, isWhen);
       if (target.words.length === 0) return stepError('Expected a place after `move to`.');
-      decl.steps.push({ kind: 'move-to', target, span: lineSpan(line) });
+      addStep({ kind: 'move-to', target, span: lineSpan(line) });
       return;
     }
     if (word === 'act') {
       lc.next();
       const key = lc.next();
-      if (!key || key.kind !== 'word' || !lc.atEnd()) return stepError('Expected one phrase key after `act` (e.g. `act mustard-attacks-player`).');
-      decl.steps.push({ kind: 'act', phraseKey: key.text, nameSpan: key.span, span: lineSpan(line) });
+      if (!key || key.kind !== 'word') return stepError('Expected one phrase key after `act` (e.g. `act mustard-attacks-player`).');
+      addStep({ kind: 'act', phraseKey: key.text, nameSpan: key.span, span: lineSpan(line) });
       return;
     }
     if (word === 'say') {
@@ -4318,55 +4340,98 @@ class Parser {
       if (!key || key.kind !== 'word') return stepError('Expected a phrase key after `say`.');
       let target: NameRef | null = null;
       if (lc.matchWord('to')) {
-        target = this.parseNameRef(lc, (t) => t.kind === 'word' && t.text === 'when');
+        target = this.parseNameRef(lc, isWhen);
         if (target.words.length === 0) return stepError('Expected an entity after `to`.');
       }
-      if (lc.isWord('when')) {
-        this.diagnostics.error(
-          'parse.say-when',
-          `A \`say\` step on one line takes no \`when\`. Write a list: \`say${target ? ` to ${nameText(target)}` : ''}:\`, and under it \`phrase ${key.text} ${restText(lc)}\`.`,
-          lc.restSpan(),
-        );
-        return;
-      }
-      if (!lc.atEnd()) {
+      if (!lc.atEnd() && !lc.isWord('when')) {
         this.skipIndentedUnder(line);
         return stepError(`Unexpected trailing text in the \`say\` step: \`${lc.peek()!.text}\`.`);
       }
       const span = lineSpan(line);
-      decl.steps.push({ kind: 'say', target, entries: [{ kind: 'phrase', phraseKey: key.text, nameSpan: key.span, condition: null, span }], span });
+      addStep({ kind: 'say', target, entries: [{ kind: 'phrase', phraseKey: key.text, nameSpan: key.span, condition: null, span }], span });
       return;
     }
     if (word === 'give') {
       lc.next();
-      const item = this.parseNameRef(lc, (t) => t.kind === 'word' && t.text === 'to');
+      const item = this.parseNameRef(lc, (t) => t.kind === 'word' && (t.text === 'to' || t.text === 'when'));
       if (item.words.length === 0 || !lc.matchWord('to')) return stepError('Expected `give <item> to <entity>`.');
-      const target = this.parseNameRef(lc, () => false);
+      const target = this.parseNameRef(lc, isWhen);
       if (target.words.length === 0) return stepError('Expected an entity after `to`.');
-      decl.steps.push({ kind: 'give', item, target, span: lineSpan(line) });
+      addStep({ kind: 'give', item, target, span: lineSpan(line) });
       return;
     }
     if (word === 'drop') {
       lc.next();
-      const item = this.parseNameRef(lc, (t) => t.kind === 'word' && t.text === 'in');
+      const item = this.parseNameRef(lc, (t) => t.kind === 'word' && (t.text === 'in' || t.text === 'when'));
       if (item.words.length === 0) return stepError('Expected an item after `drop`.');
       let inRef: NameRef | null = null;
       if (lc.matchWord('in')) {
-        inRef = this.parseNameRef(lc, () => false);
+        inRef = this.parseNameRef(lc, isWhen);
         if (inRef.words.length === 0) return stepError('Expected a place after `in`.');
       }
-      decl.steps.push({ kind: 'drop', item, in: inRef, span: lineSpan(line) });
+      addStep({ kind: 'drop', item, in: inRef, span: lineSpan(line) });
+      return;
+    }
+    if (this.isStatementStep(line)) {
+      this.pos--; // the statement parser takes the line itself
+      const statement = this.parseStatement(line, 'goal');
+      if (!statement) return; // reported
+      switch (statement.kind) {
+        case 'change':
+        case 'change-player':
+        case 'change-mood':
+        case 'make-feeling':
+        case 'lose-face':
+          break;
+        case 'move':
+          if (statement.place.kind !== 'here' && statement.place.kind !== 'offstage') break;
+          return stepError('In a goal, `move` takes `to <place>`: `move <person> to <place>`.');
+        default:
+          return stepError(`\`${line.raw.trim()}\` is not a step of a goal.`);
+      }
+      // The goal asks the `when`, as it does for every step.
+      const { stmtWhen } = statement;
+      statement.stmtWhen = null;
+      decl.steps.push({ kind: 'statement', statement, when: stmtWhen, span: lineSpan(line) });
       return;
     }
     const perform = this.tryParsePerformStep(line);
-    if (perform === 'errored') return;
     if (perform) {
-      decl.steps.push(perform);
+      lc.i = perform.words.length;
+      addStep(perform);
       return;
     }
     stepError(
-      `Unrecognized goal line: \`${line.raw.trim()}\` — expected \`active when\`, seek, acquire, wait for, move to, act, say, give, drop, or an action's own words (\`open the door\`, \`go east\`).`,
+      `Unrecognized goal line: \`${line.raw.trim()}\` — expected \`active when\`, seek, acquire, wait for, move to, move <person> to, act, say, give, drop, change, make <person> with a feeling, a line such as \`Ansgar admits fault\`, or an action's own words (\`open the door\`, \`go east\`).`,
     );
+  }
+
+  /**
+   * Whether a goal's line is one a clause could hold (ADR-423 changes 32 and
+   * 34): `change … to …`, `make` with a feeling, `move <something> to …`, or
+   * an act of losing face. The same first words may open an action of the
+   * person's own, such as `move the lever`.
+   */
+  private isStatementStep(line: Line): boolean {
+    const words = line.tokens.map((t) => (t.kind === 'word' ? t.text : ''));
+    const to = words.indexOf('to');
+    switch (words[0]) {
+      case 'change':
+        return to > 1;
+      case 'move': {
+        const last = words.indexOf('when') === -1 ? words.length - 1 : words.indexOf('when') - 1;
+        return to > 1 || (last > 1 && ['here', 'offstage'].includes(words[last]));
+      }
+      case 'make': {
+        const c = new Cursor(line.tokens, line);
+        // What else `make` does in a clause is read too, so that it is refused by name.
+        const does = ['know', 'wear', 'remember', 'forget', 'remembering'];
+        for (c.i = 1; !c.atEnd() && !c.isWord('when'); c.i++) if (makesFeeling(c) || does.some((verb) => c.isWord(verb))) return true;
+        return false;
+      }
+      default:
+        return this.faceActOf(line) !== null;
+    }
   }
 
   /**
@@ -4420,7 +4485,7 @@ class Parser {
         lineSpan(line),
       );
     }
-    if (entries.length > 0) decl.steps.push({ kind: 'say', target, entries, span });
+    if (entries.length > 0) decl.steps.push({ kind: 'say', target, entries, when: null, span });
   }
 
   /** One line of a `say` list, or null when it is not one (reported). */
@@ -4565,15 +4630,14 @@ class Parser {
    * step when its first word lemma-matches a verb that opens a standard shape
    * or one of this file's own action grammar lines — the acting statement's
    * admission (`tryParseActStatement`), with the actor implied. The words are
-   * carried raw for the analyzer to match. A `when` suffix is refused by name:
-   * a step that should not run yet waits (`wait for`).
+   * carried raw for the analyzer to match, up to the step's `when`.
    *
-   * @returns the step; `'errored'` when the line was admitted but refused
-   *   (diagnostic already reported); null when the line is not a candidate
+   * @returns the step; null when the line is not a candidate
    */
-  private tryParsePerformStep(line: Line): GoalStepDecl | 'errored' | null {
-    const tokens = line.tokens;
-    const first = tokens[0];
+  private tryParsePerformStep(line: Line): Extract<GoalStepAct, { kind: 'perform' }> | null {
+    const first = line.tokens[0];
+    const whenAt = line.tokens.findIndex((t, i) => i > 0 && t.kind === 'word' && t.text === 'when');
+    const tokens = whenAt === -1 ? line.tokens : line.tokens.slice(0, whenAt);
     if (!first || first.kind !== 'word') return null;
     if (!tokens.every((t) => t.kind === 'word' || t.kind === 'number')) return null;
     const lexicon = stdlibActVerbs();
@@ -4583,15 +4647,6 @@ class Parser {
       if (lexicon.has(lemma) || story.has(lemma)) { opens = true; break; }
     }
     if (!opens) return null;
-    const whenAt = tokens.findIndex((t, i) => i > 0 && t.kind === 'word' && t.text === 'when');
-    if (whenAt !== -1) {
-      this.diagnostics.error(
-        'parse.goal-step',
-        'A goal step carries no `when` — a step that should not run yet waits: put `wait for <condition>` on the line before it.',
-        tokens[whenAt].span,
-      );
-      return 'errored';
-    }
     return { kind: 'perform', words: tokens.map((t) => ({ text: t.text, span: t.span })), span: lineSpan(line) };
   }
 
@@ -4616,6 +4671,7 @@ class Parser {
       return null;
     }
     const slots = this.parseWordSlots(c, 'influence', ', passive, proximity') ?? [];
+    const whileCondition = c.matchWord('while') ? this.parseCondition(c, headLine) : null;
     if (!c.atEnd()) {
       this.diagnostics.error('parse.influence-header', `Unexpected trailing text in the \`influence\` header: \`${c.peek()!.text}\`.`, c.restSpan());
     }
@@ -4623,6 +4679,7 @@ class Parser {
       kind: 'influence',
       name: nameTok.text.toLowerCase(),
       slots,
+      whileCondition,
       effects: [],
       span: lineSpan(headLine),
     };
@@ -4731,7 +4788,7 @@ class Parser {
       if (!nameTok || nameTok.kind !== 'word') {
         this.diagnostics.error(
           'parse.temperament-line',
-          'Expected a temperament name or `<force> over <force>` after `temperament` (e.g. `temperament steadfast`, `temperament honor over fear`).',
+          'Expected a temperament name or `<force> over <force>` after `temperament` (e.g. `temperament steadfast`, `temperament duty over fear`).',
           c.restSpan(),
         );
         return null;
@@ -4796,7 +4853,7 @@ class Parser {
   /**
    * The tail of a `never` principle line (ADR-318 D4). Pre-comma words are
    * collected raw (the parser stays vocabulary-free — category and scope
-   * split in the analyzer); the comma slot is `except [to protect] <scope>`.
+   * split in the analyzer); the comma slot is `except <scope>`.
    */
   private parseNeverTail(c: Cursor, line: Line): NeverDecl | null {
     const words: Array<{ word: string; span: Span }> = [];
@@ -4815,83 +4872,26 @@ class Parser {
       if (!exceptTok) {
         this.diagnostics.error(
           'parse.never-except',
-          'Expected `except [to protect] <scope>` after the comma (e.g. `never lies, except to protect the children`).',
+          'Expected `except <person>` after the comma (e.g. `never harms, except the Duke`).',
           c.restSpan(),
         );
         return null;
       }
-      let protect = false;
       if (c.isWord('to') && c.isWord('protect', 1)) {
-        c.next();
-        c.next();
-        protect = true;
+        const never = `never ${words.map((w) => w.word).join(' ')}`;
+        this.diagnostics.error('parse.removed-except-to-protect', removedFormMessage('parse.removed-except-to-protect', never), c.restSpan());
+        return null;
       }
       const scope = this.parseScopeRef(c, 'never-except');
       if (!scope) return null;
       const scopeSpan = scope.kind === 'anyone' ? scope.span : scope.ref.span;
-      except = { protect, scope, span: mergeSpans(exceptTok.span, scopeSpan) };
+      except = { scope, span: mergeSpans(exceptTok.span, scopeSpan) };
     }
     if (!c.atEnd()) {
       this.diagnostics.error('parse.never-trailing', `Unexpected trailing text in the \`never\` line: \`${c.peek()!.text}\`.`, c.restSpan());
       return null;
     }
     return { words, except, span: lineSpan(line) };
-  }
-
-  /** The tail of a `protects` obligation line (ADR-318 D4/D5): one scope, nothing after. */
-  private parseProtectsTail(c: Cursor, line: Line): ObligationLineDecl | null {
-    const scope = this.parseScopeRef(c, 'protects');
-    if (!scope) return null;
-    if (!c.atEnd()) {
-      this.diagnostics.error('parse.protects-trailing', `Unexpected trailing text in the \`protects\` line: \`${c.peek()!.text}\`.`, c.restSpan());
-      return null;
-    }
-    return { kind: 'protects', scope, span: lineSpan(line) };
-  }
-
-  /**
-   * The tail of an `honor` line (ADR-318 D7). Structural dispatch: a word
-   * before `before` is a `define honor` bundle name; the scope reuses the
-   * D9/D10 grammar and `except` lists entities (the spreads idiom).
-   */
-  private parseHonorTail(c: Cursor, line: Line): HonorLineDecl | null {
-    let name: string | null = null;
-    if (!c.isWord('before')) {
-      const nameTok = c.next();
-      if (!nameTok || nameTok.kind !== 'word') {
-        this.diagnostics.error(
-          'parse.honor-line',
-          'Expected `honor before <scope>` or `honor <name> before <scope>` (e.g. `honor before the regiment`).',
-          c.restSpan(),
-        );
-        return null;
-      }
-      name = nameTok.text.toLowerCase();
-    }
-    if (!c.matchWord('before')) {
-      this.diagnostics.error('parse.honor-before', 'Expected `before <scope>` in the `honor` line (e.g. `honor before the regiment`).', c.restSpan());
-      return null;
-    }
-    const scope = this.parseScopeRef(c, 'honor');
-    if (!scope) return null;
-    const except: NameRef[] = [];
-    if (c.peek()?.kind === 'comma') {
-      c.next();
-      if (!c.matchWord('except')) {
-        this.diagnostics.error('parse.honor-except', 'Expected `except <entities>` after the comma (e.g. `honor before anyone, except the Duke`).', c.restSpan());
-        return null;
-      }
-      except.push(...this.parseNameRefList(c, line));
-      if (except.length === 0) {
-        this.diagnostics.error('parse.honor-except', 'Expected at least one entity after `except`.', c.restSpan());
-        return null;
-      }
-    }
-    if (!c.atEnd()) {
-      this.diagnostics.error('parse.honor-line', `Unexpected trailing text in the \`honor\` line: \`${c.peek()!.text}\`.`, c.restSpan());
-      return null;
-    }
-    return { name, scope, except, span: lineSpan(line) };
   }
 
   /** One scope reference (ADR-310 D9/D10 grammar): `anyone`, a kind, or an entity. */
@@ -5917,11 +5917,15 @@ class Parser {
         // ADR-318 D4 — a named principle bundle.
         return this.parseDefineCode();
       case 'honor':
-        // ADR-318 D7 — a named selective face-act bundle.
-        return this.parseDefineHonor();
+        this.pos++;
+        this.diagnostics.error('parse.removed-define-honor', removedFormMessage('parse.removed-define-honor'), lineSpan(line));
+        this.skipBody(line.indent);
+        return null;
       case 'profile':
-        // ADR-310 D4 — a named cognitive profile.
-        return this.parseDefineProfile();
+        this.pos++;
+        this.diagnostics.error('parse.removed-define-profile', removedFormMessage('parse.removed-define-profile'), lineSpan(line));
+        this.skipBody(line.indent);
+        return null;
       case 'mood':
         // ADR-310 D5 (Option 2) — a custom mood anchored at a platform mood.
         return this.parseDefineMood();
@@ -9051,6 +9055,8 @@ class Parser {
       return null;
     }
     const decl: DefineCode = { kind: 'define-code', name: nameTok.text.toLowerCase(), nevers: [], obligations: [], span: lineSpan(headLine) };
+    /** A line of a removed form was reported, so the block is not also empty. */
+    let hasRemoved = false;
 
     while (this.pos < this.lines.length) {
       const line = this.lines[this.pos];
@@ -9069,27 +9075,27 @@ class Parser {
         if (n) decl.nevers.push(n);
       } else if (word === 'protects') {
         lc.next();
-        const o = this.parseProtectsTail(lc, line);
-        if (o) decl.obligations.push(o);
+        hasRemoved = true;
+        this.diagnostics.error('parse.removed-protects', removedFormMessage('parse.removed-protects', restText(lc) || '<person>', '<protector>'), lineSpan(line));
       } else if (word === 'answers') {
         lc.next();
         if (!lc.matchWord('honestly') || !lc.atEnd()) {
           this.diagnostics.error('parse.answers-honestly', 'Expected `answers honestly` — the one `answers` obligation.', lc.restSpan());
         } else {
-          decl.obligations.push({ kind: 'answers-honestly', scope: null, span: lineSpan(line) });
+          decl.obligations.push({ kind: 'answers-honestly', span: lineSpan(line) });
         }
       } else {
         this.diagnostics.error(
           'parse.code-line',
-          `Unrecognized line in \`define code\`: \`${line.raw.trim()}\` — expected \`never …\`, \`protects …\`, or \`answers honestly\`.`,
+          `Unrecognized line in \`define code\`: \`${line.raw.trim()}\` — expected \`never …\` or \`answers honestly\`.`,
           lineSpan(line),
         );
       }
     }
-    if (decl.nevers.length === 0 && decl.obligations.length === 0) {
+    if (decl.nevers.length === 0 && decl.obligations.length === 0 && !hasRemoved) {
       this.diagnostics.error(
         'parse.code-empty',
-        'This `define code` block declares no lines — add `never …` / `protects …` / `answers honestly` lines, or remove the block.',
+        'This `define code` block declares no lines — add `never …` or `answers honestly` lines, or remove the block.',
         decl.span,
       );
     }
@@ -9121,115 +9127,6 @@ class Parser {
       return null;
     }
     return { kind: 'define-witnessed-topic', words, alias: aliasTok.text.toLowerCase(), span: lineSpan(headLine) };
-  }
-
-  /**
-   * `define honor <name> …` (ADR-318 D7). Body lines are one
-   * face-act each, raw words — resolution is the analyzer's.
-   */
-  private parseDefineHonor(): DefineHonor | null {
-    const headLine = this.lines[this.pos++];
-    const c = new Cursor(headLine.tokens, headLine);
-    c.next();
-    c.next(); // define honor
-    const nameTok = c.next();
-    if (!nameTok || nameTok.kind !== 'word' || !c.atEnd()) {
-      this.diagnostics.error(
-        'parse.honor-name',
-        'Expected one bundle name after `define honor` (e.g. `define honor soldiers-honor`).',
-        lineSpan(headLine),
-      );
-      return null;
-    }
-    const decl: DefineHonor = { kind: 'define-honor', name: nameTok.text.toLowerCase(), faceActs: [], span: lineSpan(headLine) };
-
-    while (this.pos < this.lines.length) {
-      const line = this.lines[this.pos];
-      const word = firstWord(line);
-      const lc = new Cursor(line.tokens, line);
-      if (looksLikeComment(line)) {
-        this.skipCommentInsideBlock(line);
-        continue;
-      }
-      if (line.indent === 0) break;
-      decl.span = mergeSpans(decl.span, lineSpan(line));
-      this.pos++;
-      const words: Array<{ word: string; span: Span }> = [];
-      while (lc.peek()?.kind === 'word') {
-        const t = lc.next()!;
-        words.push({ word: t.text.toLowerCase(), span: t.span });
-      }
-      if (words.length === 0 || !lc.atEnd()) {
-        this.diagnostics.error(
-          'parse.honor-face-act',
-          `Expected one face-act per line (e.g. \`backs down\`), got \`${line.raw.trim()}\`.`,
-          lineSpan(line),
-        );
-        continue;
-      }
-      decl.faceActs.push({ words, span: lineSpan(line) });
-    }
-    if (decl.faceActs.length === 0) {
-      this.diagnostics.error(
-        'parse.honor-empty',
-        'This `define honor` block declares no face-acts — add one per line (e.g. `backs down`), or remove the block.',
-        decl.span,
-      );
-    }
-    return decl;
-  }
-
-  /**
-   * `define profile <name> …` (ADR-310 D4). Body rows are
-   * `<dimension> <value>` — two words; dimension/value resolution and
-   * compile-time completion (unstated dimensions from `clear-headed`) are
-   * the analyzer's.
-   */
-  private parseDefineProfile(): DefineProfile | null {
-    const headLine = this.lines[this.pos++];
-    const c = new Cursor(headLine.tokens, headLine);
-    c.next();
-    c.next(); // define profile
-    const nameTok = c.next();
-    if (!nameTok || nameTok.kind !== 'word' || !c.atEnd()) {
-      this.diagnostics.error(
-        'parse.profile-name',
-        'Expected a profile name after `define profile` (e.g. `define profile hollowed`).',
-        lineSpan(headLine),
-      );
-      return null;
-    }
-    const decl: DefineProfile = {
-      kind: 'define-profile',
-      name: nameTok.text.toLowerCase(),
-      rows: [],
-      span: lineSpan(headLine),
-    };
-
-    while (this.pos < this.lines.length) {
-      const line = this.lines[this.pos];
-      const word = firstWord(line);
-      const lc = new Cursor(line.tokens, line);
-      if (looksLikeComment(line)) {
-        this.skipCommentInsideBlock(line);
-        continue;
-      }
-      if (line.indent === 0) break;
-      decl.span = mergeSpans(decl.span, lineSpan(line));
-      this.pos++;
-      const dimTok = lc.next();
-      const valueTok = lc.next();
-      if (!dimTok || dimTok.kind !== 'word' || !valueTok || valueTok.kind !== 'word' || !lc.atEnd()) {
-        this.diagnostics.error(
-          'parse.profile-row',
-          `Expected \`<dimension> <value>\` (e.g. \`coherence drifting\`), got \`${line.raw.trim()}\`.`,
-          lineSpan(line),
-        );
-        continue;
-      }
-      decl.rows.push({ dimension: dimTok.text.toLowerCase(), value: valueTok.text.toLowerCase(), span: lineSpan(line) });
-    }
-    return decl;
   }
 
   /**
@@ -10415,6 +10312,8 @@ class Parser {
         // ADR-329 D1: a name-led line whose later words include an action
         // verb is an acting statement candidate — `the guards take the
         // sword`. Anything else stays the unknown statement it always was.
+        const face = this.tryParseLoseFace(line, blockKeyword);
+        if (face) return face;
         const act = this.tryParseActStatement(line, blockKeyword);
         if (act) return act;
         this.diagnostics.error(
@@ -10426,6 +10325,39 @@ class Parser {
         return null;
       }
     }
+  }
+
+  /**
+   * The act of losing face a line says, and how many words its person's name
+   * has: `Ansgar admits fault` (ADR-423 change 34). Whether a story's own
+   * action has the same words is the analyzer's (`storyActsWithTheseWords`):
+   * only it has every imported file.
+   */
+  private faceActOf(line: Line): { act: string; nameLength: number } | null {
+    const { tokens } = line;
+    const whenAt = tokens.findIndex((t) => t.kind === 'word' && t.text === 'when');
+    const words = (whenAt === -1 ? tokens : tokens.slice(0, whenAt)).map((t) => (t.kind === 'word' ? t.text : ''));
+    if (words.includes('')) return null;
+    for (const act of CHARACTER_MANIFEST.faceActs) {
+      const written = writtenFaceAct(act).split(' ');
+      const nameLength = words.length - written.length;
+      if (nameLength < 1 || !written.every((word, i) => words[nameLength + i] === word)) continue;
+      return { act, nameLength };
+    }
+    return null;
+  }
+
+  /** `<person> <act>` for one of the six acts of losing face, or null when the line is not one. */
+  private tryParseLoseFace(line: Line, blockKeyword: string): LoseFaceStmt | null {
+    const found = this.faceActOf(line);
+    if (!found) return null;
+    this.pos++;
+    const c = new Cursor(line.tokens, line);
+    const person = this.parseNameRef(c, (t) => t === line.tokens[found.nameLength]);
+    c.i = found.nameLength + writtenFaceAct(found.act).split(' ').length;
+    const words = line.tokens.slice(0, c.i).map((t) => ({ text: t.text, span: t.span }));
+    const stmtWhen = this.parseStatementWhen(c, line);
+    return { kind: 'lose-face', person, act: found.act, words, bodyKind: blockKeyword, stmtWhen, span: lineSpan(line) };
   }
 
   /**

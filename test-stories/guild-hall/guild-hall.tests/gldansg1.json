@@ -1,0 +1,84 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "She has red hands."
+        ],
+        "notContains": [
+          "eyes off him",
+          "step back"
+        ]
+      },
+      "command": "examine brite",
+      "id": "gldbrit1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"It was me,\" says Ansgar."
+        ],
+        "notContains": [
+          "admit",
+          "fault"
+        ]
+      },
+      "command": "touch ledger",
+      "id": "gldledg1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Ansgar",
+          "Brite",
+          "fault"
+        ]
+      },
+      "command": "wait",
+      "id": "gldledg2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She has not taken her eyes off him since."
+        ],
+        "notContains": [
+          "step back"
+        ]
+      },
+      "command": "examine brite",
+      "id": "gldbrit2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You put a hand on his arm."
+        ],
+        "notContains": [
+          "backs down",
+          "backed down"
+        ]
+      },
+      "command": "touch ansgar",
+      "id": "gldansg2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She saw him step back."
+        ]
+      },
+      "command": "examine brite",
+      "id": "gldbrit3",
+      "type": "turn"
+    }
+  ],
+  "id": "gldansg1",
+  "ordinal": 5,
+  "parent": "gldmain1"
+}

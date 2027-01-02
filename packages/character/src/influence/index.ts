@@ -35,6 +35,7 @@ export {
   isUnderInfluence,
   expireInfluencesForTurn,
   expireInfluencesBySeparation,
+  expireInfluencesThatCeased,
 } from './influence-duration.js';
 
 export {

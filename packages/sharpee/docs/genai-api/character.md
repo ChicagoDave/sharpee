@@ -3636,8 +3636,9 @@ export type PropagationMessageId = (typeof PropagationMessages)[keyof typeof Pro
  * Public interface: All exported types.
  * Owner context: @sharpee/character / goals
  */
+import type { AuthoredCondition } from '../authored-condition.js';
 import type { GoalRuntimeState, LineAddressee } from '@sharpee/world-model';
-import type { IRCondition } from '@sharpee/chord';
+import type { IRCondition, IRStatement } from '@sharpee/chord';
 /** Goal priority levels. */
 export type GoalPriority = 'critical' | 'high' | 'medium' | 'low';
 /** All goal priorities, for vocabulary export and iteration (ADR-310 D8). */
@@ -3655,6 +3656,11 @@ export type PursuitMode = 'sequential' | 'opportunistic' | 'prepared';
 interface StepBase {
     /** Message ID when player witnesses this step. */
     witnessed?: string;
+    /**
+     * Asked once, when the goal reaches the step (ADR-423 change 32). When it
+     * does not hold the step is passed over and takes no turn.
+     */
+    when?: AuthoredCondition;
 }
 /** Move toward a location or entity. */
 export interface SeekStep extends StepBase {
@@ -3751,8 +3757,20 @@ export interface PerformStep extends StepBase {
     actionId: string;
     slots: PerformSlots;
 }
+/**
+ * Do one thing the story's own statements do (ADR-423 changes 32 and 34):
+ * change a state, a mood or a feeling, put somebody in a room, or lose face.
+ * The story runs it, through the registry's statement runner. Only a `move`
+ * takes the person's turn.
+ */
+export interface StatementStep extends StepBase {
+    type: 'statement';
+    statement: IRStatement;
+}
 /** Union of all goal step types. */
-export type GoalStep = SeekStep | AcquireStep | WaitForStep | MoveToStep | ActStep | SayStep | GiveStep | DropStep | PerformStep;
+export type GoalStep = SeekStep | AcquireStep | WaitForStep | MoveToStep | ActStep | SayStep | GiveStep | DropStep | PerformStep | StatementStep;
+/** Whether a step is done at once, with the goal going straight on to the next. */
+export declare function takesNoTurn(step: GoalStep): step is StatementStep;
 /** Author-defined goal with activation conditions and behavior sequence. */
 export interface GoalDef {
     /** Unique goal identifier. */
@@ -3767,6 +3785,18 @@ export interface GoalDef {
      * the Phase 5 loader wiring.
      */
     activeWhenCompiled?: IRCondition;
+    /**
+     * How often the goal runs (ADR-423 change 32). `repeating` starts another
+     * round whenever its activation condition holds; `once` never starts again
+     * after it has finished. Absent: once each time the condition becomes true.
+     */
+    repeat?: 'repeating' | 'once';
+    /**
+     * The goal lasts only while this holds (ADR-423 change 32). It stops
+     * partway when it does not, and starts from its first step when it does
+     * again.
+     */
+    while?: AuthoredCondition;
     /**
      * This goal is a conscience outlet (ADR-318 D8; seam-2 ruling
      * 2026-08-16): its sequential completion discharges — drains the
@@ -3838,6 +3868,9 @@ export type StepMutation = {
     kind: 'perform';
     actionId: string;
     slots: PerformSlots;
+} | {
+    kind: 'statement';
+    statement: IRStatement;
 };
 /** Result of evaluating a single goal step. */
 export type StepResult = {
@@ -3873,10 +3906,8 @@ export {};
  * Owner context: @sharpee/character / goals
  */
 import { CharacterModelTrait } from '@sharpee/world-model';
-import type { IRCondition } from '@sharpee/chord';
-import { GoalDef, ActiveGoal, SayStep } from './goal-types.js';
-/** Pre-bound compiled-condition evaluator (the story oracle, closed over one NPC). */
-export type CompiledConditionEval = (cond: IRCondition) => boolean;
+import { type CompiledConditionEval } from '../authored-condition.js';
+import { GoalDef, ActiveGoal, type GoalStep, SayStep } from './goal-types.js';
 /**
  * Manages goal activation, deactivation, and interruption for a single NPC.
  * Stateless between turns by construction (ADR-310 D17): definitions are
@@ -3909,6 +3940,11 @@ export declare class GoalManager {
      * @returns The current active goal queue (priority-sorted, interrupted last)
      */
     evaluate(trait: CharacterModelTrait, evalCompiled?: CompiledConditionEval): ActiveGoal[];
+    /**
+     * Whether a goal that is not running starts now, and whether what starts it
+     * holds. Changes nothing.
+     */
+    private start;
     /**
      * Get the highest-priority non-interrupted, non-paused active goal.
      *
@@ -3945,10 +3981,20 @@ export declare class GoalManager {
         step: SayStep;
     } | 'suspended' | undefined;
     /**
+     * The step an active goal is on, when it runs steps and nothing has paused
+     * or interrupted it.
+     *
+     * @param trait - The NPC's CharacterModelTrait
+     * @param goalId - The goal ID
+     */
+    stepOf(trait: CharacterModelTrait, goalId: string): GoalStep | undefined;
+    /**
      * The lines this NPC's goals would come to this turn, worked out without
      * activating, interrupting or resuming anything. It follows the goal
      * sub-step's order: the goals below one that has a step to perform have no
-     * line this turn, unless a goal above it has just come to a line.
+     * line this turn, unless a goal above it has just come to a line. Steps
+     * that take no turn are looked past, and what they would change is not
+     * known here, so a later step's `when` is read as things stand.
      *
      * @param trait - The NPC's CharacterModelTrait
      * @param evalCompiled - Compiled-condition evaluator, as for `evaluate`
@@ -3958,6 +4004,8 @@ export declare class GoalManager {
         def: GoalDef;
         step: SayStep;
     }>;
+    /** The step a goal would be on once those that take no turn are behind it; `over` when none is left. */
+    private nextStepThatTakesATurn;
     /** Whether a goal is, or is about to be, active with nothing suspending it. */
     private wouldPursue;
     /**
@@ -3977,7 +4025,7 @@ export declare class GoalManager {
      */
     advanceStep(trait: CharacterModelTrait, goalId: string): void;
     /**
-     * Complete a goal and deactivate it.
+     * Complete a goal: it has run once more, and is no longer active.
      *
      * @param trait - The NPC's CharacterModelTrait
      * @param goalId - The goal ID
@@ -4015,7 +4063,7 @@ export declare class GoalManager {
  */
 import { CharacterModelTrait } from '@sharpee/world-model';
 import { ActiveGoal, StepResult, MovementProfile } from './goal-types.js';
-import type { CompiledConditionEval } from './goal-activation.js';
+import type { CompiledConditionEval } from '../authored-condition.js';
 import { RoomGraph } from './pathfinding.js';
 /** Context needed to evaluate a goal step. */
 export interface GoalStepContext {
@@ -4147,6 +4195,7 @@ export declare function findNextRoom(currentRoom: string, targetRoom: string, gr
  * Public interface: GoalBuilder.
  * Owner context: @sharpee/character / goals
  */
+import type { AuthoredCondition } from '../authored-condition.js';
 import type { IRCondition } from '@sharpee/chord';
 import { GoalPriority, PursuitMode, GoalStep, GoalDef } from './goal-types.js';
 /**
@@ -4178,6 +4227,8 @@ export declare class GoalBuilder<TParent extends {
     private readonly _activatesWhen;
     private _activeWhenCompiled?;
     private _discharges?;
+    private _repeat?;
+    private _while?;
     private readonly _interruptedBy;
     private _priority;
     private _mode;
@@ -4209,6 +4260,27 @@ export declare class GoalBuilder<TParent extends {
      * @returns this for chaining
      */
     activeWhenCompiled(condition: IRCondition): GoalBuilder<TParent>;
+    /**
+     * Start another round of this goal whenever its activation condition holds
+     * (ADR-423 change 32).
+     *
+     * @returns this for chaining
+     */
+    repeating(): GoalBuilder<TParent>;
+    /**
+     * Never start this goal again once it has finished (ADR-423 change 32).
+     *
+     * @returns this for chaining
+     */
+    once(): GoalBuilder<TParent>;
+    /**
+     * Keep this goal only while a condition holds (ADR-423 change 32): it stops
+     * partway when it does not, and starts from its first step when it does again.
+     *
+     * @param condition - Predicate names that must all hold, or a compiled condition
+     * @returns this for chaining
+     */
+    onlyWhile(condition: AuthoredCondition): GoalBuilder<TParent>;
     /**
      * Mark this goal a conscience outlet (ADR-318 D8; seam-2 ruling): its
      * sequential completion drains the pressure curve.
@@ -4304,6 +4376,7 @@ export declare class GoalBuilder<TParent extends {
  * Public interface: All exported types.
  * Owner context: @sharpee/character / influence
  */
+import type { AuthoredCondition } from '../authored-condition.js';
 /**
  * How the influence is exerted.
  * - passive: automatically when conditions are met (proximity, same room)
@@ -4371,6 +4444,12 @@ export interface InfluenceDef {
      * absent means expiry stays silent (David's ruling 2026-08-16).
      */
     expired?: string;
+    /**
+     * The influence holds only while this does (ADR-423 change 33): predicate
+     * names that must all hold for the exerter, or a compiled condition. When
+     * it stops, the influence ends for everybody it is on.
+     */
+    while?: AuthoredCondition;
     /** Optional scheduling conditions (for passive mode). */
     schedule?: InfluenceSchedule;
     /** Message ID when PC tries to act while under this influence. */
@@ -4511,7 +4590,7 @@ export declare function evaluateActiveInfluence(influencer: InfluenceRoomEntity,
  * All turn arithmetic goes through the character-clock seam.
  *
  * Public interface: trackInfluence, isUnderInfluence,
- *   expireInfluencesForTurn, expireInfluencesBySeparation.
+ *   expireInfluencesForTurn, expireInfluencesBySeparation, expireInfluencesThatCeased.
  * Owner context: @sharpee/character / influence
  */
 import { CharacterModelTrait, InfluenceInForce } from '@sharpee/world-model';
@@ -4563,6 +4642,15 @@ export declare function isUnderInfluence(trait: CharacterModelTrait, influenceNa
  * @returns Effects that were removed
  */
 export declare function expireInfluencesForTurn(trait: CharacterModelTrait, currentTurn: number, evaluateClearCondition?: (effect: InfluenceInForce, predicate: string) => boolean): InfluenceInForce[];
+/**
+ * Expire the effects, homed on a trait, of influences that no longer hold
+ * (ADR-423 change 33).
+ *
+ * @param trait - The trait whose effects to expire
+ * @param holds - Whether the influence an effect came from still holds
+ * @returns Effects that were removed
+ */
+export declare function expireInfluencesThatCeased(trait: CharacterModelTrait, holds: (effect: InfluenceInForce) => boolean): InfluenceInForce[];
 /**
  * Expire 'while present' effects whose influencer and target no longer
  * share a room, homed on a trait. Run once per turn per trait, BEFORE
@@ -4636,6 +4724,7 @@ export declare function evaluatePcInfluence(playerId: string, effects: Influence
  * Public interface: InfluenceBuilder.
  * Owner context: @sharpee/character / influence
  */
+import type { AuthoredCondition } from '../authored-condition.js';
 import { InfluenceMode, InfluenceRange, InfluenceDuration, InfluenceEffect, InfluenceSchedule, InfluenceDef } from './influence-types.js';
 /**
  * Fluent builder for a single influence definition.
@@ -4665,6 +4754,7 @@ export declare class InfluenceBuilder<TParent extends {
     private _witnessed?;
     private _resisted?;
     private _expired?;
+    private _while?;
     private _schedule?;
     private _onPlayerAction?;
     private _lingeringTurns?;
@@ -4727,6 +4817,14 @@ export declare class InfluenceBuilder<TParent extends {
      * @returns this for chaining
      */
     expired(messageId: string): InfluenceBuilder<TParent>;
+    /**
+     * Keep this influence only while a condition holds (ADR-423 change 33): it
+     * ends for everybody it is on when it does not, and comes back when it does.
+     *
+     * @param condition - Predicate names that must all hold, or a compiled condition
+     * @returns this for chaining
+     */
+    onlyWhile(condition: AuthoredCondition): InfluenceBuilder<TParent>;
     /**
      * Set scheduling conditions for passive influences.
      *
@@ -4805,6 +4903,7 @@ export declare class InfluenceBuilder<TParent extends {
  *   ADR-339 D3 — the order is data with per-step requires, pinned by a test.
  *   docs/work/archive/adr-310/contracts.md §2 — the ordering contract.
  */
+import type { IRStatement } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { type IFEntity, type WorldModel, type TemperamentDef } from '@sharpee/world-model';
 import type { CompiledStoryOracle } from './story-oracle.js';
@@ -4862,6 +4961,14 @@ export interface CharacterPhaseConfig {
  */
 export type ArrivalReaction = (arrival: ArrivedFact, world: WorldModel) => ISemanticEvent[];
 /**
+ * Runs one of the story's own statements for a person whose goal has come to
+ * it (ADR-423 changes 32 and 34). The loader binds it at load, like the
+ * oracle.
+ *
+ * @returns The events it made
+ */
+export type StatementRunner = (statement: IRStatement, npcId: string, world: WorldModel) => ISemanticEvent[];
+/**
  * Holds per-NPC authored configs for the tick phase. Rebuilt from compiled
  * story data at every load; holds NO mutable runtime state (ADR-310 D17 —
  * the old toJSON/restoreState side path is deleted; everything it carried
@@ -4878,6 +4985,8 @@ export declare class CharacterPhaseRegistry {
     private witnessedAliases?;
     /** The story's arrival reaction (GH #353) — bound at load, like the oracle. */
     private arrivalReaction?;
+    /** What runs a goal's statement steps — bound at load, like the oracle. */
+    private statementRunner?;
     /**
      * Register character configuration for an NPC.
      *
@@ -4904,6 +5013,10 @@ export declare class CharacterPhaseRegistry {
     setArrivalReaction(reaction: ArrivalReaction): void;
     /** The bound arrival reaction, if any. */
     getArrivalReaction(): ArrivalReaction | undefined;
+    /** Bind what runs a goal's statement steps (loader, at load — last-wins, like the oracle). */
+    setStatementRunner(runner: StatementRunner): void;
+    /** What runs a goal's statement steps, if bound. */
+    getStatementRunner(): StatementRunner | undefined;
     /** Set the story's authored temperament definitions (loader, at load). */
     setTemperamentDefs(defs: Readonly<Record<string, TemperamentDef>>): void;
     /** Authored temperament definitions by name (ArbiterContext.temperamentDefs source). */
@@ -5062,6 +5175,35 @@ export interface CompiledStoryOracle {
 }
 ```
 
+### authored-condition
+
+```typescript
+/**
+ * authored-condition.ts — a condition an author puts on a goal, a step of one
+ * or an influence, and whether it holds for the person whose it is (ADR-423
+ * changes 32 and 33).
+ *
+ * Public interface: AuthoredCondition, CompiledConditionEval, conditionHolds.
+ * Owner context: @sharpee/character.
+ */
+import type { CharacterModelTrait } from '@sharpee/world-model';
+import type { IRCondition } from '@sharpee/chord';
+/** Predicate names that must all hold, or a condition compiled from Chord. */
+export type AuthoredCondition = string[] | IRCondition;
+/** Pre-bound compiled-condition evaluator (the story oracle, closed over one NPC). */
+export type CompiledConditionEval = (cond: IRCondition) => boolean;
+/**
+ * Whether a condition holds for the person whose it is.
+ *
+ * @param condition - The condition; an absent one always holds
+ * @param trait - The person's character model
+ * @param evalCompiled - The story oracle, bound to the person
+ * @param whose - What carries the condition, for the error: "Goal `tidy`"
+ * @throws Error when a compiled condition has no story oracle to read it (ADR-310 Phase 5: never a silent false)
+ */
+export declare function conditionHolds(condition: AuthoredCondition | undefined, trait: CharacterModelTrait, evalCompiled: CompiledConditionEval | undefined, whose: string): boolean;
+```
+
 ### act-detection/act-detection
 
 ```typescript
@@ -5078,6 +5220,8 @@ export interface CompiledStoryOracle {
  * - taking → steal-candidate: `if.event.taken` where the item
  *   came out of another actor's possession
  * - combat → harm: `if.event.attacked`
+ * - losing face: `npc.character.lost_face`, which the story makes happen with
+ *   a line such as `Ansgar admits fault` (ADR-423 change 34)
  * - reveal → topic delivery: `revealConfidedTopic` — called from the
  *   dialogue path, where delivery is knowable (prose is opaque; events are
  *   not tagged with what a line asserts)
@@ -5094,6 +5238,8 @@ export interface CompiledStoryOracle {
 import { type ISemanticEvent } from '@sharpee/core';
 import { WorldModel, CharacterModelTrait, type IFEntity, type ActCategory, type FaceAct } from '@sharpee/world-model';
 import { type ClaimTag } from '../conversation/claims.js';
+/** The event the story's own line makes when somebody loses face. It has no message. */
+export declare const LOST_FACE_EVENT = "npc.character.lost_face";
 /** A classified act, ready for arbitration input, minting, and the author channel. */
 export interface DetectedAct {
     /** Exactly one of `category` / `faceAct` is set. */
@@ -5116,7 +5262,7 @@ export interface DetectedAct {
  */
 export declare function derivedTopicFor(actorName: string, act: ActCategory | FaceAct): string;
 /**
- * Classify one semantic event at the taking and combat sites. Pure —
+ * Classify one semantic event at the taking, combat and losing-face sites. Pure —
  * reads world state, mutates nothing. The reveal site cannot be detected
  * from events (prose is opaque) and lives in `revealConfidedTopic`.
  *
@@ -5443,11 +5589,11 @@ export declare function computeStancedReadings(trait: CharacterModelTrait, candi
  * runtime-owned (rule 4); the bands move monotonically upward under
  * deposits (D11: ordering, not scheduling, is the testable fact).
  *
- * Public interface: depositPressure, drainPressure, pressureBandFor,
+ * Public interface: startingPressure, depositPressure, drainPressure, pressureBandFor,
  *   BandTransition.
  * Owner context: @sharpee/character / arbiter
  */
-import { CharacterModelTrait, type PressureBand } from '@sharpee/world-model';
+import { CharacterModelTrait, type PressureBand, type PressureState } from '@sharpee/world-model';
 import type { ArbiterVerdict } from './arbiter-types.js';
 /** A band change produced by a deposit or drain — author-channel material (D11). */
 export interface BandTransition {
@@ -5462,6 +5608,14 @@ export interface BandTransition {
  * @returns The band word
  */
 export declare function pressureBandFor(value: number): PressureBand;
+/**
+ * The pressure somebody begins the story with (ADR-318 D8, ADR-423 change
+ * 37): the bottom of the burdened band when they are burdened by anything,
+ * and none otherwise. Two burdens weigh the same as one.
+ *
+ * @param burdens - The topics they are `burdened by`
+ */
+export declare function startingPressure(burdens: readonly string[]): PressureState;
 /**
  * Deposit pressure for a verdict's defeats onto the trait (D8). No
  * defeats → no mutation. Sensitivity is personality: `remorseful` doubles

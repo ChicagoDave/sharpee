@@ -1,0 +1,57 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "silver spoon.location = Alex"
+        ]
+      },
+      "command": "take spoon",
+      "id": "gldspon1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Barrels"
+        ],
+        "states": [
+          "thief.location = Cellar"
+        ]
+      },
+      "command": "down",
+      "id": "gldcell1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The thief grins."
+        ],
+        "notContains": [
+          "leaves",
+          "goes"
+        ],
+        "states": [
+          "thief.location = Treasure Room"
+        ]
+      },
+      "command": "give spoon to thief",
+      "id": "gldspon2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "silver spoon.location = Treasure Room"
+        ]
+      },
+      "command": "wait",
+      "id": "gldspon3",
+      "type": "turn"
+    }
+  ],
+  "id": "gldthef1",
+  "ordinal": 3,
+  "parent": "gldmain1"
+}

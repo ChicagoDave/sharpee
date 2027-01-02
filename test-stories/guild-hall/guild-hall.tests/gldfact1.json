@@ -1,0 +1,113 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The gong booms."
+        ],
+        "notContains": [
+          "We have to turn back"
+        ]
+      },
+      "command": "touch gong",
+      "id": "gldgong1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "We have to turn back"
+        ],
+        "states": [
+          "factor.location = Guild Hall",
+          "factor is biding"
+        ]
+      },
+      "command": "wait",
+      "id": "gldgong2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"We have to turn back,\" the factor tells Zaynab."
+        ],
+        "states": [
+          "factor is grumbling"
+        ]
+      },
+      "command": "wait",
+      "id": "gldgong3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He is grumbling. He will not look at Zaynab."
+        ]
+      },
+      "command": "examine factor",
+      "id": "gldfctr1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it is still"
+        ],
+        "notContains": [
+          "We have to turn back"
+        ]
+      },
+      "command": "touch gong",
+      "id": "gldgong4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The gong booms."
+        ],
+        "notContains": [
+          "We have to turn back"
+        ]
+      },
+      "command": "touch gong",
+      "id": "gldgong5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "We have to turn back"
+        ]
+      },
+      "command": "wait",
+      "id": "gldgong6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "We have to turn back"
+        ]
+      },
+      "command": "wait",
+      "id": "gldgong7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "We have to turn back"
+        ]
+      },
+      "command": "wait",
+      "id": "gldgong8",
+      "type": "turn"
+    }
+  ],
+  "id": "gldfact1",
+  "ordinal": 1,
+  "parent": "gldmain1"
+}

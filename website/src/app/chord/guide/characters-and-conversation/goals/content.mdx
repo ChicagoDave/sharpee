@@ -1,5 +1,5 @@
 A **goal** is a short authored plan a person pursues on their own turns,
-written as `goal <name>, <priority>` … `end goal`. Priorities are
+written as `goal <name>, <priority>` with its steps indented under it. Priorities are
 `critical`, `high`, `medium`, and `low`. When a person has more than one
 goal live at once, the priority decides which one goes first. It also
 decides who speaks first when several people have a line to say on the
@@ -17,7 +17,7 @@ a `thinks` line carry what the person believes. It can also ask what
 someone [remembers](/chord/guide/characters-and-conversation/memory), as in
 `active when the wizard has seen the key`.
 
-The body is a short list of steps, one per turn. Four of them carry a
+The body is a short list of steps, and most of them take a turn. Four carry a
 plan: `seek <person or room>` walks toward something one room at a time,
 `move to <room>` walks to a place, `acquire <thing>` waits until the thing
 is in the room and then takes it, and `give <thing> to <person>` waits
@@ -46,9 +46,7 @@ a step *now*, without waiting for anything. If it is refused, they try
 again next turn, and the refusal is narrated each time the player is there
 to see it. The standard verbs keep their plan: `take the key`, `pick up the
 key`, or `get the key` are the same step as `acquire the key`, `hand the
-key to the player` is `give`, and `discard the key` is `drop`. There is
-no `when` on a step — a step that should not run yet waits, with `wait
-for`.
+key to the player` is `give`, and `discard the key` is `drop`.
 
 ```chord
 define action conjuring
@@ -79,6 +77,76 @@ create the wizard
     conjure the key into the Vault
     say wizard-gloats
 ```
+
+## How often a goal runs
+
+A goal runs once each time its `active when` becomes true. With no `active
+when`, it runs once. A word after the priority changes that:
+
+- **`repeating`** starts another round whenever `active when` is true, or
+  always when there is none. A round that finishes on one turn can start
+  again on the next.
+- **`once`** never runs again after it has finished.
+
+A person who seeks somebody is done when they arrive. To keep after the
+player, the goal has to be `repeating`. A higher goal holds back the lower
+ones while it runs, so a `high, repeating` goal needs a `while`, or the
+person never does anything else.
+
+## A goal that lasts while something is so
+
+`active when` only starts a goal, which then goes on to its end. A `while`
+on the first line makes it last. When the condition stops being true, the
+goal stops where it is. When it is true again, the goal starts from its
+first step. A goal that works for a result is `repeating while not` that
+result:
+
+```chord
+create Lionel
+  a person
+  in the Guild Hall
+
+  goal win-priya-over, medium, repeating while not Priya trusts Lionel
+    seek Priya
+    act lionel-leans
+    act lionel-sighs when Priya is wary of Lionel
+```
+
+A goal with `once` that was stopped has not finished, so it may start again.
+
+## Steps that change something
+
+These steps take no turn. The goal goes straight on to the next one:
+
+- `change the factor to grumbling`, `change Pim's mood to calm`
+- `make the factor dislike Zaynab`, and `make … stop`
+- `Ansgar admits fault`, or another [act of losing
+  face](/chord/guide/characters-and-conversation/influence-and-face-acts)
+
+`move the thief to the Treasure Room` puts a person there with no way
+between, and prints nothing. It takes the turn. `move to the Treasure Room`
+walks.
+
+```chord
+create the factor
+  a person
+  in the Courtyard
+  states: biding, grumbling
+
+  goal turn-us-back, high, once
+    active when water-half-gone
+    seek Zaynab
+    say factor-complains to Zaynab
+    change the factor to grumbling
+```
+
+## A step for one case
+
+Any step may end with `when <condition>`. It is asked when the goal reaches
+the step. If it is not true, the step is passed over and takes no turn. To
+hold the goal until something is true, write `wait for` instead. A `say`
+that has to wait for its moment is asked again when it is said, and dropped
+if it is no longer true.
 
 ## A list of phrases under `say`
 

@@ -1171,7 +1171,6 @@ create Ragnfrid aka chieftain, steerswoman
   never breaks a promise
   never steals
   answers honestly
-  protects Ketil
 
   A long grey braid, a grey cloak, and one hand always on the steering oar. She looks at people as she looks at weather.
 

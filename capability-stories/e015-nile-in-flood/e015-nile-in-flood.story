@@ -1134,9 +1134,7 @@ create Sehetep aka nomarch, governor
   states: courting, promised, refused
   counter chill between 0 and 1
   mood content
-  temperament honor over desire
   never lies
-  honor before anyone
 
   influence favour, passive, room
     makes mood content

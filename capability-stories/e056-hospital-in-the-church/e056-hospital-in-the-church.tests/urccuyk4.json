@@ -3,16 +3,6 @@
     {
       "assertions": {
         "contains": [
-          "He cannot look at you"
-        ]
-      },
-      "command": "ask dunn about name",
-      "id": "2d7o4c9v",
-      "type": "turn"
-    },
-    {
-      "assertions": {
-        "contains": [
           "It's Laird. Jesse Laird",
           "and stops. It will not come out again."
         ],

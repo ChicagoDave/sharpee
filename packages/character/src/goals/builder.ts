@@ -10,6 +10,7 @@
  * Owner context: @sharpee/character / goals
  */
 
+import type { AuthoredCondition } from '../authored-condition.js';
 import type { IRCondition } from '@sharpee/chord';
 import {
   GoalPriority,
@@ -45,6 +46,8 @@ export class GoalBuilder<TParent extends { compile(): unknown }> {
   private readonly _activatesWhen: string[] = [];
   private _activeWhenCompiled?: IRCondition;
   private _discharges?: boolean;
+  private _repeat?: GoalDef['repeat'];
+  private _while?: AuthoredCondition;
   private readonly _interruptedBy: string[] = [];
   private _priority: GoalPriority = 'medium';
   private _mode: PursuitMode = 'sequential';
@@ -87,6 +90,39 @@ export class GoalBuilder<TParent extends { compile(): unknown }> {
    */
   activeWhenCompiled(condition: IRCondition): GoalBuilder<TParent> {
     this._activeWhenCompiled = condition;
+    return this;
+  }
+
+  /**
+   * Start another round of this goal whenever its activation condition holds
+   * (ADR-423 change 32).
+   *
+   * @returns this for chaining
+   */
+  repeating(): GoalBuilder<TParent> {
+    this._repeat = 'repeating';
+    return this;
+  }
+
+  /**
+   * Never start this goal again once it has finished (ADR-423 change 32).
+   *
+   * @returns this for chaining
+   */
+  once(): GoalBuilder<TParent> {
+    this._repeat = 'once';
+    return this;
+  }
+
+  /**
+   * Keep this goal only while a condition holds (ADR-423 change 32): it stops
+   * partway when it does not, and starts from its first step when it does again.
+   *
+   * @param condition - Predicate names that must all hold, or a compiled condition
+   * @returns this for chaining
+   */
+  onlyWhile(condition: AuthoredCondition): GoalBuilder<TParent> {
+    this._while = condition;
     return this;
   }
 
@@ -220,6 +256,8 @@ export class GoalBuilder<TParent extends { compile(): unknown }> {
     };
 
     if (this._activeWhenCompiled !== undefined) def.activeWhenCompiled = this._activeWhenCompiled;
+    if (this._repeat !== undefined) def.repeat = this._repeat;
+    if (this._while !== undefined) def.while = this._while;
     if (this._discharges) def.discharges = true;
     if (this._steps.length > 0) def.steps = [...this._steps];
     if (this._interruptedBy.length > 0) def.interruptedBy = [...this._interruptedBy];

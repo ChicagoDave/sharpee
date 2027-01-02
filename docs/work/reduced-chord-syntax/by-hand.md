@@ -115,3 +115,13 @@ Found by running the script on the committed files and comparing the result with
 | `baker.chord` of `e017` | the trait names Hepu: `make Hepu neutral toward Ankhu` |
 | `e023`, `e030`, `e036` and The Alderman, in a trait | `change its mood to …` |
 | The Alderman | Chelsea `trusts Catherine Shelby`. She `likes` her, and `spreads … to trusted` asks for trust |
+
+## Phase 13: the unfinished features, and a burden
+
+**What the script did.** It took out every line and block of change 36. Nothing was left for a person.
+
+| File | What is written now |
+|---|---|
+| `packages/chord/tests/fixtures/gates/unknown-classifier.story` | `never harms a ghost`, where `protects a ghost` tested a kind that does not exist |
+| The Alderman, in its comments | that Catherine's protecting, Jack's honor and the clear-headed profile have no line |
+| `e056-hospital-in-the-church.tests/` | Dunn breaks on the third asking, so the first asking claims his second lie and one asking is gone |

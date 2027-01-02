@@ -22,6 +22,7 @@ export {
   type SayStep,
   type GiveStep,
   type DropStep,
+  type StatementStep,
   type GoalDef,
   type ActiveGoal,
   type MovementProfile,

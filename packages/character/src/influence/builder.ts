@@ -9,6 +9,7 @@
  * Owner context: @sharpee/character / influence
  */
 
+import type { AuthoredCondition } from '../authored-condition.js';
 import {
   InfluenceMode,
   InfluenceRange,
@@ -44,6 +45,7 @@ export class InfluenceBuilder<TParent extends { compile(): unknown }> {
   private _witnessed?: string;
   private _resisted?: string;
   private _expired?: string;
+  private _while?: AuthoredCondition;
   private _schedule?: InfluenceSchedule;
   private _onPlayerAction?: string;
   private _lingeringTurns?: number;
@@ -141,6 +143,18 @@ export class InfluenceBuilder<TParent extends { compile(): unknown }> {
   }
 
   /**
+   * Keep this influence only while a condition holds (ADR-423 change 33): it
+   * ends for everybody it is on when it does not, and comes back when it does.
+   *
+   * @param condition - Predicate names that must all hold, or a compiled condition
+   * @returns this for chaining
+   */
+  onlyWhile(condition: AuthoredCondition): InfluenceBuilder<TParent> {
+    this._while = condition;
+    return this;
+  }
+
+  /**
    * Set scheduling conditions for passive influences.
    *
    * @param schedule - Schedule with predicate conditions
@@ -217,6 +231,7 @@ export class InfluenceBuilder<TParent extends { compile(): unknown }> {
     if (this._witnessed !== undefined) def.witnessed = this._witnessed;
     if (this._resisted !== undefined) def.resisted = this._resisted;
     if (this._expired !== undefined) def.expired = this._expired;
+    if (this._while !== undefined) def.while = this._while;
     if (this._schedule !== undefined) def.schedule = { ...this._schedule };
     if (this._onPlayerAction !== undefined) def.onPlayerAction = this._onPlayerAction;
     if (this._lingeringTurns !== undefined) def.lingeringTurns = this._lingeringTurns;

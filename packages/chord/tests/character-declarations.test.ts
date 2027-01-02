@@ -422,72 +422,6 @@ describe('D13 — entity-scoped predicates and D16 phrasebook specificity', () =
   });
 });
 
-describe('D4/D5 — cognitive profiles', () => {
-  it('a named define profile completes from clear-headed and applies to an entity', () => {
-    const result = compileStory(
-      'define profile hollowed\n  perception filtered\n  coherence drifting\n\n' +
-        'create Iris\n  a person\n  cognitive-profile hollowed\n\n  Her.\n',
-    );
-    expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
-    const iris = result.ir.entities.find((e) => e.id === 'iris')!;
-    expect(iris.character?.profile).toEqual({
-      'perception': 'filtered',
-      'belief-formation': 'flexible',
-      'coherence': 'drifting',
-      'lucidity': 'stable',
-      'self-model': 'intact',
-    });
-  });
-
-  it('a preset with manifest-form overrides completes at compile time', () => {
-    const result = compileStory(
-      'create the Sergeant\n  a person, stubborn\n  cognitive-profile clear-headed with coherence drifting and perception filtered\n\n  Him.\n',
-    );
-    expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
-    const sergeant = result.ir.entities.find((e) => e.id === 'sergeant')!;
-    expect(sergeant.character?.profile).toMatchObject({
-      'perception': 'filtered',
-      'coherence': 'drifting',
-      'lucidity': 'stable',
-    });
-    expect(sergeant.character?.personality.map((p) => p.trait)).toEqual(['stubborn']);
-  });
-
-  it('unknown profile, dimension, and value each get their own diagnostic', () => {
-    const errors = errorsOf(
-      'create Iris\n  a person\n  cognitive-profile hollowed\n\n  Her.\n\n' +
-        'create Tom\n  a person\n  cognitive-profile braced with vibes drifting\n\n  Him.\n\n' +
-        'create Ann\n  a person\n  cognitive-profile braced with coherence wobbly\n\n  Her too.\n',
-    );
-    expect(errors.filter((e) => e.code === 'analysis.unknown-profile')).toHaveLength(1);
-    expect(errors.filter((e) => e.code === 'analysis.unknown-dimension')).toHaveLength(1);
-    expect(errors.filter((e) => e.code === 'analysis.unknown-dimension-value')).toHaveLength(1);
-  });
-
-  it('a define profile shadowing a preset name is refused', () => {
-    const errors = errorsOf('define profile braced\n  coherence drifting\n');
-    expect(errors.filter((e) => e.code === 'analysis.profile-shadows-preset')).toHaveLength(1);
-  });
-
-  it('a second cognitive-profile line is analysis.profile-duplicate', () => {
-    const errors = errorsOf(
-      'create Iris\n  a person\n  cognitive-profile braced\n  cognitive-profile fogged\n\n  Her.\n',
-    );
-    expect(errors.filter((e) => e.code === 'analysis.profile-duplicate')).toHaveLength(1);
-  });
-
-  it('bad rows inside define profile diagnose without killing the block', () => {
-    const errors = errorsOf(
-      'define profile odd\n  vibes drifting\n  coherence wobbly\n  coherence drifting\n  coherence drifting\n',
-    );
-    expect(errors.filter((e) => e.code === 'analysis.unknown-dimension')).toHaveLength(1);
-    expect(errors.filter((e) => e.code === 'analysis.unknown-dimension-value')).toHaveLength(1);
-    // Rows 3 and 4 both re-set `coherence` after row 2 claimed it — one
-    // diagnostic per offending row.
-    expect(errors.filter((e) => e.code === 'analysis.profile-row-duplicate')).toHaveLength(2);
-  });
-});
-
 describe('D5 — custom vocabulary (Option 2)', () => {
   it('define mood and define personality join the vocabulary everywhere', () => {
     const result = compileStory(
@@ -747,7 +681,7 @@ describe('ADR-318 D3/D7 — temperaments', () => {
 
   it('an inline ordering synthesizes an @-named def (the Colonel shape)', () => {
     const result = compileStory(
-      'create the Colonel\n  a person\n  temperament honor over fear and honor over duty\n\n  Him.\n',
+      'create the Colonel\n  a person\n  temperament love over fear and love over duty\n\n  Him.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const colonel = result.ir.entities.find((e) => e.id === 'colonel')!;
@@ -755,8 +689,8 @@ describe('ADR-318 D3/D7 — temperaments', () => {
     const defName = colonel.character!.temperaments[0].name;
     expect(defName).toBe('colonel@temperament-1');
     expect(result.ir.temperaments?.find((t) => t.name === defName)?.pairs).toEqual([
-      ['honor', 'fear'],
-      ['honor', 'duty'],
+      ['love', 'fear'],
+      ['love', 'duty'],
     ]);
   });
 
@@ -812,7 +746,7 @@ describe('ADR-318 D3/D7 — temperaments', () => {
   it('a duplicate def name and an unknown reference each error', () => {
     expect(
       errorsOf(
-        'define temperament brave\n  duty over fear\n\ndefine temperament brave\n  honor over fear\n',
+        'define temperament brave\n  duty over fear\n\ndefine temperament brave\n  love over fear\n',
       ).filter((e) => e.code === 'analysis.duplicate-temperament'),
     ).toHaveLength(1);
     const unknown = errorsOf(
@@ -836,7 +770,7 @@ describe('ADR-318 D3/D7 — temperaments', () => {
     ).filter((e) => e.code === 'analysis.temperament-tie');
     expect(sameState).toHaveLength(1);
     const unconditional = errorsOf(
-      'create Tobias\n  a person\n  temperament duty over fear\n  temperament honor over fear\n\n  A man.\n',
+      'create Tobias\n  a person\n  temperament duty over fear\n  temperament love over fear\n\n  A man.\n',
     ).filter((e) => e.code === 'analysis.temperament-tie');
     expect(unconditional).toHaveLength(1);
   });
@@ -866,14 +800,14 @@ describe('ADR-318 D3/D7 — temperaments', () => {
 describe('ADR-318 D4/D5 — principles, obligations, codes', () => {
   it('never-lines land as infinitive categories; scope and except resolve (the Housekeeper shape)', () => {
     const result = compileStory(
-      'create the Children\n  a person\n\n  Them.\n\ncreate the Housekeeper\n  a person, very loyal\n  never lies, except to protect the Children\n  protects the Children\n\n  Her.\n',
+      'create the Children\n  a person\n\n  Them.\n\ncreate the Housekeeper\n  a person, very loyal\n  never steals, except the Children\n  answers honestly\n\n  Her.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const hk = result.ir.entities.find((e) => e.id === 'housekeeper')!;
     expect(hk.character?.principles.map((p) => ({ category: p.category, except: p.except }))).toEqual([
-      { category: 'lie', except: { kind: 'protect', scope: { kind: 'entity', value: 'children' } } },
+      { category: 'steal', except: { kind: 'object', scope: { kind: 'entity', value: 'children' } } },
     ]);
-    expect(hk.character?.obligations).toMatchObject([{ kind: 'protects', scope: { kind: 'entity', value: 'children' } }]);
+    expect(hk.character?.obligations).toMatchObject([{ kind: 'answers honestly' }]);
   });
 
   it('multi-word categories longest-match their third-person surface', () => {
@@ -908,12 +842,12 @@ describe('ADR-318 D4/D5 — principles, obligations, codes', () => {
 
   it('a code flattens before bare lines and never reaches the wire', () => {
     const result = compileStory(
-      'define code servants-code\n  never betrays a confidence\n  never steals\n  protects the Household\n\ncreate the Household\n  a person\n\n  Them.\n\ncreate the Butler\n  a person\n  code servants-code\n  never lies\n\n  Him.\n',
+      'define code servants-code\n  never betrays a confidence\n  never steals\n  answers honestly\n\ncreate the Butler\n  a person\n  code servants-code\n  never lies\n\n  Him.\n',
     );
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
     const butler = result.ir.entities.find((e) => e.id === 'butler')!;
     expect(butler.character?.principles.map((p) => p.category)).toEqual(['betray a confidence', 'steal', 'lie']);
-    expect(butler.character?.obligations).toMatchObject([{ kind: 'protects', scope: { kind: 'entity', value: 'household' } }]);
+    expect(butler.character?.obligations).toMatchObject([{ kind: 'answers honestly' }]);
     expect(JSON.stringify(result.ir).includes('servants-code')).toBe(false);
   });
 
@@ -966,87 +900,6 @@ describe('ADR-318 D4/D5 — principles, obligations, codes', () => {
     expect(
       errorsOf('define code odd\n  goal flee, low\n').filter((e) => e.code === 'parse.code-line'),
     ).toHaveLength(1);
-  });
-});
-
-describe('ADR-318 D7 — honor', () => {
-  it('`honor before <scope>` binds the full platform bundle (the Colonel shape)', () => {
-    const result = compileStory(
-      'create the Regiment\n  a person\n\n  Them.\n\ncreate the Colonel\n  a person, vain\n  honor before the Regiment\n  temperament honor over fear\n\n  Him.\n',
-    );
-    expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
-    const colonel = result.ir.entities.find((e) => e.id === 'colonel')!;
-    expect(colonel.character?.honor).toMatchObject({
-      scope: { kind: 'entity', value: 'regiment' },
-      except: [],
-      faceActs: ['backs down', 'shows fear', 'admits fault', 'pleads', 'accepts insult', 'caught lying'],
-    });
-  });
-
-  it('a named bundle binds its subset; the def never reaches the wire; except lists entities', () => {
-    const result = compileStory(
-      'define honor soldiers-honor\n  backs down\n  shows fear\n\ncreate the Duke\n  a person\n\n  Him.\n\ncreate the Sergeant\n  a person\n  honor soldiers-honor before anyone, except the Duke\n\n  Him.\n',
-    );
-    expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
-    const sergeant = result.ir.entities.find((e) => e.id === 'sergeant')!;
-    expect(sergeant.character?.honor).toMatchObject({
-      scope: { kind: 'anyone' },
-      except: ['duke'],
-      faceActs: ['backs down', 'shows fear'],
-    });
-    expect(JSON.stringify(result.ir).includes('soldiers-honor')).toBe(false);
-  });
-
-  it('a classifier scope resolves (`honor before a servant`)', () => {
-    const result = compileStory('define trait servant\n\ncreate the Master\n  a person\n  honor before a servant\n\n  Him.\n');
-    expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
-    const master = result.ir.entities.find((e) => e.id === 'master')!;
-    expect(master.character?.honor?.scope).toEqual({ kind: 'classifier', value: 'servant' });
-  });
-
-  it('an unknown face-act, a duplicate face-act, and a duplicate bundle each error', () => {
-    const unknown = errorsOf('define honor odd\n  faints\n').filter(
-      (e) => e.code === 'analysis.unknown-face-act',
-    );
-    expect(unknown).toHaveLength(1);
-    expect(unknown[0].message).toContain('backs down');
-    expect(
-      errorsOf('define honor odd\n  backs down\n  backs down\n').filter(
-        (e) => e.code === 'analysis.face-act-duplicate',
-      ),
-    ).toHaveLength(1);
-    expect(
-      errorsOf('define honor odd\n  pleads\n\ndefine honor odd\n  backs down\n').filter(
-        (e) => e.code === 'analysis.duplicate-honor',
-      ),
-    ).toHaveLength(1);
-  });
-
-  it('an unknown bundle reference and a second honor line each error', () => {
-    const unknown = errorsOf(
-      'define honor soldiers-honor\n  backs down\n\ncreate Tobias\n  a person\n  honor soldier-honor before anyone\n\n  A man.\n',
-    ).filter((e) => e.code === 'analysis.unknown-honor');
-    expect(unknown).toHaveLength(1);
-    expect(unknown[0].message).toContain('soldiers-honor');
-    expect(
-      errorsOf('create Tobias\n  a person\n  honor before anyone\n  honor before anyone\n\n  A man.\n').filter(
-        (e) => e.code === 'analysis.honor-duplicate',
-      ),
-    ).toHaveLength(1);
-  });
-
-  it('honor on a non-person gates; a missing `before` and an empty bundle error at parse', () => {
-    expect(
-      errorsOf('create a Lantern\n  a thing, singular\n  honor before anyone\n\n  A lantern.\n').filter(
-        (e) => e.code === 'analysis.character-line-person-only',
-      ),
-    ).toHaveLength(1);
-    expect(
-      errorsOf('create Tobias\n  a person\n  honor the Regiment\n\n  A man.\n').filter(
-        (e) => e.code === 'parse.honor-before',
-      ),
-    ).toHaveLength(1);
-    expect(errorsOf('define honor hollow\n').filter((e) => e.code === 'parse.honor-empty')).toHaveLength(1);
   });
 });
 

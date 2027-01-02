@@ -864,8 +864,6 @@ create Hale aka guildmaster, guildmaster hale
   pronouns he
   in the Guildmaster's Study
   mood calm
-  temperament honor over duty
-  honor before anyone
   knows the-wrong-dial, witnessed, certain
   states, reversible: guarded, excused, offended
 

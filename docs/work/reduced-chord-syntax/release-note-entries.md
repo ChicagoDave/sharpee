@@ -106,3 +106,10 @@ Each phase adds what an author will see. The language phase of the plan checks t
 - **Seeing somebody give or take a thing no longer changes a feeling** (Phase 12). A feeling changes only where you write it. Mood and threat still move by themselves.
 - **`spreads … to trusted` tells those the person `trusts`** (Phase 12). It used to tell anyone they liked.
 - **A mood is changed by naming whose it is** (Phase 12): `change Merneb's mood to angry`, in any block.
+
+- **A goal says how often it runs and how long it lasts** (Phase 13): `goal win-priya-over, medium, repeating while not Priya trusts Lionel`. `once` never runs again. With none of these it runs as it did.
+  - New steps: `change`, `make Bram trust Tansy`, `move the thief to the Treasure Room`, and an act of losing face. Any step may end with `when`.
+- **An influence may have a `while`** (Phase 13). It ends for everybody when that stops being true, says its `on expired` phrase once, and comes back when it is true again.
+- **Somebody can lose face** (Phase 13): `Ansgar admits fault`, in a clause or a goal. It prints nothing, and those who see it know of it.
+- **A person `burdened by` something starts the story burdened** (Phase 13). It did nothing before. They now break after three lies where it took five, and after two where somebody `remorseful` needed three. Look at each row with `when <person> is clear`.
+- **`define profile`, `cognitive-profile`, `protects`, `except to protect`, `honor before`, `define honor` and `honor` in `temperament` are gone** (Phase 13). They did nothing in play. Take the lines out.

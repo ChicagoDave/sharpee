@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteFeelings, rewriteQuestions, rewriteBareAsking, rewriteRequirements, rewriteSurfacesAt, rewriteSecondWith, rewriteTraitStates, withoutPositions } from '../reduce-chord.mjs';
+import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteFeelings, rewriteQuestions, rewriteBareAsking, rewriteUnfinished, rewriteRequirements, rewriteSurfacesAt, rewriteSecondWith, rewriteTraitStates, withoutPositions } from '../reduce-chord.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
@@ -284,6 +284,27 @@ describe('the rewrite for feelings', () => {
 
   it('leaves a mood in no person\'s block to a person', () => {
     expect(rewriteFeelings('define trait moody\n  on every turn\n    change mood to sad\n')).toMatchObject({ changed: 0, left: [{ line: 3 }] });
+  });
+});
+
+describe('the rewrite for the unfinished features', () => {
+  it('takes out each line and block, and leaves the rest as it was', () => {
+    const text = 'define profile fevered\n  lucidity episodic\n\ndefine code rule\n  never lies\n  protects Bob\n\ncreate Ann\n  a person\n  cognitive-profile fevered\n  never harms, except to protect Bob\n  honor before anyone\n  temperament honor over fear\n\n  She protects nobody.\n';
+    const done = rewriteUnfinished(text);
+    expect(done.text).toBe('define code rule\n  never lies\n\ncreate Ann\n  a person\n  never harms\n\n  She protects nobody.\n');
+    expect(done.left).toEqual([]);
+    expect(rewriteUnfinished(done.text).changed).toBe(0);
+  });
+
+  it('keeps what else a temperament weighs, its name and its state', () => {
+    const one = (line: string): string => rewriteUnfinished(`create Ann\n  a person\n${line}\n`).text.split('\n')[2];
+    expect(one('  temperament honor over fear and duty over desire while calm')).toBe('  temperament duty over desire while calm');
+    expect(one('  temperament steady with honor over fear')).toBe('  temperament steady');
+    expect(one('  temperament duty over fear')).toBe('  temperament duty over fear');
+  });
+
+  it('leaves a line it cannot read to a person', () => {
+    expect(rewriteUnfinished('create Ann\n  temperament honor over courage\n')).toMatchObject({ changed: 0, left: [{ line: 2 }] });
   });
 });
 

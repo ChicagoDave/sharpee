@@ -140,7 +140,7 @@ describe('createCharacterModelPhase — assembled phase over a real world', () =
     // (conditionHeld: the edge sample that activated it — seam-1 ruling)
     expect(cookTrait.goalState['greet']).toEqual({
       active: false, currentStep: 0, paused: false, interrupted: false, prepared: false,
-      conditionHeld: true,
+      conditionHeld: true, runs: 1,
     });
     expect(events.some(e => e.type === 'character.goal.step')).toBe(true);
   });

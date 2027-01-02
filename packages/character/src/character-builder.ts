@@ -46,6 +46,7 @@ import { PropagationOptions, buildPropagationProfile } from './propagation/build
 import { GoalDef, MovementProfile } from './goals/goal-types.js';
 import { GoalBuilder } from './goals/builder.js';
 import { InfluenceDef, ResistanceDef } from './influence/influence-types.js';
+import { startingPressure } from './arbiter/pressure.js';
 import { InfluenceBuilder } from './influence/builder.js';
 import type { InterruptsRule } from './conversation/who-speaks.js';
 
@@ -845,7 +846,9 @@ export class CharacterBuilder {
       ...(this._principles.length > 0 ? { principles: this._principles.map((p) => ({ ...p })) } : {}),
       ...(this._obligations.length > 0 ? { obligations: this._obligations.map((o) => ({ ...o })) } : {}),
       ...(this._honor !== undefined ? { honor: { ...this._honor, faceActs: [...this._honor.faceActs] } } : {}),
-      ...(this._burdenedBy.length > 0 ? { burdenedBy: [...this._burdenedBy] } : {}),
+      ...(this._burdenedBy.length > 0
+        ? { burdenedBy: [...this._burdenedBy], pressure: startingPressure(this._burdenedBy) }
+        : {}),
     };
 
     // Collect custom predicates

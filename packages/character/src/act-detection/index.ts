@@ -20,6 +20,7 @@ export {
   witnessActs,
   witnessStatement,
   derivedTopicFor,
+  LOST_FACE_EVENT,
   type DetectedAct,
 } from './act-detection.js';
 export {

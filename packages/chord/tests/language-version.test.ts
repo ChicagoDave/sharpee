@@ -377,7 +377,11 @@ const PINNED = {
   // naming whose it is, and a feeling is a sentence about the person, with a
   // strength, several toward one target. Breaking; the 4.5.0 pin re-recorded,
   // as above.
-  ebnfSha256: '36961518a1fd71abc938c3019c995335be2859c0fc035b5859cd58fce27e637f',
+  // Re-pinned 2027-01-02 (ADR-423 changes 32, 33, 34, 36 and 37): how often a
+  // goal runs, its `while` and its new steps, an influence's `while`, an act of
+  // losing face as a line, and the forms of three unfinished features gone.
+  // Breaking; the 4.5.0 pin re-recorded, as above.
+  ebnfSha256: '1d350a7283e20520c50d0cb02fcff766330fad4b4b85c3dc2843421e12fcdccb',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

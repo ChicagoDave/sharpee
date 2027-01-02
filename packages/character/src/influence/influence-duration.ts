@@ -11,7 +11,7 @@
  * All turn arithmetic goes through the character-clock seam.
  *
  * Public interface: trackInfluence, isUnderInfluence,
- *   expireInfluencesForTurn, expireInfluencesBySeparation.
+ *   expireInfluencesForTurn, expireInfluencesBySeparation, expireInfluencesThatCeased.
  * Owner context: @sharpee/character / influence
  */
 
@@ -142,6 +142,23 @@ export function expireInfluencesForTurn(
   });
 
   return expired;
+}
+
+/**
+ * Expire the effects, homed on a trait, of influences that no longer hold
+ * (ADR-423 change 33).
+ *
+ * @param trait - The trait whose effects to expire
+ * @param holds - Whether the influence an effect came from still holds
+ * @returns Effects that were removed
+ */
+export function expireInfluencesThatCeased(
+  trait: CharacterModelTrait,
+  holds: (effect: InfluenceInForce) => boolean,
+): InfluenceInForce[] {
+  const ceased = trait.influencesInForce.filter((effect) => !holds(effect));
+  if (ceased.length > 0) trait.influencesInForce = trait.influencesInForce.filter(holds);
+  return ceased;
 }
 
 /**

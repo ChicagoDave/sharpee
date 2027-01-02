@@ -447,10 +447,7 @@ export type Declaration =
   | DefineFact
   | DefineTemperament
   | DefineCode
-  | DefineHonor
   | DefineWitnessedTopic
-  // ADR-310 D4 named cognitive profiles:
-  | DefineProfile
   // ADR-310 D5 custom vocabulary (Option 2, David 2026-08-15):
   | DefineMood
   | DefinePersonality
@@ -1128,28 +1125,12 @@ export interface CreateDecl {
   temperaments: TemperamentDecl[];
   /** `never <category> [scope][, except …]` principle lines (ADR-318 D4). */
   nevers: NeverDecl[];
-  /** `protects <scope>` / `answers honestly` obligation lines (ADR-318 D4/D5). */
+  /** `answers honestly` obligation lines (ADR-318 D4/D5). */
   obligations: ObligationLineDecl[];
   /** `code <name>` bundle references (ADR-318 D4) — union with the bare lines. */
   codes: Array<{ name: string; span: Span }>;
-  /** `honor [<name>] before <scope>[, except …]` lines (ADR-318 D7) — at most one is legal (analyzer gate). */
-  honors: HonorLineDecl[];
   /** `burdened by <topic>` pre-story conscience seeds (ADR-318 D8) — the topic must be held (analyzer gate). */
   burdens: Array<{ topic: NameRef; span: Span }>;
-  span: Span;
-}
-
-/**
- * One `honor` line (ADR-318 D7): the full face-act bundle (`honor before
- * the regiment`) or a named selective bundle (`honor soldiers-honor before
- * anyone`). Audience scope reuses the D9/D10 grammar; `except` lists
- * entities (the spreads idiom).
- */
-export interface HonorLineDecl {
-  /** The `define honor` bundle name; null = the full platform bundle. */
-  name: string | null;
-  scope: ScopeRefDecl;
-  except: NameRef[];
   span: Span;
 }
 
@@ -1166,12 +1147,9 @@ export interface NeverDecl {
 }
 
 /**
- * `, except [to protect] <scope>` (ADR-318 D4/D6 — exp-02's collision
- * carve-out). With `to protect`, the principle yields to the obligation
- * protecting that scope; without, the act's object in scope is exempt.
+ * `, except <scope>` (ADR-318 D4/D6): the act's object in scope is exempt.
  */
 export interface ExceptClauseDecl {
-  protect: boolean;
   scope: ScopeRefDecl;
   span: Span;
 }
@@ -1181,11 +1159,9 @@ export type ScopeRefDecl =
   | { kind: 'anyone'; span: Span }
   | { kind: 'ref'; ref: NameRef };
 
-/** One obligation line (ADR-318 D4/D5): `protects <scope>` or `answers honestly`. */
+/** One obligation line (ADR-318 D4/D5): `answers honestly`. */
 export interface ObligationLineDecl {
-  kind: 'protects' | 'answers-honestly';
-  /** Present for `protects`; null for `answers honestly`. */
-  scope: ScopeRefDecl | null;
+  kind: 'answers-honestly';
   span: Span;
 }
 
@@ -1193,7 +1169,7 @@ export interface ObligationLineDecl {
  * One `temperament` line on a create block (ADR-318 D3/D7): a named
  * reference with optional pair overrides (`temperament steadfast with
  * desire over fear while resolute`) or an inline anonymous ordering
- * (`temperament honor over fear`). Word resolution, the override fold,
+ * (`temperament duty over fear`). Word resolution, the override fold,
  * and the same-state tie are the analyzer's gates.
  */
 export interface TemperamentDecl {
@@ -1229,6 +1205,10 @@ export interface GoalDecl {
   name: string;
   /** Priority word from the header's comma slot; null when missing (parse error already reported). */
   priority: { word: string; span: Span } | null;
+  /** `repeating` or `once` after the priority (ADR-423 change 32); null when neither is written. */
+  repeat: 'repeating' | 'once' | null;
+  /** `while <condition>` on the header (ADR-423 change 32). */
+  whileCondition: ConditionNode | null;
   /** `active when <condition>`; null = always active. */
   activeWhen: ConditionNode | null;
   steps: GoalStepDecl[];
@@ -1241,9 +1221,17 @@ export interface GoalDecl {
  * words with the block's owner implied as the actor. The parser admits a
  * `perform` line when its first word lemma-matches a known action verb and
  * carries the words raw; the analyzer matches the shape and resolves the slots
- * exactly as it does for an acting statement.
+ * exactly as it does for an acting statement. A `statement` step is a line a
+ * clause could hold: a `change`, a feeling, `move <person> to <room>`, or an
+ * act of losing face (ADR-423 changes 32 and 34). Its `when` is the step's.
  */
-export type GoalStepDecl =
+export type GoalStepDecl = GoalStepAct & {
+  /** `when <condition>` after the step (ADR-423 change 32); null when none is written. */
+  when: ConditionNode | null;
+};
+
+/** What a goal step does, without its `when`. */
+export type GoalStepAct =
   | { kind: 'seek'; target: NameRef; in: NameRef | null; span: Span }
   | { kind: 'acquire'; target: NameRef; span: Span }
   | { kind: 'wait-for'; condition: ConditionNode; span: Span }
@@ -1252,7 +1240,9 @@ export type GoalStepDecl =
   | { kind: 'say'; target: NameRef | null; entries: SayEntryDecl[]; span: Span }
   | { kind: 'give'; item: NameRef; target: NameRef; span: Span }
   | { kind: 'drop'; item: NameRef; in: NameRef | null; span: Span }
-  | { kind: 'perform'; words: Array<{ text: string; span: Span }>; span: Span };
+  | { kind: 'perform'; words: Array<{ text: string; span: Span }>; span: Span }
+  // The analyzer makes a `lose-face` an `act` where the story has an action of the same words, and refuses that here.
+  | { kind: 'statement'; statement: ChangeStmt | ChangePlayerStmt | ChangeMoodStmt | MakeFeelingStmt | MoveStmt | LoseFaceStmt | ActStmt; span: Span };
 
 /**
  * One entry of a `say` step (ADR-421 D4). `say <phrase> to <person>` on one
@@ -1282,6 +1272,8 @@ export interface InfluenceDecl {
   kind: 'influence';
   name: string;
   slots: Array<{ word: string; span: Span }>;
+  /** `while <condition>` on the header (ADR-423 change 33); null when none is written. */
+  whileCondition: ConditionNode | null;
   effects: InfluenceEffectDecl[];
   span: Span;
 }
@@ -1418,18 +1410,6 @@ export interface DefineWitnessedTopic {
 }
 
 /**
- * `define honor <name> …` (ADR-318 D7): a named selective
- * face-act bundle — one face-act per body line, raw words (resolution is
- * the analyzer's gate). The ladder rung above `honor before <scope>`.
- */
-export interface DefineHonor {
-  kind: 'define-honor';
-  name: string;
-  faceActs: Array<{ words: Array<{ word: string; span: Span }>; span: Span }>;
-  span: Span;
-}
-
-/**
  * `define temperament <name> …` (ADR-318 D3): a named
  * force ordering. Body lines are `<force> over <force>` pairs; force
  * resolution is the analyzer's gate.
@@ -1438,19 +1418,6 @@ export interface DefineTemperament {
   kind: 'define-temperament';
   name: string;
   pairs: ForcePairDecl[];
-  span: Span;
-}
-
-/**
- * `define profile <name> …` (ADR-310 D4): a named cognitive
- * profile. Body rows are `<dimension> <value>`; unstated dimensions
- * inherit from `clear-headed` at compile time (a profile is always
- * complete). Word resolution is the analyzer's gate.
- */
-export interface DefineProfile {
-  kind: 'define-profile';
-  name: string;
-  rows: Array<{ dimension: string; value: string; span: Span }>;
   span: Span;
 }
 
@@ -2379,6 +2346,7 @@ export type Statement =
   | ChangePlayerStmt
   | ChangeMoodStmt
   | MakeFeelingStmt
+  | LoseFaceStmt
   | MoveStmt
   | WearStmt
   | KnowStmt
@@ -2611,6 +2579,19 @@ export interface MakeFeelingStmt {
   feeling: string;
   strength: string | null;
   target: NameRef;
+  stmtWhen: ConditionNode | null;
+  span: Span;
+}
+
+/** `<person> <act>` for one of the six acts of losing face (ADR-423 change 34): `Ansgar admits fault`. */
+export interface LoseFaceStmt {
+  kind: 'lose-face';
+  person: NameRef;
+  /** The act as the manifest spells it: `is caught lying` is `caught lying`. */
+  act: string;
+  /** The whole line before its `when`, and the body it stands in, as an ActStmt has them: the story may have an action with these words. */
+  words: ActStmt['words'];
+  bodyKind: string;
   stmtWhen: ConditionNode | null;
   span: Span;
 }

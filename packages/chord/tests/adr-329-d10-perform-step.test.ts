@@ -195,11 +195,8 @@ describe('what the step refuses (ADR-329 D10)', () => {
     expect(e.message).toContain("an action's own words");
   });
 
-  it('a `when` suffix on a step is refused, pointing at `wait for`', () => {
-    const e = errorFor('open the door when the door is closed');
-    expect(e.code).toBe('parse.goal-step');
-    expect(e.message).toContain('wait for');
-    expect(codesFor('open the door when the door is closed')).toEqual(['parse.goal-step']);
+  it('a `when` suffix on a step is not one of them since ADR-423 change 32, and is no part of its slots', () => {
+    expect(codesFor('open the door when the door is closed')).toEqual([]);
   });
 
   it('words that fit none of the verb\'s shapes are `analysis.act-slot-shape`, listing them: bare `open`', () => {

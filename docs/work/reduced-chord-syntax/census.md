@@ -979,3 +979,54 @@ Made 2027-01-02, session 1c35f8. Changes 30 and 31, as `forms-phase-12.md` says.
 | Derived rule tests that fail in the capability check | 102 | 102 |
 
 PaneHost.Tests are not among this phase's gates and were not run. UPPS fails 20 cards and Wumpus 7, as at Phase 11.
+
+## 19. What Phase 13 changed
+
+Made 2027-01-02, session 07febc. Changes 32, 33, 34, 36 and 37, as `forms-phase-13.md` says.
+
+**The same meaning.** 402 files were compiled with Phase 12's compiler and this one, before and after the script took out the forms of change 36. 24 differ, by the lines taken out and the numbering of the temperaments beside them, and nothing else. The script changed 55 lines in 25 Chord files and one in the guide.
+
+**What moved**
+
+- No Dungeo line, and no card of a test story.
+- Three cards of `e056-hospital-in-the-church`. Dunn is burdened from the start, so he tells his second lie first and breaks on the third asking. `26kw7zaa` claims that lie now, and `2d7o4c9v`, the extra asking, is gone. David agreed to both.
+- The other people `burdened by` something also break sooner. No card of theirs moved.
+
+**Found by a review, and mended, each with a test**
+
+- Losing face in a clause or a topic row happened in the room of whoever gave the command. It happens where the person is.
+- Inside `each`, and beside a `move` in a story's own action, it was worked out after the later lines had run. It is done at its own line.
+- An influence whose `while` stopped holding stayed on a player with a character model, and on somebody when whoever had it became the player.
+- Its `on expired` line was said for each person when what ended it also parted them.
+- A story's own action was missed when its grammar had `or` in it, asked for more words, or stood in an imported file. `Ann pleads` was then losing face.
+- An act of losing face inside an `each` or a `select` before the game starts compiled and did nothing. It is refused.
+- A goal started again after a stop could run once too often.
+
+**Readings taken**
+
+- In a goal, a story's own action is written with no name: `plead`, and not `Ann pleads`. The other way is `analysis.goal-step-named-act`.
+- Where a story has an action that begins with the words of an act, the line is that action, though the action asks for more: with `plead or reason with the target`, `Okoro pleads` is refused for want of somebody to plead with.
+- A goal that makes its own owner the player waits while they are played. Its later steps are the author's to place.
+- The IR keeps the fields of the three unfinished features, and so does the step that puts them on a person. The platform's tests give them to a compiled story by hand.
+
+**Left for later**
+
+- `remove` and `start` in a goal are still the person's own acts. That half of fault 267 is not in ADR-423.
+- `is caught lying` frees nobody from keeping up a lie (ADR-318 D9). It waits for the work on honor.
+- A player with a character model never learns of an act they see (issue 1122).
+- An influence may stay on such a player after they walk away, and `on expired` is said for each person when whoever has it leaves (issue 1121).
+
+**The results**, beside Phase 12's:
+
+| Floor | Phase 12 | Phase 13 |
+|---|---|---|
+| `test:ci` | 74 of 74 | 74 of 74 |
+| `test:scripts` | 273 | 276 |
+| The testing surface | 392 | 392 |
+| The Dungeo chain | 949 passed | no failure |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same, and the same failing lines |
+| The test stories with a tree | 14 pass | 15 pass |
+| The finish line | 246 rows, 13,341 cards | 254 rows, 13,380 cards |
+| Derived rule tests that fail in the capability check | 102 | 102 |
+
+PaneHost.Tests, UPPS and Wumpus are not among this phase's gates and were not run.

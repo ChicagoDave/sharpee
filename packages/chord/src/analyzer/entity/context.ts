@@ -27,7 +27,8 @@ import type {
   CreateDecl,
   DefinePronouns,
   ForcePairDecl,
-  GoalStepDecl,
+  GoalStepAct,
+  Statement,
   LandingDecl,
   MoveClause,
   NameRef,
@@ -53,8 +54,8 @@ import type {
   IRFactDef,
   IRFeelsEntry,
   IRGoalDef,
-  IRGoalStep,
-  IRHonorDecl,
+  IRGoalStepAct,
+  IRStatement,
   IRInfluenceDef,
   IRKnowsEntry,
   IRMemory,
@@ -113,7 +114,6 @@ export interface EntityDraft {
   kinds: IRComposition[];
   traits: IRComposition[];
   personality: IRPersonalityEntry[];
-  profile?: Record<string, string>;
   mood?: string;
   feels: IRFeelsEntry[];
   knows: IRKnowsEntry[];
@@ -126,7 +126,6 @@ export interface EntityDraft {
   temperaments: IRTemperamentBinding[];
   principles: IRPrincipleEntry[];
   obligations: IRObligationEntry[];
-  honor?: IRHonorDecl;
   burdenedBy: string[];
   startsStates: string[];
   /** The `remembers` lines (ADR-418); undefined when the block has none. */
@@ -190,8 +189,6 @@ export interface EntityBuildContext {
   readonly temperamentDefs: Map<string, IRTemperamentDef>;
   /** `define code` bundles by name. */
   readonly codes: ReadonlyMap<string, { principles: IRPrincipleEntry[]; obligations: IRObligationEntry[] }>;
-  /** `define honor` bundles by name — the face acts each names. */
-  readonly honorDefs: ReadonlyMap<string, string[]>;
   /** The `rooms` group each created room came from (ADR-360 D1); written blocks are absent. */
   readonly groupOrigins: ReadonlyMap<CreateDecl, RoomGroupOrigin>;
   /** The story locale's singular and plural rules and its name stopwords (ADR-409 D2). */
@@ -228,7 +225,6 @@ export interface EntityBuildContext {
    * @param thing the thing whose block the line is in
    */
   requirePhrase(key: string, nameSpan: Span, thing?: EntitySymbol | null): void;
-  routeProfileComposition(comp: CompositionItem, isPerson: boolean, entityName: string, isDuplicate: boolean): Record<string, string> | null;
   routeCharacterComposition(comp: CompositionItem, isPerson: boolean, entityName: string, out: IRPersonalityEntry[]): boolean;
   isMoodWord(word: string): boolean;
   moodVocabulary(): string[];
@@ -238,11 +234,13 @@ export interface EntityBuildContext {
     construct: 'knows' | 'thinks',
   ): { source?: string; confidence?: string; confided?: boolean; ok: boolean };
   canonicalFactValue(v: NameRef): string | null;
-  lowerPerformStep(step: Extract<GoalStepDecl, { kind: 'perform' }>): IRGoalStep | null;
+  lowerPerformStep(step: Extract<GoalStepAct, { kind: 'perform' }>): IRGoalStepAct | null;
+  /** A goal step that is one of the story's own statements (ADR-423 changes 32 and 34). */
+  resolveGoalStatement(stmt: Statement, scope: Scope, key: string): IRStatement;
   resolveForcePairs(pairs: ForcePairDecl[], owner: string): Array<[string, string]>;
   categorySurface(category: string): string;
   resolveNeverLine(n: NeverDecl): IRPrincipleEntry | null;
-  resolveObligationLine(o: ObligationLineDecl): IRObligationEntry | null;
+  resolveObligationLine(o: ObligationLineDecl): IRObligationEntry;
   resolveScopeRefDecl(s: ScopeRefDecl): IRScopeRef | null;
   buildLanding(landing: LandingDecl): IRLanding;
   /** The phrase keys a block's description and `first time` prose are registered under. */

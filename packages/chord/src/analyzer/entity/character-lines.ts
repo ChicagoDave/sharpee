@@ -22,7 +22,7 @@
  */
 import { CHARACTER_MANIFEST } from '../../character-manifest.js';
 import { irStrength, NEUTRAL, writtenFeeling } from '../../feelings.js';
-import type { IRFeelsEntry, IRGoalStep, IRResistsEntry, IRSayEntry, IRSpreads } from '../../ir.js';
+import type { IRFeelsEntry, IRGoalStep, IRGoalStepAct, IRResistsEntry, IRSayEntry, IRSpreads } from '../../ir.js';
 import { factIdOf } from '../declared.js';
 import { normalizeTopic } from '../topic.js';
 import type { EntityLineBuilder } from './context.js';
@@ -188,32 +188,33 @@ export const characterLinesBuilder: EntityLineBuilder = {
         continue;
       }
       const steps: IRGoalStep[] = [];
-      for (const step of g.steps) {
+      for (const [index, step] of g.steps.entries()) {
+        const lowered: IRGoalStepAct[] = [];
         switch (step.kind) {
           case 'seek': {
             const target = context.resolveEntityId(step.target);
             if (target === null) break;
             const inId = step.in ? context.resolveEntityId(step.in) : null;
             if (step.in && inId === null) break;
-            steps.push({ kind: 'seek', target, ...(inId !== null ? { in: inId } : {}), span: step.span });
+            lowered.push({ kind: 'seek', target, ...(inId !== null ? { in: inId } : {}), span: step.span });
             break;
           }
           case 'acquire': {
             const target = context.resolveEntityId(step.target);
-            if (target !== null) steps.push({ kind: 'acquire', target, span: step.span });
+            if (target !== null) lowered.push({ kind: 'acquire', target, span: step.span });
             break;
           }
           case 'wait-for':
-            steps.push({ kind: 'wait-for', condition: context.resolveCondition(step.condition, scope), span: step.span });
+            lowered.push({ kind: 'wait-for', condition: context.resolveCondition(step.condition, scope), span: step.span });
             break;
           case 'move-to': {
             const target = context.resolveEntityId(step.target);
-            if (target !== null) steps.push({ kind: 'move-to', target, span: step.span });
+            if (target !== null) lowered.push({ kind: 'move-to', target, span: step.span });
             break;
           }
           case 'act':
             context.requirePhrase(step.phraseKey, step.nameSpan, entity.sym);
-            steps.push({ kind: 'act', phraseKey: step.phraseKey, span: step.span });
+            lowered.push({ kind: 'act', phraseKey: step.phraseKey, span: step.span });
             break;
           case 'say': {
             // An entry's `when` is read as the line is said, so it may ask
@@ -228,13 +229,13 @@ export const characterLinesBuilder: EntityLineBuilder = {
             if (entity.sym) context.checkSayList(phrases, entity.sym);
             const target = step.target ? context.resolveEntityId(step.target) : null;
             if (step.target && target === null) break;
-            steps.push({ kind: 'say', ...(target !== null ? { target } : {}), phrases, span: step.span });
+            lowered.push({ kind: 'say', ...(target !== null ? { target } : {}), phrases, span: step.span });
             break;
           }
           case 'give': {
             const item = context.resolveEntityId(step.item);
             const target = context.resolveEntityId(step.target);
-            if (item !== null && target !== null) steps.push({ kind: 'give', item, target, span: step.span });
+            if (item !== null && target !== null) lowered.push({ kind: 'give', item, target, span: step.span });
             break;
           }
           case 'drop': {
@@ -242,19 +243,35 @@ export const characterLinesBuilder: EntityLineBuilder = {
             if (item === null) break;
             const inId = step.in ? context.resolveEntityId(step.in) : null;
             if (step.in && inId === null) break;
-            steps.push({ kind: 'drop', item, ...(inId !== null ? { in: inId } : {}), span: step.span });
+            lowered.push({ kind: 'drop', item, ...(inId !== null ? { in: inId } : {}), span: step.span });
             break;
           }
           case 'perform': {
-            const lowered = context.lowerPerformStep(step);
-            if (lowered !== null) steps.push(lowered);
+            const performed = context.lowerPerformStep(step);
+            if (performed !== null) lowered.push(performed);
             break;
           }
+          case 'statement':
+            if (step.statement.kind === 'act') {
+              const line = step.statement.words.map((word) => word.text).join(' ');
+              context.diagnostics.error(
+                'analysis.goal-step-named-act',
+                `This story has an action of its own with the words of \`${line}\`. A goal's step is the act of the person whose goal it is, so write the action as a player types it, with no name.`,
+                step.span,
+              );
+              break;
+            }
+            lowered.push({ kind: 'statement', statement: context.resolveGoalStatement(step.statement, scope, `goal.${entity.id}.${g.name}.${index}`), span: step.span });
+            break;
         }
+        const when = step.when ? context.resolveCondition(step.when, scope) : null;
+        steps.push(...lowered.map((act): IRGoalStep => (when === null ? act : { ...act, when })));
       }
       goals.push({
         id: g.name,
         priority: g.priority.word,
+        ...(g.repeat ? { repeat: g.repeat } : {}),
+        ...(g.whileCondition ? { while: context.resolveCondition(g.whileCondition, scope) } : {}),
         activeWhen: g.activeWhen ? context.resolveCondition(g.activeWhen, scope) : null,
         steps,
         span: g.span,
@@ -358,6 +375,7 @@ export const characterLinesBuilder: EntityLineBuilder = {
         name: inf.name,
         mode,
         range,
+        ...(inf.whileCondition ? { while: context.resolveCondition(inf.whileCondition, scope) } : {}),
         effect,
         ...(witnessed !== undefined ? { witnessed } : {}),
         ...(resisted !== undefined ? { resisted } : {}),

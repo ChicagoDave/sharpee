@@ -129,7 +129,7 @@ export function giveChosenLine(
     trait.releaseLine(source);
   } else {
     authorEvents.push(...takeLine(world, npc.id, trait, line, scene?.id));
-    if (options.registry) authorEvents.push(...moveGoalOn(options.registry, npc.id, trait, line));
+    if (options.registry) authorEvents.push(...moveGoalOn(options.registry, npc.id, trait, line, world));
     if (source.kind === 'goal') goalIds.push(source.goalId);
   }
   noteSaidDuringCommand(trait, goalIds);
@@ -238,7 +238,7 @@ export function createAsking(world: WorldModel, options: AskingOptions): Asking 
           given = giveChosenLine(world, npc, line, choice, askerId, options);
           break;
         }
-        letGo.push(...letLineGo(registry, speakerId, trait, line));
+        letGo.push(...letLineGo(registry, speakerId, trait, line, world));
         if (line.source.kind === 'goal') goalIds.push(line.source.goalId);
       }
       // Letting a line go was its goal's turn. It is recorded after the lines

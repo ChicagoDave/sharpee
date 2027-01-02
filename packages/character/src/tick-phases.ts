@@ -27,6 +27,7 @@
  *   docs/work/archive/adr-310/contracts.md §2 — the ordering contract.
  */
 
+import type { IRStatement } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { type IFEntity, type WorldModel, TraitType, type TemperamentDef } from '@sharpee/world-model';
 import type { CompiledStoryOracle } from './story-oracle.js';
@@ -110,6 +111,15 @@ export interface CharacterPhaseConfig {
 export type ArrivalReaction = (arrival: ArrivedFact, world: WorldModel) => ISemanticEvent[];
 
 /**
+ * Runs one of the story's own statements for a person whose goal has come to
+ * it (ADR-423 changes 32 and 34). The loader binds it at load, like the
+ * oracle.
+ *
+ * @returns The events it made
+ */
+export type StatementRunner = (statement: IRStatement, npcId: string, world: WorldModel) => ISemanticEvent[];
+
+/**
  * Holds per-NPC authored configs for the tick phase. Rebuilt from compiled
  * story data at every load; holds NO mutable runtime state (ADR-310 D17 —
  * the old toJSON/restoreState side path is deleted; everything it carried
@@ -126,6 +136,8 @@ export class CharacterPhaseRegistry {
   private witnessedAliases?: ReadonlyArray<{ actor: string; act: string; alias: string }>;
   /** The story's arrival reaction (GH #353) — bound at load, like the oracle. */
   private arrivalReaction?: ArrivalReaction;
+  /** What runs a goal's statement steps — bound at load, like the oracle. */
+  private statementRunner?: StatementRunner;
 
   /**
    * Register character configuration for an NPC.
@@ -180,6 +192,16 @@ export class CharacterPhaseRegistry {
   /** The bound arrival reaction, if any. */
   getArrivalReaction(): ArrivalReaction | undefined {
     return this.arrivalReaction;
+  }
+
+  /** Bind what runs a goal's statement steps (loader, at load — last-wins, like the oracle). */
+  setStatementRunner(runner: StatementRunner): void {
+    this.statementRunner = runner;
+  }
+
+  /** What runs a goal's statement steps, if bound. */
+  getStatementRunner(): StatementRunner | undefined {
+    return this.statementRunner;
   }
 
   /** Set the story's authored temperament definitions (loader, at load). */

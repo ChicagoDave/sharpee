@@ -48,12 +48,14 @@ export class TimersSection {
    * player describes the destination through the same queue (GH #331).
    * Which entity a `move` moves is a runtime fact, so any `move` counts.
    * A memory statement's event (ADR-418) waits in the same queue, and so does
-   * that of a mood or a feeling changed inside `each` (ADR-423 change 31).
+   * that of a mood or a feeling changed inside `each` (ADR-423 change 31) and
+   * of an act of losing face (change 34).
    */
   hasDeferredNarration(): boolean {
     return this.hasActingStatements()
       || this.irCarries((rec) => rec.kind === 'move' && 'entity' in rec && 'place' in rec)
       || this.irCarries((rec) => (rec.kind === 'remember' || rec.kind === 'forget' || rec.kind === 'set-remembering') && 'person' in rec)
+      || this.irCarries((rec) => rec.kind === 'lose-face' && 'person' in rec)
       || this.irCarries((rec) => rec.kind === 'each' && this.irCarries((inner) => inner.kind === 'change-mood' || inner.kind === 'make-feeling', rec.body));
   }
 

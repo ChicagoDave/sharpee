@@ -39,7 +39,6 @@ export function assembleEntity(draft: EntityDraft): IREntity {
     draft.feels.length > 0 ||
     draft.knows.length > 0 ||
     draft.thinks.length > 0 ||
-    draft.profile !== undefined ||
     draft.spreads !== undefined ||
     draft.goals.length > 0 ||
     draft.influences.length > 0 ||
@@ -48,7 +47,6 @@ export function assembleEntity(draft: EntityDraft): IREntity {
     draft.temperaments.length > 0 ||
     draft.principles.length > 0 ||
     draft.obligations.length > 0 ||
-    draft.honor !== undefined ||
     draft.burdenedBy.length > 0
       ? {
           character: {
@@ -57,7 +55,6 @@ export function assembleEntity(draft: EntityDraft): IREntity {
             feels: draft.feels,
             knows: draft.knows,
             thinks: draft.thinks,
-            ...(draft.profile !== undefined ? { profile: draft.profile } : {}),
             ...(draft.spreads !== undefined ? { spreads: draft.spreads } : {}),
             goals: draft.goals,
             influences: draft.influences,
@@ -66,7 +63,6 @@ export function assembleEntity(draft: EntityDraft): IREntity {
             temperaments: draft.temperaments,
             principles: draft.principles,
             obligations: draft.obligations,
-            ...(draft.honor !== undefined ? { honor: draft.honor } : {}),
             burdenedBy: draft.burdenedBy,
           },
         }

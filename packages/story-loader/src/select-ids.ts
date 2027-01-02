@@ -79,6 +79,7 @@ function* walk(body: IRStatement[]): Generator<IRStatement> {
       case 'change-player':
       case 'change-mood':
       case 'make-feeling':
+      case 'lose-face':
       case 'move':
       case 'wear':
       case 'take-off':

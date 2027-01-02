@@ -5,8 +5,9 @@
  * interceptable, and witnessed like a typed command. A conversation in
  * progress suppresses pursuit. A `say` step is not performed here: its line
  * is kept on the trait as pending, and the goal stays on the step until the
- * speech sub-step says it. Applied moves go on the surface for the scenes
- * sub-step.
+ * speech sub-step says it. A step that takes no turn — a `change`, a feeling,
+ * an act of losing face, or one whose `when` does not hold — is behind the
+ * goal at once. Applied moves go on the surface for the scenes sub-step.
  *
  * Public interface: runGoalSubStep, finishGoalStep, boundCompiledEval.
  * Owner context: @sharpee/character — goals.
@@ -16,6 +17,8 @@
  *   ADR-329 D6 — a step's act runs as one standard action through the entry.
  *   ADR-310 D16/D17 — conversation suppresses pursuit; state rides the trait.
  *   ADR-421 D2, D4 — a goal moves past a `say` step when the line is said.
+ *   ADR-423 changes 32, 34 — `while`, `repeating`, `once`, `when` on a step,
+ *     and the steps that are the story's own statements.
  *   ADR-339 D1 — this body moved here from tick-phases.ts unchanged.
  */
 
@@ -31,7 +34,7 @@ import {
   type IExitInfo,
   type DirectionType,
 } from '@sharpee/world-model';
-import type { IRCondition } from '@sharpee/chord';
+import type { IRCondition, IRStatement } from '@sharpee/chord';
 import { nounPhraseFor, IFActions, type ActSlots, type ExecutionEntry } from '@sharpee/stdlib';
 import { conversationSuppressesGoals } from '../conversation/conversation-marker.js';
 import { paramsOfLine } from '../conversation/raise-line.js';
@@ -45,6 +48,8 @@ import {
   type ActiveGoal,
   type GoalManager,
 } from './index.js';
+import { type CompiledConditionEval, conditionHolds } from '../authored-condition.js';
+import { takesNoTurn } from './goal-types.js';
 import { type TickContext, type SceneTickSurface, createEvent } from '../tick-support.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
 
@@ -122,7 +127,7 @@ function executeNpcGoals(
   // Activation above still re-evaluated — the goal simply does not act.
   if (conversationSuppressesGoals(trait, currentTurn)) return;
 
-  const activeGoal = keepReadyLines(npc, trait, manager, activeGoals, surface);
+  const activeGoal = keepReadyLines(npc, trait, manager, activeGoals, ctx, registry, surface, events);
   if (!activeGoal) return;
 
   const config = registry.getConfig(npc.id);
@@ -146,13 +151,15 @@ function executeNpcGoals(
   // performs it as the NPC through the execution entry. A step whose
   // action was refused neither advances nor announces itself — it retries
   // next tick, and each witnessed refusal narrates (ADR-329 D5).
-  const applied = performStep(stepResult, npc.id, npcLocation, world, act, events);
+  const applied = performStep(stepResult, npc.id, npcLocation, world, act, registry, events);
 
   // Applied moves feed the scenes sub-step's exit-close detection.
   const mutation = stepResult.status === 'completed' || stepResult.status === 'in-progress' ? stepResult.mutation : undefined;
   if (
     applied &&
-    (mutation?.kind === 'move' || (mutation?.kind === 'perform' && mutation.actionId === IFActions.GOING))
+    (mutation?.kind === 'move'
+      || (mutation?.kind === 'perform' && mutation.actionId === IFActions.GOING)
+      || (mutation?.kind === 'statement' && (world.getLocation(npc.id) || '') !== npcLocation))
   ) {
     surface.movedNpcIds.add(npc.id);
   }
@@ -175,7 +182,7 @@ function executeNpcGoals(
   }
 
   if (stepResult.status === 'completed' && applied) {
-    events.push(...finishGoalStep(npc.id, trait, manager, activeGoal.def.id));
+    events.push(...finishGoalStep(npc.id, trait, manager, activeGoal.def.id, world, registry));
   }
 }
 
@@ -186,7 +193,8 @@ function executeNpcGoals(
  * A goal that comes to a new line uses the turn, as saying it always did, so
  * no other goal acts beside it. A line still pending from an earlier turn
  * does not hold the others back (ADR-421 D4). A goal whose line was given
- * during the player's command has had its turn.
+ * during the player's command has had its turn. Steps that take no turn are
+ * done on the way, for each goal whose turn has come.
  *
  * @returns The highest-priority goal with a step to perform, if any may act
  */
@@ -195,19 +203,28 @@ function keepReadyLines(
   trait: CharacterModelTrait,
   manager: GoalManager,
   activeGoals: ActiveGoal[],
+  ctx: TickContext,
+  registry: CharacterPhaseRegistry,
   surface: SceneTickSurface,
+  events: ISemanticEvent[],
 ): ActiveGoal | undefined {
+  const evalCompiled = boundCompiledEval(registry, npc.id, ctx.world);
   let turnUsed = false;
   for (const goal of activeGoals) {
-    const says = manager.sayStepOf(trait, goal.def.id);
-    if (says === 'suspended' || goal.state.paused || goal.state.interrupted) continue;
+    if (goal.state.paused || goal.state.interrupted) continue;
     if (trait.saidDuringCommand?.goalIds.includes(goal.def.id)) continue;
+    if (!turnUsed) events.push(...reachStep(npc.id, trait, manager, goal, ctx.world, registry, evalCompiled));
+    if (!goal.state.active) continue; // nothing it had left took a turn
+    const says = manager.sayStepOf(trait, goal.def.id);
+    if (says === 'suspended') continue;
     if (!says) {
       if (turnUsed) continue;
       return goal; // it acts, and the goals below it wait, as they always have
     }
     const source: PendingLineSource = { kind: 'goal', goalId: goal.def.id };
     if (!trait.pendingLineFrom(source)) {
+      if (turnUsed && !goal.state.stepBegun && !conditionHolds(says.step.when, trait, evalCompiled, `Goal \`${goal.def.id}\``)) continue;
+      goal.state.stepBegun = true;
       surface.newLines.push({ npcId: npc.id, source });
       turnUsed = true;
     }
@@ -223,7 +240,47 @@ function keepReadyLines(
 }
 
 /**
- * Move a goal past the step it has just completed.
+ * Bring a goal to the step it takes a turn on: do the steps before it that
+ * take none, and pass over each whose `when` does not hold. The step it stops
+ * at is not asked its `when` again.
+ *
+ * @returns What the steps did, and the pressure drain when that finished a goal that discharges
+ */
+function reachStep(
+  npcId: string,
+  trait: CharacterModelTrait,
+  manager: GoalManager,
+  goal: ActiveGoal,
+  world: WorldModel,
+  registry: CharacterPhaseRegistry,
+  evalCompiled: CompiledConditionEval | undefined,
+): ISemanticEvent[] {
+  const { id } = goal.def;
+  const events: ISemanticEvent[] = [];
+  for (;;) {
+    const step = manager.stepOf(trait, id);
+    if (!step || goal.state.stepBegun) return events;
+    const holds = conditionHolds(step.when, trait, evalCompiled, `Goal \`${id}\``);
+    if (holds && !takesNoTurn(step)) {
+      goal.state.stepBegun = true;
+      return events;
+    }
+    if (holds && takesNoTurn(step)) events.push(...runStatement(step.statement, npcId, world, registry));
+    events.push(...advanceGoal(npcId, trait, manager, id));
+  }
+}
+
+/** Have the story run a step that is one of its own statements. */
+function runStatement(statement: IRStatement, npcId: string, world: WorldModel, registry: CharacterPhaseRegistry): ISemanticEvent[] {
+  const run = registry.getStatementRunner();
+  if (!run) throw new Error(`\`${npcId}\` has a goal step that the story runs, but no statement runner is bound.`);
+  return run(statement, npcId, world);
+}
+
+/**
+ * Move a goal past the step it has just completed, and past the steps after
+ * it that take no turn. A later step that takes one is asked its `when` on
+ * the turn it would be done.
  *
  * Seam-2 ruling (2026-08-16): completing a breaking-gated outlet goal IS the
  * confession — the curve drains (curve only; pins release per audience,
@@ -234,14 +291,31 @@ function keepReadyLines(
  * @param trait - Its character model trait (mutated)
  * @param manager - Its goal manager
  * @param goalId - The goal
- * @returns The pressure drain's author event, when the goal discharged
+ * @param world - The live world
+ * @param registry - Character phase registry, for the story's oracle and statement runner
+ * @returns What the steps after it did, and the pressure drain's author event when the goal discharged
  */
 export function finishGoalStep(
   npcId: string,
   trait: CharacterModelTrait,
   manager: GoalManager,
   goalId: string,
+  world: WorldModel,
+  registry: CharacterPhaseRegistry,
 ): ISemanticEvent[] {
+  const events = advanceGoal(npcId, trait, manager, goalId);
+  for (;;) {
+    const step = manager.stepOf(trait, goalId);
+    if (!step || !takesNoTurn(step)) return events;
+    if (conditionHolds(step.when, trait, boundCompiledEval(registry, npcId, world), `Goal \`${goalId}\``)) {
+      events.push(...runStatement(step.statement, npcId, world, registry));
+    }
+    events.push(...advanceGoal(npcId, trait, manager, goalId));
+  }
+}
+
+/** Move a goal one step on, and drain the pressure when that finished one that discharges. */
+function advanceGoal(npcId: string, trait: CharacterModelTrait, manager: GoalManager, goalId: string): ISemanticEvent[] {
   const discharges = manager.getActiveGoals(trait).find((goal) => goal.def.id === goalId)?.def.discharges;
   manager.advanceStep(trait, goalId);
   if (!discharges || manager.isActive(trait, goalId)) return [];
@@ -268,6 +342,7 @@ export function finishGoalStep(
  * @param npcLocation - The NPC's current room (where a `move` departs from)
  * @param world - The world, read for the exit that leads to the step's room
  * @param act - The execution entry
+ * @param registry - Character phase registry, for a step the story runs
  * @param events - The tick's event accumulator the act's events join
  * @returns True when there was nothing to perform or the action ran; false when refused
  */
@@ -277,10 +352,16 @@ function performStep(
   npcLocation: EntityId,
   world: WorldModel,
   act: ExecutionEntry,
+  registry: CharacterPhaseRegistry,
   events: ISemanticEvent[],
 ): boolean {
   if (result.status !== 'completed' && result.status !== 'in-progress') return true;
   if (!result.mutation) return true;
+  if (result.mutation.kind === 'statement') {
+    events.push(...runStatement(result.mutation.statement, npcId, world, registry));
+    return true;
+  }
+
   const resolved = stepAction(result.mutation, npcLocation, world);
   if (!resolved) return false;
   const outcome = act(npcId, resolved.actionId, resolved.slots);
@@ -295,7 +376,7 @@ function performStep(
  * passage walked backwards, and an NPC cannot go where no exit leads.
  */
 function stepAction(
-  m: StepMutation,
+  m: Exclude<StepMutation, { kind: 'statement' }>,
   npcLocation: EntityId,
   world: WorldModel,
 ): { actionId: string; slots: ActSlots } | undefined {

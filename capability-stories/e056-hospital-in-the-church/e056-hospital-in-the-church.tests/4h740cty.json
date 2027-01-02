@@ -114,7 +114,7 @@
     {
       "assertions": {
         "contains": [
-          "pat, like a boy"
+          "He cannot look at you"
         ]
       },
       "command": "ask dunn about name",

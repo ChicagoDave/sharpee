@@ -328,10 +328,10 @@ declaration  = create | start-block | opening-block        (* opening-block: ADR
              | define-chapters                             (* ADR-330, `use chapters` *)
              | define-browser-classes                      (* ADR-414 D3 *)
              | define-machine                              (* ADR-215, use-gated *)
-             | define-fact | define-profile                (* ADR-310 D14 / D4 *)
+             | define-fact                                 (* ADR-310 D14 *)
              | define-mood | define-personality            (* ADR-310 D5 *)
              | define-temperament | define-code            (* ADR-318 D3 / D4 *)
-             | define-honor | define-topic                 (* ADR-318 D7 / D12a *)
+             | define-topic                                (* ADR-318 D12a *)
              | define-asset | define-channel               (* ADR-216 *)
              | define-family-channel                       (* ADR-241 *)
              | define-topics                               (* ADR-239 *)
@@ -1029,11 +1029,12 @@ create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet 
                                                               with a character model *)
              | temperament-line                            (* ADR-318 normative lines:
              | never-line                                     the same person-only
-             | protects-line                                  gate *)
+                                                              gate *)
              | "answers" "honestly" NL
-             | honor-line
              | "burdened" "by" name NL                     (* ADR-318 D8: pre-story
-                                                              guilt; the topic must be
+                                                              guilt: the person begins
+                                                              `burdened` (ADR-423 change
+                                                              37). The topic must be
                                                               held by a `knows` line
                                                               (analysis.burdened-
                                                               unheld); one per topic *)
@@ -1052,18 +1053,12 @@ create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet 
    words raw and the analyzer resolves them, so a miss is a diagnostic naming
    the vocabulary, never a silent drop.
 
-   Two D2–D5 constructs are NOT lines of their own — they ride the composition
-   list above:
+   One construct is NOT a line of its own — it rides the composition list
+   above:
    - personality (D2): `a person, very honest, cowardly` — an adjective from
      the manifest or a `define personality` name, optionally preceded by an
      intensity word (slightly | somewhat | very | extremely). Personality
      words never enter the parser's noun vocabulary (D12).
-   - cognitive-profile (D4): `cognitive-profile <name> [with <dimension>
-     <value> and …]` — the name is a preset (clear-headed | fixated |
-     elsewhere | loosened | fogged | braced | unmoored | unquiet) or a
-     `define profile` name; each `with` pair overrides one of the five
-     dimensions (perception, belief-formation, coherence, lucidity,
-     self-model); `while` is refused (analysis.profile-conditional).
    Decay (D6) is never declared. *)
 
 mood-line    = "mood" WORD NL ;                            (* D3: a platform mood or a
@@ -1154,11 +1149,15 @@ resists-line = "resists" WORD [ "," "except" "from" name ] NL ;
                                                               not. `except from` takes
                                                               a name or a kind
                                                               (`a woman`) *)
-influence-block = "influence" WORD { "," WORD } NL         (* D9: author-invented name,
+influence-block = "influence" WORD { "," WORD }
+                  [ "while" condition ] NL                 (* D9: author-invented name,
                                                               then mode (passive |
                                                               active) and range
                                                               (proximity | targeted |
-                                                              room), order-free *)
+                                                              room), order-free. With a
+                                                              `while` it is on people
+                                                              only while that holds
+                                                              (ADR-423 change 33) *)
                >>> { influence-line }
                ;
 influence-line = "clouds" "focus" NL
@@ -1174,22 +1173,13 @@ influence-line = "clouds" "focus" NL
                                                               `phrase`; one per
                                                               outcome *)
 
-(* The character model's top-level definitions (ADR-310 D4/D5/D14). *)
+(* The character model's top-level definitions (ADR-310 D5/D14). *)
 define-fact  = "define" "fact" name NL                     (* D14: the closed value set
                                                               a `thinks` line draws
                                                               from; at least one value
                                                               (analysis.fact-empty), no
                                                               repeats *)
                >>> { name-ref-list NL }
-               ;
-define-profile = "define" "profile" WORD NL                (* D4: a named cognitive
-                                                              profile — one row per
-                                                              dimension, each at most
-                                                              once (analysis.profile-
-                                                              row-duplicate); unstated
-                                                              dimensions inherit from
-                                                              `clear-headed` *)
-               >>> { WORD WORD NL }                        (* <dimension> <value> *)
                ;
 define-mood  = "define" "mood" WORD "like" WORD
                [ "," "but" WORD ] NL ;                     (* D5: a custom mood anchored
@@ -1204,10 +1194,12 @@ define-personality = "define" "personality" WORD NL ;      (* D5: a new adjectiv
 
 (* ---- the normative layer (ADR-318) ------------------------------------- *)
 
-(* Forces, act categories, obligation words, and face-acts are closed
-   vocabularies in src/character-manifest.ts; each line's words are collected
-   raw and resolved by the analyzer (analysis.unknown-force / -act-category /
-   -face-act). Person blocks only. *)
+(* Forces and act categories are closed vocabularies in
+   src/character-manifest.ts; each line's words are collected raw and resolved
+   by the analyzer (analysis.unknown-force / -act-category). Person blocks
+   only. `define profile`, `cognitive-profile`, `protects`, `except to
+   protect`, `honor before`, `define honor` and the force `honor` were removed
+   (ADR-423 change 36); each is refused with what to write. *)
 
 temperament-line = "temperament" WORD [ "with" force-pair { "and" force-pair } ]
                    [ "while" WORD ] NL                     (* D3: a `define
@@ -1229,11 +1221,11 @@ temperament-line = "temperament" WORD [ "with" force-pair { "and" force-pair } ]
                                                               the state ratchet is the
                                                               only lever *)
 force-pair   = WORD "over" WORD ;                          (* fear | desire | duty |
-                                                              honor | love; a force
-                                                              over itself is analysis.
+                                                              love; a force over
+                                                              itself is analysis.
                                                               temperament-self-pair *)
 never-line   = "never" WORD { WORD }
-               [ "," "except" [ "to" "protect" ] scope-ref ] NL ;
+               [ "," "except" scope-ref ] NL ;
                                                            (* D4: the words before the
                                                               comma longest-match an
                                                               act category (betray a
@@ -1242,16 +1234,6 @@ never-line   = "never" WORD { WORD }
                                                               | abandon | trespass),
                                                               with a trailing scope for
                                                               harm/abandon *)
-protects-line = "protects" scope-ref NL ;                  (* D4/D5: an obligation —
-                                                              compiles to a standing
-                                                              goal *)
-honor-line   = "honor" [ WORD ] "before" scope-ref
-               [ "," "except" name-ref-list ] NL ;         (* D7: bare = the full
-                                                              face-act bundle; a WORD
-                                                              names a `define honor`
-                                                              selection. Scope is the
-                                                              audience whose presence
-                                                              engages it *)
 scope-ref    = "anyone" | name ;                           (* D4/D9-D10 grammar: anyone,
                                                               a kind (`a servant`), or
                                                               an entity (`the
@@ -1264,16 +1246,7 @@ define-temperament = "define" "temperament" WORD NL        (* D3: at least one p
 define-code  = "define" "code" WORD NL                     (* D4: a named principle
                                                               bundle; at least one
                                                               line (parse.code-empty) *)
-               >>> { never-line | protects-line | "answers" "honestly" NL }
-               ;
-define-honor = "define" "honor" WORD NL                    (* D7: a selective face-act
-                                                              bundle — one face-act per
-                                                              line (backs down | shows
-                                                              fear | admits fault |
-                                                              pleads | accepts insult |
-                                                              caught lying); at least
-                                                              one (parse.honor-empty) *)
-               >>> { WORD { WORD } NL }
+               >>> { never-line | "answers" "honestly" NL }
                ;
 define-topic = "define" "topic" WORD WORD { WORD } "as" WORD NL ;
                                                            (* D12a: alias a witnessed-
@@ -1285,51 +1258,72 @@ define-topic = "define" "topic" WORD WORD { WORD } "as" WORD NL ;
                                                               duplicate) *)
 
 (* A goal (ADR-310 D8): a named, prioritized plan a character pursues on its
-   own turns, one step per turn. *)
-goal-block   = "goal" WORD "," WORD NL                     (* name, priority: critical |
-                                                              high | medium | low
-                                                              (analysis.unknown-priority) *)
+   own turns. A step takes a turn unless it is a statement other than `move`
+   (ADR-423 change 32). *)
+goal-block   = "goal" WORD "," WORD
+               [ "," ( "repeating" | "once" ) ]
+               [ "while" condition ] NL
+                                                           (* name, then priority: critical
+                                                              | high | medium | low
+                                                              (analysis.unknown-priority).
+                                                              `repeating` starts again
+                                                              whenever `active when` holds;
+                                                              `once` never after it has
+                                                              finished. `while`: it stops
+                                                              partway when that fails, and
+                                                              starts over when it holds
+                                                              again (ADR-423 change 32;
+                                                              parse.goal-header) *)
                >>> { goal-line }
                ;
-goal-line    = "active" "when" condition NL                (* at most one; absent =
-                                                              always active *)
-             | "seek" name [ "in" name ] NL                (* walk toward an entity or
-                                                              room, one room per turn *)
-             | "acquire" name NL                           (* wait until in the room,
-                                                              then `taking` *)
-             | "wait" "for" condition NL
-             | "move" "to" name NL                         (* walk to a room *)
-             | "act" phrase-key NL
-             | "say" phrase-key [ "to" name ] NL           (* no `when` on this form
-                                                              (parse.say-when) *)
+goal-line    = "active" "when" condition NL                (* at most one; absent = always
+                                                              active *)
+             | goal-step [ stmt-when ] NL                  (* a step whose `when` fails as
+                                                              the goal reaches it is passed
+                                                              over and takes no turn *)
              | "say" [ "to" name ] ":" NL
                >>> { say-entry }                           (* ADR-421 D4: the entry whose
                                                               `when` holds as the line is
                                                               said; at least one
-                                                              (parse.say-list-empty) *)
-             | "give" name "to" name NL                    (* blocked unless held; waits
-                                                              for the recipient *)
-             | "drop" name [ "in" name ] NL
-             | verb-words NL ;                             (* ADR-329 D10: an action's own
+                                                              (parse.say-list-empty) *) ;
+goal-step    = "seek" name [ "in" name ]                   (* walk toward an entity or room,
+                                                              one room per turn *)
+             | "acquire" name                              (* wait until in the room, then
+                                                              `taking` *)
+             | "wait" "for" condition
+             | "move" "to" name                            (* walk to a room *)
+             | "move" name "to" place                      (* put there with no way between;
+                                                              also a thing *)
+             | "act" phrase-key
+             | "say" phrase-key [ "to" name ]              (* with a `when`, asked again as
+                                                              the line is said, and the line
+                                                              is let go if it fails *)
+             | "give" name "to" name                       (* blocked unless held; waits for
+                                                              the recipient *)
+             | "drop" name [ "in" name ]
+             | "change" name "to" WORD                     (* the `change` statement: a
+                                                              state, a mood, or who the
+                                                              player is *)
+             | "change" "the" "player" "to" name
+             | "make" name [ STRENGTH ] ( FEELING-VERB | ATTITUDE ) name
+             | "make" name "stop" ( FEELING-ENDING | "being" ATTITUDE ) name
+             | name FACE-ACT                               (* ADR-423 change 34 *)
+             | verb-words ;                                (* ADR-329 D10: an action's own
                                                               words, the block's owner
-                                                              implied as the actor —
-                                                              `open the door`, `go east`,
-                                                              `conjure the key into the
-                                                              Vault`. Matched against the
-                                                              story's and the standard
-                                                              grammar shapes exactly as
-                                                              the acting statement is;
-                                                              a `taking` / `giving` /
-                                                              `dropping` shape folds onto
-                                                              acquire / give / drop
-                                                              (their planning half kept);
-                                                              anything else performs
-                                                              NOW, the action's validate
-                                                              the only gate, a refusal
-                                                              retried next turn. No
-                                                              `when` suffix on a step —
-                                                              `wait for` is the guard
-                                                              (parse.goal-step) *)
+                                                              implied as the actor — `open
+                                                              the door`, `go east`, `conjure
+                                                              the key into the Vault`.
+                                                              Matched against the story's
+                                                              and the standard grammar
+                                                              shapes exactly as the acting
+                                                              statement is; a `taking` /
+                                                              `giving` / `dropping` shape
+                                                              folds onto acquire / give /
+                                                              drop (their planning half
+                                                              kept); anything else performs
+                                                              NOW, the action's validate the
+                                                              only gate, a refusal retried
+                                                              next turn *)
 
 say-entry    = ( "phrase" phrase-key
                | "hold" "their" "tongue" )                 (* says nothing, and the line
@@ -2440,6 +2434,13 @@ statement    = "refuse" phrase-key [ params ] NL            (* not in `after` bo
                [ stmt-when ] NL                            (* one feeling ends; neutral
                                                               has none to stop (parse.
                                                               stop-neutral) *)
+             | name FACE-ACT [ stmt-when ] NL              (* ADR-423 change 34: the person
+                                                              loses face, and whoever sees
+                                                              them knows of it from then on.
+                                                              Narrates nothing. A story's
+                                                              own action with the same words
+                                                              is that action.
+                                                              analysis.face-not-person *)
              | "make" name ( "remember" | "forget" )
                ( "everything" | name ) [ stmt-when ] NL    (* ADR-418: gives a memory or
                                                               brings it back; or sets it
@@ -2882,6 +2883,8 @@ predicate    = ( "is" | "are" ) [ "not" ]                     (* `are` is for a 
              | compare-op NUMBER ;                            (* ADR-264 D3 symbolic form *)
 FEELING-VERB = "despise" | "hate" | "dislike" | "like" | "trust" ;
 FEELING-ENDING = "despising" | "hating" | "disliking" | "liking" | "trusting" ;
+FACE-ACT     = "backs" "down" | "shows" "fear" | "admits" "fault" | "pleads"
+             | "accepts" "insult" | "is" "caught" "lying" ;
 recency-word = "fresh" | "recent" | "stale" ;                 (* frozen 2026-08-17 *)
 word-compare = "at" "least" | "more" "than" | "at" "most" | "less" "than" ;
 compare-op   = ">=" | ">" | "<=" | "<" ;                      (* ADR-264: lexed as one token *)

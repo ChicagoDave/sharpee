@@ -71,7 +71,7 @@ export function runSpeechSubStep(
   const personOf = new Map(people.map((person) => [person.npc.id, person] as const));
 
   const letGo = (npcId: string, trait: CharacterModelTrait, line: PendingLine): void => {
-    events.push(...letLineGo(registry, npcId, trait, line));
+    events.push(...letLineGo(registry, npcId, trait, line, world));
   };
 
   for (const { npc, trait } of people) {
@@ -302,7 +302,7 @@ export function runSpeechSubStep(
     };
     if (scene) talk.speak(scene.id, words, loudnessOf(registry, npc.id));
     else events.push(...raiseLine(ctx, words, loudnessOf(registry, npc.id)));
-    events.push(...moveGoalOn(registry, npc.id, trait, line));
+    events.push(...moveGoalOn(registry, npc.id, trait, line, world));
     noteSteering(world, npc.id, line, said);
     if (scene) talk.applyAfterLine(scene, said);
   };

@@ -1187,7 +1187,6 @@ create Amos Fell aka captain
   in the Tower Base
   mood calm
   never lies
-  temperament honor over fear
   counter doubts
   states: unconvinced, satisfied, doubting
 

@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A long room with banners"
+        ],
+        "notContains": [
+          "Vivian's misery",
+          "Lionel leans"
+        ]
+      },
+      "id": "gldopen1",
+      "type": "opening"
+    }
+  ],
+  "id": "gldmain1"
+}

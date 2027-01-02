@@ -238,7 +238,7 @@ type IRNode = Record<string, unknown>;
  * known kind, and only a body made solely of new kinds would be missed.
  */
 const STATEMENT_KINDS = new Set<string>([
-  'refuse', 'phrase', 'emit', 'set', 'change', 'change-player', 'change-mood', 'make-feeling',
+  'refuse', 'phrase', 'emit', 'set', 'change', 'change-player', 'change-mood', 'make-feeling', 'lose-face',
   'move', 'act', 'remove', 'award', 'raise', 'lower', 'set-counter', 'timer', 'win', 'lose',
   'kill', 'select-on', 'select-strategy', 'ordinal', 'each', 'then-open',
   'deflect', 'leave', 'hold-tongue',

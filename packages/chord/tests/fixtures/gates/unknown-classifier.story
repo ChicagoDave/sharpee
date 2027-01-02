@@ -39,7 +39,7 @@ create the Hall
 create the guard
   a person
   in the Hall
-  protects a ghost
+  never harms a ghost
 
   A guard.
 

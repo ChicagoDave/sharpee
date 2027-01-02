@@ -1,6 +1,6 @@
 /**
  * The influence sub-step: influences in force are expired first, by
- * separation and by the clock, so one that recurs this turn re-transitions;
+ * separation, by the clock and by an influence's own `while`, so one that recurs this turn re-transitions;
  * then every room's passive influences are evaluated and each exertion's
  * outcome is recorded on the trait that homes it, with witnessed and
  * resisted events minted on transitions only.
@@ -11,11 +11,12 @@
  * References:
  *   ADR-146 — influence and resistance.
  *   ADR-310 D8/D17 — events mark transitions, records mark levels; the home rule.
+ *   ADR-423 change 33 — an influence's `while`.
  *   ADR-339 D1 — this body moved here from tick-phases.ts unchanged.
  */
 
 import type { ISemanticEvent, EntityId } from '@sharpee/core';
-import { type IFEntity, type WorldModel, TraitType, type CharacterModelTrait } from '@sharpee/world-model';
+import { type IFEntity, type WorldModel, TraitType, type CharacterModelTrait, type InfluenceInForce } from '@sharpee/world-model';
 import {
   type InfluenceRoomEntity,
   type PassiveInfluenceExertion,
@@ -23,9 +24,12 @@ import {
   trackInfluence,
   expireInfluencesForTurn,
   expireInfluencesBySeparation,
+  expireInfluencesThatCeased,
 } from './index.js';
 import { type TickContext, createEvent } from '../tick-support.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
+import { conditionHolds } from '../authored-condition.js';
+import { boundCompiledEval } from '../goals/goal-sub-step.js';
 
 // ---------------------------------------------------------------------------
 // Influence sub-step (ADR-146)
@@ -38,6 +42,22 @@ export function runInfluenceSubStep(
 ): ISemanticEvent[] {
   const events: ISemanticEvent[] = [];
   const { world, turn, playerLocation, playerId } = ctx;
+  const holds = holdingInfluences(registry, world);
+  /** What ended because its influence no longer holds, by exerter and influence. */
+  const ceased = new Map<string, InfluenceInForce[]>();
+
+  // An influence that no longer holds goes first, and off the player too,
+  // whose own model or whose people's hold it: what ended it may also have
+  // parted them, and it is one ending for everybody.
+  const player = world.getEntity(playerId);
+  for (const person of player && !npcs.includes(player) ? [...npcs, player] : npcs) {
+    const trait = person.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+    if (!trait) continue;
+    for (const effect of expireInfluencesThatCeased(trait, (e) => holds(e.influencerId, e.influenceName))) {
+      const key = JSON.stringify([effect.influencerId, effect.influenceName]);
+      ceased.set(key, [...(ceased.get(key) ?? []), { ...effect, target: effect.target ?? person.id }]);
+    }
+  }
 
   // Expire BEFORE evaluating (ADR-310 D8): separation ends 'while present'
   // records, the clock ends momentary/lingering ones — so an influence that
@@ -86,6 +106,24 @@ export function runInfluenceSubStep(
     }
   }
 
+  // Its `expired` line is said once, and not for each person: where the
+  // player is, when it was on them, and otherwise where somebody it was on is.
+  for (const effects of ceased.values()) {
+    const felt = effects.filter((effect) => (effect.status ?? 'applied') === 'applied').map((effect) => effect.target!);
+    if (felt.length === 0) continue;
+    const { influencerId, influenceName } = effects[0];
+    const expired = registry.getConfig(influencerId)?.influenceDefs?.find((def) => def.name === influenceName)?.expired;
+    events.push(createEvent('character.influence.expired', {
+      influenceName,
+      targetId: felt[0],
+      targetIds: felt,
+      targetName: world.getEntity(felt[0])?.name ?? felt[0],
+      ...(expired !== undefined
+        ? { messageId: expired, influencerId, influencerName: world.getEntity(influencerId)?.name ?? influencerId }
+        : {}),
+    }, influencerId, world.getLocation(felt.includes(playerId) ? playerId : felt[0])));
+  }
+
   // Group entities by room
   const roomEntities = new Map<string, InfluenceRoomEntity[]>();
   for (const npc of npcs) {
@@ -99,7 +137,7 @@ export function runInfluenceSubStep(
       ...(roomEntities.get(loc) ?? []),
       {
         id: npc.id,
-        influences: config?.influenceDefs ?? [],
+        influences: (config?.influenceDefs ?? []).filter((def) => holds(npc.id, def.name)),
         resistances: config?.resistanceDefs ?? [],
         evaluatePredicate: (pred: string) => trait ? trait.evaluate(pred) : false,
       },
@@ -123,6 +161,25 @@ export function runInfluenceSubStep(
   }
 
   return events;
+}
+
+/**
+ * Answers whether somebody's influence holds this turn, by its `while`. Each
+ * is asked once, so everybody it is on gets the same answer.
+ */
+function holdingInfluences(registry: CharacterPhaseRegistry, world: WorldModel): (influencerId: string, name: string) => boolean {
+  const answers = new Map<string, boolean>();
+  return (influencerId, name) => {
+    const key = JSON.stringify([influencerId, name]);
+    const known = answers.get(key);
+    if (known !== undefined) return known;
+    const condition = registry.getConfig(influencerId)?.influenceDefs?.find((def) => def.name === name)?.while;
+    const trait = world.getEntity(influencerId)?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+    const answer = condition === undefined || trait === undefined
+      || conditionHolds(condition, trait, boundCompiledEval(registry, influencerId, world), `Influence \`${name}\``);
+    answers.set(key, answer);
+    return answer;
+  };
 }
 
 /**

@@ -338,7 +338,6 @@ create Desmond Pike aka desmond, pike, collector, suit, linen suit
   in the Market Cross
   states: unmet, trailing, corrected
   mood cheerful
-  temperament desire over honor
   carries the field notebook
   score let-pike-talk worth 5
 

@@ -15,7 +15,7 @@
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
 import { worldIdOf } from '../identity.js';
-import { authoredInitiativeFor } from '@sharpee/character';
+import { authoredInitiativeFor, LOST_FACE_EVENT } from '@sharpee/character';
 import { groupsHolding, type IRCondition, type IRStateGroup, type IRStatement, type IRValue, type Span } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { SOUND_EVENT_TYPES, type Choice, type ISound } from '@sharpee/if-domain';
@@ -126,6 +126,22 @@ export class StatementsSection {
     if (stmt.subject === null) return stmt.kind === 'remember' ? MemoryBehavior.rememberEverything(person, world) : MemoryBehavior.forgetEverything(person);
     const subject = this.core.evaluator.entityValue(stmt.subject, ctx);
     return stmt.kind === 'remember' ? MemoryBehavior.remember(person, subject, world) : MemoryBehavior.forget(person, subject);
+  }
+
+  /**
+   * Run a step of a goal that is one of the story's own statements (ADR-423
+   * changes 32 and 34). What it puts in the act queue, such as the room a
+   * moved player comes to, is told in the same turn.
+   *
+   * @param statement the step's statement
+   * @param ownerId whose goal it is, by world id
+   * @param world the live world
+   * @returns the events it made
+   */
+  runGoalStatement(statement: IRStatement, ownerId: string, world: WorldModel): ISemanticEvent[] {
+    const queued = this.core.pendingActEvents.length;
+    const events = this.execStatements([statement], { world, it: ownerId });
+    return [...events, ...this.core.pendingActEvents.splice(queued)];
   }
 
   execStatements(
@@ -514,6 +530,21 @@ export class StatementsSection {
           else if (ledger.isLive) this.core.pendingActEvents.push(...rows);
           break;
         }
+        case 'lose-face':
+          // ADR-423 change 34: the event is the act. It has no message, it
+          // happens where the person is at this line, and act detection makes
+          // it known to whoever perceives it. It waits in the act queue, as a
+          // memory's does, because a clause's own events are told from the
+          // room of whoever acted.
+          if (phase !== 'reports' && holds) {
+            const person = this.core.evaluator.entityValue(stmt.person, ctx);
+            const place = ctx.world.getContainingRoom(person)?.id;
+            this.core.pendingActEvents.push({
+              ...this.core.rawEvent(LOST_FACE_EVENT, { act: stmt.act }),
+              entities: { actor: person, ...(place !== undefined ? { location: place } : {}) },
+            });
+          }
+          break;
         case 'select-on': {
           const decided = ledger.resolve(stmt, 'arm', () => this.decideSelectOn(stmt, ctx));
           const arm = stmt.arms.find((a) => a.value === decided);

@@ -1,0 +1,66 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The gong booms."
+        ]
+      },
+      "command": "touch gong",
+      "id": "gldundo2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "We have to turn back"
+        ],
+        "states": [
+          "factor is biding"
+        ]
+      },
+      "command": "wait",
+      "id": "gldundo3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "We have to turn back"
+        ],
+        "states": [
+          "factor is grumbling"
+        ]
+      },
+      "command": "wait",
+      "id": "gldundo4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "factor is biding"
+        ]
+      },
+      "command": "undo",
+      "id": "gldundo5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "We have to turn back"
+        ],
+        "states": [
+          "factor is grumbling"
+        ]
+      },
+      "command": "wait",
+      "id": "gldundo6",
+      "type": "turn"
+    }
+  ],
+  "id": "gldundo1",
+  "ordinal": 7,
+  "parent": "gldmain1"
+}

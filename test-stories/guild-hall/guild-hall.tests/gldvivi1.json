@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Vivian stands accused.",
+          "Vivian's misery fills the hall."
+        ]
+      },
+      "command": "touch letter",
+      "id": "gldlttr1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Vivian's misery",
+          "The air in the hall is lighter."
+        ]
+      },
+      "command": "wait",
+      "id": "gldlttr2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The letter clears Vivian.",
+          "The air in the hall is lighter."
+        ]
+      },
+      "command": "touch letter",
+      "id": "gldlttr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Vivian's misery",
+          "The air in the hall is lighter."
+        ]
+      },
+      "command": "wait",
+      "id": "gldlttr4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Vivian's misery fills the hall."
+        ]
+      },
+      "command": "touch letter",
+      "id": "gldlttr5",
+      "type": "turn"
+    }
+  ],
+  "id": "gldvivi1",
+  "ordinal": 4,
+  "parent": "gldmain1"
+}

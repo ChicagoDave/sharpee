@@ -715,6 +715,8 @@ const sentry: NpcBehavior = {
 };
 ```
 
+**Losing face (ADR-423).** A story makes one of the six acts happen with a line such as `Ansgar admits fault`. The line raises `npc.character.lost_face`, which has no message and names the person and the room. Act detection (`/packages/character/src/act-detection/act-detection.ts`) reads it like any other act, so those who perceived it know the act's topic.
+
 In Chord, `after hearing <phrase-key>` asks the service whether the clause's owner perceived a line, by seeing the speaker or by hearing the words, and `make <character> know <topic>` gives a character knowledge. A bystander who perceives a line learns nothing from it unless the story says so.
 
 ### Memory (ADR-418)

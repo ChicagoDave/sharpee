@@ -799,7 +799,6 @@ create Mr Royd aka royd, owner, master
   in the Master's Room
   mood calm
   never breaks a promise
-  honor before anyone
   states, reversible: guarded, stiff, softened, promised
 
   A man of fifty in a good black coat, sitting very straight. He has his father's jaw, and he knows that you have looked at the portrait.
@@ -874,7 +873,6 @@ create Hannah Sykes aka hannah, weaver
   in the Weaving Room
   mood sad
   never lies
-  protects Little Joss
   knows the-tallowing, witnessed, certain
   burdened by the-tallowing
   states: watchful, open-hearted

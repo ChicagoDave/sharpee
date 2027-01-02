@@ -12,21 +12,29 @@
  */
 
 import { CharacterModelTrait } from '@sharpee/world-model';
-import type { IRCondition } from '@sharpee/chord';
+import { type CompiledConditionEval, conditionHolds } from '../authored-condition.js';
 import {
   GoalDef,
   ActiveGoal,
   GOAL_PRIORITY_VALUES,
+  type GoalStep,
   SayStep,
+  takesNoTurn,
 } from './goal-types.js';
 
-/** Pre-bound compiled-condition evaluator (the story oracle, closed over one NPC). */
-export type CompiledConditionEval = (cond: IRCondition) => boolean;
 
-/** A goal's step at an index, when it is a `say` in the leg that runs steps. */
-function sayStepAt(def: GoalDef, index: number, prepared: boolean | undefined): SayStep | undefined {
+/** A goal as an error names it. */
+const goalNamed = (def: GoalDef): string => `Goal \`${def.id}\``;
+
+/** A goal's step at an index, in the leg that runs steps. */
+function stepAt(def: GoalDef, index: number, prepared: boolean | undefined): GoalStep | undefined {
   if (def.mode === 'opportunistic' || (def.mode === 'prepared' && prepared)) return undefined;
-  const step = def.steps?.[index];
+  return def.steps?.[index];
+}
+
+/** That step, when it is a `say`. */
+function sayStepAt(def: GoalDef, index: number, prepared: boolean | undefined): SayStep | undefined {
+  const step = stepAt(def, index, prepared);
   return step?.type === 'say' ? step : undefined;
 }
 
@@ -87,32 +95,31 @@ export class GoalManager {
     // held throughout (or is empty, hence vacuously true forever) does not
     // re-run; it re-runs only after the condition drops and returns. An
     // active goal keeps the sample that activated it — its pursuit spans
-    // any unobserved dips.
+    // any unobserved dips. `while`, `repeating` and `once` are ADR-423
+    // change 32; a goal's line that was waiting when it stopped is dropped
+    // by the speech sub-step, which finds the goal no longer on it.
     for (const def of this.defs) {
       const state = trait.getGoalState(def.id);
-      if (state.active) continue;
-
-      let held = def.activatesWhen.every(pred =>
-        trait.evaluate(pred),
-      );
-      if (held && def.activeWhenCompiled !== undefined) {
-        if (!evalCompiled) {
-          // ADR-310 Phase 5: refuse loudly — silent false would strand the goal.
-          throw new Error(
-            `Goal \`${def.id}\` carries a compiled activation condition but no story oracle is bound.`,
-          );
+      if (state.active) {
+        if (!conditionHolds(def.while, trait, evalCompiled, goalNamed(def))) {
+          this.deactivate(trait, def.id);
+          state.stopped = true;
         }
-        held = evalCompiled(def.activeWhenCompiled);
+        continue;
       }
-
-      if (held && state.conditionHeld !== true) {
+      const { starts, held } = this.start(def, trait, evalCompiled);
+      if (starts) {
         state.active = true;
         state.currentStep = 0;
         state.paused = false;
         state.interrupted = false;
         state.prepared = false;
+        delete state.stepBegun;
+        delete state.stopped;
       }
-      state.conditionHeld = held;
+      // A goal keeps the sample it started on, and one started again after a
+      // stop counts as started by its condition, so that it runs once.
+      state.conditionHeld = starts || held;
     }
 
     const activeGoals = this.getActiveGoals(trait);
@@ -129,6 +136,21 @@ export class GoalManager {
     });
 
     return activeGoals;
+  }
+
+  /**
+   * Whether a goal that is not running starts now, and whether what starts it
+   * holds. Changes nothing.
+   */
+  private start(def: GoalDef, trait: CharacterModelTrait, evalCompiled?: CompiledConditionEval): { starts: boolean; held: boolean } {
+    const state = trait.goalState[def.id];
+    if (def.repeat === 'once' && (state?.runs ?? 0) > 0) return { starts: false, held: state?.conditionHeld ?? false };
+    const lasts = conditionHolds(def.while, trait, evalCompiled, goalNamed(def));
+    const held = lasts
+      && conditionHolds(def.activatesWhen, trait, evalCompiled, goalNamed(def))
+      && conditionHolds(def.activeWhenCompiled, trait, evalCompiled, goalNamed(def));
+    if (state?.stopped) return { starts: lasts, held };
+    return { starts: held && (def.repeat === 'repeating' || state?.conditionHeld !== true), held };
   }
 
   // =========================================================================
@@ -192,10 +214,26 @@ export class GoalManager {
   }
 
   /**
+   * The step an active goal is on, when it runs steps and nothing has paused
+   * or interrupted it.
+   *
+   * @param trait - The NPC's CharacterModelTrait
+   * @param goalId - The goal ID
+   */
+  stepOf(trait: CharacterModelTrait, goalId: string): GoalStep | undefined {
+    const def = this.defs.find(d => d.id === goalId);
+    const state = trait.goalState[goalId];
+    if (!def || !state?.active || state.paused || state.interrupted) return undefined;
+    return stepAt(def, state.currentStep, state.prepared);
+  }
+
+  /**
    * The lines this NPC's goals would come to this turn, worked out without
    * activating, interrupting or resuming anything. It follows the goal
    * sub-step's order: the goals below one that has a step to perform have no
-   * line this turn, unless a goal above it has just come to a line.
+   * line this turn, unless a goal above it has just come to a line. Steps
+   * that take no turn are looked past, and what they would change is not
+   * known here, so a later step's `when` is read as things stand.
    *
    * @param trait - The NPC's CharacterModelTrait
    * @param evalCompiled - Compiled-condition evaluator, as for `evaluate`
@@ -209,25 +247,45 @@ export class GoalManager {
     let turnUsed = false;
     for (const def of pursued) {
       const state = trait.goalState[def.id];
-      const step = sayStepAt(def, state?.active ? state.currentStep : 0, state?.active ? state.prepared : false);
-      if (step) {
+      const { step, over } = this.nextStepThatTakesATurn(def, trait, evalCompiled);
+      if (step?.type === 'say') {
         says.push({ def, step });
         if (!trait.pendingLineFrom({ kind: 'goal', goalId: def.id })) turnUsed = true;
-      } else if (!turnUsed) {
+      } else if (!turnUsed && !over) {
         break;
       }
     }
     return says;
   }
 
+  /** The step a goal would be on once those that take no turn are behind it; `over` when none is left. */
+  private nextStepThatTakesATurn(
+    def: GoalDef,
+    trait: CharacterModelTrait,
+    evalCompiled?: CompiledConditionEval,
+  ): { step?: GoalStep; over: boolean } {
+    const state = trait.goalState[def.id];
+    const running = state?.active === true;
+    let index = running ? state.currentStep : 0;
+    let begun = running && state.stepBegun === true;
+    for (;;) {
+      const step = stepAt(def, index, running ? state.prepared : false);
+      if (!step) return { over: index > 0 && def.mode === 'sequential' };
+      if (!takesNoTurn(step) && (begun || conditionHolds(step.when, trait, evalCompiled, goalNamed(def)))) return { step, over: false };
+      begun = false;
+      index++;
+    }
+  }
+
   /** Whether a goal is, or is about to be, active with nothing suspending it. */
   private wouldPursue(def: GoalDef, trait: CharacterModelTrait, evalCompiled?: CompiledConditionEval): boolean {
     const state = trait.goalState[def.id];
     if (def.interruptedBy?.some(pred => trait.evaluate(pred))) return false;
-    if (state?.active) return !state.paused && (!state.interrupted || def.resumeOnClear === true);
-    return state?.conditionHeld !== true
-      && def.activatesWhen.every(pred => trait.evaluate(pred))
-      && (def.activeWhenCompiled === undefined || (evalCompiled?.(def.activeWhenCompiled) ?? false));
+    if (state?.active) {
+      return !state.paused && (!state.interrupted || def.resumeOnClear === true)
+        && conditionHolds(def.while, trait, evalCompiled, goalNamed(def));
+    }
+    return this.start(def, trait, evalCompiled).starts;
   }
 
   /**
@@ -255,6 +313,7 @@ export class GoalManager {
     if (!def) return;
 
     state.currentStep++;
+    delete state.stepBegun;
 
     // Check if all sequential steps are done
     if (def.steps && state.currentStep >= def.steps.length) {
@@ -263,18 +322,20 @@ export class GoalManager {
         state.prepared = true;
       } else {
         // Sequential goal complete — deactivate
-        this.deactivate(trait, goalId);
+        this.complete(trait, goalId);
       }
     }
   }
 
   /**
-   * Complete a goal and deactivate it.
+   * Complete a goal: it has run once more, and is no longer active.
    *
    * @param trait - The NPC's CharacterModelTrait
    * @param goalId - The goal ID
    */
   complete(trait: CharacterModelTrait, goalId: string): void {
+    const state = trait.goalState[goalId];
+    if (state) state.runs = (state.runs ?? 0) + 1;
     this.deactivate(trait, goalId);
   }
 
@@ -343,5 +404,6 @@ export class GoalManager {
     state.paused = false;
     state.interrupted = false;
     state.prepared = false;
+    delete state.stepBegun;
   }
 }

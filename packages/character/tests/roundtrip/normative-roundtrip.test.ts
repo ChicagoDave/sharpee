@@ -28,9 +28,6 @@ const SOURCE =
   'define temperament steadfast\n' +
   '  duty over fear\n' +
   '  duty over desire\n' +
-  'define honor soldiers-honor\n' +
-  '  backs down\n' +
-  '  shows fear\n' +
   'define code servants-code\n' +
   '  never betrays a confidence\n' +
   '  never steals\n' +
@@ -48,19 +45,33 @@ const SOURCE =
   'create the Housekeeper\n' +
   '  a person\n' +
   '  code servants-code\n' +
-  '  never lies, except to protect the Children\n' +
+  '  never lies\n' +
   '  never harms a servant\n' +
-  '  protects the Children\n' +
   '  answers honestly\n' +
   '  temperament duty over fear\n' +
   '\n' +
   '  Her.\n\n' +
   'create the Colonel\n' +
   '  a person\n' +
-  '  honor soldiers-honor before the Regiment, except the Children\n' +
   '  temperament steadfast with fear over duty\n' +
   '\n' +
   '  Him.\n';
+
+/**
+ * What Chord wrote until ADR-423 change 36. The platform keeps the code behind
+ * these, and the IR the fields, so the compiled story is given them here.
+ */
+function withUnfinishedFeatures(ir: StoryIR): StoryIR {
+  const housekeeper = ir.entities.find((e) => e.id === 'housekeeper')!.character!;
+  const { span } = housekeeper.obligations[0];
+  const children = { kind: 'entity' as const, value: 'children' };
+  housekeeper.principles.find((p) => p.category === 'lie')!.except = { kind: 'protect', scope: children };
+  housekeeper.obligations.unshift({ kind: 'protects', scope: children, span });
+  ir.entities.find((e) => e.id === 'colonel')!.character!.honor = {
+    scope: { kind: 'entity', value: 'regiment' }, except: ['children'], faceActs: ['backs down', 'shows fear'], span,
+  };
+  return ir;
+}
 
 /** Apply a compiled IR entity's character block to a fresh world entity. */
 function applyIR(ir: StoryIR, entityId: string): AppliedCharacter {
@@ -79,7 +90,7 @@ function applyBuilt(build: (b: CharacterBuilder) => CharacterBuilder): AppliedCh
 
 describe('ADR-318 — normative round-trip per construct', () => {
   const result = compile(SOURCE);
-  const ir = result.ir;
+  const ir = withUnfinishedFeatures(result.ir);
 
   it('the fixture story compiles clean', () => {
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -103,10 +114,11 @@ describe('ADR-318 — normative round-trip per construct', () => {
     expect(trait.principles).toEqual([{ category: 'betray a confidence' }]);
   });
 
-  it('D8: burdened-by seeds persist on the trait', () => {
+  it('D8: whoever is burdened by something begins burdened, and nobody else does', () => {
     const trait = applyIR(ir, 'witness').trait;
     expect(trait.burdenedBy).toEqual(['secret']);
-    expect(trait.pressure).toEqual({ value: 0, band: 'clear' });
+    expect(trait.pressure).toEqual({ value: 30, band: 'burdened' });
+    expect(applyIR(ir, 'housekeeper').trait.pressure).toEqual({ value: 0, band: 'clear' });
   });
 
   it('D4/D5/D6: code flatten, scoped principle, protect carve-out, and obligations match the builder', () => {

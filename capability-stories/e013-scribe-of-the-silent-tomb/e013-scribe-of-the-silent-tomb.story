@@ -751,7 +751,6 @@ create Merneb aka foreman
   pronouns he
   in the Workmen's Huts
   mood content
-  temperament fear over honor
   states, reversible: guarding, insulted, softened
 
   The foreman sits with his back against the doorpost of the grain store, so
@@ -993,7 +992,6 @@ create Huy aka carver
   pronouns he
   in the Carvers' Bay
   mood nervous
-  temperament love over honor
   states: denying, confessed, named
 
   A thin young man with stone dust in his eyebrows. He stops work when I come in

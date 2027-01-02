@@ -8,6 +8,8 @@
  * Owner context: @sharpee/character / influence
  */
 
+import type { AuthoredCondition } from '../authored-condition.js';
+
 // ---------------------------------------------------------------------------
 // Influence mode and range
 // ---------------------------------------------------------------------------
@@ -110,6 +112,12 @@ export interface InfluenceDef {
    */
   expired?: string;
 
+  /**
+   * The influence holds only while this does (ADR-423 change 33): predicate
+   * names that must all hold for the exerter, or a compiled condition. When
+   * it stops, the influence ends for everybody it is on.
+   */
+  while?: AuthoredCondition;
   /** Optional scheduling conditions (for passive mode). */
   schedule?: InfluenceSchedule;
 

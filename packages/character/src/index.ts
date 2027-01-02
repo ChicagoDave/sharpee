@@ -242,6 +242,7 @@ export {
   isUnderInfluence,
   expireInfluencesForTurn,
   expireInfluencesBySeparation,
+  expireInfluencesThatCeased,
   type PcInfluenceResult,
   evaluatePcInfluence,
   InfluenceBuilder,
@@ -253,6 +254,7 @@ export {
   type CharacterPhaseConfig,
   type ArrivedFact,
   type ArrivalReaction,
+  type StatementRunner,
   CharacterPhaseRegistry,
   createCharacterModelPhase,
   registerCharacterModelPhase,
@@ -262,7 +264,7 @@ export {
 
 // The compiled-story oracle (ADR-310/318 Phase 5 — the loader binds it)
 export { type CompiledStoryOracle } from './story-oracle.js';
-export { type CompiledConditionEval } from './goals/goal-activation.js';
+export { type AuthoredCondition, type CompiledConditionEval } from './authored-condition.js';
 
 // Act detection over the event stream (ADR-318 D4/D7/D12a)
 export {
@@ -271,6 +273,7 @@ export {
   revealConfidedTopic,
   witnessActs,
   derivedTopicFor,
+  LOST_FACE_EVENT,
   type DetectedAct,
 } from './act-detection/index.js';
 
@@ -278,6 +281,7 @@ export {
 export {
   arbitrate,
   computeStancedReadings,
+  startingPressure,
   depositPressure,
   drainPressure,
   pressureBandFor,

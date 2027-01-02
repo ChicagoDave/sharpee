@@ -785,7 +785,6 @@ create Ilse Brandt aka Brandt, Fräulein Brandt
   pronouns she
   in the Bar
   mood calm
-  temperament desire over honor
   knows the-poisoning, witnessed, certain
   counter pressure
 
@@ -826,7 +825,6 @@ create Teodor Vas aka Vas, Teodor
   pronouns he
   in the Winter Garden
   mood calm
-  temperament honor over fear
   never lies
   states: thinking, free, warned
 

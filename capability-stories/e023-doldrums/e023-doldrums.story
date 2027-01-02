@@ -883,7 +883,6 @@ create Mother Okoro aka passenger
   mood anxious
   never steals
   answers honestly
-  temperament honor over fear
   knows the-cup-at-the-rail, witnessed, certain
   burdened by the-cup-at-the-rail
   states, reversible: guarded, trusting, stiff, unburdened
@@ -945,7 +944,6 @@ create Captain Isaksen aka captain
   pronouns he
   in the Captain's Cabin
   mood resigned
-  honor before anyone, except the player
   states, reversible: praying, standing
 
   A big stooped man in a good black coat. There are candle burns on the cuffs.

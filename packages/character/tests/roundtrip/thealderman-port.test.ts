@@ -54,7 +54,6 @@ describe('thealderman Chord port — descriptive layer (ADR-310 D18)', () => {
       { trait: 'honest', intensity: 'slightly' },
     ]);
     expect(ross.knows.find((k) => k.topic === 'jack-shady')).toMatchObject({ source: 'inferred', confidence: 'suspects' });
-    expect(ross.profile).toMatchObject({ lucidity: 'stable', 'self-model': 'intact' });
 
     const john = result.ir.entities.find((e) => e.id === 'john-barber')!.character!;
     expect(john.spreads).toMatchObject({ kind: 'nothing' });
@@ -87,26 +86,20 @@ describe('thealderman Chord port — descriptive layer (ADR-310 D18)', () => {
     expect(john.principles).toEqual([{ category: 'betray a confidence' }]);
     expect(john.temperaments).toEqual([{ name: 'professional' }]);
 
-    // Catherine — the entrusted secret, maternal protection, duty over fear.
+    // Catherine — the entrusted secret, duty over fear.
     const catherine = applied('catherine-shelby');
     // Renamed `viola-half-sister` → `viola-secret` in the Phase 6 port so
     // the confided topic matches its topic-table row (the reveal gate
     // matches row candidates against knowledge topics).
     expect(catherine.knowledge['viola-secret']).toMatchObject({ confided: true });
     expect(catherine.principles).toEqual([{ category: 'betray a confidence' }]);
-    expect(catherine.obligations).toEqual([{ kind: 'protects', scope: 'chelsea-sumner' }]);
     expect(catherine.temperaments).toEqual([{ name: 'catherine-shelby@temperament-1' }]);
 
     // Viola — the secret eats at her; charm holds the mask under fear.
     const viola = applied('viola-wainright');
     expect(viola.burdenedBy).toEqual(['half-sister']);
-    expect(viola.pressure.band).toBe('clear');
+    expect(viola.pressure.band).toBe('burdened');
     expect(viola.temperaments).toEqual([{ name: 'viola-wainright@temperament-1' }]);
-
-    // Jack — the brazen-it-out shape: full face-act bundle before anyone.
-    const jack = applied('jack-margolin');
-    expect(jack.honor).toMatchObject({ scope: 'anyone', faceActs: expect.arrayContaining(['backs down', 'shows fear']) });
-    expect(jack.temperaments).toEqual([{ name: 'jack-margolin@temperament-1' }]);
 
     // Chelsea — never lies, but no answers-honestly: omission stays open to her.
     const chelsea = applied('chelsea-sumner');

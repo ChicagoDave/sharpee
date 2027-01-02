@@ -1237,8 +1237,6 @@ create Miss Lark aka lark, impresario
   pronouns she
   in the Foyer
   mood content
-  temperament desire over honor
-  honor before anyone
   states, reversible: brisk, offended, softened
 
   A tall woman in a purple bustle, with a roll of tickets on her wrist and a small brass key on a chain round her neck.
@@ -1434,7 +1432,6 @@ create Madame Orsini aka orsini, singer, madame
   pronouns she
   in the Dressing Room
   mood angry
-  temperament honor over desire
   never breaks a promise
   carries the tuning fork
   carries the song sheet

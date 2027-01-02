@@ -33,6 +33,59 @@ function makeStepContext(overrides?: Partial<GoalStepContext>): GoalStepContext 
 }
 
 // ===========================================================================
+// How long and how often a goal runs (ADR-423 change 32)
+// ===========================================================================
+
+describe('GoalManager — `while`, `repeating` and `once`', () => {
+  const two: GoalDef['steps'] = [{ type: 'act', messageId: 'a' }, { type: 'act', messageId: 'b' }];
+  const set = (def: Partial<GoalDef>) => {
+    const manager = new GoalManager();
+    manager.registerGoal({ id: 'g', activatesWhen: [], priority: 'high', mode: 'sequential', steps: two, ...def });
+    return manager;
+  };
+
+  it('stops partway when its `while` fails, and keeps that it was stopped', () => {
+    const manager = set({ while: ['threatened'] });
+    const trait = makeTrait({ threat: 'threatened' });
+    manager.evaluate(trait);
+    manager.advanceStep(trait, 'g');
+    trait.setThreat('safe');
+    manager.evaluate(trait);
+    expect(trait.goalState.g).toMatchObject({ active: false, currentStep: 0, stopped: true });
+    expect(trait.goalState.g.runs).toBeUndefined();
+    trait.setThreat('threatened');
+    manager.evaluate(trait);
+    expect(trait.goalState.g).toMatchObject({ active: true, currentStep: 0 });
+    expect(trait.goalState.g.stopped).toBeUndefined();
+  });
+
+  it('counts each time it finishes, and starts again only when it says so', () => {
+    for (const [repeat, again] of [[undefined, false], ['once', false], ['repeating', true]] as const) {
+      const manager = set({ ...(repeat ? { repeat } : {}) });
+      const trait = makeTrait();
+      manager.evaluate(trait);
+      manager.advanceStep(trait, 'g');
+      manager.advanceStep(trait, 'g');
+      expect(trait.goalState.g).toMatchObject({ active: false, runs: 1 });
+      manager.evaluate(trait);
+      expect(trait.goalState.g.active).toBe(again);
+    }
+  });
+
+  it('looks past steps that take no turn to the line a goal would come to', () => {
+    const say = { type: 'say' as const, messageId: 'hello' };
+    const manager = set({ steps: [{ type: 'act', messageId: 'a', when: ['threatened'] }, say] });
+    expect(manager.previewSays(makeTrait({ threat: 'safe' })).map(({ step }) => step)).toEqual([say]);
+    expect(manager.previewSays(makeTrait({ threat: 'threatened' }))).toEqual([]);
+  });
+
+  it('a compiled `while` with no story oracle throws', () => {
+    const manager = set({ while: { kind: 'always' } as never });
+    expect(() => manager.evaluate(makeTrait())).toThrow('no story oracle is bound');
+  });
+});
+
+// ===========================================================================
 // Goal activation
 // ===========================================================================
 
@@ -532,7 +585,7 @@ describe('Goal state — trait persistence', () => {
     expect(manager.isActive(trait, 'test')).toBe(false);
     expect(trait.goalState['test']).toEqual({
       active: false, currentStep: 0, paused: false, interrupted: false, prepared: false,
-      conditionHeld: true,
+      conditionHeld: true, runs: 1,
     });
   });
 
@@ -553,7 +606,7 @@ describe('Goal state — trait persistence', () => {
     expect(manager.isActive(trait, 'test')).toBe(false);
     expect(trait.goalState['test']).toEqual({
       active: false, currentStep: 0, paused: false, interrupted: false, prepared: false,
-      conditionHeld: true,
+      conditionHeld: true, runs: 1,
     });
 
     // Condition held continuously since activation → no rising edge → the

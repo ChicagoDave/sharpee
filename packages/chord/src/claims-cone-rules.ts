@@ -28,7 +28,7 @@ import {
   type IRActionDef,
   type IRCondition,
   type IREntity,
-  type IRGoalStep,
+  type IRGoalDef,
   type IROnClause,
   type IRPatternPart,
   type IRStatement,
@@ -368,7 +368,7 @@ class RuleExtractor {
         if (body && body.length) this.push({ kind: 'converse', owner }, owner, guards, [reach], body, conversation.span, label);
       }
     }
-    for (const goal of entity.character?.goals ?? []) this.goalRule(entity, goal.activeWhen, goal.steps, goal.span);
+    for (const goal of entity.character?.goals ?? []) this.goalRule(entity, goal);
     if (entity.deadly && this.setRooms.has(owner)) {
       this.pushLeaf({ kind: 'always' }, owner, [], [`place:player`], [{ fact: 'ending', value: null }], entity.deadly.span, `the deadly room ${entity.name}`);
     }
@@ -377,7 +377,7 @@ class RuleExtractor {
     }
   }
 
-  private goalRule(entity: IREntity, activeWhen: IRCondition | null, steps: readonly IRGoalStep[], span: Span): void {
+  private goalRule(entity: IREntity, { activeWhen, while: lasts, steps, span }: IRGoalDef): void {
     const owner = entity.id;
     const writes: ConeWrite[] = [];
     for (const step of steps) {
@@ -400,13 +400,16 @@ class RuleExtractor {
           writes.push(...standardWrites(step.action, objects, owner));
           break;
         }
+        case 'statement':
+          writes.push(...(this.leaf(step.statement, { owner })?.writes ?? []));
+          break;
         case 'wait-for':
         case 'act':
         case 'say':
           break;
       }
     }
-    if (writes.length) this.pushLeaf({ kind: 'always' }, owner, guardsOf(activeWhen, span), [`place:${owner}`], writes, span, `a goal of ${entity.name}`);
+    if (writes.length) this.pushLeaf({ kind: 'always' }, owner, [...guardsOf(activeWhen, span), ...guardsOf(lasts ?? null, span)], [`place:${owner}`], writes, span, `a goal of ${entity.name}`);
   }
 
   // ---- trait clauses, one instance per composing entity --------------------
@@ -686,6 +689,10 @@ class RuleExtractor {
         // The player is now wherever the new role holder stands.
         const holders = resolveValue(stmt.entity, binding);
         return { writes: [{ fact: 'place:player', value: holders.length === 1 ? holders[0] : ANY }], reads: [] };
+      }
+      case 'lose-face': {
+        // Whoever sees it comes to know of it.
+        return { writes: [{ fact: `flag:${ANY}`, value: null }], reads: resolveValue(stmt.person, binding).map((id) => `place:${id}`) };
       }
       case 'change-mood':
       case 'make-feeling': {

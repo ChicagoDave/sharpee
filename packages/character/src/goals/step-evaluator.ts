@@ -15,7 +15,7 @@ import {
   StepResult,
   MovementProfile,
 } from './goal-types.js';
-import type { CompiledConditionEval } from './goal-activation.js';
+import type { CompiledConditionEval } from '../authored-condition.js';
 import { findNextRoom, RoomGraph } from './pathfinding.js';
 
 // ---------------------------------------------------------------------------
@@ -140,6 +140,9 @@ function evaluateStep(step: GoalStep, ctx: GoalStepContext): StepResult {
         witnessed: step.witnessed,
         mutation: { kind: 'perform', actionId: step.actionId, slots: step.slots },
       };
+
+    case 'statement':
+      return { status: 'completed', witnessed: step.witnessed, mutation: { kind: 'statement', statement: step.statement } };
   }
 }
 

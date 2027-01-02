@@ -7334,6 +7334,16 @@ export interface GoalRuntimeState {
      * sample is an edge, preserving first-turn activation).
      */
     conditionHeld?: boolean;
+    /** How many times the goal has finished (ADR-423 change 32). Absent = never. */
+    runs?: number;
+    /**
+     * The goal's `while` stopped it partway (ADR-423 change 32). It starts
+     * again from its first step when that holds, whatever its activation
+     * condition says then.
+     */
+    stopped?: boolean;
+    /** The current step's `when` was asked and held, so it is not asked again while the goal is on the step. */
+    stepBegun?: boolean;
 }
 /**
  * Where a line that has not been said yet came from. It is also the line's

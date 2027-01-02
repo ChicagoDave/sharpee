@@ -59,13 +59,6 @@ define fact the brushfire
 define fact the place
   church, ship
 
-define profile fevered
-  perception augmented
-  belief-formation resistant
-  coherence fragmented
-  lucidity episodic
-  self-model uncertain
-
 define code the-rule
   never betrays a confidence
   never abandons anyone
@@ -529,7 +522,6 @@ create Corporal Rudd aka rudd
   in the West Aisle
   mood confused
   states: feverish, cooled
-  cognitive-profile fevered
   thinks the place is ship, certain, hallucinated
 
   A big man with a wound in the shoulder.
@@ -818,8 +810,7 @@ create Hester Cole aka hester, laundress
   pronouns she
   in the Wash Place
   mood calm
-  never betrays a confidence, except to protect Josiah
-  protects Josiah
+  never betrays a confidence
   knows secret, told, certain, confided
 
   A woman of about thirty with her sleeves pinned up. She is paid by the week, and she has the paper that says so.

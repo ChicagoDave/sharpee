@@ -952,7 +952,6 @@ create Professor Aldous Wick aka professor, wick, aldous
   a person, very vain, stubborn, praiseable
   pronouns he
   in the Professor's Study
-  temperament honor over fear
   mood calm
   states, reversible: courteous, offended, doubting
 

@@ -22,7 +22,6 @@ const SOURCE =
   '  is wary of the Duke\n' +
   '  spreads gossip chatty to trusted, except the Duke\n' +
   '  never steals, except the Duke\n' +
-  '  honor before the Duke\n' +
   '  goal eliminate, critical\n' +
   '    seek the kitchen knife in the Kitchen\n' +
   '\n' +
@@ -48,6 +47,8 @@ function applyMaid(resolve?: (irId: string) => string): AppliedCharacter {
   const world = new WorldModel();
   const npc = world.createEntity('Maid', 'actor');
   const maid = ir.entities.find((e) => e.id === 'maid')!;
+  // Chord wrote `honor before the Duke` until ADR-423 change 36; the seam still takes it.
+  maid.character!.honor = { scope: { kind: 'entity', value: 'duke' }, except: [], faceActs: ['pleads'], span: maid.span };
   return applyCompiledCharacter(npc, maid.character!, resolve ? { resolveEntityId: resolve } : undefined);
 }
 

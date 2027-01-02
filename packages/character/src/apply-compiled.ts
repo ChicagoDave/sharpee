@@ -125,6 +125,12 @@ export function temperamentDefsFrom(defs: readonly IRTemperamentDef[]): Record<s
 
 /** Map one compiled goal step to the builder-native GoalStep shape (entity refs through the loader's id mapping). */
 function mapGoalStep(step: IRGoalStep, resolve: ResolveEntityId, resolveAction: ResolveActionId): GoalStep {
+  const mapped = mapStepAct(step, resolve, resolveAction);
+  return step.when !== undefined ? { ...mapped, when: step.when } : mapped;
+}
+
+/** What a step does, without its `when`. */
+function mapStepAct(step: IRGoalStep, resolve: ResolveEntityId, resolveAction: ResolveActionId): GoalStep {
   switch (step.kind) {
     case 'perform': {
       const slots: PerformSlots = {};
@@ -134,6 +140,9 @@ function mapGoalStep(step: IRGoalStep, resolve: ResolveEntityId, resolveAction: 
       if (step.slots.direction !== undefined) slots.direction = step.slots.direction;
       return { type: 'perform', actionId: resolveAction(step.action), slots };
     }
+    case 'statement':
+      // The story runs it, so its refs stay IR ids.
+      return { type: 'statement', statement: step.statement };
     case 'seek':
       return { type: 'seek', target: resolve(step.target), ...(step.in !== undefined ? { from: resolve(step.in) } : {}) };
     case 'acquire':
@@ -156,6 +165,9 @@ function mapGoalStep(step: IRGoalStep, resolve: ResolveEntityId, resolveAction: 
       const said = { type: 'say' as const, ...(to ? { to } : {}) };
       const [first] = step.phrases;
       if (step.phrases.length === 1 && first.kind === 'phrase' && first.condition === null) {
+        // A line with a `when` of its own may have to wait. It is asked again
+        // when it is said, and let go if it no longer holds.
+        if (step.when !== undefined) return { ...said, list: [{ messageId: first.phraseKey, when: step.when }, { holdTongue: true }] };
         return { ...said, messageId: first.phraseKey };
       }
       return {
@@ -248,6 +260,12 @@ export function applyCompiledCharacter(
     gb.priority(g.priority as GoalPriority)
       .mode('sequential')
       .pursues(g.steps.map((s) => mapGoalStep(s, resolve, resolveAction)));
+    if (g.repeat === 'repeating') gb.repeating();
+    if (g.repeat === 'once') gb.once();
+    if (g.while !== undefined) {
+      gb.onlyWhile(g.while);
+      if (conditionRequiresSelfBreaking(g.while)) gb.discharges();
+    }
     if (g.activeWhen !== null) {
       gb.activeWhenCompiled(g.activeWhen);
       // Seam-2 ruling (2026-08-16): a goal provably gated on the owner's
@@ -275,6 +293,7 @@ export function applyCompiledCharacter(
     if (inf.witnessed !== undefined) ib.witnessed(inf.witnessed);
     if (inf.resisted !== undefined) ib.resisted(inf.resisted);
     if (inf.expired !== undefined) ib.expired(inf.expired);
+    if (inf.while !== undefined) ib.onlyWhile(inf.while);
     ib.done();
   }
   for (const r of data.resists) {

@@ -279,7 +279,7 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
       }
     } else if (kind === 'classifier') {
       // ADR-394 D2, the character lines' half: a scope's `a <word>`
-      // (`protects a servant`) classifies by the same rule as `is a`.
+      // (`never harms a servant`) classifies by the same rule as `is a`.
       const classifier = stringField(site.node, 'value');
       if (classifier !== undefined && !isClassifier(classifier, traitDefs)) {
         diagnostics.error('analysis.unknown-classifier', unknownClassifierMessage(classifier, 'scope', traitDefs), at);

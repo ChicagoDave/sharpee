@@ -496,42 +496,30 @@ function buildAppendixE(chord, pin) {
     pressureBands: 'Pressure bands, lightest first',
   };
   const manifest = chord.CHARACTER_MANIFEST;
+  // The platform has these and no Chord line writes them (ADR-423 change 36).
+  const unwritten = { forces: ['honor'], obligationWords: ['protects'] };
   const listRows = [];
   let words = 0;
-  for (const [key, value] of Object.entries(manifest)) {
+  for (const [key, all] of Object.entries(manifest)) {
     if (key === 'cognitiveDimensions' || key === 'profilePresets') continue;
     invariant(labels[key], `the character manifest has a list this script does not label: ${key}`);
-    invariant(Array.isArray(value), `not a word list: ${key}`);
+    invariant(Array.isArray(all), `not a word list: ${key}`);
+    const value = all.filter((word) => !unwritten[key]?.includes(word));
     listRows.push([labels[key], value.map(code).join(', ')]);
     words += value.length;
   }
-  const dimensions = Object.entries(manifest.cognitiveDimensions);
-  const dimensionRows = dimensions.map(([name, values]) => [code(name), values.map(code).join(', ')]);
-  const presets = Object.entries(manifest.profilePresets).sort((a, b) => byWord(a[0], b[0]));
-  const presetRows = presets.map(([name, values]) => {
-    invariant(Object.keys(values).length === dimensions.length, `preset ${name} does not set every dimension`);
-    return [code(name), ...dimensions.map(([dimension]) => code(values[dimension]))];
-  });
 
   const md = `# Appendix E. Character vocabulary {.unnumbered}
 
-The closed word lists of the character model: ${words} words in ${listRows.length} lists, ${dimensions.length} cognitive dimensions and
-${presets.length} profile presets. Generated from the \`@sharpee/chord\` character vocabulary (${pin}) by
+The closed word lists of the character model: ${words} words in ${listRows.length} lists. Generated from the \`@sharpee/chord\` character vocabulary (${pin}) by
 \`${SELF}\`.
 
 ## Word lists {.unnumbered .unlisted}
 
-${table(['List', 'Words'], listRows)}
-## Cognitive dimensions {.unnumbered .unlisted}
+${table(['List', 'Words'], listRows)}`;
 
-${table(['Dimension', 'Values'], dimensionRows)}
-## Profile presets {.unnumbered .unlisted}
-
-${table(['Preset', ...dimensions.map(([name]) => code(name))], presetRows)}`;
-
-  const count = listRows.length + dimensionRows.length + presetRows.length;
-  const sourceCount = Object.keys(manifest).length - 2 + dimensions.length + Object.keys(manifest.profilePresets).length;
-  return { md, count, sourceCount, unit: 'rows', source: 'CHARACTER_MANIFEST lists, dimensions and presets' };
+  // All but the cognitive dimensions and the profile presets, which Chord does not write.
+  return { md, count: listRows.length, sourceCount: Object.keys(manifest).length - 2, unit: 'rows', source: 'CHARACTER_MANIFEST lists' };
 }
 
 /** Appendix F: every overridable message, grouped by action or by the start of its id, alias beside default text. */

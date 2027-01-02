@@ -7,12 +7,12 @@
  * runtime-owned (rule 4); the bands move monotonically upward under
  * deposits (D11: ordering, not scheduling, is the testable fact).
  *
- * Public interface: depositPressure, drainPressure, pressureBandFor,
+ * Public interface: startingPressure, depositPressure, drainPressure, pressureBandFor,
  *   BandTransition.
  * Owner context: @sharpee/character / arbiter
  */
 
-import { CharacterModelTrait, type PressureBand } from '@sharpee/world-model';
+import { CharacterModelTrait, type PressureBand, type PressureState } from '@sharpee/world-model';
 import type { ArbiterVerdict } from './arbiter-types.js';
 
 /** Pressure added per defeated principle (runtime-owned curve). */
@@ -39,6 +39,17 @@ export function pressureBandFor(value: number): PressureBand {
   if (value >= BREAKING_AT) return 'breaking';
   if (value >= BURDENED_AT) return 'burdened';
   return 'clear';
+}
+
+/**
+ * The pressure somebody begins the story with (ADR-318 D8, ADR-423 change
+ * 37): the bottom of the burdened band when they are burdened by anything,
+ * and none otherwise. Two burdens weigh the same as one.
+ *
+ * @param burdens - The topics they are `burdened by`
+ */
+export function startingPressure(burdens: readonly string[]): PressureState {
+  return burdens.length > 0 ? { value: BURDENED_AT, band: pressureBandFor(BURDENED_AT) } : { value: 0, band: 'clear' };
 }
 
 /**

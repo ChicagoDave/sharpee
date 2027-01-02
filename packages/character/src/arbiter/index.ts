@@ -19,6 +19,7 @@ export {
   HONOR_INTENSITY,
 } from './force-feeds.js';
 export {
+  startingPressure,
   depositPressure,
   drainPressure,
   pressureBandFor,

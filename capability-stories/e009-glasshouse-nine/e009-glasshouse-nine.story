@@ -927,8 +927,6 @@ create Lionel Carrow aka lionel
   pronouns he
   in the Founder's Lodge
   mood content
-  temperament desire over honor
-  honor before Priya
   carries the founder's key
   states, reversible: expansive, preening, affronted
 

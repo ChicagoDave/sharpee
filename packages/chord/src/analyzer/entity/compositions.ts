@@ -1,12 +1,10 @@
 /**
  * compositions.ts — the block's composition line: kind nouns (`a room`),
- * trait adjectives (`lockable`, `dark while …`), personality adjectives,
- * and a cognitive profile.
+ * trait adjectives (`lockable`, `dark while …`) and personality adjectives.
  *
  * The reserved bare word `playable` is consumed first, so it never reaches
- * vocabulary. A `cognitive-profile` composition compiles into character
- * data, as does a bare composition that reads as a personality adjective;
- * consumed words never enter parser vocabulary. What remains is a kind
+ * vocabulary. A bare composition that reads as a personality adjective
+ * compiles into character data; consumed words never enter parser vocabulary. What remains is a kind
  * (with an article) or a trait (without), each with its `with` config,
  * a name joined to its words when it has no article, and its `while` condition resolved in
  * the entity's scope. Extension vocabulary is admitted only under its
@@ -20,12 +18,13 @@
  *
  * References:
  * - ADR-327 D10 — `playable` is a reserved bare composition.
- * - ADR-310 D2/D4 — personality adjectives and `cognitive-profile` compile to character data.
+ * - ADR-310 D2 — personality adjectives compile to character data.
  * - ADR-215 — extension vocabulary, `use` gating, and the typed config set.
  */
 import type { CompositionItem, CreateDecl } from '../../ast.js';
 import { STDLIB_MANIFEST } from '../../stdlib-manifest.js';
 import type { IRComposition, IRPersonalityEntry } from '../../ir.js';
+import { removedFormMessage } from '../../removed-forms.js';
 import type { EntityBuildContext, EntityLineBuilder } from './context.js';
 
 export const compositionsBuilder: EntityLineBuilder = {
@@ -34,8 +33,6 @@ export const compositionsBuilder: EntityLineBuilder = {
   build(decl, entity, context) {
     const { isPerson, scope } = entity;
     const { kinds, traits, personality } = entity;
-    let profile: Record<string, string> | undefined;
-    let sawProfileLine = false;
     for (const comp of decl.compositions) {
       // ADR-327 D10: `playable` is a reserved bare composition. Consumed here,
       // ahead of profile/personality/trait routing, so the word never enters
@@ -43,12 +40,8 @@ export const compositionsBuilder: EntityLineBuilder = {
       if (!comp.article && comp.words.length === 1 && comp.words[0].toLowerCase() === 'playable') {
         continue;
       }
-      // ADR-310 D4: `cognitive-profile <name> [with …]` rides the
-      // composition grammar and compiles into character data.
       if (!comp.article && comp.words[0]?.toLowerCase() === 'cognitive-profile') {
-        const built = context.routeProfileComposition(comp, isPerson, decl.name.words.join(' '), sawProfileLine);
-        sawProfileLine = true;
-        if (built) profile = built;
+        context.diagnostics.error('analysis.removed-cognitive-profile', removedFormMessage('analysis.removed-cognitive-profile'), comp.span);
         continue;
       }
       // ADR-310 D2: a bare composition that reads as a personality
@@ -77,7 +70,6 @@ export const compositionsBuilder: EntityLineBuilder = {
 
     addRoomLists(decl, traits, context);
     checkKindLine(decl, context);
-    entity.profile = profile;
   },
 };
 

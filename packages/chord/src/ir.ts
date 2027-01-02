@@ -883,6 +883,7 @@ export interface IRCharacter {
    * keys. Named profiles and partial overrides are inlined at compile time
    * (a profile is always complete at compile time, so `define profile`
    * blocks never reach the wire). Absent = the platform default.
+   * No Chord form writes it since ADR-423 change 36; it is kept for the work that finishes the feature.
    */
   profile?: Record<string, string>;
   /** `spreads …` propagation declaration (D10); absent = the runtime default. */
@@ -901,7 +902,7 @@ export interface IRCharacter {
   principles: IRPrincipleEntry[];
   /** `protects <scope>` / `answers honestly` lines (ADR-318 D4/D5) — compile to standing goals at load. */
   obligations: IRObligationEntry[];
-  /** The `honor` declaration (ADR-318 D7); absent = the character carries no honor force. */
+  /** The `honor` declaration (ADR-318 D7); absent = the character carries no honor force. No Chord form writes it since ADR-423 change 36; it is kept for the work that finishes the feature. */
   honor?: IRHonorDecl;
   /** `burdened by <topic>` conscience seeds (ADR-318 D8) — canonical topic strings, each held via `knows`. */
   burdenedBy: string[];
@@ -923,7 +924,8 @@ export type IRScopeRef =
  * third-person surface form. `except.kind` distinguishes the collision
  * carve-out (`to protect <scope>` — yields to the obligation protecting
  * that scope, exp-02's trace) from the object carve-out (`except <scope>`
- * — the act's object in scope is exempt).
+ * — the act's object in scope is exempt). No Chord form writes `protect` since
+ * ADR-423 change 36; it is kept for the work that finishes the feature.
  */
 export interface IRPrincipleEntry {
   category: string;
@@ -932,7 +934,7 @@ export interface IRPrincipleEntry {
   span: Span;
 }
 
-/** One obligation (ADR-318 D4/D5): `protects` (scoped) or `answers honestly`. */
+/** One obligation (ADR-318 D4/D5): `answers honestly`, or `protects` (scoped). No Chord form writes `protects` since ADR-423 change 36; it is kept for the work that finishes the feature. */
 export interface IRObligationEntry {
   kind: 'protects' | 'answers honestly';
   scope?: IRScopeRef;
@@ -992,6 +994,10 @@ export interface IRGoalDef {
   id: string;
   /** Priority word (critical / high / medium / low). */
   priority: string;
+  /** How often it runs (ADR-423 change 32). Absent: once each time `activeWhen` becomes true. */
+  repeat?: 'repeating' | 'once';
+  /** `while` on the header (ADR-423 change 32): the goal stops partway when it does not hold, and starts over when it does again. */
+  while?: IRCondition;
   /** `active when` — re-evaluated each NPC turn; null = always active. */
   activeWhen: IRCondition | null;
   steps: IRGoalStep[];
@@ -1003,9 +1009,18 @@ export interface IRGoalDef {
  * resolved. A `perform` step (ADR-329 D10) is one action the owner performs
  * now, through the execution entry: the action's bare name (the loader
  * qualifies it — a story action or a standard one), the shape that matched,
- * and its slots already sorted into the entry's roles.
+ * and its slots already sorted into the entry's roles. A `statement` step is
+ * one the story runs itself (ADR-423 changes 32 and 34): `change`,
+ * `change-player`, `change-mood`, `make-feeling`, `move` or `lose-face`, whose
+ * own `stmtWhen` is always null.
  */
-export type IRGoalStep =
+export type IRGoalStep = IRGoalStepAct & {
+  /** `when` after the step (ADR-423 change 32), asked when the goal reaches it. Absent when none is written. */
+  when?: IRCondition;
+};
+
+/** What a goal step does, without its `when`. */
+export type IRGoalStepAct =
   | { kind: 'seek'; target: string; in?: string; span: Span }
   | { kind: 'acquire'; target: string; span: Span }
   | { kind: 'wait-for'; condition: IRCondition; span: Span }
@@ -1014,7 +1029,8 @@ export type IRGoalStep =
   | { kind: 'say'; target?: string; phrases: IRSayEntry[]; span: Span }
   | { kind: 'give'; item: string; target: string; span: Span }
   | { kind: 'drop'; item: string; in?: string; span: Span }
-  | { kind: 'perform'; action: string; shape: string; slots: IRPerformSlots; span: Span };
+  | { kind: 'perform'; action: string; shape: string; slots: IRPerformSlots; span: Span }
+  | { kind: 'statement'; statement: IRStatement; span: Span };
 
 /**
  * One entry of a `say` step (ADR-421 D4). The one whose condition holds when
@@ -1064,6 +1080,8 @@ export interface IRInfluenceDef {
   name: string;
   mode: string;
   range: string;
+  /** `while` on the header (ADR-423 change 33): the influence is on nobody when it does not hold. */
+  while?: IRCondition;
   effect: Record<string, string>;
   witnessed?: string;
   resisted?: string;
@@ -2189,6 +2207,12 @@ export type IRStatement =
       stmtWhen?: IRCondition | null;
       span: Span;
     }
+  /**
+   * `<person> <act>` (ADR-423 change 34): the person loses face, and those who
+   * see them come to know of it. `act` is one of the manifest's `faceActs`.
+   * Narrates nothing.
+   */
+  | { kind: 'lose-face'; person: IRValue; act: string; stmtWhen?: IRCondition | null; span: Span }
   | { kind: 'move'; entity: IRValue; place: IRValue; stmtWhen?: IRCondition | null; span: Span }
   /**
    * `make <actor> wear <item>` / `make <actor> take off <item>` (ADR-325

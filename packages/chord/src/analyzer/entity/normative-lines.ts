@@ -1,13 +1,12 @@
 /**
  * normative-lines.ts — what a person will not do: `temperament`, `never`,
- * the obligation lines, `code`, `honor`, and `burdened by`.
+ * the obligation lines, `code`, and `burdened by`.
  *
  * A temperament binds a named definition, or synthesizes one from an inline
  * ordering or a `with` override (its name carries `@`, unreachable from
  * author words), at most one live per state. Code bundles flatten first,
  * then the bare `never` and obligation lines union in, exact duplicates
- * refused. At most one `honor` line, the full platform bundle or a named
- * subset. A burden must be a held topic, so pre-story guilt over something
+ * refused. A burden must be a held topic, so pre-story guilt over something
  * unknown is refused at compile. A non-person block was already reported by
  * the character host gate and is skipped here.
  *
@@ -17,11 +16,10 @@
  * References:
  * - ADR-318 D3/D7 — temperament bindings and the per-state tie gate.
  * - ADR-318 D4/D5 — principles and obligations; code bundles flatten in reference order.
- * - ADR-318 D7 — one honor declaration; D8 — `burdened by` needs the topic held.
+ * - ADR-318 D8 — `burdened by` needs the topic held.
  * - ADR-310 D4 — `with` overrides fold as profile overrides do.
  */
-import { CHARACTER_MANIFEST } from '../../character-manifest.js';
-import type { IRHonorDecl, IRObligationEntry, IRPrincipleEntry } from '../../ir.js';
+import type { IRObligationEntry, IRPrincipleEntry } from '../../ir.js';
 import type { Span } from '../../span.js';
 import { groupsHolding } from '../../state-groups.js';
 import { normalizeTopic } from '../topic.js';
@@ -33,7 +31,6 @@ export const normativeLinesBuilder: EntityLineBuilder = {
   build(decl, entity, context) {
     if (!entity.isPerson) return;
     const { id, knows, temperaments, principles, obligations, burdenedBy } = entity;
-    let honor: IRHonorDecl | undefined;
     // ADR-318 D3/D7: temperament bindings. Named defs resolve; inline
     // orderings and `with` overrides synthesize defs (`@` in the name —
     // unreachable from author kebab words, so no collision with `define
@@ -137,35 +134,7 @@ export const normativeLinesBuilder: EntityLineBuilder = {
       if (p) addPrinciple(p, n.span);
     }
     for (const o of decl.obligations) {
-      const r = context.resolveObligationLine(o);
-      if (r) addObligation(r, o.span);
-    }
-    // ADR-318 D7: at most one honor declaration; the full platform
-    // bundle for `honor before`, the named bundle's subset otherwise.
-    for (const h of decl.honors) {
-      if (honor !== undefined) {
-        context.diagnostics.error('analysis.honor-duplicate', 'This block already has an `honor` line.', h.span);
-        continue;
-      }
-      let faceActs: string[];
-      if (h.name !== null) {
-        const bundle = context.honorDefs.get(h.name);
-        if (!bundle) {
-          context.diagnostics.error(
-            'analysis.unknown-honor',
-            `No \`define honor\` named \`${h.name}\`${context.suggestText(h.name, [...context.honorDefs.keys()])}.`,
-            h.span,
-          );
-          continue;
-        }
-        faceActs = [...bundle];
-      } else {
-        faceActs = [...CHARACTER_MANIFEST.faceActs];
-      }
-      const scope = context.resolveScopeRefDecl(h.scope);
-      if (scope === null) continue;
-      const except = h.except.map((e) => context.resolveEntityId(e)).filter((eid): eid is string => eid !== null);
-      honor = { scope, except, faceActs, span: h.span };
+      addObligation(context.resolveObligationLine(o), o.span);
     }
     // ADR-318 D8: `burdened by` seeds — the topic must be HELD (a
     // compile check: pre-story guilt over something the character does
@@ -186,6 +155,5 @@ export const normativeLinesBuilder: EntityLineBuilder = {
       }
       burdenedBy.push(topic);
     }
-    entity.honor = honor;
   },
 };

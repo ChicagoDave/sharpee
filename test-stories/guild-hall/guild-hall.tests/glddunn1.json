@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"Dunn. I told you.\""
+        ],
+        "notContains": [
+          "says, pat"
+        ],
+        "states": [
+          "Dunn is burdened"
+        ]
+      },
+      "command": "ask dunn about the secret",
+      "id": "glddunn2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Dunn. I told you.\""
+        ],
+        "states": [
+          "Dunn is breaking"
+        ]
+      },
+      "command": "ask dunn about the secret",
+      "id": "glddunn3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"It's Laird.\""
+        ],
+        "notContains": [
+          "I told you"
+        ]
+      },
+      "command": "ask dunn about the secret",
+      "id": "glddunn4",
+      "type": "turn"
+    }
+  ],
+  "id": "glddunn1",
+  "ordinal": 6,
+  "parent": "gldmain1"
+}

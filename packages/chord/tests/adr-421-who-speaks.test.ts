@@ -284,13 +284,9 @@ describe('a list of phrases under `say`', () => {
     expect(sayEntries('say to Cara:\n  phrase one when not Alice is interrupted\n  phrase two when Alice is asked')).toHaveLength(2);
   });
 
-  it('11: `when` on one line', () => {
-    expect(errors({ alice: 'say one to the player when met' })).toEqual([
-      '[parse.say-when] A `say` step on one line takes no `when`. Write a list: `say to the player:`, and under it `phrase one when met`.',
-    ]);
-    expect(errors({ alice: 'say one when met' })).toEqual([
-      '[parse.say-when] A `say` step on one line takes no `when`. Write a list: `say:`, and under it `phrase one when met`.',
-    ]);
+  it('11: `when` on one line, which a step takes since ADR-423 change 32', () => {
+    expect(errors({ alice: 'say one to the player when met' })).toEqual([]);
+    expect(errors({ alice: 'say one when met' })).toEqual([]);
   });
   it('12: a head with no colon, with or without lines under it', () => {
     const message = '[parse.say-list-head] Expected `say <phrase> to the player`, or `say to the player:` with a list of phrases under it.';

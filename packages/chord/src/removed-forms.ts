@@ -168,6 +168,54 @@ const FORMS = {
     example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n\ndefine exchange which-floor for Ozzie\n  answer "one":\n    phrase up\n\ndefine topics for Ozzie\n  about "the lift":\n    phrase up\n    then asks which-floor\n\ndefine phrase up\n  Up.\n',
     message: (word, person, question) => `Name who asks: \`${person} ${word} ${question}\`. It may end in \`when <condition>\`.`,
   }),
+  // ADR-423 change 36: three unfinished features, and how each is written today.
+  'parse.removed-define-profile': spec({
+    form: '`define profile`',
+    replacement: '`states:`, and phrases with a `while`',
+    example: 'define profile hollowed\n  coherence drifting\n',
+    message: () =>
+      '`define profile` was removed. To say how somebody\'s mind is, give the person `states:` and choose between phrases with `while`.',
+  }),
+  'analysis.removed-cognitive-profile': spec({
+    form: '`cognitive-profile`',
+    replacement: '`states:`, and phrases with a `while`',
+    example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n  cognitive-profile clear-headed\n',
+    message: () =>
+      '`cognitive-profile` was removed. Take the line out. To say how somebody\'s mind is, give the person `states:` and choose between phrases with `while`.',
+  }),
+  'parse.removed-protects': spec({
+    form: '`protects`',
+    replacement: 'a clause in the block of the person who is protected',
+    example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n  protects the player\n',
+    message: (protectedPerson: string, protector: string) =>
+      `\`protects\` was removed. In the block of \`${protectedPerson}\`, write what happens: \`on the player attacking while ${protector} is here\`, with \`refuse <phrase>\` under it.`,
+  }),
+  'parse.removed-except-to-protect': spec({
+    form: '`except to protect`, on a `never` line',
+    replacement: 'the `never` line without it',
+    example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n  never lies, except to protect the player\n',
+    message: (never: string) => `\`except to protect\` was removed. Write \`${never}\` by itself. \`except <person>\` stays.`,
+  }),
+  'parse.removed-honor': spec({
+    form: '`honor before`',
+    replacement: 'the act as a line, where it happens: `Ansgar admits fault`',
+    example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n  honor before anyone\n',
+    message: (person: string) =>
+      `\`honor\` was removed. Where somebody loses face, write the act as a line: \`${person} backs down\`, \`shows fear\`, \`admits fault\`, \`pleads\`, \`accepts insult\` or \`is caught lying\`.`,
+  }),
+  'parse.removed-define-honor': spec({
+    form: '`define honor`',
+    replacement: 'the act as a line, where it happens: `Ansgar admits fault`',
+    example: 'define honor soldiers-honor\n  backs down\n',
+    message: () =>
+      '`define honor` was removed. Where somebody loses face, write the act as a line, such as `<person> backs down`.',
+  }),
+  'analysis.removed-honor-force': spec({
+    form: '`honor` in `temperament`',
+    replacement: 'the forces `fear`, `desire`, `duty` and `love`',
+    example: 'create the Hall\n  a room\n\ncreate Ozzie\n  a person\n  in the Hall\n  temperament honor over fear\n',
+    message: () => '`honor` is no longer weighed. A `temperament` orders `fear`, `desire`, `duty` and `love`.',
+  }),
   // ADR-423 change 31: a feeling is written as a sentence about the person.
   'parse.removed-feels': spec({
     form: '`feels`, in a person\'s block and in a condition',

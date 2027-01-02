@@ -53,7 +53,6 @@ const SOURCE =
   '  is devoted to Greta\n' +
   '  knows the murder, told, suspects\n' +
   '  thinks the killer is Greta, certain, witnessed\n' +
-  '  cognitive-profile braced with coherence focused\n' +
   '  spreads the murder to anyone, except Greta\n' +
   '\n' +
   '  goal flee, high\n' +
@@ -99,6 +98,10 @@ function applyBuilt(build: (b: CharacterBuilder) => CharacterBuilder): AppliedCh
 describe('ADR-310 Acceptance 1 — round-trip per construct', () => {
   const result = compile(SOURCE);
   const ir = result.ir;
+  // Chord wrote `cognitive-profile braced with coherence focused` until ADR-423 change 36; the seam still takes it.
+  ir.entities.find((e) => e.id === 'colonel')!.character!.profile = {
+    perception: 'filtered', 'belief-formation': 'rigid', coherence: 'focused', lucidity: 'episodic', 'self-model': 'uncertain',
+  };
 
   it('the fixture story compiles clean', () => {
     expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -152,7 +155,7 @@ describe('ADR-310 Acceptance 1 — round-trip per construct', () => {
     expect(trait.factBeliefs['killer']).toMatchObject({ value: 'greta', confidence: 'certain', source: 'witnessed' });
   });
 
-  it('D4/D5: the profile completes from the preset with the override, kebab→camel', () => {
+  it('D4/D5: a complete profile lands on the trait, kebab→camel', () => {
     const built = applyBuilt((b) => b.cognitiveProfile({ ...COGNITIVE_PRESETS['braced'], coherence: 'focused' }));
     expect(trait.cognitiveProfile).toEqual(built.trait.cognitiveProfile);
     expect(trait.cognitiveProfile).toEqual({

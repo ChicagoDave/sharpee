@@ -113,17 +113,20 @@ export function noteSteering(world: WorldModel, npcId: string, { source }: Pendi
  * @param npcId - The goal's owner
  * @param trait - Their character model trait (mutated)
  * @param line - The line; one that no goal is on moves nothing
- * @returns The pressure drain's event, when the goal discharged
+ * @param world - The live world
+ * @returns What the goal's next steps did, when they take no turn, and the
+ *   pressure drain's event when the goal discharged
  */
 export function moveGoalOn(
   registry: CharacterPhaseRegistry,
   npcId: string,
   trait: CharacterModelTrait,
   line: PendingLine,
+  world: WorldModel,
 ): ISemanticEvent[] {
   const manager = registry.getGoalManager(npcId);
   return line.source.kind === 'goal' && manager?.sayStepOf(trait, line.source.goalId)
-    ? finishGoalStep(npcId, trait, manager, line.source.goalId)
+    ? finishGoalStep(npcId, trait, manager, line.source.goalId, world, registry)
     : [];
 }
 
@@ -134,6 +137,7 @@ export function moveGoalOn(
  * @param npcId - Whose line it was
  * @param trait - Their character model trait (mutated)
  * @param line - The line
+ * @param world - The live world
  * @returns The goal's events and the author-channel note
  */
 export function letLineGo(
@@ -141,7 +145,8 @@ export function letLineGo(
   npcId: string,
   trait: CharacterModelTrait,
   line: PendingLine,
+  world: WorldModel,
 ): ISemanticEvent[] {
   trait.dropLine(line.source);
-  return [...moveGoalOn(registry, npcId, trait, line), lineNote('dropped', npcId, line)];
+  return [...moveGoalOn(registry, npcId, trait, line, world), lineNote('dropped', npcId, line)];
 }

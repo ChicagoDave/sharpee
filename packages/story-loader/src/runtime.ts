@@ -144,6 +144,11 @@ export class ChordRuntime extends RuntimeCore {
     return this.scheduler.fireArrivalReaction(listenerWorldId, topic, world);
   }
 
+  /** Facade: see `StatementsSection.runGoalStatement`. */
+  runGoalStatement(statement: IRStatement, ownerId: string, world: WorldModel): ISemanticEvent[] {
+    return this.statements.runGoalStatement(statement, ownerId, world);
+  }
+
   /** Facade: see `SchedulerConstructsSection.execMachineBody`. */
   execMachineBody(statements: IRStatement[], world: WorldModel): ISemanticEvent[] {
     return this.scheduler.execMachineBody(statements, world);

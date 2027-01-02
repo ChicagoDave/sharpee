@@ -11,6 +11,8 @@
  * - taking → steal-candidate: `if.event.taken` where the item
  *   came out of another actor's possession
  * - combat → harm: `if.event.attacked`
+ * - losing face: `npc.character.lost_face`, which the story makes happen with
+ *   a line such as `Ansgar admits fault` (ADR-423 change 34)
  * - reveal → topic delivery: `revealConfidedTopic` — called from the
  *   dialogue path, where delivery is knowable (prose is opaque; events are
  *   not tagged with what a line asserts)
@@ -36,6 +38,9 @@ import {
   type FaceAct,
 } from '@sharpee/world-model';
 import { recordClaimDelivery, type ClaimTag } from '../conversation/claims.js';
+
+/** The event the story's own line makes when somebody loses face. It has no message. */
+export const LOST_FACE_EVENT = 'npc.character.lost_face';
 
 /** A classified act, ready for arbitration input, minting, and the author channel. */
 export interface DetectedAct {
@@ -93,7 +98,7 @@ function actorNameOf(world: WorldModel, actorId: string): string {
 }
 
 /**
- * Classify one semantic event at the taking and combat sites. Pure —
+ * Classify one semantic event at the taking, combat and losing-face sites. Pure —
  * reads world state, mutates nothing. The reveal site cannot be detected
  * from events (prose is opaque) and lives in `revealConfidedTopic`.
  *
@@ -118,6 +123,15 @@ export function detectActs(event: ISemanticEvent, world: WorldModel): DetectedAc
           derivedTopic: derivedTopicFor(actorNameOf(world, actorId), 'steal'),
         });
       }
+    }
+  }
+
+  // --- losing face: the story says it happened ---
+  if (event.type === LOST_FACE_EVENT) {
+    const actorId = event.entities.actor;
+    const faceAct = (event.data as { act?: FaceAct } | undefined)?.act;
+    if (actorId && faceAct) {
+      acts.push({ faceAct, actorId, derivedTopic: derivedTopicFor(actorNameOf(world, actorId), faceAct) });
     }
   }
 
