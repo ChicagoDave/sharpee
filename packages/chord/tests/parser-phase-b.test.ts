@@ -51,7 +51,7 @@ describe('zoo-actions.story (design.md §3.4 + ownership package)', () => {
       { name: ['kind'], type: 'one-of', oneOf: ['goats', 'rabbits', 'parrot', 'snake'], optional: false },
     ]);
     expect(pettable.phrases?.entries).toHaveLength(4);
-    const petting = { clauseKind: 'on', action: 'petting', binding: 'object', role: null };
+    const petting = { clauseKind: 'on', action: 'petting', binding: 'object' };
     expect(pettable.onClauses).toMatchObject([petting, petting]);
   });
 
@@ -172,13 +172,13 @@ describe('traits-basic.story (design.md §2.2/§3.2 + ownership package)', () =>
   const ast = parsedClean('traits-basic.story');
   const decls = ast.declarations;
 
-  it('parses before-ordering and role binding', () => {
+  it('parses before-ordering, and a head that names nobody', () => {
     const barrable = decls.find((d): d is DefineTrait => d.kind === 'define-trait' && d.name === 'barrable')!;
     expect(barrable.onClauses[0].ordering).toEqual({ relation: 'before', trait: 'sealable' });
     expect(barrable.onClauses[0].body[0]).toMatchObject({ kind: 'refuse', phraseKey: 'barred' });
 
     const limit = decls.find((d): d is DefineTrait => d.kind === 'define-trait' && d.name === 'carrying-limit')!;
-    expect(limit.onClauses[0]).toMatchObject({ action: 'taking', binding: 'role', role: 'taker' });
+    expect(limit.onClauses[0]).toMatchObject({ action: 'taking', binding: 'self', actor: null });
     expect(limit.data).toMatchObject([
       { name: ['max', 'items'], type: 'number', optional: true },
       { name: ['body', 'part'], type: 'name', optional: true },

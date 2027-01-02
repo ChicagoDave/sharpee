@@ -606,7 +606,7 @@ create a lemon
   phrase rust-tastes:
     "Sorry," says Rust. "Everybody is. It does not make it quieter."
 
-  after the player giving to Slate
+  after the player giving the lemon to Slate
     emit slate-soothed
 
 create some camomile flowers aka camomile, flowers, flower
@@ -706,13 +706,13 @@ create a boarding pass aka pass
 
   A white card signed LUND, very neatly, and then signed again underneath in case.
 
-  on the player asking_for while Lund is frantic
+  on the player asking Lund for the boarding pass while Lund is frantic
     refuse lund-cannot-sign
 
-  on the player asking_for while Lund is signed
+  on the player asking Lund for the boarding pass while Lund is signed
     refuse lund-has-signed
 
-  on the player asking_for while Lund is not signed
+  on the player asking Lund for the boarding pass while Lund is not signed
     change Lund to signed
     move the boarding pass to the player
     phrase lund-signs
@@ -889,7 +889,7 @@ create the Banquet Hall
 
   One long white table under one long white lamp, laid for eight. The doors are south{hall-waiting}{hall-admitted}{hall-apologised}.
 
-  on the player saying_sorry
+  on the player saying sorry
     phrase slate-sorry-has-a-taste
 
 create a white table aka table, white lamp
@@ -933,7 +933,7 @@ create Slate
     makes mood nervous
     phrase slate-hauteur on witnessed
 
-  on the player saying_sorry
+  on the player saying sorry
     phrase slate-sorry-has-a-taste
 
   on the player attacking
@@ -1087,7 +1087,7 @@ create a lume jar aka lume, spice
     phrase heart-stops
     move the player to the Infirmary
 
-  on the player asking_for
+  on the player asking Rust for the lume jar
     phrase rust-will-not-sell
 
   phrase slate-tastes:

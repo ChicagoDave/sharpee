@@ -165,7 +165,7 @@ define phrase no
 
 define phrase no
   No.
-`))).toContain('analysis.head-value-tail');
+`))).toContain('analysis.head-counterpart-unknown');
   });
 
   it('refuses a tail with no value', () => {

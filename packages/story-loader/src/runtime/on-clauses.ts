@@ -26,7 +26,7 @@ import { EVENT_TRIGGERS, REGION_EVENT_TRIGGERS } from '../event-contract.js';
 import { worldIdOf } from '../identity.js';
 import { type ChosenClause, chooseClause, type ClauseSite, clausesOfKind, recordAnswer } from './clause-choice.js';
 import { ChordLateBehaviorTrait, LATE_OWN_CLAUSE_PRIORITY, OWN_CLAUSE_PRIORITY, assertOrderingTrait, refuseUnplacedOrdering } from '../clause-order.js';
-import { ExecContext, ChordBehaviorTrait, TOPIC_GERUNDS, topicGerundServes, toEffect, type RuntimeCore } from './core.js';
+import { ExecContext, ChordBehaviorTrait, TOPIC_GERUNDS, namedThingsFit, topicGerundServes, toEffect, type RuntimeCore } from './core.js';
 
 /** A typed setting value in the state register: lowercased, spaces as hyphens (ADR-371 D3). */
 function normalizeTailValue(value: unknown): string | undefined {
@@ -85,36 +85,17 @@ export class OnClausesSection {
             clause.actionSpan ?? clause.span,
           );
         }
-        // ADR-327 D1: a bare head is the owner's own action, reached through
-        // the lifecycle engine's actor consultation — so the OWNER carries the
-        // interceptor, like any other arm. Dispatch actions consult no actor:
-        // a bare head there could never fire, so refuse at load.
-        if (clause.binding === 'self' && this.core.binding.isDispatchAction(clause.action)) {
-          throw new LoadError(
-            `\`${clause.clauseKind} ${clause.action}\` in \`${entity.name}\`'s block — \`${clause.action}\` is a Chord dispatch action, which consults no actor, so a bare head could never fire. React on the thing acted on instead: \`after the player ${clause.action}\` in its block.`,
-            clause.actionSpan ?? clause.span,
-          );
-        }
         // D5 fail-fast (ADR-228): only bind clauses something will consult.
         if (!this.core.binding.isConsultedGerund(clause.action)) {
           if (this.core.binding.isDispatchAction(clause.action)) {
-            // Dispatch reactions fire via fireAfterClauses (the runtime owns
-            // those actions — interceptors never fire on the dispatch path),
-            // so `after` is live without any registration here…
-            if (clause.clauseKind === 'after') {
-              refuseUnplacedOrdering(clause);
-              return;
-            }
-            // …but an entity `on` clause has no dispatch surface at all.
-            throw new LoadError(
-              `\`on the player ${clause.action}\` — \`${clause.action}\` is a Chord dispatch action, and entity \`on\` clauses never fire on the dispatch path. Move the clause into a trait (\`define trait … on the player ${clause.action}\`) and compose the trait, or react with \`after the player ${clause.action}\`.`,
-              clause.actionSpan ?? clause.span,
-            );
+            // The story's own verb asks this clause itself (dispatch-verbs.ts).
+            refuseUnplacedOrdering(clause);
+            return;
           }
           throw this.core.binding.deadGerundError(clause);
         }
-        // No trait clause is consulted under the actor key, so a bare head
-        // has no trait to stand before or behind.
+        // The one who acts is asked in their own block first, then in the
+        // traits they carry; no order moves that.
         if (clause.binding === 'self') refuseUnplacedOrdering(clause);
         this.prepareOnClauseTarget(world, entity, clause);
         // Bare heads register under the actor-consultation key (the owner
@@ -326,7 +307,7 @@ export class OnClausesSection {
         const answers = (['on', 'after'] as const).map((kind) => ({ kind, chosen: answer(kind, target, world, actorId, data) }));
         for (const { kind, chosen } of answers) {
           if (!chosen) continue;
-          runtime.core.statements.execStatements(chosen.clause.body, runtime.restoreCtx(world, target.id, bagOf(data, kind), 'mutations'), 'mutations');
+          runtime.core.statements.execStatements(chosen.clause.body, runtime.restoreCtx(world, target.id, bagOf(data, kind), 'mutations', actorId), 'mutations');
         }
       },
 
@@ -336,7 +317,7 @@ export class OnClausesSection {
         for (const kind of ['on', 'after'] as const) {
           const chosen = answer(kind, target, world, actorId, data);
           if (!chosen) continue;
-          const reports = runtime.core.statements.execStatements(chosen.clause.body, runtime.restoreCtx(world, target.id, bagOf(data, kind), 'reports'), 'reports');
+          const reports = runtime.core.statements.execStatements(chosen.clause.body, runtime.restoreCtx(world, target.id, bagOf(data, kind), 'reports', actorId), 'reports');
           for (const event of reports) {
             const payload = (event.data ?? {}) as Record<string, unknown>;
             if (kind === 'on' && event.type === 'chord.phrase' && !result.override) {
@@ -425,12 +406,12 @@ export class OnClausesSection {
    */
   private ownSite(entity: IREntity, target: IFEntity, world: WorldModel, actorId: string, data: InterceptorSharedData): ClauseSite {
     return {
-      ctx: { world, it: entity.id },
+      ctx: { world, it: entity.id, actor: actorId },
       fits: (clause) =>
         target.id === entity.id &&
         (clause.binding === 'self' ? actorId === target.id : this.core.moveClauses.actorMatches(clause.actor, actorId, world)) &&
         (clause.valueTail === undefined || normalizeTailValue(data.value) === clause.valueTail) &&
-        (clause.counterpart === undefined || data.counterpartId === worldIdOf(world, clause.counterpart)),
+        namedThingsFit(clause, target.id, data, world),
     };
   }
 
@@ -439,16 +420,19 @@ export class OnClausesSection {
    *
    * @param phase `'mutations'` opens a fresh record in the bag and decides
    *   into it; `'reports'` replays that record; omitted decides live.
+   * @param actorId whoever acts, for a clause about `anyone`
    */
   restoreCtx(
     world: WorldModel,
     itIrId: string,
     bag: Record<string, unknown>,
     phase?: 'mutations' | 'reports',
+    actorId?: string,
   ): ExecContext {
     return {
       world,
       it: itIrId,
+      actor: actorId,
       occurrence: bag.occurrence as number | undefined,
       ledger: this.ledgerFor(bag, 'decisions', phase),
     };

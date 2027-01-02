@@ -380,7 +380,7 @@ create a tea urn aka urn
 
   It has a dent, a tap and a red light, and it answers to nobody but Nesta.
 
-  on the player switching_on, switching_off
+  on the player switching on, switching off
     refuse nestas-urn
 
 create a sink aka hatch
@@ -504,11 +504,11 @@ create the Bus Shelter aka shelter
   Three brick walls and a wooden seat. The timetable has been replaced by a
   drawing of a bus. The green is east.
 
-  on the player saying_yes while Gwyn is owned-up
+  on the player saying yes while Gwyn is owned-up
     change Gwyn to coming
     phrase gwyn-comes
 
-  on the player saying_no while Gwyn is owned-up
+  on the player saying no while Gwyn is owned-up
     phrase gwyn-stays
 
 create a timetable aka drawing
@@ -647,7 +647,7 @@ create the Farmyard aka yard
   Concrete, straw, and a quad bike with a dog-shaped dent in its seat. The
   barn is east. The yard gate, in the south wall, leads to the fields.
 
-  on the player saying_sorry while Tam is barring
+  on the player saying sorry while Tam is barring
     emit sorry-said
     phrase tam-forgives
 
@@ -912,7 +912,7 @@ create a silver cup aka cup
   A plain silver cup, no bigger than an egg. There is a thumb-sized dent on
   one side, and when you hold it your thumb goes there.
 
-  on the player giving to Gwyn
+  on the player giving the silver cup to Gwyn
     refuse gwyn-and-the-cup
 
   after the player inserting the display case
@@ -936,19 +936,19 @@ create a trowel
 
   New, and far too shiny.
 
-  on the player giving to Gwyn while the Gwyn is not coming
+  on the player giving the trowel to Gwyn while the Gwyn is not coming
     refuse gwyn-no-trowel
 
-  on the player giving to Gwyn while the player is not in the Hummock
+  on the player giving the trowel to Gwyn while the player is not in the Hummock
     refuse gwyn-not-yet
 
-  on the player giving to Gwyn while the detector is not deep
+  on the player giving the trowel to Gwyn while the detector is not deep
     refuse gwyn-not-yet
 
-  on the player giving to Gwyn while the silver cup is not buried
+  on the player giving the trowel to Gwyn while the silver cup is not buried
     refuse nothing-more
 
-  after the player giving to Gwyn
+  after the player giving the trowel to Gwyn
     change the silver cup to found-by-gwyn
     move the silver cup to the player
     change Gwyn to proud
@@ -1036,13 +1036,13 @@ create Nesta
     active when the player is in the Kitchen
     say nesta-offers to the player
 
-  on the player saying_yes while Nesta is offering
+  on the player saying yes while Nesta is offering
     change Nesta to brewing
     change the tea urn to on
     restart boiling
     phrase nesta-brews
 
-  on the player saying_no while Nesta is offering
+  on the player saying no while Nesta is offering
     phrase nesta-no-tea
 
   on the player talking while Nesta is offering
@@ -1219,7 +1219,7 @@ create Tam aka farmer
     phrase tam-goes-to-the-yard
     Tam goes west
 
-  on the player saying_sorry while Tam is barring
+  on the player saying sorry while Tam is barring
     emit sorry-said
     phrase tam-forgives
 

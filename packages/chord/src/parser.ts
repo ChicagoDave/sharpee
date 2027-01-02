@@ -205,6 +205,8 @@ import {
   ValueExpr,
 } from './ast.js';
 import { OPENING_ROUTINE_NAMES, isOpeningRoutineName } from './ast.js';
+import { type HeadWord, actInWords, matchAct, readClauseHead } from './clause-head.js';
+import { splitCounterpartTail } from './head-tail.js';
 import { PRONOUN_CASES, STARTS_STATE_PAIRINGS, TAILED_EVENT_VERBS } from './catalog.js';
 import { DiagnosticBag } from './diagnostics.js';
 import { removedFormMessage } from './removed-forms.js';
@@ -215,6 +217,15 @@ import { lex, Line, Token } from './lexer.js';
 import { proseLine, recordProseRuns, type ProseLine, type ProseRun } from './prose-brackets.js';
 import { mergeSpans, Span, spanOf } from './span.js';
 
+/** A clause's head, read as the player types the command. */
+interface SpokenHead {
+  actor: ValueExpr | null;
+  binding: OnClause['binding'];
+  valueTail: string | null;
+  acts: Array<{ text: string; span: Span }>;
+  things: HeadWord[];
+}
+
 /** The headings of `default responses`, as the cases they become. */
 const DEFAULT_RESPONSE_CASES: readonly DefaultResponseCase[] = ['nothing-named', 'out-of-reach', 'no-answer'];
 const DEFAULT_RESPONSE_HEADINGS = DEFAULT_RESPONSE_CASES.map((one) => `\`${one.replace(/-/g, ' ')}:\``).join(', ');
@@ -224,10 +235,6 @@ const ARTICLES = new Set(['the', 'a', 'an', 'some']);
 const ROOM_LIST_WORDS = new Set(['route', 'allowed-rooms', 'forbidden-rooms']);
 /** Words that make a machine's trigger a condition and not an act on a thing. */
 const CONDITION_VERBS = new Set(['is', 'are', 'has', 'have', 'can', 'cannot', 'knows', 'remembers', 'chance', 'not', 'and', 'or', 'in', 'on']);
-/** ADR-372 D1: prepositions that may stand before a counterpart's article (`throwing at the gong`). */
-const COUNTERPART_PREPOSITIONS = new Set(['at', 'for', 'from', 'about', 'in']);
-/** ADR-372 D1: prepositions that open a counterpart with no article (`throwing at Tobias`). */
-const COUNTERPART_BARE_PREPOSITIONS = new Set(['at', 'for', 'from']);
 
 /**
  * The inflections a written verb may stand for (ADR-329 D1/Q-1: the author
@@ -700,6 +707,9 @@ class Parser {
    * so a genuine `set the flag` error is not told to capitalize itself.
    */
   private proseCandidate: Line | null = null;
+
+  /** The names after `define action` in this source, filled when first asked for. */
+  private definedActs: ReadonlySet<string> | null = null;
 
   /**
    * Every paragraph of prose met so far, with the place of each line
@@ -6514,8 +6524,8 @@ class Parser {
     const c = new Cursor(headLine.tokens, headLine);
     c.next();
     c.next(); // define action
-    const nameTok = c.next();
-    if (!nameTok || nameTok.kind !== 'word') {
+    const nameTok = this.readActName(c);
+    if (!nameTok) {
       this.diagnostics.error('parse.action-name', 'Expected an action name after `define action`.', c.restSpan());
       this.pos++;
       return null;
@@ -6673,8 +6683,8 @@ class Parser {
     const c = new Cursor(headLine.tokens, headLine);
     c.next();
     c.next(); // extend action
-    const nameTok = c.next();
-    if (!nameTok || nameTok.kind !== 'word') {
+    const nameTok = this.readActName(c);
+    if (!nameTok) {
       this.diagnostics.error('parse.extend-action', 'Expected an action name after `extend action`.', c.restSpan());
       this.recoverToTopLevel(true);
       return null;
@@ -6704,8 +6714,8 @@ class Parser {
       this.recoverToTopLevel(true);
       return null;
     }
-    const nameTok = c.next();
-    if (!nameTok || nameTok.kind !== 'word') {
+    const nameTok = this.readActName(c);
+    if (!nameTok) {
       this.diagnostics.error('parse.remove-from-action', 'Expected an action name after `remove from action`.', c.restSpan());
       this.recoverToTopLevel(true);
       return null;
@@ -8195,9 +8205,10 @@ class Parser {
     const moreGerunds: Array<{ text: string; span: Span }> = [];
     let actor: ValueExpr | null = null;
     let binding: OnClause['binding'] = 'object';
-    let role: string | null = null;
     let valueTail: string | null = null;
     let counterpart: ValueExpr | null = null;
+    /** The words after the act that name things (ADR-423 change 5). */
+    let things: HeadWord[] = [];
     let heardLine: OnClause['heardLine'] = null;
     let condition: ConditionNode | null = null;
     let once = false;
@@ -8213,7 +8224,15 @@ class Parser {
         this.diagnostics.error('parse.after-every-turn', '`after every turn` is not a form — every-turn clauses are `on every turn` (they are not reactions to an action).', lineSpan(headLine));
       }
     } else {
-      // Head words: everything up to `while`, `anything`, a comma, or EOL.
+      const spoken = this.readSpokenHead(c, headLine, clauseKind);
+      if (spoken) {
+        ({ actor, binding, valueTail } = spoken);
+        actionWord = spoken.acts[0].text;
+        actionSpan = spoken.acts[0].span;
+        moreGerunds.push(...spoken.acts.slice(1));
+        things = spoken.things;
+      } else {
+      // `hearing`: what is heard is read from the head's end.
       const headWords: Token[] = [];
       while (!c.atEnd()) {
         const t = c.peek()!;
@@ -8256,51 +8275,7 @@ class Parser {
         }
         actionWord = gerundTok.text;
         actionSpan = gerundTok.span;
-        // A spoken line is one key; a comma after it opens a modifier.
-        if (!heardLine) this.parseGerundList(c, actionWord, moreGerunds);
-        // ADR-371 D4: `to <value>` — the clause fires only for that value
-        // (legal on a `setting` head; the analyzer gates the gerund).
-        // ADR-372 D1: several words after `to`, or an article, are a
-        // counterpart (`giving to Mrs Kettle`); one word stays a value tail,
-        // which the analyzer reads as a counterpart on a two-noun gerund.
-        if (c.matchWord('to')) {
-          const toWords: Token[] = [];
-          while (!c.atEnd()) {
-            const t = c.peek()!;
-            if (t.kind !== 'word' || t.text === 'while' || t.text === 'during' || t.text === 'anything') break;
-            toWords.push(t);
-            c.next();
-          }
-          if (toWords.length === 0) {
-            this.diagnostics.error('parse.head-value-tail', `Expected a value after \`to\` — e.g. \`${clauseKind} the player setting to high\`.`, c.peek()?.span ?? c.restSpan());
-          } else if (counterpart !== null) {
-            this.diagnostics.error('parse.head-counterpart-twice', `This head already names the other noun — write one: \`${clauseKind} the player ${actionWord} to ${toWords.map((t) => t.text).join(' ')}\`.`, mergeSpans(toWords[0].span, toWords[toWords.length - 1].span));
-          } else if (toWords.length === 1 && !ARTICLES.has(toWords[0].text)) {
-            valueTail = toWords[0].text;
-          } else {
-            counterpart = this.headActorExpr(toWords);
-          }
-        }
-        if (counterpart !== null && moreGerunds.length > 0) {
-          this.diagnostics.error('parse.head-counterpart-list', `A head that names the other noun takes one action word — split it into one clause per action.`, counterpart.span);
-        }
       }
-
-      if (c.matchWord('anything')) {
-        // `on <actor> <action> anything as the <role>` (design.md §2.2 role binding).
-        if (binding === 'self') {
-          this.diagnostics.error('parse.on-head', `A role head names who acts — write \`${clauseKind} the player ${actionWord} anything as the <role>\` (or the actor's name).`, lineSpan(headLine));
-        }
-        binding = 'role';
-        if (!c.matchWord('as') || !c.matchWord('the')) {
-          this.diagnostics.error('parse.on-role', 'Expected `as the <role>` after `anything`.', c.restSpan());
-        }
-        const roleTok = c.next();
-        if (roleTok && roleTok.kind === 'word') {
-          role = roleTok.text;
-        } else {
-          this.diagnostics.error('parse.on-role', 'Expected a role name after `as the`.', c.restSpan());
-        }
       }
     }
 
@@ -8355,9 +8330,9 @@ class Parser {
       actionSpan: g.span,
       actor,
       binding,
-      role,
       ...(valueTail !== null ? { valueTail } : {}),
       ...(counterpart !== null ? { counterpart } : {}),
+      ...(things.length > 0 ? { things } : {}),
       ...(heardLine ? { heardLine } : {}),
       condition,
       once,
@@ -8367,58 +8342,121 @@ class Parser {
     }));
   }
 
+  /** The acts the platform has and the ones this source defines, by name. */
+  private isAct(name: string): boolean {
+    this.definedActs ??= new Set(
+      this.lines.flatMap((line) => {
+        const [define, action, ...rest] = line.tokens;
+        if (line.indent !== 0 || define?.text !== 'define' || action?.text !== 'action') return [];
+        const end = rest.findIndex((token) => token.kind !== 'word' || token.text === 'while' || token.text === 'during' || token.text === 'from');
+        return [(end < 0 ? rest : rest.slice(0, end)).map((token) => token.text).join('_')];
+      }),
+    );
+    return this.definedActs.has(name) || STDLIB_MANIFEST.actionIds.has(`if.action.${name}`);
+  }
+
+  /** An act written with an underscore, which ADR-423 change 6 removed. */
+  private reportActUnderscore(word: HeadWord): void {
+    this.diagnostics.error('parse.removed-act-underscore', removedFormMessage('parse.removed-act-underscore', word.text, actInWords(word.text)), word.span);
+  }
+
   /**
-   * The comma-separated gerunds after a head's first (ADR-368 D1), read
-   * until a modifier comma, `anything`, `while`, `during` or EOL. Appends to
-   * `into`; the cursor is left on the first token not consumed. `first` is
-   * the head's first gerund, for the repeat check.
+   * The name of an act after `define action`, `extend action` or `remove from
+   * action`, up to the end of the line or a word that closes it. Two words
+   * are one name.
    */
-  private parseGerundList(c: Cursor, first: string, into: Array<{ text: string; span: Span }>): void {
-    const seen = new Set<string>([first]);
-    const isModifierItem = (): boolean => {
-      const w = c.peek(1);
-      if (!w || w.kind !== 'word') return false;
-      if (w.text === 'once') return true;
-      return (w.text === 'before' || w.text === 'after') && c.peek(2)?.kind === 'word';
+  private readActName(c: Cursor): { text: string; span: Span } | null {
+    const words: Token[] = [];
+    while (!c.atEnd() && c.peek()!.kind === 'word' && !['while', 'during', 'from'].includes(c.peek()!.text)) words.push(c.next()!);
+    if (words.length === 0) return null;
+    for (const word of words) if (word.text.includes('_')) this.reportActUnderscore(word);
+    return { text: words.map((word) => word.text).join('_'), span: mergeSpans(words[0].span, words[words.length - 1].span) };
+  }
+
+  /**
+   * A clause's head as the player types the command: who acts, the acts, and
+   * the words that name things (ADR-423 changes 5 and 6). Consumes the head.
+   *
+   * @returns the head, or null for a head on `hearing`, which is read from its
+   *   end and of which nothing is consumed
+   */
+  private readSpokenHead(c: Cursor, headLine: Line, clauseKind: 'on' | 'after'): SpokenHead | null {
+    const opensModifier = (at: number): boolean => {
+      const word = c.peek(at);
+      return word?.kind === 'word' && (word.text === 'once' || ((word.text === 'before' || word.text === 'after') && c.peek(at + 1)?.kind === 'word'));
     };
-    while (c.peek()?.kind === 'comma' && !isModifierItem()) {
-      c.next(); // the comma
-      const item: Token[] = [];
-      while (!c.atEnd()) {
-        const t = c.peek()!;
-        if (t.kind !== 'word' || t.text === 'while' || t.text === 'during' || t.text === 'anything' || t.text === 'to') break;
-        item.push(t);
-        c.next();
+    const tokens: Token[] = [];
+    for (let at = 0; ; at++) {
+      const token = c.peek(at);
+      if (!token || (token.kind !== 'word' && token.kind !== 'comma')) break;
+      if (token.text === 'while' || token.text === 'during') break;
+      if (token.kind === 'comma' && opensModifier(at + 1)) break;
+      tokens.push(token);
+    }
+    if (tokens.some((token, at) => TAILED_EVENT_VERBS.has(token.text) && at < 3)) return null;
+    for (let n = 0; n < tokens.length; n++) c.next();
+
+    const empty = { actor: null, binding: 'object' as const, valueTail: null, things: [] };
+    const head = readClauseHead(tokens);
+    if (!head || head.acts[0].length === 0) {
+      this.diagnostics.error('parse.on-head', `Expected \`${clauseKind} <who acts> <action>\` — e.g. \`${clauseKind} the player taking\`.`, c.restSpan());
+      return { ...empty, acts: [{ text: '', span: lineSpan(headLine) }] };
+    }
+    const words = head.acts.filter((act) => act.length > 0);
+    if (words.length < head.acts.length) {
+      const at = tokens[tokens.length - 1];
+      this.diagnostics.error('parse.head-gerund', `Expected an action after \`${at.text}\`: \`touching, pushing or pulling the stove\`.`, at.span);
+    }
+    for (const act of words) if (act[0].text.includes('_')) this.reportActUnderscore(act[0]);
+
+    const matched = words.map((act) => ({ ...matchAct(act, (name) => this.isAct(name)), first: act[0] }));
+    const last = matched[matched.length - 1];
+    let things = last.things;
+    const acts: Array<{ text: string; span: Span }> = [];
+    for (const [at, one] of matched.entries()) {
+      if (at < matched.length - 1 && one.things.length > 0) {
+        this.diagnostics.error(
+          'parse.head-gerund',
+          `Expected one action between the commas, not \`${words[at].map((word) => word.text).join(' ')}\`. The things come after the last action: \`touching, pushing or pulling the stove\`.`,
+          mergeSpans(one.things[0].span, one.things[one.things.length - 1].span),
+        );
       }
-      if (item.length === 1) {
-        const word = item[0].text;
-        if (seen.has(word)) {
-          this.diagnostics.error('parse.head-gerund-repeated', `\`${word}\` is listed twice on this head.`, item[0].span);
-          continue;
-        }
-        seen.add(word);
-        into.push({ text: word, span: item[0].span });
+      if (acts.some((act) => act.text === one.action)) {
+        this.diagnostics.error('parse.head-gerund-repeated', `\`${actInWords(one.action)}\` is listed twice on this head.`, one.first.span);
         continue;
       }
-      if (item.length === 0) {
-        this.diagnostics.error('parse.head-gerund', 'Expected an action word after the comma.', c.restSpan());
-        return;
-      }
-      // More than one word: quote from the first `and`/`or` when there is
-      // one (`touching or pushing` → `or pushing`), else the whole item, and
-      // show the comma form built from the words.
-      const joinAt = item.findIndex((t) => t.text === 'and' || t.text === 'or');
-      const quoted = (joinAt > 0 ? item.slice(joinAt) : item).map((t) => t.text).join(' ');
-      const words = item.filter((t) => t.text !== 'and' && t.text !== 'or').map((t) => t.text);
-      const listed = [first, ...into.map((g) => g.text), ...words].join(', ');
-      this.diagnostics.error(
-        'parse.head-gerund',
-        `Expected one action word after the comma, not \`${quoted}\`. List the actions with commas: \`${listed}\`.`,
-        mergeSpans(item[0].span, item[item.length - 1].span),
-      );
-      return;
+      acts.push({ text: one.action, span: one.first.span });
     }
+
+    // `anything as the taker`, which ADR-423 change 10 removed.
+    const role = things.findIndex((word, at) => word.text === 'anything' && things[at + 1]?.text === 'as');
+    if (role >= 0) {
+      this.diagnostics.error('parse.removed-role-head', removedFormMessage('parse.removed-role-head', actInWords(last.action)), mergeSpans(things[role].span, things[things.length - 1].span));
+      things = [];
+    }
+    let actor: ValueExpr | null = head.actor.length > 0 ? this.headActorExpr(head.actor) : null;
+    let binding: OnClause['binding'] = actor ? 'object' : 'self';
+    if (things.length === 1 && things[0].text === 'it') {
+      // The removed spelling: `on taking it`.
+      const spelled = `${clauseKind} ${tokens.map((token) => token.text).join(' ')}`;
+      this.diagnostics.error('parse.removed-head-it', removedFormMessage('parse.removed-head-it', spelled, clauseKind, actInWords(last.action)), mergeSpans(tokens[0].span, things[0].span));
+      actor = null;
+      binding = 'object';
+      things = [];
+    }
+    // ADR-371 D4: `setting to noon`, with the thing set named or not.
+    let valueTail: string | null = null;
+    const to = things.length - 2;
+    if (last.action === 'setting' && to >= 0 && things[to].text === 'to' && !ARTICLES.has(things[to + 1].text)) {
+      valueTail = things[to + 1].text;
+      things = things.slice(0, to);
+    } else if (last.action === 'setting' && things[things.length - 1]?.text === 'to') {
+      this.diagnostics.error('parse.head-value-tail', `Expected a value after \`to\` — e.g. \`${clauseKind} the player setting to high\`.`, things[things.length - 1].span);
+      things = [];
+    }
+    return { actor, binding, valueTail, acts, things };
   }
+
 
   /**
    * ADR-216 media sugar statements: `play sound|music|ambient <asset>
@@ -9522,6 +9560,9 @@ class Parser {
       this.diagnostics.error('parse.machine-when', 'Expected a trigger after `when`.', lineSpan(line));
       return null;
     }
+    // An act of two words: `when switching on the lamp`.
+    const wordsOnly = head.every((token) => token.kind === 'word') ? matchAct(head, (name) => this.isAct(name)) : null;
+    const spokenAct = wordsOnly?.action.includes('_') ? wordsOnly : null;
     let trigger: MachineTransition['trigger'];
     if (first.kind === 'word' && first.text === 'event') {
       hc.next();
@@ -9531,6 +9572,16 @@ class Parser {
         return null;
       }
       trigger = { kind: 'event', event: key };
+    } else if (first.kind === 'word' && first.text.includes('_')) {
+      this.reportActUnderscore(first);
+      return null;
+    } else if (spokenAct && spokenAct.things.length === 0) {
+      trigger = { kind: 'word', word: spokenAct.action, span: first.span };
+    } else if (spokenAct) {
+      const words = spokenAct.things.map((word) => word.text);
+      const article = ARTICLES.has(words[0]) ? words[0] : null;
+      const span = mergeSpans(spokenAct.things[0].span, spokenAct.things[spokenAct.things.length - 1].span);
+      trigger = { kind: 'action', action: spokenAct.action, target: { kind: 'name', article, words: article ? words.slice(1) : words, span } };
     } else if (first.kind === 'word' && !ARTICLES.has(first.text) && head.length === 1) {
       trigger = { kind: 'word', word: first.text, span: first.span };
     } else if (first.kind === 'word' && !ARTICLES.has(first.text) && head[1]?.kind === 'word' && (ARTICLES.has(head[1].text) || head[1].text === 'it' || this.isActThenName(head))) {
@@ -11336,35 +11387,4 @@ function heardLineTail(words: readonly Token[]): { key: string; span: Span } | n
   if (words.length < 2 || !TAILED_EVENT_VERBS.has(words[words.length - 2].text)) return null;
   const last = words[words.length - 1];
   return ARTICLES.has(last.text) || last.text === 'it' ? null : { key: last.text, span: last.span };
-}
-
-/**
- * ADR-372 D1: where a head's counterpart tail starts, read from the end.
- * The tail opens at the head's last article, extended one word left over a
- * preposition standing before it (`at the gong`); with no usable article, at
- * the last bare preposition (`at Tobias`). A tail is taken only when an
- * actor and a gerund — two words — stand before it, so `the player giving`
- * and `the wandering mercenaries giving` take none. Syntactic, never guessed.
- * The one exception is a tailed event verb (ADR-374 D6, `TAILED_EVENT_VERBS`)
- * standing alone and followed by an article: `hearing the depot-klaxon`,
- * where the hearer is the block's owner and has no word of its own.
- *
- * @param words - The head's words (actor, gerund, tail), `to` excluded.
- * @returns `start` (first tail word, preposition included) and `nameStart`
- *   (first word of the counterpart's name), or null when the head has none.
- */
-export function splitCounterpartTail(words: readonly Token[]): { start: number; nameStart: number } | null {
-  if (words.length >= 3 && TAILED_EVENT_VERBS.has(words[0].text) && ARTICLES.has(words[1].text)) {
-    return { start: 1, nameStart: 2 };
-  }
-  const last = words.length - 1;
-  for (let i = last - 1; i >= 2; i--) {
-    if (!ARTICLES.has(words[i].text)) continue;
-    const start = COUNTERPART_PREPOSITIONS.has(words[i - 1].text) && i - 1 >= 2 ? i - 1 : i;
-    return { start, nameStart: i };
-  }
-  for (let i = last - 1; i >= 2; i--) {
-    if (COUNTERPART_BARE_PREPOSITIONS.has(words[i].text)) return { start: i, nameStart: i + 1 };
-  }
-  return null;
 }

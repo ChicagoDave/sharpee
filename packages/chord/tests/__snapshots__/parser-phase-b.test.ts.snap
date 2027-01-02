@@ -125,7 +125,6 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 24,
@@ -397,7 +396,6 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 70,
@@ -757,7 +755,6 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
             "relation": "before",
             "trait": "sealable",
           },
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 18,
@@ -875,34 +872,13 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         {
           "action": "taking",
           "actionSpan": {
-            "column": 17,
-            "endColumn": 23,
+            "column": 6,
+            "endColumn": 12,
             "endLine": 50,
             "line": 50,
           },
-          "actor": {
-            "kind": "ref",
-            "ref": {
-              "article": "the",
-              "kind": "name",
-              "span": {
-                "column": 6,
-                "endColumn": 16,
-                "endLine": 50,
-                "line": 50,
-              },
-              "words": [
-                "player",
-              ],
-            },
-            "span": {
-              "column": 6,
-              "endColumn": 16,
-              "endLine": 50,
-              "line": 50,
-            },
-          },
-          "binding": "role",
+          "actor": null,
+          "binding": "self",
           "body": [
             {
               "kind": "refuse",
@@ -924,63 +900,32 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           ],
           "clauseKind": "on",
           "condition": {
-            "kind": "predicate",
-            "predicate": {
-              "kind": "holds",
-              "span": {
-                "column": 68,
-                "endColumn": 85,
-                "endLine": 50,
-                "line": 50,
-              },
-              "thing": {
-                "article": "the",
-                "kind": "name",
-                "span": {
-                  "column": 68,
-                  "endColumn": 85,
-                  "endLine": 50,
-                  "line": 50,
-                },
-                "words": [
-                  "flimsy",
-                  "basket",
-                ],
-              },
-            },
+            "kind": "actor-has",
             "span": {
-              "column": 52,
-              "endColumn": 85,
+              "column": 19,
+              "endColumn": 44,
               "endLine": 50,
               "line": 50,
             },
-            "subject": {
-              "kind": "ref",
-              "ref": {
-                "article": "the",
-                "kind": "name",
-                "span": {
-                  "column": 52,
-                  "endColumn": 61,
-                  "endLine": 50,
-                  "line": 50,
-                },
-                "words": [
-                  "taker",
-                ],
-              },
+            "thing": {
+              "article": "the",
+              "kind": "name",
               "span": {
-                "column": 52,
-                "endColumn": 61,
+                "column": 27,
+                "endColumn": 44,
                 "endLine": 50,
                 "line": 50,
               },
+              "words": [
+                "flimsy",
+                "basket",
+              ],
             },
+            "word": "holding",
           },
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": "taker",
           "span": {
             "column": 3,
             "endColumn": 22,
@@ -2586,7 +2531,6 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 21,
@@ -2845,7 +2789,6 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 26,
@@ -3134,7 +3077,6 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 19,
@@ -3259,7 +3201,6 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 23,
@@ -3424,7 +3365,6 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 15,
@@ -3780,7 +3720,6 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 14,
@@ -4761,7 +4700,6 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 26,
@@ -4896,7 +4834,6 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 25,
@@ -5832,7 +5769,6 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
           "kind": "on-clause",
           "once": true,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 56,

@@ -722,3 +722,43 @@ David was told that some story lines would change because of this before he gave
 | The test stories with a tree | 10 pass | 10 pass |
 | The finish line | 206 rows, 13,175 cards | 207 rows, 13,183 cards |
 | Derived rule tests that fail in the capability stories | 89 | 89 |
+
+## 13. What Phase 7 changed
+
+Made 2027-01-01, session 609358, on top of `974f6e845`. The order of asking was tested on paper first, in `paper-test-phase-7.md`.
+
+**What the script changed**: 443 lines in 113 Chord files, 6 in 5 test files and 8 in 4 pages of the website. It left 27 places for a person: 8 clauses in stories, and tests. The platform's own grammar file is one of the Chord files.
+
+**The IR.** All 398 files were compiled before and after. In the stories, the eight clauses named in `by-hand.md` gain the person who is asked. Clauses that name both things gain `ownerPlace`. Nothing else differs. The field `role` and the binding of that name are gone.
+
+**Who answers a story's own verb**, in order: the action's clauses, its topic rows, the things named or the room when none is, the traits of each, the one who acts, and `no answer` when none of them did.
+
+**Readings taken**
+
+- A clause that names one thing answers when its owner is the first thing named. A second thing, or a tool, answers by a clause that names both. This is what R25 says of a clause with one thing, and it settles fault 240. Scenario 13 of the paper test stays: a clause about the first thing alone also answers a command with two.
+- A platform verb's clause that names both is for the two in their places: `putting anything on the tray` does not answer PUT TRAY ON LEDGE. A joining word the verb does not take is refused.
+- `nothing named` is said only when neither the room nor the one who acts answers.
+- An action's own clause answers on a topic that none of its rows lists. Before, only the refusal was printed.
+- Ids, and the labels of derived tests, keep the underscore: `on asking_for`.
+
+**Left as they are**
+
+- `<verb> all` asks nobody (issue 1110). Its reply is blank when the `no answer` text names the thing.
+- A machine's trigger on a thing does not fire when the thing is in a list (issue 1110).
+- Each thing of a list has its name on a line of its own, where TAKE puts both on one line.
+
+**Outside the four packages**, each asked first but the last: `tools/repokit` reads an act of two words, and `packages/parser-en-us/grammar/standard-en-us.story` is converted. `scripts/generate-chord-appendices.cjs` reads one too.
+
+**The results**, beside Phase 6's:
+
+| Floor | Phase 6 | Phase 7 |
+|---|---|---|
+| `test:ci` | 74 of 74 | 74 of 74 |
+| `test:scripts` | 253 tests | 258 |
+| The testing surface | 391 | 391 |
+| PaneHost.Tests | 1,446 | 1,446, in six parts |
+| The Dungeo chain | 949 passed | 949 passed |
+| The Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same, and the same tests |
+| The test stories with a tree | 10 pass | 10 pass |
+| The finish line | 207 rows, 13,183 cards | 213 rows, 13,202 cards |
+| Derived rule tests that fail in the capability stories | 89 | 89 |

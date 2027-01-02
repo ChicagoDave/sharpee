@@ -90,8 +90,7 @@ export type BranchClause =
       clauseKind: 'on' | 'after';
       action: string;
       actor: IRValue | null;
-      binding: 'object' | 'role' | 'every-turn' | 'self';
-      role: string | null;
+      binding: 'object' | 'every-turn' | 'self';
       once: boolean;
       /**
        * The `to <value>` head tail (ADR-371 D4): the clause fires only when
@@ -104,6 +103,10 @@ export type BranchClause =
        * Absent on every other clause.
        */
       counterpart?: string;
+      /** The head says any other thing will do. */
+      anyCounterpart?: true;
+      /** Where the owner stands in a platform act's command, when the head names both things. */
+      ownerPlace?: 'first' | 'second';
       /**
        * The sound a listener's `after hearing the <sound>` reacts to (ADR-374
        * D6). Absent on every other clause.
@@ -182,7 +185,7 @@ export type BranchCommand =
   /**
    * An action performed by an actor. `object` is the clause's subject when
    * the clause binds as the action's object; with `role` set, the subject
-   * fills that named role of a story action instead.
+   * fills that slot of a story action.
    */
   | { kind: 'action'; actor: 'player' | { entity: string }; action: string; object: string | null; role: string | null }
   /** Fires on any turn — an every-turn clause or a condition-triggered transition. */
@@ -510,10 +513,9 @@ function onClauseCommand(node: IRNode, subject: string | null): BranchCommand {
       return subject === null
         ? { kind: 'any-turn' }
         : { kind: 'action', actor: { entity: subject }, action, object: null, role: null };
-    case 'role':
-      return { kind: 'action', actor: actorOf(node.actor), action, object: subject, role: String(node.role) };
     default:
-      return { kind: 'action', actor: actorOf(node.actor), action, object: subject, role: null };
+      // The slot the owner fills, when the head names both things.
+      return { kind: 'action', actor: actorOf(node.actor), action, object: subject, role: (node.seats as Array<{ owner: string }> | undefined)?.[0]?.owner ?? null };
   }
 }
 
@@ -708,11 +710,12 @@ function classify(
           clauseKind: n.clauseKind as 'on' | 'after',
           action: String(n.action),
           actor: (n.actor as IRValue | null) ?? null,
-          binding: n.binding as 'object' | 'role' | 'every-turn' | 'self',
-          role: (n.role as string | null) ?? null,
+          binding: n.binding as 'object' | 'every-turn' | 'self',
           once: n.once === true,
           ...(typeof n.valueTail === 'string' ? { valueTail: n.valueTail } : {}),
           ...(typeof n.counterpart === 'string' ? { counterpart: n.counterpart } : {}),
+          ...(n.anyCounterpart === true ? { anyCounterpart: true as const } : {}),
+          ...(n.ownerPlace === 'first' || n.ownerPlace === 'second' ? { ownerPlace: n.ownerPlace } : {}),
           ...(typeof n.sound === 'string' ? { sound: n.sound } : {}),
           ...(typeof n.line === 'string' ? { line: n.line } : {}),
           root,
@@ -858,7 +861,7 @@ function soundCommands(ir: StoryIR): Map<string, BranchCommand> {
   };
   for (const entity of ir.entities) {
     for (const clause of entity.onClauses) {
-      const byPlayer = clause.actor === null ? clause.binding === 'object' : clause.actor.kind === 'player';
+      const byPlayer = clause.actor === null ? clause.binding === 'object' : clause.actor.kind === 'player' || clause.actor.kind === 'slot';
       if (!byPlayer || clause.binding === 'every-turn' || clause.binding === 'self') continue;
       const sounds = new Set<string>();
       playsIn(clause.body, sounds);

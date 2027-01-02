@@ -360,7 +360,10 @@ const PINNED = {
   // Re-pinned 2027-01-01 (ADR-423 change 9): an action's `default responses`
   // take the place of `refuse without` and `otherwise refuse`. Breaking; the
   // 4.5.0 pin re-recorded, as above.
-  ebnfSha256: '84a0cd33f87ee60dd299706fdc2f64b9edf00d26534df4cd59c0438fa7de7a32',
+  // Re-pinned 2027-01-01 (ADR-423 changes 5, 6, 7a and 10): a clause's head is
+  // the command as the player types it, `anyone` may act, and the role head is
+  // gone. Breaking; the 4.5.0 pin re-recorded, as above.
+  ebnfSha256: '80939b899dcfe86506f8d251c580c08809230f99c8df634d113ddcdf9dda1ee6',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

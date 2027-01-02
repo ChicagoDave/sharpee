@@ -894,7 +894,7 @@ create Hale aka guildmaster, guildmaster hale
   on the player showing the recall form
     refuse hale-hand-it-over
 
-  on the player saying_sorry
+  on the player saying sorry
     change Hale to guarded when Hale is offended
     phrase hale-accepts-apology
 

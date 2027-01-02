@@ -188,12 +188,12 @@ describe('a define action answers its topic slot with about rows (ADR-383 D9)', 
     expect(game.world.getScore()).toBe(0);
   });
 
-  it('with no `otherwise`, a topic no row matches gets the platform refusal, and the body does not run', async () => {
+  it('a topic no row matches is answered by the action\'s own clause, when it has one that holds', async () => {
     const game = await bootTurns(STORY);
     const { text } = await game.turnText('chant about the moon');
-    expect(text).not.toContain('You raise your voice.');
-    expect(text).toContain("You can't do that.");
-    expect(game.world.getScore()).toBe(0);
+    expect(text).toContain('You raise your voice.');
+    expect(text).not.toContain("You can't do that.");
+    expect(game.world.getScore()).toBe(2);
   });
 
   it('a topic slot with no rows accepts any words and the action runs', async () => {

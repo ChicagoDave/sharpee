@@ -489,7 +489,7 @@ create a helmet
   on the player wearing while not the player wears the captain's suit
     refuse helmet-needs-suit
 
-  on the player taking_off while in-the-open
+  on the player taking off while in-the-open
     refuse not-out-here
 
   after the player wearing
@@ -497,7 +497,7 @@ create a helmet
     phrase ship-knows-captain when suited
     phrase helmet-blinds when not suited
 
-  after the player taking_off
+  after the player taking off
     change the ship's voice to watchful
 
 create a captain's log aka log, logbook
@@ -622,7 +622,7 @@ create a cooling liner aka liner
   on the player wearing while the player wears the captain's suit
     refuse liner-goes-under
 
-  on the player taking_off while the player wears the captain's suit
+  on the player taking off while the player wears the captain's suit
     refuse liner-is-under
 
 create the Aft Spine
@@ -838,13 +838,13 @@ create a captain's suit aka suit, pressure suit
   on the player wearing while not the player wears the cooling liner
     refuse suit-needs-liner
 
-  on the player taking_off while in-the-open
+  on the player taking off while in-the-open
     refuse not-out-here
 
-  on the player taking_off while the player wears the heated gloves
+  on the player taking off while the player wears the heated gloves
     refuse gloves-first
 
-  on the player taking_off while the player wears the helmet
+  on the player taking off while the player wears the helmet
     refuse helmet-first
 
 create a keypad
@@ -1100,10 +1100,10 @@ create Ito aka pilot
   phrase detail while Ito wears the heated gloves:
     He is wearing a pair of heated gloves against the frost.
 
-  on the player asking_for the heated gloves while tumbling
+  on the player asking Ito for the heated gloves while tumbling
     refuse ito-keeps-gloves
 
-  on the player asking_for the heated gloves while not tumbling
+  on the player asking Ito for the heated gloves while not tumbling
     move the heated gloves to the player
     phrase ito-gives-gloves
 
@@ -1141,10 +1141,10 @@ create some heated gloves aka gloves
   on the player wearing while the player wears the helmet
     refuse helmet-hides-wrists
 
-  on the player taking_off while in-the-open
+  on the player taking off while in-the-open
     refuse not-out-here
 
-  after the player taking_off
+  after the player taking off
     change the ship's voice to watchful
 
 define topics for Okafor

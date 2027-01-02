@@ -34,7 +34,7 @@
  * - ADR-207/208 — per-world, keyed registration.
  */
 import { dialogueTurn, GOAL_PRIORITIES, type GoalPriority, type KindMembership } from '@sharpee/character';
-import { actionRoles, type ActionRoles, type IRCondition, type IREntity, type IRPhrase, type IRTimerClause, type IRTimerDef, type StoryIR } from '@sharpee/chord';
+import { actionRoles, type ActionRoles, type IRCondition, type IREntity, type IROnClause, type IRPhrase, type IRTimerClause, type IRTimerDef, type StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { Choice, StoryEndingKind, TemplateChoice } from '@sharpee/if-domain';
 import type { ActResult, ActSlots, IPerceptionService } from '@sharpee/stdlib';
@@ -230,6 +230,43 @@ export interface ExecContext extends EvalContext {
    * for entity-owned bodies, whose id already names the owner.
    */
   owner?: string;
+}
+
+/**
+ * Whether the things a clause's head names are those of a platform verb's
+ * command. A head that names one thing is about that thing, so it does not
+ * answer where its owner is only what the act is done with.
+ * @param clause the clause
+ * @param ownerId whose clause it is
+ * @param data what the act says of the command: the other thing of a verb on
+ *   two (`counterpartId`, and which is the `itemId`), or its target and tool
+ */
+export function namedThingsFit(
+  clause: Pick<IROnClause, 'action' | 'binding' | 'counterpart' | 'anyCounterpart' | 'ownerPlace'>,
+  ownerId: string,
+  data: { counterpartId?: unknown; itemId?: unknown; targetId?: unknown; toolId?: unknown; keyId?: unknown },
+  world: WorldModel,
+): boolean {
+  if (clause.binding === 'self') return true;
+  const tool = data.toolId ?? data.keyId;
+  const other = data.counterpartId ?? (tool === ownerId ? data.targetId : tool);
+  if (clause.ownerPlace) {
+    // The item is the first thing of a command, and the second of `ask … for …`.
+    const isItem = data.counterpartId === undefined ? data.targetId === ownerId : (data.itemId === ownerId) !== (clause.action === 'asking_for');
+    if (isItem !== (clause.ownerPlace === 'first')) return false;
+  }
+  if (clause.anyCounterpart) return other !== undefined;
+  if (clause.counterpart !== undefined) return other !== undefined && other === worldIdOf(world, clause.counterpart);
+  return data.counterpartId !== undefined || data.targetId === undefined || data.targetId === ownerId;
+}
+
+/** One command of a story's own verb, as a clause is asked about it. */
+export interface StoryVerbSite {
+  world: WorldModel;
+  /** The command's own names, `actor` among them. */
+  slots: Record<string, string>;
+  /** Whether a clause's head fits the command, for the one whose clause it is. */
+  fits(clause: IROnClause, ownerId: string): boolean;
 }
 
 /**

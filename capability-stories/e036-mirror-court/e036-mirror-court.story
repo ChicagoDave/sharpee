@@ -799,29 +799,29 @@ create an oath aka rod, glass rod
   One rod of glass, white and green and grey. Held to the ear, it says the
   whole of it in a queen's voice, at three different ages.
 
-  on the player giving to the queen while the queen is in the Throne Room
+  on the player giving the oath to the queen while the queen is in the Throne Room
     refuse oath-not-here
 
-  on the player giving to the queen while the queen is not in the Still Room
+  on the player giving the oath to the queen while the queen is not in the Still Room
     refuse oath-not-yet
 
-  on the player giving to the queen while the queen is in the Still Room
+  on the player giving the oath to the queen while the queen is in the Still Room
     phrase oath-taken-up
 
-  after the player giving to the queen
+  after the player giving the oath to the queen
     phrase ninian-own-words when Ninian feels trusts toward the player
     win oath-spoken
 
   on the player throwing
     refuse not-to-give
 
-  on the player giving to Lord Vesper
+  on the player giving the oath to Lord Vesper
     refuse vesper-wants-terms
 
-  on the player giving to Ninian
+  on the player giving the oath to Ninian
     refuse not-to-give
 
-  on the player giving to the echo keeper
+  on the player giving the oath to the echo keeper
     refuse not-to-give
 
 create the Chapel of Oaths
@@ -1122,7 +1122,7 @@ create a handbell aka bell
 
   A small brass bell with a felt-wrapped handle.
 
-  on the player asking_for
+  on the player asking the echo keeper for the handbell
     phrase keeper-has-lent when not the echo keeper has the handbell
     phrase keeper-lends when the echo keeper has the handbell
     move the handbell to the player

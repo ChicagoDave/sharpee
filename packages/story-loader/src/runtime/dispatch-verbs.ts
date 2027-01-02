@@ -7,7 +7,7 @@
  * capability behaviors (dispatch verbs) or merged interceptors (standard
  * actions), and `set`-able trait fields write through one helper.
  *
- * Public interface: DispatchVerbsSection.
+ * Public interface: DispatchVerbsSection, LIST_ITEM_MESSAGE.
  * Owner context: @sharpee/story-loader (one section of the Chord runtime).
  *
  * References:
@@ -15,7 +15,7 @@
  */
 import { type IRActionDef, type IRDefaultResponse, type IROnClause, type IRTopicRow, type IRTraitDef, type Span } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { Action, ActionLine, ActionMetadata } from '@sharpee/stdlib';
+import { type Action, type ActionLine, type ActionMetadata, actorConsultationId, nounPhraseFor } from '@sharpee/stdlib';
 import type { Choice } from '@sharpee/if-domain';
 import { type ActionInterceptor, type CapabilityBehavior, type CapabilityEffect, type CapabilitySharedData, type CapabilityValidationResult, Direction, IFEntity, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, ScopeLevel, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
@@ -24,13 +24,38 @@ import { assertOrderingTrait, refuseUnplacedOrdering, traitClausePriority } from
 import { worldIdOf } from '../identity.js';
 import { CHORD_TRAIT_PREFIX } from '../state-keys.js';
 import { type ChosenClause, chooseClause, type ClauseSite, clausesOfKind, recordAnswer } from './clause-choice.js';
-import { ExecContext, toEffect, type RuntimeCore } from './core.js';
+import { ExecContext, namedThingsFit, toEffect, type RuntimeCore, type StoryVerbSite } from './core.js';
 
-/** One trait's clause answering a story action on a thing: the behavior, and the data its own phases share. */
+/** One block answering a story's verb: the behavior, and the data its own phases share. */
 interface ClaimingBehavior {
   behavior: CapabilityBehavior;
+  /** Whose clause it is. */
+  entity: IFEntity;
   shared: CapabilitySharedData;
 }
+
+/** Everyone who answers one command of a story's verb, decided before anything is done. */
+interface Answers {
+  slots: Record<string, string>;
+  /** The first thing named, or the room. */
+  first: string | undefined;
+  own?: ChosenClause;
+  topicRow?: IRTopicRow;
+  claims: ClaimingBehavior[];
+  /** The things named, or the room when nothing is, and then the one acting. */
+  asked: IFEntity[];
+  /** What the action's own bodies decided, for the report. */
+  decisions: Record<string, unknown>;
+}
+
+/** A refusal, by its phrase. */
+interface Refused {
+  error: string;
+  params?: Record<string, unknown>;
+}
+
+/** The name printed before what each thing of a list answers. The loader registers its text. */
+export const LIST_ITEM_MESSAGE = 'chord.list-item';
 
 /** The phrase of an action's default response for one case, when it has one. */
 const defaultResponseOf = (def: IRActionDef, wanted: IRDefaultResponse['case']): string | undefined =>
@@ -57,21 +82,18 @@ export class DispatchVerbsSection {
         assertOrderingTrait(this.core.ir, clause);
         if (clause.binding === 'every-turn' || clause.routing === 'capability') refuseUnplacedOrdering(clause);
         if (clause.binding === 'every-turn') continue; // scheduler phase (plan phase 5)
-        if (clause.binding === 'role') {
-          throw new LoadError(
-            `Role-bound trait clauses (\`on ${clause.action} anything as the ${clause.role}\`) are not wired yet — the standard-action role path is post-Zoo scope.`,
-            clause.span,
-          );
-        }
+        // A clause that names nobody is asked of the carrier as the one who
+        // acts, under a key of its own (ADR-423 change 10).
+        const own = clause.binding === 'self';
         if (clause.routing === 'capability') {
-          capabilityClauses.set(clause.action, [...(capabilityClauses.get(clause.action) ?? []), clause]);
+          const key = own ? actorConsultationId(`chord.action.${clause.action}`) : `chord.action.${clause.action}`;
+          capabilityClauses.set(key, [...(capabilityClauses.get(key) ?? []), clause]);
         } else {
           // D5 fail-fast (ADR-228): the analyzer routed this clause to the
           // interceptor path, so its gerund must name a consulted action.
           if (!this.core.binding.isConsultedGerund(clause.action)) throw this.core.binding.deadGerundError(clause);
-          const list = interceptorClauses.get(clause.action) ?? [];
-          list.push(clause);
-          interceptorClauses.set(clause.action, list);
+          const key = own ? actorConsultationId(`if.action.${clause.action}`) : `if.action.${clause.action}`;
+          interceptorClauses.set(key, [...(interceptorClauses.get(key) ?? []), clause]);
         }
       }
       // Both registries hold one entry per (trait, action), so each entry is
@@ -80,19 +102,20 @@ export class DispatchVerbsSection {
       // trait's among them — zero keeps the order the traits were written
       // in, and a stated `, before`/`, after` moves it.
       for (const [action, actionClauses] of capabilityClauses) {
-        world.registerCapabilityBehavior(traitType, `chord.action.${action}`, this.buildCapabilityBehavior(actionClauses));
+        world.registerCapabilityBehavior(traitType, action, this.buildCapabilityBehavior(actionClauses));
       }
       for (const [action, actionClauses] of interceptorClauses) {
         world.registerActionInterceptor(
           traitType,
-          `if.action.${action}`,
+          action,
           this.core.onClauses.buildBlockInterceptor(actionClauses, `${trait.name}.${action}`, (target, world, actorId, data) => ({
-            ctx: { world, it: target.id },
+            ctx: { world, it: target.id, actor: actorId },
             // The count is per carrier: the trait clause's id, keyed under the target.
             carrierId: target.id,
-            fits: (clause) => this.traitClauseFits(clause, actorId, world, data.counterpartId),
+            fits: (clause) =>
+              (clause.binding === 'self' ? actorId === target.id : this.core.moveClauses.actorMatches(clause.actor, actorId, world)) && namedThingsFit(clause, target.id, data, world),
           })),
-          { priority: traitClausePriority(this.core.ir, trait.name, action) },
+          { priority: traitClausePriority(this.core.ir, trait.name, actionClauses[0].action) },
         );
       }
     }
@@ -111,24 +134,39 @@ export class DispatchVerbsSection {
     throw new LoadError(`No trait on this entity carries the field \`${field}\`.`, span);
   }
 
-  /** Whether a trait clause's head fits: who acts, and the other thing named. */
-  private traitClauseFits(clause: IROnClause, actorId: string, world: WorldModel, counterpartId: unknown): boolean {
-    return (
-      this.core.moveClauses.actorMatches(clause.actor, actorId, world) &&
-      (clause.counterpart === undefined || counterpartId === worldIdOf(world, clause.counterpart))
-    );
+  /**
+   * Whether a clause's head fits a command of a story's own verb: who acts,
+   * and the things named, each in the slot its words give it.
+   * @param clause the clause
+   * @param ownerId whose clause it is: a thing named, the room, or the one acting
+   * @param slots what each of the command's names is, `actor` among them; a
+   *   topic that names a thing is that thing
+   * @param first the first thing named, or the room. A clause that names one
+   *   thing is about that one; a tool or a second thing answers by a clause
+   *   that names both (ADR-423 change 5).
+   */
+  private storyVerbFits(clause: IROnClause, ownerId: string, slots: Record<string, string>, first: string | undefined, world: WorldModel): boolean {
+    if (clause.binding === 'self') return slots.actor === ownerId;
+    if (!this.core.moveClauses.actorMatches(clause.actor, slots.actor, world)) return false;
+    const other = clause.counterpart === undefined ? undefined : worldIdOf(world, clause.counterpart);
+    if (clause.seats) {
+      return clause.seats.some((seat) => slots[seat.owner] === ownerId && slots[seat.other] !== undefined && (other === undefined || slots[seat.other] === other));
+    }
+    if (other === undefined) return ownerId === first;
+    return Object.entries(slots).some(([name, id]) => name !== 'actor' && id === other);
   }
 
   /**
-   * A trait's clauses for one story verb → CapabilityBehavior (§5.4's second
-   * half). One `on` and one `after` are chosen in validate, by
+   * One block's clauses for one story verb → CapabilityBehavior (§5.4's second
+   * half): a trait's, a thing's own, the room's, or the one acting's. One `on` and one `after` are chosen in validate, by
    * clause-choice.ts, and kept in the shared data; the dispatch action counts
    * them once the whole command has passed. With none chosen the trait does
    * not claim the command (`chordSkip`, ADR-229 R5).
    *
-   * @param clauses the trait's clauses for the verb, in source order
+   * @param clauses the block's clauses for the verb, in source order
+   * @param shared whether the block is a trait, which counts for each carrier
    */
-  private buildCapabilityBehavior(clauses: readonly IROnClause[]): CapabilityBehavior {
+  private buildCapabilityBehavior(clauses: readonly IROnClause[], shared = true): CapabilityBehavior {
     const runtime = this;
     const on = clausesOfKind(clauses, 'on');
     const after = clausesOfKind(clauses, 'after');
@@ -150,22 +188,23 @@ export class DispatchVerbsSection {
       // cannot name composing entities — the runtime is the layer that knows
       // — and the compiler's id stays a strict prefix of the key it builds,
       // keeping "every counter for this statement" addressable by prefix.
-      owner: entity.id,
+      ...(shared ? { owner: entity.id } : {}),
     });
 
     return {
       validate(entity, world, actorId, data): CapabilityValidationResult {
+        const slots = { ...(data.chordSlots as Record<string, string> | undefined), actor: actorId };
         const site: ClauseSite = {
           ctx: ctxOf(entity, world, actorId, data),
-          carrierId: entity.id,
-          fits: (clause) => runtime.traitClauseFits(clause, actorId, world, undefined),
+          ...(shared ? { carrierId: entity.id } : {}),
+          fits: (clause) => runtime.storyVerbFits(clause, entity.id, { ...slots, ...(data.chordTopicThings as Record<string, string> | undefined) }, data.chordFirst as string | undefined, world) && runtime.conditionBindable(clause.condition, slots),
         };
         const answer = chooseClause(runtime.core, on, site);
         // Key only — this path's own blocked() re-renders via phraseEvent,
         // which stages the Choice itself; the staged params are not read.
         const refusal = answer && runtime.core.statements.findRefusal(answer.clause.body, site.ctx);
         if (answer && refusal) {
-          recordAnswer(world, answer);
+          if (!data.chordPeek) recordAnswer(world, answer);
           return { valid: false, error: refusal.error };
         }
         const chosen = [answer, chooseClause(runtime.core, after, site)].filter((one) => one !== undefined);
@@ -328,6 +367,8 @@ export class DispatchVerbsSection {
       // (`INounPhrase.slot`), so both objects bind by name.
       command: {
         directObject?: { entity?: IFEntity };
+        /** The things of a list, each resolved by the validator (ADR-385 D5). */
+        directObjects?: Array<{ entity?: IFEntity }>;
         indirectObject?: { entity?: IFEntity };
         instrument?: { entity?: IFEntity };
         /** The typed topic, with the in-scope entity it named, if one (ADR-231 D4). */
@@ -336,7 +377,7 @@ export class DispatchVerbsSection {
           extras?: Record<string, unknown>;
           /** Text and rest-of-line slots' words, by slot name. */
           textSlots?: Map<string, string>;
-          structure?: { directObject?: { slot?: string }; indirectObject?: { slot?: string } };
+          structure?: { directObject?: { slot?: string; isList?: boolean; isAll?: boolean }; indirectObject?: { slot?: string } };
         };
       };
       sharedData: Record<string, unknown>;
@@ -410,198 +451,222 @@ export class DispatchVerbsSection {
         runtime.conditionBindable(clause.condition, slots),
     });
 
+    // The clauses in a thing's, a room's or a person's own block, and those a
+    // person has for what they do themselves (ADR-423 changes 7 and 10).
+    const blocks = { named: new Map<string, CapabilityBehavior>(), acting: new Map<string, CapabilityBehavior>() };
+    for (const entity of runtime.core.ir.entities) {
+      const mine = entity.onClauses.filter((clause) => clause.action === def.name && clause.clauseKind === 'on' && clause.binding !== 'every-turn');
+      const named = mine.filter((clause) => clause.binding !== 'self');
+      const acting = mine.filter((clause) => clause.binding === 'self');
+      if (named.length > 0) blocks.named.set(entity.id, runtime.buildCapabilityBehavior(named, false));
+      if (acting.length > 0) blocks.acting.set(entity.id, runtime.buildCapabilityBehavior(acting, false));
+    }
+
+    const actorOf = (context: DispatchContext): IFEntity => context.actor ?? context.player;
+    /** The thing each topic slot names, when the typed words name one. */
+    const topicThings = (context: DispatchContext): Record<string, string> => {
+      const entity = context.command.topic?.entity;
+      return entity === undefined ? {} : Object.fromEntries(topicSlotNames.map((name) => [name, entity]));
+    };
+    const siteOf = (context: DispatchContext, slots: Record<string, string>, first: string | undefined, world = context.world, things = { ...slots, ...topicThings(context) }): StoryVerbSite => ({
+      world,
+      slots,
+      fits: (clause, ownerId) => runtime.storyVerbFits(clause, ownerId, things, first, world) && runtime.conditionBindable(clause.condition, slots),
+    });
+
+    /** One of them, asked in their own block and then in each trait they carry. The first refusal ends it. */
+    const askOne = (entity: IFEntity, as: 'named' | 'acting', slots: Record<string, string>, first: string | undefined, context: DispatchContext, peek = false): ClaimingBehavior[] | Refused => {
+      const key = as === 'named' ? actionId : actorConsultationId(actionId);
+      const candidates = [
+        blocks[as].get(entity.id),
+        ...[...entity.traits.values()].map((trait) => context.world.getBehaviorBinding(trait.type, key)?.behavior),
+      ];
+      const claims: ClaimingBehavior[] = [];
+      for (const behavior of candidates) {
+        if (!behavior) continue;
+        const shared: CapabilitySharedData = { chordSlots: slots, chordFirst: first, chordTopicThings: topicThings(context), chordPeek: peek };
+        const result = behavior.validate(entity, context.world, slots.actor, shared);
+        if (!result.valid) return { error: result.error ?? noAnswer };
+        // ADR-229 R5: a clause that does not hold is as if it were not written.
+        if (shared.chordSkip === true) continue;
+        claims.push({ behavior, entity, shared });
+      }
+      return claims;
+    };
+
+    /**
+     * Ask everyone one command concerns, in the order of ADR-423 D2: the
+     * action's own clauses, its topic rows, the things named or the room when
+     * none is, the traits of each, and the one who acts. Every refusal is found
+     * here, before anything is done, and the first one stands. The counts of
+     * the clauses that answer are the one write, made last.
+     */
+    const ask = (context: DispatchContext, entity: IFEntity | undefined): Answers | Refused => {
+      const { world } = context;
+      const slots = bindings(entity, context);
+      const command = context.command;
+      // ALL names no thing the verb was asked about (issue 1110).
+      if (command.parsed?.structure?.directObject?.isAll) return { error: noAnswer };
+      const things = [...new Set([entity, command.indirectObject?.entity, command.instrument?.entity])].filter((one) => one !== undefined);
+      const room = things.length === 0 ? world.getContainingRoom(slots.actor) : undefined;
+      const places = room ? [room] : things;
+      const first = places[0]?.id;
+      const site = siteOf(context, slots, first);
+      const reacts = (one: IFEntity) => runtime.core.timers.reactionTo(def.name, one, site) !== undefined;
+
+      const actor = world.getEntity(slots.actor);
+
+      // A command that names nothing gets the line the parser's question would
+      // have been replaced with, unless the room or the one who acts answers
+      // it. They are only looked at here, and asked in their turn below. `means`
+      // words are the grammar's own and name nothing.
+      if (nothingNamed && !Object.keys(slots).some((name) => name !== 'actor' && !meansKeys.has(name))) {
+        const silent = ([[room, 'named'], [actor, 'acting']] as const).every(([one, as]) => {
+          if (!one) return true;
+          const said = askOne(one, as, slots, first, context, true);
+          return Array.isArray(said) && said.length === 0 && !reacts(one);
+        });
+        if (silent) return { error: nothingNamed };
+      }
+
+      const own = chooseClause(runtime.core, ownOn, ownSite(context, slots));
+      const ownRefusal = own && runtime.core.statements.findRefusal(own.clause.body, { world, slots });
+      if (own && ownRefusal) {
+        recordAnswer(world, own);
+        return { error: ownRefusal.error };
+      }
+
+      // ADR-383 D9: `about` rows answer the topic with the topic tables' own
+      // matcher: the entity the validator resolved quietly first, then the
+      // typed text. A topic no row lists is not the end: a thing or the one
+      // who acts may still answer.
+      let topicRow: IRTopicRow | undefined;
+      if (topicRows.length > 0) {
+        const topic = command.topic;
+        const index = runtime.core.dialogue.matchTopicFilters(
+          topicRows.map((row) => row.filter),
+          { text: topic?.text, topicEntityId: topic?.entity },
+          world,
+          (at) => {
+            const condition = topicRows[at].condition;
+            return !condition || (runtime.conditionBindable(condition, slots) && runtime.core.evaluator.evalCondition(condition, { world, slots }));
+          },
+        );
+        topicRow = topicRows[index];
+      }
+
+      const claims: ClaimingBehavior[] = [];
+      for (const place of places) {
+        const said = askOne(place, 'named', slots, first, context);
+        if (!Array.isArray(said)) return said;
+        claims.push(...said);
+      }
+      if (actor) {
+        const said = askOne(actor, 'acting', slots, first, context);
+        if (!Array.isArray(said)) return said;
+        claims.push(...said);
+      }
+      const asked = [...new Set([...places, ...(actor ? [actor] : [])])];
+      const answered = claims.length > 0 || own !== undefined || topicRow !== undefined || (def.body.length > 0 && topicRows.length === 0) || asked.some(reacts);
+      if (!answered || (things.length === 0 && !hasEntityLessPattern)) return { error: noAnswer };
+
+      // The leading refusals of the action's bare lines, then the matched row's.
+      for (const statements of [def.body, topicRow?.body ?? []]) {
+        if (statements.length === 0) continue;
+        const refusal = runtime.core.statements.findRefusal(statements, { world, slots });
+        if (refusal) return refusal;
+      }
+      for (const chosen of [...claims.flatMap((claim) => chosenOf(claim.shared)), ...(own ? [own] : [])]) recordAnswer(world, chosen);
+      return { slots, first, own, topicRow, claims, asked, decisions: {} };
+    };
+
+    /** Do what each of them answered. */
+    const perform = (world: WorldModel, answers: Answers): void => {
+      const { slots, own, topicRow, claims } = answers;
+      for (const claim of claims) claim.behavior.execute(claim.entity, world, slots.actor, claim.shared);
+      if (own) runtime.core.statements.execStatements(own.clause.body, { ...runtime.bodyContext(world, answers, 'mutations', 'clause'), occurrence: own.occurrence }, 'mutations');
+      if (def.body.length) runtime.core.statements.execStatements(def.body, runtime.bodyContext(world, answers, 'mutations'), 'mutations');
+      if (topicRow) runtime.core.statements.execStatements(topicRow.body, runtime.bodyContext(world, answers, 'mutations', 'row'), 'mutations');
+    };
+
+    /** Say what each of them answered, and then their `after` clauses. */
+    const tell = (context: DispatchContext, answers: Answers): ISemanticEvent[] => {
+      const { world } = context;
+      const { slots, own, topicRow, claims, asked } = answers;
+      const events: ISemanticEvent[] = [];
+      for (const claim of claims) {
+        // The same D9 attribution override as the engine's effectsToEvents:
+        // context.event stamps the acting player, which is wrong for
+        // NPC-originated effects.
+        events.push(...claim.behavior.report(claim.entity, world, slots.actor, claim.shared).map((e) => {
+          const event = context.event(e.type, e.payload);
+          return e.actor !== undefined ? { ...event, entities: { ...event.entities, actor: e.actor } } : event;
+        }));
+      }
+      if (own) events.push(...runtime.core.statements.execStatements(own.clause.body, { ...runtime.bodyContext(world, answers, 'reports', 'clause'), occurrence: own.occurrence }, 'reports'));
+      if (def.body.length) events.push(...runtime.core.statements.execStatements(def.body, runtime.bodyContext(world, answers, 'reports'), 'reports'));
+      if (topicRow) events.push(...runtime.core.statements.execStatements(topicRow.body, runtime.bodyContext(world, answers, 'reports', 'row'), 'reports'));
+      // The action's own `after` clauses, chosen once the act is done, as
+      // everyone else's are. One pass, so nothing is ledgered.
+      const reaction = chooseClause(runtime.core, ownAfter, ownSite(context, slots));
+      if (reaction) {
+        recordAnswer(world, reaction);
+        events.push(...runtime.core.statements.execStatements(reaction.clause.body, { world, slots, occurrence: reaction.occurrence }));
+      }
+      for (const one of asked) events.push(...runtime.core.timers.fireAfterClauses(def.name, one, siteOf(context, slots, answers.first)));
+      return events;
+    };
+
+    /** The line of a refusal. `cant` is the platform's own, for an action with no `no answer`. */
+    const refusalEvent = (context: DispatchContext, key: string, slots: Record<string, string>): ISemanticEvent => {
+      if (key === 'cant') return context.event('action.blocked', { messageId: 'scope.out_of_scope', reason: 'cant' });
+      const event = runtime.core.phrases.phraseEvent(key, { world: context.world, slots });
+      return context.event(event.type, (event.data ?? {}) as Record<string, unknown>);
+    };
+
+    /** The things of a list, `box and crate`; undefined for any other command. */
+    const listOf = (context: DispatchContext): IFEntity[] | undefined =>
+      context.command.parsed?.structure?.directObject?.isList ? (context.command.directObjects ?? []).flatMap((one) => (one.entity ? [one.entity] : [])) : undefined;
+
     return {
       id: actionId,
       group: 'interaction',
       metadata: this.metadataFor(def),
       validate(context: DispatchContext): { valid: boolean; error?: string } {
+        // Each thing of a list is asked when its turn comes, so that it is
+        // asked about the world the ones before it left.
+        if (listOf(context)) return { valid: true };
         const entity = context.command.directObject?.entity;
-        const slots = bindings(entity, context);
-        // Carried before any refusal, so a refusal's phrase renders the
-        // command's bindings too (`{the subject}` under `no answer`).
-        context.sharedData.chordSlotMap = slots;
-        // A command that names nothing, where the grammar has a line for it,
-        // gets the line the parser's question would have been replaced with.
-        // `means` words are the grammar's own and name nothing.
-        if (nothingNamed && !Object.keys(slots).some((name) => name !== 'actor' && !meansKeys.has(name))) {
-          return { valid: false, error: nothingNamed };
-        }
-        // The action's own clauses are asked first, before its topic rows
-        // and the thing's traits (ADR-423 D2).
-        const own = chooseClause(runtime.core, ownOn, ownSite(context, slots));
-        const ownRefusal = own && runtime.core.statements.findRefusal(own.clause.body, { world: context.world, slots });
-        if (own && ownRefusal) {
-          recordAnswer(context.world, own);
-          return { valid: false, error: ownRefusal.error };
-        }
-        // ADR-275 D1: entity-less dispatch exists only for actions that
-        // declare an entity-less shape AND answer it themselves, in bare
-        // lines, rows or a clause — no behavior host without an entity.
-        if (!entity && !(hasEntityLessPattern && (hasOwnSemantics || own))) {
-          return { valid: false, error: noAnswer };
-        }
-
-        // ADR-383 D9: `about` rows answer the topic with the topic tables'
-        // own matcher — the entity the validator resolved quietly first,
-        // then the typed text. No row matching is the `no answer` miss.
-        let topicRow: IRTopicRow | undefined;
-        if (topicRows.length > 0) {
-          const topic = context.command.topic;
-          const index = runtime.core.dialogue.matchTopicFilters(
-            topicRows.map((row) => row.filter),
-            { text: topic?.text, topicEntityId: topic?.entity },
-            context.world,
-            (at) => {
-              const condition = topicRows[at].condition;
-              return !condition || (runtime.conditionBindable(condition, slots) && runtime.core.evaluator.evalCondition(condition, { world: context.world, slots }));
-            },
-          );
-          if (index < 0) return { valid: false, error: noAnswer };
-          topicRow = topicRows[index];
-        }
-
-        // Dispatch: every trait on the target with a behavior bound for
-        // this action answers it, in the order the thing composes them
-        // (per-world binding map, ADR-090/207). A thing that is both a
-        // `wick` and a `lens-seat` asks for its lens AND lights (GH #773).
-        // Every answering clause is validated here, before any runs, so a
-        // refusal in any of them stops the command with no
-        // trait's effects applied: refusals are decided before any body
-        // runs, across traits as within one clause.
-        // Instance-type lookup: ChordDataTrait types are per-instance, so
-        // the constructor-static path (getBehaviorForCapability) can't see
-        // them.
-        //
-        // ADR-229 R5: a gated-out behavior does NOT claim the dispatch.
-        // A candidate whose validate returns valid with `chordSkip` set
-        // (false `while` gate, or consumed `, once` — both side-effect-free
-        // probes) is treated as if its clause were never declared: it
-        // answers nothing, and if no trait answers the command falls to the
-        // action body or the `no answer` miss. A real refusal
-        // (valid: false) refuses at once.
-        const claims: ClaimingBehavior[] = [];
-        if (entity) {
-          for (const trait of entity.traits.values()) {
-            const candidate = context.world.getBehaviorBinding(trait.type, actionId)?.behavior;
-            if (!candidate) continue;
-            const candidateShared: CapabilitySharedData = { chordSlots: slots };
-            const result = candidate.validate(entity, context.world, (context.actor ?? context.player).id, candidateShared);
-            if (!result.valid) return { valid: false, error: result.error };
-            if (candidateShared.chordSkip === true) continue; // gated out — not claiming
-            claims.push({ behavior: candidate, shared: candidateShared });
-          }
-        }
-        // A behavior host is optional when the action carries its own body
-        // (§5.4: the body IS the action's semantics — photographing has no
-        // per-trait behavior by design). No claiming behavior AND no body =
-        // the dispatch miss.
-        // The thing's own `after` clause counts as its answer too: its traits'
-        // clauses may only say why the act fails.
-        const actorId = (context.actor ?? context.player).id;
-        const reacts = () => entity !== undefined && runtime.core.timers.reactionTo(def.name, entity, context.world, actorId) !== undefined;
-        if (claims.length === 0 && !hasOwnSemantics && !own && !reacts()) return { valid: false, error: noAnswer };
-        // The body's own validate partition (its leading refusals), then
-        // the matched row's: the body runs first, then the row, in every
-        // phase. Routing is decided by the mutations pass, not here
-        // (ADR-289 D1).
-        for (const statements of [def.body, topicRow?.body ?? []]) {
-          if (statements.length === 0) continue;
-          const bodyCtx: ExecContext = { world: context.world, slots };
-          const refusal = runtime.core.statements.findRefusal(statements, bodyCtx);
-          if (refusal) return { valid: false, ...refusal };
-        }
-        // Nothing refused: record each answering clause's firing. This is
-        // the one write validate makes, and it is made last.
-        for (const chosen of [...claims.flatMap((claim) => chosenOf(claim.shared)), ...(own ? [own] : [])]) {
-          recordAnswer(context.world, chosen);
-        }
-        context.sharedData.chordOwnClause = own;
-        context.sharedData.chordTopicRow = topicRow;
-        context.sharedData.capEntity = entity;
-        context.sharedData.capClaims = claims;
-        // ADR-275: one binding source — validate's map (entity ids +
-        // semantic words), set on entry, carries to execute/report/blocked
-        // via sharedData.
+        // Kept before any refusal, so a refusal's phrase reads the command's
+        // names too (`{the subject}` under `no answer`).
+        context.sharedData.chordSlotMap = bindings(entity, context);
+        const answers = ask(context, entity);
+        if ('error' in answers) return { valid: false, ...answers };
+        context.sharedData.chordAnswers = answers;
         return { valid: true };
       },
       execute(context: DispatchContext): void {
-        const entity = context.sharedData.capEntity as IFEntity | undefined;
-        const claims = (context.sharedData.capClaims as ClaimingBehavior[] | undefined) ?? [];
-        if (entity) {
-          for (const claim of claims) {
-            claim.behavior.execute(entity, context.world, (context.actor ?? context.player).id, claim.shared);
-          }
+        const list = listOf(context);
+        if (list) {
+          context.sharedData.chordListAnswers = list.map((entity) => {
+            const answers = ask(context, entity);
+            if (!('error' in answers)) perform(context.world, answers);
+            return { entity, answers };
+          });
+          return;
         }
-        const own = context.sharedData.chordOwnClause as ChosenClause | undefined;
-        if (own) {
-          runtime.core.statements.execStatements(own.clause.body, { ...runtime.actionBodyCtxFromSlots(context, 'mutations', 'chordClauseDecisions'), occurrence: own.occurrence }, 'mutations');
-        }
-        if (def.body.length) {
-          runtime.core.statements.execStatements(def.body, runtime.actionBodyCtxFromSlots(context, 'mutations'), 'mutations');
-        }
-        const topicRow = context.sharedData.chordTopicRow as IRTopicRow | undefined;
-        if (topicRow) {
-          runtime.core.statements.execStatements(topicRow.body, runtime.actionBodyCtxFromSlots(context, 'mutations'), 'mutations');
-        }
+        perform(context.world, context.sharedData.chordAnswers as Answers);
       },
       report(context: DispatchContext): ISemanticEvent[] {
-        const entity = context.sharedData.capEntity as IFEntity | undefined;
-        const claims = (context.sharedData.capClaims as ClaimingBehavior[] | undefined) ?? [];
-        const events: ISemanticEvent[] = [];
-        if (entity) {
-          for (const claim of claims) {
-            const effects = claim.behavior.report(entity, context.world, (context.actor ?? context.player).id, claim.shared);
-            // The same D9 attribution override as the engine's
-            // effectsToEvents: context.event stamps the acting player,
-            // which is wrong for NPC-originated effects.
-            events.push(...effects.map((e) => {
-              const event = context.event(e.type, e.payload);
-              return e.actor !== undefined ? { ...event, entities: { ...event.entities, actor: e.actor } } : event;
-            }));
-          }
-        }
-        const own = context.sharedData.chordOwnClause as ChosenClause | undefined;
-        if (own) {
-          events.push(...runtime.core.statements.execStatements(own.clause.body, { ...runtime.actionBodyCtxFromSlots(context, 'reports', 'chordClauseDecisions'), occurrence: own.occurrence }, 'reports'));
-        }
-        if (def.body.length) {
-          events.push(...runtime.core.statements.execStatements(def.body, runtime.actionBodyCtxFromSlots(context, 'reports'), 'reports'));
-        }
-        const topicRow = context.sharedData.chordTopicRow as IRTopicRow | undefined;
-        if (topicRow) {
-          events.push(...runtime.core.statements.execStatements(topicRow.body, runtime.actionBodyCtxFromSlots(context, 'reports'), 'reports'));
-        }
-        // The action's own `after` clauses, chosen once the act is done, as
-        // the thing's are. One pass, so nothing is ledgered.
-        const slots = (context.sharedData.chordSlotMap as Record<string, string> | undefined) ?? {};
-        const reaction = chooseClause(runtime.core, ownAfter, ownSite(context, slots));
-        if (reaction) {
-          recordAnswer(context.world, reaction);
-          events.push(...runtime.core.statements.execStatements(reaction.clause.body, { world: context.world, slots, occurrence: reaction.occurrence }));
-        }
-        // After-clauses bind to the target entity — an entity-less command
-        // has no owner to react (ADR-275 D1).
-        if (entity) events.push(...runtime.core.timers.fireAfterClauses(def.name, entity, context.world, (context.actor ?? context.player).id));
-        return events;
+        const list = context.sharedData.chordListAnswers as Array<{ entity: IFEntity; answers: Answers | Refused }> | undefined;
+        if (!list) return tell(context, context.sharedData.chordAnswers as Answers);
+        return list.flatMap(({ entity, answers }) => [
+          context.event('chord.phrase', { messageId: LIST_ITEM_MESSAGE, params: { item: nounPhraseFor(entity) } }),
+          ...('error' in answers ? [refusalEvent(context, answers.error, bindings(entity, context))] : tell(context, answers)),
+        ]);
       },
       blocked(context: DispatchContext, result: { error?: string }): ISemanticEvent[] {
-        // Known gap (D9 verification, 2026-08-16): this dispatcher never
-        // calls behavior.blocked() — a trait capability behavior bound to
-        // a custom Chord action gets only the authored default response or refusal
-        // rendering below. Pre-existing; wire behavior.blocked() here if
-        // a story ever needs its effects on this path.
-        const key = result.error ?? noAnswer;
-        // Platform default (Phase 8 #13): `'cant'` is the built-in fallback
-        // key for an action with no authored `no answer` — no story
-        // phrase exists for it, and phraseEvent would throw a LoadError at
-        // emit time. Render the platform's generic refusal instead
-        // (lang-en-us `scope.out_of_scope`: "You can't do that.").
-        if (key === 'cant') {
-          return [context.event('action.blocked', { messageId: 'scope.out_of_scope', reason: 'cant' })];
-        }
-        const slots = context.sharedData.chordSlotMap as Record<string, string> | undefined;
-        const event = runtime.core.phrases.phraseEvent(key, { world: context.world, ...(slots ? { slots } : {}) });
-        return [context.event(event.type, (event.data ?? {}) as Record<string, unknown>)];
+        return [refusalEvent(context, result.error ?? noAnswer, (context.sharedData.chordSlotMap as Record<string, string> | undefined) ?? { actor: actorOf(context).id })];
       },
     };
   }
@@ -611,22 +676,8 @@ export class DispatchVerbsSection {
    * validate built (entity ids + ADR-275 semantic words), no `it` (action
    * bodies have no owner), decision snapshot carried through sharedData.
    */
-  private actionBodyCtxFromSlots(
-    context: {
-      world: WorldModel;
-      /** Whoever is acting (ADR-328 D2); the player when absent. */
-      actor?: IFEntity;
-      player: IFEntity;
-      sharedData: Record<string, unknown>;
-    },
-    phase?: 'mutations' | 'reports',
-    slot = 'chordBodyDecisions',
-  ): ExecContext {
-    return {
-      world: context.world,
-      slots: (context.sharedData.chordSlotMap as Record<string, string> | undefined) ?? { actor: (context.actor ?? context.player).id },
-      ledger: this.core.onClauses.ledgerFor(context.sharedData, slot, phase),
-    };
+  private bodyContext(world: WorldModel, { slots, decisions }: Answers, phase: 'mutations' | 'reports', slot = 'body'): ExecContext {
+    return { world, slots, ledger: this.core.onClauses.ledgerFor(decisions, slot, phase) };
   }
 
   /**

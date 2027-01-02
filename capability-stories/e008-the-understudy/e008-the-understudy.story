@@ -69,7 +69,7 @@ define trait borrowed
   on the player wearing while Miss Quill is not told
     refuse quill-stops-you
 
-  on the player taking_off while the player is in the Stage and the house curtain is jammed
+  on the player taking off while the player is in the Stage and the house curtain is jammed
     refuse not-out-here
 
 define trait drinking-glass

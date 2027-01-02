@@ -47,7 +47,7 @@ define trait carrying-limit
     hands-full:
       {You're} carrying too much already.
 
-  on the player taking anything as the taker while the taker holds the flimsy basket
+  on taking while holding the flimsy basket
     refuse hands-full
 
 remove from action sleeping

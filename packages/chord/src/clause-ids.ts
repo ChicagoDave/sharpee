@@ -4,7 +4,7 @@
  *
  * Purpose: a persisted key is derived from a name the author wrote, never
  * from a position in a list the author edits. A clause's identity is its
- * head — owner, kind, action, actor, role and tails — with an ordinal only
+ * head — owner, kind, action, actor and tails — with an ordinal only
  * among identical heads of one root; a select's identity is its clause's
  * id plus its index among the selects of that clause's body, in document
  * order. The loader keys occurrence counters by these ids, the assertion
@@ -42,7 +42,6 @@ export interface ClauseHeadWords {
   clauseKind: 'on' | 'after';
   action: string;
   actor?: string;
-  role?: string;
   sound?: string;
   valueTail?: string;
   counterpart?: string;
@@ -53,9 +52,9 @@ export interface ClauseHeadFields {
   clauseKind: 'on' | 'after';
   action: string;
   actor: IRValue | null;
-  role: string | null;
   valueTail?: string;
   counterpart?: string;
+  anyCounterpart?: true;
   sound?: string;
   line?: string;
 }
@@ -68,6 +67,8 @@ function actorWord(actor: IRValue | null): string | undefined {
       return 'player';
     case 'entity':
       return actor.id;
+    case 'slot':
+      return 'anyone';
     default:
       return actor.kind;
   }
@@ -87,16 +88,15 @@ export function clauseHeadWordsOf(clause: ClauseHeadFields): ClauseHeadWords {
     clauseKind: clause.clauseKind,
     action: clause.action,
     ...(actor === undefined ? {} : { actor }),
-    ...(clause.role === null ? {} : { role: clause.role }),
     ...(heard === undefined ? {} : { sound: heard }),
     ...(clause.valueTail === undefined ? {} : { valueTail: clause.valueTail }),
-    ...(clause.counterpart === undefined ? {} : { counterpart: clause.counterpart }),
+    ...(clause.counterpart === undefined ? (clause.anyCounterpart ? { counterpart: 'anything' } : {}) : { counterpart: clause.counterpart }),
   };
 }
 
 /**
  * The head part of a clause id, without its owner:
- * `<kind>-<action>[-<sound>][-by-<actor>][-as-<role>][-to-<value>][-with-<counterpart>][#<n>]`.
+ * `<kind>-<action>[-<sound>][-by-<actor>][-to-<value>][-with-<counterpart>][#<n>]`.
  *
  * @param head the head words
  * @param ordinal the clause's 1-based order among identical heads, when its root has more than one
@@ -106,7 +106,6 @@ export function clauseHeadId(head: ClauseHeadWords, ordinal?: number): string {
   let id = `${head.clauseKind}-${head.action}`;
   if (head.sound !== undefined) id += `-${head.sound}`;
   if (head.actor !== undefined) id += `-by-${head.actor}`;
-  if (head.role !== undefined) id += `-as-${head.role}`;
   if (head.valueTail !== undefined) id += `-to-${head.valueTail}`;
   if (head.counterpart !== undefined) id += `-with-${head.counterpart}`;
   if (ordinal !== undefined) id += `#${ordinal}`;
@@ -115,7 +114,7 @@ export function clauseHeadId(head: ClauseHeadWords, ordinal?: number): string {
 
 /**
  * The head as the pin grammar speaks it (ADR-388 D7):
- * `<kind> <action> [<sound>] [by <actor>] [as <role>] [to <value>] [with <counterpart>] [#<n>]`.
+ * `<kind> <action> [<sound>] [by <actor>] [to <value>] [with <counterpart>] [#<n>]`.
  *
  * @param head the head words
  * @param ordinal the clause's order among identical heads, when numbered
@@ -125,7 +124,6 @@ export function spokenClauseHead(head: ClauseHeadWords, ordinal?: number): strin
   const words = [head.clauseKind, head.action];
   if (head.sound !== undefined) words.push(head.sound);
   if (head.actor !== undefined) words.push('by', head.actor);
-  if (head.role !== undefined) words.push('as', head.role);
   if (head.valueTail !== undefined) words.push('to', head.valueTail);
   if (head.counterpart !== undefined) words.push('with', head.counterpart);
   if (ordinal !== undefined) words.push(`#${ordinal}`);

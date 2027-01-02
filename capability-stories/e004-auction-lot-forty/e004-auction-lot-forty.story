@@ -201,7 +201,7 @@ extend action standing
   grammar
     stand up
 
-extend action looking_under
+extend action looking under
   grammar
     look behind the target
     turn over the target
@@ -224,7 +224,7 @@ define trait wren-marked
   states: unread, copied
   score found-the-wrens worth 12
 
-  on the player looking_under
+  on the player looking under
     phrase mark-again when it is copied
     phrase mark-found when it is unread
     change it to copied
@@ -280,7 +280,7 @@ define sequence the viewing
 ## The answer is heard by Fenella if the two of you are talking, and by the room if you are not.
 
 define trait hears-your-answer
-  on the player saying_no while Fenella Voss is here and any noticed-decoy
+  on the player saying no while Fenella Voss is here and any noticed-decoy
     each coveted-decoy
       change the match to overlooked
     each noticed-decoy
@@ -289,7 +289,7 @@ define trait hears-your-answer
     award bluffed
     restart Fenella Voss's stroll
 
-  on the player saying_yes while Fenella Voss is here and any noticed-decoy
+  on the player saying yes while Fenella Voss is here and any noticed-decoy
     each noticed-decoy
       change the match to overlooked
     phrase fenella-laughs
@@ -384,7 +384,7 @@ create an oak settle aka settle, cushion, bench
 
   A settle with a cushion the colour of gravy. No lot number: it belongs to the house. Things must go down the back of it.
 
-  on the player searching, looking_under
+  on the player searching, looking under
     phrase settle-empty when the oak settle is emptied
     phrase settle-coin when the oak settle is unsearched
     raise Nell Harker's coins by 1 when the oak settle is unsearched
@@ -414,7 +414,7 @@ create some spectacles aka glasses, specs
 
   Wire spectacles, mended at one hinge with fuse wire. You mended them yourself. They are old Mr Kemp's.
 
-  on the player giving to Dora Kemp
+  on the player giving the spectacles to Dora Kemp
     phrase dora-takes-spectacles
     change Dora Kemp to softened when Dora Kemp is guarded
     award returned-them
@@ -594,7 +594,7 @@ create a bacon sandwich aka sandwich, bacon
 
   Two doorsteps of white bread and a great deal of bacon.
 
-  on the player giving to Alf
+  on the player giving the bacon sandwich to Alf
     phrase alf-moves-wardrobe
     change the wardrobe to shifted
     award fed-alf
@@ -633,7 +633,7 @@ create a walnut bureau aka bureau, lot thirty-eight, lot 38
 
   Lot thirty-eight. The walnut is a sixteenth of an inch thick and the wood underneath is orange boxes. It is lovely, from where Fenella Voss is standing.
 
-  on the player looking_under
+  on the player looking under
     phrase bureau-under
 
 create a roll-top desk aka roll-top, rolltop, lot thirty-nine, lot 39
@@ -642,7 +642,7 @@ create a roll-top desk aka roll-top, rolltop, lot thirty-nine, lot 39
 
   Lot thirty-nine. American, about 1910, and built by a machine that was thinking of something else.
 
-  on the player looking_under
+  on the player looking under
     phrase roll-top-under
 
 create a card table
@@ -651,7 +651,7 @@ create a card table
 
   A folding card table with a baize top and one leg that prefers not to.
 
-  on the player looking_under
+  on the player looking under
     phrase thistle-found
 
 create the Rug Room
@@ -739,10 +739,10 @@ create a plain desk aka ink stain, stain, desk, clerk's desk, lot forty, lot 40
       change the match to overlooked
     phrase fenella-wants-forty
 
-  on the player looking_under while the wardrobe is blocking
+  on the player looking under while the wardrobe is blocking
     refuse desk-behind-wardrobe
 
-  on the player looking_under while the wardrobe is not blocking
+  on the player looking under while the wardrobe is not blocking
     phrase desk-scratch when Mr Pym is puzzled
     phrase desk-wren when Mr Pym is satisfied
     award knew-the-desk when Mr Pym is satisfied
@@ -905,13 +905,13 @@ create a deed aka paper
 
   One sheet, folded in three, signed and witnessed.
 
-  on the player showing to Dora Kemp
+  on the player showing the deed to Dora Kemp
     phrase dora-relieved when Dora Kemp is confessed
     phrase dora-cold when Dora Kemp is not confessed
     award found-the-deed
     win freehold
 
-  on the player giving to Dora Kemp
+  on the player giving the deed to Dora Kemp
     phrase dora-relieved when Dora Kemp is confessed
     phrase dora-cold when Dora Kemp is not confessed
     award found-the-deed
@@ -1072,7 +1072,7 @@ create a notebook aka book of marks
     each copied-piece
       phrase notebook-line with piece = the match
 
-  on the player showing to Mr Pym
+  on the player showing the notebook to Mr Pym
     phrase pym-no-marks when no copied-piece
     phrase pym-wants-four when any copied-piece and any wren-to-find
     phrase pym-names-wren when no wren-to-find

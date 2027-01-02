@@ -317,6 +317,206 @@
       "command": "weigh",
       "id": "fshmend8",
       "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The gulls go up off the roof."
+        ]
+      },
+      "command": "whistle",
+      "id": "fshwhis1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take slip",
+      "id": "fshslip1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Corvin reads the slip and nods."
+        ]
+      },
+      "command": "show slip to corvin",
+      "id": "fshslip2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Corvin reads the slip and nods."
+        ]
+      },
+      "command": "give slip to corvin",
+      "id": "fshslip3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ozzie keeps hold of the lead."
+        ],
+        "notContains": [
+          "Ozzie tells you about leads."
+        ]
+      },
+      "command": "ask ozzie for lead",
+      "id": "fshlead1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ozzie tells you about leads."
+        ]
+      },
+      "command": "ask ozzie about lead",
+      "id": "fshlead2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take cold box",
+      "id": "fshboxx2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ice House"
+        ]
+      },
+      "command": "north",
+      "id": "fshnort1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is no ice here."
+        ],
+        "notContains": [
+          "You pack the box with ice."
+        ]
+      },
+      "command": "ice cold box",
+      "id": "fshboxx3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ice 0."
+        ]
+      },
+      "command": "examine cold box",
+      "id": "fshboxx4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Fish Market"
+        ]
+      },
+      "command": "south",
+      "id": "fshsout1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That does not want ice.",
+          "You pack the box with ice."
+        ],
+        "notContains": [
+          "There is no ice here."
+        ]
+      },
+      "command": "ice crate and cold box",
+      "id": "fshlist1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ice 60."
+        ]
+      },
+      "command": "examine cold box",
+      "id": "fshboxx1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A nod over the net."
+        ]
+      },
+      "command": "thank ada",
+      "id": "fshthnk1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A nod over the net."
+        ]
+      },
+      "command": "thank ada",
+      "id": "fshthnk2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A nod over the net."
+        ]
+      },
+      "command": "thank bram",
+      "id": "fshthnk3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a perfect score of 15 points"
+        ]
+      },
+      "command": "score",
+      "id": "fshscor1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take oil cask",
+      "id": "fshcask1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not with the cask in your arms."
+        ]
+      },
+      "command": "take rope",
+      "id": "fshrope1",
+      "type": "turn"
     }
   ],
   "id": "fshmain1"

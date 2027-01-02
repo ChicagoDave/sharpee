@@ -395,7 +395,7 @@ create a hand lamp aka lamp, light
   phrase detail while the power cell is not in the hand lamp:
     The socket is empty. It wants a cell.
 
-  after the player switching_on
+  after the player switching on
     award lit-the-dark when the hand lamp is lit
 
 create the Fore Passage
@@ -591,7 +591,7 @@ create a beacon switch aka switch, beacon
 
   A plain switch under a wire guard. The tag on the guard says LICENCE LAPSED. A tag is only a tag.
 
-  on the player pushing, switching_on, pulling, turning
+  on the player pushing, switching on, pulling, turning
     award beacon-restored
     play sound beacon-call
     win beacon-lit
@@ -627,7 +627,7 @@ create some crew bunks aka bunks, curtains, curtain, tiers
 
   They went to bed on the ninth day, all at once. It would have been like falling asleep.
 
-  on the player opening, searching, looking_under
+  on the player opening, searching, looking under
     refuse leave-them-be
 
 create the Mate's Cabin
@@ -663,7 +663,7 @@ create a rank badge aka badge, rank, silver bar
     phrase badge-on
     phrase four-notices-badge when Unit Four is here
 
-  after the player taking_off
+  after the player taking off
     change Unit Four to waiting
     phrase badge-off when the player is not in the Beacon Mast
     lose put-off-the-ship when the player is in the Beacon Mast
@@ -1114,7 +1114,7 @@ create Kesh aka engineer
     change Kesh to doubting
     phrase kesh-reads-payroll
 
-  on the player asking_for the start key while Kesh is not resigned
+  on the player asking Kesh for the start key while Kesh is not resigned
     refuse kesh-will-not-steal
 
   after the player offering-a-share
@@ -1162,7 +1162,7 @@ create a vacuum suit aka suit
 
   Third-hand. The previous owners are represented by patches.
 
-  on the player taking_off
+  on the player taking off
     refuse suit-stays-on
 
 create a claim form aka form, claim

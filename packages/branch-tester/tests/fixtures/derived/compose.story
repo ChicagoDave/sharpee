@@ -35,16 +35,16 @@ create a lamp
 
   A lamp.
 
-  on the player switching_on while the bell is rung
+  on the player switching on while the bell is rung
     refuse lamp-bell-first
 
-  on the player switching_on while the bell is rung and the lamp is cold
+  on the player switching on while the bell is rung and the lamp is cold
     refuse lamp-contradiction
 
-  on the player switching_on while one chance in 2 or the bell is still
+  on the player switching on while one chance in 2 or the bell is still
     refuse lamp-flickers
 
-  on the player switching_on while not (one chance in 2 or the bell is still)
+  on the player switching on while not (one chance in 2 or the bell is still)
     change the lamp to warm
 
 create a bell

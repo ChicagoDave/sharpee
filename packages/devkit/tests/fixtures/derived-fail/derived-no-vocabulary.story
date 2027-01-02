@@ -21,7 +21,7 @@ create a mat
 
   A mat.
 
-  on the player entering_room
+  on the player entering room
     phrase mat-seen
 
 create Alex

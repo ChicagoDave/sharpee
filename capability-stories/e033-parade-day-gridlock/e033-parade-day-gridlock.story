@@ -204,7 +204,7 @@ create a crushed ice aka ice
   on the player taking
     refuse ask-odile-first
 
-  on the player asking_for
+  on the player asking Odile for the crushed ice
     set the cold box's ice to 60 when has-box
     phrase odile-ices when has-box
     phrase odile-no-box when not has-box

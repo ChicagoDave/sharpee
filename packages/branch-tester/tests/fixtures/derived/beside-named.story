@@ -44,7 +44,7 @@ create a stela
 
   A stela.
 
-  on the player giving to the warden while holding the stela
+  on the player giving the stela to the warden while holding the stela
     refuse warden-no
 
   on the player giving while holding the stela
@@ -55,10 +55,10 @@ create a seal
 
   A seal.
 
-  on the player giving to the warden while holding the seal
+  on the player giving the seal to the warden while holding the seal
     refuse warden-no
 
-  on the player giving to the clerk while holding the seal
+  on the player giving the seal to the clerk while holding the seal
     refuse clerk-no
 
   on the player giving while holding the seal
@@ -73,7 +73,7 @@ create a scroll
   on the player giving while the scroll is rolled
     refuse keep-scroll
 
-  on the player giving to the warden while the scroll is not rolled
+  on the player giving the scroll to the warden while the scroll is not rolled
     refuse warden-no
 
 define phrase warden-no

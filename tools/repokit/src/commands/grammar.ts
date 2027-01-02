@@ -297,10 +297,11 @@ export function extractGrammarBlocks(storySrc: string): Map<string, string> {
     acc = [];
   };
   for (const line of storySrc.split('\n')) {
-    const m = /^define action ([a-z][a-z0-9_]*)\s*$/.exec(line);
+    // An act of two words, `switching on`, has an underscore in its id alone.
+    const m = /^define action ([a-z][a-z0-9]*(?: [a-z][a-z0-9]*)*)\s*$/.exec(line);
     if (m) {
       flush();
-      id = `if.action.${m[1]}`;
+      id = `if.action.${m[1].replace(/ /g, '_')}`;
       acc = [line];
     } else if (id !== null) {
       if (/^\S/.test(line)) flush();

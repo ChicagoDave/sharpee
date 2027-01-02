@@ -608,7 +608,7 @@ create a water jar aka jar
   phrase detail while the water jar is full:
     It is full to the shoulder.
 
-  on the player giving to Khaemwaset while the water jar is not full
+  on the player giving the water jar to Khaemwaset while the water jar is not full
     refuse jar-is-dry
 
 create Khaemwaset aka master, scribe
@@ -689,7 +689,7 @@ create a firepot aka coal, cup, cord
   A lidded clay cup with a live coal in it, wrapped in wet cord so that I can
   carry it.
 
-  on the player giving to Khaemwaset
+  on the player giving the firepot to Khaemwaset
     refuse still-needed
 
 create Meryet aka painter
@@ -1035,11 +1035,11 @@ create a nicked chisel
   A scorpion is scratched on the handle. There is a nick in the cutting edge,
   no wider than a barley grain, that would leave a ridge in every stroke.
 
-  after the player showing to Huy
+  after the player showing the nicked chisel to Huy
     phrase huy-owns-up when Huy is denying
     change Huy to confessed when Huy is denying
 
-  on the player giving to Khaemwaset
+  on the player giving the nicked chisel to Khaemwaset
     refuse still-needed
 
 create a broad chisel
@@ -1089,7 +1089,7 @@ create a mallet
 
   Acacia wood, dark with one man's hand. It has been used for foundations.
 
-  on the player giving to Khaemwaset
+  on the player giving the mallet to Khaemwaset
     refuse still-needed
 
 create a basket
@@ -1098,7 +1098,7 @@ create a basket
 
   A palm basket for carrying sand, left upside down to keep the sand out of it.
 
-  on the player giving to Khaemwaset
+  on the player giving the basket to Khaemwaset
     refuse still-needed
 
 create an east bed aka east plug, east sand
@@ -1138,7 +1138,7 @@ create a potsherd aka shard, sherd, sign list, signs, wine jar
   on the player inserting, emptying
     refuse not-a-bowl
 
-  on the player giving to Khaemwaset
+  on the player giving the potsherd to Khaemwaset
     refuse still-needed
 
 ## The second task: the pattern that somebody threw away.
@@ -1240,7 +1240,7 @@ create a lamp
     change the lamp to unlit
     phrase lamp-dies
 
-  on the player giving to Khaemwaset
+  on the player giving the lamp to Khaemwaset
     refuse still-needed
 
 create a dirty wick
@@ -1259,7 +1259,7 @@ create a linen strip aka strip, linen
   phrase detail while the linen strip is salted:
     It is stiff and gritty with salt.
 
-  on the player giving to Khaemwaset
+  on the player giving the linen strip to Khaemwaset
     refuse still-needed
 
 create a lump of salt aka salt
@@ -1269,7 +1269,7 @@ create a lump of salt aka salt
   Grey salt from the desert lakes. The crew is paid some of it. The old women
   say that a salted wick burns without smoke.
 
-  on the player giving to Khaemwaset
+  on the player giving the lump of salt to Khaemwaset
     refuse still-needed
 
 define conversation the-balance-lesson for Khaemwaset, blocking

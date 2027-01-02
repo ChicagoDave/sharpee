@@ -1380,7 +1380,7 @@ export interface IRDeadlyRoom {
 export interface IROnClause {
   /**
    * The clause's compiler-assigned identity (ADR-388 D2): its owner key and
-   * its head — `<owner>.<kind>-<action>[-<sound>][-by-<actor>][-as-<role>][-to-<value>][-with-<counterpart>][#<n>]`,
+   * its head — `<owner>.<kind>-<action>[-<sound>][-by-<actor>][-to-<value>][-with-<counterpart>][#<n>]`,
    * e.g. `troll.on-attacking-by-player`, `trait.glowing.on-rubbing`,
    * `story.on-every-turn#2`. `#<n>` appears only when the root has several
    * clauses with the same head, numbering them in source order; a `while`
@@ -1406,20 +1406,19 @@ export interface IROnClause {
   /**
    * Who acts (ADR-327 D1): `{kind:'player'}` for the player ROLE — the loader
    * resolves it against the world's player character at fire time, never a compile-time
-   * entity — or `{kind:'entity'}` for a named character. Null for `self`
+   * entity — or `{kind:'entity'}` for a named character, or the slot `actor`
+   * for a head on `anyone` (ADR-423 change 7a). Null for `self`
    * (the owner acts) and `every-turn`.
    */
   actor: IRValue | null;
   /**
-   * How the clause binds: the owner is the action's object (`object`), the
-   * named role (`anything as the <role>`), every turn, or `self` — the
+   * How the clause binds: the owner is the action's object (`object`),
+   * every turn, or `self` — the
    * owner's own action (ADR-327 D1's own-block bare head; before ADR-327 only
    * the player's `going`, ADR-325 D3h), which fires on the action's
    * source-room slot with the owner as the actor.
    */
-  binding: 'object' | 'role' | 'every-turn' | 'self';
-  /** Role name for role-bound clauses (validated against the action's roles). */
-  role: string | null;
+  binding: 'object' | 'every-turn' | 'self';
   /**
    * The `to <value>` head tail (ADR-371 D4) — the hook fires only when the
    * consultation's seeded `value` is this word. Additive and optional.
@@ -1431,6 +1430,19 @@ export interface IROnClause {
    * Additive and optional.
    */
   counterpart?: string;
+  /**
+   * The head names another thing and says any will do: `pouring anything into
+   * the beacon` (ADR-423 change 5). Never beside `counterpart`.
+   */
+  anyCounterpart?: true;
+  /**
+   * For a story's own act with both things named: the grammar slot the owner
+   * fills and the one the other thing fills, for each pattern line that joins
+   * two things with the head's word.
+   */
+  seats?: Array<{ owner: string; other: string }>;
+  /** For a platform act with both things named: where the owner stands in the command. */
+  ownerPlace?: 'first' | 'second';
   /**
    * The sound a listener's `after hearing the <sound>` reacts to (ADR-374
    * D6) — the declared `define sound` name, which is the world sound's kind.
@@ -2293,7 +2305,7 @@ export type IRValue =
    *  counter names its owner: `the player's` is the role's holder at run time. Reads
    *  as the state word while running/stopped, `expired` after, nothing before start. */
   | { kind: 'timer'; name: string; owner: IRValue | null }
-  /** A grammar-slot / role context value inside an action or role clause (`the animal`, `the taker`). */
+  /** A grammar-slot / role context value inside an action's clause (`the animal`, `the actor`). */
   | { kind: 'slot'; name: string }
   /** The `each`-block binder `the match` (ratchet E3) — parallel to `it`. */
   | { kind: 'match' }

@@ -566,6 +566,73 @@ function rewriteInlineDefaultResponses(text) {
   return done;
 }
 
+// ---- acts and the things they name (changes 5 and 6)
+
+const UNDERSCORED = /\b(asking_for|looking_under|saying_(?:goodbye|no|sorry|yes)|setting_course|switching_on|switching_off|taking_off)\b/g;
+const JOINED = /^(.*?\b[a-z]+ing) ((?:to|for|from|at|in|into|onto|with) .+)$/;
+
+/**
+ * Write each clause's head as the player types the command: an act of two
+ * words with no underscore, and the block's owner named where the head named
+ * only the other thing. `it` is the owner in a trait.
+ *
+ * Left for a person: `anything as the <role>`, and a head on asking for
+ * something in a block whose owner is not a person.
+ * @param {string} text
+ * @returns {Rewritten}
+ */
+export function rewriteActs(text) {
+  const lines = text.split('\n');
+  const left = [];
+  let changed = 0;
+  let owner = null;
+  let isPerson = false;
+  const out = lines.map((line, at) => {
+    const create = line.match(/^[\s'"`]*create (?:(the|an?|some) )?(.+?)(?: aka .*)?\s*$/);
+    if (create && !/^\s{2,}/.test(line)) {
+      owner = `${create[1] ? 'the ' : ''}${create[2]}`;
+      const kind = (lines[at + 1] ?? '').trim();
+      isPerson = /^an? person\b/.test(kind);
+    } else if (/^[\s'"`]*define trait /.test(line)) {
+      owner = 'it';
+      isPerson = true;
+    } else if (/^\S/.test(line) && !/^(?:\$|[`'"])/.test(line)) owner = null;
+    let put = line;
+    if (/^\s*(?:define|extend|remove from) action \w+_|^\s*when [a-z]+ing_/.test(line)) put = line.replace(UNDERSCORED, (act) => act.replace(/_/g, ' '));
+    const head = line.match(/^(\s+(?:on|after) )((?!every turn|hearing\b).*?)((?: while .*| during .*|, (?:once|before |after ).*)?)$/);
+    if (head) {
+      let [, opens, words, tail] = head;
+      if (/anything as the /.test(words)) { left.push({ line: at + 1, text: line.trim() }); return line; }
+      const asked = words.match(/^(.*\b)asking_for(?: (.+))?$/);
+      if (asked) {
+        if (!owner || !isPerson) { left.push({ line: at + 1, text: line.trim() }); return line; }
+        words = `${asked[1]}asking ${owner} for ${asked[2] ?? 'anything'}`;
+      } else {
+        words = words.replace(UNDERSCORED, (act) => act.replace(/_/g, ' '));
+        const joined = words.match(JOINED);
+        if (joined && !/\bsetting$/.test(joined[1])) {
+          if (!owner) { left.push({ line: at + 1, text: line.trim() }); return line; }
+          // `giving for Corvin` got round a rule that took one word after `to` for a value.
+          words = `${joined[1]} ${owner} ${/\b(?:giving|showing)$/.test(joined[1]) ? joined[2].replace(/^for /, 'to ') : joined[2]}`;
+        }
+      }
+      put = `${opens}${words}${tail}`;
+    }
+    if (put !== line) changed++;
+    return put;
+  });
+  return { text: out.join('\n'), changed, left };
+}
+
+/** The same for a test's source, where an old form in a one-line string is left for a person. */
+function rewriteInlineActs(text) {
+  const done = rewriteActs(text);
+  done.text.split('\n').forEach((line, index) => {
+    if (/(?:on|after) [^'"`]*?\b(?:asking_for|looking_under|saying_\w+|setting_course|switching_o\w+|taking_off)\b/.test(line) || /\\n +(?:on|after) [^\\]*?(?<!setting)(?<=ing) (?:to|for|from|at|with) /.test(line)) done.left.push({ line: index + 1, text: line.trim().slice(0, 140) });
+  });
+  return done;
+}
+
 /** The same for a test's source, where a list written inside one-line strings is left for a person. */
 function rewriteInlineRequirements(text) {
   const done = rewriteRequirements(text);
@@ -595,6 +662,11 @@ export const REWRITES = {
     chord: rewriteRequirements,
     guide: (text) => rewriteFences(text, rewriteRequirements),
     inline: rewriteInlineRequirements,
+  },
+  acts: {
+    chord: rewriteActs,
+    guide: (text) => rewriteFences(text, rewriteActs),
+    inline: rewriteInlineActs,
   },
   'default-responses': {
     chord: rewriteDefaultResponses,

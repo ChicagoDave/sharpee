@@ -40,7 +40,12 @@ export function seedStoryState(story: BuildContext, world: WorldModel): void {
   // Declared scores set the ceiling (dedup-by-identity makes the sum
   // exact — ADR-129).
   if (story.ir.scores.length > 0) {
-    world.setMaxScore(story.ir.scores.reduce((sum, s) => sum + s.worth, 0));
+    // A trait's score is earned once by each thing that carries the trait.
+    const earners = (name: string) => {
+      const trait = name.match(/^trait\.(.+)\.[^.]+$/)?.[1];
+      return trait === undefined ? 1 : story.ir.entities.filter((entity) => entity.traits.some((one) => one.name === trait)).length;
+    };
+    world.setMaxScore(story.ir.scores.reduce((sum, s) => sum + s.worth * earners(s.name), 0));
   }
 
   // The rank ladder lowers onto ADR-260 D2's seam, beside the ceiling it

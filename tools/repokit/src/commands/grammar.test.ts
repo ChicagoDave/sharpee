@@ -163,6 +163,11 @@ describe('docs blocks derivation (ADR-272 D4/D5)', () => {
     expect(blocks.get('if.action.taking')).toBe('define action taking\n  grammar\n    take the item\n    get the item');
   });
 
+  it('joins an act of two words with an underscore in its id, and keeps its words in the block', () => {
+    const blocks = extractGrammarBlocks('define action switching on\n  grammar\n    switch on the device\n');
+    expect([...blocks.entries()]).toEqual([['if.action.switching_on', 'define action switching on\n  grammar\n    switch on the device']]);
+  });
+
   it('is loud in both directions, with the ruled grammarless exception allowed', () => {
     const blockIds = ['if.action.looking', 'if.action.taking'];
     const entryIds = ['if.action.looking', 'if.action.taking', 'if.action.deadly_room_death'];

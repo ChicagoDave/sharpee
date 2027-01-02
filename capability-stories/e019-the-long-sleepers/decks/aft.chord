@@ -29,10 +29,10 @@ create a garden breaker
 
   GARDEN LAMPS. ONE LOAD.
 
-  on the player switching_off while the gardener machine is not ready-for-night
+  on the player switching off while the gardener machine is not ready-for-night
     refuse lamps-are-guarded
 
-  after the player switching_off
+  after the player switching off
     phrase garden-freed
 
 create a heat breaker
@@ -41,10 +41,10 @@ create a heat breaker
 
   HEAT, LOWER DECKS (UNOCCUPIED). ONE LOAD. Somebody has crossed out the word UNOCCUPIED in pencil, and then rubbed the line away.
 
-  on the player switching_off while Osei is in the Empty Decks
+  on the player switching off while Osei is in the Empty Decks
     refuse somebody-lives-there
 
-  after the player switching_off
+  after the player switching off
     phrase heat-freed
 
 create a gallery breaker
@@ -53,7 +53,7 @@ create a gallery breaker
 
   GALLERY THREE. FORTY PODS. TWO LOADS.
 
-  on the player switching_off
+  on the player switching off
     refuse not-forty-for-one
 
 define sound lever-locks
@@ -130,16 +130,16 @@ create a sealed letter aka letter, envelope
   on the player opening, reading
     refuse not-yours-to-open
 
-  on the player giving to Wen while Wen is beside-lio
+  on the player giving the sealed letter to Wen while Wen is beside-lio
     refuse wen-wont-look
 
-  on the player giving to Wen while Wen is holding-on
+  on the player giving the sealed letter to Wen while Wen is holding-on
     refuse wen-wont-look
 
-  on the player giving to Wen while Wen is speaking-of-lio
+  on the player giving the sealed letter to Wen while Wen is speaking-of-lio
     refuse wen-wont-look
 
-  after the player giving to Wen
+  after the player giving the sealed letter to Wen
     change Wen to has-read
     phrase wen-reads
 
@@ -149,10 +149,10 @@ create a pear cutting aka cutting
 
   A twig in wax, labelled with a village and a year.
 
-  after the player giving to the gardener machine
+  after the player giving the pear cutting to the gardener machine
     phrase gardener-takes-cutting
 
-  after the player giving to Wen
+  after the player giving the pear cutting to Wen
     phrase wen-takes-cutting
 
 create the Helm

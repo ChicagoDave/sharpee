@@ -945,13 +945,20 @@ function commandPlan(
       if (command.actor !== 'player') {
         return { kind: 'skip', shape: 'command-npc-action', detail: `${command.actor.entity} acts, not the player` };
       }
+      if (branch.clause.kind === 'on' && branch.clause.anyCounterpart) {
+        return { kind: 'skip', shape: 'command-shape', detail: `\`${command.action}\` with \`anything\` names no other thing to type` };
+      }
       if (LIFECYCLE_ACTIONS.has(command.action) && command.object !== null && isPlace(ir, command.object)) {
         return { kind: 'skip', shape: 'command-lifecycle', detail: `\`${command.action}\` a room fires on movement, not on a typed verb` };
       }
       const objectName = command.object === null ? null : entityName(ir, command.object) ?? command.object;
       const storyAction = ir.actions.find((action) => action.name === command.action);
       if (storyAction) {
-        const pattern = storyAction.patterns[0];
+        // A head that names both things is played on the pattern line with both.
+        const counterpart = branch.clause.kind === 'on' ? branch.clause.counterpart : undefined;
+        const slotsOf = (line: (typeof storyAction.patterns)[number]) => line.parts.flatMap((part) => (part.kind === 'slot' ? [part.word] : []));
+        const both = command.role === null ? undefined : storyAction.patterns.find((line) => slotsOf(line).includes(command.role!) && slotsOf(line).length === 2);
+        const pattern = both ?? storyAction.patterns[0];
         if (!pattern) return { kind: 'no-vocabulary', detail: `story action \`${command.action}\` declares no grammar` };
         const words: string[] = [];
         let filled = false;
@@ -962,6 +969,8 @@ function commandPlan(
           else if (objectName !== null && !filled && (command.role === null || part.word === command.role)) {
             words.push(objectName);
             filled = true;
+          } else if (both && counterpart !== undefined) {
+            words.push(entityName(ir, counterpart) ?? counterpart);
           } else {
             return { kind: 'skip', shape: 'command-shape', detail: `slot \`${part.word}\` of \`${command.action}\` has no filler` };
           }
@@ -1039,7 +1048,8 @@ function commandPlan(
         }
         const slots = slotsOf(paired);
         const subjectAt =
-          subjectToken !== counterpartToken ? slots.indexOf(subjectToken)
+          branch.clause.kind === 'on' && branch.clause.ownerPlace !== undefined && subjectToken === counterpartToken ? (branch.clause.ownerPlace === 'first' ? 0 : 1)
+          : subjectToken !== counterpartToken ? slots.indexOf(subjectToken)
           : isFixed(ir, command.object) && !isFixed(ir, counterpart) ? 1
           : 0;
         let at = 0;

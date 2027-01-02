@@ -62,7 +62,7 @@ create the grocer
 
   A grocer.
 
-  on the player asking_for the ration bar
+  on the player asking the grocer for the ration bar
     move the ration bar to the player
     phrase grocer-hands-bar
 

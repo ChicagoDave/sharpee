@@ -183,7 +183,7 @@ describe('the faults of the old lists', () => {
 
   A coin.
 
-  on the player giving to the warden while holding the coin
+  on the player giving the coin to the warden while holding the coin
     refuse warden-waves
 
   on the player giving while holding the coin

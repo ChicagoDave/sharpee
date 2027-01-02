@@ -1052,7 +1052,7 @@ create a flask aka tea, thermos
 
   A tartan flask of sweet tea.
 
-  on the player asking_for
+  on the player asking Tamsin for the flask
     phrase tamsin-gives
     move the flask to the player
 

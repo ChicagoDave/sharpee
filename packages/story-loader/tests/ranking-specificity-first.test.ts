@@ -62,7 +62,7 @@ before the game starts
 `;
 
 const REMOVE_TAKE_OFF = `
-remove from action taking_off
+remove from action taking off
   take off the item
 `;
 

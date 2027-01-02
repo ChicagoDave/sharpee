@@ -516,7 +516,7 @@ create a print aka photograph
 
   The queen's stela, sharp from edge to edge. Every sign can be read: the sedge, the vulture, the swallow, and the queen's name hard up against the swallow's tail.
 
-  on the player giving to Professor Aldous Wick while holding the print
+  on the player giving the print to Professor Aldous Wick while holding the print
     refuse wick-put-it-down
 
   on the player giving while holding the print
@@ -990,7 +990,7 @@ create Professor Aldous Wick aka professor, wick, aldous
     change Professor Aldous Wick to courteous when Professor Aldous Wick is offended
     phrase wick-soothed
 
-  on the player saying_sorry
+  on the player saying sorry
     change Professor Aldous Wick to courteous when Professor Aldous Wick is offended
     phrase wick-soothed
 
@@ -1060,7 +1060,7 @@ create Reis Mahmoud aka reis, foreman
     phrase reis-tells
     move the magazine key to the player
 
-  on the player asking_for the magazine key
+  on the player asking Reis Mahmoud for the magazine key
     refuse reis-keeps-key
 
   on the player asking
@@ -1248,7 +1248,7 @@ create a purse
   on the player examining
     phrase purse-count with count = the draughtsman's piastres
 
-  on the player giving to Reis Mahmoud while holding the purse
+  on the player giving the purse to Reis Mahmoud while holding the purse
     refuse reis-no-money
 
   on the player giving while holding the purse

@@ -308,10 +308,10 @@ create a recall notice aka notice
   on the player reading, examining
     phrase notice-text
 
-  after the player showing for Corvin
+  after the player showing the recall notice to Corvin
     phrase corvin-notice
 
-  after the player giving for Corvin
+  after the player giving the recall notice to Corvin
     phrase corvin-notice
 
 define topics for Madam Threlkeld
@@ -1005,13 +1005,13 @@ create a waiting slip aka slip
   on the player reading, examining
     phrase slip-text
 
-  after the player showing for Corvin
+  after the player showing the waiting slip to Corvin
     phrase corvin-slip-first when the old chart is rolled
     phrase corvin-slip-last when the old chart is remembered
     change the waiting slip to shown
     award corvin-persuaded when persuaded
 
-  after the player giving for Corvin
+  after the player giving the waiting slip to Corvin
     phrase corvin-slip-first when the old chart is rolled
     phrase corvin-slip-last when the old chart is remembered
     change the waiting slip to shown
@@ -1156,7 +1156,7 @@ create Steady aka steady book, spell
   on the player reading, examining
     phrase steady-text
 
-  after the player giving for Madam Threlkeld
+  after the player giving Steady to Madam Threlkeld
     change Steady to home
     award steady-home
     phrase threlkeld-takes-steady
@@ -1170,10 +1170,10 @@ create a daybook aka diary, day book
   on the player reading, examining
     phrase daybook-text
 
-  on the player giving for Madam Threlkeld while the Steady is not home
+  on the player giving the daybook to Madam Threlkeld while the Steady is not home
     refuse nothing-due
 
-  after the player giving for Madam Threlkeld
+  after the player giving the daybook to Madam Threlkeld
     change the daybook to received
     award fine-in-kind
     win fine-paid
@@ -1239,13 +1239,13 @@ create an old chart aka chart, roll, harbour chart
   on the player reading, examining
     phrase chart-text
 
-  after the player showing for Corvin
+  after the player showing the old chart to Corvin
     phrase corvin-chart-first when the waiting slip is folded
     phrase corvin-chart-last when the waiting slip is shown
     change the old chart to remembered
     award corvin-persuaded when persuaded
 
-  after the player giving for Corvin
+  after the player giving the old chart to Corvin
     phrase corvin-chart-first when the waiting slip is folded
     phrase corvin-chart-last when the waiting slip is shown
     change the old chart to remembered

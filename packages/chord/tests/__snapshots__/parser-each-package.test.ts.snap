@@ -413,7 +413,6 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 21,
@@ -544,7 +543,6 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 19,
@@ -721,7 +719,6 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 25,
@@ -862,7 +859,6 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 46,
@@ -1590,7 +1586,6 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 42,

@@ -818,7 +818,7 @@ create Brite aka shopkeeper, sister
   after the player scolding
     change Brite to cool when Brite is warm
 
-  on the player saying_sorry
+  on the player saying sorry
     change Brite to warm when Brite is cool
     phrase brite-forgives
 
@@ -928,13 +928,13 @@ define conversation the-bad-night for Colm
     phrase colm-never-look
 
 define trait lined
-  on the player searching, looking_under, touching while the fiddle case is not open
+  on the player searching, looking under, touching while the fiddle case is not open
     refuse case-is-shut
 
-  on the player searching, looking_under, touching while the blue piece is found
+  on the player searching, looking under, touching while the blue piece is found
     refuse lining-empty
 
-  on the player searching, looking_under, touching while the blue piece is not found
+  on the player searching, looking under, touching while the blue piece is not found
     change the blue piece to found
     move the blue piece to the player
     award never-looked
@@ -974,7 +974,7 @@ create a bed aka blankets
 
   Not made.
 
-  on the player searching, looking_under
+  on the player searching, looking under
     phrase bed-searched
 
 create a small window aka window

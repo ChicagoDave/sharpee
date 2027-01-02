@@ -102,6 +102,7 @@ import {
 } from './ast.js';
 import { capabilityKeyOf, CHANGE_STATE_PAIRINGS, CLIENT_CAPABILITY_FLAGS, EVENT_VERBS, MESSAGE_OVERRIDE_ALIASES, PLATFORM_STATE_PAIRS, PRONOUN_CASES, PRONOUN_WORDS, SCOPE_REQUIREMENT_PREDICATES, STARTS_STATE_PAIRINGS, STATE_ADJECTIVES, TRAIT_ADJECTIVES } from './catalog.js';
 import { STDLIB_MANIFEST } from './stdlib-manifest.js';
+import { type HeadWord, JOINING_WORDS, actInWords } from './clause-head.js';
 import { expandReadings, lowerParts, renderPattern, samePatternShape, seatTable, type LowerableAction, type SeatProblem, type SeatTable } from './patterns.js';
 import type { PatternElement } from '@sharpee/if-domain';
 import { CHARACTER_MANIFEST } from './character-manifest.js';
@@ -265,6 +266,25 @@ const OPPOSITE_DIRECTION: Record<string, string> = {
   northwest: 'southeast', southeast: 'northwest',
   up: 'down', down: 'up',
 };
+/** Whether a platform act is done with a tool: its grammar has `with the tool` or `with the key`, and no other second thing. */
+function takesTool(action: string): boolean {
+  const { grammarShapes, grammarSeats } = STDLIB_MANIFEST.locales['en-US'];
+  const id = `if.action.${action}`;
+  return (
+    !Object.values(grammarSeats[id] ?? {}).includes('indirect') &&
+    (grammarShapes[id] ?? []).some((shape) => shape.some((part) => part.kind === 'slot' && (part.name === 'tool' || part.name === 'key')))
+  );
+}
+
+/** The words the platform's grammar has between the two things of an act. `putting … in …` is its act of inserting. */
+function platformJoiningWords(action: string): string[] {
+  const shapes = ['', ...(action === 'putting' ? ['inserting'] : [])].flatMap((other) => STDLIB_MANIFEST.locales['en-US'].grammarShapes[`if.action.${other || action}`] ?? []);
+  return shapes.flatMap((shape) => {
+    const slots = shape.flatMap((part, at) => (part.kind === 'slot' ? [at] : []));
+    return slots.length < 2 ? [] : shape.slice(slots[0] + 1, slots[1]).flatMap((part) => (part.kind === 'alt' ? part.words : part.kind === 'word' ? [part.word] : []));
+  });
+}
+
 /** The phrase key of text written under a heading of an action's `default responses`. An author cannot write a dot in a name, so it never meets one of theirs. */
 function defaultResponseKey(action: string, responseCase: DefaultResponseCase): string {
   return `action.${action}.${responseCase}`;
@@ -329,14 +349,6 @@ function isNegationOf(candidate: string, base: string): boolean {
   return candidate === `${base}-less` || candidate === `${base}less`;
 }
 
-
-/**
- * Curated role vocabulary for standard-semantics actions (design.md §2.2:
- * roles are declared by the action). Grows with the event-selector map.
- */
-const STANDARD_ACTION_ROLES: Record<string, string[]> = {
-  taking: ['taker', 'item'],
-};
 
 /**
  * Reference scope for statement/condition resolution. `owner` binds `it`
@@ -3590,6 +3602,15 @@ export class Analyzer {
     for (const [name, seat] of Object.entries(seatTable(lowerableOf(decl)).table)) {
       if (seat === 'direct') used.add(name);
     }
+    // A clause that names both things of the act asks for its second slot
+    // (ADR-423 change 5), whoever's block it stands in.
+    const blocks = this.ast.declarations.flatMap((one) => ('onClauses' in one ? [one.onClauses] : []));
+    if (blocks.some((clauses) => clauses.some((clause) => clause.action === decl.name && (clause.things?.length ?? 0) > 0))) {
+      for (const line of this.patternLinesOf(decl.name)) {
+        const join = this.joinOf(line);
+        if (join) used.add(join.first).add(join.second);
+      }
+    }
     const spokenKeys = new Set<string>();
     const visit = (node: unknown): void => {
       if (Array.isArray(node)) {
@@ -4507,7 +4528,12 @@ export class Analyzer {
     const declared = this.ast.header?.ranks ?? [];
     if (declared.length === 0) return [];
 
-    const maxScore = this.scoreDecls.reduce((sum, s) => sum + s.worth, 0);
+    // A trait's score is earned once by each thing that carries the trait.
+    const earners = (name: string) => {
+      const trait = name.match(/^trait\.(.+)\.[^.]+$/)?.[1];
+      return trait === undefined ? 1 : this.entities.filter((entity) => entity.decl.compositions.some((one) => one.words.join(' ') === trait)).length;
+    };
+    const maxScore = this.scoreDecls.reduce((sum, s) => sum + s.worth * earners(s.name), 0);
     const byThreshold = new Map<number, string>();
     const byId = new Map<string, string>();
     const ranks: IRRankDef[] = [];
@@ -5732,40 +5758,118 @@ export class Analyzer {
    *   every-turn head — and for an unresolvable actor, already reported.
    */
   /**
-   * ADR-372 D1: resolve a head's counterpart tail to the other noun's id.
-   * Reports a tail on a one-noun gerund, a name that is no thing, and a
-   * counterpart that is the clause's own owner.
+   * Which things a clause's head names (ADR-423 change 5): the block's owner
+   * in its place, and the other thing. In a trait, `it` is the owner.
    *
-   * @returns The counterpart's IR id, or undefined when reported.
+   * One thing that is not the owner is the other thing (`giving the coin`, in
+   * a person's block). `putting … in …` is the platform's act of inserting.
+   *
+   * @returns the clause, with its act settled, and the fields its IR gains
    */
-  private resolveHeadCounterpart(clause: OnClause, expr: ValueExpr, ownerKey: string, isCounterpartAction: boolean): string | undefined {
-    const text = valueExprText(expr);
-    if (!isCounterpartAction) {
-      this.diagnostics.error(
-        'analysis.head-counterpart-one-noun',
-        `\`${clause.action}\` acts on one thing, so this head cannot name \`${text}\` as a second. A head's other noun is read from its end: the last \`the\`, \`a\` or \`an\` opens it (with \`at\`, \`for\`, \`from\`, \`about\` or \`in\` before it). If \`${text}\` is part of a name, refer to that thing by an alias without the article.`,
-        expr.span,
-      );
-      return undefined;
+  private resolveHeadThings(written: OnClause, scope: Scope, ownerKey: string): { clause: OnClause; things: Pick<IROnClause, 'counterpart' | 'anyCounterpart' | 'seats' | 'ownerPlace'> } {
+    let clause = written;
+    let words: readonly HeadWord[] = written.things ?? [];
+    if (words.length > 0 && this.actionSlots.has(`${written.action}_${words[0].text}`)) {
+      // A story act of two words that another file of the story defines.
+      clause = { ...written, action: `${written.action}_${words[0].text}` };
+      words = words.slice(1);
     }
-    const sym = expr.kind === 'ref' ? this.findEntitySilent(expr.ref) : null;
-    if (!sym) {
-      this.diagnostics.error(
-        'analysis.head-counterpart-unknown',
-        `\`${text}\` is not a thing in this story — a head's other noun names a thing, as in \`${clause.clauseKind} the player ${clause.action} the brass key\`.`,
-        expr.span,
-      );
-      return undefined;
+    const none = { clause, things: {} };
+    if (words.length === 0) return none;
+
+    type Named = { what: 'owner' } | { what: 'anything' } | { what: 'other'; id: string };
+    const named = (part: readonly HeadWord[]): Named | null => {
+      if (part.length === 0) return null;
+      const texts = part.map((word) => word.text);
+      if (texts.length === 1 && texts[0] === 'anything') return { what: 'anything' };
+      if (texts.length === 1 && texts[0] === 'it') return scope.traitName === undefined ? null : { what: 'owner' };
+      const article = ['the', 'a', 'an', 'some'].includes(texts[0]) && texts.length > 1 ? texts[0] : null;
+      const symbol = this.findEntitySilent({ kind: 'name', article, words: article ? texts.slice(1) : texts, span: part[0].span });
+      if (!symbol) return null;
+      return symbol.id === ownerKey ? { what: 'owner' } : { what: 'other', id: symbol.id };
+    };
+    const span = mergeSpans(words[0].span, words[words.length - 1].span);
+    const text = words.map((word) => word.text).join(' ');
+    const spoken = actInWords(clause.action);
+    const slots = this.actionSlots.get(clause.action);
+    const takesTwo = slots ? this.patternLinesOf(clause.action).some((line) => this.joinOf(line) !== null) : STDLIB_MANIFEST.counterpartActions.has(`if.action.${clause.action}`) || takesTool(clause.action);
+    const refuse = (code: string, message: string) => {
+      this.diagnostics.error(code, message, span);
+      return none;
+    };
+    const oneNoun = () =>
+      refuse('analysis.head-counterpart-one-noun', `\`${spoken}\` acts on one thing, so this head cannot name \`${text}\` beside the one whose block it stands in.`);
+
+    if (clause.binding === 'self') {
+      return refuse('analysis.head-self-names-thing', `\`${clause.clauseKind} ${spoken}\` is about what this person does, whatever they do it to. Put a clause about \`${text}\` in that thing's block.`);
     }
-    if (sym.id === ownerKey) {
-      this.diagnostics.error(
-        'analysis.head-counterpart-is-owner',
-        `\`${text}\` is this block's own owner — the owner is already one noun of \`${clause.action}\`; the tail names the other.`,
-        expr.span,
-      );
-      return undefined;
+    const whole = named(words);
+    if (whole?.what === 'owner') return none;
+    if (whole?.what === 'anything') {
+      return refuse('analysis.head-anything-alone', `\`${spoken} anything\` does not say what it has to do with the one whose block it stands in. Name both, as the player types them, or leave \`anything\` out.`);
     }
-    return sym.id;
+    if (whole) return takesTwo ? { clause, things: { counterpart: whole.id } } : oneNoun();
+
+    if (JOINING_WORDS.has(words[0].text) && named(words.slice(1))) {
+      const owner = scope.owner ? entityDisplayName(scope.owner) : 'it';
+      const who = clause.actor ? `${valueExprText(clause.actor)} ` : '';
+      this.diagnostics.error('analysis.removed-joining-head', removedFormMessage('analysis.removed-joining-head', `${spoken} ${text}`, `${clause.clauseKind} ${who}${spoken.replace(/ for$/, '')} ${owner} ${text}`), span);
+      return none;
+    }
+    const literals = new Set([...this.joiningWordsOf(clause.action), ...(slots ? [] : platformJoiningWords(clause.action))]);
+    for (let at = 1; at < words.length - 1; at++) {
+      if (!literals.has(words[at].text)) continue;
+      let after = at + 1;
+      while (after < words.length - 1 && literals.has(words[after].text)) after++;
+      const first = named(words.slice(0, at));
+      const second = named(words.slice(after));
+      if (!first || !second) continue;
+      const other = first.what === 'owner' ? second : first;
+      if ((first.what === 'owner') === (second.what === 'owner')) {
+        return refuse('analysis.head-without-owner', `One of the two things in \`${spoken} ${text}\` is the one whose block this is. Name it, or move the clause to a block of one of them.`);
+      }
+      if (!takesTwo) return oneNoun();
+      if (clause.action === 'putting' && ['in', 'into', 'inside'].includes(words[at].text)) clause = { ...clause, action: 'inserting' };
+      const ownerFirst = first.what === 'owner';
+      return {
+        clause,
+        things: { ...(other.what === 'other' ? { counterpart: other.id } : { anyCounterpart: true as const }), ...(slots ? { seats: this.seatsOf(clause.action, words[at].text, ownerFirst) } : { ownerPlace: ownerFirst ? 'first' as const : 'second' as const }) },
+      };
+    }
+    if (!takesTwo) {
+      return refuse('analysis.head-counterpart-unknown', `\`${text}\` is not a thing in this story. A head names what the player names, as in \`${clause.clauseKind} the player taking the brass key\`.`);
+    }
+    return refuse(
+      'analysis.head-counterpart-unknown',
+      `\`${text}\` does not name two things of this story joined by a word \`${spoken}\` takes (${[...literals].join(', ') || 'none'}). Write the command as the player types it: \`${clause.clauseKind} the player giving the coin to Hale\`.`,
+    );
+  }
+
+  /** The pattern lines of a story's action, its extensions' included. */
+  private patternLinesOf(action: string): ActionPattern[] {
+    return this.ast.declarations.flatMap((decl) => ((decl.kind === 'define-action' || decl.kind === 'extend-action') && decl.name === action ? decl.patterns : []));
+  }
+
+  /** What stands between the first two slots of a pattern line, with the slots. */
+  private joinOf(pattern: ActionPattern): { first: string; second: string; words: string[] } | null {
+    const at = pattern.parts.flatMap((part, index) => (part.kind === 'slot' ? [index] : []));
+    if (at.length < 2) return null;
+    const slotAt = (index: number) => (pattern.parts[index] as { word: string }).word;
+    const words = pattern.parts.slice(at[0] + 1, at[1]).flatMap((part) => (part.kind === 'alt' ? part.words : [part.word]));
+    return { first: slotAt(at[0]), second: slotAt(at[1]), words };
+  }
+
+  /** The words a story's action has between its two things. */
+  private joiningWordsOf(action: string): Set<string> {
+    return new Set(this.patternLinesOf(action).flatMap((pattern) => this.joinOf(pattern)?.words ?? []).filter((word) => JOINING_WORDS.has(word)));
+  }
+
+  /** The slots the owner and the other thing fill, in each pattern line that joins two things with this word. */
+  private seatsOf(action: string, joiningWord: string, ownerFirst: boolean): Array<{ owner: string; other: string }> {
+    return this.patternLinesOf(action)
+      .flatMap((pattern) => this.joinOf(pattern) ?? [])
+      .filter((join) => join.words.includes(joiningWord))
+      .map((join) => (ownerFirst ? { owner: join.first, other: join.second } : { owner: join.second, other: join.first }));
   }
 
   /**
@@ -5869,18 +5973,6 @@ export class Analyzer {
     this.requirePhrase(heard.key, heard.span);
   }
 
-  private checkBareCounterpartName(clause: OnClause): boolean {
-    if (clause.actor === null || clause.actor.kind !== 'ref' || clause.counterpart) return false;
-    const actorWords = clause.actor.ref.words;
-    const before = actorWords[actorWords.length - 1]?.toLowerCase();
-    if (!before || actorWords.length < 2 || !STDLIB_MANIFEST.counterpartActions.has(`if.action.${before}`)) return false;
-    this.diagnostics.error(
-      'analysis.head-counterpart-bare-name',
-      `\`${clause.action}\` follows \`${before}\` with no article or preposition, so it reads as the action word. Name the other noun with \`the\`, or with \`at\`, \`for\` or \`from\`: \`${clause.clauseKind} ${valueExprText(clause.actor)} at ${clause.action}\`.`,
-      clause.actionSpan,
-    );
-    return true;
-  }
 
   private resolveHeadActor(clause: OnClause, scope: Scope): IRValue | null {
     if (clause.binding === 'every-turn') return null;
@@ -5888,15 +5980,16 @@ export class Analyzer {
     // or a device; resolveHeardSound owns this head's rules.
     if (clause.action === 'hearing') return null;
     const owner = scope.owner;
-    const explicit = `${clause.clauseKind} the player ${clause.action}`;
+    const explicit = `${clause.clauseKind} the player ${actInWords(clause.action)}`;
 
     if (clause.actor === null) {
       // Bare head — or the parser's marker for an already-reported `… it`.
       if (clause.binding !== 'self') return null;
-      if (!owner || !isActorSymbol(owner)) {
+      // In a trait it is the act of whoever carries it (ADR-423 change 10).
+      if (scope.traitName === undefined && (!owner || !isActorSymbol(owner))) {
         this.diagnostics.error(
           'analysis.head-bare-outside-actor',
-          `\`${clause.clauseKind} ${clause.action}\` names no actor — a bare head is the block owner's own action and belongs only in the player's or a character's block. Name who acts: \`${explicit}\` (or the actor's name).`,
+          `\`${clause.clauseKind} ${actInWords(clause.action)}\` names nobody, so it is the act of the one whose block it stands in. It belongs in a person's block or in a trait a person carries. Name who acts: \`${explicit}\`, or \`${clause.clauseKind} anyone ${actInWords(clause.action)}\`.`,
           clause.span,
         );
       }
@@ -5904,7 +5997,7 @@ export class Analyzer {
     }
 
     const actorText = valueExprText(clause.actor);
-    const head = `${clause.clauseKind} ${actorText} ${clause.action}`;
+    const head = `${clause.clauseKind} ${actorText} ${actInWords(clause.action)}`;
     const ref = clause.actor.kind === 'ref' ? clause.actor.ref : null;
     const words = ref ? ref.words.map((w) => w.toLowerCase()) : [];
     if (ref && words.length === 1 && PLAYER_WORDS.has(words[0])) {
@@ -5918,6 +6011,7 @@ export class Analyzer {
       }
       return { kind: 'player' };
     }
+    if (ref && words.length === 1 && words[0] === 'anyone') return { kind: 'slot', name: 'actor' };
     const sym = ref && !(words.length === 1 && words[0] === 'it') ? this.findEntitySilent(ref) : null;
     if (sym && !isActorSymbol(sym)) {
       this.diagnostics.error(
@@ -5952,7 +6046,8 @@ export class Analyzer {
    *
    * @param ownerKey the compile-time owner — an entity IR id, `trait.<name>`, or `story`
    */
-  private buildOnClause(clause: OnClause, scope: Scope, ownerKey: string): IROnClause {
+  private buildOnClause(written: OnClause, scope: Scope, ownerKey: string): IROnClause {
+    const { clause, things } = this.resolveHeadThings(written, scope, ownerKey);
     // §5.4 compiler rule, both halves: clauses on dispatch verbs (`define
     // action` names) compile to CapabilityBehaviors; clauses on standard-
     // semantics actions compile to ActionInterceptors (the Phase A path).
@@ -5971,22 +6066,12 @@ export class Analyzer {
     }
 
     // Clauses bound to a dispatch verb may reference its grammar slots
-    // (`the animal`); role clauses additionally bind the role word itself.
+    // (`the animal`).
     const extraSlots = new Set<string>(scope.slots ?? []);
     for (const slot of this.actionSlots.get(clause.action) ?? []) extraSlots.add(slot);
-    if (clause.binding === 'role' && clause.role) {
-      const roles = this.rolesFor(clause.action);
-      if (!roles.has(clause.role)) {
-        this.diagnostics.error(
-          'analysis.unknown-role',
-          `\`${clause.role}\` is not a role of \`${clause.action}\` — roles: ${[...roles].join(', ') || '(none)'}${this.suggestText(clause.role, [...roles])}.`,
-          clause.actionSpan,
-        );
-      }
-      extraSlots.add(clause.role);
-    }
-    const actor = this.checkBareCounterpartName(clause) ? null : this.resolveHeadActor(clause, scope);
-    const acting: IRValue | null = clause.binding === 'self' && scope.owner ? { kind: 'entity', id: scope.owner.id } : actor;
+    const actor = this.resolveHeadActor(clause, scope);
+    const ownAct: IRValue = scope.owner ? { kind: 'entity', id: scope.owner.id } : { kind: 'it' };
+    const acting: IRValue | null = clause.binding === 'self' && (scope.owner || scope.traitName !== undefined) ? ownAct : actor;
     const clauseScope: Scope = {
       ...scope,
       slots: extraSlots.size ? extraSlots : scope.slots,
@@ -6002,14 +6087,7 @@ export class Analyzer {
     const isHearing = clause.action === 'hearing' && clause.binding !== 'every-turn';
     if (isHearing && clause.heardLine) this.checkHeardLine(clause, clause.heardLine, scope);
     const sound = isHearing && !clause.heardLine ? this.resolveHeardSound(clause) : undefined;
-    const isCounterpartAction = STDLIB_MANIFEST.counterpartActions.has(`if.action.${clause.action}`);
-    let valueTail = clause.valueTail ?? undefined;
-    let counterpartExpr = isHearing ? null : clause.counterpart ?? null;
-    if (valueTail && isCounterpartAction && !counterpartExpr) {
-      counterpartExpr = { kind: 'ref', ref: { kind: 'name', article: null, words: [valueTail], span: clause.actionSpan }, span: clause.actionSpan };
-      valueTail = undefined;
-    }
-    const counterpartId = counterpartExpr ? this.resolveHeadCounterpart(clause, counterpartExpr, ownerKey, isCounterpartAction) : undefined;
+    const valueTail = clause.valueTail ?? undefined;
 
     // ADR-371 D4: the `to <value>` tail belongs to a `setting` head on a
     // thing's own block, and names one of that thing's states.
@@ -6043,9 +6121,8 @@ export class Analyzer {
       actionSpan: clause.actionSpan,
       actor,
       binding: clause.binding,
-      role: clause.role,
       ...(valueTail ? { valueTail } : {}),
-      ...(counterpartId ? { counterpart: counterpartId } : {}),
+      ...things,
       ...(sound ? { sound } : {}),
       // Kept on a refused head too, so no later check takes it for a sound's.
       ...(clause.heardLine ? { line: clause.heardLine.key } : {}),
@@ -6058,13 +6135,6 @@ export class Analyzer {
       body,
       span: clause.span,
     };
-  }
-
-  /** Roles a clause may bind on an action: declared slots + the actor role. */
-  private rolesFor(action: string): Set<string> {
-    const declared = this.actionSlots.get(action);
-    if (declared) return new Set([...declared, 'actor']);
-    return new Set(STANDARD_ACTION_ROLES[action] ?? []);
   }
 
   /**
@@ -6832,8 +6902,18 @@ export class Analyzer {
         if (stmt.expression.length === 1 && !stmt.expression[0].includes("'")) {
           const name = stmt.expression[0];
           const qualified = scope.scoreOwner ? `${scope.scoreOwner}.${name}` : null;
+          // ADR-423 change 35: then the one other owner that has it.
+          const elsewhere = [...this.scoreNames.keys()].filter((known) => known.endsWith(`.${name}`) && !known.startsWith('trait.'));
           if (qualified && this.scoreNames.has(qualified)) {
             expression = [qualified];
+          } else if (!this.scoreNames.has(name) && elsewhere.length === 1) {
+            expression = [elsewhere[0]];
+          } else if (!this.scoreNames.has(name) && elsewhere.length > 1) {
+            this.diagnostics.error(
+              'analysis.score-has-two-owners',
+              `\`${name}\` is a score of ${elsewhere.length} owners: ${elsewhere.map((known) => `\`${known.slice(0, -name.length - 1)}\``).join(', ')}. Give each its own name, or award it in its owner's block.`,
+              stmt.span,
+            );
           } else if (!this.scoreNames.has(name) && this.scoreNames.size > 0) {
             this.diagnostics.error(
               'analysis.unknown-score',
@@ -7967,6 +8047,16 @@ export class Analyzer {
     // lookup; the name itself is reserved at declaration (E3/P3).
     if (words.length === 1 && words[0] === 'match') return this.resolveMatch(ref.span, scope);
     if (words.length === 1 && PLAYER_WORDS.has(words[0])) return { kind: 'player' };
+    // ADR-423 change 7a: whoever acts, where the head says `anyone`.
+    if (words.join(' ') === 'one who acts') {
+      if (scope.actor?.kind === 'slot') return scope.actor;
+      this.diagnostics.error(
+        'analysis.one-who-acts',
+        '`the one who acts` is a name only in a clause about `anyone`. This one says who acts, so use that name.',
+        ref.span,
+      );
+      return { kind: 'unresolved' };
+    }
     // Boolean words are symbols, not entity lookups (`set fed to true`).
     if (words.length === 1 && (words[0] === 'true' || words[0] === 'false')) {
       return { kind: 'symbol', name: words[0] };

@@ -51,7 +51,6 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "capability",
           "span": {
             "column": 3,
@@ -135,7 +134,6 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "capability",
           "span": {
             "column": 3,
@@ -656,7 +654,6 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -1342,7 +1339,6 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -1394,7 +1390,6 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -1473,7 +1468,6 @@ exports[`each-compile.story — E1/E2/E3 IR (each package P3) > matches the gold
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,

@@ -1711,14 +1711,13 @@ export interface PhraseOverride {
  * `define trait`. Header forms (ADR-327 D1 heads; ownership package D3/D5):
  *   `on <actor> <action> [, before <trait> | , after <trait>] [, once]`
  *   `after <actor> <action> [while <condition>] [, once]`   → reaction (D3)
- *   `on <actor> <action> anything as the <role>`            → binding 'role'
  *   `on every turn [while <condition>] [, once]`            → binding 'every-turn'
  *   `on <action> [while <condition>]` / `after <action> …`  → binding 'self'
- *     (own-block bare head: the block owner's own action; legal only in the
- *     player's or a character's block — the analyzer's gate)
- * The actor is `the player` (the role, resolved at fire time) or a
- * character's name; the block owner is the action's object (`object`) or,
- * with a role tail, the named role. `on` intercepts (may refuse; phrase
+ *     (the act of the one whose block it is; legal in a person's block and in
+ *     a trait a person carries — the analyzer's gate)
+ * The actor is `the player` (the role, resolved at fire time), `anyone`, or a
+ * character's name; the block owner is one of the things the command names.
+ * `on` intercepts (may refuse; phrase
  * output is primary); `after` reacts (refuse is a parse error; phrase
  * output appends).
  */
@@ -1738,30 +1737,32 @@ export interface OnClause {
    * Who acts (ADR-327 D1): the words before the gerund — `the player` or a
    * character's name — as a value expression the analyzer resolves. Null for
    * a bare head (`self`) and for `every turn`.
-   * Invariant: non-null iff `binding` is 'object' or 'role' — except after
+   * Invariant: non-null iff `binding` is 'object' — except after
    * `parse.removed-head-it`, where the parser leaves it null with binding
    * 'object' so the analyzer knows the head was already reported.
    */
   actor: ValueExpr | null;
   /**
-   * How the clause binds: the owner is the action's object (`object`), the
-   * named role (`role`), every turn, or the owner's own action (`self`).
+   * How the clause binds: the owner is the action's object (`object`),
+   * every turn, or the owner's own action (`self`).
    */
-  binding: 'object' | 'role' | 'every-turn' | 'self';
-  /** Role name for `anything as the <role>` clauses. */
-  role: string | null;
+  binding: 'object' | 'every-turn' | 'self';
   /**
    * The `to <value>` head tail (ADR-371 D4): the clause fires only when the
    * value set is this word. Legal only on a `setting` head (analyzer gate).
    */
   valueTail?: string | null;
   /**
-   * The counterpart tail (ADR-372 D1): the noun on the other side of a
-   * two-noun action (`throwing at the gong`, `giving the sherry bottle`).
-   * The clause fires only when the command's other noun is this one. Legal
-   * only on a single two-noun gerund (analyzer gate).
+   * The declared sound of a head on `hearing` (ADR-374 D6), read from the
+   * head's end. Every other head names its things in `things`.
    */
   counterpart?: ValueExpr | null;
+  /**
+   * The words after the act that name things, as written: `the waiting slip
+   * to Corvin` (ADR-423 change 5). The analyzer says which things they are.
+   * A list of acts shares them. Present only when written.
+   */
+  things?: Array<{ text: string; span: Span }>;
   /**
    * The spoken line of `after hearing <phrase-key>` (ADR-400 D12): the key as
    * written, told from a sound by having no article. `action` is `hearing`.

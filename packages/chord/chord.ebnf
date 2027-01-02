@@ -700,100 +700,53 @@ on-clause    = ( "on" | "after" ) clause-form
                                            on-clause, and a bare head naming
                                            one is analysis.story-action-bare-
                                            head *)
-clause-form  = head [ counterpart ]                  (* ADR-372 D1: the other
-                                                        noun of a two-noun action
-                                                        — the clause fires only
-                                                        when the command's other
-                                                        noun is this thing *)
-               [ "to" WORD                            (* ADR-371 D4: the value
-                                                        tail — a `setting` head
-                                                        fires only for this
-                                                        state word (analysis.
-                                                        head-value-tail elsewhere);
-                                                        on a two-noun gerund the
-                                                        one word is a counterpart
-                                                        (`giving to Tobias`) *)
-               | "to" name ]                          (* ADR-372 D1: several words
-                                                        or an article after `to`
-                                                        are a counterpart (`giving
-                                                        to Mrs Kettle`) *)
-               [ "anything" "as" "the" WORD ]          (* role tail: the owner is
-                                                        the named role *)
+clause-form  = [ actor ] acts [ "to" WORD ]          (* ADR-371 D4: the value tail,
+                                                        for `setting` alone
+                                                        (`setting to noon`) *)
+             | [ actor ] acts clause-thing
+               [ WORD { WORD } clause-thing ]        (* ADR-423 changes 5 and 6: the
+                                                        command as the player types
+                                                        it, the block's owner in its
+                                                        place (`it` in a trait). One
+                                                        thing that is not the owner
+                                                        is the other thing. The words
+                                                        between two things are joining
+                                                        words; for a story's act, those
+                                                        of its grammar. Neither thing
+                                                        the owner is analysis.head-
+                                                        without-owner; an act on one
+                                                        thing with two is analysis.
+                                                        head-counterpart-one-noun; only
+                                                        the second thing is analysis.
+                                                        removed-joining-head. *)
+             | "hearing" ARTICLE WORD                (* ADR-374 D6: a declared sound *)
+             | "hearing" phrase-key                  (* ADR-400 D12: a spoken line *)
              | "every" "turn" ;                      (* `on` only *)
-head         = actor gerund { "," gerund }           (* explicit actor — ADR-327 D1:
-                                                        the owner is the action's
-                                                        object *)
-             | gerund { "," gerund }                 (* bare — the owner's own
-                                                        action; legal only in the
-                                                        player's or a person's
-                                                        block (analysis.head-bare-
-                                                        outside-actor) *)
-             | "hearing" ARTICLE WORD                (* ADR-374 D6: a listener's
-                                                        reaction, `after` only — the
-                                                        hearer is the block's owner
-                                                        (a person or a thing), the
-                                                        WORD a declared sound. The
-                                                        one tailed event verb: no
-                                                        actor stands before its tail.
-                                                        analysis.hearing-not-listener,
-                                                        -unknown-sound, -after-only,
-                                                        -actor, -needs-article *)
-             | "hearing" phrase-key ;                (* ADR-400 D12: a person's
-                                                        reaction to a line said in
-                                                        a conversation, `after`
-                                                        only. No article: the word
-                                                        is a phrase's key, and the
-                                                        owner needs no `listener`.
-                                                        analysis.missing-phrase,
-                                                        analysis.hearing-line-
-                                                        not-person, -after-only,
-                                                        -actor *)
-                                                     (* ADR-368 D1: a head may list
-                                                        gerunds; it means one clause
-                                                        per gerund, same actor, tail,
-                                                        modifiers and body. The list
-                                                        ends at a modifier comma,
-                                                        `anything`, `while`, `during`
-                                                        or EOL. A repeat is parse.head-
-                                                        gerund-repeated; a comma item
-                                                        that is not one word is
-                                                        parse.head-gerund (`and`/`or`
-                                                        are not separators). `on every
-                                                        turn` takes no list. *)
-actor        = "the" "player"                        (* the ROLE — resolved at fire
-                                                        time, never a compile-time
-                                                        entity *)
-             | name ;                                (* a character: `Jack`, `the
-                                                        wandering mercenaries`; a
-                                                        room/thing or the block's
-                                                        own owner is an analyzer
-                                                        error (analysis.head-actor /
-                                                        analysis.head-actor-is-owner) *)
-gerund       = WORD ;                                (* the LAST head word — split
-                                                        syntactically, never guessed
-                                                        (D3); `<gerund> it` is the
-                                                        removed pre-ADR-327 spelling,
+actor        = "the" "player"                        (* the role, whoever holds it *)
+             | "anyone"                              (* ADR-423 change 7a: whoever acts.
+                                                        `the one who acts` names them in
+                                                        the clause's `while` and body, and
+                                                        nowhere else (analysis.one-who-
+                                                        acts) *)
+             | name ;                                (* a person (analysis.head-actor).
+                                                        With no actor the act is that of
+                                                        the one whose block it is: a
+                                                        person's, or a trait's a person
+                                                        carries (analysis.head-bare-
+                                                        outside-actor); it names no thing
+                                                        (analysis.head-self-names-thing) *)
+acts         = gerund { "," gerund } [ [ "," ] "or" gerund ] ;
+                                                     (* one clause for each act, all with
+                                                        one body; the things stand after
+                                                        the last (parse.head-gerund) *)
+gerund       = WORD { WORD } ;                       (* the longest name of an act that the
+                                                        platform or the story has: `looking
+                                                        under`, `asking … for …`. An
+                                                        underscore is parse.removed-act-
+                                                        underscore; `<gerund> it` is
                                                         parse.removed-head-it *)
-counterpart  = [ "at" | "for" | "from" | "about" | "in" ] ARTICLE name
-             | ( "at" | "for" | "from" ) name ;      (* ADR-372 D1: read from the
-                                                        END of the head — the tail
-                                                        opens at the last article,
-                                                        one preposition before it
-                                                        included; with none, at the
-                                                        last bare `at`/`for`/`from`.
-                                                        Taken only when an actor and
-                                                        a gerund stand before it.
-                                                        One gerund only (parse.head-
-                                                        counterpart-list); the
-                                                        gerund's action consults two
-                                                        nouns (analysis.head-
-                                                        counterpart-one-noun); the
-                                                        name is a thing (…-unknown)
-                                                        and not the owner (…-is-
-                                                        owner). A bare proper name
-                                                        after the gerund is
-                                                        analysis.head-counterpart-
-                                                        bare-name. *)
+clause-thing = "anything" | name ;                   (* `anything`: some other thing has to
+                                                        be named *)
 clause-modifier = "once"                          (* D5: one lifetime firing *)
              | ( "before" | "after" ) WORD ;      (* trait ordering *)
 
@@ -1855,7 +1808,7 @@ trait-field    = field-words ":" [ "optional" ]
                  (* the `flag` field type is a parse error pointing at
                     trait `states` *)
 
-define-action  = "define" "action" WORD [ "while" condition ] NL action-line* ;
+define-action  = "define" "action" WORD { WORD } [ "while" condition ] NL action-line* ;
                                                            (* dedent-terminated. ADR-378
                                                               D5 (ADR-370 D7, GH #317):
                                                               `while` gates every rule
@@ -1953,7 +1906,7 @@ pattern-line   = pattern [ "→" token { token } ] NL
 
 (* ---- ADR-270 author alteration model (2026-07-26) ---------------------- *)
 
-extend-action  = "extend" "action" WORD NL action-line* ;  (* dedent-terminated. Grammar
+extend-action  = "extend" "action" WORD { WORD } NL action-line* ;  (* dedent-terminated. Grammar
                                                               surfaces only: behavior lines
                                                               (on-clause, score-line, default-
                                                               responses, topic-row, phrases,
@@ -1965,7 +1918,7 @@ extend-action  = "extend" "action" WORD NL action-line* ;  (* dedent-terminated.
                                                               id set — unknown name is a
                                                               load error with a suggestion *)
 remove-from-action
-               = "remove" "from" "action" WORD NL
+               = "remove" "from" "action" WORD { WORD } NL
                  >>> { pattern NL } ;                       (* shapes only — a "means" line or
                                                               "→" cardinality here is
                                                               analysis.removal-shape; an

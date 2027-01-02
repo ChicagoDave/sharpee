@@ -250,7 +250,7 @@ create a tea glass aka glass, tea
   on the player drinking
     lose tea-drunk
 
-  after the player showing to Herr Amsler
+  after the player showing the tea glass to Herr Amsler
     phrase amsler-cold-tea when not the tea glass is suspect
     phrase amsler-gives-key when the tea glass is suspect
     move the pass key to the player when the tea glass is suspect
@@ -525,7 +525,7 @@ create an agreement aka contract, paper
 
   One page, typed, dated 9 March 1952. Casimir Roth is to lose the last game of the match, for four thousand francs. It is signed by both parties. The other party is Ilse Brandt.
 
-  after the player showing to Ilse Brandt
+  after the player showing the agreement to Ilse Brandt
     raise Ilse Brandt's pressure by 1
     phrase ilse-sees-agreement
 
@@ -648,12 +648,12 @@ create a vial aka bottle, blue bottle
 
   Blue glass with a chemist's label: tincture of monkshood, external use only. It was full once, and it is now a little more than half full. There was enough for two.
 
-  after the player showing to Teodor Vas
+  after the player showing the vial to Teodor Vas
     change Teodor Vas to warned when Teodor Vas is free
     phrase teodor-believes when Teodor Vas is warned
     phrase teodor-will-not-speak when Teodor Vas is thinking
 
-  after the player showing to Ilse Brandt
+  after the player showing the vial to Ilse Brandt
     raise Ilse Brandt's pressure by 1
     phrase ilse-sees-vial
 

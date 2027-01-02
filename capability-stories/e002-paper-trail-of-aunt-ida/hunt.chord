@@ -337,25 +337,25 @@ create a wick trimmer aka trimmer, scissors, brass scissors
   Brass scissors with a little box on one blade, to catch the burnt wick. The
   finger-holes are worn thin.
 
-  on the player showing to Great-Uncle Silas while Great-Uncle Silas is napping
+  on the player showing the wick trimmer to Great-Uncle Silas while Great-Uncle Silas is napping
     refuse silas-snores
 
-  on the player showing to Great-Uncle Silas while the yellow card is not puzzling
+  on the player showing the wick trimmer to Great-Uncle Silas while the yellow card is not puzzling
     refuse silas-already-told
 
-  on the player showing to Great-Uncle Silas while the yellow card is puzzling
+  on the player showing the wick trimmer to Great-Uncle Silas while the yellow card is puzzling
     change the yellow card to understood
     award light-kept
     move the green card to the player
     phrase silas-remembers
 
-  on the player giving to Great-Uncle Silas while Great-Uncle Silas is napping
+  on the player giving the wick trimmer to Great-Uncle Silas while Great-Uncle Silas is napping
     refuse silas-snores
 
-  on the player giving to Great-Uncle Silas while the yellow card is not puzzling
+  on the player giving the wick trimmer to Great-Uncle Silas while the yellow card is not puzzling
     refuse silas-already-told
 
-  on the player giving to Great-Uncle Silas while the yellow card is puzzling
+  on the player giving the wick trimmer to Great-Uncle Silas while the yellow card is puzzling
     change the yellow card to understood
     award light-kept
     move the green card to the player

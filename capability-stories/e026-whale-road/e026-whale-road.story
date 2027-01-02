@@ -1215,7 +1215,7 @@ create Ragnfrid aka chieftain, steerswoman
     move to the Warm Hearth
     act ragnfrid-warms-hand
 
-  on the player saying_sorry
+  on the player saying sorry
     phrase ragnfrid-pardons when Ragnfrid is hard
     phrase ragnfrid-nothing-to-pardon when Ragnfrid is open
     change Ragnfrid to open

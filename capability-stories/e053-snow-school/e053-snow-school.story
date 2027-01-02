@@ -627,10 +627,10 @@ create a small coat aka coat
   a thing, singular, wearable
   in the Cloakroom
 
-  on the player giving to Katie
+  on the player giving the small coat to Katie
     refuse katie-arms-tight
 
-  after the player giving to Esther while not Katie wears the small coat
+  after the player giving the small coat to Esther while not Katie wears the small coat
     make Katie wear the small coat
     change Katie to warm
     phrase esther-dresses-katie
@@ -649,7 +649,7 @@ create a wash line aka clothesline, rope, line
   on the player tying while the player is not in the Broken Rail
     refuse nothing-to-cross
 
-  after the player tying to the broken post
+  after the player tying the wash line to the broken post
     change the wash line to strung
     phrase line-strung
 
@@ -959,7 +959,7 @@ create a bowl of soup aka bowl, soup
     set Lydia's fasting to 0
     phrase soup-eaten
 
-  after the player giving to Walter Pruitt while Walter Pruitt is not fed
+  after the player giving the bowl of soup to Walter Pruitt while Walter Pruitt is not fed
     change Walter Pruitt to fed
     phrase pruitt-eats
 
@@ -984,7 +984,7 @@ create a ginger cake aka cake, gingerbread
     set Lydia's fasting to 0
     phrase cake-eaten
 
-  after the player giving to Walter Pruitt
+  after the player giving the ginger cake to Walter Pruitt
     change Walter Pruitt to fed when Walter Pruitt is indoors
     phrase pruitt-eats
 
@@ -994,7 +994,7 @@ create a kitten aka cat
   a thing, singular, loud
   in the dinner hamper
 
-  after the player giving to Little Benuel while not Little Benuel is comforted
+  after the player giving the kitten to Little Benuel while not Little Benuel is comforted
     change Little Benuel to comforted
     move Little Benuel to the Schoolroom
     phrase benuel-comforted

@@ -247,13 +247,13 @@ create a boiler aka furnace, cast-iron
   plunger stand ready on its flank, and a small brass plate reads:
   FILL. PRIME. LIGHT. IN THAT ORDER.
 
-  on the player switching_on while the boiler is cold
+  on the player switching on while the boiler is cold
     refuse boiler-clank
 
-  on the player switching_on while the boiler is filled
+  on the player switching on while the boiler is filled
     refuse boiler-clank
 
-  on the player switching_on while the boiler is not filled
+  on the player switching on while the boiler is not filled
     award lit, once
 
 create a stopcock aka cock, water valve
@@ -291,7 +291,7 @@ define machine the boiler works
     on enter
       change the boiler to primed
       phrase primer-thumps
-    when switching_on the furnace: running
+    when switching on the furnace: running
 
   state running, terminal
     on enter

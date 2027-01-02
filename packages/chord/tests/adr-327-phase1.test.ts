@@ -94,7 +94,7 @@ const entityIdNamed = (ir: StoryIR, name: string) => ir.entities.find((e) => e.n
 describe('D1 — actor-explicit heads carry the actor in the IR', () => {
   it('`on the player taking` on a thing: the owner is the object, the actor is the player role', () => {
     const c = clause(ok({ sword: '  on the player taking\n    refuse nope\n' }), 'sword');
-    expect(c).toMatchObject({ clauseKind: 'on', action: 'taking', binding: 'object', actor: { kind: 'player' }, routing: 'interceptor', role: null });
+    expect(c).toMatchObject({ clauseKind: 'on', action: 'taking', binding: 'object', actor: { kind: 'player' }, routing: 'interceptor' });
   });
 
   it('a named single-word actor resolves to the character entity', () => {
@@ -128,9 +128,8 @@ describe('D1 — actor-explicit heads carry the actor in the IR', () => {
     expect(c).toMatchObject({ action: 'petting', binding: 'object', actor: { kind: 'player' }, routing: 'capability' });
   });
 
-  it('a role head takes the actor too (Q2): `on the player taking anything as the taker`', () => {
-    const c = clause(ok({ sword: '  on the player taking anything as the taker\n    refuse nope\n' }), 'sword');
-    expect(c).toMatchObject({ action: 'taking', binding: 'role', role: 'taker', actor: { kind: 'player' } });
+  it('a role head was removed (ADR-423 change 10)', () => {
+    expect(codes({ sword: '  on the player taking anything as the taker\n    refuse nope\n' })).toEqual(['parse.removed-role-head']);
   });
 
   it('two heads with different actors on one owner are two clauses, not a duplicate (Acceptance item 2)', () => {
@@ -170,8 +169,9 @@ describe("D1 — the own-block bare head is the owner's own action", () => {
     expect(codes({ sword: '  on taking\n    refuse nope\n' })).toEqual(['analysis.head-bare-outside-actor']);
   });
 
-  it('bare head in a trait body: the same error (a trait has no acting owner)', () => {
-    expect(codes({ top: 'define trait guarded\n  on taking\n    refuse nope\n' })).toEqual(['analysis.head-bare-outside-actor']);
+  it('a bare head in a trait is the act of whoever carries it (ADR-423 change 10)', () => {
+    const ir = ok({ top: 'define trait guarded\n  on taking while holding the sword\n    refuse nope\n' });
+    expect(ir.traits[0].onClauses[0]).toMatchObject({ action: 'taking', binding: 'self', actor: null, condition: { pred: 'holds', subject: { kind: 'it' } } });
   });
 
   it("naming the block's own owner: analysis.head-actor-is-owner, fix-it quoting the bare form", () => {
@@ -186,9 +186,6 @@ describe("D1 — the own-block bare head is the owner's own action", () => {
     expect(jack[0].message).toContain("Jack's own block");
   });
 
-  it('a role tail on a bare head is parse.on-head — a role head names who acts', () => {
-    expect(codes({ sword: '  on taking anything as the taker\n    refuse nope\n' })).toContain('parse.on-head');
-  });
 });
 
 describe('D1 — non-actors and unresolved actors', () => {

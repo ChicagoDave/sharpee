@@ -101,8 +101,9 @@
        (ADR-423 D12).
      - Two `after seeing` clauses in one block that can fit one act each have a
        `while`. A person never sees their own acts this way (D12).
-     - `the one who acts` is a name in the body of an `after seeing` clause, and
-       nowhere else (D12).
+     - `the one who acts` is a name in the body of an `after seeing` clause, and in
+       the `while` and the body of a clause about `anyone`, and nowhere else (D12;
+       ADR-423 change 7a).
      - `make ... stop` ends a feeling that a plain line or a `make` gave. A
        feeling with a `while`, or one from an influence, lasts as long as its
        condition or the influence. Where a person has one feeling toward one
@@ -449,6 +450,7 @@ clause-form  = [ actor ] acts [ "to" WORD ]
 
 (* clauses-and-statements: clause-actor (keep) *)
 actor        = "the" "player"
+             | "anyone"                     (* added 2027-01-01, ADR-423 change 7a *)
              | name ;
 
 (* clauses-and-statements: verb-list (reword). Acts are listed with commas and `or` before the

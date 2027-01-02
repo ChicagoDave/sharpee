@@ -79,8 +79,8 @@ describe('generate, on the shipped sources', () => {
     expect(rulesWritten.length).toBe(ruleHeads.size);
 
     const grammar = readFileSync(join(root, 'packages/parser-en-us/grammar/standard-en-us.story'), 'utf8');
-    const defined = grammar.split('\n').filter((l) => l.startsWith('define action ')).map((l) => l.split(' ')[2]);
-    const actionHeadings = [...written('C').matchAll(/^## `([a-z_]+)` \{\.unnumbered \.unlisted\}$/gm)].map((m) => m[1]);
+    const defined = grammar.split('\n').filter((l) => l.startsWith('define action ')).map((l) => l.slice('define action '.length).trim());
+    const actionHeadings = [...written('C').matchAll(/^## `([a-z ]+)` \{\.unnumbered \.unlisted\}$/gm)].map((m) => m[1]);
     expect(actionHeadings).toEqual([...defined].sort());
     expect(written('C')).toContain('    take the item off');
 

@@ -435,7 +435,7 @@ create a ginger biscuit aka biscuit, ginger
   on the player eating
     refuse biscuit-is-not-for-you
 
-  after the player giving to Hal
+  after the player giving the ginger biscuit to Hal
     change Hal to steady
     phrase hal-takes-biscuit
     remove the ginger biscuit
@@ -452,7 +452,7 @@ create a radio aka set, wireless
 
   A grey set with one good dial. You can SWITCH ON the set and CALL THE CAPE.
 
-  after the player switching_on
+  after the player switching on
     play sound radio-static
 
 create a log card aka radio card, notice
@@ -493,16 +493,16 @@ create a withdrawal form aka form, post office form
     phrase form-says
     phrase form-says-signed when the withdrawal form is signed
 
-  on the player giving to Mr Penhallow while Mr Penhallow is composed
+  on the player giving the withdrawal form to Mr Penhallow while Mr Penhallow is composed
     refuse form-means-nothing
 
-  on the player giving to Mr Penhallow while Mr Penhallow is shaken
+  on the player giving the withdrawal form to Mr Penhallow while Mr Penhallow is shaken
     refuse form-false-name
 
-  on the player giving to Mr Penhallow while Mr Penhallow is relieved
+  on the player giving the withdrawal form to Mr Penhallow while Mr Penhallow is relieved
     refuse form-is-done
 
-  on the player giving to Mr Penhallow while not the player has the long envelope
+  on the player giving the withdrawal form to Mr Penhallow while not the player has the long envelope
     refuse form-needs-the-letter
 
   after the player giving
@@ -668,29 +668,29 @@ create a registered pouch aka pouch
 
   counter doubts
 
-  on the player giving to Ruth Rook while any stray-letter
+  on the player giving the registered pouch to Ruth Rook while any stray-letter
     refuse ruth-counts-short
 
-  on the player giving to Ruth Rook while Mr Penhallow is relieved and not the player has the withdrawal form
+  on the player giving the registered pouch to Ruth Rook while Mr Penhallow is relieved and not the player has the withdrawal form
     refuse ruth-wants-the-form
 
-  after the player giving to Ruth Rook
+  after the player giving the registered pouch to Ruth Rook
     lose notice-served when Mr Penhallow is not relieved and the registered pouch's doubts is at least 1
     phrase ruth-warns when Mr Penhallow is not relieved and the registered pouch's doubts is 0
     move the registered pouch to the player when Mr Penhallow is not relieved
     raise the registered pouch's doubts by 1
     win mail-delivered when Mr Penhallow is relieved
 
-  on the player giving to Hal
+  on the player giving the registered pouch to Hal
     refuse pouch-is-for-the-post-room
 
-  on the player giving to Agnes Rook
+  on the player giving the registered pouch to Agnes Rook
     refuse pouch-is-for-the-post-room
 
-  on the player giving to Mr Penhallow
+  on the player giving the registered pouch to Mr Penhallow
     refuse pouch-is-for-the-post-room
 
-  on the player giving to Enoch Marl
+  on the player giving the registered pouch to Enoch Marl
     refuse pouch-is-for-the-post-room
 
   after the player putting the counter
@@ -725,10 +725,10 @@ create a long envelope aka envelope, letter
   counter second-thoughts
 
 
-  on the player showing to Mr Penhallow while the long envelope is unremarked
+  on the player showing the long envelope to Mr Penhallow while the long envelope is unremarked
     refuse penhallow-one-letter-like-another
 
-  on the player showing to Mr Penhallow while the long envelope is not unremarked
+  on the player showing the long envelope to Mr Penhallow while the long envelope is not unremarked
     change Mr Penhallow to shaken when Mr Penhallow is composed
     phrase penhallow-sees-it
 

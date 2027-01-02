@@ -82,7 +82,8 @@ describe('zoo-actions dispatch (petting/feeding)', () => {
 
   it('registers dispatch actions and sets the score ceiling', () => {
     expect([...actions.keys()].sort()).toEqual(['chord.action.feeding', 'chord.action.petting']);
-    expect(world.getMaxScore()).toBe(15);
+    // `petted` is worth 5 for each of the two that carry `pettable`, and `fed` 10.
+    expect(world.getMaxScore()).toBe(20);
   });
 
   it('pet goats: species phrase reported, petted emitted, rule awards once', () => {

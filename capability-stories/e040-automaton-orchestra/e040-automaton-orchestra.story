@@ -1057,7 +1057,7 @@ create Mr Tibbet aka tibbet, doorkeeper, keeper
     move the iron key to the player
     phrase tibbet-reads
 
-  on the player asking_for the iron key
+  on the player asking Mr Tibbet for the iron key
     refuse tibbet-wants-writing
 
 define greetings for Mr Tibbet
@@ -1270,16 +1270,16 @@ create Miss Lark aka lark, impresario
   on the player showing the clockwork nightingale
     refuse lark-eyes-the-bird
 
-  on the player asking_for the conductor's arm while Miss Lark is offended
+  on the player asking Miss Lark for the conductor's arm while Miss Lark is offended
     refuse lark-still-cross
 
-  on the player asking_for the conductor's arm while Miss Lark is brisk
+  on the player asking Miss Lark for the conductor's arm while Miss Lark is brisk
     refuse lark-busy
 
-  on the player asking_for the conductor's arm while Miss Lark is not brisk
+  on the player asking Miss Lark for the conductor's arm while Miss Lark is not brisk
     refuse lark-names-it
 
-  on the player saying_sorry
+  on the player saying sorry
     change Miss Lark to brisk
     phrase lark-forgives
 
@@ -1438,16 +1438,16 @@ create Madame Orsini aka orsini, singer, madame
 
   A large, splendid woman in sea-green silk, with a throat like a column and a paper cup of honey and lemon.
 
-  on the player asking_for the tuning fork while the player has the tuning fork
+  on the player asking Madame Orsini for the tuning fork while the player has the tuning fork
     refuse orsini-lent-it
 
-  on the player asking_for the tuning fork while not the player has the tuning fork
+  on the player asking Madame Orsini for the tuning fork while not the player has the tuning fork
     refuse orsini-what-for
 
-  on the player asking_for the song sheet while any untuned-pipe
+  on the player asking Madame Orsini for the song sheet while any untuned-pipe
     refuse orsini-not-yet
 
-  on the player asking_for the song sheet while no untuned-pipe
+  on the player asking Madame Orsini for the song sheet while no untuned-pipe
     refuse orsini-lent-it
 
   goal hear-the-pipes, high

@@ -859,14 +859,14 @@ create Coach Adeyemi aka coach, adeyemi
   phrase detail while Coach Adeyemi is waiting:
     She is holding your start card, unsigned.
 
-  on the player asking_for the pocket tool while the player has the pocket tool
+  on the player asking Coach Adeyemi for the pocket tool while the player has the pocket tool
     refuse tool-lent
 
-  on the player asking_for the pocket tool while not the player has the pocket tool
+  on the player asking Coach Adeyemi for the pocket tool while not the player has the pocket tool
     move the pocket tool to the player
     phrase coach-lends
 
-  on the player asking_for the start card
+  on the player asking Coach Adeyemi for the start card
     phrase coach-card-not-yet when Coach Adeyemi is waiting
     phrase coach-card-given when Coach Adeyemi is satisfied
 
@@ -927,7 +927,7 @@ create Lio
   phrase detail while Lio is confessed:
     He looks as though somebody has taken a weight off him, which up here is noticeable.
 
-  on the player asking_for the champion's key
+  on the player asking Lio for the champion's key
     move the champion's key to the player
     phrase lio-lends when Lio is not stung
     phrase lio-lends-sorry when Lio is stung

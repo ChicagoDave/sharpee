@@ -193,7 +193,7 @@ describe('ADR-388 AC-3 — head-derived clause ids', () => {
     expect(spokenClauseHead(clauseHeadWordsOf(going))).toBe('on going');
     expect(spokenClauseHead(clauseHeadWordsOf(hearing))).toBe('after hearing bell');
     expect(spokenClauseHead(clauseHeadWordsOf(turn1), 1)).toBe('on every-turn #1');
-    expect(clauseHeadId({ clauseKind: 'on', action: 'throwing', actor: 'player', role: 'target', counterpart: 'rock' })).toBe('on-throwing-by-player-as-target-with-rock');
+    expect(clauseHeadId({ clauseKind: 'on', action: 'throwing', actor: 'anyone', counterpart: 'rock' })).toBe('on-throwing-by-anyone-with-rock');
     expect(clauseHeadId({ clauseKind: 'on', action: 'setting', actor: 'player', valueTail: 'titan' }, 2)).toBe('on-setting-by-player-to-titan#2');
   });
 });

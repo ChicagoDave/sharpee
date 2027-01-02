@@ -409,7 +409,7 @@ class RuleExtractor {
       this.push({ kind: 'always' }, owner, guards, [], clause.body, clause.span, `the every-turn clause of ${ownerName}`);
       return;
     }
-    const byPlayer = clause.actor === null || clause.actor.kind === 'player' || (clause.binding === 'self' && ownerEntity?.isPlayable === true);
+    const byPlayer = clause.actor === null || clause.actor.kind === 'player' || clause.actor.kind === 'slot' || (clause.binding === 'self' && ownerEntity?.isPlayable === true);
     const actorIsOwnerNpc = clause.binding === 'self' && !ownerEntity?.isPlayable;
     const triggerOwner = clause.binding === 'self' && ownerEntity?.isPlayable ? 'player' : owner ?? ANY;
     const trigger: ConeTrigger = { kind: 'action', action: clause.action, owner: triggerOwner, byPlayer: byPlayer && !actorIsOwnerNpc, reachable: this.verbReaches(clause.action) };

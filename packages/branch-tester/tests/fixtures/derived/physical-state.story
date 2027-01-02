@@ -44,7 +44,7 @@ create a mooring line aka line
 
   A line.
 
-  on the player tying to the sorting machine
+  on the player tying the mooring line to the sorting machine
     change the mooring line to fast
     phrase line-made-fast
 

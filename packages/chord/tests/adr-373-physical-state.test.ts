@@ -205,14 +205,14 @@ describe('the breaking clause (ADR-373 D3)', () => {
 });
 
 describe('tying with a counterpart (ADR-373 D6)', () => {
-  it('compiles `on the player tying to <the anchor>`', () => {
+  it('compiles `on the player tying <the line> to <the anchor>`', () => {
     expect(codes(story(`create a mooring line
   a thing, singular
   in the Specimen Room
 
   A line.
 
-  on the player tying to the sorting machine
+  on the player tying the mooring line to the sorting machine
     phrase shards
 `))).toEqual([]);
   });

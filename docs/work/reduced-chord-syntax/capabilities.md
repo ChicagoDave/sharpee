@@ -127,7 +127,7 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | L92 | **Saying who acts.** React to another person's act, or to the owner's own. | 1 | 4.5.0 | card `ytaxazun` of `e001-surveyors-chest`: `Orrin Tull comes across the new water in a boat called Hope`, after `dig turf`. |
 | L93 | **Several acts in one clause.** Write one answer for a list of acts. | 1 | 4.5.0 | card `4m2ppc0b` of `e001-surveyors-chest`: `Pike closes the red notebook on one finger.`, after `take notebook`. |
 | L94 | **The other thing in the command.** Answer a command only when it also names a certain second thing. | 1 | 4.5.0 | card `3145z1fi` of `e001-surveyors-chest`: `Orrin breaks the seal with a thumbnail`, after `give tobacco to orrin`. |
-| L95 | **Answering in another role.** Have a thing's trait answer when it is the actor or the tool of a command, not its object. | 1 | Phase 7 | to be written. In 4.5.0 it compiles and the story does not start. Change 10 gives it another form |
+| L95 | **Answering in another role.** Have a thing's trait answer when it is the actor or the tool of a command, not its object. | 1 | Phase 7 | card `fshrope1` of `fish-market`: `Not with the cask in your arms.` For a tool: test `packages/story-loader/tests/adr-423-who-answers.test.ts`: `the same for a tool of the platform's: the key answers only where the head names both`. |
 | L96 | **Something every turn.** Run a body every turn, on a thing, on a person or on the whole story. | 1 | 4.5.0 | card `16h2jxda` of `e001-surveyors-chest`: `A slate slides off something, a long way away`, after `east`. |
 | L97 | **A condition on a clause.** Have a clause run only while a condition holds. | 1 | 4.5.0 | card `1yr9vhgp` of `e003-desert-caravan-cache`: `The caravan comes up behind you`, after `south`. |
 | L98 | **Once only.** Have a clause run one time in the whole game. | 1 | 4.5.0 | card `2vxlm6sn` of `e001-surveyors-chest`: `Below the old waterline the birdsong stops.`, after `down`. |
@@ -293,12 +293,12 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | C2 | Every thing says `singular` or `plural`, whatever its article (the change was withdrawn, Ruling 4) | 1 | Phase 4 | test `packages/chord/tests/person-identity.test.ts`: `a thing says singular or plural whatever its article, and plural after a is refused` |
 | C3 | A name with or without its article, on any line | 1 | Phase 4 | card `tllname1` of `tollhouse`: `You can see a coin, some salt, the queen, Slate, a ukulele, and a tollkeeper here.` |
 | C4 | A long list of rooms has a section | 1 | Phase 4 | card `tllnamed` of `tollhouse`: `The tollkeeper enters from the north.` |
-| C5 | A clause with two things is written as the player types it | 1 | Phase 7 | to be written |
-| C6 | An act is written as the player types it, with no underscore | 1 | Phase 7 | to be written |
-| C7 | A thing answers the story's own verb in its own block | 1 | Phase 7 | to be written |
+| C5 | A clause with two things is written as the player types it | 1 | Phase 7 | card `fshslip3` of `fish-market`: `Corvin reads the slip and nods.` |
+| C6 | An act is written as the player types it, with no underscore | 1 | Phase 7 | card `fshlead1` of `fish-market`: `Ozzie keeps hold of the lead.` |
+| C7 | A thing answers the story's own verb in its own block | 1 | Phase 7 | card `fshlist1` of `fish-market`: `You pack the box with ice.` |
 | C8 | Each reason is a clause of its own | 1 | Phase 5 | card `fshpour2` of `fish-market`: `There is no rain in the jar.` |
 | C9 | What a story's own action needs, and what it says by default | 1 | Phase 6 | card `fshmend3` of `fish-market`: `You can't quite reach the far net.` |
-| C10 | A trait may answer for the person who acts | 1 | Phase 7 | to be written |
+| C10 | A trait may answer for the person who acts | 1 | Phase 7 | card `fshrope1` of `fish-market`: `Not with the cask in your arms.` |
 | C11 | A plural thing takes `are` | 1 | Phase 8 | to be written |
 | C12 | `not` stands where English puts it | 1 | Phase 8 | to be written |
 | C13 | Each `states` line is a fact of its own | 1 | Phase 8 | to be written |
@@ -323,7 +323,7 @@ A row is one thing an author can do. The purpose of the whole work is met when e
 | C32 | Goals that change something, come round again, or stop | 1 | Phase 13 | to be written |
 | C33 | An influence that holds only while something is so | 1 | Phase 13 | to be written |
 | C34 | Losing face is a line | 1 | Phase 13 | to be written |
-| C35 | The plain name of a score | 1 | Phase 7 | to be written |
+| C35 | The plain name of a score | 1 | Phase 7 | card `fshscor1` of `fish-market`: `a perfect score of 15 points` |
 | C36 | No profile, no `protects`, no `honor` | 1 | Phase 13 | to be written |
 | C37 | A burden from before the story | 1 | Phase 13 | to be written |
 | C38 | No block has an `end` line | 1 | Phase 3 | card `tllbell2` of `tollhouse`: `The bell rings once.`, after `touch bell`. |

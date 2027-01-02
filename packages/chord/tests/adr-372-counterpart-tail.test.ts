@@ -118,33 +118,69 @@ describe('the counterpart tail (ADR-372 D1)', () => {
     expect(clauses[0]).toMatchObject({ action: 'throwing', counterpart: 'dust-ball' });
   });
 
-  it('names the target from the item side, a preposition before the article: `throwing at the brass gong`', () => {
-    const clauses = clausesOf(ir(onBall(`  on the player throwing at the brass gong
+  it('names both, the owner in its place: `throwing the dust ball at the brass gong`', () => {
+    const clauses = clausesOf(ir(onBall(`  on the player throwing the dust ball at the brass gong
     phrase rung
 `)), 'dust-ball');
     expect(clauses[0]).toMatchObject({ action: 'throwing', counterpart: 'brass-gong' });
   });
 
-  it('takes a bare preposition before a proper name: `throwing at Tobias`', () => {
-    const clauses = clausesOf(ir(onBall(`  on the player throwing at Tobias
+  it('takes names with and without an article: `throwing dust ball at Tobias`', () => {
+    const clauses = clausesOf(ir(onBall(`  on the player throwing dust ball at Tobias
     phrase rung
 `)), 'dust-ball');
     expect(clauses[0]).toMatchObject({ action: 'throwing', counterpart: 'tobias' });
   });
 
-  it('reads one word after `to` on a two-noun gerund as the counterpart, not a value', () => {
-    const clauses = clausesOf(ir(onBall(`  on the player giving to Tobias
+  it('reads one word after `to` as a thing, not a value', () => {
+    const clauses = clausesOf(ir(onBall(`  on the player giving the dust ball to Tobias
     phrase rung
 `)), 'dust-ball');
     expect(clauses[0]).toMatchObject({ action: 'giving', counterpart: 'tobias' });
     expect(clauses[0].valueTail).toBeUndefined();
   });
 
-  it('reads an article after `to` as a counterpart', () => {
-    const clauses = clausesOf(ir(onBall(`  on the player putting to the old boot
+  it('reads `putting … in …` as the act of inserting, and `on` as putting', () => {
+    const acts = ['in', 'on'].map((word) => clausesOf(ir(onBall(`  on the player putting the dust ball ${word} the old boot
+    phrase rung
+`)), 'dust-ball')[0]);
+    expect(acts).toMatchObject([{ action: 'inserting', counterpart: 'old-boot' }, { action: 'putting', counterpart: 'old-boot' }]);
+  });
+
+  it('`anything` is any other thing, and a thing has to be named', () => {
+    const [clause] = clausesOf(ir(onGong(`  on the player throwing anything at the brass gong
+    phrase rung
+`)), 'brass-gong');
+    expect(clause).toMatchObject({ action: 'throwing', anyCounterpart: true });
+    expect(clause.counterpart).toBeUndefined();
+  });
+
+  it('a list of acts shares the things after it', () => {
+    const clauses = clausesOf(ir(onBall(`  on the player showing or giving the dust ball to Tobias
     phrase rung
 `)), 'dust-ball');
-    expect(clauses[0]).toMatchObject({ action: 'putting', counterpart: 'old-boot' });
+    expect(clauses).toMatchObject([{ action: 'showing', counterpart: 'tobias' }, { action: 'giving', counterpart: 'tobias' }]);
+  });
+
+  it('the joining word of `asking … for …` is part of the act', () => {
+    const clauses = clausesOf(ir(onBall(`  on the player asking Tobias for the dust ball
+    phrase rung
+`)), 'dust-ball');
+    expect(clauses[0]).toMatchObject({ action: 'asking_for', counterpart: 'tobias' });
+  });
+
+  it('refuses a head that names only the second thing, and writes it out whole', () => {
+    const result = compile(onBall(`  on the player throwing at the brass gong
+    phrase rung
+`));
+    const found = result.diagnostics.find((d) => d.code === 'analysis.removed-joining-head');
+    expect(found?.message).toContain('`on the player throwing the dust ball at the brass gong`');
+  });
+
+  it('refuses two things of which neither is the block owner', () => {
+    expect(codes(onGong(`  on the player throwing the dust ball at Tobias
+    phrase rung
+`))).toContain('analysis.head-without-owner');
   });
 
   it('leaves an untailed head without a counterpart', () => {
@@ -164,23 +200,5 @@ describe('the counterpart tail (ADR-372 D1)', () => {
     expect(codes(onGong(`  on the player throwing the silver spoon
     phrase rung
 `))).toContain('analysis.head-counterpart-unknown');
-  });
-
-  it('refuses a counterpart that is the block owner', () => {
-    expect(codes(onGong(`  on the player throwing at the brass gong
-    phrase rung
-`))).toContain('analysis.head-counterpart-is-owner');
-  });
-
-  it('refuses a tail on a gerund list', () => {
-    expect(codes(onGong(`  on the player throwing the dust ball, giving
-    phrase rung
-`))).toContain('parse.head-counterpart-list');
-  });
-
-  it('catches a bare proper name after the gerund at compile time', () => {
-    expect(codes(onBall(`  on the player throwing Tobias
-    phrase rung
-`))).toContain('analysis.head-counterpart-bare-name');
   });
 });

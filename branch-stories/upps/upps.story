@@ -34,7 +34,7 @@ create the Sorting Room aka depot, sorting
   on the player jumping
     phrase depot-jump
 
-  on the player saying_yes, saying_no
+  on the player saying yes, saying no
     phrase depot-answer
 
 create Postman
@@ -90,7 +90,7 @@ create a parcel twine aka twine, string
 
   A hank of waxed UPPS parcel twine, regulation brown.
 
-  on the player tying to the sorting machine
+  on the player tying the parcel twine to the sorting machine
     phrase twine-on-machine
 
 create a mail satchel aka satchel, bag
@@ -168,7 +168,7 @@ create a dead letter aka letter, envelope
     remove the dead letter
     phrase letter-burned
 
-  on the player throwing at the sorting machine
+  on the player throwing the dead letter at the sorting machine
     phrase machine-spits-letter
 
 create a disposal torch aka torch, burner, disposal
@@ -348,7 +348,7 @@ create a mail crates aka crates, crate, stack
   Empty mail crates stacked three high along the west wall, every one
   stencilled UPPS and scuffed grey from the holds of a hundred ships.
 
-  on the player looking_under
+  on the player looking under
     phrase crates-underneath
 
 ## Room 3 — the robot loads the mail, and the ramp comes down.
@@ -490,18 +490,18 @@ create a fold drive aka drive, fold, fold switch, red switch, switch
   The red-covered switch that wakes the Sparrow's fold drive. Route 7
   runs on it: Ceres is a long way to go the slow way.
 
-  on the player switching_on while the player is not in the flight couch
+  on the player switching on while the player is not in the flight couch
     refuse not-strapped-in
 
-  on the player switching_on while the outer hatch is open
+  on the player switching on while the outer hatch is open
     refuse fold-hatch-open
 
-  after the player switching_on
+  after the player switching on
     send the courier ship to the Landing Pad when the guidance selector is ceres
     send the courier ship to the Collar Vestibule when the guidance selector is titan
     phrase fold-begins
 
-  on the player switching_off while the courier ship is under way
+  on the player switching off while the courier ship is under way
     refuse fold-no-abort
 
 create a flight manual aka manual, handbook, pilot's handbook
@@ -578,10 +578,10 @@ create the Landing Pad aka pad, pad 14, pad fourteen, ceres, cement
   after the player entering, once
     phrase pad-arrival
 
-  on the player saying_yes while the pad master is unconvinced
+  on the player saying yes while the pad master is unconvinced
     phrase quint-takes-yes-as-the-card
 
-  on the player saying_no, saying_sorry while the pad master is unconvinced
+  on the player saying no, saying sorry while the pad master is unconvinced
     phrase quint-shrugs
 
 ## Quint has no conversation block yet, so an answer on the pad is an answer
@@ -601,10 +601,10 @@ create the pad master aka quint, dolores, master, dolores quint, pad master quin
   after the player giving
     lose parcel-signed-away when the pad master has the mail bundle
 
-  on the player asking_for the tram token while the pad master is unconvinced
+  on the player asking the pad master for the tram token while the pad master is unconvinced
     refuse quint-no-token
 
-  on the player asking_for the tram token while the pad master is not unconvinced
+  on the player asking the pad master for the tram token while the pad master is not unconvinced
     move the tram token to the player
     phrase quint-hands-token
 

@@ -156,7 +156,6 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 27,
@@ -377,7 +376,6 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 46,
@@ -1407,7 +1405,6 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 40,
@@ -2262,7 +2259,6 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "kind": "on-clause",
           "once": false,
           "ordering": null,
-          "role": null,
           "span": {
             "column": 3,
             "endColumn": 13,

@@ -26,23 +26,23 @@ create an iron nail
 
   A cut nail three inches long, square in the shank, with a carpenter's mark under the head. No cable works ever used it. Somebody drove it.
 
-  on the player showing to Captain Orde while the iron nail is laid
+  on the player showing the iron nail to Captain Orde while the iron nail is laid
     refuse seen-that
 
-  on the player showing to Captain Orde while the iron nail is not laid
+  on the player showing the iron nail to Captain Orde while the iron nail is not laid
     change the iron nail to laid
     phrase orde-sees-nail
 
-  on the player showing to Chief Whitlock while Chief Whitlock is convinced
+  on the player showing the iron nail to Chief Whitlock while Chief Whitlock is convinced
     refuse whitlock-seen-it
 
-  on the player showing to Chief Whitlock while Chief Whitlock is not convinced
+  on the player showing the iron nail to Chief Whitlock while Chief Whitlock is not convinced
     change Chief Whitlock to stung when any onlooker
     change Chief Whitlock to convinced when no onlooker
     phrase whitlock-scorns when Chief Whitlock is stung
     phrase whitlock-looks when Chief Whitlock is convinced
 
-  on the player showing to Splicer Doyle
+  on the player showing the iron nail to Splicer Doyle
     raise Splicer Doyle's weight by 2
     phrase doyle-sees-nail
 
@@ -61,10 +61,10 @@ create a carpenter's book aka book, stores book
   phrase book-text:
     NAILS, THREE-INCH CUT: ONE POUND TO TOLLEY, CABLE HAND, FOR A MESS SHELF. Nobody else has drawn a nail since the ship sailed.
 
-  on the player showing to Captain Orde while the carpenter's book is laid
+  on the player showing the carpenter's book to Captain Orde while the carpenter's book is laid
     refuse seen-that
 
-  on the player showing to Captain Orde while the carpenter's book is not laid
+  on the player showing the carpenter's book to Captain Orde while the carpenter's book is not laid
     raise Captain Orde's case by 1
     change the carpenter's book to laid
     phrase orde-sees-book
@@ -88,10 +88,10 @@ create a watch bill aka bill, list
   phrase bill-text:
     MONDAY, MIDDLE WATCH: TOLLEY, MERROW.{br}WEDNESDAY, FORENOON WATCH: TOLLEY, HALE.{br}TODAY, MORNING WATCH: TOLLEY, STRICK.
 
-  on the player showing to Captain Orde while the watch bill is laid
+  on the player showing the watch bill to Captain Orde while the watch bill is laid
     refuse seen-that
 
-  on the player showing to Captain Orde while the watch bill is not laid
+  on the player showing the watch bill to Captain Orde while the watch bill is not laid
     raise Captain Orde's case by 1
     change the watch bill to laid
     phrase orde-sees-bill
@@ -116,10 +116,10 @@ create a muffled mallet aka mallet, hammer
 
   A wooden mallet with its head bound up in sailcloth, so that a blow makes no more noise than a cough. The cloth is dented with small square marks.
 
-  on the player showing to Captain Orde while the muffled mallet is laid
+  on the player showing the muffled mallet to Captain Orde while the muffled mallet is laid
     refuse seen-that
 
-  on the player showing to Captain Orde while the muffled mallet is not laid
+  on the player showing the muffled mallet to Captain Orde while the muffled mallet is not laid
     raise Captain Orde's case by 1
     change the muffled mallet to laid
     phrase orde-sees-mallet
@@ -130,10 +130,10 @@ create a twist of rag aka twist, rag, doyle's nails
 
   Two square nails in a bit of rag, each with the day scratched on it: Monday, Wednesday.
 
-  on the player showing to Captain Orde while the twist of rag is laid
+  on the player showing the twist of rag to Captain Orde while the twist of rag is laid
     refuse seen-that
 
-  on the player showing to Captain Orde while the twist of rag is not laid
+  on the player showing the twist of rag to Captain Orde while the twist of rag is not laid
     raise Captain Orde's case by 1
     change the twist of rag to laid
     phrase orde-sees-twist

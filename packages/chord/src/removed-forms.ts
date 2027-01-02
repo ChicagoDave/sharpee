@@ -317,6 +317,30 @@ const FORMS = {
     message: () =>
       '`must be any <condition>` was removed — write a clause of its own, and write the condition out in its `while`: `on the player showing while not (it is gold or it is silver)`, with `refuse <phrase>` under it.',
   }),
+  // ADR-423 change 6.
+  'parse.removed-act-underscore': spec({
+    form: 'an act written with an underscore, as in `switching_on`',
+    replacement: 'the words the player types: `switching on`, `looking under the settle`, `asking Ozzie for the key`',
+    example: 'create the lamp\n  a thing, singular\n\n  on the player switching_on\n    phrase lit\n',
+    message: (written: string, words: string) =>
+      `\`${written}\` was removed — write the act as the player types it, \`${words}\`, with no underscore.${written === 'asking_for' ? ' Name who is asked too: `asking Ozzie for the key`.' : ''}`,
+  }),
+  // ADR-423 change 10.
+  'parse.removed-role-head': spec({
+    form: '`anything as the <role>`, in a clause\'s head',
+    replacement: 'a clause that names nobody, `on taking`, for the one who acts, and the two things as the player types them for a tool',
+    example: 'define trait grabby\n  on the player taking anything as the taker\n    refuse nope\n',
+    message: (act: string) =>
+      `\`anything as the …\` was removed — for the one who acts, name nobody: \`on ${act}\`, in that person's block or in a trait they carry. For a tool, name both things: \`on the player lighting anything with the fire pot\`.`,
+  }),
+  // ADR-423 change 5.
+  'analysis.removed-joining-head': spec({
+    form: 'a head that names only the second thing, as in `giving to Hale`',
+    replacement: 'both things, as the player types them: `giving the coin to Hale`',
+    example:
+      'create the Yard\n  a room\n\ncreate Hale\n  a person\n  in the Yard\n\ncreate a coin\n  a thing, singular\n  in the Yard\n\n  on the player giving to Hale\n    refuse nope\n',
+    message: (written: string, whole: string) => `\`${written}\` names only the second thing — write the command as the player types it: \`${whole}\`.`,
+  }),
   // ADR-423 change 9.
   'parse.removed-refuse-without': spec({
     form: '`refuse without <slot>: <phrase>`, in an action',

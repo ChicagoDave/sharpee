@@ -1136,12 +1136,12 @@ create Ozzie
 
   Forty-one years in the same boiler suit, or a series of them.
 
-  on the player asking_for the drop key
+  on the player asking Ozzie for the drop key
     phrase ozzie-lends-key when Ozzie has the drop key
     phrase ozzie-key-lent when not Ozzie has the drop key
     move the drop key to the player when Ozzie has the drop key
 
-  on the player asking_for the jumper lead
+  on the player asking Ozzie for the jumper lead
     phrase ozzie-no-lead when Ozzie is gloomy
     phrase ozzie-lends-lead when Ozzie is cheered and Ozzie has the jumper lead
     phrase ozzie-lead-lent when Ozzie is cheered and not Ozzie has the jumper lead

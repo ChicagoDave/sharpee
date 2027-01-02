@@ -2,164 +2,177 @@
 
 ## Goals
 - Build Phase 6 of the plan for ADR-423, "A story's own action has default responses" (change 9).
+- Build Phase 7, "Whatever the player names may answer" (changes 5, 6, 7, 7a, 10 and 35).
 
 ## Phase Context
 - **Plan**: Build ADR-423, the reduced Chord syntax (`docs/work/reduced-chord-syntax/plan.md`), 17 phases
-- **Phase executed**: Phase 6, "A story's own action has default responses" (Large)
-- **Tool calls used**: 131 of 400 in the state file at this write
-- **Phase outcome**: Completed under budget. Phase 6 is DONE, and Phase 7 is CURRENT and not started.
-- **Changed outside Phase 6's Files line**: the summary writer worked this list out from `git status`. It is not a copy of what the flip printed.
-  - `packages/world-model/src/commands/parsed-command.ts`: two optional fields, `action` and `nothingNamed`, on the parse error. The plan's Files line and David's recorded go do not name world-model.
-  - `packages/sharpee/docs/genai-api/`: `engine.md`, `index.md`, `parser.md`, `stdlib.md`, `world-model.md` (generated)
-  - `scripts/reduce-chord.mjs`, and `reduce-chord`, `narrative-coverage-numbers` and `narrative-endings` in `scripts/__tests__/`
-  - `tools/ide/PaneHost.Tests/PhraseSourceEditTests.cs`, `tools/ide/PaneHost.Tests/StoryBuildReportTests.cs`
-  - `website/src/app/learn/fernhill/state/content.mdx`
+- **Phases executed**: Phase 6 (Large), committed in `974f6e845`; Phase 7 (Large), finished after that commit
+- **Tool calls used**: 291 of 400 in the state file at this write, for both phases
+- **Phase outcome**: Both completed under budget. Phases 6 and 7 are DONE. Phase 8 is CURRENT and not started.
+- **Demonstrated line of Phase 7**: checked and marked in the plan. The counts match the saved logs (see Test Coverage Delta), and the card texts match `fshmain1.json`. It names ten faults as played in tests. Five of them (32, 183, 207, 209, 240) are named in the test file. No test names 13, 57, 89, 95 or 149 by number, so those five are [reported by session, unverified]. After this was written, those five were named in the test titles of `adr-423-who-answers.test.ts`, and fault 13 got a test of its own. story-loader then passed 2,119 tests.
+- **Out-of-scope changes**: the files the Phase 7 flip printed, as the session passed them on, with the names filled in from `git status`:
+  - `docs/architecture/adrs/adr-423-the-reduced-chord-syntax.md` (item 7a), `paper-test-phase-7.md` (new) and `reduced-chord.ebnf` in `docs/work/reduced-chord-syntax/`
+  - `packages/branch-tester/tests/derived-coverage.test.ts` and five fixtures in `packages/branch-tester/tests/fixtures/derived/`
+  - `packages/devkit/tests/fixtures/derived-fail/derived-no-vocabulary.story`
+  - `packages/parser-en-us/grammar/standard-en-us.story`
+  - `scripts/reduce-chord.mjs`, `scripts/generate-chord-appendices.cjs`, and the tests of both in `scripts/__tests__/`
+  - `tools/repokit/src/commands/grammar.ts` and `grammar.test.ts`
+  - `website/src/app/learn/fernhill/time/content.mdx`
+- **Changed without asking David**: `scripts/generate-chord-appendices.cjs` and its test, and the devkit fixture. The script reads the grammar file, and took only one word after `define action`.
 
 ## Completed
 
-### The new form (`packages/chord`)
-- A `define action` block may hold `default responses`, with the headings `nothing named:`, `out of reach:` and `no answer:`. Under each stands `phrase` and a name, or the text itself.
-- `refuse without` and `otherwise refuse` are removed. The compiler refuses each and says what to write instead.
-- An action that has clauses may not hold bare lines (`analysis.action-bare-lines`).
-- In the compiled story, `defaultResponses` replaces an action's `refusals` and `otherwise`.
+### Phase 7: whatever the player names may answer
 
-### How a line reaches the player
-- The parser's error now names the action that came closest, and says whether the command named nothing (`packages/parser-en-us/src/parse-failure.ts`).
-- The engine looks for that action's own line before it uses the platform's (`packages/engine/src/command/command-executor.ts`). The line is in the action's metadata, beside `notFoundMessage` (`packages/stdlib/src/validation/command-validator.ts`).
-- The loader supplies the line (`packages/story-loader/src/runtime/dispatch-verbs.ts`). `packages/lang-en-us` did not change.
+**The form of a clause** (`packages/chord`)
+- Acts are written as the player types them, with no underscore, and are listed with commas and `or`: `after the player showing or giving the waiting slip to Corvin`.
+- A clause may name both things, each in its place. A joining word the verb does not take is refused.
+- `on anyone <act>` and `after anyone <act>` are about whoever acts. `the one who acts` names that person in the clause.
+- A trait's clause may name nobody. It is about what the person who carries the trait does.
+- Removed, each with an error that says what to write: acts with an underscore, a head that names only the second thing, and `anything as the <role>`.
 
-### The fish market (`test-stories/fish-market/`)
-- It gained the action `mending` and eight cards, and now has 31. MEND prints "Mend what?", MEND FAR NET prints "You can't quite reach the far net.", and MEND THE CRATE prints "There is no mending in the crate."
-- Row C9 of `capabilities.md` now passes.
+**Who answers a story's own verb** (`packages/story-loader/src/runtime/dispatch-verbs.ts`, `on-clauses.ts`), in order: the action's own clauses, its topic rows, the things named or the room when none is, the traits of each, the one who acts, and `no answer` when none of them did.
 
-### The stories and the website
-- The script changed 280 lines in 80 Chord files, 27 in 16 test files and 8 in 5 website pages (census section 12). 41 places in tests were changed by hand.
+**Lists and scores**
+- A list of named things given to a story's verb is asked thing by thing. ALL still asks nobody.
+- `award` finds a score by its plain name when one owner has it. A trait's score is one for each carrier, in the maximum and the ranks.
 
-### Faults found by `mutation-verification`, after the first passing runs
-The agent reported 9 gaps [reported by session, unverified]. These were fixed, and everything was then built and run again:
-- A `phrase X while ...` line under a heading was printed as text.
-- A `phrase` line with no name was dropped without an error.
-- One wrong heading gave two errors.
-- `nothing named` could answer when one of two things had been named. It now answers only when none has.
-- Some behaviour had no test.
+**The fish market** (`test-stories/fish-market/`) has 50 cards, up from 31.
 
-Two were left as they are, and are recorded in census section 12:
-- When the grammar accepts a verb typed alone, its `nothing named` line is printed, but the next input is not taken as the answer.
-- `out of reach` is never printed unless the action has `the <slot> must be reachable`, and the compiler does not warn about that.
+**The stories and the website**: the script changed 443 lines in 113 Chord files, 6 in 5 test files and 8 in 4 website pages (census section 13). Eight clauses in five capability stories were changed by hand. They answered `asking_for` without saying who is asked, and each now names one person. Asking anybody else gets the platform's line.
+
+**Review by `mutation-verification`**: 13 findings in the code and 6 in the tests. The confirmed ones were fixed, with tests. What concerns machines and lists went to issue 1110 [reported by session, unverified].
+
+### Phase 6: a story's own action has default responses (committed in `974f6e845`)
+- A `define action` block may hold `default responses`, with the headings `nothing named:`, `out of reach:` and `no answer:`. `refuse without` and `otherwise refuse` are removed.
+- The parser's error names the action that came closest, and the engine prints that action's own line before it uses the platform's.
+- An action that has clauses may not hold bare lines.
+- Two limits were left, and are in census section 12. When the grammar accepts a verb typed alone, the next input is not taken as the answer to `nothing named`. `out of reach` is never printed unless the action has `the <slot> must be reachable`, and the compiler does not warn about that.
 
 ## Key Decisions
 
-David's words below are [reported by session, unverified], except "yes, build Phase 6 as shown", which the plan also records.
+David's words are [reported by session, unverified], except where a file is named that also records them.
 
-### 1. `out of reach` is only for a thing in sight
-The session asked whether it should also cover a thing in another room. David called the question "goofy". A thing somewhere else keeps the platform's "You can't see any ... here", and the plan's wording was corrected.
+### 1. The order was tested on paper before any code
+David asked for an on-paper test with 10 to 20 scenarios. It has 20 (`docs/work/reduced-chord-syntax/paper-test-phase-7.md`). It found that a story's verb given a list answered once with `no answer`, and that a thing could not speak of everybody who acts.
 
-### 2. David's go for the phase
-"yes, build Phase 6 as shown". stdlib was added to the plan's list with his go.
+### 2. `on anyone` and the list fix were added to the phase
+"yes, add on anyone and the list fix". Recorded in ADR-423 item 7a and the plan.
 
-### 3. Fixing and running tests again
-The first runs failed, and the session stopped and asked. David said "yes, fix and rerun on those terms": tests, fixtures and test stories could be fixed and run again without stopping. A failure in platform code, or a Dungeo line that moved, still had to stop. **This was for Phase 6 only.** Phase 7 goes back to stopping at a failure.
+### 3. The go for Phase 7
+"proceed", for chord, story-loader, world-index and branch-tester. Recorded in the plan.
+
+### 4. Fixing and running again
+"yes, fix the imports and rebuild": compile errors in this phase's own code may be fixed without stopping. The plan's Demonstrated line says he also allowed test failures to be fixed. Both are for Phase 7. In Phase 6 he had said "yes, fix and rerun on those terms", for that phase only.
+
+### 5. The two readers of the grammar file
+"yes, change repokit and keep the grammar file": `tools/repokit` now reads an act of two words, and `standard-en-us.story` stays converted.
+
+### 6. Phase 6
+"yes, build Phase 6 as shown" (recorded in the plan). `out of reach` is only for a thing in sight. David called the question of a thing in another room "goofy".
 
 ## Next Phase
-- **Phase 7**: "Whatever the player names may answer". A thing, its traits or the room can answer a story's own verb, and a clause is written as the player types the command.
+- **Phase 8**: "Conditions and states". `are` for a plural thing, `not` where English puts it, each `states` line a fact of its own, a machine asked its state by name, and `is on` and `is in` by how the thing was placed.
 - **Tier**: Large (400 tool-call budget)
-- **Entry state**: Phase 6 is DONE. Before any code, show David the order in which a story action asks (its own clauses, its topic rows, the thing's own block, then the thing's traits) with a full Chord example. Then get his go on chord and story-loader.
+- **Entry state**: Phase 7 is DONE. Before any code, show David the forms, and how a thing keeps several state groups in the world, in the claims walk and in tree pins. Then get his go on chord, story-loader, branch-tester and world-index.
 
 ## Open Items
 
-No issue was opened or closed this session.
-
 ### Short Term
-- 999: A trait on the second noun of a standard two-noun action is never asked (PUT X IN Y, THROW X AT Y). Phase 7 checks it, and the issue is then closed or corrected.
+- 1110: Chord: a story's own verb given a list, or all, answers once with its no answer line. Opened this session. The list half is built. ALL, and a machine's trigger when a list is given, stay open.
+- 999: A clause cannot name the weapon of ATTACK Y WITH X, and cannot make PUT X IN Y work for a thing that is no container. Played on the Phase 7 build: the old claim, that a trait on the second thing is never asked, no longer holds. The issue has a new title and a comment with what was played, and stays open for these two things.
 
 ### Long Term
 - None new. The open issues that later phases meet are listed in the plan.
 
 ## Files Modified
 
-Git shows 172 tracked files changed and 3 new ones. Most are stories and tests the script converted.
+Phase 6's files are in `974f6e845`. For Phase 7, git shows 197 tracked files changed and 5 new ones. Most are stories the script converted.
 
 **Source**:
-- `packages/chord/src/`: `parser.ts`, `analyzer.ts`, `ast.ts`, `ir.ts`, `removed-forms.ts`; and `packages/chord/chord.ebnf`
-- `packages/parser-en-us/src/`: `parse-failure.ts`, `english-parser.ts`
-- `packages/engine/src/`: `command/command-executor.ts`, `prose-pipeline/handlers/client-query.ts`
-- `packages/stdlib/src/validation/`: `command-validator.ts`, `index.ts`
-- `packages/story-loader/src/runtime/dispatch-verbs.ts`
-- `packages/world-model/src/commands/parsed-command.ts`
+- `packages/chord/src/`: `parser.ts`, `analyzer.ts`, `ast.ts`, `ir.ts`, `validate-ir.ts`, `removed-forms.ts`, `clause-ids.ts`, `clauses-beside.ts`, `claims-cone-rules.ts`, and the new `clause-head.ts` and `head-tail.ts`; and `packages/chord/chord.ebnf`
+- `packages/story-loader/src/`: `loader.ts`, `evaluator.ts`, `pin-grammar.ts`, `build/story-state.ts`, and in `runtime/` `core.ts`, `dispatch-verbs.ts`, `event-clauses.ts`, `move-clauses.ts`, `on-clauses.ts`, `statements.ts` and `timers.ts`
 - `packages/world-index/src/branches.ts`, `packages/branch-tester/src/derived-runner.ts`
-- `scripts/reduce-chord.mjs`
+- the scripts and `tools/repokit` files listed under Out-of-scope changes
 
 **New tests**:
-- `packages/chord/tests/default-responses.test.ts`
-- `packages/parser-en-us/tests/adr-423-failed-action.test.ts`
-- `packages/story-loader/tests/adr-423-default-responses.test.ts`
+- `packages/chord/tests/adr-423-clause-heads.test.ts`
+- `packages/story-loader/tests/adr-423-who-answers.test.ts`
 
-**Docs**: `docs/architecture/chord-grammar-changes.md`; `plan.md`, `capabilities.md`, `census.md`, `by-hand.md` and `release-note-entries.md` in `docs/work/reduced-chord-syntax/`
+**Docs**: `docs/architecture/chord-grammar-changes.md`, ADR-423, and `plan.md`, `capabilities.md`, `census.md`, `by-hand.md`, `release-note-entries.md`, `reduced-chord.ebnf` and `paper-test-phase-7.md` in `docs/work/reduced-chord-syntax/`
 
 ## Notes
 
-- **Lines that moved in play.** 17 replies in 11 stories differ at seed 42. Each is a verb typed alone that now gets the story's line in place of the platform's question. They are listed in census section 12.
-- **A mistake.** The session told David that the `nothing named` reply is the same whether or not the grammar accepts the bare verb. The words are the same, but the follow-up is not: only a verb the grammar does not accept alone takes the next input as its answer. The session corrected this to him [reported by session, unverified].
-- **Waiting for David**:
-  - In `by-hand.md`: PET now prints "You can't pet that." and FEED "That's not something you can feed." in the Family Zoo stories, and SHOOT prints "Shoot what? The dark does not count." in Wumpus. Either these lines stay, or the `nothing named` heading comes out and the platform's question returns.
-  - Rulings 5 to 9 in the plan. Ruling 5 is needed before Phase 11.
-- **PaneHost.Tests** ran with a toolchain made from this tree and a copy of David's fixture folder, both in the scratch folder [reported by session, unverified].
-- Do not deploy the website from this branch until the new Chord is published.
+- **David was told of one change in behaviour during the work**: an action's own clause now answers on a topic that none of its rows lists. Before, only its refusal was printed [reported by session, unverified].
+- **Readings David was told of in the closing report of Phase 7, and has not replied to** [reported by session, unverified]. They stand as built unless he says otherwise:
+  - A clause that names one thing answers only when its owner is the first thing named.
+  - A tool no longer answers a clause about itself. A key with `on the player unlocking` does not answer UNLOCK CHEST WITH KEY. It needs `on the player unlocking anything with the brass key`.
+  - A platform verb's clause with two things is for the two in their places. `putting anything on the tray` does not answer PUT TRAY ON SHELF.
+  - `nothing named` is printed only when neither the room nor the one who acts answers.
+  - The eight asking-for clauses now name one person each.
+- **Waiting for David from Phase 6**, in `by-hand.md`: PET and FEED in the Family Zoo stories, and SHOOT in Wumpus, now print the story's own line in place of the platform's question. Either these lines stay, or the `nothing named` heading comes out.
+- **Rulings 5 to 9** in the plan are not answered. Ruling 5 is needed before Phase 11.
+- **PaneHost.Tests** ran on a toolchain made from this tree (the plan's Demonstrated line).
+- Nothing was deployed. Do not deploy the website from this branch until the new Chord is published.
 
-**Session duration**: about 1 hour, from 11:50
+**Session duration**: about 12 hours by the clock, 11:50 to 23:47, with Phase 6 finished at 12:53
 
-**Approach**: agree the form with David, build it, convert the stories with the script, review it with `mutation-verification`, then run every suite again on the final code
+**Approach**: agree the form with David, test the order on paper, build it, convert the stories with the script, review with `mutation-verification`, then run every suite on the final code
 
 ---
 
 ## Session Metadata
 
 - **Session**: 609358
-- **Status**: COMPLETE (unverified: that the 89 failing derived rule tests are the same ones as before the phase, the count of 17 moved replies, the `mutation-verification` findings, and David's quoted answers)
+- **Status**: COMPLETE (unverified: David's words, that the 89 failing derived rule tests are the same ones as before, the comparison of 398 compiled files, and how the review's findings were settled)
 - **Blocker**: N/A
 - **Blocker Category**: N/A
-- **Estimated Remaining**: N/A for this session; the plan has Phases 7 to 17 left
+- **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: none before this write — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20270101-1150-reduced-chord-syntax.md`
+- **Commits**: `974f6e845` (Phase 6) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20270101-1150-reduced-chord-syntax.md`
 
 ## Dependency/Prerequisite Check
 
-- **Prerequisites met**: Phase 5 DONE (`fa9d81468`), and David's go for Phase 6
-- **Prerequisites discovered**: changes in stdlib and world-model, which the plan had not listed
+- **Prerequisites met**: Phase 5 DONE (`fa9d81468`) for Phase 6; Phase 6 DONE and David's go for Phase 7
+- **Prerequisites discovered**: Phase 6 needed changes in stdlib and world-model. Phase 7 needed `tools/repokit` and the appendix script to read an act of two words.
 
 ## Architectural Decisions
 
 - ADR-423, change 9: a story action's default responses replace the parser's question and refusal for that action only
-- Pattern applied: an action's own line is part of its metadata, as `notFoundMessage` already was
+- ADR-423, changes 5, 6, 7 and 10: one order of asking for a story's own verb, with the one who acts asked last, as the platform's verbs do
+- ADR-423, item 7a (added this session): `anyone` and `the one who acts`
 
 ## Mutation Audit
 
-- Files with state-changing logic modified: none that change the world's state. The changes choose which line is printed, and `command-executor.ts` still holds the command for an answer.
-- Tests verify actual state mutations (not just events): N/A for world state. Card `fshmend2` shows that CRATE typed after "Mend what?" completes the command (evidence: the fish market, 31 cards pass, log 12:32 CST).
+- Files with state-changing logic modified: `dispatch-verbs.ts`, `on-clauses.ts` and `statements.ts` in `packages/story-loader/src/runtime/`, which decide whose clause runs and which score is paid
+- Tests verify actual state mutations (not just events): YES. The Demonstrated line names the ice counter, 0 after a refusal (`fshboxx4`) and 60 after icing (`fshboxx1`), and the score total (`fshscor1`). Evidence: the test stories log, 23:33 CST, fish market 50 cards and 57 assertions passing, after the last package edit at 23:29.
 
 ## Test Coverage Delta
 
-All times are 2027-01-01, CST. The results were read from the saved logs in `logs/reduced-chord-syntax/`, which are later than the last edit to a package (12:29).
+All times are 2027-01-01, CST. The Phase 7 results were read from `logs/reduced-chord-syntax/phase-7-*.log` at this write. The last change to code in a package was at 23:29 and the build at 23:30. At 23:46 a blank line was removed from the end of `packages/chord/src/parser.ts`. The chord suite was run again after that, at 23:46, and passes: 2,404. The other suites were not run again. The appendix script and its test were edited at 23:40 and 23:41, and `test:scripts` started after that.
 
-| Suite | Before (Phase 5) | After | Log |
+| Suite | After Phase 6 | After Phase 7 | Log |
 |---|---|---|---|
-| chord | 2,362 | 2,380 | 12:31 |
-| story-loader | 2,082 | 2,093 | 12:31 |
-| parser-en-us | 564 (worked out: 3 tests added) | 567 | 12:31 |
-| `test:ci`, whole | 73 of 74 tasks, and the other alone | 74 of 74 tasks | 12:31 |
-| `test:scripts` | 248 | 253 | 12:32 |
-| Testing surface | not run | 391 | 12:32 |
-| PaneHost.Tests | 1,446, in five parts | 1,446, in five parts | 12:34 to 12:39 |
-| Test stories with a tree | 10 pass | 10 pass | 12:32 |
-| `check-capabilities` | 206 rows pass; 13,175 cards | 207 rows pass, 0 fail; 13,183 cards | 12:32 |
-| Derived rule tests that fail | 89 | 89 | 12:32 |
-| Dungeo chain | 949 passed | 949 passed | 12:32 |
-| Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same counts, and the same failing lines as the Phase 1 and Phase 3 logs | 12:32 |
+| chord | 2,380 | 2,404 | 23:32 |
+| story-loader | 2,093 | 2,118 | 23:32 |
+| parser-en-us | 567 | 567 | 23:32 |
+| `test:ci`, whole | 74 of 74 tasks | 74 of 74 tasks | 23:32 |
+| `test:scripts` | 253 | 258 | 23:42 |
+| Testing surface | 391 | 391 | 23:33 |
+| PaneHost.Tests | 1,446, in five parts | 1,446, in six parts | 23:34 to 23:39 |
+| Test stories with a tree | 10 pass | 10 pass | 23:33 |
+| `check-capabilities` | 207 rows pass, 0 fail; 13,183 cards | 213 rows pass, 0 fail; 13,202 cards | 23:33 |
+| Derived rule tests that fail | 89 | 89 | 23:33 |
+| Dungeo chain | 949 passed | 949 passed | 23:33 |
+| Dungeo units at seed 42 | 1,715 passed, 10 failed, 2 in error | the same counts; the failing lines match the Phase 6 log | 23:33 |
 
-- **Tests added**: 18 in chord, 11 in story-loader, 3 in parser-en-us, 5 in `scripts/`
-- The `aliases`, `grammar`, `protocol`, `manifest` and `ebnf` checks were run again at this write.
-- **Known untested areas**: no test was added in the engine package itself. The engine's part is tested through story-loader and the fish market.
+- **Tests added in Phase 7** (net): 24 in chord, 25 in story-loader, 5 in `scripts/`
+- **Not checked at this write** [reported by session, unverified]: that the 89 failing derived rule tests are the same ones as before, and that only the eight asking-for clauses moved when 398 files were compiled before and after
+- **Checked at this write**: the five `repokit` checks (`aliases`, `grammar`, `protocol`, `manifest`, `ebnf`) pass, run after the last edit
+- **Known untested areas**: a machine's trigger when a list is given (issue 1110). No test was added in the engine package itself for Phase 6.
 
 ---
 
 **Progressive update**: session completed 2027-01-01 12:52 — first write; Phase 6 finished
+**Progressive update**: checkpoint 2027-01-01 23:42 — Phase 7 finished; Phase 8 is next and needs David's go
+**Progressive update**: session completed 2027-01-01 23:47 — issue 999 corrected and left open, David told of the readings, the Demonstrated line of Phase 7 checked and marked; Phase 8 is next

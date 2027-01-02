@@ -205,13 +205,13 @@ create a fold drive aka drive, fold, fold switch, red switch, switch
   The red-covered switch that wakes the Sparrow's fold drive. Route 7
   runs on it: Ceres is a long way to go the slow way.
 
-  on the player switching_on while the player is not in the flight couch
+  on the player switching on while the player is not in the flight couch
     refuse not-strapped-in
 
-  after the player switching_on, once
+  after the player switching on, once
     phrase fold-begins
 
-  on the player switching_off
+  on the player switching off
     refuse fold-no-abort
 
 create a viewport aka port, window, glass

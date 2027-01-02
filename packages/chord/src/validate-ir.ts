@@ -906,33 +906,17 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
     );
   }
 
-  // ADR-394 D9: a story's own action runs a thing's `after` clauses and the
-  // `on` clauses of its traits, never a thing's own `on` clause, and it
-  // consults no clause on the one acting, so a bare head never runs either.
-  // The loader refused both at load (runtime/on-clauses.ts); stated here, the
-  // compile says so too (ADR-389 D4). A story action that shares a standard
-  // action's name stays the loader's to judge (it alone knows which standard
-  // actions consult clauses), and a gerund that names an event reaction
-  // binds to the event stream instead.
-  for (const entity of ir.entities) {
-    for (const clause of entity.onClauses) {
-      const gerund = clause.action;
-      if (clause.binding === 'every-turn' || !storyActionNames.has(gerund)) continue;
-      if (STDLIB_MANIFEST.actionIds.has(`if.action.${gerund}`) || EVENT_REACTION_GERUNDS.has(gerund)) continue;
-      if (clause.binding === 'self') {
-        diagnostics.error(
-          'analysis.story-action-bare-head',
-          `\`${clause.clauseKind} ${gerund}\` in \`${entity.name}\`'s block would never run: \`${gerund}\` is this story's own action, and it runs no clause on the one acting. React on the thing acted on instead: write \`after the player ${gerund}\` in its block.`,
-          clause.actionSpan ?? clause.span,
-        );
-      } else if (clause.clauseKind === 'on') {
-        diagnostics.error(
-          'analysis.story-action-on-clause',
-          `\`on the player ${gerund}\` in \`${entity.name}\`'s block would never run: \`${gerund}\` is this story's own action, and it runs a thing's \`after\` clauses and the \`on\` clauses of its traits, never a thing's own \`on\` clause. To react once the action succeeds, write \`after the player ${gerund}\`. To refuse or answer in the action's place, move the clause into a trait and give \`${entity.name}\` that trait.`,
-          clause.actionSpan ?? clause.span,
-        );
-      }
-    }
+  // ADR-423 change 10: a trait's clause that names nobody is its carrier's own
+  // act, and only a person acts.
+  for (const trait of ir.traits) {
+    const clause = trait.onClauses.find((one) => one.binding === 'self' && one.action !== 'hearing');
+    const carriers = ir.entities.filter((entity) => entity.traits.some((one) => one.name === trait.name));
+    if (!clause || carriers.length === 0 || carriers.some((entity) => personIds.has(entity.id))) continue;
+    diagnostics.warning(
+      'analysis.trait-act-without-person',
+      `This clause names nobody, so it is about what the one who carries \`${trait.name}\` does. No person carries it, so it never runs. Name who acts: \`${clause.clauseKind} the player ${clause.action.replace(/_/g, ' ')}\`.`,
+      clause.actionSpan ?? clause.span,
+    );
   }
 
   const TOOL_GATED_GERUNDS = [

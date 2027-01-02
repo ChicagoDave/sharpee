@@ -184,9 +184,9 @@ describe('traits-basic IR (§2.2/§3.2 + ownership package)', () => {
     expect(sealable.onClauses.map((c) => c.body.map((s) => s.kind))).toEqual([['refuse'], ['change', 'emit', 'phrase']]);
   });
 
-  it('validates role bindings against curated standard-action roles', () => {
+  it('a trait\'s clause that names nobody is its carrier\'s own act', () => {
     const limit = ir.traits.find((t) => t.name === 'carrying-limit')!;
-    expect(limit.onClauses[0]).toMatchObject({ binding: 'role', role: 'taker', routing: 'interceptor' });
+    expect(limit.onClauses[0]).toMatchObject({ binding: 'self', actor: null, routing: 'interceptor' });
   });
 
   it('registers the action-owned score under its qualified name (D12)', () => {
@@ -231,13 +231,6 @@ describe('ownership-package additions — inline sources', () => {
 });
 
 describe('Phase B gate classes', () => {
-  it('unknown role, with suggestion', () => {
-    const errors = errorsOf(
-      `${HEADER}define trait grabby\n  on the player taking anything as the muncher\n    refuse nope\n\ndefine phrases en-US\n  nope:\n    No.\n`,
-    );
-    expect(errors.some((e) => e.code === 'analysis.unknown-role' && e.message.includes('taker'))).toBe(true);
-  });
-
   it('unknown slot in a constraint', () => {
     const errors = errorsOf(
       `${HEADER}define action waving\n  grammar\n    wave the thing\n  the target must be reachable\n  default responses\n    no answer:\n      phrase no-wave\n\n  phrases en-US\n    no-wave:\n      Nope.\n`,

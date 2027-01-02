@@ -58,3 +58,19 @@ Found by running the script on the committed files and comparing the result with
 | `packages/story-loader/tests/dispatch-slot-names.test.ts` | `refuse without hook`, about the second thing, has no new form. HANG COAT now gets the platform's "Hang it where?" |
 | `packages/chord/tests/fixtures/gates/slot-identity-test.story`, `packages/story-loader/tests/entityless-dispatch.test.ts` | bare lines beside clauses, moved into a clause |
 | `packages/chord/tests/fixtures/malformed/action-bad-default-response.story` | was `action-bad-refusal.story`; its mistake is now a wrong heading |
+
+## Phase 7: whatever the player names may answer
+
+**A clause on `asking_for` in a thing's block** did not say who is asked. Each now names the person the story is about. Asking anybody else for the thing gets the platform's line.
+
+| File | What is written now |
+|---|---|
+| `capability-stories/e009-glasshouse-nine/e009-glasshouse-nine.story` | `asking Tamsin for the flask` |
+| `capability-stories/e014-the-false-door/e014-the-false-door.story` | `asking Tia for the woven band` |
+| `capability-stories/e022-first-contact-kitchen/e022-first-contact-kitchen.story` | `asking Lund for the boarding pass`, three times, and `asking Rust for the lume jar` |
+| `capability-stories/e033-parade-day-gridlock/e033-parade-day-gridlock.story` | `asking Odile for the crushed ice` |
+| `capability-stories/e036-mirror-court/e036-mirror-court.story` | `asking the echo keeper for the handbell` |
+
+**A planted mistake that stopped being one.** `branch-stories/upps/seeded/room-04/TEST-004-M.story` had `switching on` written as two words. It now has the underscore, which is the mistake today.
+
+**Fixtures**: `traits-basic.story` in `packages/chord/tests/fixtures/` has `on taking while holding the flimsy basket` in place of a role head. `no-vocabulary.story` in branch-tester and `derived-no-vocabulary.story` in devkit write `entering room`.

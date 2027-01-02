@@ -42,7 +42,7 @@ create a dust ball aka ball
 
   A ball.
 
-  on the player throwing at the brass gong
+  on the player throwing the dust ball at the brass gong
     change the brass gong to ringing
 
 create a brass gong aka gong
@@ -60,10 +60,10 @@ create the grocer
 
   A grocer.
 
-  on the player asking_for the ration bar while the grocer is sulking
+  on the player asking the grocer for the ration bar while the grocer is sulking
     refuse grocer-sulks
 
-  on the player asking_for the ration bar while the grocer is not sulking
+  on the player asking the grocer for the ration bar while the grocer is not sulking
     move the ration bar to the player
     phrase grocer-hands-bar
 

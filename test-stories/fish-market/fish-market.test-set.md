@@ -2,7 +2,7 @@
 
 What `fish-market.story` must let the tests prove. Obligations are numbered on from the last test set.
 
-**Rooms**: 1. **Read by**: `./sharpee test test-stories/fish-market/fish-market.story`, and rows C8 and C9 of `docs/work/reduced-chord-syntax/capabilities.md`.
+**Rooms**: 2. **Read by**: `./sharpee test test-stories/fish-market/fish-market.story`, and rows L95, C5 to C10 and C35 of `docs/work/reduced-chord-syntax/capabilities.md`.
 
 ## Each reason is a clause of its own
 
@@ -20,3 +20,13 @@ What `fish-market.story` must let the tests prove. Obligations are numbered on f
 - **OB-148.** The far net is in a shut glass case, in sight and out of reach. MEND FAR NET prints the story's line with the net's name. TAKE FAR NET prints the platform's line.
 - **OB-149.** Nothing in the story answers MEND THE CRATE, so the phrase under `no answer` is printed, with the crate's name.
 - **OB-150.** What the headings are not about keeps the platform's words: a thing that is not there (MEND SAIL), a second thing left out (MEND CRATE WITH), and a story verb with no such heading (WEIGH).
+
+## Whatever the player names may answer
+
+- **OB-151.** WHISTLE names nothing, so the room's clause answers it.
+- **OB-152.** One clause in Corvin's block, `showing or giving the waiting slip to Corvin`, answers both acts. Its score stands on the slip and is paid once.
+- **OB-153.** ASK OZZIE FOR LEAD gets his clause, and ASK OZZIE ABOUT LEAD his topic.
+- **OB-154.** ICE CRATE AND COLD BOX asks each thing: the crate gives the `no answer` line, and the box's own clause fills it. The box prints its counter, 60.
+- **OB-155.** Two menders carry a trait with a score worth 5. Each pays once, however often they are thanked. With the slip, the score is 15.
+- **OB-156.** With the cask in hand, TAKE ROPE is refused by a trait that the porter carries.
+- **OB-157.** Away from the market, `on anyone icing` refuses while the box is empty, and the box prints 0.

@@ -64,7 +64,7 @@ extend action inserting
   grammar
     load the item into or in the container
 
-extend action switching_on
+extend action switching on
   grammar
     reset the device
 

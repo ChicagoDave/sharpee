@@ -92,7 +92,7 @@ create a three key aka key three, key 3
   a thing, singular, readable, tagged-key with old-number 3
   in the Key Cage
 
-  after the player giving to Dot
+  after the player giving the three key to Dot
     move the three key to the Key Cage
     phrase dot-takes-key-back
 
@@ -100,7 +100,7 @@ create a seven key aka key seven, key 7
   a thing, singular, readable, tagged-key with old-number 7
   in the Key Cage
 
-  after the player giving to Dot
+  after the player giving the seven key to Dot
     move the seven key to the Key Cage
     phrase dot-takes-key-back
 
@@ -108,7 +108,7 @@ create a twelve key aka key twelve, key 12
   a thing, singular, readable, tagged-key with old-number 12
   in the Key Cage
 
-  after the player giving to Dot
+  after the player giving the twelve key to Dot
     move the twelve key to the Key Cage
     phrase dot-takes-key-back
 

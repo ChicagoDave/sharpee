@@ -65,6 +65,11 @@ export interface EvalContext {
    */
   slots?: Record<string, string>;
   /**
+   * WORLD entity id of whoever acts, for a clause about `anyone` on a path
+   * that binds no slots. `slots.actor` comes before it.
+   */
+  actor?: string;
+  /**
    * IR entity id bound to `the match` — the innermost enclosing `each`
    * block's current entity (ratchet E3). Nested blocks re-spread the
    * context, so the innermost binding naturally wins; `it` is untouched.
@@ -681,7 +686,7 @@ export class Evaluator {
         return Number(ctx.world.getStateValue(counterKey(value.name, ownerId)) ?? 0);
       }
       case 'slot': {
-        const bound = ctx.slots?.[value.name];
+        const bound = ctx.slots?.[value.name] ?? (value.name === 'actor' ? ctx.actor : undefined);
         if (!bound) {
           throw new LoadError(`Context value \`${value.name}\` is not bound here.`);
         }

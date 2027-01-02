@@ -60,7 +60,7 @@ define action wearing
 ## ORDER IS LOAD-BEARING (ADR-268 D3): `take the item off` ties
 ## `take up the item` (taking) on specificity — taking_off is defined first.
 
-define action taking_off
+define action taking off
   grammar
     remove the item
     doff the item
@@ -144,7 +144,7 @@ define action closing
     shut the door
     cover the door
 
-define action switching_on
+define action switching on
   grammar
     turn on the device
     switch on the device
@@ -154,7 +154,7 @@ define action switching_on
     start the device
     power on the device
 
-define action switching_off
+define action switching off
   grammar
     turn off the device
     switch off the device
@@ -374,7 +374,7 @@ define action asking
 ## `for`. Recipient-first forms only: the parser seats the first slot as the
 ## direct object, and the person is the direct object here.
 
-define action asking_for
+define action asking for
   grammar
     ask the recipient for the item
     beg the recipient for the item
@@ -398,7 +398,7 @@ define action buying
 ## `say goodbye` forms outrank answering's `say the response` by literal
 ## specificity (ADR-268 D3), so `say goodbye` is never an exchange answer.
 
-define action saying_goodbye
+define action saying goodbye
   grammar
     goodbye
     bye
@@ -595,21 +595,21 @@ define action waving
     wave hand
     wave the target
 
-define action saying_yes
+define action saying yes
   grammar
     yes
 
-define action saying_no
+define action saying no
   grammar
     no
 
-define action saying_sorry
+define action saying sorry
   grammar
     sorry
     apologize
     apologise
 
-define action looking_under
+define action looking under
   grammar
     look under the target
     look beneath the target
@@ -685,7 +685,7 @@ define action steering
     up or u
     down or d
 
-define action setting_course
+define action setting course
   grammar
     set course for the destination
     set a course for the destination

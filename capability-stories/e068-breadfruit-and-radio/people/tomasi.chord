@@ -22,7 +22,7 @@ create Tomasi
   on every turn while not silent and not Tomasi is confessed
     change mood to cheerful
 
-  on the player asking_for the brass clamp
+  on the player asking Tomasi for the brass clamp
     move the brass clamp to the player when Tomasi has the brass clamp
     phrase tomasi-hands-clamp
 

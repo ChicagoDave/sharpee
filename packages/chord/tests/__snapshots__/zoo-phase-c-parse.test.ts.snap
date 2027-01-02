@@ -177,7 +177,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "capability",
           "span": {
             "column": 3,
@@ -243,7 +242,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "capability",
           "span": {
             "column": 3,
@@ -575,7 +573,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -704,7 +701,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -762,7 +758,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -897,7 +892,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -994,7 +988,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -1102,7 +1095,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -1454,7 +1446,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -2811,7 +2802,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": true,
           "ordering": null,
-          "role": null,
           "routing": null,
           "span": {
             "column": 3,
@@ -3303,7 +3293,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -3444,7 +3433,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -3590,7 +3578,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -3755,7 +3742,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -3892,7 +3878,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -5045,7 +5030,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": true,
           "ordering": null,
-          "role": null,
           "routing": null,
           "span": {
             "column": 3,
@@ -5166,7 +5150,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -5222,7 +5205,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": true,
           "ordering": null,
-          "role": null,
           "routing": null,
           "span": {
             "column": 3,
@@ -5370,7 +5352,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "capability",
           "span": {
             "column": 3,
@@ -5426,7 +5407,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": true,
           "ordering": null,
-          "role": null,
           "routing": null,
           "span": {
             "column": 3,
@@ -5596,7 +5576,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "capability",
           "span": {
             "column": 3,
@@ -5652,7 +5631,6 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "narration": "presence",
           "once": true,
           "ordering": null,
-          "role": null,
           "routing": null,
           "span": {
             "column": 3,
@@ -9647,7 +9625,6 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "capability",
           "span": {
             "column": 3,
@@ -9728,7 +9705,6 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "capability",
           "span": {
             "column": 3,
@@ -9779,7 +9755,6 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "capability",
           "span": {
             "column": 3,
@@ -9856,7 +9831,6 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "capability",
           "span": {
             "column": 3,
@@ -9916,7 +9890,6 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": null,
           "span": {
             "column": 3,
@@ -9973,7 +9946,6 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": null,
           "span": {
             "column": 3,
@@ -10038,7 +10010,6 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": null,
           "span": {
             "column": 3,

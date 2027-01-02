@@ -72,6 +72,7 @@ The numbers are those of `reduced-syntax.md`. The exact form of each is its prod
 7. A thing answers the story's own verb in its own block, and the room answers a verb that names nothing (R16, R25).
 8. Each reason is a clause of its own. `must` and `refuse when` go, and `refuse <phrase>` stays. `holding` and `wearing` mean the one who acts (R17, R18, R69).
 9. A story's own action has `default responses`, with the headings `nothing named`, `out of reach` and `no answer`. `refuse without` and `otherwise refuse` go (R19, R71).
+7a. A clause may be about whoever acts: `on anyone icing`, `after anyone taking`, for a story's verbs and the platform's. `the one who acts` names them in its `while` and its body, as in D12. It can fit the same command as a clause about one person, so beside one each has its `while`. A story's verb asks the one who acts last, after the things named, as the platform's verbs do (added 2027-01-01; David: "yes, add on anyone and the list fix").
 10. A trait may hold a clause that names no actor, `on taking`, which answers for whoever carries the trait. The words `as the taker` and their fellows go (R57).
 
 ```chord

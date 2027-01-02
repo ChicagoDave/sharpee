@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteDefaultResponses, rewriteRequirements, withoutPositions } from '../reduce-chord.mjs';
+import { compileRecord, countForms, differences, isLeftOut, kindOf, oppositeOf, REWRITES, rewriteEndLines, rewriteFences, rewriteInline, rewriteNames, rewriteActs, rewriteDefaultResponses, rewriteRequirements, withoutPositions } from '../reduce-chord.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPT = join(REPO, 'scripts/reduce-chord.mjs');
@@ -149,6 +149,38 @@ describe('the rewrite for requirements', () => {
   it('reports a list written in a one-line string inside a test', () => {
     const source = "const line = '    refuse when calm: seized';";
     expect(REWRITES.requirements.inline!(source)).toEqual({ text: source, changed: 0, left: [{ line: 1, text: source }] });
+  });
+});
+
+describe('the rewrite for acts', () => {
+  const inBlock = (create: string, line: string) => rewriteActs(`create ${create}\n  a person\n\n  ${line}\n    phrase said\n`).text.split('\n')[3].trim();
+
+  it('takes out the underscore, and names who is asked', () => {
+    expect(inBlock('a lamp', 'on the player switching_on, touching while it is dark')).toBe('on the player switching on, touching while it is dark');
+    expect(inBlock('Ozzie aka driver', 'on the player asking_for the jumper lead while Ozzie is gloomy')).toBe('on the player asking Ozzie for the jumper lead while Ozzie is gloomy');
+    expect(inBlock('the grocer', 'on the player asking_for')).toBe('on the player asking the grocer for anything');
+  });
+
+  it('names the owner where the head had only the second thing', () => {
+    expect(inBlock('a lemon', 'after the player giving to Slate')).toBe('after the player giving the lemon to Slate');
+    expect(inBlock('a waiting slip', 'after the player showing for Corvin')).toBe('after the player showing the waiting slip to Corvin');
+    expect(rewriteActs('define trait sharp\n  on the player throwing at the gong\n').text).toBe('define trait sharp\n  on the player throwing it at the gong\n');
+  });
+
+  it('leaves a value, a sound and a head with one thing as they are', () => {
+    for (const head of ['on the player setting to noon', 'after hearing the bell', 'on the player giving the coin', 'on every turn while dusk']) expect(inBlock('a dial', head)).toBe(head);
+  });
+
+  it('leaves a role head, and asking in a thing\'s block, to a person', () => {
+    const role = 'create a cask\n  a thing\n\n  on the player taking anything as the taker\n    refuse no\n';
+    const asked = 'create a cask\n  a thing\n\n  on the player asking_for\n    refuse no\n';
+    for (const text of [role, asked]) expect(rewriteActs(text)).toEqual({ text, changed: 0, left: [{ line: 4, text: text.split('\n')[3].trim() }] });
+  });
+
+  it('writes an action\'s name in words, and changes nothing the second time', () => {
+    const once = rewriteActs('extend action looking_under\n  grammar\n    peer under the thing\n').text;
+    expect(once).toContain('extend action looking under');
+    expect(rewriteActs(once)).toEqual({ text: once, changed: 0, left: [] });
   });
 });
 

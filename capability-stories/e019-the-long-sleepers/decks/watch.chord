@@ -129,7 +129,7 @@ create a brown loaf aka loaf, bread
 
   A caretaker's loaf, baked by the ship on the morning you were woken.
 
-  after the player giving to Osei
+  after the player giving the brown loaf to Osei
     change Osei to trusting when Osei is found
     phrase osei-takes-bread
     remove the brown loaf

@@ -18,7 +18,7 @@
  * `player.bell`; a topic is a name):
  *   story.state = <phase> / story.state != <phase>         → story-state
  *   [the] <owner> [trait <trait>] <on|after> <action> [<sound>] [by <actor>]
- *       [as <role>] [to <value>] [with <counterpart>] [#<n>] occurrence = <k>
+ *       [to <value>] [with <counterpart>] [#<n>] occurrence = <k>
  *                                                          → occurrence
  *   <topic> asked once|again|many times                    → topic-history
  *   <topic> was discussed                                  → topic-history
@@ -43,7 +43,7 @@
  * reads each and `arrange` writes each. An occurrence names a clause by its
  * owner (an entity, or `story`), the trait it is declared on when it is a
  * trait clause, and its head as the author would say it — kind, action,
- * the sound heard, `by` the actor, `as` the role, `to` the value, `with`
+ * the sound heard, `by` the actor, `to` the value, `with`
  * the counterpart, and `#n` when the root has several clauses with that
  * head (ADR-388 D7); the count is the number of firings so far. The head
  * is returned as words; composing the clause id from them is
@@ -131,7 +131,6 @@ export interface PinClauseHead {
   clauseKind: 'on' | 'after';
   action: string;
   actor?: string;
-  role?: string;
   sound?: string;
   valueTail?: string;
   counterpart?: string;
@@ -142,7 +141,7 @@ const STORY_STATE = /^story\.state\s*(=|!=)\s*(\S+)$/;
 // action, an optional bare sound word (anything that is not a marker), then
 // the marked tails in the id's order, then an optional `#n`.
 const OCCURRENCE =
-  /^(?:the\s+)?(.+?)(?:\s+trait\s+([\w-]+))?\s+(on|after)\s+([\w-]+)(?:\s+(?!by\s|as\s|to\s|with\s|#|occurrence\s)([\w-]+))?(?:\s+by\s+([\w-]+))?(?:\s+as\s+([\w-]+))?(?:\s+to\s+([\w-]+))?(?:\s+with\s+([\w-]+))?(?:\s+#(\d+))?\s+occurrence\s*=\s*(\d+)$/;
+  /^(?:the\s+)?(.+?)(?:\s+trait\s+([\w-]+))?\s+(on|after)\s+([\w-]+)(?:\s+(?!by\s|to\s|with\s|#|occurrence\s)([\w-]+))?(?:\s+by\s+([\w-]+))?(?:\s+to\s+([\w-]+))?(?:\s+with\s+([\w-]+))?(?:\s+#(\d+))?\s+occurrence\s*=\s*(\d+)$/;
 const ASKED = /^(.+?)\s+asked\s+(once|again|many times)$/;
 const DISCUSSED = /^(.+?)\s+was\s+discussed$/;
 const TIMER_PHASE = /^([\w.-]+)\s+has\s+(started|expired)$/;
@@ -171,12 +170,11 @@ export function parsePin(expression: string): ParsedPin {
 
   const occurrence = expression.match(OCCURRENCE);
   if (occurrence) {
-    const [, owner, trait, clauseKind, action, sound, actor, role, valueTail, counterpart, ordinal, count] = occurrence;
+    const [, owner, trait, clauseKind, action, sound, actor, valueTail, counterpart, ordinal, count] = occurrence;
     const head: PinClauseHead = {
       clauseKind: clauseKind as 'on' | 'after',
       action,
       ...(actor === undefined ? {} : { actor }),
-      ...(role === undefined ? {} : { role }),
       ...(sound === undefined ? {} : { sound }),
       ...(valueTail === undefined ? {} : { valueTail }),
       ...(counterpart === undefined ? {} : { counterpart }),

@@ -22,7 +22,7 @@ import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
 import { type ChosenClause, chooseClause, recordAnswer } from './clause-choice.js';
 import { timerKey, type TimerRecord } from '../state-keys.js';
-import { ExecContext, SchedulerTick, ACT_DEPTH_CAP, type RuntimeCore } from './core.js';
+import { ExecContext, SchedulerTick, ACT_DEPTH_CAP, type RuntimeCore, type StoryVerbSite } from './core.js';
 
 export class TimersSection {
   constructor(private readonly core: RuntimeCore) {}
@@ -291,22 +291,22 @@ export class TimersSection {
    * confirmed (interceptor hooks never fire on the dispatch path; the
    * runtime owns these actions, so reactions run in their report phase).
    */
-  fireAfterClauses(actionName: string, target: IFEntity, world: WorldModel, actorId: string): ISemanticEvent[] {
-    const chosen = this.reactionTo(actionName, target, world, actorId);
+  fireAfterClauses(actionName: string, target: IFEntity, site: StoryVerbSite): ISemanticEvent[] {
+    const { world } = site;
+    const chosen = this.reactionTo(actionName, target, site);
     if (!chosen) return [];
     recordAnswer(world, chosen);
     // Single pass: one walk cannot disagree with itself, so routing is
     // decided live and nothing is recorded (ADR-289 D1 as amended).
-    return this.core.statements.execStatements(chosen.clause.body, { world, it: target.id, occurrence: chosen.occurrence });
+    return this.core.statements.execStatements(chosen.clause.body, { world, it: target.id, slots: site.slots, occurrence: chosen.occurrence });
   }
 
-  /** The thing's own `after` clause that answers a story verb as the world stands, if one does. */
-  reactionTo(actionName: string, target: IFEntity, world: WorldModel, actorId: string): ChosenClause | undefined {
+  /** The `after` clause in this one's own block that answers a story verb as the world stands, if one does. */
+  reactionTo(actionName: string, target: IFEntity, { world, slots, fits }: StoryVerbSite): ChosenClause | undefined {
     const clauses = this.core.ir.entities.find((e) => e.id === target.id)?.onClauses ?? [];
     return chooseClause(this.core, clauses.filter((clause) => clause.clauseKind === 'after' && clause.action === actionName), {
-      ctx: { world, it: target.id },
-      // ADR-327 D1: the head names who acts.
-      fits: (clause) => this.core.moveClauses.actorMatches(clause.actor, actorId, world),
+      ctx: { world, it: target.id, slots },
+      fits: (clause) => fits(clause, target.id),
     });
   }
 }

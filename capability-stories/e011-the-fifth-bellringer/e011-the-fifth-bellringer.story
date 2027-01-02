@@ -488,7 +488,7 @@ create a kid glove aka glove
 
   A gentleman's glove in fawn kid, for the left hand, soft as an ear. One finger is torn, and the palm has been beaten black by the clapper.
 
-  on the player showing to Mr Lorimer
+  on the player showing the kid glove to Mr Lorimer
     change Mr Lorimer to cornered
     phrase lorimer-sees-glove
 

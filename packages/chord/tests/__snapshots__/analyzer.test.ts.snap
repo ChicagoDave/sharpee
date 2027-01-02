@@ -303,7 +303,6 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,
@@ -767,7 +766,6 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
           "narration": "presence",
           "once": false,
           "ordering": null,
-          "role": null,
           "routing": "interceptor",
           "span": {
             "column": 3,

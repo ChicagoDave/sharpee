@@ -884,7 +884,7 @@ create a woven band aka band, belt
 
   A belt of white linen with a pattern in blue. When you turn it to the light, the pattern is writing. Nine names, and the ninth is worn soft, as if it had been held.
 
-  on the player asking_for
+  on the player asking Tia for the woven band
     phrase tia-keeps-band when Tia is not unburdened
     phrase tia-gave-band when Tia is unburdened
 

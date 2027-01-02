@@ -65,6 +65,8 @@ export class MoveClausesSection {
   actorMatches(actor: IRValue | null, actorId: string | undefined, world: WorldModel): boolean {
     if (actor === null) return true;
     if (actorId === undefined) return false;
+    // `anyone`: whoever acts (ADR-423 change 7a).
+    if (actor.kind === 'slot') return true;
     if (actor.kind === 'player') return actorId === world.playerCharacter.id;
     if (actor.kind === 'entity') return actorId === worldIdOf(world, actor.id);
     return false;

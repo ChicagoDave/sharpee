@@ -76,7 +76,7 @@ describe('parsePin — the clause counter (a floor form since 2026-10-11) and th
     // Every tail the id carries, in the id's order: a sound, an actor, a role, a value, a counterpart.
     expect(parsePin('the guard after hearing bell by player occurrence = 1')).toEqual({ kind: 'occurrence', owner: 'guard', head: { clauseKind: 'after', action: 'hearing', actor: 'player', sound: 'bell' }, count: 1 });
     expect(parsePin('the dial on setting by player to titan occurrence = 1')).toEqual({ kind: 'occurrence', owner: 'dial', head: { clauseKind: 'on', action: 'setting', actor: 'player', valueTail: 'titan' }, count: 1 });
-    expect(parsePin('the gong on throwing by player as target with rock occurrence = 1')).toEqual({ kind: 'occurrence', owner: 'gong', head: { clauseKind: 'on', action: 'throwing', actor: 'player', role: 'target', counterpart: 'rock' }, count: 1 });
+    expect(parsePin('the gong on throwing by player with rock occurrence = 1')).toEqual({ kind: 'occurrence', owner: 'gong', head: { clauseKind: 'on', action: 'throwing', actor: 'player', counterpart: 'rock' }, count: 1 });
     // A bare head (`self` binding, or every-turn) carries no actor.
     expect(parsePin('the troll on going occurrence = 1')).toEqual({ kind: 'occurrence', owner: 'troll', head: { clauseKind: 'on', action: 'going' }, count: 1 });
     // The retired forms are no form at all.

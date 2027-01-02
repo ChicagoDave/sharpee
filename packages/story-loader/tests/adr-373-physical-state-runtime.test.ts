@@ -105,7 +105,7 @@ create a mooring line aka line
 
   A line.
 
-  on the player tying to the sorting machine
+  on the player tying the mooring line to the sorting machine
     phrase line-made-fast
 
 create a signal lamp

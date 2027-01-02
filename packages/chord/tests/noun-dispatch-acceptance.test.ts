@@ -9,8 +9,9 @@
  * a clause's `while` (in both polarities), as a statement's `when` and as a
  * `select on`, a refusal after a mutation, a
  * story action that repeats a standard pattern, a flag thing that only holds
- * a state, a thing's own `on` clause on a story action, and a bare head on
- * one. `owner-dispatch.story` is the rewrite, using the two forms a story
+ * a state. A thing's own `on` clause on a story action and a bare head on one
+ * stand there too, and are answers now (ADR-423 changes 7 and 10).
+ * `owner-dispatch.story` is the rewrite, using the two forms a story
  * action runs (a thing's `after` clause, a trait's `on` clause); its
  * run-time behaviour is pinned in story-loader's owner-dispatch-runtime.test.ts.
  *
@@ -35,8 +36,6 @@ describe('a noun-dispatch story is refused form by form', () => {
     expect(result.ok).toBe(false);
     expect(reported).toEqual([
       '8 warning analysis.flag-entity',
-      '44 error analysis.story-action-on-clause',
-      '60 error analysis.story-action-bare-head',
       '80 error analysis.unknown-classifier',
       '83 error analysis.unknown-classifier',
       '86 error analysis.slot-identity-test',
@@ -47,15 +46,6 @@ describe('a noun-dispatch story is refused form by form', () => {
       '118 error analysis.refusal-after-mutation',
       '120 error analysis.repeats-standard-grammar',
     ]);
-  });
-
-  it('steers a thing\'s own clause to the two forms a story action runs, and a bare head to the thing acted on', () => {
-    const onClause = result.diagnostics.find((d) => d.code === 'analysis.story-action-on-clause')!;
-    expect(onClause.message).toBe(
-      '`on the player polishing` in `tin cup`\'s block would never run: `polishing` is this story\'s own action, and it runs a thing\'s `after` clauses and the `on` clauses of its traits, never a thing\'s own `on` clause. To react once the action succeeds, write `after the player polishing`. To refuse or answer in the action\'s place, move the clause into a trait and give `tin cup` that trait.',
-    );
-    const bareHead = result.diagnostics.find((d) => d.code === 'analysis.story-action-bare-head')!;
-    expect(bareHead.message).toContain('write `after the player appraising` in its block');
   });
 
   it('the slot identity fix-it names the forms the rewrite uses, which load and run', () => {

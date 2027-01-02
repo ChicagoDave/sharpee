@@ -81,9 +81,9 @@ describe('extend action (ADR-270 D2/D6)', () => {
     expect(codesOf(`${STORY}extend taking\n  grammar\n    snag the item\n`)).toContain('parse.extend-action');
   });
 
-  it('trailing tokens after the action name are parse.extend-action', () => {
+  it('words after the action name are part of it, and no action has that name', () => {
     expect(codesOf(`${STORY}extend action taking now\n  grammar\n    snag the item\n`)).toContain(
-      'parse.extend-action',
+      'analysis.extend-target',
     );
   });
 });

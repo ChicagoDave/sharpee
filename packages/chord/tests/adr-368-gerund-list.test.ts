@@ -148,18 +148,6 @@ describe('AC-2 — the list rides every head form', () => {
     expect(withoutSpans(list[0].condition)).toEqual(withoutSpans(list[1].condition));
   });
 
-  it('a role tail applies to every listed gerund', () => {
-    // Written in a trait the sword composes: a story action runs a trait's
-    // `on` clauses, never a thing's own (analysis.story-action-on-clause).
-    const top =
-      'define action petting\n  grammar\n    pet the animal\n  default responses\n    no answer:\n      phrase nope\n\n' +
-      'define action grooming\n  grammar\n    groom the animal\n  default responses\n    no answer:\n      phrase nope\n\n' +
-      `define trait handled\n  on the player petting, grooming anything as the animal\n${REFUSE}`;
-    const list = traitClausesOf(ok({ top, sword: '  handled\n' }), 'handled');
-    expect(list.map((c) => c.action)).toEqual(['petting', 'grooming']);
-    for (const c of list) expect(c).toMatchObject({ binding: 'role', role: 'animal' });
-  });
-
   it('a trait-ordering modifier after the list applies to every clause', () => {
     const top = 'define trait careful\n  on the player taking\n    phrase note\n';
     const list = clausesOf(ok({ top, sword: `  on the player taking, touching, before careful\n${REFUSE}` }), 'sword');
@@ -181,23 +169,21 @@ describe('AC-2 — the list rides every head form', () => {
 });
 
 describe('AC-3 — what is not a list', () => {
-  it('`and`/`or` are not separators: the error quotes from the connective and shows the comma form', () => {
-    const e = errors({ sword: `  on the player taking, touching or pushing\n${REFUSE}` });
-    expect(e.map((d) => d.code)).toContain('parse.head-gerund');
-    const d = e.find((d) => d.code === 'parse.head-gerund')!;
-    expect(d.message).toContain('`or pushing`');
-    expect(d.message).toContain('`taking, touching, pushing`');
+  it('`or` stands before the last act, with a comma before it or none (ADR-423 change 5)', () => {
+    for (const list of ['taking, touching or pushing', 'taking, touching, or pushing', 'taking, touching, pushing']) {
+      expect(clausesOf(ok({ sword: `  on the player ${list}\n${REFUSE}` }), 'sword').map((c) => c.action)).toEqual(['taking', 'touching', 'pushing']);
+    }
   });
 
-  it('a two-word item is `parse.head-gerund`', () => {
-    const e = errors({ sword: `  on the player taking, touching the key\n${REFUSE}` });
-    const d = e.find((d) => d.code === 'parse.head-gerund')!;
-    expect(d).toBeDefined();
-    expect(d.message).toContain('`touching the key`');
+  it('a thing named before the last act is `parse.head-gerund`', () => {
+    const e = errors({ sword: `  on the player taking the sword, touching\n${REFUSE}` });
+    expect(e.map((d) => d.code)).toContain('parse.head-gerund');
+    expect(e[0].message).toContain('`taking the sword`');
   });
 
   it('a comma with nothing after it is `parse.head-gerund`', () => {
     expect(codes({ sword: `  on the player taking,\n${REFUSE}` })).toContain('parse.head-gerund');
+    expect(codes({ sword: `  on the player taking or\n${REFUSE}` })).toContain('parse.head-gerund');
   });
 
   it('`on every turn, taking` stays `parse.on-modifier`', () => {
@@ -232,17 +218,6 @@ describe('AC-4 — repeats', () => {
     // The later clause is the unfolded one, three lines below the folded head.
     const foldedHeadLine = world({ sword: '' }).split('\n').findIndex((l) => l === '  A sword.');
     expect(d.span.line).toBeGreaterThan(foldedHeadLine);
-  });
-});
-
-describe('AC-6 — a diagnostic about one listed action lands on that word', () => {
-  it('an unknown role names the action and points at the list item', () => {
-    const e = errors({ sword: `  on the player taking, giving anything as the recipient\n${REFUSE}` });
-    const d = e.find((d) => d.code === 'analysis.unknown-role')!;
-    expect(d).toBeDefined();
-    expect(d.message).toContain('`taking`');
-    // `taking` is the first item; its span starts after `on the player `.
-    expect(d.span.column).toBe('  on the player '.length + 1);
   });
 });
 

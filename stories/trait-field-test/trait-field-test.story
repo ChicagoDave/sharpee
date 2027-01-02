@@ -62,7 +62,7 @@ create an iron ring aka ring
 
   A plain iron ring, cold to the touch.
 
-  on the player taking_off
+  on the player taking off
     refuse ring-holds
 
 define phrase ring-holds

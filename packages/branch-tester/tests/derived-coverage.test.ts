@@ -96,7 +96,7 @@ describe('AC-8 — the report names unexercised branches by span', () => {
     expect([coverage.declared, coverage.exercised, coverage.failed, coverage.gaps.length]).toEqual([2, 2, 1, 0]);
     const report = formatDerivedRun(run, 'no-vocabulary.story');
     expect(report.find((line) => line.startsWith('✗ mat · on entering_room'))).toBe(
-      `✗ mat · on entering_room — parse failure: no language pattern for if.action.entering_room (no-vocabulary.story:${lineOf(source, 'on the player entering_room')})`
+      `✗ mat · on entering_room — parse failure: no language pattern for if.action.entering_room (no-vocabulary.story:${lineOf(source, 'on the player entering room')})`
     );
   }, 30_000);
 });

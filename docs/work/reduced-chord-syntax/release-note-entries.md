@@ -18,8 +18,21 @@ Each phase adds what an author will see. The language phase of the plan checks t
   - `nothing named:` takes the place of `refuse without`, and `no answer:` the place of `otherwise refuse`. `out of reach:` is new.
   - `refuse without` could ask for a second thing by name. `nothing named` cannot: the platform asks for a second thing that is left out.
   - The compiler reports the old lines as `parse.removed-refuse-without` and `parse.removed-otherwise-refuse`.
+- **Acts written with an underscore** (Phase 7). Write the act as the player types it: `switching on`, `looking under the settle`, `asking Ozzie for the key`. The compiler reports the old words as `parse.removed-act-underscore`.
+- **A head that names only the second thing** (Phase 7), such as `giving to Hale`. Name both: `giving the coin to Hale`. The compiler reports it as `analysis.removed-joining-head` and writes the line out for you.
+- **`anything as the <role>`** (Phase 7). For the one who acts, name nobody: `on taking`. For a tool, name both things: `on the player lighting anything with the fire pot`. The compiler reports it as `parse.removed-role-head`.
 
 ## Changed
+
+- **A thing answers your own verb in its own block** (Phase 7): `on the player icing` in the cold box's block. It needs no trait. The room answers a verb that names nothing.
+- **Acts are listed with commas and `or`** (Phase 7), and the things come after the last: `after the player showing or giving the waiting slip to Corvin`.
+- **Either thing of a command may answer** (Phase 7), by a clause that names both. A clause that names one thing answers when that thing is the first one named.
+  - A tool used to answer a clause about itself. A key with `on the player unlocking` no longer answers UNLOCK CHEST WITH KEY. Write `on the player unlocking anything with the brass key`.
+  - A clause with two things is for the two in their places. `putting anything on the tray` does not answer PUT TRAY ON SHELF.
+- **`on anyone <act>` and `after anyone <act>`** (Phase 7) are about whoever acts, the player or a character. `the one who acts` names them in the clause.
+- **A trait may hold a clause that names nobody** (Phase 7). It is about what the person who carries the trait does: `on taking while holding the cask`.
+- **A story's verb given several things asks each in turn** (Phase 7): ICE CRATE AND BOX.
+- **A score is found by its plain name in any block** (Phase 7), when one owner has it. A trait's score is paid once by each thing that carries the trait, so the maximum is higher in a story where several do. Look at your ranks.
 
 - **A story's verb typed alone gets the story's own line** (Phase 6). `refuse without` was printed only where the grammar also accepted the bare verb; anywhere else the player read "What do you want to pet?". The line under `nothing named` is always printed, so read yours as an answer to the verb alone.
 - **`out of reach` replaces "You can't reach ..." for one action** (Phase 6), for a thing the player can see. The action needs `the target must be reachable`. A thing that is somewhere else still gets "You can't see any ... here."

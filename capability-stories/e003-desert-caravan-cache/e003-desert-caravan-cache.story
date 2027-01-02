@@ -455,13 +455,13 @@ create Zaynab aka water keeper, keeper
 
   A broad woman with a wooden bowl at her belt. She counts under her breath and does not stop to talk.
 
-  on the player asking_for the waterskins while the wooden bowl is full
+  on the player asking Zaynab for the waterskins while the wooden bowl is full
     refuse zaynab-finish-that
 
-  on the player asking_for the waterskins while the ration is poured
+  on the player asking Zaynab for the waterskins while the ration is poured
     refuse zaynab-no-second
 
-  on the player asking_for the waterskins while the ration is not poured
+  on the player asking Zaynab for the waterskins while the ration is not poured
     change the ration to poured
     change the wooden bowl to full
     move the wooden bowl to the player

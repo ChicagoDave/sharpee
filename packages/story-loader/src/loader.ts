@@ -28,6 +28,7 @@
  *   (given 3); blocked-exit/description text is ALSO written where the
  *   platform reads it today (dual-mode, ADR-107).
  */
+import { LIST_ITEM_MESSAGE } from './runtime/dispatch-verbs.js';
 import {
   IR_FORMAT,
   type IRChannelReturn,
@@ -356,6 +357,8 @@ export class ChordStory implements Story {
       const template = templateFor(phrase);
       registry.addMessage(key, descriptionKeys.has(key) ? rewriteSnippetMarkers(template, snippetMarkersOf(this.ir, key)) : template);
     }
+    // A list given to a story's verb: each thing's name, then its answer.
+    registry.addMessage(LIST_ITEM_MESSAGE, '{capitalize the item}:');
     // A sound says what its declaration wrote and nothing else: `heard:` in
     // the sound's own room and `heard from afar:` in any other, however
     // clearly it arrives. A line the sound does not state is registered

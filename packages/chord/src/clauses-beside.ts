@@ -13,10 +13,13 @@
 import type { IROnClause, IRValue } from './ir.js';
 
 /** The parts of a clause's head that say which commands it fits. */
-export type BesideFields = Pick<IROnClause, 'clauseKind' | 'action' | 'binding' | 'role' | 'actor' | 'valueTail' | 'counterpart' | 'sound' | 'line'>;
+export type BesideFields = Pick<IROnClause, 'clauseKind' | 'action' | 'binding' | 'actor' | 'valueTail' | 'counterpart' | 'seats' | 'ownerPlace' | 'sound' | 'line'>;
 
 /** Who acts, as one word: the player's role, an entity's id, or nobody named. */
 const actorKey = (actor: IRValue | null): string => (actor === null ? '' : actor.kind === 'entity' ? actor.id : actor.kind);
+
+/** Whether one person can fit both heads: `anyone` fits whoever acts. */
+const actorsMeet = (a: IRValue | null, b: IRValue | null): boolean => actorKey(a) === actorKey(b) || (a !== null && b !== null && (a.kind === 'slot' || b.kind === 'slot'));
 
 /** Whether two tails can both fit: they are the same, or one head has none. */
 const tailsMeet = (a: string | undefined, b: string | undefined): boolean => a === undefined || b === undefined || a === b;
@@ -33,10 +36,11 @@ export function clausesBeside(a: BesideFields, b: BesideFields): boolean {
     a.clauseKind === b.clauseKind &&
     a.action === b.action &&
     a.binding === b.binding &&
-    a.role === b.role &&
     a.sound === b.sound &&
     a.line === b.line &&
-    actorKey(a.actor) === actorKey(b.actor) &&
+    actorsMeet(a.actor, b.actor) &&
+    tailsMeet(a.ownerPlace, b.ownerPlace) &&
+    (!a.seats || !b.seats || a.seats.some((one) => b.seats!.some((other) => one.owner === other.owner))) &&
     tailsMeet(a.valueTail, b.valueTail) &&
     tailsMeet(a.counterpart, b.counterpart)
   );

@@ -89,10 +89,10 @@ describe("the player's own going (D3h)", () => {
     expect(ir.entities.find((e) => e.id === 'guards')!.onClauses[0]).toMatchObject({ action: 'going', binding: 'self', actor: null });
   });
 
-  it('rejects bare `on going` on a room and in a trait — no acting owner', () => {
+  it('rejects bare `on going` on a room, which cannot act, and takes it in a trait', () => {
     const onRoom = story('', '', '').replace('create the Yard\n  a room\n', 'create the Yard\n  a room\n  on going\n    refuse held\n');
     expect(errs(onRoom)).toContain('analysis.head-bare-outside-actor');
-    expect(errs(story('define trait jumpy\n  after going\n    phrase held', '', ''))).toContain('analysis.head-bare-outside-actor');
+    expect(errs(story('define trait jumpy\n  after going\n    phrase held', '', ''))).not.toContain('analysis.head-bare-outside-actor');
   });
 
   it('the bare form generalizes to any gerund in an actor block (ADR-327 D1, Q1)', () => {

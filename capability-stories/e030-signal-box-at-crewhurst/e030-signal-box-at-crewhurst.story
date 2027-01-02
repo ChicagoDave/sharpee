@@ -932,10 +932,10 @@ create a mug of tea aka mug, tea
   on the player drinking
     refuse not-your-tea
 
-  on the player giving to Jessop
+  on the player giving the mug of tea to Jessop
     refuse not-your-tea
 
-  after the player giving to Eames
+  after the player giving the mug of tea to Eames
     phrase eames-drinks
     change Eames to rallied
     move the mug of tea offstage
@@ -945,10 +945,10 @@ create a consignment label aka label, consignment
   a thing, singular
   readable with text "TRASK. ONE HORSE BOX, LOADED. TO TRAVEL BY THE BRANCH TRAIN."
 
-  on the player giving to Eames
+  on the player giving the consignment label to Eames
     refuse not-for-eames
 
-  after the player giving to Jessop
+  after the player giving the consignment label to Jessop
     phrase jessop-has-label
 
   on the player examining

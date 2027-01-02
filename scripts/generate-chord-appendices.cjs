@@ -223,7 +223,7 @@ function parseStandardGrammar(source) {
   const blocks = [];
   let current = null;
   for (const line of source.split('\n')) {
-    const head = /^define action (\S+)\s*$/.exec(line);
+    const head = /^define action (\S+(?: \S+)*)\s*$/.exec(line);
     if (head) {
       current = { name: head[1], lines: [] };
       blocks.push(current);
@@ -382,10 +382,11 @@ function buildAppendixC(grammarSource, chord, pin) {
   invariant(new Set(names).size === names.length, 'a standard action is defined twice');
   const actionIds = chord.STDLIB_MANIFEST.actionIds;
   for (const name of names) {
-    invariant(actionIds.has(`if.action.${name}`), `the standard grammar defines an unknown action: ${name}`);
+    // The appendix names an act as an author writes it: two words, no underscore.
+    invariant(actionIds.has(`if.action.${name.replace(/ /g, '_')}`), `the standard grammar defines an unknown action: ${name}`);
   }
   const ungrammared = [...actionIds]
-    .map((id) => id.replace(/^if\.action\./, ''))
+    .map((id) => id.replace(/^if\.action\./, '').replace(/_/g, ' '))
     .filter((name) => !names.includes(name))
     .sort(byWord);
 

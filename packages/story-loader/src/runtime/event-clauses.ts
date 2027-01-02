@@ -143,7 +143,7 @@ export class EventClausesSection {
 
   /** Run the first of an act's clauses that holds for this event; null when none does. */
   private fireFirstOf(entity: IREntity, clauses: readonly IROnClause[], event: ISemanticEvent, world: WorldModel): ISemanticEvent[] | null {
-    const ctx: ExecContext = { world, it: entity.id };
+    const ctx: ExecContext = { world, it: entity.id, actor: movedActorId(event) };
     const chosen = chooseClause(this.core, clauses, { ctx, fits: (clause) => this.clauseFitsEvent(entity, clause, event, world) });
     if (!chosen) return null;
     recordAnswer(world, chosen);

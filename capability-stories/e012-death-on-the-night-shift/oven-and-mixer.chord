@@ -132,7 +132,7 @@ create a dough mixer aka mixer, bowl, dough hook
   phrase detail while the dough mixer is mixing:
     It is thumping round with tonight's rye in it.
 
-  on the player switching_on
+  on the player switching on
     refuse use-the-buttons
 
 create a lever
@@ -223,7 +223,7 @@ define machine kneading
     on enter
       change the breaker to off
       phrase fuse-blows
-    when switching_on the supply: jammed
+    when switching on the supply: jammed
 
   state unwinding
     on enter

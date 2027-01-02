@@ -275,10 +275,10 @@ create a ball
 
   A ball.
 
-  on the player throwing at the gong
+  on the player throwing the ball at the gong
     phrase shards
 
-  on the player throwing at the crate
+  on the player throwing the ball at the crate
     phrase shards
 `))).toEqual([]);
   });

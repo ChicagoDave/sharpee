@@ -1003,10 +1003,10 @@ create Obed Tansy aka tansy, carpenter
 
   A small bald man who planes things when he has nothing to mend.
 
-  on the player asking_for the turnscrew while the player has the turnscrew
+  on the player asking Obed Tansy for the turnscrew while the player has the turnscrew
     refuse tansy-has-lent
 
-  on the player asking_for the turnscrew while not the player has the turnscrew
+  on the player asking Obed Tansy for the turnscrew while not the player has the turnscrew
     phrase tansy-lends
     move the turnscrew to the player
 

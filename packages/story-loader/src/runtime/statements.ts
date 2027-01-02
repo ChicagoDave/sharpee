@@ -14,6 +14,7 @@
  * References:
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
+import { worldIdOf } from '../identity.js';
 import { authoredInitiativeFor } from '@sharpee/character';
 import type { IRCondition, IRStatement, IRValue, Span } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
@@ -382,7 +383,10 @@ export class StatementsSection {
             if (worth === undefined) {
               throw new LoadError(`\`${name}\` is not a declared score.`, stmt.span);
             }
-            ctx.world.awardScore(name, worth, name);
+            // A trait's score is one for each thing that carries it (ADR-423
+            // change 35). `it` is the carrier in a trait's clause.
+            const earned = name.startsWith('trait.') && ctx.it !== undefined ? `${name}@${worldIdOf(ctx.world, ctx.it) ?? ctx.it}` : name;
+            ctx.world.awardScore(earned, worth, earned);
           }
           break;
         }

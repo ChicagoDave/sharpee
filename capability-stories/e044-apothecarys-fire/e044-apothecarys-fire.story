@@ -1031,7 +1031,7 @@ create a gas meter aka meter, gas, pipes
 
   A cast-iron meter with a red lever.
 
-  on the player switching_on
+  on the player switching on
     phrase gas-hisses
 
 create a red lever aka lever
@@ -1230,10 +1230,10 @@ create Mr Quarles aka Quarles, mine owner
     phrase quarles-helps on witnessed
     phrase quarles-resisted on resisted
 
-  on the player asking_for the iron key while Mr Quarles is smooth
+  on the player asking Mr Quarles for the iron key while Mr Quarles is smooth
     refuse quarles-no-key
 
-  on the player asking_for the iron key while Mr Quarles is not smooth
+  on the player asking Mr Quarles for the iron key while Mr Quarles is not smooth
     refuse quarles-key-given
 
   after the player showing the share certificate

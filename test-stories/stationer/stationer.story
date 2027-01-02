@@ -208,7 +208,7 @@ create a lamp
   phrase detail while the lamp is on:
     It throws a yellow circle.
 
-  after the player switching_on
+  after the player switching on
     phrase till-bell
     emit shop-bell-rung
     phrase late-hours

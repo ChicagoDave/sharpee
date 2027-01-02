@@ -119,7 +119,7 @@ create a lolly
     expect(() => loadStory(source)).toThrowError(/no standard action consults `if\.action\.tasting`/);
   });
 
-  it('rejects an entity `on` clause naming a dispatch action, pointing to traits/after', () => {
+  it('loads a thing\'s own `on` clause for a story action (ADR-423 change 7)', () => {
     const source = storyWith(`${PRODDING_ACTION}
 create the Shed
   a room
@@ -134,10 +134,7 @@ create a badger
 
   on the player prodding
     phrase nope`);
-    // The compile's rule (validate-ir, ADR-394 D9) now refuses it first, with the same remedies.
-    expect(() => loadStory(source)).toThrowError(/is this story's own action/);
-    expect(() => loadStory(source)).toThrowError(/move the clause into a trait/);
-    expect(() => loadStory(source)).toThrowError(/write `after the player prodding`/);
+    expect(() => loadStory(source)).not.toThrow();
   });
 
   it('still loads dispatch `after` reactions (fireAfterClauses path)', () => {

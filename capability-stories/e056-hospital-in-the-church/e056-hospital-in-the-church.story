@@ -855,16 +855,16 @@ create a mother's letter aka letter
   on the player giving
     refuse show-instead
 
-  on the player showing to Amos Dunn while Amos Dunn is confessed
+  on the player showing the mother's letter to Amos Dunn while Amos Dunn is confessed
     refuse dunn-has-told
 
-  on the player showing to Amos Dunn while the mother's letter is unread
+  on the player showing the mother's letter to Amos Dunn while the mother's letter is unread
     refuse dunn-unread
 
-  on the player showing to Amos Dunn while the left hand is shut
+  on the player showing the mother's letter to Amos Dunn while the left hand is shut
     refuse dunn-hides-hand
 
-  on the player showing to Amos Dunn while the left hand is not shut
+  on the player showing the mother's letter to Amos Dunn while the left hand is not shut
     change Amos Dunn to confessed
     phrase dunn-breaks
 
@@ -921,10 +921,10 @@ create a willow draught aka draught, medicine
   phrase detail while the willow draught is rough:
     There are splinters and strings of bark all through it.
 
-  on the player giving to Corporal Rudd while the willow draught is rough
+  on the player giving the willow draught to Corporal Rudd while the willow draught is rough
     refuse rudd-chokes
 
-  on the player giving to Corporal Rudd while the willow draught is not rough
+  on the player giving the willow draught to Corporal Rudd while the willow draught is not rough
     remove the willow draught
     change Corporal Rudd to cooled
     phrase rudd-cools
@@ -1056,10 +1056,10 @@ create Elam's note aka note, message
   on the player reading while Elam's note is not closed
     phrase note-text
 
-  on the player giving to Sergeant Tate while Elam's note is closed
+  on the player giving Elam's note to Sergeant Tate while Elam's note is closed
     refuse tate-wont-touch
 
-  on the player giving to Sergeant Tate while Elam's note is not closed
+  on the player giving Elam's note to Sergeant Tate while Elam's note is not closed
     remove Elam's note
     move the twist of tobacco to the player
     phrase tate-reads
@@ -1069,7 +1069,7 @@ create a twist of tobacco aka twist, tobacco
 
   A hard black twist with a tooth mark in it.
 
-  on the player giving to Elam Tate
+  on the player giving the twist of tobacco to Elam Tate
     remove the twist of tobacco
     change Elam Tate to answered
     phrase elam-hears
@@ -1080,19 +1080,19 @@ create a pass
   on the player examining, reading
     phrase pass-text
 
-  on the player giving to Corporal Strake while Josiah is not held
+  on the player giving the pass to Corporal Strake while Josiah is not held
     refuse strake-shrugs
 
-  on the player giving to Corporal Strake while Josiah is held
+  on the player giving the pass to Corporal Strake while Josiah is held
     change Josiah to passed
     move Corporal Strake to Church Lane
     remove the pass
     phrase strake-goes
 
-  on the player giving to Hester Cole while Josiah is held
+  on the player giving the pass to Hester Cole while Josiah is held
     refuse give-it-to-strake
 
-  on the player giving to Hester Cole while Josiah is not held
+  on the player giving the pass to Hester Cole while Josiah is not held
     change Josiah to passed
     remove the pass
     phrase hester-has-pass

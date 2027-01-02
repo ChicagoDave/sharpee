@@ -63,7 +63,7 @@ create a dust ball aka ball
 
   A ball.
 
-  on the player throwing at the dome glass
+  on the player throwing the dust ball at the dome glass
     change the dome glass to chipped
 
 create an old boot aka boot

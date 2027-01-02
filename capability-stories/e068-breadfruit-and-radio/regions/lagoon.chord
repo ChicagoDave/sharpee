@@ -227,7 +227,7 @@ define machine transmitter-works
   starts cold
 
   state cold
-    when switching_on the heaters: warming
+    when switching on the heaters: warming
     when pulling the tension: tripped
 
   state warming
@@ -251,7 +251,7 @@ define machine transmitter-works
       reset the transmitter's warm-up
       change the heater switch to off
       change the transmitter to cold
-    when switching_on the heaters: warming
+    when switching on the heaters: warming
     when pulling the tension: tripped
 
   state running, terminal

@@ -411,19 +411,19 @@ create a drawing aka plan
   on the player reading
     phrase drawing-read
 
-  on the player giving to Mr Royd
+  on the player giving the drawing to Mr Royd
     refuse royd-will-not-hold
 
-  on the player showing to Mr Royd while Mr Royd is stiff
+  on the player showing the drawing to Mr Royd while Mr Royd is stiff
     refuse royd-shut
 
-  on the player showing to Mr Royd while Mr Royd is promised
+  on the player showing the drawing to Mr Royd while Mr Royd is promised
     refuse royd-rail-done
 
-  on the player showing to Mr Royd while puzzled
+  on the player showing the drawing to Mr Royd while puzzled
     refuse royd-drawing-why
 
-  on the player showing to Mr Royd while not puzzled
+  on the player showing the drawing to Mr Royd while not puzzled
     change Mr Royd to promised
     phrase royd-promises
 
@@ -644,10 +644,10 @@ create some bales aka bale, wool, raw wool, fleece
 
   Raw fleece, sewn up in sacking. One bale by the wall stands a hand's breadth further out than its neighbours.
 
-  on the player searching, looking_under, pushing, pulling while the bales is searched
+  on the player searching, looking under, pushing, pulling while the bales is searched
     refuse bales-empty
 
-  on the player searching, looking_under, pushing, pulling while the bales is not searched
+  on the player searching, looking under, pushing, pulling while the bales is not searched
     move the accident book to the Wool Loft
     change the bales to searched
     phrase book-found
@@ -982,7 +982,7 @@ create Old Tull aka tull
 
   Older than the mill and not in such good repair. He sees the water perfectly. You, he has to look at twice. A knotted kerchief hangs out of his pocket.
 
-  on the player asking_for the tally stick
+  on the player asking Old Tull for the tally stick
     move the tally stick to the player
     phrase tull-hands-stick
 
@@ -1045,7 +1045,7 @@ create Amos Crale aka crale, overlooker
     or
       move Amos Crale to the Carding Room
 
-  on the player asking_for the belt book
+  on the player asking Amos Crale for the belt book
     move the belt book to the player
     phrase crale-gives-book
 
